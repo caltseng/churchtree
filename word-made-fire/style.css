@@ -11,6 +11,9 @@ body { margin: 0; font: 17px/1.6 system-ui, sans-serif; }
 a { color: #ff8a3d; text-underline-offset: .25em; }
 a:hover { text-decoration: underline; }
 a:focus-visible { outline: 3px solid #ff8a3d; outline-offset: 5px; }
+button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid #ff8a3d; outline-offset: 3px; }
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 main:focus { outline: none; }
 .fire-header, main, .fire-footer { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
 .fire-header { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 24px; border-bottom: 1px solid #383838; }
@@ -28,6 +31,19 @@ p { max-width: 55ch; }
 .fire-action { display: inline-flex; align-items: center; justify-content: center; gap: 16px; min-height: 48px; padding: 12px 20px; margin-top: 16px; background: #ff8a3d; color: #000; font-weight: 750; text-decoration: none; border-radius: 4px; }
 .fire-section { border-top: 1px solid #383838; padding-block: 48px; scroll-margin-top: 24px; }
 .fire-note { color: #c7c2bb; font-size: .9rem; }
+.song-filters { display: flex; flex-wrap: wrap; align-items: end; gap: 16px; }
+.filter-field { display: grid; gap: 6px; flex: 1 1 220px; min-width: 0; }
+input, select, button { font: inherit; color: #faf7f2; background: #171717; border: 1px solid #777; border-radius: 4px; min-height: 44px; padding: 8px 12px; }
+input, select { width: 100%; min-width: 0; }
+button, summary { cursor: pointer; }
+.song-filters p { flex-basis: 100%; margin: 0; }
+.song-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px; padding: 0; list-style: none; }
+.song-card { min-width: 0; padding: 20px; border: 1px solid #383838; border-radius: 6px; background: #101010; overflow-wrap: anywhere; }
+.song-card h3 { margin: 0 0 12px; font-size: 1.3rem; line-height: 1.3; }
+.song-card p { margin-block: 8px; }
+.song-link { display: flex; align-items: center; gap: 8px; min-height: 44px; margin-bottom: 8px; }
+.song-player iframe { display: block; width: 100%; height: 240px; margin-top: 12px; border: 0; }
+summary { min-height: 44px; padding-block: 10px; }
 .fire-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; padding-block: 32px; border-top: 1px solid #383838; font-size: .9rem; }
 .fire-footer a { display: inline-flex; align-items: center; min-height: 44px; }
 @media (max-width: 600px) {

@@ -1,4 +1,5 @@
 const assert=require('node:assert/strict'),fs=require('fs'),path=require('path');const browserTest=require('./browser-test.cjs');
+require('./test-fire-model.cjs');
 const repo=path.resolve(__dirname,'..'),root=process.env.CHURCHTREE_TEST_ROOT?path.resolve(repo,process.env.CHURCHTREE_TEST_ROOT):path.join(repo,'dist'),output=path.join(repo,'.tmp/browser-check');fs.mkdirSync(output,{recursive:true});
 const {pages,countryHistories}=JSON.parse(fs.readFileSync(path.join(repo,'site.config.json'),'utf8')),pageCount=pages.length;
 function files(folder) {return fs.readdirSync(folder).flatMap(name=>{const file=path.join(folder,name);return fs.statSync(file).isDirectory()?files(file):[file];});}
@@ -61,7 +62,8 @@ browserTest(root,async({browser,server})=>{
   await firePage.keyboard.press('Enter');
   await firePage.waitForURL('**/word-made-fire/');
   assert.equal(await firePage.title(),'Word Made Fire');
-  assert.equal(await firePage.locator('.main-branch-brand, #site-menu, iframe, audio, video, button').count(),0,'Independent chrome with no pretend playback');
+  assert.equal(await firePage.locator('.main-branch-brand, #site-menu, iframe, audio, video').count(),0,'Independent chrome without unsolicited playback');
+  await require('./test-fire-browser.cjs')(firePage,base,size,output);
   assert.equal(await firePage.locator('script[src$="theme.js"]').count(),0,'Main Branch appearance is not applied here');
   assert.equal(await firePage.getByRole('link',{name:/Open the playlist/}).getAttribute('href'),'https://suno.com/playlist/b184ad9d-0841-4a49-822f-9f94f06e2706');
   assert(await firePage.locator('img').evaluateAll(images=>images.every(image=>image.complete&&image.naturalWidth>0)));
@@ -75,6 +77,7 @@ browserTest(root,async({browser,server})=>{
    const a=luminance(colors.text),b=luminance(colors.background);
    assert((Math.max(a,b)+.05)/(Math.min(a,b)+.05)>=4.5,'Word Made Fire text contrast: '+selector);
   }
+  await firePage.keyboard.press('Tab');
   for(const link of await firePage.locator('nav a,.fire-action').all()){
    const bounds=await link.boundingBox();assert(bounds.height>=44&&bounds.width>=44,'Touch target is at least 44px');
    await link.focus();
@@ -110,6 +113,8 @@ browserTest(root,async({browser,server})=>{
  const staticPage=await noScript.newPage();
  assert.equal((await staticPage.goto(base+'/word-made-fire/index.html#listen')).status(),200);
  assert(await staticPage.getByRole('link',{name:/Open the playlist/}).isVisible(),'Playlist link works without JavaScript');
+ assert.equal(await staticPage.locator('.song-card a').count(),require('../word-made-fire/data.cjs').songs.length,'All direct song links work without JavaScript');
+ assert.equal(await staticPage.getByRole('button',{name:/Load player/}).count(),0,'No inert player controls without JavaScript');
  await noScript.close();
  console.log('Word Made Fire home/deep-link/mobile/keyboard/contrast/nested-host/no-JS journeys: passed');
  const context=await browser.newContext();

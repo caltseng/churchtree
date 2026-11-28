@@ -10,7 +10,7 @@ or login required.
 | Page | Route | Current experience |
 | --- | --- | --- |
 | Home | `/` | Tile-based inventory of the available explorations |
-| Word Made Fire | `/word-made-fire/` | Independently branded Bible-verse music introduction and the owner's external Suno playlist; no on-site player or catalog |
+| Word Made Fire | `/word-made-fire/` | Black-and-orange song catalog, combined Bible-reference/style filters, optional Suno streaming players and direct listening links |
 | Church History | `/church-history/` | Connected branch overview, compact lineage, vertical and horizontal timelines, search, sourced profiles, ancestry and successor navigation |
 | Church in China | `/china-history/` | Sourced chronology, 635-2024; Era navigator, reading chapters, timelines, search and evidence details |
 | U.S. denominations | `/us-denominations/` | U.S. adult affiliation estimates from Pew's 2023-24 Religious Landscape Study; two lenses and sourced detail |
@@ -29,10 +29,13 @@ links and fragments remain country-specific.
 The **Word Made Fire** home card opens a standalone-feeling black-and-orange
 subsite using the supplied brand mark. Its theme is fixed and does not change
 the saved Main Branch appearance. Listen and About fragments work without
-JavaScript; the playlist opens on Suno. Catalog, verse-style filters and supported
-playback are separate follow-on work, not implied by this introductory page.
+JavaScript; all song links remain available without scripts. Filters match confirmed
+references only; unconfirmed metadata stays visible when filters are cleared.
+Suno players load on request, with a direct listening link always available.
 Its source is `templates/word-made-fire.html`, styles are
 `word-made-fire/style.css`, and `scripts/build-home.cjs` generates its page.
+See [catalog editing and source notes](docs/word-made-fire-catalog.md) to add songs
+or correct verse/style metadata.
 
 The reader hosts the historical 1647 English text in Schaff's 1919 edition, with
 specified exclusions and spelling conventions; see the [source/licensing memo](docs/westminster-content-sources.md).

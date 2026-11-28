@@ -3,6 +3,8 @@
 <head>{{head}}
 <meta name="theme-color" content="#000000">
 <link rel="stylesheet" href="style.css">
+<script defer src="catalog.js"></script>
+<script defer src="controller.js"></script>
 </head>
 <body>
 {{skip}}
@@ -17,21 +19,31 @@
       <h1 id="fire-title">Word Made Fire</h1>
       <p class="fire-lead">Short Bible verses.<br>Set to music.</p>
       <p>A way to listen to Scripture, one short verse at a time.</p>
-      <a class="fire-action" href="#listen">Find the playlist <span aria-hidden="true">&rarr;</span></a>
+      <a class="fire-action" href="#listen">Browse songs <span aria-hidden="true">&rarr;</span></a>
     </div>
     <img class="fire-mark" src="../assets/brand/word-made-fire.png" width="1280" height="1280" alt="Word Made Fire: an orange flame surrounded by sound waves">
   </section>
   <section class="fire-section" id="listen" aria-labelledby="listen-title">
     <p class="fire-eyebrow">Listen</p>
-    <h2 id="listen-title">Start with the playlist</h2>
-    <p>Find Word Made Fire's Bible-verse music in the owner's playlist.</p>
-    <a class="fire-action" href="https://suno.com/playlist/b184ad9d-0841-4a49-822f-9f94f06e2706">Open the playlist <span aria-hidden="true">&nearr;</span></a>
-    <p class="fire-note">Listening takes place on the playlist's host, not on this page.</p>
+    <h2 id="listen-title">Find a song</h2>
+    <p class="fire-note"><a href="{{fire-playlistUrl}}">caltseng's Suno playlist</a> &middot; snapshot {{fire-verifiedOn}}. Unconfirmed references and styles are labelled, not guessed.</p>
+    <form id="song-filters" class="song-filters" hidden aria-label="Song filters">
+      <div class="filter-field"><label for="verse-search">Bible reference</label><input type="search" id="verse-search" placeholder="James 1:3" aria-describedby="verse-help"></div>
+      <div class="filter-field"><label for="style-filter">Style</label><select id="style-filter"><option value="">All styles</option>{{fire-options}}<option value="__unknown">Style unconfirmed</option></select></div>
+      <button type="reset">Clear filters</button>
+      <p id="verse-help" class="fire-note">Book, chapter or verse range; for example Jas 1:2-4. Only confirmed references match.</p>
+    </form>
+    <p id="song-count" role="status" aria-live="polite" aria-atomic="true">{{fire-count}} of {{fire-count}} songs</p>
+    <p id="no-songs" hidden>No songs match. Clear filters to see every song, including unconfirmed metadata.</p>
+    <ul class="song-list" aria-label="Songs">{{fire-cards}}</ul>
+    <noscript><p>Filters and embedded players need JavaScript. Every song's direct listening link remains available.</p></noscript>
+    <a class="fire-action" href="{{fire-playlistUrl}}">Open the playlist <span aria-hidden="true">&nearr;</span></a>
+    <details><summary>Source and listening info</summary><p>Titles and style labels: <a href="{{fire-playlistUrl}}">Bible playlist by caltseng on Suno</a>. References are taken only from explicit song titles; a chapter title does not confirm its verses. This is a local snapshot, not a live sync.</p><p>Load player contacts Suno. Press play inside it to stream; nothing autoplays. If the player is unavailable, use Listen on Suno. No audio is hosted here.</p></details>
   </section>
   <section class="fire-section" id="about" aria-labelledby="about-title">
     <p class="fire-eyebrow">About</p>
     <h2 id="about-title">Bible verses, made musical</h2>
-    <p>Word Made Fire makes short Bible-verse music. This is its home on Main Branch, with a direct link to the playlist.</p>
+    <p>Word Made Fire makes short Bible-verse music. Browse its songs here or listen on Suno.</p>
   </section>
 </main>
 <footer class="fire-footer"><span>Word Made Fire</span><a href="../#explore">Explore Main Branch</a></footer>
