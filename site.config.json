@@ -26,6 +26,8 @@
   "publicFiles": [
     "word-made-fire/index.html",
     "word-made-fire/style.css",
+    "word-made-fire/catalog.js",
+    "word-made-fire/controller.js",
     "westminster-standards/index.html",
     "global-church/index.html",
     "country-history/history.css",
