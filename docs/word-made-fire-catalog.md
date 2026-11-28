@@ -3,8 +3,9 @@
 ## Source and coverage
 
 The local snapshot is the public [Bible playlist by caltseng on Suno](https://suno.com/playlist/b184ad9d-0841-4a49-822f-9f94f06e2706),
-verified in a signed-out browser on 2026-11-28: 12 song links, titles and displayed
-style labels. Each record's ID identifies its precise `/song/ID` source.
+retrieved in the signed-out Browser on **2026-11-28T22:02:43.065Z**: the playlist
+header and actual DOM both contained **13 songs**, with 13 song links and 13
+public style labels. Each record's ID identifies its precise `/song/ID` source.
 Style labels are copied from the playlist, not musical classifications inferred here.
 No lyrics, audio files or account data are copied.
 
@@ -13,14 +14,23 @@ all three words in the subsite header, hero and footer branding. The existing
 flame/sound-wave image is unchanged. The owner-provided Luke 24:32 tagline sits
 beneath the hero name.
 
-Only four titles explicitly identify a Bible reference: James One Twenty-Seven
-(James 1:27), James One, Two Through Four (James 1:2-4), Jeremiah 29 (chapter only),
-and Joshua Three, Five (Joshua 3:5). These are title-derived locators, not a claim
-that lyrics were independently checked against an edition of Scripture.
-The public inventory was refreshed in signed-out Microsoft Edge on 2026-11-28:
-the same 12 IDs and titles remain present. The other eight records have unconfirmed references. Jeremiah's verses are
-unconfirmed: searching Jeremiah 29 matches; Jeremiah 29:11 does not.
-All 12 had style labels at verification; the editable model also supports unknown styles.
+Against the prior 12-record snapshot, 11 IDs and titles remain unchanged.
+Two IDs were added: [My Grace is Sufficient (Golden-Poppy)](https://suno.com/song/5068350d-0b33-43e5-9b1b-88154420d61d)
+(K-pop) and [Shepherd (Extended)](https://suno.com/song/2ff7e852-3ff0-45a6-a8ac-5e8ee726c12a)
+(dance-pop). [Grace Is Sufficient](https://suno.com/song/4a019807-6b29-4d11-b538-14dbf7d36d23)
+(previously EDM) is absent from this playlist, not asserted deleted from Suno.
+The different Grace UUID is a replacement in this inventory, not an inferred
+same-ID rename. No same-ID title changes were observed. Source/embed URLs are
+derived as `https://suno.com/song/UUID` and `https://suno.com/embed/UUID`; this refresh
+verifies the public song links, not current playback availability.
+Public style label text is preserved, including its casing, rather than inferred
+from the owner's original musical inspiration.
+
+All 13 cards now carry the owner's requested passages and requested NIV label,
+with mapping evidence in Details. These are **owner-request associations**, not
+verified recording text or translations. Jeremiah 29:7 now matches the reference
+filter because the owner's unique Jeremiah request specifies it; Jeremiah 29:11
+still does not. All 13 had style labels at retrieval; the editable model still supports unknown references/styles.
 The snapshot is not exhaustive beyond that playlist/date and does not sync automatically.
 
 ## Owner edits
@@ -31,13 +41,34 @@ on 2026-11-28; `requests` preserves passage, requested translation, musical
 inspiration, descriptors and suggested title. No full Scripture/lyric text or
 audio is included. The three Colossians requests remain distinct records:
 1:15-20 NIV, 1:15-20 ESV and 1:15-18 NKJV. Suggested titles are not invented songs.
-Only James 1:27, James 1:2-4 and Joshua 3:5 are mapped, via explicit public titles
-and unique exact requested passages. `requestId` and `mappingEvidence` preserve
-that evidence. A mapped NIV request does **not** establish a recording's edition.
-The other 12 requests remain unmatched, including Jeremiah 29:7: a chapter title
-is insufficient. Similar thematic titles alone are not mapping evidence.
+Twelve distinct requests are mapped to 13 current recordings, using the owner's
+supplied list and unique title/passage correspondence rather than requiring exact
+suggested-title equality. `requestId` and `mappingEvidence` preserve that evidence.
+A mapped NIV request does **not** establish a recording's edition.
+The three Colossians variants remain unmatched: no corresponding current public
+track was present, so no IDs or translation assignments were invented.
+Both Shepherd tracks correspond to the unique Ezekiel 34:15-16 request.
+The new Grace title uniquely corresponds to 2 Corinthians 12:9; its verified
+K-pop label differs from the preserved original progressive-house request.
+
+| Public title | Owner-requested passage |
+| --- | --- |
+| Death Swallowed Up | 1 Corinthians 15:54-57 |
+| Heart of Flesh | Ezekiel 11:19-20 |
+| James One Twenty-Seven | James 1:27 |
+| James One, Two Through Four | James 1:2-4 |
+| Jeremiah 29 | Jeremiah 29:7 |
+| I Am Making Everything New | Revelation 21:3-5 |
+| Joshua Three, Five | Joshua 3:5 |
+| Shepherd with Justice; Shepherd (Extended) | Ezekiel 34:15-16 |
+| Sow in Peace | James 3:16-18 |
+| I Will Be Their Possession | Ezekiel 44:28 |
+| Glory of God | 1 Corinthians 10:31 |
+| My Grace is Sufficient (Golden-Poppy) | 2 Corinthians 12:9 |
+
 Validation rejects ambiguous passage-only mappings (including Colossians variants).
-New mappings need verified unique passage evidence; never assign a guessed ID.
+New mappings need unique owner-request correspondence or verified explicit evidence;
+never assign a guessed ID or a recording translation from a requested translation.
 
 Edit `word-made-fire/data.cjs`, then rebuild. Add a record with its actual Suno UUID,
 verified title, `references`, `styles` and `embed`.
@@ -46,7 +77,9 @@ Each reference has `book` (full name), `chapter` (positive integer), `start` and
 `end` (inclusive positive verse numbers). For a chapter-only reference set both
 `start` and `end` to `null`. Multiple references and styles are supported.
 Keep verification provenance in the input comments and these notes when correcting
-metadata; update `verifiedOn` after checking the public source.
+metadata; update `verifiedOn` and UTC `verifiedAt` after checking the public source.
+Generated `dist/` pages are rebuilt and inspected, but remain ignored under
+repository conventions; commit the source inputs and builder, not the bundles.
 
 Use `embed: 'suno'` for the optional hosted player, or `embed: null` for links only.
 The builder derives listening/embedding URLs from the validated UUID; do not
