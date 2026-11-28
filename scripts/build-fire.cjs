@@ -23,11 +23,14 @@ return {
         const request = data.requests.find(request => request.id === song.requestId);
         return `<li class="song-card" data-references="${esc(JSON.stringify(song.references))}" data-styles="${esc(JSON.stringify(song.styles))}">
 <h3>${esc(song.title)}</h3>
-<div class="song-faces"><div class="song-front">
+<div class="song-faces"><div class="song-cover"><div class="song-vinyl" aria-hidden="true"></div><div class="song-front">
+<img src="../assets/brand/word-made-fire.png" width="36" height="36" alt="">
+<div>
 <p>${song.references.length ? song.references.map(ref => esc(catalog.referenceLabel(ref))).join('; ') : 'Verse reference unconfirmed'}</p>
 <p class="fire-note">${request ? 'Owner-requested ' + esc(request.translation) + ' &middot; ' : ''}${song.styles.length ? song.styles.map(esc).join(' / ') : 'Style unconfirmed'}</p>
-</div><details class="song-details"><summary>Details<span class="sr-only">: ${esc(song.title)}</span></summary>
+</div></div></div><details class="song-details"><summary>Details<span class="sr-only">: ${esc(song.title)}</span></summary>
 <div class="song-back" tabindex="0" aria-label="Metadata: ${esc(song.title)}">
+<p class="liner-label">Liner notes</p>
 <p>${song.references.length ? song.references.map(ref => esc(catalog.referenceLabel(ref))).join('; ') : 'Verse reference unconfirmed'} &middot; ${song.styles.length ? song.styles.map(esc).join(' / ') : 'Style unconfirmed'}.</p>
 ${request ? '<p>Reference and ' + esc(request.translation) + ' translation are owner-requested; recording text and translation unverified.</p>' : ''}
 <p>${request ? 'Owner request: ' + esc(request.inspiration) + '. ' + esc(request.descriptors) + '.' : 'No owner request mapping confirmed.'}</p>

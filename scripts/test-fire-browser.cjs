@@ -56,31 +56,65 @@ module.exports = async function testFire(page, base, size, output) {
         assert((await target.boundingBox()).height >= 44, 'Compact controls retain touch targets');
     }
     const details = firstCard.locator('.song-details');
+    const faces = firstCard.locator('.song-faces');
+    const notes = firstCard.locator('.song-back');
+    const touch = await page.evaluate(() => matchMedia('(pointer: coarse)').matches);
+    const toggle = async () => {
+        if (touch) await details.locator('summary').tap();
+        else await details.locator('summary').click();
+    };
     const initialHeight = dimensions.height;
-    if (size.width === 1440) {
-        await firstCard.hover();
-        assert(await details.evaluate(d => d.open), 'Hover reveals reverse metadata');
+    if (!touch) {
+        await faces.hover();
+        assert(await details.evaluate(d => d.open), 'Pointer opens liner notes');
+        await page.waitForFunction(() => {
+            const front = document.querySelector('.song-front');
+            return Math.abs(new DOMMatrixReadOnly(getComputedStyle(front).transform).m41 - front.clientWidth) < 1;
+        });
+        const turn = await firstCard.locator('.song-vinyl').evaluate(vinyl => {
+            const matrix = new DOMMatrixReadOnly(getComputedStyle(vinyl).transform);
+            return Math.atan2(matrix.b, matrix.a) * 180 / Math.PI;
+        });
+        assert(Math.abs(turn - 90) < 1, 'Vinyl ends at one bounded quarter-turn, not a playback loop');
+        await firstCard.locator('h3').hover();
+        assert(!await details.evaluate(d => d.open), 'Leaving the sleeve closes an unpinned reveal');
     }
     await details.locator('summary').focus();
+    assert(await details.evaluate(d => d.open), 'Keyboard focus opens liner notes');
     await page.keyboard.press('Escape');
     await page.keyboard.press('Enter');
     assert(await details.evaluate(d => d.open), 'Keyboard disclosure reveals metadata');
     assert.equal((await firstCard.boundingBox()).height, initialHeight, 'Disclosure preserves compact dimensions');
     await page.keyboard.press('Escape');
     assert(!await details.evaluate(d => d.open));
-    await details.locator('summary').click();
-    assert(await details.evaluate(d => d.open), 'Touch/click disclosure works');
-    await details.locator('summary').click();
+    await toggle();
+    assert(await details.evaluate(d => d.open), 'Touch/click disclosure pins open');
+    await toggle();
     assert(!await details.evaluate(d => d.open));
+    await toggle();
+    if (touch) await page.locator('#listen-title').tap();
+    else await page.locator('#listen-title').click();
+    assert(!await details.evaluate(d => d.open), 'Outside pointer/touch closes the sleeve');
+    await details.locator('summary').focus();
+    await page.keyboard.press('Enter');
+    await notes.focus();
+    assert(await notes.evaluate(element => getComputedStyle(element).outlineStyle !== 'none'), 'Liner notes have visible keyboard focus');
+    assert(await notes.evaluate(element => element.scrollHeight > element.clientHeight), 'Long caveats remain in scrollable liner notes');
+    await page.keyboard.press('Control+End');
+    await page.waitForFunction(() => document.querySelector('.song-back').scrollTop > 0);
+    assert(await notes.evaluate(element => element.scrollWidth <= element.clientWidth), 'Liner notes wrap without horizontal overflow');
+    await page.keyboard.press('Escape');
+    assert(!await details.evaluate(d => d.open));
+    assert(await details.locator('summary').evaluate(element => element === document.activeElement), 'Escape returns metadata focus to Details');
     await page.emulateMedia({reducedMotion: 'reduce'});
     await details.locator('summary').focus();
     await page.keyboard.press('Enter');
     assert(await details.evaluate(d => d.open));
     assert(await firstCard.evaluate(card => card.getAnimations({subtree: true}).length === 0), 'Reduced-motion disclosure never animates');
+    assert(await firstCard.locator('.song-front, .song-vinyl').evaluateAll(elements =>
+        elements.every(element => getComputedStyle(element).transform === 'none')), 'Reduced-motion reveal has no transforms');
     await page.keyboard.press('Escape');
     await page.emulateMedia({reducedMotion: 'no-preference'});
-    if (size.width !== 1440) return;
-
     const requests = [];
     await page.route('https://suno.com/**', route => {
         requests.push(route.request().url());
@@ -98,8 +132,38 @@ module.exports = async function testFire(page, base, size, output) {
     await frame.waitFor({state: 'visible'});
     await page.waitForFunction(() => document.querySelector('.player-status').textContent.includes('cannot be observed'));
     const originalFrame = await frame.elementHandle();
-    await firstCard.locator('.song-details summary').click();
-    assert(await frame.evaluate((element, original) => element === original, originalFrame), 'Details never recreate the iframe');
+    const railLayout = () => firstCard.locator('h3, .song-controls, iframe').evaluateAll(elements => elements.map(element => {
+        const rect = element.getBoundingClientRect();
+        return {x: rect.x + scrollX, y: rect.y + scrollY, width: rect.width, height: rect.height};
+    }));
+    const originalRailLayout = await railLayout();
+    async function stableFrame() {
+        assert(await frame.evaluate((element, original) => element === original, originalFrame), 'Sleeve never recreates the real iframe element');
+        assert(await frame.isVisible(), 'Player remains visible outside the sleeve');
+        assert.equal(await frame.getAttribute('src'), 'https://suno.com/embed/' + data.songs[0].id);
+        assert.equal(requests.length, 1, 'Reveal never navigates/reloads the provider');
+        assert.deepEqual(await railLayout(), originalRailLayout, 'Title, control rail and iframe positions remain stable');
+    }
+    await toggle();
+    await stableFrame();
+    await toggle();
+    await stableFrame();
+    if (!touch) {
+        await faces.hover();
+        await stableFrame();
+        await firstCard.locator('h3').hover();
+        await stableFrame();
+    }
+    await details.locator('summary').focus();
+    await stableFrame();
+    await page.keyboard.press('Escape');
+    await stableFrame();
+    await page.emulateMedia({reducedMotion: 'reduce'});
+    await toggle();
+    await stableFrame();
+    await page.locator('#listen-title').click();
+    await stableFrame();
+    await page.emulateMedia({reducedMotion: 'no-preference'});
     assert(await firstCard.getByRole('button', {name: /^Close player/}).isVisible(), 'Playback controls remain accessible behind reverse metadata');
     assert(await frame.isVisible());
     await page.evaluate(() => window.dispatchEvent(new MessageEvent('message', {
@@ -116,6 +180,7 @@ module.exports = async function testFire(page, base, size, output) {
     assert(await cards.first().getByRole('button', {name: /^Play\b/}).isVisible());
     assert.equal(requests.length, 2, 'Exactly one provider navigation per Play; metadata makes no requests');
     await page.unroute('https://suno.com/**');
+    if (size.width !== 1440) return;
     await page.route('https://suno.com/**', route => route.abort());
     await load.click();
     if (process.env.FIRE_LIVE_SUNO !== '1') {
@@ -162,8 +227,28 @@ module.exports = async function testFire(page, base, size, output) {
         const audio = player.locator('audio');
         await audio.waitFor({state: 'attached', timeout: 60000});
         assert(await audio.evaluate(a => a.paused && a.currentTime === 0), 'Embed does not autoplay');
-        await player.locator('button').first().click();
+        const liveFrame = first.locator('iframe');
+        const originalLiveFrame = await liveFrame.elementHandle();
         const embeddedFrame = page.frames().find(frame => frame.url().startsWith('https://suno.com/embed/'));
+        let reloads = 0;
+        page.on('framenavigated', frame => { if (frame === embeddedFrame) reloads++; });
+        for (const motion of ['no-preference', 'reduce']) {
+            await page.emulateMedia({reducedMotion: motion});
+            await first.locator('.song-faces').hover();
+            await first.locator('.song-details summary').focus();
+            await page.keyboard.press('Enter');
+            await page.keyboard.press('Escape');
+            assert(await liveFrame.evaluate((element, original) => element === original, originalLiveFrame));
+            assert(await liveFrame.isVisible());
+            assert(await audio.evaluate(a => a.paused && a.currentTime === 0), 'Real iframe reveal does not start media');
+        }
+        assert.equal(reloads, 0, 'Real Suno iframe never navigates on reveal');
+        fs.writeFileSync(path.join(output, 'fire-live-sleeve-stability.json'), JSON.stringify({
+            url: embeddedFrame.url(), iframeIdentityPreserved: true, visible: true, reloads,
+            autoplay: false, motions: ['no-preference', 'reduce']
+        }, null, 2));
+        await page.emulateMedia({reducedMotion: 'no-preference'});
+        await player.locator('button').first().click();
         try { await embeddedFrame.waitForFunction(() => {
             const a = document.querySelector('audio');
             return a && !a.paused && a.currentTime > 1 && a.readyState >= 3 && !a.error;

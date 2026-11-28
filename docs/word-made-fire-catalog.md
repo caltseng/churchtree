@@ -109,6 +109,11 @@ play/pause-through-disclosure could not be confirmed against the live provider.
 The opt-in live test reports that failure, not a fabricated pass; structural
 iframe identity/control preservation and unavailable-provider fallback pass
 locally. No provider denial, authentication or origin restriction was bypassed.
+The selected sleeve's live Edge probe on 2026-11-28 also preserved the actual
+Suno iframe identity and visibility through pointer, focus, Details, Escape and
+reduced motion with zero provider reloads and no autoplay. Suno returned HTTP 401
+and media error 4 after its own Play gesture; advancing playback remained
+unavailable. This is a provider limitation, not a passing playback test.
 Loading the iframe does not autoplay; playback
 requires pressing Suno's play control. Close player or filtering a playing card
 out removes its iframe and stops playback.
@@ -123,9 +128,15 @@ Playback-linked flame/ember ambience remains unavailable until a supported,
 verified state connection exists. There are no animation/polling loops at idle
 or in hidden tabs; reduced motion uses the same non-animated disclosure.
 
-Each compact tile reveals a scrollable metadata reverse side on hover or keyboard
-focus, with native Details/Enter/click/touch and Escape equivalents. Its source
-link, player iframe and close/provider controls remain outside the reverse side.
+The selected A Record sleeve slides the existing branded cover aside and turns a
+decorative vinyl exactly 90 degrees once to reveal scrollable liner notes. There
+is no per-track invented artwork or playback-linked effect. The 88px metadata
+surface fits the production grid rather than the large study cards. Titles stay
+above it; Details and the source/player control rail stay outside the moving face.
+Hover the sleeve or focus Details to reveal it; Enter/click/touch pins or closes
+it. Escape closes and returns metadata focus to Details; tapping outside closes.
+Keyboard users can focus and scroll long caveats. Reduced motion shows the same
+notes immediately, without slide, rotation or any other transform.
 Disclosure changes neither card dimensions nor iframe identity. A one-shot
 15-second loading timeout offers Retry/Source without claiming a detected media
 failure; iframe load reports only that playback cannot be observed.
@@ -147,12 +158,15 @@ For the real provider playback check, set `FIRE_LIVE_SUNO=1` before
 `npm run test:features`. This opt-in check needs public network access; ordinary
 CI does not depend on third-party availability. It records advancing playback
 timestamps and a player screenshot under `.tmp/browser-check/`.
-The browser checks measure idle card height (at most 230px in the tested layouts),
-44px touch targets, stable iframe identity, disclosure/reduced-motion behavior,
+The browser checks measure idle card height (at most 230px for the first tile),
+44px touch targets, stable iframe identity across pointer, focus, Details, Escape,
+outside close and reduced motion, including an actual touch-enabled context,
+the bounded cover slide/vinyl quarter-turn and scrollable, wrapping caveats,
 safe fallback/error copy and resistance to unverified playback messages. Live
 mode checks real provider play/pause and advancing time while toggling details;
 it does not turn privileged test inspection into a runtime API claim.
-Matched measurements on the same 12-record set in Edge: idle cards are 204px
+Previous matched measurements on the former 12-record set in Edge: idle cards were 204px
 high versus a 244px baseline mean (256px at 320px width), a 17-20% reduction.
-The 1440px layout fits four columns rather than three. Metadata disclosure does
-not change those idle dimensions.
+These are historical compact-card measurements, not a matched measurement of the
+refreshed 13-track sleeve set. The sleeve adds 24px of readable metadata space
+and retains four columns at 1440px. Revealing it does not change tile dimensions.

@@ -45,27 +45,54 @@ filters.addEventListener('reset', () => {
 for (const card of cards) {
     const {element} = card;
     const details = element.querySelector('.song-details');
-    let pinned = false;
-    details.querySelector('summary').addEventListener('click', () => { pinned = !details.open; });
-    element.addEventListener('pointerenter', event => {
-        const target = document.elementFromPoint(event.clientX, event.clientY);
-        if (event.pointerType !== 'touch' && matchMedia('(hover: hover)').matches &&
-            target?.closest('summary') !== details.querySelector('summary')) details.open = true;
+    const faces = element.querySelector('.song-faces');
+    const summary = details.querySelector('summary');
+    const front = element.querySelector('.song-front');
+    let pinned = false, hovered = false, focused = false, suppressed = false;
+    function reveal() {
+        details.open = !suppressed && (pinned || hovered || focused);
+        front.inert = details.open;
+        front.setAttribute('aria-hidden', String(details.open));
+    }
+    function closeDetails() {
+        pinned = false;
+        hovered = false;
+        suppressed = true;
+        reveal();
+    }
+    summary.addEventListener('click', event => {
+        event.preventDefault();
+        if (pinned) closeDetails();
+        else {
+            pinned = true;
+            suppressed = false;
+            reveal();
+        }
     });
-    element.addEventListener('pointerleave', () => {
-        if (!pinned && !element.contains(document.activeElement)) details.open = false;
+    faces.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'touch' || !matchMedia('(hover: hover)').matches) return;
+        hovered = true;
+        suppressed = false;
+        reveal();
     });
-    element.addEventListener('focusin', event => {
-        if (event.target.matches(':focus-visible') && event.target.tagName !== 'SUMMARY') details.open = true;
+    faces.addEventListener('pointerleave', () => { hovered = false; reveal(); });
+    details.addEventListener('focusin', () => {
+        focused = true;
+        suppressed = false;
+        reveal();
     });
-    element.addEventListener('focusout', event => {
-        if (!pinned && !element.contains(event.relatedTarget) && !element.matches(':hover')) details.open = false;
+    details.addEventListener('focusout', event => {
+        focused = details.contains(event.relatedTarget);
+        reveal();
+    });
+    document.addEventListener('pointerdown', event => {
+        if (!element.contains(event.target)) closeDetails();
     });
     element.addEventListener('keydown', event => {
         if (event.key === 'Escape' && details.open) {
-            pinned = false;
-            details.open = false;
-            if (details.contains(document.activeElement)) details.querySelector('summary').focus();
+            if (details.contains(document.activeElement)) summary.focus({preventScroll: true});
+            closeDetails();
+            event.preventDefault();
         }
     });
     const button = element.querySelector('[data-embed-url]');
