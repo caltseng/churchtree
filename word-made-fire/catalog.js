@@ -12,9 +12,29 @@
     function embedUrl(song) {
         return song.embed === 'suno' ? songUrl(song.id).replace('/song/', '/embed/') : null;
     }
+    function validReference(ref) {
+        return ref && typeof ref.book === 'string' && /^[1-3]?\s*[A-Za-z]+(?: [A-Za-z]+)*$/.test(ref.book) &&
+            Number.isInteger(ref.chapter) && ref.chapter > 0 &&
+            ((ref.start === null && ref.end === null) ||
+            (Number.isInteger(ref.start) && ref.start > 0 && Number.isInteger(ref.end) && ref.end >= ref.start));
+    }
+    function sameReference(a, b) {
+        return bookKey(a.book) === bookKey(b.book) && a.chapter === b.chapter && a.start === b.start && a.end === b.end;
+    }
     function validate(data) {
         if (!providerUrl(data.playlistUrl, 'playlist') || !/^\d{4}-\d{2}-\d{2}$/.test(data.verifiedOn) || !Array.isArray(data.songs)) throw Error('Invalid catalog source');
         const ids = new Set();
+        if (!Array.isArray(data.requests) || !Array.isArray(data.productionBrief) ||
+            !data.productionBrief.length || data.productionBrief.some(text => typeof text !== 'string' || !text.trim()) ||
+            typeof data.requestSource !== 'string' || !data.requestSource.trim()) throw Error('Invalid owner brief');
+        const requestIds = new Set();
+        for (const request of data.requests) {
+            if (!Number.isInteger(request.id) || request.id < 1 || requestIds.has(request.id) ||
+                !validReference(request.reference) || request.reference.start === null ||
+                !['NIV', 'ESV', 'NKJV'].includes(request.translation) ||
+                ['suggestedTitle', 'inspiration', 'descriptors'].some(key => typeof request[key] !== 'string' || !request[key].trim())) throw Error('Invalid owner request');
+            requestIds.add(request.id);
+        }
         for (const song of data.songs) {
             songUrl(song.id);
             if (ids.has(song.id) || typeof song.title !== 'string' || !song.title.trim() ||
@@ -23,10 +43,13 @@
                 ![null, 'suno'].includes(song.embed)) throw Error('Invalid catalog song: ' + song.id);
             ids.add(song.id);
             for (const ref of song.references) {
-                if (typeof ref.book !== 'string' || !/^[1-3]?\s*[A-Za-z]+(?: [A-Za-z]+)*$/.test(ref.book) ||
-                    !Number.isInteger(ref.chapter) || ref.chapter < 1 ||
-                    !((ref.start === null && ref.end === null) ||
-                    (Number.isInteger(ref.start) && ref.start > 0 && Number.isInteger(ref.end) && ref.end >= ref.start))) throw Error('Invalid Bible reference: ' + song.id);
+                if (!validReference(ref)) throw Error('Invalid Bible reference: ' + song.id);
+            }
+            if (song.requestId !== undefined) {
+                const request = data.requests.find(request => request.id === song.requestId);
+                if (!request || typeof song.mappingEvidence !== 'string' || !song.mappingEvidence.trim() ||
+                    !song.references.some(ref => sameReference(ref, request.reference)) ||
+                    data.requests.filter(other => sameReference(other.reference, request.reference)).length !== 1) throw Error('Ambiguous or unsupported owner mapping: ' + song.id);
             }
         }
         return data;
