@@ -45,8 +45,8 @@ button, summary { cursor: pointer; }
 .song-card h3 { margin: 0 0 6px; font-size: 1rem; line-height: 1.25; }
 .song-card p { margin-block: 4px; }
 .song-card .fire-note { font-size: .8rem; }
-.song-faces { position: relative; height: 132px; }
-.song-cover { position: relative; height: 88px; overflow: hidden; isolation: isolate; border-radius: 4px; background: #171717; }
+.song-faces { position: relative; height: 132px; isolation: isolate; }
+.song-cover { position: relative; height: 88px; overflow: hidden; border-radius: 4px; background: #171717; }
 .song-front { position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; gap: 8px; padding: 8px; background: linear-gradient(115deg, #261b13, #101010); transition: transform .55s cubic-bezier(.2,.8,.2,1); }
 .song-front img { flex: 0 0 36px; }
 .song-front > div { min-width: 0; max-height: 72px; overflow-y: auto; }
@@ -56,7 +56,7 @@ button, summary { cursor: pointer; }
 .song-faces:has(details[open]) .song-front { transform: translateX(100%); pointer-events: none; }
 .song-faces:has(details[open]) .song-vinyl { transform: rotate(90deg); }
 .song-details summary { position: absolute; bottom: 0; width: 100%; }
-.song-back { position: absolute; top: 0; left: 0; right: 40px; height: 88px; z-index: 3; padding: 8px; overflow-y: auto; background: #211b16; border-radius: 4px; }
+.song-back { position: absolute; top: 0; left: 0; right: 40px; height: 88px; z-index: 1; padding: 8px; overflow-y: auto; background: #211b16; border-radius: 4px; }
 .song-back .liner-label { color: #ff8a3d; font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; }
 .song-back:focus-visible { outline: 2px solid #ff8a3d; outline-offset: 0; }
 .song-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }

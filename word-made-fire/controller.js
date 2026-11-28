@@ -76,8 +76,7 @@ for (const card of cards) {
         reveal();
     });
     faces.addEventListener('pointerleave', () => { hovered = false; reveal(); });
-    details.addEventListener('focusin', event => {
-        if (!event.target.matches(':focus-visible')) return;
+    details.addEventListener('focusin', () => {
         focused = true;
         suppressed = false;
         reveal();

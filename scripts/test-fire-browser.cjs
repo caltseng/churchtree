@@ -132,11 +132,17 @@ module.exports = async function testFire(page, base, size, output) {
     await frame.waitFor({state: 'visible'});
     await page.waitForFunction(() => document.querySelector('.player-status').textContent.includes('cannot be observed'));
     const originalFrame = await frame.elementHandle();
+    const railLayout = () => firstCard.locator('h3, .song-controls, iframe').evaluateAll(elements => elements.map(element => {
+        const rect = element.getBoundingClientRect();
+        return {x: rect.x + scrollX, y: rect.y + scrollY, width: rect.width, height: rect.height};
+    }));
+    const originalRailLayout = await railLayout();
     async function stableFrame() {
         assert(await frame.evaluate((element, original) => element === original, originalFrame), 'Sleeve never recreates the real iframe element');
         assert(await frame.isVisible(), 'Player remains visible outside the sleeve');
         assert.equal(await frame.getAttribute('src'), 'https://suno.com/embed/' + data.songs[0].id);
         assert.equal(requests.length, 1, 'Reveal never navigates/reloads the provider');
+        assert.deepEqual(await railLayout(), originalRailLayout, 'Title, control rail and iframe positions remain stable');
     }
     await toggle();
     await stableFrame();
@@ -221,8 +227,28 @@ module.exports = async function testFire(page, base, size, output) {
         const audio = player.locator('audio');
         await audio.waitFor({state: 'attached', timeout: 60000});
         assert(await audio.evaluate(a => a.paused && a.currentTime === 0), 'Embed does not autoplay');
-        await player.locator('button').first().click();
+        const liveFrame = first.locator('iframe');
+        const originalLiveFrame = await liveFrame.elementHandle();
         const embeddedFrame = page.frames().find(frame => frame.url().startsWith('https://suno.com/embed/'));
+        let reloads = 0;
+        page.on('framenavigated', frame => { if (frame === embeddedFrame) reloads++; });
+        for (const motion of ['no-preference', 'reduce']) {
+            await page.emulateMedia({reducedMotion: motion});
+            await first.locator('.song-faces').hover();
+            await first.locator('.song-details summary').focus();
+            await page.keyboard.press('Enter');
+            await page.keyboard.press('Escape');
+            assert(await liveFrame.evaluate((element, original) => element === original, originalLiveFrame));
+            assert(await liveFrame.isVisible());
+            assert(await audio.evaluate(a => a.paused && a.currentTime === 0), 'Real iframe reveal does not start media');
+        }
+        assert.equal(reloads, 0, 'Real Suno iframe never navigates on reveal');
+        fs.writeFileSync(path.join(output, 'fire-live-sleeve-stability.json'), JSON.stringify({
+            url: embeddedFrame.url(), iframeIdentityPreserved: true, visible: true, reloads,
+            autoplay: false, motions: ['no-preference', 'reduce']
+        }, null, 2));
+        await page.emulateMedia({reducedMotion: 'no-preference'});
+        await player.locator('button').first().click();
         try { await embeddedFrame.waitForFunction(() => {
             const a = document.querySelector('audio');
             return a && !a.paused && a.currentTime > 1 && a.readyState >= 3 && !a.error;
