@@ -23,6 +23,8 @@
     }
     function validate(data) {
         if (!providerUrl(data.playlistUrl, 'playlist') || !/^\d{4}-\d{2}-\d{2}$/.test(data.verifiedOn) || !Array.isArray(data.songs)) throw Error('Invalid catalog source');
+        if (typeof data.verifiedAt !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(data.verifiedAt) ||
+            !Number.isFinite(Date.parse(data.verifiedAt)) || data.verifiedAt.slice(0, 10) !== data.verifiedOn) throw Error('Invalid catalog retrieval time');
         const ids = new Set();
         if (!Array.isArray(data.requests) || !Array.isArray(data.productionBrief) ||
             !data.productionBrief.length || data.productionBrief.some(text => typeof text !== 'string' || !text.trim()) ||

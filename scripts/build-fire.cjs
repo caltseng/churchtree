@@ -7,6 +7,7 @@ return {
     options: styles.map(style => `<option value="${esc(style)}">${esc(style)}</option>`).join(''),
     count: data.songs.length,
     verifiedOn: data.verifiedOn,
+    verifiedAt: data.verifiedAt,
     playlistUrl: data.playlistUrl,
     requests: `<details class="owner-requests"><summary>Owner requests (${data.requests.length}) and production brief</summary>
 <p class="fire-note">${esc(data.requestSource)}</p>
@@ -15,7 +16,7 @@ return {
     const mapped = data.songs.filter(song => song.requestId === request.id);
     return `<li><details><summary>${esc(catalog.referenceLabel(request.reference))} &middot; ${esc(request.translation)} &middot; ${esc(request.suggestedTitle)} (suggested)</summary>
 <p>${esc(request.inspiration)}. ${esc(request.descriptors)}.</p>
-<p class="fire-note">${mapped.length ? 'Title-derived passage match: ' + mapped.map(song => esc(song.title)).join('; ') + '. Recording translation unconfirmed.' : 'Unmatched request; no published song mapping confirmed.'}</p></details></li>`;
+<p class="fire-note">${mapped.length ? 'Owner-request correspondence: ' + mapped.map(song => esc(song.title)).join('; ') + '. Recording text and translation unverified.' : 'Unmatched request; no published song mapping confirmed.'}</p></details></li>`;
 }).join('')}</ol></details>`,
     cards: data.songs.map(song => {
         const url = catalog.songUrl(song.id), embed = catalog.embedUrl(song);
@@ -24,11 +25,11 @@ return {
 <h3>${esc(song.title)}</h3>
 <div class="song-faces"><div class="song-front">
 <p>${song.references.length ? song.references.map(ref => esc(catalog.referenceLabel(ref))).join('; ') : 'Verse reference unconfirmed'}</p>
-<p class="fire-note">${request ? esc(request.translation) + ' requested &middot; ' : ''}${song.styles.length ? song.styles.map(esc).join(' / ') : 'Style unconfirmed'}</p>
+<p class="fire-note">${request ? 'Owner-requested ' + esc(request.translation) + ' &middot; ' : ''}${song.styles.length ? song.styles.map(esc).join(' / ') : 'Style unconfirmed'}</p>
 </div><details class="song-details"><summary>Details<span class="sr-only">: ${esc(song.title)}</span></summary>
 <div class="song-back" tabindex="0" aria-label="Metadata: ${esc(song.title)}">
 <p>${song.references.length ? song.references.map(ref => esc(catalog.referenceLabel(ref))).join('; ') : 'Verse reference unconfirmed'} &middot; ${song.styles.length ? song.styles.map(esc).join(' / ') : 'Style unconfirmed'}.</p>
-${request ? '<p>' + esc(request.translation) + ' requested (recording translation unconfirmed).</p>' : ''}
+${request ? '<p>Reference and ' + esc(request.translation) + ' translation are owner-requested; recording text and translation unverified.</p>' : ''}
 <p>${request ? 'Owner request: ' + esc(request.inspiration) + '. ' + esc(request.descriptors) + '.' : 'No owner request mapping confirmed.'}</p>
 <p class="fire-note">${request ? esc(song.mappingEvidence) : 'Recording translation unconfirmed. References are title-derived; styles are public playlist labels.'}</p>
 </div></details></div>
