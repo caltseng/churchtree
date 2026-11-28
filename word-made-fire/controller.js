@@ -25,6 +25,10 @@ function filterSongs() {
 }
 filters.hidden = false;
 filters.addEventListener('input', filterSongs);
+filters.addEventListener('submit', event => {
+    event.preventDefault();
+    filterSongs();
+});
 filters.addEventListener('reset', () => {
     query.value = '';
     style.value = '';

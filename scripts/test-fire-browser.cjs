@@ -15,6 +15,13 @@ module.exports = async function testFire(page, base, size, output) {
     await style.selectOption('Electronic Rock');
     assert.equal(await page.locator('.song-card:visible').count(), 1);
     assert.match(await page.getByRole('status').innerText(), /^1 of /);
+    const filteredUrl = page.url();
+    await query.focus();
+    await page.keyboard.press('Enter');
+    assert.equal(page.url(), filteredUrl, 'Enter does not submit/reload the filter form');
+    assert.equal(await query.inputValue(), 'Jas. 1:3');
+    assert.equal(await style.inputValue(), 'Electronic Rock');
+    assert.equal(await page.locator('.song-card:visible').count(), 1);
     await style.selectOption('Dubstep');
     assert.equal(await page.locator('.song-card:visible').count(), 0);
     assert(await page.locator('#no-songs').isVisible());
