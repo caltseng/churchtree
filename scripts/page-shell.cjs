@@ -1,14 +1,14 @@
 const {esc} = require('../html-escape.js');
 const {domain} = require('../site.config.json');
 
-function head({title, description, canonical, prefix = '../', themeScript = true}) {
+function head({title, description, canonical, prefix = '../', themeScript = true, siteName = 'Main Branch', icon = 'assets/brand/logos/main-branch.svg', brandStyles = true}) {
   return `<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(description)}">
-<meta name="application-name" content="Main Branch"><meta property="og:site_name" content="Main Branch">
+<meta name="application-name" content="${esc(siteName)}"><meta property="og:site_name" content="${esc(siteName)}">
 <link rel="canonical" href="${esc(canonical)}">
-<link rel="icon" type="image/svg+xml" href="${esc(prefix)}assets/brand/logos/main-branch.svg">
+<link rel="icon" href="${esc(prefix)}${esc(icon)}">
 <link rel="stylesheet" href="${esc(prefix)}theme.css">${themeScript ? `<script src="${esc(prefix)}theme.js"></script>` : ''}
-<link rel="stylesheet" href="${esc(prefix)}brand.css">`;
+${brandStyles ? `<link rel="stylesheet" href="${esc(prefix)}brand.css">` : ''}`;
 }
 
 function brand({prefix = '../', tagline = false} = {}) {

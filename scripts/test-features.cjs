@@ -5,7 +5,8 @@ function files(folder) {return fs.readdirSync(folder).flatMap(name=>{const file=
 const publishedPages=files(root).filter(file=>file.endsWith('.html'));
 for(const file of publishedPages){
  const html=fs.readFileSync(file,'utf8'),route=path.relative(root,file).split(path.sep).join('/');
- assert.equal((html.match(/<meta property="og:site_name" content="Main Branch">/g)||[]).length,1,route+' has one site name');
+ const siteName=route==='word-made-fire/index.html'?'Word Made Fire':'Main Branch';
+ assert.equal((html.match(new RegExp(`<meta property="og:site_name" content="${siteName}">`,'g'))||[]).length,1,route+' has one site name');
  const canonical=route==='westminster/index.html'?'wcf/':route.endsWith('index.html')?route.slice(0,-10):route;
  assert.equal((html.match(/<link rel="canonical"/g)||[]).length,1,route+' has one canonical');
  assert(html.includes(`href="https://main-branch.com/${canonical}"`),route+' canonical matches its published route');
@@ -46,6 +47,71 @@ async function checkSkipLink(page,size,route) {
 function luminance(rgb){return rgb.match(/[\d.]+/g).slice(0,3).map(Number).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((sum,v,i)=>sum+v*[.2126,.7152,.0722][i],0);}
 browserTest(root,async({browser,server})=>{
  const base=`http://127.0.0.1:${server.address().port}`;
+ const fireContext=await browser.newContext();
+ const firePage=await fireContext.newPage(),fireErrors=[];
+ firePage.on('pageerror',error=>fireErrors.push(error.message));
+ firePage.on('response',response=>{if(response.url().startsWith(base)&&response.status()>=400)fireErrors.push(response.url()+' '+response.status());});
+ for(const size of [{width:1440,height:1000},{width:390,height:844},{width:320,height:568},{width:844,height:390}]){
+  await firePage.setViewportSize(size);
+  await firePage.goto(base+'/');
+  await openAppearance(firePage);
+  await firePage.locator('input[name="theme"][value="slate"]').check();
+  await firePage.getByRole('button',{name:'Close',exact:true}).click();
+  await firePage.locator('.tool-card[data-id="word-made-fire"]').focus();
+  await firePage.keyboard.press('Enter');
+  await firePage.waitForURL('**/word-made-fire/');
+  assert.equal(await firePage.title(),'Word Made Fire');
+  assert.equal(await firePage.locator('.main-branch-brand, #site-menu, iframe, audio, video, button').count(),0,'Independent chrome with no pretend playback');
+  assert.equal(await firePage.locator('script[src$="theme.js"]').count(),0,'Main Branch appearance is not applied here');
+  assert.equal(await firePage.getByRole('link',{name:/Open the playlist/}).getAttribute('href'),'https://suno.com/playlist/b184ad9d-0841-4a49-822f-9f94f06e2706');
+  assert(await firePage.locator('img').evaluateAll(images=>images.every(image=>image.complete&&image.naturalWidth>0)));
+  assert(await firePage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Word Made Fire fits '+size.width);
+  for(const selector of ['.fire-lead','.fire-intro>p:not([class])','.fire-note','nav a','.fire-action']){
+   const colors=await firePage.locator(selector).first().evaluate(element=>{
+    let ancestor=element,background;
+    do{background=getComputedStyle(ancestor).backgroundColor;ancestor=ancestor.parentElement;}while(ancestor&&background==='rgba(0, 0, 0, 0)');
+    return {text:getComputedStyle(element).color,background};
+   });
+   const a=luminance(colors.text),b=luminance(colors.background);
+   assert((Math.max(a,b)+.05)/(Math.min(a,b)+.05)>=4.5,'Word Made Fire text contrast: '+selector);
+  }
+  for(const link of await firePage.locator('nav a,.fire-action').all()){
+   const bounds=await link.boundingBox();assert(bounds.height>=44&&bounds.width>=44,'Touch target is at least 44px');
+   await link.focus();
+   assert(await link.evaluate(element=>getComputedStyle(element).outlineStyle!=='none'),'Visible link focus');
+  }
+  await firePage.screenshot({path:path.join(output,`word-made-fire-${size.width}x${size.height}.png`),fullPage:true});
+  await firePage.getByRole('link',{name:'About',exact:true}).click();
+  await firePage.reload();
+  assert.equal(new URL(firePage.url()).hash,'#about');
+  assert(await firePage.getByRole('heading',{name:'Bible verses, made musical'}).isVisible());
+  await firePage.goto(base+'/word-made-fire/');
+  await checkSkipLink(firePage,size,'Word Made Fire');
+  await firePage.getByRole('link',{name:'Explore Main Branch',exact:true}).click();
+  await firePage.waitForURL(base+'/#explore');
+  assert.equal(await firePage.locator('html').getAttribute('data-theme'),'slate','Subsite preserves the Main Branch appearance preference');
+ }
+ await firePage.route(base+'/nested/**',async route=>{
+  const url=new URL(route.request().url());
+  const response=await route.fetch({url:base+url.pathname.slice('/nested'.length)+url.search});
+  await route.fulfill({response});
+ });
+ await firePage.goto(base+'/nested/');
+ await firePage.locator('.tool-card[data-id="word-made-fire"]').click();
+ await firePage.waitForURL('**/nested/word-made-fire/');
+ await firePage.reload();
+ assert(await firePage.locator('.fire-mark').evaluate(image=>image.complete&&image.naturalWidth>0),'Nested-host deep link loads the relative mark');
+ assert.equal(await firePage.locator('.fire-mark').evaluate(image=>new URL(image.src).pathname),'/nested/assets/brand/word-made-fire.png');
+ await firePage.getByRole('link',{name:'Explore Main Branch',exact:true}).click();
+ await firePage.waitForURL('**/nested/#explore');
+ assert.deepEqual(fireErrors,[]);
+ await fireContext.close();
+ const noScript=await browser.newContext({javaScriptEnabled:false});
+ const staticPage=await noScript.newPage();
+ assert.equal((await staticPage.goto(base+'/word-made-fire/index.html#listen')).status(),200);
+ assert(await staticPage.getByRole('link',{name:/Open the playlist/}).isVisible(),'Playlist link works without JavaScript');
+ await noScript.close();
+ console.log('Word Made Fire home/deep-link/mobile/keyboard/contrast/nested-host/no-JS journeys: passed');
  const context=await browser.newContext();
  for(const size of [{width:1440,height:1000},{width:390,height:844},{width:320,height:568},{width:768,height:1024},{width:844,height:390},{width:568,height:320}]){
   const page=await context.newPage(),errors=[];await page.setViewportSize(size);page.on('pageerror',e=>errors.push(e.message));

@@ -1,0 +1,40 @@
+:root {
+  color-scheme: dark;
+  --ct-text: #faf7f2;
+  --ct-page: #000;
+  --ct-surface: #171717;
+  --ct-focus: #ff8a3d;
+}
+* { box-sizing: border-box; }
+html { background: #000; color: #faf7f2; }
+body { margin: 0; font: 17px/1.6 system-ui, sans-serif; }
+a { color: #ff8a3d; text-underline-offset: .25em; }
+a:hover { text-decoration: underline; }
+a:focus-visible { outline: 3px solid #ff8a3d; outline-offset: 5px; }
+main:focus { outline: none; }
+.fire-header, main, .fire-footer { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+.fire-header { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 24px; border-bottom: 1px solid #383838; }
+.fire-brand { display: flex; align-items: center; gap: 12px; color: #faf7f2; font-weight: 750; text-decoration: none; }
+.fire-brand img { display: block; }
+nav { display: flex; gap: 24px; }
+nav a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding-inline: 8px; }
+.fire-hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 32px; padding-block: 64px; }
+.fire-eyebrow { color: #ff8a3d; text-transform: uppercase; letter-spacing: .16em; font-size: .8rem; font-weight: 700; }
+h1 { font-size: clamp(2.5rem, 5.5vw, 4.5rem); line-height: 1.06; letter-spacing: -.045em; margin-block: 16px 24px; }
+h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.2; margin-block: 12px 20px; }
+p { max-width: 55ch; }
+.fire-lead { font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.4; }
+.fire-mark { display: block; width: 100%; height: auto; }
+.fire-action { display: inline-flex; align-items: center; justify-content: center; gap: 16px; min-height: 48px; padding: 12px 20px; margin-top: 16px; background: #ff8a3d; color: #000; font-weight: 750; text-decoration: none; border-radius: 4px; }
+.fire-section { border-top: 1px solid #383838; padding-block: 48px; scroll-margin-top: 24px; }
+.fire-note { color: #c7c2bb; font-size: .9rem; }
+.fire-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; padding-block: 32px; border-top: 1px solid #383838; font-size: .9rem; }
+.fire-footer a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 600px) {
+  .fire-header, main, .fire-footer { width: calc(100% - 32px); }
+  .fire-header { flex-wrap: wrap; gap: 12px; padding-block: 16px; }
+  nav { gap: 24px; }
+  .fire-hero { grid-template-columns: 1fr; padding-block: 32px; gap: 24px; }
+  .fire-mark { width: min(100%, 360px); justify-self: center; }
+  .fire-section { padding-block: 32px; }
+}

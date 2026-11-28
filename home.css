@@ -61,3 +61,5 @@ h1 em { color: var(--ct-accent); font-weight: normal; }
  .home-footer { padding: 20px 18px; flex-direction: column; align-items: flex-start; gap: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .tool-card { transition: none; } }
+.card-preview.word-made-fire { background: #000; }
+.card-preview.word-made-fire img { display: block; height: 100%; width: 100%; object-fit: contain; }
