@@ -32,14 +32,51 @@ module.exports = async function testFire(page, base, size, output) {
     assert.equal(await page.locator('.song-card:visible').count(), data.songs.length);
     assert(!await page.locator('#no-songs').isVisible());
     assert(await page.getByText('Verse reference unconfirmed', {exact: true}).first().isVisible());
+    assert.match(await page.locator('#playback-gap').innerText(), /One-click playback.*unavailable/);
+    assert.equal(await page.locator('.owner-requests > ol > li').count(), 15);
+    assert.match(await page.locator('.fire-tagline').innerText(), /Were not our hearts burning within us.*Luke 24:32/s);
+    assert(await page.locator('.fire-brand span, #fire-title, .fire-footer > span').evaluateAll(elements => elements.every(element => {
+        const style = getComputedStyle(element);
+        return style.fontFamily.startsWith('Georgia') && style.fontStyle === 'italic' && style.fontWeight === '400';
+    })), 'Selected Georgia italic 400 branding is consistent without replacing the icon');
+    const firstCard = cards.first();
+    const dimensions = await firstCard.boundingBox();
+    assert(dimensions.height <= 230, 'Idle card remains compact: ' + dimensions.height);
+    for (const target of await firstCard.locator('button:visible, summary, .song-link').all()) {
+        assert((await target.boundingBox()).height >= 44, 'Compact controls retain touch targets');
+    }
+    const details = firstCard.locator('.song-details');
+    const initialHeight = dimensions.height;
+    if (size.width === 1440) {
+        await firstCard.hover();
+        assert(await details.evaluate(d => d.open), 'Hover reveals reverse metadata');
+    }
+    await details.locator('summary').focus();
+    await page.keyboard.press('Escape');
+    await page.keyboard.press('Enter');
+    assert(await details.evaluate(d => d.open), 'Keyboard disclosure reveals metadata');
+    assert.equal((await firstCard.boundingBox()).height, initialHeight, 'Disclosure preserves compact dimensions');
+    await page.keyboard.press('Escape');
+    assert(!await details.evaluate(d => d.open));
+    await details.locator('summary').click();
+    assert(await details.evaluate(d => d.open), 'Touch/click disclosure works');
+    await details.locator('summary').click();
+    assert(!await details.evaluate(d => d.open));
+    await page.emulateMedia({reducedMotion: 'reduce'});
+    await details.locator('summary').focus();
+    await page.keyboard.press('Enter');
+    assert(await details.evaluate(d => d.open));
+    assert(await firstCard.evaluate(card => card.getAnimations({subtree: true}).length === 0), 'Reduced-motion disclosure never animates');
+    await page.keyboard.press('Escape');
+    await page.emulateMedia({reducedMotion: 'no-preference'});
     if (size.width !== 1440) return;
 
     const requests = [];
     await page.route('https://suno.com/**', route => {
         requests.push(route.request().url());
-        return route.abort();
+        return route.fulfill({contentType: 'text/html', body: '<!doctype html><button>Provider control fixture</button>'});
     });
-    const load = cards.first().getByRole('button', {name: /^Load player/});
+    const load = cards.first().getByRole('button', {name: /^Play\b/});
     await load.focus();
     await page.keyboard.press('Enter');
     const frame = cards.first().locator('iframe');
@@ -48,13 +85,42 @@ module.exports = async function testFire(page, base, size, output) {
     assert.equal(await frame.getAttribute('allow'), 'encrypted-media');
     assert.equal(await frame.getAttribute('sandbox'), 'allow-scripts allow-same-origin allow-popups');
     assert.equal(await frame.getAttribute('referrerpolicy'), 'no-referrer');
-    await cards.first().getByRole('button', {name: /^Unload player/}).click();
+    await frame.waitFor({state: 'visible'});
+    await page.waitForFunction(() => document.querySelector('.player-status').textContent.includes('cannot be observed'));
+    const originalFrame = await frame.elementHandle();
+    await firstCard.locator('.song-details summary').click();
+    assert(await frame.evaluate((element, original) => element === original, originalFrame), 'Details never recreate the iframe');
+    assert(await firstCard.getByRole('button', {name: /^Close player/}).isVisible(), 'Playback controls remain accessible behind reverse metadata');
+    assert(await frame.isVisible());
+    await page.evaluate(() => window.dispatchEvent(new MessageEvent('message', {
+        origin: 'https://suno.com', data: {type: 'playing', playing: true}
+    })));
+    assert.equal(await page.locator('.playing, [data-playing="true"], .fire-ambience').count(), 0, 'Unverified messages never fake playing/flames');
+    await cards.first().getByRole('button', {name: /^Close player/}).click();
     assert.equal(await page.locator('iframe').count(), 0);
-    await cards.first().getByRole('button', {name: /^Load player/}).click();
+    await cards.first().getByRole('button', {name: /^Play\b/}).click();
+    await page.frameLocator('.song-card iframe').getByRole('button', {name: 'Provider control fixture'}).waitFor();
     await query.fill('James');
     assert.equal(await page.locator('iframe').count(), 0, 'Filtering a playing card removes its player');
     await page.getByRole('button', {name: 'Clear filters', exact: true}).click();
-    assert(await cards.first().getByRole('button', {name: /^Load player/}).isVisible());
+    assert(await cards.first().getByRole('button', {name: /^Play\b/}).isVisible());
+    assert.equal(requests.length, 2, 'Exactly one provider navigation per Play; metadata makes no requests');
+    await page.unroute('https://suno.com/**');
+    await page.route('https://suno.com/**', route => route.abort());
+    await load.click();
+    if (process.env.FIRE_LIVE_SUNO !== '1') {
+        await page.clock.install();
+        await page.clock.fastForward(16000);
+    } else {
+        await firstCard.getByRole('button', {name: /^Retry player/}).waitFor({timeout: 20000});
+    }
+    assert.match(await firstCard.locator('.player-status').innerText(), /cannot be verified|cannot be observed|could not load/);
+    assert(!/Playing|Now playing/.test(await firstCard.locator('.player-status').innerText()), 'A failed navigation load is never playback');
+    assert(await firstCard.getByRole('button', {name: /^Retry player/}).isVisible());
+    await firstCard.getByRole('button', {name: /^Retry player/}).click();
+    assert.equal(await frame.count(), 1);
+    await firstCard.getByRole('button', {name: /^Close player/}).click();
+    if (process.env.FIRE_LIVE_SUNO !== '1') await page.clock.resume();
     await page.unroute('https://suno.com/**');
 
     // Mutate one actual record's metadata to exercise the editable unknown path.
@@ -72,11 +138,16 @@ module.exports = async function testFire(page, base, size, output) {
     await page.goto(base + '/word-made-fire/');
 
     if (process.env.FIRE_LIVE_SUNO === '1') {
+        // A fresh page keeps provider timers separate from the mocked loading-timeout check.
+        const liveContext = await page.context().browser().newContext({viewport: size});
+        page = await liveContext.newPage();
+        try {
+        await page.goto(base + '/word-made-fire/');
         page.on('console', message => {
             if (message.type() === 'error') console.error('Live embed console:', message.text());
         });
         const first = page.locator('.song-card').first();
-        await first.getByRole('button', {name: /^Load player/}).click();
+        await first.getByRole('button', {name: /^Play\b/}).click();
         const player = page.frameLocator('.song-card iframe');
         const audio = player.locator('audio');
         await audio.waitFor({state: 'attached', timeout: 60000});
@@ -87,7 +158,10 @@ module.exports = async function testFire(page, base, size, output) {
             const a = document.querySelector('audio');
             return a && !a.paused && a.currentTime > 1 && a.readyState >= 3 && !a.error;
         }, null, {timeout: 60000}); } catch (error) {
-            console.error('Live embed media state:', await audio.evaluate(a => ({paused: a.paused, time: a.currentTime, duration: a.duration, readyState: a.readyState, error: a.error?.code})));
+            const state = await audio.evaluate(a => ({paused: a.paused, time: a.currentTime, duration: a.duration, readyState: a.readyState, error: a.error?.code}));
+            fs.writeFileSync(path.join(output, 'fire-live-failure.json'), JSON.stringify({url: embeddedFrame.url(), state}, null, 2));
+            await first.screenshot({path: path.join(output, 'fire-live-failure.png')});
+            console.error('Live embed media state:', state);
             throw error;
         }
         const before = await audio.evaluate(a => ({time: a.currentTime, duration: a.duration, readyState: a.readyState}));
@@ -95,7 +169,17 @@ module.exports = async function testFire(page, base, size, output) {
         const after = await audio.evaluate(a => ({time: a.currentTime, duration: a.duration, paused: a.paused, error: a.error?.code || null}));
         fs.writeFileSync(path.join(output, 'fire-live-playback.json'), JSON.stringify({url: embeddedFrame.url(), before, after}, null, 2));
         await first.screenshot({path: path.join(output, 'fire-live-player.png')});
-        await first.getByRole('button', {name: /^Unload player/}).click();
+        await first.locator('.song-details summary').click();
+        assert(await audio.evaluate(a => !a.paused), 'Reverse metadata does not stop actual streaming audio');
+        await player.locator('button').first().click();
+        assert(await audio.evaluate(a => a.paused), 'Real provider pause works');
+        await first.locator('.song-details summary').click();
+        assert(await audio.evaluate(a => a.paused), 'Metadata does not restart paused audio');
+        await player.locator('button').first().click();
+        await embeddedFrame.waitForFunction(() => !document.querySelector('audio').paused);
+        assert.equal(await page.locator('.playing, [data-playing="true"], .fire-ambience').count(), 0, 'No fabricated parent state during true playback');
+        await first.getByRole('button', {name: /^Close player/}).click();
         console.log('Actual cross-origin sandboxed Suno embed: no autoplay, play and advancing streamed media passed');
+        } finally { await liveContext.close(); }
     }
 };

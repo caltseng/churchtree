@@ -5,20 +5,28 @@ const style = document.querySelector('#style-filter');
 const cards = Array.from(document.querySelectorAll('.song-card')).map(element => ({
     element,
     references: JSON.parse(element.dataset.references),
-    styles: JSON.parse(element.dataset.styles)
+    styles: JSON.parse(element.dataset.styles),
+    timer: null
 }));
+function closePlayer(card) {
+    clearTimeout(card.timer);
+    card.timer = null;
+    card.element.querySelector('iframe')?.remove();
+    const button = card.element.querySelector('[data-embed-url]');
+    if (!button) return;
+    button.hidden = false;
+    button.setAttribute('aria-expanded', 'false');
+    card.element.querySelector('.close-player').hidden = true;
+    card.element.querySelector('.retry-player').hidden = true;
+    card.element.querySelector('.player-status').hidden = true;
+}
 function filterSongs() {
     let count = 0;
     for (const card of cards) {
         const visible = FireCatalog.matches(card, query.value, style.value);
         card.element.hidden = !visible;
         if (visible) count++;
-        else card.element.querySelector('iframe')?.remove();
-        const button = card.element.querySelector('[data-embed-url]');
-        if (button && !card.element.querySelector('iframe')) {
-            button.firstChild.textContent = 'Load player';
-            button.setAttribute('aria-expanded', 'false');
-        }
+        else closePlayer(card);
     }
     document.querySelector('#song-count').textContent = count + ' of ' + cards.length + ' songs';
     document.querySelector('#no-songs').hidden = count !== 0;
@@ -34,29 +42,81 @@ filters.addEventListener('reset', () => {
     style.value = '';
     filterSongs();
 });
-for (const {element} of cards) {
+for (const card of cards) {
+    const {element} = card;
+    const details = element.querySelector('.song-details');
+    let pinned = false;
+    details.querySelector('summary').addEventListener('click', () => { pinned = !details.open; });
+    element.addEventListener('pointerenter', event => {
+        const target = document.elementFromPoint(event.clientX, event.clientY);
+        if (event.pointerType !== 'touch' && matchMedia('(hover: hover)').matches &&
+            target?.closest('summary') !== details.querySelector('summary')) details.open = true;
+    });
+    element.addEventListener('pointerleave', () => {
+        if (!pinned && !element.contains(document.activeElement)) details.open = false;
+    });
+    element.addEventListener('focusin', event => {
+        if (event.target.matches(':focus-visible') && event.target.tagName !== 'SUMMARY') details.open = true;
+    });
+    element.addEventListener('focusout', event => {
+        if (!pinned && !element.contains(event.relatedTarget) && !element.matches(':hover')) details.open = false;
+    });
+    element.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && details.open) {
+            pinned = false;
+            details.open = false;
+            if (details.contains(document.activeElement)) details.querySelector('summary').focus();
+        }
+    });
     const button = element.querySelector('[data-embed-url]');
     if (button) button.hidden = false;
-    button?.addEventListener('click', () => {
-        const existing = element.querySelector('iframe');
-        if (existing) {
-            existing.remove();
-            button.firstChild.textContent = 'Load player';
-            button.setAttribute('aria-expanded', 'false');
-            return;
-        }
+    function openPlayer() {
+        if (element.querySelector('iframe')) return;
         const url = button.dataset.embedUrl;
         if (!FireCatalog.providerUrl(url, 'embed')) throw Error('Unsafe Suno embed URL');
+        const status = element.querySelector('.player-status');
+        const retry = element.querySelector('.retry-player');
         const frame = document.createElement('iframe');
-        frame.src = url;
         frame.title = 'Suno player: ' + element.querySelector('h3').textContent;
-        frame.loading = 'lazy';
         frame.referrerPolicy = 'no-referrer';
         frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups');
         frame.allow = 'encrypted-media';
+        status.hidden = false;
+        status.textContent = 'Opening Suno player. Audio has not started.';
+        const unconfirmed = () => {
+            card.timer = null;
+            status.textContent = 'Playback cannot be verified here. If the player is blank or cannot play, use Source or Retry player.';
+            retry.hidden = false;
+        };
+        frame.addEventListener('load', () => {
+            clearTimeout(card.timer);
+            card.timer = null;
+            status.textContent = 'Press Suno\'s play control to listen. Playback and media errors cannot be observed here.';
+            retry.hidden = false;
+        });
+        frame.addEventListener('error', () => {
+            clearTimeout(card.timer);
+            card.timer = null;
+            status.textContent = 'Player could not load. Use Source or Retry player.';
+            retry.hidden = false;
+        });
+        card.timer = setTimeout(unconfirmed, 15000);
+        frame.src = url;
         element.querySelector('.song-player').append(frame);
-        button.firstChild.textContent = 'Unload player';
+        button.hidden = true;
         button.setAttribute('aria-expanded', 'true');
+        const close = element.querySelector('.close-player');
+        close.hidden = false;
+        close.focus({preventScroll: true});
+    }
+    button?.addEventListener('click', openPlayer);
+    element.querySelector('.close-player')?.addEventListener('click', () => {
+        closePlayer(card);
+        button.focus({preventScroll: true});
+    });
+    element.querySelector('.retry-player')?.addEventListener('click', () => {
+        closePlayer(card);
+        openPlayer();
     });
 }
 filterSongs();

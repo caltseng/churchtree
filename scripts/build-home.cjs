@@ -33,7 +33,7 @@ let html=page(fs.readFileSync(path.join(root,'templates/home.html'),'utf8'),{
 }).replace('{{tiles}}',tiles);fs.writeFileSync(path.join(root,'index.html'),html);console.log('Built landing: '+config.pages.length+' exploration tiles.');
 const fireCatalog=require('./build-fire.cjs')(require('../word-made-fire/data.cjs'));
 const fire=fs.readFileSync(path.join(root,'templates/word-made-fire.html'),'utf8')
- .replace(/\{\{fire-(options|cards|count|verifiedOn|playlistUrl)\}\}/g,(_,key)=>fireCatalog[key])
+ .replace(/\{\{fire-(options|cards|count|verifiedOn|playlistUrl|requests)\}\}/g,(_,key)=>fireCatalog[key])
  .replace('{{head}}',()=>shell.head({
   title:'Word Made Fire',description:'Short Bible verses set to music. Listen to the Word Made Fire playlist.',
   canonical:`https://${config.domain}/word-made-fire/`,siteName:'Word Made Fire',
