@@ -10,6 +10,7 @@ or login required.
 | Page | Route | Current experience |
 | --- | --- | --- |
 | Home | `/` | Tile-based inventory of the available explorations |
+| Word Made Fire | `/word-made-fire/` | Independently branded Bible-verse music introduction and the owner's external Suno playlist; no on-site player or catalog |
 | Church History | `/church-history/` | Connected branch overview, compact lineage, vertical and horizontal timelines, search, sourced profiles, ancestry and successor navigation |
 | Church in China | `/china-history/` | Sourced chronology, 635-2024; Era navigator, reading chapters, timelines, search and evidence details |
 | U.S. denominations | `/us-denominations/` | U.S. adult affiliation estimates from Pew's 2023-24 Religious Landscape Study; two lenses and sourced detail |
@@ -24,6 +25,14 @@ or login required.
 
 The home card **The global church** opens the country chooser. Existing country
 links and fragments remain country-specific.
+
+The **Word Made Fire** home card opens a standalone-feeling black-and-orange
+subsite using the supplied brand mark. Its theme is fixed and does not change
+the saved Main Branch appearance. Listen and About fragments work without
+JavaScript; the playlist opens on Suno. Catalog, verse-style filters and supported
+playback are separate follow-on work, not implied by this introductory page.
+Its source is `templates/word-made-fire.html`, styles are
+`word-made-fire/style.css`, and `scripts/build-home.cjs` generates its page.
 
 The reader hosts the historical 1647 English text in Schaff's 1919 edition, with
 specified exclusions and spelling conventions; see the [source/licensing memo](docs/westminster-content-sources.md).
@@ -92,6 +101,8 @@ physical-device testing.
 Page builders share `scripts/page-shell.cjs` for head metadata, branded headers
 and footer partials. Keep the Main Branch lockup in that file, pass each page's
 canonical URL and skip target, and put page-specific controls in the template.
+Word Made Fire uses the shared metadata/skip helpers with its own identity and
+navigation, without the global appearance script or Main Branch lockup.
 The single skip-link style lives in `theme.css`.
 
 ## Delivery and hosting

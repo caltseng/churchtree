@@ -24,6 +24,8 @@
     ".webmanifest"
   ],
   "publicFiles": [
+    "word-made-fire/index.html",
+    "word-made-fire/style.css",
     "westminster-standards/index.html",
     "global-church/index.html",
     "country-history/history.css",
@@ -79,6 +81,15 @@
         "Larger Catechism"
       ],
       "action": "Choose a Westminster reading"
+    },
+    {
+      "id": "word-made-fire",
+      "title": "Word Made Fire",
+      "path": "word-made-fire/",
+      "kind": "Bible-verse music",
+      "description": "Short Bible verses set to music. Discover Word Made Fire and its playlist.",
+      "tags": ["Scripture", "Music"],
+      "action": "Visit Word Made Fire"
     }
   ],
   "countryHistories": [
