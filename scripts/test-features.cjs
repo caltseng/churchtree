@@ -94,6 +94,13 @@ browserTest(root,async({browser,server})=>{
   await firePage.waitForURL(base+'/#explore');
   assert.equal(await firePage.locator('html').getAttribute('data-theme'),'slate','Subsite preserves the Main Branch appearance preference');
  }
+ const fireTouchContext=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
+ try{
+  const touchPage=await fireTouchContext.newPage();
+  await touchPage.goto(base+'/word-made-fire/');
+  await require('./test-fire-browser.cjs')(touchPage,base,{width:390,height:844},output);
+  assert(await touchPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Touch sleeve has no horizontal overflow');
+ }finally{await fireTouchContext.close();}
  await firePage.route(base+'/nested/**',async route=>{
   const url=new URL(route.request().url());
   const response=await route.fetch({url:base+url.pathname.slice('/nested'.length)+url.search});

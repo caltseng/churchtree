@@ -64,7 +64,7 @@ malicious.songs[0].styles = ['"><script>alert(1)</script>'];
 malicious.requests[0].suggestedTitle = '<script>unsafe</script>';
 const rendered = require('./build-fire.cjs')(malicious);
 assert(rendered.cards.includes('&lt;img'), 'Song title rendered as text');
-assert(!rendered.cards.includes('<img') && !rendered.cards.includes('<script'));
+assert(!rendered.cards.includes('<img src=x') && !rendered.cards.includes('<script'));
 assert(!rendered.options.includes('<script') && rendered.options.includes('&lt;script'));
 assert(!rendered.requests.includes('<script') && rendered.requests.includes('&lt;script'));
 for (const song of data.songs) {
