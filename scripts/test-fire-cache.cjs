@@ -27,8 +27,8 @@ delete FireCatalog.bookCounts;
 `);
     legacy.set('controller.js', assets.get('controller.js')
         .replace("const book = document.querySelector('#book-filter');", '')
-        .replace(', style.value, book.value)', ', style.value)')
-        .replace("    book.value = '';\n", ''));
+        .replace(", style.value, book.querySelector(':checked').value)", ', style.value)')
+        .replace("    book.querySelector('[value=\"\"]').checked = true;\n", ''));
     legacy.set('style.css', assets.get('style.css') + '\nbody { --legacy-cache: cached; }\n');
     const oldHtml = html.replace(/\?v=[a-f0-9]{64}/g, '');
     await browserTest(root, async ({browser, server, base}) => {
@@ -61,11 +61,12 @@ delete FireCatalog.bookCounts;
             const errors = [];
             page.on('pageerror', error => errors.push(error.message));
             await page.goto(base + '/word-made-fire/');
-            const book = page.getByLabel('Book of the Bible', {exact: true});
+            const book = page.getByRole('radiogroup', {name: 'Book of the Bible', exact: true});
+            const selectBook = name => book.getByRole('radio', {name, exact: true}).locator('..').click();
             const style = page.getByLabel('Style', {exact: true});
             const clear = page.getByRole('button', {name: 'Clear filters', exact: true});
             const visible = page.locator('.song-card:visible');
-            await book.selectOption('James');
+            await selectBook('James');
             assert.equal(await visible.count(), 13, 'Legacy cache reproduces ignored book selection');
             await style.selectOption('EDM');
             assert.equal(await visible.count(), 1, 'Legacy style-only filtering reproduces the live mismatch');
@@ -82,33 +83,35 @@ delete FireCatalog.bookCounts;
             assert.deepEqual(requests.filter(url => url.includes('?')).sort(), [...assets].map(([file, content]) =>
                 file + '?v=' + createHash('sha256').update(content).digest('hex')).sort());
             assert.equal(await page.evaluate(() => getComputedStyle(document.body).getPropertyValue('--legacy-cache').trim()), '');
-            assert.deepEqual(await book.locator('optgroup').evaluateAll(groups => groups.map(group => ({
-                label: group.label, books: [...group.querySelectorAll('option')].map(option => ({
-                    book: option.value, label: option.textContent, disabled: option.disabled
+            assert.deepEqual(await book.locator('.book-group').evaluateAll(groups => groups.map(group => ({
+                label: group.getAttribute('aria-label'), books: [...group.querySelectorAll('input')].map(input => ({
+                    book: input.value, label: input.getAttribute('aria-label'), disabled: input.disabled,
+                    count: input.parentElement.querySelector('.book-count .sr-only').textContent
                 }))
             }))), catalog.bookCounts(data.songs).map(group => ({
                 label: group.label, books: group.books.map(({book, count}) => ({
-                    book, label: `${book} (${count ? count + (count === 1 ? ' song' : ' songs') : 'no songs'})`, disabled: false
+                    book, label: book, disabled: false,
+                    count: count ? count + (count === 1 ? ' song' : ' songs') : 'no songs'
                 }))
             })), 'All 66 canonical choices and whole-catalog counts survive an older cache');
             for (const [name, count] of [['James', 3], ['Ezekiel', 4], ['Genesis', 0]]) {
-                await book.selectOption(name);
+                await selectBook(name);
                 assert.equal(await visible.count(), count);
                 assert.equal(await page.locator('#song-count').innerText(), `${count} of 13 songs`);
             }
-            await book.selectOption('James');
+            await selectBook('James');
             await page.getByLabel('Bible reference', {exact: true}).fill('Jas. 1:3');
             await style.selectOption('electronic rock');
             assert.equal(await visible.count(), 1);
-            await book.selectOption('Ezekiel');
+            await selectBook('Ezekiel');
             assert.equal(await visible.count(), 0);
-            await book.selectOption('James');
+            await selectBook('James');
             await style.selectOption('dubstep');
             assert.equal(await visible.count(), 0);
             await clear.click();
             assert.equal(await visible.count(), 13);
             assert.equal(await page.locator('#song-count').innerText(), '13 of 13 songs');
-            assert.equal(await book.inputValue(), '');
+            assert.equal(await book.locator('input:checked').inputValue(), '');
             assert.equal(await style.inputValue(), '');
             assert.equal(await page.getByLabel('Bible reference', {exact: true}).inputValue(), '');
             assert.equal(await page.locator('footer .niv-note').count(), 1);

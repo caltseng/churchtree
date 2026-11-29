@@ -34,11 +34,11 @@ assert(catalog.matches(multi, '', '', 'Psalms'));
 assert(!catalog.matches(multi, 'James 1:3', 'rock', '1 Corinthians'));
 assert(!catalog.matches(multi, 'James 1:3', 'jazz', 'James'));
 assert(!catalog.matches({references: [], styles: []}, '', '', 'James'));
-const bookOptions = require('./build-fire.cjs')(data).bookOptions;
-assert.equal((bookOptions.match(/<option /g) || []).length, 66);
-assert(bookOptions.includes('Colossians (no songs)</option>'));
-assert(bookOptions.includes('Joshua (1 song)</option>'));
-assert(bookOptions.includes('Ezekiel (4 songs)</option>'));
+const bookTiles = require('./build-fire.cjs')(data).bookTiles;
+assert.equal((bookTiles.match(/type="radio"/g) || []).length, 67, '66 canonical books and All');
+assert(bookTiles.includes('title="Colossians (no songs)"'));
+assert(bookTiles.includes('title="Joshua (1 song)"'));
+assert(bookTiles.includes('title="Ezekiel (4 songs)"'));
 assert.equal(data.requests.length, 15);
 assert.deepEqual(data.requests.filter(r => r.reference.book === 'Colossians').map(r => [r.id, r.translation, r.reference.end]),
     [[11, 'NIV', 20], [12, 'ESV', 20], [13, 'NKJV', 18]]);

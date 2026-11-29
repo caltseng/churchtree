@@ -24,7 +24,7 @@ function closePlayer(card) {
 function filterSongs() {
     let count = 0;
     for (const card of cards) {
-        const visible = FireCatalog.matches(card, query.value, style.value, book.value);
+        const visible = FireCatalog.matches(card, query.value, style.value, book.querySelector(':checked').value);
         card.element.hidden = !visible;
         if (visible) count++;
         else closePlayer(card);
@@ -41,7 +41,7 @@ filters.addEventListener('submit', event => {
 filters.addEventListener('reset', () => {
     query.value = '';
     style.value = '';
-    book.value = '';
+    book.querySelector('[value=""]').checked = true;
     filterSongs();
 });
 for (const card of cards) {
