@@ -33,6 +33,7 @@
 
 ## Explorer and site controls
 
+- Default UI buttons to icons instead of visible words. Give every icon button an accessible name, a discoverable tooltip where useful, visible keyboard focus, and an easy-to-use touch target.
 - Use one compact explorer header for Search, Filters, and Info. Put Settings in the hamburger menu across the site, with Appearance under Settings.
 - Remove headings that repeat nearby labels. Keep labels and controls compact, especially in mobile filters, while keeping touch targets easy to use. Give paired controls matching visual treatments, such as mirrored arrows for Earlier and Later.
 - Give the graph priority in narrow portrait and short landscape layouts. Move lower-priority legend content below the initial view when it frees useful graph space. Integrate explanatory context into the timeline when a separate section would crowd the graph.
