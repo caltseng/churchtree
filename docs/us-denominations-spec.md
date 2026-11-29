@@ -77,6 +77,10 @@ in the notes after the estimate key.
 Every numeric slice has a full-name and exact national-value callout beside the
 circle, including small slices. HTML callouts wrap at the current viewport
 width; leader lines route outside the ring and follow label layout on resize.
+Each callout's name and percentage form one native link with a 44px minimum
+height, using the same destination and zoom/detail action as its slice. Callouts
+are reachable by Tab and activate with Enter, with visible focus and matching
+slice/list highlighting.
 The selected group and circle denominator stay above the chart. Supporting
 rounding, hatch, threshold and precision explanations follow the complete key
 and remain associated with the SVG through `aria-describedby`.
