@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const data = require('../word-made-fire/data.cjs');
+const catalog = require('../word-made-fire/catalog.js');
 module.exports = async function testFire(page, base, size, output) {
     const cards = page.locator('.song-card');
     assert.equal(await cards.count(), data.songs.length);
@@ -11,6 +12,39 @@ module.exports = async function testFire(page, base, size, output) {
         data.songs.map(song => 'https://suno.com/song/' + song.id));
     const query = page.getByRole('searchbox', {name: 'Bible reference'});
     const style = page.getByLabel('Style', {exact: true});
+    const book = page.getByRole('combobox', {name: 'Book of the Bible', exact: true});
+    const groups = catalog.bookCounts(data.songs);
+    assert.deepEqual(await book.locator('optgroup').evaluateAll(elements => elements.map(group => ({
+        label: group.label, books: Array.from(group.querySelectorAll('option'), option => ({
+            book: option.value, label: option.textContent, disabled: option.disabled
+        }))
+    }))), groups.map(group => ({
+        label: group.label,
+        books: group.books.map(({book, count}) => ({
+            book, label: book + ' (' + (count ? count + (count === 1 ? ' song' : ' songs') : 'no songs') + ')',
+            disabled: false
+        }))
+    })), 'All 66 choices retain canonical groups, actual counts and selectable empty books');
+    assert.match(await page.locator('#book-help').innerText(), /whole song catalog/);
+    for (const {book: name, count} of groups.flatMap(group => group.books)) {
+        await book.selectOption(name);
+        const expected = data.songs.filter(song => song.references.some(ref => ref.book === name));
+        assert.equal(await page.locator('.song-card:visible').count(), count, name);
+        assert.deepEqual(await page.locator('.song-card:visible h3 a').evaluateAll(links =>
+            links.map(link => link.href)), expected.map(song => catalog.songUrl(song.id)), name + ' actual songs');
+        assert.equal(await page.locator('#song-count').innerText(), count + ' of ' + data.songs.length + ' songs');
+        assert.equal(await page.locator('#no-songs').isVisible(), count === 0);
+    }
+    await book.focus();
+    assert(await book.evaluate(element => getComputedStyle(element).outlineStyle !== 'none'), 'Book has visible keyboard focus');
+    assert((await book.boundingBox()).height >= 44, 'Book retains a touch target');
+    await page.keyboard.press('Home');
+    await page.keyboard.press('ArrowDown');
+    await page.waitForFunction(() => document.querySelector('#book-filter').value === 'Genesis');
+    assert(await page.locator('#no-songs').isVisible(), 'Keyboard can choose a no-song book');
+    await page.getByRole('button', {name: 'Clear filters', exact: true}).click();
+    assert.equal(await book.inputValue(), '');
+    await book.selectOption('James');
     await query.fill('Jas. 1:3');
     await style.selectOption('electronic rock');
     assert.equal(await page.locator('.song-card:visible').count(), 1);
@@ -21,7 +55,11 @@ module.exports = async function testFire(page, base, size, output) {
     assert.equal(page.url(), filteredUrl, 'Enter does not submit/reload the filter form');
     assert.equal(await query.inputValue(), 'Jas. 1:3');
     assert.equal(await style.inputValue(), 'electronic rock');
+    assert.equal(await book.inputValue(), 'James');
     assert.equal(await page.locator('.song-card:visible').count(), 1);
+    await book.selectOption('Ezekiel');
+    assert.equal(await page.locator('.song-card:visible').count(), 0, 'Book and reference constraints combine');
+    await book.selectOption('James');
     await style.selectOption('dubstep');
     assert.equal(await page.locator('.song-card:visible').count(), 0);
     assert(await page.locator('#no-songs').isVisible());
@@ -29,6 +67,7 @@ module.exports = async function testFire(page, base, size, output) {
     await page.keyboard.press('Enter');
     assert.equal(await query.inputValue(), '');
     assert.equal(await style.inputValue(), '');
+    assert.equal(await book.inputValue(), '');
     assert.equal(await page.locator('.song-card:visible').count(), data.songs.length);
     assert(!await page.locator('#no-songs').isVisible());
     await query.fill('Jer 29:7');
@@ -149,6 +188,12 @@ module.exports = async function testFire(page, base, size, output) {
     await frame.waitFor({state: 'visible'});
     await page.waitForFunction(() => document.querySelector('.player-status').textContent.includes('cannot be observed'));
     const originalFrame = await frame.elementHandle();
+    await book.selectOption('1 Corinthians');
+    assert(await frame.evaluate((element, original) => element === original, originalFrame), 'Matching book preserves mounted player identity');
+    assert(await frame.isVisible(), 'Matching book leaves player usable');
+    await page.getByRole('button', {name: 'Clear filters', exact: true}).click();
+    assert(await frame.evaluate((element, original) => element === original, originalFrame), 'Reset preserves a still-visible player');
+    assert.equal(requests.length, 1, 'Book selection/reset never reloads a surviving player');
     const railLayout = () => firstCard.locator('h3, .close-player, iframe').evaluateAll(elements => elements.map(element => {
         const rect = element.getBoundingClientRect();
         return {x: rect.x + scrollX, y: rect.y + scrollY, width: rect.width, height: rect.height};
@@ -196,6 +241,13 @@ module.exports = async function testFire(page, base, size, output) {
     await page.getByRole('button', {name: 'Clear filters', exact: true}).click();
     assert(await cards.first().getByRole('button', {name: /^Play\b/}).isVisible());
     assert.equal(requests.length, 2, 'Exactly one provider navigation per Play; metadata makes no requests');
+    await cards.first().getByRole('button', {name: /^Play\b/}).click();
+    await page.frameLocator('.song-card iframe').getByRole('button', {name: 'Provider control fixture'}).waitFor();
+    await book.selectOption('James');
+    assert.equal(await page.locator('iframe').count(), 0, 'Book filtering a playing card out removes its player');
+    await page.getByRole('button', {name: 'Clear filters', exact: true}).click();
+    assert(await cards.first().getByRole('button', {name: /^Play\b/}).isVisible());
+    assert.equal(requests.length, 3, 'Book filtering and reset do not silently reopen a player');
     await page.unroute('https://suno.com/**');
     if (size.width !== 1440) return;
     await page.route('https://suno.com/**', route => route.abort());

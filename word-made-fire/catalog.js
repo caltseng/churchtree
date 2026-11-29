@@ -1,5 +1,23 @@
 (function (root) {
     'use strict';
+    const bookGroups = [
+        {label: 'Old Testament', books: [
+            'Genesis', 'Exodus', 'Leviticus', 'Numbers', 'Deuteronomy',
+            'Joshua', 'Judges', 'Ruth', '1 Samuel', '2 Samuel', '1 Kings', '2 Kings',
+            '1 Chronicles', '2 Chronicles', 'Ezra', 'Nehemiah', 'Esther', 'Job',
+            'Psalms', 'Proverbs', 'Ecclesiastes', 'Song of Solomon', 'Isaiah',
+            'Jeremiah', 'Lamentations', 'Ezekiel', 'Daniel', 'Hosea', 'Joel',
+            'Amos', 'Obadiah', 'Jonah', 'Micah', 'Nahum', 'Habakkuk', 'Zephaniah',
+            'Haggai', 'Zechariah', 'Malachi'
+        ]},
+        {label: 'New Testament', books: [
+            'Matthew', 'Mark', 'Luke', 'John', 'Acts', 'Romans', '1 Corinthians',
+            '2 Corinthians', 'Galatians', 'Ephesians', 'Philippians', 'Colossians',
+            '1 Thessalonians', '2 Thessalonians', '1 Timothy', '2 Timothy',
+            'Titus', 'Philemon', 'Hebrews', 'James', '1 Peter', '2 Peter',
+            '1 John', '2 John', '3 John', 'Jude', 'Revelation'
+        ]}
+    ];
     const idPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
     function providerUrl(value, kind) {
         return typeof value === 'string' && new RegExp('^https://suno\\.com/' + kind + '/[0-9a-f-]+$').test(value) &&
@@ -58,7 +76,16 @@
     }
     function bookKey(book) {
         const key = book.toLowerCase().replace(/[.\s]/g, '');
-        return ({jas: 'james', jms: 'james', jam: 'james', jer: 'jeremiah', josh: 'joshua'})[key] || key;
+        return ({jas: 'james', jms: 'james', jam: 'james', jer: 'jeremiah', josh: 'joshua', psalm: 'psalms'})[key] || key;
+    }
+    function hasBook(song, book) {
+        return song.references.some(ref => bookKey(ref.book) === bookKey(book));
+    }
+    function bookCounts(songs) {
+        return bookGroups.map(group => ({
+            label: group.label,
+            books: group.books.map(book => ({book, count: songs.filter(song => hasBook(song, book)).length}))
+        }));
     }
     function referenceMatches(ref, query) {
         const match = query.trim().replace(/[\u2013\u2014]/g, '-').match(/^([1-3]?\s*[a-z.]+(?:\s+[a-z.]+)*)(?:\s*(\d+)(?:\s*:\s*(\d+)(?:\s*-\s*(\d+))?)?)?$/i);
@@ -69,15 +96,16 @@
         // A chapter-only source does not establish any particular verse.
         return start > 0 && end >= start && ref.start !== null && ref.start <= end && ref.end >= start;
     }
-    function matches(song, query, style) {
+    function matches(song, query, style, book = '') {
         return (!query.trim() || song.references.some(ref => referenceMatches(ref, query))) &&
-            (!style || (style === '__unknown' ? !song.styles.length : song.styles.includes(style)));
+            (!style || (style === '__unknown' ? !song.styles.length : song.styles.includes(style))) &&
+            (!book || hasBook(song, book));
     }
     function referenceLabel(ref) {
         return ref.book + ' ' + ref.chapter + (ref.start === null ? ' (verses unconfirmed)' :
             ':' + ref.start + (ref.end === ref.start ? '' : '-' + ref.end));
     }
-    const api = {validate, providerUrl, songUrl, embedUrl, matches, referenceMatches, referenceLabel};
+    const api = {validate, providerUrl, songUrl, embedUrl, matches, referenceMatches, referenceLabel, bookCounts};
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
     else root.FireCatalog = api;
 })(typeof window !== 'undefined' ? window : globalThis);

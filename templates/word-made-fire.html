@@ -29,9 +29,11 @@
     <h2 id="listen-title">Find a song</h2>
     <p class="fire-note" id="playback-gap">Open a player, then press Suno's play control to listen.</p>
     <form id="song-filters" class="song-filters" hidden aria-label="Song filters">
+      <div class="filter-field"><label for="book-filter">Book of the Bible</label><select id="book-filter" aria-describedby="book-help"><option value="">All books ({{fire-count}} songs)</option>{{fire-bookOptions}}</select></div>
       <div class="filter-field"><label for="verse-search">Bible reference</label><input type="search" id="verse-search" placeholder="James 1:3" aria-describedby="verse-help"></div>
       <div class="filter-field"><label for="style-filter">Style</label><select id="style-filter"><option value="">All styles</option>{{fire-options}}<option value="__unknown">Style unconfirmed</option></select></div>
       <button type="reset">Clear filters</button>
+      <p id="book-help" class="fire-note">Book counts cover the whole song catalog, before other filters.</p>
       <p id="verse-help" class="fire-note">Book, chapter or verse range; for example Jas 1:2-4.</p>
     </form>
     <p id="song-count" role="status" aria-live="polite" aria-atomic="true">{{fire-count}} of {{fire-count}} songs</p>
