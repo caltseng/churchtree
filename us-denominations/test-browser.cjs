@@ -134,6 +134,26 @@ browserTest(root, async ({browser, base}) => {
         if (group === 'historically-black')
           await content.locator('.pie-figure').screenshot({path: path.join(output, `us-pie-labels-${lens}-${group}-${size.width}.png`)});
       }
+      for (const [group, id, name, part] of [
+        ['christian', 'protestant', 'Protestant', 'span'],
+        ['christian', 'catholic', 'Catholic', 'strong'],
+        ['christian', 'orthodox', 'Orthodox Christian', 'span'],
+        ['baptist', 'sbc', 'Southern Baptist Convention', 'strong']
+      ]) {
+        await page.goto(`${base}/us-denominations/?view=families&group=${group}`);
+        const callout = content.locator(`.pie-callout[data-group="${id}"]`);
+        const slice = content.locator(`.pie-slice[data-group="${id}"]`);
+        assert.equal(await callout.getAttribute('href'), await slice.getAttribute('href'));
+        assert.equal(await callout.getAttribute('aria-label'), await slice.getAttribute('aria-label'));
+        assert((await callout.boundingBox()).height >= 44, 'Callout is a touch target');
+        if (size.width < 700) await callout.locator(part).tap(); else await callout.locator(part).click();
+        await heading(name);
+        assert(await content.locator('#group-heading').evaluate(el => el === document.activeElement), 'Callout drill-in focuses heading');
+        await page.locator('#back').click();
+        await heading(data.records[group].label);
+        assert(await content.locator(`.row-target[data-group="${id}"], .row-detail[data-group="${id}"]`)
+          .evaluate(el => el === document.activeElement), 'Back retains existing child-link focus');
+      }
       await page.goto(base + '/us-denominations/?view=attendance');
       const viewport = content.locator('.chart-viewport');
       await viewport.scrollIntoViewIfNeeded();
@@ -502,6 +522,13 @@ browserTest(root, async ({browser, base}) => {
     await tabTo('#interactive-view .pie-center');
     await page.keyboard.press('Enter');
     assert.equal(await content.locator('#group-heading').textContent(), 'U.S. adults');
+    await page.goto(base + '/us-denominations/?view=families&group=christian');
+    await tabTo('#interactive-view .pie-callout[data-group="protestant"]');
+    assert(await page.evaluate(() => getComputedStyle(document.activeElement).outlineStyle !== 'none'), 'Callout focus is visible');
+    assert(await content.locator('.pie-slice[data-group="protestant"]').evaluate(el => el.classList.contains('is-active')), 'Callout focus highlights its slice');
+    await page.keyboard.press('Enter');
+    assert.equal(await content.locator('#group-heading').textContent(), 'Protestant', 'Enter selects callout');
+    assert(await content.locator('#group-heading').evaluate(el => el === document.activeElement));
     await page.goto(base + '/us-denominations/?view=families&group=christian');
     await tabTo('#interactive-view .pie-slice[data-group="protestant"]');
     await page.keyboard.press(' ');

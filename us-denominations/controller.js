@@ -371,13 +371,13 @@
     slices[index].focus();
   });
   function highlight(event, on) {
-    const source = event.target.closest && event.target.closest('.pie-slice, .estimate-row');
+    const source = event.target.closest && event.target.closest('.pie-slice, .pie-callout, .estimate-row');
     if (!source || !container.querySelector('.pie')) return;
-    const id = source.dataset.slice || source.dataset.record;
+    const id = source.dataset.slice || source.dataset.callout || source.dataset.record;
     container.querySelectorAll('.is-active').forEach(el => el.classList.remove('is-active'));
     if (!on) return;
-    container.querySelectorAll('.pie-slice, .estimate-row').forEach(el => {
-      if ((el.dataset.slice || el.dataset.record) === id) el.classList.add('is-active');
+    container.querySelectorAll('.pie-slice, .pie-callout, .estimate-row').forEach(el => {
+      if ((el.dataset.slice || el.dataset.callout || el.dataset.record) === id) el.classList.add('is-active');
     });
   }
   container.addEventListener('pointerover', event => highlight(event, true));

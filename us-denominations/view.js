@@ -165,11 +165,14 @@
       const mid = (slice.start + slice.end) / 2;
       return {...slice, mid, side: Math.cos(mid) < 0 ? 'left' : 'right', y: Math.sin(mid)};
     });
-    const labels = side => `<div class="pie-callouts pie-callouts-${side}" aria-hidden="true">${
+    const labels = side => `<div class="pie-callouts pie-callouts-${side}">${
       callouts.filter(slice => slice.side === side).sort((a, b) => a.y - b.y).map(slice => {
         const child = data.records[slice.id];
-        return `<div class="pie-callout" data-callout="${esc(slice.id)}"><span>${esc(child.label)}</span>
-          <strong>${esc(child.valueText)}</strong></div>`;
+        const target = {...state, group: slice.id};
+        const expandable = Boolean(panelFor(data, target));
+        return `<a class="pie-callout" data-callout="${esc(slice.id)}" data-group="${esc(slice.id)}" href="${query(target)}"
+          aria-label="${esc(child.label)}, ${estimate(child)}. ${expandable ? 'Zoom in' : 'Open details'}"><span>${esc(child.label)}</span>
+          <strong>${esc(child.valueText)}</strong></a>`;
       }).join('')}</div>`;
     const slices = model.slices.map((slice, index) => {
       const child = data.records[slice.id];
@@ -224,7 +227,7 @@
       ${selected.map(id => `${esc(data.records[id].label)} ${esc(data.interactiveStrings[id])}`).join('; ')}.</p>` : '';
   }
   const precisionDetail = '<p>Report decimals and interactive displays are independently published strings, not re-rounded report cells; ordinary rounding does not explain 11.5% versus 11%.</p>';
-  const helpText = '<p>Select a slice, or use arrow keys and Enter, to zoom in. The centre, Back, Reset and breadcrumbs zoom out. List shows the same values without the pie.</p>';
+  const helpText = '<p>Select a slice or its label, or use arrow keys and Enter, to zoom in. The centre, Back, Reset and breadcrumbs zoom out. List shows the same values without the pie.</p>';
   function coverageLine(panel) {
     return panel.coverage === 'selected' ? '<p class="coverage">Selected published detail, not every group.</p>' : '';
   }
