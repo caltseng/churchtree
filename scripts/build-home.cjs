@@ -3,6 +3,7 @@ const countryOutline=require('./country-outlines.cjs');
 const root=path.resolve(__dirname,'..');const config=JSON.parse(fs.readFileSync(path.join(root,'site.config.json'),'utf8'));
 const {esc}=require('../html-escape.js');
 const shell=require('./page-shell.cjs');
+const {createHash}=require('node:crypto');
 function page(template, {title, description, route = '', prefix = '../', skipLabel, footerContent, showBrand = false, brandHeading = false, skipTarget = 'explore'}) {
  const headerOptions={className:brandHeading?'explorer-header':'home-header',prefix,tagline:!brandHeading,brandHeading,skipTarget,skipLabel};
  return template.replace(/\{\{header\}\}\s*<!--HEADER-CONTENT-->([\s\S]*?)<!--HEADER-END-->/,(_,content)=>shell.header({...headerOptions,content}))
@@ -33,6 +34,8 @@ let html=page(fs.readFileSync(path.join(root,'templates/home.html'),'utf8'),{
 }).replace('{{tiles}}',tiles);fs.writeFileSync(path.join(root,'index.html'),html);console.log('Built landing: '+config.pages.length+' exploration tiles.');
 const fireCatalog=require('./build-fire.cjs')(require('../word-made-fire/data.cjs'));
 const fire=fs.readFileSync(path.join(root,'templates/word-made-fire.html'),'utf8')
+ .replace(/\{\{fire-asset:(catalog\.js|controller\.js|style\.css)\}\}/g,(_,file)=>
+  file+'?v='+createHash('sha256').update(fs.readFileSync(path.join(root,'word-made-fire',file))).digest('hex'))
  .replace(/\{\{fire-(bookOptions|options|cards|count|verifiedOn|verifiedAt|playlistUrl|requests)\}\}/g,(_,key)=>fireCatalog[key])
  .replace('{{head}}',()=>shell.head({
   title:'Word Made Fire',description:'Short Bible verses set to music. Listen to the Word Made Fire playlist.',

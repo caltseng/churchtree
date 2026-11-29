@@ -46,7 +46,7 @@ async function checkSkipLink(page,size,route) {
  return skip;
 }
 function luminance(rgb){return rgb.match(/[\d.]+/g).slice(0,3).map(Number).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((sum,v,i)=>sum+v*[.2126,.7152,.0722][i],0);}
-browserTest(root,async({browser,server})=>{
+require('./test-fire-cache.cjs')().then(()=>browserTest(root,async({browser,server})=>{
  const base=`http://127.0.0.1:${server.address().port}`;
  const fireContext=await browser.newContext();
  const firePage=await fireContext.newPage(),fireErrors=[];
@@ -299,4 +299,4 @@ browserTest(root,async({browser,server})=>{
  await context.close();
  const redirectPage=await browser.newPage();await redirectPage.goto(base+'/westminster/#section-23-3');await redirectPage.waitForURL('**/wcf/#section-23-3');assert(await redirectPage.locator('#section-23-3').isVisible());await redirectPage.close();
  for(const file of fs.readdirSync(path.join(root,'assets/brand/logos')).filter(file=>file.endsWith('.svg'))){const svg=fs.readFileSync(path.join(root,'assets/brand/logos',file),'utf8');const colors=new Set((svg.match(/#[\da-f]{6}\b/gi)||[]).map(c=>c.toLowerCase()));assert(colors.size>0&&colors.size<=3,file+' must use at most three colors');}
-}).catch(e=>{console.error(e);process.exitCode=1;});
+})).catch(e=>{console.error(e);process.exitCode=1;});

@@ -105,6 +105,12 @@ resets all three. Unknown references remain visible under All books.
 Filtering retains the existing card and player elements for songs still visible;
 filtering a song out closes its player as before.
 
+The page builder gives `catalog.js`, `controller.js` and `style.css` deterministic
+SHA-256 query versions derived from each file's published bytes. Changed content
+gets a new URL; unchanged content keeps its URL across rebuilds. This is scoped
+to Word Made Fire and prevents new filter HTML from executing older unversioned
+assets still in a returning visitor's cache. No cache clearing is needed.
+
 ## Streaming and fallback
 
 On 2026-11-28 Suno's hosted
@@ -182,6 +188,15 @@ For the real provider playback check, set `FIRE_LIVE_SUNO=1` before
 `npm run test:features`. This opt-in check needs public network access; ordinary
 CI does not depend on third-party availability. It records advancing playback
 timestamps and a player screenshot under `.tmp/browser-check/`.
+`scripts/test-fire-cache.cjs` (also in `test:features`) first caches legacy
+book-ignoring executable responses and a marked stylesheet for 600 seconds,
+reproduces James being ignored while EDM still filters, then loads current HTML
+in the same browser context without clearing the HTTP cache. It verifies fresh
+content-matched asset URLs, all 66 canonical choices/counts, James (3), Ezekiel (4),
+Genesis (0), combined filters and Clear filters restoring all 13 songs. These
+legacy responses reconstruct the previous filter behavior, not a verbatim
+historical asset snapshot; the normal browser suite preserves branding,
+sleeve/player identity and the single footer NIV note.
 The browser checks measure bounded idle card height (at most 350px for the first tile),
 44px touch targets, stable iframe identity across pointer, focus, Details, Escape,
 outside close and reduced motion, including an actual touch-enabled context,
