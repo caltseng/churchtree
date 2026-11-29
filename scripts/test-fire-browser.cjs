@@ -187,6 +187,27 @@ module.exports = async function testFire(page, base, size, output) {
     assert.equal(await frame.getAttribute('referrerpolicy'), 'no-referrer');
     await frame.waitFor({state: 'visible'});
     await page.waitForFunction(() => document.querySelector('.player-status').textContent.includes('cannot be observed'));
+    const close = firstCard.getByRole('button', {name: /^Close player/});
+    const retry = firstCard.getByRole('button', {name: /^Retry player/});
+    for (const control of [close, retry]) {
+        assert(await control.isVisible(), 'Compact player action is available');
+        const bounds = await control.boundingBox();
+        assert.equal(bounds.width, 44, 'Player action stays compact instead of spanning the card');
+        assert.equal(bounds.height, 44, 'Compact player action retains its touch target');
+        assert.equal(await control.locator('svg[aria-hidden="true"]').count(), 1, 'Player action uses a decorative icon');
+        assert.equal(await control.evaluate(element => {
+            const copy = element.cloneNode(true);
+            copy.querySelector('.sr-only').remove();
+            return copy.textContent.trim();
+        }), '', 'Player action has no text outside its screen-reader label');
+        assert(await control.locator('.sr-only').evaluate(element =>
+            getComputedStyle(element).clipPath === 'inset(50%)'), 'Accessible label is visually clipped');
+        await control.focus();
+        assert(await control.evaluate(element => getComputedStyle(element).outlineStyle !== 'none'), 'Player action has visible keyboard focus');
+    }
+    const titleBounds = await firstCard.locator('h3').boundingBox();
+    const closeBounds = await close.boundingBox();
+    assert.equal(closeBounds.y, titleBounds.y, 'Close shares the compact title rail');
     const originalFrame = await frame.elementHandle();
     await book.selectOption('1 Corinthians');
     assert(await frame.evaluate((element, original) => element === original, originalFrame), 'Matching book preserves mounted player identity');
@@ -261,7 +282,8 @@ module.exports = async function testFire(page, base, size, output) {
     assert.match(await firstCard.locator('.player-status').innerText(), /blank or cannot play|cannot be observed|could not load/);
     assert(!/Playing|Now playing/.test(await firstCard.locator('.player-status').innerText()), 'A failed navigation load is never playback');
     assert(await firstCard.getByRole('button', {name: /^Retry player/}).isVisible());
-    await firstCard.getByRole('button', {name: /^Retry player/}).click();
+    await firstCard.getByRole('button', {name: /^Retry player/}).focus();
+    await page.keyboard.press('Enter');
     assert.equal(await frame.count(), 1);
     await firstCard.getByRole('button', {name: /^Close player/}).click();
     if (process.env.FIRE_LIVE_SUNO !== '1') await page.clock.resume();

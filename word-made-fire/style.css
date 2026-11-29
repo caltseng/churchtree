@@ -62,8 +62,8 @@ button, summary { cursor: pointer; }
 .song-back .liner-label { color: #ff8a3d; font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; }
 .song-back:focus-visible { outline: 2px solid #ff8a3d; outline-offset: 0; }
 .song-controls { display: contents; }
-.song-controls .open-player { position: absolute; z-index: 3; right: 12px; top: 12px; width: 44px; height: 44px; padding: 10px; }
-.song-controls .close-player { position: relative; z-index: 3; display: block; width: 100%; }
+.song-controls .open-player, .song-controls .close-player { position: absolute; z-index: 3; right: 12px; top: 12px; }
+.open-player, .close-player, .retry-player { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 10px; }
 .song-player, .player-status, .retry-player { position: relative; z-index: 3; }
 .song-player iframe { display: block; width: 100%; height: 150px; margin-top: 8px; border: 0; }
 .player-status { padding-block: 4px; }
