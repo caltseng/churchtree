@@ -5,6 +5,8 @@
 <link rel="stylesheet" href="{{fire-asset:style.css}}">
 <script defer src="{{fire-asset:catalog.js}}"></script>
 <script defer src="{{fire-asset:controller.js}}"></script>
+<script defer src="{{fire-asset:scene.js}}"></script>
+<script defer src="{{fire-asset:motion.js}}"></script>
 </head>
 <body>
 {{skip}}
@@ -14,6 +16,10 @@
 </header>
 <main id="main" tabindex="-1">
   <section class="fire-hero" aria-labelledby="fire-title">
+    <div class="fire-background" data-fire-scene data-effect="pages" aria-hidden="true">
+      <img src="{{fire-image:warm-pages.png}}" width="2172" height="724" alt="">
+      <canvas class="native-scene" aria-hidden="true"></canvas>
+    </div>
     <div class="fire-intro">
       <p class="fire-eyebrow">Scripture. Music.</p>
       <h1 id="fire-title">Word Made Fire</h1>
@@ -21,8 +27,16 @@
       <p class="fire-lead">Short Bible verses.<br>Set to music.</p>
       <p>A way to listen to Scripture, one short verse at a time.</p>
       <a class="fire-action" href="#listen">Browse songs <span aria-hidden="true">&rarr;</span></a>
+      <div class="fire-motion-controls" aria-label="Artwork motion">
+        <button id="fire-motion-pause" type="button" disabled aria-label="Pause artwork motion" title="Pause artwork motion" aria-pressed="false"><svg data-pause-icon viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg><svg data-resume-icon hidden viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="m7 4 14 8-14 8z"/></svg></button>
+        <button id="fire-motion-replay" type="button" disabled aria-label="Replay artwork motion" title="Replay artwork motion"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 4a8 8 0 1 1-8 8h2a6 6 0 1 0 6-6H7l3 3-1.4 1.4L3.2 5 8.6-.4 10 1 7 4z"/></svg></button>
+        <span id="fire-motion-status" class="fire-note sr-only" aria-live="polite">Static artwork until motion is available.</span>
+      </div>
     </div>
-    <img class="fire-mark" src="../assets/brand/word-made-fire.png" width="1280" height="1280" alt="Word Made Fire: an orange flame surrounded by sound waves">
+    <div class="fire-logo" data-fire-scene data-effect="waves">
+      <img class="fire-mark" src="../assets/brand/word-made-fire.png" width="1280" height="1280" alt="Word Made Fire: an orange flame surrounded by sound waves">
+      <canvas class="native-logo" width="1280" height="1280" aria-hidden="true"></canvas>
+    </div>
   </section>
   <section class="fire-section" id="listen" aria-labelledby="listen-title">
     <p class="fire-eyebrow">Listen</p>

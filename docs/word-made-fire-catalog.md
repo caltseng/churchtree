@@ -105,7 +105,8 @@ resets all three. Unknown references remain visible under All books.
 Filtering retains the existing card and player elements for songs still visible;
 filtering a song out closes its player as before.
 
-The page builder gives `catalog.js`, `controller.js` and `style.css` deterministic
+The page builder gives `catalog.js`, `controller.js`, `style.css`, `scene.js`,
+`motion.js` and the selected `warm-pages.png` background deterministic
 SHA-256 query versions derived from each file's published bytes. Changed content
 gets a new URL; unchanged content keeps its URL across rebuilds. This is scoped
 to Word Made Fire and prevents new filter HTML from executing older unversioned
@@ -153,8 +154,32 @@ It is explicitly a two-gesture fallback, not claimed one-click playback.
 No artificial playing state, message-based guess, cross-origin bypass, autoplay
 permission, generated audio or decorative "playing" flame has been introduced.
 Playback-linked flame/ember ambience remains unavailable until a supported,
-verified state connection exists. There are no animation/polling loops at idle
-or in hidden tabs; reduced motion uses the same non-animated disclosure.
+verified state connection exists. There are no playback animation/polling loops; reduced motion uses the same
+non-animated disclosure. Independent decorative hero motion is described below.
+
+## Selected native artwork motion
+
+Background B uses the selected original warm-pages raster (SHA-256
+`2e5558a13f2b8151cb54ffbf7913b106cead35d35cfbae1a0201c2359f02cb6c`),
+published by the owner's explicit selection for this page. Its full 3:1 composition
+is retained in the hero banner on desktop and mobile. A 120x60 WebGL texture mesh
+locally ripples the original illuminated page surfaces around their fold; the
+left 43% and outside edges stay fixed. Original-color light and original-ember
+crops accompany that deformation, not replace it with pan/zoom or overlay-only motion.
+
+Logo B uses the unchanged existing 1280px mark. Connected-component raster
+extraction separates only its four original orange sound waves. The flame,
+position, size, colors and surrounding original pixels remain in an untouched base.
+Each 5.6s cycle has two 1.2s outward-and-return wave pulses, separated by 0.3s at
+rest, followed by 2.9s at rest. Both peaks travel 68 original pixels outward.
+This is decorative paired motion, not a claimed Suno playback indicator.
+Pause freezes both clocks and frames; Resume continues; Replay resets both.
+Offscreen scenes and hidden tabs freeze independently without clearing an intentional
+pause. Reduced motion uses original static images and cannot be overridden; initial
+reduced-motion loads do not allocate graphics contexts. No JavaScript, unavailable
+WebGL and graphics-context loss retain static artwork; graphics failures are logged
+and reported by the motion controls. The original mark and Luke 24:32 tagline,
+catalog filters and actual Suno iframe lifecycle remain unchanged.
 
 The selected A Record sleeve slides the existing branded cover aside and turns a
 decorative vinyl exactly 90 degrees once to reveal scrollable liner notes. There
@@ -180,6 +205,19 @@ playlist link remains available. Set an affected song's `embed` to `null` rather
 than replacing a failed embed with a fake player.
 
 ## Checks
+
+`scripts/test-fire-motion.cjs` (included in `test:features`) compares every
+original flame pixel and its antialiased edges at 57 phases per cycle, independently
+extracting the flame from the original image rather than trusting the renderer's
+mask. It measures exactly two 68px wave peaks, the inter-pulse gap and final rest,
+and samples a complete actual RAF cycle on desktop and mobile. Mesh-only page
+changes are measured with light and particles disabled and the dark region must
+remain pixel-identical. Four viewport sizes, exact pause, replay, offscreen freeze,
+reduced motion, no JavaScript, no WebGL and context loss are covered.
+`scripts/test-fire-visibility.cjs` activates real native Chromium tabs over CDP,
+verifying hidden-tab clock and canvas-pixel freeze and resumed motion without
+mocking document visibility. `FIRE_MOTION_URL` runs the same checks against the
+deployed page; `FIRE_MOTION_EVIDENCE` selects an external evidence directory.
 
 `npm run build`, `npm run check` and `npm run test:features` cover source validation,
 combined filters, reference ranges, unknown metadata, reset/empty state, safe URLs,
