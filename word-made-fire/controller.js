@@ -45,7 +45,6 @@ filters.addEventListener('reset', () => {
 for (const card of cards) {
     const {element} = card;
     const details = element.querySelector('.song-details');
-    const faces = element.querySelector('.song-faces');
     const summary = details.querySelector('summary');
     const front = element.querySelector('.song-front');
     let pinned = false, hovered = false, focused = false, suppressed = false;
@@ -69,20 +68,20 @@ for (const card of cards) {
             reveal();
         }
     });
-    faces.addEventListener('pointerenter', event => {
+    element.addEventListener('pointerenter', event => {
         if (event.pointerType === 'touch' || !matchMedia('(hover: hover)').matches) return;
         hovered = true;
         suppressed = false;
         reveal();
     });
-    faces.addEventListener('pointerleave', () => { hovered = false; reveal(); });
-    details.addEventListener('focusin', () => {
+    element.addEventListener('pointerleave', () => { hovered = false; reveal(); });
+    element.addEventListener('focusin', () => {
         focused = true;
         suppressed = false;
         reveal();
     });
-    details.addEventListener('focusout', event => {
-        focused = details.contains(event.relatedTarget);
+    element.addEventListener('focusout', event => {
+        focused = element.contains(event.relatedTarget);
         reveal();
     });
     document.addEventListener('pointerdown', event => {
@@ -112,7 +111,7 @@ for (const card of cards) {
         status.textContent = 'Opening Suno player. Audio has not started.';
         const unconfirmed = () => {
             card.timer = null;
-            status.textContent = 'Playback cannot be verified here. If the player is blank or cannot play, use Source or Retry player.';
+            status.textContent = 'If the player is blank or cannot play, open the song title on Suno or retry.';
             retry.hidden = false;
         };
         frame.addEventListener('load', () => {
@@ -124,7 +123,7 @@ for (const card of cards) {
         frame.addEventListener('error', () => {
             clearTimeout(card.timer);
             card.timer = null;
-            status.textContent = 'Player could not load. Use Source or Retry player.';
+            status.textContent = 'Player could not load. Open the song title on Suno or retry.';
             retry.hidden = false;
         });
         card.timer = setTimeout(unconfirmed, 15000);
