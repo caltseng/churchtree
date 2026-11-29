@@ -40,6 +40,34 @@ variants, remains unchanged in the internal catalog. No lyrics/license claim is 
 
 ## Owner edits
 
+### Song artwork
+
+On **2026-11-29T21:08:03.782Z**, the signed-out approved playlist DOM contained
+13 matching song links and 13 loaded 100px artwork thumbnails. Each thumbnail
+was paired with its own song UUID and title, not inferred from a neighboring row.
+The corresponding public `/song/UUID` pages then supplied their actual
+`https://cdn2.suno.ai/image_large_UUID.jpeg` image preloads; all 13 returned
+usable JPEGs at **2026-11-29T21:08:27Z**. The two Shepherd recordings have distinct
+source images. No source-art gap was found in this catalog.
+
+Each song's `artwork` stores that exact source URL, UTC retrieval time and
+SHA-256. `assets/word-made-fire/UUID.jpeg` preserves the original source bytes
+without generation, recompression or substitution. These are the owner's
+Word Made Fire/Suno covers imported from the approved playlist; this is not
+a claim of a general Suno artwork license. The title link credits and opens
+that precise Suno song; the image label names the song and Suno.
+
+The builder validates exact UUID correspondence and verifies the local bytes
+against provenance before publishing a `?v=SHA256` image URL. Update the
+source image and digest together only after rechecking that song's actual
+metadata. Builds and ordinary browser CI use local original JPEGs and do not
+depend on Suno availability. A genuinely missing source must use `artwork: null`
+with explicit `artworkGap` evidence; only then is the existing branded fallback
+retained with visible "Suno artwork unavailable" copy. Missing local files,
+wrong-track URLs and digest mismatches fail the build rather than silently
+substituting a cover. The catalog/reference snapshot date above is unchanged:
+this retrieval verified artwork, not lyrics or recording translations.
+
 The 15 owner requests and shared production brief are retained in `data.cjs`,
 separately from public songs. `requestSource` identifies the owner's brief relayed
 on 2026-11-28; `requests` preserves passage, requested translation, musical
@@ -187,9 +215,9 @@ WebGL and graphics-context loss retain static artwork; graphics failures are log
 and reported by the motion controls. The original mark and Luke 24:32 tagline,
 catalog filters and actual Suno iframe lifecycle remain unchanged.
 
-The selected A Record sleeve slides the existing branded cover aside and turns a
+The selected A Record sleeve slides each song's own verified Suno cover aside and turns a
 decorative vinyl exactly 90 degrees once to reveal scrollable liner notes. There
-is no per-track invented artwork or playback-linked effect. The animated cover
+is no invented artwork or playback-linked effect. The animated cover
 fills the complete production tile, not an internal metadata strip. The title
 links directly to the real song source; an integrated play-icon button opens
 the real Suno player. Title, Details and player controls remain above the moving
@@ -244,6 +272,8 @@ legacy responses reconstruct the previous filter behavior, not a verbatim
 historical asset snapshot; the normal browser suite preserves branding,
 sleeve/player identity and the single footer NIV note.
 The browser checks measure bounded idle card height (at most 350px for the first tile),
+every track's exact source-image URL, original-byte digest, track-specific label and
+successful full-tile artwork load on desktop and mobile,
 44px touch targets, stable iframe identity across pointer, focus, Details, Escape,
 outside close and reduced motion, including an actual touch-enabled context,
 full-tile cover dimensions and corner/title hover and focus, the bounded cover

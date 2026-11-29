@@ -2,6 +2,28 @@ const assert = require('node:assert/strict');
 const catalog = require('../word-made-fire/catalog.js');
 const data = require('../word-made-fire/data.cjs');
 catalog.validate(data);
+const fs = require('node:fs');
+const path = require('node:path');
+const {createHash} = require('node:crypto');
+const buildFire = require('./build-fire.cjs');
+for (const song of data.songs) {
+    assert(song.artwork, 'Every current song has verified source artwork: ' + song.id);
+    const bytes = fs.readFileSync(path.join(__dirname, '..', catalog.artworkPath(song)));
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), song.artwork.sha256, song.title + ' original source bytes');
+    const html = buildFire({...data, songs: [song]}).cards;
+    assert(html.includes(`src="../${catalog.artworkPath(song)}?v=${song.artwork.sha256}"`), 'Exact-song content-versioned artwork');
+    assert(html.includes(song.title + ' artwork from Suno'), 'Source image has a track-specific label');
+    assert(!html.includes('src="../assets/brand/word-made-fire.png"'), 'No branded substitute on a sourced track');
+}
+const noArtwork = structuredClone(data);
+noArtwork.songs[0].artwork = null;
+noArtwork.songs[0].artworkGap = 'Verified song page and approved playlist had no usable artwork at retrieval.';
+assert(buildFire(noArtwork).cards.includes('Suno artwork unavailable.'), 'An evidenced gap retains a labelled existing fallback');
+delete noArtwork.songs[0].artworkGap;
+assert.throws(() => catalog.validate(noArtwork), /gap evidence/);
+const wrongBytes = structuredClone(data);
+wrongBytes.songs[0].artwork.sha256 = '0'.repeat(64);
+assert.throws(() => buildFire(wrongBytes), /bytes do not match provenance/);
 const expectedBooks = [
     'Genesis|Exodus|Leviticus|Numbers|Deuteronomy|Joshua|Judges|Ruth|1 Samuel|2 Samuel|1 Kings|2 Kings|1 Chronicles|2 Chronicles|Ezra|Nehemiah|Esther|Job|Psalms|Proverbs|Ecclesiastes|Song of Solomon|Isaiah|Jeremiah|Lamentations|Ezekiel|Daniel|Hosea|Joel|Amos|Obadiah|Jonah|Micah|Nahum|Habakkuk|Zephaniah|Haggai|Zechariah|Malachi',
     'Matthew|Mark|Luke|John|Acts|Romans|1 Corinthians|2 Corinthians|Galatians|Ephesians|Philippians|Colossians|1 Thessalonians|2 Thessalonians|1 Timothy|2 Timothy|Titus|Philemon|Hebrews|James|1 Peter|2 Peter|1 John|2 John|3 John|Jude|Revelation'
@@ -89,7 +111,13 @@ for (const mutate of [
     copy => { copy.songs[0].references = [copy.requests[10].reference]; copy.songs[0].requestId = 11; copy.songs[0].mappingEvidence = 'Passage only'; },
     copy => { copy.songs[2].mappingEvidence = ''; },
     copy => { copy.verifiedAt = 'not a retrieval time'; },
-    copy => { copy.verifiedAt = '2026-11-27T22:02:43.065Z'; }
+    copy => { copy.verifiedAt = '2026-11-27T22:02:43.065Z'; },
+    copy => { copy.songs[0].artwork = copy.songs[1].artwork; },
+    copy => { copy.songs[0].artwork.sourceUrl += '?unverified'; },
+    copy => { copy.songs[0].artwork.sourceUrl = 'https://evil.test/image.jpeg'; },
+    copy => { copy.songs[0].artwork.sha256 = ''; },
+    copy => { copy.songs[0].artwork.verifiedAt = 'unverified'; },
+    copy => { delete copy.songs[0].artwork; }
 ]) {
     const copy = structuredClone(data);
     mutate(copy);
@@ -101,6 +129,7 @@ malicious.songs[0].styles = ['"><script>alert(1)</script>'];
 malicious.requests[0].suggestedTitle = '<script>unsafe</script>';
 const rendered = require('./build-fire.cjs')(malicious);
 assert(rendered.cards.includes('&lt;img'), 'Song title rendered as text');
+assert(rendered.cards.includes('alt="&lt;img src=x onerror=alert(1)&gt; artwork from Suno"'), 'Artwork label escapes the title');
 assert(!rendered.cards.includes('<img src=x') && !rendered.cards.includes('<script'));
 assert(!rendered.options.includes('<script') && rendered.options.includes('&lt;script'));
 assert.equal(rendered.requests, '', 'Internal production/request bookkeeping is not rendered publicly');

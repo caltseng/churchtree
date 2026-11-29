@@ -1,4 +1,7 @@
 const {esc} = require('../html-escape.js');
+const fs = require('node:fs');
+const path = require('node:path');
+const {createHash} = require('node:crypto');
 const catalog = require('../word-made-fire/catalog.js');
 const bookAbbreviations = {
     Genesis: 'Gen', Exodus: 'Exod', Leviticus: 'Lev', Numbers: 'Num', Deuteronomy: 'Deut',
@@ -42,11 +45,19 @@ return {
     cards: data.songs.map(song => {
         const url = catalog.songUrl(song.id), embed = catalog.embedUrl(song);
         const request = data.requests.find(request => request.id === song.requestId);
+        let artwork = '<img src="../assets/brand/word-made-fire.png" width="36" height="36" alt="Word Made Fire">';
+        if (song.artwork) {
+            const file = catalog.artworkPath(song);
+            const hash = createHash('sha256').update(fs.readFileSync(path.join(__dirname, '..', file))).digest('hex');
+            if (hash !== song.artwork.sha256) throw Error('Suno artwork bytes do not match provenance: ' + song.id);
+            artwork = `<img class="song-artwork" src="../${file}?v=${hash}" alt="${esc(song.title)} artwork from Suno" decoding="async">`;
+        }
         return `<li class="song-card" data-references="${esc(JSON.stringify(song.references))}" data-styles="${esc(JSON.stringify(song.styles))}">
 <h3><a href="${esc(url)}">${esc(song.title)}<span class="sr-only"> on Suno</span></a></h3>
 <div class="song-cover"><div class="song-vinyl" aria-hidden="true"></div><div class="song-front">
-<img src="../assets/brand/word-made-fire.png" width="36" height="36" alt="">
+${artwork}
 <div>
+${song.artwork ? '' : '<p class="fire-note">Suno artwork unavailable.</p>'}
 <p>${song.references.length ? song.references.map(ref => esc(catalog.referenceLabel(ref))).join('; ') : 'Verse reference unconfirmed'}</p>
 <p class="fire-note">${song.styles.length ? song.styles.map(esc).join(' / ') : 'Style unconfirmed'}</p>
 </div></div></div><details class="song-details"><summary>Details<span class="sr-only">: ${esc(song.title)}</span></summary>

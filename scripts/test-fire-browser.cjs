@@ -10,6 +10,14 @@ module.exports = async function testFire(page, base, size, output) {
     assert.equal(await page.locator('iframe').count(), 0, 'No unsolicited player load');
     assert.deepEqual(await cards.locator('a').evaluateAll(links => links.map(a => a.href)),
         data.songs.map(song => 'https://suno.com/song/' + song.id));
+    await page.waitForFunction(() => [...document.querySelectorAll('.song-artwork')].every(image => image.complete && image.naturalWidth > 0));
+    assert.deepEqual(await cards.locator('.song-artwork').evaluateAll(images => images.map(image => ({
+        path: new URL(image.src).pathname, version: new URL(image.src).search,
+        alt: image.alt, loaded: image.complete && image.naturalWidth > 100
+    }))), data.songs.map(song => ({
+        path: '/' + catalog.artworkPath(song), version: '?v=' + song.artwork.sha256,
+        alt: song.title + ' artwork from Suno', loaded: true
+    })), 'All 13 songs load their own genuine source artwork, not a generic or another track cover');
     const query = page.getByRole('searchbox', {name: 'Bible reference'});
     const style = page.getByLabel('Style', {exact: true});
     const book = page.getByRole('radiogroup', {name: 'Book of the Bible', exact: true});
@@ -127,6 +135,8 @@ module.exports = async function testFire(page, base, size, output) {
     assert(dimensions.height <= 350, 'Full tile keeps a bounded responsive layout: ' + dimensions.height);
     const coverBox = await firstCard.locator('.song-cover').boundingBox();
     assert(Math.abs(coverBox.width - dimensions.width + 2) < 1 && Math.abs(coverBox.height - dimensions.height + 2) < 1, 'Animated sleeve covers the entire tile, not an internal strip');
+    const artBox = await firstCard.locator('.song-artwork').boundingBox();
+    assert(Math.abs(artBox.width - coverBox.width) < 1 && Math.abs(artBox.height - coverBox.height) < 1, 'Actual artwork fills the moving sleeve on desktop and mobile');
     for (const target of await firstCard.locator('button:visible, summary, h3 a').all()) {
         assert((await target.boundingBox()).height >= 44, 'Compact controls retain touch targets');
     }
