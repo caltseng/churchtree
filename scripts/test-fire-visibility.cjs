@@ -20,8 +20,12 @@ module.exports = async function verifyFireVisibility(url) {
   try {
     const debuggerURL = await new Promise((resolve, reject) => {
       let output = '';
-      const timeout = setTimeout(() => reject(new Error('Native Chromium debugger did not start within 20s')), 20000);
+      const timeout = setTimeout(() => reject(new Error(`Native Chromium debugger did not start within 20s. stderr: ${output}`)), 20000);
       child.once('error', error => { clearTimeout(timeout); reject(error); });
+      child.once('exit', (code, signal) => {
+        clearTimeout(timeout);
+        reject(new Error(`Native Chromium exited before debugger startup (code=${code}, signal=${signal}). stderr: ${output}`));
+      });
       child.stderr.on('data', chunk => {
         output += chunk;
         const match = output.match(/DevTools listening on (ws:\/\/[^\s]+)/);
