@@ -214,7 +214,9 @@ and samples a complete actual RAF cycle on desktop and mobile. Mesh-only page
 changes are measured with light and particles disabled and the dark region must
 remain pixel-identical. Four viewport sizes, exact pause, replay, offscreen freeze,
 reduced motion, no JavaScript, no WebGL and context loss are covered.
-`scripts/test-fire-visibility.cjs` activates real native Chromium tabs over CDP,
+`scripts/test-fire-visibility.cjs` uses the repository-standard platform-aware
+Playwright launcher for full Chromium, then activates unmanaged native tabs over
+CDP (no Playwright page-focus emulation or background-throttling overrides),
 verifying hidden-tab clock and canvas-pixel freeze and resumed motion without
 mocking document visibility. `FIRE_MOTION_URL` runs the same checks against the
 deployed page; `FIRE_MOTION_EVIDENCE` selects an external evidence directory.
