@@ -30,6 +30,10 @@
     function embedUrl(song) {
         return song.embed === 'suno' ? songUrl(song.id).replace('/song/', '/embed/') : null;
     }
+    function artworkPath(song) {
+        songUrl(song.id);
+        return 'assets/word-made-fire/' + song.id + '.jpeg';
+    }
     function validReference(ref) {
         return ref && typeof ref.book === 'string' && /^[1-3]?\s*[A-Za-z]+(?: [A-Za-z]+)*$/.test(ref.book) &&
             Number.isInteger(ref.chapter) && ref.chapter > 0 &&
@@ -62,6 +66,14 @@
                 song.styles.some(style => typeof style !== 'string' || !style.trim() || style === '__unknown') ||
                 ![null, 'suno'].includes(song.embed)) throw Error('Invalid catalog song: ' + song.id);
             ids.add(song.id);
+            if (song.artwork === null) {
+                if (typeof song.artworkGap !== 'string' || !song.artworkGap.trim()) throw Error('Missing artwork gap evidence: ' + song.id);
+            } else if (!song.artwork ||
+                song.artwork.sourceUrl !== 'https://cdn2.suno.ai/image_large_' + song.id + '.jpeg' ||
+                !/^[a-f0-9]{64}$/.test(song.artwork.sha256) ||
+                typeof song.artwork.verifiedAt !== 'string' ||
+                !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(song.artwork.verifiedAt) ||
+                !Number.isFinite(Date.parse(song.artwork.verifiedAt))) throw Error('Invalid or mismatched Suno artwork: ' + song.id);
             for (const ref of song.references) {
                 if (!validReference(ref)) throw Error('Invalid Bible reference: ' + song.id);
             }
@@ -105,7 +117,7 @@
         return ref.book + ' ' + ref.chapter + (ref.start === null ? ' (verses unconfirmed)' :
             ':' + ref.start + (ref.end === ref.start ? '' : '-' + ref.end));
     }
-    const api = {validate, providerUrl, songUrl, embedUrl, matches, referenceMatches, referenceLabel, bookCounts};
+    const api = {validate, providerUrl, songUrl, embedUrl, artworkPath, matches, referenceMatches, referenceLabel, bookCounts};
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
     else root.FireCatalog = api;
 })(typeof window !== 'undefined' ? window : globalThis);

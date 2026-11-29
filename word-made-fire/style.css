@@ -72,7 +72,10 @@ button, summary { cursor: pointer; }
 .song-cover { position: absolute; inset: 0; overflow: hidden; background: #171717; }
 .song-front { position: absolute; inset: 0; z-index: 2; display: flex; align-items: flex-start; gap: 12px; padding: 76px 16px 64px; background: linear-gradient(115deg, #261b13, #101010); transition: transform .55s cubic-bezier(.2,.8,.2,1); }
 .song-front img { flex: 0 0 36px; }
-.song-front > div { min-width: 0; max-height: 128px; overflow-y: auto; }
+.song-front .song-artwork { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.song-front > div { position: relative; min-width: 0; max-height: 128px; overflow-y: auto; }
+.song-front:has(.song-artwork) > div { padding: 8px; background: rgba(0, 0, 0, .85); border-radius: 4px; }
+.song-card:has(.song-artwork) h3, .song-card:has(.song-artwork) .song-details summary { background: rgba(0, 0, 0, .85); border-radius: 4px; }
 .song-vinyl { position: absolute; width: 220px; height: 220px; right: -100px; top: 36px; border-radius: 50%; background: repeating-radial-gradient(circle, #101010 0 3px, #383838 4px, #101010 5px); transition: transform .55s cubic-bezier(.2,.8,.2,1); }
 .song-vinyl::after { content: ""; position: absolute; inset: 78px; border: 20px solid #ff8a3d; border-radius: 50%; background: #171717; }
 .song-vinyl::before { content: ""; position: absolute; top: 18px; left: 107px; width: 6px; height: 20px; border-radius: 2px; background: #c7c2bb; }
