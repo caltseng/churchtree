@@ -66,11 +66,13 @@ const rendered = require('./build-fire.cjs')(malicious);
 assert(rendered.cards.includes('&lt;img'), 'Song title rendered as text');
 assert(!rendered.cards.includes('<img src=x') && !rendered.cards.includes('<script'));
 assert(!rendered.options.includes('<script') && rendered.options.includes('&lt;script'));
-assert(!rendered.requests.includes('<script') && rendered.requests.includes('&lt;script'));
+assert.equal(rendered.requests, '', 'Internal production/request bookkeeping is not rendered publicly');
 for (const song of data.songs) {
     const html = require('./build-fire.cjs')({...data, songs: [song]}).cards;
     assert(html.includes(catalog.referenceLabel(song.references[0])), 'Reference is rendered on the card');
-    assert(html.includes('Owner-requested NIV') && html.includes('recording text and translation unverified'));
+    assert(!/owner|NIV|unverified|mapping evidence/i.test(html), 'No per-card provenance or translation caveats');
     assert(html.includes(catalog.songUrl(song.id)) && html.includes(catalog.embedUrl(song)));
+    assert(html.includes('<h3><a href="' + catalog.songUrl(song.id)), 'Actual title is the source link');
+    assert(html.includes('class="open-player"') && html.includes('<svg'), 'Accessible integrated play icon');
 }
 console.log('Word Made Fire reference/range/unknown/combined-filter/provider guards: passed');

@@ -33,7 +33,7 @@ module.exports = async function testFire(page, base, size, output) {
     assert(!await page.locator('#no-songs').isVisible());
     await query.fill('Jer 29:7');
     assert.equal(await page.locator('.song-card:visible').count(), 1);
-    assert.match(await page.locator('.song-card:visible .song-front').innerText(), /Jeremiah 29:7.*Owner-requested NIV/s);
+    assert.match(await page.locator('.song-card:visible .song-front').innerText(), /Jeremiah 29:7.*EDM/s);
     await query.fill('Ezekiel 34:16');
     assert.equal(await page.locator('.song-card:visible').count(), 2, 'Both Shepherd recordings share the requested passage');
     await query.fill('2 Corinthians 12:9');
@@ -42,8 +42,12 @@ module.exports = async function testFire(page, base, size, output) {
     await query.fill('Colossians');
     assert.equal(await page.locator('.song-card:visible').count(), 0, 'Unmatched translation variants are not fabricated songs');
     await page.getByRole('button', {name: 'Clear filters', exact: true}).click();
-    assert.match(await page.locator('#playback-gap').innerText(), /One-click playback.*unavailable/);
-    assert.equal(await page.locator('.owner-requests > ol > li').count(), 15);
+    assert.match(await page.locator('#playback-gap').innerText(), /press Suno's play control/);
+    assert.equal(await page.locator('.owner-requests').count(), 0);
+    assert.equal(await page.locator('.niv-note').count(), 1);
+    assert.match(await page.locator('footer .niv-note').innerText(), /NIV.*not been independently verified/);
+    assert.equal((await page.locator('body').textContent()).match(/\bNIV\b/g).length, 1, 'Exactly one translation disclaimer, including collapsed content');
+    assert(!/owner[- ](?:requested|supplied|provided)|recording text|snapshot|unmatched request/i.test(await page.locator('main').innerText()), 'Public copy has no internal bookkeeping or recording caveats');
     assert.match(await page.locator('.fire-tagline').innerText(), /Were not our hearts burning within us.*Luke 24:32/s);
     assert(await page.locator('.fire-brand span, #fire-title, .fire-footer > span').evaluateAll(elements => elements.every(element => {
         const style = getComputedStyle(element);
@@ -51,12 +55,13 @@ module.exports = async function testFire(page, base, size, output) {
     })), 'Selected Georgia italic 400 branding is consistent without replacing the icon');
     const firstCard = cards.first();
     const dimensions = await firstCard.boundingBox();
-    assert(dimensions.height <= 230, 'Idle card remains compact: ' + dimensions.height);
-    for (const target of await firstCard.locator('button:visible, summary, .song-link').all()) {
+    assert(dimensions.height <= 350, 'Full tile keeps a bounded responsive layout: ' + dimensions.height);
+    const coverBox = await firstCard.locator('.song-cover').boundingBox();
+    assert(Math.abs(coverBox.width - dimensions.width + 2) < 1 && Math.abs(coverBox.height - dimensions.height + 2) < 1, 'Animated sleeve covers the entire tile, not an internal strip');
+    for (const target of await firstCard.locator('button:visible, summary, h3 a').all()) {
         assert((await target.boundingBox()).height >= 44, 'Compact controls retain touch targets');
     }
     const details = firstCard.locator('.song-details');
-    const faces = firstCard.locator('.song-faces');
     const notes = firstCard.locator('.song-back');
     const touch = await page.evaluate(() => matchMedia('(pointer: coarse)').matches);
     const toggle = async () => {
@@ -65,8 +70,8 @@ module.exports = async function testFire(page, base, size, output) {
     };
     const initialHeight = dimensions.height;
     if (!touch) {
-        await faces.hover();
-        assert(await details.evaluate(d => d.open), 'Pointer opens liner notes');
+        await firstCard.hover({position: {x: 5, y: 5}});
+        assert(await details.evaluate(d => d.open), 'Full-tile corner hover opens liner notes');
         await page.waitForFunction(() => {
             const front = document.querySelector('.song-front');
             return Math.abs(new DOMMatrixReadOnly(getComputedStyle(front).transform).m41 - front.clientWidth) < 1;
@@ -77,8 +82,13 @@ module.exports = async function testFire(page, base, size, output) {
         });
         assert(Math.abs(turn - 90) < 1, 'Vinyl ends at one bounded quarter-turn, not a playback loop');
         await firstCard.locator('h3').hover();
-        assert(!await details.evaluate(d => d.open), 'Leaving the sleeve closes an unpinned reveal');
+        assert(await details.evaluate(d => d.open), 'Title is part of the same tile interaction area');
+        await page.locator('#listen-title').hover();
+        assert(!await details.evaluate(d => d.open), 'Leaving the whole tile closes an unpinned reveal');
     }
+    await firstCard.locator('h3 a').focus();
+    assert(await details.evaluate(d => d.open), 'Title link focus reveals the full tile without covering the link');
+    await page.keyboard.press('Escape');
     await details.locator('summary').focus();
     assert(await details.evaluate(d => d.open), 'Keyboard focus opens liner notes');
     await page.keyboard.press('Escape');
@@ -99,13 +109,20 @@ module.exports = async function testFire(page, base, size, output) {
     await page.keyboard.press('Enter');
     await notes.focus();
     assert(await notes.evaluate(element => getComputedStyle(element).outlineStyle !== 'none'), 'Liner notes have visible keyboard focus');
-    assert(await notes.evaluate(element => element.scrollHeight > element.clientHeight), 'Long caveats remain in scrollable liner notes');
+    const originalNotes = await notes.innerHTML();
+    await notes.evaluate(element => {
+        const longNote = document.createElement('p');
+        longNote.textContent = element.textContent.repeat(6);
+        element.append(longNote);
+    });
+    assert(await notes.evaluate(element => element.scrollHeight > element.clientHeight), 'Long metadata remains in scrollable liner notes');
     await page.keyboard.press('Control+End');
     await page.waitForFunction(() => document.querySelector('.song-back').scrollTop > 0);
     assert(await notes.evaluate(element => element.scrollWidth <= element.clientWidth), 'Liner notes wrap without horizontal overflow');
     await page.keyboard.press('Escape');
     assert(!await details.evaluate(d => d.open));
     assert(await details.locator('summary').evaluate(element => element === document.activeElement), 'Escape returns metadata focus to Details');
+    await notes.evaluate((element, html) => { element.innerHTML = html; }, originalNotes);
     await page.emulateMedia({reducedMotion: 'reduce'});
     await details.locator('summary').focus();
     await page.keyboard.press('Enter');
@@ -132,7 +149,7 @@ module.exports = async function testFire(page, base, size, output) {
     await frame.waitFor({state: 'visible'});
     await page.waitForFunction(() => document.querySelector('.player-status').textContent.includes('cannot be observed'));
     const originalFrame = await frame.elementHandle();
-    const railLayout = () => firstCard.locator('h3, .song-controls, iframe').evaluateAll(elements => elements.map(element => {
+    const railLayout = () => firstCard.locator('h3, .close-player, iframe').evaluateAll(elements => elements.map(element => {
         const rect = element.getBoundingClientRect();
         return {x: rect.x + scrollX, y: rect.y + scrollY, width: rect.width, height: rect.height};
     }));
@@ -149,7 +166,7 @@ module.exports = async function testFire(page, base, size, output) {
     await toggle();
     await stableFrame();
     if (!touch) {
-        await faces.hover();
+        await firstCard.hover({position: {x: 5, y: 5}});
         await stableFrame();
         await firstCard.locator('h3').hover();
         await stableFrame();
@@ -189,7 +206,7 @@ module.exports = async function testFire(page, base, size, output) {
     } else {
         await firstCard.getByRole('button', {name: /^Retry player/}).waitFor({timeout: 20000});
     }
-    assert.match(await firstCard.locator('.player-status').innerText(), /cannot be verified|cannot be observed|could not load/);
+    assert.match(await firstCard.locator('.player-status').innerText(), /blank or cannot play|cannot be observed|could not load/);
     assert(!/Playing|Now playing/.test(await firstCard.locator('.player-status').innerText()), 'A failed navigation load is never playback');
     assert(await firstCard.getByRole('button', {name: /^Retry player/}).isVisible());
     await firstCard.getByRole('button', {name: /^Retry player/}).click();
@@ -234,7 +251,7 @@ module.exports = async function testFire(page, base, size, output) {
         page.on('framenavigated', frame => { if (frame === embeddedFrame) reloads++; });
         for (const motion of ['no-preference', 'reduce']) {
             await page.emulateMedia({reducedMotion: motion});
-            await first.locator('.song-faces').hover();
+            await first.hover({position: {x: 5, y: 5}});
             await first.locator('.song-details summary').focus();
             await page.keyboard.press('Enter');
             await page.keyboard.press('Escape');

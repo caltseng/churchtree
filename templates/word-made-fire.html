@@ -27,20 +27,19 @@
   <section class="fire-section" id="listen" aria-labelledby="listen-title">
     <p class="fire-eyebrow">Listen</p>
     <h2 id="listen-title">Find a song</h2>
-    <p class="fire-note"><a href="{{fire-playlistUrl}}">caltseng's Suno playlist</a> &middot; snapshot <time datetime="{{fire-verifiedAt}}">{{fire-verifiedAt}}</time>. References and translations are owner-requested, not verified recording text.</p>
-    <p class="fire-note" id="playback-gap">Play opens Suno's player; press its play control to listen. One-click playback and playback-linked flames are unavailable: Suno supplies no verified supported control/state connection to this page.</p>
+    <p class="fire-note" id="playback-gap">Open a player, then press Suno's play control to listen.</p>
     <form id="song-filters" class="song-filters" hidden aria-label="Song filters">
       <div class="filter-field"><label for="verse-search">Bible reference</label><input type="search" id="verse-search" placeholder="James 1:3" aria-describedby="verse-help"></div>
       <div class="filter-field"><label for="style-filter">Style</label><select id="style-filter"><option value="">All styles</option>{{fire-options}}<option value="__unknown">Style unconfirmed</option></select></div>
       <button type="reset">Clear filters</button>
-      <p id="verse-help" class="fire-note">Book, chapter or verse range; for example Jas 1:2-4. Matches include owner-requested references.</p>
+      <p id="verse-help" class="fire-note">Book, chapter or verse range; for example Jas 1:2-4.</p>
     </form>
     <p id="song-count" role="status" aria-live="polite" aria-atomic="true">{{fire-count}} of {{fire-count}} songs</p>
-    <p id="no-songs" hidden>No songs match. Clear filters to see every song, including unconfirmed metadata.</p>
+    <p id="no-songs" hidden>No songs match. Clear filters to see every song.</p>
     <ul class="song-list" aria-label="Songs">{{fire-cards}}</ul>
     <noscript><p>Filters and embedded players need JavaScript. Every song's direct listening link remains available.</p></noscript>
     <a class="fire-action" href="{{fire-playlistUrl}}">Open the playlist <span aria-hidden="true">&nearr;</span></a>
-    <details><summary>Source and listening info</summary><p>Titles and style labels: <a href="{{fire-playlistUrl}}">Bible playlist by caltseng on Suno</a>. References and requested translations come from the owner's brief, linked by unique title/passage correspondence. Each card's Details records the mapping evidence. Recording text and translation have not been verified. Unmatched requests remain below. This is a local snapshot, not a live sync.</p><p>Hover a sleeve or focus Details to read its liner notes. Details also toggles by keyboard or touch; Escape or tapping outside closes it. Long notes scroll. The sleeve's one quarter-turn is a metadata reveal, not playback; reduced motion reveals the notes immediately without movement.</p><p>Play contacts Suno but does not start audio. Playback requires its own control; loading is not playback evidence. This page cannot observe Suno's play, pause, end or media errors, so no playing indicator or animated ambience is shown. If unavailable, use the subtle Source link. Closing a player or filtering its card out stops that player. Details never remove or hide playback controls. No audio is hosted here.</p></details>
+    <details><summary>Listening info</summary><p>Music and players are hosted by <a href="{{fire-playlistUrl}}">Suno</a>. If a player is unavailable, open the song title on Suno. Closing a player or filtering its song out stops it.</p></details>
     {{fire-requests}}
   </section>
   <section class="fire-section" id="about" aria-labelledby="about-title">
@@ -49,6 +48,6 @@
     <p>Word Made Fire makes short Bible-verse music. Browse its songs here or listen on Suno.</p>
   </section>
 </main>
-<footer class="fire-footer"><span>Word Made Fire</span><a href="../#explore">Explore Main Branch</a></footer>
+<footer class="fire-footer"><span>Word Made Fire</span><a href="../#explore">Explore Main Branch</a><p class="fire-note niv-note">Passages are associated with NIV requests; recording wording and translation have not been independently verified.</p></footer>
 </body>
 </html>
