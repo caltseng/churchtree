@@ -50,6 +50,9 @@ require('./test-fire-motion.cjs')().then(()=>require('./test-fire-cache.cjs')())
  const base=`http://127.0.0.1:${server.address().port}`;
  const fireContext=await browser.newContext();
  const firePage=await fireContext.newPage(),fireErrors=[];
+ const fireLoads=new Set();
+ firePage.on('request',request=>{if(request.url().startsWith(base+'/'))fireLoads.add(request.url());});
+ for(const event of ['requestfinished','requestfailed'])firePage.on(event,request=>fireLoads.delete(request.url()));
  firePage.on('pageerror',error=>fireErrors.push(error.message));
  firePage.on('response',response=>{if(response.url().startsWith(base)&&response.status()>=400)fireErrors.push(response.url()+' '+response.status());});
  for(const size of [{width:1440,height:1000},{width:390,height:844},{width:320,height:568},{width:844,height:390}]){
@@ -57,10 +60,24 @@ require('./test-fire-motion.cjs')().then(()=>require('./test-fire-cache.cjs')())
   await firePage.goto(base+'/');
   await openAppearance(firePage);
   await firePage.locator('input[name="theme"][value="slate"]').check();
+  // Native close restores menu focus asynchronously; finish it before focusing the song-page link.
+  const menuClosed=await firePage.locator('#site-menu').evaluateHandle(dialog=>({
+   done:new Promise(resolve=>dialog.addEventListener('close',()=>resolve(),{once:true}))
+  }));
   await firePage.getByRole('button',{name:'Close',exact:true}).click();
+  await menuClosed.evaluate(state=>state.done);
+  await menuClosed.dispose();
   await firePage.locator('.tool-card[data-id="word-made-fire"]').focus();
+  assert(await firePage.locator('.tool-card[data-id="word-made-fire"]').evaluate(link=>link===document.activeElement),'Keyboard journey starts on the actual song-page link');
   await firePage.keyboard.press('Enter');
-  await firePage.waitForURL('**/word-made-fire/');
+  try{await firePage.waitForURL('**/word-made-fire/');}
+  catch(error){
+   console.error('Word Made Fire navigation failure',await firePage.evaluate(()=>({
+    url:location.href,readyState:document.readyState,focused:document.activeElement?.outerHTML
+   })),{outstandingLocalLoads:[...fireLoads]});
+   await firePage.screenshot({path:path.join(output,'word-made-fire-navigation-failure.png'),fullPage:true});
+   throw error;
+  }
   assert.equal(await firePage.title(),'Word Made Fire');
   assert.equal(await firePage.locator('.main-branch-brand, #site-menu, iframe, audio, video').count(),0,'Independent chrome without unsolicited playback');
   await require('./test-fire-browser.cjs')(firePage,base,size,output);
