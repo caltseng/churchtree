@@ -4,6 +4,11 @@ module.exports = function buildFire(input) {
 const data = catalog.validate(input);
 const styles = [...new Set(data.songs.flatMap(song => song.styles))].sort();
 return {
+    bookOptions: catalog.bookCounts(data.songs).map(group =>
+        `<optgroup label="${esc(group.label)}">${group.books.map(({book, count}) =>
+            `<option value="${esc(book)}">${esc(book)} (${count ? count + (count === 1 ? ' song' : ' songs') : 'no songs'})</option>`
+        ).join('')}</optgroup>`
+    ).join(''),
     options: styles.map(style => `<option value="${esc(style)}">${esc(style)}</option>`).join(''),
     count: data.songs.length,
     verifiedOn: data.verifiedOn,

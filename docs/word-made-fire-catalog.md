@@ -94,6 +94,17 @@ New styles automatically appear in the select. No integration or scheduler is ne
 Full book names work; the current aliases are Jas/Jas./Jms/Jam, Jer and Josh.
 Reference matching respects exact chapters and overlapping verse ranges.
 
+The book filter uses the owner's supplied 66 names in canonical order, grouped
+as 39 Old Testament and 27 New Testament books, including **Song of Solomon**.
+Every book remains selectable, with zero-song books labelled "no songs".
+Counts are computed from actual `songs` references, not the separate requests;
+each song counts once per book even when it has multiple references in that book.
+The counts describe the whole catalog, not results after other filters.
+Book selection combines with the reference and style filters; Clear filters
+resets all three. Unknown references remain visible under All books.
+Filtering retains the existing card and player elements for songs still visible;
+filtering a song out closes its player as before.
+
 ## Streaming and fallback
 
 On 2026-11-28 Suno's hosted

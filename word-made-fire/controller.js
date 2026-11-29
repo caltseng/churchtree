@@ -2,6 +2,7 @@
 const filters = document.querySelector('#song-filters');
 const query = document.querySelector('#verse-search');
 const style = document.querySelector('#style-filter');
+const book = document.querySelector('#book-filter');
 const cards = Array.from(document.querySelectorAll('.song-card')).map(element => ({
     element,
     references: JSON.parse(element.dataset.references),
@@ -23,7 +24,7 @@ function closePlayer(card) {
 function filterSongs() {
     let count = 0;
     for (const card of cards) {
-        const visible = FireCatalog.matches(card, query.value, style.value);
+        const visible = FireCatalog.matches(card, query.value, style.value, book.value);
         card.element.hidden = !visible;
         if (visible) count++;
         else closePlayer(card);
@@ -40,6 +41,7 @@ filters.addEventListener('submit', event => {
 filters.addEventListener('reset', () => {
     query.value = '';
     style.value = '';
+    book.value = '';
     filterSongs();
 });
 for (const card of cards) {

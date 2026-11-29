@@ -2,6 +2,43 @@ const assert = require('node:assert/strict');
 const catalog = require('../word-made-fire/catalog.js');
 const data = require('../word-made-fire/data.cjs');
 catalog.validate(data);
+const expectedBooks = [
+    'Genesis|Exodus|Leviticus|Numbers|Deuteronomy|Joshua|Judges|Ruth|1 Samuel|2 Samuel|1 Kings|2 Kings|1 Chronicles|2 Chronicles|Ezra|Nehemiah|Esther|Job|Psalms|Proverbs|Ecclesiastes|Song of Solomon|Isaiah|Jeremiah|Lamentations|Ezekiel|Daniel|Hosea|Joel|Amos|Obadiah|Jonah|Micah|Nahum|Habakkuk|Zephaniah|Haggai|Zechariah|Malachi',
+    'Matthew|Mark|Luke|John|Acts|Romans|1 Corinthians|2 Corinthians|Galatians|Ephesians|Philippians|Colossians|1 Thessalonians|2 Thessalonians|1 Timothy|2 Timothy|Titus|Philemon|Hebrews|James|1 Peter|2 Peter|1 John|2 John|3 John|Jude|Revelation'
+].map(names => names.split('|'));
+const groups = catalog.bookCounts(data.songs);
+assert.deepEqual(groups.map(group => group.label), ['Old Testament', 'New Testament']);
+assert.deepEqual(groups.map(group => group.books.map(entry => entry.book)), expectedBooks, 'Exact supplied names and order');
+assert.deepEqual(groups.map(group => group.books.length), [39, 27]);
+const counts = Object.fromEntries(groups.flatMap(group => group.books.map(({book, count}) => [book, count])));
+assert.deepEqual(Object.fromEntries(Object.entries(counts).filter(([, count]) => count)),
+    {Joshua: 1, Jeremiah: 1, Ezekiel: 4, '1 Corinthians': 2, '2 Corinthians': 1, James: 3, Revelation: 1});
+assert.equal(counts.Colossians, 0, 'Unmatched requests do not count as songs');
+for (const book of expectedBooks.flat()) {
+    assert.equal(data.songs.filter(song => catalog.matches(song, '', '', book)).length, counts[book]);
+}
+const multi = {references: [
+    {book: 'James', chapter: 1, start: 2, end: 4},
+    {book: 'Jas.', chapter: 3, start: 16, end: 18},
+    {book: 'Psalm', chapter: 23, start: 1, end: 1},
+    {book: '2 Corinthians', chapter: 12, start: 9, end: 9}
+], styles: ['rock']};
+const multiCounts = Object.fromEntries(catalog.bookCounts([multi, {references: [], styles: []}])
+    .flatMap(group => group.books.map(({book, count}) => [book, count])));
+assert.equal(multiCounts.James, 1, 'Repeated references count one song, including aliases');
+assert.equal(multiCounts.Psalms, 1, 'Singular Psalm metadata matches the canonical Psalms choice');
+assert.equal(multiCounts['1 Corinthians'], 0, 'Numbered books remain distinct');
+assert.equal(multiCounts['2 Corinthians'], 1);
+assert(catalog.matches(multi, 'Jas. 1:3', 'rock', 'James'));
+assert(catalog.matches(multi, '', '', 'Psalms'));
+assert(!catalog.matches(multi, 'James 1:3', 'rock', '1 Corinthians'));
+assert(!catalog.matches(multi, 'James 1:3', 'jazz', 'James'));
+assert(!catalog.matches({references: [], styles: []}, '', '', 'James'));
+const bookOptions = require('./build-fire.cjs')(data).bookOptions;
+assert.equal((bookOptions.match(/<option /g) || []).length, 66);
+assert(bookOptions.includes('Colossians (no songs)</option>'));
+assert(bookOptions.includes('Joshua (1 song)</option>'));
+assert(bookOptions.includes('Ezekiel (4 songs)</option>'));
 assert.equal(data.requests.length, 15);
 assert.deepEqual(data.requests.filter(r => r.reference.book === 'Colossians').map(r => [r.id, r.translation, r.reference.end]),
     [[11, 'NIV', 20], [12, 'ESV', 20], [13, 'NKJV', 18]]);
