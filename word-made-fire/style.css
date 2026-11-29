@@ -23,6 +23,15 @@ main:focus { outline: none; }
 nav { display: flex; gap: 24px; }
 nav a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding-inline: 8px; }
 .fire-hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 32px; padding-block: 64px; }
+.fire-background { grid-column: 1 / -1; position: relative; aspect-ratio: 3 / 1; overflow: hidden; }
+.fire-background img, .fire-background canvas { display: block; width: 100%; height: 100%; }
+.fire-background canvas, .native-logo { position: absolute; inset: 0; visibility: hidden; pointer-events: none; }
+[data-rendered="true"] canvas { visibility: visible; }
+.fire-logo { position: relative; width: 100%; }
+.native-logo { width: 100%; height: 100%; }
+.fire-motion-controls { display: flex; align-items: center; gap: 8px; margin-top: 20px; }
+.fire-motion-controls button { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; flex: 0 0 44px; padding: 10px; }
+.fire-motion-controls button:disabled { cursor: default; opacity: .6; }
 .fire-eyebrow { color: #ff8a3d; text-transform: uppercase; letter-spacing: .16em; font-size: .8rem; font-weight: 700; }
 h1 { font-size: clamp(2.5rem, 5.5vw, 4.5rem); line-height: 1.06; letter-spacing: -.045em; margin-block: 16px 24px; }
 h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.2; margin-block: 12px 20px; }
@@ -82,6 +91,6 @@ summary { min-height: 44px; padding-block: 10px; }
   .fire-header { flex-wrap: wrap; gap: 12px; padding-block: 16px; }
   nav { gap: 24px; }
   .fire-hero { grid-template-columns: 1fr; padding-block: 32px; gap: 24px; }
-  .fire-mark { width: min(100%, 360px); justify-self: center; }
+  .fire-logo { width: min(100%, 360px); justify-self: center; }
   .fire-section { padding-block: 32px; }
 }

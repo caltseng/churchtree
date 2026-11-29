@@ -28,6 +28,8 @@
     "word-made-fire/style.css",
     "word-made-fire/catalog.js",
     "word-made-fire/controller.js",
+    "word-made-fire/scene.js",
+    "word-made-fire/motion.js",
     "westminster-standards/index.html",
     "global-church/index.html",
     "country-history/history.css",
