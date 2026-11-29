@@ -38,7 +38,7 @@ const fire=fs.readFileSync(path.join(root,'templates/word-made-fire.html'),'utf8
   file+'?v='+createHash('sha256').update(fs.readFileSync(path.join(root,'word-made-fire',file))).digest('hex'))
  .replace(/\{\{fire-image:(warm-pages\.png)\}\}/g,(_,file)=>
   '../assets/brand/'+file+'?v='+createHash('sha256').update(fs.readFileSync(path.join(root,'assets/brand',file))).digest('hex'))
- .replace(/\{\{fire-(bookOptions|options|cards|count|verifiedOn|verifiedAt|playlistUrl|requests)\}\}/g,(_,key)=>fireCatalog[key])
+ .replace(/\{\{fire-(bookTiles|options|cards|count|verifiedOn|verifiedAt|playlistUrl|requests)\}\}/g,(_,key)=>fireCatalog[key])
  .replace('{{head}}',()=>shell.head({
   title:'Word Made Fire',description:'Short Bible verses set to music. Listen to the Word Made Fire playlist.',
   canonical:`https://${config.domain}/word-made-fire/`,siteName:'Word Made Fire',

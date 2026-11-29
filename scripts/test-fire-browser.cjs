@@ -12,22 +12,40 @@ module.exports = async function testFire(page, base, size, output) {
         data.songs.map(song => 'https://suno.com/song/' + song.id));
     const query = page.getByRole('searchbox', {name: 'Bible reference'});
     const style = page.getByLabel('Style', {exact: true});
-    const book = page.getByRole('combobox', {name: 'Book of the Bible', exact: true});
+    const book = page.getByRole('radiogroup', {name: 'Book of the Bible', exact: true});
+    const selectBook = async name => {
+        const tile = book.getByRole('radio', {name, exact: true}).locator('..');
+        if (await page.evaluate(() => matchMedia('(pointer: coarse)').matches)) await tile.tap();
+        else await tile.click();
+    };
+    const selectedBook = () => book.locator('input:checked').inputValue();
     const groups = catalog.bookCounts(data.songs);
-    assert.deepEqual(await book.locator('optgroup').evaluateAll(elements => elements.map(group => ({
-        label: group.label, books: Array.from(group.querySelectorAll('option'), option => ({
-            book: option.value, label: option.textContent, disabled: option.disabled
+    assert.equal(await page.locator('select#book-filter').count(), 0, 'Book dropdown replaced');
+    assert.deepEqual(await book.locator('.book-group').evaluateAll(elements => elements.map(group => ({
+        label: group.getAttribute('aria-label'), books: Array.from(group.querySelectorAll('input'), input => ({
+            book: input.value, label: input.getAttribute('aria-label'), disabled: input.disabled,
+            count: input.parentElement.querySelector('.book-count .sr-only').textContent
         }))
     }))), groups.map(group => ({
         label: group.label,
         books: group.books.map(({book, count}) => ({
-            book, label: book + ' (' + (count ? count + (count === 1 ? ' song' : ' songs') : 'no songs') + ')',
-            disabled: false
+            book, label: book, disabled: false,
+            count: count ? count + (count === 1 ? ' song' : ' songs') : 'no songs'
         }))
     })), 'All 66 choices retain canonical groups, actual counts and selectable empty books');
+    const labels = await book.locator('.book-group .book-tile-face > span:first-child').allTextContents();
+    assert.equal(new Set(labels).size, 66, 'Recognizable abbreviations distinguish every book');
+    assert(labels.every(label => label.length <= 7), 'Book names fit compact tiles');
+    assert.deepEqual(labels.slice(0, 5), ['Gen', 'Exod', 'Lev', 'Num', 'Deut']);
+    for (const tile of await book.locator('.book-tile-face').all()) {
+        const bounds = await tile.boundingBox();
+        assert(bounds.width >= 44 && bounds.height >= 44, 'Every book tile is a 44px touch target');
+        assert(bounds.x >= 0 && bounds.x + bounds.width <= size.width, 'Book tile fits viewport');
+    }
     assert.match(await page.locator('#book-help').innerText(), /whole song catalog/);
     for (const {book: name, count} of groups.flatMap(group => group.books)) {
-        await book.selectOption(name);
+        await selectBook(name);
+        assert.equal(await book.locator('input:checked').count(), 1, 'Exactly one selected book');
         const expected = data.songs.filter(song => song.references.some(ref => ref.book === name));
         assert.equal(await page.locator('.song-card:visible').count(), count, name);
         assert.deepEqual(await page.locator('.song-card:visible h3 a').evaluateAll(links =>
@@ -35,16 +53,24 @@ module.exports = async function testFire(page, base, size, output) {
         assert.equal(await page.locator('#song-count').innerText(), count + ' of ' + data.songs.length + ' songs');
         assert.equal(await page.locator('#no-songs').isVisible(), count === 0);
     }
-    await book.focus();
-    assert(await book.evaluate(element => getComputedStyle(element).outlineStyle !== 'none'), 'Book has visible keyboard focus');
-    assert((await book.boundingBox()).height >= 44, 'Book retains a touch target');
-    await page.keyboard.press('Home');
-    await page.keyboard.press('ArrowDown');
-    await page.waitForFunction(() => document.querySelector('#book-filter').value === 'Genesis');
+    await selectBook('All books');
+    await query.focus();
+    await page.keyboard.press('Shift+Tab');
+    assert(await book.getByRole('radio', {name: 'All books', exact: true}).evaluate(element =>
+        element === document.activeElement), 'Tab returns to the selected radio');
+    assert(await book.locator('.book-tile:has(:focus-visible) .book-tile-face').evaluate(element =>
+        getComputedStyle(element).outlineStyle !== 'none'), 'Book has visible keyboard focus');
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await selectedBook(), 'Genesis', 'Native arrow-key selection');
     assert(await page.locator('#no-songs').isVisible(), 'Keyboard can choose a no-song book');
+    await page.keyboard.press('Tab');
+    assert(await query.evaluate(element => element === document.activeElement), 'Single radio group tab stop');
     await page.getByRole('button', {name: 'Clear filters', exact: true}).click();
-    assert.equal(await book.inputValue(), '');
-    await book.selectOption('James');
+    assert.equal(await selectedBook(), '');
+    await selectBook('James');
+    assert(await book.getByRole('radio', {name: 'James', exact: true}).isChecked());
+    assert(await book.locator('.book-tile:has(:checked) .book-tile-face').evaluate(element =>
+        getComputedStyle(element).backgroundColor === 'rgb(255, 138, 61)'), 'Selection is visibly highlighted');
     await query.fill('Jas. 1:3');
     await style.selectOption('electronic rock');
     assert.equal(await page.locator('.song-card:visible').count(), 1);
@@ -55,11 +81,15 @@ module.exports = async function testFire(page, base, size, output) {
     assert.equal(page.url(), filteredUrl, 'Enter does not submit/reload the filter form');
     assert.equal(await query.inputValue(), 'Jas. 1:3');
     assert.equal(await style.inputValue(), 'electronic rock');
-    assert.equal(await book.inputValue(), 'James');
+    assert.equal(await selectedBook(), 'James');
     assert.equal(await page.locator('.song-card:visible').count(), 1);
-    await book.selectOption('Ezekiel');
+    await selectBook('Ezekiel');
     assert.equal(await page.locator('.song-card:visible').count(), 0, 'Book and reference constraints combine');
-    await book.selectOption('James');
+    await selectBook('All books');
+    assert.equal(await query.inputValue(), 'Jas. 1:3', 'All clears only the book filter');
+    assert.equal(await style.inputValue(), 'electronic rock');
+    assert.equal(await page.locator('.song-card:visible').count(), 1);
+    await selectBook('James');
     await style.selectOption('dubstep');
     assert.equal(await page.locator('.song-card:visible').count(), 0);
     assert(await page.locator('#no-songs').isVisible());
@@ -67,7 +97,7 @@ module.exports = async function testFire(page, base, size, output) {
     await page.keyboard.press('Enter');
     assert.equal(await query.inputValue(), '');
     assert.equal(await style.inputValue(), '');
-    assert.equal(await book.inputValue(), '');
+    assert.equal(await selectedBook(), '');
     assert.equal(await page.locator('.song-card:visible').count(), data.songs.length);
     assert(!await page.locator('#no-songs').isVisible());
     await query.fill('Jer 29:7');
@@ -209,7 +239,7 @@ module.exports = async function testFire(page, base, size, output) {
     const closeBounds = await close.boundingBox();
     assert.equal(closeBounds.y, titleBounds.y, 'Close shares the compact title rail');
     const originalFrame = await frame.elementHandle();
-    await book.selectOption('1 Corinthians');
+    await selectBook('1 Corinthians');
     assert(await frame.evaluate((element, original) => element === original, originalFrame), 'Matching book preserves mounted player identity');
     assert(await frame.isVisible(), 'Matching book leaves player usable');
     await page.getByRole('button', {name: 'Clear filters', exact: true}).click();
@@ -264,7 +294,7 @@ module.exports = async function testFire(page, base, size, output) {
     assert.equal(requests.length, 2, 'Exactly one provider navigation per Play; metadata makes no requests');
     await cards.first().getByRole('button', {name: /^Play\b/}).click();
     await page.frameLocator('.song-card iframe').getByRole('button', {name: 'Provider control fixture'}).waitFor();
-    await book.selectOption('James');
+    await selectBook('James');
     assert.equal(await page.locator('iframe').count(), 0, 'Book filtering a playing card out removes its player');
     await page.getByRole('button', {name: 'Clear filters', exact: true}).click();
     assert(await cards.first().getByRole('button', {name: /^Play\b/}).isVisible());
@@ -292,12 +322,17 @@ module.exports = async function testFire(page, base, size, output) {
     // Mutate one actual record's metadata to exercise the editable unknown path.
     await page.route(base + '/word-made-fire/', async route => {
         const response = await route.fetch();
-        const html = (await response.text()).replace(/data-styles="[^"]*"/, 'data-styles="[]"');
+        const html = (await response.text()).replace(/data-styles="[^"]*"/, 'data-styles="[]"')
+            .replace(/data-references="[^"]*"/, 'data-references="[]"');
         await route.fulfill({response, body: html});
     });
     await page.goto(base + '/word-made-fire/');
     await page.getByLabel('Style', {exact: true}).selectOption('__unknown');
     assert.equal(await page.locator('.song-card:visible').count(), 1);
+    await selectBook('1 Corinthians');
+    assert.equal(await page.locator('.song-card:visible').count(), 0, 'Unknown references do not match a specific book');
+    await selectBook('All books');
+    assert.equal(await page.locator('.song-card:visible').count(), 1, 'All retains unknown references and other filters');
     await page.getByRole('button', {name: 'Clear filters', exact: true}).click();
     assert.equal(await page.locator('.song-card:visible').count(), data.songs.length);
     await page.unroute(base + '/word-made-fire/');

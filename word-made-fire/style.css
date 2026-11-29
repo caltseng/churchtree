@@ -49,6 +49,19 @@ input, select, button { font: inherit; color: #faf7f2; background: #171717; bord
 input, select { width: 100%; min-width: 0; }
 button, summary { cursor: pointer; }
 .song-filters p { flex-basis: 100%; margin: 0; }
+.book-picker { flex: 1 1 100%; min-width: 0; margin: 0; padding: 0; border: 0; }
+.book-picker legend { padding: 0; margin-bottom: 6px; }
+.book-group { margin-top: 12px; }
+.book-group > p { margin-bottom: 6px; }
+.book-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); gap: 8px; }
+.book-tile { position: relative; display: inline-block; min-width: 64px; cursor: pointer; }
+.book-tile input { min-height: 0; padding: 0; }
+.book-tile-face { display: flex; align-items: center; justify-content: center; gap: 4px; flex-wrap: wrap; min-height: 44px; padding: 4px; border: 1px solid #777; border-radius: 4px; background: #171717; font-size: .85rem; }
+.book-count { font-size: .7rem; color: #c7c2bb; }
+.book-tile:has(:checked) .book-tile-face { border-color: #ff8a3d; background: #ff8a3d; color: #000; font-weight: 700; }
+.book-tile:has(:checked) .book-count { color: #000; }
+.book-tile:has(:focus-visible) .book-tile-face { outline: 3px solid #ff8a3d; outline-offset: 3px; }
+.reset-filters { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 10px; }
 .song-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; padding: 0; list-style: none; }
 .song-card { position: relative; isolation: isolate; overflow: hidden; min-width: 0; align-self: start; padding: 12px; border: 1px solid #383838; border-radius: 6px; background: #101010; overflow-wrap: anywhere; font-size: .85rem; line-height: 1.4; }
 .song-card h3 { position: relative; z-index: 3; min-height: 44px; padding-right: 52px; margin: 0; font-size: 1rem; line-height: 1.25; }

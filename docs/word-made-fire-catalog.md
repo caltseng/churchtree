@@ -96,7 +96,13 @@ Reference matching respects exact chapters and overlapping verse ranges.
 
 The book filter uses the owner's supplied 66 names in canonical order, grouped
 as 39 Old Testament and 27 New Testament books, including **Song of Solomon**.
-Every book remains selectable, with zero-song books labelled "no songs".
+Each book is a native single-select radio tile with a recognizable abbreviated
+label, its full name as the accessible name and tooltip, and a whole-catalog
+count. Every book remains selectable, including zero-song books described as
+"no songs". The responsive grid keeps 44px touch targets and clearly highlights
+the selected tile. Tab enters the selected choice; arrow keys select adjacent
+books in canonical order. All clears only the book selection; the reset icon
+(accessible name and tooltip "Clear filters") resets all three filters.
 Counts are computed from actual `songs` references, not the separate requests;
 each song counts once per book even when it has multiple references in that book.
 The counts describe the whole catalog, not results after other filters.
