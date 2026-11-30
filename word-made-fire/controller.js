@@ -109,6 +109,7 @@ for (const card of cards) {
             reveal();
         }
     });
+    element.querySelector('.song-back').addEventListener('click', () => summary.click());
     const cover = element.querySelector('.song-cover');
     function hoverArtwork(event) {
         if (event.pointerType === 'touch' || !matchMedia('(hover: hover)').matches) return;
@@ -122,7 +123,8 @@ for (const card of cards) {
     element.addEventListener('pointerenter', hoverArtwork);
     element.addEventListener('pointermove', hoverArtwork);
     element.addEventListener('pointerleave', () => { hovered = false; reveal(); });
-    details.addEventListener('focusin', () => {
+    details.addEventListener('focusin', event => {
+        if (event.target === summary && !summary.matches(':focus-visible')) return;
         focused = true;
         suppressed = false;
         reveal();
