@@ -28,7 +28,7 @@ validatePages(pages);return pages.map(page=>`<a class="tool-card" data-id="${esc
 }
 const tiles=tilesFor(config.pages);
 let html=page(fs.readFileSync(path.join(root,'templates/home.html'),'utf8'),{
- title:'Main Branch · Explore history. Read the sources.',description:'Main Branch is a growing collection of maps, timelines and readers for exploring Christian history and its sources.',
+ title:'Main Branch · Christian living and learning, explored differently.',description:'Explore fresh ways to live and learn as a Christian through history, foundational texts, music and data.',
  prefix:'./',skipLabel:'Skip to explorations',showBrand:true,footerContent:'<p>A work in progress, built for clear explanations and traceable sources.</p>'
 }).replace('{{tiles}}',tiles);fs.writeFileSync(path.join(root,'index.html'),html);console.log('Built landing: '+config.pages.length+' exploration tiles.');
 const collection=page(fs.readFileSync(path.join(root,'templates/westminster-standards.html'),'utf8'),{

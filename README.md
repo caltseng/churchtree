@@ -1,7 +1,7 @@
 # Main Branch
 
-Main Branch is a growing collection of tools for exploring Christian history and
-its sources. The project began as ChurchTree; the public site is **Main Branch** at
+Main Branch is a growing collection of explorations in Christian living and
+learning through history, foundational texts, music and data. The project began as ChurchTree; the public site is **Main Branch** at
 **main-branch.com**. It is a static website, with no application server, database,
 or login required.
 
