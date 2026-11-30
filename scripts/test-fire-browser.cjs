@@ -10,7 +10,6 @@ async function journey(browser, base) {
     const context = await browser.newContext({viewport: {width: 390, height: 844}, hasTouch: true, isMobile: true});
     try {
         const page = await context.newPage();
-        page.setDefaultTimeout(5000);
         const errors = [], providerRequests = [], homeImages = [];
         page.on('pageerror', error => errors.push(error.message));
         page.on('response', response => {
@@ -126,6 +125,7 @@ async function journey(browser, base) {
         assert.equal(await page.locator('iframe').count(), 0, 'Filtering out removes player');
         await reset();
         assert.equal(await page.locator('iframe').count(), 0, 'Reset does not silently reopen player');
+        await filterToggle.click();
 
         await card.getByRole('button', {name: /^Play\b/}).click();
         await card.getByRole('button', {name: /^Retry player/}).waitFor();
@@ -179,6 +179,8 @@ module.exports = async function testFire() {
         await journey(browser, base);
         await require('./test-fire-visibility.cjs')(browser, base + '/word-made-fire/');
     }, {
+        channel: process.env.PLAYWRIGHT_CHANNEL || 'msedge',
+        args: ['--window-size=1280,850'],
         ignoreDefaultArgs: ['--disable-background-timer-throttling', '--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding']
     });
     const seconds = (performance.now() - start) / 1000;

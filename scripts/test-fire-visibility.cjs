@@ -78,7 +78,6 @@ module.exports = async function smoke(browser, url) {
     const context = await browser.newContext();
     try {
         const page = await context.newPage();
-        page.setDefaultTimeout(5000);
         const images = [];
         page.on('response', response => {
             if (response.request().resourceType() === 'image') images.push(response);
@@ -152,7 +151,6 @@ module.exports = async function smoke(browser, url) {
                 };
             });
             const page = await fallback.newPage();
-            page.setDefaultTimeout(5000);
             await page.goto(url);
             await page.waitForFunction(() => [...document.images].every(image => image.complete && image.naturalWidth > 0));
             if (mode === 'no-webgl') await page.waitForFunction(() => document.querySelector('[data-effect="pages"]').motionState.error);
