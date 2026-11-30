@@ -115,7 +115,7 @@ test('China reading groups preserve exactly the canonical roster; observations s
     const canonical = require('../china-history/data.cjs');
     const chapters = require('../china-history/reading.cjs');
     const evidence = require('../china-history/observations.cjs');
-    const validate = require('../china-history/validate-reading.cjs');
+    const validate = require('./validate-reading.cjs');
     validate(chapters, evidence, canonical);
     for (const mutate of [
         (c, e) => c[0].events.pop(),

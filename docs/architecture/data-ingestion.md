@@ -23,11 +23,11 @@ necessarily a sufficient history, and a citation ID is not itself evidence quali
    If a proposed date is unknown or only an arbitrary visual anchor, document that
    limitation and resolve its modeling before import; never invent a year merely
    to satisfy a validator. Origin context can be displayed outside the time scale.
-7. Run `npm run ci` against the rebuilt release. For a source-preview update, also
-   run the legacy PowerShell builder; never edit generated bundle text manually.
+7. Run `npm run ci` to rebuild and validate the release, including source previews;
+   never edit generated bundle text manually.
 8. Review the actual profile, branches and timeline at desktop/mobile sizes. Check
    for missing expected history and whether grouping hides records from discovery.
-9. Commit source and tracked generated outputs on a topic branch, push its PR,
+9. Commit source inputs and builders, not ignored generated outputs, on a topic branch, push its PR,
    inspect required CI and follow the protected deployment process.
 
 Adding a new node requires corresponding sources and relationships, an explicitly
