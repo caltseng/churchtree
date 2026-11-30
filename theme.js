@@ -33,6 +33,7 @@
     <div data-menu-home>
       <a href="#explore">All explorations</a>
       <button type="button" data-menu-settings>Settings <span aria-hidden="true">›</span></button>
+      <a href="https://calebtseng.com">About me</a>
     </div>
     <section data-menu-preferences aria-labelledby="appearance-title" hidden>
       <button type="button" data-menu-back>← Back to menu</button>
