@@ -3,7 +3,6 @@ const countryOutline=require('./country-outlines.cjs');
 const root=path.resolve(__dirname,'..');const config=JSON.parse(fs.readFileSync(path.join(root,'site.config.json'),'utf8'));
 const {esc}=require('../html-escape.js');
 const shell=require('./page-shell.cjs');
-const {createHash}=require('node:crypto');
 function page(template, {title, description, route = '', prefix = '../', skipLabel, footerContent, showBrand = false, brandHeading = false, skipTarget = 'explore'}) {
  const headerOptions={className:brandHeading?'explorer-header':'home-header',prefix,tagline:!brandHeading,brandHeading,skipTarget,skipLabel};
  return template.replace(/\{\{header\}\}\s*<!--HEADER-CONTENT-->([\s\S]*?)<!--HEADER-END-->/,(_,content)=>shell.header({...headerOptions,content}))
@@ -25,28 +24,13 @@ function validatePages(pages){
 const ids=new Set();for(const page of pages){if(ids.has(page.id))throw Error('Duplicate page ID '+page.id);ids.add(page.id);if(!/^[a-z0-9-]+\/$/.test(page.path))throw Error('Expected a relative page directory');}
 }
 function tilesFor(pages,prefix=''){
-validatePages(pages);return pages.map(page=>`<a class="tool-card" data-id="${esc(page.id)}" href="${prefix}${esc(page.path)}"><div class="card-preview ${esc(page.id)}">${page.id==='word-made-fire'?`<img src="${prefix}assets/word-made-fire/optimized/poster.png" width="256" height="256" alt="">`:page.id==='church-history'?history:page.id==='global-church'||countryIds.has(page.id)?globalPreview:page.id==='us-denominations'?affiliation:page.id==='westminster'?collectionPreview:page.id==='wcf'?reader:catechismPreview(page.title)}</div><div class="card-copy"><p class="eyebrow">${esc(page.kind)}</p><h3>${esc(page.title)}</h3><p>${esc(page.description)}</p><ul class="tags">${page.tags.map(tag=>`<li>${esc(tag)}</li>`).join('')}</ul><span class="card-action">${esc(page.action)} <span aria-hidden="true">→</span></span></div></a>`).join('\n');
+validatePages(pages);return pages.map(page=>`<a class="tool-card" data-id="${esc(page.id)}" href="${prefix}${esc(page.path)}"><div class="card-preview ${esc(page.id)}">${page.previewImage?`<img src="${prefix}${esc(page.previewImage)}" width="256" height="256" alt="">`:page.id==='church-history'?history:page.id==='global-church'||countryIds.has(page.id)?globalPreview:page.id==='us-denominations'?affiliation:page.id==='westminster'?collectionPreview:page.id==='wcf'?reader:catechismPreview(page.title)}</div><div class="card-copy"><p class="eyebrow">${esc(page.kind)}</p><h3>${esc(page.title)}</h3><p>${esc(page.description)}</p><ul class="tags">${page.tags.map(tag=>`<li>${esc(tag)}</li>`).join('')}</ul><span class="card-action">${esc(page.action)} <span aria-hidden="true">→</span></span></div></a>`).join('\n');
 }
 const tiles=tilesFor(config.pages);
 let html=page(fs.readFileSync(path.join(root,'templates/home.html'),'utf8'),{
  title:'Main Branch · Explore history. Read the sources.',description:'Main Branch is a growing collection of maps, timelines and readers for exploring Christian history and its sources.',
  prefix:'./',skipLabel:'Skip to explorations',showBrand:true,footerContent:'<p>A work in progress, built for clear explanations and traceable sources.</p>'
 }).replace('{{tiles}}',tiles);fs.writeFileSync(path.join(root,'index.html'),html);console.log('Built landing: '+config.pages.length+' exploration tiles.');
-const fireCatalog=require('./build-fire.cjs')(require('../word-made-fire/data.cjs'));
-const fire=fs.readFileSync(path.join(root,'templates/word-made-fire.html'),'utf8')
- .replace(/\{\{fire-asset:(books\.js|catalog\.js|controller\.js|style\.css|scene\.js|motion\.js)\}\}/g,(_,file)=>
-  file+'?v='+createHash('sha256').update(fs.readFileSync(path.join(root,'word-made-fire',file))).digest('hex'))
- .replace(/\{\{fire-image:(warm-pages\.webp|poster\.png|manifest\.json)\}\}/g,(_,file)=>
-  '../assets/word-made-fire/optimized/'+file+'?v='+createHash('sha256').update(fs.readFileSync(path.join(root,'assets/word-made-fire/optimized',file))).digest('hex'))
- .replace(/\{\{fire-(bookTiles|options|cards|count|verifiedOn|verifiedAt|playlistUrl|requests)\}\}/g,(_,key)=>fireCatalog[key])
- .replace('{{head}}',()=>shell.head({
-  title:'Word Made Fire',description:'Short Bible verses set to music. Listen to the Word Made Fire playlist.',
-  canonical:`https://${config.domain}/word-made-fire/`,siteName:'Word Made Fire',
-  icon:'assets/word-made-fire/optimized/poster.png',themeScript:false,brandStyles:false
- }))
- .replace('{{skip}}',()=>shell.skipLink('main','Skip to Word Made Fire'));
-fs.mkdirSync(path.join(root,'word-made-fire'),{recursive:true});
-fs.writeFileSync(path.join(root,'word-made-fire/index.html'),fire);
 const collection=page(fs.readFileSync(path.join(root,'templates/westminster-standards.html'),'utf8'),{
  title:'Westminster Standards · Main Branch',description:'Read the Westminster Confession of Faith, Shorter Catechism and Larger Catechism, with complete texts, document navigation and edition sources.',
  route:'westminster-standards/',skipLabel:'Skip to readings',footerContent:'<a href="../#explore">All explorations</a><p>Source and edition information accompanies each document.</p>'

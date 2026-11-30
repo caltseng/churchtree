@@ -89,6 +89,7 @@
     },
     {
       "id": "word-made-fire",
+      "previewImage": "assets/word-made-fire/optimized/poster.png",
       "title": "Word Made Fire",
       "path": "word-made-fire/",
       "kind": "Bible-verse music",
