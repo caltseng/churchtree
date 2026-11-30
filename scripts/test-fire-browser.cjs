@@ -88,6 +88,13 @@ async function journey(browser, base) {
 
         const details = card.locator('.song-details');
         const summary = details.locator('summary');
+        const relativeBounds = locator => locator.evaluate(element => {
+            const bounds = element.getBoundingClientRect();
+            const parent = element.closest('.song-card').getBoundingClientRect();
+            return {x: bounds.x - parent.x, y: bounds.y - parent.y, width: bounds.width, height: bounds.height};
+        });
+        const captionBounds = await relativeBounds(card.locator('.song-caption'));
+        const playBounds = await relativeBounds(card.locator('.open-player'));
         await summary.focus();
         await page.keyboard.press('Escape');
         await page.keyboard.press('Enter');
@@ -96,6 +103,8 @@ async function journey(browser, base) {
         assert(!await details.evaluate(element => element.open));
         await summary.tap();
         assert(await details.evaluate(element => element.open), 'Touch pins metadata');
+        assert.deepEqual(await relativeBounds(card.locator('.song-caption')), captionBounds, 'Notes do not move the permanent caption');
+        assert.deepEqual(await relativeBounds(card.locator('.open-player')), playBounds, 'Notes do not move Play');
         await summary.tap();
         assert(!await details.evaluate(element => element.open));
         await card.getByRole('button', {name: /^Play\b/}).focus();
@@ -110,6 +119,7 @@ async function journey(browser, base) {
         const identity = await frame.elementHandle();
         await summary.tap();
         await page.emulateMedia({reducedMotion: 'reduce'});
+        assert(await card.locator('h3 a').isVisible(), 'Source title remains available with notes and player open');
         assert(await frame.evaluate((element, original) => element === original, identity), 'Metadata and reduced motion preserve player identity');
         assert(await frame.isVisible());
         await reset();

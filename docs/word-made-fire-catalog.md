@@ -238,16 +238,16 @@ catalog filters and actual Suno iframe lifecycle remain unchanged.
 The selected Soundwave field replaces the decorative vinyl with twelve scalable
 CSS bars, behind each song's own verified Suno cover and scrollable liner notes. Only
 visible tiles animate; hidden tabs pause them and reduced motion is static.
-Each genuine cover still slides aside to reveal notes. There is no per-track
-invented artwork or playback-linked effect. The animated cover
-fills the complete production tile, not an internal metadata strip. The title
-links directly to the real song source; an integrated play-icon button opens
-the real Suno player. Title, Details and player controls remain above the moving
-background without moving or being covered.
-Hover anywhere on the tile or focus any tile control to reveal it; Enter/click/touch on Details pins or closes
+Each genuine cover occupies an unobstructed 4:3 artwork area above a solid black
+caption strip. Title, Scripture reference, genre, Details and the orange play-icon
+button stay in that strip, never over artwork. The subtle title source link opens
+the real song on Suno; Play opens the existing hosted player, not a new audio API.
+There is no invented per-track artwork or playback-linked effect.
+Hover the artwork or focus Details to reveal its reverse-side notes; Enter/click/touch on Details pins or closes
 it. Escape closes and returns metadata focus to Details; tapping outside closes.
 Keyboard users can focus and scroll long notes. Reduced motion shows the same
-notes immediately, without slide, rotation or any other transform.
+notes immediately, without slide, rotation or any other transform. The caption
+and player never flip, move with notes or get recreated.
 Disclosure changes neither card dimensions nor iframe identity. A one-shot
 15-second loading timeout offers Retry/Source without claiming a detected media
 failure; iframe load reports only that playback cannot be observed.

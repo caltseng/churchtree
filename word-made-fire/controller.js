@@ -109,20 +109,26 @@ for (const card of cards) {
             reveal();
         }
     });
-    element.addEventListener('pointerenter', event => {
+    const cover = element.querySelector('.song-cover');
+    function hoverArtwork(event) {
         if (event.pointerType === 'touch' || !matchMedia('(hover: hover)').matches) return;
-        hovered = true;
-        suppressed = false;
+        const bounds = cover.getBoundingClientRect();
+        const inside = event.clientY >= bounds.top && event.clientY < bounds.bottom;
+        if (inside === hovered) return;
+        hovered = inside;
+        if (inside) suppressed = false;
         reveal();
-    });
+    }
+    element.addEventListener('pointerenter', hoverArtwork);
+    element.addEventListener('pointermove', hoverArtwork);
     element.addEventListener('pointerleave', () => { hovered = false; reveal(); });
-    element.addEventListener('focusin', () => {
+    details.addEventListener('focusin', () => {
         focused = true;
         suppressed = false;
         reveal();
     });
-    element.addEventListener('focusout', event => {
-        focused = element.contains(event.relatedTarget);
+    details.addEventListener('focusout', event => {
+        focused = details.contains(event.relatedTarget);
         reveal();
     });
     detailClosers.set(element, closeDetails);
