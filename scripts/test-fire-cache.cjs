@@ -10,7 +10,7 @@ const root = process.env.CHURCHTREE_TEST_ROOT ? path.resolve(repo, process.env.C
 
 module.exports = async function testFireCache() {
     const html = fs.readFileSync(path.join(root, 'word-made-fire/index.html'), 'utf8');
-    const assets = new Map(['catalog.js', 'controller.js', 'style.css'].map(file => {
+    const assets = new Map(['books.js', 'catalog.js', 'controller.js', 'style.css'].map(file => {
         const content = fs.readFileSync(path.join(root, 'word-made-fire', file), 'utf8');
         const version = createHash('sha256').update(Buffer.from(content)).digest('hex');
         assert(html.includes(`"${file}?v=${version}"`), file + ' URL matches the published bytes');
@@ -76,10 +76,10 @@ delete FireCatalog.bookCounts;
             old = false;
             // Prove the unversioned responses are still cached after the deployment switches.
             assert.deepEqual(await page.evaluate(async () => Promise.all(
-                ['catalog.js', 'controller.js', 'style.css'].map(async file =>
+                ['books.js', 'catalog.js', 'controller.js', 'style.css'].map(async file =>
                     (await fetch(file, {cache: 'force-cache'})).text())
             )), [...legacy.values()]);
-            assert.equal(requests.length, 3, 'Warming and probing use the real HTTP cache, not route interception');
+            assert.equal(requests.length, assets.size, 'Warming and probing use the real HTTP cache, not route interception');
             await page.goto(base + '/word-made-fire/');
             await page.getByRole('button', {name: 'Filters', exact: true}).click();
             assert.deepEqual(requests.filter(url => url.includes('?')).sort(), [...assets].map(([file, content]) =>

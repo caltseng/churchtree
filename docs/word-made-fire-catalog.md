@@ -45,6 +45,16 @@ variants, remains unchanged in the internal catalog. No lyrics/license claim is 
 
 ## Owner edits
 
+### Book search definitions
+
+`word-made-fire/books.js` is the single source for the 66 canonical book names,
+tile abbreviations and legacy search aliases. Tiles, whole-catalog counts and
+reference search use these definitions. Every tile abbreviation matches the same
+songs as its full name, including numbered books, optional periods and chapter/
+verse ranges. `validate.cjs` keeps owner-brief and mapping validation build-only;
+the public catalog model contains no production-brief fields. One document
+pointerdown listener closes the filter panel and outside-card details.
+
 ### Song artwork
 
 On **2026-11-29T21:08:03.782Z**, the signed-out approved playlist DOM contained

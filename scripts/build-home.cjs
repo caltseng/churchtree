@@ -34,7 +34,7 @@ let html=page(fs.readFileSync(path.join(root,'templates/home.html'),'utf8'),{
 }).replace('{{tiles}}',tiles);fs.writeFileSync(path.join(root,'index.html'),html);console.log('Built landing: '+config.pages.length+' exploration tiles.');
 const fireCatalog=require('./build-fire.cjs')(require('../word-made-fire/data.cjs'));
 const fire=fs.readFileSync(path.join(root,'templates/word-made-fire.html'),'utf8')
- .replace(/\{\{fire-asset:(catalog\.js|controller\.js|style\.css|scene\.js|motion\.js)\}\}/g,(_,file)=>
+ .replace(/\{\{fire-asset:(books\.js|catalog\.js|controller\.js|style\.css|scene\.js|motion\.js)\}\}/g,(_,file)=>
   file+'?v='+createHash('sha256').update(fs.readFileSync(path.join(root,'word-made-fire',file))).digest('hex'))
  .replace(/\{\{fire-image:(warm-pages\.png)\}\}/g,(_,file)=>
   '../assets/brand/'+file+'?v='+createHash('sha256').update(fs.readFileSync(path.join(root,'assets/brand',file))).digest('hex'))

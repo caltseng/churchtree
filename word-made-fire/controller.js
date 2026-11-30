@@ -9,6 +9,7 @@ const cards = Array.from(document.querySelectorAll('.song-card')).map(element =>
     styles: JSON.parse(element.dataset.styles),
     timer: null
 }));
+const detailClosers = new Map();
 function closePlayer(card) {
     clearTimeout(card.timer);
     card.timer = null;
@@ -49,6 +50,9 @@ filterPanel.addEventListener('keydown', event => {
 });
 document.addEventListener('pointerdown', event => {
     if (!event.target.closest('.fire-dock')) setFiltersOpen(false);
+    for (const [element, closeDetails] of detailClosers) {
+        if (!element.contains(event.target)) closeDetails();
+    }
 });
 document.querySelector('.fire-dock').addEventListener('focusout', event => {
     if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setFiltersOpen(false);
@@ -121,9 +125,7 @@ for (const card of cards) {
         focused = element.contains(event.relatedTarget);
         reveal();
     });
-    document.addEventListener('pointerdown', event => {
-        if (!element.contains(event.target)) closeDetails();
-    });
+    detailClosers.set(element, closeDetails);
     element.addEventListener('keydown', event => {
         if (event.key === 'Escape' && details.open) {
             if (details.contains(document.activeElement)) summary.focus({preventScroll: true});

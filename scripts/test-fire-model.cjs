@@ -29,6 +29,27 @@ const expectedBooks = [
     'Matthew|Mark|Luke|John|Acts|Romans|1 Corinthians|2 Corinthians|Galatians|Ephesians|Philippians|Colossians|1 Thessalonians|2 Thessalonians|1 Timothy|2 Timothy|Titus|Philemon|Hebrews|James|1 Peter|2 Peter|1 John|2 John|3 John|Jude|Revelation'
 ].map(names => names.split('|'));
 const groups = catalog.bookCounts(data.songs);
+const definitions = require('../word-made-fire/books.js').groups.flatMap(group => group.books);
+const syntheticSongs = definitions.map(({book}) => ({
+    references: [{book, chapter: 1, start: 2, end: 4}], styles: ['rock']
+}));
+for (const {book, abbreviation} of definitions) {
+    const idsFor = (songs, query) => songs.map((song, index) => catalog.matches(song, query, '') ? index : -1).filter(index => index !== -1);
+    for (const songs of [data.songs, syntheticSongs]) {
+        for (const suffix of ['', ' 1', ' 1:3', ' 1:4-8']) {
+            assert.deepEqual(idsFor(songs, abbreviation + suffix), idsFor(songs, book + suffix), abbreviation + suffix);
+            assert.deepEqual(idsFor(songs, abbreviation.toUpperCase() + '.' + suffix), idsFor(songs, book + suffix), abbreviation + ' with period');
+        }
+    }
+    const ownSong = syntheticSongs.find(song => song.references[0].book === book);
+    assert(catalog.matches(ownSong, abbreviation.replaceAll(' ', '') + '1:3', 'rock', book), abbreviation + ' compact reference');
+    assert(!catalog.matches(ownSong, abbreviation + ' 1:4-2', 'rock'), 'Reversed range rejected');
+    assert(!catalog.matches(ownSong, abbreviation, 'jazz', book), 'Style restriction preserved');
+}
+assert(!/productionBrief|requestSource|suggestedTitle/.test(fs.readFileSync(path.join(__dirname, '../word-made-fire/catalog.js'), 'utf8')),
+    'Browser model excludes build-only owner brief validation');
+assert.equal((fs.readFileSync(path.join(__dirname, '../word-made-fire/controller.js'), 'utf8')
+    .match(/document\.addEventListener\('pointerdown'/g) || []).length, 1, 'Single outside-interaction listener');
 assert.deepEqual(groups.map(group => group.label), ['Old Testament', 'New Testament']);
 assert.deepEqual(groups.map(group => group.books.map(entry => entry.book)), expectedBooks, 'Exact supplied names and order');
 assert.deepEqual(groups.map(group => group.books.length), [39, 27]);
