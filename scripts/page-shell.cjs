@@ -1,5 +1,21 @@
 const {esc} = require('../html-escape.js');
 const {domain} = require('../site.config.json');
+const fs = require('node:fs');
+const path = require('node:path');
+const {createHash} = require('node:crypto');
+
+function asset(url, directory, root) {
+  if (/^(?:[a-z][\w+.-]*:|\/\/|#)/i.test(url)) return url;
+  const [pathname, fragment] = url.split('#');
+  const [filename, query = ''] = pathname.split('?');
+  if (!/\.(?:css|js|json|svg|png|jpe?g|webp|gif|ico|avif|woff2?)$/i.test(filename)) return url;
+  const file = filename.startsWith('/') ? path.join(root, decodeURIComponent(filename)) : path.resolve(directory, decodeURIComponent(filename));
+  if (!file.startsWith(root + path.sep)) throw new Error('Asset escapes site: ' + url);
+  const version = createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+  const params = new URLSearchParams(query);
+  params.set('v', version);
+  return filename + '?' + params.toString() + (fragment === undefined ? '' : '#' + fragment);
+}
 
 function head({title, description, canonical, prefix = '../', themeScript = true, siteName = 'Main Branch', icon = 'assets/brand/main-branch.svg', brandStyles = true}) {
   return `<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -31,4 +47,4 @@ function footer({className, content, prefix, showBrand = false, id, tag = 'foote
   return `<${tag}${className ? ` class="${esc(className)}"` : ''}${id ? ` id="${esc(id)}"` : ''}>${showBrand ? brand({prefix}) : ''}${content}</${tag}>`;
 }
 
-module.exports = {head, header, footer, skipLink, domain};
+module.exports = {head, header, footer, skipLink, domain, asset};

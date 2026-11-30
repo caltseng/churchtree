@@ -72,6 +72,7 @@ folders; no country names need to be added to the check command.
 | --- | --- |
 | Home and collection pages | `site.config.json`, `templates/home.html`, `templates/global-church.html`, `templates/westminster-standards.html`, `scripts/build-home.cjs` |
 | Church History | `templates/church-history.html`, `scripts/build-home.cjs`, root explorer CSS/JS, `timeline-model.js` and timeline renderers |
+| Word Made Fire | `templates/word-made-fire.html`, `scripts/build-fire.cjs`, `word-made-fire/` catalog and assets |
 | Country histories | Each country's `data.cjs`, `scripts/validate-country-history.cjs`, `scripts/build-country-history.cjs`, `templates/country-history.html`, shared `country-history/` assets |
 | U.S. denominations | `us-denominations/` canonical affiliation inputs, `data.cjs`, `build.cjs`, controller/view and CSS; [route documentation](../../us-denominations/README.md) |
 | Westminster readers | `westminster/content.json`, `westminster/build.cjs`, catechism inputs and `scripts/build-catechisms.cjs` |
@@ -86,6 +87,10 @@ serialization, and `escNullable` keeps missing explorer text empty.
 Page builders share `scripts/page-shell.cjs` for head metadata and header/footer
 partials. It owns the brand markup; each page supplies its canonical URL, skip
 target and page-specific controls. The one skip-link style is in `theme.css`.
+After all builders and public copies finish, `build-site.cjs` applies the shared
+`asset` helper to local URLs in every published HTML page and CSS dependency.
+The SHA-256 query versions describe published bytes, including generated bundles
+and the `/wcf/` route alias, rather than potentially stale source-preview output.
 
 Country controllers consume only `COUNTRY_HISTORY_DATA`. China also enables
 reading chapters and an Era navigator through its registry configuration.

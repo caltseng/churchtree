@@ -32,7 +32,7 @@ JavaScript; all song links remain available without scripts. Filters match confi
 references only; unconfirmed metadata stays visible when filters are cleared.
 Suno players load on request, with a direct listening link always available.
 Its source is `templates/word-made-fire.html`, styles are
-`word-made-fire/style.css`, and `scripts/build-home.cjs` generates its page.
+`word-made-fire/style.css`, and its own `scripts/build-fire.cjs` generates its page.
 See [catalog editing and source notes](docs/word-made-fire-catalog.md) to add songs
 or correct verse/style metadata.
 
@@ -125,6 +125,10 @@ canonical URL and skip target, and put page-specific controls in the template.
 Word Made Fire uses the shared metadata/skip helpers with its own identity and
 navigation, without the global appearance script or Main Branch lockup.
 The single skip-link style lives in `theme.css`.
+The release builder registers Fire independently and versions local asset URLs in
+every published page through `page-shell.cjs`'s `asset` helper. Versions are SHA-256
+hashes of the published bytes, applied after data generation and route copying;
+CSS dependencies are versioned before the stylesheets that reference them.
 
 ## Delivery and hosting
 

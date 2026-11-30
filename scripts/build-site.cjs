@@ -6,7 +6,7 @@ const readJSON = file => JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFE
 const {spawnSync}=require('child_process');
 const shell = require('./page-shell.cjs');
 const config = readJSON(path.join(repo, 'site.config.json'));
-for(const script of ['scripts/build-home.cjs','westminster/build.cjs','scripts/build-catechisms.cjs','us-denominations/build.cjs','scripts/build-country-history.cjs']) {
+for(const script of ['scripts/build-home.cjs','scripts/build-fire.cjs','westminster/build.cjs','scripts/build-catechisms.cjs','us-denominations/build.cjs','scripts/build-country-history.cjs']) {
   const result=spawnSync(process.execPath,[path.join(repo,script)],{stdio:'inherit'});
   if(result.status!==0)throw new Error('Page build failed: '+script);
 }
@@ -66,4 +66,34 @@ fs.writeFileSync(path.join(output, 'westminster/index.html'), `<!doctype html><h
 
 fs.writeFileSync(path.join(output, 'CNAME'), config.domain + '\n');
 fs.writeFileSync(path.join(output, '.nojekyll'), '');
+function files(directory) {
+  return fs.readdirSync(directory).flatMap(name => {
+    const file = path.join(directory, name);
+    return fs.statSync(file).isDirectory() ? files(file) : [file];
+  });
+}
+const published = files(output);
+// Version CSS dependencies before hashing their parent stylesheets in page URLs.
+const versionedCSS = new Set();
+function versionCSS(file, visiting = new Set()) {
+  if (versionedCSS.has(file)) return;
+  if (visiting.has(file)) throw new Error('Circular CSS dependency: ' + file);
+  visiting.add(file);
+  const text = fs.readFileSync(file, 'utf8').replace(/url\(\s*(["']?)([^"')\s]+)\1\s*\)/g, (_, quote, url) => {
+    if (!/^(?:[a-z][\w+.-]*:|\/\/|#)/i.test(url) && /\.css(?:[?#]|$)/i.test(url)) {
+      const clean = decodeURIComponent(url.split(/[?#]/)[0]);
+      versionCSS(clean.startsWith('/') ? path.join(output, clean) : path.resolve(path.dirname(file), clean), visiting);
+    }
+    return `url(${quote}${shell.asset(url, path.dirname(file), output)}${quote})`;
+  });
+  fs.writeFileSync(file, text);
+  visiting.delete(file);
+  versionedCSS.add(file);
+}
+for (const file of published.filter(file => file.endsWith('.css'))) versionCSS(file);
+for (const file of published.filter(file => file.endsWith('.html'))) {
+  const html = fs.readFileSync(file, 'utf8').replace(/\b(src|href|poster|data-layers)\s*=\s*(["'])([^"']+)\2/g,
+    (_, attribute, quote, url) => `${attribute}=${quote}${shell.asset(url.replaceAll('&amp;', '&'), path.dirname(file), output).replaceAll('&', '&amp;')}${quote}`);
+  fs.writeFileSync(file, html);
+}
 console.log(`Built dist/: ${data.nodes.length} nodes; website assets only.`);

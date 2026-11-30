@@ -4,6 +4,7 @@ const path = require('node:path');
 const {createHash} = require('node:crypto');
 const catalog = require('../word-made-fire/catalog.js');
 const imageManifest = require('../assets/word-made-fire/optimized/manifest.json');
+const shell = require('./page-shell.cjs');
 function bookTile(book, abbreviation, count) {
     if (!abbreviation) throw Error('Missing book abbreviation: ' + book);
     const countLabel = count ? count + (count === 1 ? ' song' : ' songs') : 'no songs';
@@ -43,7 +44,7 @@ return {
                 createHash('sha256').update(fs.readFileSync(path.join(__dirname, '..', derivative.file))).digest('hex') !== derivative.sha256) {
                 throw Error('Suno thumbnail does not match its source: ' + song.id);
             }
-            artwork = `<img class="song-artwork" src="../${derivative.file}?v=${derivative.sha256}" width="256" height="256" alt="${esc(song.title)} artwork from Suno" decoding="async">`;
+            artwork = `<img class="song-artwork" src="../${derivative.file}" width="256" height="256" alt="${esc(song.title)} artwork from Suno" decoding="async">`;
         }
         return `<li class="song-card" data-references="${esc(JSON.stringify(song.references))}" data-styles="${esc(JSON.stringify(song.styles))}">
 <div class="song-cover">${waves}<div class="song-front">
@@ -70,3 +71,22 @@ ${embed ? `<div class="song-player" id="player-${song.id}"></div><p class="playe
     }).join('\n')
 };
 };
+
+if (require.main === module) {
+    const root = path.resolve(__dirname, '..');
+    const values = module.exports(require('../word-made-fire/data.cjs'));
+    const html = fs.readFileSync(path.join(root, 'templates/word-made-fire.html'), 'utf8')
+        .replace(/\{\{fire-(\w+)\}\}/g, (_, key) => {
+            if (!Object.hasOwn(values, key)) throw new Error('Unknown Fire template field: ' + key);
+            return values[key];
+        })
+        .replace('{{head}}', () => shell.head({
+            title: 'Word Made Fire', description: 'Short Bible verses set to music. Listen to the Word Made Fire playlist.',
+            canonical: `https://${shell.domain}/word-made-fire/`, siteName: 'Word Made Fire',
+            icon: 'assets/word-made-fire/optimized/poster.png', themeScript: false, brandStyles: false
+        }))
+        .replace('{{skip}}', () => shell.skipLink('main', 'Skip to Word Made Fire'));
+    fs.mkdirSync(path.join(root, 'word-made-fire'), {recursive: true});
+    fs.writeFileSync(path.join(root, 'word-made-fire/index.html'), html);
+    console.log('Built Word Made Fire: ' + values.count + ' songs.');
+}
