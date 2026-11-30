@@ -66,8 +66,8 @@ state, bypass provider restrictions or connect decorative motion to guessed
 playback. Closing a player or filtering its card out removes the iframe.
 
 Live provider probes have returned HTTP 401 and media error 4 as well as successful
-streaming, so browser CI makes no availability guarantee. A loading timeout offers
-Retry/Source without claiming a detected media failure. If an embed is unusable,
+streaming, so browser CI makes no availability guarantee. Players show no status
+messages or Retry control; the direct song-title link remains available. If an embed is unusable,
 set `embed` to `null` and preserve the direct listening link rather than replacing
 it with a fake player. Check translation permissions separately before commercial
 publication; a requested translation is not a recording or licensing verification.
