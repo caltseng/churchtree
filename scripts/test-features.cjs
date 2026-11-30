@@ -27,10 +27,19 @@ async function openAppearance(page) {
  const trigger = page.getByRole('button', {name:'Site menu', exact:true});
  assert.equal(await trigger.count(), 1);
  assert.equal(await page.getByRole('button', {name:'Appearance', exact:true}).count(), 0);
+ const about = page.locator('#site-menu').getByRole('link', {name:'About me', exact:true, includeHidden:true});
+ assert(!await about.isVisible(),'About me stays inside the closed menu');
  await trigger.click();
  const dialog = page.getByRole('dialog', {name:'Site menu', exact:true});
+ assert(await about.isVisible(),'About me is available in the shared site menu');
+ assert.equal(await about.getAttribute('href'),'https://calebtseng.com');
+ await about.focus();
+ await page.keyboard.press('Tab');
+ await page.keyboard.press('Shift+Tab');
+ assert(await about.evaluate(element=>element===document.activeElement&&getComputedStyle(element).outlineStyle!=='none'),'About me has visible keyboard focus');
  await dialog.getByRole('button', {name:'Settings', exact:true}).click();
  assert(await page.getByRole('dialog', {name:'Settings', exact:true}).getByRole('heading', {name:'Appearance'}).isVisible());
+ assert(!await about.isVisible(),'Settings keeps the main menu links hidden');
  return trigger;
 }
 async function checkSkipLink(page,size,route) {
