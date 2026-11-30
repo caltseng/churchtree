@@ -247,6 +247,8 @@ Hover or focus the artwork to reveal its reverse-side notes; Enter or tapping th
 artwork/notes pins or closes them. The native disclosure retains a screen-reader
 Details label and visible keyboard focus, but has no visible text or button.
 Escape closes and returns metadata focus to the artwork; tapping outside closes.
+Without JavaScript, the native disclosure opens on artwork tap and closes by
+tapping its 44px top edge; the rest of the notes remains available for scrolling.
 Keyboard users can focus and scroll long notes. Reduced motion shows the same
 notes immediately, without slide, rotation or any other transform. The caption
 and player never flip, move with notes or get recreated.

@@ -95,6 +95,7 @@ button, summary { cursor: pointer; }
 @keyframes song-wave-flow { from { transform: scaleY(.5); opacity: .45; } to { transform: scaleY(1); opacity: .9; } }
 .song-card:has(details[open]) .song-front { visibility: hidden; pointer-events: none; }
 .song-details summary { position: absolute; inset: 0; z-index: 3; list-style: none; padding: 0; cursor: pointer; }
+.song-details[open] summary { bottom: auto; height: 44px; z-index: 5; }
 .song-details summary::-webkit-details-marker { display: none; }
 .song-details summary:focus-visible { outline: 2px solid #ff8a3d; outline-offset: -2px; }
 .song-details:has(summary:focus-visible) .song-back { outline: 2px solid #ff8a3d; outline-offset: -2px; }
