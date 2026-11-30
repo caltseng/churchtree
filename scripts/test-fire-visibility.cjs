@@ -175,7 +175,7 @@ module.exports = async function smoke(browser, url) {
         assert.equal(await page.locator('[data-effect="pages"]').getAttribute('data-rendered'), 'false');
     } finally { await context.close(); }
     for (const mode of ['no-js', 'reduced', 'no-webgl']) {
-        const fallback = await browser.newContext({javaScriptEnabled: mode !== 'no-js', reducedMotion: mode === 'reduced' ? 'reduce' : 'no-preference'});
+        const fallback = await browser.newContext({javaScriptEnabled: mode !== 'no-js', hasTouch: mode === 'no-js', reducedMotion: mode === 'reduced' ? 'reduce' : 'no-preference'});
         try {
             if (mode === 'no-webgl') await fallback.addInitScript(() => {
                 const getContext = HTMLCanvasElement.prototype.getContext;
@@ -193,6 +193,12 @@ module.exports = async function smoke(browser, url) {
             if (mode === 'no-js') {
                 assert(await page.locator('.song-card h3 a').first().isVisible(), 'Static listening links remain usable');
                 assert.equal(await page.locator('.open-player:visible').count(), 0, 'No inert player buttons without JavaScript');
+                const details = page.locator('.song-details').first();
+                const summary = details.locator('summary');
+                await summary.tap();
+                assert(await details.evaluate(element => element.open), 'Native artwork disclosure opens without JavaScript');
+                await summary.tap();
+                assert(!await details.evaluate(element => element.open), 'Native artwork disclosure remains touch-closeable without JavaScript');
             }
         } finally { await fallback.close(); }
     }
