@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const data = require('../word-made-fire/data.cjs');
 const catalog = require('../word-made-fire/catalog.js');
+const images = require('../assets/word-made-fire/optimized/manifest.json');
 module.exports = async function testFire(page, base, size, output) {
     const cards = page.locator('.song-card');
     assert.equal(await cards.count(), data.songs.length);
@@ -15,7 +16,7 @@ module.exports = async function testFire(page, base, size, output) {
         path: new URL(image.src).pathname, version: new URL(image.src).search,
         alt: image.alt, loaded: image.complete && image.naturalWidth > 100
     }))), data.songs.map(song => ({
-        path: '/' + catalog.artworkPath(song), version: '?v=' + song.artwork.sha256,
+        path: '/' + images.covers[song.id].file, version: '?v=' + images.covers[song.id].sha256,
         alt: song.title + ' artwork from Suno', loaded: true
     })), 'All 13 songs load their own genuine source artwork, not a generic or another track cover');
     const query = page.getByRole('searchbox', {name: 'Bible reference'});

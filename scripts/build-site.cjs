@@ -31,21 +31,17 @@ const bundle = '// Generated from local JSON sources. Do not edit by hand.\nwind
 fs.writeFileSync(path.join(output, 'data/data.js'), bundle);
 const allowed = new Set(config.publicExtensions);
 function copyPublic(source, destination) {
+  const relative = path.relative(repo, source).split(path.sep).join('/');
+  if (relative === 'assets/brand/logos' ||
+      /^assets\/brand\/(?:warm-pages|word-made-fire)\.png$/.test(relative) ||
+      /^assets\/word-made-fire\/[^/]+\.jpeg$/.test(relative)) return;
   const stat = fs.lstatSync(source);
   if (stat.isSymbolicLink()) throw new Error('Symlinks cannot be published: ' + source);
   if (stat.isDirectory()) {
     for (const child of fs.readdirSync(source).sort()) copyPublic(path.join(source, child), path.join(destination, child));
   } else if (allowed.has(path.extname(source))) {
     fs.mkdirSync(path.dirname(destination), { recursive: true });
-    if (path.extname(source) === '.html' && path.relative(repo, source).split(path.sep).slice(0, 3).join('/') === 'assets/brand/logos') {
-      const text = fs.readFileSync(source, 'utf8');
-      const title = text.match(/<title>([^<]+)<\/title>/)?.[1];
-      if (!title || !text.includes('<style>') || !text.includes('<body><main>')) throw new Error('Invalid logo-study page structure: ' + source);
-      const route = path.relative(repo, source).split(path.sep).join('/');
-      fs.writeFileSync(destination, text.replace(/<head>[\s\S]*?(?=<style>)/, () =>
-        '<head>' + shell.head({title, description: 'Main Branch identity design-study archive.', canonical: `https://${config.domain}/${route.endsWith('/index.html') ? route.slice(0, -10) : route}`, prefix: '../../../', themeScript: false}))
-        .replace('<body><main>', () => '<body>' + shell.skipLink('main', 'Skip to logo studies') + '<main id="main" tabindex="-1">'));
-    } else fs.copyFileSync(source, destination);
+    fs.copyFileSync(source, destination);
   }
 }
 for (const name of fs.readdirSync(repo).sort()) if (fs.statSync(path.join(repo, name)).isFile() && ['.html', '.css', '.js', '.svg', '.png', '.ico', '.webmanifest'].includes(path.extname(name))) copyPublic(path.join(repo, name), path.join(output, name));
@@ -53,6 +49,7 @@ for (const name of config.publicDirectories) {
   if (!name || name.startsWith('.') || path.resolve(repo, name) !== path.join(repo, name) || name.includes('..')) throw new Error('Invalid public directory: ' + name);
   if (fs.existsSync(path.join(repo, name))) copyPublic(path.join(repo, name), path.join(output, name === 'westminster' ? 'wcf' : name));
 }
+copyPublic(path.join(repo, 'assets/brand/logos/main-branch.svg'), path.join(output, 'assets/brand/main-branch.svg'));
 // Route inputs and build tooling live beside the page but are never copied recursively.
 const countryFiles = config.countryHistories.flatMap(country => ['index.html', 'public-data.js'].map(file => country.path + file));
 for (const name of [...config.publicFiles || [], ...countryFiles]) {

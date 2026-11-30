@@ -1,7 +1,7 @@
 const {esc} = require('../html-escape.js');
 const {domain} = require('../site.config.json');
 
-function head({title, description, canonical, prefix = '../', themeScript = true, siteName = 'Main Branch', icon = 'assets/brand/logos/main-branch.svg', brandStyles = true}) {
+function head({title, description, canonical, prefix = '../', themeScript = true, siteName = 'Main Branch', icon = 'assets/brand/main-branch.svg', brandStyles = true}) {
   return `<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(description)}">
 <meta name="application-name" content="${esc(siteName)}"><meta property="og:site_name" content="${esc(siteName)}">
@@ -12,7 +12,7 @@ ${brandStyles ? `<link rel="stylesheet" href="${esc(prefix)}brand.css">` : ''}`;
 }
 
 function brand({prefix = '../', tagline = false} = {}) {
-  return `<a class="main-branch-brand" href="${esc(prefix)}" aria-label="Main Branch home"><img class="main-branch-symbol" src="${esc(prefix)}assets/brand/logos/main-branch.svg" width="44" height="44" alt=""><span class="main-branch-copy">Main Branch${tagline ? '<small>HISTORY · IDEAS · SOURCES</small>' : ''}</span></a>`;
+  return `<a class="main-branch-brand" href="${esc(prefix)}" aria-label="Main Branch home"><img class="main-branch-symbol" src="${esc(prefix)}assets/brand/main-branch.svg" width="44" height="44" alt=""><span class="main-branch-copy">Main Branch${tagline ? '<small>HISTORY · IDEAS · SOURCES</small>' : ''}</span></a>`;
 }
 
 function skipLink(target, label) {
