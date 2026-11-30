@@ -48,8 +48,8 @@ for (const name of fs.readdirSync(repo).sort()) if (fs.statSync(path.join(repo, 
 for (const name of config.publicDirectories) {
   if (!name || name.startsWith('.') || path.resolve(repo, name) !== path.join(repo, name) || name.includes('..')) throw new Error('Invalid public directory: ' + name);
   if (fs.existsSync(path.join(repo, name))) copyPublic(path.join(repo, name), path.join(output, name === 'westminster' ? 'wcf' : name));
+  if (name === 'assets') copyPublic(path.join(repo, 'assets/brand/logos/main-branch.svg'), path.join(output, 'assets/brand/main-branch.svg'));
 }
-copyPublic(path.join(repo, 'assets/brand/logos/main-branch.svg'), path.join(output, 'assets/brand/main-branch.svg'));
 // Route inputs and build tooling live beside the page but are never copied recursively.
 const countryFiles = config.countryHistories.flatMap(country => ['index.html', 'public-data.js'].map(file => country.path + file));
 for (const name of [...config.publicFiles || [], ...countryFiles]) {
