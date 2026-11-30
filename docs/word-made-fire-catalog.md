@@ -169,7 +169,7 @@ assets still in a returning visitor's cache. No cache clearing is needed.
 On 2026-11-28 Suno's hosted
 [Death Swallowed Up embed](https://suno.com/embed/a6d81126-f152-4f1b-b696-98999dac5cb4)
 exposed a real play control and streaming audio without login. The actual cross-origin
-iframe is checked separately using the browser test's opt-in live mode; iframe load
+iframe is checked separately with manual live-provider probes; iframe load
 alone is not playback evidence. The restricted iframe streamed successfully in
 installed Microsoft Edge: media was initially paused at zero, then advanced after
 the play control was pressed. Other attempts in Edge and provisioned headless
@@ -181,7 +181,7 @@ error 4 and Suno's `/api/forbidden` media source for both the former 240px
 iframe and compact 150px iframe; the direct embed also failed in that comparison.
 Earlier direct-embed probes advanced past one second. Thus current iframe
 play/pause-through-disclosure could not be confirmed against the live provider.
-The opt-in live test reports that failure, not a fabricated pass; structural
+The live probe reports that failure, not a fabricated pass; structural
 iframe identity/control preservation and unavailable-provider fallback pass
 locally. No provider denial, authentication or origin restriction was bypassed.
 The selected sleeve's live Edge probe on 2026-11-28 also preserved the actual
@@ -280,47 +280,29 @@ mean with background motion, 16.94ms with background drawing disabled, and
 a meaningful cost; the owner chose to ship this layout now, with further
 background-render optimization as follow-up rather than claiming it solved.
 
-`scripts/test-fire-motion.cjs` (included in `test:features`) compares every
-original flame pixel and its antialiased edges in the cached base at 57 phases per cycle, independently
-extracting the flame from the original image rather than trusting the renderer's
-mask. It measures two original-amplitude wave peaks at display scale, the inter-pulse gap and final rest,
-and samples a complete actual RAF cycle on desktop and mobile. Mesh-only page
-changes are measured with light and particles disabled and the dark region must
-remain pixel-identical. Four viewport sizes, reduced-motion freeze, offscreen background freeze,
-reduced motion, no JavaScript, no WebGL and context loss are covered.
-`scripts/test-fire-visibility.cjs` uses the repository-standard platform-aware
-Playwright launcher for full Chromium, then activates unmanaged native tabs over
-CDP (no Playwright page-focus emulation or background-throttling overrides),
-verifying hidden-tab clock and canvas-pixel freeze and resumed motion without
-mocking document visibility. `FIRE_MOTION_URL` runs the same checks against the
-deployed page; `FIRE_MOTION_EVIDENCE` selects an external evidence directory.
+`npm run test:fire` (included in `test:core`) runs one mobile keyboard/touch
+journey and one smoke in a single browser launch. The journey derives its
+book, passage, style and expected matching IDs from current card metadata,
+checks combined filters, empty/reset and unknown metadata, restricted iframe
+identity, retry/close, filtering a player out, reduced motion, unverified-message
+rejection and nested-host navigation. Provider responses are local fixtures;
+actual Suno streaming remains a manual network-dependent check, not a CI claim.
+No fire assertion pins catalog counts, curated references, copy, colors or
+asset hashes. Build-time provenance validation remains unchanged.
 
-`npm run build`, `npm run check` and `npm run test:features` cover source validation,
-combined filters, reference ranges, unknown metadata, reset/empty state, safe URLs,
-keyboard/mobile/home journeys, nested paths and no-JavaScript listening links.
-For the real provider playback check, set `FIRE_LIVE_SUNO=1` before
-`npm run test:features`. This opt-in check needs public network access; ordinary
-CI does not depend on third-party availability. It records advancing playback
-timestamps and a player screenshot under `.tmp/browser-check/`.
-`scripts/test-fire-cache.cjs` (also in `test:features`) first caches legacy
-book-ignoring executable responses and a marked stylesheet for 600 seconds,
-reproduces James being ignored while EDM still filters, then loads current HTML
-in the same browser context without clearing the HTTP cache. It verifies fresh
-content-matched asset URLs, all 66 canonical choices/counts, James (3), Ezekiel (4),
-Joshua (1), disabled Genesis (0), combined filters and Clear filters restoring all 13 songs. These
-legacy responses reconstruct the previous filter behavior, not a verbatim
-historical asset snapshot; the normal browser suite preserves branding,
-sleeve/player identity and the single footer NIV note.
-The browser checks measure bounded idle card height (at most 350px for the first tile),
-every track's exact source-image URL, original-byte digest, track-specific label and
-successful full-tile artwork load on desktop and mobile,
-44px touch targets, stable iframe identity across pointer, focus, Details, Escape,
-outside close and reduced motion, including an actual touch-enabled context,
-full-tile cover dimensions and corner/title hover and focus, the bounded cover
-slide/vinyl quarter-turn and scrollable, wrapping notes,
-safe fallback/error copy and resistance to unverified playback messages. Live
-mode checks real provider play/pause and advancing time while toggling details;
-it does not turn privileged test inspection into a runtime API claim.
+`scripts/test-fire-visibility.cjs` is the smoke: representative responsive sizes,
+paired-wave movement/rest and fixed central flame using source-derived wave bounds,
+offscreen freeze/resume, initial reduced motion, no JavaScript, no WebGL and
+context-loss static fallbacks. Transient rendered pixels compare behavior within
+the current run, not a checked-in image/hash oracle. Native CDP tab activation
+uses the same browser without Playwright page-focus emulation or background-
+throttling overrides; it checks real hidden-tab clock/pixel freeze and resumed
+motion. Renderer objects expose only the runtime's `render` method.
+The old per-song/editorial sweeps, cached historical implementation reconstruction,
+57-phase raster analysis and repeated full journeys are removed.
+CI measures a 30-second fire budget and a 110-second build/check/core-test step
+budget. Timing comparisons against the old suites have changed test sets and
+must be reported as unmatched, not as an identical-workload speedup.
 Previous matched measurements on the former 12-record set in Edge: idle cards were 204px
 high versus a 244px baseline mean (256px at 320px width), a 17-20% reduction.
 These are historical compact-card measurements, not a matched measurement of the

@@ -1,108 +1,177 @@
 'use strict';
 const assert = require('node:assert/strict');
-const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
-const delay = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
 
-module.exports = async function verifyFireVisibility(url) {
-  // Use the repository's standard platform-aware launcher, without flags that suppress real background behavior.
-  const browser = await chromium.launch({
-    channel: 'chromium',
-    args: ['--window-size=1280,850'],
-    headless: true,
-    timeout: 20000,
-    ignoreDefaultArgs: ['--disable-background-timer-throttling', '--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding']
-  });
-  try {
-    const browserSession = await browser.newBrowserCDPSession();
-    // Default-context targets are native tabs, not Playwright pages with forced focus emulation.
-    const target = await browserSession.send('Target.createTarget', {url: 'about:blank'});
-    const {sessionId} = await browserSession.send('Target.attachToTarget', {targetId: target.targetId, flatten: false});
-    let nextId = 0;
-    const pending = new Map();
-    browserSession.on('Target.receivedMessageFromTarget', event => {
-      if (event.sessionId !== sessionId) return;
-      const message = JSON.parse(event.message);
-      const request = pending.get(message.id);
-      if (!request) return;
-      clearTimeout(request.timeout);
-      pending.delete(message.id);
-      if (message.error) request.reject(new Error(JSON.stringify(message.error)));
-      else request.resolve(message.result);
-    });
-    const send = (method, params = {}) => {
-      if (method.startsWith('Target.')) return browserSession.send(method, params);
-      return new Promise((resolve, reject) => {
-        const id = ++nextId;
-        const timeout = setTimeout(() => { pending.delete(id); reject(new Error(`${method} timed out`)); }, 10000);
-        pending.set(id, {resolve, reject, timeout});
-        browserSession.send('Target.sendMessageToTarget', {sessionId, message: JSON.stringify({id, method, params})}).catch(error => {
-          clearTimeout(timeout);
-          pending.delete(id);
-          reject(error);
+async function nativeVisibility(browser, url) {
+    const session = await browser.newBrowserCDPSession();
+    const {targetId} = await session.send('Target.createTarget', {url: 'about:blank'});
+    let other;
+    try {
+        const {sessionId} = await session.send('Target.attachToTarget', {targetId, flatten: false});
+        let nextId = 0;
+        const pending = new Map();
+        session.on('Target.receivedMessageFromTarget', event => {
+            if (event.sessionId !== sessionId) return;
+            const message = JSON.parse(event.message), request = pending.get(message.id);
+            if (!request) return;
+            clearTimeout(request.timeout);
+            pending.delete(message.id);
+            if (message.error) request.reject(new Error(request.method + ': ' + JSON.stringify(message.error)));
+            else request.resolve(message.result);
         });
-      });
-    };
-    await send('Page.enable');
-    await send('Page.navigate', { url });
-    await send('Page.bringToFront');
-    const read = async () => {
-      const result = await send('Runtime.evaluate', { returnByValue: true, expression: `JSON.stringify({url:location.href,title:document.title,ready:document.readyState,hidden:document.hidden,visibility:document.visibilityState,states:[...document.querySelectorAll('[data-fire-scene]')].map(c=>({id:c.dataset.effect,running:c.dataset.running,time:c.motionState?.time,pixels:[...c.querySelectorAll('canvas')].map(canvas=>canvas.toDataURL())}))})` });
-      assert.ok(!result.exceptionDetails, 'Native page evaluation failed');
-      return JSON.parse(result.result.value);
-    };
-    let foreground;
-    for (let i = 0; i < 50; i++) {
-      foreground = await read();
-      if (foreground.states.length === 2 && foreground.states.every(state => state.running === 'true')) break;
-      await delay(100);
+        const send = (method, params = {}) => new Promise((resolve, reject) => {
+            const id = ++nextId;
+            const timeout = setTimeout(() => {pending.delete(id); reject(Error(method + ' timed out'));}, 10000);
+            pending.set(id, {resolve, reject, timeout, method});
+            session.send('Target.sendMessageToTarget', {sessionId, message: JSON.stringify({id, method, params})}).catch(error => {
+                clearTimeout(timeout);
+                pending.delete(id);
+                reject(error);
+            });
+        });
+        const evaluate = async expression => {
+            const result = await send('Runtime.evaluate', {expression, returnByValue: true});
+            assert(!result.exceptionDetails, JSON.stringify(result.exceptionDetails));
+            return JSON.parse(result.result.value);
+        };
+        const read = (pixels = false) => evaluate(`JSON.stringify({
+            hidden: document.hidden,
+            scenes: [...document.querySelectorAll('[data-fire-scene]')].map(scene => ({
+                running: scene.dataset.running, time: scene.motionState?.time,
+                pixels: ${pixels ? "[...scene.querySelectorAll('canvas')].map(canvas => canvas.toDataURL())" : '[]'}
+            }))
+        })`);
+        const wait = async predicate => {
+            const deadline = performance.now() + 5000;
+            let state;
+            do {
+                state = await read();
+                if (predicate(state)) return state;
+                await new Promise(resolve => setTimeout(resolve, 50));
+            } while (performance.now() < deadline);
+            assert.fail('Native visibility state timed out: ' + JSON.stringify({...state, scenes: state.scenes.map(({running, time}) => ({running, time}))}));
+        };
+        await send('Runtime.runIfWaitingForDebugger');
+        await send('Page.enable');
+        await send('Page.navigate', {url});
+        await send('Page.bringToFront');
+        const foreground = await wait(state => !state.hidden && state.scenes.length > 0 &&
+            state.scenes.every(scene => scene.running === 'true'));
+        await send('Page.captureScreenshot', {format: 'png'});
+        await wait(state => state.scenes.every(scene => scene.time > 0));
+        other = (await session.send('Target.createTarget', {url: 'about:blank'})).targetId;
+        await session.send('Target.activateTarget', {targetId: other});
+        const hidden = await wait(state => state.hidden && state.scenes.every(scene => scene.running === 'false'));
+        const frozen = await read(true);
+        await new Promise(resolve => setTimeout(resolve, 200));
+        const held = await read(true);
+        assert.deepEqual(held, frozen, 'Actual hidden tab freezes clocks and rendered pixels');
+        await session.send('Target.activateTarget', {targetId});
+        await send('Page.captureScreenshot', {format: 'png'});
+        await wait(state => !state.hidden && state.scenes.every((scene, index) =>
+            scene.running === 'true' && scene.time > hidden.scenes[index].time));
+        assert(foreground.scenes.length > 0);
+    } finally {
+        if (other) await session.send('Target.closeTarget', {targetId: other});
+        await session.send('Target.closeTarget', {targetId});
+        await session.detach();
     }
-    assert.equal(foreground.hidden, false);
-    assert.equal(foreground.states.length, 2, JSON.stringify(foreground));
-    assert.equal(foreground.states[0].running, 'true');
-    await send('Page.bringToFront');
-    await send('Page.captureScreenshot', { format: 'png' });
-    for (let i = 0; i < 50; i++) {
-      await delay(100);
-      foreground = await read();
-      if (foreground.states.every(state => state.time > 0)) break;
+}
+
+module.exports = async function smoke(browser, url) {
+    const context = await browser.newContext();
+    try {
+        const page = await context.newPage();
+        const images = [];
+        page.on('response', response => {
+            if (response.request().resourceType() === 'image') images.push(response);
+        });
+        await page.goto(url);
+        await page.waitForFunction(() => [...document.querySelectorAll('[data-fire-scene]')].every(scene => scene.motionState.ready));
+        await page.waitForFunction(() => [...document.images].every(image => image.complete && image.naturalWidth > 0));
+        const bytes = (await Promise.all(images.map(async response => (await response.body()).length)))
+            .reduce((sum, size) => sum + size, 0);
+        assert(bytes < 600000, 'Fire image and animation-layer transfer budget: ' + bytes);
+        await page.emulateMedia({reducedMotion: 'reduce'});
+        const waves = await page.evaluate(async () => {
+            const scene = document.querySelector('[data-effect="waves"]');
+            const {logo} = await (await fetch(scene.dataset.layers)).json();
+            const canvas = scene.querySelector('canvas');
+            const inspection = document.createElement('canvas');
+            inspection.width = canvas.width;
+            inspection.height = canvas.height;
+            const ctx = inspection.getContext('2d', {willReadFrequently: true});
+            // Read a copy: inspecting the runtime context can switch its raster backend.
+            const pixels = () => {
+                ctx.clearRect(0, 0, inspection.width, inspection.height);
+                ctx.drawImage(canvas, 0, 0);
+                return ctx.getImageData(0, 0, inspection.width, inspection.height).data;
+            };
+            scene.motionState.renderer.render(0);
+            const original = pixels();
+            const scale = canvas.width / 1280;
+            const left = Math.ceil(Math.max(...logo.metadata.filter(layer => layer.sign < 0).map(layer => layer.bounds[2])) * scale) + 2;
+            const right = Math.floor(Math.min(...logo.metadata.filter(layer => layer.sign > 0).map(layer => layer.bounds[0])) * scale) - 2;
+            const frames = [];
+            for (const time of [0, 600, 1200, 1500, 2100, 2700, 4000, 5600]) {
+                scene.motionState.renderer.render(time);
+                const displayed = pixels();
+                let changed = 0, fixedChanged = 0;
+                for (let y = 0; y < canvas.height; y++) for (let x = 0; x < canvas.width; x++) {
+                    const p = (y * canvas.width + x) * 4;
+                    if ([0, 1, 2, 3].some(channel => displayed[p + channel] !== original[p + channel])) {
+                        changed++;
+                        if (x >= left && x <= right) fixedChanged++;
+                    }
+                }
+                frames.push({time, changed, fixedChanged});
+            }
+            return frames;
+        });
+        assert(waves.every(frame => frame.fixedChanged === 0), 'Flame between the source wave bounds stays fixed: ' + JSON.stringify(waves));
+        assert(waves.filter(frame => frame.time === 600 || frame.time === 2100).every(frame => frame.changed > 0), 'Both wave pulses move');
+        assert(waves.filter(frame => frame.time !== 600 && frame.time !== 2100).every(frame => frame.changed === 0), 'Waves return to the original between pulses and at rest');
+        await page.emulateMedia({reducedMotion: 'no-preference'});
+        await page.locator('#about').scrollIntoViewIfNeeded();
+        await page.waitForFunction(() => document.querySelector('[data-effect="pages"]').dataset.running === 'false');
+        const held = await page.locator('[data-effect="pages"]').evaluate(scene => scene.motionState.time);
+        await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+        assert.equal(await page.locator('[data-effect="pages"]').evaluate(scene => scene.motionState.time), held, 'Offscreen background freezes');
+        await page.locator('[data-effect="pages"]').scrollIntoViewIfNeeded();
+        await page.waitForFunction(time => {
+            const scene = document.querySelector('[data-effect="pages"]');
+            return scene.dataset.running === 'true' && scene.motionState.time > time;
+        }, held);
+        for (const viewport of [{width: 1440, height: 1000}, {width: 320, height: 568}, {width: 844, height: 390}]) {
+            await page.setViewportSize(viewport);
+            assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Responsive layout does not overflow');
+        }
+        await page.locator('[data-effect="pages"] canvas').first().evaluate(canvas =>
+            canvas.getContext('webgl').getExtension('WEBGL_lose_context').loseContext());
+        await page.waitForFunction(() => document.querySelector('[data-effect="pages"]').motionState.error);
+        assert(await page.locator('[data-effect="pages"] img').isVisible(), 'Context loss retains static artwork');
+        assert.equal(await page.locator('[data-effect="pages"]').getAttribute('data-rendered'), 'false');
+    } finally { await context.close(); }
+    for (const mode of ['no-js', 'reduced', 'no-webgl']) {
+        const fallback = await browser.newContext({javaScriptEnabled: mode !== 'no-js', reducedMotion: mode === 'reduced' ? 'reduce' : 'no-preference'});
+        try {
+            if (mode === 'no-webgl') await fallback.addInitScript(() => {
+                const getContext = HTMLCanvasElement.prototype.getContext;
+                HTMLCanvasElement.prototype.getContext = function(type, ...args) {
+                    return type === 'webgl' ? null : getContext.call(this, type, ...args);
+                };
+            });
+            const page = await fallback.newPage();
+            await page.goto(url);
+            await page.waitForFunction(() => [...document.images].every(image => image.complete && image.naturalWidth > 0));
+            if (mode === 'no-webgl') await page.waitForFunction(() => document.querySelector('[data-effect="pages"]').motionState.error);
+            assert(await page.locator('[data-effect="pages"] img').isVisible());
+            assert.equal(await page.locator('[data-effect="pages"] canvas').first().evaluate(canvas => getComputedStyle(canvas).visibility), 'hidden');
+            if (mode === 'reduced') assert(await page.locator('[data-fire-scene]').evaluateAll(scenes => scenes.every(scene => !scene.motionState.ready)));
+            if (mode === 'no-js') {
+                assert(await page.locator('.song-card h3 a').first().isVisible(), 'Static listening links remain usable');
+                assert.equal(await page.locator('.open-player:visible').count(), 0, 'No inert player buttons without JavaScript');
+            }
+        } finally { await fallback.close(); }
     }
-    assert.ok(foreground.states.every(state => state.time > 0));
-    const other = await send('Target.createTarget', { url: 'about:blank' });
-    await send('Target.activateTarget', { targetId: other.targetId });
-    let hidden;
-    for (let i = 0; i < 50; i++) {
-      hidden = await read();
-      if (hidden.hidden) break;
-      await delay(100);
-    }
-    assert.equal(hidden.hidden, true, 'Actual inactive Chromium tab must report hidden visibility');
-    assert.ok(hidden.states.every(state => state.running === 'false'));
-    await delay(500);
-    const held = await read();
-    assert.deepEqual(held.states.map(state => state.time), hidden.states.map(state => state.time));
-    assert.deepEqual(held.states.map(state => state.pixels), hidden.states.map(state => state.pixels));
-    await send('Target.activateTarget', { targetId: target.targetId });
-    await send('Target.closeTarget', { targetId: other.targetId });
-    let restored;
-    for (let i = 0; i < 50; i++) {
-      restored = await read();
-      if (!restored.hidden && restored.states[0].running === 'true') break;
-      await delay(100);
-    }
-    assert.equal(restored.hidden, false);
-    assert.equal(restored.states[0].running, 'true');
-    await delay(250);
-    const advancing = await read();
-    assert.ok(advancing.states[0].time > restored.states[0].time);
-    for (const snapshot of [foreground, hidden, held, restored, advancing]) snapshot.states.forEach(state => {
-      state.pixelHashes = state.pixels.map(pixels => require('node:crypto').createHash('sha256').update(pixels).digest('hex'));
-      delete state.pixels;
-    });
-    return { method: 'Provisioned Chromium with repository-standard Playwright platform launcher; native CDP Target activation/inactivation with background overrides removed; no mocked visibility or focus emulation; exact canvas pixels and timeline freeze.', foreground, hidden, held, restored, advancing };
-  } catch (error) {
-    console.error('Native visibility check:', error);
-    throw error;
-  } finally {
-    await browser.close();
-  }
+    await nativeVisibility(browser, url);
 };

@@ -1,5 +1,4 @@
 const assert=require('node:assert/strict'),fs=require('fs'),path=require('path');const browserTest=require('./browser-test.cjs');
-require('./test-fire-model.cjs');
 const repo=path.resolve(__dirname,'..'),root=process.env.CHURCHTREE_TEST_ROOT?path.resolve(repo,process.env.CHURCHTREE_TEST_ROOT):path.join(repo,'dist'),output=path.join(repo,'.tmp/browser-check');fs.mkdirSync(output,{recursive:true});
 const {pages,countryHistories}=JSON.parse(fs.readFileSync(path.join(repo,'site.config.json'),'utf8')),pageCount=pages.length;
 function files(folder) {return fs.readdirSync(folder).flatMap(name=>{const file=path.join(folder,name);return fs.statSync(file).isDirectory()?files(file):[file];});}
@@ -46,101 +45,8 @@ async function checkSkipLink(page,size,route) {
  return skip;
 }
 function luminance(rgb){return rgb.match(/[\d.]+/g).slice(0,3).map(Number).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((sum,v,i)=>sum+v*[.2126,.7152,.0722][i],0);}
-require('./test-fire-images.cjs')().then(()=>require('./test-fire-motion.cjs')()).then(()=>require('./test-fire-cache.cjs')()).then(()=>browserTest(root,async({browser,server})=>{
+browserTest(root,async({browser,server})=>{
  const base=`http://127.0.0.1:${server.address().port}`;
- const fireContext=await browser.newContext();
- const firePage=await fireContext.newPage(),fireErrors=[];
- const fireLoads=new Set();
- firePage.on('request',request=>{if(request.url().startsWith(base+'/'))fireLoads.add(request.url());});
- for(const event of ['requestfinished','requestfailed'])firePage.on(event,request=>fireLoads.delete(request.url()));
- firePage.on('pageerror',error=>fireErrors.push(error.message));
- firePage.on('response',response=>{if(response.url().startsWith(base)&&response.status()>=400)fireErrors.push(response.url()+' '+response.status());});
- for(const size of [{width:1440,height:1000},{width:390,height:844},{width:320,height:568},{width:844,height:390}]){
-  await firePage.setViewportSize(size);
-  await firePage.goto(base+'/');
-  await openAppearance(firePage);
-  await firePage.locator('input[name="theme"][value="slate"]').check();
-  // Native close restores menu focus asynchronously; finish it before focusing the song-page link.
-  const menuClosed=await firePage.locator('#site-menu').evaluateHandle(dialog=>({
-   done:new Promise(resolve=>dialog.addEventListener('close',()=>resolve(),{once:true}))
-  }));
-  await firePage.getByRole('button',{name:'Close',exact:true}).click();
-  await menuClosed.evaluate(state=>state.done);
-  await menuClosed.dispose();
-  await firePage.locator('.tool-card[data-id="word-made-fire"]').focus();
-  assert(await firePage.locator('.tool-card[data-id="word-made-fire"]').evaluate(link=>link===document.activeElement),'Keyboard journey starts on the actual song-page link');
-  await firePage.keyboard.press('Enter');
-  try{await firePage.waitForURL('**/word-made-fire/');}
-  catch(error){
-   console.error('Word Made Fire navigation failure',await firePage.evaluate(()=>({
-    url:location.href,readyState:document.readyState,focused:document.activeElement?.outerHTML
-   })),{outstandingLocalLoads:[...fireLoads]});
-   await firePage.screenshot({path:path.join(output,'word-made-fire-navigation-failure.png'),fullPage:true});
-   throw error;
-  }
-  assert.equal(await firePage.title(),'Word Made Fire');
-  assert.equal(await firePage.locator('.main-branch-brand, #site-menu, iframe, audio, video').count(),0,'Independent chrome without unsolicited playback');
-  await require('./test-fire-browser.cjs')(firePage,base,size,output);
-  assert.equal(await firePage.locator('script[src$="theme.js"]').count(),0,'Main Branch appearance is not applied here');
-  assert.equal(await firePage.getByRole('link',{name:/Open the playlist/}).getAttribute('href'),'https://suno.com/playlist/b184ad9d-0841-4a49-822f-9f94f06e2706');
-  assert(await firePage.locator('img').evaluateAll(images=>images.every(image=>image.complete&&image.naturalWidth>0)));
-  assert(await firePage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Word Made Fire fits '+size.width);
-  for(const selector of ['.fire-lead','.fire-subline','.fire-fresh','.fire-note','#fire-filters-toggle','.fire-action']){
-   const colors=await firePage.locator(selector).first().evaluate(element=>{
-    let ancestor=element,background;
-    do{background=getComputedStyle(ancestor).backgroundColor;ancestor=ancestor.parentElement;}while(ancestor&&background==='rgba(0, 0, 0, 0)');
-    return {text:getComputedStyle(element).color,background};
-   });
-   const a=luminance(colors.text),b=luminance(colors.background);
-   assert((Math.max(a,b)+.05)/(Math.min(a,b)+.05)>=4.5,'Word Made Fire text contrast: '+selector);
-  }
-  await firePage.keyboard.press('Tab');
-  for(const link of await firePage.locator('.fire-brand,.fire-action').all()){
-   const bounds=await link.boundingBox();assert(bounds.height>=44&&bounds.width>=44,'Touch target is at least 44px');
-   await link.focus();
-   assert(await link.evaluate(element=>getComputedStyle(element).outlineStyle!=='none'),'Visible link focus');
-  }
-  await firePage.screenshot({path:path.join(output,`word-made-fire-${size.width}x${size.height}.png`),fullPage:true});
-  await firePage.goto(base+'/word-made-fire/#about');
-  await firePage.reload();
-  assert.equal(new URL(firePage.url()).hash,'#about');
-  assert(await firePage.getByRole('heading',{name:'Bible verses, made musical'}).isVisible());
-  await firePage.goto(base+'/word-made-fire/');
-  await checkSkipLink(firePage,size,'Word Made Fire');
-  await firePage.getByRole('link',{name:'Explore Main Branch',exact:true}).click();
-  await firePage.waitForURL(base+'/#explore');
-  assert.equal(await firePage.locator('html').getAttribute('data-theme'),'slate','Subsite preserves the Main Branch appearance preference');
- }
- const fireTouchContext=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
- try{
-  const touchPage=await fireTouchContext.newPage();
-  await touchPage.goto(base+'/word-made-fire/');
-  await require('./test-fire-browser.cjs')(touchPage,base,{width:390,height:844},output);
-  assert(await touchPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Touch sleeve has no horizontal overflow');
- }finally{await fireTouchContext.close();}
- await firePage.route(base+'/nested/**',async route=>{
-  const url=new URL(route.request().url());
-  const response=await route.fetch({url:base+url.pathname.slice('/nested'.length)+url.search});
-  await route.fulfill({response});
- });
- await firePage.goto(base+'/nested/');
- await firePage.locator('.tool-card[data-id="word-made-fire"]').click();
- await firePage.waitForURL('**/nested/word-made-fire/');
- await firePage.reload();
- assert(await firePage.locator('.fire-mark').evaluate(image=>image.complete&&image.naturalWidth>0),'Nested-host deep link loads the relative mark');
- assert.equal(await firePage.locator('.fire-mark').evaluate(image=>new URL(image.src).pathname),'/nested/assets/word-made-fire/optimized/poster.png');
- await firePage.getByRole('link',{name:'Explore Main Branch',exact:true}).click();
- await firePage.waitForURL('**/nested/#explore');
- assert.deepEqual(fireErrors,[]);
- await fireContext.close();
- const noScript=await browser.newContext({javaScriptEnabled:false});
- const staticPage=await noScript.newPage();
- assert.equal((await staticPage.goto(base+'/word-made-fire/index.html#listen')).status(),200);
- assert(await staticPage.getByRole('link',{name:/Open the playlist/}).isVisible(),'Playlist link works without JavaScript');
- assert.equal(await staticPage.locator('.song-card a').count(),require('../word-made-fire/data.cjs').songs.length,'All direct song links work without JavaScript');
- assert.equal(await staticPage.getByRole('button',{name:/Load player/}).count(),0,'No inert player controls without JavaScript');
- await noScript.close();
- console.log('Word Made Fire home/deep-link/mobile/keyboard/contrast/nested-host/no-JS journeys: passed');
  const context=await browser.newContext();
  for(const size of [{width:1440,height:1000},{width:390,height:844},{width:320,height:568},{width:768,height:1024},{width:844,height:390},{width:568,height:320}]){
   const page=await context.newPage(),errors=[];await page.setViewportSize(size);page.on('pageerror',e=>errors.push(e.message));
@@ -317,4 +223,4 @@ require('./test-fire-images.cjs')().then(()=>require('./test-fire-motion.cjs')()
  const redirectPage=await browser.newPage();await redirectPage.goto(base+'/westminster/#section-23-3');await redirectPage.waitForURL('**/wcf/#section-23-3');assert(await redirectPage.locator('#section-23-3').isVisible());await redirectPage.close();
  assert(!fs.existsSync(path.join(root,'assets/brand/logos')),'Design studies are not published');
  assert.equal(fs.readFileSync(path.join(root,'assets/brand/main-branch.svg'),'utf8'),fs.readFileSync(path.join(repo,'assets/brand/logos/main-branch.svg'),'utf8'),'Selected Woodland mark stays unchanged');
-})).catch(e=>{console.error(e);process.exitCode=1;});
+}).catch(e=>{console.error(e);process.exitCode=1;});

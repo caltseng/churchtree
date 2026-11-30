@@ -116,13 +116,12 @@ function pages(card, image) {
     paint.fillRect(0, 0, radius * 2, radius * 2);
     return sprite;
   });
-  const render = (milliseconds, options = {}) => {
+  const render = milliseconds => {
     const seconds = milliseconds / 1000;
     gl.uniform1f(time, seconds);
-    gl.uniform1f(light, options.light === false ? 0 : 1);
+    gl.uniform1f(light, 1);
     gl.drawArrays(gl.TRIANGLES, 0, vertices.length / 2);
     ctx.clearRect(0, 0, particles.width, particles.height);
-    if (options.particles === false) return;
     ctx.globalCompositeOperation = 'screen';
     emberSources.forEach(([x, y, radius], i) => {
       const phase = seconds * (.09 + i * .007) + i * .18;
@@ -151,7 +150,7 @@ function pages(card, image) {
     if (!card.motionState.error) render(card.motionState.time);
   });
   observer.observe(card);
-  return { render, static() {}, mesh: { columns, rows, vertices: vertices.length / 2 }, emberSources };
+  return { render };
 }
 
 async function waves(card, image) {
@@ -210,7 +209,7 @@ async function waves(card, image) {
     if (!card.motionState.error) render(card.motionState.time);
   });
   observer.observe(card);
-  return { render, static() {}, waveBounds: logo.metadata.map(layer => layer.bounds), base: displayBase };
+  return { render };
 }
 
 window.createFireScene = async card => {
