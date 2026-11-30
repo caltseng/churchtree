@@ -46,7 +46,7 @@ async function assertExpandedCatalog(browser, url) {
         start_year: 1840 + i, current_status: 'active'
     }));
     fixtures.at(-1).aliases.push('Grace’s Fellowship');
-    await page.route('**/data/data.js', async route => {
+    await page.route(url => url.pathname.endsWith('/data/data.js'), async route => {
         const data = fs.readFileSync(path.join(root, 'data', 'data.js'), 'utf8');
         await route.fulfill({ contentType: 'application/javascript',
             body: data + `\nwindow.CHURCHTREE_DATA.nodes.push(...${JSON.stringify(fixtures)});` });
@@ -116,7 +116,7 @@ async function assertActiveStatus(browser, url) {
         const errors = [];
         page.on('pageerror', error => errors.push(error.message));
         try {
-            await page.route('**/data/data.js', route => route.fulfill({
+            await page.route(url => url.pathname.endsWith('/data/data.js'), route => route.fulfill({
                 contentType: 'application/javascript',
                 body: fs.readFileSync(path.join(root, 'data', 'data.js'), 'utf8') +
                     `\nwindow.CHURCHTREE_DATA.nodes.push(...${JSON.stringify(fixtures)});
