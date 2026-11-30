@@ -98,3 +98,9 @@ canonical sets and evidence and writing `dist/data/data.js`. Source-preview
 commit templates, builders and editorial inputs instead. Hand-authored logo
 studies remain tracked. Browser suites share
 startup and cleanup in `scripts/browser-test.cjs`; release checks serve `dist/`.
+`scripts/browser-state.cjs` waits for graph replacement after a resize and for
+D3 transitions to finish; touch gestures advance on animation frames rather than
+fixed sleeps. Country and U.S. browser journeys select records, chapter features,
+source-spread observations and hierarchy paths from canonical inputs, not pinned
+editorial titles, dates or record IDs. Independent country routes and U.S.
+viewport contexts run concurrently without sharing page state.

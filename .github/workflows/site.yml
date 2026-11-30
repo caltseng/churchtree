@@ -63,7 +63,21 @@ jobs:
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
       - name: Build, validate, and test the published site
-        run: npm run ci
+        run: npm run build && npm run check && npm run test:core
+      - name: U.S. data and browser tests (40-second budget)
+        run: |
+          start=$SECONDS
+          npm run test:us-denominations
+          elapsed=$((SECONDS - start))
+          echo "U.S. checks: ${elapsed}s (budget: 40s)"
+          test "$elapsed" -le 40
+      - name: Country data and browser tests (40-second budget)
+        run: |
+          start=$SECONDS
+          npm run test:countries
+          elapsed=$((SECONDS - start))
+          echo "Country checks: ${elapsed}s (budget: 40s)"
+          test "$elapsed" -le 40
       - name: Save browser screenshots
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

@@ -1,5 +1,6 @@
 const assert=require('node:assert/strict'),fs=require('fs'),path=require('path');
 const browserTest=require('./browser-test.cjs');
+const {frame,timelineIdle,resizeGraph}=require('./browser-state.cjs');
 const repoRoot=path.resolve(__dirname,'..'),root=path.resolve(repoRoot,process.env.CHURCHTREE_TEST_ROOT||'dist'),output=path.join(repoRoot,'.tmp/browser-check');fs.mkdirSync(output,{recursive:true});
 browserTest(root,async({browser,server})=>{
  const context=await browser.newContext({isMobile:true,hasTouch:true,deviceScaleFactor:1});
@@ -112,10 +113,10 @@ browserTest(root,async({browser,server})=>{
   await searchToggle.tap();assert(!await page.locator('#search-form').isVisible());
   if(size.width===390){
    await searchToggle.tap();
-   await page.setViewportSize({width:1280,height:800});await page.waitForTimeout(200);
+   await resizeGraph(page,{width:1280,height:800});
    assert(await page.locator('#search').isVisible());assert(await searchToggle.isVisible());
    await page.locator('#search').focus();
-   await page.setViewportSize(size);await page.waitForTimeout(200);
+   await resizeGraph(page,size);
    assert(await page.locator('#search').evaluate(el=>el===document.activeElement),'Resizing preserves focus in the open search');
    await page.keyboard.press('Escape');
    assert.equal(await page.locator('#search').inputValue(),'OPC');
@@ -135,23 +136,23 @@ browserTest(root,async({browser,server})=>{
   await page.screenshot({path:path.join(output,`mobile-settings-${size.width}x${size.height}.png`)});
   await page.locator('#branch').selectOption('Presbyterian');
   assert.equal(await page.getByRole('button',{name:'Vertical',exact:true}).getAttribute('aria-pressed'),'true');
-  await page.waitForTimeout(250);
+  await timelineIdle(page);
   if(size.width===390){
    const client=await context.newCDPSession(page);
    async function gesture(points,endPoints){
     await client.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:points});
     for(let i=1;i<=12;i++){
      await client.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:points.map((p,j)=>({id:j,x:p.x+(endPoints[j].x-p.x)*i/12,y:p.y+(endPoints[j].y-p.y)*i/12}))});
-     await page.waitForTimeout(16);
+     await frame(page);
     }
-    await client.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await page.waitForTimeout(80);
+    await client.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await frame(page);
    }
    for(const orientation of ['Vertical','Horizontal'])for(const branch of ['Presbyterian','']){
     await openFilters();
     await page.locator('#branch').selectOption(branch);
     await page.getByRole('button',{name:orientation,exact:true}).tap();
     await closeFilters();
-    await page.locator('#graph').scrollIntoViewIfNeeded();await page.waitForTimeout(300);
+    await page.locator('#graph').scrollIntoViewIfNeeded();await timelineIdle(page);
     const box=await page.locator('#graph').boundingBox(),x=box.x+box.width*.58,y=box.y+Math.min(box.height*.6,180);
     const a=[{id:0,x:x-25,y:y-25},{id:1,x:x+25,y:y+25}],b=[{id:0,x:x-55,y:y-55},{id:1,x:x+55,y:y+55}];
     const initial=await page.evaluate(()=>({s:CHURCHTREE_TIMELINE.snapshot(),v:visualViewport.scale}));
@@ -169,7 +170,7 @@ browserTest(root,async({browser,server})=>{
     await gesture(b,a);
     const reversed=await page.evaluate(()=>CHURCHTREE_TIMELINE.snapshot());assert(reversed.scale<zoomed.s.scale*.7,'Reverse pinch must zoom out');
     assert(!await page.getByRole('dialog',{name:'Historical details'}).isVisible(),'Pinch must not activate a node');
-    await page.getByRole('button',{name:'Zoom in',exact:true}).tap();await page.waitForTimeout(350);
+    await page.getByRole('button',{name:'Zoom in',exact:true}).tap();await timelineIdle(page);
     const domain=await page.evaluate(()=>CHURCHTREE_TIMELINE.snapshot().domain);
     await gesture([{id:0,x,y}],[{id:0,x:x-65,y:y-65}]);
     const panned=await page.evaluate(()=>CHURCHTREE_TIMELINE.snapshot().domain);assert(Math.max(...panned.map((v,i)=>Math.abs(v-domain[i])))>.1,orientation+' '+branch+' One-finger drag must pan time '+JSON.stringify({domain,panned}));
@@ -178,10 +179,10 @@ browserTest(root,async({browser,server})=>{
   }
   await closeFilters();
   const start=await page.evaluate(()=>CHURCHTREE_TIMELINE.snapshot());
-  await page.getByRole('button',{name:'Zoom in',exact:true}).tap();await page.waitForTimeout(350);
+  await page.getByRole('button',{name:'Zoom in',exact:true}).tap();await timelineIdle(page);
   const afterZoom=await page.evaluate(()=>CHURCHTREE_TIMELINE.snapshot());assert(afterZoom.domain[1]-afterZoom.domain[0]<start.domain[1]-start.domain[0],'Touch zoom must narrow the visible date range');
   const beforePan=await page.evaluate(()=>CHURCHTREE_TIMELINE.snapshot().domain[0]);
-  await page.getByRole('button',{name:'Later',exact:true}).tap();await page.waitForTimeout(350);
+  await page.getByRole('button',{name:'Later',exact:true}).tap();await timelineIdle(page);
   assert((await page.evaluate(()=>CHURCHTREE_TIMELINE.snapshot().domain[0]))>beforePan);
   await openFilters();
   await page.getByRole('button',{name:'Horizontal',exact:true}).tap();
@@ -191,15 +192,14 @@ browserTest(root,async({browser,server})=>{
   await page.evaluate(()=>scrollTo(0,0));
   await assertTimelineControlsFit();
   if(size.width===390){
-   await page.getByRole('button',{name:'Zoom in',exact:true}).tap();await page.waitForTimeout(350);
+   await page.getByRole('button',{name:'Zoom in',exact:true}).tap();await timelineIdle(page);
    assert(await page.locator('#graph').evaluate(el=>el.scrollWidth>el.clientWidth),'Zoom creates a pannable horizontal scene');
    await page.locator('#graph').scrollIntoViewIfNeeded();const box=await page.locator('#graph').boundingBox();const client=await context.newCDPSession(page);const x=box.x+box.width*.86,y=box.y+box.height*.55;
    const before=await page.locator('#graph').evaluate(el=>el.scrollLeft);
    await client.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
    for(let i=1;i<=8;i++)await client.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x-i*20,y}]});
    await client.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
-   // Let the real-touch click suppression and resize settle before a toolbar tap.
-   await page.waitForTimeout(650);
+   await page.waitForFunction(previous=>document.getElementById('graph').scrollLeft>previous,before);
    assert(await page.locator('#graph').evaluate(el=>el.scrollLeft)>before,'A real touch swipe must scroll time horizontally');
   }
   assert.equal(await searchToggle.getAttribute('aria-expanded'),'false','Search remains collapsed while exploring timeline');
@@ -228,15 +228,15 @@ browserTest(root,async({browser,server})=>{
   }
   await page.getByRole('button',{name:'Details',exact:true}).tap();assert(await dialog.isVisible());
   if(size.width===390){
-   await page.setViewportSize({width:1280,height:800});await page.waitForTimeout(200);
+   await resizeGraph(page,{width:1280,height:800});
    assert(!await dialog.isVisible());assert(await searchToggle.isVisible());assert(!await page.locator('#branch').isVisible(),'Desktop filters stay collapsed');assert(await page.locator('#splitter').isVisible());assert.equal(await page.locator('#details').evaluate(el=>el.parentElement.tagName),'MAIN');
-   await page.setViewportSize(size);await page.waitForTimeout(200);assert(!await page.locator('#search-form').isVisible(),'Returning to mobile collapses search');assert(!await page.locator('#branch').isVisible(),'Returning to mobile collapses settings');assert(!await dialog.isVisible());
+   await resizeGraph(page,size);assert(!await page.locator('#search-form').isVisible(),'Returning to mobile collapses search');assert(!await page.locator('#branch').isVisible(),'Returning to mobile collapses settings');assert(!await dialog.isVisible());
    await page.getByRole('button',{name:'Details',exact:true}).tap();assert(await dialog.isVisible());
   }
   await page.getByRole('button',{name:'Back to graph',exact:true}).tap();
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   if(await page.locator('#branch').isVisible())await page.getByRole('button',{name:'Filters',exact:true}).tap();
-  await page.waitForTimeout(250);
+  await timelineIdle(page);
   await page.screenshot({path:path.join(output,`mobile-graph-${size.width}x${size.height}.png`)});
   assert.deepEqual(errors,[]);await page.close();console.log(`Mobile ${size.width}×${size.height}: passed`);
  }
