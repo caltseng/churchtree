@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const {createHash} = require('node:crypto');
 const catalog = require('../word-made-fire/catalog.js');
+const imageManifest = require('../assets/word-made-fire/optimized/manifest.json');
 function bookTile(book, abbreviation, count) {
     if (!abbreviation) throw Error('Missing book abbreviation: ' + book);
     const countLabel = count ? count + (count === 1 ? ' song' : ' songs') : 'no songs';
@@ -32,12 +33,17 @@ return {
     cards: data.songs.map(song => {
         const url = catalog.songUrl(song.id), embed = catalog.embedUrl(song);
         const request = data.requests.find(request => request.id === song.requestId);
-        let artwork = '<img src="../assets/brand/word-made-fire.png" width="36" height="36" alt="Word Made Fire">';
+        let artwork = '<img src="../assets/word-made-fire/optimized/poster.png" width="36" height="36" alt="Word Made Fire">';
         if (song.artwork) {
             const file = catalog.artworkPath(song);
             const hash = createHash('sha256').update(fs.readFileSync(path.join(__dirname, '..', file))).digest('hex');
             if (hash !== song.artwork.sha256) throw Error('Suno artwork bytes do not match provenance: ' + song.id);
-            artwork = `<img class="song-artwork" src="../${file}?v=${hash}" alt="${esc(song.title)} artwork from Suno" decoding="async">`;
+            const derivative = imageManifest.covers[song.id];
+            if (!derivative || derivative.sourceSha256 !== hash ||
+                createHash('sha256').update(fs.readFileSync(path.join(__dirname, '..', derivative.file))).digest('hex') !== derivative.sha256) {
+                throw Error('Suno thumbnail does not match its source: ' + song.id);
+            }
+            artwork = `<img class="song-artwork" src="../${derivative.file}?v=${derivative.sha256}" width="256" height="256" alt="${esc(song.title)} artwork from Suno" decoding="async">`;
         }
         return `<li class="song-card" data-references="${esc(JSON.stringify(song.references))}" data-styles="${esc(JSON.stringify(song.styles))}">
 <h3><a href="${esc(url)}">${esc(song.title)}<span class="sr-only"> on Suno</span></a></h3>

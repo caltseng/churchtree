@@ -25,7 +25,7 @@ function validatePages(pages){
 const ids=new Set();for(const page of pages){if(ids.has(page.id))throw Error('Duplicate page ID '+page.id);ids.add(page.id);if(!/^[a-z0-9-]+\/$/.test(page.path))throw Error('Expected a relative page directory');}
 }
 function tilesFor(pages,prefix=''){
-validatePages(pages);return pages.map(page=>`<a class="tool-card" data-id="${esc(page.id)}" href="${prefix}${esc(page.path)}"><div class="card-preview ${esc(page.id)}">${page.id==='word-made-fire'?`<img src="${prefix}assets/brand/word-made-fire.png" width="1280" height="1280" alt="">`:page.id==='church-history'?history:page.id==='global-church'||countryIds.has(page.id)?globalPreview:page.id==='us-denominations'?affiliation:page.id==='westminster'?collectionPreview:page.id==='wcf'?reader:catechismPreview(page.title)}</div><div class="card-copy"><p class="eyebrow">${esc(page.kind)}</p><h3>${esc(page.title)}</h3><p>${esc(page.description)}</p><ul class="tags">${page.tags.map(tag=>`<li>${esc(tag)}</li>`).join('')}</ul><span class="card-action">${esc(page.action)} <span aria-hidden="true">→</span></span></div></a>`).join('\n');
+validatePages(pages);return pages.map(page=>`<a class="tool-card" data-id="${esc(page.id)}" href="${prefix}${esc(page.path)}"><div class="card-preview ${esc(page.id)}">${page.id==='word-made-fire'?`<img src="${prefix}assets/word-made-fire/optimized/poster.png" width="256" height="256" alt="">`:page.id==='church-history'?history:page.id==='global-church'||countryIds.has(page.id)?globalPreview:page.id==='us-denominations'?affiliation:page.id==='westminster'?collectionPreview:page.id==='wcf'?reader:catechismPreview(page.title)}</div><div class="card-copy"><p class="eyebrow">${esc(page.kind)}</p><h3>${esc(page.title)}</h3><p>${esc(page.description)}</p><ul class="tags">${page.tags.map(tag=>`<li>${esc(tag)}</li>`).join('')}</ul><span class="card-action">${esc(page.action)} <span aria-hidden="true">→</span></span></div></a>`).join('\n');
 }
 const tiles=tilesFor(config.pages);
 let html=page(fs.readFileSync(path.join(root,'templates/home.html'),'utf8'),{
@@ -36,13 +36,13 @@ const fireCatalog=require('./build-fire.cjs')(require('../word-made-fire/data.cj
 const fire=fs.readFileSync(path.join(root,'templates/word-made-fire.html'),'utf8')
  .replace(/\{\{fire-asset:(books\.js|catalog\.js|controller\.js|style\.css|scene\.js|motion\.js)\}\}/g,(_,file)=>
   file+'?v='+createHash('sha256').update(fs.readFileSync(path.join(root,'word-made-fire',file))).digest('hex'))
- .replace(/\{\{fire-image:(warm-pages\.png)\}\}/g,(_,file)=>
-  '../assets/brand/'+file+'?v='+createHash('sha256').update(fs.readFileSync(path.join(root,'assets/brand',file))).digest('hex'))
+ .replace(/\{\{fire-image:(warm-pages\.webp|poster\.png|manifest\.json)\}\}/g,(_,file)=>
+  '../assets/word-made-fire/optimized/'+file+'?v='+createHash('sha256').update(fs.readFileSync(path.join(root,'assets/word-made-fire/optimized',file))).digest('hex'))
  .replace(/\{\{fire-(bookTiles|options|cards|count|verifiedOn|verifiedAt|playlistUrl|requests)\}\}/g,(_,key)=>fireCatalog[key])
  .replace('{{head}}',()=>shell.head({
   title:'Word Made Fire',description:'Short Bible verses set to music. Listen to the Word Made Fire playlist.',
   canonical:`https://${config.domain}/word-made-fire/`,siteName:'Word Made Fire',
-  icon:'assets/brand/word-made-fire.png',themeScript:false,brandStyles:false
+  icon:'assets/word-made-fire/optimized/poster.png',themeScript:false,brandStyles:false
  }))
  .replace('{{skip}}',()=>shell.skipLink('main','Skip to Word Made Fire'));
 fs.mkdirSync(path.join(root,'word-made-fire'),{recursive:true});

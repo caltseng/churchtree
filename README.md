@@ -21,7 +21,6 @@ or login required.
 | Westminster Standards | `/westminster-standards/` | Shared entry point for the Confession of Faith and both catechisms |
 | Westminster Shorter Catechism | `/wsc/` | Complete 107 questions and answers, question links and edition sources |
 | Westminster Larger Catechism | `/wlc/` | Complete 196 questions and answers, question links and edition sources |
-| Logo studies | `/assets/brand/logos/` | Design-study archive, not another primary exploration |
 
 The home card **The global church** opens the country chooser. Existing country
 links and fragments remain country-specific.
@@ -36,6 +35,17 @@ Its source is `templates/word-made-fire.html`, styles are
 `word-made-fire/style.css`, and `scripts/build-home.cjs` generates its page.
 See [catalog editing and source notes](docs/word-made-fire-catalog.md) to add songs
 or correct verse/style metadata.
+
+Word Made Fire serves a 256px original-logo poster and precomputed wave layers,
+a WebP masthead and distinct 256px WebP song covers. Source artwork stays tracked
+for provenance, but is not published. After changing artwork, run
+`node scripts/prepare-fire-images.cjs` with the configured Playwright environment,
+then build and run `node scripts/test-fire-images.cjs`. The generated derivatives
+and their source/output hashes in `assets/word-made-fire/optimized/manifest.json`
+are tracked; the page never segments pixels at startup. Image budgets include
+all song covers and animation layers: home at most 150 KB, Word Made Fire below
+600 KB (decimal bytes). Design studies remain source-only; the selected unchanged
+Woodland mark publishes at `/assets/brand/main-branch.svg`.
 
 The reader hosts the historical 1647 English text in Schaff's 1919 edition, with
 specified exclusions and spelling conventions; see the [source/licensing memo](docs/westminster-content-sources.md).

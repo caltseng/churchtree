@@ -6,14 +6,18 @@ const fs = require('node:fs');
 const path = require('node:path');
 const {createHash} = require('node:crypto');
 const buildFire = require('./build-fire.cjs');
+const images = require('../assets/word-made-fire/optimized/manifest.json');
 for (const song of data.songs) {
     assert(song.artwork, 'Every current song has verified source artwork: ' + song.id);
     const bytes = fs.readFileSync(path.join(__dirname, '..', catalog.artworkPath(song)));
     assert.equal(createHash('sha256').update(bytes).digest('hex'), song.artwork.sha256, song.title + ' original source bytes');
     const html = buildFire({...data, songs: [song]}).cards;
-    assert(html.includes(`src="../${catalog.artworkPath(song)}?v=${song.artwork.sha256}"`), 'Exact-song content-versioned artwork');
+    const thumbnail = images.covers[song.id];
+    assert.equal(thumbnail.sourceSha256, song.artwork.sha256, 'Derivative traces to exact original');
+    assert.equal(createHash('sha256').update(fs.readFileSync(path.join(__dirname, '..', thumbnail.file))).digest('hex'), thumbnail.sha256);
+    assert(html.includes(`src="../${thumbnail.file}?v=${thumbnail.sha256}"`), 'Exact-song content-versioned thumbnail');
     assert(html.includes(song.title + ' artwork from Suno'), 'Source image has a track-specific label');
-    assert(!html.includes('src="../assets/brand/word-made-fire.png"'), 'No branded substitute on a sourced track');
+    assert(!html.includes('src="../assets/word-made-fire/optimized/poster.png"'), 'No branded substitute on a sourced track');
 }
 const noArtwork = structuredClone(data);
 noArtwork.songs[0].artwork = null;

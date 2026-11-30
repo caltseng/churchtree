@@ -100,12 +100,13 @@ function pages(card, image) {
   particles.setAttribute('aria-hidden', 'true');
   canvas.after(particles);
   const ctx = particles.getContext('2d');
+  const sourceScale = image.naturalWidth / 2172;
   const emberSources = [[.534, .294, 16], [.716, .085, 7], [.798, .162, 7], [.674, .286, 10], [.754, .279, 14]];
   const sprites = emberSources.map(([x, y, radius]) => {
     const sprite = document.createElement('canvas');
     sprite.width = sprite.height = radius * 2;
     const paint = sprite.getContext('2d');
-    paint.drawImage(image, x * image.naturalWidth - radius, y * image.naturalHeight - radius, radius * 2, radius * 2, 0, 0, radius * 2, radius * 2);
+    paint.drawImage(image, x * image.naturalWidth - radius * sourceScale, y * image.naturalHeight - radius * sourceScale, radius * 2 * sourceScale, radius * 2 * sourceScale, 0, 0, radius * 2, radius * 2);
     paint.globalCompositeOperation = 'destination-in';
     const feather = paint.createRadialGradient(radius, radius, 0, radius, radius, radius);
     feather.addColorStop(0, '#fff');
@@ -153,67 +154,21 @@ function pages(card, image) {
   return { render, static() {}, mesh: { columns, rows, vertices: vertices.length / 2 }, emberSources };
 }
 
-function waves(card, image) {
+async function waves(card, image) {
   const canvas = card.querySelector('canvas');
-  const ctx = canvas.getContext('2d', { willReadFrequently: true });
-  ctx.drawImage(image, 0, 0, 1280, 1280);
-  const source = ctx.getImageData(0, 0, 1280, 1280);
-  const { data } = source;
-  const count = 1280 * 1280;
-  const labels = new Int32Array(count);
-  const components = [];
-  const orange = pixel => data[pixel * 4] > 45 && data[pixel * 4] > data[pixel * 4 + 1] * 1.35;
-  for (let pixel = 0; pixel < count; pixel++) {
-    if (labels[pixel] || !orange(pixel)) continue;
-    const label = components.length + 1, queue = [pixel], component = [];
-    labels[pixel] = label;
-    for (let index = 0; index < queue.length; index++) {
-      const p = queue[index]; component.push(p);
-      const x = p % 1280;
-      for (const n of [x ? p - 1 : -1, x < 1279 ? p + 1 : -1, p - 1280, p + 1280]) {
-        if (n >= 0 && n < count && !labels[n] && orange(n)) { labels[n] = label; queue.push(n); }
-      }
-    }
-    components.push(component);
+  const ctx = canvas.getContext('2d');
+  const response = await fetch(card.dataset.layers);
+  if (!response.ok) throw new Error('Logo layers unavailable: HTTP ' + response.status);
+  const {logo} = await response.json();
+  async function load(file) {
+    const layer = new Image();
+    layer.src = '../' + file.file + '?v=' + file.sha256;
+    await layer.decode();
+    return layer;
   }
-  const large = components.map((pixels, i) => ({ pixels, label: i + 1 })).filter(c => c.pixels.length > 1000);
-  if (large.length !== 5) throw new Error(`Expected flame and four waves; found ${large.length} components`);
-  large.sort((a, b) => b.pixels.length - a.pixels.length);
-  const flame = large[0];
-  const base = document.createElement('canvas');
-  base.width = base.height = 1280;
-  const baseCtx = base.getContext('2d');
-  const basePixels = new ImageData(new Uint8ClampedArray(data), 1280, 1280);
-  const layers = large.slice(1).map(component => {
-    const mask = new Set();
-    for (const pixel of component.pixels) {
-      const x = pixel % 1280, y = Math.floor(pixel / 1280);
-      for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
-        if (x + dx >= 0 && x + dx < 1280 && y + dy >= 0 && y + dy < 1280) mask.add(pixel + dy * 1280 + dx);
-      }
-    }
-    const layer = document.createElement('canvas');
-    layer.width = layer.height = 1280;
-    const pixels = new ImageData(1280, 1280);
-    for (const pixel of mask) {
-      pixels.data.set(data.subarray(pixel * 4, pixel * 4 + 4), pixel * 4);
-      basePixels.data[pixel * 4] = basePixels.data[pixel * 4 + 1] = basePixels.data[pixel * 4 + 2] = 0;
-    }
-    layer.getContext('2d').putImageData(pixels, 0, 0);
-    const xs = component.pixels.map(p => p % 1280), ys = component.pixels.map(p => Math.floor(p / 1280));
-    const minX = xs.reduce((a, b) => Math.min(a, b), 1280), maxX = xs.reduce((a, b) => Math.max(a, b), 0);
-    return { layer, sign: (minX + maxX) / 2 < 640 ? -1 : 1, bounds: [minX, ys.reduce((a, b) => Math.min(a, b), 1280), maxX, ys.reduce((a, b) => Math.max(a, b), 0)] };
-  });
-  baseCtx.putImageData(basePixels, 0, 0);
-  const sourceLayers = layers.map(({layer, bounds, sign}) => {
-    const x = Math.max(0, bounds[0] - 2), y = Math.max(0, bounds[1] - 2);
-    const width = Math.min(1280 - x, bounds[2] - bounds[0] + 5);
-    const height = Math.min(1280 - y, bounds[3] - bounds[1] + 5);
-    const crop = document.createElement('canvas');
-    crop.width = width; crop.height = height;
-    crop.getContext('2d').drawImage(layer, x, y, width, height, 0, 0, width, height);
-    return {crop, x, y, sign};
-  });
+  const [base, ...layers] = await Promise.all([
+    load(logo.files.base), ...logo.metadata.map((metadata, i) => load(logo.files['wave-' + i]))
+  ]);
   const displayBase = document.createElement('canvas');
   let displayLayers = [], scale = 1;
   function resize() {
@@ -227,13 +182,13 @@ function waves(card, image) {
     const basePaint = displayBase.getContext('2d');
     basePaint.imageSmoothingQuality = 'high';
     basePaint.drawImage(base, 0, 0, side, side);
-    displayLayers = sourceLayers.map(({crop, x, y, sign}) => {
+    displayLayers = layers.map((image, index) => {
       const layer = document.createElement('canvas');
       layer.width = layer.height = side;
       const paint = layer.getContext('2d');
       paint.imageSmoothingQuality = 'high';
-      paint.drawImage(crop, x * scale, y * scale, crop.width * scale, crop.height * scale);
-      return {layer, sign};
+      paint.drawImage(image, 0, 0, side, side);
+      return {layer, sign: logo.metadata[index].sign};
     });
   }
   resize();
@@ -255,7 +210,7 @@ function waves(card, image) {
     if (!card.motionState.error) render(card.motionState.time);
   });
   observer.observe(card);
-  return { render, static() {}, flamePixels: flame.pixels.length, waveBounds: layers.map(layer => layer.bounds), base };
+  return { render, static() {}, waveBounds: logo.metadata.map(layer => layer.bounds), base: displayBase };
 }
 
 window.createFireScene = async card => {
