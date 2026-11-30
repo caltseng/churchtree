@@ -65,7 +65,9 @@ jobs:
       - name: Build, validate, and test the published site
         run: |
           start=$(date +%s%N)
-          npm run build && npm run check && npm run test:core
+          npm run build
+          npm run check
+          npm run test:core
           elapsed=$(($(date +%s%N) - start))
           awk -v elapsed="$elapsed" 'BEGIN { printf "Core test step: %.3fs (budget: 110s)\n", elapsed / 1000000000 }'
           test "$elapsed" -le 110000000000

@@ -129,8 +129,9 @@ async function journey(browser, base) {
 
         await card.getByRole('button', {name: /^Play\b/}).click();
         await card.getByRole('button', {name: /^Retry player/}).waitFor();
+        const beforeRetry = await frame.elementHandle();
         await card.getByRole('button', {name: /^Retry player/}).click();
-        assert(!(await frame.evaluate((element, original) => element === original, identity)), 'Retry replaces player');
+        assert(!(await frame.evaluate((element, original) => element === original, beforeRetry)), 'Retry replaces player');
         await card.getByRole('button', {name: /^Close player/}).click();
         assert.equal(await page.locator('iframe').count(), 0);
         await page.unroute('https://suno.com/**');

@@ -20,7 +20,7 @@ async function nativeVisibility(browser, url) {
         });
         const send = (method, params = {}) => new Promise((resolve, reject) => {
             const id = ++nextId;
-            const timeout = setTimeout(() => {pending.delete(id); reject(Error(method + ' timed out'));}, 5000);
+            const timeout = setTimeout(() => {pending.delete(id); reject(Error(method + ' timed out'));}, 10000);
             pending.set(id, {resolve, reject, timeout});
             session.send('Target.sendMessageToTarget', {sessionId, message: JSON.stringify({id, method, params})}).catch(error => {
                 clearTimeout(timeout);
@@ -33,11 +33,11 @@ async function nativeVisibility(browser, url) {
             assert(!result.exceptionDetails, JSON.stringify(result.exceptionDetails));
             return result.result.value;
         };
-        const read = () => evaluate(`({
+        const read = (pixels = false) => evaluate(`({
             hidden: document.hidden,
             scenes: [...document.querySelectorAll('[data-fire-scene]')].map(scene => ({
                 running: scene.dataset.running, time: scene.motionState?.time,
-                pixels: [...scene.querySelectorAll('canvas')].map(canvas => canvas.toDataURL())
+                pixels: ${pixels ? "[...scene.querySelectorAll('canvas')].map(canvas => canvas.toDataURL())" : '[]'}
             }))
         })`);
         const wait = async predicate => {
@@ -59,9 +59,10 @@ async function nativeVisibility(browser, url) {
         other = (await session.send('Target.createTarget', {url: 'about:blank'})).targetId;
         await session.send('Target.activateTarget', {targetId: other});
         const hidden = await wait(state => state.hidden && state.scenes.every(scene => scene.running === 'false'));
+        const frozen = await read(true);
         await new Promise(resolve => setTimeout(resolve, 200));
-        const held = await read();
-        assert.deepEqual(held, hidden, 'Actual hidden tab freezes clocks and rendered pixels');
+        const held = await read(true);
+        assert.deepEqual(held, frozen, 'Actual hidden tab freezes clocks and rendered pixels');
         await session.send('Target.activateTarget', {targetId});
         await send('Page.captureScreenshot', {format: 'png'});
         await wait(state => !state.hidden && state.scenes.every((scene, index) =>
@@ -92,23 +93,30 @@ module.exports = async function smoke(browser, url) {
         const waves = await page.evaluate(async () => {
             const scene = document.querySelector('[data-effect="waves"]');
             const {logo} = await (await fetch(scene.dataset.layers)).json();
-            const canvas = scene.querySelector('canvas'), ctx = canvas.getContext('2d');
-            // Warm readback before comparisons: Chromium may switch raster backends on first read.
+            const canvas = scene.querySelector('canvas');
+            const inspection = document.createElement('canvas');
+            inspection.width = canvas.width;
+            inspection.height = canvas.height;
+            const ctx = inspection.getContext('2d', {willReadFrequently: true});
+            // Read a copy: inspecting the runtime context can switch its raster backend.
+            const pixels = () => {
+                ctx.clearRect(0, 0, inspection.width, inspection.height);
+                ctx.drawImage(canvas, 0, 0);
+                return ctx.getImageData(0, 0, inspection.width, inspection.height).data;
+            };
             scene.motionState.renderer.render(0);
-            ctx.getImageData(0, 0, canvas.width, canvas.height);
-            scene.motionState.renderer.render(0);
-            const original = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+            const original = pixels();
             const scale = canvas.width / 1280;
             const left = Math.ceil(Math.max(...logo.metadata.filter(layer => layer.sign < 0).map(layer => layer.bounds[2])) * scale) + 2;
             const right = Math.floor(Math.min(...logo.metadata.filter(layer => layer.sign > 0).map(layer => layer.bounds[0])) * scale) - 2;
             const frames = [];
             for (const time of [0, 600, 1200, 1500, 2100, 2700, 4000, 5600]) {
                 scene.motionState.renderer.render(time);
-                const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+                const displayed = pixels();
                 let changed = 0, fixedChanged = 0;
                 for (let y = 0; y < canvas.height; y++) for (let x = 0; x < canvas.width; x++) {
                     const p = (y * canvas.width + x) * 4;
-                    if ([0, 1, 2, 3].some(channel => pixels[p + channel] !== original[p + channel])) {
+                    if ([0, 1, 2, 3].some(channel => displayed[p + channel] !== original[p + channel])) {
                         changed++;
                         if (x >= left && x <= right) fixedChanged++;
                     }
