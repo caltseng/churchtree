@@ -129,6 +129,7 @@ async function journey(browser, base) {
         assert.equal(await frame.getAttribute('allow'), 'encrypted-media');
         assert.equal(await frame.getAttribute('sandbox'), 'allow-scripts allow-same-origin allow-popups');
         assert.equal(await frame.getAttribute('referrerpolicy'), 'no-referrer');
+        assert.equal(await page.locator('.player-status, .retry-player').count(), 0, 'No per-player messages or retry controls');
         const identity = await frame.elementHandle();
         await card.locator('.song-cover').tap();
         await page.emulateMedia({reducedMotion: 'reduce'});
@@ -151,18 +152,17 @@ async function journey(browser, base) {
         await filterToggle.click();
 
         await card.getByRole('button', {name: /^Play\b/}).click();
-        await card.getByRole('button', {name: /^Retry player/}).waitFor();
-        const beforeRetry = await frame.elementHandle();
-        await card.getByRole('button', {name: /^Retry player/}).click();
-        assert(!(await frame.evaluate((element, original) => element === original, beforeRetry)), 'Retry replaces player');
+        await frame.waitFor({state: 'visible'});
         await card.getByRole('button', {name: /^Close player/}).click();
         assert.equal(await page.locator('iframe').count(), 0);
+        assert(await card.getByRole('button', {name: /^Play\b/}).evaluate(element => element === document.activeElement), 'Close restores Play focus');
         await page.unroute('https://suno.com/**');
         await page.route('https://suno.com/**', route => route.abort());
         await page.clock.install();
         await card.getByRole('button', {name: /^Play\b/}).click();
         await page.clock.fastForward(16000);
-        assert(await card.getByRole('button', {name: /^Retry player/}).isVisible(), 'Unavailable provider offers retry');
+        assert.equal(await page.locator('.player-status, .retry-player').count(), 0, 'Unavailable provider does not add messages or retry controls');
+        assert(await card.locator('h3 a').isVisible(), 'Direct Suno link remains available when the provider fails');
         await card.getByRole('button', {name: /^Close player/}).click();
         await page.clock.resume();
 
