@@ -109,6 +109,7 @@ for (const card of cards) {
             reveal();
         }
     });
+    element.querySelector('.song-back').addEventListener('click', () => summary.click());
     const cover = element.querySelector('.song-cover');
     function hoverArtwork(event) {
         if (event.pointerType === 'touch' || !matchMedia('(hover: hover)').matches) return;

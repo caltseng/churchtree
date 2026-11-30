@@ -49,18 +49,19 @@ return {
 <div class="song-cover">${waves}<div class="song-front">
 ${artwork}
 ${song.artwork ? '' : '<p class="fire-note">Suno artwork unavailable.</p>'}
-</div></div>
-<div class="song-caption">
-<h3><a href="${esc(url)}">${esc(song.title)}<span class="song-source" aria-hidden="true"> &nearr;</span><span class="sr-only"> on Suno</span></a></h3>
-<p>${song.references.length ? song.references.map(ref => esc(catalog.referenceLabel(ref))).join('; ') : 'Verse reference unconfirmed'}</p>
-<div class="song-caption-footer">
-<p class="song-genre fire-note">${song.styles.length ? song.styles.map(esc).join(' / ') : 'Style unconfirmed'}</p>
-<details class="song-details"><summary>Details<span class="sr-only">: ${esc(song.title)}</span></summary>
+</div>
+<details class="song-details"><summary><span class="sr-only">Details: ${esc(song.title)}</span></summary>
 <div class="song-back" tabindex="0" aria-label="Metadata: ${esc(song.title)}">
 <p class="liner-label">Liner notes</p>
 <p>${song.references.length ? song.references.map(ref => esc(catalog.referenceLabel(ref))).join('; ') : 'Verse reference unconfirmed'} &middot; ${song.styles.length ? song.styles.map(esc).join(' / ') : 'Style unconfirmed'}.</p>
 ${request ? '<p class="fire-note">' + esc(request.inspiration) + '. ' + esc(request.descriptors) + '.</p>' : ''}
 </div></details>
+</div>
+<div class="song-caption">
+<h3><a href="${esc(url)}">${esc(song.title)}<span class="song-source" aria-hidden="true"> &nearr;</span><span class="sr-only"> on Suno</span></a></h3>
+<p>${song.references.length ? song.references.map(ref => esc(catalog.referenceLabel(ref))).join('; ') : 'Verse reference unconfirmed'}</p>
+<div class="song-caption-footer">
+<p class="song-genre fire-note">${song.styles.length ? song.styles.map(esc).join(' / ') : 'Style unconfirmed'}</p>
 <div class="song-controls">${embed ? `<button hidden type="button" class="open-player" data-embed-url="${esc(embed)}" aria-expanded="false" aria-controls="player-${song.id}" aria-describedby="playback-gap"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4v16l14-8z" fill="currentColor"/></svg><span class="sr-only">Play: ${esc(song.title)}</span></button>` : ''}
 ${embed ? `<button hidden type="button" class="close-player" title="Close player"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr-only">Close player: ${esc(song.title)}</span></button>` : ''}</div>
 </div>

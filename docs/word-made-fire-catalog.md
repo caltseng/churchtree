@@ -16,7 +16,7 @@ header. The header's filter icon opens the existing 66-book picker, reference an
 style filters; Escape and outside interaction close it without resetting selection.
 The redundant navigation, Browse songs action and visible Find a song heading
 are omitted. Luke 24:32 is styled inline with the italic quote. The selected lead
-is "Ancient words. Fresh fire." with a warm italic serif first phrase and bold
+is "Ancient words. Fresh beats." with a warm italic serif first phrase and bold
 orange second phrase, followed by "Bible verses with a sound for today."
 
 Against the prior 12-record snapshot, 11 IDs and titles remain unchanged.
@@ -239,12 +239,14 @@ The selected Soundwave field replaces the decorative vinyl with twelve scalable
 CSS bars, behind each song's own verified Suno cover and scrollable liner notes. Only
 visible tiles animate; hidden tabs pause them and reduced motion is static.
 Each genuine cover occupies an unobstructed 4:3 artwork area above a solid black
-caption strip. Title, Scripture reference, genre, Details and the orange play-icon
+caption strip. Title, Scripture reference, genre and the orange play-icon
 button stay in that strip, never over artwork. The subtle title source link opens
 the real song on Suno; Play opens the existing hosted player, not a new audio API.
 There is no invented per-track artwork or playback-linked effect.
-Hover the artwork or focus Details to reveal its reverse-side notes; Enter/click/touch on Details pins or closes
-it. Escape closes and returns metadata focus to Details; tapping outside closes.
+Hover or focus the artwork to reveal its reverse-side notes; Enter or tapping the
+artwork/notes pins or closes them. The native disclosure retains a screen-reader
+Details label and visible keyboard focus, but has no visible text or button.
+Escape closes and returns metadata focus to the artwork; tapping outside closes.
 Keyboard users can focus and scroll long notes. Reduced motion shows the same
 notes immediately, without slide, rotation or any other transform. The caption
 and player never flip, move with notes or get recreated.

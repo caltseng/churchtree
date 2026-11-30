@@ -30,6 +30,7 @@ async function journey(browser, base) {
         await homeLink.focus();
         await page.keyboard.press('Enter');
         await page.waitForURL(route);
+        assert.equal(await page.locator('.fire-lead').innerText(), 'Ancient words. Fresh beats.');
         assert.equal(await page.locator('iframe, audio, video').count(), 0, 'No unsolicited playback');
         assert.equal(providerRequests.length, 0, 'Provider is not contacted before Play');
         await page.waitForFunction(() => [...document.images].every(image => image.complete && image.naturalWidth > 0));
@@ -88,6 +89,10 @@ async function journey(browser, base) {
 
         const details = card.locator('.song-details');
         const summary = details.locator('summary');
+        assert(await summary.evaluate(element => [...element.childNodes].every(node =>
+            node.nodeType === Node.ELEMENT_NODE && getComputedStyle(node).clipPath === 'inset(50%)'
+        ) && getComputedStyle(element).listStyleType === 'none'), 'Details text and marker are visually hidden');
+        assert.match(await summary.textContent(), /^Details: .+/, 'Artwork disclosure retains its accessible name');
         const relativeBounds = locator => locator.evaluate(element => {
             const bounds = element.getBoundingClientRect();
             const parent = element.closest('.song-card').getBoundingClientRect();
@@ -96,16 +101,19 @@ async function journey(browser, base) {
         const captionBounds = await relativeBounds(card.locator('.song-caption'));
         const playBounds = await relativeBounds(card.locator('.open-player'));
         await summary.focus();
+        await page.keyboard.press('Tab');
+        await page.keyboard.press('Shift+Tab');
+        assert.equal(await summary.evaluate(element => getComputedStyle(element).outlineStyle), 'solid', 'Artwork keyboard focus is visible');
         await page.keyboard.press('Escape');
         await page.keyboard.press('Enter');
         assert(await details.evaluate(element => element.open), 'Keyboard reveals metadata');
         await page.keyboard.press('Escape');
         assert(!await details.evaluate(element => element.open));
-        await summary.tap();
+        await card.locator('.song-cover').tap();
         assert(await details.evaluate(element => element.open), 'Touch pins metadata');
         assert.deepEqual(await relativeBounds(card.locator('.song-caption')), captionBounds, 'Notes do not move the permanent caption');
         assert.deepEqual(await relativeBounds(card.locator('.open-player')), playBounds, 'Notes do not move Play');
-        await summary.tap();
+        await card.locator('.song-cover').tap();
         assert(!await details.evaluate(element => element.open));
         await card.getByRole('button', {name: /^Play\b/}).focus();
         await page.keyboard.press('Enter');
@@ -117,7 +125,7 @@ async function journey(browser, base) {
         assert.equal(await frame.getAttribute('sandbox'), 'allow-scripts allow-same-origin allow-popups');
         assert.equal(await frame.getAttribute('referrerpolicy'), 'no-referrer');
         const identity = await frame.elementHandle();
-        await summary.tap();
+        await card.locator('.song-cover').tap();
         await page.emulateMedia({reducedMotion: 'reduce'});
         assert(await card.locator('h3 a').isVisible(), 'Source title remains available with notes and player open');
         assert(await frame.evaluate((element, original) => element === original, identity), 'Metadata and reduced motion preserve player identity');
