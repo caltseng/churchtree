@@ -7,6 +7,9 @@ description: Turn a supplied Bible passage and musical inspiration into Suno Cus
 
 Create genuinely compelling music whose lyrics are Scripture, not educational music disguised with a cool beat. Balance musical excellence with accurate Bible memorization.
 
+For adding or correcting published recordings, see the
+[catalog editing guide](../../../docs/word-made-fire-catalog.md).
+
 ## Inputs
 
 - Bible passage, preferably exact text, reference, and translation.
