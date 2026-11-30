@@ -10,9 +10,14 @@ Style labels are copied from the playlist, not musical classifications inferred 
 No lyrics, audio files or account data are copied.
 
 The owner's selected text treatment is Georgia italic, regular 400 weight, for
-all three words in the subsite header, hero and footer branding. The existing
-flame/sound-wave image is unchanged. The owner-provided Luke 24:32 tagline sits
-beneath the hero name.
+all three words in the subsite header, hero and footer branding. The unchanged
+flame/sound-wave image is a compact 72px desktop/48px mobile logo in a fixed top
+header. The header's filter icon opens the existing 66-book picker, reference and
+style filters; Escape and outside interaction close it without resetting selection.
+The redundant navigation, Browse songs action and visible Find a song heading
+are omitted. Luke 24:32 is styled inline with the italic quote. The selected lead
+is "Ancient words. Fresh fire." with a warm italic serif first phrase and bold
+orange second phrase, followed by "Bible verses with a sound for today."
 
 Against the prior 12-record snapshot, 11 IDs and titles remain unchanged.
 Two IDs were added: [My Grace is Sufficient (Golden-Poppy)](https://suno.com/song/5068350d-0b33-43e5-9b1b-88154420d61d)
@@ -195,29 +200,33 @@ non-animated disclosure. Independent decorative hero motion is described below.
 
 Background B uses the selected original warm-pages raster (SHA-256
 `2e5558a13f2b8151cb54ffbf7913b106cead35d35cfbae1a0201c2359f02cb6c`),
-published by the owner's explicit selection for this page. Its full 3:1 composition
-is retained in the hero banner on desktop and mobile. A 120x60 WebGL texture mesh
+published by the owner's explicit selection for this page. It now covers the full
+masthead with deliberate responsive cropping and a dark readability overlay,
+rather than a separate 3:1 banner. A 60x30 WebGL texture mesh
 locally ripples the original illuminated page surfaces around their fold; the
 left 43% and outside edges stay fixed. Original-color light and original-ember
 crops accompany that deformation, not replace it with pan/zoom or overlay-only motion.
 
-Logo B uses the unchanged existing 1280px mark. Connected-component raster
+Logo B uses the unchanged existing 1254px mark, normalized to the original 1280px
+motion coordinate system for extraction. Connected-component raster
 extraction separates only its four original orange sound waves. The flame,
 position, size, colors and surrounding original pixels remain in an untouched base.
 Each 5.6s cycle has two 1.2s outward-and-return wave pulses, separated by 0.3s at
 rest, followed by 2.9s at rest. Both peaks travel 68 original pixels outward.
 This is decorative paired motion, not a claimed Suno playback indicator.
-Pause freezes both clocks and frames; Resume continues; Replay resets both.
-Offscreen scenes and hidden tabs freeze independently without clearing an intentional
-pause. Reduced motion uses original static images and cannot be overridden; initial
+The owner selected looping motion without the visible pause/replay controls.
+Offscreen background scenes and hidden tabs freeze; the docked logo remains visible
+while browsing songs. Reduced motion uses original static images and cannot be overridden; initial
 reduced-motion loads do not allocate graphics contexts. No JavaScript, unavailable
 WebGL and graphics-context loss retain static artwork; graphics failures are logged
-and reported by the motion controls. The original mark and Luke 24:32 tagline,
+and reported beside the hero copy. The original mark and Luke 24:32 tagline,
 catalog filters and actual Suno iframe lifecycle remain unchanged.
 
-The selected A Record sleeve slides each song's own verified Suno cover aside and turns a
-decorative vinyl exactly 90 degrees once to reveal scrollable liner notes. There
-is no invented artwork or playback-linked effect. The animated cover
+The selected Soundwave field replaces the decorative vinyl with twelve scalable
+CSS bars, behind each song's own verified Suno cover and scrollable liner notes. Only
+visible tiles animate; hidden tabs pause them and reduced motion is static.
+Each genuine cover still slides aside to reveal notes. There is no per-track
+invented artwork or playback-linked effect. The animated cover
 fills the complete production tile, not an internal metadata strip. The title
 links directly to the real song source; an integrated play-icon button opens
 the real Suno player. Title, Details and player controls remain above the moving
@@ -240,13 +249,31 @@ than replacing a failed embed with a fake player.
 
 ## Checks
 
+Renderer buffers track displayed cover dimensions and device scale, capped at
+the supplied background's native 2172x724 resolution. The original wave layers
+are cropped and pre-scaled for the compact logo instead of compositing five
+1280px surfaces every frame. Background drawing is capped at 30fps; the logo's
+clock retains its original paired rhythm. Resize work and unchanged DOM updates
+are kept out of the drawing loop.
+
+Private headless-Edge measurements retained 180 RAF intervals per viewport at
+1440x900/DPR1.5 and 390x844/DPR2. Under matched pre-compaction geometry, mean
+intervals improved from 58.98/50.09ms to 31.95/22.13ms. Later 27.13/20.74ms
+samples used owner-compacted geometry and added wave tiles, so are not matched
+baseline comparisons. These are local observations, not a universal 60fps pass.
+Direct hardware-accelerated Browser isolation at 800x824/DPR1.5 measured 30.00ms
+mean with background motion, 16.94ms with background drawing disabled, and
+16.67ms with all drawing disabled (120 samples each). The background path remains
+a meaningful cost; the owner chose to ship this layout now, with further
+background-render optimization as follow-up rather than claiming it solved.
+
 `scripts/test-fire-motion.cjs` (included in `test:features`) compares every
-original flame pixel and its antialiased edges at 57 phases per cycle, independently
+original flame pixel and its antialiased edges in the cached base at 57 phases per cycle, independently
 extracting the flame from the original image rather than trusting the renderer's
-mask. It measures exactly two 68px wave peaks, the inter-pulse gap and final rest,
+mask. It measures two original-amplitude wave peaks at display scale, the inter-pulse gap and final rest,
 and samples a complete actual RAF cycle on desktop and mobile. Mesh-only page
 changes are measured with light and particles disabled and the dark region must
-remain pixel-identical. Four viewport sizes, exact pause, replay, offscreen freeze,
+remain pixel-identical. Four viewport sizes, reduced-motion freeze, offscreen background freeze,
 reduced motion, no JavaScript, no WebGL and context loss are covered.
 `scripts/test-fire-visibility.cjs` uses the repository-standard platform-aware
 Playwright launcher for full Chromium, then activates unmanaged native tabs over

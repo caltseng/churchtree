@@ -61,6 +61,7 @@ delete FireCatalog.bookCounts;
             const errors = [];
             page.on('pageerror', error => errors.push(error.message));
             await page.goto(base + '/word-made-fire/');
+            await page.getByRole('button', {name: 'Filters', exact: true}).click();
             const book = page.getByRole('radiogroup', {name: 'Book of the Bible', exact: true});
             const selectBook = name => book.getByRole('radio', {name, exact: true}).locator('..').click();
             const style = page.getByLabel('Style', {exact: true});
@@ -80,6 +81,7 @@ delete FireCatalog.bookCounts;
             )), [...legacy.values()]);
             assert.equal(requests.length, 3, 'Warming and probing use the real HTTP cache, not route interception');
             await page.goto(base + '/word-made-fire/');
+            await page.getByRole('button', {name: 'Filters', exact: true}).click();
             assert.deepEqual(requests.filter(url => url.includes('?')).sort(), [...assets].map(([file, content]) =>
                 file + '?v=' + createHash('sha256').update(content).digest('hex')).sort());
             assert.equal(await page.evaluate(() => getComputedStyle(document.body).getPropertyValue('--legacy-cache').trim()), '');

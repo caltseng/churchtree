@@ -52,9 +52,16 @@ function shader(gl, type, source) {
 
 function pages(card, image) {
   const canvas = card.querySelector('canvas');
-  canvas.width = 1086;
-  canvas.height = 362;
-  const gl = canvas.getContext('webgl', { alpha: false, preserveDrawingBuffer: true });
+  function resolution() {
+    const box = card.getBoundingClientRect();
+    const height = Math.min(image.naturalHeight,
+      Math.max(256, Math.ceil(Math.max(box.height, box.width / 3) * Math.min(devicePixelRatio || 1, 2))));
+    return {width: height * 3, height};
+  }
+  const initial = resolution();
+  canvas.width = initial.width;
+  canvas.height = initial.height;
+  const gl = canvas.getContext('webgl', {alpha: false, preserveDrawingBuffer: false, powerPreference: 'low-power'});
   if (!gl) throw new Error('WebGL unavailable; original image retained');
   const program = gl.createProgram();
   gl.attachShader(program, shader(gl, gl.VERTEX_SHADER, vertexSource));
@@ -63,7 +70,7 @@ function pages(card, image) {
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
   gl.useProgram(program);
   const vertices = [];
-  const columns = 120, rows = 60;
+  const columns = 60, rows = 30;
   for (let y = 0; y < rows; y++) for (let x = 0; x < columns; x++) {
     const a = [x / columns, y / rows], b = [(x + 1) / columns, y / rows];
     const c = [x / columns, (y + 1) / rows], d = [(x + 1) / columns, (y + 1) / rows];
@@ -121,7 +128,7 @@ function pages(card, image) {
       const travel = phase % 1;
       const alpha = Math.sin(travel * Math.PI) * .65;
       ctx.globalAlpha = alpha;
-      const size = radius * .8;
+      const size = radius * .8 * canvas.width / 1086;
       ctx.drawImage(sprites[i],
         (.57 + i * .085 + Math.sin(seconds * .4 + i) * .012) * canvas.width,
         (.73 - travel * .65) * canvas.height, size, size);
@@ -134,13 +141,22 @@ function pages(card, image) {
     console.error(card.motionState.error);
     card.dispatchEvent(new Event('motionerror'));
   });
+  const observer = new ResizeObserver(() => {
+    const next = resolution();
+    if (canvas.width === next.width && canvas.height === next.height) return;
+    canvas.width = particles.width = next.width;
+    canvas.height = particles.height = next.height;
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    if (!card.motionState.error) render(card.motionState.time);
+  });
+  observer.observe(card);
   return { render, static() {}, mesh: { columns, rows, vertices: vertices.length / 2 }, emberSources };
 }
 
 function waves(card, image) {
   const canvas = card.querySelector('canvas');
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
-  ctx.drawImage(image, 0, 0);
+  ctx.drawImage(image, 0, 0, 1280, 1280);
   const source = ctx.getImageData(0, 0, 1280, 1280);
   const { data } = source;
   const count = 1280 * 1280;
@@ -189,14 +205,56 @@ function waves(card, image) {
     return { layer, sign: (minX + maxX) / 2 < 640 ? -1 : 1, bounds: [minX, ys.reduce((a, b) => Math.min(a, b), 1280), maxX, ys.reduce((a, b) => Math.max(a, b), 0)] };
   });
   baseCtx.putImageData(basePixels, 0, 0);
+  const sourceLayers = layers.map(({layer, bounds, sign}) => {
+    const x = Math.max(0, bounds[0] - 2), y = Math.max(0, bounds[1] - 2);
+    const width = Math.min(1280 - x, bounds[2] - bounds[0] + 5);
+    const height = Math.min(1280 - y, bounds[3] - bounds[1] + 5);
+    const crop = document.createElement('canvas');
+    crop.width = width; crop.height = height;
+    crop.getContext('2d').drawImage(layer, x, y, width, height, 0, 0, width, height);
+    return {crop, x, y, sign};
+  });
+  const displayBase = document.createElement('canvas');
+  let displayLayers = [], scale = 1;
+  function resize() {
+    const side = Math.min(256, Math.max(1, Math.ceil(card.getBoundingClientRect().width * Math.min(devicePixelRatio || 1, 2))));
+    if (canvas.width === side && canvas.height === side) return;
+    canvas.width = canvas.height = side;
+    scale = side / 1280;
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    displayBase.width = displayBase.height = side;
+    const basePaint = displayBase.getContext('2d');
+    basePaint.imageSmoothingQuality = 'high';
+    basePaint.drawImage(base, 0, 0, side, side);
+    displayLayers = sourceLayers.map(({crop, x, y, sign}) => {
+      const layer = document.createElement('canvas');
+      layer.width = layer.height = side;
+      const paint = layer.getContext('2d');
+      paint.imageSmoothingQuality = 'high';
+      paint.drawImage(crop, x * scale, y * scale, crop.width * scale, crop.height * scale);
+      return {layer, sign};
+    });
+  }
+  resize();
   const render = milliseconds => {
     // Two 1.2s out-and-back pulses, a 0.3s gap, then 2.9s at rest.
     const phase = milliseconds % 5600;
     const pulseTime = phase < 1200 ? phase : phase >= 1500 && phase < 2700 ? phase - 1500 : null;
     const offset = pulseTime === null ? 0 : 68 * (1 - Math.cos(pulseTime * Math.PI * 2 / 1200)) / 2;
-    ctx.drawImage(base, 0, 0);
-    layers.forEach(({ layer, sign }) => { ctx.drawImage(layer, sign * offset, 0); });
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (offset === 0) {
+      ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+      return;
+    }
+    ctx.drawImage(displayBase, 0, 0);
+    displayLayers.forEach(({layer, sign}) => { ctx.drawImage(layer, sign * offset * scale, 0); });
   };
+  const observer = new ResizeObserver(() => {
+    resize();
+    if (!card.motionState.error) render(card.motionState.time);
+  });
+  observer.observe(card);
   return { render, static() {}, flamePixels: flame.pixels.length, waveBounds: layers.map(layer => layer.bounds), base };
 }
 

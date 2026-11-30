@@ -29,14 +29,15 @@ module.exports = async function testFireMotion() {
                 await page.setViewportSize(viewport);
                 await page.goto(url);
                 await page.waitForFunction(() => [...document.querySelectorAll('[data-fire-scene]')].every(scene => scene.motionState.ready));
-                await page.getByRole('button', {name: 'Pause artwork motion', exact: true}).click();
+                await page.emulateMedia({reducedMotion: 'reduce'});
+                await page.waitForFunction(() => [...document.querySelectorAll('[data-fire-scene]')].every(scene => scene.dataset.running === 'false'));
                 const measured = await page.evaluate(() => {
                     const logo = document.querySelector('.fire-logo');
                     const canvas = logo.querySelector('canvas'), ctx = canvas.getContext('2d');
                     const original = document.createElement('canvas');
                     original.width = original.height = 1280;
-                    const reference = original.getContext('2d');
-                    reference.drawImage(logo.querySelector('img'), 0, 0);
+                    const reference = original.getContext('2d', {willReadFrequently: true});
+                    reference.drawImage(logo.querySelector('img'), 0, 0, 1280, 1280);
                     const source = reference.getImageData(0, 0, 1280, 1280).data;
                     // Independently identify the flame region and outer wave extent from original pixels.
                     const orange = (data, x, y) => data[(y * 1280 + x) * 4] > 45 &&
@@ -66,23 +67,33 @@ module.exports = async function testFireMotion() {
                             if (x + dx >= 0 && x + dx < 1280 && y + dy >= 0 && y + dy < 1280) flameMask.add(p + dy * 1280 + dx);
                         }
                     }
-                    function extent(data) {
+                    function extent(data, side) {
                         let right = 0;
-                        for (let y = 0; y < 900; y++) for (let x = 900; x < 1280; x++) if (orange(data, x, y)) right = Math.max(right, x);
+                        for (let y = 0; y < side * .75; y++) for (let x = Math.floor(side * .7); x < side; x++) {
+                            const p = (y * side + x) * 4;
+                            if (data[p] > 45 && data[p] > data[p + 1] * 1.35) right = Math.max(right, x);
+                        }
                         return right;
                     }
-                    const originalRight = extent(source);
+                    const side = canvas.width;
+                    const poster = document.createElement('canvas');
+                    poster.width = poster.height = side;
+                    const posterCtx = poster.getContext('2d');
+                    posterCtx.imageSmoothingQuality = 'high';
+                    posterCtx.drawImage(logo.querySelector('img'), 0, 0, side, side);
+                    const originalRight = extent(posterCtx.getImageData(0, 0, side, side).data, side);
                     if (!originalRight) throw new Error('Original outer wave not found');
                     const samples = [];
                     for (let time = 0; time <= 5600; time += 100) {
                         logo.motionState.renderer.render(time);
-                        const rendered = ctx.getImageData(0, 0, 1280, 1280).data;
+                        const rendered = logo.motionState.renderer.base.getContext('2d').getImageData(0, 0, 1280, 1280).data;
+                        const displayed = ctx.getImageData(0, 0, side, side).data;
                         let flameChanged = 0;
                         for (const p of flameMask) {
                             const pixel = p * 4;
                             for (let c = 0; c < 4; c++) if (source[pixel + c] !== rendered[pixel + c]) { flameChanged++; break; }
                         }
-                        samples.push({time, offset: extent(rendered) - originalRight, flameChanged});
+                        samples.push({time, offset: extent(displayed, side) - originalRight, flameChanged});
                     }
                     logo.motionState.renderer.render(0);
                     const background = document.querySelector('.fire-background');
@@ -105,37 +116,38 @@ module.exports = async function testFireMotion() {
                     }
                     background.motionState.renderer.render(0);
                     const bounds = background.getBoundingClientRect();
-                    return {samples, flamePixels: components[0].length, flameWithAntialiasPixels: flameMask.size, originalRight, fixedDarkChanged, meshChangedPercent: pageChanged / pagePixels * 100, backgroundRatio: bounds.width / bounds.height};
+                    const masthead = document.querySelector('.fire-masthead').getBoundingClientRect();
+                    return {samples, scale: side / 1280, side, flamePixels: components[0].length, flameWithAntialiasPixels: flameMask.size, originalRight, fixedDarkChanged, meshChangedPercent: pageChanged / pagePixels * 100, background: {width: bounds.width, height: bounds.height}, masthead: {width: masthead.width, height: masthead.height}};
                 });
-                assert(measured.samples.every(sample => sample.flameChanged === 0), 'All independently extracted original flame pixels and antialiased edges remain byte-identical at all 57 phases');
-                const peaks = measured.samples.filter((sample, i, samples) => i > 0 && i < samples.length - 1 &&
-                    sample.offset > samples[i - 1].offset && sample.offset > samples[i + 1].offset);
-                assert.deepEqual(peaks.map(sample => [sample.time, sample.offset]), [[600, 68], [2100, 68]], 'Exactly two distinct full-amplitude peaks per 5.6s cycle');
+                assert(measured.samples.every(sample => sample.flameChanged === 0), 'All independently extracted original flame pixels and antialiased edges remain byte-identical in the cached base at all 57 phases');
+                const pulses = [];
+                measured.samples.forEach((sample, index) => {
+                    if (sample.offset <= 0) return;
+                    if (!index || measured.samples[index - 1].offset <= 0) pulses.push([]);
+                    pulses[pulses.length - 1].push(sample);
+                });
+                assert.equal(pulses.length, 2, 'Two distinct outward pulses per cycle');
+                const peaks = pulses.map(pulse => Math.max(...pulse.map(sample => sample.offset)));
+                assert(peaks.every(offset => Math.abs(offset - 68 * measured.scale) <= 1), 'Both peaks retain the original amplitude at display scale');
                 assert(measured.samples.filter(sample => sample.time >= 2700).every(sample => sample.offset === 0), 'Perceivable 2.9s paired-cycle rest');
                 assert(measured.samples.filter(sample => sample.time >= 1200 && sample.time <= 1500).every(sample => sample.offset === 0), '0.3s gap between pulses');
                 assert.equal(measured.fixedDarkChanged, 0);
                 assert(measured.meshChangedPercent >= 5, 'Native page surfaces change without illumination or particle overlays');
-                assert(Math.abs(measured.backgroundRatio - 3) < .02, 'Full selected 3:1 composition');
+                assert.deepEqual(measured.background, measured.masthead, 'Selected image fills the entire masthead');
+                assert(measured.side <= Math.ceil((viewport.width <= 600 ? 48 : 72) * 2), 'Logo rendering is bounded to displayed size/DPR');
                 assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-                const controls = page.locator('.fire-motion-controls button');
-                assert(await controls.evaluateAll(buttons => buttons.every(button => button.getBoundingClientRect().width >= 44 && button.getBoundingClientRect().height >= 44)));
+                assert.equal(await page.locator('.fire-motion-controls button').count(), 0, 'Owner removed animation controls');
                 await page.locator('.fire-logo').scrollIntoViewIfNeeded();
                 const frozen = await page.locator('.fire-logo').screenshot({animations: 'allow'});
                 await page.waitForTimeout(350);
-                assert(frozen.equals(await page.locator('.fire-logo').screenshot({animations: 'allow'})), 'Pause holds exact scene pixels');
-                await page.getByRole('button', {name: 'Resume artwork motion', exact: true}).focus();
-                await page.keyboard.press('Enter');
+                assert(frozen.equals(await page.locator('.fire-logo').screenshot({animations: 'allow'})), 'Reduced motion holds original static pixels');
+                await page.emulateMedia({reducedMotion: 'no-preference'});
                 await page.locator('.fire-logo').scrollIntoViewIfNeeded();
                 await page.waitForFunction(() => document.querySelector('.fire-logo').dataset.running === 'true');
                 const start = await page.locator('.fire-logo').evaluate(scene => scene.motionState.time);
                 await page.waitForTimeout(1800);
                 assert(await page.locator('.fire-logo').evaluate(scene => scene.motionState.time) > start + 1000, 'Actual mobile/desktop playback advances');
                 await page.screenshot({path: path.join(output, `motion-${viewport.width}x${viewport.height}.png`), fullPage: true, animations: 'allow'});
-                await page.getByRole('button', {name: 'Replay artwork motion', exact: true}).evaluate(button => {
-                    button.addEventListener('click', () => { window.replayedTimes = [...document.querySelectorAll('[data-fire-scene]')].map(scene => scene.motionState.time); }, {once: true});
-                });
-                await page.getByRole('button', {name: 'Replay artwork motion', exact: true}).click();
-                assert.deepEqual(await page.evaluate(() => window.replayedTimes), [0, 0]);
                 if (viewport.width === 1440 || viewport.width === 390) {
                     await page.locator('.fire-logo').scrollIntoViewIfNeeded();
                     await page.waitForFunction(() => document.querySelector('.fire-logo').dataset.running === 'true');
@@ -147,11 +159,12 @@ module.exports = async function testFireMotion() {
                         // Scrolling/automation can consume the first peak; sample the next complete real cycle.
                         const cycleStart = Math.ceil(scene.motionState.time / 5600) * 5600;
                         while (scene.motionState.time < cycleStart + 5600 && performance.now() - start < 20000) {
-                            const data = ctx.getImageData(900, 0, 380, 900).data;
+                            const side = scene.querySelector('canvas').width;
+                            const data = ctx.getImageData(0, 0, side, side).data;
                             let right = 0;
-                            for (let y = 0; y < 900; y++) for (let x = 0; x < 380; x++) {
-                                const p = (y * 380 + x) * 4;
-                                if (data[p] > 45 && data[p] > data[p + 1] * 1.35) right = Math.max(right, x + 900);
+                            for (let y = 0; y < side * .75; y++) for (let x = Math.floor(side * .7); x < side; x++) {
+                                const p = (y * side + x) * 4;
+                                if (data[p] > 45 && data[p] > data[p + 1] * 1.35) right = Math.max(right, x);
                             }
                             frames.push({time: scene.motionState.time, offset: right - originalRight});
                             await new Promise(resolve => setTimeout(resolve, 60));
@@ -163,22 +176,23 @@ module.exports = async function testFireMotion() {
                     assert(live.endTime >= live.cycleStart + 5600, 'Actual playback completed the observed cycle');
                     const firstCycle = live.frames.filter(frame => frame.time >= live.cycleStart && frame.time < live.cycleStart + 5600)
                         .map(frame => ({...frame, time: frame.time - live.cycleStart}));
-                    const livePeaks = firstCycle.filter((frame, i, frames) => frame.offset >= 65 && (i === 0 || frames[i - 1].offset < 65));
+                    const threshold = Math.max(1, Math.floor(68 * measured.scale) - 1);
+                    const livePeaks = firstCycle.filter((frame, i, frames) => frame.offset >= threshold && (i === 0 || frames[i - 1].offset < threshold));
                     assert.equal(livePeaks.length, 2, 'Actual RAF output has two distinct peaks, not just a sought-frame proxy: ' + JSON.stringify({viewport, frames: firstCycle}));
                     assert(firstCycle.filter(frame => frame.time >= 2800).every(frame => frame.offset === 0), 'Actual paired rhythm rests between cycles');
                 }
-                await page.locator('#listen').scrollIntoViewIfNeeded();
-                await page.waitForFunction(() => [...document.querySelectorAll('[data-fire-scene]')].every(scene => scene.dataset.running === 'false'));
-                const offscreen = await page.locator('.fire-logo').evaluate(scene => scene.motionState.time);
+                await page.locator('#about').scrollIntoViewIfNeeded();
+                await page.waitForFunction(() => document.querySelector('.fire-background').dataset.running === 'false');
+                const offscreen = await page.locator('.fire-background').evaluate(scene => scene.motionState.time);
                 await page.waitForTimeout(200);
-                assert.equal(await page.locator('.fire-logo').evaluate(scene => scene.motionState.time), offscreen);
+                assert.equal(await page.locator('.fire-background').evaluate(scene => scene.motionState.time), offscreen);
+                assert.equal(await page.locator('.fire-logo').evaluate(scene => scene.dataset.running), 'true', 'Docked logo stays visible while browsing');
                 await page.emulateMedia({reducedMotion: 'reduce'});
-                await page.waitForFunction(() => document.querySelector('#fire-motion-pause').disabled);
-                assert(await controls.evaluateAll(buttons => buttons.every(button => button.disabled)));
+                await page.waitForFunction(() => [...document.querySelectorAll('[data-fire-scene]')].every(scene => scene.dataset.running === 'false'));
                 assert(await page.locator('[data-fire-scene] canvas').evaluateAll(canvases => canvases.every(canvas => getComputedStyle(canvas).visibility === 'hidden')));
                 await page.emulateMedia({reducedMotion: 'no-preference'});
-                await page.waitForFunction(() => !document.querySelector('#fire-motion-pause').disabled);
-                evidence.viewports.push({viewport, ...measured, peaks, frozen: true, replay: true, offscreen: true, reducedMotion: true});
+                await page.waitForFunction(() => document.querySelector('.fire-logo').dataset.running === 'true');
+                evidence.viewports.push({viewport, ...measured, peaks, frozen: true, offscreen: true, reducedMotion: true});
             }
             assert.deepEqual(errors, []);
         } finally { await context.close(); }
@@ -197,14 +211,14 @@ module.exports = async function testFireMotion() {
                     await page.locator('.fire-background canvas').first().evaluate(canvas => canvas.getContext('webgl').getExtension('WEBGL_lose_context').loseContext());
                     await page.waitForFunction(() => document.querySelector('.fire-background').motionState.error);
                 }
-                evidence.hiddenTab = await require('./test-fire-visibility.cjs')(url);
                 assert(await page.locator('.fire-background img').isVisible());
                 assert.equal(await page.locator('.fire-background canvas').first().evaluate(canvas => getComputedStyle(canvas).visibility), 'hidden');
                 if (mode === 'reduced') assert(await page.locator('[data-fire-scene]').evaluateAll(scenes => scenes.every(scene => !scene.motionState.ready)));
-                if (mode === 'no-js' || mode === 'reduced') assert(await page.locator('.fire-motion-controls button').evaluateAll(buttons => buttons.every(button => button.disabled)));
+                if (mode === 'no-js' || mode === 'reduced') assert.equal(await page.locator('.fire-motion-controls button').count(), 0);
                 if (mode === 'no-webgl' || mode === 'context-loss') assert.match(await page.locator('#fire-motion-status').innerText(), /Static artwork/);
             } finally { await fallback.close(); }
         }
+        evidence.hiddenTab = await require('./test-fire-visibility.cjs')(url);
     });
     evidence.passed = true;
     fs.writeFileSync(path.join(output, 'motion-evidence.json'), JSON.stringify(evidence, null, 2));
