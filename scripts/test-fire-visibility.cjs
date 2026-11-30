@@ -144,6 +144,29 @@ module.exports = async function smoke(browser, url) {
         for (const viewport of [{width: 1440, height: 1000}, {width: 320, height: 568}, {width: 844, height: 390}]) {
             await page.setViewportSize(viewport);
             assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Responsive layout does not overflow');
+            const card = page.locator('.song-card').first();
+            const layout = await card.evaluate(element => {
+                const cover = element.querySelector('.song-cover').getBoundingClientRect();
+                const caption = element.querySelector('.song-caption').getBoundingClientRect();
+                const image = element.querySelector('.song-artwork').getBoundingClientRect();
+                return {coverBottom: cover.bottom, captionTop: caption.top,
+                    imageTop: image.top, coverTop: cover.top, imageBottom: image.bottom,
+                    background: getComputedStyle(element.querySelector('.song-caption')).backgroundColor};
+            });
+            assert(layout.captionTop >= layout.coverBottom, 'Caption sits entirely below artwork');
+            assert.equal(layout.imageTop, layout.coverTop, 'Artwork fills the clean cover');
+            assert.equal(layout.imageBottom, layout.coverBottom);
+            assert.equal(layout.background, 'rgb(0, 0, 0)', 'Caption is solid black');
+            await card.locator('.song-cover').scrollIntoViewIfNeeded();
+            const coverBounds = await card.locator('.song-cover').boundingBox();
+            await page.mouse.move(coverBounds.x + coverBounds.width / 2, coverBounds.y + coverBounds.height / 2);
+            assert(await card.locator('.song-details').evaluate(element => element.open), 'Desktop artwork hover reveals notes');
+            const caption = await card.locator('.song-caption').boundingBox();
+            await card.locator('.open-player').hover();
+            assert(!await card.locator('.song-details').evaluate(element => element.open), 'Caption hover does not replace artwork');
+            const after = await card.locator('.song-caption').boundingBox();
+            assert.equal(after.width, caption.width, 'Hover leaves caption width unchanged');
+            assert.equal(after.height, caption.height, 'Hover leaves caption height unchanged');
         }
         await page.locator('[data-effect="pages"] canvas').first().evaluate(canvas =>
             canvas.getContext('webgl').getExtension('WEBGL_lose_context').loseContext());
