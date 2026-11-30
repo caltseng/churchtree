@@ -86,6 +86,7 @@ async function journey(browser, base) {
         assert.equal(await query.inputValue(), '');
         assert.equal(await style.inputValue(), '');
         assert.equal(await book.locator('input:checked').inputValue(), '');
+        await filterToggle.click();
 
         const details = card.locator('.song-details');
         const summary = details.locator('summary');
@@ -100,6 +101,10 @@ async function journey(browser, base) {
         });
         const captionBounds = await relativeBounds(card.locator('.song-caption'));
         const playBounds = await relativeBounds(card.locator('.open-player'));
+        await card.locator('.song-cover').tap();
+        assert(await details.evaluate(element => element.open), 'First artwork touch pins notes without prior keyboard focus');
+        await card.locator('.song-cover').tap();
+        assert(!await details.evaluate(element => element.open), 'Second artwork touch closes notes without prior keyboard focus');
         await summary.focus();
         await page.keyboard.press('Tab');
         await page.keyboard.press('Shift+Tab');
