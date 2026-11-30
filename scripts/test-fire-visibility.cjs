@@ -15,13 +15,13 @@ async function nativeVisibility(browser, url) {
             if (!request) return;
             clearTimeout(request.timeout);
             pending.delete(message.id);
-            if (message.error) request.reject(new Error(JSON.stringify(message.error)));
+            if (message.error) request.reject(new Error(request.method + ': ' + JSON.stringify(message.error)));
             else request.resolve(message.result);
         });
         const send = (method, params = {}) => new Promise((resolve, reject) => {
             const id = ++nextId;
             const timeout = setTimeout(() => {pending.delete(id); reject(Error(method + ' timed out'));}, 10000);
-            pending.set(id, {resolve, reject, timeout});
+            pending.set(id, {resolve, reject, timeout, method});
             session.send('Target.sendMessageToTarget', {sessionId, message: JSON.stringify({id, method, params})}).catch(error => {
                 clearTimeout(timeout);
                 pending.delete(id);
@@ -29,11 +29,11 @@ async function nativeVisibility(browser, url) {
             });
         });
         const evaluate = async expression => {
-            const result = await send('Runtime.evaluate', {expression, returnByValue: true, awaitPromise: true});
+            const result = await send('Runtime.evaluate', {expression, returnByValue: true});
             assert(!result.exceptionDetails, JSON.stringify(result.exceptionDetails));
-            return result.result.value;
+            return JSON.parse(result.result.value);
         };
-        const read = (pixels = false) => evaluate(`({
+        const read = (pixels = false) => evaluate(`JSON.stringify({
             hidden: document.hidden,
             scenes: [...document.querySelectorAll('[data-fire-scene]')].map(scene => ({
                 running: scene.dataset.running, time: scene.motionState?.time,
@@ -50,12 +50,14 @@ async function nativeVisibility(browser, url) {
             } while (performance.now() < deadline);
             assert.fail('Native visibility state timed out: ' + JSON.stringify({...state, scenes: state.scenes.map(({running, time}) => ({running, time}))}));
         };
+        await send('Runtime.runIfWaitingForDebugger');
         await send('Page.enable');
         await send('Page.navigate', {url});
         await send('Page.bringToFront');
-        await send('Page.captureScreenshot', {format: 'png'});
         const foreground = await wait(state => !state.hidden && state.scenes.length > 0 &&
-            state.scenes.every(scene => scene.running === 'true' && scene.time > 0));
+            state.scenes.every(scene => scene.running === 'true'));
+        await send('Page.captureScreenshot', {format: 'png'});
+        await wait(state => state.scenes.every(scene => scene.time > 0));
         other = (await session.send('Target.createTarget', {url: 'about:blank'})).targetId;
         await session.send('Target.activateTarget', {targetId: other});
         const hidden = await wait(state => state.hidden && state.scenes.every(scene => scene.running === 'false'));
