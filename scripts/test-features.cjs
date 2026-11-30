@@ -85,7 +85,7 @@ require('./test-fire-motion.cjs')().then(()=>require('./test-fire-cache.cjs')())
   assert.equal(await firePage.getByRole('link',{name:/Open the playlist/}).getAttribute('href'),'https://suno.com/playlist/b184ad9d-0841-4a49-822f-9f94f06e2706');
   assert(await firePage.locator('img').evaluateAll(images=>images.every(image=>image.complete&&image.naturalWidth>0)));
   assert(await firePage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Word Made Fire fits '+size.width);
-  for(const selector of ['.fire-lead','.fire-intro>p:not([class])','.fire-note','nav a','.fire-action']){
+  for(const selector of ['.fire-lead','.fire-subline','.fire-fresh','.fire-note','#fire-filters-toggle','.fire-action']){
    const colors=await firePage.locator(selector).first().evaluate(element=>{
     let ancestor=element,background;
     do{background=getComputedStyle(ancestor).backgroundColor;ancestor=ancestor.parentElement;}while(ancestor&&background==='rgba(0, 0, 0, 0)');
@@ -95,13 +95,13 @@ require('./test-fire-motion.cjs')().then(()=>require('./test-fire-cache.cjs')())
    assert((Math.max(a,b)+.05)/(Math.min(a,b)+.05)>=4.5,'Word Made Fire text contrast: '+selector);
   }
   await firePage.keyboard.press('Tab');
-  for(const link of await firePage.locator('nav a,.fire-action').all()){
+  for(const link of await firePage.locator('.fire-brand,.fire-action').all()){
    const bounds=await link.boundingBox();assert(bounds.height>=44&&bounds.width>=44,'Touch target is at least 44px');
    await link.focus();
    assert(await link.evaluate(element=>getComputedStyle(element).outlineStyle!=='none'),'Visible link focus');
   }
   await firePage.screenshot({path:path.join(output,`word-made-fire-${size.width}x${size.height}.png`),fullPage:true});
-  await firePage.getByRole('link',{name:'About',exact:true}).click();
+  await firePage.goto(base+'/word-made-fire/#about');
   await firePage.reload();
   assert.equal(new URL(firePage.url()).hash,'#about');
   assert(await firePage.getByRole('heading',{name:'Bible verses, made musical'}).isVisible());

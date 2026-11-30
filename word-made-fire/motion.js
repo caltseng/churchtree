@@ -2,10 +2,7 @@
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const scenes = [...document.querySelectorAll('[data-fire-scene]')];
-  const pause = document.querySelector('#fire-motion-pause');
-  const replay = document.querySelector('#fire-motion-replay');
   const status = document.querySelector('#fire-motion-status');
-  let paused = false;
   let frame = null;
   scenes.forEach(scene => {
     scene.motionState = { ready: false, visible: false, time: 0, stamp: null, renderer: null, error: null };
@@ -19,23 +16,17 @@
     for (const scene of scenes) {
       const state = scene.motionState;
       const rendered = state.ready && !state.error && !reduced.matches;
-      const running = rendered && state.visible && !document.hidden && !paused;
-      if (scene.dataset.running !== String(running)) state.stamp = null;
-      scene.dataset.rendered = String(rendered);
-      scene.dataset.running = String(running);
+      const running = rendered && state.visible && !document.hidden;
+      if (scene.dataset.running !== String(running)) {
+        state.stamp = null;
+        scene.dataset.running = String(running);
+      }
+      if (scene.dataset.rendered !== String(rendered)) scene.dataset.rendered = String(rendered);
     }
-    const available = !reduced.matches && !document.hidden && scenes.some(scene => scene.motionState.ready && !scene.motionState.error);
-    pause.disabled = replay.disabled = !available;
-    pause.setAttribute('aria-pressed', String(paused));
-    pause.setAttribute('aria-label', paused ? 'Resume artwork motion' : 'Pause artwork motion');
-    pause.title = pause.getAttribute('aria-label');
-    pause.querySelector('[data-pause-icon]').hidden = paused;
-    pause.querySelector('[data-resume-icon]').hidden = !paused;
     const errors = scenes.filter(scene => scene.motionState.error).map(scene => scene.motionState.error);
     status.classList.toggle('sr-only', errors.length === 0);
-    status.textContent = errors.length ? `Static artwork: ${errors.join('; ')}`
-      : reduced.matches ? 'Static artwork / reduced motion'
-      : paused ? 'Artwork paused' : '';
+    const message = errors.length ? `Static artwork: ${errors.join('; ')}` : '';
+    if (status.textContent !== message) status.textContent = message;
     if (!scenes.some(scene => scene.dataset.running === 'true') && frame !== null) {
       cancelAnimationFrame(frame);
       frame = null;
@@ -49,21 +40,13 @@
       const state = scene.motionState;
       if (state.stamp !== null) state.time += Math.min(now - state.stamp, 100);
       state.stamp = now;
-      state.renderer.render(state.time);
+      if (scene.dataset.effect !== 'pages' || state.lastDraw === undefined || state.time - state.lastDraw >= 1000 / 30) {
+        state.renderer.render(state.time);
+        state.lastDraw = state.time;
+      }
     }
     schedule();
   }
-  pause.addEventListener('click', () => { paused = !paused; update(); });
-  replay.addEventListener('click', () => {
-    paused = false;
-    for (const scene of scenes) {
-      const state = scene.motionState;
-      state.time = 0;
-      state.stamp = null;
-      if (state.ready && !state.error && !reduced.matches) state.renderer.render(0);
-    }
-    update();
-  });
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) entry.target.motionState.visible = entry.isIntersecting;
     update();

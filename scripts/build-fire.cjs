@@ -24,12 +24,15 @@ function bookTile(book, abbreviation, count) {
     const countLabel = count ? count + (count === 1 ? ' song' : ' songs') : 'no songs';
     const id = 'book-count-' + (book ? book.toLowerCase().replaceAll(' ', '-') : 'all');
     return `<label class="book-tile" title="${esc(book || 'All books')} (${countLabel})">
-<input class="sr-only" type="radio" name="book" value="${esc(book)}" aria-label="${esc(book || 'All books')}" aria-describedby="${id}"${book ? '' : ' checked'}>
+<input class="sr-only" type="radio" name="book" value="${esc(book)}" aria-label="${esc(book || 'All books')}" aria-describedby="${id}"${book && count === 0 ? ' disabled' : ''}${book ? '' : ' checked'}>
 <span class="book-tile-face"><span>${esc(abbreviation)}</span><span id="${id}" class="book-count"><span aria-hidden="true">${count}</span><span class="sr-only">${countLabel}</span></span></span></label>`;
 }
 module.exports = function buildFire(input) {
 const data = catalog.validate(input);
 const styles = [...new Set(data.songs.flatMap(song => song.styles))].sort();
+const waves = '<div class="song-waves" aria-hidden="true">' + Array.from({length: 12}, (_, index) =>
+    `<i style="--wave-height:${35 + Math.round(Math.abs(Math.sin(index * .65)) * 60)}%;--wave-delay:${-index * .18}s"></i>`
+).join('') + '</div>';
 return {
     bookTiles: bookTile('', 'All', data.songs.length) + catalog.bookCounts(data.songs).map(group =>
         `<div class="book-group" role="group" aria-label="${esc(group.label)}"><p class="fire-note">${esc(group.label)}</p><div class="book-grid">${group.books.map(({book, count}) =>
@@ -54,7 +57,7 @@ return {
         }
         return `<li class="song-card" data-references="${esc(JSON.stringify(song.references))}" data-styles="${esc(JSON.stringify(song.styles))}">
 <h3><a href="${esc(url)}">${esc(song.title)}<span class="sr-only"> on Suno</span></a></h3>
-<div class="song-cover"><div class="song-vinyl" aria-hidden="true"></div><div class="song-front">
+<div class="song-cover">${waves}<div class="song-front">
 ${artwork}
 <div>
 ${song.artwork ? '' : '<p class="fire-note">Suno artwork unavailable.</p>'}

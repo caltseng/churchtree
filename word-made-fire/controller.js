@@ -33,6 +33,41 @@ function filterSongs() {
     document.querySelector('#no-songs').hidden = count !== 0;
 }
 filters.hidden = false;
+const filterToggle = document.querySelector('#fire-filters-toggle');
+const filterPanel = document.querySelector('#fire-filters-panel');
+function setFiltersOpen(open) {
+    filterPanel.hidden = !open;
+    filterToggle.setAttribute('aria-expanded', String(open));
+}
+filterToggle.hidden = false;
+filterToggle.addEventListener('click', () => setFiltersOpen(filterPanel.hidden));
+filterPanel.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    event.preventDefault();
+    setFiltersOpen(false);
+    filterToggle.focus();
+});
+document.addEventListener('pointerdown', event => {
+    if (!event.target.closest('.fire-dock')) setFiltersOpen(false);
+});
+document.querySelector('.fire-dock').addEventListener('focusout', event => {
+    if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setFiltersOpen(false);
+});
+const visibleCards = new Set();
+function updateWaves() {
+    cards.forEach(({element}) => {
+        element.dataset.waveVisible = String(visibleCards.has(element) && !document.hidden);
+    });
+}
+const waveObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) visibleCards.add(entry.target);
+        else visibleCards.delete(entry.target);
+    });
+    updateWaves();
+});
+cards.forEach(({element}) => waveObserver.observe(element));
+document.addEventListener('visibilitychange', updateWaves);
 filters.addEventListener('input', filterSongs);
 filters.addEventListener('submit', event => {
     event.preventDefault();

@@ -61,6 +61,7 @@ delete FireCatalog.bookCounts;
             const errors = [];
             page.on('pageerror', error => errors.push(error.message));
             await page.goto(base + '/word-made-fire/');
+            await page.getByRole('button', {name: 'Filters', exact: true}).click();
             const book = page.getByRole('radiogroup', {name: 'Book of the Bible', exact: true});
             const selectBook = name => book.getByRole('radio', {name, exact: true}).locator('..').click();
             const style = page.getByLabel('Style', {exact: true});
@@ -80,6 +81,7 @@ delete FireCatalog.bookCounts;
             )), [...legacy.values()]);
             assert.equal(requests.length, 3, 'Warming and probing use the real HTTP cache, not route interception');
             await page.goto(base + '/word-made-fire/');
+            await page.getByRole('button', {name: 'Filters', exact: true}).click();
             assert.deepEqual(requests.filter(url => url.includes('?')).sort(), [...assets].map(([file, content]) =>
                 file + '?v=' + createHash('sha256').update(content).digest('hex')).sort());
             assert.equal(await page.evaluate(() => getComputedStyle(document.body).getPropertyValue('--legacy-cache').trim()), '');
@@ -90,11 +92,17 @@ delete FireCatalog.bookCounts;
                 }))
             }))), catalog.bookCounts(data.songs).map(group => ({
                 label: group.label, books: group.books.map(({book, count}) => ({
-                    book, label: book, disabled: false,
+                    book, label: book, disabled: count === 0,
                     count: count ? count + (count === 1 ? ' song' : ' songs') : 'no songs'
                 }))
             })), 'All 66 canonical choices and whole-catalog counts survive an older cache');
-            for (const [name, count] of [['James', 3], ['Ezekiel', 4], ['Genesis', 0]]) {
+            const empty = book.getByRole('radio', {name: 'Genesis', exact: true});
+            assert(await empty.isDisabled());
+            await empty.locator('..').scrollIntoViewIfNeeded();
+            const bounds = await empty.locator('..').boundingBox();
+            await page.mouse.click(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
+            assert.equal(await book.locator('input:checked').inputValue(), '');
+            for (const [name, count] of [['James', 3], ['Ezekiel', 4], ['Joshua', 1]]) {
                 await selectBook(name);
                 assert.equal(await visible.count(), count);
                 assert.equal(await page.locator('#song-count').innerText(), `${count} of 13 songs`);
