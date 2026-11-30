@@ -40,7 +40,7 @@ Word Made Fire serves a 256px original-logo poster and precomputed wave layers,
 a WebP masthead and distinct 256px WebP song covers. Source artwork stays tracked
 for provenance, but is not published. After changing artwork, run
 `node scripts/prepare-fire-images.cjs` with the configured Playwright environment,
-then build and run `node scripts/test-fire-images.cjs`. The generated derivatives
+then build and run `npm run test:fire`. The generated derivatives
 and their source/output hashes in `assets/word-made-fire/optimized/manifest.json`
 are tracked; the page never segments pixels at startup. Image budgets include
 all song covers and animation layers: home at most 150 KB, Word Made Fire below
@@ -104,6 +104,14 @@ For timing comparisons, record the browser channel, artifact revision, exact
 script digests and pass/fail results alongside elapsed wall time. Consolidated
 and original suites have different test sets: report their suite-time change as
 an **unmatched** comparison, not a speedup for identical tests.
+
+Word Made Fire runs one catalog-derived interaction journey and one smoke via
+`npm run test:fire`, also included in `test:core`. The smoke shares the journey's
+browser for real native-tab visibility, motion and static fallbacks. It does not
+pin curated catalog counts, references, editorial copy, colors or asset hashes.
+CI requires fire checks within 30 seconds and the build/check/core-test step
+within 110 seconds. Live Suno playback remains a manual, network-dependent check,
+not a CI dependency.
 
 `npm run ci` builds the artifact, checks JavaScript/JSON syntax, validates data and
 local asset references, and runs model, failure-guard, desktop, mobile, reader and
