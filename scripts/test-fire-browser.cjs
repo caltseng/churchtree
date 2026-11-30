@@ -99,6 +99,14 @@ module.exports = async function testFire(page, base, size, output) {
         assert.equal(await page.locator('#no-songs').isVisible(), count === 0);
     }
     await selectBook('All books');
+    for (const {book: name, abbreviation} of groups.flatMap(group => group.books)) {
+        await query.fill(name);
+        const fullNames = await page.locator('.song-card:visible h3 a').evaluateAll(links => links.map(link => link.href));
+        await query.fill(abbreviation);
+        assert.deepEqual(await page.locator('.song-card:visible h3 a').evaluateAll(links => links.map(link => link.href)),
+            fullNames, abbreviation + ' search equals full name');
+    }
+    await query.fill('');
     await query.focus();
     await page.keyboard.press('Shift+Tab');
     assert(await book.getByRole('radio', {name: 'All books', exact: true}).evaluate(element =>
