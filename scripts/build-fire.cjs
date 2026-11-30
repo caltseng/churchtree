@@ -24,7 +24,7 @@ function bookTile(book, abbreviation, count) {
     const countLabel = count ? count + (count === 1 ? ' song' : ' songs') : 'no songs';
     const id = 'book-count-' + (book ? book.toLowerCase().replaceAll(' ', '-') : 'all');
     return `<label class="book-tile" title="${esc(book || 'All books')} (${countLabel})">
-<input class="sr-only" type="radio" name="book" value="${esc(book)}" aria-label="${esc(book || 'All books')}" aria-describedby="${id}"${book ? '' : ' checked'}>
+<input class="sr-only" type="radio" name="book" value="${esc(book)}" aria-label="${esc(book || 'All books')}" aria-describedby="${id}"${book && count === 0 ? ' disabled' : ''}${book ? '' : ' checked'}>
 <span class="book-tile-face"><span>${esc(abbreviation)}</span><span id="${id}" class="book-count"><span aria-hidden="true">${count}</span><span class="sr-only">${countLabel}</span></span></span></label>`;
 }
 module.exports = function buildFire(input) {

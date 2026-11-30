@@ -29,6 +29,10 @@ module.exports = async function testFire(page, base, size, output) {
         if (await filterToggle.getAttribute('aria-expanded') === 'true') await filterToggle.click();
     };
     assert.equal(await page.locator('#fire-filters-panel').isVisible(), false, 'Filters start collapsed');
+    assert.equal(await page.getByRole('radio').count(), 0, 'Closed tiles are absent from the accessibility tree');
+    await filterToggle.focus();
+    await page.keyboard.press('Tab');
+    assert(await page.evaluate(() => !document.activeElement.closest('#song-filters')), 'Closed filters have no keyboard stop');
     assert.equal(await page.locator('.fire-dock #fire-filters-toggle').count(), 1);
     assert.equal(await page.locator('.fire-dock nav a, .song-vinyl, .fire-motion-controls').count(), 0);
     assert.equal(await page.getByRole('heading', {name: 'Find a song', exact: true}).count(), 0);
@@ -57,10 +61,10 @@ module.exports = async function testFire(page, base, size, output) {
     }))), groups.map(group => ({
         label: group.label,
         books: group.books.map(({book, count}) => ({
-            book, label: book, disabled: false,
+            book, label: book, disabled: count === 0,
             count: count ? count + (count === 1 ? ' song' : ' songs') : 'no songs'
         }))
-    })), 'All 66 choices retain canonical groups, actual counts and selectable empty books');
+    })), 'All 66 names retain canonical counts; empty books are natively disabled');
     const labels = await book.locator('.book-group .book-tile-face > span:first-child').allTextContents();
     assert.equal(new Set(labels).size, 66, 'Recognizable abbreviations distinguish every book');
     assert(labels.every(label => label.length <= 7), 'Book names fit compact tiles');
@@ -71,7 +75,20 @@ module.exports = async function testFire(page, base, size, output) {
         assert(bounds.x >= 0 && bounds.x + bounds.width <= size.width, 'Book tile fits viewport');
     }
     assert.match(await page.locator('#book-help').innerText(), /whole song catalog/);
+    const emptyBook = groups.flatMap(group => group.books).find(({count}) => count === 0).book;
+    const emptyTile = book.getByRole('radio', {name: emptyBook, exact: true});
+    assert(await emptyTile.isDisabled());
+    await emptyTile.locator('..').scrollIntoViewIfNeeded();
+    const emptyBounds = await emptyTile.locator('..').boundingBox();
+    // Physical input verifies native rejection; locator actionability rejects disabled labels.
+    if (await page.evaluate(() => matchMedia('(pointer: coarse)').matches)) {
+        await page.touchscreen.tap(emptyBounds.x + emptyBounds.width / 2, emptyBounds.y + emptyBounds.height / 2);
+    } else {
+        await page.mouse.click(emptyBounds.x + emptyBounds.width / 2, emptyBounds.y + emptyBounds.height / 2);
+    }
+    assert.equal(await selectedBook(), '', 'Clicking an empty book cannot change selection');
     for (const {book: name, count} of groups.flatMap(group => group.books)) {
+        if (!count) continue;
         await selectBook(name);
         assert.equal(await book.locator('input:checked').count(), 1, 'Exactly one selected book');
         const expected = data.songs.filter(song => song.references.some(ref => ref.book === name));
@@ -89,8 +106,9 @@ module.exports = async function testFire(page, base, size, output) {
     assert(await book.locator('.book-tile:has(:focus-visible) .book-tile-face').evaluate(element =>
         getComputedStyle(element).outlineStyle !== 'none'), 'Book has visible keyboard focus');
     await page.keyboard.press('ArrowRight');
-    assert.equal(await selectedBook(), 'Genesis', 'Native arrow-key selection');
-    assert(await page.locator('#no-songs').isVisible(), 'Keyboard can choose a no-song book');
+    const firstEnabled = groups.flatMap(group => group.books).find(({count}) => count > 0);
+    assert.equal(await selectedBook(), firstEnabled.book, 'Native arrow-key selection skips disabled books');
+    assert.equal(await page.locator('.song-card:visible').count(), firstEnabled.count);
     await page.keyboard.press('Tab');
     assert(await query.evaluate(element => element === document.activeElement), 'Single radio group tab stop');
     await page.getByRole('button', {name: 'Clear filters', exact: true}).click();
@@ -119,6 +137,7 @@ module.exports = async function testFire(page, base, size, output) {
     assert.equal(await page.locator('.song-card:visible').count(), 1);
     await selectBook('James');
     await style.selectOption('dubstep');
+    assert(!(await book.getByRole('radio', {name: 'James', exact: true}).isDisabled()), 'Temporary zero matches do not disable a populated book');
     assert.equal(await page.locator('.song-card:visible').count(), 0);
     assert(await page.locator('#no-songs').isVisible());
     await page.getByRole('button', {name: 'Clear filters', exact: true}).focus();

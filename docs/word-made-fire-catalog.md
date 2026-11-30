@@ -131,10 +131,13 @@ The book filter uses the owner's supplied 66 names in canonical order, grouped
 as 39 Old Testament and 27 New Testament books, including **Song of Solomon**.
 Each book is a native single-select radio tile with a recognizable abbreviated
 label, its full name as the accessible name and tooltip, and a whole-catalog
-count. Every book remains selectable, including zero-song books described as
-"no songs". The responsive grid keeps 44px touch targets and clearly highlights
-the selected tile. Tab enters the selected choice; arrow keys select adjacent
-books in canonical order. All clears only the book selection; the reset icon
+count. All 66 books remain visible when the header filter panel is open, but
+zero-song books are described as "no songs" and natively disabled. Other filters
+never change this whole-catalog disabled state. Closing the panel removes its
+tiles from keyboard focus and the accessibility tree without resetting selection.
+The responsive grid keeps 44px targets and clearly highlights the selected tile.
+Tab enters the selected choice; arrow keys skip disabled books in canonical order.
+All clears only the book selection; the reset icon
 (accessible name and tooltip "Clear filters") resets all three filters.
 Counts are computed from actual `songs` references, not the separate requests;
 each song counts once per book even when it has multiple references in that book.
@@ -294,7 +297,7 @@ book-ignoring executable responses and a marked stylesheet for 600 seconds,
 reproduces James being ignored while EDM still filters, then loads current HTML
 in the same browser context without clearing the HTTP cache. It verifies fresh
 content-matched asset URLs, all 66 canonical choices/counts, James (3), Ezekiel (4),
-Genesis (0), combined filters and Clear filters restoring all 13 songs. These
+Joshua (1), disabled Genesis (0), combined filters and Clear filters restoring all 13 songs. These
 legacy responses reconstruct the previous filter behavior, not a verbatim
 historical asset snapshot; the normal browser suite preserves branding,
 sleeve/player identity and the single footer NIV note.

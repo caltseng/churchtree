@@ -92,11 +92,17 @@ delete FireCatalog.bookCounts;
                 }))
             }))), catalog.bookCounts(data.songs).map(group => ({
                 label: group.label, books: group.books.map(({book, count}) => ({
-                    book, label: book, disabled: false,
+                    book, label: book, disabled: count === 0,
                     count: count ? count + (count === 1 ? ' song' : ' songs') : 'no songs'
                 }))
             })), 'All 66 canonical choices and whole-catalog counts survive an older cache');
-            for (const [name, count] of [['James', 3], ['Ezekiel', 4], ['Genesis', 0]]) {
+            const empty = book.getByRole('radio', {name: 'Genesis', exact: true});
+            assert(await empty.isDisabled());
+            await empty.locator('..').scrollIntoViewIfNeeded();
+            const bounds = await empty.locator('..').boundingBox();
+            await page.mouse.click(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
+            assert.equal(await book.locator('input:checked').inputValue(), '');
+            for (const [name, count] of [['James', 3], ['Ezekiel', 4], ['Joshua', 1]]) {
                 await selectBook(name);
                 assert.equal(await visible.count(), count);
                 assert.equal(await page.locator('#song-count').innerText(), `${count} of 13 songs`);
