@@ -1,5 +1,6 @@
 const assert=require('node:assert/strict'),fs=require('fs'),path=require('path');
 const browserTest=require('./browser-test.cjs');
+const {frame}=require('./browser-state.cjs');
 const repo=path.resolve(__dirname,'..'),root=path.resolve(repo,process.env.CHURCHTREE_TEST_ROOT||'dist'),output=path.join(repo,'.tmp/browser-check');fs.mkdirSync(output,{recursive:true});
 async function selectOverview(page){
   await page.getByRole('button',{name:'Filters',exact:true}).tap();
@@ -11,7 +12,7 @@ browserTest(root,async({browser,server})=>{
  const context=await browser.newContext({isMobile:true,hasTouch:true});
  for(const size of [{width:320,height:568},{width:390,height:844},{width:768,height:1024},{width:844,height:390}]){
   const page=await context.newPage();await page.setViewportSize(size);
-  await page.goto(process.env.OVERVIEW_TEST_URL||`http://127.0.0.1:${server.address().port}/church-history/`);await selectOverview(page);await page.waitForTimeout(250);
+  await page.goto(process.env.OVERVIEW_TEST_URL||`http://127.0.0.1:${server.address().port}/church-history/`);await selectOverview(page);
   const header=page.locator('.explorer-header');
   const controls=header.getByRole('button');
   assert.equal(await controls.count(),4,'Search, Filters, Details and Site menu share the header');
@@ -28,7 +29,7 @@ browserTest(root,async({browser,server})=>{
    await page.close();console.log(`Overview touch layout ${size.width}: passed`);continue;
   }
   const client=await context.newCDPSession(page),graph=page.locator('#graph');
-  async function gesture(a,b){await client.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:a});for(let i=1;i<=12;i++){await client.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:a.map((p,j)=>({id:j,x:p.x+(b[j].x-p.x)*i/12,y:p.y+(b[j].y-p.y)*i/12}))});await page.waitForTimeout(16);}await client.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await page.waitForTimeout(80);}
+  async function gesture(a,b){await client.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:a});for(let i=1;i<=12;i++){await client.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:a.map((p,j)=>({id:j,x:p.x+(b[j].x-p.x)*i/12,y:p.y+(b[j].y-p.y)*i/12}))});await frame(page);}await client.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await frame(page);}
   const box=await graph.boundingBox(),x=box.x+box.width*.5,y=box.y+Math.min(190,(size.height-box.y)*.5);
   const a=[{id:0,x:x-25,y:y-25},{id:1,x:x+25,y:y+25}],b=[{id:0,x:x-55,y:y-55},{id:1,x:x+55,y:y+55}];
   const before=await page.evaluate(()=>({page:visualViewport.scale,width:document.querySelector('.node rect').getBoundingClientRect().width}));

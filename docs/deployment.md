@@ -12,6 +12,10 @@ syntax/data/assets, and runs the scenario suites. A main-only deploy job depends
 that success and publishes the exact uploaded artifact through `github-pages`.
 PR builds never deploy. Only website assets and generated data go into the artifact;
 research notes, scripts, docs and repository metadata do not.
+Country and U.S. checks have separate timed CI steps, each with a 40-second
+budget including its data tests. `npm run test:core` runs the other suites;
+`npm test` and `npm run ci` still include every suite. Hosted timings are the
+budget evidence; shared-machine browser timings are not equivalent.
 
 The runner is pinned to Ubuntu 24.04. The first hosted run demonstrated why: the
 moving ubuntu-latest image had become 26.04, unsupported by the pinned Playwright.
