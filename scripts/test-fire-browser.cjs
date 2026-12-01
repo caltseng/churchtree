@@ -44,11 +44,14 @@ async function freshStarts(browser, base, realMedia = false) {
             await button.waitFor({state: 'visible'});
             assert(await page.locator('audio').evaluate(audio =>
                 audio.paused && !audio.hasAttribute('src') && !audio.muted && audio.volume === 1));
-            if (gesture === 'keyboard') {
-                await button.focus();
-                await page.keyboard.press('Enter');
-            } else if (gesture === 'touch') await button.tap();
-            else await button.click();
+            const activate = async control => {
+                if (gesture === 'keyboard') {
+                    await control.focus();
+                    await page.keyboard.press('Enter');
+                } else if (gesture === 'touch') await control.tap();
+                else await control.click();
+            };
+            await activate(button);
             await page.waitForFunction(() => {
                 const audio = document.querySelector('audio');
                 return !audio.paused && audio.currentTime > .15;
@@ -66,15 +69,15 @@ async function freshStarts(browser, base, realMedia = false) {
                 if (target === '#play-all') {
                     await page.locator('audio').evaluate(audio => { audio.currentTime = audio.duration - .1; });
                     await page.waitForFunction(source => document.querySelector('audio').getAttribute('src') !== source, initial);
-                } else if (target === '#shuffle') await page.locator('#player-next').click();
-                else await page.locator('.open-player').nth(1).click();
+                } else if (target === '#shuffle') await activate(page.locator('#player-next'));
+                else await activate(page.locator('.open-player').nth(1));
                 await page.waitForFunction(source => {
                     const audio = document.querySelector('audio');
                     return audio.getAttribute('src') !== source && !audio.paused && audio.currentTime > .15;
                 }, initial, {timeout: 30000});
                 assert.equal(await page.locator('audio').count(), 1);
                 if (target === '#shuffle') {
-                    await page.locator('#player-previous').click();
+                    await activate(page.locator('#player-previous'));
                     await page.waitForFunction(source => {
                         const audio = document.querySelector('audio');
                         return audio.getAttribute('src') === source && audio.currentTime > .15;
@@ -537,7 +540,7 @@ module.exports = async function testFire() {
         await require('./test-fire-visibility.cjs')(browser, base + '/word-made-fire/');
     }, {
         channel: process.env.PLAYWRIGHT_CHANNEL || 'msedge',
-        args: ['--window-size=1280,850'],
+        args: ['--window-size=1280,850', '--enable-automation'],
         ignoreDefaultArgs: ['--mute-audio', '--disable-background-timer-throttling', '--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding']
     });
     const seconds = (performance.now() - start) / 1000;
