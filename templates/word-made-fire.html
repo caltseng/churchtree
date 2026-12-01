@@ -55,8 +55,8 @@
     <h2 id="listen-title" class="sr-only">Songs</h2>
     <p class="fire-note" id="playback-gap">Choose a song to play. The shared player stays with you as you browse.</p>
     <div id="library-actions" class="library-actions" hidden aria-label="Full library playback">
-      <button id="play-all" type="button" aria-describedby="queue-scope">Play All</button>
-      <button id="shuffle" type="button" aria-describedby="queue-scope">Shuffle</button>
+      <button id="play-all" type="button" aria-label="Play All" title="Play All" aria-describedby="queue-scope"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 5h12M3 10h12M3 15h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="m13 13 8 5-8 5z" fill="currentColor"/></svg></button>
+      <button id="shuffle" type="button" aria-label="Shuffle" title="Shuffle" aria-describedby="queue-scope"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 5h3c5 0 7 14 12 14h3m-4-4 4 4-4 4M3 19h3c5 0 7-14 12-14h3m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <span id="queue-scope" class="fire-note">All {{fire-count}} songs, regardless of filters.</span>
     </div>
     <p id="song-count" role="status" aria-live="polite" aria-atomic="true">{{fire-count}} of {{fire-count}} songs</p>
