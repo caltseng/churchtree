@@ -123,6 +123,8 @@ async function queueJourney(browser, base) {
         await page.waitForFunction(() => !document.querySelector('audio').paused);
         assert.equal(await page.locator('#player-status').textContent(), 'Loading audio...');
         assert.equal(await play.getAttribute('aria-label'), 'Play', 'Pending play is not playback success');
+        assert.equal(await page.locator('[data-effect="emberline"]').getAttribute('data-running'), 'false',
+            'Pending play does not animate the player');
         assert.equal(await page.locator('.open-player').first().getAttribute('aria-label'),
             'Play: ' + await page.locator('.open-player').first().getAttribute('data-title'));
         hold = false;
@@ -527,6 +529,104 @@ async function journey(browser, base, mobile = true) {
     } finally { await context.close(); }
 }
 
+async function emberlineJourney(browser, base) {
+    const context = await browser.newContext({reducedMotion: 'no-preference'});
+    try {
+        const page = await context.newPage();
+        await page.route('https://storage.googleapis.com/**', route =>
+            route.fulfill({contentType: 'audio/wav', body: audioFixture()}));
+        await page.goto(base + '/word-made-fire/');
+        const scene = page.locator('[data-effect="emberline"]');
+        const audio = page.locator('audio');
+        const state = () => scene.evaluate(element => ({
+            time: element.motionState.time, pixels: element.querySelector('canvas').toDataURL()
+        }));
+        const frozen = async () => {
+            await page.waitForFunction(() => document.querySelector('[data-effect="emberline"]').dataset.running === 'false');
+            const before = await state();
+            await page.waitForTimeout(120);
+            assert.deepEqual(await state(), before, 'Inactive player freezes its clock and pixels');
+        };
+        const active = () => page.waitForFunction(() => {
+            const scene = document.querySelector('[data-effect="emberline"]');
+            const audio = document.querySelector('audio');
+            return scene.dataset.running === 'true' && !audio.paused && audio.currentTime > .1;
+        });
+        await page.waitForFunction(() => document.querySelector('[data-effect="emberline"]').motionState.ready);
+        await frozen();
+        await page.locator('#play-all').click();
+        await active();
+        await audio.evaluate(element => { element.loop = true; });
+        const before = await state();
+        await page.waitForFunction(time => document.querySelector('[data-effect="emberline"]').motionState.time > time + 100, before.time);
+        assert.notEqual((await state()).pixels, before.pixels, 'Real advancing audio animates the edge and particles');
+        assert(await scene.evaluate(element => {
+            const canvas = element.querySelector('canvas'), ctx = canvas.getContext('2d');
+            const {data, width, height} = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            let points = 0;
+            for (let y = Math.floor(height * .55); y < height; y++) for (let x = 0; x < width; x++) {
+                const index = (y * width + x) * 4;
+                if (data[index] > 170 && data[index + 1] > 95 && data[index + 3] > 35) points++;
+            }
+            return points > 30;
+        }), 'Visible warm point particles populate the lower interior, not only the top edge');
+        for (const viewport of [{width: 320, height: 740}, {width: 568, height: 320}, {width: 1440, height: 1000}, {width: 3840, height: 2160}]) {
+            await page.setViewportSize(viewport);
+            await page.waitForTimeout(80);
+            assert(await scene.evaluate(element => {
+                const canvas = element.querySelector('canvas');
+                return canvas.width <= 1920 && canvas.height <= 512 && getComputedStyle(element).pointerEvents === 'none' &&
+                    element.getAttribute('aria-hidden') === 'true' && !element.hasAttribute('tabindex');
+            }), 'Decoration is bounded, noninteractive and hidden from accessibility');
+            assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+            const player = page.locator('#global-player');
+            const box = await player.boundingBox();
+            await page.emulateMedia({reducedMotion: 'reduce'});
+            await frozen();
+            assert.equal(await scene.locator('canvas').evaluate(canvas => getComputedStyle(canvas).visibility), 'hidden');
+            assert.deepEqual(await player.boundingBox(), box, 'Fallback does not shift player layout');
+            await page.emulateMedia({reducedMotion: 'no-preference'});
+            await active();
+            for (const control of ['#player-play', '#player-next', '#player-mute', '#player-seek']) {
+                assert(await page.locator(control).evaluate(element => {
+                    const box = element.getBoundingClientRect();
+                    return element.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
+                }), 'Decoration does not intercept touch/click: ' + control);
+                await page.locator(control).focus();
+                await page.keyboard.press('Tab');
+                await page.keyboard.press('Shift+Tab');
+                assert(await page.locator(control).evaluate(element =>
+                    element.matches(':focus-visible') && getComputedStyle(element).outlineStyle !== 'none'),
+                'Player keyboard focus remains visible: ' + control);
+            }
+        }
+        await page.setViewportSize({width: 1280, height: 850});
+        for (let index = 0; index < 3; index++) {
+            await page.locator('#player-play').click();
+            await frozen();
+            await page.locator('#player-play').click();
+            await active();
+            await page.locator('#player-next').click();
+            await active();
+        }
+        for (const event of ['waiting', 'seeking']) {
+            await audio.evaluate((element, type) => element.dispatchEvent(new Event(type)), event);
+            await frozen();
+            await audio.evaluate(element => element.dispatchEvent(new Event('playing')));
+            await active();
+        }
+        await page.locator('.song-card').last().locator('.open-player').click();
+        await active();
+        await audio.evaluate(element => { element.loop = false; element.currentTime = element.duration - .1; });
+        await page.locator('#player-status').filter({hasText: 'End of library'}).waitFor();
+        await frozen();
+        await page.route('https://storage.googleapis.com/**', route => route.abort());
+        await page.locator('#play-all').click();
+        await page.locator('#player-status').filter({hasText: 'Audio unavailable'}).waitFor();
+        await frozen();
+    } finally { await context.close(); }
+}
+
 module.exports = async function testFire() {
     const start = performance.now();
     const data = require('../word-made-fire/data.cjs');
@@ -560,7 +660,8 @@ module.exports = async function testFire() {
         }
         await freshStarts(browser, base);
         await Promise.all([queueJourney(browser, base), journey(browser, base), journey(browser, base, false)]);
-        await require('./test-fire-visibility.cjs')(browser, base + '/word-made-fire/');
+        await emberlineJourney(browser, base);
+        await require('./test-fire-visibility.cjs')(browser, base + '/word-made-fire/', audioFixture());
     }, {
         channel: process.env.PLAYWRIGHT_CHANNEL || 'msedge',
         args: ['--window-size=1280,850', '--enable-automation'],

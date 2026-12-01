@@ -212,7 +212,74 @@ async function waves(card, image) {
   return { render };
 }
 
+function emberline(card) {
+  const canvas = card.querySelector('canvas');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) throw new Error('Canvas unavailable; static Emberline retained');
+  const points = Array.from({length: 110}, (_, index) => ({
+    x: ((index * .61803398875) % 1),
+    phase: ((index * index * .41421356237) % 1),
+    radius: .55 + (index % 4) * .22,
+    speed: 5 + (index % 5) * 1.3
+  }));
+  let width = 0, height = 0, scale = 1, count = 0, lastTime = 0;
+  function render(milliseconds) {
+    lastTime = milliseconds;
+    if (!width || !height) return;
+    const time = milliseconds / 1000;
+    ctx.clearRect(0, 0, width, height);
+    const glow = ctx.createLinearGradient(0, 12, 0, 62);
+    glow.addColorStop(0, '#f0782029');
+    glow.addColorStop(1, '#f0782000');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 12, width, 50);
+    ctx.beginPath();
+    for (let x = 0; x <= width + 6; x += 6) {
+      const y = 12 + Math.sin(x * .029 + time * .7) * 1.1 +
+        Math.sin(x * .067 - time * .55) * .55;
+      if (x === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    for (const [lineWidth, color] of [[7, '#f56b1710'], [3, '#ff80183d'], [.85, '#ffc278']]) {
+      ctx.lineWidth = lineWidth;
+      ctx.strokeStyle = color;
+      ctx.stroke();
+    }
+    for (let index = 0; index < count; index++) {
+      const point = points[index];
+      const above = index % 13 === 0;
+      const range = above ? 11 : Math.max(1, height - 18);
+      const progress = (point.phase + time * point.speed / range) % 1;
+      const y = (above ? 12 : height) - progress * range;
+      const x = (point.x * width + Math.sin(time * .35 + index) * 7 +
+        time * (1 + index % 3)) % width;
+      ctx.globalAlpha = (.35 + Math.sin(progress * Math.PI) * .5) * (above ? .65 : 1);
+      ctx.fillStyle = index % 3 ? '#ffac57' : '#f8cd76';
+      ctx.beginPath();
+      ctx.ellipse(x, y, point.radius, point.radius * 1.35, .3, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+  function resize() {
+    const box = card.getBoundingClientRect();
+    if (box.width === width && box.height === height) return;
+    width = box.width;
+    height = box.height;
+    scale = Math.min(devicePixelRatio || 1, 1.5, 1920 / Math.max(1, width), 512 / Math.max(1, height));
+    canvas.width = Math.max(1, Math.floor(width * scale));
+    canvas.height = Math.max(1, Math.floor(height * scale));
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    count = Math.min(points.length, Math.max(32, Math.round(width / 16 + height / 12)));
+    render(lastTime);
+  }
+  resize();
+  new ResizeObserver(resize).observe(card);
+  return {render};
+}
+
 window.createFireScene = async card => {
+  if (card.dataset.effect === 'emberline') return emberline(card);
   const image = card.querySelector('img');
   await image.decode();
   if (card.dataset.effect === 'pages') return pages(card, image);

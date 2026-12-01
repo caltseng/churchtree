@@ -98,6 +98,15 @@ links are also available while playing. Song-title Suno links remain available
 without JavaScript. Decorative motion does not claim playback state. Playback
 does not persist across document navigation.
 
+The dock's Emberline is decorative: a fine orange/gold upper edge with small
+drifting points inside the bar, behind the existing controls. It shares the
+site motion scheduler, runs at most 30 fps with at most 110 points and a
+1920-by-512 backing canvas, and never analyzes audio. Only the shared audio's
+`playing` event enables motion; pending play, pause, waiting, seeking, ended,
+error and source changes stop it. Hidden documents freeze it, and reduced
+motion (including preference changes) uses a static edge and glow instead.
+Neither fallback nor decoration changes playback, queue state or controls.
+
 Plain cross-origin HTML audio needs no JavaScript fetch, CORS change, proxy,
 backend, Google login, API key or service-account credential. Do not expand
 cloud permissions. Only public playback copies belong in this bucket; keep

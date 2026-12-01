@@ -110,7 +110,12 @@ button, summary { cursor: pointer; }
 .current-song { border-color: var(--fire-accent); }
 .library-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .library-actions button { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; padding: 10px; }
-.global-player { position: fixed; inset: auto 0 0; z-index: 25; display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 1.4fr) 150px; gap: 4px 24px; padding: 10px max(24px, calc((100% - 1120px) / 2)) max(8px, env(safe-area-inset-bottom)); border-top: 1px solid #63503f; background: #15110f; box-shadow: 0 -8px 24px #0008; }
+.global-player { position: fixed; inset: auto 0 0; z-index: 25; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 1.4fr) 150px; gap: 4px 24px; padding: 10px max(24px, calc((100% - 1120px) / 2)) max(8px, env(safe-area-inset-bottom)); border-top: 1px solid #63503f; background: #15110f; box-shadow: 0 -8px 24px #0008; }
+.player-emberline { position: absolute; inset: -12px 0 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.player-emberline::before { content: ""; position: absolute; inset: 12px 0 0; border-top: 1px solid #efaa59; background: linear-gradient(#ef6e171c, transparent 48px); }
+.player-emberline[data-rendered="true"]::before { display: none; }
+.player-emberline canvas { display: block; width: 100%; height: 100%; visibility: hidden; }
+.player-emberline[data-rendered="true"] canvas { visibility: visible; }
 .now-playing { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .now-playing img { flex: none; width: 56px; height: 56px; object-fit: cover; border-radius: 4px; }
 .now-playing > div { min-width: 0; }

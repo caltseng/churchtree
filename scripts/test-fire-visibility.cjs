@@ -1,7 +1,7 @@
 'use strict';
 const assert = require('node:assert/strict');
 
-async function nativeVisibility(browser, url) {
+async function nativeVisibility(browser, url, audioBytes) {
     const session = await browser.newBrowserCDPSession();
     const {targetId} = await session.send('Target.createTarget', {url: 'about:blank'});
     let other;
@@ -36,7 +36,7 @@ async function nativeVisibility(browser, url) {
         const read = (pixels = false) => evaluate(`JSON.stringify({
             hidden: document.hidden,
             scenes: [...document.querySelectorAll('[data-fire-scene]')].map(scene => ({
-                running: scene.dataset.running, time: scene.motionState?.time,
+                effect: scene.dataset.effect, running: scene.dataset.running, time: scene.motionState?.time,
                 pixels: ${pixels ? "[...scene.querySelectorAll('canvas')].map(canvas => canvas.toDataURL())" : '[]'}
             }))
         })`);
@@ -54,8 +54,16 @@ async function nativeVisibility(browser, url) {
         await send('Page.enable');
         await send('Page.navigate', {url});
         await send('Page.bringToFront');
-        const foreground = await wait(state => !state.hidden && state.scenes.length > 0 &&
-            state.scenes.every(scene => scene.running === 'true'));
+        await wait(state => !state.hidden && state.scenes.some(scene => scene.effect === 'emberline') &&
+            state.scenes.every(scene => scene.running === (scene.effect === 'emberline' ? 'false' : 'true')));
+        const playback = await send('Runtime.evaluate', {expression: `(() => {
+            const audio = document.querySelector('audio');
+            audio.src = 'data:audio/wav;base64,${audioBytes.toString('base64')}';
+            audio.loop = true;
+            return audio.play();
+        })()`, userGesture: true, awaitPromise: true});
+        assert(!playback.exceptionDetails, 'Actual media playback starts for native visibility check');
+        const foreground = await wait(state => state.scenes.every(scene => scene.running === 'true'));
         await send('Page.captureScreenshot', {format: 'png'});
         await wait(state => state.scenes.every(scene => scene.time > 0));
         other = (await session.send('Target.createTarget', {url: 'about:blank'})).targetId;
@@ -77,7 +85,7 @@ async function nativeVisibility(browser, url) {
     }
 }
 
-module.exports = async function smoke(browser, url) {
+module.exports = async function smoke(browser, url, audioBytes) {
     const context = await browser.newContext();
     try {
         const page = await context.newPage();
@@ -207,5 +215,5 @@ module.exports = async function smoke(browser, url) {
             }
         } finally { await fallback.close(); }
     }
-    await nativeVisibility(browser, url);
+    await nativeVisibility(browser, url, audioBytes);
 };
