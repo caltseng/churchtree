@@ -108,7 +108,8 @@ button, summary { cursor: pointer; }
 .song-controls button:hover { background: #ffad76; }
 .open-player, .close-player { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 10px; }
 .song-player { position: relative; z-index: 3; }
-.song-player iframe { display: block; width: 100%; height: 150px; margin-top: 8px; border: 0; }
+.song-player audio { display: block; width: 100%; margin-top: 8px; }
+.song-player a { display: inline-flex; align-items: center; min-height: 44px; }
 summary { min-height: 44px; padding-block: 10px; }
 .fire-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; padding-block: 32px; border-top: 1px solid #383838; font-size: .9rem; }
 .fire-footer a { display: inline-flex; align-items: center; min-height: 44px; }

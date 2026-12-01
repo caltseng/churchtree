@@ -11,8 +11,9 @@
         if (!idPattern.test(id)) throw Error('Invalid Suno song ID');
         return 'https://suno.com/song/' + id;
     }
-    function embedUrl(song) {
-        return song.embed === 'suno' ? songUrl(song.id).replace('/song/', '/embed/') : null;
+    function audioUrl(id) {
+        songUrl(id);
+        return 'https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/' + id + '/audio.mp3';
     }
     function artworkPath(song) {
         songUrl(song.id);
@@ -47,7 +48,7 @@
         return ref.book + ' ' + ref.chapter + (ref.start === null ? ' (verses unconfirmed)' :
             ':' + ref.start + (ref.end === ref.start ? '' : '-' + ref.end));
     }
-    const api = {providerUrl, songUrl, embedUrl, artworkPath, matches, referenceMatches, referenceLabel, bookCounts};
+    const api = {providerUrl, songUrl, audioUrl, artworkPath, matches, referenceMatches, referenceLabel, bookCounts};
     if (typeof module !== 'undefined' && module.exports) {
         module.exports = api;
         api.validate = require('./validate.cjs');

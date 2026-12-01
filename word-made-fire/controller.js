@@ -10,8 +10,17 @@ const cards = Array.from(document.querySelectorAll('.song-card')).map(element =>
 }));
 const detailClosers = new Map();
 function closePlayer(card) {
-    card.element.querySelector('iframe')?.remove();
-    const button = card.element.querySelector('[data-embed-url]');
+    const audio = card.element.querySelector('audio');
+    if (audio) {
+        audio.pause();
+        audio.removeAttribute('src');
+        audio.load();
+        audio.remove();
+    }
+    const player = card.element.querySelector('.song-player');
+    player.hidden = true;
+    player.querySelector('.player-status').textContent = '';
+    const button = card.element.querySelector('[data-audio-url]');
     if (!button) return;
     button.hidden = false;
     button.setAttribute('aria-expanded', 'false');
@@ -136,24 +145,34 @@ for (const card of cards) {
             event.preventDefault();
         }
     });
-    const button = element.querySelector('[data-embed-url]');
+    const button = element.querySelector('[data-audio-url]');
     if (button) button.hidden = false;
     function openPlayer() {
-        if (element.querySelector('iframe')) return;
-        const url = button.dataset.embedUrl;
-        if (!FireCatalog.providerUrl(url, 'embed')) throw Error('Unsafe Suno embed URL');
-        const frame = document.createElement('iframe');
-        frame.title = 'Suno player: ' + element.querySelector('h3').textContent;
-        frame.referrerPolicy = 'no-referrer';
-        frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups');
-        frame.allow = 'encrypted-media';
-        frame.src = url;
-        element.querySelector('.song-player').append(frame);
+        if (element.querySelector('audio')) return;
+        const url = button.dataset.audioUrl;
+        if (url !== FireCatalog.audioUrl(button.dataset.songId)) throw Error('Unsafe audio URL');
+        cards.filter(other => other !== card).forEach(closePlayer);
+        const player = element.querySelector('.song-player');
+        const audio = document.createElement('audio');
+        audio.controls = true;
+        audio.preload = 'none';
+        audio.setAttribute('aria-label', 'Audio: ' + element.querySelector('h3 a').textContent.trim());
+        audio.addEventListener('error', () => {
+            if (!audio.isConnected) return;
+            player.querySelector('.player-status').textContent = 'Audio unavailable. Open the MP3 or listen on Suno.';
+        });
+        audio.addEventListener('play', () => {
+            if (!audio.isConnected) return;
+            cards.filter(other => other !== card).forEach(closePlayer);
+        });
+        audio.src = url;
+        player.prepend(audio);
+        player.hidden = false;
         button.hidden = true;
         button.setAttribute('aria-expanded', 'true');
         const close = element.querySelector('.close-player');
         close.hidden = false;
-        close.focus({preventScroll: true});
+        audio.focus({preventScroll: true});
     }
     button?.addEventListener('click', openPlayer);
     element.querySelector('.close-player')?.addEventListener('click', () => {
