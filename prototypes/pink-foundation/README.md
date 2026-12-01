@@ -65,6 +65,15 @@ point, and record its provenance in `content-sources.json`.
 The current photo's caption and credit sit below the image, never over faces.
 The yellow news note lives separately in the following About section.
 
+Bright Futures uses a tighter mobile hero, three lead news photo cards with compact
+secondary rows on desktop, and a lead story plus readable news list on mobile.
+Every headline, description and card remains available without text clamping.
+Club initials are small decorative badges rather than large placeholder artwork.
+Reader headings and spacing are reduced on small screens; original titles stay intact.
+Footer groups use native disclosures with the same labels and destinations, keeping
+the copyright/source credit visible. These presentation changes do not edit the
+content records, photos, verbatims or link destinations.
+
 Previous/next and arrow/Home/End keys change photos and pause rotation.
 Hover temporarily pauses; keyboard focus pauses until Play is chosen.
 Rotation also stops while the slideshow is offscreen, the tab is hidden, or a
