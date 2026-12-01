@@ -447,7 +447,21 @@ async function main() {
           for (const [kind, count] of [['story', 3], ['announcement', 4], ['all', 7]]) {
             await evaluate(`document.querySelector('#news-collection [data-collection-filter="${kind}"]').click()`);
             assert.equal(await evaluate(`document.querySelectorAll('#news-collection [data-collection-card]:not([hidden])').length`), count, `Real news category ${kind}`);
+            assert(await evaluate(`[...document.querySelectorAll('#news-collection [data-collection-card][hidden]')].every(card => !card.checkVisibility())`), 'Editorial card layouts do not override hidden filters');
           }
+          assert(await evaluate(`[...document.querySelectorAll('.news-card > .eyebrow')].every(meta => parseFloat(getComputedStyle(meta).fontSize) >= 11) && [...document.querySelectorAll('.news-card > p')].every(copy => parseFloat(getComputedStyle(copy).fontSize) >= 14)`), 'News dates and descriptions remain readable at every viewport');
+          assert(await evaluate(`[...document.querySelectorAll('.news-card > strong, .news-card > p')].every(copy => copy.scrollHeight <= copy.clientHeight + 1 && getComputedStyle(copy).webkitLineClamp === 'none')`), 'Every news headline and description is fully displayed without clamping');
+          assert(await evaluate(`JSON.stringify([...document.querySelectorAll('.footer-link')].map(link => link.getAttribute('href'))) === JSON.stringify([...document.querySelectorAll('.directory-link')].map(link => link.getAttribute('href'))) && [...document.querySelectorAll('.footer-group')].every(group => !group.open && !group.querySelector('.footer-link').checkVisibility())`), 'Compact footer retains all directory destinations under closed groups');
+          await evaluate(`document.querySelector('.footer-top .text-link').focus()`);
+          await key('Tab');
+          assert(await evaluate(`document.activeElement.matches('.footer-group > summary') && getComputedStyle(document.activeElement).outlineStyle !== 'none'`), 'Footer groups are reachable by Tab with visible focus');
+          await key('Enter');
+          assert(await evaluate(`document.querySelector('.footer-group').open && document.querySelector('.footer-link').checkVisibility()`), 'Enter expands existing footer destinations');
+          await key('Tab');
+          assert(await evaluate(`document.activeElement.matches('.footer-link') && document.activeElement.getBoundingClientRect().height >= 44`), 'Expanded footer links remain keyboard-accessible touch targets');
+          await clickSlideshowControl('.footer-group:nth-child(2) > summary');
+          assert(await evaluate(`document.querySelectorAll('.footer-group')[1].open`), 'Footer group also expands with a native pointer click');
+          await evaluate(`document.querySelectorAll('.footer-group').forEach(group => group.open = false)`);
           await evaluate(`document.querySelector('[data-program="social"]').click(); document.querySelector('[data-related-news]').click()`);
           assert.equal(await evaluate(`document.querySelectorAll('#news-collection [data-collection-card]:not([hidden])').length`), 3, 'Flower connects to all three actual socialization stories/announcements');
           assert(await evaluate(`document.querySelector('[data-program-detail-link]').hash === '#socialization' && !document.querySelector('#news-collection [data-collection-reset]').hidden`), 'Flower leads to full discipline and resettable source-news topic');
@@ -455,6 +469,9 @@ async function main() {
           assert.equal(await evaluate(`document.querySelectorAll('#news-collection [data-collection-card]:not([hidden])').length`), 7, 'Topic filter clears');
         }
         await evaluate(`document.querySelector('[data-program="social"]').click(); document.activeElement.blur(); window.scrollTo({top:0,behavior:'instant'})`);
+        if (page === 'futures.html' && width === 390) {
+          assert(await evaluate(`document.querySelector('.future-art-frame').getBoundingClientRect().top < innerHeight * .65`), 'Mobile hero reveals the real photograph within the upper two-thirds of the first screen');
+        }
         assert(await evaluate(`document.querySelector('.original-mission').textContent === 'Every child deserves the chance to live a happy, healthy and successful life.'`), 'Original mission copied verbatim');
         assert(await evaluate(`document.querySelector('#program-source a').href.endsWith('/core-discipline-socialization/') && document.querySelector('#program-copy').textContent.startsWith('At pre-school ages, 3 to 7 years old,')`), 'Original discipline copy has a precise source');
         await evaluate(`document.querySelectorAll('img[loading="lazy"]').forEach(image => image.loading='eager')`);
