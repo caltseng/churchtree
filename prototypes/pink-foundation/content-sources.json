@@ -1,0 +1,43 @@
+{
+  "missionAndOverview": {
+    "source": "https://pink.foundation/",
+    "locators": ["Homepage H1 mission", "New Here? > Explore Our Programs"],
+    "treatment": "Short verbatim excerpts with visible direct source links."
+  },
+  "programs": {
+    "sourceBase": "https://pink.foundation/programs/pink-program/",
+    "socialization": "core-discipline-socialization/ > Teaching Children How to Play Well Together > preschool paragraph",
+    "education": "core-discipline-education/ > Reinforcing the Value of Education > educational activities paragraph",
+    "health": "core-discipline-health-hygiene/ > How to Stay Clean and Healthy > first two sentences",
+    "lifeSkills": "core-discipline-life-skills/ > first three sentences",
+    "communityServiceLimitation": "The original core-discipline-community-service/ page repeats Socialization content. Its prototype description remains clearly labeled illustrative rather than reproducing the misleading duplicate.",
+    "activityLimitation": "All sample activity steps remain illustrative, not official Pink Foundation lesson plans."
+  },
+  "stories": [
+    {
+      "source": "https://pink.foundation/2026/10/cheering-for-everyone/",
+      "author": "Paige Cates",
+      "photoSource": "https://pink.foundation/wp-content/uploads/2026/10/Copy-of-IMG_0389-1024x683.jpg",
+      "localPhoto": "pink-games.jpg",
+      "excerptLocators": ["Paragraph ending with children wanting each other to succeed", "Final paragraph, sentence about community in small moments"]
+    },
+    {
+      "source": "https://pink.foundation/2026/10/back-to-school-back-to-rockin-english/",
+      "author": "Paige Cates",
+      "photoSource": "https://pink.foundation/wp-content/uploads/2026/10/att.mv_FfildVipLTmJeRLHtir_qEk7L8mC7jkqKjEw_ndE-2-1024x768.jpg",
+      "localPhoto": "pink-english.jpg",
+      "excerptLocators": ["First paragraph"]
+    },
+    {
+      "source": "https://pink.foundation/2026/10/what-is-socialization/",
+      "author": "Bob Faber",
+      "photoSource": "https://pink.foundation/wp-content/uploads/2026/10/IMG_0413-1-1024x683.jpg",
+      "localPhoto": "pink-socialization.jpg",
+      "excerptLocators": ["First sentence", "Paragraph beginning Childhood is still much the same"]
+    }
+  ],
+  "photoTreatment": "Downloaded original-site 1024px JPEG variants without altering file bytes. Display crops use CSS object-fit; images are not generated or recolored.",
+  "credit": "Pink Foundation, credited near photographs, excerpts, and each reading dialog.",
+  "sourceSiteNotice": "Copyright 2021 PINK Foundation",
+  "reuseCaveat": "No open license or separate publication permission is asserted. Assets are retained as user-requested source-site material in source-only design prototypes; confirm publication rights before deploying a public website."
+}
