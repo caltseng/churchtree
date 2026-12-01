@@ -19,12 +19,11 @@
     return `<img class="${className}" src="${item.file}" alt="${escape(item.alt)}" width="${item.width}" height="${item.height}" loading="${loading}">`;
   };
   const date = value => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${value}T12:00:00Z`));
-  const info = (paragraphs, label = 'Info about this page') => paragraphs?.length ? `<details class="content-info"><summary aria-label="${escape(label)}">Info</summary>${paragraphs.map(text => `<p>${escape(text)}</p>`).join('')}</details>` : '';
-  const sourceLine = item => `<p class="content-source">${external(item.source, 'Source: Pink Foundation')}${item.additionalSources ? item.additionalSources.map(url => ` · ${external(url, 'Related source page')}`).join('') : ''}</p>${info(item.info)}`;
+  const sourceLine = item => `<details class="content-info source-info"><summary aria-label="Info and references for this page">Info</summary>${(item.info || []).map(text => `<p>${escape(text)}</p>`).join('')}<p>${external(item.source, 'Original page')}${(item.additionalSources || []).map(url => ` · ${external(url, 'Related page')}`).join('')}</p></details>`;
   const newsCard = item => `<a class="library-card news-card" href="${href(item.id)}" data-collection-card data-category="${item.kind}" data-topics="${item.topics.join(' ')}" data-search="${escape(`${item.title} ${item.intro} ${item.author || ''}`)}">${image(item.photo, 'library-source-photo')}<span class="eyebrow">${item.kind === 'story' ? 'STORY' : 'ANNOUNCEMENT'} / <time datetime="${item.date}">${escape(date(item.date))}</time></span><strong>${escape(item.title)}</strong><p>${escape(item.intro)}</p><span class="library-card-footer">Read the story <b aria-hidden="true">↗</b></span></a>`;
   const clubCard = item => `<article class="club-card" data-collection-card data-category="${escape(item.category)}" data-search="${escape(`${item.name} ${item.copy}`)}">${item.photo ? image(item.photo, 'club-photo') : `<span class="club-mark" aria-hidden="true">${escape(item.name.charAt(0))}</span>`}<p class="eyebrow">${escape(item.category)}</p><h3>${escape(item.name)}</h3><p>${escape(item.copy)}</p>${pageLink(item.related, 'Explore the connection')}</article>`;
   const photoCard = item => `<button class="photo-card" data-photo="${escape(item.id)}" data-collection-card data-category="${escape(item.category)}" data-search="${escape(`${item.caption} ${item.alt}`)}" aria-label="View photo: ${escape(item.caption)}">${image(item.id)}<span>${escape(item.caption)} <b aria-hidden="true">↗</b></span></button>`;
-  const toolbar = (label, filters) => `<div class="collection-toolbar"><label class="collection-search">${escape(label)}<input type="search" data-collection-search placeholder="Type to explore…" autocomplete="off"></label><div class="collection-filters" role="group" aria-label="${escape(label)} categories">${filters.map(([key, title]) => `<button data-collection-filter="${escape(key)}" aria-pressed="${key === 'all'}">${escape(title)}</button>`).join('')}</div><p data-collection-count role="status"></p><button class="clear-collection" data-collection-reset hidden>Clear filters ×</button></div>`;
+  const toolbar = (label, filters, searchable = true) => `<div class="collection-toolbar">${searchable ? `<label class="collection-search">${escape(label)}<input type="search" data-collection-search placeholder="Type to explore…" autocomplete="off"></label>` : ''}<div class="collection-filters" role="group" aria-label="${escape(label)} categories">${filters.map(([key, title]) => `<button data-collection-filter="${escape(key)}" aria-pressed="${key === 'all'}">${escape(title)}</button>`).join('')}</div><p data-collection-count role="status"></p><button class="clear-collection" data-collection-reset hidden>Clear filters ×</button></div>`;
   const empty = '<p class="collection-empty" data-collection-empty hidden>No matches. Try another word or clear the filters.</p>';
   const documents = () => `<div class="document-grid">${content.documents.map(item => `<article class="document-card"><span class="eyebrow">${escape(item.format)}</span><h3>${escape(item.title)}</h3><p>${escape(item.description)}</p>${external(item.url, 'Open original PDF', 'text-link')}${item.note ? `<details><summary>Accessibility information</summary><p>${escape(item.note)}</p></details>` : ''}</article>`).join('')}</div>`;
   const socialLinks = () => `<div class="social-links">${content.social.map(item => external(item.url, item.label)).join('')}</div>`;
@@ -49,7 +48,7 @@
     });
   });
   document.querySelectorAll('[data-foundation-footer]').forEach(footer => {
-    footer.innerHTML = `<div class="footer-top"><a class="brand-logo" href="futures.html"><img src="pink-logo.png" width="250" height="250" alt="Pink Foundation home"></a><p>Every child deserves the chance to live a<br>happy, healthy and successful life.</p>${pageLink('contact', 'Get in touch')}</div><div class="footer-links">${groups.map(group => `<div><h2>${group.title}</h2>${group.links.map(([id, title]) => pageLink(id, title, 'footer-link')).join('')}</div>`).join('')}</div>${socialLinks()}<div class="footer-bottom"><p>Original-site notice: Copyright 2021 PINK Foundation</p><details class="site-info"><summary>About this content preview</summary><p>Adapted from Pink’s published pages and news, reviewed 1 December 2026. Historical announcements remain dated; unfinished source pages are identified. Original photos, documents and short quotations keep their source links. No open reuse license is asserted; confirm permissions before public deployment.</p><p>The original Privacy Policy link is a placeholder. This standalone preview does not submit newsletter, account or payment forms. External services have their own policies. Facebook posts were not accessible and have not been invented or imported.</p><p>Source coverage and editorial decisions are recorded in <code>content-coverage.json</code> in the editable source files. The earlier Pink Playground concept remains an illustrative IA study.</p></details></div>`;
+    footer.innerHTML = `<div class="footer-top"><a class="brand-logo" href="futures.html"><img src="pink-logo.png" width="250" height="250" alt="Pink Foundation home"></a><p>Every child deserves the chance to live a<br>happy, healthy and successful life.</p>${pageLink('contact', 'Get in touch')}</div><div class="footer-links">${groups.map(group => `<div><h2>${group.title}</h2>${group.links.map(([id, title]) => pageLink(id, title, 'footer-link')).join('')}</div>`).join('')}</div>${socialLinks()}<div class="footer-bottom"><p data-footer-source>Original content: ${external(content.origin, 'Pink Foundation')} · Copyright 2021 PINK Foundation</p><details class="site-info"><summary>About this content preview</summary><p>Adapted from Pink’s published pages and news, reviewed 1 December 2026. Historical announcements remain dated; unfinished source pages are identified. Original photos, documents and short quotations keep their references under Info or with the image. No open reuse license is asserted; confirm permissions before public deployment.</p><p>The original Privacy Policy link is a placeholder. This standalone preview does not submit newsletter, account or payment forms. External services have their own policies. Facebook posts were not accessible and have not been invented or imported.</p><p>Source coverage and editorial decisions are recorded in <code>content-coverage.json</code> in the editable source files. The earlier Pink Playground concept remains an illustrative IA study.</p></details></div>`;
   });
 
   function bindCollection(root, key, noun) {
@@ -59,9 +58,9 @@
     const reset = root.querySelector('[data-collection-reset]');
     let active = states.get(key)?.filter || 'all';
     let topic = '';
-    search.value = states.get(key)?.query || '';
+    if (search) search.value = states.get(key)?.query || '';
     function update() {
-      const query = search.value.trim().toLocaleLowerCase();
+      const query = search?.value.trim().toLocaleLowerCase() || '';
       let count = 0;
       cards.forEach(card => {
         card.hidden = !((active === 'all' || card.dataset.category === active) && card.dataset.search.toLocaleLowerCase().includes(query) && (!topic || card.dataset.topics?.split(' ').includes(topic)));
@@ -71,17 +70,23 @@
       root.querySelector('[data-collection-count]').textContent = `${count} of ${cards.length} ${noun}${topic ? ` · ${document.querySelector('[data-program][aria-pressed="true"]')?.getAttribute('aria-label') || topic}` : ''}`;
       root.querySelector('[data-collection-empty]').hidden = count !== 0;
       reset.hidden = active === 'all' && !query && !topic;
-      states.set(key, { ...states.get(key), filter: active, query: search.value });
+      states.set(key, { ...states.get(key), filter: active, query: search?.value || '' });
     }
     buttons.forEach(button => button.addEventListener('click', () => { active = button.dataset.collectionFilter; update(); }));
-    search.addEventListener('input', update);
-    reset.addEventListener('click', () => { active = 'all'; topic = ''; search.value = ''; update(); search.focus(); });
+    search?.addEventListener('input', update);
+    reset.addEventListener('click', () => {
+      active = 'all';
+      topic = '';
+      if (search) search.value = '';
+      update();
+      (search || buttons[0]).focus();
+    });
     update();
     return {
       topic(value) {
         topic = value;
         active = 'all';
-        search.value = '';
+        if (search) search.value = '';
         update();
       }
     };
@@ -164,7 +169,7 @@
     document.title = `${item.title} — Pink Foundation`;
     const isNews = Boolean(item.kind);
     const label = isNews ? item.kind === 'story' ? 'Story' : 'Announcement' : item.label;
-    const collection = item.type === 'clubs' ? `${toolbar('Search the club catalog', [['all', 'Everything'], ...[...new Set(content.clubs.map(club => club.category))].map(category => [category, category])])}<div class="club-grid">${content.clubs.map(clubCard).join('')}</div>${empty}<p class="content-source">${external(content.catalog, 'Pink Foundation · Club catalog')}</p>` :
+    const collection = item.type === 'clubs' ? `${toolbar('Club catalog', [['all', 'Everything'], ...[...new Set(content.clubs.map(club => club.category))].map(category => [category, category])], false)}<div class="club-grid">${content.clubs.map(clubCard).join('')}</div>${empty}` :
       item.type === 'news' || item.type === 'press' ? `${toolbar('Search the archive', item.type === 'press' ? [['all', 'All announcements']] : [['all', 'Everything'], ['story', 'Stories'], ['announcement', 'Announcements']])}<div class="library-grid">${content.news.filter(entry => item.type !== 'press' || entry.kind === 'announcement').map(newsCard).join('')}</div>${empty}` :
       item.type === 'photos' ? `${toolbar('Search the image collection', [['all', 'Everything'], ...[...new Set(content.photos.map(entry => entry.category))].map(category => [category, category])])}<div class="photo-grid">${content.photos.map(photoCard).join('')}</div>${empty}` : '';
     const related = item.related || ['news', ...item.topics.map(topic => ({ social: 'socialization', education: 'education', health: 'health-hygiene', life: 'life-skills', community: 'community-service' })[topic])];

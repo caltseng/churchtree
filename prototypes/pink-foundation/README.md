@@ -96,6 +96,12 @@ and catalog-count warnings are removed. Supporting source limitations and reuse
 notes live in keyboard-accessible **Info** disclosures; compact source credits,
 historical dates and qualifications essential to interpreting a claim stay nearby.
 
+The club catalog uses category filters without a search box; News and Photos retain
+search. Reset focuses Everything when there is no search field. Repeated
+"Source: Pink Foundation" links are replaced by one visible original-site credit in
+the footer, with precise page/program references retained under **Info**. Photo
+credits and original document download links remain attached to their assets.
+
 - Default WordPress Sample Page and Hello world content, lorem-ipsum testimonials,
   and unverified template-like team profiles are not republished as Foundation facts.
 - The duplicated Community Service page is identified, not replaced by an invented

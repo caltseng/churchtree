@@ -251,13 +251,14 @@ async function main() {
         await Promise.all([...document.images].filter(image => image.getAttribute('src')).map(image => { image.loading='eager'; return image.decode(); }));
         return {width:innerWidth, scroll:document.documentElement.scrollWidth,
           title:document.querySelector('#reader-title').textContent,
-          source:document.querySelector('.reader-heading .content-source a').href,
+          source:document.querySelector('.reader-heading .source-info a').href,
           count:document.querySelectorAll('#reader-view [data-collection-card]').length,
           sections:document.querySelectorAll('.reading-section[id]').length,
           missingNames:[...document.querySelectorAll('button')].filter(button => !button.getAttribute('aria-label') && !button.textContent.trim()).length};
       })()`);
       assert.equal(state.title, record.title, `Real rendered reader for ${id}`);
       assert.equal(state.source, record.source, `Precise original-source credit for ${id}`);
+      assert(await evaluate(`!document.querySelector('.reader-heading .source-info').open && !document.querySelector('.reader-heading .source-info a').checkVisibility() && document.querySelectorAll('[data-footer-source] a').length === 1 && document.querySelector('[data-footer-source] a').href === 'https://pink.foundation/'`), `References stay collapsed; one visible footer credit on ${id}`);
       assert.equal(state.sections, record.sections.length, `Every adapted passage renders for ${id}`);
       assert(state.scroll <= state.width + 1, `${id} overflows ${width}: ${JSON.stringify(state)}`);
       assert.equal(state.missingNames, 0, `Named controls on ${id}`);
@@ -275,19 +276,29 @@ async function main() {
     await key('Enter');
     assert(await evaluate(`location.hash === '#clubs' && document.activeElement.id === 'reader-main'`), 'Skip link focuses main without corrupting the reader route');
     assert(await evaluate(`!document.querySelector('.reader-heading .content-notice') && !document.body.innerText.includes('A catalog, not a live schedule')`), 'No rejected catalog disclaimer in the visible UI');
-    await evaluate(`document.querySelector('[data-collection-filter="Arts"]').click(); const input=document.querySelector('[data-collection-search]'); input.value='craft'; input.dispatchEvent(new Event('input',{bubbles:true})); document.querySelector('.club-card:not([hidden]) a').scrollIntoView({block:'center',behavior:'instant'})`);
-    assert.equal(await evaluate(`document.querySelectorAll('[data-collection-card]:not([hidden])').length`), 1, 'Search and category filters combine');
+    assert(await evaluate(`!document.querySelector('[data-collection-search]') && !document.querySelector('.collection-search') && !document.body.innerText.includes('Search the club catalog')`), 'Club search field and label are removed, not hidden');
+    await evaluate(`document.querySelector('[data-collection-filter="Arts"]').click(); document.querySelector('[data-search^="Craft Workshop"] a').scrollIntoView({block:'center',behavior:'instant'})`);
+    assert.equal(await evaluate(`document.querySelectorAll('[data-collection-card]:not([hidden])').length`), 4, 'Club category filters work without a search input');
     const before = await evaluate('scrollY');
-    await clickSlideshowControl('.club-card:not([hidden]) a');
+    await clickSlideshowControl('[data-search^="Craft Workshop"] a');
     assert.equal(await evaluate('location.hash'), '#tran-partnership', 'Club opens its actual connected content');
     await evaluate('history.back()');
     await pause(150);
-    assert(await evaluate(`location.hash === '#clubs' && document.querySelector('[data-collection-search]').value === 'craft' && document.querySelector('[data-collection-filter="Arts"]').getAttribute('aria-pressed') === 'true' && document.querySelectorAll('[data-collection-card]:not([hidden])').length === 1`), 'Back restores combined reader query and filter');
+    assert(await evaluate(`location.hash === '#clubs' && document.querySelector('[data-collection-filter="Arts"]').getAttribute('aria-pressed') === 'true' && document.querySelectorAll('[data-collection-card]:not([hidden])').length === 4`), 'Back restores club category without a search field');
     assert(Math.abs(await evaluate('scrollY') - before) < 8, 'Back preserves collection scroll position');
-    await evaluate(`const search=document.querySelector('[data-collection-search]'); search.value='no-such-club-xyz'; search.dispatchEvent(new Event('input',{bubbles:true}))`);
+    await clickSlideshowControl('[data-collection-reset]');
+    assert(await evaluate(`document.querySelectorAll('[data-collection-card]:not([hidden])').length === 12 && document.activeElement.matches('[data-collection-filter="all"]')`), 'Reset restores all clubs and focuses Everything');
+    await navigate('explore.html#news');
+    await evaluate(`document.querySelector('[data-collection-filter="announcement"]').click(); const input=document.querySelector('[data-collection-search]'); input.value='Breznik'; input.dispatchEvent(new Event('input',{bubbles:true}))`);
+    assert.equal(await evaluate(`document.querySelectorAll('[data-collection-card]:not([hidden])').length`), 1, 'News search and category filters still combine');
+    await clickSlideshowControl('.news-card:not([hidden])');
+    await evaluate('history.back()');
+    await pause(150);
+    assert(await evaluate(`location.hash === '#news' && document.querySelector('[data-collection-search]').value === 'Breznik' && document.querySelector('[data-collection-filter="announcement"]').getAttribute('aria-pressed') === 'true'`), 'Back restores the news query and filter');
+    await evaluate(`const search=document.querySelector('[data-collection-search]'); search.value='no-such-story-xyz'; search.dispatchEvent(new Event('input',{bubbles:true}))`);
     assert(await evaluate(`!document.querySelector('[data-collection-empty]').hidden && document.querySelectorAll('[data-collection-card]:not([hidden])').length === 0`), 'Useful empty state for unmatched search');
     await clickSlideshowControl('[data-collection-reset]');
-    assert(await evaluate(`document.querySelectorAll('[data-collection-card]:not([hidden])').length === 12 && document.activeElement.matches('[data-collection-search]')`), 'Reset restores all clubs and focuses search');
+    assert(await evaluate(`document.querySelectorAll('[data-collection-card]:not([hidden])').length === 7 && document.activeElement.matches('[data-collection-search]')`), 'News reset restores all stories and focuses search');
     await navigate('explore.html#photos');
     await evaluate(`const category=document.querySelector('[data-photo="suppliedCrafts"]').dataset.category; [...document.querySelectorAll('[data-collection-filter]')].find(button => button.dataset.collectionFilter === category).click()`);
     assert.equal(await evaluate(`document.querySelectorAll('[data-photo]:not([hidden])').length`), 2, 'Supplied images remain a distinct credited category');
@@ -306,7 +317,7 @@ async function main() {
     assert(await evaluate(`document.querySelector('#gallery-credit a').href === foundationContent.photos.find(item => item.id === 'socialization').source`), 'Source-photo lightbox exposes its own original-page credit');
     await key('Escape');
     await navigate('explore.html#resources');
-    await evaluate(`document.querySelector('.reader-heading .content-source a').focus()`);
+    await evaluate(`document.querySelector('#reader-title').focus()`);
     await key('Tab');
     await key('Enter');
     assert(await evaluate(`document.querySelector('.content-info').open && document.activeElement.matches('.content-info summary') && getComputedStyle(document.activeElement).outlineStyle !== 'none'`), 'Info opens with keyboard and retains visible focus');
