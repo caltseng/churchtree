@@ -20,7 +20,8 @@ const mute = document.querySelector('#player-mute');
 const status = document.querySelector('#player-status');
 const retry = document.querySelector('#player-retry');
 const tracks = cards.filter(card => card.element.querySelector('[data-audio-url]'));
-let current = -1, selection = 0, failed = false;
+let current = -1, selection = 0, failed = false, started = false;
+let queue = tracks.map((_, index) => index), queueMode = 'Library order';
 const playIcon = '<path d="M7 4v16l14-8z" fill="currentColor"/>';
 const pauseIcon = '<path d="M8 4v16M16 4v16" fill="none" stroke="currentColor" stroke-width="4"/>';
 function clock(seconds) {
@@ -37,13 +38,16 @@ function updateProgress() {
     document.querySelector('#player-duration').textContent = clock(duration);
 }
 function updateControls() {
-    const playing = current >= 0 && !audio.paused && !audio.ended;
+    const playing = started && !audio.paused && !audio.ended;
     play.disabled = current < 0;
     play.setAttribute('aria-label', playing ? 'Pause' : 'Play');
     play.title = playing ? 'Pause' : 'Play';
     play.querySelector('svg').innerHTML = playing ? pauseIcon : playIcon;
-    previous.disabled = current <= 0;
-    next.disabled = current < 0 || current === tracks.length - 1;
+    const position = queue.indexOf(current);
+    previous.disabled = position <= 0;
+    next.disabled = position < 0 || position === queue.length - 1;
+    document.querySelector('#player-queue').textContent = current < 0 ? ''
+        : queueMode + ' · ' + (position + 1) + ' of ' + queue.length + ' songs';
     tracks.forEach((card, index) => {
         const button = card.element.querySelector('[data-audio-url]');
         const active = index === current;
@@ -58,6 +62,7 @@ function updateControls() {
 }
 function playbackFailure(message) {
     failed = true;
+    started = false;
     audio.pause();
     status.textContent = message;
     retry.hidden = false;
@@ -67,9 +72,16 @@ function playbackFailure(message) {
 function startPlayback() {
     const token = ++selection;
     failed = false;
+    started = false;
     retry.hidden = true;
     status.textContent = 'Loading audio...';
-    audio.play().catch(error => {
+    updateControls();
+    audio.play().then(() => {
+        if (token !== selection || audio.paused) return;
+        started = true;
+        status.textContent = 'Playing';
+        updateControls();
+    }).catch(error => {
         // A superseded play() rejects when a different song is selected.
         if (token !== selection) return;
         playbackFailure(error.name === 'NotAllowedError'
@@ -86,6 +98,7 @@ function selectTrack(index) {
     selection++;
     audio.pause();
     current = index;
+    started = false;
     failed = false;
     retry.hidden = true;
     document.querySelector('#player-title').textContent = button.dataset.title;
@@ -110,11 +123,29 @@ function togglePlayback() {
     } else {
         selection++;
         audio.pause();
+        started = false;
+        status.textContent = failed ? status.textContent : 'Paused';
+        updateControls();
     }
 }
+function startQueue(shuffle) {
+    queue = tracks.map((_, index) => index);
+    if (shuffle) {
+        for (let index = queue.length - 1; index > 0; index--) {
+            const other = Math.floor(Math.random() * (index + 1));
+            [queue[index], queue[other]] = [queue[other], queue[index]];
+        }
+    }
+    queueMode = shuffle ? 'Shuffled library' : 'Library order';
+    selectTrack(queue[0]);
+}
+const libraryActions = document.querySelector('#library-actions');
+libraryActions.hidden = false;
+document.querySelector('#play-all').addEventListener('click', () => startQueue(false));
+document.querySelector('#shuffle').addEventListener('click', () => startQueue(true));
 play.addEventListener('click', togglePlayback);
-previous.addEventListener('click', () => selectTrack(current - 1));
-next.addEventListener('click', () => selectTrack(current + 1));
+previous.addEventListener('click', () => selectTrack(queue[queue.indexOf(current) - 1]));
+next.addEventListener('click', () => selectTrack(queue[queue.indexOf(current) + 1]));
 retry.addEventListener('click', () => {
     selection++;
     audio.load();
@@ -155,12 +186,16 @@ audio.addEventListener('play', () => {
     updateControls();
 });
 audio.addEventListener('playing', () => {
+    if (audio.paused || audio.readyState < 3) return;
+    started = true;
     failed = false;
     retry.hidden = true;
     status.textContent = 'Playing';
     updateControls();
 });
 audio.addEventListener('pause', () => {
+    if (!audio.paused) return;
+    started = false;
     if (!failed && !audio.ended) status.textContent = 'Paused';
     updateControls();
 });
@@ -169,7 +204,8 @@ audio.addEventListener('error', () => {
     if (audio.error) playbackFailure('Audio unavailable.');
 });
 audio.addEventListener('ended', () => {
-    if (current < tracks.length - 1) selectTrack(current + 1);
+    const position = queue.indexOf(current);
+    if (position < queue.length - 1) selectTrack(queue[position + 1]);
     else {
         status.textContent = 'End of library.';
         updateControls();
@@ -303,7 +339,11 @@ for (const card of cards) {
         button.addEventListener('click', () => {
             const index = tracks.indexOf(card);
             if (index === current) togglePlayback();
-            else selectTrack(index);
+            else {
+                queue = tracks.map((_, trackIndex) => trackIndex);
+                queueMode = 'Library order';
+                selectTrack(index);
+            }
         });
     }
 }

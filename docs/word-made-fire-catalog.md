@@ -60,6 +60,12 @@ Commit source inputs and builders, not ignored `dist/` output.
 Build-time validation rejects malformed or duplicate IDs, unsafe URLs, invalid
 references, ambiguous mappings and broken artwork provenance. The browser suite
 uses local media fixtures; it does not prove live GCS availability.
+For fresh-context real-media checks, run `FIRE_REAL_MEDIA=1 npm run test:fire`
+(set the environment variable using your shell's syntax). This exercises the
+first mouse, keyboard and touch gesture without browser muting or autoplay
+overrides, and verifies advancing media time, switching, ordered ended
+advancement and shuffled navigation. Set `FIRE_PUBLIC_BASE=https://main-branch.com`
+as well to verify the published page instead of the local build.
 
 ## Direct playback and hosting
 
@@ -76,8 +82,14 @@ on initial load. Card Play selects and starts that song in a persistent dock;
 the active card and dock share play/pause state. Selecting another song replaces
 the same element's source, never adding another player. Closing liner notes,
 scrolling and filtering (including hiding the current song) leave playback alone.
-Previous/next follow the full catalog order and stop at its boundaries, regardless
-of filters. Ended playback advances to the next song and stops after the last.
+Play All starts the full library in catalog order. Shuffle starts a Fisher-Yates
+queue containing every song once, with no repeats before the queue ends.
+Previous/next and ended advancement follow the active queue and stop at its
+boundaries, regardless of filters. Selecting a different card restores catalog
+order starting at that song; toggling the current card preserves the queue.
+The dock identifies the queue mode and position. Both library actions and card
+selection call `play()` synchronously within the initiating gesture; playing
+state is confirmed by actual playback, not merely a pending play request.
 The dock shows artwork, title, passage reference, seek/elapsed/duration and
 volume/mute controls (subject to browser/device volume support). Its measured
 height reserves page space, including after responsive layout changes.

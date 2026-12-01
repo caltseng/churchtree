@@ -54,12 +54,17 @@
     <p class="fire-eyebrow">Listen</p>
     <h2 id="listen-title" class="sr-only">Songs</h2>
     <p class="fire-note" id="playback-gap">Choose a song to play. The shared player stays with you as you browse.</p>
+    <div id="library-actions" class="library-actions" hidden aria-label="Full library playback">
+      <button id="play-all" type="button" aria-describedby="queue-scope">Play All</button>
+      <button id="shuffle" type="button" aria-describedby="queue-scope">Shuffle</button>
+      <span id="queue-scope" class="fire-note">All {{fire-count}} songs, regardless of filters.</span>
+    </div>
     <p id="song-count" role="status" aria-live="polite" aria-atomic="true">{{fire-count}} of {{fire-count}} songs</p>
     <p id="no-songs" hidden>No songs match. Clear filters to see every song.</p>
     <ul class="song-list" aria-label="Songs">{{fire-cards}}</ul>
     <noscript><p>Filters and the shared player need JavaScript. Every song's Suno listening link remains available.</p></noscript>
     <a class="fire-action" href="{{fire-playlistUrl}}">Open the playlist <span aria-hidden="true">&nearr;</span></a>
-    <details><summary>Listening info</summary><p>Audio is hosted on Google Cloud Storage; original recordings and credits are on <a href="{{fire-playlistUrl}}">Suno</a>. If playback fails, retry, open the MP3 or listen on Suno. Filtering or closing liner notes does not stop playback. Previous and next follow the full catalog order, regardless of filters; playback stops after the last song.</p><p>Exports do not establish music, artwork or Scripture-translation licensing. Recording wording and translation remain unverified.</p></details>
+    <details><summary>Listening info</summary><p>Audio is hosted on Google Cloud Storage; original recordings and credits are on <a href="{{fire-playlistUrl}}">Suno</a>. If playback fails, retry, open the MP3 or listen on Suno. Filtering or closing liner notes does not stop playback. Play All uses library order; Shuffle plays every song once in a shuffled queue. Previous and next follow that queue, regardless of filters, and playback stops at its end. Selecting a different card returns to library order from that song.</p><p>Exports do not establish music, artwork or Scripture-translation licensing. Recording wording and translation remain unverified.</p></details>
     {{fire-requests}}
   </section>
   <section class="fire-section" id="about" aria-labelledby="about-title">
@@ -91,6 +96,7 @@
   </div>
   <div class="player-feedback">
     <p id="player-status" class="fire-note" role="status" aria-live="polite">Choose a song to play.</p>
+    <span id="player-queue"></span>
     <button id="player-retry" type="button" hidden aria-label="Retry playback" title="Retry playback">&#8635;</button>
     <span id="player-links" hidden><a id="player-mp3">Open MP3</a> &middot; <a id="player-source">Listen on Suno</a></span>
   </div>
