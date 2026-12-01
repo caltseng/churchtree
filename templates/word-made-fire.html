@@ -53,13 +53,13 @@
   <section class="fire-section" id="listen" aria-labelledby="listen-title">
     <p class="fire-eyebrow">Listen</p>
     <h2 id="listen-title" class="sr-only">Songs</h2>
-    <p class="fire-note" id="playback-gap">Open a player, then press Suno's play control to listen.</p>
+    <p class="fire-note" id="playback-gap">Open a player, then use its playback controls to listen.</p>
     <p id="song-count" role="status" aria-live="polite" aria-atomic="true">{{fire-count}} of {{fire-count}} songs</p>
     <p id="no-songs" hidden>No songs match. Clear filters to see every song.</p>
     <ul class="song-list" aria-label="Songs">{{fire-cards}}</ul>
-    <noscript><p>Filters and embedded players need JavaScript. Every song's direct listening link remains available.</p></noscript>
+    <noscript><p>Filters and inline players need JavaScript. Every song's Suno listening link remains available.</p></noscript>
     <a class="fire-action" href="{{fire-playlistUrl}}">Open the playlist <span aria-hidden="true">&nearr;</span></a>
-    <details><summary>Listening info</summary><p>Music and players are hosted by <a href="{{fire-playlistUrl}}">Suno</a>. If a player is unavailable, open the song title on Suno. Closing a player or filtering its song out stops it.</p></details>
+    <details><summary>Listening info</summary><p>Audio is hosted on Google Cloud Storage; original recordings and credits are on <a href="{{fire-playlistUrl}}">Suno</a>. If playback fails, open the MP3 or listen on Suno. Closing, filtering out, or opening another song stops the current player.</p><p>Exports do not establish music, artwork or Scripture-translation licensing. Recording wording and translation remain unverified.</p></details>
     {{fire-requests}}
   </section>
   <section class="fire-section" id="about" aria-labelledby="about-title">
@@ -68,6 +68,6 @@
     <p>Word Made Fire makes short Bible-verse music. Browse its songs here or listen on Suno.</p>
   </section>
 </main>
-<footer class="fire-footer"><span>Word Made Fire</span><a href="../#explore">Explore Main Branch</a><p class="fire-note niv-note">Passages are associated with NIV requests; recording wording and translation have not been independently verified.</p></footer>
+<footer class="fire-footer"><span>Word Made Fire</span><a href="../#explore">Explore Main Branch</a><p class="fire-note niv-note">Passages reflect owner requests except Matthew 16:24-26, identified in public Suno lyrics. Recording wording and translation have not been independently verified.</p></footer>
 </body>
 </html>
