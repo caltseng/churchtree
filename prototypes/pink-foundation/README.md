@@ -16,12 +16,19 @@ Open <http://localhost:4173/> for the comparison gallery:
 - **Pink Playground:** <http://localhost:4173/playground.html>.
   Audience-led journeys for families, schools, and supporters.
 - **Bright Futures:** <http://localhost:4173/futures.html>.
-  Program-led discovery, a five-petal flower explorer, and a filterable story library.
+  The expanded source-content redesign: program discovery, the five-petal flower,
+  all 12 published clubs, seven dated news articles, locations, photo collection,
+  resources, press pages, and contact routes.
+- **Explore Pink:** <http://localhost:4173/explore.html#about>.
+  Deep-linkable reading pages, including the complete club catalog at `#clubs`,
+  archive at `#news`, documents at `#resources`, and press information at `#press`.
 
 The preview uses port 4173, also used by the Main Branch development server.
 Run only one on that port. The preview listens on all interfaces; do not expose it
-as a production service. Donation and newsletter interactions are demonstrations:
-they do not take payments, submit forms, or store personal information.
+as a production service. Bright Futures links to Pink's existing external Aplos
+donation page; it never takes card details or processes a payment. Its newsletter
+section does not collect email addresses because the original signup is not working.
+The earlier Pink Playground concept retains its explicitly labeled giving/signup demos.
 
 ## Edit
 
@@ -33,7 +40,12 @@ Edit the HTML files directly; no dependencies or build step are needed:
 | `playground.html` | Audience-led concept |
 | `futures.html` | Program-led concept, hero photo list, and flower markup |
 | `slideshow.js` | Hero photo navigation, six-second rotation, and pause behavior |
-| `concepts.js` | Program/story copy, journeys, dialogs, and demo interactions |
+| `concepts.js` | Shared flower/program selection, original concept journeys and dialogs |
+| `foundation-content.js` | Expanded page summaries, all clubs/news, dates, source links, documents and individual image provenance |
+| `explore.html`, `site-content.js` | Reader routes, directory, search/filters, photo lightbox and full footer |
+| `site-content.css` | Expanded homepage, reader and navigation layouts |
+| `content-coverage.json` | Source-by-source audit of every published page/post, mapped sections, exclusions and limitations |
+| `check-content.cjs` | Coverage, factual qualifier, destination and local-asset checks |
 | `concepts.css` | Shared and concept-specific base styling |
 | `brand-ia.css` | Original branding and discovery layouts |
 | `flower.css` | Interactive five-petal flower |
@@ -66,16 +78,62 @@ not quotations from the original website.
 Original-site notice: Copyright 2021 PINK Foundation. No open license or separate
 publication permission is asserted; confirm rights before deploying a public website.
 
-Sample activities and remaining illustrative pieces are labeled. The original
-Community Service page repeats Socialization content, so its prototype description
-remains illustrative with a linked caveat. Do not treat demo activities as official
-lesson plans or publish fabricated outcomes.
+## Source coverage and editorial decisions
+
+The 1 December 2026 audit enumerated **20 published pages and 8 posts**, cross-checked
+the WordPress page/post sitemaps and rendered navigation, and inspected the 99-record
+public media library. The club catalog is important: its API body is empty, but its
+rendered page contains 12 clubs. All 12 are included, not just the four featured
+programs. All seven substantive news posts have adapted HTML reading pages; the
+eighth is the default WordPress welcome post.
+
+The source-by-source matrix in `content-coverage.json` records actual passage
+coverage rather than treating a page title or source link as enough. It also makes
+these intentional boundaries reviewable:
+
+Keep the public copy focused on Pink, not the migration audit. Unnecessary schedule
+and catalog-count warnings are removed. Supporting source limitations and reuse
+notes live in keyboard-accessible **Info** disclosures; compact source credits,
+historical dates and qualifications essential to interpreting a claim stay nearby.
+
+- Default WordPress Sample Page and Hello world content, lorem-ipsum testimonials,
+  and unverified template-like team profiles are not republished as Foundation facts.
+- The duplicated Community Service page is identified, not replaced by an invented
+  curriculum. The unfinished contact, press and resources destinations remain
+  accessible, with missing source material explained.
+- Historical event plans, fundraising goals and workforce figures remain dated.
+  The 2024 donor goals are not claimed as achieved results. Locations and the
+  proposed Pink House are attributed descriptions, not a verified live directory.
+- The original 18-page brochure and both existing press PDFs are linked in full.
+  The brochure is image-based: `pdftotext` yields only page breaks. It has **not**
+  been transcribed or claimed as a passage-read HTML migration.
+- Newsletter signup, media contacts, FAQ answers, current schedules and an actual
+  Privacy Policy are missing in the source. Do not manufacture them. Original-site
+  account registration stays external and is not described as program enrollment.
+
+The 16 added image variants retain their downloaded bytes. Individual source URLs,
+dimensions and alt text are in `foundation-content.js`; the complete selected
+collection contains 21 images including the existing photos and two supplied ones.
+The collection is explicitly an editorial grouping, not a claim that the original
+site provided these exact albums. Facebook posts were inaccessible and not imported.
+
+Pink Playground remains the earlier illustrative IA study. Its sample activities
+and kits are not official lesson plans; its header links to the expanded redesign.
 
 ## Browser checks
 
 `verify.cjs` runs dependency-free Chrome DevTools Protocol checks against the
 preview. It covers desktop, narrow portrait, short landscape, mouse hover, touch,
-keyboard navigation, dialogs, source links, photos, and reduced motion.
+keyboard navigation, dialogs, source links, photos, content routes, filters, and
+reduced motion. Run the lightweight content check first:
+
+```powershell
+node prototypes\pink-foundation\check-content.cjs
+```
+
+For comparison against a freshly fetched audit snapshot, pass
+`--source-cache <directory>` containing the original API `pages.json`, `posts.json`
+and the 16 downloaded image variants. The local audit cache is intentionally ignored.
 
 Start the preview above, then launch a separate Chromium-based test browser on
 debug port 9228. For Microsoft Edge on Windows, from the repository root:

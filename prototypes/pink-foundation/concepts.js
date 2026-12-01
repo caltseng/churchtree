@@ -1,5 +1,6 @@
 'use strict';
 
+const fullPinkSite = document.body.classList.contains('futures');
 const programs = {
   social: { number: '01', name: 'Socialization', title: 'There’s a place for you here.', copy: 'A shared game. A new teammate. An invitation to join in. Imagine everyday moments that help children practice friendship and feel they belong.', activity: 'Invent a game where everyone gets a turn.', symbol: '✳', color: '#b9c9b0', label: 'CONNECTION IS A BEGINNING.', steps: ['Invite a partner to invent a new playground game.', 'Give everyone a role and a chance to change the rules.', 'Ask: what helped each person feel included?'] },
   education: { number: '02', name: 'Education', title: 'What if is a wonderful start.', copy: 'A question becomes an experiment. A story sparks another story. Picture learning that makes room for curiosity, imagination, and the delight of finding out.', activity: 'Build a tiny bridge from paper. What can it hold?', symbol: '✺', color: '#f6d880', label: 'CURIOSITY OPENS DOORS.', steps: ['Fold a sheet of paper into a bridge between two books.', 'Test it with light objects, then try a different fold.', 'Ask: what did you discover, and what would you try next?'] },
@@ -50,13 +51,21 @@ function selectProgram(key) {
   });
   document.querySelector('#program-kicker').textContent = `${program.number} / ${program.name.toUpperCase()}`;
   document.querySelector('#program-title').textContent = program.title;
-  document.querySelector('#program-copy').textContent = program.copy;
-  document.querySelector('#program-activity').textContent = `TRY THIS: ${program.activity}`;
+  document.querySelector('#program-copy').textContent = fullPinkSite && key === 'community' ? 'Community Service is one of Pink’s five core disciplines. Explore its stories of volunteering and local collaboration.' : program.copy;
+  const details = {
+    social: ['socialization', 'Play, crafts, story time and Moms and Tots.'],
+    education: ['education', 'School support, basic learning, Pink Story Hour, Rockin’ English and creative clubs.'],
+    health: ['health-hygiene', 'Everyday habits, growing up safely and recognizing risks to children.'],
+    life: ['life-skills', 'Cooking Academy, InnovAid, practical work skills and communication.'],
+    community: ['community-service', 'Explore the published framework and documented examples of local involvement.']
+  };
+  document.querySelector('#program-activity').textContent = fullPinkSite ? details[key][1] : `TRY THIS: ${program.activity}`;
+  if (fullPinkSite) document.querySelector('[data-program-detail-link]').href = `explore.html#${details[key][0]}`;
   const source = document.createElement('a');
   source.href = program.source || `${programBase}core-discipline-community-service/`;
   source.target = '_blank';
   source.rel = 'noopener';
-  source.textContent = program.source ? 'Pink Foundation · original program excerpt ↗' : 'Official page repeats Socialization copy; this description is illustrative ↗';
+  source.textContent = program.source ? 'Pink Foundation · original program excerpt ↗' : fullPinkSite ? 'Pink Foundation · Community Service ↗' : 'Official page repeats Socialization copy; this description is illustrative ↗';
   programSource.replaceChildren(source);
   const art = document.querySelector('.explorer-art');
   if (art) {
@@ -204,8 +213,12 @@ if (document.querySelector('.story-library')) {
 
 document.querySelector('#dialogs').innerHTML = `
   <dialog id="give-dialog" aria-labelledby="give-title">
-    <button class="dialog-close circle-button" aria-label="Close donation preview">×</button>
-    <p class="eyebrow">A LITTLE GENEROSITY / A DEMO ONLY</p>
+    <button class="dialog-close circle-button" aria-label="Close giving options">×</button>
+    ${fullPinkSite ? `<p class="eyebrow">PINK FOUNDATION / GIVE</p>
+    <h2 id="give-title">A little care.<br>A shared future.</h2>
+    <p>Continue to Pink Foundation’s donation page on Aplos.</p>
+    <a class="button future-give" href="https://www.aplos.com/aws/give/SaltVenturesNFP/pink-foundation" target="_blank" rel="noopener" aria-label="Give — opens Pink’s external donation page">Give</a>
+    <p class="content-source"><a href="https://pink.foundation/" target="_blank" rel="noopener">Pink Foundation · Give Now ↗</a></p>` : `<p class="eyebrow">A LITTLE GENEROSITY / A DEMO ONLY</p>
     <h2 id="give-title">Big-hearted.<br>Small beginning.</h2>
     <p>Try a giving experience. These are sample amounts, not a donation request. No payment details, transactions, or data collection.</p>
     <fieldset class="gift-options"><legend>Choose a sample gift</legend>
@@ -216,7 +229,7 @@ document.querySelector('#dialogs').innerHTML = `
     </fieldset>
     <button class="button dialog-primary" id="preview-gift">Preview a $25 gift ↗</button>
     <p class="gift-status" role="status"></p>
-    <small>PROTOTYPE · NOT CONNECTED TO A PAYMENT PROVIDER</small>
+    <small>PROTOTYPE · NOT CONNECTED TO A PAYMENT PROVIDER</small>`}
   </dialog>
   <dialog id="story-dialog" aria-labelledby="story-title">
     <button class="dialog-close circle-button" aria-label="Close Pink Foundation story">×</button>
@@ -351,7 +364,7 @@ document.querySelectorAll('[name="gift"]').forEach(radio => radio.addEventListen
   document.querySelector('#preview-gift').textContent = `Preview a $${radio.value} gift ↗`;
   document.querySelector('.gift-status').textContent = '';
 }));
-document.querySelector('#preview-gift').addEventListener('click', () => {
+document.querySelector('#preview-gift')?.addEventListener('click', () => {
   const amount = document.querySelector('[name="gift"]:checked').value;
   document.querySelector('.gift-status').textContent = `That’s the feeling! Your sample $${amount} gift is previewed. No money was charged and nothing was submitted.`;
 });
