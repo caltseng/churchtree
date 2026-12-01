@@ -659,8 +659,8 @@ module.exports = async function testFire() {
             return;
         }
         await freshStarts(browser, base);
-        await Promise.all([queueJourney(browser, base), journey(browser, base), journey(browser, base, false)]);
-        await emberlineJourney(browser, base);
+        await Promise.all([queueJourney(browser, base), journey(browser, base), journey(browser, base, false),
+            emberlineJourney(browser, base)]);
         await require('./test-fire-visibility.cjs')(browser, base + '/word-made-fire/', audioFixture());
     }, {
         channel: process.env.PLAYWRIGHT_CHANNEL || 'msedge',
