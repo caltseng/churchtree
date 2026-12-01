@@ -18,6 +18,162 @@ function audioFixture() {
     return wav;
 }
 
+async function freshStarts(browser, base, realMedia = false) {
+    if (realMedia) {
+        const session = await browser.newBrowserCDPSession();
+        const command = await session.send('Browser.getBrowserCommandLine');
+        assert(!command.arguments.some(argument => /--autoplay-policy|--mute-audio/.test(argument)),
+            'Real-media checks use normal autoplay policy and no browser audio muting');
+        await session.detach();
+    }
+    const cases = [
+        ['mouse', '.open-player'], ['keyboard', '.open-player'], ['touch', '.open-player'],
+        ['mouse', '#play-all'], ['touch', '#shuffle']
+    ];
+    const run = async ([gesture, target]) => {
+        const context = await browser.newContext({
+            viewport: gesture === 'touch' ? {width: 390, height: 844} : {width: 1280, height: 850},
+            isMobile: gesture === 'touch', hasTouch: gesture === 'touch'
+        });
+        try {
+            const page = await context.newPage();
+            if (!realMedia) await page.route('https://storage.googleapis.com/**', route =>
+                route.fulfill({contentType: 'audio/wav', body: audioFixture()}));
+            await page.goto(base + '/word-made-fire/');
+            const button = page.locator(target).first();
+            await button.waitFor({state: 'visible'});
+            assert(await page.locator('audio').evaluate(audio =>
+                audio.paused && !audio.hasAttribute('src') && !audio.muted && audio.volume === 1));
+            if (gesture === 'keyboard') {
+                await button.focus();
+                await page.keyboard.press('Enter');
+            } else if (gesture === 'touch') await button.tap();
+            else await button.click();
+            await page.waitForFunction(() => {
+                const audio = document.querySelector('audio');
+                return !audio.paused && audio.currentTime > .15;
+            }, null, {timeout: 30000});
+            const before = await page.locator('audio').evaluate(audio => audio.currentTime);
+            await page.waitForFunction(time => document.querySelector('audio').currentTime > time + .15, before);
+            assert.equal(await page.locator('#player-play').getAttribute('aria-label'), 'Pause');
+            assert.equal(await page.locator('audio').count(), 1);
+            assert(await page.locator('audio').evaluate(audio => !audio.muted && audio.volume === 1));
+            console.log(JSON.stringify({media: realMedia ? 'real GCS' : 'fixture', gesture, target,
+                firstInteraction: true, audible: true, before,
+                after: await page.locator('audio').evaluate(audio => audio.currentTime)}));
+            if (realMedia) {
+                const initial = await page.locator('audio').getAttribute('src');
+                if (target === '#play-all') {
+                    await page.locator('audio').evaluate(audio => { audio.currentTime = audio.duration - .1; });
+                    await page.waitForFunction(source => document.querySelector('audio').getAttribute('src') !== source, initial);
+                } else if (target === '#shuffle') await page.locator('#player-next').click();
+                else await page.locator('.open-player').nth(1).click();
+                await page.waitForFunction(source => {
+                    const audio = document.querySelector('audio');
+                    return audio.getAttribute('src') !== source && !audio.paused && audio.currentTime > .15;
+                }, initial, {timeout: 30000});
+                assert.equal(await page.locator('audio').count(), 1);
+                if (target === '#shuffle') {
+                    await page.locator('#player-previous').click();
+                    await page.waitForFunction(source => {
+                        const audio = document.querySelector('audio');
+                        return audio.getAttribute('src') === source && audio.currentTime > .15;
+                    }, initial);
+                }
+                console.log(JSON.stringify({media: 'real GCS', gesture, target,
+                    switchedWithAdvancingTime: true, engineCount: 1}));
+            }
+        } finally { await context.close(); }
+    };
+    if (realMedia) {
+        for (const entry of cases) await run(entry);
+    } else await Promise.all(cases.map(run));
+}
+
+async function queueJourney(browser, base) {
+    const context = await browser.newContext();
+    try {
+        const page = await context.newPage();
+        let release;
+        const pending = new Promise(resolve => { release = resolve; });
+        let hold = true;
+        await page.route('https://storage.googleapis.com/**', async route => {
+            if (hold) await pending;
+            await route.fulfill({contentType: 'audio/wav', body: audioFixture()});
+        });
+        // Deterministic entropy makes a non-catalog shuffle reproducible.
+        await page.addInitScript(() => { Math.random = () => .25; });
+        await page.goto(base + '/word-made-fire/');
+        const sources = await page.locator('[data-audio-url]').evaluateAll(buttons => buttons.map(button => button.dataset.audioUrl));
+        const audio = page.locator('audio');
+        const play = page.locator('#player-play');
+        await page.locator('#play-all').click();
+        await page.waitForFunction(() => !document.querySelector('audio').paused);
+        assert.equal(await page.locator('#player-status').textContent(), 'Loading audio...');
+        assert.equal(await play.getAttribute('aria-label'), 'Play', 'Pending play is not playback success');
+        assert.equal(await page.locator('.open-player').first().getAttribute('aria-label'),
+            'Play: ' + await page.locator('.open-player').first().getAttribute('data-title'));
+        hold = false;
+        release();
+        await page.waitForFunction(() => document.querySelector('audio').currentTime > .1);
+        assert.equal(await audio.getAttribute('src'), sources[0]);
+        await audio.evaluate(element => { element.currentTime = element.duration - .05; });
+        await page.waitForFunction(source => document.querySelector('audio').getAttribute('src') === source, sources[1]);
+        assert.match(await page.locator('#player-queue').textContent(), /Library order.*2 of 14/);
+        await page.locator('#player-previous').click();
+        assert.equal(await audio.getAttribute('src'), sources[0]);
+        await page.locator('#shuffle').click();
+        const shuffled = [];
+        for (let index = 0; index < sources.length; index++) {
+            await page.waitForFunction(() => document.querySelector('audio').currentTime > .01);
+            shuffled.push(await audio.getAttribute('src'));
+            assert.match(await page.locator('#player-queue').textContent(), new RegExp('Shuffled library.*' + (index + 1) + ' of 14'));
+            if (index < sources.length - 1) await page.locator('#player-next').click();
+        }
+        assert.deepEqual([...shuffled].sort(), [...sources].sort(), 'Shuffle includes all songs exactly once');
+        assert.notDeepEqual(shuffled, sources, 'Shuffle changes library order');
+        assert(await page.locator('#player-next').isDisabled());
+        await audio.evaluate(element => { element.currentTime = element.duration - .05; });
+        await page.locator('#player-status').filter({hasText: 'End of library'}).waitFor();
+        await page.locator('#player-previous').click();
+        assert.equal(await audio.getAttribute('src'), shuffled.at(-2), 'Previous follows shuffled history');
+        await page.locator('#player-next').click();
+        assert.equal(await audio.getAttribute('src'), shuffled.at(-1), 'Next follows shuffled queue');
+        await page.locator('.open-player').nth(sources.indexOf(shuffled.at(-1))).click();
+        assert.match(await page.locator('#player-queue').textContent(), /Shuffled library/, 'Current card toggle preserves queue');
+        const other = sources.findIndex(source => source !== shuffled.at(-1));
+        await page.locator('.open-player').nth(other).click();
+        assert.match(await page.locator('#player-queue').textContent(), /Library order/);
+        await page.locator('#player-next').click();
+        assert.equal(await audio.getAttribute('src'), sources[other + 1], 'Different card restores canonical navigation');
+
+        await page.evaluate(() => {
+            HTMLMediaElement.prototype.play = () => Promise.reject(new DOMException('Gesture blocked', 'NotAllowedError'));
+        });
+        await page.locator('#play-all').click();
+        await page.locator('#player-status').filter({hasText: 'Playback blocked'}).waitFor();
+        assert(await page.locator('#player-retry').isVisible());
+        assert.equal(await play.getAttribute('aria-label'), 'Play');
+        await page.reload();
+        // Rejection from a superseded request must not overwrite the next song.
+        await page.evaluate(() => {
+            const original = HTMLMediaElement.prototype.play;
+            HTMLMediaElement.prototype.play = function () {
+                HTMLMediaElement.prototype.play = original;
+                return new Promise((resolve, reject) => {
+                    window.rejectSupersededPlay = () => reject(new DOMException('Superseded', 'AbortError'));
+                });
+            };
+        });
+        await page.locator('#play-all').click();
+        await page.locator('#player-next').click();
+        await page.waitForFunction(() => document.querySelector('audio').currentTime > .1);
+        await page.evaluate(() => window.rejectSupersededPlay());
+        assert.equal(await page.locator('#player-status').textContent(), 'Playing');
+        assert(!await page.locator('#player-retry').isVisible());
+    } finally { await context.close(); }
+}
+
 async function journey(browser, base, mobile = true) {
     const context = await browser.newContext({viewport: mobile ? {width: 390, height: 844} : {width: 1280, height: 850}, hasTouch: true, isMobile: mobile});
     try {
@@ -164,9 +320,19 @@ async function journey(browser, base, mobile = true) {
         assert.equal(await card.locator('.open-player').getAttribute('aria-current'), 'true');
         assert.equal(await card.locator('.open-player').getAttribute('aria-label'), 'Pause: ' + await card.locator('.open-player').getAttribute('data-title'));
         await globalPlay.focus();
+        await audio.evaluate(element => {
+            // Observe within the click task, before the queued media pause event.
+            document.querySelector('#player-play').addEventListener('click', () => {
+                window.pauseSnapshot = {paused: element.paused,
+                    label: document.querySelector('.open-player[aria-current]').getAttribute('aria-label')};
+            }, {once: true});
+        });
         await page.keyboard.press('Space');
         assert(await audio.evaluate(element => element.paused), 'Keyboard pauses global audio');
         assert.equal(await card.locator('.open-player').getAttribute('aria-label'), 'Play: ' + await card.locator('.open-player').getAttribute('data-title'));
+        assert.deepEqual(await page.evaluate(() => window.pauseSnapshot),
+            {paused: true, label: 'Play: ' + await card.locator('.open-player').getAttribute('data-title')},
+            'Pause and card label agree synchronously, without awaiting the pause event');
         await page.keyboard.press('Space');
         await page.waitForFunction(() => document.querySelector('audio').currentTime > .1);
         await page.keyboard.press('Space');
@@ -255,6 +421,12 @@ async function journey(browser, base, mobile = true) {
                     const box = element.getBoundingClientRect();
                     return box.height >= 44 && box.width >= 44 && box.bottom <= innerHeight && box.left >= 0 && box.right <= innerWidth;
                 }), 'Accessible touch control: ' + control);
+            }
+            for (const control of ['#play-all', '#shuffle']) {
+                assert(await page.locator(control).evaluate(element => {
+                    const box = element.getBoundingClientRect();
+                    return box.height >= 44 && box.width >= 44 && box.left >= 0 && box.right <= innerWidth;
+                }), 'Accessible library action: ' + control);
             }
         }
         await page.setViewportSize(mobile ? {width: 390, height: 844} : {width: 1280, height: 850});
@@ -356,13 +528,17 @@ module.exports = async function testFire() {
         assert.throws(() => catalog.validate(invalid));
     }
     await browserTest(root, async ({browser, base}) => {
-        await journey(browser, base);
-        await journey(browser, base, false);
+        if (process.env.FIRE_REAL_MEDIA) {
+            await freshStarts(browser, process.env.FIRE_PUBLIC_BASE || base, true);
+            return;
+        }
+        await freshStarts(browser, base);
+        await Promise.all([queueJourney(browser, base), journey(browser, base), journey(browser, base, false)]);
         await require('./test-fire-visibility.cjs')(browser, base + '/word-made-fire/');
     }, {
         channel: process.env.PLAYWRIGHT_CHANNEL || 'msedge',
         args: ['--window-size=1280,850'],
-        ignoreDefaultArgs: ['--disable-background-timer-throttling', '--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding']
+        ignoreDefaultArgs: ['--mute-audio', '--disable-background-timer-throttling', '--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding']
     });
     const seconds = (performance.now() - start) / 1000;
     console.log(`Word Made Fire journey + smoke: ${seconds.toFixed(2)}s (CI budget: 30s)`);
