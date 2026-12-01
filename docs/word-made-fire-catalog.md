@@ -53,7 +53,8 @@ visible "Suno artwork unavailable" label; missing files and digest mismatches fa
 Run `npm run build`, `npm run check` and `npm run test:fire`. Inspect the generated
 `dist/word-made-fire/` page at desktop and mobile sizes, including keyboard focus,
 book/reference/style filters, empty/reset states, artwork notes, reduced motion
-and player open/close. Counts come from actual song references, not requests.
+and shared playback, seeking, navigation, volume, failure/retry and filtering
+during playback. Counts come from actual song references, not requests.
 Commit source inputs and builders, not ignored `dist/` output.
 
 Build-time validation rejects malformed or duplicate IDs, unsafe URLs, invalid
@@ -70,12 +71,20 @@ The checked-in export manifest preserves source links, original/current titles,
 SHA-256, byte counts, storage generations, durations and dated verification receipts.
 It is a reviewed snapshot, not a runtime remote dependency.
 
-Open player reveals native accessible audio controls with `preload="none"` and
-no autoplay. Press the native Play control to download/play. Closing, filtering
-out, or opening another song pauses, unloads and removes the previous audio.
-Failures show an explicit status plus MP3 and Suno fallback links. The song-title
-source link also remains available without JavaScript. Decorative motion does
-not claim playback state.
+One page-global audio element uses `preload="none"` with no source or autoplay
+on initial load. Card Play selects and starts that song in a persistent dock;
+the active card and dock share play/pause state. Selecting another song replaces
+the same element's source, never adding another player. Closing liner notes,
+scrolling and filtering (including hiding the current song) leave playback alone.
+Previous/next follow the full catalog order and stop at its boundaries, regardless
+of filters. Ended playback advances to the next song and stops after the last.
+The dock shows artwork, title, passage reference, seek/elapsed/duration and
+volume/mute controls (subject to browser/device volume support). Its measured
+height reserves page space, including after responsive layout changes.
+Failures show an explicit status, Retry and MP3/Suno fallback links; these source
+links are also available while playing. Song-title Suno links remain available
+without JavaScript. Decorative motion does not claim playback state. Playback
+does not persist across document navigation.
 
 Plain cross-origin HTML audio needs no JavaScript fetch, CORS change, proxy,
 backend, Google login, API key or service-account credential. Do not expand
