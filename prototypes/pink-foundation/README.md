@@ -31,16 +31,38 @@ Edit the HTML files directly; no dependencies or build step are needed:
 | --- | --- |
 | `index.html` | Concept comparison and navigation |
 | `playground.html` | Audience-led concept |
-| `futures.html` | Program-led concept and flower markup |
+| `futures.html` | Program-led concept, hero photo list, and flower markup |
+| `slideshow.js` | Hero photo navigation, six-second rotation, and pause behavior |
 | `concepts.js` | Program/story copy, journeys, dialogs, and demo interactions |
 | `concepts.css` | Shared and concept-specific base styling |
 | `brand-ia.css` | Original branding and discovery layouts |
 | `flower.css` | Interactive five-petal flower |
-| `source-content.css` | Original photographs and attribution styling |
+| `source-content.css` | Photographs, slideshow controls, and attribution styling |
+
+### Add hero photos
+
+The Bright Futures hero rotates through the three original-site photos and two
+supplied photos. To add another, place its image here and duplicate a `.hero-slide`
+block in `futures.html`. Update its image filename, dimensions, descriptive `alt`,
+`data-caption`, and `data-credit`; use `data-source` only when there is a real source URL.
+Set the new slide's `aria-hidden` to `true`. Position labels and the photo count
+update automatically; initial HTML labels should also reflect the total.
+Adjust `--photo-position` on its image if the portrait crop needs a different focal
+point, and record its provenance in `content-sources.json`.
+
+The current photo's caption and credit sit below the image, never over faces.
+The yellow news note lives separately in the following About section.
+
+Previous/next and arrow/Home/End keys change photos and pause rotation.
+Hover temporarily pauses; keyboard focus pauses until Play is chosen.
+Rotation also stops while the slideshow is offscreen, the tab is hidden, or a
+dialog is open. Reduced-motion users start paused, with no crossfade.
 
 Keep the original logo and primary pink `#CC0066`. Source details are recorded in
-`brand-source.json` and `content-sources.json`. Photos, short excerpts, and reading
-dialogs link to the original website and credit the publisher/authors.
+`brand-source.json` and `content-sources.json`. Original-site photos, short excerpts,
+and reading dialogs link to the original website and credit the publisher/authors.
+The two supplied photos are labeled separately; hero captions are editorial copy,
+not quotations from the original website.
 Original-site notice: Copyright 2021 PINK Foundation. No open license or separate
 publication permission is asserted; confirm rights before deploying a public website.
 

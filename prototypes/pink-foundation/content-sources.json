@@ -36,8 +36,25 @@
       "excerptLocators": ["First sentence", "Paragraph beginning Childhood is still much the same"]
     }
   ],
-  "photoTreatment": "Downloaded original-site 1024px JPEG variants without altering file bytes. Display crops use CSS object-fit; images are not generated or recolored.",
-  "credit": "Pink Foundation, credited near photographs, excerpts, and each reading dialog.",
+  "suppliedPhotos": [
+    {
+      "source": "User-supplied photo, 2026-11-30, attachment 1",
+      "localPhoto": "pink-arts-and-crafts.jpg",
+      "originalSha256": "bff8b45ab27dba1a48a7b26686fa8c61b93fd02c0e30a67e9ce8668a1048594c",
+      "description": "A group making paper crafts around a table.",
+      "treatment": "Original 929x1238 PNG encoded as JPEG at quality 85. No resizing, retouching or generated content; display crop uses CSS."
+    },
+    {
+      "source": "User-supplied photo, 2026-11-30, attachment 2",
+      "localPhoto": "pink-courtyard.jpg",
+      "originalSha256": "779354dbb85a759cc58e0238463a11ac695069ef094edb23e0a30c0d37f485e1",
+      "description": "One child carrying another in a courtyard.",
+      "treatment": "Original 929x1238 PNG encoded as JPEG at quality 85. No resizing, retouching or generated content; display crop uses CSS."
+    }
+  ],
+  "photoTreatment": "Original-site 1024px JPEG variants retain their downloaded bytes. User-supplied PNGs are JPEG-encoded as documented per image. Display crops use CSS object-fit; images are not generated or recolored.",
+  "heroCaptionTreatment": "Short editorial captions written for this prototype, not verbatim quotations. Captions and credits change with the active photograph.",
+  "credit": "Original-site photographs, excerpts and reading dialogs credit Pink Foundation. User-supplied photographs are labeled as supplied for this concept; no photographer identity or source URL is invented.",
   "sourceSiteNotice": "Copyright 2021 PINK Foundation",
   "reuseCaveat": "No open license or separate publication permission is asserted. Assets are retained as user-requested source-site material in source-only design prototypes; confirm publication rights before deploying a public website."
 }

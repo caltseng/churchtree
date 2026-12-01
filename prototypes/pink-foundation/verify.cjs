@@ -4,12 +4,14 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const output = process.argv[2] || path.resolve(__dirname, '..', '..', '.tmp', 'pink-concepts-check');
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
+let testTargetId;
 
 async function main() {
   await fs.mkdir(output, { recursive: true });
-  const targets = await (await fetch('http://localhost:9228/json')).json();
-  const target = targets.find(item => item.type === 'page');
-  assert(target, 'Isolated Edge page must be available');
+  const response = await fetch('http://localhost:9228/json/new?about:blank', { method: 'PUT' });
+  assert(response.ok, 'Isolated Edge page must be available');
+  const target = await response.json();
+  testTargetId = target.id;
   const socket = new WebSocket(target.webSocketDebuggerUrl);
   await new Promise((resolve, reject) => {
     socket.addEventListener('open', resolve, { once: true });
@@ -76,7 +78,11 @@ async function main() {
       const point = await petalPoint(program);
       assert.equal(point.hit, program, `${program} label is inside its own petal hit target at ${width}`);
       await cdp('Input.dispatchMouseEvent', { type: 'mouseMoved', x: point.x, y: point.y });
-      await pause(260);
+      await evaluate(`(async () => {
+        await new Promise(requestAnimationFrame);
+        const petal = document.querySelector('.flower-petal[data-program="${program}"]');
+        await Promise.all(petal.getAnimations().map(animation => animation.finished));
+      })()`);
       assert(await evaluate(`document.querySelector('.flower-petal[aria-expanded="true"]').dataset.program === '${program}' && document.querySelectorAll('.flower-petal[aria-expanded="true"]').length === 1 && document.querySelectorAll('.petal-teaser:not([hidden])').length === 1`), `Trusted hover expands ${program}`);
       const expansion = await evaluate(`(() => {
         const transform = new DOMMatrix(getComputedStyle(document.querySelector('.flower-petal[data-program="${program}"]')).transform);
@@ -117,6 +123,115 @@ async function main() {
   await cdp('Page.enable');
   await cdp('Runtime.enable');
   await cdp('Page.bringToFront');
+  async function clickSlideshowControl(selector, touch = false) {
+    const point = await evaluate(`(() => {
+      const button = document.querySelector(${JSON.stringify(selector)});
+      button.scrollIntoView({block:'center',behavior:'instant'});
+      const rect = button.getBoundingClientRect();
+      return {x:rect.x + rect.width / 2,y:rect.y + rect.height / 2};
+    })()`);
+    if (touch) {
+      await cdp('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [point] });
+      await cdp('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    } else {
+      await cdp('Input.dispatchMouseEvent', { type: 'mouseMoved', ...point });
+      await cdp('Input.dispatchMouseEvent', { type: 'mousePressed', button: 'left', clickCount: 1, ...point });
+      await cdp('Input.dispatchMouseEvent', { type: 'mouseReleased', button: 'left', clickCount: 1, ...point });
+    }
+    await pause(80);
+  }
+  async function verifySlideshow(width) {
+    const activeIndex = () => evaluate(`[...document.querySelectorAll('.hero-slide')].findIndex(slide => slide.getAttribute('aria-hidden') === 'false')`);
+    const slideCount = await evaluate(`document.querySelectorAll('.hero-slide').length`);
+    assert(slideCount >= 3, 'Slideshow includes existing and supplied photographs');
+    assert(await evaluate(`['pink-arts-and-crafts.jpg','pink-courtyard.jpg'].every(src => document.querySelector('.hero-slide img[src="' + src + '"]'))`), 'Both supplied photographs are included');
+    assert(await evaluate(`[...document.querySelectorAll('.hero-slideshow-controls button')].every(button => { const r = button.getBoundingClientRect(); return r.width >= 44 && r.height >= 44; })`), `Slideshow touch targets at ${width}`);
+    const frameHeight = await evaluate(`document.querySelector('#hero-photos').getBoundingClientRect().height`);
+    await clickSlideshowControl('[data-slide-next]');
+    await key('Home');
+    assert.equal(await activeIndex(), 0, 'Home selects first photo');
+    assert(await evaluate(`getComputedStyle(document.querySelector('[data-play-icon]')).display !== 'none' && getComputedStyle(document.querySelector('[data-pause-icon]')).display === 'none'`), 'Paused slideshow shows the Play icon');
+    await clickSlideshowControl('[data-slide-previous]');
+    assert.equal(await activeIndex(), slideCount - 1, 'Previous wraps to last photo');
+    await clickSlideshowControl('[data-slide-next]');
+    assert.equal(await activeIndex(), 0, 'Next wraps to first photo');
+    for (let index = 0; index < slideCount; index += 1) {
+      const state = await evaluate(`(() => {
+        const slide = document.querySelector('.hero-slide[aria-hidden="false"]');
+        const image = slide.querySelector('img');
+        return { count:document.querySelectorAll('.hero-slide[aria-hidden="false"]').length,
+          loaded:image.complete && image.naturalWidth > 0, alt:image.alt,
+          source:slide.dataset.source || null, href:document.querySelector('#hero-photo-credit a')?.href || null,
+          credit:document.querySelector('#hero-photo-credit').textContent,
+          expectedCredit:slide.dataset.credit,
+          caption:document.querySelector('#hero-photo-description').textContent,
+          expectedCaption:slide.dataset.caption,
+          announced:document.querySelector('#hero-slide-status').textContent };
+      })()`);
+      assert.equal(state.count, 1, 'Exactly one slide exposed to assistive technology');
+      assert(state.loaded && state.alt.length > 10, 'Current photo loads with descriptive alt text');
+      assert.equal(state.href, state.source, 'Credit links belong only to the current photo');
+      assert(state.credit.includes(state.expectedCredit), 'Current photo has the right attribution');
+      assert.equal(state.caption, state.expectedCaption, 'Visible caption follows the current photo');
+      assert(state.announced.includes(state.alt), 'Manual navigation announces current photo');
+      assert(Math.abs(await evaluate(`document.querySelector('#hero-photos').getBoundingClientRect().height`) - frameHeight) < 1, 'Changing photos does not shift layout');
+      await clickSlideshowControl('[data-slide-next]');
+    }
+    await key('End');
+    assert.equal(await activeIndex(), slideCount - 1, 'End selects last photo');
+    await key('ArrowRight');
+    assert.equal(await activeIndex(), 0, 'Keyboard next wraps');
+    await key('ArrowLeft');
+    assert.equal(await activeIndex(), slideCount - 1, 'Keyboard previous wraps');
+    assert(await evaluate(`document.querySelector('.hero-slideshow-controls').contains(document.activeElement) && getComputedStyle(document.activeElement).outlineStyle !== 'none'`), 'Slideshow keyboard focus remains visible');
+    await cdp('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 1 });
+    await clickSlideshowControl('[data-slide-next]', true);
+    assert.equal(await activeIndex(), 0, 'Trusted touch advances photo');
+    await cdp('Emulation.setTouchEmulationEnabled', { enabled: false });
+    assert(await evaluate(`!document.querySelector('.hero-slideshow .story-note') && document.querySelector('#about .story-note') && document.querySelector('.hero-photo-caption').getBoundingClientRect().top >= document.querySelector('#hero-photos').getBoundingClientRect().bottom && document.querySelector('.hero-slideshow-controls').getBoundingClientRect().top >= document.querySelector('.hero-photo-caption').getBoundingClientRect().bottom`), 'Captions and controls are below photos; yellow story note is in the next section');
+    if (width === 1440) {
+      await clickSlideshowControl('[data-slideshow-toggle]');
+      await cdp('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 0, y: 0 });
+      assert.equal(await evaluate(`document.querySelector('[data-slideshow-toggle]').getAttribute('aria-label')`), 'Pause photo slideshow', 'Trusted Play click starts rotation despite focus pausing');
+      assert(await evaluate(`getComputedStyle(document.querySelector('[data-pause-icon]')).display !== 'none' && getComputedStyle(document.querySelector('[data-play-icon]')).display === 'none'`), 'Rotating slideshow shows the Pause icon');
+      const beforeAuto = await activeIndex();
+      const deadline = Date.now() + 9000;
+      while (await activeIndex() === beforeAuto && Date.now() < deadline) await pause(80);
+      const afterAuto = await activeIndex();
+      if (afterAuto === beforeAuto) {
+        const state = await evaluate(`({rotationRequested,pointerInside,visible,hidden:document.hidden,viewport:[innerWidth,innerHeight],rect:slideshow.getBoundingClientRect().toJSON(),focus:document.activeElement.outerHTML,dialogs:document.querySelectorAll('dialog[open]').length})`);
+        assert.fail(`Photos did not automatically advance: ${JSON.stringify(state)}`);
+      }
+      const hoverPoint = await evaluate(`(() => { const r = document.querySelector('#hero-photos').getBoundingClientRect(); return {x:r.x+r.width/2,y:r.y+r.height*.45}; })()`);
+      await cdp('Input.dispatchMouseEvent', { type: 'mouseMoved', ...hoverPoint });
+      const beforeHover = await activeIndex();
+      await pause(6300);
+      assert.equal(await activeIndex(), beforeHover, 'Hover pauses rotation');
+      await evaluate(`document.activeElement.blur()`);
+      await clickSlideshowControl('[data-slideshow-toggle]');
+      assert.equal(await evaluate(`document.querySelector('[data-slideshow-toggle]').getAttribute('aria-label')`), 'Play photo slideshow', 'Trusted Pause click does not restart rotation on focus');
+      await clickSlideshowControl('[data-slideshow-toggle]');
+      await cdp('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 0, y: 0 });
+      await key('Tab');
+      assert.equal(await evaluate(`document.querySelector('[data-slideshow-toggle]').getAttribute('aria-label')`), 'Play photo slideshow', 'Tabbing to a different slideshow control pauses rotation');
+      const beforeFocus = await activeIndex();
+      await pause(6300);
+      assert.equal(await activeIndex(), beforeFocus, 'Focused slideshow stays paused until explicit Play');
+    }
+    await evaluate(`document.querySelector('[data-slide-next]').focus()`);
+    await key('Home');
+    // Full-page capture can alter headless viewport visibility; capture after timing checks.
+    if (width === 1440 || width === 390) {
+      for (const index of [1, 2]) {
+        await key('ArrowRight');
+        await pause(750);
+        const bounds = await evaluate(`(() => { const r = document.querySelector('.hero-slideshow').getBoundingClientRect(); return {x:0,y:r.y + scrollY,width:innerWidth,height:Math.ceil(r.height),scale:1}; })()`);
+        const capture = await cdp('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: bounds });
+        await fs.writeFile(path.join(output, `futures-supplied-${index}-${width}.png`), Buffer.from(capture.data, 'base64'));
+      }
+      await key('Home');
+    }
+  }
   const results = [];
   for (const [width, height] of [[1440, 1000], [390, 844], [844, 390], [320, 740]]) {
     await cdp('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 500 });
@@ -129,12 +244,17 @@ async function main() {
         missingNames: [...document.querySelectorAll('button')].filter(b => !b.getAttribute('aria-label') && !b.textContent.trim()).length,
         title: document.title
       })`);
+      assert.equal(layout.width, width, 'Browser uses the requested viewport width');
       assert(layout.scroll <= layout.width + 1, `${page} overflow at ${width}: ${JSON.stringify(layout)}`);
       assert.equal(layout.brokenAnchors.length, 0, `${page} anchor targets`);
       assert.equal(layout.missingNames, 0, `${page} accessible button names`);
       assert.equal(await evaluate(`getComputedStyle(document.documentElement).getPropertyValue('--pink').trim()`), '#cc0066', 'Original website primary pink');
       assert(await evaluate(`[...document.querySelectorAll('.brand-logo img')].every(image => image.complete && image.naturalWidth === 250 && image.naturalHeight === 250 && image.getAttribute('src') === 'pink-logo.png') && document.querySelectorAll('.brand-logo img').length > 0`), 'Original logo loads in every brand position');
       assert.equal(await evaluate(`document.querySelectorAll('a.brand, a.future-brand').length`), 0, 'No recreated wordmarks remain');
+      if (page === 'futures.html') {
+        assert(await evaluate(`[...document.querySelectorAll('.future-give')].every(button => button.textContent.trim() === 'Give' && getComputedStyle(button).backgroundColor === 'rgb(204, 0, 102)' && parseFloat(getComputedStyle(button).fontSize) >= 18 && button.getBoundingClientRect().height >= 44)`), 'Give buttons use the original bright pink, concise larger label and touch targets');
+        await verifySlideshow(width);
+      }
       if (page !== 'index.html') {
         console.log(`Checking interactions: ${page} at ${width}`);
         for (const program of ['social', 'education', 'health', 'life', 'community']) {
@@ -250,7 +370,7 @@ async function main() {
           }
         }
       }
-      results.push(`${page} ${width}×${height}: original PNG logo, #CC0066 pink, layout, anchors${page === 'index.html' ? '' : ', 5 program selections, activity/story/giving dialogs, keyboard focus, newsletter, no external requests, sourced mission and program copy, 3 original-photo stories with credits'}${page === 'playground.html' ? ', 3 audience routes and tailored kits, relevant program links, browser back' : page === 'futures.html' ? ', five-petal trusted hover/keyboard/touch, persistent expansion, 4 library filters, 3 published stories + 3 labeled samples, two-way program/topic discovery' : ''} OK`);
+      results.push(`${page} ${width}×${height}: original PNG logo, #CC0066 pink, layout, anchors${page === 'index.html' ? '' : ', 5 program selections, activity/story/giving dialogs, keyboard focus, newsletter, no external requests, sourced mission and program copy, 3 original-photo stories with credits'}${page === 'playground.html' ? ', 3 audience routes and tailored kits, relevant program links, browser back' : page === 'futures.html' ? ', hero slideshow with both supplied photos, current-photo credits, trusted mouse/keyboard/touch navigation, five-petal trusted hover/keyboard/touch, persistent expansion, 4 library filters, 3 published stories + 3 labeled samples, two-way program/topic discovery' : ''} OK`);
     }
     await navigate('playground.html#schools');
     assert(await evaluate(`document.querySelector('#audience-breadcrumb').textContent.includes('SCHOOLS')`), 'Direct audience deep link initializes school journey');
@@ -261,13 +381,24 @@ async function main() {
   assert(await evaluate(`matchMedia('(prefers-reduced-motion: reduce)').matches && getComputedStyle(document.documentElement).scrollBehavior === 'auto'`), 'Reduced motion respected');
   await evaluate(`document.querySelector('#joy-button').click()`);
   assert.equal(await evaluate(`document.querySelector('.play-art').getAnimations().length`), 0, 'No joy animation under reduced motion');
+  await cdp('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false });
   await navigate('futures.html');
+  await evaluate(`document.querySelector('.hero-slideshow').scrollIntoView({block:'center',behavior:'instant'})`);
+  assert(await evaluate(`document.querySelector('[data-slideshow-toggle]').getAttribute('aria-label') === 'Play photo slideshow' && getComputedStyle(document.querySelector('.hero-slide')).transitionDuration === '0s'`), 'Reduced motion starts slideshow paused without crossfade');
+  await pause(6300);
+  assert(await evaluate(`document.querySelector('.hero-slide[aria-hidden="false"]').getAttribute('aria-label').startsWith('1 of ')`), 'Reduced-motion slideshow does not automatically advance');
+  await clickSlideshowControl('[data-slide-next]');
+  assert(await evaluate(`document.querySelector('.hero-slide[aria-hidden="false"] img').getAttribute('src') === 'pink-arts-and-crafts.jpg' && document.querySelector('.hero-slide').getAnimations().length === 0`), 'Reduced-motion manual navigation still works without animation');
   await evaluate(`document.querySelector('.flower-petal[data-program="health"]').focus()`);
   assert(await evaluate(`document.querySelector('.flower-petal[data-program="health"]').getAttribute('aria-expanded') === 'true' && getComputedStyle(document.querySelector('.flower-petal')).transitionDuration === '0s' && document.querySelector('.flower-petal[data-program="health"]').getAnimations().length === 0`), 'Reduced motion removes flower transitions without losing expanded info');
   assert.deepEqual(errors, [], 'No browser JavaScript exceptions');
-  results.push('Reduced-motion support and zero browser JS exceptions: OK');
+  results.push('Six-second automatic slideshow rotation, hover/focus/pause controls, reduced-motion support and zero browser JS exceptions: OK');
   await fs.writeFile(path.join(output, 'verification.txt'), results.join('\n') + '\n');
   console.log(results.join('\n'));
   socket.close();
 }
-main().catch(error => { console.error(error); process.exit(1); });
+main().catch(error => { console.error(error); process.exitCode = 1; }).finally(async () => {
+  if (!testTargetId) return;
+  const response = await fetch(`http://localhost:9228/json/close/${testTargetId}`);
+  assert(response.ok, 'Isolated verification page closes');
+}).catch(error => { console.error('Verification cleanup failed:', error); process.exitCode = 1; });
