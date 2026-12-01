@@ -28,7 +28,8 @@ async function freshStarts(browser, base, realMedia = false) {
     }
     const cases = [
         ['mouse', '.open-player'], ['keyboard', '.open-player'], ['touch', '.open-player'],
-        ['mouse', '#play-all'], ['touch', '#shuffle']
+        ['mouse', '#play-all'], ['keyboard', '#play-all'], ['touch', '#play-all'],
+        ['mouse', '#shuffle'], ['keyboard', '#shuffle'], ['touch', '#shuffle']
     ];
     const run = async ([gesture, target]) => {
         const context = await browser.newContext({
@@ -43,6 +44,13 @@ async function freshStarts(browser, base, realMedia = false) {
             await page.goto(base + '/word-made-fire/');
             const button = page.locator(target).first();
             await button.waitFor({state: 'visible'});
+            if (target === '#play-all' || target === '#shuffle') {
+                const name = target === '#play-all' ? 'Play All' : 'Shuffle';
+                assert.equal(await button.getAttribute('aria-label'), name);
+                assert.equal(await button.getAttribute('title'), name);
+                assert.equal((await button.innerText()).trim(), '', 'Library actions have no visible word labels');
+                assert.equal(await button.locator('svg[aria-hidden="true"]').count(), 1);
+            }
             assert(await page.locator('audio').evaluate(audio =>
                 audio.paused && !audio.hasAttribute('src') && !audio.muted && audio.volume === 1));
             const activate = async control => {
@@ -52,7 +60,7 @@ async function freshStarts(browser, base, realMedia = false) {
                 } else if (gesture === 'touch') await control.tap();
                 else await control.click();
             };
-            await activate(button);
+            await activate(gesture !== 'keyboard' && target.startsWith('#') ? button.locator('svg') : button);
             await page.waitForFunction(() => {
                 const audio = document.querySelector('audio');
                 return !audio.paused && audio.currentTime > .15;
@@ -427,6 +435,20 @@ async function journey(browser, base, mobile = true) {
                 }), 'Accessible touch control: ' + control);
             }
             for (const control of ['#play-all', '#shuffle']) {
+                const button = page.locator(control);
+                const name = control === '#play-all' ? 'Play All' : 'Shuffle';
+                assert.equal(await page.getByRole('button', {name, exact: true}).count(), 1);
+                assert.equal(await button.getAttribute('title'), name);
+                assert.equal((await button.innerText()).trim(), '', 'Icon-only library action: ' + control);
+                assert(await button.locator('svg').isVisible(), 'Visible library action icon: ' + control);
+                await button.focus();
+                await page.keyboard.press('Tab');
+                await page.keyboard.press('Shift+Tab');
+                assert(await button.evaluate(element => {
+                    const style = getComputedStyle(element);
+                    return element.matches(':focus-visible') && style.outlineStyle !== 'none' &&
+                        parseFloat(style.outlineWidth) >= 2 && style.outlineColor !== style.backgroundColor;
+                }), 'Visible keyboard focus: ' + control);
                 assert(await page.locator(control).evaluate(element => {
                     const box = element.getBoundingClientRect();
                     return box.height >= 44 && box.width >= 44 && box.left >= 0 && box.right <= innerWidth;
