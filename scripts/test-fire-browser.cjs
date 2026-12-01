@@ -659,9 +659,10 @@ module.exports = async function testFire() {
             return;
         }
         await freshStarts(browser, base);
-        await Promise.all([queueJourney(browser, base), journey(browser, base), journey(browser, base, false),
-            emberlineJourney(browser, base)]);
-        await require('./test-fire-visibility.cjs')(browser, base + '/word-made-fire/', audioFixture());
+        const visibility = require('./test-fire-visibility.cjs');
+        await Promise.all([queueJourney(browser, base), journey(browser, base), journey(browser, base, false)]);
+        await Promise.all([emberlineJourney(browser, base), visibility(browser, base + '/word-made-fire/')]);
+        await visibility.nativeVisibility(browser, base + '/word-made-fire/', audioFixture());
     }, {
         channel: process.env.PLAYWRIGHT_CHANNEL || 'msedge',
         args: ['--window-size=1280,850', '--enable-automation'],

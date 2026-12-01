@@ -85,7 +85,7 @@ async function nativeVisibility(browser, url, audioBytes) {
     }
 }
 
-module.exports = async function smoke(browser, url, audioBytes) {
+module.exports = async function smoke(browser, url) {
     const context = await browser.newContext();
     try {
         const page = await context.newPage();
@@ -215,5 +215,5 @@ module.exports = async function smoke(browser, url, audioBytes) {
             }
         } finally { await fallback.close(); }
     }
-    await nativeVisibility(browser, url, audioBytes);
 };
+module.exports.nativeVisibility = nativeVisibility;
