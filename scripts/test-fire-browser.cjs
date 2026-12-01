@@ -55,9 +55,11 @@ async function journey(browser, base, mobile = true) {
         await page.keyboard.press('Enter');
         await page.waitForURL(route);
         assert.equal(await page.locator('.fire-lead').innerText(), 'Ancient words. Fresh beats.');
-        assert.equal(await page.locator('iframe, audio, video').count(), 0, 'No unsolicited playback');
+        assert.equal(await page.locator('audio').count(), 1, 'One page-global playback engine');
+        assert.equal(await page.locator('.song-card audio, iframe, video').count(), 0, 'No card-owned media');
+        assert.equal(await page.locator('audio').getAttribute('src'), null, 'No initial source');
         assert.equal(providerRequests.length, 0, 'Provider is not contacted before Play');
-        assert.equal(mediaRequests.length, 0, 'Media is not fetched before opening a player');
+        assert.equal(mediaRequests.length, 0, 'Media is not fetched before selecting a song');
         await page.waitForFunction(() => [...document.images].every(image => image.complete && image.naturalWidth > 0));
         const records = await page.locator('.song-card').evaluateAll(cards => cards.map(card => ({
             references: JSON.parse(card.dataset.references), styles: JSON.parse(card.dataset.styles),
@@ -145,80 +147,147 @@ async function journey(browser, base, mobile = true) {
         assert.deepEqual(await relativeBounds(card.locator('.open-player')), playBounds, 'Notes do not move Play');
         await card.locator('.song-cover').tap();
         assert(!await details.evaluate(element => element.open));
-        await card.getByRole('button', {name: /^Open player:/}).focus();
+        const transport = page.getByRole('region', {name: 'Library player'});
+        const audio = page.locator('#library-audio');
+        const identity = await audio.elementHandle();
+        const globalPlay = page.locator('#player-play');
+        const seekControl = page.getByRole('slider', {name: 'Seek', exact: true});
+        await card.getByRole('button', {name: /^Play:/}).focus();
         await page.keyboard.press('Enter');
-        const audio = card.locator('audio');
-        await audio.waitFor({state: 'visible'});
+        await page.waitForFunction(() => document.querySelector('audio').currentTime > .1);
         assert.equal(await audio.getAttribute('src'), selected.audio);
         assert.equal(await audio.getAttribute('preload'), 'none');
         assert.equal(await audio.getAttribute('autoplay'), null);
-        assert.equal(mediaRequests.length, 0, 'Opening does not eagerly download audio');
-        assert(await audio.evaluate(element => element === document.activeElement), 'Opening focuses native controls');
-        await audio.evaluate(element => { element.muted = true; });
+        assert.equal(await page.locator('#player-title').textContent(), await card.locator('.open-player').getAttribute('data-title'));
+        assert.equal(await page.locator('#player-reference').textContent(), selected.references.map(catalog.referenceLabel).join('; '));
+        assert.equal(await page.locator('#player-artwork').getAttribute('src'), await card.locator('.song-front img').evaluate(image => image.src));
+        assert.equal(await card.locator('.open-player').getAttribute('aria-current'), 'true');
+        assert.equal(await card.locator('.open-player').getAttribute('aria-label'), 'Pause: ' + await card.locator('.open-player').getAttribute('data-title'));
+        await globalPlay.focus();
+        await page.keyboard.press('Space');
+        assert(await audio.evaluate(element => element.paused), 'Keyboard pauses global audio');
+        assert.equal(await card.locator('.open-player').getAttribute('aria-label'), 'Play: ' + await card.locator('.open-player').getAttribute('data-title'));
         await page.keyboard.press('Space');
         await page.waitForFunction(() => document.querySelector('audio').currentTime > .1);
         await page.keyboard.press('Space');
-        assert(await audio.evaluate(element => element.paused), 'Keyboard pauses native audio');
-        await audio.evaluate(element => new Promise(resolve => {
-            element.addEventListener('seeked', resolve, {once: true});
-            element.currentTime = 2;
-        }));
-        const seek = await audio.evaluate(element => ({time: element.currentTime, duration: element.duration,
-            seekable: Array.from({length: element.seekable.length}, (_, i) => [element.seekable.start(i), element.seekable.end(i)])}));
-        assert(Math.abs(seek.time - 2) < .1, 'Native media seeks: ' + JSON.stringify(seek));
-        const identity = await audio.elementHandle();
+        await seekControl.focus();
+        await page.keyboard.press('Home');
+        await page.keyboard.press('ArrowRight');
+        await page.waitForFunction(() => Math.abs(document.querySelector('audio').currentTime - .1) < .05);
+        assert.match(await seekControl.getAttribute('aria-valuetext'), /0:00 of 0:04/);
+        await page.keyboard.press('End');
+        await page.waitForFunction(() => document.querySelector('audio').currentTime >= 3.9);
+        assert.equal(await page.locator('#player-duration').textContent(), '0:04');
+        await page.keyboard.press('Home');
+        const volumeControl = page.getByRole('slider', {name: 'Volume', exact: true});
+        await volumeControl.focus();
+        await page.keyboard.press('Home');
+        assert.equal(await audio.evaluate(element => element.volume), 0);
+        await page.getByRole('button', {name: 'Unmute', exact: true}).click();
+        assert(await audio.evaluate(element => element.volume === 1 && !element.muted));
+        await volumeControl.focus();
+        await page.keyboard.press('ArrowLeft');
+        assert.equal(await audio.evaluate(element => element.volume), .95);
+        await page.getByRole('button', {name: 'Mute', exact: true}).click();
+        assert(await audio.evaluate(element => element.muted));
+        await page.getByRole('button', {name: 'Unmute', exact: true}).click();
+        await globalPlay.click();
+        await card.locator('.song-cover').tap();
         await card.locator('.song-cover').tap();
         await page.emulateMedia({reducedMotion: 'reduce'});
-        assert(await card.locator('h3 a').isVisible(), 'Source title remains available with notes and player open');
-        assert(await audio.evaluate((element, original) => element === original, identity), 'Metadata and reduced motion preserve player identity');
-        assert(await audio.isVisible());
+        assert(await audio.evaluate((element, original) => element === original && !element.paused, identity), 'Closing notes and reduced motion preserve playback');
         await reset();
         await book.getByRole('radio', {name: reference.book, exact: true}).locator('..').tap();
         assert(await audio.evaluate((element, original) => element === original, identity), 'Matching filter preserves player');
         await reset();
         assert.equal(providerRequests.length, 0, 'Playback never needs Suno iframes');
-        const requestsAfterPlayback = mediaRequests.length;
-        assert(requestsAfterPlayback > 0, 'Playback requests media');
+        assert(mediaRequests.length > 0, 'Playback requests media');
         await page.evaluate(() => window.dispatchEvent(new MessageEvent('message', {
             origin: 'https://suno.com', data: {type: 'playing', playing: true}
         })));
         assert.equal(await page.locator('.playing, [data-playing="true"], .fire-ambience').count(), 0, 'Unverified messages cannot claim playback');
-        await audio.evaluate(element => element.play());
         await query.fill('no-matching-book');
-        assert.equal(await page.locator('audio').count(), 0, 'Filtering out removes player');
-        assert(await identity.evaluate(element => element.paused && !element.hasAttribute('src')), 'Filtered media is stopped and unloaded');
+        assert(await audio.evaluate((element, original) => element === original && !element.paused, identity), 'Filtering out preserves playback and engine identity');
+        assert(await transport.isVisible(), 'Now playing remains visible with no matching cards');
+        assert.equal(await page.locator('#player-title').textContent(), await card.locator('.open-player').getAttribute('data-title'));
+        await page.getByRole('button', {name: 'Next song', exact: true}).click();
+        assert.equal(await audio.getAttribute('src'), records[1].audio, 'Next follows full catalog even when filtered out');
+        await page.getByRole('button', {name: 'Previous song', exact: true}).click();
+        assert.equal(await audio.getAttribute('src'), records[0].audio);
+        assert(await page.getByRole('button', {name: 'Previous song', exact: true}).isDisabled());
         await reset();
-        assert.equal(await page.locator('audio').count(), 0, 'Reset does not silently reopen player');
+        assert.equal(await audio.getAttribute('src'), selected.audio, 'Reset leaves current song unchanged');
         await filterToggle.click();
 
-        await card.getByRole('button', {name: /^Open player:/}).click();
-        await audio.waitFor({state: 'visible'});
-        await audio.evaluate(element => { element.muted = true; return element.play(); });
-        const closed = await audio.elementHandle();
-        await card.getByRole('button', {name: /^Close player/}).click();
-        assert.equal(await page.locator('audio').count(), 0);
-        assert(await closed.evaluate(element => element.paused && !element.hasAttribute('src')), 'Close stops and unloads media');
-        assert(await card.getByRole('button', {name: /^Open player:/}).evaluate(element => element === document.activeElement), 'Close restores opener focus');
-        await card.locator('.open-player').click();
-        await audio.evaluate(element => { element.muted = true; return element.play(); });
-        const superseded = await audio.elementHandle();
         const second = page.locator('.song-card').nth(1);
         await second.locator('.open-player').click();
-        await second.locator('audio').evaluate(element => { element.muted = true; return element.play(); });
-        await superseded.evaluate(element => {
-            element.dispatchEvent(new Event('play'));
-            element.dispatchEvent(new Event('error'));
-        });
-        assert.equal(await page.locator('audio').count(), 1, 'Only one player stays open');
-        assert.equal(await card.locator('.player-status').textContent(), '', 'Detached media events cannot alter a closed player');
-        assert(await superseded.evaluate(element => element.paused && !element.hasAttribute('src')), 'Another song stops the previous recording');
-        await second.locator('.close-player').click();
-        mediaFails = true;
+        await page.waitForFunction(() => document.querySelector('audio').currentTime > .1);
+        assert.equal(await page.locator('audio').count(), 1);
+        assert(await audio.evaluate((element, original) => element === original, identity), 'Switching songs reuses the same engine');
+        assert.equal(await card.locator('.open-player').getAttribute('aria-current'), null);
+        assert.equal(await second.locator('.open-player').getAttribute('aria-current'), 'true');
+        await audio.evaluate(element => { element.currentTime = element.duration - .1; });
+        await page.waitForFunction(expected => document.querySelector('audio').getAttribute('src') === expected, records[2].audio);
+        await page.locator('.song-card').last().locator('.open-player').click();
+        await page.waitForFunction(() => document.querySelector('audio').readyState >= 1);
+        assert(await page.getByRole('button', {name: 'Next song', exact: true}).isDisabled());
+        await audio.evaluate(element => { element.currentTime = element.duration - .1; });
+        await page.locator('#player-status').filter({hasText: 'End of library'}).waitFor();
+        assert(await audio.evaluate(element => element.ended && element.paused));
+        assert.equal(await globalPlay.getAttribute('aria-label'), 'Play');
+        await globalPlay.click();
+        await page.waitForFunction(() => !document.querySelector('audio').paused && document.querySelector('audio').currentTime < 2);
+        await globalPlay.click();
+
+        for (const viewport of [{width: 320, height: 740}, {width: 568, height: 320}, {width: 844, height: 390}, {width: 1280, height: 850}]) {
+            await page.setViewportSize(viewport);
+            await page.locator('.fire-footer a').scrollIntoViewIfNeeded();
+            await page.waitForFunction(() => {
+                const player = document.querySelector('#global-player').getBoundingClientRect();
+                return parseFloat(getComputedStyle(document.body).paddingBottom) >= player.height;
+            });
+            assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Player fits viewport');
+            assert(await page.locator('.fire-footer a').evaluate(element =>
+                element.getBoundingClientRect().bottom <= document.querySelector('#global-player').getBoundingClientRect().top
+            ), 'Reserved player space keeps footer reachable');
+            for (const control of ['#player-play', '#player-previous', '#player-next', '#player-mute', '#player-seek', '#player-volume']) {
+                assert(await page.locator(control).evaluate(element => {
+                    const box = element.getBoundingClientRect();
+                    return box.height >= 44 && box.width >= 44 && box.bottom <= innerHeight && box.left >= 0 && box.right <= innerWidth;
+                }), 'Accessible touch control: ' + control);
+            }
+        }
+        await page.setViewportSize(mobile ? {width: 390, height: 844} : {width: 1280, height: 850});
         await card.locator('.open-player').click();
-        await audio.evaluate(element => element.play().catch(() => {}));
-        await card.getByRole('status').filter({hasText: 'Audio unavailable'}).waitFor();
-        assert(await card.getByRole('link', {name: 'Open MP3', exact: true}).isVisible());
-        const fallback = card.getByRole('link', {name: 'Listen on Suno', exact: true});
+        await page.getByRole('button', {name: 'Next song', exact: true}).click();
+        await page.getByRole('button', {name: 'Previous song', exact: true}).click();
+        await page.waitForFunction(() => document.querySelector('audio').currentTime > .1);
+        assert(!await retryVisible(), 'Rapid source changes do not produce a stale failure');
+        async function retryVisible() { return page.locator('#player-retry').isVisible(); }
+        mediaFails = true;
+        await page.getByRole('button', {name: 'Next song', exact: true}).click();
+        await page.locator('#player-status').filter({hasText: 'Audio unavailable'}).waitFor();
+        assert(await page.getByRole('link', {name: 'Open MP3', exact: true}).isVisible());
+        assert.equal(await page.getByRole('link', {name: 'Listen on Suno', exact: true}).getAttribute('href'), records[1].source);
+        await page.setViewportSize({width: 568, height: 320});
+        await openFilters();
+        await book.getByRole('radio', {name: 'James', exact: true}).locator('..').tap();
+        assert(await book.getByRole('radio', {name: 'James', exact: true}).isChecked(), 'Failure-state narrow landscape leaves touch filters usable');
+        assert(await page.locator('#player-retry').isVisible(), 'Filtering preserves playback failure and retry');
+        assert(await panel.evaluate(element =>
+            element.getBoundingClientRect().bottom <= document.querySelector('#global-player').getBoundingClientRect().top
+        ), 'Error player does not overlap filter panel');
+        await reset();
+        await filterToggle.click();
+        await page.setViewportSize(mobile ? {width: 390, height: 844} : {width: 1280, height: 850});
+        mediaFails = false;
+        await page.getByRole('button', {name: 'Retry playback', exact: true}).click();
+        await page.waitForFunction(() => document.querySelector('audio').currentTime > .1);
+        assert(!await retryVisible(), 'Retry recovers playback');
+        mediaFails = true;
+        await page.getByRole('button', {name: 'Previous song', exact: true}).click();
+        await page.locator('#player-status').filter({hasText: 'Audio unavailable'}).waitFor();
+        const fallback = page.getByRole('link', {name: 'Listen on Suno', exact: true});
         assert.equal(await fallback.getAttribute('href'), selected.source);
         await fallback.focus();
         await page.keyboard.press('Enter');
@@ -226,8 +295,8 @@ async function journey(browser, base, mobile = true) {
         assert.equal(providerRequests.at(-1), selected.source, 'Failure fallback navigates to the original recording');
         mediaFails = false;
         await page.goBack();
-        await card.locator('.open-player').click();
-        await card.getByRole('button', {name: /^Close player/}).click();
+        assert.equal(await page.locator('audio').count(), 1);
+        assert(await audio.evaluate(element => element.paused), 'Document navigation does not promise persistent playback');
 
         await page.route(route, async request => {
             const response = await request.fetch();

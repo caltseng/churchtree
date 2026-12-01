@@ -158,8 +158,13 @@ module.exports = async function smoke(browser, url) {
             assert.equal(layout.imageBottom, layout.coverBottom);
             assert.equal(layout.background, 'rgb(0, 0, 0)', 'Caption is solid black');
             await card.locator('.song-cover').scrollIntoViewIfNeeded();
-            const coverBounds = await card.locator('.song-cover').boundingBox();
-            await page.mouse.move(coverBounds.x + coverBounds.width / 2, coverBounds.y + coverBounds.height / 2);
+            const hoverPoint = await card.locator('.song-cover').evaluate(element => {
+                const cover = element.getBoundingClientRect();
+                const top = Math.max(cover.top, document.querySelector('.fire-dock').getBoundingClientRect().bottom);
+                const bottom = Math.min(cover.bottom, document.querySelector('#global-player').getBoundingClientRect().top);
+                return {x: cover.x + cover.width / 2, y: (top + bottom) / 2};
+            });
+            await page.mouse.move(hoverPoint.x, hoverPoint.y);
             assert(await card.locator('.song-details').evaluate(element => element.open), 'Desktop artwork hover reveals notes');
             const caption = await card.locator('.song-caption').boundingBox();
             await card.locator('.open-player').hover();

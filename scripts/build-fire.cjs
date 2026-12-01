@@ -64,10 +64,8 @@ ${request ? '<p class="fire-note">' + esc(request.inspiration) + '. ' + esc(requ
 <p>${song.references.length ? song.references.map(ref => esc(catalog.referenceLabel(ref))).join('; ') : 'Verse reference unconfirmed'}</p>
 <div class="song-caption-footer">
 <p class="song-genre fire-note">${song.styles.length ? song.styles.map(esc).join(' / ') : 'Style unconfirmed'}</p>
-<div class="song-controls"><button hidden type="button" class="open-player" data-audio-url="${esc(audio)}" data-song-id="${song.id}" aria-expanded="false" aria-controls="player-${song.id}" aria-describedby="playback-gap" title="Open player"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4v16l14-8z" fill="currentColor"/></svg><span class="sr-only">Open player: ${esc(song.title)}</span></button>
-<button hidden type="button" class="close-player" title="Close player"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr-only">Close player: ${esc(song.title)}</span></button></div>
+<div class="song-controls"><button hidden type="button" class="open-player" data-audio-url="${esc(audio)}" data-song-id="${song.id}" data-title="${esc(song.title)}" aria-controls="global-player" aria-describedby="playback-gap" aria-label="Play: ${esc(song.title)}" title="Play"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4v16l14-8z" fill="currentColor"/></svg></button></div>
 </div>
-<div class="song-player" id="player-${song.id}" hidden><p class="player-status fire-note" role="status" aria-live="polite"></p><p class="fire-note"><a href="${esc(audio)}">Open MP3</a> &middot; <a href="${esc(url)}">Listen on Suno</a></p></div>
 </div>
 </li>`;
     }).join('\n')
