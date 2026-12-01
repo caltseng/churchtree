@@ -57,6 +57,13 @@ entries form named groups; splits and mergers use distinct lanes. Profiles open
 in a mobile reading sheet or a resizable desktop panel. The Catholic Church's
 1054 timeline marker is not a claim that its history began then.
 
+## Design prototypes
+
+The standalone [Pink Foundation concepts](prototypes/pink-foundation/README.md)
+include two editable redesigns, original-site photographs and credited excerpts,
+and an interactive flower explorer. They are source-only and are not published
+by the Main Branch build. Their README covers previewing and editing.
+
 ## Run and test
 
 Use Node.js 20 or newer. CI uses Node 24 on **Ubuntu 24.04**, pinned because the
