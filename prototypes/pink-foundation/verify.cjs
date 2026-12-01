@@ -2,6 +2,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
+const content = require('./foundation-content.js');
 const output = process.argv[2] || path.resolve(__dirname, '..', '..', '.tmp', 'pink-concepts-check');
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 let testTargetId;
@@ -22,7 +23,7 @@ async function main() {
   const errors = [];
   socket.addEventListener('message', event => {
     const message = JSON.parse(event.data);
-    if (message.method === 'Runtime.exceptionThrown') errors.push(message.params.exceptionDetails.text);
+    if (message.method === 'Runtime.exceptionThrown') errors.push(message.params.exceptionDetails.exception?.description || message.params.exceptionDetails.text);
     if (!message.id) return;
     const request = pending.get(message.id);
     if (!request) return;
@@ -46,7 +47,7 @@ async function main() {
   }
   async function key(keyName) {
     const keyCode = { Escape: 27, Tab: 9, ArrowRight: 39, ArrowDown: 40, ArrowLeft: 37, ArrowUp: 38, Home: 36, End: 35, Enter: 13 }[keyName];
-    await cdp('Input.dispatchKeyEvent', { type: 'rawKeyDown', key: keyName, code: keyName, windowsVirtualKeyCode: keyCode, nativeVirtualKeyCode: keyCode });
+    await cdp('Input.dispatchKeyEvent', { type: keyName === 'Enter' ? 'keyDown' : 'rawKeyDown', key: keyName, code: keyName, text: keyName === 'Enter' ? '\r' : undefined, windowsVirtualKeyCode: keyCode, nativeVirtualKeyCode: keyCode });
     await cdp('Input.dispatchKeyEvent', { type: 'keyUp', key: keyName, code: keyName, windowsVirtualKeyCode: keyCode, nativeVirtualKeyCode: keyCode });
     await pause(40);
   }
@@ -60,13 +61,16 @@ async function main() {
     throw new Error(`Page not ready: ${page}`);
   }
   async function petalPoint(program) {
-    return evaluate(`(() => {
+    return evaluate(`(async () => {
       const petal = document.querySelector('.flower-petal[data-program="${program}"]');
       petal.scrollIntoView({block:'center',behavior:'instant'});
+      await new Promise(requestAnimationFrame);
+      await new Promise(requestAnimationFrame);
+      await Promise.all(document.querySelector('.flower-bloom').getAnimations({subtree:true}).map(animation => animation.finished));
       const rect = petal.querySelector('.petal-label').getBoundingClientRect();
       const x = rect.x + rect.width / 2;
       const y = rect.y + rect.height / 2;
-      return {x,y,hit:document.elementFromPoint(x,y)?.closest('.flower-petal')?.dataset.program};
+      return {x,y,scroll:scrollY,hit:document.elementFromPoint(x,y)?.closest('.flower-petal')?.dataset.program};
     })()`);
   }
   async function verifyFlower(width) {
@@ -78,12 +82,17 @@ async function main() {
       const point = await petalPoint(program);
       assert.equal(point.hit, program, `${program} label is inside its own petal hit target at ${width}`);
       await cdp('Input.dispatchMouseEvent', { type: 'mouseMoved', x: point.x, y: point.y });
+      for (let attempt = 0; attempt < 20; attempt += 1) {
+        if (await evaluate(`document.querySelector('.flower-petal[aria-expanded="true"]').dataset.program === '${program}'`)) break;
+        await pause(50);
+      }
       await evaluate(`(async () => {
         await new Promise(requestAnimationFrame);
         const petal = document.querySelector('.flower-petal[data-program="${program}"]');
         await Promise.all(petal.getAnimations().map(animation => animation.finished));
       })()`);
-      assert(await evaluate(`document.querySelector('.flower-petal[aria-expanded="true"]').dataset.program === '${program}' && document.querySelectorAll('.flower-petal[aria-expanded="true"]').length === 1 && document.querySelectorAll('.petal-teaser:not([hidden])').length === 1`), `Trusted hover expands ${program}`);
+      const hoverState = await evaluate(`({selected:document.querySelector('.flower-petal[aria-expanded="true"]').dataset.program,expanded:document.querySelectorAll('.flower-petal[aria-expanded="true"]').length,teasers:document.querySelectorAll('.petal-teaser:not([hidden])').length,hit:document.elementFromPoint(${point.x},${point.y})?.closest('.flower-petal')?.dataset.program,hovered:document.querySelector('.flower-petal:hover')?.dataset.program,viewport:[innerWidth,innerHeight,visualViewport.scale,visualViewport.offsetTop],scroll:scrollY})`);
+      assert(hoverState.selected === program && hoverState.expanded === 1 && hoverState.teasers === 1, `Trusted hover expands ${program}: ${JSON.stringify({point,hoverState})}`);
       const expansion = await evaluate(`(() => {
         const transform = new DOMMatrix(getComputedStyle(document.querySelector('.flower-petal[data-program="${program}"]')).transform);
         return Math.hypot(transform.a, transform.b);
@@ -124,9 +133,11 @@ async function main() {
   await cdp('Runtime.enable');
   await cdp('Page.bringToFront');
   async function clickSlideshowControl(selector, touch = false) {
-    const point = await evaluate(`(() => {
+    const point = await evaluate(`(async () => {
       const button = document.querySelector(${JSON.stringify(selector)});
       button.scrollIntoView({block:'center',behavior:'instant'});
+      await new Promise(requestAnimationFrame);
+      await new Promise(requestAnimationFrame);
       const rect = button.getBoundingClientRect();
       return {x:rect.x + rect.width / 2,y:rect.y + rect.height / 2};
     })()`);
@@ -232,6 +243,91 @@ async function main() {
       await key('Home');
     }
   }
+  async function verifyReader(width) {
+    const records = [...Object.entries(content.pages), ...content.news.map(item => [item.id, item])];
+    for (const [id, record] of records) {
+      await navigate(`explore.html#${id}`);
+      const state = await evaluate(`(async () => {
+        await Promise.all([...document.images].filter(image => image.getAttribute('src')).map(image => { image.loading='eager'; return image.decode(); }));
+        return {width:innerWidth, scroll:document.documentElement.scrollWidth,
+          title:document.querySelector('#reader-title').textContent,
+          source:document.querySelector('.reader-heading .content-source a').href,
+          count:document.querySelectorAll('#reader-view [data-collection-card]').length,
+          sections:document.querySelectorAll('.reading-section[id]').length,
+          missingNames:[...document.querySelectorAll('button')].filter(button => !button.getAttribute('aria-label') && !button.textContent.trim()).length};
+      })()`);
+      assert.equal(state.title, record.title, `Real rendered reader for ${id}`);
+      assert.equal(state.source, record.source, `Precise original-source credit for ${id}`);
+      assert.equal(state.sections, record.sections.length, `Every adapted passage renders for ${id}`);
+      assert(state.scroll <= state.width + 1, `${id} overflows ${width}: ${JSON.stringify(state)}`);
+      assert.equal(state.missingNames, 0, `Named controls on ${id}`);
+      const counts = { clubs: 12, news: 7, photos: 21, 'press-releases': 4 };
+      if (counts[id]) assert.equal(state.count, counts[id], `All source records visible on ${id}`);
+      if (record.notice) assert.equal(await evaluate(`document.querySelector('.reader-heading .content-notice').textContent`), record.notice, `Visible qualifier on ${id}`);
+      if (record.info) assert(await evaluate(`!document.querySelector('.reader-heading .content-info').open && document.querySelector('.reader-heading .content-info').textContent.includes(${JSON.stringify(record.info[0])})`), `Supporting detail is retained but collapsed on ${id}`);
+      if ((width === 1440 || width === 390) && ['about', 'clubs', 'news', 'resources'].includes(id)) {
+        const screenshot = await cdp('Page.captureScreenshot', { format: 'png' });
+        await fs.writeFile(path.join(output, `reader-${id}-${width}.png`), Buffer.from(screenshot.data, 'base64'));
+      }
+    }
+    await navigate('explore.html#clubs');
+    await evaluate(`document.querySelector('.skip-link').focus()`);
+    await key('Enter');
+    assert(await evaluate(`location.hash === '#clubs' && document.activeElement.id === 'reader-main'`), 'Skip link focuses main without corrupting the reader route');
+    assert(await evaluate(`!document.querySelector('.reader-heading .content-notice') && !document.body.innerText.includes('A catalog, not a live schedule')`), 'No rejected catalog disclaimer in the visible UI');
+    await evaluate(`document.querySelector('[data-collection-filter="Arts"]').click(); const input=document.querySelector('[data-collection-search]'); input.value='craft'; input.dispatchEvent(new Event('input',{bubbles:true})); document.querySelector('.club-card:not([hidden]) a').scrollIntoView({block:'center',behavior:'instant'})`);
+    assert.equal(await evaluate(`document.querySelectorAll('[data-collection-card]:not([hidden])').length`), 1, 'Search and category filters combine');
+    const before = await evaluate('scrollY');
+    await clickSlideshowControl('.club-card:not([hidden]) a');
+    assert.equal(await evaluate('location.hash'), '#tran-partnership', 'Club opens its actual connected content');
+    await evaluate('history.back()');
+    await pause(150);
+    assert(await evaluate(`location.hash === '#clubs' && document.querySelector('[data-collection-search]').value === 'craft' && document.querySelector('[data-collection-filter="Arts"]').getAttribute('aria-pressed') === 'true' && document.querySelectorAll('[data-collection-card]:not([hidden])').length === 1`), 'Back restores combined reader query and filter');
+    assert(Math.abs(await evaluate('scrollY') - before) < 8, 'Back preserves collection scroll position');
+    await evaluate(`const search=document.querySelector('[data-collection-search]'); search.value='no-such-club-xyz'; search.dispatchEvent(new Event('input',{bubbles:true}))`);
+    assert(await evaluate(`!document.querySelector('[data-collection-empty]').hidden && document.querySelectorAll('[data-collection-card]:not([hidden])').length === 0`), 'Useful empty state for unmatched search');
+    await clickSlideshowControl('[data-collection-reset]');
+    assert(await evaluate(`document.querySelectorAll('[data-collection-card]:not([hidden])').length === 12 && document.activeElement.matches('[data-collection-search]')`), 'Reset restores all clubs and focuses search');
+    await navigate('explore.html#photos');
+    await evaluate(`const category=document.querySelector('[data-photo="suppliedCrafts"]').dataset.category; [...document.querySelectorAll('[data-collection-filter]')].find(button => button.dataset.collectionFilter === category).click()`);
+    assert.equal(await evaluate(`document.querySelectorAll('[data-photo]:not([hidden])').length`), 2, 'Supplied images remain a distinct credited category');
+    await cdp('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 1 });
+    await clickSlideshowControl('[data-photo="suppliedCrafts"]', true);
+    await cdp('Emulation.setTouchEmulationEnabled', { enabled: false });
+    assert(await evaluate(`document.querySelector('#photo-dialog').open && /supplied/i.test(document.querySelector('#gallery-credit').textContent) && document.querySelector('#gallery-position').textContent === '1 / 2'`), 'Touch opens photo lightbox with supplied-photo credit and filtered navigation');
+    await key('ArrowRight');
+    assert.equal(await evaluate(`document.querySelector('#gallery-position').textContent`), '2 / 2', 'Photo keyboard next');
+    await key('ArrowRight');
+    assert.equal(await evaluate(`document.querySelector('#gallery-position').textContent`), '1 / 2', 'Photo keyboard wraps');
+    await key('Escape');
+    assert(await evaluate(`!document.querySelector('#photo-dialog').open && document.activeElement.dataset.photo === 'suppliedCrafts'`), 'Native lightbox Escape restores exact trigger focus');
+    await clickSlideshowControl('[data-collection-reset]');
+    await clickSlideshowControl('[data-photo="socialization"]');
+    assert(await evaluate(`document.querySelector('#gallery-credit a').href === foundationContent.photos.find(item => item.id === 'socialization').source`), 'Source-photo lightbox exposes its own original-page credit');
+    await key('Escape');
+    await navigate('explore.html#resources');
+    await evaluate(`document.querySelector('.reader-heading .content-source a').focus()`);
+    await key('Tab');
+    await key('Enter');
+    assert(await evaluate(`document.querySelector('.content-info').open && document.activeElement.matches('.content-info summary') && getComputedStyle(document.activeElement).outlineStyle !== 'none'`), 'Info opens with keyboard and retains visible focus');
+    assert.equal(await evaluate(`document.querySelectorAll('.document-card a[href$=".pdf"]').length`), 3, 'All original publications accessible');
+    await clickSlideshowControl('.document-card details summary');
+    assert(await evaluate(`document.querySelector('.document-card details').open && /not a transcription/.test(document.querySelector('.document-card details').textContent)`), 'Image-based brochure limitation available through keyboard-accessible disclosure');
+    await cdp('Emulation.setTouchEmulationEnabled', { enabled: width < 500, maxTouchPoints: 1 });
+    await clickSlideshowControl('.site-directory > summary', width < 500);
+    await cdp('Emulation.setTouchEmulationEnabled', { enabled: false });
+    const menu = await evaluate(`(() => {const r=document.querySelector('.directory-panel').getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:innerWidth,height:innerHeight}})()`);
+    assert(menu.left >= -1 && menu.right <= menu.width + 1 && menu.top >= 0 && menu.bottom <= menu.height + 1, `Menu usable within ${width} viewport: ${JSON.stringify(menu)}`);
+    await key('Escape');
+    assert(await evaluate(`!document.querySelector('.site-directory').open && document.activeElement.matches('.site-directory > summary')`), 'Directory Escape closes and restores focus');
+    await navigate('explore.html#about/nigeria');
+    assert(await evaluate(`document.getElementById('about/nigeria').getBoundingClientRect().top >= 0 && document.getElementById('about/nigeria').getBoundingClientRect().top < 70`), 'Direct section link scrolls to the actual section');
+    for (const route of ['unknown-page', 'about/unknown-section']) {
+      await navigate(`explore.html#${route}`);
+      assert(await evaluate(`document.title.startsWith('Page not found') && document.querySelector('h1').textContent.includes('hasn’t bloomed')`), 'Bad page/section exposes an error rather than a silent fallback');
+    }
+    results.push(`Explore Pink ${width}px: all ${records.length} reader routes and images, exact source credits, 12 clubs, 7 articles, 21 images, 3 PDFs; search/category/empty/reset; browser-back state; touch/keyboard lightbox; bounded menu; deep links and missing-route errors: OK`);
+  }
   const results = [];
   for (const [width, height] of [[1440, 1000], [390, 844], [844, 390], [320, 740]]) {
     await cdp('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 500 });
@@ -252,7 +348,7 @@ async function main() {
       assert(await evaluate(`[...document.querySelectorAll('.brand-logo img')].every(image => image.complete && image.naturalWidth === 250 && image.naturalHeight === 250 && image.getAttribute('src') === 'pink-logo.png') && document.querySelectorAll('.brand-logo img').length > 0`), 'Original logo loads in every brand position');
       assert.equal(await evaluate(`document.querySelectorAll('a.brand, a.future-brand').length`), 0, 'No recreated wordmarks remain');
       if (page === 'futures.html') {
-        assert(await evaluate(`[...document.querySelectorAll('.future-give')].every(button => button.textContent.trim() === 'Give' && getComputedStyle(button).backgroundColor === 'rgb(204, 0, 102)' && parseFloat(getComputedStyle(button).fontSize) >= 18 && button.getBoundingClientRect().height >= 44)`), 'Give buttons use the original bright pink, concise larger label and touch targets');
+        assert(await evaluate(`[...document.querySelectorAll('.future-give')].filter(button => button.checkVisibility()).every(button => button.textContent.trim() === 'Give' && getComputedStyle(button).backgroundColor === 'rgb(204, 0, 102)' && parseFloat(getComputedStyle(button).fontSize) >= 18 && button.getBoundingClientRect().height >= 44)`), 'Give buttons use the original bright pink, concise larger label and touch targets');
         await verifySlideshow(width);
       }
       if (page !== 'index.html') {
@@ -269,6 +365,7 @@ async function main() {
           assert.equal(state.selectedKey, program);
           assert(state.copy.length > 50);
         }
+        if (page === 'playground.html') {
         await evaluate(`document.querySelector('[data-open="program-dialog"]').click()`);
         assert(await evaluate(`document.querySelector('#program-dialog').open && document.querySelectorAll('#activity-steps li').length === 3 && document.querySelector('#activity-title').textContent.includes('thank-you')`));
         await key('Escape');
@@ -291,6 +388,15 @@ async function main() {
           form.requestSubmit();
         })()`);
         assert(await evaluate(`document.querySelector('.form-status').textContent.includes('hasn’t subscribed') && document.querySelector('.newsletter input').value === ''`), 'Newsletter is a local-only demo');
+        } else {
+          await evaluate(`document.querySelector('[data-open="give-dialog"]').focus(); document.querySelector('[data-open="give-dialog"]').click()`);
+          assert(await evaluate(`document.querySelector('#give-dialog').open && document.querySelector('#give-dialog a.future-give').href === foundationContent.give && !document.querySelector('#give-dialog input')`), 'Real giving links only to the original external provider; no pretend transaction');
+          await key('Tab');
+          assert(await evaluate(`document.querySelector('#give-dialog').contains(document.activeElement)`), 'Giving dialog keeps keyboard focus');
+          await key('Escape');
+          assert(await evaluate(`document.activeElement.dataset.open === 'give-dialog'`), 'Giving dialog restores focus');
+          assert(await evaluate(`!document.querySelector('.newsletter-information input') && document.querySelector('.newsletter-information a').href === 'https://www.facebook.com/pinkamorphosis'`), 'Newsletter uses the real social channel, not a fake endpoint or repetitive warning');
+        }
         assert(await evaluate(`localStorage.length === 0 && sessionStorage.length === 0`), 'No local/session data collected');
         const external = await evaluate(`performance.getEntriesByType('resource').filter(entry => !entry.name.startsWith(location.origin)).map(entry => entry.name)`);
         assert.deepEqual(external, [], 'No external asset or submission requests');
@@ -327,24 +433,15 @@ async function main() {
           }
         } else {
           await verifyFlower(width);
-          for (const [kind, count] of [['story', 4], ['activity', 1], ['note', 1], ['all', 6]]) {
-            await evaluate(`document.querySelector('[data-library-filter="${kind}"]').click()`);
-            assert.equal(await evaluate(`document.querySelectorAll('[data-entry]:not([hidden])').length`), count, `Library category ${kind}`);
+          for (const [kind, count] of [['story', 3], ['announcement', 4], ['all', 7]]) {
+            await evaluate(`document.querySelector('#news-collection [data-collection-filter="${kind}"]').click()`);
+            assert.equal(await evaluate(`document.querySelectorAll('#news-collection [data-collection-card]:not([hidden])').length`), count, `Real news category ${kind}`);
           }
-          for (const [entry, program] of [['invitation', 'social'], ['bridge', 'education'], ['care', 'health'], ['again', 'life'], ['thanks', 'community'], ['together', 'social']]) {
-            await evaluate(`document.querySelector('[data-entry="${entry}"]').click()`);
-            assert(await evaluate(`document.querySelector('#library-dialog').open && /ILLUSTRATIVE|PINK FOUNDATION ORIGINAL/.test(document.querySelector('#library-entry-kind').textContent)`), `Library entry ${entry} opens with correct source/sample label`);
-            if (['invitation', 'bridge', 'together'].includes(entry)) {
-              assert(await evaluate(`!document.querySelector('#library-entry-credit').hidden && document.querySelector('#library-original-link').href.startsWith('https://pink.foundation/2026/10/') && document.querySelector('#library-entry-photo').getAttribute('src').endsWith('.jpg')`), 'Published stories carry original photo and direct article link');
-            }
-            await evaluate(`document.querySelector('#library-program-link').click()`);
-            assert.equal(await evaluate(`document.querySelector('[data-program][aria-pressed="true"]').dataset.program`), program, `Library entry ${entry} links to correct discipline`);
-          }
-          await evaluate(`document.querySelector('.related-library').click()`);
-          assert.equal(await evaluate(`document.querySelectorAll('[data-entry]:not([hidden])').length`), 2, 'Program connects to related library entries');
-          assert(await evaluate(`!document.querySelector('#clear-library-topic').hidden && document.querySelector('#library-count').textContent.includes('Socialization')`), 'Related content topic is visible');
-          await evaluate(`document.querySelector('#clear-library-topic').click()`);
-          assert.equal(await evaluate(`document.querySelectorAll('[data-entry]:not([hidden])').length`), 6, 'Topic filter clears');
+          await evaluate(`document.querySelector('[data-program="social"]').click(); document.querySelector('[data-related-news]').click()`);
+          assert.equal(await evaluate(`document.querySelectorAll('#news-collection [data-collection-card]:not([hidden])').length`), 3, 'Flower connects to all three actual socialization stories/announcements');
+          assert(await evaluate(`document.querySelector('[data-program-detail-link]').hash === '#socialization' && !document.querySelector('#news-collection [data-collection-reset]').hidden`), 'Flower leads to full discipline and resettable source-news topic');
+          await evaluate(`document.querySelector('#news-collection [data-collection-reset]').click()`);
+          assert.equal(await evaluate(`document.querySelectorAll('#news-collection [data-collection-card]:not([hidden])').length`), 7, 'Topic filter clears');
         }
         await evaluate(`document.querySelector('[data-program="social"]').click(); document.activeElement.blur(); window.scrollTo({top:0,behavior:'instant'})`);
         assert(await evaluate(`document.querySelector('.original-mission').textContent === 'Every child deserves the chance to live a happy, healthy and successful life.'`), 'Original mission copied verbatim');
@@ -358,7 +455,7 @@ async function main() {
         const capture = await cdp('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: 0, y: 0, width, height, scale: 1 } });
         await fs.writeFile(path.join(output, `${page.replace('.html', '')}-${width}.png`), Buffer.from(capture.data, 'base64'));
         if (page !== 'index.html') {
-          await evaluate(`document.querySelector('${page === 'playground.html' ? '.audience-hub' : '.story-library'}').scrollIntoView({behavior:'instant'})`);
+          await evaluate(`document.querySelector('${page === 'playground.html' ? '.audience-hub' : '.news-library'}').scrollIntoView({behavior:'instant'})`);
           await pause(80);
           const journey = await cdp('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
           await fs.writeFile(path.join(output, `${page.replace('.html', '')}-journey-${width}.png`), Buffer.from(journey.data, 'base64'));
@@ -370,8 +467,9 @@ async function main() {
           }
         }
       }
-      results.push(`${page} ${width}×${height}: original PNG logo, #CC0066 pink, layout, anchors${page === 'index.html' ? '' : ', 5 program selections, activity/story/giving dialogs, keyboard focus, newsletter, no external requests, sourced mission and program copy, 3 original-photo stories with credits'}${page === 'playground.html' ? ', 3 audience routes and tailored kits, relevant program links, browser back' : page === 'futures.html' ? ', hero slideshow with both supplied photos, current-photo credits, trusted mouse/keyboard/touch navigation, five-petal trusted hover/keyboard/touch, persistent expansion, 4 library filters, 3 published stories + 3 labeled samples, two-way program/topic discovery' : ''} OK`);
+      results.push(`${page} ${width}×${height}: original logo and #CC0066 pink; no overflow; named controls${page === 'playground.html' ? '; original audience routes, sample kits, demo dialogs and source-photo stories preserved' : page === 'futures.html' ? '; slideshow, flower mouse/keyboard/touch, seven real news items and topic filters, external-only giving, no email collection' : ''}: OK`);
     }
+    await verifyReader(width);
     await navigate('playground.html#schools');
     assert(await evaluate(`document.querySelector('#audience-breadcrumb').textContent.includes('SCHOOLS')`), 'Direct audience deep link initializes school journey');
     results.push('Audience school deep link initializes correct content: OK');

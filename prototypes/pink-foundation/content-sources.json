@@ -1,4 +1,12 @@
 {
+  "expandedSite": {
+    "reviewed": "2026-12-01",
+    "coverage": "content-coverage.json",
+    "contentAndImageProvenance": "foundation-content.js",
+    "scope": "Bright Futures and Explore Pink. The earlier Pink Playground concept remains an illustrative IA study.",
+    "treatment": "Adapted, source-linked HTML summaries of every substantive published page/post, all 12 published clubs, seven dated stories/announcements, the three original PDFs, and 16 additional unchanged source image variants. The complete image-based brochure is linked, not claimed as an HTML transcription.",
+    "limitations": "Unfinished source pages and duplicated Community Service copy are identified. Historical fundraising targets and planned events are not presented as achieved results or current opportunities. Default WordPress pages and unverified template-like people/testimonials are not republished as facts."
+  },
   "missionAndOverview": {
     "source": "https://pink.foundation/",
     "locators": ["Homepage H1 mission", "New Here? > Explore Our Programs"],
@@ -10,8 +18,8 @@
     "education": "core-discipline-education/ > Reinforcing the Value of Education > educational activities paragraph",
     "health": "core-discipline-health-hygiene/ > How to Stay Clean and Healthy > first two sentences",
     "lifeSkills": "core-discipline-life-skills/ > first three sentences",
-    "communityServiceLimitation": "The original core-discipline-community-service/ page repeats Socialization content. Its prototype description remains clearly labeled illustrative rather than reproducing the misleading duplicate.",
-    "activityLimitation": "All sample activity steps remain illustrative, not official Pink Foundation lesson plans."
+    "communityServiceLimitation": "The original core-discipline-community-service/ page repeats Socialization content. Bright Futures identifies the missing curriculum explicitly; only the earlier Playground concept retains a labeled illustrative description.",
+    "activityLimitation": "The earlier Playground concept's sample activity steps remain illustrative, not official Pink Foundation lesson plans. Bright Futures uses real published program examples and full source-linked discipline pages instead."
   },
   "stories": [
     {
