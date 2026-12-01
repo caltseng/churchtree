@@ -239,7 +239,7 @@ async function journey(browser, base, mobile = true) {
         await page.waitForFunction(() => !document.querySelector('audio').paused && document.querySelector('audio').currentTime < 2);
         await globalPlay.click();
 
-        for (const viewport of [{width: 320, height: 740}, {width: 844, height: 390}, {width: 1280, height: 850}]) {
+        for (const viewport of [{width: 320, height: 740}, {width: 568, height: 320}, {width: 844, height: 390}, {width: 1280, height: 850}]) {
             await page.setViewportSize(viewport);
             await page.locator('.fire-footer a').scrollIntoViewIfNeeded();
             await page.waitForFunction(() => {
@@ -269,6 +269,17 @@ async function journey(browser, base, mobile = true) {
         await page.locator('#player-status').filter({hasText: 'Audio unavailable'}).waitFor();
         assert(await page.getByRole('link', {name: 'Open MP3', exact: true}).isVisible());
         assert.equal(await page.getByRole('link', {name: 'Listen on Suno', exact: true}).getAttribute('href'), records[1].source);
+        await page.setViewportSize({width: 568, height: 320});
+        await openFilters();
+        await book.getByRole('radio', {name: 'James', exact: true}).locator('..').tap();
+        assert(await book.getByRole('radio', {name: 'James', exact: true}).isChecked(), 'Failure-state narrow landscape leaves touch filters usable');
+        assert(await page.locator('#player-retry').isVisible(), 'Filtering preserves playback failure and retry');
+        assert(await panel.evaluate(element =>
+            element.getBoundingClientRect().bottom <= document.querySelector('#global-player').getBoundingClientRect().top
+        ), 'Error player does not overlap filter panel');
+        await reset();
+        await filterToggle.click();
+        await page.setViewportSize(mobile ? {width: 390, height: 844} : {width: 1280, height: 850});
         mediaFails = false;
         await page.getByRole('button', {name: 'Retry playback', exact: true}).click();
         await page.waitForFunction(() => document.querySelector('audio').currentTime > .1);

@@ -73,8 +73,8 @@ function startPlayback() {
         // A superseded play() rejects when a different song is selected.
         if (token !== selection) return;
         playbackFailure(error.name === 'NotAllowedError'
-            ? 'Playback was blocked. Retry to play, open the MP3 or listen on Suno.'
-            : 'Audio unavailable. Retry, open the MP3 or listen on Suno.');
+            ? 'Playback blocked. Retry to play.'
+            : 'Audio unavailable.');
     });
 }
 function selectTrack(index) {
@@ -166,12 +166,12 @@ audio.addEventListener('pause', () => {
 });
 audio.addEventListener('waiting', () => { if (!failed) status.textContent = 'Loading audio...'; });
 audio.addEventListener('error', () => {
-    if (audio.error) playbackFailure('Audio unavailable. Retry, open the MP3 or listen on Suno.');
+    if (audio.error) playbackFailure('Audio unavailable.');
 });
 audio.addEventListener('ended', () => {
     if (current < tracks.length - 1) selectTrack(current + 1);
     else {
-        status.textContent = 'End of library. Play to listen again, or choose another song.';
+        status.textContent = 'End of library.';
         updateControls();
     }
 });
