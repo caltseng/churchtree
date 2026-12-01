@@ -33,7 +33,8 @@ async function freshStarts(browser, base, realMedia = false) {
     const run = async ([gesture, target]) => {
         const context = await browser.newContext({
             viewport: gesture === 'touch' ? {width: 390, height: 844} : {width: 1280, height: 850},
-            isMobile: gesture === 'touch', hasTouch: gesture === 'touch'
+            isMobile: gesture === 'touch', hasTouch: gesture === 'touch',
+            reducedMotion: realMedia ? 'no-preference' : 'reduce'
         });
         try {
             const page = await context.newPage();
@@ -94,7 +95,7 @@ async function freshStarts(browser, base, realMedia = false) {
 }
 
 async function queueJourney(browser, base) {
-    const context = await browser.newContext();
+    const context = await browser.newContext({reducedMotion: 'reduce'});
     try {
         const page = await context.newPage();
         let release;
