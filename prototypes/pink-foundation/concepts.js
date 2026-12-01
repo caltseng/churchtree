@@ -33,7 +33,7 @@ Object.assign(programs.life, {
 
 let selectedProgram = '';
 const programButtons = [...document.querySelectorAll('[data-program]')];
-const programSource = document.createElement('p');
+const programSource = document.createElement(fullPinkSite ? 'div' : 'p');
 programSource.id = 'program-source';
 programSource.className = 'program-source';
 document.querySelector('#program-copy').after(programSource);
@@ -66,7 +66,16 @@ function selectProgram(key) {
   source.target = '_blank';
   source.rel = 'noopener';
   source.textContent = program.source ? 'Pink Foundation · original program excerpt ↗' : fullPinkSite ? 'Pink Foundation · Community Service ↗' : 'Official page repeats Socialization copy; this description is illustrative ↗';
-  programSource.replaceChildren(source);
+  if (fullPinkSite) {
+    const disclosure = document.createElement('details');
+    disclosure.className = 'content-info source-info';
+    const summary = document.createElement('summary');
+    summary.textContent = 'Info';
+    summary.setAttribute('aria-label', `Info and references for ${program.name}`);
+    source.textContent = 'Original program page ↗';
+    disclosure.append(summary, source);
+    programSource.replaceChildren(disclosure);
+  } else programSource.replaceChildren(source);
   const art = document.querySelector('.explorer-art');
   if (art) {
     art.style.backgroundColor = program.color;
@@ -217,8 +226,7 @@ document.querySelector('#dialogs').innerHTML = `
     ${fullPinkSite ? `<p class="eyebrow">PINK FOUNDATION / GIVE</p>
     <h2 id="give-title">A little care.<br>A shared future.</h2>
     <p>Continue to Pink Foundation’s donation page on Aplos.</p>
-    <a class="button future-give" href="https://www.aplos.com/aws/give/SaltVenturesNFP/pink-foundation" target="_blank" rel="noopener" aria-label="Give — opens Pink’s external donation page">Give</a>
-    <p class="content-source"><a href="https://pink.foundation/" target="_blank" rel="noopener">Pink Foundation · Give Now ↗</a></p>` : `<p class="eyebrow">A LITTLE GENEROSITY / A DEMO ONLY</p>
+    <a class="button future-give" href="https://www.aplos.com/aws/give/SaltVenturesNFP/pink-foundation" target="_blank" rel="noopener" aria-label="Give — opens Pink’s external donation page">Give</a>` : `<p class="eyebrow">A LITTLE GENEROSITY / A DEMO ONLY</p>
     <h2 id="give-title">Big-hearted.<br>Small beginning.</h2>
     <p>Try a giving experience. These are sample amounts, not a donation request. No payment details, transactions, or data collection.</p>
     <fieldset class="gift-options"><legend>Choose a sample gift</legend>
