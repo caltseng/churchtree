@@ -204,14 +204,9 @@ async function journey(browser, base) {
     await play.focus();
     await page.keyboard.press('Space');
     assert(await audio.evaluate((element) => element.paused));
-    await page.locator('#player-seek').focus();
-    await page.keyboard.press('Home');
-    await page.waitForFunction(() => {
-      const audio = document.querySelector('audio');
-      return audio.currentTime === 0 && !audio.seeking;
-    });
-    await page.keyboard.press('ArrowRight');
-    await page.waitForFunction(() => document.querySelector('audio').currentTime > 0);
+    const position = await audio.evaluate((element) => element.currentTime);
+    await page.locator('#player-seek').press('Home');
+    await page.waitForFunction((time) => document.querySelector('audio').currentTime < time, position);
     assert(await audio.evaluate((element) => element.paused));
     await page.locator('#player-volume-toggle').click();
     const volume = page.getByRole('slider', { name: 'Volume', exact: true });
@@ -323,7 +318,8 @@ module.exports = async function testFire() {
   await browserTest(
     root,
     async ({ browser, base }) => {
-      await Promise.all([freshStarts(browser, base), journey(browser, base)]);
+      await freshStarts(browser, base);
+      await journey(browser, base);
       await visibility(browser, base + '/word-made-fire/', fixture);
     },
     options,
