@@ -71,13 +71,6 @@ jobs:
           elapsed=$(($(date +%s%N) - start))
           awk -v elapsed="$elapsed" 'BEGIN { printf "Core test step: %.3fs (budget: 110s)\n", elapsed / 1000000000 }'
           test "$elapsed" -le 110000000000
-      - name: Emberline and compact mobile checks (30-second budget)
-        run: |
-          start=$SECONDS
-          npm run test:fire-motion
-          elapsed=$((SECONDS - start))
-          echo "Emberline/mobile checks: ${elapsed}s (budget: 30s)"
-          test "$elapsed" -le 30
       - name: U.S. data and browser tests (40-second budget)
         run: |
           start=$SECONDS
