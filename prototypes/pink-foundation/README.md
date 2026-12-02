@@ -42,6 +42,7 @@ Edit the HTML files directly; no dependencies or build step are needed:
 | `slideshow.js` | Hero photo navigation, six-second rotation, and pause behavior |
 | `concepts.js` | Shared flower/program selection, original concept journeys and dialogs |
 | `foundation-content.js` | Expanded page summaries, all clubs/news, dates, source links, documents and individual image provenance |
+| `bulgaria-geography.js` | Local public-domain Natural Earth boundaries for the interactive community map |
 | `explore.html`, `site-content.js` | Reader routes, directory, search/filters, photo lightbox and full footer |
 | `site-content.css` | Expanded homepage, reader and navigation layouts |
 | `content-coverage.json` | Source-by-source audit of every published page/post, mapped sections, exclusions and limitations |
@@ -77,6 +78,40 @@ The footer shares its navigation and social row on wider screens and uses compac
 mobile spacing. Footer and related-page links retain 44px touch targets; arrow
 line boxes do not add extra row height. Browser checks bound the closed footer's
 height, including the 830px-wide reader layout.
+
+Social links use local inline Bootstrap Icons v1.11.3, retaining the original
+destinations and accessible names/tooltips. A small BG badge distinguishes the
+Bulgarian Facebook account. Keep `social-icons-LICENSE.txt` with these source files;
+the same MIT notice is also included in the served JavaScript.
+
+### Community map
+
+The homepage and About page's Bulgaria section share a local SVG map of Tran,
+Peshtera, Breznik and Sofia. Select a town by click, tap, Tab or arrow/Home/End
+keys to highlight its plotted center and read an existing dated story/description.
+Open map links to that town in OpenStreetMap for street-level navigation. There
+are no remote tiles, tracking requests or new dependencies. Existing photos and
+paragraphs remain unchanged.
+
+Town coordinates in `foundation-content.js` are longitude/latitude pairs from
+English Wikipedia's REST summary `coordinates.lon` / `coordinates.lat` fields
+for `Tran,_Bulgaria`, `Peshtera`, `Breznik` and `Sofia`, retrieved 1 December 2026.
+Only factual coordinates are reused, not Wikipedia article prose. The selected
+town's story keeps its original date, and coordinate references are under Info.
+These are approximate town centers, not program addresses or a live office directory.
+
+`bulgaria-geography.js` retains the unchanged `geometry` of the `BGR`, `SRB`,
+`MKD`, `GRC` and `KOS` features from Natural Earth's
+[`ne_50m_admin_0_countries.geojson`, v5.1.2](https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_50m_admin_0_countries.geojson).
+Its source URL, original-file SHA-256 and public-domain terms travel with the data.
+To reproduce the selection, filter `properties.ADM0_A3` to those five codes and
+retain `geometry`, renaming `ADM0_A3` to `properties.code` and `NAME` to
+`properties.name`. Rendering uses a north-up equirectangular projection centered
+at 23.45°E, with longitude scaled by cos(42.325°), and a latitude span
+41.5–43.15°N in a 720×420 viewBox. Labels are offset for 44px, non-overlapping
+touch targets; leader lines end at the actual projected coordinates.
+The map carries a visible Natural Earth credit; detailed sources and methods are
+available under Info. All geography ships locally and survives offline viewing.
 
 Previous/next and arrow/Home/End keys change photos and pause rotation.
 Hover temporarily pauses; keyboard focus pauses until Play is chosen.

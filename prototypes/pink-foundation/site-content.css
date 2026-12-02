@@ -26,6 +26,42 @@
 .place-card h3 { font: 32px/1.1 Georgia,serif; margin: 12px 0; }
 .place-card p:not(.eyebrow) { font-size: 14px; line-height: 1.75; }
 .place-card .text-link { font-size: 12px; }
+.community-map-slot { grid-column: 1 / -1; }
+.community-map { container-type: inline-size; margin-top: 24px; padding: 18px; border: 1px solid #532d3d30; border-radius: 12px; background: var(--paper); }
+.community-map-inner { display: grid; gap: 20px; align-items: center; }
+.community-map-frame { container-type: inline-size; position: relative; width: 100%; max-width: 720px; margin-inline: auto; aspect-ratio: 12 / 7; overflow: hidden; border-radius: 8px; background: #e9e5d9; }
+.community-map-frame > svg { display: block; width: 100%; height: 100%; pointer-events: none; }
+.map-country { fill: #f5f0e5; stroke: #532d3d65; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.map-bulgaria { fill: #f3cbdb; }
+.map-country-name { fill: var(--wine); font: 14px sans-serif; letter-spacing: 3px; }
+.map-leader { fill: none; stroke: #532d3d80; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.map-halo { fill: var(--paper); }
+.map-dot { fill: var(--wine); }
+.is-selected .map-dot { fill: var(--pink); r: 7; }
+.is-selected .map-leader { stroke: var(--pink); stroke-width: 2; }
+.map-label { position: absolute; transform: translate(-50%,-50%); display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 13px; border: 1px solid var(--wine); border-radius: 30px; background: var(--paper); color: var(--wine); font: 600 13px/1.2 sans-serif; cursor: pointer; }
+.map-label[aria-pressed="true"], .map-label:hover { background: var(--pink); border-color: var(--pink); color: white; }
+.map-label:focus-visible, .community-map a:focus-visible, .map-info > summary:focus-visible { outline: 3px solid #1464be; outline-offset: 3px; }
+.map-credit { display: flex; flex-wrap: wrap; align-items: center; column-gap: 5px; font-size: 11px; margin: 0; }
+.map-credit a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 3px; }
+.map-detail { min-width: 0; }
+.map-detail > .eyebrow { font-size: 11px; margin-bottom: 12px; }
+.map-detail h3 { font: 38px/1.1 Georgia,serif; margin: 0 0 12px; letter-spacing: -1px; }
+.map-story-date { font-size: 11px; margin-bottom: 12px; }
+.map-story-date:empty { display: none; }
+.map-detail-copy { font-size: 14px; line-height: 1.75; margin-bottom: 12px; }
+.map-detail .text-link, .map-open { display: inline-flex; align-items: center; min-height: 44px; font-size: 12px; }
+.map-open { margin-left: 18px; text-decoration: underline; text-underline-offset: 3px; }
+.map-info { margin: 8px 0 0; font-size: 12px; }
+.map-info > summary { cursor: pointer; min-height: 44px; padding-block: 12px; }
+.map-info p { line-height: 1.75; margin: 10px 0; }
+.map-info a { text-decoration: underline; text-underline-offset: 3px; }
+@container(min-width:700px) {
+  .community-map-inner { grid-template-columns: minmax(0,2fr) minmax(230px,1fr); gap: 28px; }
+}
+@container(max-width:500px) {
+  .map-country-name { display: none; }
+}
 .community-quote { grid-column: 1 / -1; margin: 20px 0 0; border-top: 1px solid #532d3d30; padding-top: 32px; }
 .community-quote blockquote { max-width: 860px; font: italic 28px/1.5 Georgia,serif; margin: 0 0 18px; }
 .community-quote figcaption { font-size: 12px; line-height: 1.8; }
@@ -96,9 +132,13 @@
 .footer-group > summary:focus-visible { outline: 3px solid #1464be; outline-offset: 4px; }
 .footer-group[open] > summary { border-bottom: 1px solid #532d3d25; margin-bottom: 10px; }
 .footer-link { display: block; width: fit-content; padding: 12px 0; min-height: 44px; font-size: 13px; line-height: 1.5; }
-.footer-link:hover, .social-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.social-links { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 26px; }
-.social-links a { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; line-height: 1.6; }
+.footer-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.social-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.social-links a { position: relative; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid #532d3d40; border-radius: 50%; color: var(--wine); }
+.social-links svg { width: 20px; height: 20px; fill: currentColor; }
+.social-links a:hover { background: var(--pink); border-color: var(--pink); color: white; }
+.social-links a:focus-visible { outline: 3px solid #1464be; outline-offset: 4px; }
+.social-badge { position: absolute; right: -3px; bottom: -1px; padding: 2px 3px; border: 1px solid currentColor; border-radius: 3px; background: var(--paper); color: var(--wine); font: 700 8px/1 sans-serif; }
 .foundation-footer > .social-links { justify-content: end; gap: 0 16px; margin: 0; }
 .footer-bottom { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 16px; padding-top: 8px; border-top: 1px solid #532d3d30; font-size: 11px; line-height: 1.8; }
 [data-footer-source] { display: flex; flex-wrap: wrap; align-items: center; column-gap: 4px; }
