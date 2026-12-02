@@ -105,7 +105,12 @@ studies remain tracked. Browser suites share
 startup and cleanup in `scripts/browser-test.cjs`; release checks serve `dist/`.
 `scripts/browser-state.cjs` waits for graph replacement after a resize and for
 D3 transitions to finish; touch gestures advance on animation frames rather than
-fixed sleeps. Country and U.S. browser journeys select records, chapter features,
+fixed sleeps. The explorer marks a queued responsive redraw with `aria-busy` on
+the graph. Overview touch checks allow ResizeObserver delivery, then wait for
+that redraw before starting input, since replacement detaches active touch targets.
+Country resize checks also require SVG replacement, including height-only changes;
+viewport and SVG width alone can match before the redraw runs.
+Country and U.S. browser journeys select records, chapter features,
 source-spread observations and hierarchy paths from canonical inputs, not pinned
 editorial titles, dates or record IDs. Independent country routes and U.S.
 viewport contexts run concurrently without sharing page state.
