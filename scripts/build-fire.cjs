@@ -48,7 +48,7 @@ module.exports = function buildFire(input) {
           audio = catalog.audioUrl(song.id);
         const request = data.requests.find((request) => request.id === song.requestId);
         let artwork =
-          '<img src="../assets/word-made-fire/optimized/poster.png" width="36" height="36" alt="Word Made Fire">';
+          '<img src="../assets/word-made-fire/optimized/mark.webp" width="36" height="36" alt="Word Made Fire">';
         if (song.artwork) {
           const file = catalog.artworkPath(song);
           const hash = createHash('sha256')
@@ -65,7 +65,7 @@ module.exports = function buildFire(input) {
           ) {
             throw Error('Suno thumbnail does not match its source: ' + song.id);
           }
-          artwork = `<img class="song-artwork" src="../${derivative.file}" width="256" height="256" alt="${esc(song.title)} artwork from Suno" decoding="async">`;
+          artwork = `<img class="song-artwork" data-src="../${derivative.file}" width="256" height="256" alt="${esc(song.title)} artwork from Suno" decoding="async">`;
         }
         return `<li class="song-card" data-references="${esc(JSON.stringify(song.references))}" data-styles="${esc(JSON.stringify(song.styles))}">
 <div class="song-cover">${waves}<div class="song-front">

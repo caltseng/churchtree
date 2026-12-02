@@ -143,7 +143,7 @@ for (const file of published.filter((file) => file.endsWith('.html'))) {
   const html = fs
     .readFileSync(file, 'utf8')
     .replace(
-      /\b(src|href|poster|data-layers)\s*=\s*(["'])([^"']+)\2/g,
+      /\b(src|data-src|href|poster|data-layers)\s*=\s*(["'])([^"']+)\2/g,
       (_, attribute, quote, url) =>
         `${attribute}=${quote}${shell.asset(url.replaceAll('&amp;', '&'), path.dirname(file), output).replaceAll('&', '&amp;')}${quote}`,
     );
