@@ -56,7 +56,7 @@ ${song.artwork ? '' : '<p class="fire-note">Suno artwork unavailable.</p>'}
 <p class="liner-label">Liner notes</p>
 <p>${song.references.length ? song.references.map(ref => esc(catalog.referenceLabel(ref))).join('; ') : 'Verse reference unconfirmed'} &middot; ${song.styles.length ? song.styles.map(esc).join(' / ') : 'Style unconfirmed'}.</p>
 ${request ? '<p class="fire-note">' + esc(request.inspiration) + '. ' + esc(request.descriptors) + '.</p>' : ''}
-<p class="fire-note">${esc(song.mappingEvidence)}</p>
+<p class="fire-note">Recording wording and translation have not been independently verified.</p>
 </div></details>
 </div>
 <div class="song-caption">
