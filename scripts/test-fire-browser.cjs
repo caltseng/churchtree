@@ -1063,16 +1063,27 @@ module.exports = async function testFire() {
         mutate(invalid);
         assert.throws(() => catalog.validate(invalid));
     }
+    const timed = async (name, run) => {
+        const start = performance.now();
+        await run();
+        console.log(JSON.stringify({firePhase: name, seconds: (performance.now() - start) / 1000}));
+    };
     await browserTest(root, async ({browser, base}) => {
         if (process.env.FIRE_REAL_MEDIA) {
             await freshStarts(browser, process.env.FIRE_PUBLIC_BASE || base, true);
             return;
         }
-        await freshStarts(browser, base);
+        await timed('freshStarts', () => freshStarts(browser, base));
         const visibility = require('./test-fire-visibility.cjs');
-        await Promise.all([collapsedPlayer(browser, base), initialPlayableSelection(browser, base), queueJourney(browser, base), journey(browser, base), journey(browser, base, false)]);
-        await visibility(browser, base + '/word-made-fire/');
-        await visibility.nativeVisibility(browser, base + '/word-made-fire/', audioFixture());
+        await Promise.all([
+            timed('collapsedPlayer', () => collapsedPlayer(browser, base)),
+            timed('initialPlayableSelection', () => initialPlayableSelection(browser, base)),
+            timed('queueJourney', () => queueJourney(browser, base)),
+            timed('journeyMobile', () => journey(browser, base)),
+            timed('journeyDesktop', () => journey(browser, base, false))
+        ]);
+        await timed('visibility', () => visibility(browser, base + '/word-made-fire/'));
+        await timed('nativeVisibility', () => visibility.nativeVisibility(browser, base + '/word-made-fire/', audioFixture()));
     }, {
         channel: process.env.PLAYWRIGHT_CHANNEL || 'msedge',
         args: ['--window-size=1280,850', '--enable-automation'],
