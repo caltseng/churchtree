@@ -13,10 +13,16 @@ const foundationContent = (() => {
     { id: 'tran-release', title: 'Tran cooperation agreement announcement', description: 'The original community-center partnership release, dated 28 March 2024.', url: `${uploads}2024/03/Pink-Foundation-Agreement-with-Gyurga-Pindzuova-Community-Center.pdf`, format: 'PDF · 86 KB' }
   ];
   const social = [
-    { label: 'Facebook updates', url: 'https://www.facebook.com/pinkamorphosis' },
-    { label: 'Facebook Bulgaria', url: 'https://www.facebook.com/pinkfoundationbg' },
-    { label: 'Instagram', url: 'https://www.instagram.com/pinkamorphosis/' },
-    { label: 'YouTube', url: 'https://www.youtube.com/@pinkamorphosis1909' }
+    { label: 'Facebook updates', icon: 'facebook', url: 'https://www.facebook.com/pinkamorphosis' },
+    { label: 'Facebook Bulgaria', icon: 'facebook', badge: 'BG', url: 'https://www.facebook.com/pinkfoundationbg' },
+    { label: 'Instagram', icon: 'instagram', url: 'https://www.instagram.com/pinkamorphosis/' },
+    { label: 'YouTube', icon: 'youtube', url: 'https://www.youtube.com/@pinkamorphosis1909' }
+  ];
+  const communities = [
+    { id: 'tran', name: 'Tran', coordinates: [22.65, 42.83333333], coordinateSource: 'https://en.wikipedia.org/wiki/Tran,_Bulgaria', reading: 'tran-partnership' },
+    { id: 'peshtera', name: 'Peshtera', coordinates: [24.3, 42.03333333], coordinateSource: 'https://en.wikipedia.org/wiki/Peshtera', reading: 'cheering-for-everyone' },
+    { id: 'breznik', name: 'Breznik', coordinates: [22.90666667, 42.74083333], coordinateSource: 'https://en.wikipedia.org/wiki/Breznik', reading: 'breznik-games' },
+    { id: 'sofia', name: 'Sofia', coordinates: [23.33, 42.7], coordinateSource: 'https://en.wikipedia.org/wiki/Sofia', reading: 'about/bulgaria' }
   ];
   const give = 'https://www.aplos.com/aws/give/SaltVenturesNFP/pink-foundation';
   const clubs = [
@@ -274,7 +280,7 @@ const foundationContent = (() => {
     { id: 'suppliedCrafts', file: 'pink-arts-and-crafts.jpg', width: 929, height: 1238, alt: 'Children and adults make paper crafts around a table.', caption: 'A little color. A shared moment.', credit: 'Photo supplied for this redesign', category: 'Supplied' },
     { id: 'suppliedCourtyard', file: 'pink-courtyard.jpg', width: 929, height: 1238, alt: 'A child holds a younger child in a courtyard.', caption: 'The everyday joy of being together.', credit: 'Photo supplied for this redesign', category: 'Supplied' }
   ];
-  return { reviewed: '2026-12-01', pages, news, clubs, photos, documents, social, give, catalog, origin };
+  return { reviewed: '2026-12-01', pages, news, clubs, photos, documents, social, communities, give, catalog, origin };
 })();
 
 if (typeof module !== 'undefined') module.exports = foundationContent;

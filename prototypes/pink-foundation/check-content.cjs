@@ -4,12 +4,31 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const content = require('./foundation-content.js');
+const geography = require('./bulgaria-geography.js');
 const coverage = require('./content-coverage.json');
 const known = new Set([...Object.keys(content.pages), ...content.news.map(item => item.id)]);
 const sourceCacheIndex = process.argv.indexOf('--source-cache');
 const cache = sourceCacheIndex === -1 ? null : path.resolve(process.argv[sourceCacheIndex + 1]);
 const text = value => JSON.stringify(value);
 const expectedClubs = ['cooking', 'innovaid', 'english', 'ceramics', 'dance', 'jewelry', 'drawing', 'crafts', 'carpentry', 'ping-pong', 'tutoring', 'home-skills'];
+
+function inRing([longitude, latitude], ring) {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i], [xj, yj] = ring[j];
+    if ((yi > latitude) !== (yj > latitude) && longitude < (xj - xi) * (latitude - yi) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+const bulgaria = geography.features.find(feature => feature.properties.code === 'BGR').geometry;
+const polygons = bulgaria.type === 'Polygon' ? [bulgaria.coordinates] : bulgaria.coordinates;
+assert.deepEqual(content.communities.map(place => place.name), ['Tran', 'Peshtera', 'Breznik', 'Sofia'], 'Only the four requested About locations are mapped');
+for (const place of content.communities) {
+  assert(place.coordinates.length === 2 && place.coordinates.every(Number.isFinite), `Valid geographic pair for ${place.name}`);
+  assert(polygons.some(([outer, ...holes]) => inRing(place.coordinates, outer) && !holes.some(ring => inRing(place.coordinates, ring))), `${place.name} plots inside Bulgaria, not with reversed or invented coordinates`);
+  assert.equal(new URL(place.coordinateSource).hostname, 'en.wikipedia.org', `Coordinate provenance for ${place.name}`);
+  assert(known.has(place.reading.split('/')[0]), `Map has a real reading destination for ${place.name}`);
+}
 
 assert.deepEqual(content.clubs.map(item => item.id), expectedClubs, 'Every published catalog entry is represented');
 for (const kind of ['page', 'post']) {

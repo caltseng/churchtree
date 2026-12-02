@@ -243,7 +243,89 @@ async function main() {
       await key('Home');
     }
   }
+  async function verifySocialIcons() {
+    const links = await evaluate(`(() => {
+      return [...document.querySelector('.foundation-footer .social-links').querySelectorAll('a')].map(link => ({
+        label:link.getAttribute('aria-label'), title:link.title, href:link.href,
+        width:link.getBoundingClientRect().width, height:link.getBoundingClientRect().height,
+        icon:!!link.querySelector('svg[aria-hidden="true"] path[d]'), text:link.textContent.trim(),
+        target:link.target, rel:link.rel
+      }));
+    })()`);
+    assert.deepEqual(links.map(link => [link.label, link.title, link.href]), content.social.map(item => [item.label, item.label, item.url]), 'Icons preserve all four social destinations, accessible names and tooltips');
+    assert(links.every(link => link.icon && link.width >= 44 && link.height >= 44 && link.target === '_blank' && link.rel.includes('noopener')), 'Social icons have native 44px links and safe external targets');
+    assert.deepEqual(links.map(link => link.text), ['', 'BG', '', ''], 'Social labels become icons, with only a small badge distinguishing Facebook Bulgaria');
+    await evaluate(`document.querySelector('.foundation-footer .social-links a').focus()`);
+    await key('Tab');
+    assert(await evaluate(`document.activeElement.getAttribute('aria-label') === 'Facebook Bulgaria' && document.activeElement.matches(':focus-visible') && getComputedStyle(document.activeElement).outlineStyle !== 'none'`), 'Social icons have native keyboard navigation and a visible focus ring');
+  }
+  async function verifyCommunityMap(width, context) {
+    assert.deepEqual(await evaluate(`[...document.querySelectorAll('[data-map-place]')].map(button => button.textContent)`), ['Tran', 'Peshtera', 'Breznik', 'Sofia'], 'All four requested towns have selectable map labels');
+    const layout = await evaluate(`(() => {
+      const root = document.querySelector('[data-community-map]');
+      const frame = root.querySelector('.community-map-frame').getBoundingClientRect();
+      const boxes = [...root.querySelectorAll('[data-map-place]')].map(button => {
+        const rect = button.getBoundingClientRect();
+        return {id:button.dataset.mapPlace,x:rect.x,y:rect.y,right:rect.right,bottom:rect.bottom,width:rect.width,height:rect.height};
+      });
+      const coveredDots = [...root.querySelectorAll('.map-halo')].filter(dot => {
+        const rect = dot.getBoundingClientRect();
+        return boxes.some(box => Math.min(box.right,rect.right)-Math.max(box.x,rect.x) > .5 && Math.min(box.bottom,rect.bottom)-Math.max(box.y,rect.y) > .5);
+      }).length;
+      return {boxes, frame:{x:frame.x,y:frame.y,right:frame.right,bottom:frame.bottom},
+        coveredDots,
+        overlap:boxes.some((a,i) => boxes.slice(i+1).some(b => Math.min(a.right,b.right)-Math.max(a.x,b.x) > .5 && Math.min(a.bottom,b.bottom)-Math.max(a.y,b.y) > .5)),
+        polygons:root.querySelectorAll('.map-country').length,
+        finite:[...root.querySelectorAll('svg path')].every(path => !/NaN|undefined|Infinity/.test(path.getAttribute('d')))};
+    })()`);
+    assert(layout.polygons === 5 && layout.finite, 'Original regional boundaries project without invalid coordinates');
+    assert(!layout.overlap, `Map town labels never overlap at ${width}/${context}: ${JSON.stringify(layout)}`);
+    assert.equal(layout.coveredDots, 0, `Map labels leave every true geographic point visible at ${width}/${context}`);
+    assert(layout.boxes.every(box => box.width >= 44 && box.height >= 44 && box.x >= layout.frame.x + 5 && box.y >= layout.frame.y + 5 && box.right <= layout.frame.right - 5 && box.bottom <= layout.frame.bottom - 5), `Map controls retain 44px targets and unclipped focus rings at ${width}/${context}: ${JSON.stringify(layout)}`);
+    for (const place of content.communities) {
+      await clickSlideshowControl(`[data-map-place="${place.id}"]`);
+      assert(await evaluate(`(() => {
+        const root = document.querySelector('[data-community-map]');
+        const place = foundationContent.communities.find(item => item.id === ${JSON.stringify(place.id)});
+        const story = foundationContent.news.find(item => item.id === place.reading);
+        const marker = root.querySelector('[data-map-dot="${place.id}"] circle.map-dot');
+        const open = new URL(root.querySelector('[data-map-open]').href);
+        return root.querySelectorAll('[data-map-place][aria-pressed="true"]').length === 1 &&
+          root.querySelector('[data-map-place][aria-pressed="true"]').dataset.mapPlace === place.id &&
+          root.querySelector('.is-selected').dataset.mapDot === place.id &&
+          root.querySelector('[data-map-name]').textContent === place.name &&
+          root.querySelector('[data-map-reading]').hash === '#' + place.reading &&
+          root.querySelector('[data-map-copy]').textContent === (story ? story.intro : foundationContent.pages.about.sections.find(item => item.id === 'bulgaria').paragraphs[0]) &&
+          root.querySelector('[data-map-date]').textContent === (story ? new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(story.date+'T12:00:00Z')) : '') &&
+          root.querySelector('[aria-live="polite"]').contains(root.querySelector('[data-map-name]')) &&
+          open.hostname === 'www.openstreetmap.org' &&
+          Number(open.searchParams.get('mlat')) === place.coordinates[1] && Number(open.searchParams.get('mlon')) === place.coordinates[0] &&
+          Math.abs(Number(marker.getAttribute('cy')) - (43.15 - place.coordinates[1]) * 420 / 1.65) < .001;
+      })()`), `Native click selects ${place.name}, its true plotted point, unchanged dated content and correct reading/map links`);
+    }
+    await cdp('Emulation.setTouchEmulationEnabled', { enabled:true });
+    await clickSlideshowControl('[data-map-place="breznik"]', true);
+    assert.equal(await evaluate(`document.querySelector('[data-map-name]').textContent`), 'Breznik', 'Native touch selects a map town');
+    await cdp('Emulation.setTouchEmulationEnabled', { enabled:false });
+    await evaluate(`document.querySelector('[data-map-place="tran"]').focus()`);
+    await key('Tab');
+    assert.equal(await evaluate(`document.activeElement.dataset.mapPlace`), 'peshtera', 'Tab reaches the next map town');
+    await key('ArrowRight');
+    assert.equal(await evaluate(`document.querySelector('[data-map-name]').textContent`), 'Breznik', 'Arrow keys select adjacent map controls');
+    await key('End');
+    assert.equal(await evaluate(`document.activeElement.dataset.mapPlace`), 'sofia', 'End reaches the final map town');
+    await key('Home');
+    await key('Enter');
+    assert(await evaluate(`document.activeElement.dataset.mapPlace === 'tran' && document.activeElement.matches(':focus-visible') && getComputedStyle(document.activeElement).outlineStyle !== 'none' && document.querySelector('[data-map-name]').textContent === 'Tran'`), 'Home/Enter preserve selection and visible keyboard focus');
+    await clickSlideshowControl('.map-info > summary');
+    assert(await evaluate(`document.querySelector('.map-info').open && document.querySelector('.map-info').innerText.includes('not program addresses') && foundationContent.communities.every(place => [...document.querySelectorAll('.map-info a')].some(link => link.href === place.coordinateSource)) && document.querySelector('.map-credit a').href === 'https://www.naturalearthdata.com/'`), 'Map sources, accuracy qualification and public-domain credit are available to pointer and keyboard users');
+    await clickSlideshowControl('.map-info > summary');
+    const bounds = await evaluate(`(() => { const rect = document.querySelector('[data-community-map]').getBoundingClientRect();return {x:Math.floor(rect.x),y:Math.floor(rect.y+scrollY),width:Math.ceil(rect.width),height:Math.ceil(rect.height),scale:1}; })()`);
+    const screenshot = await cdp('Page.captureScreenshot', { format:'png', captureBeyondViewport:true, clip:bounds });
+    await fs.writeFile(path.join(output, `community-map-${context}-${width}.png`), Buffer.from(screenshot.data,'base64'));
+  }
   async function verifyCompactFooter(width) {
+    await verifySocialIcons();
     assert.equal(await evaluate(`document.querySelector('.footer-top > p').textContent`), 'Every child deserves the chance to live a happy, healthy and successful life.', 'Footer mission retains its exact wording without a forced line break');
     const layout = await evaluate(`(async () => {
       await new Promise(requestAnimationFrame); await new Promise(requestAnimationFrame);
@@ -287,6 +369,8 @@ async function main() {
       assert.equal(state.sections, record.sections.length, `Every adapted passage renders for ${id}`);
       assert(state.scroll <= state.width + 1, `${id} overflows ${width}: ${JSON.stringify(state)}`);
       assert.equal(state.missingNames, 0, `Named controls on ${id}`);
+      if (id === 'about') await verifyCommunityMap(width, 'about');
+      if (id === 'contact' || id === 'resources') assert(await evaluate(`[...document.querySelectorAll('.reading-section .social-links a')].every(link => link.querySelector('svg') && link.getAttribute('aria-label') && link.title)`), `Inline social channels also use named icons on ${id}`);
       const counts = { clubs: 12, news: 7, photos: 21, 'press-releases': 4 };
       if (counts[id]) assert.equal(state.count, counts[id], `All source records visible on ${id}`);
       if (record.notice) assert.equal(await evaluate(`document.querySelector('.reader-heading .content-notice').textContent`), record.notice, `Visible qualifier on ${id}`);
@@ -296,6 +380,14 @@ async function main() {
         await fs.writeFile(path.join(output, `reader-${id}-${width}.png`), Buffer.from(screenshot.data, 'base64'));
       }
     }
+    await navigate('explore.html#about/bulgaria');
+    await clickSlideshowControl('[data-map-place="peshtera"]');
+    await clickSlideshowControl('[data-map-reading]');
+    await pause(80);
+    assert.equal(await evaluate(`document.querySelector('#reader-title').textContent`), content.news.find(item => item.id === 'cheering-for-everyone').title, 'Selected community opens its real story through a native link');
+    await evaluate('history.back()');
+    await pause(80);
+    assert(await evaluate(`location.hash === '#about/bulgaria' && document.querySelector('[data-map-name]').textContent === 'Peshtera'`), 'Browser Back restores the About section and selected community');
     await navigate('explore.html#life-skills');
     await verifyCompactFooter(width);
     if (width === 844) {
@@ -393,6 +485,8 @@ async function main() {
       if (page === 'futures.html') {
         assert(await evaluate(`[...document.querySelectorAll('.future-give')].filter(button => button.checkVisibility()).every(button => button.textContent.trim() === 'Give' && getComputedStyle(button).backgroundColor === 'rgb(204, 0, 102)' && parseFloat(getComputedStyle(button).fontSize) >= 18 && button.getBoundingClientRect().height >= 44)`), 'Give buttons use the original bright pink, concise larger label and touch targets');
         await verifySlideshow(width);
+        await verifyCommunityMap(width, 'home');
+        await verifySocialIcons();
       }
       if (page !== 'index.html') {
         console.log(`Checking interactions: ${page} at ${width}`);
