@@ -1596,16 +1596,16 @@ module.exports = async function testFire() {
       data.playback.songs[1].sunoId = data.playback.songs[0].sunoId;
     },
     (data) => {
-      data.playback.songs[0].publicUrl = 'https://example.com/audio.mp3';
+      data.playback.songs[0].bytes = 0;
     },
     (data) => {
-      data.playback.songs[0].sunoUrl = data.playback.songs[1].sunoUrl;
+      data.playback.songs[0].sha256 = 'not-a-digest';
     },
     (data) => {
-      data.playback.songs[0].title = 'Incorrect title';
+      data.playback.songs[0].storageGeneration = 'invalid';
     },
     (data) => {
-      data.playback.songs[0].reference = 'Matthew 16:24-26';
+      data.playback.songs[0].audio.durationSeconds = 0;
     },
   ]) {
     const invalid = structuredClone(data);

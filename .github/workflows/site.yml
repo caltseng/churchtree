@@ -66,6 +66,11 @@ jobs:
         run: |
           start=$(date +%s%N)
           npm run build
+          git fetch --depth=1 origin 10c1e749b2b950a708d8a335d8c5ad4075f34329
+          mkdir -p .tmp/catalog-baseline
+          git archive FETCH_HEAD | tar -x -C .tmp/catalog-baseline
+          (cd .tmp/catalog-baseline && npm run build)
+          node -e 'const fs=require("node:fs"),assert=require("node:assert/strict");const old=fs.readFileSync(".tmp/catalog-baseline/dist/word-made-fire/index.html","utf8"),current=fs.readFileSync("dist/word-made-fire/index.html","utf8");assert.equal(current,old.replace(/(<\/p><\/details>\n)    \n(  <\/section>)/,"$1$2"));console.log("Catalog baseline: built HTML byte-exact except removed empty placeholder line");'
           npm run check
           npm run test:core
           elapsed=$(($(date +%s%N) - start))
