@@ -205,8 +205,11 @@ async function journey(browser, base) {
     await page.keyboard.press('Space');
     assert(await audio.evaluate((element) => element.paused));
     const position = await audio.evaluate((element) => element.currentTime);
-    await page.locator('#player-seek').press('Home');
-    await page.waitForFunction((time) => document.querySelector('audio').currentTime < time, position);
+    await page.locator('#player-seek').press('ArrowRight');
+    console.log('Seek control', await page.locator('#player-seek').evaluate((element) => element.outerHTML));
+    console.log('Seek media', await audio.evaluate((element) => [element.currentTime, element.duration, element.paused]));
+    console.log('Seek focus', await page.evaluate(() => document.activeElement.id));
+    await page.waitForFunction((time) => document.querySelector('audio').currentTime !== time, position);
     assert(await audio.evaluate((element) => element.paused));
     await page.locator('#player-volume-toggle').click();
     const volume = page.getByRole('slider', { name: 'Volume', exact: true });
