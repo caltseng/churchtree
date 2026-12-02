@@ -162,6 +162,13 @@ It shares the site motion scheduler, runs at most 30 fps with at most 110 points
 error and source changes stop it. Hidden documents freeze it, and reduced
 motion (including preference changes) uses a static edge and glow instead.
 Neither fallback nor decoration changes playback, queue state or controls.
+Motion freeze checks first await dock/scene ResizeObserver delivery and the
+same-clock canvas redraw. Visible loading feedback can resize the dock while
+inactive; that geometry redraw is not animation. A focused native-frame
+regression captures the old canvas before resize delivery and the resized
+canvas at the identical clock, then checks exact clock and whole-pixel equality
+over the settled inactive interval. Fire/core/motion CI limits remain 30/110/30
+seconds.
 
 Plain cross-origin HTML audio needs no JavaScript fetch, CORS change, proxy,
 backend, Google login, API key or service-account credential. Do not expand
