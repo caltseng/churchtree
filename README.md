@@ -64,6 +64,11 @@ $env:CHURCHTREE_TEST_ROOT = 'dist'
 npm run ci
 ```
 
+Run `npm run format` after editing JavaScript (`.js`, `.cjs`, or `.mjs`).
+`npm run format:check` runs Prettier without writing files and is required by CI.
+The formatter targets 120 columns; JavaScript lines must stay within 160 columns
+except data literals. Generated bundles and build output are excluded.
+
 On macOS/Linux, set those environment variables in your shell. An existing
 Playwright installation can be selected with `PLAYWRIGHT_MODULE`; the local
 browser otherwise defaults to Microsoft Edge. Screenshots go to
