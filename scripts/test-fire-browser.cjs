@@ -430,7 +430,7 @@ async function journey(browser, base, mobile = true) {
             assert(await page.locator('.fire-footer a').evaluate(element =>
                 element.getBoundingClientRect().bottom <= document.querySelector('#global-player').getBoundingClientRect().top
             ), 'Reserved player space keeps footer reachable');
-            for (const control of ['#player-play', '#player-previous', '#player-next', '#player-mute', '#player-seek', '#player-volume']) {
+            for (const control of ['#player-play', '#player-previous', '#player-next', '#player-mute', '#player-seek', '#player-volume', '#player-mp3', '#player-source']) {
                 assert(await page.locator(control).evaluate(element => {
                     const box = element.getBoundingClientRect();
                     return box.height >= 44 && box.width >= 44 && box.bottom <= innerHeight && box.left >= 0 && box.right <= innerWidth;
@@ -570,7 +570,11 @@ async function emberlineJourney(browser, base) {
             }
             return points > 30;
         }), 'Visible warm point particles populate the lower interior, not only the top edge');
-        for (const viewport of [{width: 320, height: 740}, {width: 568, height: 320}, {width: 1440, height: 1000}, {width: 3840, height: 2160}]) {
+        const mobileHeights = new Map([[320, 190], [390, 175], [568, 112], [844, 112]]);
+        const identity = await audio.elementHandle();
+        const source = await audio.getAttribute('src');
+        for (const viewport of [{width: 320, height: 740}, {width: 390, height: 844},
+            {width: 568, height: 320}, {width: 844, height: 390}, {width: 1440, height: 1000}, {width: 3840, height: 2160}]) {
             await page.setViewportSize(viewport);
             await page.waitForTimeout(80);
             assert(await scene.evaluate(element => {
@@ -581,13 +585,24 @@ async function emberlineJourney(browser, base) {
             assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
             const player = page.locator('#global-player');
             const box = await player.boundingBox();
+            if (mobileHeights.has(viewport.width)) {
+                assert(box.height <= mobileHeights.get(viewport.width), 'Compact playing dock at ' + viewport.width);
+                for (const id of ['player-mp3', 'player-source']) {
+                    const link = page.locator('#' + id);
+                    assert(await link.locator('svg').isVisible(), 'Compact source icon: ' + id);
+                    assert.equal(await link.getAttribute('title'), await link.getAttribute('aria-label'));
+                }
+            } else assert(await page.locator('.player-link-label').first().isVisible(), 'Desktop source labels stay visible');
+            assert(await audio.evaluate((element, original) => element === original && !element.paused, identity),
+                'Resizing preserves the playing engine');
+            assert.equal(await audio.getAttribute('src'), source, 'Resizing preserves selected source and queue');
             await page.emulateMedia({reducedMotion: 'reduce'});
             await frozen();
             assert.equal(await scene.locator('canvas').evaluate(canvas => getComputedStyle(canvas).visibility), 'hidden');
             assert.deepEqual(await player.boundingBox(), box, 'Fallback does not shift player layout');
             await page.emulateMedia({reducedMotion: 'no-preference'});
             await active();
-            for (const control of ['#player-play', '#player-next', '#player-mute', '#player-seek']) {
+            for (const control of ['#player-play', '#player-next', '#player-mute', '#player-seek', '#player-volume', '#player-mp3', '#player-source']) {
                 assert(await page.locator(control).evaluate(element => {
                     const box = element.getBoundingClientRect();
                     return element.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));

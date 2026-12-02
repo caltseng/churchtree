@@ -93,6 +93,11 @@ state is confirmed by actual playback, not merely a pending play request.
 The dock shows artwork, title, passage reference, seek/elapsed/duration and
 volume/mute controls (subject to browser/device volume support). Its measured
 height reserves page space, including after responsive layout changes.
+On mobile, volume and labelled source-link icons share a row, with compact
+status/queue information below; short landscape uses two rows. All playback
+and source controls retain 44-pixel touch targets and visible keyboard focus.
+Desktop keeps its original source labels and layout. Resizing does not reset
+the shared audio or queue, and decorative layers add no layout height.
 Failures show an explicit status, Retry and MP3/Suno fallback links; these source
 links are also available while playing. Song-title Suno links remain available
 without JavaScript. Decorative motion does not claim playback state. Playback

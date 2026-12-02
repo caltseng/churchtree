@@ -96,10 +96,9 @@
     <input id="player-volume" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume">
   </div>
   <div class="player-feedback">
-    <p id="player-status" class="fire-note" role="status" aria-live="polite">Choose a song to play.</p>
-    <span id="player-queue"></span>
+    <div class="player-state"><p id="player-status" class="fire-note" role="status" aria-live="polite">Choose a song to play.</p><span id="player-queue"></span></div>
     <button id="player-retry" type="button" hidden aria-label="Retry playback" title="Retry playback">&#8635;</button>
-    <span id="player-links" hidden><a id="player-mp3">Open MP3</a> &middot; <a id="player-source">Listen on Suno</a></span>
+    <span id="player-links" hidden><a id="player-mp3" aria-label="Open MP3" title="Open MP3"><svg class="player-link-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="player-link-label">Open MP3</span></a><span class="player-link-separator"> &middot; </span><a id="player-source" aria-label="Listen on Suno" title="Listen on Suno"><svg class="player-link-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M14 3h7v7m0-7L10 14M10 5H4v16h16v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="player-link-label">Listen on Suno</span></a></span>
   </div>
 </section>
 </body>
