@@ -19,6 +19,8 @@ const volume = document.querySelector('#player-volume');
 const mute = document.querySelector('#player-mute');
 const volumeToggle = document.querySelector('#player-volume-toggle');
 const more = document.querySelector('#player-more');
+const playerSize = document.querySelector('#player-size');
+const compactProgress = document.querySelector('#player-compact-progress');
 const status = document.querySelector('#player-status');
 const retry = document.querySelector('#player-retry');
 const tracks = cards.filter(card => card.element.querySelector('[data-audio-url]'));
@@ -36,6 +38,9 @@ function clock(seconds) {
 }
 function updateProgress() {
     const duration = Number.isFinite(audio.duration) ? audio.duration : 0;
+    compactProgress.max = duration || 1;
+    compactProgress.value = audio.currentTime;
+    compactProgress.setAttribute('aria-valuetext', clock(audio.currentTime) + ' of ' + clock(duration));
     seek.max = String(duration);
     seek.value = String(audio.currentTime);
     seek.disabled = !duration || failed;
@@ -69,6 +74,7 @@ function updateControls() {
     });
 }
 function playbackFailure(message) {
+    setPlayerCollapsed(false);
     failed = true;
     started = false;
     audio.pause();
@@ -199,6 +205,18 @@ updateVolume();
 const playerPanels = [volumeToggle, more].map(button => ({
     button, panel: document.getElementById(button.getAttribute('aria-controls'))
 }));
+function setPlayerCollapsed(collapsed) {
+    playerPanels.forEach(entry => closePlayerPanel(entry));
+    const active = document.activeElement;
+    if (collapsed && active !== play && active !== playerSize && player.contains(active)) playerSize.focus({preventScroll: true});
+    player.classList.toggle('is-collapsed', collapsed);
+    playerSize.setAttribute('aria-expanded', String(!collapsed));
+    const label = collapsed ? 'Expand player' : 'Collapse player';
+    playerSize.title = label;
+    document.querySelector('#player-size-label').textContent = label;
+    compactProgress.hidden = !collapsed;
+}
+playerSize.addEventListener('click', () => setPlayerCollapsed(!player.classList.contains('is-collapsed')));
 function closePlayerPanel(entry, restoreFocus = false) {
     entry.panel.hidden = true;
     entry.button.setAttribute('aria-expanded', 'false');
