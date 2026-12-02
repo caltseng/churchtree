@@ -60,7 +60,7 @@ Set repository variable `MAIN_BRANCH_AUTOMERGE=false` to pause automatic merges.
 
 ## Contributor/release sequence
 
-1. Create a `codex/` topic branch; preserve unrelated shared-checkout work.
+1. Create a descriptive topic branch; preserve unrelated shared-checkout work.
 2. Run `npm ci`, install Chromium, set the two test environment variables from README.
 3. Run `npm run ci` and review scenario screenshots.
 4. Commit source and tracked generated pages. Push and create/update the PR.

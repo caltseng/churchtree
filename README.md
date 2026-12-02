@@ -193,8 +193,8 @@ not automatically published. Cambodia's latest selected event is 2025-06-28;
 Thailand's supported coverage ends in 2023. Retrieval dates are not event dates.
 These introductory selections are not exhaustive histories or independent
 scholarly approval. Contemporary vulnerable rosters and copied media are excluded.
-Use the [country research skill](.github/skills/country-church-history/SKILL.md)
-and [independent audit companion](.github/skills/country-church-history-audit/SKILL.md)
+Use the [country research skill](.agents/skills/country-church-history/SKILL.md)
+and [independent audit companion](.agents/skills/country-church-history-audit/SKILL.md)
 for further research.
 
 ## Design language and identity
