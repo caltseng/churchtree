@@ -123,12 +123,13 @@ Word Made Fire runs catalog-derived mobile/desktop journeys and one smoke via
 browser for real native-tab visibility, motion and static fallbacks. It does not
 pin colors or asset hashes. Catalog checks cover the reviewed 14-track migration
 inventory, renamed titles and rejected source/reference/URL mismatches.
-CI requires fire checks within 30 seconds and the build/check/core-test step
-within 110 seconds. Live GCS playback remains a separate network-dependent check,
+CI timing limits are defined once in [`scripts/ci-budget.cjs`](scripts/ci-budget.cjs);
+the Fire suites and timed workflow steps use the same checker.
+Live GCS playback remains a separate network-dependent check,
 not a CI dependency.
 
 `npm run test:fire-motion` separately covers the shared Emberline renderer in
-expanded and 56px collapsed players (30-second CI budget). Both sizes retain the
+expanded and 56px collapsed players (using the Fire CI budget). Both sizes retain the
 thin wavering edge and drifting interior embers during eligible playback, freeze
 when paused or inactive, and use static artwork with reduced motion. Desktop and
 mobile-touch compact checks compare actual composited edge/interior frames,

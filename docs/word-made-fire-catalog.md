@@ -73,8 +73,8 @@ cards and the shared player's thumbnail; no live image service is needed.
 
 Run `npm run build`, `npm run check`, `npm run test:fire` and
 `npm run test:fire-motion`. The added Emberline/mobile checks run separately
-with their own 30-second CI gate; the original Fire 30-second and core
-110-second limits and all behavioral checks remain in place. These different
+with their own Fire CI gate; the Fire and core limits are defined in
+[`scripts/ci-budget.cjs`](../scripts/ci-budget.cjs). All behavioral checks remain in place. These different
 suite scopes are not comparable to the earlier combined-suite timings.
 Inspect the generated
 `dist/word-made-fire/` page at desktop and mobile sizes, including keyboard focus,
@@ -171,8 +171,8 @@ same-clock canvas redraw. Visible loading feedback can resize the dock while
 inactive; that geometry redraw is not animation. A focused native-frame
 regression captures the old canvas before resize delivery and the resized
 canvas at the identical clock, then checks exact clock and whole-pixel equality
-over the settled inactive interval. Fire/core/motion CI limits remain 30/110/30
-seconds.
+over the settled inactive interval. Fire/core/motion CI limits use the shared
+budget checker.
 
 Plain cross-origin HTML audio needs no JavaScript fetch, CORS change, proxy,
 backend, Google login, API key or service-account credential. Do not expand
