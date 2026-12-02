@@ -44,8 +44,9 @@ for provenance, but is not published. After changing artwork, run
 then build and run `npm run test:fire`. The generated derivatives
 and their source/output hashes in `assets/word-made-fire/optimized/manifest.json`
 are tracked; the page never segments pixels at startup. Image budgets include
-all song covers and animation layers: home at most 150 KB, Word Made Fire below
-600 KB (decimal bytes). Design studies remain source-only; the selected unchanged
+animation layers: home at most 150 KB and Word Made Fire at most 150 KB before
+scrolling (decimal bytes). Song covers load when their card scrolls into view, so
+they need JavaScript. Design studies remain source-only; the selected unchanged
 Woodland mark publishes at `/assets/brand/main-branch.svg`.
 
 The reader hosts the historical 1647 English text in Schaff's 1919 edition, with

@@ -128,14 +128,22 @@ module.exports = async function visibility(browser, url, audioBytes) {
         if (response.request().resourceType() === 'image') images.push(response);
       });
       await page.goto(url);
-      await page.waitForFunction(() => [...document.images].every((image) => image.complete && image.naturalWidth > 0));
+      await page.waitForFunction(() =>
+        [...document.images].every((image) => !image.getAttribute('src') || (image.complete && image.naturalWidth > 0)),
+      );
       if (mode === 'reduced') {
         const bytes = await Promise.all(images.map(async (response) => (await response.body()).length));
-        assert(bytes.reduce((sum, size) => sum + size, 0) < 600000, 'Fire images stay below 600 KB');
+        assert(bytes.reduce((sum, size) => sum + size, 0) <= 150000, 'Fire images before scrolling stay within 150 KB');
         assert.equal(await page.locator('[data-fire-scene] canvas:visible').count(), 0);
       }
       if (mode === 'no-webgl')
         await page.waitForFunction(() => document.querySelector('[data-effect="pages"]').motionState.error);
+      if (mode !== 'no-js') {
+        await page.locator('.song-card').last().scrollIntoViewIfNeeded();
+        await page.waitForFunction(
+          () => document.querySelector('.song-card:last-of-type .song-artwork')?.naturalWidth > 0,
+        );
+      }
       assert(await page.locator('[data-effect="pages"] img').isVisible());
       if (mode === 'no-js') {
         assert(await page.locator('.song-card h3 a').first().isVisible());

@@ -125,7 +125,8 @@ function selectTrack(index, autoplay = true) {
     ? tracks[index].references.map(FireCatalog.referenceLabel).join('; ')
     : 'Verse reference unconfirmed';
   const artwork = document.querySelector('#player-artwork');
-  artwork.src = card.querySelector('.song-front img').src;
+  const cover = card.querySelector('.song-front img');
+  artwork.src = cover.dataset.src || cover.src;
   artwork.hidden = false;
   document.querySelector('#player-mp3').href = url;
   document.querySelector('#player-source').href = card.querySelector('h3 a').href;
@@ -328,8 +329,12 @@ function updateWaves() {
 }
 const waveObserver = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
-    if (entry.isIntersecting) visibleCards.add(entry.target);
-    else visibleCards.delete(entry.target);
+    if (entry.isIntersecting) {
+      visibleCards.add(entry.target);
+      // Covers load only once their card is on screen to keep the first view light.
+      const cover = entry.target.querySelector('img[data-src]');
+      if (cover) cover.src = cover.dataset.src;
+    } else visibleCards.delete(entry.target);
   });
   updateWaves();
 });

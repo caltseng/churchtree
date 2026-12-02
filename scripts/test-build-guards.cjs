@@ -180,7 +180,7 @@ function checkVersions(directory, siteRoot = directory) {
     if (!/\.(?:html|css)$/.test(file)) continue;
     const text = fs.readFileSync(file, 'utf8');
     const refs = file.endsWith('.html')
-      ? [...text.matchAll(/\b(?:src|href|poster|data-layers)=["']([^"']+)["']/g)]
+      ? [...text.matchAll(/\b(?:src|data-src|href|poster|data-layers)=["']([^"']+)["']/g)]
       : [...text.matchAll(/url\(\s*["']?([^"')\s]+)["']?\s*\)/g)];
     for (const [, ref] of refs) {
       if (/^(?:[a-z][\w+.-]*:|\/\/|#)/i.test(ref)) continue;

@@ -46,38 +46,45 @@
         "source": "assets/brand/word-made-fire.png",
         "sourceSha256": "0d1346f1647e5bb7869ccb8178ca242a52db2151d8c3a1e2c44418e8aa96f417"
       },
+      "mark": {
+        "file": "assets/word-made-fire/optimized/mark.webp",
+        "sha256": "d67810e965bde379fef013fc197c30de3d34196ddb4a3b9c1db2d2ae6f0bf8a6",
+        "bytes": 7052,
+        "source": "assets/brand/word-made-fire.png",
+        "sourceSha256": "0d1346f1647e5bb7869ccb8178ca242a52db2151d8c3a1e2c44418e8aa96f417"
+      },
       "wave-0": {
-        "file": "assets/word-made-fire/optimized/wave-0.png",
-        "sha256": "6a7e04d11369a9f8f7dd08104b1030390214a8d03f192104082e4514b8564a1c",
-        "bytes": 8105,
+        "file": "assets/word-made-fire/optimized/wave-0.webp",
+        "sha256": "62f45cbacc43c60fd857fb411bd0f8845a524db86a7c407ce9c4735e0cf16c56",
+        "bytes": 3316,
         "source": "assets/brand/word-made-fire.png",
         "sourceSha256": "0d1346f1647e5bb7869ccb8178ca242a52db2151d8c3a1e2c44418e8aa96f417"
       },
       "wave-1": {
-        "file": "assets/word-made-fire/optimized/wave-1.png",
-        "sha256": "b6426b7604d016a2c1daf947e340acc42c33c17c14569033635a28e94164519c",
-        "bytes": 7936,
+        "file": "assets/word-made-fire/optimized/wave-1.webp",
+        "sha256": "859d8a1dde549ed7ee6f1563e3bf29d5f6fb3c2786a7dd23eb97f06d7da38941",
+        "bytes": 3316,
         "source": "assets/brand/word-made-fire.png",
         "sourceSha256": "0d1346f1647e5bb7869ccb8178ca242a52db2151d8c3a1e2c44418e8aa96f417"
       },
       "wave-2": {
-        "file": "assets/word-made-fire/optimized/wave-2.png",
-        "sha256": "11e84dd8313794619a1ba303efb613c0c6f50ae493fc43674eaf59e0e7f538ee",
-        "bytes": 6623,
+        "file": "assets/word-made-fire/optimized/wave-2.webp",
+        "sha256": "6938f1d772b09f4cf1a92d24f6c70dcb544802c1a3cb92f3ece88313f534babb",
+        "bytes": 2692,
         "source": "assets/brand/word-made-fire.png",
         "sourceSha256": "0d1346f1647e5bb7869ccb8178ca242a52db2151d8c3a1e2c44418e8aa96f417"
       },
       "wave-3": {
-        "file": "assets/word-made-fire/optimized/wave-3.png",
-        "sha256": "058b4b3c98ade550c3f2fdd2cc0c744609a382265b8d1c81ebbc9f26c8be9094",
-        "bytes": 6795,
+        "file": "assets/word-made-fire/optimized/wave-3.webp",
+        "sha256": "4ffc667ae1a83eaab1078479eb3b3aa7a7992fc1b49b853524b5b0bf2c6087dd",
+        "bytes": 2702,
         "source": "assets/brand/word-made-fire.png",
         "sourceSha256": "0d1346f1647e5bb7869ccb8178ca242a52db2151d8c3a1e2c44418e8aa96f417"
       },
       "base": {
-        "file": "assets/word-made-fire/optimized/base.png",
-        "sha256": "7cdbb85c9bbfdc673d409fb93d600eace8fd09f7bba103728abb012a286fcfdd",
-        "bytes": 16468,
+        "file": "assets/word-made-fire/optimized/base.webp",
+        "sha256": "d8ecb3bdc2cce43ae260fbd1c7ef5dfb8dbcdb0ff63152cf8f5bbca755afd0e0",
+        "bytes": 3424,
         "source": "assets/brand/word-made-fire.png",
         "sourceSha256": "0d1346f1647e5bb7869ccb8178ca242a52db2151d8c3a1e2c44418e8aa96f417"
       }

@@ -15,7 +15,7 @@ require('./verify-public-privacy.cjs')(root);
 for (const file of files(root).filter((n) => n.endsWith('.html') || n.endsWith('.css'))) {
   const text = fs.readFileSync(file, 'utf8');
   const refs = file.endsWith('.html')
-    ? [...text.matchAll(/\b(?:src|href)\s*=\s*["']([^"']+)["']/g)].map((m) => m[1])
+    ? [...text.matchAll(/\b(?:src|data-src|href)\s*=\s*["']([^"']+)["']/g)].map((m) => m[1])
     : [...text.matchAll(/url\(\s*["']?([^\s"')]+)["']?\s*\)/g)].map((m) => m[1]);
   for (const ref of refs) {
     if (/^(?:[a-z][\w+.-]*:|\/\/|#)/i.test(ref)) continue;
