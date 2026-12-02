@@ -1,7 +1,7 @@
 # Word Made Fire catalog editing
 
 Edit `word-made-fire/data.cjs`, not generated pages or bundles. For creating
-lyrics and style prompts, use the [Word Made Fire skill](../.github/skills/word-made-fire/SKILL.md).
+lyrics and style prompts, use the [Word Made Fire skill](../.agents/skills/word-made-fire/SKILL.md).
 
 ## Add or correct a recording
 

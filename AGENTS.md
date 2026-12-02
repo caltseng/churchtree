@@ -2,7 +2,7 @@
 
 ## Deliver changes through pull requests
 
-- Implement changes on a topic branch (use the `codex/` prefix for new branches), not directly on `main`.
+- Implement changes on a descriptive topic branch, not directly on `main`. No runtime-specific prefix is required; keep any prefix your tool already created.
 - A task that changes repository files is not finished with a local commit. Commit the relevant work, push the branch to GitHub, and create a pull request targeting `main` before reporting completion. This is the default workflow and does not require a separate user request to push or open a PR.
 - If an open PR already covers the current branch and task, push the new commits to that PR and update its title or description to reflect the resulting scope. Do not create a duplicate PR for the same branch.
 - Keep unrelated tasks in separate branches and PRs. In this shared checkout, inspect the current branch, working tree and existing PR before making changes; preserve other chats' work and stage only the files belonging to the task.
