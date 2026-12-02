@@ -542,7 +542,7 @@ async function journey(browser, base, mobile = true) {
         await page.keyboard.press('Escape');
         assert(await more.evaluate(element => element === document.activeElement), 'Escape returns focus to overflow icon');
         await more.click();
-        await page.locator('#player-title').click();
+        await page.locator('#player-reference').click();
         assert(!await page.locator('#player-source').isVisible(), 'Outside click dismisses overflow');
         assert(await more.evaluate(element => element === document.activeElement), 'Nonfocusable outside click returns focus');
         await more.click();
