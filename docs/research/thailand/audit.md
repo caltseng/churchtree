@@ -1,7 +1,7 @@
 # Thailand: independent-answer audit and remediation
 
 **2026-11-25 UTC.** Applied the merged
-[country-church-history-audit skill](../../../.github/skills/country-church-history-audit/SKILL.md),
+[country-church-history-audit skill](../../../.agents/skills/country-church-history-audit/SKILL.md),
 foundation skill and required general standards separately to Thailand.
 Foundation [#67](https://github.com/caltseng/churchtree/pull/67) and audit skill
 [#61](https://github.com/caltseng/churchtree/pull/61) were merged first.

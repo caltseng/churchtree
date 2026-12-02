@@ -44,8 +44,9 @@ for provenance, but is not published. After changing artwork, run
 then build and run `npm run test:fire`. The generated derivatives
 and their source/output hashes in `assets/word-made-fire/optimized/manifest.json`
 are tracked; the page never segments pixels at startup. Image budgets include
-all song covers and animation layers: home at most 150 KB, Word Made Fire below
-600 KB (decimal bytes). Design studies remain source-only; the selected unchanged
+animation layers: home at most 150 KB and Word Made Fire at most 150 KB before
+scrolling (decimal bytes). Song covers load when their card scrolls into view, so
+they need JavaScript. Design studies remain source-only; the selected unchanged
 Woodland mark publishes at `/assets/brand/main-branch.svg`.
 
 The reader hosts the historical 1647 English text in Schaff's 1919 edition, with
@@ -60,10 +61,9 @@ in a mobile reading sheet or a resizable desktop panel. The Catholic Church's
 
 ## Design prototypes
 
-The standalone [Pink Foundation concepts](prototypes/pink-foundation/README.md)
-include two editable redesigns, original-site photographs and credited excerpts,
-and an interactive flower explorer. They are source-only and are not published
-by the Main Branch build. Their README covers previewing and editing.
+The standalone Pink Foundation concepts live on the
+[`codex/pink-foundation-prototype`](https://github.com/caltseng/churchtree/tree/codex/pink-foundation-prototype/prototypes/pink-foundation)
+branch. They are not part of the Main Branch build.
 
 ## Run and test
 
@@ -118,22 +118,17 @@ script digests and pass/fail results alongside elapsed wall time. Consolidated
 and original suites have different test sets: report their suite-time change as
 an **unmatched** comparison, not a speedup for identical tests.
 
-Word Made Fire runs catalog-derived mobile/desktop journeys and one smoke via
-`npm run test:fire`, also included in `test:core`. The smoke shares the journey's
-browser for real native-tab visibility, motion and static fallbacks. It does not
-pin colors or asset hashes. Catalog checks cover the reviewed 14-track migration
-inventory, renamed titles and rejected source/reference/URL mismatches.
-CI requires fire checks within 30 seconds and the build/check/core-test step
-within 110 seconds. Live GCS playback remains a separate network-dependent check,
-not a CI dependency.
-
-`npm run test:fire-motion` separately covers the shared Emberline renderer in
-expanded and 56px collapsed players (30-second CI budget). Both sizes retain the
-thin wavering edge and drifting interior embers during eligible playback, freeze
-when paused or inactive, and use static artwork with reduced motion. Desktop and
-mobile-touch compact checks compare actual composited edge/interior frames,
-saved in `.tmp/browser-check/fire-collapsed-*.png`, and preserve playback and
-renderer identity across size changes.
+Word Made Fire runs catalog-derived player/filter journeys, responsive layout
+smokes, native-tab visibility and static fallbacks via `npm run test:fire`, also
+included in `test:core`. Counts and titles follow the catalog, not a curated
+inventory. Motion coverage checks that the canvas draws during playback and
+freezes when hidden, without pinning renderer geometry or pixel colors.
+CI timing limits are defined once in [`scripts/ci-budget.cjs`](scripts/ci-budget.cjs);
+the Fire suites and timed workflow steps use the same checker.
+`npm run test:fire-motion` remains a focused visibility/fallback
+entry point; CI does not repeat those checks separately.
+`npm run test:fire-real-media` explicitly opts into network-dependent live GCS
+playback; the normal Fire suite always uses local media fixtures.
 
 `npm run ci` builds the artifact, checks JavaScript/JSON syntax, validates data and
 local asset references, and runs model, failure-guard, desktop, mobile, reader and
@@ -198,8 +193,8 @@ not automatically published. Cambodia's latest selected event is 2025-06-28;
 Thailand's supported coverage ends in 2023. Retrieval dates are not event dates.
 These introductory selections are not exhaustive histories or independent
 scholarly approval. Contemporary vulnerable rosters and copied media are excluded.
-Use the [country research skill](.github/skills/country-church-history/SKILL.md)
-and [independent audit companion](.github/skills/country-church-history-audit/SKILL.md)
+Use the [country research skill](.agents/skills/country-church-history/SKILL.md)
+and [independent audit companion](.agents/skills/country-church-history-audit/SKILL.md)
 for further research.
 
 ## Design language and identity

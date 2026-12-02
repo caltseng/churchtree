@@ -24,17 +24,30 @@ const compactProgress = document.querySelector('#player-compact-progress');
 const status = document.querySelector('#player-status');
 const retry = document.querySelector('#player-retry');
 const tracks = cards.filter((card) => card.element.querySelector('[data-audio-url]'));
+const elapsed = document.querySelector('#player-elapsed');
+const durationLabel = document.querySelector('#player-duration');
+const queueLabel = document.querySelector('#player-queue');
+const libraryOrder = tracks.map((_, index) => index);
 let current = -1,
   selection = 0,
   failed = false,
-  started = false;
-let queue = tracks.map((_, index) => index),
-  queueMode = 'Library order';
+  started = false,
+  queue = libraryOrder,
+  shuffled = false;
 const playIcon = '<path d="M7 4v16l14-8z" fill="currentColor"/>';
 const pauseIcon = '<path d="M8 4v16M16 4v16" fill="none" stroke="currentColor" stroke-width="4"/>';
 function playbackStatus(message, quiet = false) {
   status.textContent = message;
   status.classList.toggle('sr-only', quiet);
+}
+function label(element, text, name = text) {
+  element.setAttribute('aria-label', name);
+  element.title = text;
+}
+function setPlayIcon(button, playing, name = '') {
+  const action = playing ? 'Pause' : 'Play';
+  label(button, action, action + name);
+  button.querySelector('svg').innerHTML = playing ? pauseIcon : playIcon;
 }
 function clock(seconds) {
   const time = Number.isFinite(seconds) ? Math.max(0, Math.floor(seconds)) : 0;
@@ -42,37 +55,29 @@ function clock(seconds) {
 }
 function updateProgress() {
   const duration = Number.isFinite(audio.duration) ? audio.duration : 0;
+  const text = clock(audio.currentTime) + ' of ' + clock(duration);
   compactProgress.max = duration || 1;
   compactProgress.value = audio.currentTime;
-  compactProgress.setAttribute('aria-valuetext', clock(audio.currentTime) + ' of ' + clock(duration));
+  compactProgress.setAttribute('aria-valuetext', text);
   seek.max = String(duration);
   seek.value = String(audio.currentTime);
   seek.disabled = !duration || failed;
-  seek.setAttribute('aria-valuetext', clock(audio.currentTime) + ' of ' + clock(duration));
-  document.querySelector('#player-elapsed').textContent = clock(audio.currentTime);
-  document.querySelector('#player-duration').textContent = clock(duration);
+  seek.setAttribute('aria-valuetext', text);
+  elapsed.textContent = clock(audio.currentTime);
+  durationLabel.textContent = clock(duration);
 }
 function updateControls() {
   const playing = started && !audio.paused && !audio.ended;
   play.disabled = current < 0;
-  play.setAttribute('aria-label', playing ? 'Pause' : 'Play');
-  play.title = playing ? 'Pause' : 'Play';
-  play.querySelector('svg').innerHTML = playing ? pauseIcon : playIcon;
+  setPlayIcon(play, playing);
   const position = queue.indexOf(current);
   previous.disabled = position <= 0;
   next.disabled = position < 0 || position === queue.length - 1;
-  const queueLabel = document.querySelector('#player-queue');
   queueLabel.textContent = current < 0 ? '' : position + 1 + '/' + queue.length;
+  const order = shuffled ? 'shuffled' : 'ordered';
   queueLabel.setAttribute(
     'aria-label',
-    current < 0
-      ? 'No song selected'
-      : 'Song ' +
-          (position + 1) +
-          ' of ' +
-          queue.length +
-          ', ' +
-          (queueMode === 'Library order' ? 'ordered library' : 'shuffled library'),
+    current < 0 ? 'No song selected' : `Song ${position + 1} of ${queue.length}, ${order} library`,
   );
   tracks.forEach((card, index) => {
     const button = card.element.querySelector('[data-audio-url]');
@@ -80,42 +85,32 @@ function updateControls() {
     card.element.classList.toggle('current-song', active);
     if (active) button.setAttribute('aria-current', 'true');
     else button.removeAttribute('aria-current');
-    const action = active && playing ? 'Pause' : 'Play';
-    button.setAttribute('aria-label', action + ': ' + button.dataset.title);
-    button.title = action;
-    button.querySelector('svg').innerHTML = active && playing ? pauseIcon : playIcon;
+    setPlayIcon(button, active && playing, ': ' + button.dataset.title);
   });
+}
+function resetPlayback(failure = false) {
+  selection++;
+  started = false;
+  failed = failure;
+  retry.hidden = !failure;
+  audio.pause();
 }
 function playbackFailure(message) {
   setPlayerCollapsed(false);
-  failed = true;
-  started = false;
-  audio.pause();
+  resetPlayback(true);
   playbackStatus(message);
-  retry.hidden = false;
   updateProgress();
   updateControls();
 }
 function startPlayback() {
-  const token = ++selection;
-  failed = false;
-  started = false;
-  retry.hidden = true;
-  playbackStatus('Loading audio...');
-  updateControls();
-  audio
-    .play()
-    .then(() => {
-      if (token !== selection || audio.paused) return;
-      started = true;
-      playbackStatus('Playing', true);
-      updateControls();
-    })
-    .catch((error) => {
-      // A superseded play() rejects when a different song is selected.
-      if (token !== selection) return;
-      playbackFailure(error.name === 'NotAllowedError' ? 'Playback blocked. Retry to play.' : 'Audio unavailable.');
-    });
+  if (failed) audio.load();
+  resetPlayback();
+  const token = selection;
+  audio.play().catch((error) => {
+    // A superseded play() rejects when a different song is selected.
+    if (token !== selection) return;
+    playbackFailure(error.name === 'NotAllowedError' ? 'Playback blocked. Retry to play.' : 'Audio unavailable.');
+  });
 }
 function selectTrack(index, autoplay = true) {
   if (index < 0 || index >= tracks.length) return;
@@ -123,18 +118,15 @@ function selectTrack(index, autoplay = true) {
   const button = card.querySelector('[data-audio-url]');
   const url = button.dataset.audioUrl;
   if (url !== FireCatalog.audioUrl(button.dataset.songId)) throw Error('Unsafe audio URL');
-  selection++;
-  audio.pause();
+  resetPlayback();
   current = index;
-  started = false;
-  failed = false;
-  retry.hidden = true;
   document.querySelector('#player-title').textContent = button.dataset.title;
   document.querySelector('#player-reference').textContent = tracks[index].references.length
     ? tracks[index].references.map(FireCatalog.referenceLabel).join('; ')
     : 'Verse reference unconfirmed';
   const artwork = document.querySelector('#player-artwork');
-  artwork.src = card.querySelector('.song-front img').src;
+  const cover = card.querySelector('.song-front img');
+  artwork.src = cover.dataset.src || cover.src;
   artwork.hidden = false;
   document.querySelector('#player-mp3').href = url;
   document.querySelector('#player-source').href = card.querySelector('h3 a').href;
@@ -145,43 +137,29 @@ function selectTrack(index, autoplay = true) {
   updateControls();
   if (autoplay) startPlayback();
 }
-function initializeSelection() {
-  if (current < 0 && tracks.length) selectTrack(Math.floor(Math.random() * tracks.length), false);
-}
 function togglePlayback() {
   if (current < 0) return;
-  if (audio.paused) {
-    if (failed) audio.load();
-    startPlayback();
-  } else {
-    selection++;
-    audio.pause();
-    started = false;
-    if (!failed) playbackStatus('Paused', true);
-    updateControls();
-  }
+  if (audio.paused) startPlayback();
+  else resetPlayback();
 }
-function startQueue(shuffle) {
-  queue = tracks.map((_, index) => index);
+function startQueue(shuffle, index) {
+  queue = [...libraryOrder];
   if (shuffle) {
-    for (let index = queue.length - 1; index > 0; index--) {
-      const other = Math.floor(Math.random() * (index + 1));
-      [queue[index], queue[other]] = [queue[other], queue[index]];
+    for (let i = queue.length - 1; i > 0; i--) {
+      const other = Math.floor(Math.random() * (i + 1));
+      [queue[i], queue[other]] = [queue[other], queue[i]];
     }
   }
-  queueMode = shuffle ? 'Shuffled library' : 'Library order';
-  selectTrack(queue[0]);
+  shuffled = shuffle;
+  selectTrack(index ?? queue[0]);
 }
-const libraryActions = document.querySelector('#library-actions');
-libraryActions.hidden = false;
+document.querySelector('#library-actions').hidden = false;
 document.querySelector('#play-all').addEventListener('click', () => startQueue(false));
 document.querySelector('#shuffle').addEventListener('click', () => startQueue(true));
 play.addEventListener('click', togglePlayback);
 previous.addEventListener('click', () => selectTrack(queue[queue.indexOf(current) - 1]));
 next.addEventListener('click', () => selectTrack(queue[queue.indexOf(current) + 1]));
 retry.addEventListener('click', () => {
-  selection++;
-  audio.load();
   startPlayback();
   play.focus({ preventScroll: true });
 });
@@ -192,14 +170,12 @@ seek.addEventListener('input', () => {
 function updateVolume() {
   const muted = audio.muted || audio.volume === 0;
   volume.value = String(audio.volume);
-  mute.setAttribute('aria-label', muted ? 'Unmute' : 'Mute');
-  mute.title = muted ? 'Unmute' : 'Mute';
+  label(mute, muted ? 'Unmute' : 'Mute');
   mute.setAttribute('aria-pressed', String(muted));
   const icon = 'm11 4-6 5H2v6h3l6 5z' + (muted ? 'M16 8l6 8M22 8l-6 8' : 'M15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14');
   mute.querySelector('path').setAttribute('d', icon);
   volumeToggle.querySelector('path').setAttribute('d', icon);
-  volumeToggle.setAttribute('aria-label', muted ? 'Adjust volume (muted)' : 'Adjust volume');
-  volumeToggle.title = muted ? 'Adjust volume (muted)' : 'Adjust volume';
+  label(volumeToggle, muted ? 'Adjust volume (muted)' : 'Adjust volume');
   volume.setAttribute('aria-valuetext', Math.round(audio.volume * 100) + '%' + (muted ? ', muted' : ''));
 }
 volume.addEventListener('input', () => {
@@ -258,16 +234,6 @@ for (const entry of playerPanels) {
       closePlayerPanel(entry);
   });
 }
-document.addEventListener('pointerdown', (event) => {
-  playerPanels.forEach((entry) => {
-    if (entry.panel.hidden || entry.panel.contains(event.target) || entry.button.contains(event.target)) return;
-    const restoreFocus =
-      entry.panel.contains(document.activeElement) &&
-      !event.target.closest('a[href], button, input, select, textarea, [tabindex]');
-    if (restoreFocus) event.preventDefault();
-    closePlayerPanel(entry, restoreFocus);
-  });
-});
 document.addEventListener('focusin', (event) => {
   playerPanels.forEach((entry) => {
     if (!entry.panel.contains(event.target) && !entry.button.contains(event.target)) closePlayerPanel(entry);
@@ -283,8 +249,6 @@ audio.addEventListener('play', () => {
 audio.addEventListener('playing', () => {
   if (audio.paused || audio.readyState < 3) return;
   started = true;
-  failed = false;
-  retry.hidden = true;
   playbackStatus('Playing', true);
   updateControls();
 });
@@ -341,6 +305,14 @@ filterPanel.addEventListener('keydown', (event) => {
   filterToggle.focus();
 });
 document.addEventListener('pointerdown', (event) => {
+  playerPanels.forEach((entry) => {
+    if (entry.panel.hidden || entry.panel.contains(event.target) || entry.button.contains(event.target)) return;
+    const restoreFocus =
+      entry.panel.contains(document.activeElement) &&
+      !event.target.closest('a[href], button, input, select, textarea, [tabindex]');
+    if (restoreFocus) event.preventDefault();
+    closePlayerPanel(entry, restoreFocus);
+  });
   if (!event.target.closest('.fire-dock')) setFiltersOpen(false);
   for (const [element, closeDetails] of detailClosers) {
     if (!element.contains(event.target)) closeDetails();
@@ -357,8 +329,12 @@ function updateWaves() {
 }
 const waveObserver = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
-    if (entry.isIntersecting) visibleCards.add(entry.target);
-    else visibleCards.delete(entry.target);
+    if (entry.isIntersecting) {
+      visibleCards.add(entry.target);
+      // Covers load only once their card is on screen to keep the first view light.
+      const cover = entry.target.querySelector('img[data-src]');
+      if (cover) cover.src = cover.dataset.src;
+    } else visibleCards.delete(entry.target);
   });
   updateWaves();
 });
@@ -445,13 +421,9 @@ for (const card of cards) {
     button.addEventListener('click', () => {
       const index = tracks.indexOf(card);
       if (index === current) togglePlayback();
-      else {
-        queue = tracks.map((_, trackIndex) => trackIndex);
-        queueMode = 'Library order';
-        selectTrack(index);
-      }
+      else startQueue(false, index);
     });
   }
 }
-initializeSelection();
+if (tracks.length) selectTrack(Math.floor(Math.random() * tracks.length), false);
 filterSongs();

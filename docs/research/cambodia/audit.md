@@ -1,7 +1,7 @@
 # Cambodia: independent-answer audit and remediation
 
 **2026-11-25 UTC.** Applied the merged
-[country-church-history-audit skill](../../../.github/skills/country-church-history-audit/SKILL.md),
+[country-church-history-audit skill](../../../.agents/skills/country-church-history-audit/SKILL.md),
 its foundation skill and required general standards. Cambodia foundation
 [#66](https://github.com/caltseng/churchtree/pull/66) was merged before this pass;
 the audit skill was already merged in

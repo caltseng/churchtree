@@ -12,10 +12,22 @@ syntax/data/assets, and runs the scenario suites. A main-only deploy job depends
 that success and publishes the exact uploaded artifact through `github-pages`.
 PR builds never deploy. Only website assets and generated data go into the artifact;
 research notes, scripts, docs and repository metadata do not.
-Country and U.S. checks have separate timed CI steps, each with a 40-second
-budget including its data tests. `npm run test:core` runs the other suites;
+Country and U.S. checks have separate timed CI steps sharing the data-suite
+budget, including their data tests. All timing limits live in
+[`scripts/ci-budget.cjs`](../scripts/ci-budget.cjs), also used by the Fire suites.
+`npm run test:core` runs the other suites;
 `npm test` and `npm run ci` still include every suite. Hosted timings are the
 budget evidence; shared-machine browser timings are not equivalent.
+
+Chromium is cached in `~/.cache/ms-playwright` by runner OS, architecture and the
+installed, locked Playwright version, without fallback keys. Both cold and warm
+runs use `playwright install chromium`: a hit verifies the installed browsers
+without downloading them again. The pinned hosted runner supplies the native
+libraries, so CI does not repeat `install --with-deps` and its apt update on every
+run. The full Chromium/channel selection is unchanged; this does not substitute
+system Chrome or headless shell for tests that require Chromium. The warm install
+is timed with the Chromium budget; compare whole-job times from GitHub's job
+timestamps, including cache restore/save and post-job steps.
 
 The runner is pinned to Ubuntu 24.04. The first hosted run demonstrated why: the
 moving ubuntu-latest image had become 26.04, unsupported by the pinned Playwright.
@@ -48,7 +60,7 @@ Set repository variable `MAIN_BRANCH_AUTOMERGE=false` to pause automatic merges.
 
 ## Contributor/release sequence
 
-1. Create a `codex/` topic branch; preserve unrelated shared-checkout work.
+1. Create a descriptive topic branch; preserve unrelated shared-checkout work.
 2. Run `npm ci`, install Chromium, set the two test environment variables from README.
 3. Run `npm run ci` and review scenario screenshots.
 4. Commit source and tracked generated pages. Push and create/update the PR.

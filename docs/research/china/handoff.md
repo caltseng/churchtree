@@ -5,8 +5,8 @@ already implements `/china-history/`; the earlier handoff's future-only claim
 was stale. The expanded packet stays under `docs/research/china/`, outside
 `data/sets/` and public allowlists. This work neither redesigns the renderer
 nor automatically imports the additional research.
-Use [country-church-history](../../../.github/skills/country-church-history/SKILL.md)
-and its [audit companion](../../../.github/skills/country-church-history-audit/SKILL.md).
+Use [country-church-history](../../../.agents/skills/country-church-history/SKILL.md)
+and its [audit companion](../../../.agents/skills/country-church-history-audit/SKILL.md).
 
 ## What is ready and what is not
 

@@ -1,7 +1,7 @@
 # Research-to-timeline handoff
 
 This assignment separately authorizes public selection, unlike the default
-research-only [skill](../../../.github/skills/country-church-history/SKILL.md).
+research-only [skill](../../../.agents/skills/country-church-history/SKILL.md).
 Use the [coverage standard](../../spec/historical-coverage-standard.md),
 [audit checklist](../../spec/data-audit-checklist.md) and
 [data model](../../architecture/data-model.md). Writer review is not the

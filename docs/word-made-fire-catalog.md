@@ -1,7 +1,7 @@
 # Word Made Fire catalog editing
 
 Edit `word-made-fire/data.cjs`, not generated pages or bundles. For creating
-lyrics and style prompts, use the [Word Made Fire skill](../.github/skills/word-made-fire/SKILL.md).
+lyrics and style prompts, use the [Word Made Fire skill](../.agents/skills/word-made-fire/SKILL.md).
 
 ## Add or correct a recording
 
@@ -72,11 +72,15 @@ cards and the shared player's thumbnail; no live image service is needed.
 
 ## Rebuild and inspect
 
-Run `npm run build`, `npm run check`, `npm run test:fire` and
-`npm run test:fire-motion`. The added Emberline/mobile checks run separately
-with their own 30-second CI gate; the original Fire 30-second and core
-110-second limits and all behavioral checks remain in place. These different
-suite scopes are not comparable to the earlier combined-suite timings.
+Run `npm run build`, `npm run check` and `npm run test:fire`.
+The Fire suite includes player/filter journeys, responsive compact-player
+smokes and a canvas-draw/native-hidden-tab check with static fallbacks.
+`npm run test:fire-motion` runs just the visibility/fallback subset.
+Fire and core CI limits use [`scripts/ci-budget.cjs`](../scripts/ci-budget.cjs).
+The simplified suite removes
+duplicated journeys, curated inventory pins, validator mutations and detailed
+renderer raster/observer assertions; its timings are not matched-workload
+comparisons with earlier suites.
 Inspect the generated
 `dist/word-made-fire/` page at desktop and mobile sizes, including keyboard focus,
 book/reference/style filters, empty/reset states, artwork notes, reduced motion
@@ -91,11 +95,11 @@ Wider layouts retain the auto-fitting grid.
 Build-time validation rejects malformed or duplicate IDs, unsafe URLs, invalid
 references, ambiguous mappings and broken artwork provenance. The browser suite
 uses local media fixtures; it does not prove live GCS availability.
-For fresh-context real-media checks, run `FIRE_REAL_MEDIA=1 npm run test:fire`
-(set the environment variable using your shell's syntax). This exercises the
-first mouse, keyboard and touch gesture without browser muting or autoplay
-overrides, and verifies advancing media time, switching, ordered ended
-advancement and shuffled navigation. Set `FIRE_PUBLIC_BASE=https://main-branch.com`
+For fresh-context real-media checks, run `npm run test:fire-real-media`.
+This exercises representative first mouse, keyboard and touch gestures without
+browser muting or autoplay overrides, and verifies advancing media time and
+switching. Ordered ended advancement and shuffled navigation use fixtures in
+the normal suite. Set `FIRE_PUBLIC_BASE=https://main-branch.com`
 as well to verify the published page instead of the local build.
 
 ## Direct playback and hosting
@@ -175,13 +179,9 @@ It shares the site motion scheduler, runs at most 30 fps with at most 110 points
 error and source changes stop it. Hidden documents freeze it, and reduced
 motion (including preference changes) uses a static edge and glow instead.
 Neither fallback nor decoration changes playback, queue state or controls.
-Motion freeze checks first await dock/scene ResizeObserver delivery and the
-same-clock canvas redraw. Visible loading feedback can resize the dock while
-inactive; that geometry redraw is not animation. A focused native-frame
-regression captures the old canvas before resize delivery and the resized
-canvas at the identical clock, then checks exact clock and whole-pixel equality
-over the settled inactive interval. Fire/core/motion CI limits remain 30/110/30
-seconds.
+The browser smoke checks observable drawing and native hidden-tab freezing,
+not ResizeObserver ordering, precise ribbon geometry or per-color pixel counts.
+Detailed visual appearance still needs manual desktop/mobile inspection.
 
 Plain cross-origin HTML audio needs no JavaScript fetch, CORS change, proxy,
 backend, Google login, API key or service-account credential. Do not expand
