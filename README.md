@@ -118,23 +118,17 @@ script digests and pass/fail results alongside elapsed wall time. Consolidated
 and original suites have different test sets: report their suite-time change as
 an **unmatched** comparison, not a speedup for identical tests.
 
-Word Made Fire runs catalog-derived mobile/desktop journeys and one smoke via
-`npm run test:fire`, also included in `test:core`. The smoke shares the journey's
-browser for real native-tab visibility, motion and static fallbacks. It does not
-pin colors or asset hashes. Catalog checks cover the reviewed 14-track migration
-inventory, renamed titles and rejected source/reference/URL mismatches.
+Word Made Fire runs catalog-derived player/filter journeys, responsive layout
+smokes, native-tab visibility and static fallbacks via `npm run test:fire`, also
+included in `test:core`. Counts and titles follow the catalog, not a curated
+inventory. Motion coverage checks that the canvas draws during playback and
+freezes when hidden, without pinning renderer geometry or pixel colors.
 CI timing limits are defined once in [`scripts/ci-budget.cjs`](scripts/ci-budget.cjs);
 the Fire suites and timed workflow steps use the same checker.
-Live GCS playback remains a separate network-dependent check,
-not a CI dependency.
-
-`npm run test:fire-motion` separately covers the shared Emberline renderer in
-expanded and 56px collapsed players (using the Fire CI budget). Both sizes retain the
-thin wavering edge and drifting interior embers during eligible playback, freeze
-when paused or inactive, and use static artwork with reduced motion. Desktop and
-mobile-touch compact checks compare actual composited edge/interior frames,
-saved in `.tmp/browser-check/fire-collapsed-*.png`, and preserve playback and
-renderer identity across size changes.
+`npm run test:fire-motion` remains a focused visibility/fallback
+entry point; CI does not repeat those checks separately.
+`npm run test:fire-real-media` explicitly opts into network-dependent live GCS
+playback; the normal Fire suite always uses local media fixtures.
 
 `npm run ci` builds the artifact, checks JavaScript/JSON syntax, validates data and
 local asset references, and runs model, failure-guard, desktop, mobile, reader and
