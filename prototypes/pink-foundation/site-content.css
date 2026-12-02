@@ -81,12 +81,15 @@
 .newsletter-information p { font-size: 14px; line-height: 1.8; max-width: 430px; margin: 14px 0; }
 .newsletter-information .source-note { margin: 18px 0 0; font-size: 12px; }
 .newsletter-information .text-link { display: flex; width: fit-content; margin-top: 12px; }
-.futures .foundation-footer { display: block; padding: 44px 6%; }
-.footer-top { display: flex; align-items: center; justify-content: space-between; gap: 30px; padding-bottom: 34px; border-bottom: 1px solid #532d3d30; }
-.footer-top > p { font: 20px/1.5 Georgia,serif; }
-.footer-links { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-items: start; gap: 32px; padding-top: 26px; }
-.footer-group { min-width: 0; border-top: 1px solid #532d3d40; }
-.footer-group > summary { cursor: pointer; min-height: 54px; padding: 16px 0; }
+.futures .foundation-footer { display: grid; grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); align-items: start; gap: 8px 24px; padding: 20px 6%; }
+.foundation-footer .brand-logo img { width: 48px; height: 48px; }
+.footer-top { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 12px; border-bottom: 1px solid #532d3d30; }
+.footer-top > p { font: 18px/1.4 Georgia,serif; max-width: 480px; }
+.footer-top > .text-link { min-height: 44px; padding-block: 6px; gap: 12px; }
+.footer-top > .text-link span, .reader-related .text-link span { font-size: 20px; line-height: 1; }
+.footer-links { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-items: start; gap: 16px; }
+.footer-group { min-width: 0; }
+.footer-group > summary { cursor: pointer; min-height: 44px; padding: 10px 0; }
 .footer-group > summary::marker { color: var(--pink); }
 .footer-group > summary > h2 { display: inline; font-size: 14px; margin: 0; }
 .footer-group > summary:hover { color: var(--pink); }
@@ -96,7 +99,9 @@
 .footer-link:hover, .social-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .social-links { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 26px; }
 .social-links a { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; line-height: 1.6; }
-.footer-bottom { display: flex; justify-content: space-between; align-items: start; gap: 25px; padding-top: 24px; margin-top: 22px; border-top: 1px solid #532d3d30; font-size: 11px; line-height: 1.8; }
+.foundation-footer > .social-links { justify-content: end; gap: 0 16px; margin: 0; }
+.footer-bottom { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 16px; padding-top: 8px; border-top: 1px solid #532d3d30; font-size: 11px; line-height: 1.8; }
+[data-footer-source] { display: flex; flex-wrap: wrap; align-items: center; column-gap: 4px; }
 [data-footer-source] a { text-decoration: underline; text-underline-offset: 3px; display: inline-block; padding-block: 10px; min-height: 44px; }
 .site-info { max-width: 560px; }
 .site-info summary { cursor: pointer; min-height: 44px; padding-block: 4px; }
@@ -138,9 +143,9 @@
 .article-photo-grid { display: grid; gap: 24px; }
 .article-photo-grid figure { margin: 0; }
 .article-photo-grid img { width: 100%; height: auto; max-height: 530px; object-fit: contain; background: #ece8d9; }
-.reader-related { padding: 42px 6%; border-top: 1px solid #532d3d30; background: #ebe8da; }
-.reader-related > div { display: flex; gap: 20px 40px; flex-wrap: wrap; margin-top: 18px; }
-.reader-related .text-link { min-height: 44px; line-height: 1.6; }
+.reader-related { padding: 18px 6%; border-top: 1px solid #532d3d30; background: #ebe8da; }
+.reader-related > div { display: flex; gap: 0 24px; flex-wrap: wrap; margin-top: 8px; }
+.reader-related .text-link { min-height: 44px; max-width: 100%; padding-block: 6px; gap: 12px; line-height: 1.5; }
 .reading-download { margin-top: 25px; }
 .brand-asset-preview { padding: 25px; background: #eee4d5; display: flex; align-items: center; gap: 35px; margin-bottom: 35px; line-height: 1.8; }
 .brand-asset-preview img { width: 120px; height: 120px; }
@@ -156,6 +161,8 @@
 .photo-dialog .dialog-close { width: 44px; height: 44px; top: 8px; right: 12px; }
 @media(max-width:1100px) {
   .futures .site-nav .primary-links { gap: 18px; }
+  .futures .foundation-footer { grid-template-columns: 1fr; padding-block: 16px; }
+  .foundation-footer > .social-links { justify-content: start; }
   .foundation-context { grid-template-columns: 1fr; gap: 38px; }
   .place-card { grid-template-columns: 180px minmax(0,1fr); max-width: 800px; }
   #club-preview, .club-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -202,11 +209,13 @@
   .futures .news-card:first-child .library-source-photo { width: 100%; aspect-ratio: 3 / 2; margin-bottom: 18px; }
   .futures .news-card:first-child > strong { font-size: 29px; }
   .photo-card > span { font-size: 11px; align-items: start; }
-  .footer-top { align-items: start; flex-wrap: wrap; gap: 24px; }
-  .footer-top > p { font-size: 18px; }
-  .footer-links { grid-template-columns: 1fr; gap: 0; }
-  .footer-bottom { display: block; }
-  .site-info { margin-top: 20px; }
+  .futures .foundation-footer { grid-template-columns: 1fr; padding-block: 16px; }
+  .footer-top { display: grid; grid-template-columns: 48px minmax(0,1fr); gap: 0 14px; }
+  .footer-top > .brand-logo { grid-row: 1 / span 2; align-self: start; }
+  .footer-top > p { font-size: 16px; }
+  .footer-top > .text-link { grid-column: 2; justify-self: start; }
+  .footer-links { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 16px; }
+  .foundation-footer > .social-links { justify-content: start; }
   .reader-breadcrumb { padding-top: 20px; }
   .reader-heading { padding-block: 24px 20px; }
   .reader-heading h1 { font-size: 36px; letter-spacing: -1px; margin-block: 16px; }
@@ -221,7 +230,7 @@
   .reading-section h2 { font-size: 30px; }
   .reading-section > p { font-size: 16px; }
   .brand-asset-preview { gap: 20px; padding: 18px; flex-wrap: wrap; }
-  .reader-related > div { gap: 14px 24px; }
+  .reader-related > div { column-gap: 16px; }
 }
 @media(max-width:600px) {
   .reader-layout .club-grid { grid-template-columns: 1fr; }
@@ -241,7 +250,6 @@
   .place-card img { max-width: 170px; }
   .club-grid, #club-preview { grid-template-columns: 1fr; }
   .club-photo { height: 180px; }
-  .footer-links { grid-template-columns: 1fr; }
 }
 @media(prefers-reduced-motion:reduce) {
   .photo-card > img { transition: none; }

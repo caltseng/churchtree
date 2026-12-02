@@ -243,6 +243,31 @@ async function main() {
       await key('Home');
     }
   }
+  async function verifyCompactFooter(width) {
+    assert.equal(await evaluate(`document.querySelector('.footer-top > p').textContent`), 'Every child deserves the chance to live a happy, healthy and successful life.', 'Footer mission retains its exact wording without a forced line break');
+    const layout = await evaluate(`(async () => {
+      await new Promise(requestAnimationFrame); await new Promise(requestAnimationFrame);
+      const footer = document.querySelector('.foundation-footer');
+      const related = document.querySelector('.reader-related');
+      const rect = footer.getBoundingClientRect();
+      const top = related.getBoundingClientRect().top + scrollY;
+      return {
+        footer: rect.height, related: related.getBoundingClientRect().height,
+        relatedTargets: [...related.querySelectorAll('a')].map(link => link.getBoundingClientRect().height),
+        smallTargets: [...footer.querySelectorAll('a, summary')].filter(el => el.checkVisibility() && el.getBoundingClientRect().height < 43.9).map(el => el.textContent.trim()),
+        overflow: document.documentElement.scrollWidth > innerWidth,
+        bounds: {x:0,y:Math.floor(top),width:innerWidth,height:Math.ceil(rect.bottom + scrollY) - Math.floor(top),scale:1}
+      };
+    })()`);
+    const maximum = width > 760 ? 280 : width > 360 ? 520 : 560;
+    assert(layout.footer <= maximum, `Closed footer stays compact at ${width}: ${JSON.stringify(layout)}`);
+    assert(layout.related <= 110 && layout.relatedTargets.every(height => height >= 44 && height <= 45), `Related links avoid oversized arrow line boxes at ${width}: ${JSON.stringify(layout)}`);
+    assert.deepEqual(layout.smallTargets, [], `Compact footer preserves 44px touch targets at ${width}`);
+    assert(!layout.overflow, `Compact footer does not overflow at ${width}`);
+    const screenshot = await cdp('Page.captureScreenshot', { format:'png', captureBeyondViewport:true, clip:layout.bounds });
+    await fs.writeFile(path.join(output, `compact-footer-${width}.png`), Buffer.from(screenshot.data,'base64'));
+    console.log(`Footer ${width}px: ${Math.round(layout.footer)}px; related strip ${Math.round(layout.related)}px; 44px targets preserved.`);
+  }
   async function verifyReader(width) {
     const records = [...Object.entries(content.pages), ...content.news.map(item => [item.id, item])];
     for (const [id, record] of records) {
@@ -270,6 +295,13 @@ async function main() {
         const screenshot = await cdp('Page.captureScreenshot', { format: 'png' });
         await fs.writeFile(path.join(output, `reader-${id}-${width}.png`), Buffer.from(screenshot.data, 'base64'));
       }
+    }
+    await navigate('explore.html#life-skills');
+    await verifyCompactFooter(width);
+    if (width === 844) {
+      await cdp('Emulation.setDeviceMetricsOverride', { width:830, height:824, deviceScaleFactor:1, mobile:false });
+      await verifyCompactFooter(830);
+      await cdp('Emulation.setDeviceMetricsOverride', { width:844, height:390, deviceScaleFactor:1, mobile:false });
     }
     await navigate('explore.html#clubs');
     await evaluate(`document.querySelector('.skip-link').focus()`);
