@@ -11,7 +11,7 @@ const books = [
 ];
 
 async function run() {
-  return browserTest(root, async ({browser, base}) => {
+  return browserTest(root, async ({ browser, base }) => {
     const page = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 320, height: 640 } });
 
     for (const [route, title] of books) {
@@ -23,20 +23,25 @@ async function run() {
       await page.locator('.tool-card[data-id="' + route + '"]').click();
       assert.equal(page.url(), base + '/' + route + '/');
       assert.equal(await page.locator('h1').textContent(), title);
-      const actual = await page.locator('article').evaluateAll(articles => articles.map(article => ({
-        id: article.id,
-        question: article.querySelector('h2').textContent,
-        answer: article.querySelector('p').textContent,
-        permalink: article.querySelector('h2 a').getAttribute('href'),
-      })));
-      assert.deepEqual(actual, source.map(({ question, answer }, index) => ({
-        id: 'q-' + (index + 1),
-        question: 'Q. ' + (index + 1) + '. ' + question,
-        answer: 'A. ' + answer,
-        permalink: '#q-' + (index + 1),
-      })));
+      const actual = await page.locator('article').evaluateAll((articles) =>
+        articles.map((article) => ({
+          id: article.id,
+          question: article.querySelector('h2').textContent,
+          answer: article.querySelector('p').textContent,
+          permalink: article.querySelector('h2 a').getAttribute('href'),
+        })),
+      );
+      assert.deepEqual(
+        actual,
+        source.map(({ question, answer }, index) => ({
+          id: 'q-' + (index + 1),
+          question: 'Q. ' + (index + 1) + '. ' + question,
+          answer: 'A. ' + answer,
+          permalink: '#q-' + (index + 1),
+        })),
+      );
       assert.equal(await page.locator('section#reading article').count(), count);
-      assert(await page.locator('.main-branch-symbol').evaluate(img => img.complete && img.naturalWidth > 0));
+      assert(await page.locator('.main-branch-symbol').evaluate((img) => img.complete && img.naturalWidth > 0));
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       await page.getByRole('link', { name: '1–10', exact: true }).click();
       assert.equal(new URL(page.url()).hash, '#q-1');
@@ -66,7 +71,7 @@ async function run() {
   });
 }
 
-run().catch(error => {
+run().catch((error) => {
   console.error(error);
   process.exitCode = 1;
 });

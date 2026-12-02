@@ -8,38 +8,58 @@ fs.mkdirSync(path.join(repoRoot, '.tmp/browser-check'), { recursive: true });
 const readerPath = fs.existsSync(path.join(root, 'wcf/content.json')) ? 'wcf' : 'westminster';
 const data = require(path.join(root, readerPath, 'content.json'));
 const proofs = require(path.join(root, readerPath, 'scripture-proofs.json'));
-const expectedProofs = proofs.chapters.flatMap(chapter => chapter.sections)
-  .flatMap(section => section.groups).flatMap(group => group.references);
-assert(expectedProofs.every(ref => !Object.hasOwn(ref, 'url')), 'Proof entries store references, not derived URLs');
-const typography = page => page.locator('.reading-prose').first().evaluate(element => {
-  const style = getComputedStyle(element);
-  return [style.fontFamily, style.fontSize, style.lineHeight];
-});
+const expectedProofs = proofs.chapters
+  .flatMap((chapter) => chapter.sections)
+  .flatMap((section) => section.groups)
+  .flatMap((group) => group.references);
+assert(
+  expectedProofs.every((ref) => !Object.hasOwn(ref, 'url')),
+  'Proof entries store references, not derived URLs',
+);
+const typography = (page) =>
+  page
+    .locator('.reading-prose')
+    .first()
+    .evaluate((element) => {
+      const style = getComputedStyle(element);
+      return [style.fontFamily, style.fontSize, style.lineHeight];
+    });
 async function run() {
-  return browserTest(root, async ({browser, base: baseURL}) => {
+  return browserTest(root, async ({ browser, base: baseURL }) => {
     const url = `${baseURL}/${readerPath}/index.html`;
     await require('./test-study.cjs')({ browser, baseURL, root, repoRoot });
     for (const size of [
-      { width: 1440, height: 1000 }, { width: 390, height: 844 },
-      { width: 320, height: 568 }, { width: 768, height: 1024 },
-      { width: 844, height: 390 }, { width: 568, height: 320 },
+      { width: 1440, height: 1000 },
+      { width: 390, height: 844 },
+      { width: 320, height: 568 },
+      { width: 768, height: 1024 },
+      { width: 844, height: 390 },
+      { width: 568, height: 320 },
     ]) {
       const page = await browser.newPage({ viewport: size });
       const errors = [];
-      page.on('pageerror', error => errors.push(error.message));
+      page.on('pageerror', (error) => errors.push(error.message));
       await page.goto(url);
       assert.equal(await page.locator('article:visible').count(), 1);
-      assert.equal(await page.locator('.passage').count(), data.chapters.reduce((sum, chapter) => sum + chapter.sections.length, 0));
+      assert.equal(
+        await page.locator('.passage').count(),
+        data.chapters.reduce((sum, chapter) => sum + chapter.sections.length, 0),
+      );
       assert.equal(await page.locator('#sources[open]').count(), 0, 'Global footer starts collapsed');
       assert.equal(await page.locator('.proof-credit').count(), 1, 'Proof credit appears once per page');
       assert.equal(await page.locator('#sources .proof-credit').count(), 1, 'Proof credit lives in the edition note');
       assert.equal(await page.locator('article .pca-scope').count(), 0, 'No repeated global audit caveat');
       assert.equal(await page.locator('.section-index[open]').count(), 0, 'Chapter navigation is prioritized');
-      if (size.width === 390) assert.deepEqual(await page.locator('.scripture-proofs li>a:not(.proof-source)').evaluateAll(links =>
-        links.map(link => ({ reference: link.textContent, url: link.href }))),
-      expectedProofs.map(({ reference }) => ({
-        reference, url: `https://www.biblegateway.com/passage/?search=${encodeURIComponent(reference)}&version=ASV`,
-      })));
+      if (size.width === 390)
+        assert.deepEqual(
+          await page
+            .locator('.scripture-proofs li>a:not(.proof-source)')
+            .evaluateAll((links) => links.map((link) => ({ reference: link.textContent, url: link.href }))),
+          expectedProofs.map(({ reference }) => ({
+            reference,
+            url: `https://www.biblegateway.com/passage/?search=${encodeURIComponent(reference)}&version=ASV`,
+          })),
+        );
       const readingStyle = await typography(page);
       assert.equal(readingStyle[1], '17px', 'Slightly smaller reading text');
       for (const route of ['wsc', 'wlc']) {
@@ -51,11 +71,13 @@ async function run() {
         await page.goto(url + '#proofs-31-2');
         assert(await page.locator('#proofs-31-2[open]').isVisible());
         for (const theme of ['parchment', 'slate', 'ink']) {
-          await page.evaluate(value => document.documentElement.dataset.theme = value, theme);
+          await page.evaluate((value) => (document.documentElement.dataset.theme = value), theme);
           assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
         }
         assert((await page.locator('#chapter-31 .chapter-nav-top a').last().boundingBox()).height >= 44);
-        await page.screenshot({path: path.join(repoRoot, `.tmp/browser-check/reader-${size.width}x${size.height}.png`)});
+        await page.screenshot({
+          path: path.join(repoRoot, `.tmp/browser-check/reader-${size.width}x${size.height}.png`),
+        });
         assert.deepEqual(errors, []);
         await page.close();
         console.log(`Westminster layout ${size.width}x${size.height}: passed`);
@@ -65,7 +87,7 @@ async function run() {
       await page.waitForFunction(() => document.querySelector('#chapter-23 h2') === document.activeElement);
       assert.equal(await page.locator('#chapter-select').inputValue(), '23');
       const next = page.locator('#chapter-23 .chapter-nav-top a').last();
-      assert(await next.evaluate(element => element.getBoundingClientRect().height >= 44));
+      assert(await next.evaluate((element) => element.getBoundingClientRect().height >= 44));
       await next.click();
       await page.locator('#chapter-24').waitFor({ state: 'visible' });
       assert.equal(await page.locator('#chapter-select').inputValue(), '24');
@@ -82,21 +104,28 @@ async function run() {
       await page.keyboard.press('Enter');
       await page.locator('#sources[open]').waitFor({ state: 'visible' });
       assert(await page.locator('.proof-credit').isVisible(), 'Keyboard reveals the shared proof credit');
-      assert(await page.locator('#sources').innerText().then(text => text.includes('bracketed American additions')));
+      assert(
+        await page
+          .locator('#sources')
+          .innerText()
+          .then((text) => text.includes('bracketed American additions')),
+      );
       await page.goto(url + '#note-30-assembly-dissent');
       assert(await page.locator('#note-30-assembly-dissent').isVisible());
       await page.goto(url + '#proofs-31-2');
       assert(await page.locator('#proofs-31-2[open]').isVisible(), 'Proof permalink reveals the right chapter');
       assert.equal(await page.locator('#chapter-select').inputValue(), '31');
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-      await page.screenshot({ path: path.join(repoRoot, `.tmp/browser-check/reader-${size.width}x${size.height}.png`) });
+      await page.screenshot({
+        path: path.join(repoRoot, `.tmp/browser-check/reader-${size.width}x${size.height}.png`),
+      });
       await page.goto(url + '#chapter-33');
       await page.locator('#chapter-33 .chapter-nav-top a').last().click();
       await page.locator('#chapter-1').waitFor({ state: 'visible' });
       await page.goBack();
       await page.locator('#chapter-33').waitFor({ state: 'visible' });
       for (const theme of ['slate', 'ink']) {
-        await page.evaluate(theme => document.documentElement.dataset.theme = theme, theme);
+        await page.evaluate((theme) => (document.documentElement.dataset.theme = theme), theme);
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       }
       assert.deepEqual(errors, []);
@@ -111,9 +140,15 @@ async function run() {
     assert.equal(new URL(page.url()).hash, '#chapter-24');
     await page.locator('#proofs-24-1>summary').click();
     assert(await page.locator('#proofs-24-1 li>a').first().isVisible());
-    assert.deepEqual(await page.locator('.passage > p').allTextContents(), data.chapters.flatMap(chapter => chapter.sections));
+    assert.deepEqual(
+      await page.locator('.passage > p').allTextContents(),
+      data.chapters.flatMap((chapter) => chapter.sections),
+    );
     await page.close();
     console.log('No-JavaScript complete text, chapter navigation and Scripture proofs: passed');
   });
 }
-run().catch(error => { console.error(error); process.exitCode = 1; });
+run().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});
