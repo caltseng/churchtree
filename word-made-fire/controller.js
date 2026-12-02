@@ -17,6 +17,8 @@ const next = document.querySelector('#player-next');
 const seek = document.querySelector('#player-seek');
 const volume = document.querySelector('#player-volume');
 const mute = document.querySelector('#player-mute');
+const volumeToggle = document.querySelector('#player-volume-toggle');
+const more = document.querySelector('#player-more');
 const status = document.querySelector('#player-status');
 const retry = document.querySelector('#player-retry');
 const tracks = cards.filter(card => card.element.querySelector('[data-audio-url]'));
@@ -24,6 +26,10 @@ let current = -1, selection = 0, failed = false, started = false;
 let queue = tracks.map((_, index) => index), queueMode = 'Library order';
 const playIcon = '<path d="M7 4v16l14-8z" fill="currentColor"/>';
 const pauseIcon = '<path d="M8 4v16M16 4v16" fill="none" stroke="currentColor" stroke-width="4"/>';
+function playbackStatus(message, quiet = false) {
+    status.textContent = message;
+    status.classList.toggle('sr-only', quiet);
+}
 function clock(seconds) {
     const time = Number.isFinite(seconds) ? Math.max(0, Math.floor(seconds)) : 0;
     return Math.floor(time / 60) + ':' + String(time % 60).padStart(2, '0');
@@ -46,8 +52,10 @@ function updateControls() {
     const position = queue.indexOf(current);
     previous.disabled = position <= 0;
     next.disabled = position < 0 || position === queue.length - 1;
-    document.querySelector('#player-queue').textContent = current < 0 ? ''
-        : queueMode + ' · ' + (position + 1) + ' of ' + queue.length + ' songs';
+    const queueLabel = document.querySelector('#player-queue');
+    queueLabel.textContent = current < 0 ? '' : (position + 1) + '/' + queue.length;
+    queueLabel.setAttribute('aria-label', current < 0 ? 'No song selected'
+        : 'Song ' + (position + 1) + ' of ' + queue.length + ', ' + (queueMode === 'Library order' ? 'ordered library' : 'shuffled library'));
     tracks.forEach((card, index) => {
         const button = card.element.querySelector('[data-audio-url]');
         const active = index === current;
@@ -64,7 +72,7 @@ function playbackFailure(message) {
     failed = true;
     started = false;
     audio.pause();
-    status.textContent = message;
+    playbackStatus(message);
     retry.hidden = false;
     updateProgress();
     updateControls();
@@ -74,12 +82,12 @@ function startPlayback() {
     failed = false;
     started = false;
     retry.hidden = true;
-    status.textContent = 'Loading audio...';
+    playbackStatus('Loading audio...');
     updateControls();
     audio.play().then(() => {
         if (token !== selection || audio.paused) return;
         started = true;
-        status.textContent = 'Playing';
+        playbackStatus('Playing', true);
         updateControls();
     }).catch(error => {
         // A superseded play() rejects when a different song is selected.
@@ -109,9 +117,9 @@ function selectTrack(index, autoplay = true) {
     artwork.hidden = false;
     document.querySelector('#player-mp3').href = url;
     document.querySelector('#player-source').href = card.querySelector('h3 a').href;
-    document.querySelector('#player-links').hidden = false;
+    more.disabled = false;
     audio.src = url;
-    status.textContent = 'Paused';
+    playbackStatus('Paused', true);
     updateProgress();
     updateControls();
     if (autoplay) startPlayback();
@@ -128,7 +136,7 @@ function togglePlayback() {
         selection++;
         audio.pause();
         started = false;
-        status.textContent = failed ? status.textContent : 'Paused';
+        if (!failed) playbackStatus('Paused', true);
         updateControls();
     }
 }
@@ -166,9 +174,14 @@ function updateVolume() {
     mute.setAttribute('aria-label', muted ? 'Unmute' : 'Mute');
     mute.title = muted ? 'Unmute' : 'Mute';
     mute.setAttribute('aria-pressed', String(muted));
-    mute.querySelector('path').setAttribute('d', 'm11 4-6 5H2v6h3l6 5z' + (muted
+    const icon = 'm11 4-6 5H2v6h3l6 5z' + (muted
         ? 'M16 8l6 8M22 8l-6 8'
-        : 'M15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14'));
+        : 'M15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14');
+    mute.querySelector('path').setAttribute('d', icon);
+    volumeToggle.querySelector('path').setAttribute('d', icon);
+    volumeToggle.setAttribute('aria-label', muted ? 'Adjust volume (muted)' : 'Adjust volume');
+    volumeToggle.title = muted ? 'Adjust volume (muted)' : 'Adjust volume';
+    volume.setAttribute('aria-valuetext', Math.round(audio.volume * 100) + '%' + (muted ? ', muted' : ''));
 }
 volume.addEventListener('input', () => {
     audio.volume = Number(volume.value);
@@ -182,11 +195,54 @@ mute.addEventListener('click', () => {
     updateVolume();
 });
 audio.addEventListener('volumechange', updateVolume);
+updateVolume();
+const playerPanels = [volumeToggle, more].map(button => ({
+    button, panel: document.getElementById(button.getAttribute('aria-controls'))
+}));
+function closePlayerPanel(entry, restoreFocus = false) {
+    entry.panel.hidden = true;
+    entry.button.setAttribute('aria-expanded', 'false');
+    if (restoreFocus) entry.button.focus({preventScroll: true});
+}
+for (const entry of playerPanels) {
+    entry.button.addEventListener('click', () => {
+        const opening = entry.panel.hidden;
+        playerPanels.forEach(other => closePlayerPanel(other));
+        if (!opening) return;
+        entry.panel.hidden = false;
+        entry.button.setAttribute('aria-expanded', 'true');
+        (entry.button === volumeToggle ? volume : entry.panel.querySelector('a')).focus({preventScroll: true});
+    });
+    function dismissOnEscape(event) {
+        if (event.key !== 'Escape') return;
+        event.preventDefault();
+        closePlayerPanel(entry, true);
+    }
+    entry.panel.addEventListener('keydown', dismissOnEscape);
+    entry.button.addEventListener('keydown', dismissOnEscape);
+    entry.panel.addEventListener('focusout', event => {
+        if (!entry.panel.contains(event.relatedTarget) && !entry.button.contains(event.relatedTarget)) closePlayerPanel(entry);
+    });
+}
+document.addEventListener('pointerdown', event => {
+    playerPanels.forEach(entry => {
+        if (entry.panel.hidden || entry.panel.contains(event.target) || entry.button.contains(event.target)) return;
+        const restoreFocus = entry.panel.contains(document.activeElement) &&
+            !event.target.closest('a[href], button, input, select, textarea, [tabindex]');
+        if (restoreFocus) event.preventDefault();
+        closePlayerPanel(entry, restoreFocus);
+    });
+});
+document.addEventListener('focusin', event => {
+    playerPanels.forEach(entry => {
+        if (!entry.panel.contains(event.target) && !entry.button.contains(event.target)) closePlayerPanel(entry);
+    });
+});
 for (const event of ['timeupdate', 'durationchange', 'loadedmetadata', 'seeking', 'seeked']) {
     audio.addEventListener(event, updateProgress);
 }
 audio.addEventListener('play', () => {
-    status.textContent = 'Loading audio...';
+    playbackStatus('Loading audio...');
     updateControls();
 });
 audio.addEventListener('playing', () => {
@@ -194,16 +250,16 @@ audio.addEventListener('playing', () => {
     started = true;
     failed = false;
     retry.hidden = true;
-    status.textContent = 'Playing';
+    playbackStatus('Playing', true);
     updateControls();
 });
 audio.addEventListener('pause', () => {
     if (!audio.paused) return;
     started = false;
-    if (!failed && !audio.ended) status.textContent = 'Paused';
+    if (!failed && !audio.ended) playbackStatus('Paused', true);
     updateControls();
 });
-audio.addEventListener('waiting', () => { if (!failed) status.textContent = 'Loading audio...'; });
+audio.addEventListener('waiting', () => { if (!failed) playbackStatus('Loading audio...'); });
 audio.addEventListener('error', () => {
     if (audio.error) playbackFailure('Audio unavailable.');
 });
@@ -211,7 +267,7 @@ audio.addEventListener('ended', () => {
     const position = queue.indexOf(current);
     if (position < queue.length - 1) selectTrack(queue[position + 1]);
     else {
-        status.textContent = 'End of library.';
+        playbackStatus('End of library.');
         updateControls();
     }
 });
