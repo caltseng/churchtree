@@ -4,6 +4,7 @@
 // supported by unique title/passage correspondence, not verified recording text.
 // Artwork: exact-song large image preloads and loaded playlist thumbnails,
 // verified signed-out on 2026-11-29. Local JPEGs retain the source bytes.
+// The two 2026-12-02 replacement covers were verified against exact-song metadata.
 module.exports = {
     playlistUrl: 'https://suno.com/playlist/b184ad9d-0841-4a49-822f-9f94f06e2706',
     verifiedOn: '2026-12-01',
@@ -47,7 +48,7 @@ module.exports = {
         {id: '527af301-10cd-4c71-8ade-896a1f7068eb', title: 'I Am Making Everything New', references: [{book: 'Revelation', chapter: 21, start: 3, end: 5}], styles: ['dubstep'], embed: 'suno', requestId: 7, mappingEvidence: 'Requested passage: Revelation 21:3-5. Making everything new uniquely corresponds to the Everything New request and cinematic dubstep brief. Recording text and translation unverified.',
             artwork: {sourceUrl: 'https://cdn2.suno.ai/image_large_527af301-10cd-4c71-8ade-896a1f7068eb.jpeg', verifiedAt: '2026-11-29T21:08:27.735Z', sha256: '5ceb82b2a7e8328bc3e53f533542139a08f72085886dd8e933944c93bbb15bae'}},
         {id: 'f814a483-a16c-4887-a2a4-94ab11e40ed2', title: "Tomorrow's Wonders", references: [{book: 'Joshua', chapter: 3, start: 5, end: 5}], styles: ['Industrial dubstep'], embed: 'suno', requestId: 8, mappingEvidence: 'Original public title Joshua Three, Five explicitly identifies Joshua 3:5; exactly one request in the original brief has that passage. Same UUID renamed in the 2026-12-01 export manifest. Recording text and translation unverified.',
-            artwork: {sourceUrl: 'https://cdn2.suno.ai/image_large_f814a483-a16c-4887-a2a4-94ab11e40ed2.jpeg', verifiedAt: '2026-11-29T21:08:27.569Z', sha256: 'c1a0161d2e070dd4a883d4e0df342f669978f3ebd435b44d25ae378185a10c66'}},
+            artwork: {sourceUrl: 'https://cdn2.suno.ai/image_large_ast_01a2347a-ba67-76e4-b765-72f8051232a7.jpeg', sourceSongUrl: 'https://suno.com/song/f814a483-a16c-4887-a2a4-94ab11e40ed2', verifiedAt: '2026-12-02T02:28:27.841Z', sha256: '7537c2f3d4939b25f7ff7eb0fd88eb359b54761a4d6ea0b261172cca4e52a988'}},
         {id: 'a82c25d3-d734-40e0-8ad9-292a1f9b0668', title: 'Shepherd with Justice', references: [{book: 'Ezekiel', chapter: 34, start: 15, end: 16}], styles: ['electronic dance-pop'], embed: 'suno', requestId: 10, mappingEvidence: 'Requested passage: Ezekiel 34:15-16. Shepherding with justice uniquely corresponds to the Search for the Lost request and playful dance-pop brief. Recording text and translation unverified.',
             artwork: {sourceUrl: 'https://cdn2.suno.ai/image_large_a82c25d3-d734-40e0-8ad9-292a1f9b0668.jpeg', verifiedAt: '2026-11-29T21:08:27.679Z', sha256: 'c596b04b9a37ac57b8e981736d82c0ffaa51c98819c2d63ee4e82ad0fda1a80f'}},
         {id: 'dfea823a-2f75-4aca-ad33-228c14ccadd8', title: 'Sow in Peace', references: [{book: 'James', chapter: 3, start: 16, end: 18}], styles: ['Christian pop-rap'], embed: 'suno', requestId: 3, mappingEvidence: 'Requested passage: James 3:16-18. Sowing in peace uniquely corresponds to the Harvest of Righteousness request and Christian pop-rap brief. Recording text and translation unverified.',
@@ -62,6 +63,6 @@ module.exports = {
             artwork: {sourceUrl: 'https://cdn2.suno.ai/image_large_2ff7e852-3ff0-45a6-a8ac-5e8ee726c12a.jpeg', verifiedAt: '2026-11-29T21:08:27.524Z', sha256: '00cb8d4dd0ef3b602f4e5f4e2ad486e06491b4ac8a9d934985f9a58c4146f3e4'}},
         {id: 'f65f0acc-6ee1-4070-b582-b0b10f24f531', title: 'Take Up Your Cross', references: [{book: 'Matthew', chapter: 16, start: 24, end: 26}], styles: ['hip-hop', 'urban gospel', 'soul'], embed: 'suno',
             mappingEvidence: 'Public Suno lyrics explicitly identify Matthew 16:24-26, verified signed-out 2026-12-01. Public style labels: hip-hop, urban gospel, soul. Translation unverified; not mapped to an unmatched request in the original brief.',
-            artwork: {sourceUrl: 'https://cdn2.suno.ai/image_large_f65f0acc-6ee1-4070-b582-b0b10f24f531.jpeg', verifiedAt: '2026-12-01T18:57:17.914Z', sha256: '6fde1564234f8c3861e13bdb99a98e29601a510f892a5aaba318815ffef618cb'}}
+            artwork: {sourceUrl: 'https://cdn2.suno.ai/image_large_ast_01a2347a-ba6b-70ab-a33a-2b82a2b64214.jpeg', sourceSongUrl: 'https://suno.com/song/f65f0acc-6ee1-4070-b582-b0b10f24f531', verifiedAt: '2026-12-02T02:28:27.841Z', sha256: '73173e452fa71a2fa2444b6f134dbaa01543df0e7bd12327f5691de7a0e07cd1'}}
     ]
 };

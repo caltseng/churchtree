@@ -42,7 +42,9 @@ module.exports = function validate(data) {
         if (song.artwork === null) {
             if (typeof song.artworkGap !== 'string' || !song.artworkGap.trim()) throw Error('Missing artwork gap evidence: ' + song.id);
         } else if (!song.artwork ||
-            song.artwork.sourceUrl !== 'https://cdn2.suno.ai/image_large_' + song.id + '.jpeg' ||
+            !(song.artwork.sourceUrl === 'https://cdn2.suno.ai/image_large_' + song.id + '.jpeg' ||
+                (/^https:\/\/cdn2\.suno\.ai\/image_large_ast_[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}\.jpeg$/.test(song.artwork.sourceUrl) &&
+                song.artwork.sourceSongUrl === songUrl(song.id))) ||
             !/^[a-f0-9]{64}$/.test(song.artwork.sha256) ||
             typeof song.artwork.verifiedAt !== 'string' ||
             !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(song.artwork.verifiedAt) ||
