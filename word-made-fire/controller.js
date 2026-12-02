@@ -265,12 +265,8 @@ audio.addEventListener('error', () => {
   if (audio.error) playbackFailure('Audio unavailable.');
 });
 audio.addEventListener('ended', () => {
-  const position = queue.indexOf(current);
-  if (position < queue.length - 1) selectTrack(queue[position + 1]);
-  else {
-    playbackStatus('End of library.');
-    updateControls();
-  }
+  // Wrap to the start of the same queue so playback continues until paused.
+  selectTrack(queue[(queue.indexOf(current) + 1) % queue.length]);
 });
 player.hidden = false;
 new ResizeObserver(() => {

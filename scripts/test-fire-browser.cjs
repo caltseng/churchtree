@@ -286,11 +286,28 @@ async function journey(browser, base) {
     await audio.evaluate((element) => {
       element.currentTime = element.duration - 0.05;
     });
-    await page.locator('#player-status').filter({ hasText: 'End of library' }).waitFor();
+    await page.waitForFunction((source) => document.querySelector('audio').getAttribute('src') === source, shuffled[0]);
+    await playing(page);
+    assert.equal(await page.locator('#player-queue').textContent(), `1/${sources.length}`);
+    assert.match(await page.locator('#player-queue').getAttribute('aria-label'), /shuffled library/);
+    assert(await audio.evaluate((element, original) => element === original, identity));
+    await page.locator('#player-next').click();
+    assert.equal(await audio.getAttribute('src'), shuffled[1]);
     await page.locator('#player-previous').click();
-    assert.equal(await audio.getAttribute('src'), shuffled.at(-2));
+    assert.equal(await audio.getAttribute('src'), shuffled[0]);
+    assert(await page.locator('#player-previous').isDisabled());
     await page.locator('#play-all').click();
     assert.match(await page.locator('#player-queue').getAttribute('aria-label'), /ordered library/);
+    await page.locator(`[data-audio-url="${sources.at(-1)}"]`).click();
+    await playing(page);
+    assert.equal(await page.locator('#player-queue').textContent(), `${sources.length}/${sources.length}`);
+    await audio.evaluate((element) => {
+      element.currentTime = element.duration - 0.05;
+    });
+    await page.waitForFunction((source) => document.querySelector('audio').getAttribute('src') === source, sources[0]);
+    await playing(page);
+    assert.equal(await page.locator('#player-queue').textContent(), `1/${sources.length}`);
+    await page.locator('#play-all').click();
     await playing(page);
     mediaFails = true;
     await page.locator('#player-size').click();
