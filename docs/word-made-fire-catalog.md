@@ -68,6 +68,23 @@ provenance. The browser suite uses local media fixtures;
 Inspect `dist/word-made-fire/` at desktop and mobile sizes, including filters,
 keyboard focus and playback. Commit source inputs and builders, not `dist/`.
 
+## Download metadata
+
+`delivery.json` separately pins all 14 published tagged copies and original
+hashes/bytes/generations. Embedded Title matches the current UUID's catalog/Suno
+title; Artist, Album and Album Artist are **Word Made Fire** (`TPE2` and
+`TXXX:ALBUMARTIST`). Post-ID3 audio bytes, durations, lyrics and 12 embedded
+covers are unchanged; only the two obsolete cross covers use exact approved
+replacement JPEGs. Source exports and their historical receipt remain immutable.
+
+Player and Open MP3 URLs append `?v=<full delivery SHA-256>` to stable UUID paths
+to bypass cached originals. Publish reviewed bytes with fresh object/manifest
+generation fences and verify actual downloads before changing these references.
+Windows native tag reads, hashes, exact 206 ranges and muted browser seek/play
+evidence are recorded per UUID; muted checks are not acoustic listening.
+Rollback restores retained exact originals and before-manifest only against
+actual replacement generations, then coordinates reviewed website references.
+
 ## Rights
 
 Exports and checksums do not establish music, artwork or Scripture-translation

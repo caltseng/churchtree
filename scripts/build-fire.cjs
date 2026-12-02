@@ -14,8 +14,7 @@ function bookTile(book, abbreviation, count) {
 <span class="book-tile-face"><span>${esc(abbreviation)}</span><span id="${id}" class="book-count"><span aria-hidden="true">${count}</span><span class="sr-only">${countLabel}</span></span></span></label>`;
 }
 module.exports = function buildFire(input) {
-  const data = catalog.validate(input);
-  const receipt = data.playback.sourceReceipt;
+  const receipt = input?.playback?.sourceReceipt;
   if (
     receipt?.file !== 'word-made-fire/source-export-20261201.receipt' ||
     createHash('sha256')
@@ -23,6 +22,7 @@ module.exports = function buildFire(input) {
       .digest('hex') !== receipt.sha256
   )
     throw Error('Original Suno export receipt changed');
+  const data = catalog.validate(input);
   const styles = [...new Set(data.songs.flatMap((song) => song.styles))].sort();
   const waves =
     '<div class="song-waves" aria-hidden="true">' +
@@ -49,8 +49,9 @@ module.exports = function buildFire(input) {
     playlistUrl: data.playlistUrl,
     cards: data.songs
       .map((song) => {
+        const recording = data.delivery.songs.find((recording) => recording.sunoId === song.id);
         const url = catalog.songUrl(song.id),
-          audio = catalog.audioUrl(song.id);
+          audio = catalog.audioUrl(song.id, recording.sha256);
         const request = data.requests.find((request) => request.id === song.requestId);
         const reference = song.references.length
           ? song.references.map((ref) => esc(catalog.referenceLabel(ref))).join('; ')
@@ -94,7 +95,7 @@ ${request ? '<p class="fire-note">' + esc(request.inspiration) + '. ' + esc(requ
 <p>${reference}</p>
 <div class="song-caption-footer">
 <p class="song-genre fire-note">${style}</p>
-<div class="song-controls"><button hidden type="button" class="open-player" data-audio-url="${esc(audio)}" data-song-id="${song.id}" data-title="${esc(song.title)}" aria-controls="global-player" aria-describedby="playback-gap" aria-label="Play: ${esc(song.title)}" title="Play"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4v16l14-8z" fill="currentColor"/></svg></button></div>
+<div class="song-controls"><button hidden type="button" class="open-player" data-audio-url="${esc(audio)}" data-audio-version="${recording.sha256}" data-song-id="${song.id}" data-title="${esc(song.title)}" aria-controls="global-player" aria-describedby="playback-gap" aria-label="Play: ${esc(song.title)}" title="Play"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4v16l14-8z" fill="currentColor"/></svg></button></div>
 </div>
 </div>
 </li>`;

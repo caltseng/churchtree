@@ -8,6 +8,7 @@
 module.exports = {
   playlistUrl: 'https://suno.com/playlist/b184ad9d-0841-4a49-822f-9f94f06e2706',
   playback: require('./playback.json'),
+  delivery: require('./delivery.json'),
   requests: [
     {
       id: 1,

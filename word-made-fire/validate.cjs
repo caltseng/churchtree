@@ -94,5 +94,5 @@ module.exports = function validate(data) {
         throw Error('Ambiguous or unsupported owner mapping: ' + song.id);
     }
   }
-  return data;
+  return require('./validate-delivery.cjs')(data);
 };

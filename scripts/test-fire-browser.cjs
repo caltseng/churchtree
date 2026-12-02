@@ -6,6 +6,7 @@ const visibility = require('./test-fire-visibility.cjs');
 const { checkBudget } = require('./ci-budget.cjs');
 const catalog = require('../word-made-fire/catalog.js');
 const data = require('../word-made-fire/data.cjs');
+const audioUrl = require('./test-fire-delivery.cjs');
 const root = path.resolve(__dirname, '..', process.env.CHURCHTREE_TEST_ROOT || 'dist');
 
 function audioFixture() {
@@ -54,7 +55,7 @@ async function freshStarts(browser, base, realMedia = false) {
         );
       await page.goto(base + '/word-made-fire/');
       const audio = page.locator('audio');
-      const source = catalog.audioUrl(data.songs[Math.floor(0.5 * data.songs.length)].id);
+      const source = audioUrl(data.songs[Math.floor(0.5 * data.songs.length)]);
       assert.equal(await audio.getAttribute('src'), source);
       assert(await audio.evaluate((element) => element.paused && element.currentTime === 0 && !element.muted));
       const button = page.locator(selector).first();
@@ -134,11 +135,12 @@ async function journey(browser, base) {
     await page.waitForURL(base + '/word-made-fire/');
     const cards = page.locator('.song-card'),
       buttons = page.locator('.open-player');
-    const sources = data.songs.map((song) => catalog.audioUrl(song.id));
+    const sources = data.songs.map(audioUrl);
     assert.deepEqual(
       await buttons.evaluateAll((nodes) => nodes.map((node) => node.dataset.title)),
       data.songs.map((song) => song.title),
     );
+    await audioUrl.checkPage(page);
     assert.deepEqual(await buttons.evaluateAll((nodes) => nodes.map((node) => node.dataset.audioUrl)), sources);
     const audio = page.locator('audio'),
       play = page.locator('#player-play');
