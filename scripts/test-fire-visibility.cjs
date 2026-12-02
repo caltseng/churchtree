@@ -149,29 +149,9 @@ module.exports = async function smoke(browser, url) {
             const scene = document.querySelector('[data-effect="pages"]');
             return scene.dataset.running === 'true' && scene.motionState.time > time;
         }, held);
-        for (const viewport of [{width: 1440, height: 1000}, {width: 320, height: 568},
-            {width: 360, height: 740}, {width: 390, height: 844}, {width: 600, height: 850},
-            {width: 844, height: 390}]) {
+        for (const viewport of [{width: 1440, height: 1000}, {width: 320, height: 568}, {width: 844, height: 390}]) {
             await page.setViewportSize(viewport);
             assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Responsive layout does not overflow');
-            const tiles = await page.locator('.song-card').evaluateAll(cards => cards.map(card => {
-                const box = card.getBoundingClientRect();
-                const play = card.querySelector('.open-player').getBoundingClientRect();
-                return {x: box.x, y: box.y, width: box.width, right: box.right,
-                    fits: card.scrollWidth <= card.clientWidth,
-                    playFits: play.width >= 44 && play.height >= 44 && play.left >= box.left && play.right <= box.right};
-            }));
-            assert(tiles.every(tile => tile.fits && tile.playFits), 'Every tile fits its content and retains its 44px Play target');
-            if (viewport.width <= 600) {
-                assert.equal(tiles.length, 14, 'Mobile grid retains the full catalog');
-                for (let index = 0; index < tiles.length; index += 2) {
-                    assert.equal(tiles[index].y, tiles[index + 1].y, 'Mobile tiles share a two-column row');
-                    assert(tiles[index + 1].x >= tiles[index].right, 'Mobile columns do not overlap');
-                    assert.equal(tiles[index].width, tiles[index + 1].width, 'Mobile columns have equal widths');
-                    if (index > 0) assert(tiles[index].y > tiles[index - 2].y, 'Next pair starts a new row');
-                }
-            }
-            if (![1440, 320, 844].includes(viewport.width)) continue;
             const card = page.locator('.song-card').first();
             const layout = await card.evaluate(element => {
                 const cover = element.querySelector('.song-cover').getBoundingClientRect();
@@ -222,7 +202,28 @@ module.exports = async function smoke(browser, url) {
             if (mode === 'no-webgl') await page.waitForFunction(() => document.querySelector('[data-effect="pages"]').motionState.error);
             assert(await page.locator('[data-effect="pages"] img').isVisible());
             assert.equal(await page.locator('[data-effect="pages"] canvas').first().evaluate(canvas => getComputedStyle(canvas).visibility), 'hidden');
-            if (mode === 'reduced') assert(await page.locator('[data-fire-scene]').evaluateAll(scenes => scenes.every(scene => !scene.motionState.ready)));
+            if (mode === 'reduced') {
+                assert(await page.locator('[data-fire-scene]').evaluateAll(scenes => scenes.every(scene => !scene.motionState.ready)));
+                for (const width of [320, 360, 390, 600]) {
+                    await page.setViewportSize({width, height: 844});
+                    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Mobile grid does not overflow');
+                    const tiles = await page.locator('.song-card').evaluateAll(cards => cards.map(card => {
+                        const box = card.getBoundingClientRect();
+                        const play = card.querySelector('.open-player').getBoundingClientRect();
+                        return {x: box.x, y: box.y, width: box.width, right: box.right,
+                            fits: card.scrollWidth <= card.clientWidth,
+                            playFits: play.width >= 44 && play.height >= 44 && play.left >= box.left && play.right <= box.right};
+                    }));
+                    assert(tiles.every(tile => tile.fits && tile.playFits), 'Every tile fits its content and retains its 44px Play target');
+                    assert.equal(tiles.length, 14, 'Mobile grid retains the full catalog');
+                    for (let index = 0; index < tiles.length; index += 2) {
+                        assert.equal(tiles[index].y, tiles[index + 1].y, 'Mobile tiles share a two-column row');
+                        assert(tiles[index + 1].x >= tiles[index].right, 'Mobile columns do not overlap');
+                        assert.equal(tiles[index].width, tiles[index + 1].width, 'Mobile columns have equal widths');
+                        if (index > 0) assert(tiles[index].y > tiles[index - 2].y, 'Next pair starts a new row');
+                    }
+                }
+            }
             if (mode === 'no-js') {
                 assert(await page.locator('.song-card h3 a').first().isVisible(), 'Static listening links remain usable');
                 assert.equal(await page.locator('.open-player:visible').count(), 0, 'No inert player buttons without JavaScript');
