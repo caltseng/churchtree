@@ -6,6 +6,17 @@ const catalog = require('../word-made-fire/catalog.js');
 const repo = path.resolve(__dirname, '..');
 const root = process.env.CHURCHTREE_TEST_ROOT ? path.resolve(repo, process.env.CHURCHTREE_TEST_ROOT) : path.join(repo, 'dist');
 
+async function exposePlayerControl(page, selector, keyboard = false) {
+    const toggle = ['#player-volume', '#player-mute'].includes(selector) ? '#player-volume-toggle'
+        : ['#player-mp3', '#player-source'].includes(selector) ? '#player-more' : null;
+    if (toggle && !await page.locator(selector).isVisible()) {
+        if (keyboard) {
+            await page.locator(toggle).focus();
+            await page.keyboard.press('Enter');
+        } else await page.locator(toggle).click();
+    }
+}
+
 function audioFixture() {
     const dataBytes = 16000 * 2 * 4;
     const wav = Buffer.alloc(44 + dataBytes);
@@ -71,6 +82,8 @@ async function freshStarts(browser, base, realMedia = false) {
             assert.equal(await page.locator('#player-play').getAttribute('aria-label'), 'Play');
             const selected = page.locator('.open-player[aria-current="true"]');
             assert.equal(await page.locator('#player-title').textContent(), await selected.getAttribute('data-title'));
+            assert.equal(await page.locator('#player-queue').textContent(), (sources.indexOf(initialSource) + 1) + '/' + sources.length);
+            assert.match(await page.locator('#player-queue').getAttribute('aria-label'), /Song \d+ of \d+, ordered library/);
             assert.equal(await page.locator('#player-artwork').getAttribute('src'),
                 await selected.evaluate(button => button.closest('.song-card').querySelector('.song-front img').src));
             const activate = async control => {
@@ -184,7 +197,8 @@ async function queueJourney(browser, base) {
         assert.equal(await audio.getAttribute('src'), sources[0]);
         await audio.evaluate(element => { element.currentTime = element.duration - .05; });
         await page.waitForFunction(source => document.querySelector('audio').getAttribute('src') === source, sources[1]);
-        assert.match(await page.locator('#player-queue').textContent(), /Library order.*2 of 14/);
+        assert.equal(await page.locator('#player-queue').textContent(), '2/14');
+        assert.match(await page.locator('#player-queue').getAttribute('aria-label'), /Song 2 of 14, ordered library/);
         await page.locator('#player-previous').click();
         assert.equal(await audio.getAttribute('src'), sources[0]);
         await page.locator('#shuffle').click();
@@ -196,7 +210,8 @@ async function queueJourney(browser, base) {
         for (let index = 0; index < sources.length; index++) {
             await page.waitForFunction(() => document.querySelector('audio').currentTime > .01);
             shuffled.push(await audio.getAttribute('src'));
-            assert.match(await page.locator('#player-queue').textContent(), new RegExp('Shuffled library.*' + (index + 1) + ' of 14'));
+            assert.equal(await page.locator('#player-queue').textContent(), (index + 1) + '/14');
+            assert.match(await page.locator('#player-queue').getAttribute('aria-label'), new RegExp('Song ' + (index + 1) + ' of 14, shuffled library'));
             if (index < sources.length - 1) await page.locator('#player-next').click();
         }
         assert.deepEqual([...shuffled].sort(), [...sources].sort(), 'Shuffle includes all songs exactly once');
@@ -209,10 +224,10 @@ async function queueJourney(browser, base) {
         await page.locator('#player-next').click();
         assert.equal(await audio.getAttribute('src'), shuffled.at(-1), 'Next follows shuffled queue');
         await page.locator('.open-player').nth(sources.indexOf(shuffled.at(-1))).click();
-        assert.match(await page.locator('#player-queue').textContent(), /Shuffled library/, 'Current card toggle preserves queue');
+        assert.match(await page.locator('#player-queue').getAttribute('aria-label'), /shuffled library/, 'Current card toggle preserves queue');
         const other = sources.findIndex(source => source !== shuffled.at(-1));
         await page.locator('.open-player').nth(other).click();
-        assert.match(await page.locator('#player-queue').textContent(), /Library order/);
+        assert.match(await page.locator('#player-queue').getAttribute('aria-label'), /ordered library/);
         await page.locator('#player-next').click();
         assert.equal(await audio.getAttribute('src'), sources[other + 1], 'Different card restores canonical navigation');
 
@@ -432,11 +447,43 @@ async function journey(browser, base, mobile = true) {
         assert.equal(await page.locator('#player-duration').textContent(), '0:04');
         await page.keyboard.press('Home');
         const volumeControl = page.getByRole('slider', {name: 'Volume', exact: true});
+        const volumeToggle = page.locator('#player-volume-toggle');
+        const more = page.locator('#player-more');
+        assert(!await volumeControl.isVisible(), 'Volume adjustment starts collapsed');
+        assert(!await page.locator('#player-mp3').isVisible(), 'Source actions start collapsed');
+        await volumeToggle.hover();
+        assert(!await volumeControl.isVisible(), 'Hover alone does not open adjustment');
+        await volumeToggle.focus();
+        await page.keyboard.press('Enter');
+        assert.equal(await volumeToggle.getAttribute('aria-expanded'), 'true');
+        assert(await volumeControl.evaluate(element => element === document.activeElement), 'Opening volume focuses its slider');
         await volumeControl.focus();
         await page.keyboard.press('Home');
         assert.equal(await audio.evaluate(element => element.volume), 0);
         await page.getByRole('button', {name: 'Unmute', exact: true}).click();
+        await volumeControl.press('Escape');
+        assert(!await volumeControl.isVisible());
+        assert(await volumeToggle.evaluate(element => element === document.activeElement), 'Escape returns focus to volume icon');
+        await volumeToggle.tap();
+        await more.tap();
+        assert(!await volumeControl.isVisible(), 'Opening actions dismisses volume');
+        assert.equal(await more.getAttribute('aria-expanded'), 'true');
+        assert.equal(await page.locator('#player-mp3').getAttribute('href'), selected.audio);
+        assert.equal(await page.locator('#player-mp3').getAttribute('download'), null, 'Open MP3 remains navigation, not a new download operation');
+        assert.equal(await page.locator('#player-source').getAttribute('href'), selected.source);
+        await page.keyboard.press('Escape');
+        assert(await more.evaluate(element => element === document.activeElement), 'Escape returns focus to overflow icon');
+        await more.click();
+        await page.locator('#player-title').click();
+        assert(!await page.locator('#player-source').isVisible(), 'Outside click dismisses overflow');
+        assert(await more.evaluate(element => element === document.activeElement), 'Nonfocusable outside click returns focus');
+        await more.click();
+        await page.keyboard.press('Tab');
+        assert(await page.locator('#player-source').evaluate(element => element === document.activeElement), 'Tab reaches the second source action');
+        await page.keyboard.press('Tab');
+        assert(!await page.locator('#player-source').isVisible(), 'Tab leaving the panel dismisses it without trapping focus');
         assert(await audio.evaluate(element => element.volume === 1 && !element.muted));
+        await volumeToggle.click();
         await volumeControl.focus();
         await page.keyboard.press('ArrowLeft');
         assert.equal(await audio.evaluate(element => element.volume), .95);
@@ -502,12 +549,22 @@ async function journey(browser, base, mobile = true) {
             assert(await page.locator('.fire-footer a').evaluate(element =>
                 element.getBoundingClientRect().bottom <= document.querySelector('#global-player').getBoundingClientRect().top
             ), 'Reserved player space keeps footer reachable');
-            for (const control of ['#player-play', '#player-previous', '#player-next', '#player-mute', '#player-seek', '#player-volume', '#player-mp3', '#player-source']) {
+            assert(await transport.evaluate(element => {
+                const visible = element.cloneNode(true);
+                visible.querySelectorAll('.sr-only, [hidden]').forEach(node => node.remove());
+                return !/Playing|Paused|Library order/.test(visible.textContent);
+            }), 'No redundant visible playback or ordering text');
+            assert(await page.locator('#player-queue').evaluate(element =>
+                element.parentElement.contains(document.querySelector('#player-title')) &&
+                element.getBoundingClientRect().right <= innerWidth), 'Queue count wraps beside the top song title');
+            for (const control of ['#player-play', '#player-previous', '#player-next', '#player-volume-toggle', '#player-more', '#player-mute', '#player-seek', '#player-volume', '#player-mp3', '#player-source']) {
+                await exposePlayerControl(page, control);
                 assert(await page.locator(control).evaluate(element => {
                     const box = element.getBoundingClientRect();
                     return box.height >= 44 && box.width >= 44 && box.bottom <= innerHeight && box.left >= 0 && box.right <= innerWidth;
                 }), 'Accessible touch control: ' + control);
             }
+            await page.keyboard.press('Escape');
             for (const control of ['#play-all', '#shuffle']) {
                 const button = page.locator(control);
                 const name = control === '#play-all' ? 'Play All' : 'Shuffle';
@@ -539,6 +596,8 @@ async function journey(browser, base, mobile = true) {
         mediaFails = true;
         await page.getByRole('button', {name: 'Next song', exact: true}).click();
         await page.locator('#player-status').filter({hasText: 'Audio unavailable'}).waitFor();
+        assert(await page.locator('#player-status').evaluate(element => !element.classList.contains('sr-only')), 'Playback failures remain visible');
+        await more.click();
         assert(await page.getByRole('link', {name: 'Open MP3', exact: true}).isVisible());
         assert.equal(await page.getByRole('link', {name: 'Listen on Suno', exact: true}).getAttribute('href'), records[1].source);
         await page.setViewportSize({width: 568, height: 320});
@@ -560,6 +619,7 @@ async function journey(browser, base, mobile = true) {
         await page.getByRole('button', {name: 'Previous song', exact: true}).click();
         await page.locator('#player-status').filter({hasText: 'Audio unavailable'}).waitFor();
         const fallback = page.getByRole('link', {name: 'Listen on Suno', exact: true});
+        await more.click();
         assert.equal(await fallback.getAttribute('href'), selected.source);
         await fallback.focus();
         await page.keyboard.press('Enter');
@@ -701,12 +761,16 @@ async function emberlineJourney(browser, base) {
             if (mobileHeights.has(viewport.width)) {
                 assert(box.height <= mobileHeights.get(viewport.width),
                     'Compact playing dock at ' + viewport.width + ': ' + box.height + 'px');
-                for (const id of ['player-mp3', 'player-source']) {
-                    const link = page.locator('#' + id);
-                    assert(await link.locator('svg').isVisible(), 'Compact source icon: ' + id);
-                    assert.equal(await link.getAttribute('title'), await link.getAttribute('aria-label'));
-                }
-            } else assert(await page.locator('.player-link-label').first().isVisible(), 'Desktop source labels stay visible');
+            }
+            await page.locator('#player-more').click();
+            for (const id of ['player-mp3', 'player-source']) {
+                const link = page.locator('#' + id);
+                assert(await link.locator('svg').isVisible(), 'Compact source icon: ' + id);
+                assert(await link.locator('span').isVisible(), 'Open overflow retains source labels: ' + id);
+                assert.equal(await link.getAttribute('title'), await link.getAttribute('aria-label'));
+            }
+            await page.keyboard.press('Escape');
+            assert.deepEqual(await player.boundingBox(), box, 'Opening source actions reserves no dock row');
             assert(await audio.evaluate((element, original) => element === original && !element.paused, identity),
                 'Resizing preserves the playing engine');
             assert.equal(await audio.getAttribute('src'), source, 'Resizing preserves selected source and queue');
@@ -717,18 +781,20 @@ async function emberlineJourney(browser, base) {
             await page.emulateMedia({reducedMotion: 'no-preference'});
             await active();
             if (viewport.width === 390) await ribbonGeometry();
-            for (const control of ['#player-play', '#player-next', '#player-mute', '#player-seek', '#player-volume', '#player-mp3', '#player-source']) {
+            for (const control of ['#player-play', '#player-next', '#player-volume-toggle', '#player-more', '#player-mute', '#player-seek', '#player-volume', '#player-mp3', '#player-source']) {
+                await exposePlayerControl(page, control);
                 assert(await page.locator(control).evaluate(element => {
                     const box = element.getBoundingClientRect();
                     return element.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
                 }), 'Decoration does not intercept touch/click: ' + control);
-                await page.locator(control).focus();
                 await page.keyboard.press('Tab');
-                await page.keyboard.press('Shift+Tab');
+                await exposePlayerControl(page, control, true);
+                await page.locator(control).focus();
                 assert(await page.locator(control).evaluate(element =>
                     element.matches(':focus-visible') && getComputedStyle(element).outlineStyle !== 'none'),
                 'Player keyboard focus remains visible: ' + control);
             }
+            await page.keyboard.press('Escape');
         }
         await page.setViewportSize({width: 1280, height: 850});
         for (let index = 0; index < 3; index++) {

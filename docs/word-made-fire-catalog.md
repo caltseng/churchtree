@@ -118,16 +118,23 @@ queue containing every song once, with no repeats before the queue ends.
 Previous/next and ended advancement follow the active queue and stop at its
 boundaries, regardless of filters. Selecting a different card restores catalog
 order starting at that song; toggling the current card preserves the queue.
-The dock identifies the queue mode and position. Both library actions and card
+The dock shows the current queue position/total beside the title, with ordered
+or shuffled mode included in its accessible label. Both library actions and card
 selection call `play()` synchronously within the initiating gesture; playing
 state is confirmed by actual playback, not merely a pending play request.
 The dock shows artwork, title, passage reference, seek/elapsed/duration and
 volume/mute controls (subject to browser/device volume support). Its measured
 height reserves page space, including after responsive layout changes.
-On mobile, volume and labelled source-link icons share a row, with compact
-status/queue information below; short landscape uses two rows. All playback
-and source controls retain 44-pixel touch targets and visible keyboard focus.
-Desktop keeps its original source labels and layout. Resizing does not reset
+On desktop and mobile, the volume icon opens a slider and mute control on
+click/tap, and the adjacent overflow icon opens the original Open MP3 and
+Listen on Suno links without changing their destinations or navigation behavior.
+Both disclosures support keyboard activation, Escape with focus return, outside
+dismissal and normal Tab navigation; only one stays open. Controls retain
+44-pixel touch targets and visible keyboard focus. Playing/Paused announcements
+remain available to screen readers without redundant visible text. Loading,
+errors and end-of-library feedback stay visible, with Retry on failure.
+There is no persistent secondary metadata/link row or reserved space.
+Resizing does not reset
 the shared audio or queue, and decorative layers add no layout height.
 At 360 pixels and below, the decorative cover thumbnail gives its space to
 the title and passage instead of shrinking the controls or clipping the text.
