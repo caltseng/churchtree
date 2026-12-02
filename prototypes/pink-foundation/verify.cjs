@@ -369,7 +369,18 @@ async function main() {
       assert.equal(state.sections, record.sections.length, `Every adapted passage renders for ${id}`);
       assert(state.scroll <= state.width + 1, `${id} overflows ${width}: ${JSON.stringify(state)}`);
       assert.equal(state.missingNames, 0, `Named controls on ${id}`);
-      if (id === 'about') await verifyCommunityMap(width, 'about');
+      if (id === 'about') {
+        assert(await evaluate(`(() => {
+          const founder = document.getElementById('about/founder');
+          const beginnings = document.getElementById('about/beginnings');
+          return founder.querySelector('h2').textContent.includes('Bob Faber') &&
+            /^I\\b/.test(founder.querySelector('p').textContent) &&
+            /2010, we\\b/.test(beginnings.textContent) &&
+            !/the founders|the founder’s account/i.test(founder.textContent + beginnings.textContent);
+        })()`), 'About names Bob Faber and renders the original personal/organizational voice, not third-person reporting');
+        await verifyCommunityMap(width, 'about');
+      }
+      if (record.author) assert(await evaluate(`document.querySelector('.article-byline').textContent.includes(${JSON.stringify(record.author)})`), `Keep the real author’s byline on ${id}`);
       if (id === 'contact' || id === 'resources') assert(await evaluate(`[...document.querySelectorAll('.reading-section .social-links a')].every(link => link.querySelector('svg') && link.getAttribute('aria-label') && link.title)`), `Inline social channels also use named icons on ${id}`);
       const counts = { clubs: 12, news: 7, photos: 21, 'press-releases': 4 };
       if (counts[id]) assert.equal(state.count, counts[id], `All source records visible on ${id}`);
@@ -501,6 +512,10 @@ async function main() {
           assert.equal(state.selected, 1);
           assert.equal(state.selectedKey, program);
           assert(state.copy.length > 50);
+          if (page === 'futures.html') {
+            const route = {social:'socialization',education:'education',health:'health-hygiene',life:'life-skills',community:'community-service'}[program];
+            assert.equal(state.copy, content.pages[route].sections[0].paragraphs[0], 'Every flower selection shares the reader’s first-person copy rather than a stale duplicate');
+          }
         }
         if (page === 'playground.html') {
         await evaluate(`document.querySelector('[data-open="program-dialog"]').click()`);
@@ -599,7 +614,7 @@ async function main() {
           assert(await evaluate(`document.querySelector('.future-art-frame').getBoundingClientRect().top < innerHeight * .65`), 'Mobile hero reveals the real photograph within the upper two-thirds of the first screen');
         }
         assert(await evaluate(`document.querySelector('.original-mission').textContent === 'Every child deserves the chance to live a happy, healthy and successful life.'`), 'Original mission copied verbatim');
-        assert(await evaluate(`document.querySelector('#program-source a').href.endsWith('/core-discipline-socialization/') && document.querySelector('#program-copy').textContent.startsWith('At pre-school ages, 3 to 7 years old,')`), 'Original discipline copy has a precise source');
+        assert(await evaluate(`document.querySelector('#program-source a').href.endsWith('/core-discipline-socialization/') && ${page === 'futures.html' ? `document.querySelector('#program-copy').textContent === foundationContent.pages.socialization.sections[0].paragraphs[0]` : `document.querySelector('#program-copy').textContent.startsWith('At pre-school ages, 3 to 7 years old,')`}`), 'Discipline copy preserves its precise source and the selected concept’s narrative treatment');
         await evaluate(`document.querySelectorAll('img[loading="lazy"]').forEach(image => image.loading='eager')`);
         await pause(150);
         assert(await evaluate(`[...document.querySelectorAll('img[src$=".jpg"]')].every(image => image.complete && image.naturalWidth > 0) && document.querySelectorAll('img[src$=".jpg"]').length >= 3`), 'Original website photos load locally without broken images');

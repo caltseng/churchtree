@@ -137,7 +137,19 @@ eighth is the default WordPress welcome post.
 
 The source-by-source matrix in `content-coverage.json` records actual passage
 coverage rather than treating a page title or source link as enough. It also makes
-these intentional boundaries reviewable:
+these intentional boundaries reviewable.
+
+The selected Bright Futures site uses reworded copy in the source's narrative
+voice, not third-person reports about the website. Pink speaks as we/our; Bob Faber
+is named before his first-person founder's account; the three personal news stories
+retain their authors and shared we/us voice. Historical press releases retain
+their formal reporting voice, dates, roles and distinction between plans and results.
+These are edited paraphrases, not verbatim quotations. Explicit quotations,
+image credits, document links and factual source locators remain separate.
+This treatment covers the homepage, every reader route, club descriptions,
+publication descriptions, photo captions and giving/contact copy. The earlier
+illustrative Playground study remains a separate concept, not the migrated site.
+The flower reads its descriptions from the same content records as the reader.
 
 Keep the public copy focused on Pink, not the migration audit. Unnecessary schedule
 and catalog-count warnings are removed. Supporting source limitations and reuse

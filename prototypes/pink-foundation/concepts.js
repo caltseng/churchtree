@@ -51,14 +51,14 @@ function selectProgram(key) {
   });
   document.querySelector('#program-kicker').textContent = `${program.number} / ${program.name.toUpperCase()}`;
   document.querySelector('#program-title').textContent = program.title;
-  document.querySelector('#program-copy').textContent = fullPinkSite && key === 'community' ? 'Community Service is one of Pink’s five core disciplines. Explore its stories of volunteering and local collaboration.' : program.copy;
   const details = {
     social: ['socialization', 'Play, crafts, story time and Moms and Tots.'],
     education: ['education', 'School support, basic learning, Pink Story Hour, Rockin’ English and creative clubs.'],
     health: ['health-hygiene', 'Everyday habits, growing up safely and recognizing risks to children.'],
     life: ['life-skills', 'Cooking Academy, InnovAid, practical work skills and communication.'],
-    community: ['community-service', 'Explore the published framework and documented examples of local involvement.']
+    community: ['community-service', 'Hospital volunteering and partnerships within our communities.']
   };
+  document.querySelector('#program-copy').textContent = fullPinkSite ? foundationContent.pages[details[key][0]].sections[0].paragraphs[0] : program.copy;
   document.querySelector('#program-activity').textContent = fullPinkSite ? details[key][1] : `TRY THIS: ${program.activity}`;
   if (fullPinkSite) document.querySelector('[data-program-detail-link]').href = `explore.html#${details[key][0]}`;
   const source = document.createElement('a');
@@ -225,7 +225,7 @@ document.querySelector('#dialogs').innerHTML = `
     <button class="dialog-close circle-button" aria-label="Close giving options">×</button>
     ${fullPinkSite ? `<p class="eyebrow">PINK FOUNDATION / GIVE</p>
     <h2 id="give-title">A little care.<br>A shared future.</h2>
-    <p>Continue to Pink Foundation’s donation page on Aplos.</p>
+    <p>Support our work through our donation page on Aplos.</p>
     <a class="button future-give" href="https://www.aplos.com/aws/give/SaltVenturesNFP/pink-foundation" target="_blank" rel="noopener" aria-label="Give — opens Pink’s external donation page">Give</a>` : `<p class="eyebrow">A LITTLE GENEROSITY / A DEMO ONLY</p>
     <h2 id="give-title">Big-hearted.<br>Small beginning.</h2>
     <p>Try a giving experience. These are sample amounts, not a donation request. No payment details, transactions, or data collection.</p>

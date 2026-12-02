@@ -58,6 +58,21 @@ for (const [id, item] of [...Object.entries(content.pages), ...content.news.map(
       else assert.equal(new URL(link.url).protocol, 'https:', 'External reading links use HTTPS');
     }
   }
+  const beginnings = content.pages.about.sections.find(section => section.id === 'beginnings');
+  const founder = content.pages.about.sections.find(section => section.id === 'founder');
+  assert.match(founder.title, /Bob Faber/, 'The founder is named where his account is introduced');
+  assert.match(founder.paragraphs[0], /^I\b/, 'Bob’s personal account keeps its first-person voice');
+  assert.match(beginnings.paragraphs.join(' '), /\b2010, we\b/, 'The founding story preserves the organization’s agency');
+  assert.doesNotMatch(beginnings.paragraphs.join(' '), /\bfounders\b/i, 'Do not invent plural founders for the source’s “we”');
+  const publicNarrative = [
+    ...[...Object.values(content.pages), ...content.news].flatMap(item => [item.intro, ...item.sections.flatMap(section => section.paragraphs)]),
+    ...content.clubs.map(item => item.copy), ...content.photos.map(item => item.caption), ...content.documents.map(item => item.description)
+  ].join(' ');
+  assert.doesNotMatch(publicNarrative, /the (?:source page|original site|founder’s account)|Pink’s published account|(?:the (?:article|story|account|release)|Cates) (?:describes|recounts|follows|connects|presents)|the account’s central lesson|public image library|image accompanying|from the original homepage/iu, 'Public copy speaks directly instead of reporting on its source');
+  for (const item of content.news.filter(item => item.kind === 'story')) {
+    assert.match(item.sections.flatMap(section => section.paragraphs).join(' '), /\b(?:we|our|us)\b/i, `Preserve first-person narration in ${item.id}`);
+    assert(item.author, `Keep the named author of ${item.id}`);
+  }
 }
 for (const item of content.clubs) assert(known.has(item.related), `Club ${item.id} leads to real related content`);
 for (const term of ['2010', 'Tran', 'Breznik', 'Peshtera', 'Sofia', 'Aba', 'Abia State', 'five', 'Pink House', 'beds', 'mattresses']) {
@@ -69,7 +84,9 @@ assert.match(content.pages['community-service'].info.join(' '), /repeats.*Social
 assert.equal(content.pages.clubs.notice, undefined, 'No catalog schedule/count warning');
 assert(!/not a live schedule|only 12 catalog entries/.test(text(content.pages.clubs)), 'Remove the specifically rejected catalog disclaimer');
 const seeds = content.news.find(item => item.id === 'seeds-of-hope');
-assert.match(text(seeds.sections), /does not establish that either goal was reached/, 'Historical fundraising goals are not reported as outcomes');
+assert.match(seeds.notice, /Archive.*Fundraising goals/, 'Historical targets retain a visible archive/goal label');
+assert.match(text(seeds.sections), /with a goal to double/, 'Keep fundraising ambitions framed as goals, not achieved results');
+assert.match(text(seeds.info), /does not establish that either goal was reached/, 'Retain the source limitation under Info');
 assert.match(text(seeds.sections), /tenfold by 2026/, 'Preserve the actual goal with its reference period');
 const games = content.news.find(item => item.id === 'breznik-games');
 assert.match(games.notice, /Archive.*17–22 June 2024/, 'Historical games keep a concise date, not an upcoming-event label');
