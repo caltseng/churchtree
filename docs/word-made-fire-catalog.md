@@ -138,6 +138,12 @@ dismissal and normal Tab navigation; only one stays open. Controls retain
 remain available to screen readers without redundant visible text. Loading,
 errors and end-of-library feedback stay visible, with Retry on failure.
 There is no persistent secondary metadata/link row or reserved space.
+Activate the song title/chevron to collapse the dock to a thin bottom bar with
+only the title, play/pause and playback progress; activate the title again to
+restore all controls. Both modes keep the same audio, selection and queue,
+including across viewport changes. The title remains a 44-pixel keyboard/touch
+control, and the page's reserved bottom space follows the actual dock height.
+Playback failures reopen the full controls so Retry and source links stay usable.
 Resizing does not reset
 the shared audio or queue, and decorative layers add no layout height.
 At 360 pixels and below, the decorative cover thumbnail gives its space to

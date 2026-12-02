@@ -142,6 +142,74 @@ async function freshStarts(browser, base, realMedia = false) {
     }
 }
 
+async function collapsedPlayer(browser, base) {
+    const context = await browser.newContext({viewport: {width: 390, height: 844}, hasTouch: true, isMobile: true, reducedMotion: 'reduce'});
+    try {
+        const page = await context.newPage();
+        await page.addInitScript(() => { Math.random = () => 0; });
+        await page.route('https://storage.googleapis.com/**', route =>
+            route.fulfill({contentType: 'audio/wav', body: audioFixture()}));
+        await page.goto(base + '/word-made-fire/');
+        const player = page.locator('#global-player'), toggle = page.locator('#player-size');
+        const audio = page.locator('audio'), play = page.locator('#player-play');
+        await toggle.waitFor({state: 'visible'});
+        const identity = await audio.elementHandle(), source = await audio.getAttribute('src');
+        const queue = await page.locator('#player-queue').textContent();
+        const expandedHeight = (await player.boundingBox()).height;
+        await toggle.focus();
+        await page.keyboard.press('Enter');
+        assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+        assert(await toggle.evaluate(element => element === document.activeElement && element.matches(':focus-visible')));
+        assert(await audio.evaluate(element => element.paused && element.currentTime === 0));
+        await page.keyboard.press('Tab');
+        assert(await play.evaluate(element => element === document.activeElement), 'Hidden controls leave the compact tab order');
+        await page.keyboard.press('Space');
+        await page.waitForFunction(() => document.querySelector('audio').currentTime > .1);
+        await audio.evaluate(element => { element.loop = true; });
+        for (const viewport of [{width: 320, height: 740}, {width: 390, height: 844},
+            {width: 844, height: 390}, {width: 1280, height: 850}]) {
+            await page.setViewportSize(viewport);
+            await page.waitForFunction(() => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--player-height')) ===
+                Math.ceil(document.querySelector('#global-player').getBoundingClientRect().height));
+            const box = await player.boundingBox();
+            assert(box.height <= 60 && box.height < expandedHeight, 'Collapsed dock is a thin bar: ' + JSON.stringify({viewport, height: box.height}));
+            assert.equal(box.y + box.height, viewport.height, 'Compact dock stays on the bottom edge');
+            assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+            assert.equal(await player.locator('button:visible').count(), 2, 'Only song/expand and play/pause remain');
+            for (const control of [toggle, play]) {
+                const bounds = await control.boundingBox();
+                assert(bounds.height >= 44 && bounds.width >= 44, 'Compact controls retain touch targets');
+            }
+            assert(await page.locator('#player-compact-progress').isVisible());
+            assert(!await page.locator('#player-artwork').isVisible());
+            assert(!await page.locator('#player-reference').isVisible());
+            assert(!await page.locator('#player-queue').isVisible());
+            assert.equal(await audio.getAttribute('src'), source);
+            assert.equal(await page.locator('#player-queue').textContent(), queue);
+            assert(await audio.evaluate((element, original) => element === original && !element.paused, identity));
+        }
+        await page.waitForFunction(() => document.querySelector('#player-compact-progress').value > .1);
+        await play.tap();
+        assert(await audio.evaluate(element => element.paused));
+        const position = await audio.evaluate(element => element.currentTime);
+        await toggle.tap();
+        assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
+        assert(await page.locator('#player-volume-toggle').isVisible());
+        assert(await page.locator('#player-seek').isVisible());
+        assert(await audio.evaluate((element, time) => element.paused && element.currentTime === time, position));
+        await page.locator('#player-volume-toggle').tap();
+        await page.locator('#player-size').tap();
+        assert.equal(await page.locator('#player-volume-toggle').getAttribute('aria-expanded'), 'false', 'Collapse dismisses open disclosures');
+        await audio.evaluate(element => element.dispatchEvent(new Event('ended')));
+        await page.waitForFunction(original => document.querySelector('audio').getAttribute('src') !== original, source);
+        assert.equal(await toggle.getAttribute('aria-expanded'), 'false', 'Queue advancement preserves compact mode');
+        await page.evaluate(() => playbackFailure('Audio unavailable.'));
+        assert.equal(await toggle.getAttribute('aria-expanded'), 'true', 'Errors reveal recovery controls');
+        assert(await page.locator('#player-retry').isVisible());
+        assert(await page.getByRole('status').filter({hasText: 'Audio unavailable.'}).isVisible());
+    } finally { await context.close(); }
+}
+
 async function initialPlayableSelection(browser, base) {
     await Promise.all([false, true].map(async empty => {
         const context = await browser.newContext({reducedMotion: 'reduce'});
@@ -474,7 +542,7 @@ async function journey(browser, base, mobile = true) {
         await page.keyboard.press('Escape');
         assert(await more.evaluate(element => element === document.activeElement), 'Escape returns focus to overflow icon');
         await more.click();
-        await page.locator('#player-title').click();
+        await page.locator('#player-reference').click();
         assert(!await page.locator('#player-source').isVisible(), 'Outside click dismisses overflow');
         assert(await more.evaluate(element => element === document.activeElement), 'Nonfocusable outside click returns focus');
         await more.click();
@@ -898,7 +966,7 @@ module.exports = async function testFire() {
         }
         await freshStarts(browser, base);
         const visibility = require('./test-fire-visibility.cjs');
-        await Promise.all([initialPlayableSelection(browser, base), queueJourney(browser, base), journey(browser, base), journey(browser, base, false)]);
+        await Promise.all([collapsedPlayer(browser, base), initialPlayableSelection(browser, base), queueJourney(browser, base), journey(browser, base), journey(browser, base, false)]);
         await visibility(browser, base + '/word-made-fire/');
         await visibility.nativeVisibility(browser, base + '/word-made-fire/', audioFixture());
     }, {
