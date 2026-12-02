@@ -123,8 +123,9 @@ smokes, native-tab visibility and static fallbacks via `npm run test:fire`, also
 included in `test:core`. Counts and titles follow the catalog, not a curated
 inventory. Motion coverage checks that the canvas draws during playback and
 freezes when hidden, without pinning renderer geometry or pixel colors.
-CI requires Fire checks within 30 seconds and the build/check/core-test step
-within 110 seconds. `npm run test:fire-motion` remains a focused visibility/fallback
+CI timing limits are defined once in [`scripts/ci-budget.cjs`](scripts/ci-budget.cjs);
+the Fire suites and timed workflow steps use the same checker.
+`npm run test:fire-motion` remains a focused visibility/fallback
 entry point; CI does not repeat those checks separately.
 `npm run test:fire-real-media` explicitly opts into network-dependent live GCS
 playback; the normal Fire suite always uses local media fixtures.

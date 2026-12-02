@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const browserTest = require('./browser-test.cjs');
 const visibility = require('./test-fire-visibility.cjs');
+const { checkBudget } = require('./ci-budget.cjs');
 const catalog = require('../word-made-fire/catalog.js');
 const data = require('../word-made-fire/data.cjs');
 const root = path.resolve(__dirname, '..', process.env.CHURCHTREE_TEST_ROOT || 'dist');
@@ -207,7 +208,10 @@ async function journey(browser, base) {
     const position = await audio.evaluate((element) => element.currentTime);
     await page.locator('#player-seek').press('ArrowRight');
     console.log('Seek control', await page.locator('#player-seek').evaluate((element) => element.outerHTML));
-    console.log('Seek media', await audio.evaluate((element) => [element.currentTime, element.duration, element.paused]));
+    console.log(
+      'Seek media',
+      await audio.evaluate((element) => [element.currentTime, element.duration, element.paused]),
+    );
     console.log('Seek focus', await page.evaluate(() => document.activeElement.id));
     await page.waitForFunction((time) => document.querySelector('audio').currentTime !== time, position);
     assert(await audio.evaluate((element) => element.paused));
@@ -328,8 +332,7 @@ module.exports = async function testFire() {
     options,
   );
   const seconds = (performance.now() - start) / 1000;
-  console.log(`Word Made Fire app behavior: ${seconds.toFixed(2)}s (CI budget: 30s)`);
-  if (process.env.CI) assert(seconds <= 30, 'Fire checks must finish within 30 seconds in CI');
+  checkBudget('fire', seconds);
 };
 module.exports.motion = () =>
   browserTest(root, ({ browser, base }) => visibility(browser, base + '/word-made-fire/', fixture), options);

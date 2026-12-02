@@ -75,7 +75,8 @@ Run `npm run build`, `npm run check` and `npm run test:fire`.
 The Fire suite includes player/filter journeys, responsive compact-player
 smokes and a canvas-draw/native-hidden-tab check with static fallbacks.
 `npm run test:fire-motion` runs just the visibility/fallback subset.
-Fire and core CI limits remain 30 and 110 seconds. The simplified suite removes
+Fire and core CI limits use [`scripts/ci-budget.cjs`](../scripts/ci-budget.cjs).
+The simplified suite removes
 duplicated journeys, curated inventory pins, validator mutations and detailed
 renderer raster/observer assertions; its timings are not matched-workload
 comparisons with earlier suites.

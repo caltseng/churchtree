@@ -21,7 +21,7 @@
     "test:features": "node scripts/test-features.cjs",
     "test:fire": "node scripts/test-fire-browser.cjs",
     "test:fire-real-media": "node scripts/test-fire-real-media.cjs",
-    "test:fire-motion": "node scripts/test-fire-motion.cjs",
+    "test:fire-motion": "node scripts/ci-budget.cjs fire node scripts/test-fire-motion.cjs",
     "serve": "node scripts/serve-site.cjs",
     "test:guards": "node scripts/test-build-guards.cjs",
     "test:us-denominations": "node --test us-denominations/test-data.cjs us-denominations/test-route.cjs && node us-denominations/test-browser.cjs",
