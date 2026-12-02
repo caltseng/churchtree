@@ -303,6 +303,7 @@ async function journey(browser, base) {
 }
 
 const options = {
+  channel: process.env.PLAYWRIGHT_CHANNEL || 'msedge',
   args: ['--window-size=1280,850'],
   ignoreDefaultArgs: [
     '--mute-audio',
