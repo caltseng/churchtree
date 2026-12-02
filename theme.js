@@ -4,11 +4,14 @@
   const palettes = [
     ['parchment', 'Parchment', 'Warm paper with garden greens.'],
     ['slate', 'Slate', 'Cool paper with blue-gray accents.'],
-    ['ink', 'Ink', 'Deep blue with luminous text.']
+    ['ink', 'Ink', 'Deep blue with luminous text.'],
   ];
-  const valid = value => palettes.some(([id]) => id === value);
+  const valid = (value) => palettes.some(([id]) => id === value);
   let active = 'parchment';
-  try { const saved = localStorage.getItem(key); if (valid(saved)) active = saved; } catch {}
+  try {
+    const saved = localStorage.getItem(key);
+    if (valid(saved)) active = saved;
+  } catch {}
   document.documentElement.dataset.theme = active;
   document.addEventListener('DOMContentLoaded', () => {
     const header = document.querySelector('.home-header, .explorer-header, .site-header, .catechism-header');
@@ -20,7 +23,8 @@
     trigger.setAttribute('aria-label', 'Site menu');
     trigger.setAttribute('aria-haspopup', 'dialog');
     trigger.setAttribute('aria-controls', 'site-menu');
-    trigger.innerHTML = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
+    trigger.innerHTML =
+      '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
     header.insertBefore(trigger, header.querySelector('.header-panel'));
 
     const dialog = document.createElement('dialog');
@@ -55,22 +59,37 @@
       label.dataset.theme = id;
       // Palette cards define their own preview scope; the page uses the root scope.
       const input = document.createElement('input');
-      input.type = 'radio'; input.name = 'theme'; input.value = id; input.checked = id === active;
+      input.type = 'radio';
+      input.name = 'theme';
+      input.value = id;
+      input.checked = id === active;
       const copy = document.createElement('span');
-      const heading = document.createElement('strong'); heading.textContent = title;
-      const detail = document.createElement('small'); detail.textContent = description;
+      const heading = document.createElement('strong');
+      heading.textContent = title;
+      const detail = document.createElement('small');
+      detail.textContent = description;
       copy.append(heading, detail);
-      const swatches = document.createElement('span'); swatches.className = 'theme-swatches'; swatches.setAttribute('aria-hidden', 'true');
+      const swatches = document.createElement('span');
+      swatches.className = 'theme-swatches';
+      swatches.setAttribute('aria-hidden', 'true');
       for (let i = 0; i < 4; i++) swatches.append(document.createElement('i'));
-      label.append(input, copy, swatches); options.append(label);
+      label.append(input, copy, swatches);
+      options.append(label);
       input.addEventListener('change', () => apply(id));
     }
     function apply(id) {
-      active = id; document.documentElement.dataset.theme = id;
+      active = id;
+      document.documentElement.dataset.theme = id;
       for (const input of options.querySelectorAll('input')) input.checked = input.value === id;
       let saved = true;
-      try { if (id === 'parchment') localStorage.removeItem(key); else localStorage.setItem(key, id); } catch { saved = false; }
-      document.getElementById('theme-status').textContent = `${palettes.find(p => p[0] === id)[1]} applied${saved ? ' · saved on this browser' : ' · this visit only'}`;
+      try {
+        if (id === 'parchment') localStorage.removeItem(key);
+        else localStorage.setItem(key, id);
+      } catch {
+        saved = false;
+      }
+      document.getElementById('theme-status').textContent =
+        `${palettes.find((p) => p[0] === id)[1]} applied${saved ? ' · saved on this browser' : ' · this visit only'}`;
     }
     function showSettings(open) {
       title.textContent = open ? 'Settings' : 'Site menu';
@@ -93,8 +112,14 @@
     });
     dialog.querySelector('[data-menu-close]').addEventListener('click', () => dialog.close());
     homeLink.addEventListener('click', () => dialog.close());
-    dialog.addEventListener('close', () => trigger.focus({preventScroll: true}));
+    dialog.addEventListener('close', () => trigger.focus({ preventScroll: true }));
     document.getElementById('theme-reset').addEventListener('click', () => apply('parchment'));
-    dialog.addEventListener('click', event => { if (event.target === dialog) { const r = dialog.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close(); } });
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) {
+        const r = dialog.getBoundingClientRect();
+        if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom)
+          dialog.close();
+      }
+    });
   });
 })();

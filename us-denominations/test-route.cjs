@@ -3,10 +3,11 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const os = require('node:os');
-const {loadData, getChildren, getAncestors, presentation} = require('./data.cjs');
-const {publicData} = require('./build.cjs');
+const { loadData, getChildren, getAncestors, presentation } = require('./data.cjs');
+const { publicData } = require('./build.cjs');
 const view = require('./view.js');
-const internal = loadData(), data = publicData(internal);
+const internal = loadData(),
+  data = publicData(internal);
 const root = path.resolve(__dirname, '..');
 
 test('source references preserve every citation and save at least 25 KB without record metadata copies', () => {
@@ -16,27 +17,49 @@ test('source references preserve every citation and save at least 25 KB without 
       assert(!Object.hasOwn(record.source, field), `${record.id}: shared ${field}`);
     }
     const resolved = view.sourceFor(data, record);
-    for (const [field, value] of Object.entries(expected)) assert.deepEqual(resolved[field], value, `${record.id}: ${field}`);
+    for (const [field, value] of Object.entries(expected))
+      assert.deepEqual(resolved[field], value, `${record.id}: ${field}`);
     target.source = resolved;
   };
   for (const record of Object.values(data.records)) {
     const original = presentation(internal, record.id).source;
-    const {title, publisher, publicationDate, url, locator, column, row, path, caveat} = original;
-    check(record, {title, publisher, publicationDate, url, locator, column, row, path, caveat}, expanded.records[record.id]);
+    const { title, publisher, publicationDate, url, locator, column, row, path, caveat } = original;
+    check(
+      record,
+      { title, publisher, publicationDate, url, locator, column, row, path, caveat },
+      expanded.records[record.id],
+    );
   }
   data.attendance.records.forEach((record, index) => {
-    const {title, publisher, publicationDate, url, locator, column, row, caveat} = presentation(internal, record.id).source;
-    check(record, {title, publisher, publicationDate, url, locator, column, row, caveat}, expanded.attendance.records[index]);
+    const { title, publisher, publicationDate, url, locator, column, row, caveat } = presentation(
+      internal,
+      record.id,
+    ).source;
+    check(
+      record,
+      { title, publisher, publicationDate, url, locator, column, row, caveat },
+      expanded.attendance.records[index],
+    );
   });
   data.demographics.populations.forEach((population, index) => {
-    const original = internal.demographics.populations.find(row => row.id === population.id);
-    const source = internal.demographics.sources.find(row => row.id === original.sourceId);
+    const original = internal.demographics.populations.find((row) => row.id === population.id);
+    const source = internal.demographics.sources.find((row) => row.id === original.sourceId);
     population.records.forEach((record, rowIndex) => {
-      const estimate = original.estimates.find(row => row.categoryId === record.id);
-      const category = internal.demographics.categories.find(row => row.id === record.id);
-      check(record, {title: source.title, publisher: source.publisher, publicationDate: source.publicationDate,
-        url: source.url, locator: original.locator, column: original.column, row: estimate.sourceRow || category.sourceRow},
-      expanded.demographics.populations[index].records[rowIndex]);
+      const estimate = original.estimates.find((row) => row.categoryId === record.id);
+      const category = internal.demographics.categories.find((row) => row.id === record.id);
+      check(
+        record,
+        {
+          title: source.title,
+          publisher: source.publisher,
+          publicationDate: source.publicationDate,
+          url: source.url,
+          locator: original.locator,
+          column: original.column,
+          row: estimate.sourceRow || category.sourceRow,
+        },
+        expanded.demographics.populations[index].records[rowIndex],
+      );
     });
   });
   delete expanded.sourceContexts;
@@ -47,15 +70,19 @@ test('source references preserve every citation and save at least 25 KB without 
 test('unknown source contexts fail explicitly instead of hiding missing citations', () => {
   const fixture = structuredClone(data);
   fixture.records.sbc.source.contextId = 'missing';
-  assert.throws(() => view.renderView(fixture, {view: 'families', group: 'sbc', format: 'list'}), /Unknown citation context/);
+  assert.throws(
+    () => view.renderView(fixture, { view: 'families', group: 'sbc', format: 'list' }),
+    /Unknown citation context/,
+  );
 });
 
 function assertNoPrivateInputs(folder) {
-  for (const entry of fs.readdirSync(folder, {withFileTypes: true})) {
+  for (const entry of fs.readdirSync(folder, { withFileTypes: true })) {
     const file = path.join(folder, entry.name);
     if (entry.isDirectory()) assertNoPrivateInputs(file);
     else if (/\.(html|js|json|txt|css|svg|webmanifest)$/i.test(file)) {
-      const privateField = fs.readFileSync(file, 'utf8')
+      const privateField = fs
+        .readFileSync(file, 'utf8')
         .match(/"(?:sha256|reviewStatus|sourcePanelId|checkedDate|reviewedCommit|panelId|research|held)"\s*:/);
       assert(!privateField, `Private input metadata must not be published: ${file}`);
     }
@@ -74,16 +101,19 @@ test('privacy inspection rejects an internal input copied under an arbitrary pub
     fs.copyFileSync(path.join(__dirname, 'attendance.json'), path.join(fixture, 'arbitrary.json'));
     assert.throws(() => assertNoPrivateInputs(fixture), /Private input metadata must not be published/);
   } finally {
-    fs.rmSync(fixture, {recursive: true, force: true});
+    fs.rmSync(fixture, { recursive: true, force: true });
   }
 });
 
 test('each panel preserves source ranking, national labels, locators and coverage', () => {
   for (const [lens, tree] of Object.entries(data.lenses)) {
     for (const panel of tree.panels) {
-      assert.deepEqual(panel.children, getChildren(internal, lens, panel.parentId).map(row => row.id));
+      assert.deepEqual(
+        panel.children,
+        getChildren(internal, lens, panel.parentId).map((row) => row.id),
+      );
       assert.deepEqual(view.ancestors(data, lens, panel.parentId), getAncestors(internal, lens, panel.parentId));
-      const html = view.renderView(data, {view: lens, group: panel.parentId, format: 'chart'});
+      const html = view.renderView(data, { view: lens, group: panel.parentId, format: 'chart' });
       assert.match(html, /% of U.S. adults/);
       assert.match(html, /Fielded /);
       assert.match(html, /Pew Research Center has not reviewed or endorsed/);
@@ -96,12 +126,18 @@ test('each panel preserves source ranking, national labels, locators and coverag
         assert(html.includes(view.esc(source.url)));
         const markup = html.split(`data-record="${id}"`)[1].split('</li>')[0];
         assert(!markup.includes('class="bar"'));
-        assert.equal(html.includes(`data-slice="${id}"`), record.barValue !== null, 'Only numeric estimates become slices');
-        assert.equal(markup.includes('class="row-target"'), Boolean(tree.panels.find(p => p.parentId === id)));
+        assert.equal(
+          html.includes(`data-slice="${id}"`),
+          record.barValue !== null,
+          'Only numeric estimates become slices',
+        );
+        assert.equal(markup.includes('class="row-target"'), Boolean(tree.panels.find((p) => p.parentId === id)));
       }
-      const model = view.pieModel(data, {view: lens, group: panel.parentId}, panel);
-      assert(html.indexOf('id="pie-notes"') > html.indexOf('</ol>', html.indexOf('class="estimate-list"')),
-        'Supporting notes follow the estimate key');
+      const model = view.pieModel(data, { view: lens, group: panel.parentId }, panel);
+      assert(
+        html.indexOf('id="pie-notes"') > html.indexOf('</ol>', html.indexOf('class="estimate-list"')),
+        'Supporting notes follow the estimate key',
+      );
       if (html.includes('class="precision-note"')) {
         assert(html.indexOf('class="precision-note"') > html.indexOf('id="pie-notes"'), 'Precision follows the key');
       }
@@ -118,12 +154,21 @@ test('each panel preserves source ranking, national labels, locators and coverag
       if (model.slices.length) {
         assert.match(html, /class="pie"/);
         const whole = panel.parentId === 'us-adults' ? 100 : data.records[panel.parentId].barValue;
-        assert.equal(model.total, Math.max(whole, model.sum), 'Circle is the parent estimate unless rounded children exceed it');
+        assert.equal(
+          model.total,
+          Math.max(whole, model.sum),
+          'Circle is the parent estimate unless rounded children exceed it',
+        );
         const swept = model.slices.reduce((total, slice) => total + slice.end - slice.start, 0);
         assert(Math.abs(swept / (Math.PI * 2) - model.sum / model.total) < 1e-9, 'Slices are drawn to scale');
-        assert.equal(new Set(model.slices.map(slice => slice.fill)).size, model.slices.length, 'Each slice and legend swatch has a distinct fill');
+        assert.equal(
+          new Set(model.slices.map((slice) => slice.fill)).size,
+          model.slices.length,
+          'Each slice and legend swatch has a distinct fill',
+        );
         if (model.sum > whole + 0.05) assert.match(html, /circle is scaled to their total/);
-        if (panel.coverage === 'selected' && whole - model.sum > 0.05) assert.match(html, /Hatched: not itemized by Pew\. Not an estimate/);
+        if (panel.coverage === 'selected' && whole - model.sum > 0.05)
+          assert.match(html, /Hatched: not itemized by Pew\. Not an estimate/);
       } else {
         assert.match(html, /No pie: each published child/);
       }
@@ -132,9 +177,10 @@ test('each panel preserves source ranking, national labels, locators and coverag
 });
 
 test('pie palette text colors meet WCAG 4.5:1 against their fills', () => {
-  const luminance = hex => {
-    const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255)
-      .map(v => v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+  const luminance = (hex) => {
+    const [r, g, b] = [1, 3, 5]
+      .map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+      .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
     return 0.2126 * r + 0.7152 * g + 0.0722 * b;
   };
   for (const [fill, ink] of view.palette) {
@@ -145,18 +191,31 @@ test('pie palette text colors meet WCAG 4.5:1 against their fills', () => {
 });
 
 test('leaf categories explain the missing breakdown without a pie', () => {
-  const html = view.renderView(data, {view: 'families', group: 'sbc', format: 'chart'});
+  const html = view.renderView(data, { view: 'families', group: 'sbc', format: 'chart' });
   assert.match(html, /No finer breakdown is published\./);
   assert(!html.includes('class="pie"') && !html.includes('data-slice='));
-  assert.match(html, /class="source-line"[^]*Pew Research Center[^]*©/, 'Leaf keeps a visible source credit and notice');
-  assert.match(html, /<details class="info-detail"[^]*Pew Research Center has not reviewed or endorsed/, 'Disclaimer moves behind Info');
+  assert.match(
+    html,
+    /class="source-line"[^]*Pew Research Center[^]*©/,
+    'Leaf keeps a visible source credit and notice',
+  );
+  assert.match(
+    html,
+    /<details class="info-detail"[^]*Pew Research Center has not reviewed or endorsed/,
+    'Disclaimer moves behind Info',
+  );
 });
 
 test('missing and suppressed fixtures retain reasons, exact text and no fabricated bars', () => {
   for (const status of ['unavailable', 'suppressed']) {
     const fixture = structuredClone(data);
-    Object.assign(fixture.records.pnbc, {status, valueText: status === 'unavailable' ? 'Unavailable' : 'Suppressed', barValue: null, reason: 'Not published for this scope'});
-    const html = view.renderView(fixture, {view: 'families', group: 'baptist', format: 'chart'});
+    Object.assign(fixture.records.pnbc, {
+      status,
+      valueText: status === 'unavailable' ? 'Unavailable' : 'Suppressed',
+      barValue: null,
+      reason: 'Not published for this scope',
+    });
+    const html = view.renderView(fixture, { view: 'families', group: 'baptist', format: 'chart' });
     const row = html.split('data-record="pnbc"')[1].split('</li>')[0];
     assert.match(row, /Not published for this scope; no slice/);
     assert(!row.includes('class="bar"'));
@@ -183,20 +242,20 @@ test('URL validation, identical-scope lens preservation and incompatible Protest
     ['?view=attendance&group=baptist', 'attendance', null, 'chart', true],
     ['?view=attendance&group=attendance-mainline', 'attendance', null, 'chart', true],
     ['?view=attendance&group=baptist&group=christian', 'attendance', null, 'chart', true],
-    ['?view=attendance&format=list&format=chart', 'attendance', null, 'chart', true]
+    ['?view=attendance&format=list&format=chart', 'attendance', null, 'chart', true],
   ];
   for (const [search, lens, group, format, corrected] of cases) {
-    assert.deepEqual(view.readURL(data, search), {state: {view: lens, group, format}, corrected});
+    assert.deepEqual(view.readURL(data, search), { state: { view: lens, group, format }, corrected });
   }
   for (const id of ['us-adults', 'christian', 'protestant', 'sbc', 'pcusa']) {
-    assert.equal(view.normalize(data, {view: 'traditions', group: id}).group, id);
+    assert.equal(view.normalize(data, { view: 'traditions', group: id }).group, id);
   }
 });
 
 test('attendance retains independent populations, provenance and table/chart/static equivalence', () => {
   assert.deepEqual(data.attendance.scale, [0, 100]);
-  const chart = view.renderView(data, {view: 'attendance', group: null, format: 'chart'});
-  const list = view.renderView(data, {view: 'attendance', group: null, format: 'list'});
+  const chart = view.renderView(data, { view: 'attendance', group: null, format: 'chart' });
+  const list = view.renderView(data, { view: 'attendance', group: null, format: 'list' });
   assert.equal(chart.replace('data-format="chart"', 'data-format="list"'), list);
   const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
   const staticTable = html.split('<section id="static-attendance"')[1].split('</section>')[0];
@@ -230,7 +289,7 @@ test('attendance retains independent populations, provenance and table/chart/sta
     assert(!markup.includes('data-group='));
   }
   assert.deepEqual(view.ancestors(data, 'attendance', null), []);
-  assert.equal(view.query({view: 'attendance', group: null, format: 'list'}), '?view=attendance&format=list');
+  assert.equal(view.query({ view: 'attendance', group: null, format: 'list' }), '?view=attendance&format=list');
 });
 
 test('static nested content includes every lens occurrence and source/threshold/reuse context', () => {
@@ -251,20 +310,32 @@ test('built HTML shares repeated notes, stays below 120 KB and preserves every s
   const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
   assert(Buffer.byteLength(html) < 120000, `HTML is ${Buffer.byteLength(html)} bytes`);
   const repeated = [
-    data.reuse.disclaimer, ...data.reuse.notices,
+    data.reuse.disclaimer,
+    ...data.reuse.notices,
     'No residual is inferred.',
     'Published detail covers selected reported affiliations, not an exhaustive inventory.',
     'Published estimates are independently rounded and need not add to the parent or to 100%.',
     'Fielded ',
-    data.demographics.caveat, data.demographics.reuseLimits
+    data.demographics.caveat,
+    data.demographics.reuseLimits,
   ];
   for (const text of repeated) assert.equal(html.split(view.esc(text)).length - 1, 1, text);
   for (const text of [
-    'has not reviewed or endorsed', 'Select a slice, or use arrow keys',
-    'Fielded ', 'need not add to the parent'
-  ]) assert(html.split(text).length - 1 <= 1, text);
-  assert(!html.includes('<details class="row-source">'), 'Static rows link to shared evidence rather than repeating disclosures');
-  assert.match(html, /id="interactive-view"[^>]*hidden><\/section>/, 'JS renders the interactive view, not a second static copy');
+    'has not reviewed or endorsed',
+    'Select a slice, or use arrow keys',
+    'Fielded ',
+    'need not add to the parent',
+  ])
+    assert(html.split(text).length - 1 <= 1, text);
+  assert(
+    !html.includes('<details class="row-source">'),
+    'Static rows link to shared evidence rather than repeating disclosures',
+  );
+  assert.match(
+    html,
+    /id="interactive-view"[^>]*hidden><\/section>/,
+    'JS renders the interactive view, not a second static copy',
+  );
   function checkRow(markup, record) {
     const resolved = view.sourceFor(data, record);
     const target = markup.match(/href="#(static-source-\d+)"/);
@@ -303,9 +374,10 @@ test('built HTML shares repeated notes, stays below 120 KB and preserves every s
 test('shared static sources preserve distinct caveats on otherwise identical source metadata', () => {
   const fixture = structuredClone(data);
   fixture.sourceContexts.distinct = {
-    ...fixture.sourceContexts[fixture.records.christian.source.contextId], caveat: 'Distinct population caveat.'
+    ...fixture.sourceContexts[fixture.records.christian.source.contextId],
+    caveat: 'Distinct population caveat.',
   };
-  fixture.records.catholic.source = {...fixture.records.christian.source, contextId: 'distinct'};
+  fixture.records.catholic.source = { ...fixture.records.christian.source, contextId: 'distinct' };
   const html = view.renderStatic(fixture);
   const row = html.split('data-record="catholic"')[1].split('</li>')[0];
   const sourceId = row.match(/href="#(static-source-\d+)"/)[1];
@@ -316,11 +388,18 @@ test('shared static sources preserve distinct caveats on otherwise identical sou
 
 test('demographics use independent subgroup denominators and source locators', () => {
   for (const population of data.demographics.populations) {
-    const original = internal.demographics.populations.find(row => row.id === population.id);
+    const original = internal.demographics.populations.find((row) => row.id === population.id);
     assert.equal(population.denominatorId, original.id);
     assert.equal(population.denominatorLabel, original.denominatorLabel);
-    const state = {view: 'demographics', group: null, dimension: population.dimension, population: population.id, format: 'chart'};
-    const chart = view.renderView(data, state), list = view.renderView(data, {...state, format: 'list'});
+    const state = {
+      view: 'demographics',
+      group: null,
+      dimension: population.dimension,
+      population: population.id,
+      format: 'chart',
+    };
+    const chart = view.renderView(data, state),
+      list = view.renderView(data, { ...state, format: 'list' });
     assert.equal(chart.replace('data-format="chart"', 'data-format="list"'), list);
     assert.deepEqual(view.ancestors(data, 'demographics', null), []);
     assert.equal(view.panelFor(data, state), undefined);
@@ -338,7 +417,10 @@ test('demographics use independent subgroup denominators and source locators', (
       assert(chart.includes(`width:${record.barValue}%`));
       assert(chart.includes(view.esc(source.row)) && chart.includes(view.esc(source.url)));
     }
-    const staticMarkup = view.renderStatic(data).split(`id="static-demographics-${population.id}"`)[1].split('</table>')[0];
+    const staticMarkup = view
+      .renderStatic(data)
+      .split(`id="static-demographics-${population.id}"`)[1]
+      .split('</table>')[0];
     assert(!staticMarkup.includes('class="bar"'));
     assert(staticMarkup.includes(view.esc(population.denominatorLabel)));
   }
@@ -347,29 +429,40 @@ test('demographics use independent subgroup denominators and source locators', (
 test('synthetic estimates render escaped text and fixed-scale numeric geometry', () => {
   const fixture = structuredClone(data);
   const population = fixture.demographics.populations[0];
-  Object.assign(population.records[0], {status: 'numeric', valueText: '25.0% <fixture>', barValue: 25});
-  Object.assign(population.records[1], {status: 'numeric', valueText: '50.0%', barValue: 50});
-  const markup = view.renderView(fixture, {view: 'demographics', population: population.id, format: 'chart'});
+  Object.assign(population.records[0], { status: 'numeric', valueText: '25.0% <fixture>', barValue: 25 });
+  Object.assign(population.records[1], { status: 'numeric', valueText: '50.0%', barValue: 50 });
+  const markup = view.renderView(fixture, { view: 'demographics', population: population.id, format: 'chart' });
   assert(markup.includes('<strong>25.0% &lt;fixture&gt;</strong>'));
   assert(markup.includes('width:25%') && markup.includes('width:50%'));
-  Object.assign(fixture.records.sbc, {status: 'numeric', valueText: '2.5% <fixture>', barValue: 2.5});
-  const pie = view.renderView(fixture, {view: 'families', group: 'baptist', format: 'chart'});
+  Object.assign(fixture.records.sbc, { status: 'numeric', valueText: '2.5% <fixture>', barValue: 2.5 });
+  const pie = view.renderView(fixture, { view: 'families', group: 'baptist', format: 'chart' });
   assert(pie.includes('<strong>2.5% &lt;fixture&gt;</strong>'));
 });
 
 test('demographic URLs reject incompatible, duplicate, national and intersectional state', () => {
-  const defaultState = {view: 'demographics', group: null, dimension: 'age', population: 'age-18-29', format: 'chart'};
+  const defaultState = {
+    view: 'demographics',
+    group: null,
+    dimension: 'age',
+    population: 'age-18-29',
+    format: 'chart',
+  };
   for (const search of [
-    '?view=demographics&group=baptist', '?view=demographics&population=baptist',
-    '?view=demographics&dimension=invalid', '?view=demographics&dimension=age&dimension=gender',
+    '?view=demographics&group=baptist',
+    '?view=demographics&population=baptist',
+    '?view=demographics&dimension=invalid',
+    '?view=demographics&dimension=age&dimension=gender',
     '?view=demographics&population=age-18-29&population=women',
-    '?view=demographics&age=18-29&gender=men'
-  ]) assert.deepEqual(view.readURL(data, search), {state: defaultState, corrected: true});
-  const state = {...defaultState, dimension: 'race-ethnicity', population: 'asian', format: 'list'};
-  assert.deepEqual(view.readURL(data, view.query(state)), {state, corrected: false});
+    '?view=demographics&age=18-29&gender=men',
+  ])
+    assert.deepEqual(view.readURL(data, search), { state: defaultState, corrected: true });
+  const state = { ...defaultState, dimension: 'race-ethnicity', population: 'asian', format: 'list' };
+  assert.deepEqual(view.readURL(data, view.query(state)), { state, corrected: false });
   assert.equal(view.query(state), '?view=demographics&dimension=race-ethnicity&population=asian&format=list');
-  assert.deepEqual(view.readURL(data, '?view=demographics&dimension=gender&population=asian'),
-    {state: {...defaultState, dimension: 'gender', population: 'men'}, corrected: true});
+  assert.deepEqual(view.readURL(data, '?view=demographics&dimension=gender&population=asian'), {
+    state: { ...defaultState, dimension: 'gender', population: 'men' },
+    corrected: true,
+  });
   for (const target of ['attendance', 'families']) {
     const result = view.readURL(data, `?view=${target}&dimension=gender&population=men`);
     assert(result.corrected);
@@ -379,11 +472,13 @@ test('demographic URLs reject incompatible, duplicate, national and intersection
 
 test('demographic bounds and missing estimates preserve exact text without bars', () => {
   for (const [status, valueText, reason] of [
-    ['threshold', '<1%', null], ['suppressed', 'Suppressed', 'Insufficient sample'], ['unavailable', 'Unavailable', 'Not published']
+    ['threshold', '<1%', null],
+    ['suppressed', 'Suppressed', 'Insufficient sample'],
+    ['unavailable', 'Unavailable', 'Not published'],
   ]) {
     const fixture = structuredClone(data);
-    Object.assign(fixture.demographics.populations[0].records[0], {status, valueText, reason, barValue: null});
-    const markup = view.renderView(fixture, {view: 'demographics', population: 'age-18-29', format: 'chart'});
+    Object.assign(fixture.demographics.populations[0].records[0], { status, valueText, reason, barValue: null });
+    const markup = view.renderView(fixture, { view: 'demographics', population: 'age-18-29', format: 'chart' });
     const row = markup.split('data-demographic="christian"')[1].split('</tr>')[0];
     assert(!row.includes('class="bar"'));
     assert(row.includes(view.esc(valueText)));

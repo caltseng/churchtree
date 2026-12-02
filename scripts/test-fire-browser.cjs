@@ -9,15 +9,21 @@ const repo = path.resolve(__dirname, '..');
 const root = path.resolve(repo, process.env.CHURCHTREE_TEST_ROOT || 'dist');
 
 function audioFixture() {
-    const dataBytes = 16000 * 2 * 4;
-    const wav = Buffer.alloc(44 + dataBytes);
-    wav.write('RIFF', 0); wav.writeUInt32LE(36 + dataBytes, 4);
-    wav.write('WAVEfmt ', 8); wav.writeUInt32LE(16, 16);
-    wav.writeUInt16LE(1, 20); wav.writeUInt16LE(1, 22);
-    wav.writeUInt32LE(16000, 24); wav.writeUInt32LE(32000, 28);
-    wav.writeUInt16LE(2, 32); wav.writeUInt16LE(16, 34);
-    wav.write('data', 36); wav.writeUInt32LE(dataBytes, 40);
-    return wav;
+  const dataBytes = 16000 * 2 * 4;
+  const wav = Buffer.alloc(44 + dataBytes);
+  wav.write('RIFF', 0);
+  wav.writeUInt32LE(36 + dataBytes, 4);
+  wav.write('WAVEfmt ', 8);
+  wav.writeUInt32LE(16, 16);
+  wav.writeUInt16LE(1, 20);
+  wav.writeUInt16LE(1, 22);
+  wav.writeUInt32LE(16000, 24);
+  wav.writeUInt32LE(32000, 28);
+  wav.writeUInt16LE(2, 32);
+  wav.writeUInt16LE(16, 34);
+  wav.write('data', 36);
+  wav.writeUInt32LE(dataBytes, 40);
+  return wav;
 }
 const fixture = audioFixture();
 const playing = page => page.waitForFunction(() => {
@@ -243,6 +249,66 @@ const options = {args: ['--window-size=1280,850'],
     ignoreDefaultArgs: ['--mute-audio', '--disable-background-timer-throttling',
         '--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding']};
 module.exports = async function testFire() {
+  const start = performance.now();
+  const data = require('../word-made-fire/data.cjs');
+  catalog.validate(data);
+  assert.equal(data.songs.length, 14);
+  const titles = new Map(data.songs.map((song) => [song.id, song.title]));
+  for (const [id, title] of [
+    ['9eb6a528-01e5-47fd-bae3-7a885e8c7c98', 'Pure & Faultless'],
+    ['5e70d401-e4cc-4da5-9f53-d5d358fcf6d8', 'Nothing Lacking'],
+    ['bffc0b2c-ddb7-4d76-8cac-952f179fa356', 'Seek the Peace'],
+    ['f814a483-a16c-4887-a2a4-94ab11e40ed2', "Tomorrow's Wonders"],
+    ['f65f0acc-6ee1-4070-b582-b0b10f24f531', 'Take Up Your Cross'],
+  ])
+    assert.equal(titles.get(id), title);
+  const replacement = data.songs.findIndex((song) => song.id === 'f65f0acc-6ee1-4070-b582-b0b10f24f531');
+  for (const mutate of [
+    (data) => {
+      delete data.songs[replacement].artwork.sourceSongUrl;
+    },
+    (data) => {
+      data.songs[replacement].artwork.sourceSongUrl = catalog.songUrl(data.songs[0].id);
+    },
+    (data) => {
+      data.songs[replacement].artwork.sourceUrl = data.songs[replacement].artwork.sourceUrl.replace(
+        'cdn2.suno.ai',
+        'example.com',
+      );
+    },
+    (data) => {
+      data.songs[replacement].artwork.sourceUrl += '?mutable=1';
+    },
+    (data) => {
+      data.songs[0].artwork.sourceUrl = data.songs[1].artwork.sourceUrl;
+    },
+    (data) => {
+      data.songs[1].id = data.songs[0].id;
+    },
+    (data) => {
+      data.playback.songs.pop();
+    },
+    (data) => {
+      data.playback.songs[1].sunoId = data.playback.songs[0].sunoId;
+    },
+    (data) => {
+      data.playback.songs[0].publicUrl = 'https://example.com/audio.mp3';
+    },
+    (data) => {
+      data.playback.songs[0].sunoUrl = data.playback.songs[1].sunoUrl;
+    },
+    (data) => {
+      data.playback.songs[0].title = 'Incorrect title';
+    },
+    (data) => {
+      data.playback.songs[0].reference = 'Matthew 16:24-26';
+    },
+  ]) {
+    const invalid = structuredClone(data);
+    mutate(invalid);
+    assert.throws(() => catalog.validate(invalid));
+  }
+  const timed = async (name, run) => {
     const start = performance.now();
     catalog.validate(data);
     await browserTest(root, async ({browser, base}) => {

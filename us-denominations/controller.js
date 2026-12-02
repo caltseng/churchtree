@@ -16,8 +16,8 @@
   const initial = view.readURL(data, location.search);
   let state = initial.state;
   let affiliationGroup = 'us-adults';
-  let demographicState = {dimension: 'age', population: 'age-18-29'};
-  const isAffiliation = value => value.view === 'families' || value.view === 'traditions';
+  let demographicState = { dimension: 'age', population: 'age-18-29' };
+  const isAffiliation = (value) => value.view === 'families' || value.view === 'traditions';
   const chartViews = new Map();
   let saveChart = () => {};
   let chartResize;
@@ -27,9 +27,10 @@
   // One pie animation runs at a time; any newer animation or render settles it to its final geometry first.
   let motion = null;
   let pendingFill = null;
-  const TOP = -Math.PI / 2, TURN = Math.PI * 2;
-  const easeInOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  const easeOut = t => 1 - Math.pow(1 - t, 3);
+  const TOP = -Math.PI / 2,
+    TURN = Math.PI * 2;
+  const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const easeOut = (t) => 1 - Math.pow(1 - t, 3);
   function settle() {
     if (!motion) return;
     const current = motion;
@@ -39,20 +40,34 @@
   function tween(ms, ease, step, end) {
     settle();
     const began = performance.now();
-    const handle = {end(completed) { cancelAnimationFrame(handle.frame); step(1); end(completed); }};
+    const handle = {
+      end(completed) {
+        cancelAnimationFrame(handle.frame);
+        step(1);
+        end(completed);
+      },
+    };
     motion = handle;
     step(0);
     handle.frame = requestAnimationFrame(function frame(now) {
       if (motion !== handle) return;
       const t = Math.min(1, (now - began) / ms);
-      if (t < 1) { step(ease(t)); handle.frame = requestAnimationFrame(frame); }
-      else { motion = null; handle.end(true); }
+      if (t < 1) {
+        step(ease(t));
+        handle.frame = requestAnimationFrame(frame);
+      } else {
+        motion = null;
+        handle.end(true);
+      }
     });
   }
   function geometry(pie) {
-    return [...pie.querySelectorAll('.pie-slice')].map(el => ({
-      el, path: el.querySelector('path'), d: el.querySelector('path').getAttribute('d'),
-      start: Number(el.dataset.start), end: Number(el.dataset.end)
+    return [...pie.querySelectorAll('.pie-slice')].map((el) => ({
+      el,
+      path: el.querySelector('path'),
+      d: el.querySelector('path').getAttribute('d'),
+      start: Number(el.dataset.start),
+      end: Number(el.dataset.end),
     }));
   }
   // Drilling in: the new children sweep clockwise over a ring in the chosen slice's colour.
@@ -68,65 +83,98 @@
       pie.querySelector('.pie-slices').before(under);
     }
     pie.classList.add('pie-sweeping');
-    tween(480, easeOut, p => {
-      slices.forEach(s => s.path.setAttribute('d', p === 1 ? s.d : view.arcPath(TOP + (s.start - TOP) * p, TOP + (s.end - TOP) * p)));
-      if (under) under.style.opacity = String(1 - p);
-    }, () => {
-      under?.remove();
-      pie.classList.remove('pie-sweeping');
-    });
+    tween(
+      480,
+      easeOut,
+      (p) => {
+        slices.forEach((s) =>
+          s.path.setAttribute('d', p === 1 ? s.d : view.arcPath(TOP + (s.start - TOP) * p, TOP + (s.end - TOP) * p)),
+        );
+        if (under) under.style.opacity = String(1 - p);
+      },
+      () => {
+        under?.remove();
+        pie.classList.remove('pie-sweeping');
+      },
+    );
   }
   // Zooming out: the slice we came from shrinks from a full ring back into place as its siblings return.
   function collapse(pie, id) {
-    const slice = geometry(pie).find(s => s.el.dataset.group === id);
+    const slice = geometry(pie).find((s) => s.el.dataset.group === id);
     if (!slice) return sweep(pie, null);
     const mid = (slice.start + slice.end) / 2;
     slice.el.classList.add('pie-chosen');
     pie.classList.add('pie-collapsing');
-    tween(460, easeInOut, p => {
-      slice.path.setAttribute('d', p === 1 ? slice.d : view.arcPath(mid - Math.PI + (slice.start - mid + Math.PI) * p, mid + Math.PI + (slice.end - mid - Math.PI) * p));
-      if (p > .45) pie.classList.remove('pie-collapsing');
-    }, () => {
-      pie.classList.remove('pie-collapsing');
-      slice.el.classList.remove('pie-chosen');
-    });
+    tween(
+      460,
+      easeInOut,
+      (p) => {
+        slice.path.setAttribute(
+          'd',
+          p === 1
+            ? slice.d
+            : view.arcPath(
+                mid - Math.PI + (slice.start - mid + Math.PI) * p,
+                mid + Math.PI + (slice.end - mid - Math.PI) * p,
+              ),
+        );
+        if (p > 0.45) pie.classList.remove('pie-collapsing');
+      },
+      () => {
+        pie.classList.remove('pie-collapsing');
+        slice.el.classList.remove('pie-chosen');
+      },
+    );
   }
 
   function enhanceChart() {
     const chart = container.querySelector('.chart');
-    if (!chart) { saveChart = () => {}; return; }
-    const key = view.query({...state, format: 'chart'});
-    const saved = chartViews.get(key) || {scale: 1, left: 0, top: 0, sources: []};
+    if (!chart) {
+      saveChart = () => {};
+      return;
+    }
+    const key = view.query({ ...state, format: 'chart' });
+    const saved = chartViews.get(key) || { scale: 1, left: 0, top: 0, sources: [] };
     if (chart.classList.contains('pie-chart')) {
       // The pie drills in by navigation, so it has no pan/zoom viewport; remember open source notes only.
       const sources = [...container.querySelectorAll('.info-detail'), ...chart.querySelectorAll('.row-source')];
-      sources.forEach((source, index) => source.open = saved.sources.includes(index));
-      saveChart = () => chartViews.set(key, {...saved, sources: sources.flatMap((source, index) => source.open ? [index] : [])});
+      sources.forEach((source, index) => (source.open = saved.sources.includes(index)));
+      saveChart = () =>
+        chartViews.set(key, { ...saved, sources: sources.flatMap((source, index) => (source.open ? [index] : [])) });
       const plot = chart.querySelector('.pie-plot');
       if (plot && state.format === 'chart') {
-        const pie = plot.querySelector('.pie'), connectors = plot.querySelector('.pie-connectors');
+        const pie = plot.querySelector('.pie'),
+          connectors = plot.querySelector('.pie-connectors');
         function connect() {
-          const box = plot.getBoundingClientRect(), matrix = pie.getScreenCTM();
+          const box = plot.getBoundingClientRect(),
+            matrix = pie.getScreenCTM();
           if (!box.width || !matrix) return;
           connectors.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
-          connectors.replaceChildren(...[...plot.querySelectorAll('.pie-callout')].map(label => {
-            const slice = [...pie.querySelectorAll('.pie-slice')].find(el => el.dataset.group === label.dataset.callout);
-            const mid = (Number(slice.dataset.start) + Number(slice.dataset.end)) / 2;
-            const point = radius => {
-              const p = new DOMPoint(radius * Math.cos(mid), radius * Math.sin(mid)).matrixTransform(matrix);
-              return `${p.x - box.x},${p.y - box.y}`;
-            };
-            const rect = label.getBoundingClientRect();
-            const left = label.parentElement.classList.contains('pie-callouts-left');
-            const x = left ? rect.right + 3 : rect.left - 3;
-            const edge = pie.getBoundingClientRect();
-            const elbow = left ? edge.left - box.x : edge.right - box.x;
-            const outer = new DOMPoint(110 * Math.cos(mid), 110 * Math.sin(mid)).matrixTransform(matrix);
-            const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-            path.dataset.connector = label.dataset.callout;
-            path.setAttribute('d', `M${point(102)} L${point(110)} L${elbow},${outer.y - box.y} L${x - box.x},${rect.top + rect.height / 2 - box.y}`);
-            return path;
-          }));
+          connectors.replaceChildren(
+            ...[...plot.querySelectorAll('.pie-callout')].map((label) => {
+              const slice = [...pie.querySelectorAll('.pie-slice')].find(
+                (el) => el.dataset.group === label.dataset.callout,
+              );
+              const mid = (Number(slice.dataset.start) + Number(slice.dataset.end)) / 2;
+              const point = (radius) => {
+                const p = new DOMPoint(radius * Math.cos(mid), radius * Math.sin(mid)).matrixTransform(matrix);
+                return `${p.x - box.x},${p.y - box.y}`;
+              };
+              const rect = label.getBoundingClientRect();
+              const left = label.parentElement.classList.contains('pie-callouts-left');
+              const x = left ? rect.right + 3 : rect.left - 3;
+              const edge = pie.getBoundingClientRect();
+              const elbow = left ? edge.left - box.x : edge.right - box.x;
+              const outer = new DOMPoint(110 * Math.cos(mid), 110 * Math.sin(mid)).matrixTransform(matrix);
+              const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+              path.dataset.connector = label.dataset.callout;
+              path.setAttribute(
+                'd',
+                `M${point(102)} L${point(110)} L${elbow},${outer.y - box.y} L${x - box.x},${rect.top + rect.height / 2 - box.y}`,
+              );
+              return path;
+            }),
+          );
         }
         chartResize = new ResizeObserver(connect);
         chartResize.observe(plot);
@@ -156,7 +204,7 @@
     const output = shell.querySelector('output');
     const buttons = shell.querySelectorAll('[data-zoom]');
     const sources = [...chart.querySelectorAll('.row-source'), ...container.querySelectorAll('.info-detail')];
-    sources.forEach((source, index) => source.open = saved.sources.includes(index));
+    sources.forEach((source, index) => (source.open = saved.sources.includes(index)));
     function paint() {
       chart.style.zoom = list ? '' : String(scale);
       chart.style.width = list ? '' : viewport.clientWidth + 'px';
@@ -166,7 +214,7 @@
     }
     function zoom(next, x = viewport.clientWidth / 2, y = viewport.clientHeight / 2) {
       const bounded = Math.max(1, Math.min(4, next));
-      const point = {x: (viewport.scrollLeft + x) / scale, y: (viewport.scrollTop + y) / scale};
+      const point = { x: (viewport.scrollLeft + x) / scale, y: (viewport.scrollTop + y) / scale };
       scale = bounded;
       paint();
       viewport.scrollLeft = point.x * scale - x;
@@ -177,13 +225,13 @@
       paint();
       viewport.scrollTo(0, 0);
     }
-    shell.querySelector('.chart-controls').addEventListener('click', event => {
+    shell.querySelector('.chart-controls').addEventListener('click', (event) => {
       const button = event.target.closest('[data-zoom]');
       if (!button) return;
       if (button.dataset.zoom === 'reset') fit();
       else zoom(scale * (button.dataset.zoom === 'in' ? 1.25 : 0.8));
     });
-    viewport.addEventListener('keydown', event => {
+    viewport.addEventListener('keydown', (event) => {
       if (event.target !== viewport || list) return;
       if (['+', '=', '-', '0'].includes(event.key)) {
         event.preventDefault();
@@ -191,36 +239,45 @@
         else zoom(scale * (event.key === '-' ? 0.8 : 1.25));
       } else if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) {
         event.preventDefault();
-        viewport.scrollBy(event.key === 'ArrowLeft' ? -60 : event.key === 'ArrowRight' ? 60 : 0,
-          event.key === 'ArrowUp' ? -60 : event.key === 'ArrowDown' ? 60 : 0);
+        viewport.scrollBy(
+          event.key === 'ArrowLeft' ? -60 : event.key === 'ArrowRight' ? 60 : 0,
+          event.key === 'ArrowUp' ? -60 : event.key === 'ArrowDown' ? 60 : 0,
+        );
       }
     });
-    viewport.addEventListener('wheel', event => {
-      if (list || !(event.ctrlKey || event.metaKey)) return;
-      event.preventDefault();
-      const rect = viewport.getBoundingClientRect();
-      zoom(scale * Math.exp(-event.deltaY * .002), event.clientX - rect.left, event.clientY - rect.top);
-    }, {passive: false});
+    viewport.addEventListener(
+      'wheel',
+      (event) => {
+        if (list || !(event.ctrlKey || event.metaKey)) return;
+        event.preventDefault();
+        const rect = viewport.getBoundingClientRect();
+        zoom(scale * Math.exp(-event.deltaY * 0.002), event.clientX - rect.left, event.clientY - rect.top);
+      },
+      { passive: false },
+    );
     const pointers = new Map();
     let gesture = null;
     let moved = false;
     function measure() {
       const points = [...pointers.values()];
       return points.length > 1
-        ? {x: (points[0].x + points[1].x) / 2, y: (points[0].y + points[1].y) / 2,
-          distance: Math.hypot(points[1].x - points[0].x, points[1].y - points[0].y)}
-        : {...points[0], distance: 0};
+        ? {
+            x: (points[0].x + points[1].x) / 2,
+            y: (points[0].y + points[1].y) / 2,
+            distance: Math.hypot(points[1].x - points[0].x, points[1].y - points[0].y),
+          }
+        : { ...points[0], distance: 0 };
     }
-    viewport.addEventListener('pointerdown', event => {
+    viewport.addEventListener('pointerdown', (event) => {
       if (list || event.button !== 0 || (event.pointerType === 'mouse' && event.target.closest('.row-source'))) return;
-      pointers.set(event.pointerId, {x: event.clientX, y: event.clientY});
+      pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
       if (pointers.size === 1) moved = false;
       if (pointers.size > 1) moved = true;
       gesture = measure();
     });
-    viewport.addEventListener('pointermove', event => {
+    viewport.addEventListener('pointermove', (event) => {
       if (!pointers.has(event.pointerId)) return;
-      pointers.set(event.pointerId, {x: event.clientX, y: event.clientY});
+      pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
       const next = measure();
       if (!moved && Math.hypot(next.x - gesture.x, next.y - gesture.y) < 6) return;
       moved = true;
@@ -228,7 +285,7 @@
       event.preventDefault();
       if (next.distance && gesture.distance) {
         const rect = viewport.getBoundingClientRect();
-        zoom(scale * next.distance / gesture.distance, gesture.x - rect.left, gesture.y - rect.top);
+        zoom((scale * next.distance) / gesture.distance, gesture.x - rect.left, gesture.y - rect.top);
       }
       viewport.scrollLeft -= next.x - gesture.x;
       viewport.scrollTop -= next.y - gesture.y;
@@ -242,28 +299,35 @@
     }
     viewport.addEventListener('pointerup', release);
     viewport.addEventListener('pointercancel', release);
-    viewport.addEventListener('lostpointercapture', event => {
+    viewport.addEventListener('lostpointercapture', (event) => {
       if (event.target === viewport) release(event);
     });
-    viewport.addEventListener('click', event => {
-      if (performance.now() < suppressClickUntil) {
-        event.preventDefault();
-        event.stopPropagation();
-      }
-    }, true);
+    viewport.addEventListener(
+      'click',
+      (event) => {
+        if (performance.now() < suppressClickUntil) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+      },
+      true,
+    );
     paint();
     if (!list) viewport.scrollTo(saved.left, saved.top);
     chartResize = new ResizeObserver(paint);
     chartResize.observe(viewport);
-    saveChart = () => chartViews.set(key, {
-      scale, left: list ? saved.left : viewport.scrollLeft, top: list ? saved.top : viewport.scrollTop,
-      sources: sources.flatMap((source, index) => source.open ? [index] : [])
-    });
+    saveChart = () =>
+      chartViews.set(key, {
+        scale,
+        left: list ? saved.left : viewport.scrollLeft,
+        top: list ? saved.top : viewport.scrollTop,
+        sources: sources.flatMap((source, index) => (source.open ? [index] : [])),
+      });
   }
 
   function remember() {
     if (isAffiliation(state)) affiliationGroup = state.group;
-    if (state.view === 'demographics') demographicState = {dimension: state.dimension, population: state.population};
+    if (state.view === 'demographics') demographicState = { dimension: state.dimension, population: state.population };
   }
 
   function render(previous, focus) {
@@ -274,7 +338,13 @@
     const fill = pendingFill;
     pendingFill = null;
     container.classList.remove('level-in', 'level-out');
-    if (previous && previous.view === state.view && previous.group !== state.group && isAffiliation(state) && !reduceMotion.matches) {
+    if (
+      previous &&
+      previous.view === state.view &&
+      previous.group !== state.group &&
+      isAffiliation(state) &&
+      !reduceMotion.matches
+    ) {
       const up = view.ancestors(data, previous.view, previous.group).includes(state.group);
       void container.offsetWidth;
       container.classList.add(up ? 'level-out' : 'level-in');
@@ -291,19 +361,25 @@
     demographicControls.hidden = state.view !== 'demographics';
     if (state.view === 'demographics') {
       dimension.value = state.dimension;
-      population.innerHTML = data.demographics.populations.filter(row => row.dimension === state.dimension)
-        .map(row => `<option value="${view.esc(row.id)}">${view.esc(row.label)}</option>`).join('');
+      population.innerHTML = data.demographics.populations
+        .filter((row) => row.dimension === state.dimension)
+        .map((row) => `<option value="${view.esc(row.id)}">${view.esc(row.label)}</option>`)
+        .join('');
       population.value = state.population;
     }
     back.disabled = state.group === 'us-adults';
     reset.disabled = state.group === 'us-adults';
     toggle.setAttribute('aria-pressed', String(state.format === 'list'));
     if (!focus) return;
-    const path = previous && previous.view === state.view
-      ? [...view.ancestors(data, previous.view, previous.group), previous.group] : [];
+    const path =
+      previous && previous.view === state.view
+        ? [...view.ancestors(data, previous.view, previous.group), previous.group]
+        : [];
     const departing = path[path.indexOf(state.group) + 1];
-    const target = departing && container.querySelector(`.row-target[data-group="${departing}"], .row-detail[data-group="${departing}"]`);
-    (target || container.querySelector('#group-heading')).focus({preventScroll: Boolean(target)});
+    const target =
+      departing &&
+      container.querySelector(`.row-target[data-group="${departing}"], .row-detail[data-group="${departing}"]`);
+    (target || container.querySelector('#group-heading')).focus({ preventScroll: Boolean(target) });
   }
   function navigate(input, focus = true) {
     const next = view.normalize(data, input);
@@ -322,43 +398,54 @@
   }
   // Grow the chosen slice to a full ring before showing its breakdown.
   function zoomInto(group, done) {
-    const slice = [...container.querySelectorAll('.pie-slice')].find(el => el.dataset.group === group);
+    const slice = [...container.querySelectorAll('.pie-slice')].find((el) => el.dataset.group === group);
     if (!slice || reduceMotion.matches || state.format === 'list' || !visible(slice.ownerSVGElement)) return done();
     settle();
     animating = true;
-    const pie = slice.ownerSVGElement, path = slice.querySelector('path');
-    const start = Number(slice.dataset.start), end = Number(slice.dataset.end), mid = (start + end) / 2;
+    const pie = slice.ownerSVGElement,
+      path = slice.querySelector('path');
+    const start = Number(slice.dataset.start),
+      end = Number(slice.dataset.end),
+      mid = (start + end) / 2;
     pie.classList.add('pie-zooming', 'pie-busy');
     slice.classList.add('pie-chosen');
-    tween(360, easeInOut, p => {
-      path.setAttribute('d', view.arcPath(start + (mid - Math.PI - start) * p, end + (mid + Math.PI - end) * p));
-    }, completed => {
-      animating = false;
-      pie.classList.remove('pie-busy');
-      if (!completed) return;
-      pendingFill = path.getAttribute('fill');
-      done();
-      pendingFill = null;
-    });
+    tween(
+      360,
+      easeInOut,
+      (p) => {
+        path.setAttribute('d', view.arcPath(start + (mid - Math.PI - start) * p, end + (mid + Math.PI - end) * p));
+      },
+      (completed) => {
+        animating = false;
+        pie.classList.remove('pie-busy');
+        if (!completed) return;
+        pendingFill = path.getAttribute('fill');
+        done();
+        pendingFill = null;
+      },
+    );
   }
-  container.addEventListener('click', event => {
+  container.addEventListener('click', (event) => {
     const anchor = event.target.closest('a[data-group]');
     if (!anchor || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     if (animating) return;
-    const group = anchor.dataset.group, from = state;
-    const go = () => { if (state === from) navigate({...state, group}); };
+    const group = anchor.dataset.group,
+      from = state;
+    const go = () => {
+      if (state === from) navigate({ ...state, group });
+    };
     if (anchor.classList.contains('pie-center')) go();
     else zoomInto(group, go);
   });
-  container.addEventListener('keydown', event => {
+  container.addEventListener('keydown', (event) => {
     const slice = event.target.closest && event.target.closest('.pie-slice');
     if (!slice) return;
     const slices = [...container.querySelectorAll('.pie-slice')];
     let index = slices.indexOf(slice);
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
-      slice.dispatchEvent(new MouseEvent('click', {bubbles: true, cancelable: true}));
+      slice.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
       return;
     }
     if (['ArrowRight', 'ArrowDown'].includes(event.key)) index = (index + 1) % slices.length;
@@ -374,28 +461,33 @@
     const source = event.target.closest && event.target.closest('.pie-slice, .pie-callout, .estimate-row');
     if (!source || !container.querySelector('.pie')) return;
     const id = source.dataset.slice || source.dataset.callout || source.dataset.record;
-    container.querySelectorAll('.is-active').forEach(el => el.classList.remove('is-active'));
+    container.querySelectorAll('.is-active').forEach((el) => el.classList.remove('is-active'));
     if (!on) return;
-    container.querySelectorAll('.pie-slice, .pie-callout, .estimate-row').forEach(el => {
+    container.querySelectorAll('.pie-slice, .pie-callout, .estimate-row').forEach((el) => {
       if ((el.dataset.slice || el.dataset.callout || el.dataset.record) === id) el.classList.add('is-active');
     });
   }
-  container.addEventListener('pointerover', event => highlight(event, true));
-  container.addEventListener('pointerout', event => highlight(event, false));
-  container.addEventListener('focusin', event => highlight(event, true));
-  container.addEventListener('focusout', event => highlight(event, false));
-  selector.addEventListener('change', () => navigate({
-    ...state, ...demographicState, group: isAffiliation(state) ? state.group : affiliationGroup, view: selector.value
-  }));
-  dimension.addEventListener('change', () => navigate({...state, dimension: dimension.value, population: null}));
-  population.addEventListener('change', () => navigate({...state, population: population.value}));
+  container.addEventListener('pointerover', (event) => highlight(event, true));
+  container.addEventListener('pointerout', (event) => highlight(event, false));
+  container.addEventListener('focusin', (event) => highlight(event, true));
+  container.addEventListener('focusout', (event) => highlight(event, false));
+  selector.addEventListener('change', () =>
+    navigate({
+      ...state,
+      ...demographicState,
+      group: isAffiliation(state) ? state.group : affiliationGroup,
+      view: selector.value,
+    }),
+  );
+  dimension.addEventListener('change', () => navigate({ ...state, dimension: dimension.value, population: null }));
+  population.addEventListener('change', () => navigate({ ...state, population: population.value }));
   back.addEventListener('click', () => {
     const ancestors = view.ancestors(data, state.view, state.group);
-    navigate({...state, group: ancestors.at(-1) || 'us-adults'});
+    navigate({ ...state, group: ancestors.at(-1) || 'us-adults' });
   });
-  reset.addEventListener('click', () => navigate({...state, group: 'us-adults'}));
+  reset.addEventListener('click', () => navigate({ ...state, group: 'us-adults' }));
   toggle.addEventListener('click', () => {
-    navigate({...state, format: state.format === 'list' ? 'chart' : 'list'}, false);
+    navigate({ ...state, format: state.format === 'list' ? 'chart' : 'list' }, false);
     toggle.focus();
   });
   window.addEventListener('popstate', () => {

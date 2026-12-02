@@ -34,7 +34,8 @@ function showSlide(index, announce = false) {
     source.textContent += ' \u2197';
   }
   credit.replaceChildren(source);
-  if (announce) status.textContent = `Photo ${currentSlide + 1} of ${slides.length}. ${active.querySelector('img').alt}`;
+  if (announce)
+    status.textContent = `Photo ${currentSlide + 1} of ${slides.length}. ${active.querySelector('img').alt}`;
 }
 
 function syncRotation() {
@@ -64,7 +65,7 @@ rotationButton.addEventListener('pointerdown', () => {
   // Capture the intended action before focus pauses rotation.
   pointerRotationRequested = rotationRequested;
 });
-rotationButton.addEventListener('click', event => {
+rotationButton.addEventListener('click', (event) => {
   rotationRequested = !(event.detail > 0 ? pointerRotationRequested : rotationRequested);
   syncRotation();
 });
@@ -72,34 +73,43 @@ slideshow.addEventListener('focusin', () => {
   rotationRequested = false;
   syncRotation();
 });
-slideshow.addEventListener('pointerenter', event => {
+slideshow.addEventListener('pointerenter', (event) => {
   if (event.pointerType === 'touch') return;
   pointerInside = true;
   syncRotation();
 });
-slideshow.addEventListener('pointerleave', event => {
+slideshow.addEventListener('pointerleave', (event) => {
   if (event.pointerType === 'touch') return;
   pointerInside = false;
   syncRotation();
 });
-controls.addEventListener('keydown', event => {
-  const next = { ArrowLeft: currentSlide - 1, ArrowRight: currentSlide + 1, Home: 0, End: slides.length - 1 }[event.key];
+controls.addEventListener('keydown', (event) => {
+  const next = { ArrowLeft: currentSlide - 1, ArrowRight: currentSlide + 1, Home: 0, End: slides.length - 1 }[
+    event.key
+  ];
   if (next === undefined) return;
   event.preventDefault();
   selectSlide(next);
 });
 document.addEventListener('visibilitychange', syncRotation);
-document.addEventListener('toggle', event => {
-  if (event.target.matches('dialog')) syncRotation();
-}, true);
+document.addEventListener(
+  'toggle',
+  (event) => {
+    if (event.target.matches('dialog')) syncRotation();
+  },
+  true,
+);
 reducedMotion.addEventListener('change', () => {
   if (reducedMotion.matches) rotationRequested = false;
   syncRotation();
 });
-new IntersectionObserver(([entry]) => {
-  visible = entry.intersectionRatio >= .15;
-  syncRotation();
-}, { threshold: .15 }).observe(slideshow);
+new IntersectionObserver(
+  ([entry]) => {
+    visible = entry.intersectionRatio >= 0.15;
+    syncRotation();
+  },
+  { threshold: 0.15 },
+).observe(slideshow);
 controls.hidden = slides.length < 2;
 showSlide(0);
 syncRotation();
