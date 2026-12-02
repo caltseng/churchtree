@@ -9,7 +9,7 @@ async function nativeVisibility(browser, url, audioBytes) {
     nextId = 0;
   try {
     const { sessionId } = await session.send('Target.attachToTarget', { targetId, flatten: false });
-    const send = async (method, params = {}) => {
+    const send = async (method, params = {}, completion) => {
       const id = ++nextId;
       let listener, timer;
       try {
@@ -17,12 +17,14 @@ async function nativeVisibility(browser, url, audioBytes) {
           listener = (event) => {
             if (event.sessionId !== sessionId) return;
             const message = JSON.parse(event.message);
-            if (message.id !== id) return;
-            if (message.error) reject(new Error(method + ': ' + JSON.stringify(message.error)));
-            else resolve(message.result);
+            if (message.id === id && message.error) reject(new Error(method + ': ' + JSON.stringify(message.error)));
+            else if (completion ? message.method === completion : message.id === id) resolve(message.result);
           };
           session.on('Target.receivedMessageFromTarget', listener);
-          timer = setTimeout(() => reject(new Error(method + ' timed out')), 10000);
+          timer = setTimeout(
+            () => reject(new Error(method + ' timed out: ' + (params.expression || '').slice(0, 80))),
+            10000,
+          );
           session
             .send('Target.sendMessageToTarget', { sessionId, message: JSON.stringify({ id, method, params }) })
             .catch(reject);
@@ -44,7 +46,7 @@ async function nativeVisibility(browser, url, audioBytes) {
     };
     await send('Runtime.runIfWaitingForDebugger');
     await send('Page.enable');
-    await send('Page.navigate', { url });
+    await send('Page.navigate', { url }, 'Page.loadEventFired');
     await send('Page.bringToFront');
     await evaluate(`new Promise(resolve => {
       const ready = () => document.querySelector('[data-effect="emberline"]')?.motionState?.ready
