@@ -224,6 +224,10 @@ async function journey(browser, base, mobile = true) {
         await homeLink.focus();
         await page.keyboard.press('Enter');
         await page.waitForURL(route);
+        assert(!/\bowner(?:[- ](?:supplied|provided|requested))?\b/i.test(await page.locator('body').textContent()),
+            'Public listening copy uses useful source wording, not ownership jargon');
+        assert(!/\boriginal brief\b/i.test(await page.locator('body').textContent()),
+            'Public listening copy does not expose intake terminology');
         assert.equal(await page.locator('.fire-lead').innerText(), 'Ancient words. Fresh beats.');
         assert.equal(await page.locator('audio').count(), 1, 'One page-global playback engine');
         assert.equal(await page.locator('.song-card audio, iframe, video').count(), 0, 'No card-owned media');
@@ -585,8 +589,10 @@ async function emberlineJourney(browser, base) {
             assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
             const player = page.locator('#global-player');
             const box = await player.boundingBox();
+            console.log(JSON.stringify({check: 'playing dock geometry', viewport, playerHeight: box.height}));
             if (mobileHeights.has(viewport.width)) {
-                assert(box.height <= mobileHeights.get(viewport.width), 'Compact playing dock at ' + viewport.width);
+                assert(box.height <= mobileHeights.get(viewport.width),
+                    'Compact playing dock at ' + viewport.width + ': ' + box.height + 'px');
                 for (const id of ['player-mp3', 'player-source']) {
                     const link = page.locator('#' + id);
                     assert(await link.locator('svg').isVisible(), 'Compact source icon: ' + id);
@@ -676,7 +682,7 @@ module.exports = async function testFire() {
         await freshStarts(browser, base);
         const visibility = require('./test-fire-visibility.cjs');
         await Promise.all([queueJourney(browser, base), journey(browser, base), journey(browser, base, false)]);
-        await Promise.all([emberlineJourney(browser, base), visibility(browser, base + '/word-made-fire/')]);
+        await visibility(browser, base + '/word-made-fire/');
         await visibility.nativeVisibility(browser, base + '/word-made-fire/', audioFixture());
     }, {
         channel: process.env.PLAYWRIGHT_CHANNEL || 'msedge',
@@ -686,5 +692,14 @@ module.exports = async function testFire() {
     const seconds = (performance.now() - start) / 1000;
     console.log(`Word Made Fire journey + smoke: ${seconds.toFixed(2)}s (CI budget: 30s)`);
     if (process.env.CI) assert(seconds <= 30, 'Fire checks must finish within 30 seconds in CI');
+};
+module.exports.motion = async function testFireMotion() {
+    const start = performance.now();
+    await browserTest(root, ({browser, base}) => emberlineJourney(browser, base), {
+        ignoreDefaultArgs: ['--mute-audio']
+    });
+    const seconds = (performance.now() - start) / 1000;
+    console.log(`Emberline and compact mobile checks: ${seconds.toFixed(2)}s (CI budget: 30s)`);
+    if (process.env.CI) assert(seconds <= 30, 'Emberline/mobile checks must finish within 30 seconds in CI');
 };
 if (require.main === module) module.exports().catch(error => {console.error(error); process.exitCode = 1;});

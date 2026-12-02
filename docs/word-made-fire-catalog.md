@@ -11,6 +11,8 @@ lyrics and style prompts, use the [Word Made Fire skill](../.github/skills/word-
    is a different inventory entry, not a same-ID rename; absence from the playlist
    does not establish deletion from Suno. The catalog is a local snapshot, not an
    automatic sync.
+   Detailed `mappingEvidence` remains editorial provenance; listening notes use
+   plain passage/recording qualifications rather than exposing intake terminology.
 2. Update the song's `references` and `styles` only from confirmed evidence.
    Use empty arrays for unknown values. References use the full canonical `book`
    name, positive `chapter`, and inclusive positive verse `start`/`end`; use
@@ -50,7 +52,12 @@ visible "Suno artwork unavailable" label; missing files and digest mismatches fa
 
 ## Rebuild and inspect
 
-Run `npm run build`, `npm run check` and `npm run test:fire`. Inspect the generated
+Run `npm run build`, `npm run check`, `npm run test:fire` and
+`npm run test:fire-motion`. The added Emberline/mobile checks run separately
+with their own 30-second CI gate; the original Fire 30-second and core
+110-second limits and all behavioral checks remain in place. These different
+suite scopes are not comparable to the earlier combined-suite timings.
+Inspect the generated
 `dist/word-made-fire/` page at desktop and mobile sizes, including keyboard focus,
 book/reference/style filters, empty/reset states, artwork notes, reduced motion
 and shared playback, seeking, navigation, volume, failure/retry and filtering
@@ -98,6 +105,8 @@ status/queue information below; short landscape uses two rows. All playback
 and source controls retain 44-pixel touch targets and visible keyboard focus.
 Desktop keeps its original source labels and layout. Resizing does not reset
 the shared audio or queue, and decorative layers add no layout height.
+At 360 pixels and below, the decorative cover thumbnail gives its space to
+the title and passage instead of shrinking the controls or clipping the text.
 Failures show an explicit status, Retry and MP3/Suno fallback links; these source
 links are also available while playing. Song-title Suno links remain available
 without JavaScript. Decorative motion does not claim playback state. Playback
