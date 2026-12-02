@@ -42,6 +42,7 @@ async function nativeVisibility(browser, url, audioBytes) {
       assert(!result.exceptionDetails, JSON.stringify(result.exceptionDetails));
       return result.result.value;
     };
+    await send('Runtime.runIfWaitingForDebugger');
     await send('Page.enable');
     await send('Page.navigate', { url });
     await send('Page.bringToFront');

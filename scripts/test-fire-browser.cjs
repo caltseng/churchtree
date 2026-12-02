@@ -108,7 +108,10 @@ async function journey(browser, base) {
     await page.route('https://storage.googleapis.com/**', (route) => {
       mediaRequests.push(route.request().url());
       if (mediaFails) return route.abort();
-      const range = route.request().headers().range?.match(/^bytes=(\d+)-(\d*)$/);
+      const range = route
+        .request()
+        .headers()
+        .range?.match(/^bytes=(\d+)-(\d*)$/);
       const start = range ? Number(range[1]) : 0;
       const end = range && range[2] ? Math.min(Number(range[2]), fixture.length - 1) : fixture.length - 1;
       return route.fulfill({
