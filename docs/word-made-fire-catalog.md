@@ -19,17 +19,18 @@ lyrics and style prompts, use the [Word Made Fire skill](../.agents/skills/word-
    `null` for both verse bounds for a chapter-only reference. Multiple passages
    and styles are supported. Book names, abbreviations and search aliases belong
    in `word-made-fire/books.js`.
-3. Keep the owner production brief and `requests` separate from public `songs`.
+3. Keep `requests` separate from public `songs`.
    Preserve `requestId` and `mappingEvidence` for a supported association.
    A request's translation or musical inspiration does not verify the recording's
    wording, edition or public genre. Ambiguous passage-only mappings require
    explicit evidence; do not invent tracks for unmatched requests.
-4. Update verification comments, `verifiedOn` and UTC `verifiedAt` after checking
+4. Update dated verification comments after checking
    the source. Keep precise song links and correction evidence in the editorial
    input. Do not copy lyrics, Scripture text, audio or account data into the catalog.
 5. Import a reviewed export snapshot in `word-made-fire/playback.json` and keep
-   its UUIDs, titles and associated references in exact correspondence with the
-   editorial songs. The builder validates a one-to-one inventory and derives
+   its UUIDs in exact correspondence with the editorial songs.
+   Titles and references belong only in the editorial catalog.
+   The builder validates a one-to-one inventory and derives
    Suno source and GCS playback URLs from each UUID. Do not add audio bytes,
    credentials, iframe markup or arbitrary playback URLs. The historical `embed`
    flags are retained only as rollback metadata; the direct player ignores them.
@@ -40,7 +41,7 @@ lyrics and style prompts, use the [Word Made Fire skill](../.agents/skills/word-
 Check that recording's actual public metadata rather than guessing from a nearby
 playlist row. For the owner's approved covers, save the original source JPEG
 bytes at `assets/word-made-fire/UUID.jpeg`; set `artwork` to the exact source URL,
-UTC retrieval time and SHA-256. Update the file and digest together. Do not
+dated source notes and SHA-256. Update the file and digest together. Do not
 generate, recompress or substitute artwork, or infer a general Suno artwork license.
 The source title link provides the recording's credit.
 For Suno's asset-ID (`image_large_ast_...`) URLs, also record `sourceSongUrl`
@@ -107,8 +108,16 @@ The [migration plan](../plans/word-made-fire-direct-player.md) records cutover,
 rollback and rights boundaries. Public MP3s live in project `stoked-516418`,
 bucket `stoked-516418-word-made-fire-media`, Standard storage in `us-east1`.
 Paths are `songs/UUID/audio.mp3`; title changes never change identity or paths.
-The checked-in export manifest preserves source links, original/current titles,
-SHA-256, byte counts, storage generations, durations and dated verification receipts.
+The compact source inventory preserves original titles, SHA-256, byte counts,
+storage generations and measured audio duration, sample rate and channels.
+Current titles and references live only in `data.cjs`; source and playback paths
+derive from the UUID. These hashes and generations describe the original exports,
+not any subsequently tagged delivery copies.
+The [complete original export receipt](https://github.com/caltseng/churchtree/blob/10c1e749b2b950a708d8a335d8c5ad4075f34329/word-made-fire/playback.json)
+is also retained byte-exact in `word-made-fire/source-export-20261201.receipt`.
+`sourceReceipt` pins its commit, local path and SHA-256; the builder verifies that
+digest offline, preserving all dated download, range and browser evidence
+without loading duplicate catalog metadata.
 It is a reviewed snapshot, not a runtime remote dependency.
 
 One page-global audio element uses `preload="none"` without autoplay.

@@ -8,6 +8,32 @@ const root = path.resolve(__dirname, '..'),
 const htmlEscape = require('../html-escape.js');
 const { asset } = require('./page-shell.cjs');
 const { createHash } = require('node:crypto');
+const fireData = require('../word-made-fire/data.cjs');
+const buildFire = require('./build-fire.cjs');
+const catalog = require('../word-made-fire/catalog.js');
+const sourceReceipt = JSON.parse(fs.readFileSync(path.join(root, fireData.playback.sourceReceipt.file), 'utf8'));
+for (const recording of fireData.playback.songs) {
+  const original = sourceReceipt.songs.find((song) => song.sunoId === recording.sunoId);
+  for (const field of ['originalTitle', 'sha256', 'bytes', 'storageGeneration'])
+    assert.equal(recording[field], original[field], 'Original export ' + field + ': ' + recording.sunoId);
+  for (const field of ['durationSeconds', 'sampleRateHz', 'channels'])
+    assert.equal(recording.audio[field], original.audio[field], 'Original audio ' + field + ': ' + recording.sunoId);
+}
+for (const change of [{ file: '../escape' }, { sha256: '0'.repeat(64) }]) {
+  const invalid = structuredClone(fireData);
+  Object.assign(invalid.playback.sourceReceipt, change);
+  assert.throws(() => buildFire(invalid), /Original Suno export receipt changed/);
+}
+for (const change of [
+  { bytes: 0 },
+  { sha256: 'not-a-digest' },
+  { storageGeneration: 'invalid' },
+  { audio: { durationSeconds: 0 } },
+]) {
+  const invalid = structuredClone(fireData);
+  Object.assign(invalid.playback.songs[0], change);
+  assert.throws(() => catalog.validate(invalid), /Mismatched playback mapping/);
+}
 const browser = vm.createContext({});
 vm.runInContext(fs.readFileSync(path.join(root, 'html-escape.js'), 'utf8'), browser);
 vm.runInContext(fs.readFileSync(path.join(root, 'us-denominations/view.js'), 'utf8'), browser);

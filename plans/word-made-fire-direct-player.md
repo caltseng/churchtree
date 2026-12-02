@@ -18,8 +18,14 @@ alerts do not cap charges or stop downloads.
 The full Suno UUID is the stable identity, not title or filename.
 Audio paths are `songs/UUID/audio.mp3`. Object custom metadata records source URL,
 Suno ID and SHA-256. The reviewed local snapshot in
-`word-made-fire/playback.json` preserves original/current titles, associated
-Scripture, source/storage URLs, sizes, durations, generations and evidence.
+`word-made-fire/playback.json` preserves original titles, sizes, measured audio
+properties and original storage generations. Current titles and Scripture belong
+in the editorial catalog; URLs derive from the UUID. Its `sourceReceipt` pins
+the [complete original export evidence](https://github.com/caltseng/churchtree/blob/10c1e749b2b950a708d8a335d8c5ad4075f34329/word-made-fire/playback.json)
+by immutable Git commit and SHA-256. A byte-exact local copy at
+`word-made-fire/source-export-20261201.receipt` supports offline build verification,
+including the original download, range and browser receipts.
+Original-export hashes are not delivery-copy hashes.
 
 | Original title | Current title | Associated Scripture |
 | --- | --- | --- |
@@ -36,7 +42,7 @@ unmatched requests from the original production brief.
 ## Repository implementation
 
 1. Retain `word-made-fire/data.cjs` as the editorial catalog. Validate all 14
-   snapshot UUIDs, titles, references and source/storage mappings at build time;
+   snapshot UUIDs and non-derivable source-export properties at build time;
    preserve existing request mappings and translation caveats.
 2. Replace Suno iframes with native HTML audio in the existing card layout.
    Open only on request, use `preload="none"` and no autoplay, retain Suno
@@ -53,7 +59,7 @@ unmatched requests from the original production brief.
 ## Acceptance and delivery
 
 Run the existing build/check/fire suites. Cover duplicate/missing IDs, exact
-title/reference and direct URL mappings, media errors/fallback navigation,
+UUID inventory and direct URL mappings, media errors/fallback navigation,
 no eager downloads/autoplay, keyboard playback/pause, seeking, one active player
 and close/filter/supersede cleanup. Inspect generated HTML for no Suno iframe
 dependency and exercise built desktop/mobile layouts. Local fixtures prove
