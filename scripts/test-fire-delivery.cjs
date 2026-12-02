@@ -44,6 +44,7 @@ audioUrl.checkPage = async function checkPage(page) {
   assert.throws(() => catalog.audioUrl(data.songs[0].id, 'unreviewed'));
   const changedReceipt = structuredClone(data);
   changedReceipt.delivery.sourceExportReceipt.sha256 = '0'.repeat(64);
+  changedReceipt.playback.sourceReceipt.sha256 = '0'.repeat(64);
   assert.throws(() => require('./build-fire.cjs')(changedReceipt), /Original Suno export receipt changed/);
   const records = await page.locator('[data-audio-url]').evaluateAll((buttons) =>
     buttons.map((button) => ({

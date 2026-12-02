@@ -19,8 +19,8 @@ Read [audit and repairs](audit.md), [synthesis](synthesis.md), [chronology](chro
 H01-H50 are a research roster, not 50 denominations. The handoff distinguishes
 selected records from researched-but-held material and never-researched gaps.
 
-The method is [country-church-history](../../../.github/skills/country-church-history/SKILL.md).
-The later independent-sequence [audit skill](../../../.github/skills/country-church-history-audit/SKILL.md)
+The method is [country-church-history](../../../.agents/skills/country-church-history/SKILL.md).
+The later independent-sequence [audit skill](../../../.agents/skills/country-church-history-audit/SKILL.md)
 was applied separately on **2026-11-25** after the foundation merged, with
 external answers frozen before packet reading. It is an independent-sequence
 writer audit, not independent scholarly approval. English paraphrases of Thai material

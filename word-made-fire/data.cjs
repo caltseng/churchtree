@@ -7,18 +7,8 @@
 // The two 2026-12-02 replacement covers were verified against exact-song metadata.
 module.exports = {
   playlistUrl: 'https://suno.com/playlist/b184ad9d-0841-4a49-822f-9f94f06e2706',
-  verifiedOn: '2026-12-01',
-  verifiedAt: '2026-12-01T18:49:05.469Z',
   playback: require('./playback.json'),
   delivery: require('./delivery.json'),
-  requestSource:
-    'Owner-provided 15-request brief, relayed by Phalanx Captain on 2026-11-28. Suggested titles are not published song titles; translations describe requests, not verified recordings.',
-  productionBrief: [
-    '90-120 seconds; style prompt under 900 characters.',
-    'Exact Scripture wording and order; recurring Bible-reference hook; 2-4 complete repetitions; no added lyrics.',
-    'Heavy driving bass, punchy syncopated percussion, clear memorable vocals, immediate groove, minimal breaks, hard-stop ending.',
-    "All ages; not an educational-children's presentation.",
-  ],
   requests: [
     {
       id: 1,
@@ -26,7 +16,6 @@ module.exports = {
       translation: 'NIV',
       inspiration: 'Melodic hip-hop',
       descriptors: 'Thunderous 808s, bold brass, syncopated drums, triumphant sing-rap, call-and-response',
-      suggestedTitle: 'Swallowed Up in Victory',
     },
     {
       id: 2,
@@ -34,7 +23,6 @@ module.exports = {
       translation: 'NIV',
       inspiration: 'Heavy trap hip-hop',
       descriptors: 'Distorted 808s, sliding bass, aggressive kicks, rapid hi-hats, dark funky groove',
-      suggestedTitle: 'Pure & Faultless',
     },
     {
       id: 3,
@@ -42,7 +30,6 @@ module.exports = {
       translation: 'NIV',
       inspiration: 'Forrest Frank / Christian pop-rap',
       descriptors: 'Soulful samples, bright piano, funky bass, gospel harmonies, sunny melodic vocals',
-      suggestedTitle: 'Harvest of Righteousness',
     },
     {
       id: 4,
@@ -50,7 +37,6 @@ module.exports = {
       translation: 'NIV',
       inspiration: 'Melodic dubstep',
       descriptors: 'Growling bass, metallic synths, half-time drums, emotional vocals, euphoric drops',
-      suggestedTitle: 'Heart of Stone',
     },
     {
       id: 5,
@@ -58,7 +44,6 @@ module.exports = {
       translation: 'NIV',
       inspiration: 'Sail - AWOLNATION / industrial dubstep',
       descriptors: 'Distorted synth bass, stomping drums, gritty vocals, hypnotic riffs, defiant energy',
-      suggestedTitle: 'Pure Joy',
     },
     {
       id: 6,
@@ -66,7 +51,6 @@ module.exports = {
       translation: 'NIV',
       inspiration: 'String-driven melodic EDM',
       descriptors: 'Rhythmic cello, double bass ostinato, electronic drums, cinematic strings, euphoric drops',
-      suggestedTitle: 'Seek the Peace',
     },
     {
       id: 7,
@@ -74,7 +58,6 @@ module.exports = {
       translation: 'NIV',
       inspiration: 'Epic cinematic dubstep',
       descriptors: 'Massive sub-bass, soaring synths, escalating tension, triumphant making-everything-new climax',
-      suggestedTitle: 'Everything New',
     },
     {
       id: 8,
@@ -82,7 +65,6 @@ module.exports = {
       translation: 'NIV',
       inspiration: 'Heavy dubstep / industrial electronica',
       descriptors: 'Robotic wobble bass, glitchy arpeggios, distorted synths, futuristic atmosphere, devastating drops',
-      suggestedTitle: 'For Tomorrow',
     },
     {
       id: 9,
@@ -90,7 +72,6 @@ module.exports = {
       translation: 'NIV',
       inspiration: 'Summer - Calvin Harris / progressive house',
       descriptors: 'Bright sawtooth synths, sidechained bass, four-on-floor drums, euphoric festival energy',
-      suggestedTitle: 'Perfect in Weakness',
     },
     {
       id: 10,
@@ -98,7 +79,6 @@ module.exports = {
       translation: 'NIV',
       inspiration: 'Danny Go / bass house',
       descriptors: 'Playful dance-pop, rubbery synth bass, heavy kicks, animated vocals, energetic chants',
-      suggestedTitle: 'Search for the Lost',
     },
     {
       id: 11,
@@ -106,7 +86,6 @@ module.exports = {
       translation: 'NIV',
       inspiration: 'Forrest Frank / Christian pop-rap',
       descriptors: 'Vintage soul samples, funky bass, bright piano, melodic rap, gospel harmonies',
-      suggestedTitle: 'All Things Hold Together',
     },
     {
       id: 12,
@@ -114,7 +93,6 @@ module.exports = {
       translation: 'ESV',
       inspiration: 'Forrest Frank / Christian pop-rap',
       descriptors: 'Soulful hip-hop, heavy sub-bass, catchy sung chorus, conversational rap',
-      suggestedTitle: 'All Things Hold Together',
     },
     {
       id: 13,
@@ -122,7 +100,6 @@ module.exports = {
       translation: 'NKJV',
       inspiration: 'Forrest Frank / Christian pop-rap',
       descriptors: 'Funky bass guitar, massive sub-bass, playful flow, triumphant gospel harmonies',
-      suggestedTitle: 'Before All Things',
     },
     {
       id: 14,
@@ -130,7 +107,6 @@ module.exports = {
       translation: 'NIV',
       inspiration: 'Paper Planes - M.I.A. / alternative hip-hop',
       descriptors: 'Looping guitar riff, rolling bass, boom-bap drums, quirky electronic effects, deadpan vocals',
-      suggestedTitle: 'My Inheritance',
     },
     {
       id: 15,
@@ -138,7 +114,6 @@ module.exports = {
       translation: 'NIV',
       inspiration: 'Modern bass-heavy hip-hop',
       descriptors: 'Thunderous 808s, bold brass, baritone sing-rap, syncopated drums, explosive call-and-response',
-      suggestedTitle: 'Do It All',
     },
   ],
   songs: [
@@ -153,7 +128,6 @@ module.exports = {
         'Requested passage: 1 Corinthians 15:54-57. Death swallowed up uniquely corresponds to the victory request and melodic hip-hop brief. Recording text and translation unverified.',
       artwork: {
         sourceUrl: 'https://cdn2.suno.ai/image_large_a6d81126-f152-4f1b-b696-98999dac5cb4.jpeg',
-        verifiedAt: '2026-11-29T21:08:27.636Z',
         sha256: '7e8fd9060cbf2f2fe75df8334a5a7e7d812f65900983237960619acce9225503',
       },
     },
@@ -168,7 +142,6 @@ module.exports = {
         'Requested passage: Ezekiel 11:19-20. Heart of flesh uniquely corresponds to the heart-of-stone request and dubstep brief. Recording text and translation unverified.',
       artwork: {
         sourceUrl: 'https://cdn2.suno.ai/image_large_6e4fce44-cb9c-4bff-a420-250524b25be3.jpeg',
-        verifiedAt: '2026-11-29T21:08:27.684Z',
         sha256: 'd46dcf0cd41a411cadc6fa1a08ffe103b27657d2f66ef3b29e0d4b675c95e673',
       },
     },
@@ -183,7 +156,6 @@ module.exports = {
         'Original public title James One Twenty-Seven explicitly identifies James 1:27; exactly one request in the original brief has that passage. Same UUID renamed in the 2026-12-01 export manifest. Recording text and translation unverified.',
       artwork: {
         sourceUrl: 'https://cdn2.suno.ai/image_large_9eb6a528-01e5-47fd-bae3-7a885e8c7c98.jpeg',
-        verifiedAt: '2026-11-29T21:08:27.377Z',
         sha256: 'a1c1881a5b6343a6ec3ac8a5a1a90f7232a9746a4a6701ac8fb7cc2aa2262798',
       },
     },
@@ -198,7 +170,6 @@ module.exports = {
         'Original public title James One, Two Through Four explicitly identifies James 1:2-4; exactly one request in the original brief has that passage. Same UUID renamed in the 2026-12-01 export manifest. Recording text and translation unverified.',
       artwork: {
         sourceUrl: 'https://cdn2.suno.ai/image_large_5e70d401-e4cc-4da5-9f53-d5d358fcf6d8.jpeg',
-        verifiedAt: '2026-11-29T21:08:27.778Z',
         sha256: '55c2a1abbeecbf7ff188895301fb5bf8017fb4191094c9ca45bfd0e655e839ee',
       },
     },
@@ -213,7 +184,6 @@ module.exports = {
         'The original brief has one Jeremiah request, Jeremiah 29:7; original public chapter title Jeremiah 29 and EDM style correspond uniquely within that brief. Same UUID renamed in the 2026-12-01 export manifest. The verse is requested, not established by the chapter title or recording text.',
       artwork: {
         sourceUrl: 'https://cdn2.suno.ai/image_large_bffc0b2c-ddb7-4d76-8cac-952f179fa356.jpeg',
-        verifiedAt: '2026-11-29T21:08:27.441Z',
         sha256: '91d5e3c643a26d9d62897e9deddbfd91d42d9a312fac447c931f4cb17c9f2fa0',
       },
     },
@@ -228,7 +198,6 @@ module.exports = {
         'Requested passage: Revelation 21:3-5. Making everything new uniquely corresponds to the Everything New request and cinematic dubstep brief. Recording text and translation unverified.',
       artwork: {
         sourceUrl: 'https://cdn2.suno.ai/image_large_527af301-10cd-4c71-8ade-896a1f7068eb.jpeg',
-        verifiedAt: '2026-11-29T21:08:27.735Z',
         sha256: '5ceb82b2a7e8328bc3e53f533542139a08f72085886dd8e933944c93bbb15bae',
       },
     },
@@ -244,7 +213,6 @@ module.exports = {
       artwork: {
         sourceUrl: 'https://cdn2.suno.ai/image_large_ast_01a2347a-ba67-76e4-b765-72f8051232a7.jpeg',
         sourceSongUrl: 'https://suno.com/song/f814a483-a16c-4887-a2a4-94ab11e40ed2',
-        verifiedAt: '2026-12-02T02:28:27.841Z',
         sha256: '7537c2f3d4939b25f7ff7eb0fd88eb359b54761a4d6ea0b261172cca4e52a988',
       },
     },
@@ -259,7 +227,6 @@ module.exports = {
         'Requested passage: Ezekiel 34:15-16. Shepherding with justice uniquely corresponds to the Search for the Lost request and playful dance-pop brief. Recording text and translation unverified.',
       artwork: {
         sourceUrl: 'https://cdn2.suno.ai/image_large_a82c25d3-d734-40e0-8ad9-292a1f9b0668.jpeg',
-        verifiedAt: '2026-11-29T21:08:27.679Z',
         sha256: 'c596b04b9a37ac57b8e981736d82c0ffaa51c98819c2d63ee4e82ad0fda1a80f',
       },
     },
@@ -274,7 +241,6 @@ module.exports = {
         'Requested passage: James 3:16-18. Sowing in peace uniquely corresponds to the Harvest of Righteousness request and Christian pop-rap brief. Recording text and translation unverified.',
       artwork: {
         sourceUrl: 'https://cdn2.suno.ai/image_large_dfea823a-2f75-4aca-ad33-228c14ccadd8.jpeg',
-        verifiedAt: '2026-11-29T21:08:27.580Z',
         sha256: '2fb0dcda011f7b0d51bb59849979b04937b909348eb416942760ebb7ff77a1ba',
       },
     },
@@ -289,7 +255,6 @@ module.exports = {
         'Requested passage: Ezekiel 44:28. Possession/inheritance uniquely corresponds to the My Inheritance request and alternative hip-hop brief. Recording text and translation unverified.',
       artwork: {
         sourceUrl: 'https://cdn2.suno.ai/image_large_12b65510-1346-47e6-8fab-801e06d13cc5.jpeg',
-        verifiedAt: '2026-11-29T21:08:27.529Z',
         sha256: 'b23024600758f18328864ffc62f1798413e2b078c37ee57dc59ca709e8306f21',
       },
     },
@@ -304,7 +269,6 @@ module.exports = {
         'Requested passage: 1 Corinthians 10:31. Glory of God uniquely corresponds to the Do It All request and bass-heavy hip-hop brief. Recording text and translation unverified.',
       artwork: {
         sourceUrl: 'https://cdn2.suno.ai/image_large_1b813699-bbee-42e4-a2df-17d3a44079cc.jpeg',
-        verifiedAt: '2026-11-29T21:08:27.609Z',
         sha256: 'a04d90a56371be22323f44ca70a26df7964fe9bf350568cc134a90489200146e',
       },
     },
@@ -319,7 +283,6 @@ module.exports = {
         'Requested passage: 2 Corinthians 12:9. Grace is sufficient uniquely corresponds to the Perfect in Weakness request. Public K-pop style differs from the original requested inspiration; neither recording text nor translation is verified.',
       artwork: {
         sourceUrl: 'https://cdn2.suno.ai/image_large_5068350d-0b33-43e5-9b1b-88154420d61d.jpeg',
-        verifiedAt: '2026-11-29T21:08:27.700Z',
         sha256: 'f92e35014c8133ea1d15dc8f53fe3ad89e5c844eac11ae3b3cdb4a8976b0b05f',
       },
     },
@@ -334,7 +297,6 @@ module.exports = {
         'Extended Shepherd title and public dance-pop style correspond to the same unique shepherd request, Ezekiel 34:15-16, as Shepherd with Justice. This is an association with the original brief, not verified recording text or translation.',
       artwork: {
         sourceUrl: 'https://cdn2.suno.ai/image_large_2ff7e852-3ff0-45a6-a8ac-5e8ee726c12a.jpeg',
-        verifiedAt: '2026-11-29T21:08:27.524Z',
         sha256: '00cb8d4dd0ef3b602f4e5f4e2ad486e06491b4ac8a9d934985f9a58c4146f3e4',
       },
     },
@@ -349,7 +311,6 @@ module.exports = {
       artwork: {
         sourceUrl: 'https://cdn2.suno.ai/image_large_ast_01a2347a-ba6b-70ab-a33a-2b82a2b64214.jpeg',
         sourceSongUrl: 'https://suno.com/song/f65f0acc-6ee1-4070-b582-b0b10f24f531',
-        verifiedAt: '2026-12-02T02:28:27.841Z',
         sha256: '73173e452fa71a2fa2444b6f134dbaa01543df0e7bd12327f5691de7a0e07cd1',
       },
     },

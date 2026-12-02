@@ -36,7 +36,9 @@ async function main() {
           ctx.drawImage(image, 0, 0, 1280, 1280);
           paint.clearRect(0, 0, width, width);
           paint.drawImage(original, 0, 0, width, width);
+          // PNG poster for favicons and link previews; WebP for on-page drawing.
           images.poster = scaled.toDataURL('image/png');
+          images.mark = scaled.toDataURL(type, quality);
           const source = ctx.getImageData(0, 0, 1280, 1280);
           const data = source.data,
             count = 1280 * 1280;
@@ -91,13 +93,13 @@ async function main() {
             const small = canvas(width, width);
             small.getContext('2d').imageSmoothingQuality = 'high';
             small.getContext('2d').drawImage(layer, 0, 0, width, width);
-            images['wave-' + index] = small.toDataURL('image/png');
+            images['wave-' + index] = small.toDataURL(type, quality);
             return { sign: (minX + maxX) / 2 < 640 ? -1 : 1, bounds: [minX, minY, maxX, maxY] };
           });
           ctx.putImageData(base, 0, 0);
           paint.clearRect(0, 0, width, width);
           paint.drawImage(original, 0, 0, width, width);
-          images.base = scaled.toDataURL('image/png');
+          images.base = scaled.toDataURL(type, quality);
           return { images, metadata };
         },
         {
@@ -122,11 +124,16 @@ async function main() {
       if (layers)
         return {
           metadata: result.metadata,
-          files: Object.fromEntries(Object.entries(result.images).map(([key, url]) => [key, save(key + '.png', url)])),
+          files: Object.fromEntries(
+            Object.entries(result.images).map(([key, url]) => [
+              key,
+              save(key + (url.startsWith('data:image/png') ? '.png' : '.webp'), url),
+            ]),
+          ),
         };
       return save(path.basename(file).replace(/\.[^.]+$/, type === 'image/png' ? '.png' : '.webp'), result.poster);
     }
-    const logo = await convert('assets/brand/word-made-fire.png', 256, 'image/png', 1, true);
+    const logo = await convert('assets/brand/word-made-fire.png', 256, 'image/webp', 0.9, true);
     const background = await convert('assets/brand/warm-pages.png', 1440);
     const covers = {};
     for (const song of require('../word-made-fire/data.cjs').songs) {

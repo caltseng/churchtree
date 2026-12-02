@@ -15,17 +15,14 @@ function bookTile(book, abbreviation, count) {
 }
 module.exports = function buildFire(input) {
   const data = catalog.validate(input);
+  const receipt = data.playback.sourceReceipt;
   if (
+    receipt?.file !== 'word-made-fire/source-export-20261201.receipt' ||
     createHash('sha256')
-      .update(
-        fs
-          .readFileSync(path.join(__dirname, '..', data.delivery.sourceExportReceipt.file), 'utf8')
-          .replaceAll('\r\n', '\n'),
-      )
-      .digest('hex') !== data.delivery.sourceExportReceipt.sha256
-  ) {
-    throw Error('Original Suno export receipt changed; preserve it separately from delivery metadata');
-  }
+      .update(fs.readFileSync(path.join(__dirname, '..', receipt.file), 'utf8').replaceAll('\r\n', '\n'))
+      .digest('hex') !== receipt.sha256
+  )
+    throw Error('Original Suno export receipt changed');
   const styles = [...new Set(data.songs.flatMap((song) => song.styles))].sort();
   const waves =
     '<div class="song-waves" aria-hidden="true">' +
@@ -49,18 +46,19 @@ module.exports = function buildFire(input) {
         .join(''),
     options: styles.map((style) => `<option value="${esc(style)}">${esc(style)}</option>`).join(''),
     count: data.songs.length,
-    verifiedOn: data.verifiedOn,
-    verifiedAt: data.verifiedAt,
     playlistUrl: data.playlistUrl,
-    requests: '',
     cards: data.songs
       .map((song) => {
         const recording = data.delivery.songs.find((recording) => recording.sunoId === song.id);
         const url = catalog.songUrl(song.id),
           audio = catalog.audioUrl(song.id, recording.sha256);
         const request = data.requests.find((request) => request.id === song.requestId);
+        const reference = song.references.length
+          ? song.references.map((ref) => esc(catalog.referenceLabel(ref))).join('; ')
+          : 'Verse reference unconfirmed';
+        const style = song.styles.length ? song.styles.map(esc).join(' / ') : 'Style unconfirmed';
         let artwork =
-          '<img src="../assets/word-made-fire/optimized/poster.png" width="36" height="36" alt="Word Made Fire">';
+          '<img src="../assets/word-made-fire/optimized/mark.webp" width="36" height="36" alt="Word Made Fire">';
         if (song.artwork) {
           const file = catalog.artworkPath(song);
           const hash = createHash('sha256')
@@ -77,7 +75,7 @@ module.exports = function buildFire(input) {
           ) {
             throw Error('Suno thumbnail does not match its source: ' + song.id);
           }
-          artwork = `<img class="song-artwork" src="../${derivative.file}" width="256" height="256" alt="${esc(song.title)} artwork from Suno" decoding="async">`;
+          artwork = `<img class="song-artwork" data-src="../${derivative.file}" width="256" height="256" alt="${esc(song.title)} artwork from Suno" decoding="async">`;
         }
         return `<li class="song-card" data-references="${esc(JSON.stringify(song.references))}" data-styles="${esc(JSON.stringify(song.styles))}">
 <div class="song-cover">${waves}<div class="song-front">
@@ -87,16 +85,16 @@ ${song.artwork ? '' : '<p class="fire-note">Suno artwork unavailable.</p>'}
 <details class="song-details"><summary><span class="sr-only">Details: ${esc(song.title)}</span></summary>
 <div class="song-back" tabindex="0" aria-label="Metadata: ${esc(song.title)}">
 <p class="liner-label">Liner notes</p>
-<p>${song.references.length ? song.references.map((ref) => esc(catalog.referenceLabel(ref))).join('; ') : 'Verse reference unconfirmed'} &middot; ${song.styles.length ? song.styles.map(esc).join(' / ') : 'Style unconfirmed'}.</p>
+<p>${reference} &middot; ${style}.</p>
 ${request ? '<p class="fire-note">' + esc(request.inspiration) + '. ' + esc(request.descriptors) + '.</p>' : ''}
 <p class="fire-note">Recording wording and translation have not been independently verified.</p>
 </div></details>
 </div>
 <div class="song-caption">
 <h3><a href="${esc(url)}">${esc(song.title)}<span class="song-source" aria-hidden="true"> &nearr;</span><span class="sr-only"> on Suno</span></a></h3>
-<p>${song.references.length ? song.references.map((ref) => esc(catalog.referenceLabel(ref))).join('; ') : 'Verse reference unconfirmed'}</p>
+<p>${reference}</p>
 <div class="song-caption-footer">
-<p class="song-genre fire-note">${song.styles.length ? song.styles.map(esc).join(' / ') : 'Style unconfirmed'}</p>
+<p class="song-genre fire-note">${style}</p>
 <div class="song-controls"><button hidden type="button" class="open-player" data-audio-url="${esc(audio)}" data-audio-version="${recording.sha256}" data-song-id="${song.id}" data-title="${esc(song.title)}" aria-controls="global-player" aria-describedby="playback-gap" aria-label="Play: ${esc(song.title)}" title="Play"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4v16l14-8z" fill="currentColor"/></svg></button></div>
 </div>
 </div>

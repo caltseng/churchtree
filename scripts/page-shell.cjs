@@ -4,6 +4,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { createHash } = require('node:crypto');
 
+// Pages reference the same files many times; hash each unchanged file once.
+const versions = new Map();
+
 function asset(url, directory, root) {
   if (/^(?:[a-z][\w+.-]*:|\/\/|#)/i.test(url)) return url;
   const [pathname, fragment] = url.split('#');
@@ -13,7 +16,14 @@ function asset(url, directory, root) {
     ? path.join(root, decodeURIComponent(filename))
     : path.resolve(directory, decodeURIComponent(filename));
   if (!file.startsWith(root + path.sep)) throw new Error('Asset escapes site: ' + url);
-  const version = createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+  const { mtimeMs, size } = fs.statSync(file);
+  const stamp = mtimeMs + ':' + size;
+  let cached = versions.get(file);
+  if (cached?.stamp !== stamp) {
+    cached = { stamp, version: createHash('sha256').update(fs.readFileSync(file)).digest('hex') };
+    versions.set(file, cached);
+  }
+  const { version } = cached;
   const params = new URLSearchParams(query);
   params.set('v', version);
   return filename + '?' + params.toString() + (fragment === undefined ? '' : '#' + fragment);

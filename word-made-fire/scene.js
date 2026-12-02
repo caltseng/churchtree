@@ -256,6 +256,11 @@ function emberline(card) {
     radius: 0.55 + (index % 4) * 0.22,
     speed: 5 + (index % 5) * 1.3,
   }));
+  const edge = 20;
+  const glow = ctx.createLinearGradient(0, edge - 20, 0, edge + 48);
+  glow.addColorStop(0, '#ff560c00');
+  glow.addColorStop(0.32, '#ff65153d');
+  glow.addColorStop(1, '#ff4b0a00');
   let width = 0,
     height = 0,
     scale = 1,
@@ -266,11 +271,6 @@ function emberline(card) {
     if (!width || !height) return;
     const time = milliseconds / 1000;
     ctx.clearRect(0, 0, width, height);
-    const edge = 20;
-    const glow = ctx.createLinearGradient(0, edge - 20, 0, edge + 48);
-    glow.addColorStop(0, '#ff560c00');
-    glow.addColorStop(0.32, '#ff65153d');
-    glow.addColorStop(1, '#ff4b0a00');
     ctx.fillStyle = glow;
     ctx.fillRect(0, edge - 20, width, 68);
     // Original A's fine, phase-offset strands cross the dock edge; they are not a flat border.
