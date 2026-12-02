@@ -14,8 +14,7 @@ function bookTile(book, abbreviation, count) {
 <span class="book-tile-face"><span>${esc(abbreviation)}</span><span id="${id}" class="book-count"><span aria-hidden="true">${count}</span><span class="sr-only">${countLabel}</span></span></span></label>`;
 }
 module.exports = function buildFire(input) {
-  const data = catalog.validate(input);
-  const receipt = data.playback.sourceReceipt;
+  const receipt = input?.playback?.sourceReceipt;
   if (
     receipt?.file !== 'word-made-fire/source-export-20261201.receipt' ||
     createHash('sha256')
@@ -23,6 +22,7 @@ module.exports = function buildFire(input) {
       .digest('hex') !== receipt.sha256
   )
     throw Error('Original Suno export receipt changed');
+  const data = catalog.validate(input);
   const styles = [...new Set(data.songs.flatMap((song) => song.styles))].sort();
   const waves =
     '<div class="song-waves" aria-hidden="true">' +
