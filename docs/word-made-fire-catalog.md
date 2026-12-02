@@ -84,8 +84,13 @@ The checked-in export manifest preserves source links, original/current titles,
 SHA-256, byte counts, storage generations, durations and dated verification receipts.
 It is a reviewed snapshot, not a runtime remote dependency.
 
-One page-global audio element uses `preload="none"` with no source or autoplay
-on initial load. Card Play selects and starts that song in a persistent dock;
+One page-global audio element uses `preload="none"` without autoplay.
+On fresh initialization with no selection, the controller selects a random playable
+catalog song once, populating the dock's normal artwork and details while paused.
+Global Play starts that preselected song directly within the first user gesture.
+Initialization preserves an established selection and queue; rendering, filtering,
+resizing and route updates do not rerandomize it or enable Shuffle.
+Card Play selects and starts that song in a persistent dock;
 the active card and dock share play/pause state. Selecting another song replaces
 the same element's source, never adding another player. Closing liner notes,
 scrolling and filtering (including hiding the current song) leave playback alone.

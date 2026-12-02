@@ -89,7 +89,7 @@ function startPlayback() {
             : 'Audio unavailable.');
     });
 }
-function selectTrack(index) {
+function selectTrack(index, autoplay = true) {
     if (index < 0 || index >= tracks.length) return;
     const card = tracks[index].element;
     const button = card.querySelector('[data-audio-url]');
@@ -111,9 +111,13 @@ function selectTrack(index) {
     document.querySelector('#player-source').href = card.querySelector('h3 a').href;
     document.querySelector('#player-links').hidden = false;
     audio.src = url;
+    status.textContent = 'Paused';
     updateProgress();
     updateControls();
-    startPlayback();
+    if (autoplay) startPlayback();
+}
+function initializeSelection() {
+    if (current < 0 && tracks.length) selectTrack(Math.floor(Math.random() * tracks.length), false);
 }
 function togglePlayback() {
     if (current < 0) return;
@@ -347,4 +351,5 @@ for (const card of cards) {
         });
     }
 }
+initializeSelection();
 filterSongs();
