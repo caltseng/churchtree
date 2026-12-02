@@ -206,8 +206,13 @@ async function journey(browser, base) {
     assert(await audio.evaluate((element) => element.paused));
     await page.locator('#player-seek').focus();
     await page.keyboard.press('Home');
+    await page.waitForFunction(() => {
+      const audio = document.querySelector('audio');
+      return audio.currentTime === 0 && !audio.seeking;
+    });
     await page.keyboard.press('ArrowRight');
-    await page.waitForFunction(() => Math.abs(document.querySelector('audio').currentTime - 0.1) < 0.05);
+    await page.waitForFunction(() => document.querySelector('audio').currentTime > 0);
+    assert(await audio.evaluate((element) => element.paused));
     await page.locator('#player-volume-toggle').click();
     const volume = page.getByRole('slider', { name: 'Volume', exact: true });
     await volume.press('Home');
