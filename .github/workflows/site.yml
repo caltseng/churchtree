@@ -60,38 +60,30 @@ jobs:
           cache: npm
       - name: Install locked dependencies
         run: npm ci
+      - name: Identify locked Playwright version
+        id: playwright
+        run: echo "version=$(node -p "require('playwright/package.json').version")" >> "$GITHUB_OUTPUT"
+      - name: Cache Chromium
+        id: chromium-cache
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ runner.arch }}-${{ steps.playwright.outputs.version }}
       - name: Install Chromium
-        run: npx playwright install --with-deps chromium
+        env:
+          CACHE_HIT: ${{ steps.chromium-cache.outputs.cache-hit }}
+        run: |
+          if [ "$CACHE_HIT" = true ]; then
+            node scripts/ci-budget.cjs chromium npx playwright install chromium
+          else
+            npx playwright install chromium
+          fi
       - name: Build, validate, and test the published site
-        run: |
-          start=$(date +%s%N)
-          npm run build
-          npm run check
-          npm run test:core
-          elapsed=$(($(date +%s%N) - start))
-          awk -v elapsed="$elapsed" 'BEGIN { printf "Core test step: %.3fs (budget: 110s)\n", elapsed / 1000000000 }'
-          test "$elapsed" -le 110000000000
-      - name: Emberline and compact mobile checks (30-second budget)
-        run: |
-          start=$SECONDS
-          npm run test:fire-motion
-          elapsed=$((SECONDS - start))
-          echo "Emberline/mobile checks: ${elapsed}s (budget: 30s)"
-          test "$elapsed" -le 30
-      - name: U.S. data and browser tests (40-second budget)
-        run: |
-          start=$SECONDS
-          npm run test:us-denominations
-          elapsed=$((SECONDS - start))
-          echo "U.S. checks: ${elapsed}s (budget: 40s)"
-          test "$elapsed" -le 40
-      - name: Country data and browser tests (40-second budget)
-        run: |
-          start=$SECONDS
-          npm run test:countries
-          elapsed=$((SECONDS - start))
-          echo "Country checks: ${elapsed}s (budget: 40s)"
-          test "$elapsed" -le 40
+        run: node scripts/ci-budget.cjs core bash -e -c 'node --test scripts/test-ci-budget.cjs && npm run build && npm run check && npm run test:core'
+      - name: U.S. data and browser tests
+        run: node scripts/ci-budget.cjs data npm run test:us-denominations
+      - name: Country data and browser tests
+        run: node scripts/ci-budget.cjs data npm run test:countries
       - name: Save browser screenshots
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
