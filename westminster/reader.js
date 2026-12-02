@@ -8,8 +8,8 @@
   document.body.classList.add('enhanced');
   function show(moveFocus) {
     const match = location.hash.match(/^#(?:chapter|section|study|note|pca|proofs)-(\d+)(?:-.*)?$/);
-    const current = chapters.findIndex(chapter => !chapter.hidden) + 1;
-    const number = match && +match[1] >= 1 && +match[1] <= 33 ? +match[1] : (current || 1);
+    const current = chapters.findIndex((chapter) => !chapter.hidden) + 1;
+    const number = match && +match[1] >= 1 && +match[1] <= 33 ? +match[1] : current || 1;
     chapters.forEach((chapter, i) => {
       chapter.hidden = i + 1 !== number;
       if (chapter.hidden) chapter.querySelector('.study').open = false;
@@ -29,11 +29,16 @@
         disclosure = disclosure.parentElement.closest('details');
       }
       requestAnimationFrame(() => {
-        target.scrollIntoView({block: 'start'});
+        target.scrollIntoView({ block: 'start' });
         if (moveFocus) {
-          const focus = target.matches('article') ? target.querySelector('h2') : target.matches('details') ? target.querySelector('summary') : target;
-          if (!focus.hasAttribute('tabindex') && !focus.matches('summary, a, button, input, select, textarea')) focus.setAttribute('tabindex', '-1');
-          focus.focus({preventScroll: true});
+          const focus = target.matches('article')
+            ? target.querySelector('h2')
+            : target.matches('details')
+              ? target.querySelector('summary')
+              : target;
+          if (!focus.hasAttribute('tabindex') && !focus.matches('summary, a, button, input, select, textarea'))
+            focus.setAttribute('tabindex', '-1');
+          focus.focus({ preventScroll: true });
         }
       });
     }
@@ -44,11 +49,11 @@
     if (location.hash === hash) show(true);
     else location.hash = hash;
   });
-  document.querySelector('.contents nav').addEventListener('click', event => {
+  document.querySelector('.contents nav').addEventListener('click', (event) => {
     const link = event.target.closest('a');
     if (link && link.hash === location.hash) show(true);
   });
-  document.addEventListener('click', event => {
+  document.addEventListener('click', (event) => {
     const link = event.target.closest('[data-study-return]');
     if (!link) return;
     link.closest('.study').open = false;
