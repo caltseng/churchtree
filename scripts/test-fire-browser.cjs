@@ -730,9 +730,17 @@ async function journey(browser, base, mobile = true) {
 }
 
 async function emberlineJourney(browser, base) {
-    const context = await browser.newContext({reducedMotion: 'no-preference'});
+    const context = await browser.newContext({reducedMotion: 'no-preference', hasTouch: true});
     try {
         const page = await context.newPage();
+        await page.addInitScript(() => {
+            window.firePlayRequests = 0;
+            const play = HTMLMediaElement.prototype.play;
+            HTMLMediaElement.prototype.play = function (...args) {
+                window.firePlayRequests++;
+                return play.apply(this, args);
+            };
+        });
         await page.route('https://storage.googleapis.com/**', route =>
             route.fulfill({contentType: 'audio/wav', body: audioFixture()}));
         await page.goto(base + '/word-made-fire/');
@@ -849,6 +857,101 @@ async function emberlineJourney(browser, base) {
         const mobileHeights = new Map([[320, 190], [390, 175], [568, 112], [844, 112]]);
         const identity = await audio.elementHandle();
         const source = await audio.getAttribute('src');
+        const compactMotion = async viewport => {
+            const player = page.locator('#global-player'), toggle = page.locator('#player-size');
+            const activate = control => viewport.width === 390 ? control.tap() : control.click();
+            const renderer = await scene.evaluateHandle(element => element.motionState.renderer);
+            const canvas = await scene.locator('canvas').elementHandle();
+            const playRequests = await page.evaluate(() => window.firePlayRequests);
+            await activate(toggle);
+            await player.evaluate(element => new Promise(resolve => {
+                const observer = new ResizeObserver(() => {
+                    observer.disconnect();
+                    requestAnimationFrame(resolve);
+                });
+                observer.observe(element);
+            }));
+            const box = await player.boundingBox();
+            assert.equal(box.height, 56, 'Animated compact player retains its 56px geometry');
+            const clip = {x: 0, y: box.y - 20, width: viewport.width, height: box.height + 20};
+            const capture = name => page.screenshot({
+                clip, path: path.join(repo, '.tmp', 'browser-check', `fire-collapsed-${viewport.width}-${name}.png`)
+            });
+            const before = await capture('before');
+            const time = await scene.evaluate(element => element.motionState.time);
+            await page.waitForFunction(time =>
+                document.querySelector('[data-effect="emberline"]').motionState.time > time + 200, time);
+            const after = await capture('after');
+            const interiorRight = (await page.locator('#player-play').boundingBox()).x - 8;
+            const pixels = await page.evaluate(async ({images, interiorRight}) => {
+                const frames = await Promise.all(images.map(async image => {
+                    const bytes = Uint8Array.from(atob(image), character => character.charCodeAt(0));
+                    const bitmap = await createImageBitmap(new Blob([bytes], {type: 'image/png'}));
+                    const canvas = document.createElement('canvas');
+                    canvas.width = bitmap.width;
+                    canvas.height = bitmap.height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(bitmap, 0, 0);
+                    bitmap.close();
+                    return ctx.getImageData(0, 0, canvas.width, canvas.height);
+                }));
+                // Sample composited output away from text, controls and the progress line.
+                return [[0, 17], [58, 69]].map(([top, bottom]) => {
+                    let warm = 0, changed = 0;
+                    for (let y = top; y < bottom; y++) for (let x = 16; x < interiorRight; x++) {
+                        const index = (y * frames[0].width + x) * 4;
+                        if (frames.some(frame => frame.data[index] > 140 && frame.data[index + 1] > 60 &&
+                            frame.data[index] > frame.data[index + 1] * 1.1 &&
+                            frame.data[index + 1] > frame.data[index + 2] * 1.2)) {
+                            warm++;
+                            if ([0, 1, 2].some(channel =>
+                                Math.abs(frames[0].data[index + channel] - frames[1].data[index + channel]) > 12)) changed++;
+                        }
+                    }
+                    return {warm, changed};
+                });
+            }, {images: [before, after].map(image => image.toString('base64')), interiorRight});
+            console.log(JSON.stringify({check: 'visible collapsed edge and interior motion', viewport, pixels}));
+            assert(pixels[0].warm > 20 && pixels[0].changed > 10, 'Composited compact fiery edge visibly moves');
+            assert(pixels[1].warm > 2 && pixels[1].changed > 2, 'Composited compact interior embers visibly drift');
+            await active();
+            assert(await audio.evaluate((element, original) =>
+                element === original && !element.paused, identity), 'Collapse retains the playing audio engine');
+            assert.equal(await page.evaluate(() => window.firePlayRequests), playRequests, 'Collapse makes no new playback request');
+            assert.equal(await audio.getAttribute('src'), source);
+            assert(await scene.evaluate((element, original) => element.motionState.renderer === original, renderer),
+                'Collapse retains the shared renderer');
+            assert(await scene.locator('canvas').evaluate((element, original) => element === original, canvas),
+                'Collapse retains the original canvas');
+            assert(await scene.evaluate(element => {
+                const canvas = element.querySelector('canvas'), box = element.getBoundingClientRect();
+                return Math.abs(canvas.width / canvas.height - box.width / box.height) < .1;
+            }), 'Native resize synchronizes the compact backing canvas');
+            await activate(page.locator('#player-play'));
+            await frozen();
+            const paused = await audio.evaluate(element => element.currentTime);
+            await activate(toggle);
+            await frozen();
+            await activate(toggle);
+            await frozen();
+            assert(await audio.evaluate((element, time) => element.paused && element.currentTime === time, paused),
+                'Paused expand/collapse neither autoplays nor seeks');
+            assert.equal(await page.evaluate(() => window.firePlayRequests), playRequests, 'Paused size changes make no playback request');
+            await activate(page.locator('#player-play'));
+            await active();
+            await page.emulateMedia({reducedMotion: 'reduce'});
+            await frozen();
+            assert.equal(await scene.locator('canvas').evaluate(canvas => getComputedStyle(canvas).visibility), 'hidden');
+            assert(await audio.evaluate(element => !element.paused), 'Compact reduced motion preserves playback');
+            assert.deepEqual(await player.boundingBox(), box, 'Compact fallback keeps its geometry');
+            await page.emulateMedia({reducedMotion: 'no-preference'});
+            await active();
+            await activate(toggle);
+            await active();
+            assert(await scene.evaluate((element, original) => element.motionState.renderer === original, renderer),
+                'Expansion resumes the same renderer');
+            await renderer.dispose();
+        };
         for (const viewport of [{width: 320, height: 740}, {width: 390, height: 844},
             {width: 568, height: 320}, {width: 844, height: 390}, {width: 1440, height: 1000}, {width: 3840, height: 2160}]) {
             await page.setViewportSize(viewport);
@@ -899,6 +1002,7 @@ async function emberlineJourney(browser, base) {
                 'Player keyboard focus remains visible: ' + control);
             }
             await page.keyboard.press('Escape');
+            if (viewport.width === 390 || viewport.width === 1440) await compactMotion(viewport);
         }
         await page.setViewportSize({width: 1280, height: 850});
         for (let index = 0; index < 3; index++) {
@@ -959,16 +1063,27 @@ module.exports = async function testFire() {
         mutate(invalid);
         assert.throws(() => catalog.validate(invalid));
     }
+    const timed = async (name, run) => {
+        const start = performance.now();
+        await run();
+        console.log(JSON.stringify({firePhase: name, seconds: (performance.now() - start) / 1000}));
+    };
     await browserTest(root, async ({browser, base}) => {
         if (process.env.FIRE_REAL_MEDIA) {
             await freshStarts(browser, process.env.FIRE_PUBLIC_BASE || base, true);
             return;
         }
-        await freshStarts(browser, base);
+        await timed('freshStarts', () => freshStarts(browser, base));
         const visibility = require('./test-fire-visibility.cjs');
-        await Promise.all([collapsedPlayer(browser, base), initialPlayableSelection(browser, base), queueJourney(browser, base), journey(browser, base), journey(browser, base, false)]);
-        await visibility(browser, base + '/word-made-fire/');
-        await visibility.nativeVisibility(browser, base + '/word-made-fire/', audioFixture());
+        await Promise.all([
+            timed('collapsedPlayer', () => collapsedPlayer(browser, base)),
+            timed('initialPlayableSelection', () => initialPlayableSelection(browser, base)),
+            timed('queueJourney', () => queueJourney(browser, base)),
+            timed('journeyMobile', () => journey(browser, base)),
+            timed('journeyDesktop', () => journey(browser, base, false))
+        ]);
+        await timed('visibility', () => visibility(browser, base + '/word-made-fire/'));
+        await timed('nativeVisibility', () => visibility.nativeVisibility(browser, base + '/word-made-fire/', audioFixture()));
     }, {
         channel: process.env.PLAYWRIGHT_CHANNEL || 'msedge',
         args: ['--window-size=1280,850', '--enable-automation'],
