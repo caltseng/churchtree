@@ -2,6 +2,7 @@
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const browserTest = require('./browser-test.cjs');
+const { checkBudget } = require('./ci-budget.cjs');
 const catalog = require('../word-made-fire/catalog.js');
 const repo = path.resolve(__dirname, '..');
 const root = process.env.CHURCHTREE_TEST_ROOT
@@ -1650,8 +1651,7 @@ module.exports = async function testFire() {
     },
   );
   const seconds = (performance.now() - start) / 1000;
-  console.log(`Word Made Fire journey + smoke: ${seconds.toFixed(2)}s (CI budget: 30s)`);
-  if (process.env.CI) assert(seconds <= 30, 'Fire checks must finish within 30 seconds in CI');
+  checkBudget('fire', seconds);
 };
 module.exports.motion = async function testFireMotion() {
   const start = performance.now();
@@ -1659,8 +1659,7 @@ module.exports.motion = async function testFireMotion() {
     ignoreDefaultArgs: ['--mute-audio'],
   });
   const seconds = (performance.now() - start) / 1000;
-  console.log(`Emberline and compact mobile checks: ${seconds.toFixed(2)}s (CI budget: 30s)`);
-  if (process.env.CI) assert(seconds <= 30, 'Emberline/mobile checks must finish within 30 seconds in CI');
+  checkBudget('fire', seconds);
 };
 if (require.main === module)
   module.exports().catch((error) => {
