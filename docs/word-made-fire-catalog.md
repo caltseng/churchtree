@@ -83,6 +83,10 @@ and shared playback, seeking, navigation, volume, failure/retry and filtering
 during playback. Counts come from actual song references, not requests.
 Commit source inputs and builders, not ignored `dist/` output.
 
+At mobile widths up to 600px, the catalog uses two equal tile columns, including
+320px portrait. Titles wrap within each tile and Play keeps its 44px touch target.
+Wider layouts retain the auto-fitting grid.
+
 Build-time validation rejects malformed or duplicate IDs, unsafe URLs, invalid
 references, ambiguous mappings and broken artwork provenance. The browser suite
 uses local media fixtures; it does not prove live GCS availability.
