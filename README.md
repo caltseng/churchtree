@@ -122,6 +122,14 @@ CI requires fire checks within 30 seconds and the build/check/core-test step
 within 110 seconds. Live GCS playback remains a separate network-dependent check,
 not a CI dependency.
 
+`npm run test:fire-motion` separately covers the shared Emberline renderer in
+expanded and 56px collapsed players (30-second CI budget). Both sizes retain the
+thin wavering edge and drifting interior embers during eligible playback, freeze
+when paused or inactive, and use static artwork with reduced motion. Desktop and
+mobile-touch compact checks compare actual composited edge/interior frames,
+saved in `.tmp/browser-check/fire-collapsed-*.png`, and preserve playback and
+renderer identity across size changes.
+
 `npm run ci` builds the artifact, checks JavaScript/JSON syntax, validates data and
 local asset references, and runs model, failure-guard, desktop, mobile, reader and
 landing/theme checks. See [user scenarios](docs/user-scenarios.md) for manual steps,

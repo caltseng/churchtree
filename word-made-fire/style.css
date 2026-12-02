@@ -191,7 +191,7 @@ summary { min-height: 44px; padding-block: 10px; }
 .global-player.is-collapsed { grid-template-columns: minmax(0, 1fr) 44px; gap: 0 8px; padding-block: 4px max(7px, env(safe-area-inset-bottom)); }
 .is-collapsed .now-playing img, .is-collapsed #player-reference, .is-collapsed #player-queue,
 .is-collapsed #player-previous, .is-collapsed #player-next, .is-collapsed .player-progress,
-.is-collapsed .player-actions, .is-collapsed .player-emberline { display: none; }
+.is-collapsed .player-actions { display: none; }
 .is-collapsed .player-transport, .is-collapsed .transport-buttons { display: contents; }
 .is-collapsed #player-play { grid-column: 2; grid-row: 1; }
 .is-collapsed .player-heading { display: block; }
