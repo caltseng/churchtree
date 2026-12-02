@@ -675,6 +675,15 @@ async function emberlineJourney(browser, base) {
         }));
         const frozen = async () => {
             await page.waitForFunction(() => document.querySelector('[data-effect="emberline"]').dataset.running === 'false');
+            // Layout/ResizeObserver delivery and its same-clock redraw precede the baseline.
+            await scene.evaluate(element => new Promise(resolve => {
+                const observer = new ResizeObserver(() => {
+                    observer.disconnect();
+                    requestAnimationFrame(() => resolve());
+                });
+                observer.observe(element);
+                observer.observe(document.querySelector('#global-player'));
+            }));
             const before = await state();
             await page.waitForTimeout(120);
             assert.deepEqual(await state(), before, 'Inactive player freezes its clock and pixels');
@@ -724,6 +733,33 @@ async function emberlineJourney(browser, base) {
             assert(geometry.min >= 3, 'Crests retain canvas headroom instead of clipping at its top');
         };
         await page.waitForFunction(() => document.querySelector('[data-effect="emberline"]').motionState.ready);
+        await frozen();
+        const delayed = await scene.evaluate(element => new Promise(resolve => {
+            requestAnimationFrame(() => {
+                const canvas = element.querySelector('canvas');
+                const snapshot = () => ({
+                    time: element.motionState.time, pixels: canvas.toDataURL(),
+                    height: canvas.height, sceneHeight: element.getBoundingClientRect().height,
+                    dockHeight: document.querySelector('#global-player').getBoundingClientRect().height
+                });
+                const before = snapshot();
+                document.querySelector('audio').dispatchEvent(new Event('waiting'));
+                // Force the new loading-status layout before the native resize delivery.
+                const pending = snapshot();
+                requestAnimationFrame(() => resolve({before, pending, settled: snapshot()}));
+            });
+        }));
+        assert(delayed.pending.dockHeight > delayed.before.dockHeight, 'Visible loading feedback grows the dock');
+        assert(delayed.pending.sceneHeight > delayed.before.sceneHeight, 'Dock growth resizes the Emberline scene');
+        assert.equal(delayed.pending.height, delayed.before.height, 'Canvas resize is deferred until observer delivery');
+        assert.equal(delayed.pending.pixels, delayed.before.pixels, 'Pre-delivery canvas still contains the old geometry');
+        assert(delayed.settled.height > delayed.pending.height, 'Native resize delivery updates the backing canvas');
+        assert.equal(delayed.settled.time, delayed.before.time, 'Geometry redraw does not advance the inactive clock');
+        assert.notEqual(delayed.settled.pixels, delayed.before.pixels, 'Same-clock geometry redraw changes full canvas pixels');
+        console.log(JSON.stringify({check: 'deferred loading geometry redraw', time: delayed.settled.time,
+            beforeHeight: delayed.before.height, pendingHeight: delayed.pending.height, settledHeight: delayed.settled.height}));
+        await frozen();
+        await audio.evaluate(element => element.dispatchEvent(new Event('pause')));
         await frozen();
         await page.locator('#play-all').click();
         await active();
