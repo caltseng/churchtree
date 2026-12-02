@@ -37,6 +37,14 @@ jobs:
           sha256sum package-lock.json word-made-fire/validate.cjs > .tmp/catalog-format/output.sha256
           git diff --binary -- word-made-fire/validate.cjs > .tmp/catalog-format/validator.patch
           wc -l word-made-fire/validate.cjs | tee .tmp/catalog-format/lines.txt
+      - name: Compare catalog output with integrated main
+        run: |
+          npm run build
+          git fetch --depth=1 origin 1a987de435f26ccf01d19debc623bc55b661087c
+          mkdir -p .tmp/catalog-baseline
+          git archive FETCH_HEAD | tar -x -C .tmp/catalog-baseline
+          (cd .tmp/catalog-baseline && npm run build)
+          node -e 'const fs=require("node:fs"),assert=require("node:assert/strict");const old=fs.readFileSync(".tmp/catalog-baseline/dist/word-made-fire/index.html","utf8"),current=fs.readFileSync("dist/word-made-fire/index.html","utf8");assert.equal(current,old.replace(/(<\/p><\/details>\n)    \n(  <\/section>)/,"$1$2"));const bytes=fs.statSync("word-made-fire/playback.json").size,baseline=fs.statSync(".tmp/catalog-baseline/word-made-fire/playback.json").size,lines=fs.readFileSync("word-made-fire/validate.cjs","utf8").trimEnd().split("\n").length;assert(bytes<=baseline*0.4);assert(lines<=100);console.log(JSON.stringify({html:"byte-exact except removed empty placeholder line",playbackBytes:bytes,baselineBytes:baseline,percent:100*bytes/baseline,formattedValidatorLines:lines}));' | tee .tmp/catalog-format/comparison.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: catalog-format

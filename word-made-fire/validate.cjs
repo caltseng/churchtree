@@ -8,8 +8,7 @@ function validReference(ref) {
     typeof ref.book === 'string' &&
     /^[1-3]?\s*[A-Za-z]+(?: [A-Za-z]+)*$/.test(ref.book) &&
     positive(ref.chapter) &&
-    ((ref.start === null && ref.end === null) ||
-      (positive(ref.start) && positive(ref.end) && ref.end >= ref.start))
+    ((ref.start === null && ref.end === null) || (positive(ref.start) && positive(ref.end) && ref.end >= ref.start))
   );
 }
 function sameReference(a, b) {
