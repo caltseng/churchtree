@@ -6,11 +6,192 @@ const catalog = require('../word-made-fire/catalog.js');
 const repo = path.resolve(__dirname, '..');
 const root = process.env.CHURCHTREE_TEST_ROOT ? path.resolve(repo, process.env.CHURCHTREE_TEST_ROOT) : path.join(repo, 'dist');
 
-async function journey(browser, base) {
-    const context = await browser.newContext({viewport: {width: 390, height: 844}, hasTouch: true, isMobile: true});
+function audioFixture() {
+    const dataBytes = 16000 * 2 * 4;
+    const wav = Buffer.alloc(44 + dataBytes);
+    wav.write('RIFF', 0); wav.writeUInt32LE(36 + dataBytes, 4);
+    wav.write('WAVEfmt ', 8); wav.writeUInt32LE(16, 16);
+    wav.writeUInt16LE(1, 20); wav.writeUInt16LE(1, 22);
+    wav.writeUInt32LE(16000, 24); wav.writeUInt32LE(32000, 28);
+    wav.writeUInt16LE(2, 32); wav.writeUInt16LE(16, 34);
+    wav.write('data', 36); wav.writeUInt32LE(dataBytes, 40);
+    return wav;
+}
+
+async function freshStarts(browser, base, realMedia = false) {
+    if (realMedia) {
+        const session = await browser.newBrowserCDPSession();
+        const command = await session.send('Browser.getBrowserCommandLine');
+        assert(!command.arguments.some(argument => /--autoplay-policy|--mute-audio/.test(argument)),
+            'Real-media checks use normal autoplay policy and no browser audio muting');
+        await session.detach();
+    }
+    const cases = [
+        ['mouse', '.open-player'], ['keyboard', '.open-player'], ['touch', '.open-player'],
+        ['mouse', '#play-all'], ['keyboard', '#play-all'], ['touch', '#play-all'],
+        ['mouse', '#shuffle'], ['keyboard', '#shuffle'], ['touch', '#shuffle']
+    ];
+    const run = async ([gesture, target]) => {
+        const context = await browser.newContext({
+            viewport: gesture === 'touch' ? {width: 390, height: 844} : {width: 1280, height: 850},
+            isMobile: gesture === 'touch', hasTouch: gesture === 'touch',
+            reducedMotion: realMedia ? 'no-preference' : 'reduce'
+        });
+        try {
+            const page = await context.newPage();
+            if (!realMedia) await page.route('https://storage.googleapis.com/**', route =>
+                route.fulfill({contentType: 'audio/wav', body: audioFixture()}));
+            await page.goto(base + '/word-made-fire/');
+            const button = page.locator(target).first();
+            await button.waitFor({state: 'visible'});
+            if (target === '#play-all' || target === '#shuffle') {
+                const name = target === '#play-all' ? 'Play All' : 'Shuffle';
+                assert.equal(await button.getAttribute('aria-label'), name);
+                assert.equal(await button.getAttribute('title'), name);
+                assert.equal((await button.innerText()).trim(), '', 'Library actions have no visible word labels');
+                assert.equal(await button.locator('svg[aria-hidden="true"]').count(), 1);
+            }
+            assert(await page.locator('audio').evaluate(audio =>
+                audio.paused && !audio.hasAttribute('src') && !audio.muted && audio.volume === 1));
+            const activate = async control => {
+                if (gesture === 'keyboard') {
+                    await control.focus();
+                    await page.keyboard.press('Enter');
+                } else if (gesture === 'touch') await control.tap();
+                else await control.click();
+            };
+            await activate(gesture !== 'keyboard' && target.startsWith('#') ? button.locator('svg') : button);
+            await page.waitForFunction(() => {
+                const audio = document.querySelector('audio');
+                return !audio.paused && audio.currentTime > .15;
+            }, null, {timeout: 30000});
+            const before = await page.locator('audio').evaluate(audio => audio.currentTime);
+            await page.waitForFunction(time => document.querySelector('audio').currentTime > time + .15, before);
+            assert.equal(await page.locator('#player-play').getAttribute('aria-label'), 'Pause');
+            assert.equal(await page.locator('audio').count(), 1);
+            assert(await page.locator('audio').evaluate(audio => !audio.muted && audio.volume === 1));
+            console.log(JSON.stringify({media: realMedia ? 'real GCS' : 'fixture', gesture, target,
+                firstInteraction: true, audible: true, before,
+                after: await page.locator('audio').evaluate(audio => audio.currentTime)}));
+            if (realMedia) {
+                const initial = await page.locator('audio').getAttribute('src');
+                if (target === '#play-all') {
+                    await page.locator('audio').evaluate(audio => { audio.currentTime = audio.duration - .1; });
+                    await page.waitForFunction(source => document.querySelector('audio').getAttribute('src') !== source, initial);
+                } else if (target === '#shuffle') await activate(page.locator('#player-next'));
+                else await activate(page.locator('.open-player').nth(1));
+                await page.waitForFunction(source => {
+                    const audio = document.querySelector('audio');
+                    return audio.getAttribute('src') !== source && !audio.paused && audio.currentTime > .15;
+                }, initial, {timeout: 30000});
+                assert.equal(await page.locator('audio').count(), 1);
+                if (target === '#shuffle') {
+                    await activate(page.locator('#player-previous'));
+                    await page.waitForFunction(source => {
+                        const audio = document.querySelector('audio');
+                        return audio.getAttribute('src') === source && audio.currentTime > .15;
+                    }, initial);
+                }
+                console.log(JSON.stringify({media: 'real GCS', gesture, target,
+                    switchedWithAdvancingTime: true, engineCount: 1}));
+            }
+        } finally { await context.close(); }
+    };
+    if (realMedia) {
+        for (const entry of cases) await run(entry);
+    } else await Promise.all(cases.map(run));
+}
+
+async function queueJourney(browser, base) {
+    const context = await browser.newContext({reducedMotion: 'reduce'});
     try {
         const page = await context.newPage();
-        const errors = [], providerRequests = [], homeImages = [];
+        let release;
+        const pending = new Promise(resolve => { release = resolve; });
+        let hold = true;
+        await page.route('https://storage.googleapis.com/**', async route => {
+            if (hold) await pending;
+            await route.fulfill({contentType: 'audio/wav', body: audioFixture()});
+        });
+        // Deterministic entropy makes a non-catalog shuffle reproducible.
+        await page.addInitScript(() => { Math.random = () => .25; });
+        await page.goto(base + '/word-made-fire/');
+        const sources = await page.locator('[data-audio-url]').evaluateAll(buttons => buttons.map(button => button.dataset.audioUrl));
+        const audio = page.locator('audio');
+        const play = page.locator('#player-play');
+        await page.locator('#play-all').click();
+        await page.waitForFunction(() => !document.querySelector('audio').paused);
+        assert.equal(await page.locator('#player-status').textContent(), 'Loading audio...');
+        assert.equal(await play.getAttribute('aria-label'), 'Play', 'Pending play is not playback success');
+        assert.equal(await page.locator('.open-player').first().getAttribute('aria-label'),
+            'Play: ' + await page.locator('.open-player').first().getAttribute('data-title'));
+        hold = false;
+        release();
+        await page.waitForFunction(() => document.querySelector('audio').currentTime > .1);
+        assert.equal(await audio.getAttribute('src'), sources[0]);
+        await audio.evaluate(element => { element.currentTime = element.duration - .05; });
+        await page.waitForFunction(source => document.querySelector('audio').getAttribute('src') === source, sources[1]);
+        assert.match(await page.locator('#player-queue').textContent(), /Library order.*2 of 14/);
+        await page.locator('#player-previous').click();
+        assert.equal(await audio.getAttribute('src'), sources[0]);
+        await page.locator('#shuffle').click();
+        const shuffled = [];
+        for (let index = 0; index < sources.length; index++) {
+            await page.waitForFunction(() => document.querySelector('audio').currentTime > .01);
+            shuffled.push(await audio.getAttribute('src'));
+            assert.match(await page.locator('#player-queue').textContent(), new RegExp('Shuffled library.*' + (index + 1) + ' of 14'));
+            if (index < sources.length - 1) await page.locator('#player-next').click();
+        }
+        assert.deepEqual([...shuffled].sort(), [...sources].sort(), 'Shuffle includes all songs exactly once');
+        assert.notDeepEqual(shuffled, sources, 'Shuffle changes library order');
+        assert(await page.locator('#player-next').isDisabled());
+        await audio.evaluate(element => { element.currentTime = element.duration - .05; });
+        await page.locator('#player-status').filter({hasText: 'End of library'}).waitFor();
+        await page.locator('#player-previous').click();
+        assert.equal(await audio.getAttribute('src'), shuffled.at(-2), 'Previous follows shuffled history');
+        await page.locator('#player-next').click();
+        assert.equal(await audio.getAttribute('src'), shuffled.at(-1), 'Next follows shuffled queue');
+        await page.locator('.open-player').nth(sources.indexOf(shuffled.at(-1))).click();
+        assert.match(await page.locator('#player-queue').textContent(), /Shuffled library/, 'Current card toggle preserves queue');
+        const other = sources.findIndex(source => source !== shuffled.at(-1));
+        await page.locator('.open-player').nth(other).click();
+        assert.match(await page.locator('#player-queue').textContent(), /Library order/);
+        await page.locator('#player-next').click();
+        assert.equal(await audio.getAttribute('src'), sources[other + 1], 'Different card restores canonical navigation');
+
+        await page.evaluate(() => {
+            HTMLMediaElement.prototype.play = () => Promise.reject(new DOMException('Gesture blocked', 'NotAllowedError'));
+        });
+        await page.locator('#play-all').click();
+        await page.locator('#player-status').filter({hasText: 'Playback blocked'}).waitFor();
+        assert(await page.locator('#player-retry').isVisible());
+        assert.equal(await play.getAttribute('aria-label'), 'Play');
+        await page.reload();
+        // Rejection from a superseded request must not overwrite the next song.
+        await page.evaluate(() => {
+            const original = HTMLMediaElement.prototype.play;
+            HTMLMediaElement.prototype.play = function () {
+                HTMLMediaElement.prototype.play = original;
+                return new Promise((resolve, reject) => {
+                    window.rejectSupersededPlay = () => reject(new DOMException('Superseded', 'AbortError'));
+                });
+            };
+        });
+        await page.locator('#play-all').click();
+        await page.locator('#player-next').click();
+        await page.waitForFunction(() => document.querySelector('audio').currentTime > .1);
+        await page.evaluate(() => window.rejectSupersededPlay());
+        assert.equal(await page.locator('#player-status').textContent(), 'Playing');
+        assert(!await page.locator('#player-retry').isVisible());
+    } finally { await context.close(); }
+}
+
+async function journey(browser, base, mobile = true) {
+    const context = await browser.newContext({viewport: mobile ? {width: 390, height: 844} : {width: 1280, height: 850}, hasTouch: true, isMobile: mobile});
+    try {
+        const page = await context.newPage();
+        const errors = [], providerRequests = [], mediaRequests = [], homeImages = [];
+        let mediaFails = false;
         page.on('pageerror', error => errors.push(error.message));
         page.on('response', response => {
             if (response.url().startsWith(base) && !response.ok()) errors.push(response.url() + ' ' + response.status());
@@ -19,6 +200,17 @@ async function journey(browser, base) {
         await page.route('https://suno.com/**', route => {
             providerRequests.push(route.request().url());
             return route.fulfill({contentType: 'text/html', body: '<!doctype html><button>Provider fixture</button>'});
+        });
+        await page.route('https://storage.googleapis.com/**', route => {
+            mediaRequests.push(route.request().url());
+            if (mediaFails) return route.abort();
+            const bytes = audioFixture();
+            const range = route.request().headers().range?.match(/^bytes=(\d+)-(\d*)$/);
+            const start = range ? Number(range[1]) : 0;
+            const end = range && range[2] ? Math.min(Number(range[2]), bytes.length - 1) : bytes.length - 1;
+            return route.fulfill({status: range ? 206 : 200, contentType: 'audio/wav',
+                headers: {'accept-ranges': 'bytes', ...(range ? {'content-range': `bytes ${start}-${end}/${bytes.length}`} : {})},
+                body: bytes.subarray(start, end + 1)});
         });
         await page.goto(base + '/');
         await page.waitForFunction(() => [...document.images].every(image => image.complete && image.naturalWidth > 0));
@@ -31,15 +223,18 @@ async function journey(browser, base) {
         await page.keyboard.press('Enter');
         await page.waitForURL(route);
         assert.equal(await page.locator('.fire-lead').innerText(), 'Ancient words. Fresh beats.');
-        assert.equal(await page.locator('iframe, audio, video').count(), 0, 'No unsolicited playback');
+        assert.equal(await page.locator('audio').count(), 1, 'One page-global playback engine');
+        assert.equal(await page.locator('.song-card audio, iframe, video').count(), 0, 'No card-owned media');
+        assert.equal(await page.locator('audio').getAttribute('src'), null, 'No initial source');
         assert.equal(providerRequests.length, 0, 'Provider is not contacted before Play');
+        assert.equal(mediaRequests.length, 0, 'Media is not fetched before selecting a song');
         await page.waitForFunction(() => [...document.images].every(image => image.complete && image.naturalWidth > 0));
         const records = await page.locator('.song-card').evaluateAll(cards => cards.map(card => ({
             references: JSON.parse(card.dataset.references), styles: JSON.parse(card.dataset.styles),
-            embed: card.querySelector('[data-embed-url]')?.dataset.embedUrl,
+            audio: card.querySelector('[data-audio-url]')?.dataset.audioUrl,
             source: card.querySelector('h3 a').href
         })));
-        const selected = records.find(record => record.embed && record.references.length && record.styles.length);
+        const selected = records.find(record => record.audio && record.references.length && record.styles.length);
         assert(selected, 'A playable, filterable record is available');
         assert(records.every(record => catalog.providerUrl(record.source, 'song')), 'Listening links use the allowed provider');
         const card = page.locator('.song-card').nth(records.indexOf(selected));
@@ -120,51 +315,186 @@ async function journey(browser, base) {
         assert.deepEqual(await relativeBounds(card.locator('.open-player')), playBounds, 'Notes do not move Play');
         await card.locator('.song-cover').tap();
         assert(!await details.evaluate(element => element.open));
-        await card.getByRole('button', {name: /^Play\b/}).focus();
+        const transport = page.getByRole('region', {name: 'Library player'});
+        const audio = page.locator('#library-audio');
+        const identity = await audio.elementHandle();
+        const globalPlay = page.locator('#player-play');
+        const seekControl = page.getByRole('slider', {name: 'Seek', exact: true});
+        await card.getByRole('button', {name: /^Play:/}).focus();
         await page.keyboard.press('Enter');
-        const frame = card.locator('iframe');
-        await frame.waitFor({state: 'visible'});
-        await card.frameLocator('iframe').getByRole('button', {name: 'Provider fixture'}).waitFor();
-        assert.equal(await frame.getAttribute('src'), selected.embed);
-        assert.equal(await frame.getAttribute('allow'), 'encrypted-media');
-        assert.equal(await frame.getAttribute('sandbox'), 'allow-scripts allow-same-origin allow-popups');
-        assert.equal(await frame.getAttribute('referrerpolicy'), 'no-referrer');
-        assert.equal(await page.locator('.player-status, .retry-player').count(), 0, 'No per-player messages or retry controls');
-        const identity = await frame.elementHandle();
+        await page.waitForFunction(() => document.querySelector('audio').currentTime > .1);
+        assert.equal(await audio.getAttribute('src'), selected.audio);
+        assert.equal(await audio.getAttribute('preload'), 'none');
+        assert.equal(await audio.getAttribute('autoplay'), null);
+        assert.equal(await page.locator('#player-title').textContent(), await card.locator('.open-player').getAttribute('data-title'));
+        assert.equal(await page.locator('#player-reference').textContent(), selected.references.map(catalog.referenceLabel).join('; '));
+        assert.equal(await page.locator('#player-artwork').getAttribute('src'), await card.locator('.song-front img').evaluate(image => image.src));
+        assert.equal(await card.locator('.open-player').getAttribute('aria-current'), 'true');
+        assert.equal(await card.locator('.open-player').getAttribute('aria-label'), 'Pause: ' + await card.locator('.open-player').getAttribute('data-title'));
+        await globalPlay.focus();
+        await audio.evaluate(element => {
+            // Observe within the click task, before the queued media pause event.
+            document.querySelector('#player-play').addEventListener('click', () => {
+                window.pauseSnapshot = {paused: element.paused,
+                    label: document.querySelector('.open-player[aria-current]').getAttribute('aria-label')};
+            }, {once: true});
+        });
+        await page.keyboard.press('Space');
+        assert(await audio.evaluate(element => element.paused), 'Keyboard pauses global audio');
+        assert.equal(await card.locator('.open-player').getAttribute('aria-label'), 'Play: ' + await card.locator('.open-player').getAttribute('data-title'));
+        assert.deepEqual(await page.evaluate(() => window.pauseSnapshot),
+            {paused: true, label: 'Play: ' + await card.locator('.open-player').getAttribute('data-title')},
+            'Pause and card label agree synchronously, without awaiting the pause event');
+        await page.keyboard.press('Space');
+        await page.waitForFunction(() => document.querySelector('audio').currentTime > .1);
+        await page.keyboard.press('Space');
+        await seekControl.focus();
+        await page.keyboard.press('Home');
+        await page.keyboard.press('ArrowRight');
+        await page.waitForFunction(() => Math.abs(document.querySelector('audio').currentTime - .1) < .05);
+        assert.match(await seekControl.getAttribute('aria-valuetext'), /0:00 of 0:04/);
+        await page.keyboard.press('End');
+        await page.waitForFunction(() => document.querySelector('audio').currentTime >= 3.9);
+        assert.equal(await page.locator('#player-duration').textContent(), '0:04');
+        await page.keyboard.press('Home');
+        const volumeControl = page.getByRole('slider', {name: 'Volume', exact: true});
+        await volumeControl.focus();
+        await page.keyboard.press('Home');
+        assert.equal(await audio.evaluate(element => element.volume), 0);
+        await page.getByRole('button', {name: 'Unmute', exact: true}).click();
+        assert(await audio.evaluate(element => element.volume === 1 && !element.muted));
+        await volumeControl.focus();
+        await page.keyboard.press('ArrowLeft');
+        assert.equal(await audio.evaluate(element => element.volume), .95);
+        await page.getByRole('button', {name: 'Mute', exact: true}).click();
+        assert(await audio.evaluate(element => element.muted));
+        await page.getByRole('button', {name: 'Unmute', exact: true}).click();
+        await globalPlay.click();
+        await card.locator('.song-cover').tap();
         await card.locator('.song-cover').tap();
         await page.emulateMedia({reducedMotion: 'reduce'});
-        assert(await card.locator('h3 a').isVisible(), 'Source title remains available with notes and player open');
-        assert(await frame.evaluate((element, original) => element === original, identity), 'Metadata and reduced motion preserve player identity');
-        assert(await frame.isVisible());
+        assert(await audio.evaluate((element, original) => element === original && !element.paused, identity), 'Closing notes and reduced motion preserve playback');
         await reset();
         await book.getByRole('radio', {name: reference.book, exact: true}).locator('..').tap();
-        assert(await frame.evaluate((element, original) => element === original, identity), 'Matching filter preserves player');
+        assert(await audio.evaluate((element, original) => element === original, identity), 'Matching filter preserves player');
         await reset();
-        assert.equal(providerRequests.length, 1, 'Disclosure, filters and reset do not reload player');
+        assert.equal(providerRequests.length, 0, 'Playback never needs Suno iframes');
+        assert(mediaRequests.length > 0, 'Playback requests media');
         await page.evaluate(() => window.dispatchEvent(new MessageEvent('message', {
             origin: 'https://suno.com', data: {type: 'playing', playing: true}
         })));
         assert.equal(await page.locator('.playing, [data-playing="true"], .fire-ambience').count(), 0, 'Unverified messages cannot claim playback');
         await query.fill('no-matching-book');
-        assert.equal(await page.locator('iframe').count(), 0, 'Filtering out removes player');
+        assert(await audio.evaluate((element, original) => element === original && !element.paused, identity), 'Filtering out preserves playback and engine identity');
+        assert(await transport.isVisible(), 'Now playing remains visible with no matching cards');
+        assert.equal(await page.locator('#player-title').textContent(), await card.locator('.open-player').getAttribute('data-title'));
+        await page.getByRole('button', {name: 'Next song', exact: true}).click();
+        assert.equal(await audio.getAttribute('src'), records[1].audio, 'Next follows full catalog even when filtered out');
+        await page.getByRole('button', {name: 'Previous song', exact: true}).click();
+        assert.equal(await audio.getAttribute('src'), records[0].audio);
+        assert(await page.getByRole('button', {name: 'Previous song', exact: true}).isDisabled());
         await reset();
-        assert.equal(await page.locator('iframe').count(), 0, 'Reset does not silently reopen player');
+        assert.equal(await audio.getAttribute('src'), selected.audio, 'Reset leaves current song unchanged');
         await filterToggle.click();
 
-        await card.getByRole('button', {name: /^Play\b/}).click();
-        await frame.waitFor({state: 'visible'});
-        await card.getByRole('button', {name: /^Close player/}).click();
-        assert.equal(await page.locator('iframe').count(), 0);
-        assert(await card.getByRole('button', {name: /^Play\b/}).evaluate(element => element === document.activeElement), 'Close restores Play focus');
-        await page.unroute('https://suno.com/**');
-        await page.route('https://suno.com/**', route => route.abort());
-        await page.clock.install();
-        await card.getByRole('button', {name: /^Play\b/}).click();
-        await page.clock.fastForward(16000);
-        assert.equal(await page.locator('.player-status, .retry-player').count(), 0, 'Unavailable provider does not add messages or retry controls');
-        assert(await card.locator('h3 a').isVisible(), 'Direct Suno link remains available when the provider fails');
-        await card.getByRole('button', {name: /^Close player/}).click();
-        await page.clock.resume();
+        const second = page.locator('.song-card').nth(1);
+        await second.locator('.open-player').click();
+        await page.waitForFunction(() => document.querySelector('audio').currentTime > .1);
+        assert.equal(await page.locator('audio').count(), 1);
+        assert(await audio.evaluate((element, original) => element === original, identity), 'Switching songs reuses the same engine');
+        assert.equal(await card.locator('.open-player').getAttribute('aria-current'), null);
+        assert.equal(await second.locator('.open-player').getAttribute('aria-current'), 'true');
+        await audio.evaluate(element => { element.currentTime = element.duration - .1; });
+        await page.waitForFunction(expected => document.querySelector('audio').getAttribute('src') === expected, records[2].audio);
+        await page.locator('.song-card').last().locator('.open-player').click();
+        await page.waitForFunction(() => document.querySelector('audio').readyState >= 1);
+        assert(await page.getByRole('button', {name: 'Next song', exact: true}).isDisabled());
+        await audio.evaluate(element => { element.currentTime = element.duration - .1; });
+        await page.locator('#player-status').filter({hasText: 'End of library'}).waitFor();
+        assert(await audio.evaluate(element => element.ended && element.paused));
+        assert.equal(await globalPlay.getAttribute('aria-label'), 'Play');
+        await globalPlay.click();
+        await page.waitForFunction(() => !document.querySelector('audio').paused && document.querySelector('audio').currentTime < 2);
+        await globalPlay.click();
+
+        for (const viewport of [{width: 320, height: 740}, {width: 568, height: 320}, {width: 844, height: 390}, {width: 1280, height: 850}]) {
+            await page.setViewportSize(viewport);
+            await page.locator('.fire-footer a').scrollIntoViewIfNeeded();
+            await page.waitForFunction(() => {
+                const player = document.querySelector('#global-player').getBoundingClientRect();
+                return parseFloat(getComputedStyle(document.body).paddingBottom) >= player.height;
+            });
+            assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Player fits viewport');
+            assert(await page.locator('.fire-footer a').evaluate(element =>
+                element.getBoundingClientRect().bottom <= document.querySelector('#global-player').getBoundingClientRect().top
+            ), 'Reserved player space keeps footer reachable');
+            for (const control of ['#player-play', '#player-previous', '#player-next', '#player-mute', '#player-seek', '#player-volume']) {
+                assert(await page.locator(control).evaluate(element => {
+                    const box = element.getBoundingClientRect();
+                    return box.height >= 44 && box.width >= 44 && box.bottom <= innerHeight && box.left >= 0 && box.right <= innerWidth;
+                }), 'Accessible touch control: ' + control);
+            }
+            for (const control of ['#play-all', '#shuffle']) {
+                const button = page.locator(control);
+                const name = control === '#play-all' ? 'Play All' : 'Shuffle';
+                assert.equal(await page.getByRole('button', {name, exact: true}).count(), 1);
+                assert.equal(await button.getAttribute('title'), name);
+                assert.equal((await button.innerText()).trim(), '', 'Icon-only library action: ' + control);
+                assert(await button.locator('svg').isVisible(), 'Visible library action icon: ' + control);
+                await button.focus();
+                await page.keyboard.press('Tab');
+                await page.keyboard.press('Shift+Tab');
+                assert(await button.evaluate(element => {
+                    const style = getComputedStyle(element);
+                    return element.matches(':focus-visible') && style.outlineStyle !== 'none' &&
+                        parseFloat(style.outlineWidth) >= 2 && style.outlineColor !== style.backgroundColor;
+                }), 'Visible keyboard focus: ' + control);
+                assert(await page.locator(control).evaluate(element => {
+                    const box = element.getBoundingClientRect();
+                    return box.height >= 44 && box.width >= 44 && box.left >= 0 && box.right <= innerWidth;
+                }), 'Accessible library action: ' + control);
+            }
+        }
+        await page.setViewportSize(mobile ? {width: 390, height: 844} : {width: 1280, height: 850});
+        await card.locator('.open-player').click();
+        await page.getByRole('button', {name: 'Next song', exact: true}).click();
+        await page.getByRole('button', {name: 'Previous song', exact: true}).click();
+        await page.waitForFunction(() => document.querySelector('audio').currentTime > .1);
+        assert(!await retryVisible(), 'Rapid source changes do not produce a stale failure');
+        async function retryVisible() { return page.locator('#player-retry').isVisible(); }
+        mediaFails = true;
+        await page.getByRole('button', {name: 'Next song', exact: true}).click();
+        await page.locator('#player-status').filter({hasText: 'Audio unavailable'}).waitFor();
+        assert(await page.getByRole('link', {name: 'Open MP3', exact: true}).isVisible());
+        assert.equal(await page.getByRole('link', {name: 'Listen on Suno', exact: true}).getAttribute('href'), records[1].source);
+        await page.setViewportSize({width: 568, height: 320});
+        await openFilters();
+        await book.getByRole('radio', {name: 'James', exact: true}).locator('..').tap();
+        assert(await book.getByRole('radio', {name: 'James', exact: true}).isChecked(), 'Failure-state narrow landscape leaves touch filters usable');
+        assert(await page.locator('#player-retry').isVisible(), 'Filtering preserves playback failure and retry');
+        assert(await panel.evaluate(element =>
+            element.getBoundingClientRect().bottom <= document.querySelector('#global-player').getBoundingClientRect().top
+        ), 'Error player does not overlap filter panel');
+        await reset();
+        await filterToggle.click();
+        await page.setViewportSize(mobile ? {width: 390, height: 844} : {width: 1280, height: 850});
+        mediaFails = false;
+        await page.getByRole('button', {name: 'Retry playback', exact: true}).click();
+        await page.waitForFunction(() => document.querySelector('audio').currentTime > .1);
+        assert(!await retryVisible(), 'Retry recovers playback');
+        mediaFails = true;
+        await page.getByRole('button', {name: 'Previous song', exact: true}).click();
+        await page.locator('#player-status').filter({hasText: 'Audio unavailable'}).waitFor();
+        const fallback = page.getByRole('link', {name: 'Listen on Suno', exact: true});
+        assert.equal(await fallback.getAttribute('href'), selected.source);
+        await fallback.focus();
+        await page.keyboard.press('Enter');
+        await page.waitForURL(selected.source);
+        assert.equal(providerRequests.at(-1), selected.source, 'Failure fallback navigates to the original recording');
+        mediaFails = false;
+        await page.goBack();
+        assert.equal(await page.locator('audio').count(), 1);
+        assert(await audio.evaluate(element => element.paused), 'Document navigation does not promise persistent playback');
 
         await page.route(route, async request => {
             const response = await request.fetch();
@@ -199,13 +529,42 @@ async function journey(browser, base) {
 
 module.exports = async function testFire() {
     const start = performance.now();
+    const data = require('../word-made-fire/data.cjs');
+    catalog.validate(data);
+    assert.equal(data.songs.length, 14);
+    const titles = new Map(data.songs.map(song => [song.id, song.title]));
+    for (const [id, title] of [
+        ['9eb6a528-01e5-47fd-bae3-7a885e8c7c98', 'Pure & Faultless'],
+        ['5e70d401-e4cc-4da5-9f53-d5d358fcf6d8', 'Nothing Lacking'],
+        ['bffc0b2c-ddb7-4d76-8cac-952f179fa356', 'Seek the Peace'],
+        ['f814a483-a16c-4887-a2a4-94ab11e40ed2', "Tomorrow's Wonders"],
+        ['f65f0acc-6ee1-4070-b582-b0b10f24f531', 'Take Up Your Cross']
+    ]) assert.equal(titles.get(id), title);
+    for (const mutate of [
+        data => { data.songs[1].id = data.songs[0].id; },
+        data => { data.playback.songs.pop(); },
+        data => { data.playback.songs[1].sunoId = data.playback.songs[0].sunoId; },
+        data => { data.playback.songs[0].publicUrl = 'https://example.com/audio.mp3'; },
+        data => { data.playback.songs[0].sunoUrl = data.playback.songs[1].sunoUrl; },
+        data => { data.playback.songs[0].title = 'Incorrect title'; },
+        data => { data.playback.songs[0].reference = 'Matthew 16:24-26'; }
+    ]) {
+        const invalid = structuredClone(data);
+        mutate(invalid);
+        assert.throws(() => catalog.validate(invalid));
+    }
     await browserTest(root, async ({browser, base}) => {
-        await journey(browser, base);
+        if (process.env.FIRE_REAL_MEDIA) {
+            await freshStarts(browser, process.env.FIRE_PUBLIC_BASE || base, true);
+            return;
+        }
+        await freshStarts(browser, base);
+        await Promise.all([queueJourney(browser, base), journey(browser, base), journey(browser, base, false)]);
         await require('./test-fire-visibility.cjs')(browser, base + '/word-made-fire/');
     }, {
         channel: process.env.PLAYWRIGHT_CHANNEL || 'msedge',
-        args: ['--window-size=1280,850'],
-        ignoreDefaultArgs: ['--disable-background-timer-throttling', '--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding']
+        args: ['--window-size=1280,850', '--enable-automation'],
+        ignoreDefaultArgs: ['--mute-audio', '--disable-background-timer-throttling', '--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding']
     });
     const seconds = (performance.now() - start) / 1000;
     console.log(`Word Made Fire journey + smoke: ${seconds.toFixed(2)}s (CI budget: 30s)`);

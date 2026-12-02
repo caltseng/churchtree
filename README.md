@@ -10,7 +10,7 @@ or login required.
 | Page | Route | Current experience |
 | --- | --- | --- |
 | Home | `/` | Tile-based inventory of the available explorations |
-| Word Made Fire | `/word-made-fire/` | Black-and-orange song catalog, combined Bible-reference/style filters, optional Suno streaming players and direct listening links |
+| Word Made Fire | `/word-made-fire/` | Black-and-orange song catalog, combined Bible-reference/style filters, native GCS audio players and Suno source links |
 | Church History | `/church-history/` | Connected branch overview, compact lineage, vertical and horizontal timelines, search, sourced profiles, ancestry and successor navigation |
 | Church in China | `/china-history/` | Sourced chronology, 635-2024; Era navigator, reading chapters, timelines, search and evidence details |
 | U.S. denominations | `/us-denominations/` | U.S. adult affiliation estimates from Pew's 2023-24 Religious Landscape Study; two lenses and sourced detail |
@@ -30,7 +30,8 @@ subsite using the supplied brand mark. Its theme is fixed and does not change
 the saved Main Branch appearance. Listen and About fragments work without
 JavaScript; all song links remain available without scripts. Filters match confirmed
 references only; unconfirmed metadata stays visible when filters are cleared.
-Suno players load on request, with a direct listening link always available.
+Native audio players open on request without autoplay or eager downloads,
+with direct MP3 and Suno fallback links. Opening another song stops the first.
 Its source is `templates/word-made-fire.html`, styles are
 `word-made-fire/style.css`, and its own `scripts/build-fire.cjs` generates its page.
 See [catalog editing and source notes](docs/word-made-fire-catalog.md) to add songs
@@ -112,12 +113,13 @@ script digests and pass/fail results alongside elapsed wall time. Consolidated
 and original suites have different test sets: report their suite-time change as
 an **unmatched** comparison, not a speedup for identical tests.
 
-Word Made Fire runs one catalog-derived interaction journey and one smoke via
+Word Made Fire runs catalog-derived mobile/desktop journeys and one smoke via
 `npm run test:fire`, also included in `test:core`. The smoke shares the journey's
 browser for real native-tab visibility, motion and static fallbacks. It does not
-pin curated catalog counts, references, editorial copy, colors or asset hashes.
+pin colors or asset hashes. Catalog checks cover the reviewed 14-track migration
+inventory, renamed titles and rejected source/reference/URL mismatches.
 CI requires fire checks within 30 seconds and the build/check/core-test step
-within 110 seconds. Live Suno playback remains a manual, network-dependent check,
+within 110 seconds. Live GCS playback remains a separate network-dependent check,
 not a CI dependency.
 
 `npm run ci` builds the artifact, checks JavaScript/JSON syntax, validates data and

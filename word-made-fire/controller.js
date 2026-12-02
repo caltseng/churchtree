@@ -9,21 +9,218 @@ const cards = Array.from(document.querySelectorAll('.song-card')).map(element =>
     styles: JSON.parse(element.dataset.styles)
 }));
 const detailClosers = new Map();
-function closePlayer(card) {
-    card.element.querySelector('iframe')?.remove();
-    const button = card.element.querySelector('[data-embed-url]');
-    if (!button) return;
-    button.hidden = false;
-    button.setAttribute('aria-expanded', 'false');
-    card.element.querySelector('.close-player').hidden = true;
+const player = document.querySelector('#global-player');
+const audio = document.querySelector('#library-audio');
+const play = document.querySelector('#player-play');
+const previous = document.querySelector('#player-previous');
+const next = document.querySelector('#player-next');
+const seek = document.querySelector('#player-seek');
+const volume = document.querySelector('#player-volume');
+const mute = document.querySelector('#player-mute');
+const status = document.querySelector('#player-status');
+const retry = document.querySelector('#player-retry');
+const tracks = cards.filter(card => card.element.querySelector('[data-audio-url]'));
+let current = -1, selection = 0, failed = false, started = false;
+let queue = tracks.map((_, index) => index), queueMode = 'Library order';
+const playIcon = '<path d="M7 4v16l14-8z" fill="currentColor"/>';
+const pauseIcon = '<path d="M8 4v16M16 4v16" fill="none" stroke="currentColor" stroke-width="4"/>';
+function clock(seconds) {
+    const time = Number.isFinite(seconds) ? Math.max(0, Math.floor(seconds)) : 0;
+    return Math.floor(time / 60) + ':' + String(time % 60).padStart(2, '0');
 }
+function updateProgress() {
+    const duration = Number.isFinite(audio.duration) ? audio.duration : 0;
+    seek.max = String(duration);
+    seek.value = String(audio.currentTime);
+    seek.disabled = !duration || failed;
+    seek.setAttribute('aria-valuetext', clock(audio.currentTime) + ' of ' + clock(duration));
+    document.querySelector('#player-elapsed').textContent = clock(audio.currentTime);
+    document.querySelector('#player-duration').textContent = clock(duration);
+}
+function updateControls() {
+    const playing = started && !audio.paused && !audio.ended;
+    play.disabled = current < 0;
+    play.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+    play.title = playing ? 'Pause' : 'Play';
+    play.querySelector('svg').innerHTML = playing ? pauseIcon : playIcon;
+    const position = queue.indexOf(current);
+    previous.disabled = position <= 0;
+    next.disabled = position < 0 || position === queue.length - 1;
+    document.querySelector('#player-queue').textContent = current < 0 ? ''
+        : queueMode + ' · ' + (position + 1) + ' of ' + queue.length + ' songs';
+    tracks.forEach((card, index) => {
+        const button = card.element.querySelector('[data-audio-url]');
+        const active = index === current;
+        card.element.classList.toggle('current-song', active);
+        if (active) button.setAttribute('aria-current', 'true');
+        else button.removeAttribute('aria-current');
+        const action = active && playing ? 'Pause' : 'Play';
+        button.setAttribute('aria-label', action + ': ' + button.dataset.title);
+        button.title = action;
+        button.querySelector('svg').innerHTML = active && playing ? pauseIcon : playIcon;
+    });
+}
+function playbackFailure(message) {
+    failed = true;
+    started = false;
+    audio.pause();
+    status.textContent = message;
+    retry.hidden = false;
+    updateProgress();
+    updateControls();
+}
+function startPlayback() {
+    const token = ++selection;
+    failed = false;
+    started = false;
+    retry.hidden = true;
+    status.textContent = 'Loading audio...';
+    updateControls();
+    audio.play().then(() => {
+        if (token !== selection || audio.paused) return;
+        started = true;
+        status.textContent = 'Playing';
+        updateControls();
+    }).catch(error => {
+        // A superseded play() rejects when a different song is selected.
+        if (token !== selection) return;
+        playbackFailure(error.name === 'NotAllowedError'
+            ? 'Playback blocked. Retry to play.'
+            : 'Audio unavailable.');
+    });
+}
+function selectTrack(index) {
+    if (index < 0 || index >= tracks.length) return;
+    const card = tracks[index].element;
+    const button = card.querySelector('[data-audio-url]');
+    const url = button.dataset.audioUrl;
+    if (url !== FireCatalog.audioUrl(button.dataset.songId)) throw Error('Unsafe audio URL');
+    selection++;
+    audio.pause();
+    current = index;
+    started = false;
+    failed = false;
+    retry.hidden = true;
+    document.querySelector('#player-title').textContent = button.dataset.title;
+    document.querySelector('#player-reference').textContent = tracks[index].references.length
+        ? tracks[index].references.map(FireCatalog.referenceLabel).join('; ') : 'Verse reference unconfirmed';
+    const artwork = document.querySelector('#player-artwork');
+    artwork.src = card.querySelector('.song-front img').src;
+    artwork.hidden = false;
+    document.querySelector('#player-mp3').href = url;
+    document.querySelector('#player-source').href = card.querySelector('h3 a').href;
+    document.querySelector('#player-links').hidden = false;
+    audio.src = url;
+    updateProgress();
+    updateControls();
+    startPlayback();
+}
+function togglePlayback() {
+    if (current < 0) return;
+    if (audio.paused) {
+        if (failed) audio.load();
+        startPlayback();
+    } else {
+        selection++;
+        audio.pause();
+        started = false;
+        status.textContent = failed ? status.textContent : 'Paused';
+        updateControls();
+    }
+}
+function startQueue(shuffle) {
+    queue = tracks.map((_, index) => index);
+    if (shuffle) {
+        for (let index = queue.length - 1; index > 0; index--) {
+            const other = Math.floor(Math.random() * (index + 1));
+            [queue[index], queue[other]] = [queue[other], queue[index]];
+        }
+    }
+    queueMode = shuffle ? 'Shuffled library' : 'Library order';
+    selectTrack(queue[0]);
+}
+const libraryActions = document.querySelector('#library-actions');
+libraryActions.hidden = false;
+document.querySelector('#play-all').addEventListener('click', () => startQueue(false));
+document.querySelector('#shuffle').addEventListener('click', () => startQueue(true));
+play.addEventListener('click', togglePlayback);
+previous.addEventListener('click', () => selectTrack(queue[queue.indexOf(current) - 1]));
+next.addEventListener('click', () => selectTrack(queue[queue.indexOf(current) + 1]));
+retry.addEventListener('click', () => {
+    selection++;
+    audio.load();
+    startPlayback();
+    play.focus({preventScroll: true});
+});
+seek.addEventListener('input', () => {
+    if (Number.isFinite(audio.duration)) audio.currentTime = Number(seek.value);
+    updateProgress();
+});
+function updateVolume() {
+    const muted = audio.muted || audio.volume === 0;
+    volume.value = String(audio.volume);
+    mute.setAttribute('aria-label', muted ? 'Unmute' : 'Mute');
+    mute.title = muted ? 'Unmute' : 'Mute';
+    mute.setAttribute('aria-pressed', String(muted));
+    mute.querySelector('path').setAttribute('d', 'm11 4-6 5H2v6h3l6 5z' + (muted
+        ? 'M16 8l6 8M22 8l-6 8'
+        : 'M15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14'));
+}
+volume.addEventListener('input', () => {
+    audio.volume = Number(volume.value);
+    audio.muted = audio.volume === 0;
+    updateVolume();
+});
+mute.addEventListener('click', () => {
+    const wasMuted = audio.muted || audio.volume === 0;
+    if (wasMuted && audio.volume === 0) audio.volume = 1;
+    audio.muted = !wasMuted;
+    updateVolume();
+});
+audio.addEventListener('volumechange', updateVolume);
+for (const event of ['timeupdate', 'durationchange', 'loadedmetadata', 'seeking', 'seeked']) {
+    audio.addEventListener(event, updateProgress);
+}
+audio.addEventListener('play', () => {
+    status.textContent = 'Loading audio...';
+    updateControls();
+});
+audio.addEventListener('playing', () => {
+    if (audio.paused || audio.readyState < 3) return;
+    started = true;
+    failed = false;
+    retry.hidden = true;
+    status.textContent = 'Playing';
+    updateControls();
+});
+audio.addEventListener('pause', () => {
+    if (!audio.paused) return;
+    started = false;
+    if (!failed && !audio.ended) status.textContent = 'Paused';
+    updateControls();
+});
+audio.addEventListener('waiting', () => { if (!failed) status.textContent = 'Loading audio...'; });
+audio.addEventListener('error', () => {
+    if (audio.error) playbackFailure('Audio unavailable.');
+});
+audio.addEventListener('ended', () => {
+    const position = queue.indexOf(current);
+    if (position < queue.length - 1) selectTrack(queue[position + 1]);
+    else {
+        status.textContent = 'End of library.';
+        updateControls();
+    }
+});
+player.hidden = false;
+new ResizeObserver(() => {
+    document.documentElement.style.setProperty('--player-height', player.getBoundingClientRect().height + 'px');
+}).observe(player);
 function filterSongs() {
     let count = 0;
     for (const card of cards) {
         const visible = FireCatalog.matches(card, query.value, style.value, book.querySelector(':checked').value);
         card.element.hidden = !visible;
         if (visible) count++;
-        else closePlayer(card);
     }
     document.querySelector('#song-count').textContent = count + ' of ' + cards.length + ' songs';
     document.querySelector('#no-songs').hidden = count !== 0;
@@ -136,29 +333,18 @@ for (const card of cards) {
             event.preventDefault();
         }
     });
-    const button = element.querySelector('[data-embed-url]');
-    if (button) button.hidden = false;
-    function openPlayer() {
-        if (element.querySelector('iframe')) return;
-        const url = button.dataset.embedUrl;
-        if (!FireCatalog.providerUrl(url, 'embed')) throw Error('Unsafe Suno embed URL');
-        const frame = document.createElement('iframe');
-        frame.title = 'Suno player: ' + element.querySelector('h3').textContent;
-        frame.referrerPolicy = 'no-referrer';
-        frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups');
-        frame.allow = 'encrypted-media';
-        frame.src = url;
-        element.querySelector('.song-player').append(frame);
-        button.hidden = true;
-        button.setAttribute('aria-expanded', 'true');
-        const close = element.querySelector('.close-player');
-        close.hidden = false;
-        close.focus({preventScroll: true});
+    const button = element.querySelector('[data-audio-url]');
+    if (button) {
+        button.hidden = false;
+        button.addEventListener('click', () => {
+            const index = tracks.indexOf(card);
+            if (index === current) togglePlayback();
+            else {
+                queue = tracks.map((_, trackIndex) => trackIndex);
+                queueMode = 'Library order';
+                selectTrack(index);
+            }
+        });
     }
-    button?.addEventListener('click', openPlayer);
-    element.querySelector('.close-player')?.addEventListener('click', () => {
-        closePlayer(card);
-        button.focus({preventScroll: true});
-    });
 }
 filterSongs();

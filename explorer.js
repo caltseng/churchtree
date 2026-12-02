@@ -774,6 +774,7 @@
             return;
         previousSize = size;
         clearTimeout(resizeTimer);
+        graph.setAttribute('aria-busy', 'true');
         resizeTimer = setTimeout(() => {
             const left = graph.scrollLeft, top = graph.scrollTop;
             if (timelineControl && layout !== 'horizontal')
@@ -781,6 +782,7 @@
             render();
             graph.scrollLeft = left;
             graph.scrollTop = top;
+            graph.setAttribute('aria-busy', 'false');
         }, 100);
     }).observe(graph);
 })();

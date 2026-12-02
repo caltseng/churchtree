@@ -25,9 +25,13 @@ lyrics and style prompts, use the [Word Made Fire skill](../.github/skills/word-
 4. Update verification comments, `verifiedOn` and UTC `verifiedAt` after checking
    the source. Keep precise song links and correction evidence in the editorial
    input. Do not copy lyrics, Scripture text, audio or account data into the catalog.
-5. Use `embed: 'suno'` for the optional hosted player or `embed: null` for links
-   only. The builder derives `/song/UUID` and `/embed/UUID` URLs from the validated
-   ID. Do not paste iframe markup, scripts or arbitrary URLs.
+5. Import a reviewed export snapshot in `word-made-fire/playback.json` and keep
+   its UUIDs, titles and associated references in exact correspondence with the
+   editorial songs. The builder validates a one-to-one inventory and derives
+   Suno source and GCS playback URLs from each UUID. Do not add audio bytes,
+   credentials, iframe markup or arbitrary playback URLs. The historical `embed`
+   flags are retained only as rollback metadata; the direct player ignores them.
+   The build never fetches the remote manifest.
 
 ## Source artwork
 
@@ -49,25 +53,63 @@ visible "Suno artwork unavailable" label; missing files and digest mismatches fa
 Run `npm run build`, `npm run check` and `npm run test:fire`. Inspect the generated
 `dist/word-made-fire/` page at desktop and mobile sizes, including keyboard focus,
 book/reference/style filters, empty/reset states, artwork notes, reduced motion
-and player open/close. Counts come from actual song references, not requests.
+and shared playback, seeking, navigation, volume, failure/retry and filtering
+during playback. Counts come from actual song references, not requests.
 Commit source inputs and builders, not ignored `dist/` output.
 
 Build-time validation rejects malformed or duplicate IDs, unsafe URLs, invalid
 references, ambiguous mappings and broken artwork provenance. The browser suite
-uses local provider fixtures; it does not prove live playback.
+uses local media fixtures; it does not prove live GCS availability.
+For fresh-context real-media checks, run `FIRE_REAL_MEDIA=1 npm run test:fire`
+(set the environment variable using your shell's syntax). This exercises the
+first mouse, keyboard and touch gesture without browser muting or autoplay
+overrides, and verifies advancing media time, switching, ordered ended
+advancement and shuffled navigation. Set `FIRE_PUBLIC_BASE=https://main-branch.com`
+as well to verify the published page instead of the local build.
 
-## Playback limits
+## Direct playback and hosting
 
-Keep the real restricted Suno iframe and direct song link. Opening a player
-requires a separate gesture on Suno's own Play control. Iframe load is not proof
-of playback, and the parent page cannot observe cross-origin media state or
-forward a play gesture through a verified supported API. Do not invent a playing
-state, bypass provider restrictions or connect decorative motion to guessed
-playback. Closing a player or filtering its card out removes the iframe.
+The [migration plan](../plans/word-made-fire-direct-player.md) records cutover,
+rollback and rights boundaries. Public MP3s live in project `stoked-516418`,
+bucket `stoked-516418-word-made-fire-media`, Standard storage in `us-east1`.
+Paths are `songs/UUID/audio.mp3`; title changes never change identity or paths.
+The checked-in export manifest preserves source links, original/current titles,
+SHA-256, byte counts, storage generations, durations and dated verification receipts.
+It is a reviewed snapshot, not a runtime remote dependency.
 
-Live provider probes have returned HTTP 401 and media error 4 as well as successful
-streaming, so browser CI makes no availability guarantee. Players show no status
-messages or Retry control; the direct song-title link remains available. If an embed is unusable,
-set `embed` to `null` and preserve the direct listening link rather than replacing
-it with a fake player. Check translation permissions separately before commercial
-publication; a requested translation is not a recording or licensing verification.
+One page-global audio element uses `preload="none"` with no source or autoplay
+on initial load. Card Play selects and starts that song in a persistent dock;
+the active card and dock share play/pause state. Selecting another song replaces
+the same element's source, never adding another player. Closing liner notes,
+scrolling and filtering (including hiding the current song) leave playback alone.
+Play All starts the full library in catalog order. Shuffle starts a Fisher-Yates
+queue containing every song once, with no repeats before the queue ends.
+Previous/next and ended advancement follow the active queue and stop at its
+boundaries, regardless of filters. Selecting a different card restores catalog
+order starting at that song; toggling the current card preserves the queue.
+The dock identifies the queue mode and position. Both library actions and card
+selection call `play()` synchronously within the initiating gesture; playing
+state is confirmed by actual playback, not merely a pending play request.
+The dock shows artwork, title, passage reference, seek/elapsed/duration and
+volume/mute controls (subject to browser/device volume support). Its measured
+height reserves page space, including after responsive layout changes.
+Failures show an explicit status, Retry and MP3/Suno fallback links; these source
+links are also available while playing. Song-title Suno links remain available
+without JavaScript. Decorative motion does not claim playback state. Playback
+does not persist across document navigation.
+
+Plain cross-origin HTML audio needs no JavaScript fetch, CORS change, proxy,
+backend, Google login, API key or service-account credential. Do not expand
+cloud permissions. Only public playback copies belong in this bucket; keep
+private archives and masters separate and all audio outside Git. Paid billing
+has a $10/month alert at 50%, 90% and 100%, not a spending cap.
+
+The 2026-12-01 snapshot contains 14 real recordings, totaling 48,276,643 bytes.
+Thirteen retain owner-request passage associations, not verified transcripts.
+Take Up Your Cross has Matthew 16:24-26 explicitly identified in its public
+Suno lyrics; its translation remains unverified. Its exact-song public page
+identified the local source artwork and hip-hop / urban gospel / soul labels
+on 2026-12-01. Existing cleared covers remain unchanged; this follows the same
+owner-approved-cover provenance workflow, not a general artwork-license claim.
+Exports/checksums do not establish music, artwork or Scripture-translation rights.
+Check permissions separately before commercial publication.

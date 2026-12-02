@@ -32,7 +32,7 @@ return {
     playlistUrl: data.playlistUrl,
     requests: '',
     cards: data.songs.map(song => {
-        const url = catalog.songUrl(song.id), embed = catalog.embedUrl(song);
+        const url = catalog.songUrl(song.id), audio = catalog.audioUrl(song.id);
         const request = data.requests.find(request => request.id === song.requestId);
         let artwork = '<img src="../assets/word-made-fire/optimized/poster.png" width="36" height="36" alt="Word Made Fire">';
         if (song.artwork) {
@@ -56,6 +56,7 @@ ${song.artwork ? '' : '<p class="fire-note">Suno artwork unavailable.</p>'}
 <p class="liner-label">Liner notes</p>
 <p>${song.references.length ? song.references.map(ref => esc(catalog.referenceLabel(ref))).join('; ') : 'Verse reference unconfirmed'} &middot; ${song.styles.length ? song.styles.map(esc).join(' / ') : 'Style unconfirmed'}.</p>
 ${request ? '<p class="fire-note">' + esc(request.inspiration) + '. ' + esc(request.descriptors) + '.</p>' : ''}
+<p class="fire-note">${esc(song.mappingEvidence)}</p>
 </div></details>
 </div>
 <div class="song-caption">
@@ -63,10 +64,8 @@ ${request ? '<p class="fire-note">' + esc(request.inspiration) + '. ' + esc(requ
 <p>${song.references.length ? song.references.map(ref => esc(catalog.referenceLabel(ref))).join('; ') : 'Verse reference unconfirmed'}</p>
 <div class="song-caption-footer">
 <p class="song-genre fire-note">${song.styles.length ? song.styles.map(esc).join(' / ') : 'Style unconfirmed'}</p>
-<div class="song-controls">${embed ? `<button hidden type="button" class="open-player" data-embed-url="${esc(embed)}" aria-expanded="false" aria-controls="player-${song.id}" aria-describedby="playback-gap"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4v16l14-8z" fill="currentColor"/></svg><span class="sr-only">Play: ${esc(song.title)}</span></button>` : ''}
-${embed ? `<button hidden type="button" class="close-player" title="Close player"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr-only">Close player: ${esc(song.title)}</span></button>` : ''}</div>
+<div class="song-controls"><button hidden type="button" class="open-player" data-audio-url="${esc(audio)}" data-song-id="${song.id}" data-title="${esc(song.title)}" aria-controls="global-player" aria-describedby="playback-gap" aria-label="Play: ${esc(song.title)}" title="Play"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4v16l14-8z" fill="currentColor"/></svg></button></div>
 </div>
-${embed ? `<div class="song-player" id="player-${song.id}"></div>` : ''}
 </div>
 </li>`;
     }).join('\n')
