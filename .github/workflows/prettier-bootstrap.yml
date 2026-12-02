@@ -24,10 +24,22 @@ jobs:
           npm install --package-lock-only --ignore-scripts
           npm ci --ignore-scripts
           npm run format
+          npm run format
           npm run format:check
           git diff --binary > prettier-adoption.patch
+          node <<'NODE' > long-lines.txt
+          const fs = require('fs');
+          const {execFileSync} = require('child_process');
+          for (const file of execFileSync('git', ['ls-files', '-z'], {encoding: 'utf8'}).split('\0').filter(f => /\.(?:js|cjs|mjs)$/.test(f))) {
+            fs.readFileSync(file, 'utf8').split('\n').forEach((line, i) => {
+              if (line.length > 160) console.log(`${file}:${i + 1}:${line.length}: ${line}`);
+            });
+          }
+          NODE
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: prettier-adoption
-          path: prettier-adoption.patch
+          path: |
+            prettier-adoption.patch
+            long-lines.txt
           retention-days: 7
