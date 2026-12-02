@@ -213,7 +213,7 @@ audio.addEventListener('ended', () => {
 });
 player.hidden = false;
 new ResizeObserver(() => {
-    document.documentElement.style.setProperty('--player-height', player.getBoundingClientRect().height + 'px');
+    document.documentElement.style.setProperty('--player-height', Math.ceil(player.getBoundingClientRect().height) + 'px');
 }).observe(player);
 function filterSongs() {
     let count = 0;
