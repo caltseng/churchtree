@@ -1,0 +1,37 @@
+name: Prepare scoped Fire formatting
+
+on:
+  push:
+    branches: [phalanx/55378ac3e38d78b32872da56765870937e0c20d6e4a347f3ff7a2c8784709947]
+    paths: [.github/workflows/fire-prettier.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  format:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+      - name: Generate exact-source formatting patch
+        run: |
+          git rev-parse HEAD > fire-format-evidence.txt
+          git rev-parse HEAD:scripts/test-fire-browser.cjs >> fire-format-evidence.txt
+          sha256sum package-lock.json scripts/test-fire-browser.cjs >> fire-format-evidence.txt
+          npm ci --ignore-scripts
+          npx --no-install prettier --write scripts/test-fire-browser.cjs
+          sha256sum package-lock.json scripts/test-fire-browser.cjs >> fire-format-evidence.txt
+          git diff --binary -- scripts/test-fire-browser.cjs > fire-format.patch
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: scoped-fire-format
+          path: |
+            fire-format.patch
+            fire-format-evidence.txt
+          retention-days: 7

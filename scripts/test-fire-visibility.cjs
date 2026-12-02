@@ -87,6 +87,15 @@ async function nativeVisibility(browser, url, audioBytes) {
       resumed();
     })`),
     );
+    await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+    assert(
+      await evaluate(`new Promise(resolve => {
+        const stopped = () => document.querySelector('[data-effect="emberline"]').dataset.running === 'false'
+          ? resolve(!document.querySelector('audio').paused) : requestAnimationFrame(stopped);
+        stopped();
+      })`),
+      'Reduced motion stops decoration without stopping audio',
+    );
   } finally {
     if (other) await session.send('Target.closeTarget', { targetId: other });
     await session.send('Target.closeTarget', { targetId });
