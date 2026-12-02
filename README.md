@@ -60,10 +60,9 @@ in a mobile reading sheet or a resizable desktop panel. The Catholic Church's
 
 ## Design prototypes
 
-The standalone [Pink Foundation concepts](prototypes/pink-foundation/README.md)
-include two editable redesigns, original-site photographs and credited excerpts,
-and an interactive flower explorer. They are source-only and are not published
-by the Main Branch build. Their README covers previewing and editing.
+The standalone Pink Foundation concepts live on the
+[`codex/pink-foundation-prototype`](https://github.com/caltseng/churchtree/tree/codex/pink-foundation-prototype/prototypes/pink-foundation)
+branch. They are not part of the Main Branch build.
 
 ## Run and test
 
