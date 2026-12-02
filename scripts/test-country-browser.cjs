@@ -1,5 +1,6 @@
 const assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path');
 const browserTest = require('./browser-test.cjs');
+const {resizeGraph} = require('./browser-state.cjs');
 const {createHash} = require('node:crypto');
 const {countryHistories} = require('../site.config.json');
 const repo = path.resolve(__dirname, '..');
@@ -9,14 +10,27 @@ fs.mkdirSync(output, {recursive: true});
 const flowCountry = countryHistories.find(country => !country.readingChapters) || countryHistories[0];
 
 async function resizeTimeline(page, viewport) {
-    await page.setViewportSize(viewport);
-    await page.waitForFunction(({width, height}) => {
-        const graph = document.getElementById('graph'), svg = graph.querySelector('svg');
-        // The filtered single-lane scene refits the viewport, with a 4px vertical gutter.
-        const inset = document.getElementById('vertical').getAttribute('aria-pressed') === 'true' ? 4 : 0;
-        return innerWidth === width && innerHeight === height && svg &&
-            Math.abs(svg.getBoundingClientRect().width - (graph.clientWidth - inset)) < .5;
-    }, viewport);
+    try {
+        await resizeGraph(page, viewport);
+        await page.waitForFunction(({width, height}) => {
+            const graph = document.getElementById('graph'), svg = graph.querySelector('svg');
+            // The filtered single-lane scene refits the viewport, with a 4px vertical gutter.
+            const inset = document.getElementById('vertical').getAttribute('aria-pressed') === 'true' ? 4 : 0;
+            return innerWidth === width && innerHeight === height && svg &&
+                Math.abs(svg.getBoundingClientRect().width - (graph.clientWidth - inset)) < .5;
+        }, viewport);
+    } catch (error) {
+        console.error('Country resize did not complete', {
+            url: page.url(), requested: viewport,
+            actual: await page.locator('#graph').evaluate(graph => ({
+                viewport: [innerWidth, innerHeight], graph: [graph.clientWidth, graph.clientHeight],
+                svg: graph.querySelector('svg')?.getBoundingClientRect().toJSON(),
+                vertical: document.getElementById('vertical').getAttribute('aria-pressed'),
+                range: document.getElementById('visible-range').textContent
+            }))
+        });
+        throw error;
+    }
 }
 
 function readingFixtures(country, data) {
@@ -200,6 +214,12 @@ browserTest(root, async ({browser, base}) => {
                 assert.notEqual(zoomed, period);
                 await resizeTimeline(page, {...viewport, width: viewport.width + 40});
                 assert.equal(await page.locator('#visible-range').innerText(), zoomed);
+                const previous = await page.locator('#graph svg').elementHandle();
+                try {
+                    await resizeTimeline(page, {...viewport, width: viewport.width + 40, height: viewport.height + 40});
+                    assert(!await previous.evaluate(svg => svg.isConnected), 'Height-only resize waits for the actual timeline redraw');
+                    assert.equal(await page.locator('#visible-range').innerText(), zoomed);
+                } finally { await previous.dispose(); }
                 await resizeTimeline(page, viewport);
                 }
                 const node = page.locator('#graph .node').first();

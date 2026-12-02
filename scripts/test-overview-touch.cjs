@@ -2,11 +2,17 @@ const assert=require('node:assert/strict'),fs=require('fs'),path=require('path')
 const browserTest=require('./browser-test.cjs');
 const {frame}=require('./browser-state.cjs');
 const repo=path.resolve(__dirname,'..'),root=path.resolve(repo,process.env.CHURCHTREE_TEST_ROOT||'dist'),output=path.join(repo,'.tmp/browser-check');fs.mkdirSync(output,{recursive:true});
+async function overviewIdle(page){
+  // ResizeObserver runs after animation callbacks; let it mark any queued redraw.
+  await frame(page);await frame(page);
+  await page.waitForFunction(()=>document.getElementById('graph').getAttribute('aria-busy')!=='true');
+}
 async function selectOverview(page){
   await page.getByRole('button',{name:'Filters',exact:true}).tap();
   await page.locator('#layout').selectOption('lineage');
   await page.getByRole('button',{name:'Filters',exact:true}).tap();
   await page.locator('[data-id="family:Catholic"]').waitFor();
+  await overviewIdle(page);
 }
 browserTest(root,async({browser,server})=>{
  const context=await browser.newContext({isMobile:true,hasTouch:true});
@@ -29,6 +35,15 @@ browserTest(root,async({browser,server})=>{
    await page.close();console.log(`Overview touch layout ${size.width}: passed`);continue;
   }
   const client=await context.newCDPSession(page),graph=page.locator('#graph');
+  if(!process.env.OVERVIEW_TEST_URL){
+   const previous=await graph.locator('svg').elementHandle();
+   try{
+    await page.setViewportSize({...size,height:size.height+40});
+    await overviewIdle(page);
+    assert(!await previous.evaluate(svg=>svg.isConnected),'Overview readiness acknowledges the responsive redraw before touch starts');
+   }finally{await previous.dispose();}
+   await page.setViewportSize(size);await overviewIdle(page);
+  }
   async function gesture(a,b){await client.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:a});for(let i=1;i<=12;i++){await client.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:a.map((p,j)=>({id:j,x:p.x+(b[j].x-p.x)*i/12,y:p.y+(b[j].y-p.y)*i/12}))});await frame(page);}await client.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await frame(page);}
   const box=await graph.boundingBox(),x=box.x+box.width*.5,y=box.y+Math.min(190,(size.height-box.y)*.5);
   const a=[{id:0,x:x-25,y:y-25},{id:1,x:x+25,y:y+25}],b=[{id:0,x:x-55,y:y-55},{id:1,x:x+55,y:y+55}];
