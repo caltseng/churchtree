@@ -556,6 +556,45 @@ async function emberlineJourney(browser, base) {
             const audio = document.querySelector('audio');
             return scene.dataset.running === 'true' && !audio.paused && audio.currentTime > .1;
         });
+        const ribbonGeometry = async () => {
+            const geometry = await scene.evaluate(element => {
+                const canvas = element.querySelector('canvas'), ctx = canvas.getContext('2d');
+                const box = canvas.getBoundingClientRect();
+                const scale = canvas.width / box.width;
+                const dock = document.querySelector('#global-player').getBoundingClientRect();
+                const columns = [];
+                for (let x = 12; x < box.width - 12; x += 12) columns.push(Math.floor(x * scale));
+                const frames = [];
+                for (let time = 0; time <= 4000; time += 500) {
+                    element.motionState.renderer.render(time);
+                    const height = Math.min(canvas.height, Math.ceil(36 * scale));
+                    const {data} = ctx.getImageData(0, 0, canvas.width, height);
+                    frames.push(columns.map(x => {
+                        let strongest = 0, crest = 0;
+                        for (let y = 0; y < height; y++) {
+                            const index = (y * canvas.width + x) * 4;
+                            const strength = data[index + 1] * data[index + 3];
+                            if (strength > strongest) { strongest = strength; crest = y / scale; }
+                        }
+                        return crest;
+                    }));
+                }
+                element.motionState.renderer.render(element.motionState.time);
+                const excursions = columns.map((_, index) => {
+                    const ys = frames.map(frame => frame[index]);
+                    return Math.max(...ys) - Math.min(...ys);
+                }).sort((a, b) => a - b);
+                const ys = frames.flat();
+                return {median: excursions[Math.floor(excursions.length / 2)],
+                    min: Math.min(...ys), max: Math.max(...ys), offset: box.y - dock.y};
+            });
+            console.log(JSON.stringify({check: 'rasterized ribbon CSS geometry', geometry}));
+            // Original A measured about 10px median excursion and -11..+7px around the dock.
+            assert(geometry.median >= 8, 'Thin ribbon must visibly undulate, not merely change pixels');
+            assert(geometry.min + geometry.offset < -7 && geometry.max + geometry.offset > 4,
+                'Ribbon crests cross the dock edge like original A');
+            assert(geometry.min >= 3, 'Crests retain canvas headroom instead of clipping at its top');
+        };
         await page.waitForFunction(() => document.querySelector('[data-effect="emberline"]').motionState.ready);
         await frozen();
         await page.locator('#play-all').click();
@@ -564,6 +603,7 @@ async function emberlineJourney(browser, base) {
         const before = await state();
         await page.waitForFunction(time => document.querySelector('[data-effect="emberline"]').motionState.time > time + 100, before.time);
         assert.notEqual((await state()).pixels, before.pixels, 'Real advancing audio animates the edge and particles');
+        await ribbonGeometry();
         assert(await scene.evaluate(element => {
             const canvas = element.querySelector('canvas'), ctx = canvas.getContext('2d');
             const {data, width, height} = ctx.getImageData(0, 0, canvas.width, canvas.height);
@@ -608,6 +648,7 @@ async function emberlineJourney(browser, base) {
             assert.deepEqual(await player.boundingBox(), box, 'Fallback does not shift player layout');
             await page.emulateMedia({reducedMotion: 'no-preference'});
             await active();
+            if (viewport.width === 390) await ribbonGeometry();
             for (const control of ['#player-play', '#player-next', '#player-mute', '#player-seek', '#player-volume', '#player-mp3', '#player-source']) {
                 assert(await page.locator(control).evaluate(element => {
                     const box = element.getBoundingClientRect();

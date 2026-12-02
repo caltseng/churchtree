@@ -228,29 +228,37 @@ function emberline(card) {
     if (!width || !height) return;
     const time = milliseconds / 1000;
     ctx.clearRect(0, 0, width, height);
-    const glow = ctx.createLinearGradient(0, 12, 0, 62);
-    glow.addColorStop(0, '#f0782029');
-    glow.addColorStop(1, '#f0782000');
+    const edge = 20;
+    const glow = ctx.createLinearGradient(0, edge - 20, 0, edge + 48);
+    glow.addColorStop(0, '#ff560c00');
+    glow.addColorStop(.32, '#ff65153d');
+    glow.addColorStop(1, '#ff4b0a00');
     ctx.fillStyle = glow;
-    ctx.fillRect(0, 12, width, 50);
-    ctx.beginPath();
-    for (let x = 0; x <= width + 6; x += 6) {
-      const y = 12 + Math.sin(x * .029 + time * .7) * 1.1 +
-        Math.sin(x * .067 - time * .55) * .55;
-      if (x === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    }
-    for (const [lineWidth, color] of [[7, '#f56b1710'], [3, '#ff80183d'], [.85, '#ffc278']]) {
-      ctx.lineWidth = lineWidth;
-      ctx.strokeStyle = color;
+    ctx.fillRect(0, edge - 20, width, 68);
+    // Original A's fine, phase-offset strands cross the dock edge; they are not a flat border.
+    for (let layer = 0; layer < 3; layer++) {
+      ctx.beginPath();
+      const phase = time + layer * .8;
+      for (let x = 0; x <= width + 3; x += 3) {
+        const noise = Math.sin(x * .027 + phase * 1.7) * .5 +
+          Math.sin(x * .061 - phase * 2.15) * .27 + Math.sin(x * .103 + phase * .8) * .16;
+        const y = edge - 3 - noise * (3 + layer * 2) - Math.sin(x * .009 - time) * 3;
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.lineWidth = [3, 1.6, .7][layer];
+      ctx.strokeStyle = ['#a43d13', '#ff8a36', '#ffd08b'][layer];
+      ctx.shadowColor = '#ff6b15';
+      ctx.shadowBlur = layer === 1 ? 10 : 4;
       ctx.stroke();
     }
+    ctx.shadowBlur = 0;
     for (let index = 0; index < count; index++) {
       const point = points[index];
       const above = index % 13 === 0;
-      const range = above ? 11 : Math.max(1, height - 18);
+      const range = above ? edge - 1 : Math.max(1, height - edge - 6);
       const progress = (point.phase + time * point.speed / range) % 1;
-      const y = (above ? 12 : height) - progress * range;
+      const y = (above ? edge : height) - progress * range;
       const x = (point.x * width + Math.sin(time * .35 + index) * 7 +
         time * (1 + index % 3)) % width;
       ctx.globalAlpha = (.35 + Math.sin(progress * Math.PI) * .5) * (above ? .65 : 1);

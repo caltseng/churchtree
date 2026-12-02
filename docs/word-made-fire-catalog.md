@@ -113,8 +113,13 @@ without JavaScript. Decorative motion does not claim playback state. Playback
 does not persist across document navigation.
 
 The dock's Emberline is decorative: a fine orange/gold upper edge with small
-drifting points inside the bar, behind the existing controls. It shares the
-site motion scheduler, runs at most 30 fps with at most 110 points and a
+drifting points inside the bar, behind the existing controls. It retains the
+selected original A's three fine, phase-offset strands and wave geometry;
+20 CSS pixels of decorative headroom keep their crests and glow unclipped.
+When checking its appearance, compare time-separated desktop/mobile views
+during actual advancing playback: changing canvas pixels alone does not prove
+the ribbon visibly undulates. Interior embers must remain unobscured.
+It shares the site motion scheduler, runs at most 30 fps with at most 110 points and a
 1920-by-512 backing canvas, and never analyzes audio. Only the shared audio's
 `playing` event enables motion; pending play, pause, waiting, seeking, ended,
 error and source changes stop it. Hidden documents freeze it, and reduced
