@@ -73,6 +73,10 @@ Reader headings and spacing are reduced on small screens; original titles stay i
 Footer groups use native disclosures with the same labels and destinations, keeping
 the copyright/source credit visible. These presentation changes do not edit the
 content records, photos, verbatims or link destinations.
+The footer shares its navigation and social row on wider screens and uses compact
+mobile spacing. Footer and related-page links retain 44px touch targets; arrow
+line boxes do not add extra row height. Browser checks bound the closed footer's
+height, including the 830px-wide reader layout.
 
 Previous/next and arrow/Home/End keys change photos and pause rotation.
 Hover temporarily pauses; keyboard focus pauses until Play is chosen.
