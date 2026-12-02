@@ -9,6 +9,9 @@ function validReference(ref) {
 function sameReference(a, b) {
     return bookKey(a.book) === bookKey(b.book) && a.chapter === b.chapter && a.start === b.start && a.end === b.end;
 }
+function validHash(value) {
+    return typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
+}
 module.exports = function validate(data) {
     const {providerUrl, songUrl, audioUrl, referenceLabel} = require('./catalog.js');
     if (!providerUrl(data.playlistUrl, 'playlist') || !/^\d{4}-\d{2}-\d{2}$/.test(data.verifiedOn) || !Array.isArray(data.songs)) throw Error('Invalid catalog source');
@@ -20,6 +23,14 @@ module.exports = function validate(data) {
         playback.playlistUrl !== data.playlistUrl || playback.bucket !== 'stoked-516418-word-made-fire-media' ||
         !Array.isArray(playback.songs) || playback.songs.length !== data.songs.length ||
         new Set(playback.songs.map(song => song.sunoId)).size !== playback.songs.length) throw Error('Invalid playback inventory');
+    const delivery = data.delivery;
+    if (!delivery || delivery.schemaVersion !== 1 ||
+        delivery.sourceExportReceipt?.file !== 'word-made-fire/playback.json' ||
+        !validHash(delivery.sourceExportReceipt.sha256) || !validHash(delivery.candidateManifestSha256) ||
+        delivery.publishedManifest?.url !== 'https://storage.googleapis.com/' + playback.bucket + '/manifest.json' ||
+        !/^\d+$/.test(delivery.publishedManifest.generation) || !validHash(delivery.publishedManifest.sha256) ||
+        !Array.isArray(delivery.songs) || delivery.songs.length !== data.songs.length ||
+        new Set(delivery.songs.map(song => song.sunoId)).size !== delivery.songs.length) throw Error('Invalid delivery inventory');
     if (!Array.isArray(data.requests) || !Array.isArray(data.productionBrief) ||
         !data.productionBrief.length || data.productionBrief.some(text => typeof text !== 'string' || !text.trim()) ||
         typeof data.requestSource !== 'string' || !data.requestSource.trim()) throw Error('Invalid owner brief');
@@ -61,6 +72,27 @@ module.exports = function validate(data) {
             !Number.isFinite(recording.audio?.durationSeconds) || recording.audio.durationSeconds <= 0 ||
             typeof recording.referenceEvidence !== 'string' || !recording.referenceEvidence.trim() ||
             song.references.map(referenceLabel).join('; ') !== recording.reference) throw Error('Mismatched playback mapping: ' + song.id);
+        const delivered = delivery.songs.find(recording => recording.sunoId === song.id);
+        if (!delivered || delivered.title !== song.title || !validHash(delivered.sha256) ||
+            !Number.isSafeInteger(delivered.bytes) || delivered.bytes <= 0 ||
+            !/^\d+$/.test(delivered.storageGeneration) || delivered.storageGeneration === recording.storageGeneration ||
+            delivered.sourceExport?.sha256 !== recording.sha256 || delivered.sourceExport.bytes !== recording.bytes ||
+            delivered.sourceExport.storageGeneration !== recording.storageGeneration ||
+            delivered.metadata?.title !== song.title ||
+            ['artist', 'album', 'albumArtist'].some(key => delivered.metadata[key] !== 'Word Made Fire') ||
+            delivered.metadata.albumArtistCompatibility !== 'TPE2 and TXXX:ALBUMARTIST' ||
+            delivered.audio?.byteExactAfterId3 !== true || !validHash(delivered.audio.sha256) ||
+            delivered.audio.durationSeconds !== recording.audio.durationSeconds ||
+            delivered.audio.sampleRateHz !== recording.audio.sampleRateHz || delivered.audio.channels !== recording.audio.channels ||
+            delivered.artwork?.approvedSiteSha256 !== song.artwork?.sha256 ||
+            delivered.artwork.approvedSourceUrl !== song.artwork?.sourceUrl ||
+            !validHash(delivered.artwork.originalEmbeddedSha256) || !validHash(delivered.artwork.deliveryEmbeddedSha256) ||
+            !['preserved', 'approved-replacement'].includes(delivered.artwork.action) ||
+            (delivered.artwork.action === 'preserved'
+                ? delivered.artwork.deliveryEmbeddedSha256 !== delivered.artwork.originalEmbeddedSha256
+                : delivered.artwork.deliveryEmbeddedSha256 !== song.artwork?.sha256) ||
+            delivered.verification?.anonymousGetStatus !== 200 || delivered.verification.contentType !== 'audio/mpeg' ||
+            !Number.isFinite(Date.parse(delivered.verification.verifiedAt))) throw Error('Mismatched delivery mapping: ' + song.id);
         if (song.requestId !== undefined) {
             const request = data.requests.find(request => request.id === song.requestId);
             if (!request || typeof song.mappingEvidence !== 'string' || !song.mappingEvidence.trim() ||

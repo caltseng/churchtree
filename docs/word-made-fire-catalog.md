@@ -27,10 +27,12 @@ lyrics and style prompts, use the [Word Made Fire skill](../.github/skills/word-
 4. Update verification comments, `verifiedOn` and UTC `verifiedAt` after checking
    the source. Keep precise song links and correction evidence in the editorial
    input. Do not copy lyrics, Scripture text, audio or account data into the catalog.
-5. Import a reviewed export snapshot in `word-made-fire/playback.json` and keep
+5. Preserve the immutable source-export receipt in `word-made-fire/playback.json` and keep
    its UUIDs, titles and associated references in exact correspondence with the
-   editorial songs. The builder validates a one-to-one inventory and derives
-   Suno source and GCS playback URLs from each UUID. Do not add audio bytes,
+   editorial songs. Separately record reviewed, actually published delivery
+   bytes in `word-made-fire/delivery.json`. The builder validates both one-to-one
+   inventories and derives Suno source and content-versioned GCS playback URLs
+   from each UUID and delivery SHA-256. Do not add audio bytes,
    credentials, iframe markup or arbitrary playback URLs. The historical `embed`
    flags are retained only as rollback metadata; the direct player ignores them.
    The build never fetches the remote manifest.
@@ -103,9 +105,55 @@ The [migration plan](../plans/word-made-fire-direct-player.md) records cutover,
 rollback and rights boundaries. Public MP3s live in project `stoked-516418`,
 bucket `stoked-516418-word-made-fire-media`, Standard storage in `us-east1`.
 Paths are `songs/UUID/audio.mp3`; title changes never change identity or paths.
-The checked-in export manifest preserves source links, original/current titles,
-SHA-256, byte counts, storage generations, durations and dated verification receipts.
-It is a reviewed snapshot, not a runtime remote dependency.
+The unchanged `playback.json` preserves the original export links, titles,
+hashes, byte counts, generations, durations and original verification receipts.
+`delivery.json` separately records enriched delivery hashes/bytes/generations,
+embedded tags, preserved audio/artwork proofs and fresh public verification.
+These are reviewed snapshots, not runtime remote dependencies.
+
+### Download metadata
+
+On 2026-12-02 all 14 public MP3 delivery copies received actual embedded ID3v2.4
+Title values matching their current exact-UUID catalog/Suno titles, with Artist,
+Album and Album Artist set to **Word Made Fire**. Album Artist is written as both
+`TPE2` and `TXXX:ALBUMARTIST` for music-library compatibility. HTML labels and
+HTTP custom metadata are not substitutes for these embedded tags.
+
+Mutagen 1.47.0 serialized only changed frames; nonconflicting frame bytes,
+including lyrics and source identity, and every byte after ID3v2 were preserved.
+The 12 already approved embedded covers were retained. Only the obsolete cross
+covers in Take Up Your Cross and Tomorrow's Wonders were replaced, using the
+exact approved local JPEG bytes described above. No artwork was regenerated,
+no audio was transcoded and no original Suno source/export was modified.
+The original exports total 48,276,643 bytes; tagged delivery copies total
+48,601,989 bytes. Increased sizes are tags/artwork, not changed audio.
+
+An independent non-author review pinned the candidate manifest before the
+existing publisher uploaded. Publication used fresh per-object and manifest
+generation/metageneration preconditions. The public manifest generation
+`1796221732812054` has SHA-256
+`60d65c43680b93e9488acfa6a2d9436ef181580fcdf85af19c551bce70fdf7c9`.
+Fresh downloads of all 14 delivery objects were independently hash-checked,
+read by the Windows media property handler and compared with unchanged native
+and browser durations. First/midpoint byte ranges returned exact 206 bytes;
+real public audio decoded, sought to midpoint and advanced during playback.
+Muted automated playback does not claim an acoustic listening review.
+
+The shared player and Open MP3 use the same stable `songs/UUID/audio.mp3` base
+path plus `?v=<full delivery SHA-256>`, avoiding hour-cached original URLs.
+Open MP3 remains normal navigation, without a new forced-download behavior.
+Keep the original-export receipt immutable: future changes need a separately
+reviewed delivery receipt and actual publication before website references
+change. Builds verify its source-receipt hash and do not fetch remote manifests.
+Do not rerun the initial migration's original-byte scripts or create-only
+manifest upload over this delivery.
+
+For rollback, the retained publisher restores exact retained original bytes
+only against the actual replacement object generations, then restores the
+before-manifest against its actual replacement generation. Stop on concurrent
+drift; never overwrite blindly. Coordinate a normal reviewed website-reference
+rollback if already deployed. Keep original/candidate bytes and both sets of
+receipts distinct; repository rollback alone does not roll back GCS.
 
 One page-global audio element uses `preload="none"` without autoplay.
 On fresh initialization with no selection, the controller selects a random playable

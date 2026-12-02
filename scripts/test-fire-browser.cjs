@@ -378,8 +378,15 @@ async function journey(browser, base, mobile = true) {
         const records = await page.locator('.song-card').evaluateAll(cards => cards.map(card => ({
             references: JSON.parse(card.dataset.references), styles: JSON.parse(card.dataset.styles),
             audio: card.querySelector('[data-audio-url]')?.dataset.audioUrl,
+            id: card.querySelector('[data-audio-url]')?.dataset.songId,
+            version: card.querySelector('[data-audio-url]')?.dataset.audioVersion,
             source: card.querySelector('h3 a').href
         })));
+        for (const record of records) {
+            const delivered = require('../word-made-fire/delivery.json').songs.find(song => song.sunoId === record.id);
+            assert.equal(record.version, delivered.sha256);
+            assert.equal(record.audio, catalog.audioUrl(record.id, delivered.sha256), 'Every playback/Open MP3 URL bypasses cached original bytes');
+        }
         const selected = records.find(record => record.audio && record.references.length && record.styles.length);
         assert(selected, 'A playable, filterable record is available');
         assert(records.every(record => catalog.providerUrl(record.source, 'song')), 'Listening links use the allowed provider');
@@ -1057,12 +1064,25 @@ module.exports = async function testFire() {
         data => { data.playback.songs[0].publicUrl = 'https://example.com/audio.mp3'; },
         data => { data.playback.songs[0].sunoUrl = data.playback.songs[1].sunoUrl; },
         data => { data.playback.songs[0].title = 'Incorrect title'; },
-        data => { data.playback.songs[0].reference = 'Matthew 16:24-26'; }
+        data => { data.playback.songs[0].reference = 'Matthew 16:24-26'; },
+        data => { data.delivery.songs.pop(); },
+        data => { data.delivery.songs[1].sunoId = data.delivery.songs[0].sunoId; },
+        data => { data.delivery.songs[0].title = 'Incorrect title'; },
+        data => { data.delivery.songs[0].sha256 = 'stale?v=original'; },
+        data => { data.delivery.songs[0].sourceExport.sha256 = data.delivery.songs[0].sha256; },
+        data => { data.delivery.songs[0].storageGeneration = data.playback.songs[0].storageGeneration; },
+        data => { data.delivery.songs[0].metadata.albumArtist = 'wordmadefire'; },
+        data => { data.delivery.songs[0].audio.durationSeconds++; },
+        data => { data.delivery.songs[replacement].artwork.deliveryEmbeddedSha256 = data.delivery.songs[replacement].artwork.originalEmbeddedSha256; }
     ]) {
         const invalid = structuredClone(data);
         mutate(invalid);
         assert.throws(() => catalog.validate(invalid));
     }
+    assert.throws(() => catalog.audioUrl(data.songs[0].id, 'unreviewed'));
+    const changedReceipt = structuredClone(data);
+    changedReceipt.delivery.sourceExportReceipt.sha256 = '0'.repeat(64);
+    assert.throws(() => require('./build-fire.cjs')(changedReceipt), /Original Suno export receipt changed/);
     const timed = async (name, run) => {
         const start = performance.now();
         await run();

@@ -108,7 +108,7 @@ function selectTrack(index, autoplay = true) {
     const card = tracks[index].element;
     const button = card.querySelector('[data-audio-url]');
     const url = button.dataset.audioUrl;
-    if (url !== FireCatalog.audioUrl(button.dataset.songId)) throw Error('Unsafe audio URL');
+    if (url !== FireCatalog.audioUrl(button.dataset.songId, button.dataset.audioVersion)) throw Error('Unsafe audio URL');
     selection++;
     audio.pause();
     current = index;

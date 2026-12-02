@@ -11,9 +11,11 @@
         if (!idPattern.test(id)) throw Error('Invalid Suno song ID');
         return 'https://suno.com/song/' + id;
     }
-    function audioUrl(id) {
+    function audioUrl(id, version = null) {
         songUrl(id);
-        return 'https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/' + id + '/audio.mp3';
+        if (version !== null && (typeof version !== 'string' || !/^[a-f0-9]{64}$/.test(version))) throw Error('Invalid audio version');
+        return 'https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/' + id + '/audio.mp3' +
+            (version === null ? '' : '?v=' + version);
     }
     function artworkPath(song) {
         songUrl(song.id);

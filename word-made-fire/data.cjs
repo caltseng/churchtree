@@ -10,6 +10,7 @@ module.exports = {
     verifiedOn: '2026-12-01',
     verifiedAt: '2026-12-01T18:49:05.469Z',
     playback: require('./playback.json'),
+    delivery: require('./delivery.json'),
     requestSource: 'Owner-provided 15-request brief, relayed by Phalanx Captain on 2026-11-28. Suggested titles are not published song titles; translations describe requests, not verified recordings.',
     productionBrief: [
         '90-120 seconds; style prompt under 900 characters.',

@@ -18,8 +18,20 @@ alerts do not cap charges or stop downloads.
 The full Suno UUID is the stable identity, not title or filename.
 Audio paths are `songs/UUID/audio.mp3`. Object custom metadata records source URL,
 Suno ID and SHA-256. The reviewed local snapshot in
-`word-made-fire/playback.json` preserves original/current titles, associated
-Scripture, source/storage URLs, sizes, durations, generations and evidence.
+`word-made-fire/playback.json` remains the immutable original-export receipt:
+original/current titles, associated Scripture, source/storage URLs, original
+sizes/durations/generations and historical evidence. The 2026-12-02 tagged
+delivery is separately recorded in `word-made-fire/delivery.json`; the public
+manifest now distinguishes `sourceExport` from actual delivery bytes.
+
+The delivery corrects embedded Title/Artist/Album/Album Artist for all 14 songs
+without changing any post-ID3 audio bytes or durations. Only the two obsolete
+embedded cross covers were replaced with exact already approved JPEGs.
+See [download metadata and rollback](../docs/word-made-fire-catalog.md#download-metadata)
+for published generation/hash evidence, independent readers and the
+generation-fenced publisher handoff. Website playback and Open MP3 append the
+full delivery SHA-256 as `?v=` while preserving UUID base paths. Original-byte
+assertions above describe the immutable exports, not enriched delivery files.
 
 | Original title | Current title | Associated Scripture |
 | --- | --- | --- |

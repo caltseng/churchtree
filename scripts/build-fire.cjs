@@ -15,6 +15,10 @@ function bookTile(book, abbreviation, count) {
 }
 module.exports = function buildFire(input) {
 const data = catalog.validate(input);
+if (createHash('sha256').update(fs.readFileSync(path.join(__dirname, '..', data.delivery.sourceExportReceipt.file), 'utf8')
+    .replaceAll('\r\n', '\n')).digest('hex') !== data.delivery.sourceExportReceipt.sha256) {
+    throw Error('Original Suno export receipt changed; preserve it separately from delivery metadata');
+}
 const styles = [...new Set(data.songs.flatMap(song => song.styles))].sort();
 const waves = '<div class="song-waves" aria-hidden="true">' + Array.from({length: 12}, (_, index) =>
     `<i style="--wave-height:${35 + Math.round(Math.abs(Math.sin(index * .65)) * 60)}%;--wave-delay:${-index * .18}s"></i>`
@@ -32,7 +36,8 @@ return {
     playlistUrl: data.playlistUrl,
     requests: '',
     cards: data.songs.map(song => {
-        const url = catalog.songUrl(song.id), audio = catalog.audioUrl(song.id);
+        const recording = data.delivery.songs.find(recording => recording.sunoId === song.id);
+        const url = catalog.songUrl(song.id), audio = catalog.audioUrl(song.id, recording.sha256);
         const request = data.requests.find(request => request.id === song.requestId);
         let artwork = '<img src="../assets/word-made-fire/optimized/poster.png" width="36" height="36" alt="Word Made Fire">';
         if (song.artwork) {
@@ -64,7 +69,7 @@ ${request ? '<p class="fire-note">' + esc(request.inspiration) + '. ' + esc(requ
 <p>${song.references.length ? song.references.map(ref => esc(catalog.referenceLabel(ref))).join('; ') : 'Verse reference unconfirmed'}</p>
 <div class="song-caption-footer">
 <p class="song-genre fire-note">${song.styles.length ? song.styles.map(esc).join(' / ') : 'Style unconfirmed'}</p>
-<div class="song-controls"><button hidden type="button" class="open-player" data-audio-url="${esc(audio)}" data-song-id="${song.id}" data-title="${esc(song.title)}" aria-controls="global-player" aria-describedby="playback-gap" aria-label="Play: ${esc(song.title)}" title="Play"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4v16l14-8z" fill="currentColor"/></svg></button></div>
+<div class="song-controls"><button hidden type="button" class="open-player" data-audio-url="${esc(audio)}" data-audio-version="${recording.sha256}" data-song-id="${song.id}" data-title="${esc(song.title)}" aria-controls="global-player" aria-describedby="playback-gap" aria-label="Play: ${esc(song.title)}" title="Play"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4v16l14-8z" fill="currentColor"/></svg></button></div>
 </div>
 </div>
 </li>`;
