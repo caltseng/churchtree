@@ -661,7 +661,13 @@ module.exports = async function testFire() {
         ['f814a483-a16c-4887-a2a4-94ab11e40ed2', "Tomorrow's Wonders"],
         ['f65f0acc-6ee1-4070-b582-b0b10f24f531', 'Take Up Your Cross']
     ]) assert.equal(titles.get(id), title);
+    const replacement = data.songs.findIndex(song => song.id === 'f65f0acc-6ee1-4070-b582-b0b10f24f531');
     for (const mutate of [
+        data => { delete data.songs[replacement].artwork.sourceSongUrl; },
+        data => { data.songs[replacement].artwork.sourceSongUrl = catalog.songUrl(data.songs[0].id); },
+        data => { data.songs[replacement].artwork.sourceUrl = data.songs[replacement].artwork.sourceUrl.replace('cdn2.suno.ai', 'example.com'); },
+        data => { data.songs[replacement].artwork.sourceUrl += '?mutable=1'; },
+        data => { data.songs[0].artwork.sourceUrl = data.songs[1].artwork.sourceUrl; },
         data => { data.songs[1].id = data.songs[0].id; },
         data => { data.playback.songs.pop(); },
         data => { data.playback.songs[1].sunoId = data.playback.songs[0].sunoId; },

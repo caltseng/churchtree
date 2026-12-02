@@ -43,12 +43,31 @@ bytes at `assets/word-made-fire/UUID.jpeg`; set `artwork` to the exact source UR
 UTC retrieval time and SHA-256. Update the file and digest together. Do not
 generate, recompress or substitute artwork, or infer a general Suno artwork license.
 The source title link provides the recording's credit.
+For Suno's asset-ID (`image_large_ast_...`) URLs, also record `sourceSongUrl`
+as the exact song page whose public metadata identifies that image. Validation
+requires this association rather than treating an asset ID as a song UUID.
 
 The builder checks UUID correspondence and local bytes before publishing
 content-versioned image URLs. Builds use local originals, not live Suno requests.
 If source artwork is genuinely unavailable, use `artwork: null` with explicit
 `artworkGap` evidence. Only that documented gap permits the branded fallback and
 visible "Suno artwork unavailable" label; missing files and digest mismatches fail.
+
+On 2026-12-02, only **Take Up Your Cross**
+(`f65f0acc-6ee1-4070-b582-b0b10f24f531`) and **Tomorrow's Wonders**
+(`f814a483-a16c-4887-a2a4-94ab11e40ed2`) received replacement covers.
+Their exact-song public metadata confirmed the source URLs recorded in
+`data.cjs`; the downloaded originals were hash-checked and visually inspected
+as distinct sunrise/footpath scenes without crosses. Original sizes are
+132,863 and 165,142 bytes, respectively. All other 12 covers, including
+Glory of God's anchor, remain unchanged. This updates artwork only, not song
+titles, recording identities, audio, lyrics or rights determinations.
+
+After updating originals and provenance, run
+`node scripts/prepare-fire-images.cjs` through the provisioned checks environment.
+Commit the resulting optimized covers and `optimized/manifest.json` with the
+originals. The existing builder derives local content-versioned URLs for both
+cards and the shared player's thumbnail; no live image service is needed.
 
 ## Rebuild and inspect
 
