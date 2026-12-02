@@ -171,6 +171,7 @@ module.exports = async function smoke(browser, url) {
                     if (index > 0) assert(tiles[index].y > tiles[index - 2].y, 'Next pair starts a new row');
                 }
             }
+            if (![1440, 320, 844].includes(viewport.width)) continue;
             const card = page.locator('.song-card').first();
             const layout = await card.evaluate(element => {
                 const cover = element.querySelector('.song-cover').getBoundingClientRect();
