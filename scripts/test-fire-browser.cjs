@@ -27,6 +27,7 @@ async function freshStarts(browser, base, realMedia = false) {
         await session.detach();
     }
     const cases = [
+        ['mouse', '#player-play'], ['keyboard', '#player-play'], ['touch', '#player-play'],
         ['mouse', '.open-player'], ['keyboard', '.open-player'], ['touch', '.open-player'],
         ['mouse', '#play-all'], ['keyboard', '#play-all'], ['touch', '#play-all'],
         ['mouse', '#shuffle'], ['keyboard', '#shuffle'], ['touch', '#shuffle']
@@ -39,8 +40,18 @@ async function freshStarts(browser, base, realMedia = false) {
         });
         try {
             const page = await context.newPage();
+            const random = gesture === 'mouse' ? 0 : gesture === 'keyboard' ? .5 : .999999;
+            await page.addInitScript(value => { Math.random = () => value; }, random);
             if (!realMedia) await page.route('https://storage.googleapis.com/**', route =>
                 route.fulfill({contentType: 'audio/wav', body: audioFixture()}));
+            await page.addInitScript(() => {
+                window.initialPlayCalls = 0;
+                const original = HTMLMediaElement.prototype.play;
+                HTMLMediaElement.prototype.play = function (...args) {
+                    window.initialPlayCalls++;
+                    return original.apply(this, args);
+                };
+            });
             await page.goto(base + '/word-made-fire/');
             const button = page.locator(target).first();
             await button.waitFor({state: 'visible'});
@@ -51,8 +62,17 @@ async function freshStarts(browser, base, realMedia = false) {
                 assert.equal((await button.innerText()).trim(), '', 'Library actions have no visible word labels');
                 assert.equal(await button.locator('svg[aria-hidden="true"]').count(), 1);
             }
+            const sources = await page.locator('[data-audio-url]').evaluateAll(buttons => buttons.map(button => button.dataset.audioUrl));
+            const initialSource = sources[Math.floor(random * sources.length)];
+            assert.equal(await page.locator('audio').getAttribute('src'), initialSource, 'Fresh selection follows controlled random playable index');
             assert(await page.locator('audio').evaluate(audio =>
-                audio.paused && !audio.hasAttribute('src') && !audio.muted && audio.volume === 1));
+                audio.paused && audio.currentTime === 0 && !audio.muted && audio.volume === 1));
+            assert.equal(await page.evaluate(() => window.initialPlayCalls), 0, 'Preselection never calls play');
+            assert.equal(await page.locator('#player-play').getAttribute('aria-label'), 'Play');
+            const selected = page.locator('.open-player[aria-current="true"]');
+            assert.equal(await page.locator('#player-title').textContent(), await selected.getAttribute('data-title'));
+            assert.equal(await page.locator('#player-artwork').getAttribute('src'),
+                await selected.evaluate(button => button.closest('.song-card').querySelector('.song-front img').src));
             const activate = async control => {
                 if (gesture === 'keyboard') {
                     await control.focus();
@@ -70,6 +90,10 @@ async function freshStarts(browser, base, realMedia = false) {
             assert.equal(await page.locator('#player-play').getAttribute('aria-label'), 'Pause');
             assert.equal(await page.locator('audio').count(), 1);
             assert(await page.locator('audio').evaluate(audio => !audio.muted && audio.volume === 1));
+            if (target === '#player-play') {
+                assert.equal(await page.locator('audio').getAttribute('src'), initialSource, 'First global Play starts the preselected song');
+                assert.equal(await page.evaluate(() => window.initialPlayCalls), 1, 'One gesture makes one play request');
+            }
             console.log(JSON.stringify({media: realMedia ? 'real GCS' : 'fixture', gesture, target,
                 firstInteraction: true, audible: true, before,
                 after: await page.locator('audio').evaluate(audio => audio.currentTime)}));
@@ -79,7 +103,7 @@ async function freshStarts(browser, base, realMedia = false) {
                     await page.locator('audio').evaluate(audio => { audio.currentTime = audio.duration - .1; });
                     await page.waitForFunction(source => document.querySelector('audio').getAttribute('src') !== source, initial);
                 } else if (target === '#shuffle') await activate(page.locator('#player-next'));
-                else await activate(page.locator('.open-player').nth(1));
+                else await activate(page.locator('.open-player').nth((sources.indexOf(initial) + 1) % sources.length));
                 await page.waitForFunction(source => {
                     const audio = document.querySelector('audio');
                     return audio.getAttribute('src') !== source && !audio.paused && audio.currentTime > .15;
@@ -99,7 +123,34 @@ async function freshStarts(browser, base, realMedia = false) {
     };
     if (realMedia) {
         for (const entry of cases) await run(entry);
-    } else await Promise.all(cases.map(run));
+    } else {
+        await Promise.all(cases.filter(([, target]) => target === '#player-play').map(run));
+        await Promise.all(cases.filter(([, target]) => target !== '#player-play').map(run));
+    }
+}
+
+async function initialPlayableSelection(browser, base) {
+    await Promise.all([false, true].map(async empty => {
+        const context = await browser.newContext({reducedMotion: 'reduce'});
+        try {
+            const page = await context.newPage();
+            await page.addInitScript(() => { Math.random = () => .5; });
+            await page.route('**/word-made-fire/', async route => {
+                const response = await route.fetch();
+                const html = await response.text();
+                await route.fulfill({response, body: html.replace(empty ? /data-audio-url=/g : /data-audio-url=/,
+                    'data-unavailable-audio-url=')});
+            });
+            await page.goto(base + '/word-made-fire/');
+            await page.waitForFunction(() => !document.querySelector('#song-filters').hidden);
+            const playable = await page.locator('[data-audio-url]').evaluateAll(buttons => buttons.map(button => button.dataset.audioUrl));
+            const audio = page.locator('audio');
+            assert.equal(await audio.getAttribute('src'), empty ? null : playable[Math.floor(.5 * playable.length)],
+                'Initialization samples only playable entries and tolerates an empty playable catalog');
+            assert(await audio.evaluate(element => element.paused && element.currentTime === 0));
+            assert.equal(await page.locator('#player-play').isDisabled(), empty);
+        } finally { await context.close(); }
+    }));
 }
 
 async function queueJourney(browser, base) {
@@ -137,6 +188,10 @@ async function queueJourney(browser, base) {
         await page.locator('#player-previous').click();
         assert.equal(await audio.getAttribute('src'), sources[0]);
         await page.locator('#shuffle').click();
+        const preserved = await page.evaluate(() => ({current, queue: [...queue], queueMode, source: audio.src}));
+        await page.evaluate(() => initializeSelection());
+        assert.deepEqual(await page.evaluate(() => ({current, queue: [...queue], queueMode, source: audio.src})), preserved,
+            'Initialization preserves an established selection and shuffled queue');
         const shuffled = [];
         for (let index = 0; index < sources.length; index++) {
             await page.waitForFunction(() => document.querySelector('audio').currentTime > .01);
@@ -231,9 +286,11 @@ async function journey(browser, base, mobile = true) {
         assert.equal(await page.locator('.fire-lead').innerText(), 'Ancient words. Fresh beats.');
         assert.equal(await page.locator('audio').count(), 1, 'One page-global playback engine');
         assert.equal(await page.locator('.song-card audio, iframe, video').count(), 0, 'No card-owned media');
-        assert.equal(await page.locator('audio').getAttribute('src'), null, 'No initial source');
+        const initialSource = await page.locator('audio').getAttribute('src');
+        assert(initialSource, 'Initial playable source is selected');
+        assert(await page.locator('audio').evaluate(audio => audio.paused && audio.currentTime === 0), 'Initial selection stays paused');
         assert.equal(providerRequests.length, 0, 'Provider is not contacted before Play');
-        assert.equal(mediaRequests.length, 0, 'Media is not fetched before selecting a song');
+        assert.equal(mediaRequests.length, 0, 'Preload none does not fetch the preselected media before Play');
         await page.waitForFunction(() => [...document.images].every(image => image.complete && image.naturalWidth > 0));
         const records = await page.locator('.song-card').evaluateAll(cards => cards.map(card => ({
             references: JSON.parse(card.dataset.references), styles: JSON.parse(card.dataset.styles),
@@ -288,6 +345,17 @@ async function journey(browser, base, mobile = true) {
         assert.equal(await style.inputValue(), '');
         assert.equal(await book.locator('input:checked').inputValue(), '');
         await filterToggle.click();
+
+        await page.setViewportSize({width: 844, height: 390});
+        await page.evaluate(() => {
+            history.replaceState(null, '', '#library');
+            window.dispatchEvent(new PopStateEvent('popstate'));
+            updateControls();
+            initializeSelection();
+        });
+        assert.equal(await page.locator('audio').getAttribute('src'), initialSource, 'Filters, render, resize and route updates preserve selection');
+        assert(await page.locator('audio').evaluate(audio => audio.paused && audio.currentTime === 0));
+        await page.setViewportSize(mobile ? {width: 390, height: 844} : {width: 1280, height: 850});
 
         const details = card.locator('.song-details');
         const summary = details.locator('summary');
@@ -728,7 +796,7 @@ module.exports = async function testFire() {
         }
         await freshStarts(browser, base);
         const visibility = require('./test-fire-visibility.cjs');
-        await Promise.all([queueJourney(browser, base), journey(browser, base), journey(browser, base, false)]);
+        await Promise.all([initialPlayableSelection(browser, base), queueJourney(browser, base), journey(browser, base), journey(browser, base, false)]);
         await visibility(browser, base + '/word-made-fire/');
         await visibility.nativeVisibility(browser, base + '/word-made-fire/', audioFixture());
     }, {
