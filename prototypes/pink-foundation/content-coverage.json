@@ -1,0 +1,165 @@
+{
+  "reviewed": "2026-12-01",
+  "scope": "Bright Futures and its linked Explore Pink pages. Pink Playground remains the earlier illustrative IA concept.",
+  "method": "Enumerated all 20 published pages and 8 posts through the public WordPress API, cross-checked both page/post sitemaps and the complete menu, read all substantive HTML passages, and inspected the rendered catalog and nominally empty landing pages. Inventoried 99 public media records to recover working PDFs and source photography. This is a content migration audit, not verification of the Foundation's operational claims.",
+  "inventory": {
+    "pages": [173, 620, 617, 614, 611, 599, 491, 489, 487, 485, 464, 364, 320, 179, 178, 177, 175, 171, 7, 2],
+    "posts": [694, 688, 684, 664, 638, 567, 578, 1],
+    "pageApi": "https://pink.foundation/wp-json/wp/v2/pages?per_page=100",
+    "postApi": "https://pink.foundation/wp-json/wp/v2/posts?per_page=100",
+    "pageSitemap": "https://pink.foundation/wp-sitemap-posts-page-1.xml",
+    "postSitemap": "https://pink.foundation/wp-sitemap-posts-post-1.xml"
+  },
+  "editorialRules": [
+    "Reword substantive content in the source's narrative voice: organization we/our, Bob Faber's named first-person account, shared first-person news stories and formal historical press releases. Preserve named activities, dates, source-linked imagery, document access and explicitly marked quotations; edited paraphrases are not verbatim articles.",
+    "Keep historical plans and fundraising goals distinct from achieved outcomes or current opportunities.",
+    "Do not invent forms, addresses, staff profiles, enrollment details, schedules, policy text, downloads or Community Service curriculum.",
+    "Retain the original logo, #CC0066 pink, slideshow, supplied photos and accessible flower. Keep production routes unchanged."
+  ],
+  "records": [
+    {
+      "kind": "page", "id": 171, "source": "https://pink.foundation/", "status": "represented",
+      "destinations": ["home", "about", "news", "photos", "resources", "contact"],
+      "sections": ["H1 mission", "New Here: programs, monthly Pinkamorphosis, Facebook, involvement", "Our Story", "Four latest-news links", "Ivo / Mountain Hut Manager testimonial", "Pink at work / Photo Galleries", "Introduction brochure", "Social links", "Give Now"],
+      "decisions": ["Paul Simons and July Graham lorem-ipsum testimonials were not republished.", "Broken theme-template calls to action and the placeholder Privacy Policy are explained rather than copied as working links.", "The brochure's working PDF was recovered from the public media API; the image collection is an explicitly editorial grouping, not a restored original album."]
+    },
+    {
+      "kind": "page", "id": 175, "source": "https://pink.foundation/about/", "status": "represented",
+      "destinations": ["about"],
+      "sections": ["How We Got Started: orphanage work, family support, municipal permission in Tran in 2010", "A Word From Our Founder: businessman, beds and mattresses, practical help and broader programs", "Pink Bulgaria: Tran, Peshtera, Breznik, Sofia and institutional partnerships", "Pink Nigeria: five locations near Aba, Abia State, Pink House in development"],
+      "decisions": ["The site's four web-industry team profiles (Andrew Chapman / developer, Jessie May / creative director, Maria Harris / ui/ux designer, James Holsz / business analyst) are not treated as verified Foundation personnel. This uncertainty is visible on the About reader.", "The Mikayla Harris and Anna Morgan testimonials are explicit page-builder instructions, not authentic endorsements; omitted.", "Location and Pink House descriptions are attributed to the source rather than asserted as a newly verified live directory."]
+    },
+    {
+      "kind": "page", "id": 177, "source": "https://pink.foundation/programs/", "status": "source-limited",
+      "destinations": ["work"], "sections": ["Programs heading", "Official social links"],
+      "decisions": ["The rendered page has no program descriptions; the substantive Pink Program child page supplies them."]
+    },
+    {
+      "kind": "page", "id": 320, "source": "https://pink.foundation/programs/pink-program/", "status": "represented",
+      "destinations": ["work", "clubs", "socialization", "education", "health-hygiene", "life-skills", "community-service"],
+      "sections": ["Open to all children, focus on children at risk", "Consult schools, churches and local institutions; tailor to community needs and aspirations", "Fun with a purpose: skills, friendship and development", "All five disciplines", "More than 30 activities claim and local variation", "Two-year Cooking Academy", "Two-year InnovAid", "Rockin' English", "Ceramics"],
+      "decisions": ["The empty FAQ heading and Hello world widget are not recast as actual FAQ content.", "The claim of more than 30 activities is preserved separately from the 12 entries actually published in the catalog."]
+    },
+    {
+      "kind": "page", "id": 364, "source": "https://pink.foundation/programs/pink-program/club-catalog/", "status": "represented",
+      "destinations": ["clubs"],
+      "sections": ["Pink Cooking Academy", "InnovAid", "Rockin' English", "Ceramics Club", "Hip Hop Dancing", "Jewelry Making", "Draw with Me", "Craft Workshop", "Young Carpenter", "Ping Pong", "Tutoring", "Mama's Little Helper"],
+      "decisions": ["Read the rendered page: the API content body is empty despite all 12 entries being present in HTML.", "Unlinked '[more...]' labels are replaced by actual related-content links. Filter categories are identified as editorial groupings; no live schedule is claimed."]
+    },
+    {
+      "kind": "page", "id": 464, "source": "https://pink.foundation/programs/pink-program/core-discipline-socialization/", "status": "represented",
+      "destinations": ["socialization"], "sections": ["Preschool ages 3–7", "Playground games, crafts and story hour", "Moms and Tots, parental trust", "Disciplines work together across ages"]
+    },
+    {
+      "kind": "page", "id": 485, "source": "https://pink.foundation/programs/pink-program/core-discipline-education/", "status": "represented",
+      "destinations": ["education"], "sections": ["School relationships and good standing", "Aba reading, writing and arithmetic", "Pink Story Hour", "Rockin' English", "Draw With Me", "Jewelry Making for Fun and Profit", "Young Carpenters and tools"]
+    },
+    {
+      "kind": "page", "id": 487, "source": "https://pink.foundation/programs/pink-program/core-discipline-health-hygiene/", "status": "represented",
+      "destinations": ["health-hygiene"], "sections": ["Handwashing, cleanliness and cough hygiene", "Instruction, repetition and reinforcement", "Puberty and care for the body", "Peer pressure, abuse recognition and protection", "Mama's Little Helper"],
+      "decisions": ["Health-course and household-skills descriptions under the same club name are both retained with their respective sources; neither is silently overwritten."]
+    },
+    {
+      "kind": "page", "id": 489, "source": "https://pink.foundation/programs/pink-program/core-discipline-life-skills/", "status": "represented",
+      "destinations": ["life-skills"], "sections": ["Vocational versus interpersonal skills", "Cooking Academy: two years, handling, hospitality, service, communication, expectations", "InnovAid: weekly soft-skills preparation and hospital experience"]
+    },
+    {
+      "kind": "page", "id": 491, "source": "https://pink.foundation/programs/pink-program/core-discipline-community-service/", "status": "source-limited",
+      "destinations": ["community-service"], "sections": ["Community Service named as a discipline", "Duplicated Socialization content"],
+      "decisions": ["Keep the source limitation under accessible Info, not an intrusive warning or an invented sample curriculum. Link documented volunteering and collaboration without claiming these replace an official curriculum."]
+    },
+    {
+      "kind": "page", "id": 173, "source": "https://pink.foundation/blog/", "status": "represented",
+      "destinations": ["news"], "sections": ["All seven substantive posts, original publication dates, authors where identified, source photos"],
+      "decisions": ["The eighth item is the default Hello world post and is separately recorded as excluded."]
+    },
+    {
+      "kind": "page", "id": 178, "source": "https://pink.foundation/resources/", "status": "source-limited",
+      "destinations": ["resources"], "sections": ["Resources heading", "Official social links"],
+      "decisions": ["Explain that the source page is empty. Expose the three genuine PDFs found elsewhere in the source site rather than inventing downloadable resources."]
+    },
+    {
+      "kind": "page", "id": 179, "source": "https://pink.foundation/contact-us/", "status": "source-limited",
+      "destinations": ["contact"], "sections": ["Copyright footer"],
+      "decisions": ["No email address, phone, street address or working contact form is published. Preserve the contact destination, explain the gap and link the existing official channels."]
+    },
+    {
+      "kind": "page", "id": 599, "source": "https://pink.foundation/about/press-room/", "status": "source-limited",
+      "destinations": ["press"], "sections": ["Press Room heading", "Press Releases, Brand Kit, Media Resources and Contact List destinations", "Social links"],
+      "decisions": ["The source hub's four buttons point to '#'. Reconnect the real published child destinations with explicit source limitations."]
+    },
+    {
+      "kind": "page", "id": 611, "source": "https://pink.foundation/about/press-room/press-releases/", "status": "source-limited",
+      "destinations": ["press-releases"], "sections": ["Heading and social links"],
+      "decisions": ["No release list is published on this landing page. Assemble the four genuine published announcements and two existing release PDFs, explaining that editorial reconstruction."]
+    },
+    {
+      "kind": "page", "id": 614, "source": "https://pink.foundation/about/press-room/brand-kit/", "status": "source-limited",
+      "destinations": ["brand-kit"], "sections": ["Heading and social links"],
+      "decisions": ["No kit is downloadable here. Link the actual unchanged logo and document the existing theme color without inventing official guidelines or permissions."]
+    },
+    {
+      "kind": "page", "id": 617, "source": "https://pink.foundation/about/press-room/media-resources/", "status": "source-limited",
+      "destinations": ["media-resources"], "sections": ["Heading and social links"],
+      "decisions": ["No media pack or rights statement is available. Link source-credited imagery and real publications; do not imply publication clearance."]
+    },
+    {
+      "kind": "page", "id": 620, "source": "https://pink.foundation/about/press-room/media-contact-list/", "status": "source-limited",
+      "destinations": ["media-contact-list"], "sections": ["Heading and social links"],
+      "decisions": ["No named media contact, email or telephone is available; say so visibly."]
+    },
+    {
+      "kind": "page", "id": 7, "source": "https://pink.foundation/apprentice-registration-page/", "status": "external-original",
+      "destinations": ["resources"], "sections": ["Original account registration, validation and login"],
+      "decisions": ["Link from Resources / Existing-site account registration. Do not copy credential fields or describe this as a Pink Program application; no public course catalog was found."]
+    },
+    {
+      "kind": "page", "id": 2, "source": "https://pink.foundation/sample-page/", "status": "excluded-template",
+      "destinations": [], "sections": ["Default WordPress Sample Page with example bike messenger and XYZ Doohickey Company biographies"],
+      "decisions": ["WordPress starter instructions, not Foundation content."]
+    },
+    {
+      "kind": "post", "id": 694, "source": "https://pink.foundation/2026/10/what-is-socialization/", "status": "represented",
+      "destinations": ["what-is-socialization"], "sections": ["Everyday social learning and playground examples", "Preschool ages 3–7", "Learning to Play Together", "Moms and Tots, staff-parent trust"]
+    },
+    {
+      "kind": "post", "id": 688, "source": "https://pink.foundation/2026/10/cheering-for-everyone/", "status": "represented",
+      "destinations": ["cheering-for-everyone"], "sections": ["July games in Peshtera, Breznik, Tran and Veliko Tarnovo", "Four season-themed teams", "Daily medals, shared podium in Breznik", "Competitors, sideline supporters and disappointment", "What the Children Taught Us: community and encouragement"]
+    },
+    {
+      "kind": "post", "id": 684, "source": "https://pink.foundation/2026/10/back-to-school-back-to-rockin-english/", "status": "represented",
+      "destinations": ["rockin-english"], "sections": ["School-year return", "Three Veliko Tarnovo clubs, Moana song and nature vocabulary", "Young participant learning 'sky'", "Confidence and curiosity", "Bulgarian educational goals and international communication", "The Bigger Picture: five-discipline approach"]
+    },
+    {
+      "kind": "post", "id": 664, "source": "https://pink.foundation/2024/05/pink-foundation-announces-inaugural-week-long-summer-olympic-games-in-breznik-at-vasil-levski-school/", "status": "represented",
+      "destinations": ["breznik-games"], "sections": ["9 May 2024 announcement for 17–22 June at Vasil Levski School", "First Breznik summer camp after two years of school-term activity", "Opening, sprints, relays, frisbee, bean bags", "Lina Simeonova and Bob Faber", "Closing, ice cream and sportsmanship", "Featured and body images"],
+      "decisions": ["Do not present the historical planned event as upcoming registration."]
+    },
+    {
+      "kind": "post", "id": 638, "source": "https://pink.foundation/2024/05/join-the-movement-pink-foundation-launches-seeds-of-hope-campaign-to-expand-donor-base/", "status": "represented",
+      "destinations": ["seeds-of-hope"], "sections": ["Published 9 May, release dated 15 April 2024", "Double donor base by end 2024, tenfold by 2026: goals, not results", "US/UK banquets", "Monthly newsletters, social and websites", "Founder Bob Faber: InnovAid and beds", "Recurring donors and community partnerships", "Featured and body images"]
+    },
+    {
+      "kind": "post", "id": 567, "source": "https://pink.foundation/2024/03/cooperation-agreement-gyurga-pindzuova-community-center-tran-bulgaria/", "status": "represented",
+      "destinations": ["tran-partnership"], "sections": ["Published 31 March, release dated 28 March 2024", "Three-year Gyurga Pindzhuova Community Center agreement", "Pink office in center", "Ani Stanimirova, named art/carpentry/jewelry clubs", "Renovation and cultural programs", "Tran Summer Games renewal after COVID interruption", "Director Sashka Ilcheva Ivanova and Bob Faber", "Featured and body images", "Original public release PDF"]
+    },
+    {
+      "kind": "post", "id": 578, "source": "https://pink.foundation/2022/11/pink-foundation-launches-innovaid-teenage-healthcare-volunteer-program/", "status": "represented",
+      "destinations": ["innovaid-launch"], "sections": ["22 November 2022 launch", "Teen service, practical training, guidance and possible careers", "Bob Faber's aim", "Hospital support and non-medical tasks", "Historical workforce-shortage context and age figures, attributed to the release rather than updated", "Original PDF", "Original launch graphics"],
+      "decisions": ["The source article's generic WHO homepage footnote does not verify current workforce data. Figures remain explicitly historical source claims."]
+    },
+    {
+      "kind": "post", "id": 1, "source": "https://pink.foundation/2022/11/hello-world/", "status": "excluded-template",
+      "destinations": [], "sections": ["Default WordPress welcome post"],
+      "decisions": ["Not Foundation news; exclude from the seven-item archive."]
+    }
+  ],
+  "documents": [
+    { "id": "brochure", "status": "external-complete", "verification": "HTTP 200, application/pdf, 2653106 bytes, 18 pages. The PDF is image-based: pdftotext produced only page breaks. The complete original is linked, not represented as a passage-read HTML transcription." },
+    { "id": "innovaid-release", "status": "external-complete", "verification": "HTTP 200, application/pdf, 84108 bytes. Its accompanying HTML announcement was passage-read and summarized." },
+    { "id": "tran-release", "status": "external-complete", "verification": "HTTP 200, application/pdf, 86059 bytes. Its accompanying HTML announcement was passage-read and summarized." }
+  ],
+  "media": "The 16 added image variants retain their downloaded bytes; exact URLs, dimensions, descriptive alt text and section/article credits are in foundation-content.js. Existing image provenance remains in content-sources.json. Unused library uploads, duplicate sizes, generic theme imagery and stock testimonial portraits are not presented as additional Foundation stories.",
+  "remainingSourceGaps": ["Separate Community Service curriculum", "Verified staff directory", "Working newsletter signup", "Contact and media-contact details", "Official downloadable brand kit and media permissions", "Real FAQ answers", "A working source Privacy Policy", "Current schedules and enrollment", "Facebook posts, which were not publicly retrievable in this environment"],
+  "deployment": "Source-only prototype. No Main Branch production routes changed; no claim of deployment or newly authorized public reuse."
+}

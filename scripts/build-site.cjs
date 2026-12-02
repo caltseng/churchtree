@@ -6,7 +6,7 @@ const readJSON = file => JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFE
 const {spawnSync}=require('child_process');
 const shell = require('./page-shell.cjs');
 const config = readJSON(path.join(repo, 'site.config.json'));
-for(const script of ['scripts/build-home.cjs','westminster/build.cjs','scripts/build-catechisms.cjs','us-denominations/build.cjs','scripts/build-country-history.cjs']) {
+for(const script of ['scripts/build-home.cjs','scripts/build-fire.cjs','westminster/build.cjs','scripts/build-catechisms.cjs','us-denominations/build.cjs','scripts/build-country-history.cjs']) {
   const result=spawnSync(process.execPath,[path.join(repo,script)],{stdio:'inherit'});
   if(result.status!==0)throw new Error('Page build failed: '+script);
 }
@@ -31,27 +31,24 @@ const bundle = '// Generated from local JSON sources. Do not edit by hand.\nwind
 fs.writeFileSync(path.join(output, 'data/data.js'), bundle);
 const allowed = new Set(config.publicExtensions);
 function copyPublic(source, destination) {
+  const relative = path.relative(repo, source).split(path.sep).join('/');
+  if (relative === 'assets/brand/logos' ||
+      /^assets\/brand\/(?:warm-pages|word-made-fire)\.png$/.test(relative) ||
+      /^assets\/word-made-fire\/[^/]+\.jpeg$/.test(relative)) return;
   const stat = fs.lstatSync(source);
   if (stat.isSymbolicLink()) throw new Error('Symlinks cannot be published: ' + source);
   if (stat.isDirectory()) {
     for (const child of fs.readdirSync(source).sort()) copyPublic(path.join(source, child), path.join(destination, child));
   } else if (allowed.has(path.extname(source))) {
     fs.mkdirSync(path.dirname(destination), { recursive: true });
-    if (path.extname(source) === '.html' && path.relative(repo, source).split(path.sep).slice(0, 3).join('/') === 'assets/brand/logos') {
-      const text = fs.readFileSync(source, 'utf8');
-      const title = text.match(/<title>([^<]+)<\/title>/)?.[1];
-      if (!title || !text.includes('<style>') || !text.includes('<body><main>')) throw new Error('Invalid logo-study page structure: ' + source);
-      const route = path.relative(repo, source).split(path.sep).join('/');
-      fs.writeFileSync(destination, text.replace(/<head>[\s\S]*?(?=<style>)/, () =>
-        '<head>' + shell.head({title, description: 'Main Branch identity design-study archive.', canonical: `https://${config.domain}/${route.endsWith('/index.html') ? route.slice(0, -10) : route}`, prefix: '../../../', themeScript: false}))
-        .replace('<body><main>', () => '<body>' + shell.skipLink('main', 'Skip to logo studies') + '<main id="main" tabindex="-1">'));
-    } else fs.copyFileSync(source, destination);
+    fs.copyFileSync(source, destination);
   }
 }
 for (const name of fs.readdirSync(repo).sort()) if (fs.statSync(path.join(repo, name)).isFile() && ['.html', '.css', '.js', '.svg', '.png', '.ico', '.webmanifest'].includes(path.extname(name))) copyPublic(path.join(repo, name), path.join(output, name));
 for (const name of config.publicDirectories) {
   if (!name || name.startsWith('.') || path.resolve(repo, name) !== path.join(repo, name) || name.includes('..')) throw new Error('Invalid public directory: ' + name);
   if (fs.existsSync(path.join(repo, name))) copyPublic(path.join(repo, name), path.join(output, name === 'westminster' ? 'wcf' : name));
+  if (name === 'assets') copyPublic(path.join(repo, 'assets/brand/logos/main-branch.svg'), path.join(output, 'assets/brand/main-branch.svg'));
 }
 // Route inputs and build tooling live beside the page but are never copied recursively.
 const countryFiles = config.countryHistories.flatMap(country => ['index.html', 'public-data.js'].map(file => country.path + file));
@@ -69,4 +66,34 @@ fs.writeFileSync(path.join(output, 'westminster/index.html'), `<!doctype html><h
 
 fs.writeFileSync(path.join(output, 'CNAME'), config.domain + '\n');
 fs.writeFileSync(path.join(output, '.nojekyll'), '');
+function files(directory) {
+  return fs.readdirSync(directory).flatMap(name => {
+    const file = path.join(directory, name);
+    return fs.statSync(file).isDirectory() ? files(file) : [file];
+  });
+}
+const published = files(output);
+// Version CSS dependencies before hashing their parent stylesheets in page URLs.
+const versionedCSS = new Set();
+function versionCSS(file, visiting = new Set()) {
+  if (versionedCSS.has(file)) return;
+  if (visiting.has(file)) throw new Error('Circular CSS dependency: ' + file);
+  visiting.add(file);
+  const text = fs.readFileSync(file, 'utf8').replace(/url\(\s*(["']?)([^"')\s]+)\1\s*\)/g, (_, quote, url) => {
+    if (!/^(?:[a-z][\w+.-]*:|\/\/|#)/i.test(url) && /\.css(?:[?#]|$)/i.test(url)) {
+      const clean = decodeURIComponent(url.split(/[?#]/)[0]);
+      versionCSS(clean.startsWith('/') ? path.join(output, clean) : path.resolve(path.dirname(file), clean), visiting);
+    }
+    return `url(${quote}${shell.asset(url, path.dirname(file), output)}${quote})`;
+  });
+  fs.writeFileSync(file, text);
+  visiting.delete(file);
+  versionedCSS.add(file);
+}
+for (const file of published.filter(file => file.endsWith('.css'))) versionCSS(file);
+for (const file of published.filter(file => file.endsWith('.html'))) {
+  const html = fs.readFileSync(file, 'utf8').replace(/\b(src|href|poster|data-layers)\s*=\s*(["'])([^"']+)\2/g,
+    (_, attribute, quote, url) => `${attribute}=${quote}${shell.asset(url.replaceAll('&amp;', '&'), path.dirname(file), output).replaceAll('&', '&amp;')}${quote}`);
+  fs.writeFileSync(file, html);
+}
 console.log(`Built dist/: ${data.nodes.length} nodes; website assets only.`);

@@ -1,5 +1,7 @@
 const assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path');
 const browserTest = require('./browser-test.cjs');
+const {resizeGraph} = require('./browser-state.cjs');
+const {createHash} = require('node:crypto');
 const {countryHistories} = require('../site.config.json');
 const repo = path.resolve(__dirname, '..');
 const root = path.resolve(repo, process.env.CHURCHTREE_TEST_ROOT || 'dist');
@@ -8,24 +10,49 @@ fs.mkdirSync(output, {recursive: true});
 const flowCountry = countryHistories.find(country => !country.readingChapters) || countryHistories[0];
 
 async function resizeTimeline(page, viewport) {
-    await page.setViewportSize(viewport);
-    await page.waitForFunction(({width, height}) => {
-        const graph = document.getElementById('graph'), svg = graph.querySelector('svg');
-        // The filtered single-lane scene refits the viewport, with a 4px vertical gutter.
-        const inset = document.getElementById('vertical').getAttribute('aria-pressed') === 'true' ? 4 : 0;
-        return innerWidth === width && innerHeight === height && svg &&
-            Math.abs(svg.getBoundingClientRect().width - (graph.clientWidth - inset)) < .5;
-    }, viewport);
+    try {
+        await resizeGraph(page, viewport);
+        await page.waitForFunction(({width, height}) => {
+            const graph = document.getElementById('graph'), svg = graph.querySelector('svg');
+            // The filtered single-lane scene refits the viewport, with a 4px vertical gutter.
+            const inset = document.getElementById('vertical').getAttribute('aria-pressed') === 'true' ? 4 : 0;
+            return innerWidth === width && innerHeight === height && svg &&
+                Math.abs(svg.getBoundingClientRect().width - (graph.clientWidth - inset)) < .5;
+        }, viewport);
+    } catch (error) {
+        console.error('Country resize did not complete', {
+            url: page.url(), requested: viewport,
+            actual: await page.locator('#graph').evaluate(graph => ({
+                viewport: [innerWidth, innerHeight], graph: [graph.clientWidth, graph.clientHeight],
+                svg: graph.querySelector('svg')?.getBoundingClientRect().toJSON(),
+                vertical: document.getElementById('vertical').getAttribute('aria-pressed'),
+                range: document.getElementById('visible-range').textContent
+            }))
+        });
+        throw error;
+    }
 }
 
-async function checkChinaReading(page, url, data, viewport) {
+function readingFixtures(country, data) {
+    const chapters = require(path.join(repo, country.path, 'reading.cjs'));
+    const evidence = require(path.join(repo, country.path, 'observations.cjs'));
+    const spread = evidence.observations.filter(row => row.uncertainty.type === 'source-spread');
+    const chapter = chapters.find((chapter, index) => index < chapters.length - 1 &&
+        data.lanes.some(lane => !chapter.events.some(id => data.events.find(event => event.id === id).lane_id === lane.id)));
+    assert(chapter && spread.length >= 2, 'Reading fixtures cover empty lanes and distinct source-spread estimates');
+    return {chapters, chapter, next: chapters[chapters.indexOf(chapter) + 1], spread};
+}
+
+async function checkReading(page, url, data, viewport, fixtures) {
+    const {chapters, chapter, next, spread} = fixtures;
+    const first = chapters[0], feature = data.events.find(event => event.id === first.feature);
     await page.locator('#reading-panel').waitFor({state: 'visible'});
     assert(!await page.locator('#record-dialog').isVisible());
-    await page.goto(url + '?lane=catholic');
+    await page.goto(`${url}?lane=${feature.lane_id}`);
     await page.locator('#graph svg').waitFor();
     assert(!await page.locator('#reading-panel').isVisible());
-    assert.equal(await page.locator('#lane').inputValue(), 'catholic');
-    await page.goto(url + '?view=era&era=tang#xian-stele');
+    assert.equal(await page.locator('#lane').inputValue(), feature.lane_id);
+    await page.goto(`${url}?view=era&era=${first.id}#${feature.id}`);
     await page.locator('#reading-selection article').waitFor();
     await page.locator('#proportional-view').click();
     if (viewport.width < 1100) await page.locator('#record-dialog').waitFor({state: 'visible'});
@@ -36,7 +63,6 @@ async function checkChinaReading(page, url, data, viewport) {
     assert(await page.locator('#reading-selection article').isVisible());
     await page.goto(url);
     await page.locator('#reading-panel').waitFor({state: 'visible'});
-    const chapters = require('../china-history/reading.cjs');
     for (const chapter of chapters) {
         await page.locator(`[data-chapter="${chapter.id}"]`).click();
         assert.equal(await page.locator('#chapter-title').innerText(), chapter.title);
@@ -56,28 +82,32 @@ async function checkChinaReading(page, url, data, viewport) {
             assert.equal(await page.evaluate(() => document.activeElement.dataset.event), id);
         }
     }
-    await page.goto(url + '?view=era&era=rupture&lane=protestant#cultural-revolution');
+    const selected = data.events.find(event => event.id === chapter.feature);
+    await page.goto(`${url}?view=era&era=${chapter.id}&lane=${selected.lane_id}#${selected.id}`);
     await page.locator('#reading-selection article').waitFor();
-    assert.equal(await page.locator('#chapter-title').innerText(), 'Reorganization and suppression');
-    assert.equal(await page.locator('#reading-lane').inputValue(), 'protestant');
+    assert.equal(await page.locator('#chapter-title').innerText(), chapter.title);
+    assert.equal(await page.locator('#reading-lane').inputValue(), selected.lane_id);
     await page.reload();
     await page.locator('#reading-selection article').waitFor();
-    assert.match(await page.locator('#reading-selection').innerText(), /Cultural Revolution/);
+    assert((await page.locator('#reading-selection').innerText()).includes(selected.title));
     await page.locator('#next-chapter').click();
-    assert.equal(new URL(page.url()).searchParams.get('era'), 'reopening');
+    assert.equal(new URL(page.url()).searchParams.get('era'), next.id);
     await page.goBack();
-    assert.equal(await page.locator('#chapter-title').innerText(), 'Reorganization and suppression');
-    await page.locator('#reading-lane').selectOption('church-of-east');
+    assert.equal(await page.locator('#chapter-title').innerText(), chapter.title);
+    const emptyLane = data.lanes.find(lane => !chapter.events.some(id => data.events.find(event => event.id === id).lane_id === lane.id));
+    await page.locator('#reading-lane').selectOption(emptyLane.id);
     assert.equal(await page.locator('#episodes button').count(), 0);
     assert.match(await page.locator('#episode-count').innerText(), /No episodes match/);
-    assert.match(await page.locator('#size-evidence').innerText(), /Size unknown here, not zero/);
-    await page.goto(url + '?view=era&era=recent');
-    await page.locator('#size-N12-hssc').waitFor({state: 'visible'});
-    assert.match(await page.locator('#size-N12-hssc').innerText(), /Source spread, NOT a confidence interval/);
-    await page.locator('#size-N12-hssc summary').click();
-    assert.match(await page.locator('#size-N12-hssc').innerText(), /Holy Spirit Study Centre/);
-    assert(await page.locator('#size-N12-hssc a').first().isVisible());
-    assert(await page.locator('#size-N12-asia-harvest').isVisible());
+    assert((await page.locator('#size-evidence').innerText()).includes(chapter.gap));
+    await page.goto(`${url}?view=era&era=${spread[0].chapter}`);
+    for (const observation of spread) {
+        const detail = page.locator(`#size-${observation.id}`);
+        await detail.waitFor({state: 'visible'});
+        await detail.locator('summary').click();
+        assert((await detail.innerText()).includes(observation.uncertainty.note));
+        assert((await detail.innerText()).includes(observation.attribution));
+        assert(await detail.locator('a').first().isVisible());
+    }
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.screenshot({path: path.join(output, `china-era-${viewport.width}.png`)});
@@ -86,9 +116,11 @@ async function checkChinaReading(page, url, data, viewport) {
 }
 
 browserTest(root, async ({browser, base}) => {
+    const started = performance.now();
     const context = await browser.newContext({reducedMotion: 'reduce'});
-    for (const country of countryHistories) {
+    await Promise.all(countryHistories.map(async country => {
         const data = require(path.join(repo, country.path, 'data.cjs'));
+        const reading = country.readingChapters ? readingFixtures(country, data) : null;
         const record = data.events.find(event => event.date.kind !== 'unknown');
         const lane = record.lane_id;
         const year = Number(record.date.start.slice(0, 4));
@@ -112,15 +144,15 @@ browserTest(root, async ({browser, base}) => {
             await page.keyboard.press('Enter');
             } else await page.goto(url);
             if (country.readingChapters) {
-                if (viewport.width === 390) await checkChinaReading(page, url, data, viewport);
+                if (viewport.width === 390) await checkReading(page, url, data, viewport, reading);
                 else {
-                    await page.goto(url + '?view=era&era=recent');
+                    await page.goto(`${url}?view=era&era=${reading.spread[0].chapter}`);
                     await page.locator('#reading-panel').waitFor({state: 'visible'});
                     await page.locator('#episodes button').first().click();
                     await page.locator('#reading-selection article').waitFor();
                     await page.locator('#reading-selection .record-evidence > summary').click();
                     assert(await page.locator('#reading-selection .sources li').first().isVisible());
-                    await page.locator('#size-N12-hssc summary').click();
+                    await page.locator(`#size-${reading.spread[0].id} summary`).click();
                     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
                     await page.screenshot({path: path.join(output, `china-era-${viewport.width}.png`)});
                     await page.locator('#proportional-view').click();
@@ -140,7 +172,7 @@ browserTest(root, async ({browser, base}) => {
                 return Math.min(box.bottom, innerHeight) - Math.max(box.top, 0) >= Math.min(180, innerHeight * .4);
             }), `Useful graph area is visible initially: ${country.id} ${viewport.width}x${viewport.height} ${JSON.stringify(await page.locator('#graph').boundingBox())}`);
             // Preserve the original Cambodia/Thailand lane-layout check without adding a new China layout gate.
-            if (country.id !== 'china-history') {
+            if (!country.readingChapters) {
                 assert(await page.locator('#graph svg > text.mode-note[text-anchor="middle"]').evaluateAll(labels => {
                     const boxes = labels.map(label => label.getBoundingClientRect()).sort((a, b) => a.left - b.left);
                     return boxes.length > 0 && boxes.every((box, index) => !index || box.left >= boxes[index - 1].right);
@@ -182,6 +214,12 @@ browserTest(root, async ({browser, base}) => {
                 assert.notEqual(zoomed, period);
                 await resizeTimeline(page, {...viewport, width: viewport.width + 40});
                 assert.equal(await page.locator('#visible-range').innerText(), zoomed);
+                const previous = await page.locator('#graph svg').elementHandle();
+                try {
+                    await resizeTimeline(page, {...viewport, width: viewport.width + 40, height: viewport.height + 40});
+                    assert(!await previous.evaluate(svg => svg.isConnected), 'Height-only resize waits for the actual timeline redraw');
+                    assert.equal(await page.locator('#visible-range').innerText(), zoomed);
+                } finally { await previous.dispose(); }
                 await resizeTimeline(page, viewport);
                 }
                 const node = page.locator('#graph .node').first();
@@ -229,7 +267,7 @@ browserTest(root, async ({browser, base}) => {
             assert(await page.locator(`#record-list #${record.id}`).isVisible());
             assert(await page.locator('#record-list article:visible').count() < data.events.length);
             for (const [query, message] of [
-                ['?from=2000&to=1900', /From no later than To/],
+                [`?from=${to}&to=${from}`, /From no later than To/],
                 ['?from=oops', /Use whole years/]
             ]) {
                 await page.goto(url + query);
@@ -252,14 +290,23 @@ browserTest(root, async ({browser, base}) => {
         const offline = await browser.newPage();
         await offline.route('https://d3js.org/**', route => route.abort());
         if (country.readingChapters) {
-            await offline.goto(url + '?view=era#xian-stele');
+            const feature = data.events.find(event => event.id === reading.chapters[0].feature);
+            await offline.goto(`${url}?view=era#${feature.id}`);
             await offline.locator('#reading-selection article').waitFor();
-            assert.match(await offline.locator('#reading-selection').innerText(), /Xi.an stele/);
+            assert((await offline.locator('#reading-selection').innerText()).includes(feature.title));
         }
         await offline.goto(url + '?view=timeline');
         assert.match(await offline.locator('#load-status').innerText(), /D3 could not load/);
         assert.equal(await offline.locator('#record-list article:visible').count(), data.events.length);
         await offline.close();
-    }
+    }));
     await context.close();
+    const manifest = countryHistories.map(country => ({
+        route: country.id, events: require(path.join(repo, country.path, 'data.cjs')).events.map(event => event.id),
+        viewports: ['1440x1000', '390x844', '320x568', '844x390']
+    }));
+    console.log(JSON.stringify({suite: 'countries', browser: browser.version(),
+        cases: manifest.length * 4, records: manifest.reduce((sum, row) => sum + row.events.length, 0),
+        manifestSha256: createHash('sha256').update(JSON.stringify(manifest)).digest('hex'),
+        seconds: (performance.now() - started) / 1000}));
 }).catch(error => { console.error(error); process.exitCode = 1; });

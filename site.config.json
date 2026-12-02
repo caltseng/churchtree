@@ -24,6 +24,13 @@
     ".webmanifest"
   ],
   "publicFiles": [
+    "word-made-fire/index.html",
+    "word-made-fire/style.css",
+    "word-made-fire/catalog.js",
+    "word-made-fire/books.js",
+    "word-made-fire/controller.js",
+    "word-made-fire/scene.js",
+    "word-made-fire/motion.js",
     "westminster-standards/index.html",
     "global-church/index.html",
     "country-history/history.css",
@@ -79,6 +86,16 @@
         "Larger Catechism"
       ],
       "action": "Choose a Westminster reading"
+    },
+    {
+      "id": "word-made-fire",
+      "previewImage": "assets/word-made-fire/optimized/poster.png",
+      "title": "Word Made Fire",
+      "path": "word-made-fire/",
+      "kind": "Bible-verse music",
+      "description": "Short Bible verses set to music. Discover Word Made Fire and its playlist.",
+      "tags": ["Scripture", "Music"],
+      "action": "Visit Word Made Fire"
     }
   ],
   "countryHistories": [

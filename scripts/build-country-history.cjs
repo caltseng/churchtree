@@ -3,6 +3,7 @@ const dates = require('../historical-dates.js');
 const {esc} = require('../html-escape.js');
 const shell = require('./page-shell.cjs');
 const {loadCountry} = require('./validate-country-history.cjs');
+const validateReading = require('./validate-reading.cjs');
 module.exports = function buildCountryHistory(country, {root = path.resolve(__dirname, '..'), domain = 'main-branch.com'} = {}) {
 if (!/^[a-z0-9-]+\/$/.test(country.path)) throw new Error('Invalid country path');
 for (const key of ['title', 'pageDescription', 'searchPlaceholder', 'lastVerified']) {
@@ -26,7 +27,7 @@ let readingPanel = '';
 if (country.readingChapters) {
     const chapters = require(path.join(directory, 'reading.cjs'));
     const evidence = require(path.join(directory, 'observations.cjs'));
-    require(path.join(directory, 'validate-reading.cjs'))(chapters, evidence, canonical);
+    validateReading(chapters, evidence, canonical);
     data.reading = {chapters};
     const measureLabels = {'cumulative-flow': 'Cumulative baptisms, not living membership',
         'population-estimate': 'Population estimate', 'self-identification': 'Self-identification', belief: 'Belief, not affiliation'};

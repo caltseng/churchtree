@@ -2,6 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const assert = require('node:assert/strict');
 const browserTest = require('./browser-test.cjs');
+const {timelineIdle,resizeGraph} = require('./browser-state.cjs');
 const repoRoot = path.resolve(__dirname, '..');
 const root = path.resolve(repoRoot, process.env.CHURCHTREE_TEST_ROOT || 'dist');
 const output = path.join(repoRoot, '.tmp', 'browser-check');
@@ -45,7 +46,7 @@ async function assertExpandedCatalog(browser, url) {
         start_year: 1840 + i, current_status: 'active'
     }));
     fixtures.at(-1).aliases.push('Grace’s Fellowship');
-    await page.route('**/data/data.js', async route => {
+    await page.route(url => url.pathname.endsWith('/data/data.js'), async route => {
         const data = fs.readFileSync(path.join(root, 'data', 'data.js'), 'utf8');
         await route.fulfill({ contentType: 'application/javascript',
             body: data + `\nwindow.CHURCHTREE_DATA.nodes.push(...${JSON.stringify(fixtures)});` });
@@ -115,7 +116,7 @@ async function assertActiveStatus(browser, url) {
         const errors = [];
         page.on('pageerror', error => errors.push(error.message));
         try {
-            await page.route('**/data/data.js', route => route.fulfill({
+            await page.route(url => url.pathname.endsWith('/data/data.js'), route => route.fulfill({
                 contentType: 'application/javascript',
                 body: fs.readFileSync(path.join(root, 'data', 'data.js'), 'utf8') +
                     `\nwindow.CHURCHTREE_DATA.nodes.push(...${JSON.stringify(fixtures)});
@@ -305,7 +306,8 @@ browserTest(root, async ({browser, server}) => {
         await page.locator('[data-id="family:Presbyterian"]').waitFor();
         const overviewBox=await page.locator('#graph').boundingBox();
         await page.mouse.move(overviewBox.x+overviewBox.width/2,overviewBox.y+overviewBox.height/2);
-        await page.keyboard.down('Control');await page.mouse.wheel(0,-200);await page.keyboard.up('Control');await page.waitForTimeout(100);
+        await page.keyboard.down('Control');await page.mouse.wheel(0,-200);await page.keyboard.up('Control');
+        await page.waitForFunction(()=>CHURCHTREE_GRAPH.snapshot().scale>1.5);
         assert(await page.evaluate(()=>CHURCHTREE_GRAPH.snapshot().scale)>1.5,'Desktop Ctrl+wheel zooms spatial overview');
         const spatialBefore=await page.evaluate(()=>CHURCHTREE_GRAPH.snapshot());
         const dragPoint=await page.locator('#graph').evaluate(el=>{const r=el.getBoundingClientRect();for(let y=r.top+8;y<r.bottom-20;y+=20)for(let x=r.left+80;x<r.right-20;x+=20){const hit=document.elementFromPoint(x,y);if(el.contains(hit)&&!hit.closest('.node,.link'))return {x,y};}throw Error('No background point');});
@@ -377,18 +379,20 @@ browserTest(root, async ({browser, server}) => {
         const box = await page.locator('#graph').boundingBox();
         await page.mouse.move(box.x + box.width / 2, box.y + box.height * .7);
         await page.mouse.wheel(0, -2000);
-        await page.waitForTimeout(400);
+        await page.waitForFunction(scale=>CHURCHTREE_TIMELINE.snapshot().scale>scale,initial.scale);
+        await timelineIdle(page);
         const zoomed = await page.evaluate(() => CHURCHTREE_TIMELINE.snapshot());
         assert(zoomed.scale > initial.scale);
         assert(zoomed.clusters.length > initial.clusters.length, 'Zoom must disclose additional nodes');
         await noOverlap(page);
         await page.mouse.wheel(0, 2000);
-        await page.waitForTimeout(400);
+        await page.waitForFunction(scale=>CHURCHTREE_TIMELINE.snapshot().scale<scale,zoomed.scale);
+        await timelineIdle(page);
         const collapsed = await page.evaluate(() => CHURCHTREE_TIMELINE.snapshot());
         assert(collapsed.clusters.length < zoomed.clusters.length, 'Zoom out must collapse nearby records');
         await page.screenshot({ path: path.join(output, 'review-timeline.png') });
         await setView(page,'horizontal');
-        await page.waitForTimeout(180);
+        await timelineIdle(page);
         const horizontalInitial = await page.evaluate(() => CHURCHTREE_TIMELINE.snapshot());
         assert(await page.locator('#graph').evaluate(el => el.scrollWidth <= el.clientWidth + 2), 'Horizontal overview should fit the complete date range');
         await page.getByRole('button', { name: 'Zoom in', exact: true }).click();
@@ -399,7 +403,7 @@ browserTest(root, async ({browser, server}) => {
         await page.keyboard.down('Shift');
         await page.mouse.wheel(0, 300);
         await page.keyboard.up('Shift');
-        await page.waitForTimeout(100);
+        await page.waitForFunction(left=>document.getElementById('graph').scrollLeft>left,beforeScroll);
         assert(await page.locator('#graph').evaluate(el => el.scrollLeft) > beforeScroll);
         for (let i = 0; i < 4; i++)
             await page.getByRole('button', { name: 'Zoom in', exact: true }).click();
@@ -416,7 +420,7 @@ browserTest(root, async ({browser, server}) => {
         await page.locator('#branch').selectOption('');
         await noOverlap(page);
         await page.locator('#graph').evaluate(el=>el.scrollTop=350);
-        await page.waitForTimeout(120);
+        await page.waitForFunction(()=>document.querySelector('.horizontal-axis').getBoundingClientRect().y<document.getElementById('graph').getBoundingClientRect().y+50);
         const axisBox=await page.locator('.horizontal-axis').boundingBox();
         const graphBox=await page.locator('#graph').boundingBox();
         assert(axisBox.y<graphBox.y+50,'Dates must remain visible while scrolling through traditions');
@@ -425,7 +429,8 @@ browserTest(root, async ({browser, server}) => {
         await page.getByRole('button',{name:'Search church history'}).click();
         await page.locator('#search').fill('OPC');
         await page.getByRole('button',{name:/^OPC ·/}).click();
-        await page.waitForTimeout(400);
+        await page.locator('.time-node.selected').first().waitFor();
+        await timelineIdle(page);
         const revealDomain=await page.evaluate(()=>CHURCHTREE_TIMELINE.snapshot().domain);
         const selectedYear = await page.evaluate(() => CHURCHTREE_DATA.nodes.find(node => node.id === 'opc').start_year);
         assert(revealDomain[0]<selectedYear&&revealDomain[1]>selectedYear,'Search must bring the selected date into view');
@@ -444,23 +449,22 @@ browserTest(root, async ({browser, server}) => {
         const verticalBox=await page.locator('#graph').boundingBox();
         await page.mouse.move(verticalBox.x+verticalBox.width*.65,verticalBox.y+verticalBox.height*.6);
         await page.mouse.wheel(0, -300);
-        await page.waitForTimeout(300);
         await page.waitForFunction(span=>{const d=CHURCHTREE_TIMELINE.snapshot().domain;return d[1]-d[0]<span*.99;},verticalBefore);
+        await timelineIdle(page);
         await openFilters(page);
         await page.locator('#branch').selectOption('');
         await noOverlap(page);
         await setView(page,'lineage');
         await openFilters(page);
         await page.getByRole('button', { name: 'Reset', exact: true }).click();
-        await page.setViewportSize({ width: 1280, height: 800 });
-        await page.waitForTimeout(180);
+        await resizeGraph(page,{ width: 1280, height: 800 });
         assert(await page.evaluate(() => document.body.scrollHeight <= innerHeight));
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
         const before = await page.locator('#details').evaluate(el => el.clientWidth);
         await page.locator('#splitter').focus();
         await page.keyboard.press('ArrowLeft');
         assert(await page.locator('#details').evaluate(el => el.clientWidth) > before);
-        await page.waitForTimeout(180);
+        await page.waitForFunction(()=>document.querySelector('#graph svg').getBoundingClientRect().width<=document.getElementById('graph').clientWidth);
         await page.screenshot({ path: path.join(output, 'review-desktop.png') });
         await setView(page,'horizontal');
         await setView(page,'lineage');
@@ -477,7 +481,7 @@ browserTest(root, async ({browser, server}) => {
         assert.equal(await page.locator('#details h2').textContent(), 'Roman Catholic Church');
         assert(await page.getByRole('button',{name:'Zoom in',exact:true}).isEnabled());
         for(const width of [1100,1440]){
-            await page.setViewportSize({width,height:800});await page.waitForTimeout(180);
+            await resizeGraph(page,{width,height:800});
             assert(await page.locator('#splitter').isVisible(),'Desktop split view must remain available');
             assert(await page.locator('#mobile-open-details').isVisible());
             assert.equal(await page.locator('#details').evaluate(el=>el.parentElement.tagName),'MAIN');

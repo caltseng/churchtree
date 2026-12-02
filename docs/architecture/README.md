@@ -72,6 +72,7 @@ folders; no country names need to be added to the check command.
 | --- | --- |
 | Home and collection pages | `site.config.json`, `templates/home.html`, `templates/global-church.html`, `templates/westminster-standards.html`, `scripts/build-home.cjs` |
 | Church History | `templates/church-history.html`, `scripts/build-home.cjs`, root explorer CSS/JS, `timeline-model.js` and timeline renderers |
+| Word Made Fire | `templates/word-made-fire.html`, `scripts/build-fire.cjs`, `word-made-fire/` catalog and assets |
 | Country histories | Each country's `data.cjs`, `scripts/validate-country-history.cjs`, `scripts/build-country-history.cjs`, `templates/country-history.html`, shared `country-history/` assets |
 | U.S. denominations | `us-denominations/` canonical affiliation inputs, `data.cjs`, `build.cjs`, controller/view and CSS; [route documentation](../../us-denominations/README.md) |
 | Westminster readers | `westminster/content.json`, `westminster/build.cjs`, catechism inputs and `scripts/build-catechisms.cjs` |
@@ -86,6 +87,10 @@ serialization, and `escNullable` keeps missing explorer text empty.
 Page builders share `scripts/page-shell.cjs` for head metadata and header/footer
 partials. It owns the brand markup; each page supplies its canonical URL, skip
 target and page-specific controls. The one skip-link style is in `theme.css`.
+After all builders and public copies finish, `build-site.cjs` applies the shared
+`asset` helper to local URLs in every published HTML page and CSS dependency.
+The SHA-256 query versions describe published bytes, including generated bundles
+and the `/wcf/` route alias, rather than potentially stale source-preview output.
 
 Country controllers consume only `COUNTRY_HISTORY_DATA`. China also enables
 reading chapters and an Era navigator through its registry configuration.
@@ -98,3 +103,14 @@ canonical sets and evidence and writing `dist/data/data.js`. Source-preview
 commit templates, builders and editorial inputs instead. Hand-authored logo
 studies remain tracked. Browser suites share
 startup and cleanup in `scripts/browser-test.cjs`; release checks serve `dist/`.
+`scripts/browser-state.cjs` waits for graph replacement after a resize and for
+D3 transitions to finish; touch gestures advance on animation frames rather than
+fixed sleeps. The explorer marks a queued responsive redraw with `aria-busy` on
+the graph. Overview touch checks allow ResizeObserver delivery, then wait for
+that redraw before starting input, since replacement detaches active touch targets.
+Country resize checks also require SVG replacement, including height-only changes;
+viewport and SVG width alone can match before the redraw runs.
+Country and U.S. browser journeys select records, chapter features,
+source-spread observations and hierarchy paths from canonical inputs, not pinned
+editorial titles, dates or record IDs. Independent country routes and U.S.
+viewport contexts run concurrently without sharing page state.

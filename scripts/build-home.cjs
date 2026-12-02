@@ -24,11 +24,11 @@ function validatePages(pages){
 const ids=new Set();for(const page of pages){if(ids.has(page.id))throw Error('Duplicate page ID '+page.id);ids.add(page.id);if(!/^[a-z0-9-]+\/$/.test(page.path))throw Error('Expected a relative page directory');}
 }
 function tilesFor(pages,prefix=''){
-validatePages(pages);return pages.map(page=>`<a class="tool-card" data-id="${esc(page.id)}" href="${prefix}${esc(page.path)}"><div class="card-preview ${esc(page.id)}">${page.id==='church-history'?history:page.id==='global-church'||countryIds.has(page.id)?globalPreview:page.id==='us-denominations'?affiliation:page.id==='westminster'?collectionPreview:page.id==='wcf'?reader:catechismPreview(page.title)}</div><div class="card-copy"><p class="eyebrow">${esc(page.kind)}</p><h3>${esc(page.title)}</h3><p>${esc(page.description)}</p><ul class="tags">${page.tags.map(tag=>`<li>${esc(tag)}</li>`).join('')}</ul><span class="card-action">${esc(page.action)} <span aria-hidden="true">→</span></span></div></a>`).join('\n');
+validatePages(pages);return pages.map(page=>`<a class="tool-card" data-id="${esc(page.id)}" href="${prefix}${esc(page.path)}"><div class="card-preview ${esc(page.id)}">${page.previewImage?`<img src="${prefix}${esc(page.previewImage)}" width="256" height="256" alt="">`:page.id==='church-history'?history:page.id==='global-church'||countryIds.has(page.id)?globalPreview:page.id==='us-denominations'?affiliation:page.id==='westminster'?collectionPreview:page.id==='wcf'?reader:catechismPreview(page.title)}</div><div class="card-copy"><p class="eyebrow">${esc(page.kind)}</p><h3>${esc(page.title)}</h3><p>${esc(page.description)}</p><ul class="tags">${page.tags.map(tag=>`<li>${esc(tag)}</li>`).join('')}</ul><span class="card-action">${esc(page.action)} <span aria-hidden="true">→</span></span></div></a>`).join('\n');
 }
 const tiles=tilesFor(config.pages);
 let html=page(fs.readFileSync(path.join(root,'templates/home.html'),'utf8'),{
- title:'Main Branch · Explore history. Read the sources.',description:'Main Branch is a growing collection of maps, timelines and readers for exploring Christian history and its sources.',
+ title:'Main Branch · Christian living and learning, explored differently.',description:'Explore fresh ways to live and learn as a Christian through history, foundational texts, music and data.',
  prefix:'./',skipLabel:'Skip to explorations',showBrand:true,footerContent:'<p>A work in progress, built for clear explanations and traceable sources.</p>'
 }).replace('{{tiles}}',tiles);fs.writeFileSync(path.join(root,'index.html'),html);console.log('Built landing: '+config.pages.length+' exploration tiles.');
 const collection=page(fs.readFileSync(path.join(root,'templates/westminster-standards.html'),'utf8'),{

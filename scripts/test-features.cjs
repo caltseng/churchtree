@@ -5,7 +5,8 @@ function files(folder) {return fs.readdirSync(folder).flatMap(name=>{const file=
 const publishedPages=files(root).filter(file=>file.endsWith('.html'));
 for(const file of publishedPages){
  const html=fs.readFileSync(file,'utf8'),route=path.relative(root,file).split(path.sep).join('/');
- assert.equal((html.match(/<meta property="og:site_name" content="Main Branch">/g)||[]).length,1,route+' has one site name');
+ const siteName=route==='word-made-fire/index.html'?'Word Made Fire':'Main Branch';
+ assert.equal((html.match(new RegExp(`<meta property="og:site_name" content="${siteName}">`,'g'))||[]).length,1,route+' has one site name');
  const canonical=route==='westminster/index.html'?'wcf/':route.endsWith('index.html')?route.slice(0,-10):route;
  assert.equal((html.match(/<link rel="canonical"/g)||[]).length,1,route+' has one canonical');
  assert(html.includes(`href="https://main-branch.com/${canonical}"`),route+' canonical matches its published route');
@@ -26,10 +27,19 @@ async function openAppearance(page) {
  const trigger = page.getByRole('button', {name:'Site menu', exact:true});
  assert.equal(await trigger.count(), 1);
  assert.equal(await page.getByRole('button', {name:'Appearance', exact:true}).count(), 0);
+ const about = page.locator('#site-menu').getByRole('link', {name:'About me', exact:true, includeHidden:true});
+ assert(!await about.isVisible(),'About me stays inside the closed menu');
  await trigger.click();
  const dialog = page.getByRole('dialog', {name:'Site menu', exact:true});
+ assert(await about.isVisible(),'About me is available in the shared site menu');
+ assert.equal(await about.getAttribute('href'),'https://calebtseng.com');
+ await about.focus();
+ await page.keyboard.press('Tab');
+ await page.keyboard.press('Shift+Tab');
+ assert(await about.evaluate(element=>element===document.activeElement&&getComputedStyle(element).outlineStyle!=='none'),'About me has visible keyboard focus');
  await dialog.getByRole('button', {name:'Settings', exact:true}).click();
  assert(await page.getByRole('dialog', {name:'Settings', exact:true}).getByRole('heading', {name:'Appearance'}).isVisible());
+ assert(!await about.isVisible(),'Settings keeps the main menu links hidden');
  return trigger;
 }
 async function checkSkipLink(page,size,route) {
@@ -215,10 +225,11 @@ browserTest(root,async({browser,server})=>{
   await page.reload();
   assert.equal(await page.locator('html').getAttribute('data-theme'),'parchment');
   await page.screenshot({path:path.join(output,`home-${size.width}.png`),fullPage:true});
-  assert(await page.locator('.main-branch-symbol').evaluateAll(images=>images.length>0&&images.every(img=>img.complete&&img.naturalWidth>0)));assert.match(await page.locator('link[rel=icon]').getAttribute('href'),/main-branch\.svg$/);await page.locator('.tool-card[data-id="church-history"]').click();await page.locator('#graph svg[aria-label^="Proportional timeline"]').waitFor();assert.match(page.url(),/\/church-history\/$/);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  assert(await page.locator('.main-branch-symbol').evaluateAll(images=>images.length>0&&images.every(img=>img.complete&&img.naturalWidth>0)));assert.equal(new URL(await page.locator('link[rel=icon]').getAttribute('href'),page.url()).pathname,'/assets/brand/main-branch.svg');await page.locator('.tool-card[data-id="church-history"]').click();await page.locator('#graph svg[aria-label^="Proportional timeline"]').waitFor();assert.match(page.url(),/\/church-history\/$/);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   assert.deepEqual(errors,[]);await page.close();console.log(`Landing, themes, links and logos ${size.width}px: passed`);
  }
  await context.close();
  const redirectPage=await browser.newPage();await redirectPage.goto(base+'/westminster/#section-23-3');await redirectPage.waitForURL('**/wcf/#section-23-3');assert(await redirectPage.locator('#section-23-3').isVisible());await redirectPage.close();
- for(const file of fs.readdirSync(path.join(root,'assets/brand/logos')).filter(file=>file.endsWith('.svg'))){const svg=fs.readFileSync(path.join(root,'assets/brand/logos',file),'utf8');const colors=new Set((svg.match(/#[\da-f]{6}\b/gi)||[]).map(c=>c.toLowerCase()));assert(colors.size>0&&colors.size<=3,file+' must use at most three colors');}
+ assert(!fs.existsSync(path.join(root,'assets/brand/logos')),'Design studies are not published');
+ assert.equal(fs.readFileSync(path.join(root,'assets/brand/main-branch.svg'),'utf8'),fs.readFileSync(path.join(repo,'assets/brand/logos/main-branch.svg'),'utf8'),'Selected Woodland mark stays unchanged');
 }).catch(e=>{console.error(e);process.exitCode=1;});
