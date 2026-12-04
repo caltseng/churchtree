@@ -1,0 +1,154 @@
+---
+name: word-made-fire-playlist-refresh
+description: Refresh the Word Made Fire catalog from the authoritative Suno Bible playlist by adding new recordings with owner MP3 exports, tagged GCS delivery copies, original artwork and pinned provenance. Use when asked to sync, update or refresh Word Made Fire from the Suno playlist.
+---
+
+# Word Made Fire playlist refresh
+
+Use when the [Suno Bible playlist](https://suno.com/playlist/b184ad9d-0841-4a49-822f-9f94f06e2706)
+has recordings the site lacks. This captures the workflow that delivered
+PR #152 (2026-12-04: two songs added, 14 unchanged). Read
+[the catalog guide](../../../docs/word-made-fire-catalog.md) and `AGENTS.md`
+first; they remain authoritative. To write new songs, use the
+[word-made-fire](../word-made-fire/SKILL.md) skill instead.
+
+The refresh is additive. Never re-export, re-tag or re-upload existing songs,
+edit the pinned `source-export-20261201.receipt`, or change existing GCS objects
+other than appending to `manifest.json`.
+
+## Prerequisites
+
+Confirm each before starting; locate existing installs rather than assuming PATH.
+
+- **Owner Suno sign-in.** Suno's CDN audio is not publicly downloadable, so the
+  owner's signed-in **Download → MP3** is the only valid source. Each export
+  uses one of the owner's plan downloads.
+- **Google Cloud SDK** already authenticated by the owner with object write on
+  bucket `stoked-516418-word-made-fire-media` (project `stoked-516418`). It may
+  not be on PATH; find the existing install and check `gcloud auth list`. Never
+  create credentials, service accounts or IAM changes, and never print tokens.
+- **Python 3 with Mutagen 1.47.0** (upstream commit `e38a475`), the version that
+  produced every published delivery copy. The Cloud SDK's bundled Python works
+  when no system Python exists. Do not add Python dependencies to the repo.
+- **Microsoft Edge** for browser MP3 playback checks; Playwright's bundled
+  Chromium lacks MP3 support and hangs.
+- The repository's provisioned Node checks environment (`npm run ci`). A stale
+  environment is a blocker for whoever provisions it; do not install packages
+  to work around it.
+
+Keep exports, candidates, receipts and scripts in a scratch folder outside the
+repository. Only public playback copies belong in the bucket.
+
+## 1. Compare playlist and catalog
+
+1. List the playlist. The public endpoint
+   `https://studio-api.prod.suno.com/api/playlist/<playlist-id>/?page=N` returns
+   `num_total_results` and `playlist_clips[].clip` (`id`, `title`,
+   `created_at`, `metadata.tags`, `image_large_url`). Read pages until the count
+   is reached; cross-check the signed-out playlist page if the API changes.
+2. Compare UUIDs, not titles, with `songs` in `word-made-fire/data.cjs`.
+   - New UUID: candidate addition. A replacement UUID is a new entry, not a rename.
+   - Catalog UUID missing from the playlist: **keep it**. Absence does not prove
+     deletion (Shepherd with Justice was retained in #152). Note it in the PR.
+   - Same title or passage under two UUIDs: report it; do not merge or drop either.
+3. For each new UUID, read the signed-out `https://suno.com/song/<uuid>` page.
+   Take styles from public `display_tags` or playlist labels, and the reference
+   only from lyrics that explicitly name it. Translation stays unverified.
+   Unknown values remain empty arrays.
+
+## 2. Artwork
+
+Download `https://cdn2.suno.ai/image_large_<uuid>.jpeg` to
+`assets/word-made-fire/<uuid>.jpeg` and record its URL and SHA-256 in the
+entry's `artwork`. Run `node scripts/prepare-fire-images.cjs`; commit the new
+`.webp` files and `optimized/manifest.json` with the originals. Existing outputs
+must stay byte-identical. The MP3's embedded cover normally differs from the
+site JPEG; preserve it.
+
+## 3. Owner export
+
+Ask the owner (a Needs-you question under Phalanx) to export each new song,
+either in a shared browser panel signed in to Suno or in their own browser,
+keeping Suno's default filename `<Title>.mp3` in Downloads. The in-app browser
+panel cannot hand off Windows Hello passkeys; offer **Try another way** (phone
+prompt or password) or a normal-browser download. Do other work while waiting.
+
+## 4. Prepare tagged delivery copies
+
+Copy each export unchanged to `originals/<uuid>.mp3`, then build
+`candidates/<uuid>.mp3` by rewriting only the ID3v2.4 tag (no ID3v1):
+
+- Replace `TIT2` (catalog title) and `TPE1`, `TALB`, `TPE2` with
+  `Word Made Fire`; add `TXXX:ALBUMARTIST` = `Word Made Fire`.
+- Keep every other raw frame byte-for-byte, including `APIC` and lyrics, and
+  append 4096 bytes of padding.
+- Require: bytes after the ID3 tag identical; duration, sample rate and
+  channels unchanged; exactly one unchanged `APIC`; no pre-existing
+  `TXXX:ALBUMARTIST`. Never transcode or overwrite a local file.
+
+First prove the method: re-tag an already-published original and require the
+result to equal its published delivery bytes exactly (it did for #152).
+
+Write `candidate-manifest.json` with each song's UUID, title, reference,
+expected duration, object name `songs/<uuid>/audio.mp3`, original and delivery
+SHA-256/bytes, tags, audio payload hash and artwork hashes. Then obtain an
+**independent non-author read-only review** of the originals, candidates and
+publish code that approves that exact manifest SHA-256, before any upload.
+
+## 5. Publish to GCS with generation fences
+
+Use an access token from `gcloud auth print-access-token` with the Cloud Storage
+JSON API. Append every effect to a durable local event log and receipt before
+continuing.
+
+1. Require the expected bucket project, and that `manifest.json` generation and
+   SHA-256 match `delivery.json` `publishedManifest`.
+2. For each song, upload the original export with `ifGenerationMatch=0`, then
+   replace it with the tagged copy fenced by `ifGenerationMatch` and
+   `ifMetagenerationMatch` of that exact original. Set `contentType audio/mpeg`,
+   `cacheControl public,max-age=3600`, `contentDisposition inline` and metadata
+   `suno-id`, `suno-url`, `sha256`. An unexpected existing object means stop and
+   reconcile, never overwrite.
+3. Append the new entries to the downloaded manifest (never edit existing ones)
+   and upload it fenced on its prior generation and metageneration.
+4. Anonymously verify each public URL (`?v=<delivery sha256>` for audio): exact
+   bytes and `x-goog-generation`, plus `206` ranges with exact `Content-Range`
+   at byte 0 and the midpoint. Read tags back with a native reader (Windows
+   property handler), and in Edge seek to the midpoint and confirm muted
+   playback advances. Muted checks are not listening.
+
+Retain the exact originals, candidates, before-manifest and receipts for rollback.
+
+## 6. Repository changes
+
+- `word-made-fire/data.cjs`: append each song (UUID, title, references, styles,
+  `embed: 'suno'`, `mappingEvidence` naming source and date, `artwork`) and
+  update the header comment's inventory and dates.
+- `word-made-fire/playback.json`: append original-export records (UUID,
+  `originalTitle`, bytes, sha256, audio, original `storageGeneration`) plus a
+  dated note. Keep `sourceReceipt` unchanged.
+- `word-made-fire/delivery.json`: append each delivery record (`sourceExport`,
+  `metadata`, `audio`, `artwork`, `verification`), add an `additions` entry
+  (`revision`, `candidateManifestSha256`, `sunoIds`, `preparation`,
+  `independentReview`) and update `publishedManifest` to the new generation,
+  SHA-256, bytes and verification time.
+- Replace hard-coded song counts in docs with count-free wording.
+
+`scripts/test-build-guards.cjs` rejects any playback song absent from the pinned
+receipt unless `additions` lists it with a matching `sourceExport`.
+
+## 7. Validate and deliver
+
+Run `npm run ci` and `npm run test:fire-real-media` (live GCS playback). Confirm
+`dist/word-made-fire/` shows every card with its `?v=<delivery sha256>` audio
+URL. Then follow `AGENTS.md`: commit only source inputs and open a PR to `main`
+listing new songs, retained absences, media proof and checks. Obtain any
+required independent final-head approval and merge only with green CI. After
+merge, confirm the deployed page lists the new songs.
+
+## Pitfalls
+
+- Never copy lyrics, Scripture text, audio, credentials or account data into the
+  repository, or record session-only paths as prerequisites.
+- Exports and checksums do not establish music, artwork or translation rights.
+- Titles can change; object paths and identity are keyed by UUID.
