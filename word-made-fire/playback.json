@@ -15,7 +15,8 @@
     "These hashes, byte counts and generations describe original exports, not later tagged delivery copies.",
     "Full original export and verification receipts remain in the byte-exact historical sourceReceipt above.",
     "Current titles and Scripture associations belong in data.cjs, not this source inventory.",
-    "Only public playback copies belong in this bucket; not private masters."
+    "Only public playback copies belong in this bucket; not private masters.",
+    "2026-12-04 refresh added 2 owner exports; their originals are recorded here and in the cloud manifest, not in the pinned 2026-12-01 receipt."
   ],
   "songs": [
     {
@@ -185,6 +186,30 @@
         "channels": 2
       },
       "storageGeneration": "1796150880237289"
+    },
+    {
+      "sunoId": "86a5364c-c589-4a0e-8605-7eb83da0f205",
+      "originalTitle": "The Prayer of a Righteous",
+      "bytes": 4514102,
+      "sha256": "d06a5e6b72b0aa1a3e8f1b87d8d2e745da7a685a1c61c7b80b3195e930c57a35",
+      "audio": {
+        "durationSeconds": 197.184,
+        "sampleRateHz": 48000,
+        "channels": 2
+      },
+      "storageGeneration": "1796409812894205"
+    },
+    {
+      "sunoId": "63e55571-4e77-42ac-ac9c-00b1ab22ca14",
+      "originalTitle": "Worthy Is the Lamb",
+      "bytes": 5409781,
+      "sha256": "8e67ce729a6b6cbc62ebd77a68915df8b7c73981b9c9885c6ef5dd182ce74f74",
+      "audio": {
+        "durationSeconds": 229.224,
+        "sampleRateHz": 48000,
+        "channels": 2
+      },
+      "storageGeneration": "1796409814837458"
     }
   ]
 }

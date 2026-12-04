@@ -1,5 +1,8 @@
-// Inventory/titles: owner-export manifest, 2026-12-01: 14 songs.
-// Existing style labels: signed-out playlist DOM, 2026-11-28T22:02:43.065Z.
+// Inventory/titles: owner-export manifest, 2026-12-01: 14 songs; 2 more owner
+// exports added 2026-12-04 from the refreshed playlist (15 playlist songs; the
+// omitted Shepherd with Justice is retained because absence does not prove deletion).
+// Existing style labels: signed-out playlist DOM, 2026-11-28T22:02:43.065Z;
+// new songs: signed-out playlist DOM and song pages, 2026-12-04T17:53:33.510Z.
 // Styles are public labels. References/translation mappings are owner requests,
 // supported by unique title/passage correspondence, not verified recording text.
 // Artwork: exact-song large image preloads and loaded playlist thumbnails,
@@ -312,6 +315,32 @@ module.exports = {
         sourceUrl: 'https://cdn2.suno.ai/image_large_ast_01a2347a-ba6b-70ab-a33a-2b82a2b64214.jpeg',
         sourceSongUrl: 'https://suno.com/song/f65f0acc-6ee1-4070-b582-b0b10f24f531',
         sha256: '73173e452fa71a2fa2444b6f134dbaa01543df0e7bd12327f5691de7a0e07cd1',
+      },
+    },
+    {
+      id: '86a5364c-c589-4a0e-8605-7eb83da0f205',
+      title: 'The Prayer of a Righteous',
+      references: [{ book: 'James', chapter: 5, start: 16, end: 16 }],
+      styles: ['Electro-pop'],
+      embed: 'suno',
+      mappingEvidence:
+        'Suno song-page lyrics explicitly identify James 5:16, viewed signed-out 2026-12-04. Playlist style label: Electro-pop. Translation unverified; not mapped to an owner request in the original brief.',
+      artwork: {
+        sourceUrl: 'https://cdn2.suno.ai/image_large_86a5364c-c589-4a0e-8605-7eb83da0f205.jpeg',
+        sha256: '41517bcb965bc567208d328fc7202d96ab9db686f1ca28a241872a15b6b1597e',
+      },
+    },
+    {
+      id: '63e55571-4e77-42ac-ac9c-00b1ab22ca14',
+      title: 'Worthy Is the Lamb',
+      references: [{ book: 'Revelation', chapter: 5, start: 11, end: 14 }],
+      styles: ['K-pop', 'electro-pop', 'theatrical'],
+      embed: 'suno',
+      mappingEvidence:
+        'Suno song-page lyrics explicitly identify Revelation 5:11-14, viewed signed-out 2026-12-04. Song style labels: K-pop, electro-pop, theatrical. Translation unverified; not mapped to an owner request in the original brief.',
+      artwork: {
+        sourceUrl: 'https://cdn2.suno.ai/image_large_63e55571-4e77-42ac-ac9c-00b1ab22ca14.jpeg',
+        sha256: '3c0b40d2cb4f93b8874a6bc67dcc0a098105ed34bebd08b3cf8d4125d1618d2e',
       },
     },
   ],

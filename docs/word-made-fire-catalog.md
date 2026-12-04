@@ -70,12 +70,14 @@ keyboard focus and playback. Commit source inputs and builders, not `dist/`.
 
 ## Download metadata
 
-`delivery.json` separately pins all 14 published tagged copies and original
+`delivery.json` separately pins every published tagged copy and original
 hashes/bytes/generations. Embedded Title matches the current UUID's catalog/Suno
 title; Artist, Album and Album Artist are **Word Made Fire** (`TPE2` and
-`TXXX:ALBUMARTIST`). Post-ID3 audio bytes, durations, lyrics and 12 embedded
+`TXXX:ALBUMARTIST`). Post-ID3 audio bytes, durations, lyrics and embedded
 covers are unchanged; only the two obsolete cross covers use exact approved
-replacement JPEGs. Source exports and their historical receipt remain immutable.
+replacement JPEGs. Source exports and their historical receipt remain immutable;
+later owner exports are appended to `playback.json` and listed under
+`delivery.json` `additions`.
 
 Player and Open MP3 URLs append `?v=<full delivery SHA-256>` to stable UUID paths
 to bypass cached originals. Publish reviewed bytes with fresh object/manifest
