@@ -14,6 +14,16 @@ const catalog = require('../word-made-fire/catalog.js');
 const sourceReceipt = JSON.parse(fs.readFileSync(path.join(root, fireData.playback.sourceReceipt.file), 'utf8'));
 for (const recording of fireData.playback.songs) {
   const original = sourceReceipt.songs.find((song) => song.sunoId === recording.sunoId);
+  if (!original) {
+    const delivered = fireData.delivery.songs.find((song) => song.sunoId === recording.sunoId);
+    assert(
+      fireData.delivery.additions?.some((addition) => addition.sunoIds.includes(recording.sunoId)),
+      'Later export must be a recorded addition: ' + recording.sunoId,
+    );
+    for (const field of ['sha256', 'bytes', 'storageGeneration'])
+      assert.equal(delivered.sourceExport[field], recording[field], 'Added export ' + field + ': ' + recording.sunoId);
+    continue;
+  }
   for (const field of ['originalTitle', 'sha256', 'bytes', 'storageGeneration'])
     assert.equal(recording[field], original[field], 'Original export ' + field + ': ' + recording.sunoId);
   for (const field of ['durationSeconds', 'sampleRateHz', 'channels'])

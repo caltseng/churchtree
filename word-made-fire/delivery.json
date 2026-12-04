@@ -8,10 +8,10 @@
   "candidateManifestSha256": "da6e3a413b9fb4a0658750f2683bfa3de8efe08d9889662b1e38e7f96e4667a7",
   "publishedManifest": {
     "url": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/manifest.json",
-    "generation": "1796221732812054",
-    "sha256": "60d65c43680b93e9488acfa6a2d9436ef181580fcdf85af19c551bce70fdf7c9",
-    "bytes": 55662,
-    "verifiedAt": "2026-12-02T14:30:48.849Z"
+    "generation": "1796409816382499",
+    "sha256": "c4003b5e0f67c68bfe3705ad8236ca11a27235f04ba469168d17a9a632ebbbf7",
+    "bytes": 63624,
+    "verifiedAt": "2026-12-04T18:43:36.816Z"
   },
   "preparation": {
     "tool": "Mutagen 1.47.0",
@@ -846,6 +846,136 @@
           "verifiedAt": "2026-12-02T14:31:14.074Z"
         }
       }
+    },
+    {
+      "sunoId": "86a5364c-c589-4a0e-8605-7eb83da0f205",
+      "title": "The Prayer of a Righteous",
+      "sha256": "522751cf9fb6ed1f44c40e63b4bcdc1ebffa36319c3b845f07e5072be08603ce",
+      "bytes": 4518292,
+      "storageGeneration": "1796409813782276",
+      "sourceExport": {
+        "sha256": "d06a5e6b72b0aa1a3e8f1b87d8d2e745da7a685a1c61c7b80b3195e930c57a35",
+        "bytes": 4514102,
+        "storageGeneration": "1796409812894205"
+      },
+      "metadata": {
+        "title": "The Prayer of a Righteous",
+        "artist": "Word Made Fire",
+        "album": "Word Made Fire",
+        "albumArtist": "Word Made Fire",
+        "albumArtistCompatibility": "TPE2 and TXXX:ALBUMARTIST",
+        "id3Version": "2.4"
+      },
+      "audio": {
+        "sha256": "dd0e2b12715bdc42713bf18bcf1bc07668221e73ec781e7f8d2877558198b9c0",
+        "bytes": 4480992,
+        "durationSeconds": 197.184,
+        "sampleRateHz": 48000,
+        "channels": 2,
+        "byteExactAfterId3": true
+      },
+      "artwork": {
+        "action": "preserved",
+        "originalEmbeddedSha256": "7ee883f295b837c6d117c9001e2c6660d14c67a08dc507a3c85ac25223a5116e",
+        "deliveryEmbeddedSha256": "7ee883f295b837c6d117c9001e2c6660d14c67a08dc507a3c85ac25223a5116e",
+        "approvedSiteSha256": "41517bcb965bc567208d328fc7202d96ab9db686f1ca28a241872a15b6b1597e",
+        "approvedSourceUrl": "https://cdn2.suno.ai/image_large_86a5364c-c589-4a0e-8605-7eb83da0f205.jpeg"
+      },
+      "verification": {
+        "verifiedAt": "2026-12-04T18:43:34",
+        "anonymousGetStatus": 200,
+        "contentType": "audio/mpeg",
+        "cacheControl": "public,max-age=3600",
+        "ranges": [
+          {
+            "status": 206,
+            "contentRange": "bytes 0-1023/4518292"
+          },
+          {
+            "status": 206,
+            "contentRange": "bytes 2259146-2260169/4518292"
+          }
+        ],
+        "externalTagReader": "Windows media property handler",
+        "nativeDuration100ns": 1971840000,
+        "browser": {
+          "durationSeconds": 197.2,
+          "seekedToSeconds": 98.6,
+          "mutedPlaybackAdvanced": true,
+          "verifiedAt": "2026-12-04T18:47:32.546Z"
+        }
+      }
+    },
+    {
+      "sunoId": "63e55571-4e77-42ac-ac9c-00b1ab22ca14",
+      "title": "Worthy Is the Lamb",
+      "sha256": "eb7264447c09868c068ff7ded178d03724d68223786c99a337fb7dfbd05d6a99",
+      "bytes": 5413971,
+      "storageGeneration": "1796409815763457",
+      "sourceExport": {
+        "sha256": "8e67ce729a6b6cbc62ebd77a68915df8b7c73981b9c9885c6ef5dd182ce74f74",
+        "bytes": 5409781,
+        "storageGeneration": "1796409814837458"
+      },
+      "metadata": {
+        "title": "Worthy Is the Lamb",
+        "artist": "Word Made Fire",
+        "album": "Word Made Fire",
+        "albumArtist": "Word Made Fire",
+        "albumArtistCompatibility": "TPE2 and TXXX:ALBUMARTIST",
+        "id3Version": "2.4"
+      },
+      "audio": {
+        "sha256": "c2325474bf388936318433d5dcab9a9e3531b3687f6bd02278a68dcb71f9ab91",
+        "bytes": 5384352,
+        "durationSeconds": 229.224,
+        "sampleRateHz": 48000,
+        "channels": 2,
+        "byteExactAfterId3": true
+      },
+      "artwork": {
+        "action": "preserved",
+        "originalEmbeddedSha256": "1b1d221fcd46e5726b76b32038ddabdcd6e47a711f9916e34dadf8d1e44a6c71",
+        "deliveryEmbeddedSha256": "1b1d221fcd46e5726b76b32038ddabdcd6e47a711f9916e34dadf8d1e44a6c71",
+        "approvedSiteSha256": "3c0b40d2cb4f93b8874a6bc67dcc0a098105ed34bebd08b3cf8d4125d1618d2e",
+        "approvedSourceUrl": "https://cdn2.suno.ai/image_large_63e55571-4e77-42ac-ac9c-00b1ab22ca14.jpeg"
+      },
+      "verification": {
+        "verifiedAt": "2026-12-04T18:43:36",
+        "anonymousGetStatus": 200,
+        "contentType": "audio/mpeg",
+        "cacheControl": "public,max-age=3600",
+        "ranges": [
+          {
+            "status": 206,
+            "contentRange": "bytes 0-1023/5413971"
+          },
+          {
+            "status": 206,
+            "contentRange": "bytes 2706985-2708008/5413971"
+          }
+        ],
+        "externalTagReader": "Windows media property handler",
+        "nativeDuration100ns": 2292240000,
+        "browser": {
+          "durationSeconds": 229.2,
+          "seekedToSeconds": 114.6,
+          "mutedPlaybackAdvanced": true,
+          "verifiedAt": "2026-12-04T18:47:34.831Z"
+        }
+      }
+    }
+  ],
+  "additions": [
+    {
+      "revision": "playlist-refresh-20261204",
+      "candidateManifestSha256": "bcd7b8035030919217b06263e84af3858bd32de71c2201f26b3e215b03e1b7c7",
+      "sunoIds": [
+        "86a5364c-c589-4a0e-8605-7eb83da0f205",
+        "63e55571-4e77-42ac-ac9c-00b1ab22ca14"
+      ],
+      "preparation": "Same Mutagen 1.47.0 tag-only method; embedded covers preserved.",
+      "independentReview": "Non-author code-review agent wmf-candidate-review APPROVED candidate manifest bcd7b8035030919217b06263e84af3858bd32de71c2201f26b3e215b03e1b7c7"
     }
   ]
 }
