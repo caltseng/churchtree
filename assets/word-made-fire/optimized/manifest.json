@@ -147,13 +147,6 @@
       "source": "assets/word-made-fire/f814a483-a16c-4887-a2a4-94ab11e40ed2.jpeg",
       "sourceSha256": "7537c2f3d4939b25f7ff7eb0fd88eb359b54761a4d6ea0b261172cca4e52a988"
     },
-    "a82c25d3-d734-40e0-8ad9-292a1f9b0668": {
-      "file": "assets/word-made-fire/optimized/a82c25d3-d734-40e0-8ad9-292a1f9b0668.webp",
-      "sha256": "78a36dc0543b75d4a5662a43045830cbc589d345ffd77ccf66cdfc223b4eb551",
-      "bytes": 20440,
-      "source": "assets/word-made-fire/a82c25d3-d734-40e0-8ad9-292a1f9b0668.jpeg",
-      "sourceSha256": "c596b04b9a37ac57b8e981736d82c0ffaa51c98819c2d63ee4e82ad0fda1a80f"
-    },
     "dfea823a-2f75-4aca-ad33-228c14ccadd8": {
       "file": "assets/word-made-fire/optimized/dfea823a-2f75-4aca-ad33-228c14ccadd8.webp",
       "sha256": "c2005429ee84fedcd010c6317ba30f37a2200c3e2f086438e7a306d334c91b09",
@@ -209,6 +202,27 @@
       "bytes": 5852,
       "source": "assets/word-made-fire/63e55571-4e77-42ac-ac9c-00b1ab22ca14.jpeg",
       "sourceSha256": "3c0b40d2cb4f93b8874a6bc67dcc0a098105ed34bebd08b3cf8d4125d1618d2e"
+    },
+    "801c5fd5-df0a-42be-a9ff-6746918205e1": {
+      "file": "assets/word-made-fire/optimized/801c5fd5-df0a-42be-a9ff-6746918205e1.webp",
+      "sha256": "a5a39496160524496f8ceecd08a952816f1497eb3adcbdbb84e26835acc941fe",
+      "bytes": 7940,
+      "source": "assets/word-made-fire/801c5fd5-df0a-42be-a9ff-6746918205e1.jpeg",
+      "sourceSha256": "35c9be0b8abeabb6dd4ff2bd4fa3b8813fd484610541d236863cc990b0072b48"
+    },
+    "19c05d47-42b7-481a-b38a-a26e930aa5aa": {
+      "file": "assets/word-made-fire/optimized/19c05d47-42b7-481a-b38a-a26e930aa5aa.webp",
+      "sha256": "6d88a89f478ecf0e4b2d7082266d90e7169487822aadfaeda95ffb32d7771269",
+      "bytes": 13782,
+      "source": "assets/word-made-fire/19c05d47-42b7-481a-b38a-a26e930aa5aa.jpeg",
+      "sourceSha256": "f98786dc3f147ecdb7a52e854ce9f4ec9c3769d3b3a8004231cad34df6408b0c"
+    },
+    "3bf84a69-c6e1-4c6b-8324-10f742bbbfab": {
+      "file": "assets/word-made-fire/optimized/3bf84a69-c6e1-4c6b-8324-10f742bbbfab.webp",
+      "sha256": "04365f61ad70468866232f02e6ea5e15335634da6b6c7e839887381fe27d848a",
+      "bytes": 11972,
+      "source": "assets/word-made-fire/3bf84a69-c6e1-4c6b-8324-10f742bbbfab.jpeg",
+      "sourceSha256": "5bb71ce937c7dfde4736a8f51007b9fb44c3387e94d4920a468ddb60e480d20e"
     }
   }
 }

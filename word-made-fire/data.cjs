@@ -1,8 +1,9 @@
 // Inventory/titles: owner-export manifest, 2026-12-01: 14 songs; 2 more owner
-// exports added 2026-12-04 from the refreshed playlist (15 playlist songs; the
-// omitted Shepherd with Justice is retained because absence does not prove deletion).
+// exports added 2026-12-04 from the refreshed playlist. 2026-12-05 sync with the
+// playlist (authoritative): 3 owner exports added and Shepherd with Justice
+// (a82c25d3) removed because it left the playlist.
 // Existing style labels: signed-out playlist DOM, 2026-11-28T22:02:43.065Z;
-// new songs: signed-out playlist DOM and song pages, 2026-12-04T17:53:33.510Z.
+// later songs: signed-out playlist API and song pages, 2026-12-04 and 2026-12-05.
 // Styles are public labels. References/translation mappings are owner requests,
 // supported by unique title/passage correspondence, not verified recording text.
 // Artwork: exact-song large image preloads and loaded playlist thumbnails,
@@ -220,20 +221,6 @@ module.exports = {
       },
     },
     {
-      id: 'a82c25d3-d734-40e0-8ad9-292a1f9b0668',
-      title: 'Shepherd with Justice',
-      references: [{ book: 'Ezekiel', chapter: 34, start: 15, end: 16 }],
-      styles: ['electronic dance-pop'],
-      embed: 'suno',
-      requestId: 10,
-      mappingEvidence:
-        'Requested passage: Ezekiel 34:15-16. Shepherding with justice uniquely corresponds to the Search for the Lost request and playful dance-pop brief. Recording text and translation unverified.',
-      artwork: {
-        sourceUrl: 'https://cdn2.suno.ai/image_large_a82c25d3-d734-40e0-8ad9-292a1f9b0668.jpeg',
-        sha256: 'c596b04b9a37ac57b8e981736d82c0ffaa51c98819c2d63ee4e82ad0fda1a80f',
-      },
-    },
-    {
       id: 'dfea823a-2f75-4aca-ad33-228c14ccadd8',
       title: 'Sow in Peace',
       references: [{ book: 'James', chapter: 3, start: 16, end: 18 }],
@@ -297,7 +284,7 @@ module.exports = {
       embed: 'suno',
       requestId: 10,
       mappingEvidence:
-        'Extended Shepherd title and public dance-pop style correspond to the same unique shepherd request, Ezekiel 34:15-16, as Shepherd with Justice. This is an association with the original brief, not verified recording text or translation.',
+        'Extended Shepherd title and public dance-pop style correspond to the same unique shepherd request, Ezekiel 34:15-16, as the earlier Shepherd with Justice recording (a82c25d3, removed 2026-12-05 after leaving the playlist). This is an association with the original brief, not verified recording text or translation.',
       artwork: {
         sourceUrl: 'https://cdn2.suno.ai/image_large_2ff7e852-3ff0-45a6-a8ac-5e8ee726c12a.jpeg',
         sha256: '00cb8d4dd0ef3b602f4e5f4e2ad486e06491b4ac8a9d934985f9a58c4146f3e4',
@@ -341,6 +328,45 @@ module.exports = {
       artwork: {
         sourceUrl: 'https://cdn2.suno.ai/image_large_63e55571-4e77-42ac-ac9c-00b1ab22ca14.jpeg',
         sha256: '3c0b40d2cb4f93b8874a6bc67dcc0a098105ed34bebd08b3cf8d4125d1618d2e',
+      },
+    },
+    {
+      id: '801c5fd5-df0a-42be-a9ff-6746918205e1',
+      title: 'Worthy Is The Lamb',
+      references: [{ book: 'Revelation', chapter: 5, start: 11, end: 14 }],
+      styles: ['alternative pop', 'electro-pop', 'cinematic'],
+      embed: 'suno',
+      mappingEvidence:
+        'Suno song-page lyrics explicitly identify Revelation 5:11-14, viewed signed-out 2026-12-05. Song style labels: alternative pop, electro-pop, cinematic. A separate recording from 63e55571 with a near-identical title; both are on the playlist. Translation unverified; not mapped to an owner request in the original brief.',
+      artwork: {
+        sourceUrl: 'https://cdn2.suno.ai/image_large_801c5fd5-df0a-42be-a9ff-6746918205e1.jpeg',
+        sha256: '35c9be0b8abeabb6dd4ff2bd4fa3b8813fd484610541d236863cc990b0072b48',
+      },
+    },
+    {
+      id: '19c05d47-42b7-481a-b38a-a26e930aa5aa',
+      title: 'Rooted and Built Up in Him',
+      references: [{ book: 'Colossians', chapter: 2, start: 6, end: 8 }],
+      styles: ['electro-R&B', 'electronic hip-hop', 'dance-pop'],
+      embed: 'suno',
+      mappingEvidence:
+        'Suno song-page lyrics explicitly identify Colossians 2:6-8, viewed signed-out 2026-12-05. Playlist style labels: electro-R&B, electronic hip-hop, dance-pop. Translation unverified; not mapped to an owner request in the original brief.',
+      artwork: {
+        sourceUrl: 'https://cdn2.suno.ai/image_large_19c05d47-42b7-481a-b38a-a26e930aa5aa.jpeg',
+        sha256: 'f98786dc3f147ecdb7a52e854ce9f4ec9c3769d3b3a8004231cad34df6408b0c',
+      },
+    },
+    {
+      id: '3bf84a69-c6e1-4c6b-8324-10f742bbbfab',
+      title: 'Deuteronomy 31',
+      references: [{ book: 'Deuteronomy', chapter: 31, start: 8, end: 8 }],
+      styles: [],
+      embed: 'suno',
+      mappingEvidence:
+        'Suno song-page lyrics explicitly identify Deuteronomy 31:8, viewed signed-out 2026-12-05. No public style labels were shown. Translation unverified; not mapped to an owner request in the original brief.',
+      artwork: {
+        sourceUrl: 'https://cdn2.suno.ai/image_large_3bf84a69-c6e1-4c6b-8324-10f742bbbfab.jpeg',
+        sha256: '5bb71ce937c7dfde4736a8f51007b9fb44c3387e94d4920a468ddb60e480d20e',
       },
     },
   ],

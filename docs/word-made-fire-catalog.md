@@ -2,8 +2,8 @@
 
 Edit `word-made-fire/data.cjs`, not generated pages or bundles. For creating
 lyrics and style prompts, use the [Word Made Fire skill](../.agents/skills/word-made-fire/SKILL.md).
-To add new recordings from the Suno Bible playlist, follow the
-[playlist refresh skill](../.agents/skills/word-made-fire-playlist-refresh/SKILL.md).
+To sync with the Suno Bible playlist (add new recordings, remove absent ones),
+follow the [playlist refresh skill](../.agents/skills/word-made-fire-playlist-refresh/SKILL.md).
 For music and lyric videos, follow the
 [video production guide](word-made-fire-video-production.md).
 
@@ -12,8 +12,10 @@ For music and lyric videos, follow the
 1. Check the actual public recording and the approved
    [Bible playlist](https://suno.com/playlist/b184ad9d-0841-4a49-822f-9f94f06e2706).
    Record the exact Suno UUID, title and public style labels. A replacement UUID
-   is a different entry, not a rename; absence from the playlist does not prove
-   deletion from Suno. The catalog is a local snapshot, not an automatic sync.
+   is a different entry, not a rename. The playlist is authoritative: a catalog
+   UUID absent from a complete playlist listing is removed (owner decision,
+   2026-12-05), with its bucket objects retained for rollback. Syncs are run
+   manually, not automatically.
 2. Set `references` and `styles` only from confirmed evidence; use empty arrays
    for unknown values. A reference has the full canonical `book` name, a positive
    `chapter` and inclusive positive verse `start`/`end` (both `null` for a whole
@@ -81,7 +83,9 @@ title; Artist, Album and Album Artist are **Word Made Fire** (`TPE2` and
 covers are unchanged; only the two obsolete cross covers use exact approved
 replacement JPEGs. Source exports and their historical receipt remain immutable;
 later owner exports are appended to `playback.json` and listed under
-`delivery.json` `additions`.
+`delivery.json` `additions`. Removed songs leave `songs` in `data.cjs`,
+`playback.json` and `delivery.json` and the published manifest, and are listed
+under `delivery.json` `removals` with their retained object generations.
 
 Player and Open MP3 URLs append `?v=<full delivery SHA-256>` to stable UUID paths
 to bypass cached originals. Publish reviewed bytes with fresh object/manifest

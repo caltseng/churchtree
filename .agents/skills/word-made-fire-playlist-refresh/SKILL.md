@@ -1,20 +1,22 @@
 ---
 name: word-made-fire-playlist-refresh
-description: Refresh the Word Made Fire catalog from the authoritative Suno Bible playlist by adding new recordings with owner MP3 exports, tagged GCS delivery copies, original artwork and pinned provenance. Use when asked to sync, update or refresh Word Made Fire from the Suno playlist.
+description: Sync the Word Made Fire catalog with the authoritative Suno Bible playlist, adding new recordings (owner MP3 exports, tagged GCS delivery copies, original artwork, pinned provenance) and removing songs no longer on the playlist. Use when asked to sync, update or refresh Word Made Fire from the Suno playlist.
 ---
 
 # Word Made Fire playlist refresh
 
 Use when the [Suno Bible playlist](https://suno.com/playlist/b184ad9d-0841-4a49-822f-9f94f06e2706)
-has recordings the site lacks. This captures the workflow that delivered
-PR #152 (2026-12-04: two songs added, 14 unchanged). Read
-[the catalog guide](../../../docs/word-made-fire-catalog.md) and `AGENTS.md`
+and the site differ. This captures the workflows that delivered PR #152
+(2026-12-04: additions only) and the 2026-12-05 sync (additions and a removal).
+Read [the catalog guide](../../../docs/word-made-fire-catalog.md) and `AGENTS.md`
 first; they remain authoritative. To write new songs, use the
 [word-made-fire](../word-made-fire/SKILL.md) skill instead.
 
-The refresh is additive. Never re-export, re-tag or re-upload existing songs,
-edit the pinned `source-export-20261201.receipt`, or change existing GCS objects
-other than appending to `manifest.json`.
+The playlist is authoritative: the site shows exactly its UUIDs. Never re-export,
+re-tag or re-upload existing songs, edit the pinned
+`source-export-20261201.receipt`, or change or delete existing GCS objects;
+`manifest.json` is the only object rewritten (appending additions, dropping
+removals).
 
 ## Prerequisites
 
@@ -48,9 +50,12 @@ repository. Only public playback copies belong in the bucket.
    is reached; cross-check the signed-out playlist page if the API changes.
 2. Compare UUIDs, not titles, with `songs` in `word-made-fire/data.cjs`.
    - New UUID: candidate addition. A replacement UUID is a new entry, not a rename.
-   - Catalog UUID missing from the playlist: **keep it**. Absence does not prove
-     deletion (Shepherd with Justice was retained in #152). Note it in the PR.
+   - Catalog UUID missing from the playlist: **remove it** (owner decision,
+     2026-12-05; this reverses the earlier keep-absences rule). See
+     [Removals](#removals). Only remove after reading every page to the reported
+     total; a failed or partial listing is not evidence of absence.
    - Same title or passage under two UUIDs: report it; do not merge or drop either.
+   - Report added UUIDs, removed UUIDs and the unchanged count in the PR.
 3. For each new UUID, read the signed-out `https://suno.com/song/<uuid>` page.
    Take styles from public `display_tags` or playlist labels, and the reference
    only from lyrics that explicitly name it. Translation stays unverified.
@@ -109,8 +114,9 @@ continuing.
    `cacheControl public,max-age=3600`, `contentDisposition inline` and metadata
    `suno-id`, `suno-url`, `sha256`. An unexpected existing object means stop and
    reconcile, never overwrite.
-3. Append the new entries to the downloaded manifest (never edit existing ones)
-   and upload it fenced on its prior generation and metageneration.
+3. Append the new entries to the downloaded manifest and drop removed UUIDs'
+   entries (never edit other existing ones), then upload it fenced on its prior
+   generation and metageneration. Keep each dropped entry in the local receipt.
 4. Anonymously verify each public URL (`?v=<delivery sha256>` for audio): exact
    bytes and `x-goog-generation`, plus `206` ranges with exact `Content-Range`
    at byte 0 and the midpoint. Read tags back with a native reader (Windows
@@ -134,6 +140,22 @@ Retain the exact originals, candidates, before-manifest and receipts for rollbac
   SHA-256, bytes and verification time.
 - Replace hard-coded song counts in docs with count-free wording.
 
+### Removals
+
+For each catalog UUID absent from the playlist:
+
+- Delete its `songs` entry from `data.cjs` (keep its owner `requests`; fix any
+  other entry's `mappingEvidence` that names it), its `playback.json` and
+  `delivery.json` `songs` records, its `assets/word-made-fire/<uuid>.jpeg`,
+  optimized `.webp` and `optimized/manifest.json` cover. Git history retains them.
+- Add a `delivery.json` `removals` entry (`revision`, `sunoIds`, `reason`,
+  `playlistCheckedAt`, `retainedObjects` with object name and generation).
+- Drop it from the published `manifest.json` as in step 5.3. **Never delete
+  its bucket objects**; list them in the PR for rollback. Rollback restores the
+  removed records from Git and the before-manifest against the new generation.
+- Its original export stays in the pinned receipt; the build guard only checks
+  receipt entries that remain in `playback.json`.
+
 `scripts/test-build-guards.cjs` rejects any playback song absent from the pinned
 receipt unless `additions` lists it with a matching `sourceExport`.
 
@@ -141,10 +163,11 @@ receipt unless `additions` lists it with a matching `sourceExport`.
 
 Run `npm run ci` and `npm run test:fire-real-media` (live GCS playback). Confirm
 `dist/word-made-fire/` shows every card with its `?v=<delivery sha256>` audio
-URL. Then follow `AGENTS.md`: commit only source inputs and open a PR to `main`
-listing new songs, retained absences, media proof and checks. Obtain any
+URL and no card for a removed UUID. Then follow `AGENTS.md`: commit only source
+inputs and open a PR to `main` listing added and removed UUIDs, the unchanged
+count, retained bucket objects, media proof and checks. Obtain any
 required independent final-head approval and merge only with green CI. After
-merge, confirm the deployed page lists the new songs.
+merge, confirm the deployed page lists exactly the playlist's songs.
 
 ## Pitfalls
 

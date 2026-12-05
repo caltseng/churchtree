@@ -8,10 +8,10 @@
   "candidateManifestSha256": "da6e3a413b9fb4a0658750f2683bfa3de8efe08d9889662b1e38e7f96e4667a7",
   "publishedManifest": {
     "url": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/manifest.json",
-    "generation": "1796409816382499",
-    "sha256": "c4003b5e0f67c68bfe3705ad8236ca11a27235f04ba469168d17a9a632ebbbf7",
-    "bytes": 63624,
-    "verifiedAt": "2026-12-04T18:43:36.816Z"
+    "generation": "1796511028078738",
+    "sha256": "2cc715718fa8e7008661cbac40d38e3eccf238bc89bc912c8464e65d5e23e07a",
+    "bytes": 71807,
+    "verifiedAt": "2026-12-05T22:50:28Z"
   },
   "preparation": {
     "tool": "Mutagen 1.47.0",
@@ -431,65 +431,6 @@
           "seekedToSeconds": 85.58,
           "mutedPlaybackAdvanced": true,
           "verifiedAt": "2026-12-02T14:31:11.073Z"
-        }
-      }
-    },
-    {
-      "sunoId": "a82c25d3-d734-40e0-8ad9-292a1f9b0668",
-      "title": "Shepherd with Justice",
-      "sha256": "c61c6bfc36dbb5ca577a319f0cc346fdb9c2bc7134246f2f7ee08f476f3be24a",
-      "bytes": 2206294,
-      "storageGeneration": "1796221727863277",
-      "sourceExport": {
-        "sha256": "c64d8140a08f07e43a3d4c546f2b49dfc43031fd7e0c9a20f1efab8fce4b507d",
-        "bytes": 2202104,
-        "storageGeneration": "1796150773283364"
-      },
-      "metadata": {
-        "title": "Shepherd with Justice",
-        "artist": "Word Made Fire",
-        "album": "Word Made Fire",
-        "albumArtist": "Word Made Fire",
-        "albumArtistCompatibility": "TPE2 and TXXX:ALBUMARTIST",
-        "id3Version": "2.4"
-      },
-      "audio": {
-        "sha256": "1242789bc43e8cb2b4d9f024e2f289ac4b689ef882f364cdc7523f1bb84bc6c7",
-        "bytes": 2164368,
-        "durationSeconds": 91.56,
-        "sampleRateHz": 48000,
-        "channels": 2,
-        "byteExactAfterId3": true
-      },
-      "artwork": {
-        "action": "preserved",
-        "originalEmbeddedSha256": "635fca149e74ed24878fd40b39ec5330f35b4a39df2aa77a4ee8a469eb6b5470",
-        "deliveryEmbeddedSha256": "635fca149e74ed24878fd40b39ec5330f35b4a39df2aa77a4ee8a469eb6b5470",
-        "approvedSiteSha256": "c596b04b9a37ac57b8e981736d82c0ffaa51c98819c2d63ee4e82ad0fda1a80f",
-        "approvedSourceUrl": "https://cdn2.suno.ai/image_large_a82c25d3-d734-40e0-8ad9-292a1f9b0668.jpeg"
-      },
-      "verification": {
-        "verifiedAt": "2026-12-02T14:30:47.659Z",
-        "anonymousGetStatus": 200,
-        "contentType": "audio/mpeg",
-        "cacheControl": "public,max-age=3600",
-        "ranges": [
-          {
-            "status": 206,
-            "contentRange": "bytes 0-1023/2206294"
-          },
-          {
-            "status": 206,
-            "contentRange": "bytes 1103147-1104170/2206294"
-          }
-        ],
-        "externalTagReader": "Windows media property handler",
-        "nativeDuration100ns": 915600000,
-        "browser": {
-          "durationSeconds": 91.52,
-          "seekedToSeconds": 45.76,
-          "mutedPlaybackAdvanced": true,
-          "verifiedAt": "2026-12-02T14:31:11.684Z"
         }
       }
     },
@@ -964,6 +905,183 @@
           "verifiedAt": "2026-12-04T18:47:34.831Z"
         }
       }
+    },
+    {
+      "sunoId": "801c5fd5-df0a-42be-a9ff-6746918205e1",
+      "title": "Worthy Is The Lamb",
+      "sha256": "ab0b915e826ba9c0e7f822b75077dddc71d036bef9d533b3703b7532a03da9e3",
+      "bytes": 4359417,
+      "storageGeneration": "1796511022575110",
+      "sourceExport": {
+        "sha256": "876f49a0b683fbda8f6a35b9db159927a483be47fce6c19cfde1e35af1201229",
+        "bytes": 4355227,
+        "storageGeneration": "1796511021390987"
+      },
+      "metadata": {
+        "title": "Worthy Is The Lamb",
+        "artist": "Word Made Fire",
+        "album": "Word Made Fire",
+        "albumArtist": "Word Made Fire",
+        "albumArtistCompatibility": "TPE2 and TXXX:ALBUMARTIST",
+        "id3Version": "2.4"
+      },
+      "audio": {
+        "sha256": "aaf53c942a7fafcffa14cab87ebe1a1471691a516ad680b20e8c7f9a03e99913",
+        "bytes": 4327728,
+        "durationSeconds": 193.632,
+        "sampleRateHz": 48000,
+        "channels": 2,
+        "byteExactAfterId3": true
+      },
+      "artwork": {
+        "action": "preserved",
+        "originalEmbeddedSha256": "c7401a58a43cd0e0b5dd3642443b3b8413a0cb38ac5a14f257746776431a82d6",
+        "deliveryEmbeddedSha256": "c7401a58a43cd0e0b5dd3642443b3b8413a0cb38ac5a14f257746776431a82d6",
+        "approvedSiteSha256": "35c9be0b8abeabb6dd4ff2bd4fa3b8813fd484610541d236863cc990b0072b48",
+        "approvedSourceUrl": "https://cdn2.suno.ai/image_large_801c5fd5-df0a-42be-a9ff-6746918205e1.jpeg"
+      },
+      "verification": {
+        "verifiedAt": "2026-12-05T22:50:23Z",
+        "anonymousGetStatus": 200,
+        "contentType": "audio/mpeg",
+        "cacheControl": "public,max-age=3600",
+        "ranges": [
+          {
+            "status": 206,
+            "contentRange": "bytes 0-1023/4359417"
+          },
+          {
+            "status": 206,
+            "contentRange": "bytes 2179708-2180731/4359417"
+          }
+        ],
+        "externalTagReader": "Windows media property handler",
+        "nativeDuration100ns": 1936320000,
+        "browser": {
+          "durationSeconds": 193.6,
+          "seekedToSeconds": 96.8,
+          "mutedPlaybackAdvanced": true,
+          "verifiedAt": "2026-12-05T22:55:36.132Z"
+        }
+      }
+    },
+    {
+      "sunoId": "19c05d47-42b7-481a-b38a-a26e930aa5aa",
+      "title": "Rooted and Built Up in Him",
+      "sha256": "751cd4bc96dae9dacb6982b0d7980f0ba5fd5d88d80adc99ca8733b147df6c3e",
+      "bytes": 3460834,
+      "storageGeneration": "1796511024633124",
+      "sourceExport": {
+        "sha256": "8c2596aac6ccdcaed6b1e4e5341714f3667da5a3ca469700ee3b098ac0e4d60c",
+        "bytes": 3456644,
+        "storageGeneration": "1796511023725332"
+      },
+      "metadata": {
+        "title": "Rooted and Built Up in Him",
+        "artist": "Word Made Fire",
+        "album": "Word Made Fire",
+        "albumArtist": "Word Made Fire",
+        "albumArtistCompatibility": "TPE2 and TXXX:ALBUMARTIST",
+        "id3Version": "2.4"
+      },
+      "audio": {
+        "sha256": "3498ceb0c7e1b6e8950b92a26c7c82fc6708bb266a812448eab738dba04e27ee",
+        "bytes": 3423696,
+        "durationSeconds": 145.992,
+        "sampleRateHz": 48000,
+        "channels": 2,
+        "byteExactAfterId3": true
+      },
+      "artwork": {
+        "action": "preserved",
+        "originalEmbeddedSha256": "89a612b0d5669109f221df94009d4dba297e54b5f60bdd83d7c328ebed7867fb",
+        "deliveryEmbeddedSha256": "89a612b0d5669109f221df94009d4dba297e54b5f60bdd83d7c328ebed7867fb",
+        "approvedSiteSha256": "f98786dc3f147ecdb7a52e854ce9f4ec9c3769d3b3a8004231cad34df6408b0c",
+        "approvedSourceUrl": "https://cdn2.suno.ai/image_large_19c05d47-42b7-481a-b38a-a26e930aa5aa.jpeg"
+      },
+      "verification": {
+        "verifiedAt": "2026-12-05T22:50:25Z",
+        "anonymousGetStatus": 200,
+        "contentType": "audio/mpeg",
+        "cacheControl": "public,max-age=3600",
+        "ranges": [
+          {
+            "status": 206,
+            "contentRange": "bytes 0-1023/3460834"
+          },
+          {
+            "status": 206,
+            "contentRange": "bytes 1730417-1731440/3460834"
+          }
+        ],
+        "externalTagReader": "Windows media property handler",
+        "nativeDuration100ns": 1459920000,
+        "browser": {
+          "durationSeconds": 145.96,
+          "seekedToSeconds": 72.98,
+          "mutedPlaybackAdvanced": true,
+          "verifiedAt": "2026-12-05T22:55:38.894Z"
+        }
+      }
+    },
+    {
+      "sunoId": "3bf84a69-c6e1-4c6b-8324-10f742bbbfab",
+      "title": "Deuteronomy 31",
+      "sha256": "82020650137a81cb72739ddb3ba1099f6b55525ddfb8a902a76fcfd3221f168d",
+      "bytes": 3406942,
+      "storageGeneration": "1796511026917060",
+      "sourceExport": {
+        "sha256": "da7653d4e7c2cca0e50785550a9748b229557e1db46bc1749f8e7e25efc7cd7d",
+        "bytes": 3402752,
+        "storageGeneration": "1796511025703453"
+      },
+      "metadata": {
+        "title": "Deuteronomy 31",
+        "artist": "Word Made Fire",
+        "album": "Word Made Fire",
+        "albumArtist": "Word Made Fire",
+        "albumArtistCompatibility": "TPE2 and TXXX:ALBUMARTIST",
+        "id3Version": "2.4"
+      },
+      "audio": {
+        "sha256": "166f65af4ac2b8b773257980b873a2a65775a0e2235ff006456233428267a8d8",
+        "bytes": 3371856,
+        "durationSeconds": 144.84,
+        "sampleRateHz": 48000,
+        "channels": 2,
+        "byteExactAfterId3": true
+      },
+      "artwork": {
+        "action": "preserved",
+        "originalEmbeddedSha256": "506ad225938ab080e6968fa08c0e21d2f12bd19c1ead1cce7920b32b59774211",
+        "deliveryEmbeddedSha256": "506ad225938ab080e6968fa08c0e21d2f12bd19c1ead1cce7920b32b59774211",
+        "approvedSiteSha256": "5bb71ce937c7dfde4736a8f51007b9fb44c3387e94d4920a468ddb60e480d20e",
+        "approvedSourceUrl": "https://cdn2.suno.ai/image_large_3bf84a69-c6e1-4c6b-8324-10f742bbbfab.jpeg"
+      },
+      "verification": {
+        "verifiedAt": "2026-12-05T22:50:27Z",
+        "anonymousGetStatus": 200,
+        "contentType": "audio/mpeg",
+        "cacheControl": "public,max-age=3600",
+        "ranges": [
+          {
+            "status": 206,
+            "contentRange": "bytes 0-1023/3406942"
+          },
+          {
+            "status": 206,
+            "contentRange": "bytes 1703471-1704494/3406942"
+          }
+        ],
+        "externalTagReader": "Windows media property handler",
+        "nativeDuration100ns": 1448400000,
+        "browser": {
+          "durationSeconds": 144.8,
+          "seekedToSeconds": 72.4,
+          "mutedPlaybackAdvanced": true,
+          "verifiedAt": "2026-12-05T22:55:41.879Z"
+        }
+      }
     }
   ],
   "additions": [
@@ -976,6 +1094,34 @@
       ],
       "preparation": "Same Mutagen 1.47.0 tag-only method; embedded covers preserved.",
       "independentReview": "Non-author code-review agent wmf-candidate-review APPROVED candidate manifest bcd7b8035030919217b06263e84af3858bd32de71c2201f26b3e215b03e1b7c7"
+    },
+    {
+      "revision": "playlist-sync-20261205",
+      "candidateManifestSha256": "dc8a91b13a889b9e06375538e4bb7df19dd1f17c8503f2f560084962098bd7a4",
+      "sunoIds": [
+        "801c5fd5-df0a-42be-a9ff-6746918205e1",
+        "19c05d47-42b7-481a-b38a-a26e930aa5aa",
+        "3bf84a69-c6e1-4c6b-8324-10f742bbbfab"
+      ],
+      "preparation": "Same Mutagen 1.47.0 tag-only method (re-proven byte-exact on 63e55571); embedded covers preserved.",
+      "independentReview": "Non-author code-review agent wmf-candidate-review-20261205 APPROVED candidate manifest dc8a91b13a889b9e06375538e4bb7df19dd1f17c8503f2f560084962098bd7a4"
+    }
+  ],
+  "removals": [
+    {
+      "revision": "playlist-sync-20261205",
+      "sunoIds": [
+        "a82c25d3-d734-40e0-8ad9-292a1f9b0668"
+      ],
+      "reason": "No longer on the Suno Bible playlist; owner decision 2026-12-05 to remove absences.",
+      "playlistCheckedAt": "2026-12-05T18:27:00Z",
+      "retainedObjects": [
+        {
+          "name": "songs/a82c25d3-d734-40e0-8ad9-292a1f9b0668/audio.mp3",
+          "generation": "1796221727863277",
+          "bytes": 2206294
+        }
+      ]
     }
   ]
 }

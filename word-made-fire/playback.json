@@ -16,7 +16,9 @@
     "Full original export and verification receipts remain in the byte-exact historical sourceReceipt above.",
     "Current titles and Scripture associations belong in data.cjs, not this source inventory.",
     "Only public playback copies belong in this bucket; not private masters.",
-    "2026-12-04 refresh added 2 owner exports; their originals are recorded here and in the cloud manifest, not in the pinned 2026-12-01 receipt."
+    "2026-12-04 refresh added 2 owner exports; their originals are recorded here and in the cloud manifest, not in the pinned 2026-12-01 receipt.",
+    "2026-12-05 playlist sync removed a82c25d3-d734-40e0-8ad9-292a1f9b0668 (Shepherd with Justice), which left the playlist; its original export remains in the pinned receipt and the bucket object is retained for rollback.",
+    "2026-12-05 sync added 3 owner exports; their originals are recorded here and in the cloud manifest, not in the pinned 2026-12-01 receipt."
   ],
   "songs": [
     {
@@ -102,18 +104,6 @@
         "channels": 2
       },
       "storageGeneration": "1796150755997413"
-    },
-    {
-      "sunoId": "a82c25d3-d734-40e0-8ad9-292a1f9b0668",
-      "originalTitle": "Shepherd with Justice",
-      "bytes": 2202104,
-      "sha256": "c64d8140a08f07e43a3d4c546f2b49dfc43031fd7e0c9a20f1efab8fce4b507d",
-      "audio": {
-        "durationSeconds": 91.56,
-        "sampleRateHz": 48000,
-        "channels": 2
-      },
-      "storageGeneration": "1796150773283364"
     },
     {
       "sunoId": "dfea823a-2f75-4aca-ad33-228c14ccadd8",
@@ -210,6 +200,42 @@
         "channels": 2
       },
       "storageGeneration": "1796409814837458"
+    },
+    {
+      "sunoId": "801c5fd5-df0a-42be-a9ff-6746918205e1",
+      "originalTitle": "Worthy Is The Lamb",
+      "bytes": 4355227,
+      "sha256": "876f49a0b683fbda8f6a35b9db159927a483be47fce6c19cfde1e35af1201229",
+      "audio": {
+        "durationSeconds": 193.632,
+        "sampleRateHz": 48000,
+        "channels": 2
+      },
+      "storageGeneration": "1796511021390987"
+    },
+    {
+      "sunoId": "19c05d47-42b7-481a-b38a-a26e930aa5aa",
+      "originalTitle": "Rooted and Built Up in Him",
+      "bytes": 3456644,
+      "sha256": "8c2596aac6ccdcaed6b1e4e5341714f3667da5a3ca469700ee3b098ac0e4d60c",
+      "audio": {
+        "durationSeconds": 145.992,
+        "sampleRateHz": 48000,
+        "channels": 2
+      },
+      "storageGeneration": "1796511023725332"
+    },
+    {
+      "sunoId": "3bf84a69-c6e1-4c6b-8324-10f742bbbfab",
+      "originalTitle": "Deuteronomy 31",
+      "bytes": 3402752,
+      "sha256": "da7653d4e7c2cca0e50785550a9748b229557e1db46bc1749f8e7e25efc7cd7d",
+      "audio": {
+        "durationSeconds": 144.84,
+        "sampleRateHz": 48000,
+        "channels": 2
+      },
+      "storageGeneration": "1796511025703453"
     }
   ]
 }
