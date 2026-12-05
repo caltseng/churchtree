@@ -4,6 +4,8 @@ Edit `word-made-fire/data.cjs`, not generated pages or bundles. For creating
 lyrics and style prompts, use the [Word Made Fire skill](../.agents/skills/word-made-fire/SKILL.md).
 To add new recordings from the Suno Bible playlist, follow the
 [playlist refresh skill](../.agents/skills/word-made-fire-playlist-refresh/SKILL.md).
+For music and lyric videos, follow the
+[video production guide](word-made-fire-video-production.md).
 
 ## Add or correct a song
 

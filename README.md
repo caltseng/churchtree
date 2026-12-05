@@ -32,7 +32,9 @@ player streams songs on request without autoplay, with MP3 and Suno fallback lin
 Its source is `templates/word-made-fire.html`, styles are
 `word-made-fire/style.css`, and `scripts/build-fire.cjs` generates its page.
 See [catalog editing and source notes](docs/word-made-fire-catalog.md) to add songs,
-correct metadata or update artwork. Published images are precomputed 256px/WebP
+correct metadata or update artwork, and the
+[video production guide](docs/word-made-fire-video-production.md) for sample-first
+music and lyric videos. Published images are precomputed 256px/WebP
 derivatives tracked in `assets/word-made-fire/optimized/`; home and Word Made Fire
 each stay within 150 KB of images before scrolling.
 
