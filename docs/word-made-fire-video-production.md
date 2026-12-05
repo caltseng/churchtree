@@ -20,6 +20,9 @@ For recording identity, delivery and rights conventions, read the
   notation**, such as `1 Corinthians 15:54-57`, never spelled-out book or verse
   numbers. Preserve the recording's original sung wording; change the display,
   not the audio. Pronunciation-oriented Suno input is not public display copy.
+- Keep lyric text and numeric references typographically consistent within the
+  chosen treatment: matching lettering, color/emphasis hierarchy and compatible
+  motion. Do not switch to a different font/style for the Scripture reference.
 - Pair the actual logo with the words **Word Made Fire** in a **small,
   translucent lower-right watermark**; do not show the icon alone or place a
   large logo above the title. Keep both elements fairly small and clear of
@@ -103,10 +106,13 @@ has UUID `a6d81126-f152-4f1b-b696-98999dac5cb4` and is associated with
 The user initially liked embers/light but rejected the larger literal-flame
 version. The chosen direction was **abstract darkness overcome by expanding
 golden light**, moving shadow fragments and dust. This theme is specific to this
-song, not a default for every passage. The currently reviewed treatment was
-word-by-word build; other comparisons used cinematic phrase reveal and anchor
-words such as God, victory and Jesus Christ. Review is not final word-timing
-approval.
+song, not a default for every passage. **Option #3, Anchor words, is the selected
+treatment for this sample**, using oversized words such as God, victory and
+Jesus Christ. Its numeric Scripture references must match the lyrics' condensed
+lettering, color/emphasis hierarchy and compatible motion, including the
+reference chant. Earlier comparisons used cinematic phrase reveal and
+word-by-word build. Anchor words is not a required design for every future song,
+and treatment selection is not final word-timing approval.
 
 An illustrative watermark trial used a 96px mark at about 52% opacity near
 `x=900, y=1690` on a 1080x1920 frame. Adjust size/position after phone-size and
@@ -117,7 +123,9 @@ text; these coordinates are not locked requirements.
 
 - Inspect actual rendered frames at phone size: opening, sustained text and
   reference chant. Check contrast, margins, wrapping, large numeric references
-  and clean logo compositing. Confirm the lower-right watermark includes both
+  and typography consistent with the chosen lyric treatment, including
+  lettering, color/emphasis hierarchy and motion. Check clean logo compositing.
+  Confirm the lower-right watermark includes both
   the actual logo and readable Word Made Fire text, with both fairly small;
   account for target-platform overlays.
 - Listen and validate cue bounds against the excerpt/duration, including draft
