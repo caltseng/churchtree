@@ -117,6 +117,17 @@ Official references: [GitHub custom domains](https://docs.github.com/en/pages/co
 [Pages workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages),
 [GoDaddy DNS](https://www.godaddy.com/help/manage-dns-records-680).
 
+### Subdomain forwarding
+
+`wordmadefire.main-branch.com` is a GoDaddy subdomain forward, not a Pages site.
+It is managed in GoDaddy under main-branch.com DNS > Forwarding > Subdomains:
+Permanent (301) to `https://main-branch.com/word-made-fire/`. GoDaddy creates the
+subdomain's A records and HTTPS certificate; no repository, `CNAME` or Pages setting
+is involved. A 2026-12-05 check found that HTTP and HTTPS GET requests at the root
+both returned `301` to that target, with a valid GoDaddy-issued certificate for the subdomain.
+Only the root forwards: other paths returned `404`, and `HEAD` requests returned `405`.
+Edit or remove it there; do not add a conflicting DNS record for `wordmadefire`.
+
 ## FortiGuard access blocks
 
 In [issue #46](https://github.com/caltseng/churchtree/issues/46), the
