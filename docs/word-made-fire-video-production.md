@@ -67,10 +67,16 @@ replace the site's tracked assets.
    focus-to-sharp/drift), cumulative word-by-word build (condensed display
    lettering), and oversized anchor words. These are options, not a fixed font
    or animation requirement.
-5. **Render and review before expanding.** Choose a direction from the small
-   comparisons, then test a 45-60 second transition before the full song.
-   Reuse approved timing; recheck word reveals, sustained text, transitions and
-   reference chants rather than assuming longer output inherits approval.
+5. **Plan the whole song and test transitions before expanding.** After choosing
+   a direction from the small comparisons, map background evolution or
+   section-based scene changes across the recording's full duration. Plan how
+   motion, imagery and emphasis develop through sections and repeated passages
+   so the treatment remains effective beyond the successful clip. Do not assume
+   a short sample can simply loop for the whole song or prescribe an unapproved
+   scene sequence. Test planned transitions in a 45-60 second study before
+   rendering the full song. Reuse approved timing; recheck word reveals,
+   sustained text, transitions and reference chants rather than assuming longer
+   output inherits approval.
 
 ## Tested tools and illustrative defaults
 
