@@ -28,7 +28,7 @@
     "test:countries": "node --test scripts/test-country-data.cjs && node scripts/test-country-browser.cjs"
   },
   "devDependencies": {
-    "playwright": "1.65.1",
+    "playwright": "1.65.2",
     "prettier": "3.6.2"
   }
 }
