@@ -20,10 +20,12 @@ For recording identity, delivery and rights conventions, read the
   notation**, such as `1 Corinthians 15:54-57`, never spelled-out book or verse
   numbers. Preserve the recording's original sung wording; change the display,
   not the audio. Pronunciation-oriented Suno input is not public display copy.
-- Use the actual Word Made Fire logo as a **small, translucent lower-right
-  watermark**, not a large logo above the title. Keep it clear of lyrics and
-  platform UI/safe areas. Remove the source image's black matte only in a
-  compositing derivative; do not redesign or recolor the logo or alter originals.
+- Pair the actual logo with the words **Word Made Fire** in a **small,
+  translucent lower-right watermark**; do not show the icon alone or place a
+  large logo above the title. Keep both elements fairly small and clear of
+  lyrics and platform UI/safe areas. Remove the source image's black matte only
+  in a compositing derivative; do not redesign or recolor the logo or alter
+  originals.
 
 Use [the existing site logo](../assets/word-made-fire/optimized/poster.png),
 derived from [the original](../assets/brand/word-made-fire.png).
@@ -108,13 +110,16 @@ approval.
 
 An illustrative watermark trial used a 96px mark at about 52% opacity near
 `x=900, y=1690` on a 1080x1920 frame. Adjust size/position after phone-size and
-platform-safe-area review; these coordinates are not locked requirements.
+platform-safe-area review, allowing room for the accompanying Word Made Fire
+text; these coordinates are not locked requirements.
 
 ## Acceptance and handoff
 
 - Inspect actual rendered frames at phone size: opening, sustained text and
   reference chant. Check contrast, margins, wrapping, large numeric references
-  and clean logo compositing; account for target-platform overlays.
+  and clean logo compositing. Confirm the lower-right watermark includes both
+  the actual logo and readable Word Made Fire text, with both fairly small;
+  account for target-platform overlays.
 - Listen and validate cue bounds against the excerpt/duration, including draft
   word reveals. Require no ghost words before their word-build reveals.
 - Use media inspection and a full decode to check duration, resolution and
