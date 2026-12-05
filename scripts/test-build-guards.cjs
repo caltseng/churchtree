@@ -44,6 +44,13 @@ for (const change of [
   Object.assign(invalid.playback.songs[0], change);
   assert.throws(() => catalog.validate(invalid), /Mismatched playback mapping/);
 }
+{
+  const invalid = structuredClone(fireData);
+  invalid.delivery.removals = [
+    { revision: 'reappeared', sunoIds: [invalid.songs[0].id], retainedObjects: [{ generation: '1' }] },
+  ];
+  assert.throws(() => catalog.validate(invalid), /Invalid delivery removal/);
+}
 const browser = vm.createContext({});
 vm.runInContext(fs.readFileSync(path.join(root, 'html-escape.js'), 'utf8'), browser);
 vm.runInContext(fs.readFileSync(path.join(root, 'us-denominations/view.js'), 'utf8'), browser);

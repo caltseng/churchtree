@@ -54,5 +54,16 @@ module.exports = function validateDelivery(data) {
     )
       throw Error('Mismatched delivery mapping: ' + song.id);
   }
+  const current = new Set(data.songs.map((song) => song.id));
+  for (const removal of delivery.removals || []) {
+    if (
+      !Array.isArray(removal.sunoIds) ||
+      !removal.sunoIds.length ||
+      removal.sunoIds.some((id) => current.has(id)) ||
+      !Array.isArray(removal.retainedObjects) ||
+      !removal.retainedObjects.every((object) => /^\d+$/.test(object.generation))
+    )
+      throw Error('Invalid delivery removal: ' + removal.revision);
+  }
   return data;
 };
