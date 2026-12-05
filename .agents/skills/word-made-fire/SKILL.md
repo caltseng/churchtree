@@ -9,6 +9,8 @@ Create genuinely compelling music whose lyrics are Scripture, not educational mu
 
 For adding or correcting published recordings, see the
 [catalog editing guide](../../../docs/word-made-fire-catalog.md).
+For videos using an approved recording, see the
+[video production guide](../../../docs/word-made-fire-video-production.md).
 
 ## Inputs
 
