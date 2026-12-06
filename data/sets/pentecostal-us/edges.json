@@ -4,7 +4,6 @@
     "name": "Holiness roots",
     "from_id": "holiness-movement",
     "to_id": "pentecostalism",
-    "zoom_tier": "full",
     "type": "influence",
     "year": 1900,
     "reasons": [
@@ -84,7 +83,6 @@
     "name": "Pentecostal denomination formed",
     "from_id": "pentecostalism",
     "to_id": "assemblies-of-god",
-    "zoom_tier": "full",
     "type": "origin",
     "year": 1914,
     "reasons": [
@@ -163,7 +161,6 @@
     "name": "Later Pentecostal identity of an older church",
     "from_id": "pentecostalism",
     "to_id": "church-of-god-cleveland",
-    "zoom_tier": "full",
     "type": "influence",
     "year": null,
     "reasons": [
@@ -235,7 +232,6 @@
     "name": "Mason adopts Pentecostal teaching",
     "from_id": "pentecostalism",
     "to_id": "church-of-god-in-christ",
-    "zoom_tier": "full",
     "type": "influence",
     "year": 1907,
     "reasons": [
@@ -320,7 +316,6 @@
     "name": "Reported AG separation: institutional relationship unresolved",
     "from_id": "assemblies-of-god",
     "to_id": "foursquare-church",
-    "zoom_tier": "full",
     "type": "split",
     "year": 1923,
     "reasons": [
@@ -402,7 +397,6 @@
     "name": "Reported Baptist separation: exact parent unresolved",
     "from_id": "national-baptist-convention-usa",
     "to_id": "church-of-god-in-christ",
-    "zoom_tier": "full",
     "type": "split",
     "year": null,
     "reasons": [

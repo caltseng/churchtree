@@ -3,7 +3,6 @@
     "id": "event-triennial-1814",
     "name": "Triennial Convention organized",
     "year": 1814,
-    "zoom_tier": "full",
     "description": "Baptists organized a national missionary convention for foreign missions.",
     "related_edge_ids": [
       "baptist-movement-to-triennial-1814"
@@ -17,7 +16,6 @@
     "id": "event-sbc-1845",
     "name": "Southern Baptist Convention formed",
     "year": 1845,
-    "zoom_tier": "full",
     "description": "Southern Baptists separated from the Triennial Convention in 1845.",
     "related_edge_ids": [
       "triennial-to-sbc-1845"
@@ -31,7 +29,6 @@
     "id": "event-abcusa-1907",
     "name": "Northern Baptist Convention organized",
     "year": 1907,
-    "zoom_tier": "full",
     "description": "Northern Baptist societies coordinated work through the convention organized in 1907. The ABCUSA name was adopted in 1972; the original Triennial Convention was not simply renamed ABCUSA in 1907.",
     "related_edge_ids": [
       "triennial-to-abcusa-1907"
@@ -46,7 +43,6 @@
     "id": "event-nbcusa-1895",
     "name": "NBCUSA formed",
     "year": 1895,
-    "zoom_tier": "full",
     "description": "NBCUSA formed in 1895 by merging multiple Baptist conventions.",
     "related_edge_ids": [
       "baptist-movement-to-nbcusa-1895"
@@ -60,7 +56,6 @@
     "id": "event-nbca-1915",
     "name": "NBCA separated from NBCUSA",
     "year": 1915,
-    "zoom_tier": "full",
     "description": "NBCA separated from NBCUSA in 1915.",
     "related_edge_ids": [
       "nbcusa-to-nbca-1915"
@@ -74,7 +69,6 @@
     "id": "event-pnbc-1961",
     "name": "PNBC separated from NBCUSA",
     "year": 1961,
-    "zoom_tier": "full",
     "description": "PNBC separated from NBCUSA in 1961.",
     "related_edge_ids": [
       "nbcusa-to-pnbc-1961"
@@ -88,7 +82,6 @@
     "id": "event-venture-1947",
     "name": "Conservative Baptist Association organized",
     "year": 1947,
-    "zoom_tier": "full",
     "description": "Conservative Baptists organized in 1947, later known as Venture Church Network.",
     "related_edge_ids": [
       "abcusa-to-venture-1947"

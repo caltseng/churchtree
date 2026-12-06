@@ -4,7 +4,6 @@
     "name": "Zurich Reformation",
     "from_id": "catholic-church",
     "to_id": "swiss-reformed-zurich",
-    "zoom_tier": "full",
     "type": "split",
     "year": 1523,
     "reasons": [
@@ -89,7 +88,6 @@
     "name": "Genevan Reformation",
     "from_id": "catholic-church",
     "to_id": "genevan-reformed",
-    "zoom_tier": "full",
     "type": "split",
     "year": 1536,
     "reasons": [
@@ -182,7 +180,6 @@
     "name": "Scottish Reformation",
     "from_id": "catholic-church",
     "to_id": "scottish-reformation",
-    "zoom_tier": "full",
     "type": "split",
     "year": 1560,
     "reasons": [
@@ -263,7 +260,6 @@
     "name": "Church of Scotland established",
     "from_id": "catholic-church",
     "to_id": "church-of-scotland",
-    "zoom_tier": "full",
     "type": "origin",
     "year": 1560,
     "reasons": [
@@ -364,7 +360,6 @@
     "name": "English Reformation",
     "from_id": "catholic-church",
     "to_id": "english-reformation",
-    "zoom_tier": "full",
     "type": "split",
     "year": 1534,
     "reasons": [
@@ -472,7 +467,6 @@
     "name": "Marian exile congregation",
     "from_id": "english-reformation",
     "to_id": "english-congregation-geneva",
-    "zoom_tier": "full",
     "type": "origin",
     "year": 1555,
     "reasons": [
@@ -548,7 +542,6 @@
     "name": "Lutheran Reformation",
     "from_id": "catholic-church",
     "to_id": "lutheran-reformation",
-    "zoom_tier": "full",
     "type": "split",
     "year": 1517,
     "reasons": [
@@ -641,7 +634,6 @@
     "name": "Knox returns from Geneva",
     "from_id": "genevan-reformed",
     "to_id": "church-of-scotland",
-    "zoom_tier": "full",
     "type": "influence",
     "year": 1559,
     "reasons": [
@@ -744,7 +736,6 @@
     "name": "Geneva exile congregation model",
     "from_id": "english-congregation-geneva",
     "to_id": "presbyterian-polity-scotland",
-    "zoom_tier": "full",
     "type": "influence",
     "year": 1555,
     "reasons": [
@@ -833,7 +824,6 @@
     "name": "Geneva polity model",
     "from_id": "genevan-reformed",
     "to_id": "presbyterian-polity-scotland",
-    "zoom_tier": "full",
     "type": "influence",
     "year": 1541,
     "reasons": [
@@ -922,7 +912,6 @@
     "name": "Reformation parliament",
     "from_id": "scottish-reformation",
     "to_id": "church-of-scotland",
-    "zoom_tier": "full",
     "type": "continuation",
     "year": 1560,
     "reasons": [
@@ -1023,7 +1012,6 @@
     "name": "First Scottish presbyteries",
     "from_id": "church-of-scotland",
     "to_id": "presbyterian-polity-scotland",
-    "zoom_tier": "full",
     "type": "origin",
     "year": 1581,
     "reasons": [
@@ -1110,7 +1098,6 @@
     "name": "Scottish/Ulster migration",
     "from_id": "church-of-scotland",
     "to_id": "presbyterian-migrations-america",
-    "zoom_tier": "full",
     "type": "origin",
     "year": 1706,
     "reasons": [
@@ -1185,7 +1172,6 @@
     "name": "First American presbytery",
     "from_id": "presbyterian-migrations-america",
     "to_id": "presbyterian-polity-founding-context",
-    "zoom_tier": "full",
     "type": "origin",
     "year": 1706,
     "reasons": [
@@ -1261,7 +1247,6 @@
     "name": "National PCUSA formed",
     "from_id": "presbyterian-polity-founding-context",
     "to_id": "pcusa-1789",
-    "zoom_tier": "full",
     "type": "continuation",
     "year": 1789,
     "reasons": [
@@ -1346,7 +1331,6 @@
     "name": "Branching from Scottish roots",
     "from_id": "church-of-scotland",
     "to_id": "pcusa-1789",
-    "zoom_tier": "full",
     "type": "origin",
     "year": 1789,
     "reasons": [
@@ -1431,7 +1415,6 @@
     "name": "Colonial presbytery formation",
     "from_id": "presbyterian-migrations-america",
     "to_id": "pcusa-1789",
-    "zoom_tier": "full",
     "type": "origin",
     "year": 1789,
     "reasons": [

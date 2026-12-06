@@ -4,7 +4,6 @@
     "name": "Greek Orthodox Archdiocese of America",
     "kind": "denomination",
     "start_year": 1922,
-    "zoom_tier": "full",
     "short_label": "GOARCH",
     "aliases": [
       "Greek Orthodox Archdiocese",
@@ -182,7 +181,6 @@
     "name": "Coptic Orthodox Church (United States)",
     "kind": "denomination",
     "start_year": 1968,
-    "zoom_tier": "full",
     "short_label": "Coptic Orthodox",
     "aliases": [
       "Coptic Orthodox Church",
@@ -350,7 +348,6 @@
     "name": "Ethiopian Orthodox Tewahedo Church (United States)",
     "kind": "denomination",
     "start_year": 1959,
-    "zoom_tier": "full",
     "short_label": "Ethiopian Orthodox",
     "aliases": [
       "Ethiopian Orthodox Tewahedo Church",
@@ -524,7 +521,6 @@
     "name": "Armenian Apostolic Church, Catholicosate of Etchmiadzin (United States)",
     "kind": "denomination",
     "start_year": 1898,
-    "zoom_tier": "full",
     "short_label": "Armenian (Etchmiadzin)",
     "aliases": [
       "Armenian Apostolic Church",
@@ -708,7 +704,6 @@
     "name": "Orthodox Church in America",
     "kind": "denomination",
     "start_year": 1970,
-    "zoom_tier": "full",
     "short_label": "OCA",
     "aliases": [
       "OCA",

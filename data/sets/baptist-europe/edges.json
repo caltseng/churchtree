@@ -4,7 +4,6 @@
     "name": "Separatist dissent from the established church",
     "from_id": "church-of-england",
     "to_id": "english-separatists",
-    "zoom_tier": "full",
     "type": "split",
     "year": null,
     "reasons": [
@@ -83,7 +82,6 @@
     "name": "Separatist exile congregation",
     "from_id": "english-separatists",
     "to_id": "early-baptist-amsterdam",
-    "zoom_tier": "full",
     "type": "origin",
     "year": 1609,
     "reasons": [
@@ -175,7 +173,6 @@
     "name": "Baptist tradition begins",
     "from_id": "early-baptist-amsterdam",
     "to_id": "baptist-movement",
-    "zoom_tier": "full",
     "type": "origin",
     "year": 1609,
     "reasons": [
