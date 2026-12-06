@@ -15,7 +15,7 @@ const labels = {
   'textual-revision': 'Textual revision',
   'subscription-procedure': 'Subscription procedure',
 };
-const { escReader: esc } = require('../html-escape.js');
+const { escReader: esc } = require('../shared/html-escape.js');
 const safeURL = (url) => /^https:\/\/|^#(?:section|chapter|study|note)-[\w-]+$/.test(url);
 const allIDs = new Set();
 assert.equal(notes.schemaVersion, 1);

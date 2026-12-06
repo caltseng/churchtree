@@ -1,6 +1,6 @@
 /* Shared by the offline generator and browser; inputs are the intentional public projection. */
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) module.exports = factory(require('../html-escape.js'));
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('../shared/html-escape.js'));
   else root.USAffiliationView = factory(root.HTMLEscape);
 })(typeof globalThis === 'object' ? globalThis : this, function (htmlEscape) {
   'use strict';

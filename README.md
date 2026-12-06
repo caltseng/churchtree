@@ -150,7 +150,7 @@ for further research.
 ## Design language and identity
 
 **Woodland solid** is the side-graft mark, with fixed bark `#9B7555`, leaf
-`#6E9D50` and straw `#D6B579` colors. Shared lockups use `brand.css` and canonical
+`#6E9D50` and straw `#D6B579` colors. Shared lockups use `shared/brand.css` and canonical
 SVGs under `assets/brand/logos/`. **Site menu → Settings → Appearance** selects
 Parchment (default), Slate or Ink across pages. Interface palettes are separate
 from logo colors; see the [design-language contract](docs/design-language.md).

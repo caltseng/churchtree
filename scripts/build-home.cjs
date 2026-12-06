@@ -3,7 +3,7 @@ const fs = require('fs'),
 const countryOutline = require('../country-history/outlines.cjs');
 const root = path.resolve(__dirname, '..');
 const config = JSON.parse(fs.readFileSync(path.join(root, 'site.config.json'), 'utf8'));
-const { esc } = require('../html-escape.js');
+const { esc } = require('../shared/html-escape.js');
 const shell = require('./page-shell.cjs');
 function page(
   template,
