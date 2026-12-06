@@ -37,7 +37,7 @@ function countryOutline(code) {
 
 if (require.main === module) {
   if (process.argv[2] !== '--import' || !process.argv[3])
-    throw new Error('Usage: node scripts/country-outlines.cjs --import <Natural Earth GeoJSON>');
+    throw new Error('Usage: node country-history/outlines.cjs --import <Natural Earth GeoJSON>');
   const source = fs.readFileSync(process.argv[3]);
   const collection = JSON.parse(source);
   const config = JSON.parse(fs.readFileSync(path.join(root, 'site.config.json'), 'utf8'));

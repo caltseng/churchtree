@@ -1,12 +1,12 @@
 'use strict';
 const assert = require('node:assert/strict');
 const path = require('node:path');
-const browserTest = require('./browser-test.cjs');
-const visibility = require('./test-fire-visibility.cjs');
-const { checkBudget } = require('./ci-budget.cjs');
-const catalog = require('../word-made-fire/catalog.js');
-const data = require('../word-made-fire/data.cjs');
-const audioUrl = require('./test-fire-delivery.cjs');
+const browserTest = require('../scripts/browser-test.cjs');
+const visibility = require('./test-visibility.cjs');
+const { checkBudget } = require('../scripts/ci-budget.cjs');
+const catalog = require('./catalog.js');
+const data = require('./data.cjs');
+const audioUrl = require('./test-delivery.cjs');
 const root = path.resolve(__dirname, '..', process.env.CHURCHTREE_TEST_ROOT || 'dist');
 
 function audioFixture() {
@@ -357,8 +357,12 @@ module.exports.motion = () =>
   browserTest(root, ({ browser, base }) => visibility(browser, base + '/word-made-fire/', fixture), options);
 module.exports.realMedia = () =>
   browserTest(root, ({ browser, base }) => freshStarts(browser, process.env.FIRE_PUBLIC_BASE || base, true), options);
-if (require.main === module)
-  module.exports().catch((error) => {
+const modes = { '--motion': module.exports.motion, '--real-media': module.exports.realMedia };
+if (require.main === module) {
+  const run = process.argv[2] ? modes[process.argv[2]] : module.exports;
+  if (!run) throw new Error('Usage: node word-made-fire/test-browser.cjs [--motion|--real-media]');
+  run().catch((error) => {
     console.error(error);
     process.exitCode = 1;
   });
+}

@@ -8,19 +8,12 @@ function files(folder) {
     return fs.statSync(file).isDirectory() ? files(file) : [file];
   });
 }
-const scripts = [
-  ...fs
-    .readdirSync(root)
-    .filter((n) => n.endsWith('.js'))
-    .map((n) => path.join(root, n)),
-  ...files(path.join(root, 'scripts')).filter((n) => n.endsWith('.cjs')),
-  ...[
-    'us-denominations',
-    'country-history',
-    ...require('../site.config.json').countryHistories.map((country) => country.path),
-  ].flatMap((folder) => files(path.join(root, folder)).filter((n) => /\.(cjs|js)$/.test(n))),
-];
-scripts.push(...files(path.join(root, 'word-made-fire')).filter((n) => /\.(cjs|js)$/.test(n)));
+const tracked = spawnSync('git', ['ls-files', '-z', '--', '*.js', '*.cjs', '*.mjs'], { cwd: root, encoding: 'utf8' });
+if (tracked.status !== 0) throw new Error('git ls-files failed: ' + tracked.stderr);
+const scripts = tracked.stdout
+  .split('\0')
+  .filter(Boolean)
+  .map((name) => path.join(root, name));
 for (const script of scripts) {
   const check = spawnSync(process.execPath, ['--check', script], { encoding: 'utf8' });
   if (check.status !== 0) {

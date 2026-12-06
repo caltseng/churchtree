@@ -38,7 +38,7 @@ reason: H11 is supporting context outside the roster; H19 has source/date
 qualification; H50 is a measurement comparison, not a dated milestone.
 The exact remaining reasons are in that object, not inferred from absence.
 
-The [shared builder](../../../scripts/build-country-history.cjs) emits
+The [shared builder](../../../country-history/build.cjs) emits
 [public-data.js](../../../china-history/public-data.js) and
 [HTML articles](../../../china-history/index.html) with the same stable public
 slugs but strips research crosswalk fields and held records.

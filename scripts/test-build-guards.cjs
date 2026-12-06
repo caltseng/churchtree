@@ -9,7 +9,7 @@ const htmlEscape = require('../html-escape.js');
 const { asset } = require('./page-shell.cjs');
 const { createHash } = require('node:crypto');
 const fireData = require('../word-made-fire/data.cjs');
-const buildFire = require('./build-fire.cjs');
+const buildFire = require('../word-made-fire/build.cjs');
 const catalog = require('../word-made-fire/catalog.js');
 const sourceReceipt = JSON.parse(fs.readFileSync(path.join(root, fireData.playback.sourceReceipt.file), 'utf8'));
 for (const recording of fireData.playback.songs) {
@@ -98,7 +98,7 @@ fs.mkdirSync(path.join(site, 'scripts'));
 const exposed = run('verify-site.cjs', site);
 assert.notEqual(exposed.status, 0);
 assert.match(exposed.stderr, /Development files must not be published/);
-const buildCountry = require('./build-country-history.cjs');
+const buildCountry = require('../country-history/build.cjs');
 const country = {
   ...require('../site.config.json').countryHistories[0],
   path: 'fixture-history/',
@@ -147,17 +147,17 @@ fs.writeFileSync(
 );
 for (const script of [
   'scripts/build-home.cjs',
-  'scripts/build-fire.cjs',
+  'word-made-fire/build.cjs',
   'westminster/build.cjs',
-  'scripts/build-catechisms.cjs',
+  'westminster/build-catechisms.cjs',
   'us-denominations/build.cjs',
 ]) {
   fs.mkdirSync(path.dirname(path.join(fixtures, script)), { recursive: true });
   fs.writeFileSync(path.join(fixtures, script), '');
 }
 fs.writeFileSync(
-  path.join(fixtureScripts, 'build-country-history.cjs'),
-  `const build = require(${JSON.stringify(path.join(__dirname, 'build-country-history.cjs'))});
+  path.join(fixtures, 'country-history/build.cjs'),
+  `const build = require(${JSON.stringify(path.join(root, 'country-history/build.cjs'))});
 const config = require('../site.config.json');
 for (const country of config.countryHistories) build(country, {root: require('path').resolve(__dirname, '..'), domain: config.domain});`,
 );

@@ -65,7 +65,7 @@ repository. Only public playback copies belong in the bucket.
 
 Download `https://cdn2.suno.ai/image_large_<uuid>.jpeg` to
 `assets/word-made-fire/<uuid>.jpeg` and record its URL and SHA-256 in the
-entry's `artwork`. Run `node scripts/prepare-fire-images.cjs`; commit the new
+entry's `artwork`. Run `node word-made-fire/prepare-images.cjs`; commit the new
 `.webp` files and `optimized/manifest.json` with the originals. Existing outputs
 must stay byte-identical. The MP3's embedded cover normally differs from the
 site JPEG; preserve it.
