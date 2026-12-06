@@ -36,7 +36,7 @@ Source rules:
    - `data/sets/lutheran-europe/notes/[slug].md`
 2. Extract facts using `docs/spec/data-collection-prompt.md`.
 3. Record facts, sources and citations in the set JSON; keep only open questions and gaps in the notes file.
-4. Convert findings to JSON with `docs/spec/data-collection-json-conversion.md`.
+4. Convert findings to JSON per `docs/architecture/data-model.md`.
 
 ## Validation checklist
 - Edges reference valid node ids.
