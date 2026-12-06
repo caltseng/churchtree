@@ -94,6 +94,11 @@ and the `/wcf/` route alias, rather than potentially stale source-preview output
 
 Country controllers consume only `COUNTRY_HISTORY_DATA`. China also enables
 reading chapters and an Era navigator through its registry configuration.
+`china-history/reading.cjs` groups the unchanged roster into editorial chapters;
+labels are not proportional spans or claims of continuity. Size observations in
+`china-history/observations.cjs` keep each published magnitude and measure as
+stated, with no interpolation, sums or growth curve; source spreads are linked
+observations, not confidence intervals.
 The approved public projection excludes editorial research/held crosswalks;
 those are not UI-hidden records. See the [China handoff](../research/china/handoff.md).
 

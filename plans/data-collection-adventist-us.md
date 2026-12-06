@@ -35,7 +35,7 @@ Secondary sources:
 1. Create notes file per denomination in `data/sets/adventist-us/notes/`.
 2. Extract facts using `docs/spec/data-collection-prompt.md`.
 3. Record sources/citations in notes.
-4. Convert findings to JSON with `docs/spec/data-collection-json-conversion.md`.
+4. Convert findings to JSON per `docs/architecture/data-model.md`.
 
 ## Validation checklist
 - Edges reference valid node ids.

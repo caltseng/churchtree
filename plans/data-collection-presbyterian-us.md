@@ -51,7 +51,7 @@ Source rules:
 2. Extract facts using `docs/spec/data-collection-prompt.md`.
 3. Record facts, sources and citations in the set JSON; keep only open questions and gaps in the notes file.
 4. Review notes for gaps and contradictions.
-5. Convert findings to JSON using `docs/spec/data-collection-json-conversion.md`.
+5. Convert findings to JSON per `docs/architecture/data-model.md`.
 
 ## JSON update order
 1. `data/common/sources.json`
@@ -64,7 +64,7 @@ Source rules:
 - Every edge references valid node ids.
 - Every citation references an existing source.
 - Edge names describe the reason for split/merge.
-- Dates are integers or null with notes.
+- Node start years are integers; other unknown years are null with notes.
 - Distinctives recorded where sourced.
 
 ## Phases

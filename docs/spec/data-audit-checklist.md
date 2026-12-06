@@ -67,10 +67,7 @@ Passing this checklist's structural items does not establish historical complete
 - Event links to the correct edges and nodes.
 
 ## Consistency checks
-- Every edge references existing node ids.
-- Every citation references an existing source id.
-- No duplicate ids across nodes, edges, events, sources, or citations.
-- Slug formatting is consistent and stable.
+- `npm run check` enforces IDs and references; also keep slugs consistent and stable.
 
 ## Change control
 - New data includes citations before merge.
