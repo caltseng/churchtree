@@ -4,7 +4,7 @@ This is a proposal. Start by deferring explorer profiles and relationship
 narratives on GitHub Pages. Use the same release format for a read-only service
 if measurements justify one. Keep Westminster's primary text in HTML.
 
-## Current delivery and baseline
+## Current delivery
 
 [The release build](../scripts/build-site.cjs) generates the landing and reader
 HTML, merges canonical set JSON and shared citations/sources into
