@@ -3,10 +3,10 @@ const assert = require('node:assert/strict'),
   fs = require('fs'),
   path = require('path');
 module.exports = async function testStudy({ browser, baseURL, root, repoRoot }) {
-  const readerPath = fs.existsSync(path.join(root, 'wcf/content.json')) ? 'wcf' : 'westminster';
+  const readerPath = fs.existsSync(path.join(root, 'wcf/index.html')) ? 'wcf' : 'westminster';
   const readerURL = baseURL + '/' + readerPath + '/index.html';
-  const text = JSON.parse(fs.readFileSync(path.join(root, readerPath, 'content.json'), 'utf8'));
-  const notes = JSON.parse(fs.readFileSync(path.join(root, readerPath, 'study-notes.json'), 'utf8'));
+  const text = JSON.parse(fs.readFileSync(path.join(__dirname, 'content.json'), 'utf8'));
+  const notes = JSON.parse(fs.readFileSync(path.join(__dirname, 'study-notes.json'), 'utf8'));
   const expectedText = text.chapters.flatMap((c) => c.sections);
   for (const size of [
     { width: 1440, height: 1000 },

@@ -5,9 +5,9 @@ const browserTest = require('../scripts/browser-test.cjs');
 const repoRoot = path.resolve(__dirname, '..');
 const root = path.resolve(repoRoot, process.env.CHURCHTREE_TEST_ROOT || 'dist');
 fs.mkdirSync(path.join(repoRoot, '.tmp/browser-check'), { recursive: true });
-const readerPath = fs.existsSync(path.join(root, 'wcf/content.json')) ? 'wcf' : 'westminster';
-const data = require(path.join(root, readerPath, 'content.json'));
-const proofs = require(path.join(root, readerPath, 'scripture-proofs.json'));
+const readerPath = fs.existsSync(path.join(root, 'wcf/index.html')) ? 'wcf' : 'westminster';
+const data = require('./content.json');
+const proofs = require('./scripture-proofs.json');
 const expectedProofs = proofs.chapters
   .flatMap((chapter) => chapter.sections)
   .flatMap((section) => section.groups)
