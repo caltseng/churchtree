@@ -43,7 +43,7 @@ Source rules:
    - `data/sets/baptist-europe/notes/[slug].md`
 2. Extract facts using `docs/spec/data-collection-prompt.md`.
 3. Record facts, sources and citations in the set JSON; keep only open questions and gaps in the notes file.
-4. Convert notes to JSON with `docs/spec/data-collection-json-conversion.md`.
+4. Convert findings to JSON with `docs/spec/data-collection-json-conversion.md`.
 
 ## Validation checklist
 - Edges reference valid node ids.
@@ -53,7 +53,7 @@ Source rules:
 ## Checklist
 - [x] Create notes files for core English Baptist lineage.
 - [x] Extract facts with citations into notes.
-- [x] Convert notes to JSON and validate ids.
+- [x] Convert findings to JSON and validate ids.
 - [x] Add edges linking to US Baptist movement where sourced.
 - [x] Rebuild `data/data.js` and run QA.
 - [ ] Add a high-level Eastern Orthodox node and capture core dates.

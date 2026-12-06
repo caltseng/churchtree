@@ -24,7 +24,7 @@ European-origin clusters to cover:
 
 ## Workflow (shared)
 1. Notes-first extraction with citations.
-2. Convert notes to JSON.
+2. Convert findings to JSON.
 3. Backfill distinctives, origin regions, and metadata fields.
 4. Run QA checklist before merge:
    - `docs/spec/data-audit-checklist.md`
@@ -38,6 +38,6 @@ they enter active scope.
 - [x] Confirm European scope list is complete for current phase.
 - [x] Create sub-plans for any family needing deeper European roots.
 - [x] Run notes-first extraction for each European origin cluster.
-- [x] Convert notes to JSON and rebuild `data/data.js`.
+- [x] Convert findings to JSON and rebuild `data/data.js`.
 - [x] Run QA: `docs/spec/data-audit-checklist.md` and `plans/qa-periodic-check.md`.
 

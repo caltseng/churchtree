@@ -51,7 +51,7 @@ Source rules:
 2. Extract facts using `docs/spec/data-collection-prompt.md`.
 3. Record facts, sources and citations in the set JSON; keep only open questions and gaps in the notes file.
 4. Review notes for gaps and contradictions.
-5. Convert notes to JSON using `docs/spec/data-collection-json-conversion.md`.
+5. Convert findings to JSON using `docs/spec/data-collection-json-conversion.md`.
 
 ## JSON update order
 1. `data/common/sources.json`
@@ -88,6 +88,6 @@ Phase D: Historical branches
 ## Checklist
 - [ ] Create notes files for all scoped denominations.
 - [ ] Extract facts with citations into notes.
-- [ ] Convert notes to JSON and validate ids.
+- [ ] Convert findings to JSON and validate ids.
 - [ ] Update unknowns and size estimates.
 - [ ] Rebuild `data/data.js` and run QA.

@@ -28,7 +28,7 @@ American Protestant families to cover:
 
 ## Workflow (shared)
 1. Notes-first extraction with citations.
-2. Convert notes to JSON.
+2. Convert findings to JSON.
 3. Backfill size estimates, distinctives, and metadata fields.
 4. Run QA checklist before merge:
    - `docs/spec/data-audit-checklist.md`
@@ -41,6 +41,6 @@ Create sub-plans for additional families as they enter scope.
 - [x] Confirm scope list is complete for current phase.
 - [x] Ensure each sub-plan has owners, sources, and first batch targets.
 - [x] Run notes-first extraction for each sub-plan.
-- [x] Convert notes to JSON and rebuild `data/data.js`.
+- [x] Convert findings to JSON and rebuild `data/data.js`.
 - [x] Run QA: `docs/spec/data-audit-checklist.md` and `plans/qa-periodic-check.md`.
 

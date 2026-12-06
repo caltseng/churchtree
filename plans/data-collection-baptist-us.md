@@ -50,7 +50,7 @@ Source rules:
 2. Extract facts using `docs/spec/data-collection-prompt.md`.
 3. Record facts, sources and citations in the set JSON; keep only open questions and gaps in the notes file.
 4. Review notes for gaps and contradictions.
-5. Convert notes to JSON using `docs/spec/data-collection-json-conversion.md`.
+5. Convert findings to JSON using `docs/spec/data-collection-json-conversion.md`.
 
 ## JSON update order
 1. `data/common/sources.json`
@@ -85,7 +85,7 @@ Phase C: Conservative/independent networks
 ## Checklist
 - [x] Create notes files for all scoped denominations.
 - [x] Extract facts with citations into notes.
-- [x] Convert notes to JSON and validate ids.
+- [x] Convert findings to JSON and validate ids.
 - [x] Update unknowns and size estimates.
 - [x] Rebuild `data/data.js` and run QA.
 
