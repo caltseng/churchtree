@@ -124,10 +124,10 @@ Follow [AGENTS.md](AGENTS.md) and preserve other chats' unrelated working files.
   honors branch rules; it does not merge arbitrary public-fork PRs or drafts. Set
   repository variable `MAIN_BRANCH_AUTOMERGE=false` to pause it.
 - GitHub Pages serves `main-branch.com` through GitHub Actions; see the
-  [deployment evidence](docs/deployment.md#domain-cutover).
-  If Fortinet blocks the site as "Newly Registered Domain", use the
-  [approved access-remediation steps](docs/deployment.md#fortiguard-access-blocks).
-  Website code cannot override a network administrator's policy.
+  [deployment guide](docs/deployment.md#domain-and-dns).
+  Fortinet "Newly Registered Domain" blocks are a known issue
+  ([#46](https://github.com/caltseng/churchtree/issues/46)); website code cannot
+  override a network administrator's policy.
 
 GitHub settings and actual check/deployment results establish live state, not
 workflow templates alone. Passing CI, merging and production deployment are distinct.
@@ -137,7 +137,7 @@ workflow templates alone. Passing CI, merging and production deployment are dist
 Canonical denomination JSON and research notes live under `data/sets/<set>/`;
 shared evidence lives under `data/common/`. The current baseline has
 94 nodes across 20 sets. It is **not exhaustive**. Read the
-[data audit](docs/data-quality-audit.md) and
+[open data gaps](docs/data-gaps.md) and
 [historical coverage standard](docs/spec/historical-coverage-standard.md) before
 adding records. Resolved citations do not prove historical accuracy.
 
@@ -176,9 +176,7 @@ country registration, rendering and release boundaries, or the
 Add card metadata, build the page and cover its scenario before exposing a new
 exploration. Keep ordinary reading/navigation simple and deeper tools optional.
 
-[Architecture](docs/architecture/README.md) · [Product spec](docs/spec/product-spec.md) ·
-[Documentation drift audit](docs/documentation-drift-audit.md) ·
-[Implementation review](docs/implementation-review.md)
+[Architecture](docs/architecture/README.md) · [Product spec](docs/spec/product-spec.md)
 
 Tracing the history of beliefs and disagreements is **planned**, not implemented:
 [future belief-history plan](plans/belief-history-future.md). Older plans record

@@ -66,7 +66,7 @@ a promise made by a local test. See [deployment](../deployment.md).
 
 ## Current limits
 
-Coverage is partial and historical confidence varies; read the data audit. D3 remains
+Coverage is partial and historical confidence varies; see [open data gaps](../data-gaps.md). D3 remains
 an external CDN runtime dependency. Dense cross-tradition edge routing is heuristic.
 Browser emulation is not a substitute for testing actual Safari/touch devices.
 Theological-development timelines and the optional reader study layer have their

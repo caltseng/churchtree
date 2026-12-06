@@ -16,9 +16,8 @@ source-preview `data/data.js` is ignored and no longer tracked; serve the built
 
 The catalog contains 94 nodes across 20 sets. Church History shows 92 of them.
 The Latter-day Saints and Jehovah’s Witnesses profiles remain in the public data
-bundles. The U.S. denomination coverage audit documents the pre-expansion
-baseline. Coverage remains incomplete. Read
+bundles. Coverage remains incomplete. Read
 `docs/spec/historical-coverage-standard.md`, the data-audit checklist and
-`docs/data-quality-audit.md`. A citation's presence, a populated profile, and a
+`docs/data-gaps.md`. A citation's presence, a populated profile, and a
 passing build establish different things. Missing nodes, unsupported causes,
 ambiguous date bases and exceptions must remain visible in the research workflow.
