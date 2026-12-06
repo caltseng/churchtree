@@ -75,4 +75,3 @@ Passing this checklist's structural items does not establish historical complete
   structural checks. Do not describe a field-populated profile as complete history.
 - Conflicts between sources are documented in notes.
 - Major changes are summarized in commit messages.
-- Periodic QA checklist: `plans/qa-periodic-check.md`.

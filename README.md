@@ -179,5 +179,4 @@ exploration. Keep ordinary reading/navigation simple and deeper tools optional.
 [Architecture](docs/architecture/README.md) · [Product spec](docs/spec/product-spec.md)
 
 Tracing the history of beliefs and disagreements is **planned**, not implemented:
-[future belief-history plan](plans/belief-history-future.md). Older plans record
-historical decisions; current README/spec/architecture take precedence.
+[future belief-history plan](plans/belief-history-future.md).
