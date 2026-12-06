@@ -27,7 +27,8 @@ node scripts/country-outlines.cjs --import <downloaded-geojson>
 npm run build
 ```
 
-Commit the subset and generated `global-church/index.html` alongside source edits.
+Commit the `data/country-outlines.geojson` subset alongside source edits; the
+generated `global-church/index.html` is ignored.
 Do not add unavailable destinations just because source geometry exists.
 
 `scripts/country-outlines.cjs` uses a local equirectangular projection with the

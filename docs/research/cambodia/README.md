@@ -50,7 +50,7 @@ and an exhaustive overseas Cambodian history are intentionally out of scope.
 This follows the [research skill](../../../.agents/skills/country-church-history/SKILL.md),
 [coverage standard](../../spec/historical-coverage-standard.md),
 [audit checklist](../../spec/data-audit-checklist.md) and
-[second-timeline guide](../../second-historical-timeline.md).
+[country registry](../../architecture/README.md#country-registry).
 The [audit skill](../../../.agents/skills/country-church-history-audit/SKILL.md)
 was applied separately to Cambodia after the foundation merged, retaining
 external answers before packet reading. It is an independent-sequence writer

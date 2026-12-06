@@ -5,7 +5,7 @@
 The assignment separately authorizes public implementation after research under
 the [country-history skill](../../../.agents/skills/country-church-history/SKILL.md).
 The [historical coverage standard](../../spec/historical-coverage-standard.md),
-[data model](../../architecture/data-model.md), [date/model guide](../../second-historical-timeline.md)
+[data model](../../architecture/data-model.md), [country registry](../../architecture/README.md#country-registry)
 and [publication boundary](../../public-site-boundary.md) remain binding.
 This packet remains outside `data/sets/` and `dist/`.
 

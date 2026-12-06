@@ -22,8 +22,8 @@ when the assignment leaves them open. Distinguish the research/retrieval date
 from the latest period actually supported by sources.
 
 Read `AGENTS.md`, `docs/spec/historical-coverage-standard.md`,
-`docs/spec/data-audit-checklist.md`, `docs/architecture/data-model.md`, and
-`docs/second-historical-timeline.md`. Follow any narrower directory instructions.
+`docs/spec/data-audit-checklist.md`, and the country registry section of
+`docs/architecture/README.md`. Follow any narrower directory instructions.
 Use existing research conventions: dated natural-language evidence notes,
 stable record IDs, sources and claim-specific citations, followed by reviewed
 conversion. Do not equate complete fields with complete history.

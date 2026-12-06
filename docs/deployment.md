@@ -3,23 +3,11 @@
 ## Architecture
 
 GitHub Pages hosts the static site; its publishing source is **GitHub Actions**,
-not Deploy from a branch. There is no application backend.
-
-`.github/workflows/site.yml` runs on PRs to main, pushes to main, and manual dispatch.
-The `Build and test` job installs locked dependencies/browser, creates `dist/`, checks
-syntax/data/assets, and runs the scenario suites. A main-only deploy job depends on
-that success and publishes the exact uploaded artifact through `github-pages`.
-PR builds never deploy. Only website assets and generated data go into the artifact;
-research notes, scripts, docs and repository metadata do not.
-Timing limits live in [`scripts/ci-budget.cjs`](../scripts/ci-budget.cjs). `npm test`/`npm run ci`
-run every suite; hosted timings are the budget evidence.
-
-Chromium is cached by runner OS, architecture and locked Playwright version; the
-workflow defines the cache and install steps.
-
-The runner is pinned to Ubuntu 24.04 because the pinned Playwright does not support
-newer images. Do not change runner/browser versions independently without a passing hosted run.
-Actions use immutable commit SHAs; Dependabot proposes dependency/action updates.
+not Deploy from a branch. There is no application backend. See
+[`.github/workflows/site.yml`](../.github/workflows/site.yml) for the build, test and
+deploy jobs: PR builds never deploy, and only a passing main build publishes `dist/`.
+Timing limits live in [`scripts/ci-budget.cjs`](../scripts/ci-budget.cjs). Do not change
+the pinned runner or browser versions without a passing hosted run.
 
 ## Live GitHub policy
 

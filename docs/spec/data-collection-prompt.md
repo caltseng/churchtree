@@ -1,7 +1,7 @@
 # Data Collection - Extract Facts
 
 Use this prompt with ChatGPT (or another LLM) to extract lineage facts, then
-convert them into the set's JSON ([ingestion](../architecture/data-ingestion.md)).
+convert them into the set's JSON ([adding records](../architecture/README.md#adding-denomination-records)).
 Follow [Historical coverage and completeness](historical-coverage-standard.md);
 extracting a founding year and attaching citations is not a complete historical account.
 

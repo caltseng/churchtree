@@ -68,9 +68,9 @@ remaining omissions when that public copy is next revised.
 
 ## Preserve the implemented experience without forcing its ontology
 
-The existing [second timeline guide](../../second-historical-timeline.md)
-describes shared exploration, proportional versus compact lineage,
-vertical/horizontal layouts, search, filters, profiles and source disclosures.
+The site's shared country renderer provides
+proportional vertical/horizontal layouts, search, filters, profiles and source
+disclosures.
 The China route already reuses its proportional vertical/horizontal renderers
 with parallel lanes, sourced text, accessible disclosures and no lineage edges.
 Preserve that interaction vocabulary, source access and viewport/filter/zoom

@@ -70,11 +70,6 @@ Open **http://127.0.0.1:4173/**. The server serves the generated `dist/` website
 Rebuild after editing source files. D3 currently loads from d3js.org, so the explorer
 needs access to that CDN. The home page and reader have no D3 dependency.
 
-Generated pages, `public-data.js` bundles and `dist/` are ignored. Commit source
-templates, builders and editorial inputs, not generated output. Church History
-builds from `templates/church-history.html`; hand-authored logo studies remain tracked. CI checks that
-rebuilding leaves Git status clean on Windows and Linux.
-
 For the same checks used in GitHub Actions:
 
 ```powershell
@@ -143,17 +138,9 @@ adding records. Resolved citations do not prove historical accuracy.
 
 Country editorial inputs are separate `*-history/data.cjs` files; their research
 packets and held crosswalks stay outside the public artifact and denomination
-catalog. Current selections, verified against those inputs and the registry:
-
-| Country | Selected records | Held rows | Research roster | Research and gaps |
-| --- | --- | --- | --- | --- |
-| China | 45 | 9 | 54 | [Foundation](docs/research/china/README.md), [audit](docs/research/china/audit.md) |
-| Cambodia | 46 | 11 | 57 | [Foundation](docs/research/cambodia/README.md), [coverage](docs/research/cambodia/coverage.md) |
-| Thailand | 45 | 5 | 50 | [Foundation](docs/research/thailand/README.md), [coverage](docs/research/thailand/coverage.md) |
-
-China's selection includes two unplaced research gaps; later audit additions are
-not automatically published. Cambodia's latest selected event is 2025-06-28;
-Thailand's supported coverage ends in 2023. Retrieval dates are not event dates.
+catalog. Research packets and gap registers:
+[China](docs/research/china/README.md), [Cambodia](docs/research/cambodia/README.md)
+and [Thailand](docs/research/thailand/README.md).
 These introductory selections are not exhaustive histories or independent
 scholarly approval. Contemporary vulnerable rosters and copied media are excluded.
 Use the [country research skill](.agents/skills/country-church-history/SKILL.md)
@@ -171,8 +158,7 @@ from logo colors; see the [design-language contract](docs/design-language.md).
 ## Where to make changes
 
 Start with [architecture](docs/architecture/README.md) for source locations,
-country registration, rendering and release boundaries, or the
-[second timeline guide](docs/second-historical-timeline.md) for a worked example.
+country registration and adding records.
 Add card metadata, build the page and cover its scenario before exposing a new
 exploration. Keep ordinary reading/navigation simple and deeper tools optional.
 
