@@ -1,5 +1,6 @@
 // Editorial crosswalks refer to docs/research/thailand; never publish this input.
-const sources = [
+const records = require('../country-history/records.cjs');
+const sources = records.sources([
   [
     'catholic-history',
     'History of the Catholic Church in Thailand',
@@ -176,9 +177,9 @@ const sources = [
     'https://www.churchofjesuschrist.org/study/history/global-histories/thailand/th-chronology?lang=eng',
     'Full English chronology inspected; selected historical entries only. Institutional first claims confined to this church, not all Thai Christians. No images, contemporary convert roster, meeting addresses or temple ritual content reused.',
   ],
-].map(([id, title, publisher, published, url, perspective]) => ({ id, title, publisher, published, url, perspective }));
+]);
 
-const citations = [
+const citationRows = [
   [
     'resident-mission',
     'catholic-history',
@@ -446,39 +447,17 @@ const citations = [
     'C41',
     "June 1972 entry: two missionaries' offensive Buddha-statue photograph, arrests and reported six-month sentences. Institutional admission, court/news files not read; image and identities not reproduced.",
   ],
-].map(([id, source_id, research, locator]) => ({
-  id,
-  source_id,
-  research,
-  locator,
-  accessed:
-    Number(research.slice(1)) >= 35 || ['eft', 'adventist', 'longway', 'bradley'].includes(source_id)
-      ? '2026-11-25'
-      : '2026-11-24',
-}));
+];
+const citations = records.citations(citationRows, ({ source_id, research }) =>
+  Number(research.slice(1)) >= 35 || ['eft', 'adventist', 'longway', 'bradley'].includes(source_id)
+    ? '2026-11-25'
+    : '2026-11-24',
+);
 
-function event(id, research, lane_id, start, title, summary, caveat, evidence, options = {}) {
-  return {
-    id,
-    research,
-    lane_id,
-    title,
-    summary,
-    caveat,
-    date: {
-      start,
-      end: start,
-      kind: 'point',
-      basis: 'Source-reported event date at stated precision',
-      ...options.date,
-    },
-    testimony:
-      options.testimony || 'Later institutional or scholarly account; source date and inspected extent in evidence.',
-    claim_citations: { date: evidence, summary: evidence },
-    review: options.review || 'qualified',
-    aliases: options.aliases || [],
-  };
-}
+const event = records.eventFactory({
+  basis: 'Source-reported event date at stated precision',
+  testimony: 'Later institutional or scholarly account; source date and inspected extent in evidence.',
+});
 const events = [
   event(
     'resident-dominican-mission',
