@@ -75,7 +75,7 @@ Notes:
    - Start with `zoom_tier: full` for all existing nodes (default).
    - Add `zoom_tier: mid` for major branches first.
    - Add `zoom_tier: macro` cluster nodes/events last.
-   - Track missing tier metadata in notes/unknowns.md.
+   - Track missing tier metadata in the per-node notes.
 
 6. **Data aggregation (re-evaluation)**
    - Default: ship a single combined dataset and filter client-side.

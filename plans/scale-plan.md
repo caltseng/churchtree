@@ -55,7 +55,7 @@ denominations without losing clarity or maintainability.
 ## 7) Operations and QA
 - Add a data review checklist to PRs.
 - Require two-source confirmation for contentious claims.
-- Track disputed nodes in `data/sets/[set-name]/notes/unknowns.md`.
+- Track disputed nodes in the per-node notes under `data/sets/[set-name]/notes/`.
 
 ## Milestones
 1. Split data into sets + add validation script.

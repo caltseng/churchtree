@@ -1,8 +1,10 @@
 # Historical data
 
 Canonical records live in `sets/<set>/nodes.json`, `edges.json` and optional
-`events.json`, with per-node research under `sets/<set>/notes/`. Shared sources and
-citations live in `common/`; set-local source/citation files are also supported.
+`events.json`. Shared sources and citations live in `common/`; set-local
+source/citation files are also supported. The JSON is the single record of facts,
+sources and citations. Optional `sets/<set>/notes/<slug>.md` files hold only open
+research questions and gaps the JSON cannot express.
 `common/tags.json` is optional metadata and is not currently an explorer filter.
 
 The release build discovers every set and writes generated `dist/data/data.js`.

@@ -41,9 +41,8 @@ Source rules:
 ## Workflow (notes-first)
 1. Create notes file per denomination/movement:
    - `data/sets/baptist-europe/notes/[slug].md`
-   - Use `data/sets/baptist-europe/notes/template.md` (create if missing).
 2. Extract facts using `docs/spec/data-collection-prompt.md`.
-3. Record sources/citations in the notes file.
+3. Record facts, sources and citations in the set JSON; keep only open questions and gaps in the notes file.
 4. Convert notes to JSON with `docs/spec/data-collection-json-conversion.md`.
 
 ## Validation checklist
