@@ -9,7 +9,7 @@ if measurements justify one. Keep Westminster's primary text in HTML.
 [The release build](../scripts/build-site.cjs) generates the landing and reader
 HTML, merges canonical set JSON and shared citations/sources into
 dist/data/data.js, and copies allowed website directories and file types.
-The tracked data/data.js is for source preview. [The site workflow](../.github/workflows/site.yml)
+[The site workflow](../.github/workflows/site.yml)
 builds and tests dist on PRs, and deploys the tested artifact from main through
 GitHub Pages. There is no application server or database.
 
@@ -31,23 +31,6 @@ The [public artifact boundary](../docs/public-site-boundary.md) excludes
 research notes, docs, scripts and Git metadata. The verifier rejects project
 GitHub/Pages references and sourcemaps. The reader directory's allowed
 extensions also ship study and audit JSON today.
-
-On November 21, 2026, a clean Windows worktree at
-`3a9033d18201d735ed0ef199b601c1a291a1a898` built in 1.61 s wall time using
-`node scripts/build-site.cjs` on Node 20.11.0, excluding dependency installation.
-PowerShell counted 73 files and 3,078,531 bytes in dist. Node's default
-`zlib.gzipSync` produced the compressed estimates below. Hosted CI uses Node 24.
-
-| File | Disk bytes | Local gzip bytes |
-| --- | ---: | ---: |
-| Landing HTML | 5,226 | — |
-| Explorer HTML | 6,380 | — |
-| Explorer data at that commit | 975,793 | 125,052 |
-| Westminster HTML | 356,818 | 65,120 |
-
-Public HTTPS probes returned 200 for /church-history/, /wcf/ and /westminster/
-on main-branch.com. File sizes above are from the local build. Capture a
-production waterfall before drawing conclusions about transfer sizes or speed.
 
 ## Options and content split
 
