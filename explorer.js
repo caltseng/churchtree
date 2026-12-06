@@ -16,8 +16,6 @@
     nodes: visibleNodes,
     edges: data.edges.filter((e) => nodes.has(e.from_id) && nodes.has(e.to_id)),
   };
-  const sources = new Map(d.sources.map((s) => [s.id, s])),
-    citations = new Map(d.citations.map((c) => [c.id, c]));
   const families = [...new Set(d.nodes.map((n) => n.tradition_family || 'Other'))].sort();
   let level = 0,
     family = '',
@@ -30,6 +28,11 @@
   let graphControl = null,
     graphViewKey = '';
   const { escNullable: esc } = window.HTMLEscape;
+  const { evidence, list, people, reading, documents, lifespan } = window.ChurchDetailsHtml({
+    sources: d.sources,
+    citations: d.citations,
+    esc,
+  });
   const label = (n) => n.short_label || n.name;
   const isActive = (n) => !n.aggregate && n.current_status === 'active';
   const searchInput = $('search'),
@@ -75,104 +78,6 @@
   function scopeNodes() {
     return d.nodes.filter((n) => (focus ? focus.has(n.id) : !family || (n.tradition_family || 'Other') === family));
   }
-  function evidence(ids) {
-    const unique = [...new Set(ids || [])];
-    if (!unique.length) return '<p>No claim-linked citations recorded for this entry.</p>';
-    return unique
-      .map((id) => {
-        const c = citations.get(id),
-          s = sources.get(c?.source_id);
-        if (!c || !s) return `<p>Evidence unavailable: ${esc(id)}</p>`;
-        let url;
-        try {
-          const u = new URL(s.url);
-          if (['https:', 'http:'].includes(u.protocol)) url = u.href;
-        } catch {}
-        return `<div class="source">${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a>` : esc(s.title)}${c.note ? `<p>${esc(c.note)}</p>` : ''}<div>${esc(c.locator || '')}</div><small>${esc(s.kind || 'Source')} · accessed ${esc(c.accessed || 'not recorded')}</small></div>`;
-      })
-      .join('');
-  }
-  function list(title, items) {
-    return items?.length ? `<h3>${title}</h3><ul>${items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
-  }
-  function safeLink(url) {
-    try {
-      const u = new URL(url);
-      return ['http:', 'https:'].includes(u.protocol) ? u.href : null;
-    } catch {
-      return null;
-    }
-  }
-  function people(items) {
-    return items?.length
-      ? '<h3>Key people</h3>' +
-          items
-            .map((person) => {
-              if (typeof person === 'string') return '<p>' + esc(person) + '</p>';
-              const url = safeLink(person.url);
-              return (
-                '<div class="source"><strong>' +
-                (url
-                  ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(person.name) + '</a>'
-                  : esc(person.name)) +
-                '</strong><p>' +
-                esc(person.role || '') +
-                '</p><p>' +
-                esc(person.summary || '') +
-                '</p>' +
-                evidence(person.citations) +
-                '</div>'
-              );
-            })
-            .join('')
-      : '';
-  }
-  function reading(items) {
-    return items?.length
-      ? '<h3>Read more</h3>' +
-          items
-            .map((x) => {
-              const url = safeLink(x.url);
-              return (
-                '<div class="source">' +
-                (url
-                  ? '<a target="_blank" rel="noopener noreferrer" href="' + esc(url) + '">' + esc(x.title) + '</a>'
-                  : esc(x.title)) +
-                '<p>' +
-                esc(x.snippet || '') +
-                '</p></div>'
-              );
-            })
-            .join('')
-      : '';
-  }
-  function documents(items) {
-    return items?.length
-      ? '<h3>Key documents and confessions</h3>' +
-          items
-            .map((x) => {
-              let url;
-              try {
-                const u = new URL(x.url);
-                if (['http:', 'https:'].includes(u.protocol)) url = u.href;
-              } catch {}
-              return (
-                '<div class="source"><strong>' +
-                (url
-                  ? '<a target="_blank" rel="noopener noreferrer" href="' + esc(url) + '">' + esc(x.title) + '</a>'
-                  : esc(x.title)) +
-                '</strong> ' +
-                esc(x.year || '') +
-                '<p>' +
-                esc(x.significance || '') +
-                '</p>' +
-                evidence(x.citations) +
-                '</div>'
-              );
-            })
-            .join('')
-      : '';
-  }
   function successors(n) {
     const ids = [
       ...new Set([
@@ -195,12 +100,6 @@
             )
             .join('')
       : '';
-  }
-  function lifespan(node) {
-    const start = node.start_year ?? 'Unknown origin';
-    if (Number.isFinite(node.end_year)) return start + '–' + node.end_year;
-    if (node.current_status === 'active') return start + '–present';
-    return start + '–end unknown';
   }
   function showNode(id) {
     const n = nodes.get(id);
@@ -253,26 +152,6 @@
     requestAnimationFrame(() =>
       document.querySelector(`[data-id="${CSS.escape(id)}"]`)?.scrollIntoView({ block: 'center', inline: 'center' }),
     );
-  }
-  function aggregateEntries(entries) {
-    const ids = new Set(entries.map((n) => n.id)),
-      claimed = new Set(),
-      out = [];
-    for (const g of window.CHURCHTREE_GROUPS) {
-      const members = g.members.filter((id) => ids.has(id));
-      if (!members.length) continue;
-      members.forEach((id) => claimed.add(id));
-      out.push({
-        id: g.id,
-        name: g.name,
-        short_label: g.name,
-        members,
-        start_year: Math.min(...members.map((id) => nodes.get(id).start_year)),
-        aggregate: true,
-      });
-    }
-    entries.filter((n) => !claimed.has(n.id)).forEach((n) => out.push(n));
-    return out;
   }
   function groupDetails(n) {
     $('details').innerHTML =
@@ -420,6 +299,120 @@
     syncDetailLayout();
     render();
   });
+  function renderTimeline(graph) {
+    $('zoom-out').disabled = false;
+    $('zoom-in').disabled = false;
+    $('period').hidden = false;
+    const scoped = scopeNodes();
+    const catholicId = 'catholic-church';
+    const edges = d.edges.filter((e) => e.from_id !== catholicId && e.to_id !== catholicId);
+    const years = scoped.map((n) => n.start_year).filter(Number.isFinite);
+    if (years.length) {
+      $('year-from').value = period?.[0] ?? Math.min(...years) - 10;
+      $('year-to').value = period?.[1] ?? Math.max(...years) + 10;
+    }
+    const scopeTitle =
+      (focus ? label(nodes.get(selected)) + ' · ancestry' : family || 'All branches') +
+      (layout === 'horizontal' ? ' · horizontal timeline' : ' · proportional timeline');
+    $('scope-title').textContent = mobile.matches
+      ? focus
+        ? label(nodes.get(selected)) + ' · ancestry'
+        : family || 'All branches'
+      : scopeTitle;
+    $('scope-title').setAttribute('aria-label', scopeTitle);
+    $('scope-title').title = scopeTitle;
+    $('scope-note').textContent =
+      layout === 'horizontal'
+        ? 'Shift + wheel moves through time; +/− or Ctrl + wheel zooms. Nearby records form named groups.'
+        : 'Wheel zooms; drag pans. Nearby records cluster until you zoom in.';
+    timelineControl = (layout === 'horizontal' ? window.renderHorizontalTimeline : window.renderChurchTimeline)({
+      container: graph,
+      entries: scoped,
+      edges,
+      period,
+      presentation: { isActive },
+      onNode: showNode,
+      onEdge: showEdge,
+      onRange: (domain) => {
+        if (!['year-from', 'year-to'].includes(document.activeElement?.id)) {
+          $('year-from').value = Math.floor(domain[0]);
+          $('year-to').value = Math.ceil(domain[1]);
+        }
+        $('level').textContent = Math.round(domain[0]) + '–' + Math.round(domain[1]);
+        $('count').textContent = scoped.length + ' records in scope';
+      },
+      onCluster: (members, title) => {
+        $('details').innerHTML =
+          '<span class="badge">Nearby records in time</span><h2>' +
+          esc(title) +
+          '</h2><p>Clustered for display, not a single historical body. Zoom in or select an entry.</p><div id="cluster-members"></div>';
+        [...new Map(members.map((n) => [n.id, n])).values()].forEach((n) => {
+          const b = document.createElement('button');
+          b.className = 'relationship';
+          b.textContent = n.name + ' · ' + n.start_year;
+          b.onclick = () => {
+            showNode(n.id);
+            timelineControl?.reveal?.(n.id);
+          };
+          $('cluster-members').append(b);
+        });
+      },
+    });
+    if (!timelineControl) {
+      $('zoom-in').disabled = true;
+      $('zoom-out').disabled = true;
+      $('period').hidden = true;
+      $('level').textContent = 'No dated entries';
+      $('count').textContent = scoped.length + ' entries in scope';
+    }
+    timeNavigation.hidden = !timelineControl;
+    placeGraphTools();
+    if (mobile.matches)
+      $('scope-note').textContent =
+        layout === 'horizontal' ? 'Drag through time; pinch to zoom.' : 'Drag to pan; pinch or +/− to zoom.';
+    window.CHURCHTREE_TIMELINE = timelineControl;
+  }
+  function showConnection(e) {
+    if (e.originals.length === 1 && !e.context) {
+      showEdge(e.originals[0]);
+      return;
+    }
+    $('details').innerHTML =
+      `<span class="badge">${e.context ? 'Origin context' : 'Grouped relationships'}</span><h2>${e.originals.length} recorded connection${e.originals.length === 1 ? '' : 's'}</h2><p>${e.context ? 'Intermediate ancestors are collapsed. This does not assert a direct split.' : 'This line combines these recorded relationships.'}</p><div id="connection-list"></div>`;
+    e.originals.forEach((original) => {
+      const b = document.createElement('button');
+      b.className = 'relationship';
+      b.textContent = original.context
+        ? 'Show collapsed ancestry path'
+        : `${original.name || original.type} · ${original.year || '?'}`;
+      b.onclick = () => {
+        if (original.context) {
+          $('details').innerHTML =
+            '<h2>Collapsed lineage path</h2>' +
+            original.path
+              .map((id) => {
+                const item = d.edges.find((e) => e.id === id);
+                return `<p>${esc(nodes.get(item.from_id).name)} → ${esc(nodes.get(item.to_id).name)} · ${esc(item.year)}</p>`;
+              })
+              .join('');
+        } else showEdge(original);
+      };
+      $('connection-list').append(b);
+    });
+  }
+  function openLineageEntry(n) {
+    if (n.family) {
+      family = n.family;
+      focus = null;
+      selected = null;
+      level = 2;
+      period = null;
+      layout = lastTimeline;
+      scopeIntroduction();
+      render();
+    } else if (n.aggregate) groupDetails(n);
+    else showNode(n.id);
+  }
   function render() {
     const nextGraphKey = layout + ':' + level + ':' + family + ':' + (focus || '');
     const graphScale = nextGraphKey === graphViewKey ? graphControl?.snapshot().scale || 1 : 1;
@@ -445,438 +438,51 @@
     timelineControl?.destroy?.();
     graph.replaceChildren();
     timelineControl = null;
-    let entries,
-      rawEdges = [];
     if (layout === 'timeline' || layout === 'horizontal') {
-      $('zoom-out').disabled = false;
-      $('zoom-in').disabled = false;
-      $('period').hidden = false;
-      const scoped = scopeNodes();
-      const catholicId = 'catholic-church';
-      const edges = d.edges.filter((e) => e.from_id !== catholicId && e.to_id !== catholicId);
-      const years = scoped.map((n) => n.start_year).filter(Number.isFinite);
-      if (years.length) {
-        $('year-from').value = period?.[0] ?? Math.min(...years) - 10;
-        $('year-to').value = period?.[1] ?? Math.max(...years) + 10;
-      }
-      const scopeTitle =
-        (focus ? label(nodes.get(selected)) + ' · ancestry' : family || 'All branches') +
-        (layout === 'horizontal' ? ' · horizontal timeline' : ' · proportional timeline');
-      $('scope-title').textContent = mobile.matches
-        ? focus
-          ? label(nodes.get(selected)) + ' · ancestry'
-          : family || 'All branches'
-        : scopeTitle;
-      $('scope-title').setAttribute('aria-label', scopeTitle);
-      $('scope-title').title = scopeTitle;
-      $('scope-note').textContent =
-        layout === 'horizontal'
-          ? 'Shift + wheel moves through time; +/− or Ctrl + wheel zooms. Nearby records form named groups.'
-          : 'Wheel zooms; drag pans. Nearby records cluster until you zoom in.';
-      timelineControl = (layout === 'horizontal' ? window.renderHorizontalTimeline : window.renderChurchTimeline)({
-        container: graph,
-        entries: scoped,
-        edges,
-        period,
-        presentation: { isActive },
-        onNode: showNode,
-        onEdge: showEdge,
-        onRange: (domain) => {
-          if (!['year-from', 'year-to'].includes(document.activeElement?.id)) {
-            $('year-from').value = Math.floor(domain[0]);
-            $('year-to').value = Math.ceil(domain[1]);
-          }
-          $('level').textContent = Math.round(domain[0]) + '–' + Math.round(domain[1]);
-          $('count').textContent = scoped.length + ' records in scope';
-        },
-        onCluster: (members, title) => {
-          $('details').innerHTML =
-            '<span class="badge">Nearby records in time</span><h2>' +
-            esc(title) +
-            '</h2><p>Clustered for display, not a single historical body. Zoom in or select an entry.</p><div id="cluster-members"></div>';
-          [...new Map(members.map((n) => [n.id, n])).values()].forEach((n) => {
-            const b = document.createElement('button');
-            b.className = 'relationship';
-            b.textContent = n.name + ' · ' + n.start_year;
-            b.onclick = () => {
-              showNode(n.id);
-              timelineControl?.reveal?.(n.id);
-            };
-            $('cluster-members').append(b);
-          });
-        },
-      });
-      if (!timelineControl) {
-        $('zoom-in').disabled = true;
-        $('zoom-out').disabled = true;
-        $('period').hidden = true;
-        $('level').textContent = 'No dated entries';
-        $('count').textContent = scoped.length + ' entries in scope';
-      }
-      timeNavigation.hidden = !timelineControl;
-      placeGraphTools();
-      if (mobile.matches)
-        $('scope-note').textContent =
-          layout === 'horizontal' ? 'Drag through time; pinch to zoom.' : 'Drag to pan; pinch or +/− to zoom.';
-      window.CHURCHTREE_TIMELINE = timelineControl;
+      renderTimeline(graph);
       return;
     }
     window.CHURCHTREE_TIMELINE = null;
     $('scope-title').removeAttribute('aria-label');
     $('scope-title').removeAttribute('title');
+    let scoped = [];
     if (level === 0) {
       $('scope-title').textContent = 'Major branches';
       $('scope-note').textContent = 'Connections summarize recorded relationships. Spacing is not elapsed time.';
-      entries = families.map((f) => ({
-        id: 'family:' + f,
-        name: f,
-        short_label: f,
-        members: d.nodes.filter((n) => (n.tradition_family || 'Other') === f).map((n) => n.id),
-        family: f,
-        aggregate: true,
-      }));
-      rawEdges = d.edges;
     } else {
       if (!family && !focus) family = 'Presbyterian';
       $('branch').value = family;
-      let scoped = scopeNodes();
-      const allScoped = scoped;
-      entries = level === 1 ? aggregateEntries(scoped) : scoped.map((n) => ({ ...n }));
-      const scopeIds = new Set(scoped.map((n) => n.id)),
-        ancestryIds = new Set();
-      scoped.forEach((n) => ancestors(n.id).forEach((id) => ancestryIds.add(id)));
-      // Keep originating bodies outside the active chronology, without pretending a
-      // collapsed ancestry path is a direct split. Roots are relative to this dataset.
-      const roots = d.nodes.filter(
-        (n) => ancestryIds.has(n.id) && !scopeIds.has(n.id) && !d.edges.some((e) => e.to_id === n.id),
-      );
-      entries.unshift(...roots.map((n) => ({ ...n, context: true })));
-      entries = entries.map((n) => (n.id === 'catholic-church' ? { ...n, context: true } : n));
-      rawEdges = d.edges.filter((e) => scopeIds.has(e.from_id) && scopeIds.has(e.to_id));
-      for (const root of roots) {
-        const queue = [{ id: root.id, path: [] }],
-          seen = new Set([root.id]);
-        while (queue.length) {
-          const current = queue.shift();
-          for (const e of d.edges.filter((e) => e.from_id === current.id)) {
-            if (scopeIds.has(e.to_id)) {
-              rawEdges.push({
-                ...e,
-                id: 'context:' + root.id + ':' + e.to_id,
-                from_id: root.id,
-                context: true,
-                path: [...current.path, e.id],
-                description: `Collapsed ancestry path through ${current.path.length} intermediate recorded relationships. This is lineage context, not a direct split.`,
-                name: 'Origin context · collapsed lineage',
-              });
-            } else if (!seen.has(e.to_id)) {
-              seen.add(e.to_id);
-              queue.push({ id: e.to_id, path: [...current.path, e.id] });
-            }
-          }
-        }
-      }
+      scoped = scopeNodes();
+    }
+    const { entries, edges } = window.compactLineageScope({
+      data: d,
+      level,
+      families,
+      scoped,
+      ancestors,
+      groups: window.CHURCHTREE_GROUPS,
+    });
+    if (level) {
       $('scope-title').textContent = (focus ? `${label(nodes.get(selected))} · ancestry` : family) + ' · lineage';
       $('scope-note').textContent =
         'Chronological order; spacing is not elapsed time. Dashed nodes are earlier origins.';
-      $('count').textContent = `${scoped.length} of ${allScoped.length} records · ${entries.length} visible nodes`;
+      $('count').textContent = `${scoped.length} of ${scoped.length} records · ${entries.length} visible nodes`;
     }
-    if (!entries.length) {
-      graph.innerHTML = '<p class="empty">No entries in this period. Widen the date range.</p>';
-      return;
-    }
-    const membership = new Map();
-    entries.forEach((n) => (n.members || [n.id]).forEach((id) => membership.set(id, n.id)));
-    const edgeMap = new Map();
-    for (const e of rawEdges) {
-      const a = membership.get(e.from_id),
-        b = membership.get(e.to_id);
-      if (!a || !b || a === b) continue;
-      const key = a + '|' + b;
-      let edge = edgeMap.get(key);
-      if (!edge) {
-        edge = { id: key, from_id: a, to_id: b, originals: [], type: e.type, context: e.context };
-        edgeMap.set(key, edge);
-      }
-      edge.originals.push(e);
-    }
-    const edges = [...edgeMap.values()];
-    if (level === 0) $('count').textContent = `${entries.length} branches · ${edges.length} connections`;
-    const positions = new Map(),
-      width = Math.max(650, graph.clientWidth - 20);
-    let height = 0;
-    if (level === 0) {
-      const rowMap = {
-        Catholic: 0,
-        Orthodox: 0,
-        Reformed: 1,
-        Anglican: 1,
-        Lutheran: 1,
-        Presbyterian: 2,
-        Baptist: 2,
-        Methodist: 2,
-        Revivalist: 3,
-        Holiness: 3,
-        Restorationist: 3,
-        Adventist: 4,
-        Pentecostal: 4,
-      };
-      const rows = d3.group(entries, (n) => rowMap[n.family] ?? 5);
-      const cardsPerRow = 1 + Math.floor((width - 240) / 220);
-      let row = 0;
-      for (const [, members] of [...rows].sort(([a], [b]) => a - b)) {
-        for (let start = 0; start < members.length; start += cardsPerRow) {
-          const cards = members.slice(start, start + cardsPerRow);
-          const y = 35 + row++ * 112;
-          cards.forEach((n, i) =>
-            positions.set(n.id, { x: 30 + (i * (width - 240)) / Math.max(1, cards.length - 1), y }),
-          );
-          height = y + 100;
-        }
-      }
-    } else {
-      const ordered = [...entries].sort(
-        (a, b) => (a.context ? -1 : b.context ? 1 : 0) || a.start_year - b.start_year || a.id.localeCompare(b.id),
-      );
-      const branchLayout = window.ChurchTimelineModel.branchLanes(entries, edges);
-      let lastYear = null,
-        row = -1;
-      const spacing = Math.min(235, (width - 250) / Math.max(1, branchLayout.count - 1));
-      for (const n of ordered) {
-        if (!n.context && n.start_year !== lastYear) {
-          row++;
-          lastYear = n.start_year;
-        }
-        let py = n.context ? 25 : 155 + row * 94;
-        const slot = branchLayout.positions.get(n.id) || 0,
-          px = 25 + slot * spacing;
-        // Compact chronology may add vertical room to keep full-size cards legible.
-        for (const previous of positions.values())
-          if (Math.abs(previous.x - px) < 220 && py < previous.y + 65) py = previous.y + 65;
-        positions.set(n.id, { x: px, y: py });
-        height = Math.max(height, py + 100);
-      }
-    }
-
-    // Route each overlapping connection through its own side channel. Horizontal
-    // portions use gutters between rows rather than cutting through node cards.
-    const lanes = [];
-    edges.sort((a, b) => positions.get(a.from_id).y - positions.get(b.from_id).y);
-    for (const e of edges) {
-      const a = positions.get(e.from_id),
-        b = positions.get(e.to_id);
-      const lo = Math.min(a.y, b.y),
-        hi = Math.max(a.y, b.y);
-      let lane = lanes.findIndex((spans) => spans.every((s) => hi < s[0] || lo > s[1]));
-      if (lane < 0) {
-        lane = lanes.length;
-        lanes.push([]);
-      }
-      lanes[lane].push([lo, hi]);
-      e.lane = lane;
-    }
-    const right = level === 0 ? width - 5 : Math.max(...[...positions.values()].map((p) => p.x + 205)) + 25;
-    const actualWidth = level === 0 ? width : Math.max(width, right + lanes.length * 16 + 25);
-    height = Math.max(height, graph.clientHeight - 20);
-    const svg = d3
-      .select(graph)
-      .append('svg')
-      .attr('width', actualWidth)
-      .attr('height', height)
-      .attr('aria-label', level === 0 ? 'Connected major traditions' : 'Historical lineage graph');
-    svg
-      .append('defs')
-      .append('marker')
-      .attr('id', 'arrow')
-      .attr('viewBox', '0 -4 8 8')
-      .attr('refX', 7)
-      .attr('refY', 0)
-      .attr('markerWidth', 6)
-      .attr('markerHeight', 6)
-      .attr('orient', 'auto')
-      .append('path')
-      .attr('d', 'M0,-3L7,0L0,3Z')
-      .attr('fill', 'var(--ct-arrow)');
-    const scene = svg.append('g').attr('class', 'graph-scene');
-    graphControl = window.ChurchTimelineModel.graphGestures(graph, svg, scene, actualWidth, height, graphScale);
+    graphControl = window.renderCompactLineage({
+      container: graph,
+      entries,
+      edges,
+      overview: level === 0,
+      selected,
+      scale: graphScale,
+      presentation: { isActive, label },
+      onNode: openLineageEntry,
+      onConnection: showConnection,
+      onLayout: ({ edges: shown }) => {
+        if (level === 0) $('count').textContent = `${entries.length} branches · ${shown.length} connections`;
+      },
+    });
     window.CHURCHTREE_GRAPH = graphControl;
-    const showConnection = (e) => {
-      if (e.originals.length === 1 && !e.context) {
-        showEdge(e.originals[0]);
-        return;
-      }
-      $('details').innerHTML =
-        `<span class="badge">${e.context ? 'Origin context' : 'Grouped relationships'}</span><h2>${e.originals.length} recorded connection${e.originals.length === 1 ? '' : 's'}</h2><p>${e.context ? 'Intermediate ancestors are collapsed. This does not assert a direct split.' : 'This line combines these recorded relationships.'}</p><div id="connection-list"></div>`;
-      e.originals.forEach((original) => {
-        const b = document.createElement('button');
-        b.className = 'relationship';
-        b.textContent = original.context
-          ? 'Show collapsed ancestry path'
-          : `${original.name || original.type} · ${original.year || '?'}`;
-        b.onclick = () => {
-          if (original.context) {
-            $('details').innerHTML =
-              '<h2>Collapsed lineage path</h2>' +
-              original.path
-                .map((id) => {
-                  const item = d.edges.find((e) => e.id === id);
-                  return `<p>${esc(nodes.get(item.from_id).name)} → ${esc(nodes.get(item.to_id).name)} · ${esc(item.year)}</p>`;
-                })
-                .join('');
-          } else showEdge(original);
-        };
-        $('connection-list').append(b);
-      });
-    };
-    scene
-      .append('g')
-      .selectAll('path')
-      .data(edges)
-      .join('path')
-      .attr('class', (e) => `link ${new Set(e.originals.map((x) => x.type)).size > 1 ? 'mixed' : e.type}`)
-      .attr('tabindex', 0)
-      .attr('role', 'button')
-      .attr(
-        'aria-label',
-        (e) =>
-          `${entries.find((n) => n.id === e.from_id).name} to ${entries.find((n) => n.id === e.to_id).name}, ${e.originals.length} relationships`,
-      )
-      .attr('marker-end', 'url(#arrow)')
-      .attr('stroke-dasharray', (e) => (e.context ? '5 4' : null))
-      .attr('d', (e) => {
-        const a = positions.get(e.from_id),
-          b = positions.get(e.to_id);
-        if (a.y === b.y) {
-          const yy = a.y - 17 - (e.lane % 3) * 6;
-          return `M${a.x + 102},${a.y} C${a.x + 102},${yy} ${b.x + 102},${yy} ${b.x + 102},${b.y - 3}`;
-        }
-        const sx = a.x + 102,
-          sy = a.y + 54,
-          tx = b.x + 102,
-          ty = b.y;
-        const blockers = entries
-          .filter((n) => n.id !== e.from_id && n.id !== e.to_id)
-          .map((n) => positions.get(n.id))
-          .filter(
-            (p) =>
-              p.y + 54 > Math.min(sy, ty) &&
-              p.y < Math.max(sy, ty) &&
-              p.x < Math.max(sx, tx) + 12 &&
-              p.x + 205 > Math.min(sx, tx) - 12,
-          );
-        if (!blockers.length && ty > sy)
-          return `M${sx},${sy} C${sx},${(sy + ty) / 2} ${tx},${(sy + ty) / 2} ${tx},${ty - 3}`;
-        const involved = [a, b, ...blockers],
-          left = Math.max(15, Math.min(...involved.map((p) => p.x)) - 22 - (e.lane % 4) * 9),
-          r = Math.max(...involved.map((p) => p.x)) + 230 + (e.lane % 4) * 9;
-        const channel = Math.abs(sx - left) + Math.abs(tx - left) < Math.abs(sx - r) + Math.abs(tx - r) ? left : r;
-        const y1 = sy + 12 + (e.lane % 3) * 4,
-          y2 = ty - 14 - (e.lane % 3) * 4;
-        const points = [
-          [sx, sy],
-          [sx, y1],
-          [channel, y1],
-          [channel, y2],
-          [tx, y2],
-          [tx, ty - 3],
-        ];
-        const p = d3.path();
-        p.moveTo(...points[0]);
-        for (let i = 1; i < points.length - 1; i++) {
-          p.arcTo(...points[i], ...points[i + 1], 5);
-        }
-        p.lineTo(...points.at(-1));
-        return p.toString();
-      })
-      .on('mouseenter', function (_, e) {
-        svg.selectAll('.link').style('opacity', (other) => (other === e ? 1 : 0.12));
-        d3.select(this).raise();
-      })
-      .on('mouseleave', () => svg.selectAll('.link').style('opacity', null))
-      .on('click', (_, e) => showConnection(e))
-      .on('keydown', (ev, e) => {
-        if (ev.key === 'Enter' || ev.key === ' ') {
-          ev.preventDefault();
-          showConnection(e);
-        }
-      })
-      .append('title')
-      .text((e) => e.originals.map((x) => x.name || x.type).join('; '));
-    const groups = scene
-      .append('g')
-      .selectAll('g')
-      .data(entries)
-      .join('g')
-      .attr(
-        'class',
-        (n) =>
-          `node ${n.aggregate ? 'aggregate' : ''} ${n.context ? 'context' : ''}${isActive(n) ? ' active' : ''}${n.id === selected ? ' selected' : ''}`,
-      )
-      .attr('data-id', (n) => n.id)
-      .attr('transform', (n) => {
-        const p = positions.get(n.id);
-        return `translate(${p.x},${p.y})`;
-      })
-      .attr('tabindex', 0)
-      .attr('role', 'button')
-      .attr('aria-label', (n) => n.name + (isActive(n) ? ', active today' : ''))
-      .on('click', (_, n) => {
-        if (n.family) {
-          family = n.family;
-          focus = null;
-          selected = null;
-          level = 2;
-          period = null;
-          layout = lastTimeline;
-          scopeIntroduction();
-          render();
-        } else if (n.aggregate) groupDetails(n);
-        else showNode(n.id);
-      })
-      .on('keydown', function (ev, n) {
-        if (ev.key === 'Enter' || ev.key === ' ') {
-          ev.preventDefault();
-          this.dispatchEvent(new MouseEvent('click', { bubbles: true }));
-        }
-      });
-    groups.append('rect').attr('width', 205).attr('height', 54).attr('rx', 8);
-    groups
-      .append('text')
-      .attr('x', 10)
-      .attr('y', 18)
-      .each(function (n) {
-        const text = d3.select(this),
-          words = label(n).split(' ');
-        let line = '',
-          lines = [];
-        for (const word of words) {
-          if ((line + ' ' + word).length > 29) {
-            lines.push(line);
-            line = word;
-          } else line += (line ? ' ' : '') + word;
-        }
-        if (line) lines.push(line);
-        lines.slice(0, 2).forEach((l, i) =>
-          text
-            .append('tspan')
-            .attr('x', 10)
-            .attr('dy', i ? 13 : 0)
-            .text(l),
-        );
-      });
-    groups
-      .append('text')
-      .attr('class', 'date')
-      .attr('x', 10)
-      .attr('y', 46)
-      .text((n) =>
-        n.context
-          ? 'Origin context · outside time scale'
-          : n.aggregate
-            ? `${n.members.length} entries · click to explore`
-            : `${n.start_year ?? 'Date unknown'} · ${n.region || n.kind || ''}`,
-      );
-    groups.append('title').text((n) => n.name);
   }
   $('zoom-in').onclick = () => {
     if (timelineControl) {
