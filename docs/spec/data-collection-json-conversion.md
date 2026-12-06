@@ -1,20 +1,20 @@
-# Data Collection - Convert Notes to JSON
+# Data Collection - Convert Findings to JSON
 
-Use this prompt after the notes file is created to convert facts into the
-project JSON model.
+Use this prompt to convert facts extracted with the
+[collection prompt](data-collection-prompt.md) into the project JSON model.
 Read [the historical coverage standard](historical-coverage-standard.md) first.
 Conversion preserves research limits; it does not turn a thin note into a
 historically complete profile. Return a missing-research list alongside the
-conversion when the notes omit expected episodes or merger partners.
+conversion when the findings omit expected episodes or merger partners.
 
 ## Prompt Template
 ```
-Convert the notes below into the JSON shape required by the project. Use stable
+Convert the findings below into the JSON shape required by the project. Use stable
 slugs for ids (lowercase, hyphenated). Ensure every edge, event, and reason has
 citations. If a date is unknown, set it to null and add a brief note.
 
-Notes:
-[PASTE NOTES FILE CONTENTS]
+Findings:
+[PASTE EXTRACTED FINDINGS]
 
 Output strictly in this JSON shape:
 {

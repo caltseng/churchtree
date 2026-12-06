@@ -1,30 +1,22 @@
 # Data Collection - Extract Facts
 
-Use this prompt with ChatGPT (or another LLM) to extract lineage facts and save
-them as a notes file in `data/sets/[set-id]/notes/`. Follow
-[Historical coverage and completeness](historical-coverage-standard.md); extracting
-a founding year and attaching citations is not a complete historical account.
+Use this prompt with ChatGPT (or another LLM) to extract lineage facts, then
+convert them into the set's JSON ([ingestion](../architecture/data-ingestion.md)).
+Follow [Historical coverage and completeness](historical-coverage-standard.md);
+extracting a founding year and attaching citations is not a complete historical account.
 
 ## Output location
-Save results to:
-- `data/sets/[set-id]/notes/[denomination-slug].md`
-
-Each note should include:
-- Date collected
-- Facts (nodes, edges, events)
-- Sources
-- Citations
-- Notes summary
-- Expected historical coverage and period/geography assessed
-- Missing episodes, ancestors, merger partners, intermediates, and successors
-- Evidence-backed proposed additions and explicit research dispositions
+The set's JSON is the single record of facts, sources and citations. Save only
+unresolved items from the coverage review and missing-node register to
+`data/sets/[set-id]/notes/[denomination-slug].md`; don't copy facts, sources or
+citations into notes.
 
 ## Prompt Template
 ```
 You are helping me build a church-history family tree. For the denomination(s)
 listed below, research a substantive history with lineage facts and sources.
-Follow docs/spec/historical-coverage-standard.md. Return output ready to save
-in a notes file under data/sets/[set-id]/notes/.
+Follow docs/spec/historical-coverage-standard.md. Return output ready to convert
+into the set's JSON files.
 
 Denominations:
 - [DENOMINATION NAMES]

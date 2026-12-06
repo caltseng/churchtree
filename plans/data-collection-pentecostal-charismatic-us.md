@@ -38,7 +38,7 @@ Secondary sources:
 1. Create notes file per denomination in `data/sets/pentecostal-us/notes/`.
 2. Extract facts using `docs/spec/data-collection-prompt.md`.
 3. Record sources/citations in notes.
-4. Convert notes to JSON with `docs/spec/data-collection-json-conversion.md`.
+4. Convert findings to JSON with `docs/spec/data-collection-json-conversion.md`.
 
 ## Validation checklist
 - Edges reference valid node ids.
@@ -48,7 +48,7 @@ Secondary sources:
 ## Checklist
 - [x] Create notes files for core denominations.
 - [x] Extract facts with citations into notes.
-- [x] Convert notes to JSON and validate ids.
+- [x] Convert findings to JSON and validate ids.
 - [x] Update unknowns and size estimates.
 - [x] Rebuild `data/data.js` and run QA.
 

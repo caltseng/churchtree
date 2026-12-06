@@ -29,7 +29,7 @@ value fields that are consistently sourceable.
 ## Validation checklist
 - Field values are normalized (controlled vocab where possible).
 - Every new field has a citation when asserted.
-- Unknowns captured explicitly in notes/unknowns.md.
+- Unknowns captured explicitly in the per-node notes.
 - No breaking changes to existing graph rendering.
 
 ## Deliverables

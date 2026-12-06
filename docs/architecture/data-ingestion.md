@@ -9,8 +9,8 @@ necessarily a sufficient history, and a citation ID is not itself evidence quali
    immediate predecessors and merger partners before drawing a direct edge.
 2. Research authoritative accounts and primary documents; record alternative
    interpretations and founders' self-descriptions with attribution.
-3. Keep per-node notes under `data/sets/<set>/notes/<slug>.md`. Record sources,
-   claims, disputes, missing episodes and missing intermediate bodies explicitly.
+3. Record unresolved disputes, missing episodes and missing intermediate bodies in
+   `data/sets/<set>/notes/<slug>.md`. Facts, sources and citations belong only in JSON.
 4. Convert to `data/sets/<set>/nodes.json`, `edges.json` and optional `events.json`.
    Shared evidence belongs in `data/common/sources.json` / `citations.json`; set-local
    evidence can use the corresponding files in that set. Both are bundled.

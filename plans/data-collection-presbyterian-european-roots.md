@@ -40,11 +40,10 @@ Source rules:
 ## Workflow (notes-first)
 1. Create notes file per denomination/movement:
    - `data/sets/presbyterian-europe/notes/[slug].md`
-   - Use `data/sets/presbyterian-europe/notes/template.md` (create if missing).
 2. Extract facts using `docs/spec/data-collection-prompt.md`.
-3. Record sources and citations in the notes file.
+3. Record facts, sources and citations in the set JSON; keep only open questions and gaps in the notes file.
 4. Review notes for gaps and contradictions.
-5. Convert notes to JSON using `docs/spec/data-collection-json-conversion.md`.
+5. Convert findings to JSON using `docs/spec/data-collection-json-conversion.md`.
 
 ## JSON update order
 1. `data/common/sources.json`
@@ -79,6 +78,6 @@ Phase C: Transatlantic transmission
 ## Checklist
 - [ ] Create notes files for each root movement.
 - [ ] Extract facts with citations into notes.
-- [ ] Convert notes to JSON and validate ids.
+- [ ] Convert findings to JSON and validate ids.
 - [ ] Add lineage edges to US Presbyterian roots where sourced.
 - [ ] Rebuild `data/data.js` and run QA.

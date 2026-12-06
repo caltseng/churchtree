@@ -33,10 +33,9 @@ Source rules:
 ## Workflow (notes-first)
 1. Create notes file per denomination/movement:
    - `data/sets/methodist-europe/notes/[slug].md`
-   - Use `data/sets/methodist-europe/notes/template.md` (create if missing).
 2. Extract facts using `docs/spec/data-collection-prompt.md`.
-3. Record sources/citations in the notes file.
-4. Convert notes to JSON with `docs/spec/data-collection-json-conversion.md`.
+3. Record facts, sources and citations in the set JSON; keep only open questions and gaps in the notes file.
+4. Convert findings to JSON with `docs/spec/data-collection-json-conversion.md`.
 
 ## Validation checklist
 - Edges reference valid node ids.
@@ -46,7 +45,7 @@ Source rules:
 ## Checklist
 - [x] Create notes files for core Wesleyan lineage.
 - [x] Extract facts with citations into notes.
-- [x] Convert notes to JSON and validate ids.
+- [x] Convert findings to JSON and validate ids.
 - [x] Add edges linking to MEC/UMC where sourced.
 - [x] Rebuild `data/data.js` and run QA.
 

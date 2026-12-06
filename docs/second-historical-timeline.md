@@ -7,7 +7,7 @@ contract and route below are implementation targets for a future change.
 
 | Stage | Current implementation |
 | --- | --- |
-| Research | [Per-set notes](../data/sets/presbyterian-us/notes/README.md) record identities, evidence and gaps. [Ingestion](architecture/data-ingestion.md) converts reviewed findings to canonical JSON. |
+| Research | Optional per-set notes under `data/sets/<set>/notes/` record open research gaps. [Ingestion](architecture/data-ingestion.md) converts reviewed findings to canonical JSON. |
 | Storage | Each folder in [data/sets](../data/sets) supplies nodes and edges, plus optional events, sources and citations. [Data model](architecture/data-model.md) documents church-specific fields, including dated bodies and institutional relationships. Shared evidence lives in [data/common](../data/common). |
 | Release bundle | `npm run build` runs [build-site.cjs](../scripts/build-site.cjs), the only denomination bundle generator. It discovers and combines all sets and shared sources/citations, emitting compact `dist/data/data.js` as `window.CHURCHTREE_DATA`. The obsolete source-preview `data/data.js` is ignored, not tracked. |
 | Checks | [validate-data.cjs](../scripts/validate-data.cjs) checks unique and present IDs within each collection, finite node start years, edge and successor endpoints, and source/citation references. It does not verify historical claims or enforce event link integrity. |
