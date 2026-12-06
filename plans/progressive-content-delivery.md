@@ -42,7 +42,7 @@ PowerShell counted 73 files and 3,078,531 bytes in dist. Node's default
 | --- | ---: | ---: |
 | Landing HTML | 5,226 | — |
 | Explorer HTML | 6,380 | — |
-| Explorer data with 63 nodes and associated records | 975,793 | 125,052 |
+| Explorer data at that commit | 975,793 | 125,052 |
 | Westminster HTML | 356,818 | 65,120 |
 
 Public HTTPS probes returned 200 for /church-history/, /wcf/ and /westminster/
