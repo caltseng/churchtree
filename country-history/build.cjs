@@ -1,7 +1,7 @@
 const fs = require('fs'),
   path = require('path');
-const dates = require('../historical-dates.js');
-const { esc } = require('../html-escape.js');
+const dates = require('../shared/historical-dates.js');
+const { esc } = require('../shared/html-escape.js');
 const shell = require('../scripts/page-shell.cjs');
 const { loadCountry } = require('./validate.cjs');
 const validateReading = require('./validate-reading.cjs');

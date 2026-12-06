@@ -1,4 +1,4 @@
-const dates = require('../historical-dates.js');
+const dates = require('../shared/historical-dates.js');
 const assert = require('node:assert/strict');
 const path = require('node:path');
 function validate(data, researchIds) {

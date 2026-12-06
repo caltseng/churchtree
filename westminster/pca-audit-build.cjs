@@ -46,7 +46,7 @@ for (const [i, c] of audit.chapters.entries()) {
   }
 }
 assert.deepEqual(changed, [20, 22, 23, 24, 25, 31]);
-const { escReader: esc } = require('../html-escape.js');
+const { escReader: esc } = require('../shared/html-escape.js');
 function render(number, citations) {
   const c = audit.chapters[number - 1];
   const flags = c.wordingVariants.filter((v) => v.kind.endsWith('review'));

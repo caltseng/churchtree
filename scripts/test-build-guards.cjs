@@ -5,7 +5,7 @@ const fs = require('fs'),
   { spawnSync } = require('child_process');
 const root = path.resolve(__dirname, '..'),
   fixtures = path.join(root, '.tmp', 'build-guard-checks');
-const htmlEscape = require('../html-escape.js');
+const htmlEscape = require('../shared/html-escape.js');
 const { asset } = require('./page-shell.cjs');
 const { createHash } = require('node:crypto');
 const fireData = require('../word-made-fire/data.cjs');
@@ -52,7 +52,7 @@ for (const change of [
   assert.throws(() => catalog.validate(invalid), /Invalid delivery removal/);
 }
 const browser = vm.createContext({});
-vm.runInContext(fs.readFileSync(path.join(root, 'html-escape.js'), 'utf8'), browser);
+vm.runInContext(fs.readFileSync(path.join(root, 'shared/html-escape.js'), 'utf8'), browser);
 vm.runInContext(fs.readFileSync(path.join(root, 'us-denominations/view.js'), 'utf8'), browser);
 for (const helpers of [htmlEscape, browser.HTMLEscape]) {
   assert.equal(helpers.esc(`<&>"' &amp;`), '&lt;&amp;&gt;&quot;&#39; &amp;amp;');
@@ -173,18 +173,18 @@ const assets = [...generated.matchAll(/\b(?:src|href)="([^"]+\.(?:js|css|svg))"/
   .map((match) => match[1])
   .filter((url) => !/^https?:/.test(url))
   .map((url) => path.relative(fixtures, path.resolve(directory, url)).split(path.sep).join('/'));
-for (const name of [...assets, 'theme-controls.css', 'assets/brand/logos/main-branch.svg']) {
+for (const name of [...assets, 'shared/theme-controls.css', 'assets/brand/logos/main-branch.svg']) {
   if (name === country.path + 'public-data.js') continue;
   const file = path.join(fixtures, name);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, '');
 }
-fs.writeFileSync(path.join(fixtures, 'theme.css'), '@import url("theme-controls.css");');
+fs.writeFileSync(path.join(fixtures, 'shared/theme.css'), '@import url("theme-controls.css");');
 fs.writeFileSync(
   path.join(fixtures, 'site.config.json'),
   JSON.stringify({
     domain: 'fixture.example',
-    publicDirectories: ['assets'],
+    publicDirectories: ['shared', 'assets'],
     publicExtensions: ['.html', '.js', '.css', '.svg'],
     publicFiles: assets.filter((name) => name.startsWith('country-history/')),
     countryHistories: [country],
@@ -201,12 +201,12 @@ assertCompactBundle(path.join(fixtures, 'dist/data/data.js'), 'CHURCHTREE_DATA',
   sources: [],
   citations: [],
 });
-const assetFile = path.join(fixtures, 'theme-controls.css');
-const firstVersion = asset('theme-controls.css?mode=dark#controls', fixtures, fixtures);
+const assetFile = path.join(fixtures, 'shared/theme-controls.css');
+const firstVersion = asset('shared/theme-controls.css?mode=dark#controls', fixtures, fixtures);
 assert.equal(asset(firstVersion, fixtures, fixtures), firstVersion, 'Versioning is idempotent');
 fs.writeFileSync(assetFile, 'body { color: red; }');
 assert.notEqual(
-  asset('theme-controls.css?mode=dark#controls', fixtures, fixtures),
+  asset('shared/theme-controls.css?mode=dark#controls', fixtures, fixtures),
   firstVersion,
   'Changed bytes change the version',
 );

@@ -7,7 +7,7 @@ Interface palettes are Parchment (default), Slate and Ink. Choose one under
 
 ## Theme contract
 
-- Load `/theme.css` before a page's own stylesheet, then optionally `/theme.js`
+- Load `/shared/theme.css` before a page's own stylesheet, then optionally `/shared/theme.js`
   synchronously in the head to apply the saved choice before paint. Nested pages
   use relative paths.
 - `theme.css` is the single source of semantic roles (`--ct-*`) and palette

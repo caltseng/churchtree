@@ -1,6 +1,7 @@
 {
   "domain": "main-branch.com",
   "publicDirectories": [
+    "shared",
     "church-history",
     "assets"
   ],
@@ -21,6 +22,7 @@
     ".webmanifest"
   ],
   "publicFiles": [
+    "index.html",
     "word-made-fire/index.html",
     "word-made-fire/style.css",
     "word-made-fire/catalog.js",

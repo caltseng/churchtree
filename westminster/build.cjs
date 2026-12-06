@@ -3,7 +3,7 @@ const path = require('node:path');
 const data = require('./content.json');
 const study = require('./study-build.cjs');
 const proofs = require('./proofs-build.cjs');
-const { escReader: esc } = require('../html-escape.js');
+const { escReader: esc } = require('../shared/html-escape.js');
 const shell = require('../scripts/page-shell.cjs');
 const chapters = data.chapters;
 const toc = chapters
@@ -51,7 +51,7 @@ fs.writeFileSync(
     description:
       'Read the Westminster Confession of Faith, chapter by chapter. The historical 1647 English text, with all 33 chapters, linked Scripture references and stable section links.',
     canonical: `https://${shell.domain}/wcf/`,
-  })}<link rel="stylesheet" href="reader.css"><link rel="stylesheet" href="../reading.css"><script defer src="reader.js"></script></head>
+  })}<link rel="stylesheet" href="reader.css"><link rel="stylesheet" href="../shared/reading.css"><script defer src="reader.js"></script></head>
 <body>${shell.header({
     className: 'site-header',
     tagline: true,

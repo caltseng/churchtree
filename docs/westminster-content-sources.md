@@ -27,7 +27,7 @@ No permission or mandatory attribution license is needed for the public-domain t
 
 English table cells were extracted from the named Westminster section of the XML, excluding Latin columns, notes and comparative American material. Page-break continuations were joined; Roman section numbers became stable decimal labels. The two-column biblical book list in 1.2 was transcribed in canonical order and arranged as continuous prose; no biblical books are omitted. Display capitalization/punctuation of the list is normalized. The unnumbered first section in chapter 5 and sole section in chapter 12 are labeled 5.1 and 12.1. Chapter 31 uses the original five-section numbering, without Schaff’s bracketed American renumbering.
 
-`content.json` is the reviewable content source. `node westminster/build.cjs` deterministically writes the complete `index.html`; it does not fetch or depend on a service. The HTML contains the entire text and remains usable without JavaScript. There are no remote fonts, images or runtime dependencies. Shared root `theme.css` and `theme.js` supply semantic colors and the saved theme preference; reader CSS has semantic fallbacks.
+`content.json` is the reviewable content source. `node westminster/build.cjs` deterministically writes the complete `index.html`; it does not fetch or depend on a service. The HTML contains the entire text and remains usable without JavaScript. There are no remote fonts, images or runtime dependencies. Shared `shared/theme.css` and `shared/theme.js` supply semantic colors and the saved theme preference; reader CSS has semantic fallbacks.
 
 `node westminster/test-reader.cjs` checks that every rendered passage matches `content.json`.
 

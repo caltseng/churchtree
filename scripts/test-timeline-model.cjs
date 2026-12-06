@@ -2,7 +2,7 @@ const assert = require('node:assert/strict'),
   fs = require('fs'),
   vm = require('vm');
 const context = { window: {} };
-vm.runInNewContext(fs.readFileSync(require('path').join(__dirname, '../timeline-model.js'), 'utf8'), context);
+vm.runInNewContext(fs.readFileSync(require('path').join(__dirname, '../shared/timeline-model.js'), 'utf8'), context);
 const { cluster, connections } = context.window.ChurchTimelineModel;
 const nodes = [
   { id: 'a', start_year: 1600, tradition_family: 'One' },

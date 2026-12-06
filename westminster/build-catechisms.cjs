@@ -1,6 +1,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
-const { esc: escape } = require('../html-escape.js');
+const { esc: escape } = require('../shared/html-escape.js');
 const shell = require('../scripts/page-shell.cjs');
 
 const root = path.resolve(__dirname, '..');
@@ -45,8 +45,8 @@ for (const book of books) {
     description: `Read all ${count} questions and answers of the ${title} in the historical 1860 English edition.`,
     canonical: `https://${shell.domain}/${route}/`,
   })}
-  <link rel="stylesheet" href="../catechisms.css">
-  <link rel="stylesheet" href="../reading.css">
+  <link rel="stylesheet" href="../shared/catechisms.css">
+  <link rel="stylesheet" href="../shared/reading.css">
 </head>
 <body class="catechism">
   ${shell.header({

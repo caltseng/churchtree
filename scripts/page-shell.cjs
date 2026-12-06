@@ -1,4 +1,4 @@
-const { esc } = require('../html-escape.js');
+const { esc } = require('../shared/html-escape.js');
 const { domain } = require('../site.config.json');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -44,8 +44,8 @@ function head({
 <meta name="application-name" content="${esc(siteName)}"><meta property="og:site_name" content="${esc(siteName)}">
 <link rel="canonical" href="${esc(canonical)}">
 <link rel="icon" href="${esc(prefix)}${esc(icon)}">
-<link rel="stylesheet" href="${esc(prefix)}theme.css">${themeScript ? `<script src="${esc(prefix)}theme.js"></script>` : ''}
-${brandStyles ? `<link rel="stylesheet" href="${esc(prefix)}brand.css">` : ''}`;
+<link rel="stylesheet" href="${esc(prefix)}shared/theme.css">${themeScript ? `<script src="${esc(prefix)}shared/theme.js"></script>` : ''}
+${brandStyles ? `<link rel="stylesheet" href="${esc(prefix)}shared/brand.css">` : ''}`;
 }
 
 function brand({ prefix = '../', tagline = false } = {}) {

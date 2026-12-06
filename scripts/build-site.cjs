@@ -67,12 +67,6 @@ function copyPublic(source, destination) {
     fs.copyFileSync(source, destination);
   }
 }
-for (const name of fs.readdirSync(repo).sort())
-  if (
-    fs.statSync(path.join(repo, name)).isFile() &&
-    ['.html', '.css', '.js', '.svg', '.png', '.ico', '.webmanifest'].includes(path.extname(name))
-  )
-    copyPublic(path.join(repo, name), path.join(output, name));
 for (const name of config.publicDirectories) {
   if (!name || name.startsWith('.') || path.resolve(repo, name) !== path.join(repo, name) || name.includes('..'))
     throw new Error('Invalid public directory: ' + name);

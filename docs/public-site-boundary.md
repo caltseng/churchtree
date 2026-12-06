@@ -12,6 +12,8 @@ rejects project repository/account Pages references anywhere in the text artifac
 source map references, and `.map` files. Run its regression cases with
 `node scripts/test-public-privacy.cjs`. Only the allowlisted `dist/` artifact is
 published; development docs, build scripts and Git metadata stay outside it.
+Shared runtime JS/CSS lives in the published `shared/` directory; the repository
+root publishes only the generated `index.html`, listed explicitly in `publicFiles`.
 
 Repository privacy is a separate decision. A private repository can serve a public
 Pages website with GitHub Pro or an eligible organization plan. GitHub Free only

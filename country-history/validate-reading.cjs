@@ -1,4 +1,4 @@
-const dates = require('../historical-dates.js');
+const dates = require('../shared/historical-dates.js');
 module.exports = function validateReading(chapters, evidence, canonical) {
   const requireText = (row, keys) => {
     for (const key of keys)
