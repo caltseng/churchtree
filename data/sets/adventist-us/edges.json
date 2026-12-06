@@ -4,7 +4,6 @@
     "name": "Millerite revival context",
     "from_id": "second-great-awakening",
     "to_id": "millerism",
-    "zoom_tier": "full",
     "type": "origin",
     "year": 1831,
     "reasons": [
@@ -87,7 +86,6 @@
     "name": "Advent Christian formation",
     "from_id": "millerism",
     "to_id": "advent-christian-church",
-    "zoom_tier": "full",
     "type": "origin",
     "year": 1860,
     "reasons": [
@@ -163,7 +161,6 @@
     "name": "SDA organization",
     "from_id": "millerism",
     "to_id": "seventh-day-adventist-church",
-    "zoom_tier": "full",
     "type": "origin",
     "year": 1863,
     "reasons": [
@@ -256,7 +253,6 @@
     "name": "Sabbatarian Adventist separation",
     "from_id": "millerism",
     "to_id": "church-of-god-seventh-day",
-    "zoom_tier": "full",
     "type": "origin",
     "year": 1858,
     "reasons": [

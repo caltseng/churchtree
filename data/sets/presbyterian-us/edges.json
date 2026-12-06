@@ -4,7 +4,6 @@
     "name": "Southern branch (Civil War, slavery)",
     "from_id": "pcusa-1789",
     "to_id": "pcus",
-    "zoom_tier": "full",
     "type": "split",
     "year": 1861,
     "reasons": [
@@ -69,7 +68,6 @@
     "name": "Conservative response to modernism",
     "from_id": "pcusa-1789",
     "to_id": "opc",
-    "zoom_tier": "full",
     "type": "split",
     "year": 1936,
     "reasons": [
@@ -142,7 +140,6 @@
     "name": "Conservative response to liberalism",
     "from_id": "pcus",
     "to_id": "pca",
-    "zoom_tier": "full",
     "type": "split",
     "year": 1973,
     "reasons": [
@@ -231,7 +228,6 @@
     "name": "Ecumenical reunion",
     "from_id": "pcusa-1789",
     "to_id": "upcusa",
-    "zoom_tier": "full",
     "type": "merge",
     "year": 1958,
     "reasons": [
@@ -336,7 +332,6 @@
     "name": "Ecumenical reunion",
     "from_id": "upcna",
     "to_id": "upcusa",
-    "zoom_tier": "full",
     "type": "merge",
     "year": 1958,
     "reasons": [
@@ -441,7 +436,6 @@
     "name": "Northern-Southern reunion",
     "from_id": "pcus",
     "to_id": "pcusa",
-    "zoom_tier": "full",
     "type": "merge",
     "year": 1983,
     "reasons": [
@@ -533,7 +527,6 @@
     "name": "Northern-Southern reunion",
     "from_id": "upcusa",
     "to_id": "pcusa",
-    "zoom_tier": "full",
     "type": "merge",
     "year": 1983,
     "reasons": [

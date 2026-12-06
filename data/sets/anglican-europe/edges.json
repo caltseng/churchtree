@@ -4,7 +4,6 @@
     "name": "National church established",
     "from_id": "english-reformation",
     "to_id": "church-of-england",
-    "zoom_tier": "full",
     "type": "origin",
     "year": 1534,
     "reasons": [
@@ -99,7 +98,6 @@
     "name": "American church formed",
     "from_id": "church-of-england",
     "to_id": "episcopal-church",
-    "zoom_tier": "full",
     "type": "origin",
     "year": 1785,
     "reasons": [

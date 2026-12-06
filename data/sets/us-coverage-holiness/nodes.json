@@ -114,7 +114,6 @@
     "kind": "denomination",
     "region": "US",
     "current_status": "active",
-    "zoom_tier": "full",
     "successor_ids": [],
     "profile_citations": {
       "summary": [
@@ -311,7 +310,6 @@
     "kind": "denomination",
     "region": "US",
     "current_status": "active",
-    "zoom_tier": "full",
     "successor_ids": [],
     "profile_citations": {
       "summary": [
@@ -547,7 +545,6 @@
     "kind": "denomination",
     "region": "US",
     "current_status": "active",
-    "zoom_tier": "full",
     "successor_ids": [],
     "profile_citations": {
       "summary": [

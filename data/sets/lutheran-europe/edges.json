@@ -4,7 +4,6 @@
     "name": "Territorial churches formed",
     "from_id": "lutheran-reformation",
     "to_id": "german-lutheran-territorial-churches",
-    "zoom_tier": "full",
     "type": "origin",
     "year": 1555,
     "reasons": [
@@ -89,7 +88,6 @@
     "name": "State churches established",
     "from_id": "lutheran-reformation",
     "to_id": "scandinavian-lutheran-state-churches",
-    "zoom_tier": "full",
     "type": "origin",
     "year": 1536,
     "reasons": [
@@ -184,7 +182,6 @@
     "name": "German immigrant roots",
     "from_id": "german-lutheran-territorial-churches",
     "to_id": "lutheran-church-missouri-synod",
-    "zoom_tier": "full",
     "type": "origin",
     "year": 1847,
     "reasons": [
@@ -267,7 +264,6 @@
     "name": "Scandinavian immigrant heritage",
     "from_id": "scandinavian-lutheran-state-churches",
     "to_id": "evangelical-lutheran-church-in-america",
-    "zoom_tier": "full",
     "type": "influence",
     "year": null,
     "reasons": [

@@ -10,7 +10,6 @@
       "A.M.E. Church",
       "AMEC"
     ],
-    "zoom_tier": "full",
     "region": "US",
     "geographic_origin": "US",
     "tradition_family": "Methodist",
@@ -181,7 +180,6 @@
       "Freedom Church",
       "African Methodist Episcopal Church in the City of New York"
     ],
-    "zoom_tier": "full",
     "region": "US",
     "geographic_origin": "US",
     "tradition_family": "Methodist",
@@ -341,7 +339,6 @@
       "Colored Methodist Episcopal Church",
       "Colored Methodist Episcopal Church in America"
     ],
-    "zoom_tier": "full",
     "region": "US",
     "geographic_origin": "US",
     "tradition_family": "Methodist",
@@ -503,7 +500,6 @@
       "Wesleyan Church",
       "The Wesleyan Church (North America)"
     ],
-    "zoom_tier": "full",
     "region": "US",
     "geographic_origin": "US",
     "tradition_family": "Holiness",
@@ -655,7 +651,6 @@
       "The Christian Mission",
       "East London Christian Mission"
     ],
-    "zoom_tier": "full",
     "region": "Global",
     "geographic_origin": "England",
     "tradition_family": "Holiness",
@@ -809,7 +804,6 @@
       "FMCUSA",
       "Free Methodists"
     ],
-    "zoom_tier": "full",
     "region": "US",
     "geographic_origin": "US",
     "tradition_family": "Holiness",

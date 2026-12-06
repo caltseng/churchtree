@@ -23,7 +23,6 @@ real record.
 - `current_status: "active"` gives an individual record a bold border and an
   "active today" label in the Church History explorer. Missing or `unknown`
   status, or a missing `end_year`, asserts nothing about survival.
-- `zoom_tier` is present in the data but unused by any renderer.
 
 ## Authority
 

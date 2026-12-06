@@ -4,7 +4,6 @@
     "name": "Methodist renewal movement",
     "from_id": "church-of-england",
     "to_id": "methodist-movement-england",
-    "zoom_tier": "full",
     "type": "origin",
     "year": 1738,
     "reasons": [
@@ -97,7 +96,6 @@
     "name": "American Methodist organization",
     "from_id": "methodist-movement-england",
     "to_id": "methodist-episcopal-church",
-    "zoom_tier": "full",
     "type": "origin",
     "year": 1784,
     "reasons": [
