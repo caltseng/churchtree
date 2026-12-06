@@ -2,9 +2,6 @@
   "domain": "main-branch.com",
   "publicDirectories": [
     "church-history",
-    "westminster",
-    "wsc",
-    "wlc",
     "assets"
   ],
   "publicExtensions": [
@@ -32,6 +29,16 @@
     "word-made-fire/scene.js",
     "word-made-fire/motion.js",
     "westminster-standards/index.html",
+    "westminster/index.html",
+    "westminster/reader.css",
+    "westminster/reader.js",
+    "westminster/content.json",
+    "westminster/scripture-proofs.json",
+    "westminster/study-notes.json",
+    "westminster/study-sources.json",
+    "westminster/pca-audit.json",
+    "wsc/index.html",
+    "wlc/index.html",
     "global-church/index.html",
     "country-history/history.css",
     "country-history/controller.js",

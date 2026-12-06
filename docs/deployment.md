@@ -34,7 +34,7 @@ merge and Pages deployment state separately.
 
 Production content is generated from canonical JSON and page sources. Editing
 `dist/` has no lasting effect and it must not be committed. `site.config.json`
-defines the domain, landing inventory and allowed public directories.
+defines the domain, landing inventory and allowed public directories and files.
 
 ## Domain and DNS
 

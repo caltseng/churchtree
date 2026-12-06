@@ -76,8 +76,7 @@ for (const name of fs.readdirSync(repo).sort())
 for (const name of config.publicDirectories) {
   if (!name || name.startsWith('.') || path.resolve(repo, name) !== path.join(repo, name) || name.includes('..'))
     throw new Error('Invalid public directory: ' + name);
-  if (fs.existsSync(path.join(repo, name)))
-    copyPublic(path.join(repo, name), path.join(output, name === 'westminster' ? 'wcf' : name));
+  if (fs.existsSync(path.join(repo, name))) copyPublic(path.join(repo, name), path.join(output, name));
   if (name === 'assets')
     copyPublic(
       path.join(repo, 'assets/brand/logos/main-branch.svg'),
@@ -99,7 +98,8 @@ for (const name of [...(config.publicFiles || []), ...countryFiles]) {
     !allowed.has(path.extname(source))
   )
     throw new Error('Invalid public file: ' + name);
-  copyPublic(source, path.join(output, name));
+  // The Westminster Confession reader is published at /wcf/.
+  copyPublic(source, path.join(output, name.replace(/^westminster\//, 'wcf/')));
 }
 // Preserve existing bookmarks, including chapter and section fragments.
 fs.mkdirSync(path.join(output, 'westminster'), { recursive: true });
