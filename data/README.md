@@ -5,7 +5,6 @@ Canonical records live in `sets/<set>/nodes.json`, `edges.json` and optional
 source/citation files are also supported. The JSON is the single record of facts,
 sources and citations. Optional `sets/<set>/notes/<slug>.md` files hold only open
 research questions and gaps the JSON cannot express.
-`common/tags.json` is optional metadata and is not currently an explorer filter.
 
 The release build discovers every set and writes generated `dist/data/data.js`.
 Use `npm run build` (`scripts/build-site.cjs`), the only denomination bundle
