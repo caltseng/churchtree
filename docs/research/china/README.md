@@ -64,8 +64,7 @@ adds an independent-first comparison/remediation sequence without replacing
 those safeguards. This audit expands the packet to 79 chronology rows,
 72 entities, 42 relationship dispositions and 59 passage citations. These
 counts identify the maintained registers, **not historical completeness**.
-The packet adapts the existing dated natural-language set notes and
-[second timeline research tables](../../second-historical-timeline.md), but
+The packet adapts the existing dated natural-language set notes but
 deliberately stays out of `data/sets/` and all public directories.
 
 ## How to read evidence status

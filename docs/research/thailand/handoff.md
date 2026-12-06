@@ -80,7 +80,7 @@ Run repository build/check/tests in the provisioned checks environment, then
 desktop, narrow mobile portrait and short landscape in vertical/horizontal
 modes, with keyboard selection, details/focus return, deep links, filters,
 resize/range retention, fallback text and public privacy. Commit generator
-inputs and tracked output together. Record actual results in the PR; do not
+inputs, not generated pages. Record actual results in the PR; do not
 equate automation with historical review.
 
 Remaining priority A claims are qualified or held, not smuggled into structural
