@@ -1,5 +1,6 @@
 // Canonical editorial input, never a public asset. H/C crosswalks refer to docs/research/china.
-const sources = [
+const records = require('../country-history/records.cjs');
+const sources = records.sources([
   [
     'stele',
     "Xi'an stele (781), edited English translation",
@@ -184,9 +185,9 @@ const sources = [
     'https://www.oikoumene.org/member-churches/china-christian-council',
     'Institutional self-presentation; its conflicting ancient arrival date and undated totals are excluded.',
   ],
-].map(([id, title, publisher, published, url, perspective]) => ({ id, title, publisher, published, url, perspective }));
+]);
 
-const citations = [
+const citationRows = [
   [
     'stele-arrival',
     'stele',
@@ -330,23 +331,10 @@ const citations = [
     'C39',
     'First paragraph, last sentence: 1980 formation; third paragraph: cooperation with national TSPM committee.',
   ],
-].map(([id, source_id, research, locator]) => ({ id, source_id, research, locator, accessed: '2026-11-24' }));
+];
+const citations = records.citations(citationRows, '2026-11-24');
 
-function event(id, research, lane_id, start, title, summary, caveat, evidence, options = {}) {
-  return {
-    id,
-    research,
-    lane_id,
-    title,
-    summary,
-    caveat,
-    date: { start, end: start, kind: 'point', basis: 'Source-reported event year', ...options.date },
-    testimony: options.testimony || '',
-    claim_citations: { date: evidence, summary: evidence },
-    review: options.review || 'qualified',
-    aliases: options.aliases || [],
-  };
-}
+const event = records.eventFactory({ basis: 'Source-reported event year' });
 const events = [
   event(
     'alopen-arrival-report',

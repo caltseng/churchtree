@@ -1,5 +1,6 @@
 // Editorial crosswalks and held rows stay outside the approved public projection.
-const sources = [
+const records = require('../country-history/records.cjs');
+const sources = records.sources([
   [
     's01',
     'Cambodia (open chapter summary)',
@@ -192,8 +193,8 @@ const sources = [
     'https://ebible.org/find/details.php?id=khm',
     'Title/rights and format metadata inspected, not textual collation. Copyright years and digital update are not independently verified printing/completion dates. No Bible text or translated extracts reproduced.',
   ],
-].map(([id, title, publisher, published, url, perspective]) => ({ id, title, publisher, published, url, perspective }));
-const citations = [
+]);
+const citationRows = [
   ['c01', 's01', 'Summary, Christianity Before the Killing Fields, opening mission paragraph.'],
   ['c02', 's02', 'Early History, paragraph beginning "Although Fernando": 1665 encounters and 1670 detention.'],
   ['c03', 's02', 'Early History, paragraph beginning "For two centuries": 1768-1777, 1850, 1863 and 1865.'],
@@ -312,27 +313,14 @@ const citations = [
     's04',
     'pp.25-26 and notes 9-12: some evangelical interlocutors favor KHOV; indigenous-tune Khmer hymn collection associated with Barnabas Mam and Sarin Sam; devotional practices. Footnote 9 version reversal remains unresolved; no universal preference or hymn publication year inferred.',
   ],
-].map(([id, source_id, locator]) => ({
-  id,
-  source_id,
-  locator,
-  accessed: Number(id.slice(1)) >= 39 ? '2026-11-25' : '2026-11-24',
-}));
-function event(number, id, lane_id, start, title, summary, caveat, evidence, options = {}) {
-  return {
-    id,
-    research: 'KH' + String(number).padStart(2, '0'),
-    lane_id,
-    title,
-    summary,
-    caveat,
-    date: { start, end: start, kind: 'point', basis: options.basis || 'Source-reported event year', ...options.date },
-    testimony: options.testimony || '',
-    claim_citations: { date: evidence, summary: evidence },
-    review: options.review || 'qualified',
-    aliases: options.aliases || [],
-  };
-}
+];
+const citations = records.citations(
+  citationRows,
+  ({ id }) => (Number(id.slice(1)) >= 39 ? '2026-11-25' : '2026-11-24'),
+  ['id', 'source_id', 'locator'],
+);
+const researchEvent = records.eventFactory({ basis: 'Source-reported event year' });
+const event = (number, id, ...fields) => researchEvent(id, 'KH' + String(number).padStart(2, '0'), ...fields);
 const events = [
   event(
     1,
