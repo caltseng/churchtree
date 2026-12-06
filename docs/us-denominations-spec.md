@@ -2,8 +2,9 @@
 
 Intent, caveats and non-goals for `/us-denominations/`. The
 [route data contract](../us-denominations/README.md) owns inputs, source
-reconciliation and reuse boundaries; `view.js`, `controller.js` and
-`test-browser.cjs` in that folder are the source of truth for behavior.
+reconciliation and reuse boundaries; `view.js`, `controller.js` and the
+browser tests (`test-browser.cjs` with its `test-browser-*.cjs` scenario
+modules) in that folder are the source of truth for behavior.
 
 ## Intent
 
