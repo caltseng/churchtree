@@ -2,8 +2,8 @@ const fs = require('fs'),
   path = require('path');
 const dates = require('../historical-dates.js');
 const { esc } = require('../html-escape.js');
-const shell = require('./page-shell.cjs');
-const { loadCountry } = require('./validate-country-history.cjs');
+const shell = require('../scripts/page-shell.cjs');
+const { loadCountry } = require('./validate.cjs');
 const validateReading = require('./validate-reading.cjs');
 module.exports = function buildCountryHistory(
   country,

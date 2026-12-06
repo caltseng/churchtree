@@ -33,7 +33,7 @@ For recording identity, delivery and rights conventions, read the
 Use [the existing site logo](../assets/word-made-fire/optimized/poster.png),
 derived from [the original](../assets/brand/word-made-fire.png).
 The [optimized asset manifest](../assets/word-made-fire/optimized/manifest.json)
-pins their provenance; [the image preparation script](../scripts/prepare-fire-images.cjs)
+pins their provenance; [the image preparation script](../word-made-fire/prepare-images.cjs)
 defines the site's derivatives. Record the source asset/hash and compositing
 transformation with video artifacts; a video matte-removal derivative does not
 replace the site's tracked assets.

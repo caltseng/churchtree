@@ -47,7 +47,7 @@ renderer mode. All original stable public IDs remain.
 
 ## Model, build and UX contract
 
-The route uses Cambodia's shared `scripts/build-country-history.cjs` and country
+The route uses Cambodia's shared `country-history/build.cjs` and country
 registry/selector, not a second country-selection pattern. It reuses the China
 controller/CSS and established shared timeline model/layouts.
 China's public slugs and independent denomination dataset remain unchanged.

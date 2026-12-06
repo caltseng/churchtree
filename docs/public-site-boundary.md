@@ -32,7 +32,7 @@ The approved projection contains original summaries, critical caveats, source
 metadata and passage locators, not the staged research packet or copied media.
 China's Era navigator additionally uses public chapter metadata and sourced
 observation HTML. Its `reading.cjs`,
-`observations.cjs` inputs and the shared `scripts/validate-reading.cjs` validator
+`observations.cjs` inputs and the shared `country-history/validate-reading.cjs` validator
 are not published.
 `npm run test:countries` checks this route-specific boundary as well as data isolation
 from the denomination explorer.

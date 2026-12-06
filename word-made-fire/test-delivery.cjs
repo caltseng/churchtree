@@ -1,7 +1,7 @@
 'use strict';
 const assert = require('node:assert/strict');
-const catalog = require('../word-made-fire/catalog.js');
-const data = require('../word-made-fire/data.cjs');
+const catalog = require('./catalog.js');
+const data = require('./data.cjs');
 
 function audioUrl(song) {
   return catalog.audioUrl(song.id, data.delivery.songs.find((recording) => recording.sunoId === song.id).sha256);
@@ -45,7 +45,7 @@ audioUrl.checkPage = async function checkPage(page) {
   const changedReceipt = structuredClone(data);
   changedReceipt.delivery.sourceExportReceipt.sha256 = '0'.repeat(64);
   changedReceipt.playback.sourceReceipt.sha256 = '0'.repeat(64);
-  assert.throws(() => require('./build-fire.cjs')(changedReceipt), /Original Suno export receipt changed/);
+  assert.throws(() => require('./build.cjs')(changedReceipt), /Original Suno export receipt changed/);
   const records = await page.locator('[data-audio-url]').evaluateAll((buttons) =>
     buttons.map((button) => ({
       id: button.dataset.songId,

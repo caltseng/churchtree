@@ -136,7 +136,7 @@ async function main() {
     const logo = await convert('assets/brand/word-made-fire.png', 256, 'image/webp', 0.9, true);
     const background = await convert('assets/brand/warm-pages.png', 1440);
     const covers = {};
-    for (const song of require('../word-made-fire/data.cjs').songs) {
+    for (const song of require('./data.cjs').songs) {
       if (song.artwork) covers[song.id] = await convert('assets/word-made-fire/' + song.id + '.jpeg', 256);
     }
     fs.writeFileSync(path.join(output, 'manifest.json'), JSON.stringify({ logo, background, covers }, null, 2) + '\n');

@@ -1,8 +1,8 @@
 const assert = require('node:assert/strict'),
   fs = require('node:fs'),
   path = require('node:path');
-const browserTest = require('./browser-test.cjs');
-const { resizeGraph } = require('./browser-state.cjs');
+const browserTest = require('../scripts/browser-test.cjs');
+const { resizeGraph } = require('../scripts/browser-state.cjs');
 const { createHash } = require('node:crypto');
 const { countryHistories } = require('../site.config.json');
 const repo = path.resolve(__dirname, '..');

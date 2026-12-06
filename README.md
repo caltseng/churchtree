@@ -30,7 +30,7 @@ subsite with its own fixed theme. Song links and the Listen and About fragments
 work without JavaScript. Filters match confirmed references only. One shared
 player streams songs on request without autoplay, with MP3 and Suno fallback links.
 Its source is `templates/word-made-fire.html`, styles are
-`word-made-fire/style.css`, and `scripts/build-fire.cjs` generates its page.
+`word-made-fire/style.css`, and `word-made-fire/build.cjs` generates its page.
 See [catalog editing and source notes](docs/word-made-fire-catalog.md) to add songs,
 correct metadata or update artwork, and the
 [video production guide](docs/word-made-fire-video-production.md) for sample-first

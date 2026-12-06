@@ -13,12 +13,17 @@ or login. Commands are the `scripts` in [package.json](../../package.json);
 | --- | --- |
 | Home and collection pages | `site.config.json`, `templates/`, `scripts/build-home.cjs` |
 | Church History | `templates/church-history.html`, root `explorer.js` (state and controls), `explorer-details.js` (details panel HTML), `timeline-model.js`, the timeline renderers and `lineage.js` (Compact lineage); data in `data/sets/` and `data/common/` ([data model](data-model.md)) |
-| Word Made Fire | `templates/word-made-fire.html`, `scripts/build-fire.cjs`, `word-made-fire/` |
-| Country histories | Each `*-history/data.cjs` (built with the unpublished record factories in `country-history/records.cjs`), `scripts/validate-country-history.cjs`, `scripts/build-country-history.cjs`, `templates/country-history.html`, shared `country-history/` assets |
+| Word Made Fire | `templates/word-made-fire.html`, `word-made-fire/build.cjs`, `word-made-fire/` |
+| Country histories | Each `*-history/data.cjs` (built with the unpublished record factories in `country-history/records.cjs`), `country-history/validate.cjs`, `country-history/build.cjs`, `templates/country-history.html`, shared `country-history/` assets |
 | U.S. denominations | `us-denominations/` ([route documentation](../../us-denominations/README.md)) |
-| Westminster readers | `westminster/`, `scripts/build-catechisms.cjs` |
+| Westminster readers | `westminster/` (including `build-catechisms.cjs`) |
 | Shared shell and theme | `scripts/page-shell.cjs`, `html-escape.js`, `theme.css`, `theme.js`, `brand.css` |
 | Release | `scripts/build-site.cjs` (sole denomination bundle generator), `.github/workflows/` |
+
+Page-specific builders, validators and tests live in their page's source folder
+(`word-made-fire/`, `country-history/`, `us-denominations/`, `westminster/`);
+`scripts/` holds only site-wide tooling. `site.config.json`'s public allowlist,
+which excludes `.cjs`, keeps these files out of `dist/`.
 
 ## Country registry
 

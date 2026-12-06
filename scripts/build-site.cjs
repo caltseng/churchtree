@@ -8,11 +8,11 @@ const shell = require('./page-shell.cjs');
 const config = readJSON(path.join(repo, 'site.config.json'));
 for (const script of [
   'scripts/build-home.cjs',
-  'scripts/build-fire.cjs',
+  'word-made-fire/build.cjs',
   'westminster/build.cjs',
-  'scripts/build-catechisms.cjs',
+  'westminster/build-catechisms.cjs',
   'us-denominations/build.cjs',
-  'scripts/build-country-history.cjs',
+  'country-history/build.cjs',
 ]) {
   const result = spawnSync(process.execPath, [path.join(repo, script)], { stdio: 'inherit' });
   if (result.status !== 0) throw new Error('Page build failed: ' + script);

@@ -1,6 +1,6 @@
 const fs = require('fs'),
   path = require('path');
-const countryOutline = require('./country-outlines.cjs');
+const countryOutline = require('../country-history/outlines.cjs');
 const root = path.resolve(__dirname, '..');
 const config = JSON.parse(fs.readFileSync(path.join(root, 'site.config.json'), 'utf8'));
 const { esc } = require('../html-escape.js');

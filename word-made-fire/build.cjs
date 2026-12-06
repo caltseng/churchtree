@@ -2,9 +2,9 @@ const { esc } = require('../html-escape.js');
 const fs = require('node:fs');
 const path = require('node:path');
 const { createHash } = require('node:crypto');
-const catalog = require('../word-made-fire/catalog.js');
+const catalog = require('./catalog.js');
 const imageManifest = require('../assets/word-made-fire/optimized/manifest.json');
-const shell = require('./page-shell.cjs');
+const shell = require('../scripts/page-shell.cjs');
 function bookTile(book, abbreviation, count) {
   if (!abbreviation) throw Error('Missing book abbreviation: ' + book);
   const countLabel = count ? count + (count === 1 ? ' song' : ' songs') : 'no songs';
@@ -106,7 +106,7 @@ ${request ? '<p class="fire-note">' + esc(request.inspiration) + '. ' + esc(requ
 
 if (require.main === module) {
   const root = path.resolve(__dirname, '..');
-  const values = module.exports(require('../word-made-fire/data.cjs'));
+  const values = module.exports(require('./data.cjs'));
   const html = fs
     .readFileSync(path.join(root, 'templates/word-made-fire.html'), 'utf8')
     .replace(/\{\{fire-(\w+)\}\}/g, (_, key) => {

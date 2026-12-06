@@ -47,7 +47,7 @@ If artwork is genuinely unavailable, use `artwork: null` with explicit
 `artworkGap` evidence; only that permits the branded fallback. Missing files and
 digest mismatches fail the build.
 
-After changing originals, run `node scripts/prepare-fire-images.cjs` and commit
+After changing originals, run `node word-made-fire/prepare-images.cjs` and commit
 the optimized covers and `optimized/manifest.json` with the originals.
 
 ## Hosting
