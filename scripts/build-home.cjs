@@ -82,7 +82,8 @@ let html = page(fs.readFileSync(path.join(root, 'templates/home.html'), 'utf8'),
   prefix: './',
   skipLabel: 'Skip to explorations',
   showBrand: true,
-  footerContent: '<p>A work in progress, built for clear explanations and traceable sources.</p>',
+  footerContent:
+    '<p>A work in progress, built with <a href="https://github.com/caltseng/phalanx">Phalanx</a> for clear explanations and traceable sources.</p>',
 }).replace('{{tiles}}', tiles);
 fs.writeFileSync(path.join(root, 'index.html'), html);
 console.log('Built landing: ' + config.pages.length + ' exploration tiles.');
