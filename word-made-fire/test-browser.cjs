@@ -135,6 +135,20 @@ async function journey(browser, base) {
     await page.waitForURL(base + '/word-made-fire/');
     const cards = page.locator('.song-card'),
       buttons = page.locator('.open-player');
+    const tagline = page.locator('.fire-tagline');
+    assert.equal(
+      (await tagline.textContent()).replace(/\s+/g, ' ').trim(),
+      'Were not our hearts burning within us while he talked with us on the road and opened the Scriptures to us?— Luke 24:32',
+    );
+    assert.equal(await page.locator('#playback-gap').count(), 0);
+    assert.equal(await page.locator('.niv-note').count(), 0);
+    assert.equal(await page.locator('[aria-describedby~="playback-gap"]').count(), 0);
+    assert.match(
+      await page.locator('#listen > details').textContent(),
+      /Recording wording and translation remain unverified\./,
+    );
+    assert.equal(await page.locator('#player-status').getAttribute('role'), 'status');
+    assert.equal(await page.locator('#player-status').getAttribute('aria-live'), 'polite');
     const sources = data.songs.map(audioUrl);
     assert.deepEqual(
       await buttons.evaluateAll((nodes) => nodes.map((node) => node.dataset.title)),
