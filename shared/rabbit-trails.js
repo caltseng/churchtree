@@ -301,7 +301,10 @@ function layoutCards(mode, shuffle = false) {
       rot = [-6, 5, -4, 4, -5, 6][(i + shuffleCount) % 6];
     }
     const padding = width < 300 ? 6 : 10;
-    setPosition(card, clamp(x, padding, width - cw - padding), clamp(y, 17, height - ch - 17), rot);
+    const radians = (Math.abs(rot) * Math.PI) / 180;
+    const insetX = Math.max(padding, (cw * Math.cos(radians) + ch * Math.sin(radians) - cw) / 2 + 2);
+    const insetY = Math.max(17, (ch * Math.cos(radians) + cw * Math.sin(radians) - ch) / 2 + 2);
+    setPosition(card, clamp(x, insetX, width - cw - insetX), clamp(y, insetY, height - ch - insetY), rot);
   });
 }
 document.querySelector('#shuffle').addEventListener('click', () => {
