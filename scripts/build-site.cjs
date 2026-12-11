@@ -119,6 +119,7 @@ for (const [route, title] of [
   ['wsc', 'Westminster Shorter Catechism'],
   ['wlc', 'Westminster Larger Catechism'],
 ]) {
+  if (!fs.existsSync(path.join(output, route, 'index.html'))) continue;
   const page = `<!doctype html><html lang="en"><head>${shell.head({
     title: `${title} · Main Branch`,
     description: `Read the ${title}.`,
