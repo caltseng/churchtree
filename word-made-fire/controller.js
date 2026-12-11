@@ -54,6 +54,24 @@ for (const button of document.querySelectorAll('.watch-video')) {
     videoOpener = button;
     document.querySelector('#video-title').textContent = button.dataset.title;
     document.querySelector('#video-description').textContent = button.dataset.videoLabel;
+    const credit = document.querySelector('#video-credit');
+    credit.textContent = button.dataset.videoCredit;
+    credit.hidden = !credit.textContent;
+    const info = document.querySelector('#video-info');
+    info.open = false;
+    info.hidden = !button.dataset.videoNotes && !button.dataset.videoSource && !button.dataset.videoLicense;
+    document.querySelector('#video-notes').textContent = button.dataset.videoNotes;
+    document.querySelector('#video-offset').textContent =
+      'Source audio offset: ' + button.dataset.videoOffset + ' seconds.';
+    for (const [id, url] of [
+      ['video-source', button.dataset.videoSource],
+      ['video-license', button.dataset.videoLicense],
+    ]) {
+      const link = document.getElementById(id);
+      link.hidden = !url;
+      if (url) link.href = url;
+      else link.removeAttribute('href');
+    }
     const videoStatus = document.querySelector('#video-status');
     videoStatus.textContent = 'Press play to watch. Audio stays paused when you close.';
     const video = document.createElement('video');

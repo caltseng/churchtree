@@ -109,6 +109,8 @@
 <dialog id="video-dialog" aria-labelledby="video-title" aria-describedby="video-description">
   <div class="video-heading"><div><h2 id="video-title"></h2><p id="video-description" class="fire-note"></p></div><button id="video-close" type="button" autofocus aria-label="Close video" title="Close video"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
   <div id="video-stage"></div>
+  <p id="video-credit" class="fire-note" hidden></p>
+  <details id="video-info" hidden><summary>Video info</summary><p id="video-notes" class="fire-note"></p><p id="video-offset" class="fire-note"></p><p class="fire-note"><a id="video-source" hidden>Footage source</a> <a id="video-license" hidden>License</a></p></details>
   <p id="video-status" class="fire-note" role="status">Press play to watch. Audio stays paused when you close.</p>
 </dialog>
 </body>

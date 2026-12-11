@@ -110,15 +110,22 @@ button, summary { cursor: pointer; }
 .watch-video svg { flex: none; }
 .song-controls .watch-video:hover { background: #211b16; color: #faf7f2; }
 #video-dialog { width: min(760px, calc(100% - 24px)); max-height: calc(100dvh - 24px); padding: 16px; border: 1px solid #63503f; border-radius: 8px; color: var(--ct-text); background: #101010; overflow-y: auto; }
+#video-dialog[open] { display: flex; flex-direction: column; height: min(900px, calc(100dvh - 24px)); }
+#video-dialog > :not(#video-stage) { flex: none; }
 #video-dialog::backdrop { background: #000d; }
 .video-heading { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
 .video-heading > div { min-width: 0; overflow-wrap: anywhere; }
 .video-heading h2 { margin: 0; font-size: 1.15rem; }
 .video-heading p { margin: 4px 0 12px; }
 #video-close { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; padding: 10px; }
-#video-stage video { display: block; width: 100%; height: auto; max-height: calc(100dvh - 220px); object-fit: contain; background: #000; }
+#video-stage { display: flex; flex: 1 1 auto; min-height: 100px; }
+#video-stage video { display: block; width: 100%; height: 100%; min-height: 100px; object-fit: contain; background: #000; }
 #video-stage video:focus-visible { outline: 3px solid var(--fire-accent); outline-offset: 3px; }
 #video-status { margin: 12px 0 0; }
+#video-credit { margin: 8px 0 0; font-size: .75rem; }
+#video-info { font-size: .8rem; }
+#video-info p { margin: 4px 0; }
+#video-info a { display: inline-flex; align-items: center; min-height: 44px; margin-right: 12px; }
 .song-controls .open-player { border: 0; border-radius: 50%; background: var(--fire-accent); color: #000; }
 .song-controls button:hover { background: #ffad76; }
 .open-player { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 10px; }
