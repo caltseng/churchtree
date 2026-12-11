@@ -150,6 +150,14 @@ function renderProfile(place, type, ctx) {
       countryContextClaimId(place.id, measure.id),
       `Country context: ${model.measureLabel(measure.category)} (${country.name})`,
     );
+  if (items.some((item) => item.category === 'church') || profile.measures.length || countryMeasures.length)
+    addNote(
+      `${place.id}-church`,
+      'Church statistics',
+      'Category definitions',
+      'The categories follow each publisher’s definitions; they are census or survey classifications, not judgments of anyone’s faith.',
+      true,
+    );
   if (profile.recent.status === 'none-found')
     addNote(`${place.id}-current`, 'Current developments', 'Recent-reporting review', profile.recent.note);
   const renderNotes = (notes) =>
@@ -185,7 +193,7 @@ function renderProfile(place, type, ctx) {
     })
     .join('');
   const church =
-    `<p class="caveat">Categories follow each publisher’s definitions. They are census or survey classifications, not judgments of anyone’s faith.</p>` +
+    '<p class="caveat">Statistics use publisher-defined categories.</p>' +
     (profile.measures.length ? renderMeasures(profile.measures, ctx, sourceNumbers, place.id) : '') +
     (countryMeasures.length
       ? `<details class="country-context-measures"><summary>Country context: ${esc(country.name)} figures</summary>${renderMeasures(
