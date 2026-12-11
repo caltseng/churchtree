@@ -36,7 +36,7 @@ func TestSearchRanking(t *testing.T) {
 }
 
 func TestContentHTTP(t *testing.T) {
-	h := handler(t.TempDir(), t.TempDir(), testRelease())
+	h := handler(t.TempDir(), t.TempDir(), testRelease(), nil)
 	get := httptest.NewRecorder()
 	h.ServeHTTP(get, httptest.NewRequest(http.MethodGet, "/api/v1/revision/nodes/alpha", nil))
 	if get.Code != http.StatusOK || !strings.Contains(get.Body.String(), `"alpha"`) {
@@ -69,7 +69,7 @@ func TestContentHTTP(t *testing.T) {
 }
 
 func TestSearchHTTP(t *testing.T) {
-	h := handler(t.TempDir(), t.TempDir(), testRelease())
+	h := handler(t.TempDir(), t.TempDir(), testRelease(), nil)
 	response := httptest.NewRecorder()
 	h.ServeHTTP(response, httptest.NewRequest(http.MethodPost, "/api/v1/revision/search", strings.NewReader(`{"query":"alpha"}`)))
 	if response.Code != http.StatusOK || response.Header().Get("Cache-Control") != "no-store" || !strings.Contains(response.Body.String(), `"beta"`) {
@@ -96,17 +96,44 @@ func TestReaderRoutes(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(readers, "wcf", "2.html"), []byte("chapter two"), 0644); err != nil {
 		t.Fatal(err)
 	}
-	h := handler(t.TempDir(), readers, testRelease())
+	h := handler(t.TempDir(), readers, testRelease(), nil)
 	response := httptest.NewRecorder()
-	h.ServeHTTP(response, httptest.NewRequest(http.MethodGet, "/wcf/?chapter=2", nil))
+	h.ServeHTTP(response, httptest.NewRequest(http.MethodGet, "/api/v1/revision/readers/wcf/2", nil))
 	if response.Code != http.StatusOK || response.Body.String() != "chapter two" {
 		t.Fatalf("chapter: %d %q", response.Code, response.Body.String())
 	}
-	for _, path := range []string{"/wcf/?chapter=0", "/wcf/?chapter=34", "/wcf/?chapter=../2", "/wcf/?chapter=2&chapter=1"} {
+	for _, path := range []string{"/api/v1/revision/readers/wcf/0", "/api/v1/revision/readers/wcf/34", "/api/v1/revision/readers/wcf/02", "/api/v1/revision/readers/unknown/2", "/api/v1/old/readers/wcf/2"} {
 		response := httptest.NewRecorder()
 		h.ServeHTTP(response, httptest.NewRequest(http.MethodGet, path, nil))
-		if response.Code != http.StatusNotFound {
+		want := http.StatusNotFound
+		if strings.Contains(path, "/old/") {
+			want = http.StatusConflict
+		}
+		if response.Code != want {
 			t.Fatalf("%s: %d", path, response.Code)
+		}
+	}
+}
+
+func TestCORS(t *testing.T) {
+	h := handler(t.TempDir(), t.TempDir(), testRelease(), map[string]bool{"https://main-branch.com": true})
+	for _, origin := range []string{"https://main-branch.com", "https://other.example"} {
+		for _, method := range []string{http.MethodGet, http.MethodOptions} {
+			req := httptest.NewRequest(method, "/api/v1/revision/nodes/alpha", nil)
+			req.Header.Set("Origin", origin)
+			if method == http.MethodOptions {
+				req.Header.Set("Access-Control-Request-Method", "POST")
+				req.Header.Set("Access-Control-Request-Headers", "content-type")
+			}
+			res := httptest.NewRecorder()
+			h.ServeHTTP(res, req)
+			if origin == "https://main-branch.com" {
+				if res.Header().Get("Access-Control-Allow-Origin") != origin || (method == http.MethodOptions && res.Code != http.StatusNoContent) {
+					t.Fatalf("%s %s: %d %#v", method, origin, res.Code, res.Header())
+				}
+			} else if res.Code != http.StatusForbidden || res.Header().Get("Access-Control-Allow-Origin") != "" {
+				t.Fatalf("%s %s: %d %#v", method, origin, res.Code, res.Header())
+			}
 		}
 	}
 }

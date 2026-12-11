@@ -3,7 +3,13 @@
   'use strict';
   const data = window.CHURCHTREE_DATA,
     $ = (id) => document.getElementById(id);
-  if (!data || !window.d3) {
+  if (
+    !data ||
+    !window.d3 ||
+    !window.MAIN_BRANCH_CONTENT ||
+    window.MAIN_BRANCH_CONTENT.release !== data.release ||
+    window.MAIN_BRANCH_CONTENT.origin === null
+  ) {
     $('graph').textContent = 'Unable to load graph data or D3. Check your connection and rebuild data/data.js.';
     return;
   }
@@ -96,9 +102,12 @@
     return detailRequest;
   }
   async function getDetails(kind, id, request) {
-    const response = await fetch(`/api/v1/${encodeURIComponent(data.release)}/${kind}/${encodeURIComponent(id)}`, {
-      signal: request.signal,
-    });
+    const response = await fetch(
+      `${window.MAIN_BRANCH_CONTENT.origin}/api/v1/${encodeURIComponent(data.release)}/${kind}/${encodeURIComponent(id)}`,
+      {
+        signal: request.signal,
+      },
+    );
     if (!response.ok)
       throw new Error(
         response.status === 409 ? 'This version is no longer available. Reload the page.' : 'Unable to load details.',
@@ -645,12 +654,15 @@
     searchStatus.textContent = 'Searching…';
     let matches;
     try {
-      const response = await fetch(`/api/v1/${encodeURIComponent(data.release)}/search`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ query }),
-        signal: request.signal,
-      });
+      const response = await fetch(
+        `${window.MAIN_BRANCH_CONTENT.origin}/api/v1/${encodeURIComponent(data.release)}/search`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query }),
+          signal: request.signal,
+        },
+      );
       if (!response.ok)
         throw new Error(
           response.status === 409 ? 'This version is no longer available. Reload the page.' : 'Search unavailable.',

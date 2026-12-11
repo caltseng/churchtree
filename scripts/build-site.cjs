@@ -105,6 +105,33 @@ for (const name of [...(config.publicFiles || []), ...countryFiles]) {
   // The Westminster Confession reader is published at /wcf/.
   copyPublic(source, path.join(output, name.replace(/^westminster\//, 'wcf/')));
 }
+const revision = process.env.GITHUB_SHA || '';
+if (revision && !/^[0-9a-f]{40,64}$/.test(revision)) throw new Error('Invalid GitHub revision');
+const productionOrigin = revision
+  ? `https://r-${revision.slice(0, 20)}---main-branch-production-am5wudfpdq-ue.a.run.app`
+  : null;
+fs.writeFileSync(
+  path.join(output, 'shared', 'backend-config.js'),
+  `window.MAIN_BRANCH_CONTENT = { release: ${JSON.stringify(release.release)}, origin: location.hostname === 'main-branch.com' || location.hostname === 'www.main-branch.com' ? ${JSON.stringify(productionOrigin)} : '' };\n`,
+);
+for (const [route, title] of [
+  ['wcf', 'Westminster Confession of Faith'],
+  ['wsc', 'Westminster Shorter Catechism'],
+  ['wlc', 'Westminster Larger Catechism'],
+]) {
+  const page = `<!doctype html><html lang="en"><head>${shell.head({
+    title: `${title} · Main Branch`,
+    description: `Read the ${title}.`,
+    canonical: `https://${config.domain}/${route}/`,
+  })}<script defer src="../shared/backend-config.js"></script><script defer src="../shared/reader-loader.js"></script></head><body>${shell.header(
+    {
+      className: 'site-header',
+      skipTarget: 'reading',
+      skipLabel: 'Skip to reading',
+    },
+  )}<main id="reading"><h1>${title}</h1><p id="reader-status" role="status">Loading reading…</p><noscript><p>JavaScript is unavailable. <a href="${productionOrigin || ''}/${route}/">Open the reader on the content server</a>.</p></noscript></main></body></html>`;
+  fs.writeFileSync(path.join(output, route, 'index.html'), page);
+}
 // Preserve existing bookmarks, including chapter and section fragments.
 fs.mkdirSync(path.join(output, 'westminster'), { recursive: true });
 fs.writeFileSync(

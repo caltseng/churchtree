@@ -7,8 +7,8 @@ search. The static-first and Cloudflare proposal below is historical context,
 not the implementation or deployment plan.
 
 Build the public site and its runtime content from the same Git snapshot using
-the existing Node builders and validators. A single read-only Go service serves
-the site and content on the same origin. The initial church-history graph gets
+the existing Node builders and validators. GitHub Pages serves the frontend;
+a read-only Go service on Cloud Run serves content on demand. The initial church-history graph gets
 only the fields its layouts require; profile and relationship requests include
 the relevant citation and source records. Search executes on the service.
 Reader chapters and catechism questions are rendered at build time with the
@@ -23,20 +23,18 @@ metadata. The current explorer bundle is 1,081,892 uncompressed bytes; measure
 the new initial payload against it. Preserve graph interactions and reader
 navigation, provenance, accessibility, and explicit error and retry states.
 
-Pin the shell and content requests to a release identifier derived from the
-build. A server receiving an unknown release must fail visibly rather than
+Pin each Pages build to its own Cloud Run revision tag and content release.
+A server receiving an unknown release must fail visibly rather than
 returning a different release's content. Exercise mixed-revision and stale-tab
 behavior, rapid selection, missing content, server errors, keyboard navigation
 and mobile portrait and landscape layouts against the Go server. Run the
 existing site checks, adapting tests for the intentionally changed delivery.
 
 Build and verify a separate Cloud Run staging service before changing production.
-The existing Pages workflow must not publish a shell that requires the new
-backend until the production origin is ready. Verify the staged paths, HTTPS,
-citations and failure behavior; document actual configuration, cost, DNS changes
-and rollback before cutover. Preserve unrelated DNS and the Word Made Fire
-subdomain forward. Do not change the existing Phalanx service. Keep main's
-required checks and branch protections intact.
+The Pages workflow must not publish the new shell until its matching production
+revision passes HTTPS, citation, reader and CORS checks. Keep the existing DNS
+and Word Made Fire subdomain forward. Do not change the existing Phalanx service.
+Keep main's required checks and branch protections intact.
 
 ## Earlier static-first proposal (superseded)
 

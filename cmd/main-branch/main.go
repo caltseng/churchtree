@@ -107,10 +107,25 @@ func (d *release) search(query string) []searchMatch {
 	return matches
 }
 
-func handler(site, readers string, d *release) http.Handler {
+func handler(site, readers string, d *release, allowedOrigins map[string]bool) http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("/api/v1/", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("X-Content-Type-Options", "nosniff")
+		w.Header().Add("Vary", "Origin")
+		if origin := r.Header.Get("Origin"); origin != "" {
+			if !allowedOrigins[origin] && origin != "https://"+r.Host && origin != "http://"+r.Host {
+				http.Error(w, "origin not allowed", http.StatusForbidden)
+				return
+			}
+			w.Header().Set("Access-Control-Allow-Origin", origin)
+		}
+		if r.Method == http.MethodOptions {
+			w.Header().Set("Access-Control-Allow-Methods", "GET, HEAD, POST, OPTIONS")
+			w.Header().Set("Access-Control-Allow-Headers", "Content-Type")
+			w.Header().Set("Access-Control-Max-Age", "600")
+			w.WriteHeader(http.StatusNoContent)
+			return
+		}
 		parts := strings.Split(strings.TrimPrefix(r.URL.Path, "/api/v1/"), "/")
 		if len(parts) < 2 || parts[0] != d.ID {
 			w.Header().Set("Cache-Control", "no-store")
@@ -147,6 +162,15 @@ func handler(site, readers string, d *release) http.Handler {
 			w.Header().Set("Allow", "GET, HEAD")
 			http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
 			return
+		}
+		if len(parts) == 4 && parts[1] == "readers" {
+			counts := map[string]int{"wcf": 33, "wsc": 107, "wlc": 196}
+			number, err := strconv.Atoi(parts[3])
+			if count, ok := counts[parts[2]]; ok && err == nil && number > 0 && number <= count && strconv.Itoa(number) == parts[3] {
+				w.Header().Set("Cache-Control", "no-cache")
+				http.ServeFile(w, r, filepath.Join(readers, parts[2], parts[3]+".html"))
+				return
+			}
 		}
 		if len(parts) == 3 {
 			var data json.RawMessage
@@ -235,8 +259,14 @@ func main() {
 	if err != nil {
 		log.Fatalf("listen: %v", err)
 	}
+	origins := make(map[string]bool)
+	for _, origin := range strings.Split(os.Getenv("ALLOWED_ORIGINS"), ",") {
+		if origin = strings.TrimSpace(origin); origin != "" {
+			origins[origin] = true
+		}
+	}
 	server := &http.Server{
-		Handler:           handler(site, readers, data),
+		Handler:           handler(site, readers, data, origins),
 		ReadHeaderTimeout: 10 * time.Second,
 	}
 	log.Printf("serving release %s on %s", data.ID, listener.Addr())
