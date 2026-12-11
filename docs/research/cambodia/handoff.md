@@ -3,9 +3,9 @@
 ## Authorization and model
 
 The assignment separately authorizes public implementation after research under
-the [country-history skill](../../../.github/skills/country-church-history/SKILL.md).
+the [country-history skill](../../../.agents/skills/country-church-history/SKILL.md).
 The [historical coverage standard](../../spec/historical-coverage-standard.md),
-[data model](../../architecture/data-model.md), [date/model guide](../../second-historical-timeline.md)
+[data model](../../architecture/data-model.md), [country registry](../../architecture/README.md#country-registry)
 and [publication boundary](../../public-site-boundary.md) remain binding.
 This packet remains outside `data/sets/` and `dist/`.
 
@@ -65,7 +65,7 @@ The global landing card opens `/global-church/`, generated from the
 the audit does not introduce another selector or renderer.
 China's existing URL, fragments and editorial output remain valid.
 
-`scripts/build-country-history.cjs` projects approved fields and generates the
+`country-history/build.cjs` projects approved fields and generates the
 same progressive article/evidence structure used by China. Cambodia references
 the existing country controller and CSS in `china-history/`. The controller
 accepts generic country data while retaining China's global variable. Shared

@@ -1,10 +1,8 @@
 {
   "domain": "main-branch.com",
   "publicDirectories": [
+    "shared",
     "church-history",
-    "westminster",
-    "wsc",
-    "wlc",
     "assets"
   ],
   "publicExtensions": [
@@ -24,6 +22,7 @@
     ".webmanifest"
   ],
   "publicFiles": [
+    "index.html",
     "word-made-fire/index.html",
     "word-made-fire/style.css",
     "word-made-fire/catalog.js",
@@ -32,6 +31,16 @@
     "word-made-fire/scene.js",
     "word-made-fire/motion.js",
     "westminster-standards/index.html",
+    "westminster/index.html",
+    "westminster/reader.css",
+    "westminster/reader.js",
+    "westminster/content.json",
+    "westminster/scripture-proofs.json",
+    "westminster/study-notes.json",
+    "westminster/study-sources.json",
+    "westminster/pca-audit.json",
+    "wsc/index.html",
+    "wlc/index.html",
     "global-church/index.html",
     "country-history/history.css",
     "country-history/controller.js",
@@ -40,9 +49,24 @@
     "us-denominations/affiliation.css",
     "us-denominations/controller.js",
     "us-denominations/view.js",
-    "us-denominations/public-data.js"
+    "us-denominations/public-data.js",
+    "prayer-globe/index.html",
+    "prayer-globe/globe.css",
+    "prayer-globe/model.js",
+    "prayer-globe/globe.js",
+    "prayer-globe/controller.js",
+    "prayer-globe/public-data.js"
   ],
   "pages": [
+    {
+      "id": "prayer-globe",
+      "title": "Prayer globe",
+      "path": "prayer-globe/",
+      "kind": "Interactive globe",
+      "description": "Spin the globe to the 20 most populous countries and their largest cities. Read sourced briefings as a world overview or with church context and prayer focuses.",
+      "tags": ["40 briefings", "World overview", "Christian prayer"],
+      "action": "Explore the globe"
+    },
     {
       "id": "global-church",
       "title": "The global church",

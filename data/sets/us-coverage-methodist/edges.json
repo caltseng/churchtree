@@ -6,7 +6,6 @@
     "to_id": "african-methodist-episcopal-church",
     "type": "split",
     "year": 1816,
-    "zoom_tier": "full",
     "description": "Local separation and Bethel’s legal struggle preceded the 1816 organization of an independent denomination.",
     "confidence": "high",
     "citations": [
@@ -22,7 +21,6 @@
     "to_id": "african-methodist-episcopal-zion-church",
     "type": "split",
     "year": 1822,
-    "zoom_tier": "full",
     "description": "Black Methodists from John Street organized Zion locally. The 1822 ordinations completed a staged separation following the 1820 withdrawal decision.",
     "confidence": "high",
     "citations": [
@@ -37,7 +35,6 @@
     "to_id": "christian-methodist-episcopal-church",
     "type": "origin",
     "year": 1870,
-    "zoom_tier": "full",
     "description": "Southern Methodist authorization followed Black members’ requests for separate organization; Black delegates established an independent denomination in December 1870.",
     "confidence": "high",
     "citations": [
@@ -52,7 +49,6 @@
     "to_id": "free-methodist-church-usa",
     "type": "split",
     "year": 1860,
-    "zoom_tier": "full",
     "description": "After conflict and expulsions in the Genesee Conference, laypeople and ministers organized a new Methodist body at Pekin in 1860.",
     "confidence": "high",
     "citations": [

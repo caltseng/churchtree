@@ -15,7 +15,7 @@
   <div class="fire-header">
     <a class="fire-brand" href="./" aria-label="Word Made Fire home">
       <span class="fire-logo" data-fire-scene data-effect="waves" data-layers="../assets/word-made-fire/optimized/manifest.json">
-        <img class="fire-mark" src="../assets/word-made-fire/optimized/poster.png" width="256" height="256" alt="">
+        <img class="fire-mark" src="../assets/word-made-fire/optimized/mark.webp" width="256" height="256" alt="">
         <canvas class="native-logo" width="1" height="1" aria-hidden="true"></canvas>
       </span>
       <span>Word Made Fire</span>
@@ -53,7 +53,6 @@
   <section class="fire-section" id="listen" aria-labelledby="listen-title">
     <p class="fire-eyebrow">Listen</p>
     <h2 id="listen-title" class="sr-only">Songs</h2>
-    <p class="fire-note" id="playback-gap">Choose a song to play. The shared player stays with you as you browse.</p>
     <div id="library-actions" class="library-actions" hidden aria-label="Full library playback">
       <button id="play-all" type="button" aria-label="Play All" title="Play All" aria-describedby="queue-scope"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 5h12M3 10h12M3 15h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="m13 13 8 5-8 5z" fill="currentColor"/></svg></button>
       <button id="shuffle" type="button" aria-label="Shuffle" title="Shuffle" aria-describedby="queue-scope"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 5h3c5 0 7 14 12 14h3m-4-4 4 4-4 4M3 19h3c5 0 7-14 12-14h3m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -64,8 +63,7 @@
     <ul class="song-list" aria-label="Songs">{{fire-cards}}</ul>
     <noscript><p>Filters and the shared player need JavaScript. Every song's Suno listening link remains available.</p></noscript>
     <a class="fire-action" href="{{fire-playlistUrl}}">Open the playlist <span aria-hidden="true">&nearr;</span></a>
-    <details><summary>Listening info</summary><p>Audio is hosted on Google Cloud Storage; original recordings and credits are on <a href="{{fire-playlistUrl}}">Suno</a>. If playback fails, retry, open the MP3 or listen on Suno. Filtering or closing liner notes does not stop playback. Play All uses library order; Shuffle plays every song once in a shuffled queue. Previous and next follow that queue, regardless of filters, and playback stops at its end. Selecting a different card returns to library order from that song.</p><p>Exports do not establish music, artwork or Scripture-translation licensing. Recording wording and translation remain unverified.</p></details>
-    {{fire-requests}}
+    <details><summary>Listening info</summary><p>Audio is hosted on Google Cloud Storage; original recordings and credits are on <a href="{{fire-playlistUrl}}">Suno</a>. If playback fails, retry, open the MP3 or listen on Suno. Filtering or closing liner notes does not stop playback. Play All uses library order; Shuffle plays every song once in a shuffled queue. Previous and next follow that queue, regardless of filters, and playback continues from the start of that queue after its last song. Selecting a different card returns to library order from that song.</p><p>Exports do not establish music, artwork or Scripture-translation licensing. Recording wording and translation remain unverified.</p></details>
   </section>
   <section class="fire-section" id="about" aria-labelledby="about-title">
     <p class="fire-eyebrow">About</p>
@@ -73,13 +71,13 @@
     <p>Word Made Fire makes short Bible-verse music. Browse its songs here or listen on Suno.</p>
   </section>
 </main>
-<footer class="fire-footer"><span>Word Made Fire</span><a href="../#explore">Explore Main Branch</a><p class="fire-note niv-note">Most passages have not been checked against recording text. Matthew 16:24-26 is identified in the public Suno lyrics. Translations are unverified.</p></footer>
+<footer class="fire-footer"><span>Word Made Fire</span><a href="../#explore">Explore Main Branch</a></footer>
 <section id="global-player" class="global-player" aria-label="Library player" hidden>
   <div class="player-emberline" data-fire-scene data-effect="emberline" aria-hidden="true"><canvas width="1" height="1"></canvas></div>
   <audio id="library-audio" preload="none"></audio>
   <div class="now-playing">
-    <img id="player-artwork" src="../assets/word-made-fire/optimized/poster.png" width="56" height="56" alt="" hidden>
-    <div aria-live="polite" aria-atomic="true"><p id="player-title">Choose a song</p><p id="player-reference" class="fire-note"></p></div>
+    <img id="player-artwork" src="../assets/word-made-fire/optimized/mark.webp" width="56" height="56" alt="" hidden>
+    <div aria-live="polite" aria-atomic="true"><div class="player-heading"><button id="player-size" type="button" aria-expanded="true" aria-controls="player-artwork player-reference player-queue player-previous player-next player-details player-actions" title="Collapse player"><span id="player-title">Choose a song</span><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="sr-only" id="player-size-label">Collapse player</span></button><span id="player-queue" role="img"></span></div><p id="player-reference" class="fire-note"></p></div>
   </div>
   <div class="player-transport">
     <div class="transport-buttons">
@@ -87,19 +85,32 @@
       <button id="player-play" type="button" aria-label="Play" title="Play" disabled><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4v16l14-8z" fill="currentColor"/></svg></button>
       <button id="player-next" type="button" aria-label="Next song" title="Next song" disabled><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M19 4v16M5 4l12 8-12 8z" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
     </div>
-    <div class="player-progress">
+    <div id="player-details" class="player-progress">
       <span id="player-elapsed">0:00</span><input id="player-seek" type="range" min="0" max="0" step="0.1" value="0" aria-label="Seek" aria-valuetext="0:00 of 0:00" disabled><span id="player-duration">0:00</span>
     </div>
   </div>
-  <div class="player-volume">
-    <button id="player-mute" type="button" aria-label="Mute" title="Mute" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m11 4-6 5H2v6h3l6 5zM15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
-    <input id="player-volume" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume">
-  </div>
-  <div class="player-feedback">
-    <div class="player-state"><p id="player-status" class="fire-note" role="status" aria-live="polite">Choose a song to play.</p><span id="player-queue"></span></div>
+  <div id="player-actions" class="player-actions">
     <button id="player-retry" type="button" hidden aria-label="Retry playback" title="Retry playback">&#8635;</button>
-    <span id="player-links" hidden><a id="player-mp3" aria-label="Open MP3" title="Open MP3"><svg class="player-link-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="player-link-label">Open MP3</span></a><span class="player-link-separator"> &middot; </span><a id="player-source" aria-label="Listen on Suno" title="Listen on Suno"><svg class="player-link-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M14 3h7v7m0-7L10 14M10 5H4v16h16v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="player-link-label">Listen on Suno</span></a></span>
+    <button id="player-volume-toggle" type="button" aria-label="Adjust volume" title="Adjust volume" aria-expanded="false" aria-controls="player-volume-panel"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m11 4-6 5H2v6h3l6 5zM15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    <div id="player-volume-panel" class="player-panel player-volume" role="group" aria-label="Volume controls" hidden>
+      <button id="player-mute" type="button" aria-label="Mute" title="Mute" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m11 4-6 5H2v6h3l6 5zM15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+      <input id="player-volume" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume">
+    </div>
+    <button id="player-more" type="button" aria-label="Song actions" title="Song actions" aria-expanded="false" aria-controls="player-links" disabled><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
+    <div id="player-links" class="player-panel" role="group" aria-label="Song actions" hidden>
+      <a id="player-mp3" aria-label="Open MP3" title="Open MP3"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Open MP3</span></a>
+      <a id="player-source" aria-label="Listen on Suno" title="Listen on Suno"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M14 3h7v7m0-7L10 14M10 5H4v16h16v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Listen on Suno</span></a>
+    </div>
   </div>
+  <progress id="player-compact-progress" max="1" value="0" aria-label="Song progress" hidden></progress>
+  <p id="player-status" class="fire-note sr-only" role="status" aria-live="polite">Choose a song to play.</p>
 </section>
+<dialog id="video-dialog" aria-labelledby="video-title" aria-describedby="video-description">
+  <div class="video-heading"><div><h2 id="video-title"></h2><p id="video-description" class="fire-note"></p></div><button id="video-close" type="button" autofocus aria-label="Close video" title="Close video"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
+  <div id="video-stage"></div>
+  <p id="video-credit" class="fire-note" hidden></p>
+  <details id="video-info" hidden><summary>Video info</summary><p id="video-notes" class="fire-note"></p><p id="video-offset" class="fire-note"></p><p class="fire-note"><a id="video-source" hidden>Footage source</a> <a id="video-license" hidden>License</a></p></details>
+  <p id="video-status" class="fire-note" role="status">Press play to watch. Audio stays paused when you close.</p>
+</dialog>
 </body>
 </html>

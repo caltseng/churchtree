@@ -1,0 +1,771 @@
+/* Graph selection is independent of SVG rendering so a future renderer can reuse it. */
+(() => {
+  'use strict';
+  const data = window.CHURCHTREE_DATA,
+    $ = (id) => document.getElementById(id);
+  if (
+    !data ||
+    !window.d3 ||
+    !window.MAIN_BRANCH_CONTENT ||
+    window.MAIN_BRANCH_CONTENT.release !== data.release ||
+    window.MAIN_BRANCH_CONTENT.origin === null
+  ) {
+    $('graph').textContent = 'Unable to load graph data or D3. Check your connection and rebuild data/data.js.';
+    return;
+  }
+  // Limit the Church History view while keeping the full catalog available to other views.
+  const excludedIds = new Set(['church-of-jesus-christ-of-latter-day-saints', 'jehovahs-witnesses']);
+  const visibleNodes = data.nodes.filter((n) => !excludedIds.has(n.id));
+  const nodes = new Map(visibleNodes.map((n) => [n.id, n]));
+  const d = {
+    ...data,
+    nodes: visibleNodes,
+    edges: data.edges.filter((e) => nodes.has(e.from_id) && nodes.has(e.to_id)),
+  };
+  const families = [...new Set(d.nodes.map((n) => n.tradition_family || 'Other'))].sort();
+  let level = 0,
+    family = '',
+    selected = null,
+    focus = null,
+    layout = 'timeline',
+    period = null,
+    timelineControl = null,
+    lastTimeline = 'timeline';
+  let graphControl = null,
+    graphViewKey = '';
+  const { escNullable: esc } = window.HTMLEscape;
+  const { lifespan } = window.ChurchDetailsHtml({ sources: [], citations: [], esc });
+  const label = (n) => n.short_label || n.name;
+  const isActive = (n) => !n.aggregate && n.current_status === 'active';
+  const searchInput = $('search'),
+    searchResults = $('results'),
+    searchStatus = $('search-status');
+  const searchMore = $('search-more');
+  const searchPageSize = 12;
+  const normalizeSearch = window.normalizeChurchSearch;
+  let searchRequest;
+  families.forEach((f) => {
+    const o = document.createElement('option');
+    o.value = f;
+    o.textContent = f;
+    $('branch').append(o);
+  });
+  function ancestors(id) {
+    const seen = new Set([id]),
+      todo = [id];
+    while (todo.length) {
+      const next = todo.pop();
+      d.edges
+        .filter((e) => e.to_id === next)
+        .forEach((e) => {
+          if (!seen.has(e.from_id)) {
+            seen.add(e.from_id);
+            todo.push(e.from_id);
+          }
+        });
+    }
+    return seen;
+  }
+  function scopeNodes() {
+    return d.nodes.filter((n) => (focus ? focus.has(n.id) : !family || (n.tradition_family || 'Other') === family));
+  }
+  function successors(n) {
+    const ids = [
+      ...new Set([
+        ...(n.successor_ids || []),
+        ...(n.end_year || ['merged', 'dissolved', 'inactive', 'defunct', 'historical'].includes(n.current_status)
+          ? d.edges.filter((e) => e.from_id === n.id && ['merge', 'continuation'].includes(e.type)).map((e) => e.to_id)
+          : []),
+      ]),
+    ].filter((id) => nodes.has(id));
+    return ids.length
+      ? '<h3>Continue to successors</h3>' +
+          ids
+            .map(
+              (id) =>
+                '<button class="relationship successor" data-successor="' +
+                esc(id) +
+                '">' +
+                esc(nodes.get(id).name) +
+                ' →</button>',
+            )
+            .join('')
+      : '';
+  }
+  let detailRequest;
+  let detailGeneration = 0;
+  let openedDetailGeneration = 0;
+  function beginDetails() {
+    detailRequest?.abort();
+    detailRequest = new AbortController();
+    detailGeneration++;
+    return detailRequest;
+  }
+  async function getDetails(kind, id, request) {
+    const response = await fetch(
+      `${window.MAIN_BRANCH_CONTENT.origin}/api/v1/${encodeURIComponent(data.release)}/${kind}/${encodeURIComponent(id)}`,
+      {
+        signal: request.signal,
+      },
+    );
+    if (!response.ok)
+      throw new Error(
+        response.status === 409 ? 'This version is no longer available. Reload the page.' : 'Unable to load details.',
+      );
+    const result = await response.json();
+    if (result.record?.id !== id || !Array.isArray(result.sources) || !Array.isArray(result.citations))
+      throw new Error('Invalid detail response.');
+    return result;
+  }
+  function detailFailure(error, retry) {
+    if (error.name === 'AbortError') return;
+    $('details').replaceChildren();
+    const message = document.createElement('p');
+    message.setAttribute('role', 'alert');
+    message.textContent = error.message || 'Unable to load details.';
+    const button = document.createElement('button');
+    button.textContent = 'Retry';
+    button.onclick = retry;
+    $('details').append(message, button);
+  }
+  async function showNode(id) {
+    const request = beginDetails();
+    const initial = nodes.get(id);
+    selected = id;
+    $('details').innerHTML =
+      `<span class="badge">Historical body</span><h2>${esc(initial.name)}</h2><p role="status">Loading details…</p>`;
+    document.querySelectorAll('.node').forEach((el) => el.classList.toggle('selected', el.dataset.id === id));
+    let response;
+    try {
+      response = await getDetails('nodes', id, request);
+    } catch (error) {
+      if (!request.signal.aborted) detailFailure(error, () => showNode(id));
+      return;
+    }
+    if (request.signal.aborted) return;
+    const n = response.record;
+    const { evidence, list, people, reading, documents } = window.ChurchDetailsHtml({ ...response, esc });
+    const relationships = d.edges.filter((e) => e.from_id === id || e.to_id === id);
+    $('details').innerHTML =
+      `<span class="badge">${esc(n.kind || 'Historical body')} · ${esc(lifespan(n))}</span><h2>${esc(n.name)}</h2><p>${esc(n.summary || n.notes || 'A detailed summary has not yet been recorded.')}</p><button id="ancestry">Trace ancestry</button><h3>Identity</h3><p>${[n.tradition_family, n.region, n.ecclesial_orientation, n.current_status].filter(Boolean).map(esc).join(' · ')}</p><h3>Why it formed</h3><p>${esc(n.formation_narrative || 'The causes and circumstances of formation have not yet been fully documented.')}</p><h3>What happened to it</h3><p>${esc(n.ending_narrative || (n.current_status === 'active' ? 'Recorded as active. Its later development has not yet been fully documented.' : 'Its ending or continuation has not yet been fully documented.'))}</p>${successors(n)}${list('Core beliefs', n.core_beliefs)}${list('Distinctives', n.distinctives)}${list(
+        'Milestones',
+        n.key_dates?.map((x) => `${x.year ?? '?'} — ${x.label}`),
+      )}${people(n.key_figures)}${documents(n.key_documents)}${reading(n.further_reading)}<h3>Scale</h3><p>${esc(n.size_estimate || 'Not recorded')}</p><h3>Relationships</h3><div id="relationships"></div><h3>Evidence</h3>${evidence([...(n.citations || []), ...(n.key_dates || []).flatMap((x) => x.citations || [])])}`;
+    $('details')
+      .querySelectorAll('[data-successor]')
+      .forEach((b) => (b.onclick = () => openNode(b.dataset.successor)));
+    $('ancestry').onclick = () => {
+      focus = ancestors(id);
+      family = '';
+      period = null;
+      layout = 'lineage';
+      level = 2;
+      render();
+      if (detailsDialog.open) detailsDialog.close();
+    };
+    relationships.forEach((e) => {
+      const b = document.createElement('button');
+      b.className = 'relationship';
+      b.textContent = `${label(nodes.get(e.from_id))} → ${label(nodes.get(e.to_id))} · ${e.year || '?'} · ${e.type}`;
+      b.onclick = () => showEdge(e);
+      $('relationships').append(b);
+    });
+    $('details').scrollTop = 0;
+    document.querySelectorAll('.node').forEach((el) => el.classList.toggle('selected', el.dataset.id === id));
+  }
+  async function showEdge(entry) {
+    const request = beginDetails();
+    $('details').innerHTML =
+      `<span class="badge">Historical relationship</span><h2>${esc(entry.name || 'Historical relationship')}</h2><p role="status">Loading details…</p>`;
+    let response;
+    try {
+      response = await getDetails('edges', entry.id, request);
+    } catch (error) {
+      if (!request.signal.aborted) detailFailure(error, () => showEdge(entry));
+      return;
+    }
+    if (request.signal.aborted) return;
+    const e = response.record;
+    const { evidence, list, people } = window.ChurchDetailsHtml({ ...response, esc });
+    $('details').innerHTML =
+      `<span class="badge">${esc(e.type)} · ${esc(e.year ?? 'Date unknown')}</span><h2>${esc(e.name || 'Historical relationship')}</h2><p>${esc(nodes.get(e.from_id)?.name)} → ${esc(nodes.get(e.to_id)?.name)}</p><p>${esc(e.narrative || e.description || 'Narrative not recorded.')}</p>${list('Reasons and drivers', [...new Set([...(e.reasons || []), ...(e.causes || [])])])}${list(
+        'Milestones',
+        e.key_dates?.map((x) => `${x.year ?? '?'} — ${x.label}`),
+      )}${people(e.key_figures)}<h3>Evidence</h3>${evidence([...(e.citations || []), ...(e.key_dates || []).flatMap((x) => x.citations || [])])}`;
+  }
+  function openNode(id) {
+    if (!family && !focus && layout === 'lineage') layout = lastTimeline;
+    selected = id;
+    period = null;
+    family = nodes.get(id).tradition_family || 'Other';
+    focus = null;
+    level = 2;
+    render();
+    showNode(id);
+    timelineControl?.reveal?.(id);
+    requestAnimationFrame(() =>
+      document.querySelector(`[data-id="${CSS.escape(id)}"]`)?.scrollIntoView({ block: 'center', inline: 'center' }),
+    );
+  }
+  function groupDetails(n) {
+    beginDetails();
+    $('details').innerHTML =
+      `<span class="badge">Collapsed historical group</span><h2>${esc(n.name)}</h2><p>A display group of ${n.members.length} recorded entries, not a separate denomination.</p><button id="expand-group">Expand group</button><h3>Included entries</h3><div id="group-members"></div>`;
+    $('expand-group').onclick = () => {
+      if (detailsDialog.open) detailsDialog.close();
+      level = 2;
+      render();
+      document
+        .querySelector(`[data-id="${CSS.escape(n.members[0])}"]`)
+        ?.scrollIntoView({ block: 'center', inline: 'center' });
+    };
+    n.members.forEach((id) => {
+      const b = document.createElement('button');
+      b.className = 'relationship';
+      b.textContent = nodes.get(id).name;
+      b.onclick = () => openNode(id);
+      $('group-members').append(b);
+    });
+  }
+  function scopeIntroduction() {
+    beginDetails();
+    const title = family || 'Church history';
+    $('details').innerHTML =
+      '<span class="badge">Explore this scope</span><h2>' +
+      esc(title) +
+      '</h2><p>Select a node or connection to read its history.</p>';
+  }
+  const mobile = matchMedia('(max-width: 1099px)');
+  const detailsPanel = $('details'),
+    detailsDialog = $('mobile-details');
+  const detailsButton = $('mobile-open-details');
+  function setDesktopDetails(open) {
+    detailsPanel.hidden = !open;
+    $('splitter').hidden = !open;
+    document.querySelector('main').classList.toggle('details-collapsed', !open);
+    detailsButton.setAttribute('aria-expanded', String(open));
+  }
+  function syncDetailLayout() {
+    if (mobile.matches) {
+      setDesktopDetails(false);
+      detailsPanel.hidden = false;
+      $('mobile-details-body').append(detailsPanel);
+      detailsButton.removeAttribute('aria-expanded');
+      detailsButton.setAttribute('aria-controls', detailsDialog.id);
+      detailsButton.setAttribute('aria-haspopup', 'dialog');
+    } else {
+      if (detailsDialog.open) detailsDialog.close();
+      document.querySelector('main').append(detailsPanel);
+      setDesktopDetails(true);
+      detailsButton.setAttribute('aria-controls', detailsPanel.id);
+      detailsButton.removeAttribute('aria-haspopup');
+    }
+  }
+  function openDetails() {
+    if (mobile.matches) {
+      if (!detailsDialog.open) detailsDialog.showModal();
+    } else if (detailsPanel.hidden) {
+      setDesktopDetails(true);
+    }
+  }
+  detailsButton.onclick = () => {
+    if (!mobile.matches && !detailsPanel.hidden) setDesktopDetails(false);
+    else openDetails();
+  };
+  $('mobile-close-details').onclick = () => detailsDialog.close();
+  detailsDialog.addEventListener('close', () => detailsButton.focus({ preventScroll: true }));
+  new MutationObserver(() => {
+    if (
+      detailsPanel.querySelector('.badge')?.textContent !== 'Explore this scope' &&
+      openedDetailGeneration !== detailGeneration
+    ) {
+      openedDetailGeneration = detailGeneration;
+      openDetails();
+    }
+  }).observe(detailsPanel, { childList: true });
+
+  const searchPanel = $('search-form');
+  const filtersPanel = $('view-settings');
+  const searchButton = $('mobile-search-toggle');
+  const filtersButton = $('mobile-settings-toggle');
+  const rangeButton = $('mobile-range-toggle');
+  function showPanel(panel, button, open) {
+    panel.hidden = !open;
+    button.setAttribute('aria-expanded', String(open));
+  }
+  function closeSearch(restoreFocus = false) {
+    searchRequest?.abort();
+    showPanel(searchPanel, searchButton, false);
+    searchResults.replaceChildren();
+    searchStatus.textContent = '';
+    searchMore.hidden = true;
+    if (restoreFocus) searchButton.focus({ preventScroll: true });
+  }
+  searchButton.onclick = () => {
+    if (!searchPanel.hidden) closeSearch(true);
+    else {
+      showPanel(filtersPanel, filtersButton, false);
+      showPanel(searchPanel, searchButton, true);
+      $('search').focus({ preventScroll: true });
+      search();
+    }
+  };
+  $('mobile-close-search').onclick = () => closeSearch(true);
+  filtersButton.onclick = () => {
+    closeSearch();
+    const open = filtersPanel.hidden;
+    showPanel(filtersPanel, filtersButton, open);
+    if (open) $('branch').focus({ preventScroll: true });
+  };
+  const explorerHeader = document.querySelector('.explorer-header');
+  document.addEventListener('pointerdown', (event) => {
+    if (explorerHeader.contains(event.target)) return;
+    if (!searchPanel.hidden) closeSearch(searchPanel.contains(document.activeElement));
+    if (!filtersPanel.hidden) {
+      if (filtersPanel.contains(document.activeElement)) filtersButton.focus({ preventScroll: true });
+      showPanel(filtersPanel, filtersButton, false);
+    }
+  });
+  explorerHeader.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    if (!searchPanel.hidden) closeSearch(true);
+    else if (!filtersPanel.hidden) {
+      showPanel(filtersPanel, filtersButton, false);
+      filtersButton.focus({ preventScroll: true });
+    } else return;
+    event.preventDefault();
+    event.stopPropagation();
+  });
+  rangeButton.onclick = () => {
+    const expanded = filtersPanel.classList.toggle('dates-open');
+    rangeButton.setAttribute('aria-expanded', String(expanded));
+  };
+  const shortLandscape = matchMedia(
+    '(min-width: 568px) and (max-width: 1099px) and (max-height: 450px) and (orientation: landscape)',
+  );
+  const graphTools = document.querySelector('.graph-tools');
+  const graphStage = graphTools.parentElement;
+  const headerActions = explorerHeader.querySelector('.explorer-actions');
+  const timeNavigation = $('mobile-pan');
+  function placeGraphTools() {
+    const parent = shortLandscape.matches && !timeNavigation.hidden ? explorerHeader : graphStage;
+    if (graphTools.parentElement === parent) return;
+    const focusedControl = graphTools.contains(document.activeElement) ? document.activeElement : null;
+    parent.insertBefore(graphTools, parent === explorerHeader ? headerActions : null);
+    focusedControl?.focus({ preventScroll: true });
+  }
+  shortLandscape.addEventListener('change', placeGraphTools);
+  $('time-earlier').onclick = () => timelineControl?.pan?.(-0.65);
+  $('time-later').onclick = () => timelineControl?.pan?.(0.65);
+  syncDetailLayout();
+  mobile.addEventListener('change', () => {
+    syncDetailLayout();
+    render();
+  });
+  function renderTimeline(graph) {
+    $('zoom-out').disabled = false;
+    $('zoom-in').disabled = false;
+    $('period').hidden = false;
+    const scoped = scopeNodes();
+    const catholicId = 'catholic-church';
+    const edges = d.edges.filter((e) => e.from_id !== catholicId && e.to_id !== catholicId);
+    const years = scoped.map((n) => n.start_year).filter(Number.isFinite);
+    if (years.length) {
+      $('year-from').value = period?.[0] ?? Math.min(...years) - 10;
+      $('year-to').value = period?.[1] ?? Math.max(...years) + 10;
+    }
+    const scopeTitle =
+      (focus ? label(nodes.get(selected)) + ' · ancestry' : family || 'All branches') +
+      (layout === 'horizontal' ? ' · horizontal timeline' : ' · proportional timeline');
+    $('scope-title').textContent = mobile.matches
+      ? focus
+        ? label(nodes.get(selected)) + ' · ancestry'
+        : family || 'All branches'
+      : scopeTitle;
+    $('scope-title').setAttribute('aria-label', scopeTitle);
+    $('scope-title').title = scopeTitle;
+    $('scope-note').textContent =
+      layout === 'horizontal'
+        ? 'Shift + wheel moves through time; +/− or Ctrl + wheel zooms. Nearby records form named groups.'
+        : 'Wheel zooms; drag pans. Nearby records cluster until you zoom in.';
+    timelineControl = (layout === 'horizontal' ? window.renderHorizontalTimeline : window.renderChurchTimeline)({
+      container: graph,
+      entries: scoped,
+      edges,
+      period,
+      presentation: { isActive },
+      onNode: showNode,
+      onEdge: showEdge,
+      onRange: (domain) => {
+        if (!['year-from', 'year-to'].includes(document.activeElement?.id)) {
+          $('year-from').value = Math.floor(domain[0]);
+          $('year-to').value = Math.ceil(domain[1]);
+        }
+        $('level').textContent = Math.round(domain[0]) + '–' + Math.round(domain[1]);
+        $('count').textContent = scoped.length + ' records in scope';
+      },
+      onCluster: (members, title) => {
+        beginDetails();
+        $('details').innerHTML =
+          '<span class="badge">Nearby records in time</span><h2>' +
+          esc(title) +
+          '</h2><p>Clustered for display, not a single historical body. Zoom in or select an entry.</p><div id="cluster-members"></div>';
+        [...new Map(members.map((n) => [n.id, n])).values()].forEach((n) => {
+          const b = document.createElement('button');
+          b.className = 'relationship';
+          b.textContent = n.name + ' · ' + n.start_year;
+          b.onclick = () => {
+            showNode(n.id);
+            timelineControl?.reveal?.(n.id);
+          };
+          $('cluster-members').append(b);
+        });
+      },
+    });
+    if (!timelineControl) {
+      $('zoom-in').disabled = true;
+      $('zoom-out').disabled = true;
+      $('period').hidden = true;
+      $('level').textContent = 'No dated entries';
+      $('count').textContent = scoped.length + ' entries in scope';
+    }
+    timeNavigation.hidden = !timelineControl;
+    placeGraphTools();
+    if (mobile.matches)
+      $('scope-note').textContent =
+        layout === 'horizontal' ? 'Drag through time; pinch to zoom.' : 'Drag to pan; pinch or +/− to zoom.';
+    window.CHURCHTREE_TIMELINE = timelineControl;
+  }
+  function showConnection(e) {
+    if (e.originals.length === 1 && !e.context) {
+      showEdge(e.originals[0]);
+      return;
+    }
+    beginDetails();
+    $('details').innerHTML =
+      `<span class="badge">${e.context ? 'Origin context' : 'Grouped relationships'}</span><h2>${e.originals.length} recorded connection${e.originals.length === 1 ? '' : 's'}</h2><p>${e.context ? 'Intermediate ancestors are collapsed. This does not assert a direct split.' : 'This line combines these recorded relationships.'}</p><div id="connection-list"></div>`;
+    e.originals.forEach((original) => {
+      const b = document.createElement('button');
+      b.className = 'relationship';
+      b.textContent = original.context
+        ? 'Show collapsed ancestry path'
+        : `${original.name || original.type} · ${original.year || '?'}`;
+      b.onclick = () => {
+        if (original.context) {
+          $('details').innerHTML =
+            '<h2>Collapsed lineage path</h2>' +
+            original.path
+              .map((id) => {
+                const item = d.edges.find((e) => e.id === id);
+                return `<p>${esc(nodes.get(item.from_id).name)} → ${esc(nodes.get(item.to_id).name)} · ${esc(item.year)}</p>`;
+              })
+              .join('');
+        } else showEdge(original);
+      };
+      $('connection-list').append(b);
+    });
+  }
+  function openLineageEntry(n) {
+    if (n.family) {
+      family = n.family;
+      focus = null;
+      selected = null;
+      level = 2;
+      period = null;
+      layout = lastTimeline;
+      scopeIntroduction();
+      render();
+    } else if (n.aggregate) groupDetails(n);
+    else showNode(n.id);
+  }
+  function render() {
+    const nextGraphKey = layout + ':' + level + ':' + family + ':' + (focus || '');
+    const graphScale = nextGraphKey === graphViewKey ? graphControl?.snapshot().scale || 1 : 1;
+    graphControl?.destroy();
+    graphControl = null;
+    window.CHURCHTREE_GRAPH = null;
+    graphViewKey = nextGraphKey;
+    document.body.classList.toggle('major-overview', layout === 'lineage' && level === 0);
+    $('mobile-range-toggle').hidden = layout === 'lineage';
+    timeNavigation.hidden = layout === 'lineage';
+    placeGraphTools();
+    $('branch').value = family;
+    $('layout').value = layout === 'lineage' ? 'lineage' : 'timeline';
+    $('orientation').hidden = layout === 'lineage';
+    $('orientation-vertical').setAttribute('aria-pressed', String(layout === 'timeline'));
+    $('orientation-horizontal').setAttribute('aria-pressed', String(layout === 'horizontal'));
+    $('period').hidden = layout !== 'timeline' || level === 0;
+    $('level').textContent = ['1 · Major branches', '2 · Historical groups', '3 · Denominations'][level];
+    $('zoom-out').disabled = level === 0;
+    $('zoom-in').disabled = level === 2;
+    $('clear-focus').hidden = !focus;
+    const graph = $('graph');
+    timelineControl?.destroy?.();
+    graph.replaceChildren();
+    timelineControl = null;
+    if (layout === 'timeline' || layout === 'horizontal') {
+      renderTimeline(graph);
+      return;
+    }
+    window.CHURCHTREE_TIMELINE = null;
+    $('scope-title').removeAttribute('aria-label');
+    $('scope-title').removeAttribute('title');
+    let scoped = [];
+    if (level === 0) {
+      $('scope-title').textContent = 'Major branches';
+      $('scope-note').textContent = 'Connections summarize recorded relationships. Spacing is not elapsed time.';
+    } else {
+      if (!family && !focus) family = 'Presbyterian';
+      $('branch').value = family;
+      scoped = scopeNodes();
+    }
+    const { entries, edges } = window.compactLineageScope({
+      data: d,
+      level,
+      families,
+      scoped,
+      ancestors,
+      groups: window.CHURCHTREE_GROUPS,
+    });
+    if (level) {
+      $('scope-title').textContent = (focus ? `${label(nodes.get(selected))} · ancestry` : family) + ' · lineage';
+      $('scope-note').textContent =
+        'Chronological order; spacing is not elapsed time. Dashed nodes are earlier origins.';
+      $('count').textContent = `${scoped.length} of ${scoped.length} records · ${entries.length} visible nodes`;
+    }
+    graphControl = window.renderCompactLineage({
+      container: graph,
+      entries,
+      edges,
+      overview: level === 0,
+      selected,
+      scale: graphScale,
+      presentation: { isActive, label },
+      onNode: openLineageEntry,
+      onConnection: showConnection,
+      onLayout: ({ edges: shown }) => {
+        if (level === 0) $('count').textContent = `${entries.length} branches · ${shown.length} connections`;
+      },
+    });
+    window.CHURCHTREE_GRAPH = graphControl;
+  }
+  $('zoom-in').onclick = () => {
+    if (timelineControl) {
+      timelineControl.step(1.7);
+      return;
+    }
+    if (level < 2) {
+      level++;
+      render();
+    }
+  };
+  $('zoom-out').onclick = () => {
+    if (timelineControl) {
+      timelineControl.step(1 / 1.7);
+      return;
+    }
+    if (level > 0) {
+      level--;
+      if (!level) {
+        focus = null;
+        family = '';
+      }
+      render();
+    }
+  };
+  $('branch').onchange = () => {
+    period = null;
+    const fromAll = !family && !focus;
+    family = $('branch').value;
+    if (fromAll && family && layout === 'lineage') layout = lastTimeline;
+    focus = null;
+    selected = null;
+    level = family ? 2 : 0;
+    scopeIntroduction();
+    render();
+  };
+  $('reset').onclick = () => {
+    graphViewKey = '';
+    if (timelineControl) {
+      if (layout === 'horizontal') {
+        timelineControl.reset();
+        return;
+      }
+      period = null;
+      render();
+      return;
+    }
+    family = '';
+    level = 0;
+    focus = null;
+    selected = null;
+    searchInput.value = '';
+    search();
+    scopeIntroduction();
+    render();
+  };
+  $('layout').onchange = () => {
+    layout = $('layout').value === 'lineage' ? 'lineage' : lastTimeline;
+    if (layout === 'timeline' || layout === 'horizontal') lastTimeline = layout;
+    if (layout === 'timeline' || layout === 'horizontal') level = 2;
+    period = null;
+    render();
+  };
+  function changeOrientation(next) {
+    if (layout === next) return;
+    period = timelineControl?.snapshot().domain || period;
+    layout = next;
+    lastTimeline = next;
+    level = 2;
+    render();
+  }
+  $('orientation-vertical').onclick = () => changeOrientation('timeline');
+  $('orientation-horizontal').onclick = () => changeOrientation('horizontal');
+  $('apply-period').onclick = () => {
+    const a = Number($('year-from').value),
+      b = Number($('year-to').value);
+    if (
+      $('year-from').value !== '' &&
+      $('year-to').value !== '' &&
+      Number.isInteger(a) &&
+      Number.isInteger(b) &&
+      a < b
+    ) {
+      $('period-error').textContent = '';
+      period = [a, b];
+      render();
+    } else $('period-error').textContent = 'Enter whole years, with the start earlier than the end.';
+  };
+  $('clear-focus').onclick = () => {
+    focus = null;
+    family = nodes.get(selected)?.tradition_family || 'Presbyterian';
+    render();
+  };
+  async function search() {
+    searchRequest?.abort();
+    const query = normalizeSearch(searchInput.value);
+    searchResults.replaceChildren();
+    searchStatus.textContent = '';
+    searchMore.hidden = true;
+    searchPanel.scrollTop = 0;
+    if (!query) return [];
+    const request = new AbortController();
+    searchRequest = request;
+    searchStatus.textContent = 'Searching…';
+    let matches;
+    try {
+      const response = await fetch(
+        `${window.MAIN_BRANCH_CONTENT.origin}/api/v1/${encodeURIComponent(data.release)}/search`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query }),
+          signal: request.signal,
+        },
+      );
+      if (!response.ok)
+        throw new Error(
+          response.status === 409 ? 'This version is no longer available. Reload the page.' : 'Search unavailable.',
+        );
+      const results = await response.json();
+      if (!Array.isArray(results) || results.some((result) => !nodes.has(result.id) || !Number.isInteger(result.rank)))
+        throw new Error('Invalid search response.');
+      matches = results.map((result) => ({ node: nodes.get(result.id), rank: result.rank }));
+    } catch (error) {
+      if (!request.signal.aborted) searchStatus.textContent = error.message || 'Search unavailable.';
+      return [];
+    }
+    if (request.signal.aborted) return [];
+    if (!matches.length) {
+      searchStatus.textContent = 'No matching entries.';
+      return matches;
+    }
+    function appendResults(start) {
+      const end = Math.min(start + searchPageSize, matches.length);
+      for (const { node } of matches.slice(start, end)) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        const short = label(node);
+        const title = short === node.name ? node.name : `${short} · ${node.name}`;
+        const year = node.start_year ?? 'Unknown origin';
+        button.textContent = `${title} · ${year} · ${node.tradition_family || 'Other'}`;
+        button.onclick = () => {
+          closeSearch(true);
+          openNode(node.id);
+        };
+        searchResults.append(button);
+      }
+      searchStatus.textContent =
+        end < matches.length
+          ? `Showing ${end} of ${matches.length} matches`
+          : `${matches.length} ${matches.length === 1 ? 'match' : 'matches'}`;
+      searchMore.hidden = end === matches.length;
+      searchMore.onclick = () => {
+        appendResults(end);
+        const firstAdded = searchResults.children[end];
+        firstAdded.focus({ preventScroll: true });
+        searchPanel.scrollTop += firstAdded.getBoundingClientRect().top - searchPanel.getBoundingClientRect().top - 8;
+      };
+    }
+    appendResults(0);
+    return matches;
+  }
+  searchInput.oninput = search;
+  searchPanel.onsubmit = async (e) => {
+    e.preventDefault();
+    const [first, second] = await search();
+    const button = searchResults.firstElementChild;
+    if (first && (!second || (first.rank <= 1 && first.rank < second.rank))) button.click();
+    else button?.focus();
+  };
+  const splitter = $('splitter');
+  function resizeDetails(width) {
+    const bounded = Math.max(300, Math.min(innerWidth * 0.55, width));
+    document.documentElement.style.setProperty('--details-width', bounded + 'px');
+    splitter.setAttribute('aria-valuenow', Math.round(bounded));
+    splitter.setAttribute('aria-valuemin', '300');
+    splitter.setAttribute('aria-valuemax', Math.round(innerWidth * 0.55));
+    splitter.setAttribute('aria-valuetext', Math.round(bounded) + ' pixels for the reading panel');
+  }
+  let dragging = false;
+  splitter.onpointerdown = (e) => {
+    dragging = true;
+    splitter.setPointerCapture(e.pointerId);
+  };
+  splitter.onpointermove = (e) => {
+    if (dragging) resizeDetails(innerWidth - e.clientX);
+  };
+  splitter.onpointerup = () => (dragging = false);
+  splitter.onpointercancel = () => (dragging = false);
+  splitter.onkeydown = (e) => {
+    if (['ArrowLeft', 'ArrowRight'].includes(e.key)) {
+      e.preventDefault();
+      const w = $('details').getBoundingClientRect().width;
+      resizeDetails(w + (e.key === 'ArrowLeft' ? 30 : -30));
+    }
+  };
+  splitter.setAttribute('aria-valuenow', Math.round($('details').getBoundingClientRect().width));
+  splitter.setAttribute('aria-valuemin', '300');
+  splitter.setAttribute('aria-valuemax', Math.round(innerWidth * 0.55));
+  render();
+  const graph = $('graph');
+  const graphSize = () => graph.clientWidth + 'x' + graph.clientHeight;
+  let resizeTimer,
+    previousSize = graphSize();
+  new ResizeObserver(() => {
+    const size = graphSize();
+    if (size === previousSize) return;
+    previousSize = size;
+    clearTimeout(resizeTimer);
+    graph.setAttribute('aria-busy', 'true');
+    resizeTimer = setTimeout(() => {
+      const left = graph.scrollLeft,
+        top = graph.scrollTop;
+      if (timelineControl && layout !== 'horizontal') period = timelineControl.snapshot().domain;
+      render();
+      graph.scrollLeft = left;
+      graph.scrollTop = top;
+      graph.setAttribute('aria-busy', 'false');
+    }, 100);
+  }).observe(graph);
+})();

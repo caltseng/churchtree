@@ -1,121 +1,175 @@
 const fs = require('node:fs');
 const path = require('node:path');
-const {loadData, getRecord, getChildren, presentation} = require('./data.cjs');
+const { loadData, getRecord, getChildren, presentation } = require('./data.cjs');
 const view = require('./view.js');
-const {projectDemographics} = require('./demographics.cjs');
+const { projectDemographics } = require('./demographics.cjs');
 const shell = require('../scripts/page-shell.cjs');
 
 function publicData(data) {
   const lenses = {};
   for (const [id, lens] of Object.entries(data.hierarchies.lenses)) {
     lenses[id] = {
-      label: lens.label, rootId: lens.rootId,
-      panels: [...data.hierarchies.sharedPanels, ...lens.panels].map(panel => ({
-        parentId: panel.parentId, coverage: panel.coverage, sourceId: panel.sourceId,
-        locator: panel.locator, children: getChildren(data, id, panel.parentId).map(row => row.id)
-      }))
+      label: lens.label,
+      rootId: lens.rootId,
+      panels: [...data.hierarchies.sharedPanels, ...lens.panels].map((panel) => ({
+        parentId: panel.parentId,
+        coverage: panel.coverage,
+        sourceId: panel.sourceId,
+        locator: panel.locator,
+        children: getChildren(data, id, panel.parentId).map((row) => row.id),
+      })),
     };
   }
-  const used = new Set(Object.values(lenses).flatMap(lens => [
-    lens.rootId, ...lens.panels.flatMap(panel => panel.children)
-  ]));
+  const used = new Set(
+    Object.values(lenses).flatMap((lens) => [lens.rootId, ...lens.panels.flatMap((panel) => panel.children)]),
+  );
   const records = {};
   for (const id of [...used].sort()) {
     const record = getRecord(data, id);
     const display = presentation(data, id);
     const source = display.source;
     records[id] = {
-      id, label: display.label, sourceLabel: record.sourceLabel, kind: record.kind,
-      scope: record.scope, status: display.status, valueText: display.valueText,
-      barValue: display.barValue, reason: record.estimate.reason || null,
+      id,
+      label: display.label,
+      sourceLabel: record.sourceLabel,
+      kind: record.kind,
+      scope: record.scope,
+      status: display.status,
+      valueText: display.valueText,
+      barValue: display.barValue,
+      reason: record.estimate.reason || null,
       source: {
-        title: source.title, publisher: source.publisher, publicationDate: source.publicationDate,
-        url: source.url, locator: source.locator, column: source.column, row: source.row,
-        path: source.path, caveat: source.caveat
-      }
+        title: source.title,
+        publisher: source.publisher,
+        publicationDate: source.publicationDate,
+        url: source.url,
+        locator: source.locator,
+        column: source.column,
+        row: source.row,
+        path: source.path,
+        caveat: source.caveat,
+      },
     };
   }
   const sourceIds = new Set([
-    ...Object.values(lenses).flatMap(lens => lens.panels.map(panel => panel.sourceId)),
-    'methods', 'topline', 'classification', 'dataset-description', 'attendance-chapter'
+    ...Object.values(lenses).flatMap((lens) => lens.panels.map((panel) => panel.sourceId)),
+    'methods',
+    'topline',
+    'classification',
+    'dataset-description',
+    'attendance-chapter',
   ]);
   const sources = {};
-  for (const source of data.provenance.sources.filter(source => sourceIds.has(source.id))) {
+  for (const source of data.provenance.sources.filter((source) => sourceIds.has(source.id))) {
     sources[source.id] = {
-      title: source.title, publisher: source.publisher, publicationDate: source.publicationDate, url: source.url
+      title: source.title,
+      publisher: source.publisher,
+      publicationDate: source.publicationDate,
+      url: source.url,
     };
   }
   const reuse = data.provenance.reuse[0];
   const series = data.provenance.series.attendance;
   const attendance = {
-    metric: series.metric, denominatorId: series.denominatorId, denominatorLabel: series.denominatorLabel,
-    axisLabel: series.axisLabel, question: series.question, instrumentSourceId: series.instrumentSourceId,
-    instrumentLocator: series.instrumentLocator, responseDefinition: series.responseDefinition,
-    scale: series.scale, caveat: series.caveat,
-    records: data.attendance.records.map(record => {
+    metric: series.metric,
+    denominatorId: series.denominatorId,
+    denominatorLabel: series.denominatorLabel,
+    axisLabel: series.axisLabel,
+    question: series.question,
+    instrumentSourceId: series.instrumentSourceId,
+    instrumentLocator: series.instrumentLocator,
+    responseDefinition: series.responseDefinition,
+    scale: series.scale,
+    caveat: series.caveat,
+    records: data.attendance.records.map((record) => {
       const display = presentation(data, record.id);
       const source = display.source;
       return {
-        id: record.id, label: record.label, populationId: record.populationId,
-        sourceLabel: record.sourceLabel, status: display.status, valueText: display.valueText,
+        id: record.id,
+        label: record.label,
+        populationId: record.populationId,
+        sourceLabel: record.sourceLabel,
+        status: display.status,
+        valueText: display.valueText,
         barValue: display.barValue,
         source: {
-          title: source.title, publisher: source.publisher, publicationDate: source.publicationDate,
-          url: source.url, locator: source.locator, column: source.column, row: source.row,
-          caveat: source.caveat
-        }
+          title: source.title,
+          publisher: source.publisher,
+          publicationDate: source.publicationDate,
+          url: source.url,
+          locator: source.locator,
+          column: source.column,
+          row: source.row,
+          caveat: source.caveat,
+        },
       };
-    })
+    }),
   };
   const demographics = projectDemographics(data.demographics);
   const sourceContexts = {};
   const contexts = new Map();
   for (const record of [
-    ...Object.values(records), ...attendance.records,
-    ...demographics.populations.flatMap(population => population.records)
+    ...Object.values(records),
+    ...attendance.records,
+    ...demographics.populations.flatMap((population) => population.records),
   ]) {
-    const {title, publisher, publicationDate, url, row, path: sourcePath, ...context} = record.source;
-    let sourceId = Object.keys(sources).find(id => sources[id].url === url);
+    const { title, publisher, publicationDate, url, row, path: sourcePath, ...context } = record.source;
+    let sourceId = Object.keys(sources).find((id) => sources[id].url === url);
     if (!sourceId) {
       sourceId = `demographic-${Object.keys(sources).length}`;
-      sources[sourceId] = {title, publisher, publicationDate, url};
+      sources[sourceId] = { title, publisher, publicationDate, url };
     }
-    const shared = {sourceId, ...context};
+    const shared = { sourceId, ...context };
     const key = JSON.stringify(shared);
     if (!contexts.has(key)) {
       const id = `context-${contexts.size + 1}`;
       contexts.set(key, id);
       sourceContexts[id] = shared;
     }
-    record.source = {contextId: contexts.get(key), row};
+    record.source = { contextId: contexts.get(key), row };
     if (sourcePath !== undefined) record.source.path = sourcePath;
   }
   return {
-    schemaVersion: 1, study: {publicationDate: data.provenance.study.publicationDate},
-    records, lenses, sources, sourceContexts, attendance, demographics,
-    interactiveStrings: data.provenance.decisions.find(decision => decision.id === 'tradition-precision').interactiveStrings,
-    reuse: {notices: reuse.notices, disclaimer: reuse.disclaimer, termsUrl: reuse.termsUrl}
+    schemaVersion: 1,
+    study: { publicationDate: data.provenance.study.publicationDate },
+    records,
+    lenses,
+    sources,
+    sourceContexts,
+    attendance,
+    demographics,
+    interactiveStrings: data.provenance.decisions.find((decision) => decision.id === 'tradition-precision')
+      .interactiveStrings,
+    reuse: { notices: reuse.notices, disclaimer: reuse.disclaimer, termsUrl: reuse.termsUrl },
   };
 }
 
 function build() {
   const data = publicData(loadData());
   const esc = view.esc;
-  const sourceLink = id => `<a href="${esc(data.sources[id].url)}">${esc(data.sources[id].title)}</a>`;
+  const sourceLink = (id) => `<a href="${esc(data.sources[id].url)}">${esc(data.sources[id].title)}</a>`;
   const html = `<!doctype html>
-<html lang="en"><head>${shell.head({title: 'U.S. denominations · Main Branch',
- description: "Explore selected published U.S. adult religious affiliations, families and denominations from Pew's 2023-24 Religious Landscape Study.",
- canonical: `https://${shell.domain}/us-denominations/`})}
+<html lang="en"><head>${shell.head({
+    title: 'U.S. denominations · Main Branch',
+    description:
+      "Explore selected published U.S. adult religious affiliations, families and denominations from Pew's 2023-24 Religious Landscape Study.",
+    canonical: `https://${shell.domain}/us-denominations/`,
+  })}
 <link rel="stylesheet" href="affiliation.css">
-<script defer src="public-data.js"></script><script defer src="../html-escape.js"></script><script defer src="view.js"></script><script defer src="controller.js"></script>
-</head><body>${shell.header({className: 'site-header', tagline: true, skipTarget: 'main', skipLabel: 'Skip to U.S. denominations',
- content: '<a class="info-link" href="#methodology">Info</a>'})}
+<script defer src="public-data.js"></script><script defer src="../shared/html-escape.js"></script><script defer src="view.js"></script><script defer src="controller.js"></script>
+</head><body>${shell.header({
+    className: 'site-header',
+    tagline: true,
+    skipTarget: 'main',
+    skipLabel: 'Skip to U.S. denominations',
+    content: '<a class="info-link" href="#methodology">Info</a>',
+  })}
 <main id="main" tabindex="-1"><h1>U.S. denominations</h1>
 <p class="intro">Pew Research Center &middot; 2023-24 Religious Landscape Study</p>
 <div id="route-controls" class="route-controls" hidden>
 <label for="affiliation-view">View <select id="affiliation-view"><option value="families">Families and denominations</option><option value="traditions">Protestant traditions</option><option value="demographics">Affiliations within demographics</option><option value="attendance">Religious service attendance</option></select></label>
 <div id="demographic-controls" class="route-controls" hidden>
-<label for="demographic-dimension">Demographic <select id="demographic-dimension">${data.demographics.dimensions.map(row => `<option value="${esc(row.id)}">${esc(row.label)}</option>`).join('')}</select></label>
+<label for="demographic-dimension">Demographic <select id="demographic-dimension">${data.demographics.dimensions.map((row) => `<option value="${esc(row.id)}">${esc(row.label)}</option>`).join('')}</select></label>
 <label for="demographic-population">Population <select id="demographic-population"></select></label></div>
 <button type="button" id="back">Back</button><button type="button" id="reset">Reset</button>
 <button type="button" id="list-toggle" aria-pressed="false">List</button></div>
@@ -142,11 +196,20 @@ ${sourceLink('classification')}. Nondenominational and nonspecific Protestant re
 <a href="${esc(data.reuse.termsUrl)}">Pew Terms of Use</a> (effective May 25, 2018; checked November 22, 2026), sections 1 and 2; section 3 restrictions and section 13 dataset terms also reviewed. No written permission has been obtained or claimed. Expansion requires renewed excerpt/reuse review. Publisher artwork, prior waves, detailed demographic cross-tabs and microdata are excluded. ${esc(data.demographics.reuseLimits)}</p></div></details>
 <p><a href="#main">Return to explorer</a> &middot; <a href="../#explore">All Main Branch explorations</a></p></section></main></body></html>
 `;
-  fs.writeFileSync(path.join(__dirname, 'public-data.js'), '// Generated public affiliation, attendance and demographic projection. Do not edit by hand.\nwindow.US_AFFILIATION_DATA = ' +
-    JSON.stringify(data).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029') + ';\n');
+  fs.writeFileSync(
+    path.join(__dirname, 'public-data.js'),
+    '// Generated public affiliation, attendance and demographic projection. Do not edit by hand.\nwindow.US_AFFILIATION_DATA = ' +
+      JSON.stringify(data)
+        .replace(/</g, '\\u003c')
+        .replace(/\u2028/g, '\\u2028')
+        .replace(/\u2029/g, '\\u2029') +
+      ';\n',
+  );
   fs.writeFileSync(path.join(__dirname, 'index.html'), html.replace(/^[ \t]+|[ \t]+$/gm, ''));
-  console.log(`Built U.S. denominations route: ${Object.keys(data.records).length} affiliation records, two lenses, ${data.attendance.records.length} attendance rows, ${data.demographics.populations.length} demographic populations.`);
+  console.log(
+    `Built U.S. denominations route: ${Object.keys(data.records).length} affiliation records, two lenses, ${data.attendance.records.length} attendance rows, ${data.demographics.populations.length} demographic populations.`,
+  );
 }
 
-module.exports = {publicData, build};
+module.exports = { publicData, build };
 if (require.main === module) build();

@@ -4,7 +4,6 @@
     "name": "Holiness movement within Methodism",
     "from_id": "methodist-movement-england",
     "to_id": "holiness-movement",
-    "zoom_tier": "full",
     "type": "origin",
     "year": 1850,
     "reasons": [
@@ -91,7 +90,6 @@
     "name": "Restorationist revival",
     "from_id": "second-great-awakening",
     "to_id": "restoration-movement",
-    "zoom_tier": "full",
     "type": "origin",
     "year": 1804,
     "reasons": [
@@ -202,7 +200,6 @@
     "name": "Wesleyan-Holiness denomination",
     "from_id": "holiness-movement",
     "to_id": "church-of-the-nazarene",
-    "zoom_tier": "full",
     "type": "origin",
     "year": 1908,
     "reasons": [
@@ -281,7 +278,6 @@
     "name": "Union in Lexington",
     "from_id": "restoration-movement",
     "to_id": "christian-church-disciples-of-christ",
-    "zoom_tier": "full",
     "type": "origin",
     "year": 1832,
     "reasons": [
@@ -372,7 +368,6 @@
     "name": "Separate census recognition after gradual division",
     "from_id": "christian-church-disciples-of-christ",
     "to_id": "churches-of-christ",
-    "zoom_tier": "full",
     "type": "split",
     "year": 1906,
     "reasons": [
@@ -452,7 +447,6 @@
     "name": "Independent Christian Churches separation",
     "from_id": "christian-church-disciples-of-christ",
     "to_id": "independent-christian-churches",
-    "zoom_tier": "full",
     "type": "split",
     "year": 1926,
     "reasons": [

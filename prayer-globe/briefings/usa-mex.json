@@ -1,0 +1,1184 @@
+{
+  "researchedOn": "2026-12-10",
+  "sources": [
+    {
+      "id": "us-pew-rls-us",
+      "title": "U.S. adults | Religious Landscape Study (RLS) 2023-24",
+      "publisher": "Pew Research Center",
+      "url": "https://www.pewresearch.org/religious-landscape-study/region/united-states/",
+      "published": "2025-02-26",
+      "kind": "survey-research"
+    },
+    {
+      "id": "us-pew-rls-exec",
+      "title": "2023-24 Religious Landscape Study: Executive summary",
+      "publisher": "Pew Research Center",
+      "url": "https://www.pewresearch.org/religion/2025/02/26/religious-landscape-study-executive-summary/",
+      "published": "2025-02-26",
+      "kind": "survey-research"
+    },
+    {
+      "id": "us-pew-rls-about",
+      "title": "About the Religious Landscape Study (RLS)",
+      "publisher": "Pew Research Center",
+      "url": "https://www.pewresearch.org/religious-landscape-study/about/",
+      "published": "2025-02-26",
+      "kind": "survey-research"
+    },
+    {
+      "id": "us-gallup-defining-evangelicals",
+      "title": "The Thorny Challenge of Defining Evangelicals",
+      "publisher": "Gallup (Frank Newport)",
+      "url": "https://news.gallup.com/opinion/polling-matters/507062/thorny-challenge-defining-evangelicals.aspx",
+      "published": "2023-06-09",
+      "kind": "survey-research"
+    },
+    {
+      "id": "us-gallup-religion-trends",
+      "title": "Religion | Gallup Historical Trends",
+      "publisher": "Gallup",
+      "url": "https://news.gallup.com/poll/1690/religion.aspx",
+      "published": null,
+      "kind": "survey-research"
+    },
+    {
+      "id": "us-baptistpaper-acp-2025",
+      "title": "Annual Church Profile: Amid falling membership in SBC, baptisms increase for 5th consecutive year",
+      "publisher": "The Baptist Paper (Lifeway Christian Resources)",
+      "url": "https://thebaptistpaper.org/annual-church-profile-amid-falling-membership-in-sbc-baptisms-increase-for-5th-consecutive-year/",
+      "published": "2026-05-05",
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "us-cdc-overdose-2026",
+      "title": "CDC Launches New Overdose Prevention Data Channel",
+      "publisher": "Centers for Disease Control and Prevention",
+      "url": "https://www.cdc.gov/media/releases/2026/cdc-launches-new-overdose-prevention-data-channel.html",
+      "published": "2026-08-31",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "us-nps-yellowstone",
+      "title": "Yellowstone National Park: History & Culture",
+      "publisher": "U.S. National Park Service",
+      "url": "https://www.nps.gov/yell/learn/historyculture/index.htm",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "us-osv-bishops-religious-liberty-2026",
+      "title": "Bishops: Ministry to ICE detainees, risks of assisted suicide laws among US religious liberty concerns",
+      "publisher": "OSV News (published by The Catholic Sun)",
+      "url": "https://www.catholicsun.org/2026/11/19/bishops-ministry-to-ice-detainees-risks-of-assisted-suicide-laws-among-us-religious-liberty-concerns/",
+      "published": "2026-11-19",
+      "kind": "news"
+    },
+    {
+      "id": "nyc-pew-rls-metro",
+      "title": "People in the New York City metro area | Religious Landscape Study (RLS) 2023-24",
+      "publisher": "Pew Research Center",
+      "url": "https://www.pewresearch.org/religious-landscape-study/metro-area/new-york-city-ny/",
+      "published": "2025-02-26",
+      "kind": "survey-research"
+    },
+    {
+      "id": "nyc-cwr-archdiocese-settlement-2026",
+      "title": "New York Archdiocese mortgages Church properties to fund $800 million sex abuse settlement",
+      "publisher": "Catholic World Report (EWTN News)",
+      "url": "https://www.catholicworldreport.com/2026/11/23/new-york-archdiocese-mortgages-church-properties-to-fund-800-million-sex-abuse-settlement/",
+      "published": "2026-11-23",
+      "kind": "news"
+    },
+    {
+      "id": "nyc-goodnewsroom-simbang-gabi-2026",
+      "title": "St. Patrick's Cathedral to Highlight a Filipino Advent Tradition This December, Marian Feast Day Masses to Follow",
+      "publisher": "The Good Newsroom (Archdiocese of New York)",
+      "url": "https://thegoodnewsroom.org/st-patricks-cathedral-to-highlight-a-filipino-advent-tradition-this-december-marian-feast-day-masses-to-follow/",
+      "published": "2026-11-19",
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "nyc-sbts-coe-church-planting",
+      "title": "Church Planting in New York City: A Case for a Global Cities Church Planting Strategy (thesis abstract)",
+      "publisher": "The Southern Baptist Theological Seminary repository (Aaron Coe)",
+      "url": "https://repository.sbts.edu/entities/publication/883f9d88-8e0d-4416-8929-8328470d828f",
+      "published": "2012-12-14",
+      "kind": "academic"
+    },
+    {
+      "id": "nyc-cfth-basic-facts",
+      "title": "Basic Facts About Homelessness: New York City",
+      "publisher": "Coalition for the Homeless",
+      "url": "https://www.coalitionforthehomeless.org/basic-facts-about-homelessness-new-york-city/",
+      "published": "2026",
+      "kind": "reference"
+    },
+    {
+      "id": "nyc-nps-statue-liberty",
+      "title": "Statue of Liberty National Monument: History & Culture",
+      "publisher": "U.S. National Park Service",
+      "url": "https://www.nps.gov/stli/learn/historyculture/index.htm",
+      "published": "2026-03-26",
+      "kind": "reference"
+    },
+    {
+      "id": "mexico-inegi-censo2020-nal",
+      "title": "Comunicado de prensa núm. 24/21: Censo de Población y Vivienda 2020, resultados nacionales",
+      "publisher": "Instituto Nacional de Estadística y Geografía (INEGI)",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2021/EstSociodemo/ResultCenso2020_Nal.pdf",
+      "published": "2021-01-25",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "mexico-ewtn-censo2020",
+      "title": "Menos mexicanos se declaran católicos y aumentan los \"sin religión\" en nuevo censo",
+      "publisher": "EWTN Noticias / ACI Prensa",
+      "url": "https://www.ewtnnews.com/es/mundo/america/menos-mexicanos-se-declaran-catolicos-y-aumentan-los-sin-religion-en-nuevo-censo",
+      "published": "2021-01-29",
+      "kind": "news"
+    },
+    {
+      "id": "mexico-csw-forb-2026",
+      "title": "Protection on Paper: The Situation of Freedom of Religion or Belief in Mexico",
+      "publisher": "Christian Solidarity Worldwide (CSW)",
+      "url": "https://www.csw.org.uk/wp-content/uploads/2026/09/mexico-report-may-2026---english.pdf",
+      "published": "2026-05",
+      "kind": "religious-freedom-report"
+    },
+    {
+      "id": "mexico-vaticannews-cem-2026",
+      "title": "Obispos mexicanos exhortan a «recomenzar desde Cristo» para alcanzar la justicia",
+      "publisher": "Vatican News",
+      "url": "https://www.vaticannews.va/es/iglesia/news/2026-11/obispos-mexicanos-exhortan-al-pueblo-a-recomenzar-desde-cristo.html",
+      "published": "2026-11-13",
+      "kind": "news"
+    },
+    {
+      "id": "cdmx-inegi-censo2020-cdmx",
+      "title": "Censo de Población y Vivienda 2020: resultados para la Ciudad de México (comunicado de prensa)",
+      "publisher": "Instituto Nacional de Estadística y Geografía (INEGI)",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2021/EstSociodemo/ResultCenso2020_CdMx.pdf",
+      "published": "2021-01",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "cdmx-adn40-peregrinos-2026",
+      "title": "Peregrinos comienzan a salir rumbo a la Basílica de Guadalupe: Así avanzan las movilizaciones para el 12 de diciembre",
+      "publisher": "adn40 (adn Noticias)",
+      "url": "https://www.adn40.mx/mexico/2026-11-21/peregrinos-comienzan-a-salir-rumbo-a-la-basilica-de-guadalupe-asi-avanzan-las-movilizaciones-para-el-12-de-diciembre/",
+      "published": "2026-11-21",
+      "kind": "news"
+    },
+    {
+      "id": "cdmx-unesco-historic-centre",
+      "title": "Historic Centre of Mexico City and Xochimilco",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/412/",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "cdmx-nasa-nisar-subsidence",
+      "title": "US-Indian Space Mission Maps Extreme Subsidence in Mexico City",
+      "publisher": "NASA Jet Propulsion Laboratory",
+      "url": "https://www.nasa.gov/missions/nisar/us-indian-space-mission-maps-extreme-subsidence-in-mexico-city/",
+      "published": "2026-04-29",
+      "kind": "reference"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "united-states",
+      "context": {
+        "summary": "The U.S. census does not ask about religion, so national religious data come from large private surveys. Pew's 2023-24 study found that the long decline in the Christian share has slowed since about 2019, while nondenominational Protestant churches are growing and young adults are markedly less religious than older generations.",
+        "sources": [
+          {
+            "sourceId": "us-pew-rls-about",
+            "locator": "Section 'Why conduct the RLS?'"
+          },
+          {
+            "sourceId": "us-pew-rls-exec",
+            "locator": "Opening paragraph; bullets on young adults and nondenominational growth"
+          }
+        ]
+      },
+      "measures": [
+        {
+          "id": "us-christian",
+          "category": "christian",
+          "status": "reported",
+          "value": 62,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Adults who self-identify as Christians (Protestant, Catholic, Latter-day Saint, Orthodox, Jehovah's Witness, other Christian) in Pew Research Center's Religious Landscape Study.",
+          "denominator": "U.S. adults 18+",
+          "geography": "United States (50 states + D.C.)",
+          "scope": "place",
+          "year": 2024,
+          "sources": [
+            {
+              "sourceId": "us-pew-rls-us",
+              "locator": "Religious composition 2023-24, 'Christians'"
+            },
+            {
+              "sourceId": "us-pew-rls-exec",
+              "locator": "First bullet: 62% describe themselves as Christians"
+            }
+          ],
+          "uncertainty": "Margin of error ±0.8 percentage points for U.S. adults (Pew).",
+          "note": "Survey fieldwork 17 Jul 2023 to 4 Mar 2024 (n=36,908; address-based sample). Year given as end of fieldwork.",
+          "derivation": null
+        },
+        {
+          "id": "us-protestant",
+          "category": "protestant",
+          "status": "reported",
+          "value": 40,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Adults identifying as Protestant (Pew's evangelical, mainline and historically Black Protestant traditions combined).",
+          "denominator": "U.S. adults 18+",
+          "geography": "United States (50 states + D.C.)",
+          "scope": "place",
+          "year": 2024,
+          "sources": [
+            {
+              "sourceId": "us-pew-rls-exec",
+              "locator": "First bullet: 40% are Protestant"
+            }
+          ],
+          "uncertainty": "±0.8 percentage points",
+          "note": "Fieldwork July 2023 to March 2024.",
+          "derivation": null
+        },
+        {
+          "id": "us-evangelical",
+          "category": "evangelical",
+          "status": "reported",
+          "value": 23,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Pew's 'evangelical Protestant' tradition: a classification by denomination (nonspecific Protestants are sorted using a born-again/evangelical self-description plus race/ethnicity). Excludes historically Black Protestant churches.",
+          "denominator": "U.S. adults 18+",
+          "geography": "United States (50 states + D.C.)",
+          "scope": "place",
+          "year": 2024,
+          "sources": [
+            {
+              "sourceId": "us-pew-rls-us",
+              "locator": "Religious composition 2023-24, 'Evangelical Protestant 23%'"
+            },
+            {
+              "sourceId": "us-pew-rls-exec",
+              "locator": "Bullet: evangelical Protestants 23% of adults, down from 26% (2007)"
+            }
+          ],
+          "uncertainty": "±0.8 percentage points",
+          "note": "A tradition classification, not a measure of evangelical belief; down from 26% in 2007.",
+          "derivation": null
+        },
+        {
+          "id": "us-catholic",
+          "category": "catholic",
+          "status": "reported",
+          "value": 19,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Adults self-identifying as Catholic (Pew).",
+          "denominator": "U.S. adults 18+",
+          "geography": "United States (50 states + D.C.)",
+          "scope": "place",
+          "year": 2024,
+          "sources": [
+            {
+              "sourceId": "us-pew-rls-us",
+              "locator": "Religious composition 2023-24, 'Catholic 19%'"
+            }
+          ],
+          "uncertainty": "±0.8 percentage points",
+          "note": null,
+          "derivation": null
+        },
+        {
+          "id": "us-pentecostal",
+          "category": "pentecostal-charismatic",
+          "status": "reported",
+          "value": 3,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Pew's 'Pentecostal family (evangelical tradition)' denominational family (e.g. Assemblies of God, Church of God (Cleveland), Foursquare).",
+          "denominator": "U.S. adults 18+",
+          "geography": "United States (50 states + D.C.)",
+          "scope": "place",
+          "year": 2024,
+          "sources": [
+            {
+              "sourceId": "us-pew-rls-us",
+              "locator": "Evangelical Protestant > 'Pentecostal family (evangelical trad.) 3%'"
+            }
+          ],
+          "uncertainty": "±0.8 percentage points",
+          "note": "Denominational measure only. Excludes the Pentecostal family in the historically Black Protestant tradition (shown separately at 1%, incl. Church of God in Christ) and charismatics in other churches (e.g. 'Nondenominational charismatic' 1%). Rounded parts are not summed here.",
+          "derivation": null
+        },
+        {
+          "id": "us-orthodox",
+          "category": "orthodox",
+          "status": "reported",
+          "value": 1,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Adults self-identifying as Orthodox Christian (Pew).",
+          "denominator": "U.S. adults 18+",
+          "geography": "United States (50 states + D.C.)",
+          "scope": "place",
+          "year": 2024,
+          "sources": [
+            {
+              "sourceId": "us-pew-rls-us",
+              "locator": "Religious composition 2023-24, 'Orthodox Christian 1%'"
+            }
+          ],
+          "uncertainty": "±0.8 percentage points; rounded",
+          "note": null,
+          "derivation": null
+        },
+        {
+          "id": "us-born-again",
+          "category": "born-again",
+          "status": "reported",
+          "value": 27,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Gallup Panel respondents who identify as 'born again' when that question is asked separately from the evangelical label (self-identification).",
+          "denominator": "U.S. adults 18+",
+          "geography": "United States",
+          "scope": "place",
+          "year": 2023,
+          "sources": [
+            {
+              "sourceId": "us-gallup-defining-evangelicals",
+              "locator": "Paragraph on new Gallup research conducted in April 2023 (27% born again, 12% evangelical)"
+            }
+          ],
+          "uncertainty": null,
+          "note": "April 2023 Gallup Panel. The same research found 12% identify as 'evangelical' when asked alone; Gallup notes both differ from the combined 'born-again or evangelical' question.",
+          "derivation": null
+        },
+        {
+          "id": "us-born-again-or-evangelical",
+          "category": "born-again",
+          "status": "reported",
+          "value": 32,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Gallup: 'yes' to the combined question 'Would you describe yourself as born-again or evangelical?' (self-identification).",
+          "denominator": "U.S. adults 18+",
+          "geography": "United States",
+          "scope": "place",
+          "year": 2022,
+          "sources": [
+            {
+              "sourceId": "us-gallup-religion-trends",
+              "locator": "Table 'Born Again Evangelical', row 2022 (Yes 32%)"
+            },
+            {
+              "sourceId": "us-gallup-defining-evangelicals",
+              "locator": "Opening paragraphs on the traditional question"
+            }
+          ],
+          "uncertainty": null,
+          "note": "Double-barreled question; Gallup cautions it should not be shortened to 'evangelical'. 2022 is the latest year in the trend table.",
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "us-church-1",
+          "category": "church",
+          "title": "Christian share steady after decades of decline",
+          "summary": "Pew's 2023-24 Religious Landscape Study found 62% of U.S. adults identify as Christian, a share that has held fairly steady since about 2019 after years of decline. Evangelical Protestants make up 23% of adults, and nondenominational Protestantism is growing while many older denominational families shrink. Pew also found young adults far less religious than older adults, and a religious upbringing less likely to carry into adulthood than before.",
+          "prayerFocus": "Pray for churches to disciple young adults so that faith received in childhood takes deep root and continues into adult life.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2024,
+          "sources": [
+            {
+              "sourceId": "us-pew-rls-exec",
+              "locator": "Opening paragraph and bullets on young adults, switching and nondenominational growth"
+            }
+          ]
+        },
+        {
+          "id": "us-church-2",
+          "category": "church",
+          "title": "Southern Baptist baptisms up five years running as membership falls",
+          "summary": "Lifeway Research's Annual Church Profile reported 263,075 baptisms in Southern Baptist churches in 2025, the fifth consecutive annual increase. Average weekly attendance (nearly 4.5 million) and small-group participation also rose, while total membership fell more than 3% to about 12.33 million, a 19th straight year of decline.",
+          "prayerFocus": "Give thanks for new believers being baptised and pray for congregations to grow in real participation and discipleship, not only in membership rolls.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [
+            {
+              "sourceId": "us-baptistpaper-acp-2025",
+              "locator": "Opening paragraphs; sections 'Five years and counting' and 'Membership continues to shrink'"
+            }
+          ]
+        },
+        {
+          "id": "us-current-1",
+          "category": "current",
+          "title": "Bishops cite detainee ministry and assisted-suicide laws as liberty issues",
+          "summary": "At the U.S. Conference of Catholic Bishops' fall assembly in Baltimore (16-19 November 2026), bishops told OSV News that clergy access to people in immigration detention and state physician-assisted suicide laws were leading religious liberty concerns. The Archdiocese of St. Louis has sued the federal government over a policy it says bars priests from giving Communion and hearing confessions for detainees, and Catholic groups are challenging assisted-suicide laws in Illinois and New York.",
+          "prayerFocus": "Pray for wisdom for church leaders and officials, for pastoral care to reach people in detention, and for compassionate care of the dying.",
+          "scope": "place",
+          "eventDate": "2026-11-19",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "us-osv-bishops-religious-liberty-2026",
+              "locator": "Opening paragraphs; sections 'Lawsuit over policy denying sacraments to ICE detainees' and 'NY archbishop joins nuns, other ministries...'"
+            }
+          ]
+        },
+        {
+          "id": "us-society-1",
+          "category": "society",
+          "title": "Overdose deaths falling but still near 68,000 a year",
+          "summary": "CDC provisional data released on 31 August 2026 predicted 67,798 drug overdose deaths in the 12 months ending March 2026, a 12.3% decrease from the year before. CDC officials called the decline meaningful progress while stressing that many lives are still being lost.",
+          "prayerFocus": "Pray for people struggling with addiction and their families, and for churches and recovery ministries walking alongside them.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "us-cdc-overdose-2026",
+              "locator": "Paragraph 2 (67,798 deaths; 12.3% decrease) and quotes from CDC officials"
+            }
+          ]
+        },
+        {
+          "id": "us-fact-1",
+          "category": "fact",
+          "title": "Yellowstone: the world's first national park",
+          "summary": "Yellowstone was established in 1872 as the world's first national park. The National Park Service notes that people have used the Yellowstone region for more than 11,000 years and that 27 tribes have ties to the area.",
+          "prayerFocus": "Give thanks for the beauty of creation and pray for good stewardship of the land and for the Native nations connected to it.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 1872,
+          "sources": [
+            {
+              "sourceId": "us-nps-yellowstone",
+              "locator": "Introductory paragraph; 'Associated Tribes of Yellowstone' card"
+            }
+          ]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "USCCB fall assembly coverage dated 19 Nov 2026."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "new-york",
+      "context": {
+        "summary": "New York is one of the world's most religiously diverse cities: in Pew's metro-area data Catholics are the largest Christian group, alongside sizeable Jewish, Muslim, Hindu and nonreligious populations. High housing costs drive a severe homelessness crisis, with nearly 97,000 people in city shelters each night in October 2026, according to the Coalition for the Homeless.",
+        "sources": [
+          {
+            "sourceId": "nyc-pew-rls-metro",
+            "locator": "Religious composition 2023-24 (Christians, Other religions, Unaffiliated)"
+          },
+          {
+            "sourceId": "nyc-cfth-basic-facts",
+            "locator": "'The Basic Facts' bullets 1-2"
+          }
+        ]
+      },
+      "measures": [
+        {
+          "id": "nyc-christian",
+          "category": "christian",
+          "status": "reported",
+          "value": 57,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Adults self-identifying as Christians in Pew Research Center's Religious Landscape Study.",
+          "denominator": "adults 18+",
+          "geography": "New York City metro area (Pew RLS metro-area definition; broader than New York City proper and than the UN DEGURBA urban area)",
+          "scope": "place",
+          "year": 2024,
+          "sources": [
+            {
+              "sourceId": "nyc-pew-rls-metro",
+              "locator": "Religious composition 2023-24, 'Christians' (57%)"
+            }
+          ],
+          "uncertainty": "Margin of error ±3.0 percentage points (Pew).",
+          "note": "Metro-area survey estimate; no municipal or urban-area census of religion exists in the U.S. Fieldwork July 2023 to March 2024.",
+          "derivation": null
+        },
+        {
+          "id": "nyc-evangelical",
+          "category": "evangelical",
+          "status": "reported",
+          "value": 8,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Pew's 'evangelical Protestant' tradition (denominational classification; excludes historically Black Protestant churches).",
+          "denominator": "adults 18+",
+          "geography": "New York City metro area (Pew RLS metro-area definition)",
+          "scope": "place",
+          "year": 2024,
+          "sources": [
+            {
+              "sourceId": "nyc-pew-rls-metro",
+              "locator": "Religious composition 2023-24, 'Evangelical Protestant 8%'"
+            }
+          ],
+          "uncertainty": "±3.0 percentage points",
+          "note": "Pew shows mainline Protestant 8% and historically Black Protestant 6% separately.",
+          "derivation": null
+        },
+        {
+          "id": "nyc-catholic",
+          "category": "catholic",
+          "status": "reported",
+          "value": 32,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Adults self-identifying as Catholic (Pew).",
+          "denominator": "adults 18+",
+          "geography": "New York City metro area (Pew RLS metro-area definition)",
+          "scope": "place",
+          "year": 2024,
+          "sources": [
+            {
+              "sourceId": "nyc-pew-rls-metro",
+              "locator": "Religious composition 2023-24, 'Catholic 32%'"
+            }
+          ],
+          "uncertainty": "±3.0 percentage points",
+          "note": null,
+          "derivation": null
+        },
+        {
+          "id": "nyc-pentecostal",
+          "category": "pentecostal-charismatic",
+          "status": "reported",
+          "value": 2,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Pew's 'Pentecostal family (evangelical tradition)' denominational family.",
+          "denominator": "adults 18+",
+          "geography": "New York City metro area (Pew RLS metro-area definition)",
+          "scope": "place",
+          "year": 2024,
+          "sources": [
+            {
+              "sourceId": "nyc-pew-rls-metro",
+              "locator": "Evangelical Protestant > 'Pentecostal family (evangelical trad.) 2%'"
+            }
+          ],
+          "uncertainty": "±3.0 percentage points; small subgroup",
+          "note": "Excludes Pentecostal churches in the historically Black Protestant tradition and charismatics in other churches.",
+          "derivation": null
+        },
+        {
+          "id": "nyc-orthodox",
+          "category": "orthodox",
+          "status": "reported",
+          "value": 1,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Adults self-identifying as Orthodox Christian (Pew).",
+          "denominator": "adults 18+",
+          "geography": "New York City metro area (Pew RLS metro-area definition)",
+          "scope": "place",
+          "year": 2024,
+          "sources": [
+            {
+              "sourceId": "nyc-pew-rls-metro",
+              "locator": "Religious composition 2023-24, 'Orthodox Christian 1%'"
+            }
+          ],
+          "uncertainty": "±3.0 percentage points; rounded",
+          "note": null,
+          "derivation": null
+        },
+        {
+          "id": "nyc-protestant",
+          "category": "protestant",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Total Protestant share.",
+          "denominator": "adults 18+",
+          "geography": "New York City metro area (Pew RLS metro-area definition)",
+          "scope": "place",
+          "year": null,
+          "sources": [
+            {
+              "sourceId": "nyc-pew-rls-metro",
+              "locator": "Religious composition shows the three Protestant traditions separately"
+            }
+          ],
+          "uncertainty": null,
+          "note": "Pew's metro page shows evangelical (8%), mainline (8%) and historically Black (6%) Protestants but no Protestant total; summing rounded parts was avoided. The U.S. census collects no religion data for New York City.",
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "nyc-church-1",
+          "category": "church",
+          "title": "Mostly Catholic, with a smaller evangelical presence",
+          "summary": "In Pew's 2023-24 data for the New York metro area, 57% of adults are Christian, including 32% Catholic and 8% evangelical Protestant (versus 23% evangelical nationally), and 26% are religiously unaffiliated. A 2012 Southern Baptist seminary thesis argued that Manhattan's evangelical population grew from under 1% to over 3% between 1990 and 2010, linking this to church-planting work associated with Redeemer Presbyterian Church, the Brooklyn Tabernacle and others.",
+          "prayerFocus": "Pray for church planters and congregations across the boroughs to reach their neighbours and form lasting communities of disciples.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2024,
+          "sources": [
+            {
+              "sourceId": "nyc-pew-rls-metro",
+              "locator": "Religious composition 2023-24"
+            },
+            {
+              "sourceId": "nyc-sbts-coe-church-planting",
+              "locator": "Abstract: chapter 1 and chapter 3 summaries"
+            }
+          ]
+        },
+        {
+          "id": "nyc-church-2",
+          "category": "church",
+          "title": "Immigrant communities shape Catholic worship at the cathedral",
+          "summary": "The Archdiocese of New York's Cultural Diversity Apostolate scheduled heritage liturgies at St. Patrick's Cathedral for December 2026, including a Filipino Simbang Gabi Mass on 5 December and feasts of Paraguay's Our Lady of Caacupé and Mexico's Our Lady of Guadalupe. Lay groups such as the Filipino Catholic Apostolate organise the music, including a youth choir.",
+          "prayerFocus": "Pray for immigrant congregations to be strengthened in faith and fully welcomed into the life of the city's churches.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "nyc-goodnewsroom-simbang-gabi-2026",
+              "locator": "Opening paragraphs; 'Words from the laity'; list of other December liturgies"
+            }
+          ]
+        },
+        {
+          "id": "nyc-current-1",
+          "category": "current",
+          "title": "Archdiocese borrows against properties to fund $804M abuse settlement",
+          "summary": "Archbishop Ronald Hicks said a global settlement with about 1,300 abuse survivors became official on 5 November 2026, with $804.25 million to be paid by the archdiocese and other participating entities. To help fund it, the archdiocese has mortgaged several Manhattan properties, mostly parish buildings other than churches, according to its spokesperson; reported borrowing exceeds $160 million.",
+          "prayerFocus": "Pray for healing and justice for survivors of abuse, and for integrity and accountability in church leadership.",
+          "scope": "place",
+          "eventDate": "2026-11-05",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "nyc-cwr-archdiocese-settlement-2026",
+              "locator": "Paragraphs 1-3 (mortgaged properties) and paragraphs on Hicks's letter and payment terms"
+            }
+          ]
+        },
+        {
+          "id": "nyc-society-1",
+          "category": "society",
+          "title": "Nearly 97,000 people in city shelters each night",
+          "summary": "The Coalition for the Homeless reports that 96,773 people slept in New York City shelters each night in October 2026; about 65% were in families, including 30,778 children. Counting people doubled up with others, it estimates more than 350,000 were without homes, and says over 138,000 public-school children experienced homelessness during the 2025-26 school year.",
+          "prayerFocus": "Pray for homeless families and children, and for churches and agencies providing shelter, housing and care.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "nyc-cfth-basic-facts",
+              "locator": "'The Basic Facts' bullets 1-4"
+            }
+          ]
+        },
+        {
+          "id": "nyc-fact-1",
+          "category": "fact",
+          "title": "The Statue of Liberty opened in 1886",
+          "summary": "The Statue of Liberty in New York Harbor opened with fireworks on 28 October 1886. The National Park Service collection for the statue and nearby Ellis Island holds about 390,000 artifacts and more than a million archival records.",
+          "prayerFocus": "Give thanks for generations of newcomers who have made the city home and pray for those arriving today.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 1886,
+          "sources": [
+            {
+              "sourceId": "nyc-nps-statue-liberty",
+              "locator": "Header image caption ('Fireworks, October 28, 1886, Opening Day'); 'Collections' section"
+            }
+          ]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "Archdiocese of New York settlement finalised 5 Nov 2026 (reported 23 Nov 2026)."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "mexico",
+      "context": {
+        "summary": "Mexico remains majority Catholic, but its 2020 census recorded a falling Catholic share and rising Protestant/evangelical and nonreligious shares. Rights groups report pressure on religious leaders from organised crime, and on religious minorities in some Indigenous communities governed by customary law ('usos y costumbres'), in several states.",
+        "sources": [
+          {
+            "sourceId": "mexico-inegi-censo2020-nal",
+            "locator": "Section 'Religión', p. 3"
+          },
+          {
+            "sourceId": "mexico-csw-forb-2026",
+            "locator": "Executive Summary"
+          }
+        ]
+      },
+      "measures": [
+        {
+          "id": "mexico-catholic",
+          "category": "catholic",
+          "status": "reported",
+          "value": 77.7,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Population declaring the Catholic religion in the census religion question (INEGI).",
+          "denominator": "total population (as stated in INEGI's national bulletin)",
+          "geography": "Mexico (national)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [
+            {
+              "sourceId": "mexico-inegi-censo2020-nal",
+              "locator": "Section 'Religión', p. 3"
+            }
+          ],
+          "uncertainty": "Census count (self-report).",
+          "note": "Down from 82.7% in 2010 (EWTN report of INEGI results).",
+          "derivation": null
+        },
+        {
+          "id": "mexico-protestant",
+          "category": "protestant",
+          "status": "reported",
+          "value": 11.2,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "INEGI census grouping 'protestante o cristiano evangélico': an aggregate of Protestant, evangelical and Pentecostal-type churches by self-declared religion; not a measure of evangelical belief.",
+          "denominator": "total population (as stated in INEGI's national bulletin)",
+          "geography": "Mexico (national)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [
+            {
+              "sourceId": "mexico-inegi-censo2020-nal",
+              "locator": "Section 'Religión', p. 3"
+            },
+            {
+              "sourceId": "mexico-ewtn-censo2020",
+              "locator": "Paragraph on Protestants/evangelicals: 7.5% (2010) to 11.2% (2020)"
+            }
+          ],
+          "uncertainty": "Census count (self-report).",
+          "note": "Up from 7.5% in 2010. The exact composition of INEGI's grouping (e.g. whether non-evangelical Bible-based groups are included) was not verified in the opened bulletin.",
+          "derivation": null
+        },
+        {
+          "id": "mexico-christian",
+          "category": "christian",
+          "status": "derived",
+          "value": 88.9,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Sum of INEGI census categories 'católica' and 'protestante o cristiano evangélico'.",
+          "denominator": "total population (as stated in INEGI's national bulletin)",
+          "geography": "Mexico (national)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [
+            {
+              "sourceId": "mexico-inegi-censo2020-nal",
+              "locator": "Section 'Religión', p. 3"
+            }
+          ],
+          "uncertainty": "Rounding of inputs (±0.1).",
+          "note": "Excludes 'otra religión' (0.2%) and believers without religious affiliation (2.5%), some of whom may consider themselves Christian.",
+          "derivation": "77.7 (católica) + 11.2 (protestante o cristiano evangélico) = 88.9; same source, geography, year and denominator."
+        },
+        {
+          "id": "mexico-evangelical",
+          "category": "evangelical",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Evangelicals as distinct from all Protestants.",
+          "denominator": "total population",
+          "geography": "Mexico (national)",
+          "scope": "place",
+          "year": null,
+          "sources": [
+            {
+              "sourceId": "mexico-inegi-censo2020-nal",
+              "locator": "Section 'Religión' (only the combined group is published)"
+            }
+          ],
+          "uncertainty": null,
+          "note": "INEGI headline results publish only the combined 'protestante o cristiano evangélico' group. INEGI's Cuéntame religion page with sub-group counts could not be retrieved (connection failure) and INEGI's interactive tables are JavaScript-only; no other defensible national survey of evangelical identity was opened. See the protestant measure and its definition.",
+          "derivation": null
+        },
+        {
+          "id": "mexico-pentecostal",
+          "category": "pentecostal-charismatic",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Pentecostal/charismatic share.",
+          "denominator": "total population",
+          "geography": "Mexico (national)",
+          "scope": "place",
+          "year": null,
+          "sources": [],
+          "uncertainty": null,
+          "note": "Detailed INEGI census tabulations with Pentecostal sub-groups were not accessible in this session; Pew's 2014 'Religion in Latin America' report was opened but its Mexico denominational detail was not extracted. Not zero; simply not established here.",
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "mexico-church-1",
+          "category": "church",
+          "title": "Protestant and evangelical share grew by half in a decade",
+          "summary": "Mexico's 2020 census found 11.2% of the population declaring themselves Protestant or Christian evangelical, up from 7.5% in 2010, while the Catholic share fell from 82.7% to 77.7% and the share with no religion rose to 8.1%. The figures point to a more plural religious landscape in a historically Catholic country.",
+          "prayerFocus": "Pray for evangelical churches to grow in sound teaching and trained leadership, and for unity among Christians of all traditions.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2020,
+          "sources": [
+            {
+              "sourceId": "mexico-inegi-censo2020-nal",
+              "locator": "Section 'Religión', p. 3"
+            },
+            {
+              "sourceId": "mexico-ewtn-censo2020",
+              "locator": "Paragraphs 2-4"
+            }
+          ]
+        },
+        {
+          "id": "mexico-church-2",
+          "category": "church",
+          "title": "Clergy and pastors face extortion and violence from criminal groups",
+          "summary": "CSW's May 2026 report says organised criminal groups extort churches and target religious leaders who resist them or speak out against violence, and that threats against Protestant leaders often go unreported. Citing the Catholic Multimedia Centre, CSW notes that a cardinal, 62 priests, a deacon and dozens of lay workers were killed between 1990 and 2025.",
+          "prayerFocus": "Pray for protection, courage and wisdom for pastors and priests serving in violent regions, and for their congregations.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [
+            {
+              "sourceId": "mexico-csw-forb-2026",
+              "locator": "Section 'Religious Leaders' and paragraph citing Catholic Multimedia Centre (CCM) statistics"
+            }
+          ]
+        },
+        {
+          "id": "mexico-freedom-1",
+          "category": "freedom",
+          "title": "Religious minorities pressured in some Indigenous communities",
+          "summary": "Christian Solidarity Worldwide reports more than 130 serious freedom-of-religion violations documented across several states, many in Indigenous communities governed by 'uses and customs', including fines, cut-off water and electricity, detention and expulsion of religious minorities, often Protestant families. CSW says Oaxaca's government has recognised over 60 such cases in three years and that authorities frequently fail to investigate.",
+          "prayerFocus": "Pray for pressured and displaced families to be restored, and for local leaders and officials to uphold freedom of belief peacefully.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "mexico-csw-forb-2026",
+              "locator": "Executive Summary, paragraphs 1-4"
+            }
+          ]
+        },
+        {
+          "id": "mexico-current-1",
+          "category": "current",
+          "title": "Catholic bishops' assembly addresses violence and injustice",
+          "summary": "At its plenary assembly on 11 November 2026, the Mexican Episcopal Conference issued a message naming violence, organised crime, corruption and political polarisation as burdens on the country. The bishops committed to renewing evangelisation and catechesis and to walking alongside victims of violence and injustice.",
+          "prayerFocus": "Pray for peace and justice in Mexico, for families of the disappeared, and for renewed evangelism and catechesis in parishes.",
+          "scope": "place",
+          "eventDate": "2026-11-11",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "mexico-vaticannews-cem-2026",
+              "locator": "Opening paragraphs; section 'Impulsar a la Iglesia desde el Proyecto Global de Pastoral'"
+            }
+          ]
+        },
+        {
+          "id": "mexico-society-1",
+          "category": "society",
+          "title": "Thousands displaced by armed violence in the Chiapas highlands",
+          "summary": "CSW reports that more than 3,000 people have been displaced by violence in the highlands of Chiapas since 2021, including entire Protestant communities in Aldama municipality that fled clashes between criminal groups and have been unable to return because of insecurity.",
+          "prayerFocus": "Pray for safe return, shelter and livelihoods for displaced families in Chiapas and for churches supporting them.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "mexico-csw-forb-2026",
+              "locator": "Section on organised criminal groups, paragraph on Chiapas highlands and Aldama"
+            }
+          ]
+        },
+        {
+          "id": "mexico-fact-1",
+          "category": "fact",
+          "title": "Over 7 million speakers of Indigenous languages",
+          "summary": "Mexico's 2020 census counted 7,364,645 people aged three and over who speak an Indigenous language, 6.1% of the population, and 2% of the population identified as Afro-Mexican or of African descent.",
+          "prayerFocus": "Pray for Scripture and church life to flourish in Mexico's many Indigenous languages.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2020,
+          "sources": [
+            {
+              "sourceId": "mexico-inegi-censo2020-nal",
+              "locator": "Paragraph on Indigenous-language speakers and Afro-Mexican population, p. 3"
+            }
+          ]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "Mexican Episcopal Conference plenary message, 11 Nov 2026 (Vatican News, 13 Nov 2026)."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "mexico-city",
+      "context": {
+        "summary": "Mexico City stands on a drained lakebed over the ruins of the Aztec capital Tenochtitlan, and heavy groundwater pumping makes parts of the metropolitan area sink by centimetres a month. It is home to the Basilica of Guadalupe, the country's leading pilgrimage shrine, which draws millions of visitors each December.",
+        "sources": [
+          {
+            "sourceId": "cdmx-unesco-historic-centre",
+            "locator": "Description"
+          },
+          {
+            "sourceId": "cdmx-nasa-nisar-subsidence",
+            "locator": "Image caption and paragraphs 1-3"
+          },
+          {
+            "sourceId": "cdmx-adn40-peregrinos-2026",
+            "locator": "Section '¿Cuándo es el Día de la Virgen de Guadalupe 2026?'"
+          }
+        ]
+      },
+      "measures": [
+        {
+          "id": "cdmx-catholic",
+          "category": "catholic",
+          "status": "reported",
+          "value": 75.9,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Population declaring the Catholic religion in the census (INEGI).",
+          "denominator": "population aged 5+",
+          "geography": "Ciudad de México (federal entity, 16 alcaldías; not the full WUP urban area or metropolitan zone)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [
+            {
+              "sourceId": "cdmx-inegi-censo2020-cdmx",
+              "locator": "Section 'Religión'"
+            }
+          ],
+          "uncertainty": "Census count (self-report).",
+          "note": "Down from 82.5% in 2010. Excludes the State of Mexico municipalities that form much of the contiguous urban area.",
+          "derivation": null
+        },
+        {
+          "id": "cdmx-protestant",
+          "category": "protestant",
+          "status": "reported",
+          "value": 7.3,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "INEGI census grouping 'protestante o evangélico' (aggregate of Protestant/evangelical churches by self-declared religion; not a belief measure).",
+          "denominator": "population aged 5+",
+          "geography": "Ciudad de México (federal entity; not the full WUP urban area or metropolitan zone)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [
+            {
+              "sourceId": "cdmx-inegi-censo2020-cdmx",
+              "locator": "Section 'Religión'"
+            }
+          ],
+          "uncertainty": "Census count (self-report).",
+          "note": "Up from 5.4% in 2010.",
+          "derivation": null
+        },
+        {
+          "id": "cdmx-christian",
+          "category": "christian",
+          "status": "derived",
+          "value": 83.2,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Sum of INEGI categories Catholic and Protestant/evangelical.",
+          "denominator": "population aged 5+",
+          "geography": "Ciudad de México (federal entity; not the full WUP urban area or metropolitan zone)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [
+            {
+              "sourceId": "cdmx-inegi-censo2020-cdmx",
+              "locator": "Section 'Religión'"
+            }
+          ],
+          "uncertainty": "Rounding of inputs (±0.1).",
+          "note": "Excludes 'other religion' and believers without affiliation.",
+          "derivation": "75.9 (católica) + 7.3 (protestante o evangélico) = 83.2; same INEGI bulletin, geography (CDMX), year (2020) and denominator (population aged 5+)."
+        },
+        {
+          "id": "cdmx-evangelical",
+          "category": "evangelical",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Evangelicals as distinct from all Protestants.",
+          "denominator": "population aged 5+",
+          "geography": "Ciudad de México (federal entity)",
+          "scope": "place",
+          "year": null,
+          "sources": [
+            {
+              "sourceId": "cdmx-inegi-censo2020-cdmx",
+              "locator": "Section 'Religión' (combined group only)"
+            }
+          ],
+          "uncertainty": null,
+          "note": "INEGI's headline results combine Protestant and evangelical groups; no city-level survey separating evangelicals was found, and no religion figure was found for the wider metropolitan zone or the WUP urban area.",
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "cdmx-church-1",
+          "category": "church",
+          "title": "Protestant and evangelical share growing in the capital",
+          "summary": "In Mexico City, the share of residents aged five and over declaring a Protestant or evangelical faith rose from 5.4% in 2010 to 7.3% in 2020, according to INEGI. That remains below the national figure of 11.2%.",
+          "prayerFocus": "Pray for the city's evangelical congregations to grow in maturity, train leaders and serve their neighbourhoods.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2020,
+          "sources": [
+            {
+              "sourceId": "cdmx-inegi-censo2020-cdmx",
+              "locator": "Section 'Religión'"
+            },
+            {
+              "sourceId": "mexico-inegi-censo2020-nal",
+              "locator": "Section 'Religión' (national comparison)"
+            }
+          ]
+        },
+        {
+          "id": "cdmx-church-2",
+          "category": "church",
+          "title": "Catholic majority shrinking as the nonreligious share doubles",
+          "summary": "INEGI's 2020 census found 75.9% of Mexico City residents aged five and over were Catholic, down from 82.5% in 2010, while those reporting no religion rose from 5.5% to 11% over the same decade.",
+          "prayerFocus": "Pray for parishes and churches to reach residents drifting from faith, especially younger generations.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2020,
+          "sources": [
+            {
+              "sourceId": "cdmx-inegi-censo2020-cdmx",
+              "locator": "Section 'Religión'"
+            }
+          ]
+        },
+        {
+          "id": "cdmx-current-1",
+          "category": "current",
+          "title": "About 13 million visitors expected at the Basilica of Guadalupe",
+          "summary": "By late November 2026, pilgrim groups from states including Yucatán, Quintana Roo, Tlaxcala and Chiapas were travelling to the Basilica of Guadalupe for the 12 December feast, some cycling more than 1,000 km. The Gustavo A. Madero borough estimated around 13 million visitors and was coordinating more than 30 public institutions on security, transport and medical care.",
+          "prayerFocus": "Pray for the safety of pilgrims and that the many who visit the shrine would encounter Christ personally.",
+          "scope": "place",
+          "eventDate": "2026-11-21",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "cdmx-adn40-peregrinos-2026",
+              "locator": "Sections by state; final section on Operativo Basílica 2026"
+            }
+          ]
+        },
+        {
+          "id": "cdmx-society-1",
+          "category": "society",
+          "title": "Groundwater pumping is making the city sink",
+          "summary": "NASA reports that radar from the NISAR satellite recorded parts of the Mexico City area sinking more than 2 cm per month between October 2025 and January 2026. Compaction of the old lakebed caused largely by groundwater extraction has damaged roads, buildings, water lines and the Metro for decades.",
+          "prayerFocus": "Pray for wise management of water and infrastructure and for households in the neighbourhoods most affected by subsidence and water stress.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "cdmx-nasa-nisar-subsidence",
+              "locator": "Image caption and paragraphs 1-3"
+            }
+          ]
+        },
+        {
+          "id": "cdmx-fact-1",
+          "category": "fact",
+          "title": "A colonial city built over the Aztec capital Tenochtitlan",
+          "summary": "UNESCO's World Heritage listing notes that the Spanish built the city in the 16th century on the ruins of Tenochtitlan; its historic centre includes the remains of five Aztec temples and the largest cathedral on the continent. Nearby Xochimilco's canals and artificial islands preserve an Aztec-era way of living and farming on water.",
+          "prayerFocus": "Give thanks for the city's rich heritage and pray that its historic churches will be places of living faith.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "cdmx-unesco-historic-centre",
+              "locator": "Description (English)"
+            }
+          ]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "Guadalupe pilgrimage preparations reported 21 Nov 2026."
+      },
+      "reviewedOn": "2026-12-10"
+    }
+  ],
+  "coverage": "United States: Pew's 2023-24 RLS supplies Christian, Protestant, evangelical-tradition, Catholic, Pentecostal-family and Orthodox shares of adults; born-again figures come from Gallup (27% 'born again' asked alone, April 2023; 32% 'born-again or evangelical', 2022). New York: Pew metro-area estimates (adults, ±3 points) cover the broader metro, not the city proper or WUP urban area, and give no total Protestant share. Mexico and Mexico City: INEGI Census 2020 gives Catholic and combined 'Protestant/evangelical' shares (CDMX for the federal entity only, population 5+); evangelical-only and Pentecostal figures were unavailable because detailed INEGI tables could not be accessed. The U.S. State Department IRF report (HTTP 403) and Open Doors (JavaScript-only) could not be opened, so CSW's May 2026 report was used for Mexico religious-freedom data."
+}

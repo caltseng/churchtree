@@ -5,8 +5,8 @@ already implements `/china-history/`; the earlier handoff's future-only claim
 was stale. The expanded packet stays under `docs/research/china/`, outside
 `data/sets/` and public allowlists. This work neither redesigns the renderer
 nor automatically imports the additional research.
-Use [country-church-history](../../../.github/skills/country-church-history/SKILL.md)
-and its [audit companion](../../../.github/skills/country-church-history-audit/SKILL.md).
+Use [country-church-history](../../../.agents/skills/country-church-history/SKILL.md)
+and its [audit companion](../../../.agents/skills/country-church-history-audit/SKILL.md).
 
 ## What is ready and what is not
 
@@ -38,7 +38,7 @@ reason: H11 is supporting context outside the roster; H19 has source/date
 qualification; H50 is a measurement comparison, not a dated milestone.
 The exact remaining reasons are in that object, not inferred from absence.
 
-The [shared builder](../../../scripts/build-country-history.cjs) emits
+The [shared builder](../../../country-history/build.cjs) emits
 [public-data.js](../../../china-history/public-data.js) and
 [HTML articles](../../../china-history/index.html) with the same stable public
 slugs but strips research crosswalk fields and held records.
@@ -68,9 +68,9 @@ remaining omissions when that public copy is next revised.
 
 ## Preserve the implemented experience without forcing its ontology
 
-The existing [second timeline guide](../../second-historical-timeline.md)
-describes shared exploration, proportional versus compact lineage,
-vertical/horizontal layouts, search, filters, profiles and source disclosures.
+The site's shared country renderer provides
+proportional vertical/horizontal layouts, search, filters, profiles and source
+disclosures.
 The China route already reuses its proportional vertical/horizontal renderers
 with parallel lanes, sourced text, accessible disclosures and no lineage edges.
 Preserve that interaction vocabulary, source access and viewport/filter/zoom

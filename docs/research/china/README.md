@@ -58,14 +58,13 @@ historical presences has been completed. Do not infer their nonexistence.
 | [Implementation handoff](handoff.md) | Research-to-timeline boundary, reusable components and later gates |
 
 The method is the repository's reusable
-[country church history skill](../../../.github/skills/country-church-history/SKILL.md).
-The applied [audit companion](../../../.github/skills/country-church-history-audit/SKILL.md)
+[country church history skill](../../../.agents/skills/country-church-history/SKILL.md).
+The applied [audit companion](../../../.agents/skills/country-church-history-audit/SKILL.md)
 adds an independent-first comparison/remediation sequence without replacing
 those safeguards. This audit expands the packet to 79 chronology rows,
 72 entities, 42 relationship dispositions and 59 passage citations. These
 counts identify the maintained registers, **not historical completeness**.
-The packet adapts the existing dated natural-language set notes and
-[second timeline research tables](../../second-historical-timeline.md), but
+The packet adapts the existing dated natural-language set notes but
 deliberately stays out of `data/sets/` and all public directories.
 
 ## How to read evidence status

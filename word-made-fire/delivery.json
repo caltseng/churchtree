@@ -1,0 +1,1127 @@
+{
+  "schemaVersion": 1,
+  "revision": "id3-word-made-fire-20261202",
+  "sourceExportReceipt": {
+    "file": "word-made-fire/source-export-20261201.receipt",
+    "sha256": "a3ccb18848eeaf53f6f4006c65d74777970f45c2c3d3a4cd6ae76e20e5a3a742"
+  },
+  "candidateManifestSha256": "da6e3a413b9fb4a0658750f2683bfa3de8efe08d9889662b1e38e7f96e4667a7",
+  "publishedManifest": {
+    "url": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/manifest.json",
+    "generation": "1796511028078738",
+    "sha256": "2cc715718fa8e7008661cbac40d38e3eccf238bc89bc912c8464e65d5e23e07a",
+    "bytes": 71807,
+    "verifiedAt": "2026-12-05T22:50:28Z"
+  },
+  "preparation": {
+    "tool": "Mutagen 1.47.0",
+    "commit": "e38a475b4e00e248e04c50901d75b526464550d3",
+    "method": "Changed ID3v2.4 frames serialized by Mutagen; other frame bytes and entire post-ID3 payload copied exactly. No audio transcoding.",
+    "albumArtistCompatibility": "TPE2 and TXXX:ALBUMARTIST",
+    "artwork": "12 original APICs preserved; 2 obsolete covers replaced with exact approved source JPEG bytes."
+  },
+  "songs": [
+    {
+      "sunoId": "a6d81126-f152-4f1b-b696-98999dac5cb4",
+      "title": "Death Swallowed Up",
+      "sha256": "2034eba25d1fe78addc6e2a49d33bd4c431156ecccb00a49a43c58358e2e68a0",
+      "bytes": 3528686,
+      "storageGeneration": "1796221722415005",
+      "sourceExport": {
+        "sha256": "786e46049b2ff0c0aea0426f582f51863acc9fdf0342d17d7e6e2906f4ac5194",
+        "bytes": 3524496,
+        "storageGeneration": "1796150652656117"
+      },
+      "metadata": {
+        "title": "Death Swallowed Up",
+        "artist": "Word Made Fire",
+        "album": "Word Made Fire",
+        "albumArtist": "Word Made Fire",
+        "albumArtistCompatibility": "TPE2 and TXXX:ALBUMARTIST",
+        "id3Version": "2.4"
+      },
+      "audio": {
+        "sha256": "bca8f75333383cc655c5406829d4fcfd10e42d8f25712f6969933e86dbfc2216",
+        "bytes": 3483600,
+        "durationSeconds": 148.824,
+        "sampleRateHz": 48000,
+        "channels": 2,
+        "byteExactAfterId3": true
+      },
+      "artwork": {
+        "action": "preserved",
+        "originalEmbeddedSha256": "9007617616a855b652d43d9142cbb56209a833aba1bdcdd72190c65e0be45770",
+        "deliveryEmbeddedSha256": "9007617616a855b652d43d9142cbb56209a833aba1bdcdd72190c65e0be45770",
+        "approvedSiteSha256": "7e8fd9060cbf2f2fe75df8334a5a7e7d812f65900983237960619acce9225503",
+        "approvedSourceUrl": "https://cdn2.suno.ai/image_large_a6d81126-f152-4f1b-b696-98999dac5cb4.jpeg"
+      },
+      "verification": {
+        "verifiedAt": "2026-12-02T14:30:45.637Z",
+        "anonymousGetStatus": 200,
+        "contentType": "audio/mpeg",
+        "cacheControl": "public,max-age=3600",
+        "ranges": [
+          {
+            "status": 206,
+            "contentRange": "bytes 0-1023/3528686"
+          },
+          {
+            "status": 206,
+            "contentRange": "bytes 1764343-1765366/3528686"
+          }
+        ],
+        "externalTagReader": "Windows media property handler",
+        "nativeDuration100ns": 1488240000,
+        "browser": {
+          "durationSeconds": 148.8,
+          "seekedToSeconds": 74.4,
+          "mutedPlaybackAdvanced": true,
+          "verifiedAt": "2026-12-02T14:31:07.856Z"
+        }
+      }
+    },
+    {
+      "sunoId": "6e4fce44-cb9c-4bff-a420-250524b25be3",
+      "title": "Heart of Flesh",
+      "sha256": "efb880f8fde319c4f7adcb4093f188c5eabf90d58fda0e66b3142ade0c962088",
+      "bytes": 3710164,
+      "storageGeneration": "1796221723385794",
+      "sourceExport": {
+        "sha256": "a8992582097cd5dcb7c50318290272fa18b0c4532cf395d2eb96c8ae03034b3a",
+        "bytes": 3705974,
+        "storageGeneration": "1796150669571203"
+      },
+      "metadata": {
+        "title": "Heart of Flesh",
+        "artist": "Word Made Fire",
+        "album": "Word Made Fire",
+        "albumArtist": "Word Made Fire",
+        "albumArtistCompatibility": "TPE2 and TXXX:ALBUMARTIST",
+        "id3Version": "2.4"
+      },
+      "audio": {
+        "sha256": "ac6f821b7e5dcc7beaae045810f9f15b5e18011da3718c04589e53509313c775",
+        "bytes": 3672672,
+        "durationSeconds": 160.824,
+        "sampleRateHz": 48000,
+        "channels": 2,
+        "byteExactAfterId3": true
+      },
+      "artwork": {
+        "action": "preserved",
+        "originalEmbeddedSha256": "a7d0c91e900e4b543652a0851bbe50a89b17a5b890675d24c572aabe045af136",
+        "deliveryEmbeddedSha256": "a7d0c91e900e4b543652a0851bbe50a89b17a5b890675d24c572aabe045af136",
+        "approvedSiteSha256": "d46dcf0cd41a411cadc6fa1a08ffe103b27657d2f66ef3b29e0d4b675c95e673",
+        "approvedSourceUrl": "https://cdn2.suno.ai/image_large_6e4fce44-cb9c-4bff-a420-250524b25be3.jpeg"
+      },
+      "verification": {
+        "verifiedAt": "2026-12-02T14:30:45.973Z",
+        "anonymousGetStatus": 200,
+        "contentType": "audio/mpeg",
+        "cacheControl": "public,max-age=3600",
+        "ranges": [
+          {
+            "status": 206,
+            "contentRange": "bytes 0-1023/3710164"
+          },
+          {
+            "status": 206,
+            "contentRange": "bytes 1855082-1856105/3710164"
+          }
+        ],
+        "externalTagReader": "Windows media property handler",
+        "nativeDuration100ns": 1608240000,
+        "browser": {
+          "durationSeconds": 160.8,
+          "seekedToSeconds": 80.4,
+          "mutedPlaybackAdvanced": true,
+          "verifiedAt": "2026-12-02T14:31:08.215Z"
+        }
+      }
+    },
+    {
+      "sunoId": "9eb6a528-01e5-47fd-bae3-7a885e8c7c98",
+      "title": "Pure & Faultless",
+      "sha256": "f93a30ade1f642cc392fa1507e80ca1ae42b07f38d16d17280758c276509104d",
+      "bytes": 4062239,
+      "storageGeneration": "1796221724046334",
+      "sourceExport": {
+        "sha256": "c788ff0b6680f5c176e04c2597a7680313896aecf3ff5533244a88a2fb31e65b",
+        "bytes": 4058049,
+        "storageGeneration": "1796150686525474"
+      },
+      "metadata": {
+        "title": "Pure & Faultless",
+        "artist": "Word Made Fire",
+        "album": "Word Made Fire",
+        "albumArtist": "Word Made Fire",
+        "albumArtistCompatibility": "TPE2 and TXXX:ALBUMARTIST",
+        "id3Version": "2.4"
+      },
+      "audio": {
+        "sha256": "189e69c93fb7014c550b5b1d323df2ab54a3c7d877a521832bd9576c70d64f66",
+        "bytes": 4026192,
+        "durationSeconds": 168.84,
+        "sampleRateHz": 48000,
+        "channels": 2,
+        "byteExactAfterId3": true
+      },
+      "artwork": {
+        "action": "preserved",
+        "originalEmbeddedSha256": "d4c4d874055309cc38f81d8d8fa0d107477779b5d0ea826b9014970e84d4e788",
+        "deliveryEmbeddedSha256": "d4c4d874055309cc38f81d8d8fa0d107477779b5d0ea826b9014970e84d4e788",
+        "approvedSiteSha256": "a1c1881a5b6343a6ec3ac8a5a1a90f7232a9746a4a6701ac8fb7cc2aa2262798",
+        "approvedSourceUrl": "https://cdn2.suno.ai/image_large_9eb6a528-01e5-47fd-bae3-7a885e8c7c98.jpeg"
+      },
+      "verification": {
+        "verifiedAt": "2026-12-02T14:30:46.066Z",
+        "anonymousGetStatus": 200,
+        "contentType": "audio/mpeg",
+        "cacheControl": "public,max-age=3600",
+        "ranges": [
+          {
+            "status": 206,
+            "contentRange": "bytes 0-1023/4062239"
+          },
+          {
+            "status": 206,
+            "contentRange": "bytes 2031119-2032142/4062239"
+          }
+        ],
+        "externalTagReader": "Windows media property handler",
+        "nativeDuration100ns": 1688400000,
+        "browser": {
+          "durationSeconds": 168.8,
+          "seekedToSeconds": 84.4,
+          "mutedPlaybackAdvanced": true,
+          "verifiedAt": "2026-12-02T14:31:08.557Z"
+        }
+      }
+    },
+    {
+      "sunoId": "5e70d401-e4cc-4da5-9f53-d5d358fcf6d8",
+      "title": "Nothing Lacking",
+      "sha256": "293f226842df20624ee2137494cfb7c65a7f29c05f633ed64cacd43bcb5fbbda",
+      "bytes": 2994885,
+      "storageGeneration": "1796221724764801",
+      "sourceExport": {
+        "sha256": "d79df572daf067734b919686d7926afff098c857495f769420582b7baa15e032",
+        "bytes": 2990695,
+        "storageGeneration": "1796150703838500"
+      },
+      "metadata": {
+        "title": "Nothing Lacking",
+        "artist": "Word Made Fire",
+        "album": "Word Made Fire",
+        "albumArtist": "Word Made Fire",
+        "albumArtistCompatibility": "TPE2 and TXXX:ALBUMARTIST",
+        "id3Version": "2.4"
+      },
+      "audio": {
+        "sha256": "2019e5f7e4262f0222f53b3603c3ab1be4639b5a92326d3232e51fa71c0a8da5",
+        "bytes": 2955744,
+        "durationSeconds": 131.76,
+        "sampleRateHz": 48000,
+        "channels": 2,
+        "byteExactAfterId3": true
+      },
+      "artwork": {
+        "action": "preserved",
+        "originalEmbeddedSha256": "9cde7e8c39807bfe3de314a9c3c27fd3ca0ade8389c6e9b741a0f73a4e416b88",
+        "deliveryEmbeddedSha256": "9cde7e8c39807bfe3de314a9c3c27fd3ca0ade8389c6e9b741a0f73a4e416b88",
+        "approvedSiteSha256": "55c2a1abbeecbf7ff188895301fb5bf8017fb4191094c9ca45bfd0e655e839ee",
+        "approvedSourceUrl": "https://cdn2.suno.ai/image_large_5e70d401-e4cc-4da5-9f53-d5d358fcf6d8.jpeg"
+      },
+      "verification": {
+        "verifiedAt": "2026-12-02T14:30:46.294Z",
+        "anonymousGetStatus": 200,
+        "contentType": "audio/mpeg",
+        "cacheControl": "public,max-age=3600",
+        "ranges": [
+          {
+            "status": 206,
+            "contentRange": "bytes 0-1023/2994885"
+          },
+          {
+            "status": 206,
+            "contentRange": "bytes 1497442-1498465/2994885"
+          }
+        ],
+        "externalTagReader": "Windows media property handler",
+        "nativeDuration100ns": 1317600000,
+        "browser": {
+          "durationSeconds": 131.72,
+          "seekedToSeconds": 65.86,
+          "mutedPlaybackAdvanced": true,
+          "verifiedAt": "2026-12-02T14:31:08.886Z"
+        }
+      }
+    },
+    {
+      "sunoId": "bffc0b2c-ddb7-4d76-8cac-952f179fa356",
+      "title": "Seek the Peace",
+      "sha256": "638ab66ad6296a3abf78fea71f7b55b1f3baa7c21dafede3d7296385b24e8349",
+      "bytes": 4266727,
+      "storageGeneration": "1796221725529276",
+      "sourceExport": {
+        "sha256": "215d7caaac38c5afa8734fc2fd4fe513f34b2ed40feaae0bd7f385318a9a5e1c",
+        "bytes": 4262537,
+        "storageGeneration": "1796150721374673"
+      },
+      "metadata": {
+        "title": "Seek the Peace",
+        "artist": "Word Made Fire",
+        "album": "Word Made Fire",
+        "albumArtist": "Word Made Fire",
+        "albumArtistCompatibility": "TPE2 and TXXX:ALBUMARTIST",
+        "id3Version": "2.4"
+      },
+      "audio": {
+        "sha256": "aefb51aa79a18c2e6ead1f17a4ea371599e8ab5d7a122955873661666bc5702d",
+        "bytes": 4229712,
+        "durationSeconds": 182.424,
+        "sampleRateHz": 48000,
+        "channels": 2,
+        "byteExactAfterId3": true
+      },
+      "artwork": {
+        "action": "preserved",
+        "originalEmbeddedSha256": "54f78a8443035beeff1c4c3f1af989e94333b8f3a40bb3e579be1fe4c340404e",
+        "deliveryEmbeddedSha256": "54f78a8443035beeff1c4c3f1af989e94333b8f3a40bb3e579be1fe4c340404e",
+        "approvedSiteSha256": "91d5e3c643a26d9d62897e9deddbfd91d42d9a312fac447c931f4cb17c9f2fa0",
+        "approvedSourceUrl": "https://cdn2.suno.ai/image_large_bffc0b2c-ddb7-4d76-8cac-952f179fa356.jpeg"
+      },
+      "verification": {
+        "verifiedAt": "2026-12-02T14:30:46.380Z",
+        "anonymousGetStatus": 200,
+        "contentType": "audio/mpeg",
+        "cacheControl": "public,max-age=3600",
+        "ranges": [
+          {
+            "status": 206,
+            "contentRange": "bytes 0-1023/4266727"
+          },
+          {
+            "status": 206,
+            "contentRange": "bytes 2133363-2134386/4266727"
+          }
+        ],
+        "externalTagReader": "Windows media property handler",
+        "nativeDuration100ns": 1824240000,
+        "browser": {
+          "durationSeconds": 182.4,
+          "seekedToSeconds": 91.2,
+          "mutedPlaybackAdvanced": true,
+          "verifiedAt": "2026-12-02T14:31:09.245Z"
+        }
+      }
+    },
+    {
+      "sunoId": "527af301-10cd-4c71-8ade-896a1f7068eb",
+      "title": "I Am Making Everything New",
+      "sha256": "0c6ade356424f8cb1eb7e5c1805e9e80a4c7640609d6d5fbca10ce60af577548",
+      "bytes": 5688121,
+      "storageGeneration": "1796221726151255",
+      "sourceExport": {
+        "sha256": "490cf4175e75ecebcc512782407c7ca93acd6eea7030c8cb607f0fb7cdf649df",
+        "bytes": 5683931,
+        "storageGeneration": "1796150738896195"
+      },
+      "metadata": {
+        "title": "I Am Making Everything New",
+        "artist": "Word Made Fire",
+        "album": "Word Made Fire",
+        "albumArtist": "Word Made Fire",
+        "albumArtistCompatibility": "TPE2 and TXXX:ALBUMARTIST",
+        "id3Version": "2.4"
+      },
+      "audio": {
+        "sha256": "69b55cb52f3fcb280f605c5b2e49acb9c0d421a1189d7f662c592beda0ccc0ff",
+        "bytes": 5653248,
+        "durationSeconds": 238.032,
+        "sampleRateHz": 48000,
+        "channels": 2,
+        "byteExactAfterId3": true
+      },
+      "artwork": {
+        "action": "preserved",
+        "originalEmbeddedSha256": "095284152112a2c6cf048096fec23d343676f817d39a03ec8ba71c417bba13e6",
+        "deliveryEmbeddedSha256": "095284152112a2c6cf048096fec23d343676f817d39a03ec8ba71c417bba13e6",
+        "approvedSiteSha256": "5ceb82b2a7e8328bc3e53f533542139a08f72085886dd8e933944c93bbb15bae",
+        "approvedSourceUrl": "https://cdn2.suno.ai/image_large_527af301-10cd-4c71-8ade-896a1f7068eb.jpeg"
+      },
+      "verification": {
+        "verifiedAt": "2026-12-02T14:30:46.876Z",
+        "anonymousGetStatus": 200,
+        "contentType": "audio/mpeg",
+        "cacheControl": "public,max-age=3600",
+        "ranges": [
+          {
+            "status": 206,
+            "contentRange": "bytes 0-1023/5688121"
+          },
+          {
+            "status": 206,
+            "contentRange": "bytes 2844060-2845083/5688121"
+          }
+        ],
+        "externalTagReader": "Windows media property handler",
+        "nativeDuration100ns": 2380320000,
+        "browser": {
+          "durationSeconds": 238,
+          "seekedToSeconds": 119,
+          "mutedPlaybackAdvanced": true,
+          "verifiedAt": "2026-12-02T14:31:10.745Z"
+        }
+      }
+    },
+    {
+      "sunoId": "f814a483-a16c-4887-a2a4-94ab11e40ed2",
+      "title": "Tomorrow's Wonders",
+      "sha256": "3f56d83bee61cab5e24bb18100b34bc70d2c22c98e205a0e2df06bf88634b80d",
+      "bytes": 4013162,
+      "storageGeneration": "1796221727279508",
+      "sourceExport": {
+        "sha256": "b056cfabf28dd1bec4a1c6d8219e26474938b5a99c1b5611f1bd47f1dfd8fd98",
+        "bytes": 3856275,
+        "storageGeneration": "1796150755997413"
+      },
+      "metadata": {
+        "title": "Tomorrow's Wonders",
+        "artist": "Word Made Fire",
+        "album": "Word Made Fire",
+        "albumArtist": "Word Made Fire",
+        "albumArtistCompatibility": "TPE2 and TXXX:ALBUMARTIST",
+        "id3Version": "2.4"
+      },
+      "audio": {
+        "sha256": "15f958ed567c574fb8c60024ddcd353b2e9e73fed6d69cb4a3fd99637db8d77b",
+        "bytes": 3828816,
+        "durationSeconds": 171.192,
+        "sampleRateHz": 48000,
+        "channels": 2,
+        "byteExactAfterId3": true
+      },
+      "artwork": {
+        "action": "approved-replacement",
+        "originalEmbeddedSha256": "2dbfa3dfd9126dd8375aebdd94682eb4a126eead572b8e1e711364490991d33b",
+        "deliveryEmbeddedSha256": "7537c2f3d4939b25f7ff7eb0fd88eb359b54761a4d6ea0b261172cca4e52a988",
+        "approvedSiteSha256": "7537c2f3d4939b25f7ff7eb0fd88eb359b54761a4d6ea0b261172cca4e52a988",
+        "approvedSourceUrl": "https://cdn2.suno.ai/image_large_ast_01a2347a-ba67-76e4-b765-72f8051232a7.jpeg"
+      },
+      "verification": {
+        "verifiedAt": "2026-12-02T14:30:46.959Z",
+        "anonymousGetStatus": 200,
+        "contentType": "audio/mpeg",
+        "cacheControl": "public,max-age=3600",
+        "ranges": [
+          {
+            "status": 206,
+            "contentRange": "bytes 0-1023/4013162"
+          },
+          {
+            "status": 206,
+            "contentRange": "bytes 2006581-2007604/4013162"
+          }
+        ],
+        "externalTagReader": "Windows media property handler",
+        "nativeDuration100ns": 1711920000,
+        "browser": {
+          "durationSeconds": 171.16,
+          "seekedToSeconds": 85.58,
+          "mutedPlaybackAdvanced": true,
+          "verifiedAt": "2026-12-02T14:31:11.073Z"
+        }
+      }
+    },
+    {
+      "sunoId": "dfea823a-2f75-4aca-ad33-228c14ccadd8",
+      "title": "Sow in Peace",
+      "sha256": "9d4db9540e0166fa3f9c856450679140636fade133a8eff04e4095889eb1bc35",
+      "bytes": 2245325,
+      "storageGeneration": "1796221729088878",
+      "sourceExport": {
+        "sha256": "2a8e07bc644768dcbc8dea5791460879f1f40af2d3ef940744588b7935eebaba",
+        "bytes": 2241135,
+        "storageGeneration": "1796150790937631"
+      },
+      "metadata": {
+        "title": "Sow in Peace",
+        "artist": "Word Made Fire",
+        "album": "Word Made Fire",
+        "albumArtist": "Word Made Fire",
+        "albumArtistCompatibility": "TPE2 and TXXX:ALBUMARTIST",
+        "id3Version": "2.4"
+      },
+      "audio": {
+        "sha256": "d2ca39c1e53128d29930e0011c14f9d2570abb1d348a280b780a10b94f588e66",
+        "bytes": 2203680,
+        "durationSeconds": 94.512,
+        "sampleRateHz": 48000,
+        "channels": 2,
+        "byteExactAfterId3": true
+      },
+      "artwork": {
+        "action": "preserved",
+        "originalEmbeddedSha256": "8e1e98c2c1cf68d297190e530d7b5ff6604123dfcbf6ed4a1638f0334301098e",
+        "deliveryEmbeddedSha256": "8e1e98c2c1cf68d297190e530d7b5ff6604123dfcbf6ed4a1638f0334301098e",
+        "approvedSiteSha256": "2fb0dcda011f7b0d51bb59849979b04937b909348eb416942760ebb7ff77a1ba",
+        "approvedSourceUrl": "https://cdn2.suno.ai/image_large_dfea823a-2f75-4aca-ad33-228c14ccadd8.jpeg"
+      },
+      "verification": {
+        "verifiedAt": "2026-12-02T14:30:47.717Z",
+        "anonymousGetStatus": 200,
+        "contentType": "audio/mpeg",
+        "cacheControl": "public,max-age=3600",
+        "ranges": [
+          {
+            "status": 206,
+            "contentRange": "bytes 0-1023/2245325"
+          },
+          {
+            "status": 206,
+            "contentRange": "bytes 1122662-1123685/2245325"
+          }
+        ],
+        "externalTagReader": "Windows media property handler",
+        "nativeDuration100ns": 945120000,
+        "browser": {
+          "durationSeconds": 94.48,
+          "seekedToSeconds": 47.24,
+          "mutedPlaybackAdvanced": true,
+          "verifiedAt": "2026-12-02T14:31:12.011Z"
+        }
+      }
+    },
+    {
+      "sunoId": "12b65510-1346-47e6-8fab-801e06d13cc5",
+      "title": "I Will Be Their Possession",
+      "sha256": "ec1097076135c164fb0ef527bedf73212cf985dd8e89a37d1d0add2983ab1d30",
+      "bytes": 2707804,
+      "storageGeneration": "1796221729849912",
+      "sourceExport": {
+        "sha256": "5be2a1a8f9d351f7a07bc3929ac6309cca4a3450a4922e344ef1bd976f5901d6",
+        "bytes": 2703614,
+        "storageGeneration": "1796150810052786"
+      },
+      "metadata": {
+        "title": "I Will Be Their Possession",
+        "artist": "Word Made Fire",
+        "album": "Word Made Fire",
+        "albumArtist": "Word Made Fire",
+        "albumArtistCompatibility": "TPE2 and TXXX:ALBUMARTIST",
+        "id3Version": "2.4"
+      },
+      "audio": {
+        "sha256": "9f9bbf12fb0fafdfe6420ec91c506569b1bf0caef094f689176e6d9ba1bfe874",
+        "bytes": 2678688,
+        "durationSeconds": 118.032,
+        "sampleRateHz": 48000,
+        "channels": 2,
+        "byteExactAfterId3": true
+      },
+      "artwork": {
+        "action": "preserved",
+        "originalEmbeddedSha256": "dc61659e7cff807fe5542482030077a0fc72ca18d21c4881b3111f48326b6b9c",
+        "deliveryEmbeddedSha256": "dc61659e7cff807fe5542482030077a0fc72ca18d21c4881b3111f48326b6b9c",
+        "approvedSiteSha256": "b23024600758f18328864ffc62f1798413e2b078c37ee57dc59ca709e8306f21",
+        "approvedSourceUrl": "https://cdn2.suno.ai/image_large_12b65510-1346-47e6-8fab-801e06d13cc5.jpeg"
+      },
+      "verification": {
+        "verifiedAt": "2026-12-02T14:30:47.784Z",
+        "anonymousGetStatus": 200,
+        "contentType": "audio/mpeg",
+        "cacheControl": "public,max-age=3600",
+        "ranges": [
+          {
+            "status": 206,
+            "contentRange": "bytes 0-1023/2707804"
+          },
+          {
+            "status": 206,
+            "contentRange": "bytes 1353902-1354925/2707804"
+          }
+        ],
+        "externalTagReader": "Windows media property handler",
+        "nativeDuration100ns": 1180320000,
+        "browser": {
+          "durationSeconds": 118,
+          "seekedToSeconds": 59,
+          "mutedPlaybackAdvanced": true,
+          "verifiedAt": "2026-12-02T14:31:12.356Z"
+        }
+      }
+    },
+    {
+      "sunoId": "1b813699-bbee-42e4-a2df-17d3a44079cc",
+      "title": "Glory of God",
+      "sha256": "cee21dc04496e14c41ee096a60bef361678f2d6a5583f1eb5d966840ba2fb97f",
+      "bytes": 1923985,
+      "storageGeneration": "1796221730527783",
+      "sourceExport": {
+        "sha256": "3e5bd626960b426c759b00c48a8687e93148056148a07ff578e61f8a787a455f",
+        "bytes": 1919795,
+        "storageGeneration": "1796150828283846"
+      },
+      "metadata": {
+        "title": "Glory of God",
+        "artist": "Word Made Fire",
+        "album": "Word Made Fire",
+        "albumArtist": "Word Made Fire",
+        "albumArtistCompatibility": "TPE2 and TXXX:ALBUMARTIST",
+        "id3Version": "2.4"
+      },
+      "audio": {
+        "sha256": "b5b17cc6f50403e109d599504d3a8dfbe1b1145d4b2173930d12e839a3cd1d39",
+        "bytes": 1890720,
+        "durationSeconds": 81.624,
+        "sampleRateHz": 48000,
+        "channels": 2,
+        "byteExactAfterId3": true
+      },
+      "artwork": {
+        "action": "preserved",
+        "originalEmbeddedSha256": "948c3f260d0390d4f2596c9175889d29cf74c4b5e6b2273d392863368e748ccc",
+        "deliveryEmbeddedSha256": "948c3f260d0390d4f2596c9175889d29cf74c4b5e6b2273d392863368e748ccc",
+        "approvedSiteSha256": "a04d90a56371be22323f44ca70a26df7964fe9bf350568cc134a90489200146e",
+        "approvedSourceUrl": "https://cdn2.suno.ai/image_large_1b813699-bbee-42e4-a2df-17d3a44079cc.jpeg"
+      },
+      "verification": {
+        "verifiedAt": "2026-12-02T14:30:47.928Z",
+        "anonymousGetStatus": 200,
+        "contentType": "audio/mpeg",
+        "cacheControl": "public,max-age=3600",
+        "ranges": [
+          {
+            "status": 206,
+            "contentRange": "bytes 0-1023/1923985"
+          },
+          {
+            "status": 206,
+            "contentRange": "bytes 961992-963015/1923985"
+          }
+        ],
+        "externalTagReader": "Windows media property handler",
+        "nativeDuration100ns": 816240000,
+        "browser": {
+          "durationSeconds": 81.6,
+          "seekedToSeconds": 40.8,
+          "mutedPlaybackAdvanced": true,
+          "verifiedAt": "2026-12-02T14:31:12.714Z"
+        }
+      }
+    },
+    {
+      "sunoId": "5068350d-0b33-43e5-9b1b-88154420d61d",
+      "title": "My Grace is Sufficient (Golden-Poppy)",
+      "sha256": "b0c8809e38f9b5794afb1870e9e9eddf0a61c408d2ac5d8f6c8fd05c946da09c",
+      "bytes": 4347384,
+      "storageGeneration": "1796221731164500",
+      "sourceExport": {
+        "sha256": "c308fee58bab612f2ddd135b28267af422534c402abc5875ff45838a15a45fed",
+        "bytes": 4343194,
+        "storageGeneration": "1796150844847993"
+      },
+      "metadata": {
+        "title": "My Grace is Sufficient (Golden-Poppy)",
+        "artist": "Word Made Fire",
+        "album": "Word Made Fire",
+        "albumArtist": "Word Made Fire",
+        "albumArtistCompatibility": "TPE2 and TXXX:ALBUMARTIST",
+        "id3Version": "2.4"
+      },
+      "audio": {
+        "sha256": "0ae796d114a54a6b07bac1e2b07c10707fc221671a82c31b5e064a75418f08f9",
+        "bytes": 4321392,
+        "durationSeconds": 189.624,
+        "sampleRateHz": 48000,
+        "channels": 2,
+        "byteExactAfterId3": true
+      },
+      "artwork": {
+        "action": "preserved",
+        "originalEmbeddedSha256": "13e12959234d127e8a2d71ce292a6cbe569fb012d40219415d5428535220427f",
+        "deliveryEmbeddedSha256": "13e12959234d127e8a2d71ce292a6cbe569fb012d40219415d5428535220427f",
+        "approvedSiteSha256": "f92e35014c8133ea1d15dc8f53fe3ad89e5c844eac11ae3b3cdb4a8976b0b05f",
+        "approvedSourceUrl": "https://cdn2.suno.ai/image_large_5068350d-0b33-43e5-9b1b-88154420d61d.jpeg"
+      },
+      "verification": {
+        "verifiedAt": "2026-12-02T14:30:48.024Z",
+        "anonymousGetStatus": 200,
+        "contentType": "audio/mpeg",
+        "cacheControl": "public,max-age=3600",
+        "ranges": [
+          {
+            "status": 206,
+            "contentRange": "bytes 0-1023/4347384"
+          },
+          {
+            "status": 206,
+            "contentRange": "bytes 2173692-2174715/4347384"
+          }
+        ],
+        "externalTagReader": "Windows media property handler",
+        "nativeDuration100ns": 1896240000,
+        "browser": {
+          "durationSeconds": 189.6,
+          "seekedToSeconds": 94.8,
+          "mutedPlaybackAdvanced": true,
+          "verifiedAt": "2026-12-02T14:31:13.058Z"
+        }
+      }
+    },
+    {
+      "sunoId": "2ff7e852-3ff0-45a6-a8ac-5e8ee726c12a",
+      "title": "Shepherd (Extended)",
+      "sha256": "5ab79836e8bdca5a5523133ccd0b107b599127a2d666b148738144f6107faf40",
+      "bytes": 3198717,
+      "storageGeneration": "1796221731750389",
+      "sourceExport": {
+        "sha256": "642ba0ff4e975d8b416a400a579d1d5707fab2102cf06ab126ac9c386ce27f44",
+        "bytes": 3194527,
+        "storageGeneration": "1796150862414960"
+      },
+      "metadata": {
+        "title": "Shepherd (Extended)",
+        "artist": "Word Made Fire",
+        "album": "Word Made Fire",
+        "albumArtist": "Word Made Fire",
+        "albumArtistCompatibility": "TPE2 and TXXX:ALBUMARTIST",
+        "id3Version": "2.4"
+      },
+      "audio": {
+        "sha256": "05df676d5afc1d64ac5052c4675ecc62c43734da994df45316d05f2fea4aefe1",
+        "bytes": 3153840,
+        "durationSeconds": 132.84,
+        "sampleRateHz": 48000,
+        "channels": 2,
+        "byteExactAfterId3": true
+      },
+      "artwork": {
+        "action": "preserved",
+        "originalEmbeddedSha256": "a38d25baa66cc8fd4645adf542f76debb1531f6b3fd2357213b077ccec874540",
+        "deliveryEmbeddedSha256": "a38d25baa66cc8fd4645adf542f76debb1531f6b3fd2357213b077ccec874540",
+        "approvedSiteSha256": "00cb8d4dd0ef3b602f4e5f4e2ad486e06491b4ac8a9d934985f9a58c4146f3e4",
+        "approvedSourceUrl": "https://cdn2.suno.ai/image_large_2ff7e852-3ff0-45a6-a8ac-5e8ee726c12a.jpeg"
+      },
+      "verification": {
+        "verifiedAt": "2026-12-02T14:30:48.227Z",
+        "anonymousGetStatus": 200,
+        "contentType": "audio/mpeg",
+        "cacheControl": "public,max-age=3600",
+        "ranges": [
+          {
+            "status": 206,
+            "contentRange": "bytes 0-1023/3198717"
+          },
+          {
+            "status": 206,
+            "contentRange": "bytes 1599358-1600381/3198717"
+          }
+        ],
+        "externalTagReader": "Windows media property handler",
+        "nativeDuration100ns": 1328400000,
+        "browser": {
+          "durationSeconds": 132.8,
+          "seekedToSeconds": 66.4,
+          "mutedPlaybackAdvanced": true,
+          "verifiedAt": "2026-12-02T14:31:13.387Z"
+        }
+      }
+    },
+    {
+      "sunoId": "f65f0acc-6ee1-4070-b582-b0b10f24f531",
+      "title": "Take Up Your Cross",
+      "sha256": "3b0f1225737c19e26e9fe778ac0d00bab618859e15511e3ba4e9f7c16907bb72",
+      "bytes": 3708496,
+      "storageGeneration": "1796221732325126",
+      "sourceExport": {
+        "sha256": "57114ef3b4dfb801a08f4eef866f299426add0de837624a598efb7722be2a0ef",
+        "bytes": 3590317,
+        "storageGeneration": "1796150880237289"
+      },
+      "metadata": {
+        "title": "Take Up Your Cross",
+        "artist": "Word Made Fire",
+        "album": "Word Made Fire",
+        "albumArtist": "Word Made Fire",
+        "albumArtistCompatibility": "TPE2 and TXXX:ALBUMARTIST",
+        "id3Version": "2.4"
+      },
+      "audio": {
+        "sha256": "f3fae1f2de9eed3b4550b3b1eea85219974d822bdbef4db38a948bc816820d90",
+        "bytes": 3555936,
+        "durationSeconds": 162.024,
+        "sampleRateHz": 48000,
+        "channels": 2,
+        "byteExactAfterId3": true
+      },
+      "artwork": {
+        "action": "approved-replacement",
+        "originalEmbeddedSha256": "d5cf31ed245b4aa37476bdd888604cdb0a95b7aab3cbc74291f52864eb0d2901",
+        "deliveryEmbeddedSha256": "73173e452fa71a2fa2444b6f134dbaa01543df0e7bd12327f5691de7a0e07cd1",
+        "approvedSiteSha256": "73173e452fa71a2fa2444b6f134dbaa01543df0e7bd12327f5691de7a0e07cd1",
+        "approvedSourceUrl": "https://cdn2.suno.ai/image_large_ast_01a2347a-ba6b-70ab-a33a-2b82a2b64214.jpeg"
+      },
+      "verification": {
+        "verifiedAt": "2026-12-02T14:30:48.847Z",
+        "anonymousGetStatus": 200,
+        "contentType": "audio/mpeg",
+        "cacheControl": "public,max-age=3600",
+        "ranges": [
+          {
+            "status": 206,
+            "contentRange": "bytes 0-1023/3708496"
+          },
+          {
+            "status": 206,
+            "contentRange": "bytes 1854248-1855271/3708496"
+          }
+        ],
+        "externalTagReader": "Windows media property handler",
+        "nativeDuration100ns": 1620240000,
+        "browser": {
+          "durationSeconds": 162,
+          "seekedToSeconds": 81,
+          "mutedPlaybackAdvanced": true,
+          "verifiedAt": "2026-12-02T14:31:14.074Z"
+        }
+      }
+    },
+    {
+      "sunoId": "86a5364c-c589-4a0e-8605-7eb83da0f205",
+      "title": "The Prayer of a Righteous",
+      "sha256": "522751cf9fb6ed1f44c40e63b4bcdc1ebffa36319c3b845f07e5072be08603ce",
+      "bytes": 4518292,
+      "storageGeneration": "1796409813782276",
+      "sourceExport": {
+        "sha256": "d06a5e6b72b0aa1a3e8f1b87d8d2e745da7a685a1c61c7b80b3195e930c57a35",
+        "bytes": 4514102,
+        "storageGeneration": "1796409812894205"
+      },
+      "metadata": {
+        "title": "The Prayer of a Righteous",
+        "artist": "Word Made Fire",
+        "album": "Word Made Fire",
+        "albumArtist": "Word Made Fire",
+        "albumArtistCompatibility": "TPE2 and TXXX:ALBUMARTIST",
+        "id3Version": "2.4"
+      },
+      "audio": {
+        "sha256": "dd0e2b12715bdc42713bf18bcf1bc07668221e73ec781e7f8d2877558198b9c0",
+        "bytes": 4480992,
+        "durationSeconds": 197.184,
+        "sampleRateHz": 48000,
+        "channels": 2,
+        "byteExactAfterId3": true
+      },
+      "artwork": {
+        "action": "preserved",
+        "originalEmbeddedSha256": "7ee883f295b837c6d117c9001e2c6660d14c67a08dc507a3c85ac25223a5116e",
+        "deliveryEmbeddedSha256": "7ee883f295b837c6d117c9001e2c6660d14c67a08dc507a3c85ac25223a5116e",
+        "approvedSiteSha256": "41517bcb965bc567208d328fc7202d96ab9db686f1ca28a241872a15b6b1597e",
+        "approvedSourceUrl": "https://cdn2.suno.ai/image_large_86a5364c-c589-4a0e-8605-7eb83da0f205.jpeg"
+      },
+      "verification": {
+        "verifiedAt": "2026-12-04T18:43:34",
+        "anonymousGetStatus": 200,
+        "contentType": "audio/mpeg",
+        "cacheControl": "public,max-age=3600",
+        "ranges": [
+          {
+            "status": 206,
+            "contentRange": "bytes 0-1023/4518292"
+          },
+          {
+            "status": 206,
+            "contentRange": "bytes 2259146-2260169/4518292"
+          }
+        ],
+        "externalTagReader": "Windows media property handler",
+        "nativeDuration100ns": 1971840000,
+        "browser": {
+          "durationSeconds": 197.2,
+          "seekedToSeconds": 98.6,
+          "mutedPlaybackAdvanced": true,
+          "verifiedAt": "2026-12-04T18:47:32.546Z"
+        }
+      }
+    },
+    {
+      "sunoId": "63e55571-4e77-42ac-ac9c-00b1ab22ca14",
+      "title": "Worthy Is the Lamb",
+      "sha256": "eb7264447c09868c068ff7ded178d03724d68223786c99a337fb7dfbd05d6a99",
+      "bytes": 5413971,
+      "storageGeneration": "1796409815763457",
+      "sourceExport": {
+        "sha256": "8e67ce729a6b6cbc62ebd77a68915df8b7c73981b9c9885c6ef5dd182ce74f74",
+        "bytes": 5409781,
+        "storageGeneration": "1796409814837458"
+      },
+      "metadata": {
+        "title": "Worthy Is the Lamb",
+        "artist": "Word Made Fire",
+        "album": "Word Made Fire",
+        "albumArtist": "Word Made Fire",
+        "albumArtistCompatibility": "TPE2 and TXXX:ALBUMARTIST",
+        "id3Version": "2.4"
+      },
+      "audio": {
+        "sha256": "c2325474bf388936318433d5dcab9a9e3531b3687f6bd02278a68dcb71f9ab91",
+        "bytes": 5384352,
+        "durationSeconds": 229.224,
+        "sampleRateHz": 48000,
+        "channels": 2,
+        "byteExactAfterId3": true
+      },
+      "artwork": {
+        "action": "preserved",
+        "originalEmbeddedSha256": "1b1d221fcd46e5726b76b32038ddabdcd6e47a711f9916e34dadf8d1e44a6c71",
+        "deliveryEmbeddedSha256": "1b1d221fcd46e5726b76b32038ddabdcd6e47a711f9916e34dadf8d1e44a6c71",
+        "approvedSiteSha256": "3c0b40d2cb4f93b8874a6bc67dcc0a098105ed34bebd08b3cf8d4125d1618d2e",
+        "approvedSourceUrl": "https://cdn2.suno.ai/image_large_63e55571-4e77-42ac-ac9c-00b1ab22ca14.jpeg"
+      },
+      "verification": {
+        "verifiedAt": "2026-12-04T18:43:36",
+        "anonymousGetStatus": 200,
+        "contentType": "audio/mpeg",
+        "cacheControl": "public,max-age=3600",
+        "ranges": [
+          {
+            "status": 206,
+            "contentRange": "bytes 0-1023/5413971"
+          },
+          {
+            "status": 206,
+            "contentRange": "bytes 2706985-2708008/5413971"
+          }
+        ],
+        "externalTagReader": "Windows media property handler",
+        "nativeDuration100ns": 2292240000,
+        "browser": {
+          "durationSeconds": 229.2,
+          "seekedToSeconds": 114.6,
+          "mutedPlaybackAdvanced": true,
+          "verifiedAt": "2026-12-04T18:47:34.831Z"
+        }
+      }
+    },
+    {
+      "sunoId": "801c5fd5-df0a-42be-a9ff-6746918205e1",
+      "title": "Worthy Is The Lamb",
+      "sha256": "ab0b915e826ba9c0e7f822b75077dddc71d036bef9d533b3703b7532a03da9e3",
+      "bytes": 4359417,
+      "storageGeneration": "1796511022575110",
+      "sourceExport": {
+        "sha256": "876f49a0b683fbda8f6a35b9db159927a483be47fce6c19cfde1e35af1201229",
+        "bytes": 4355227,
+        "storageGeneration": "1796511021390987"
+      },
+      "metadata": {
+        "title": "Worthy Is The Lamb",
+        "artist": "Word Made Fire",
+        "album": "Word Made Fire",
+        "albumArtist": "Word Made Fire",
+        "albumArtistCompatibility": "TPE2 and TXXX:ALBUMARTIST",
+        "id3Version": "2.4"
+      },
+      "audio": {
+        "sha256": "aaf53c942a7fafcffa14cab87ebe1a1471691a516ad680b20e8c7f9a03e99913",
+        "bytes": 4327728,
+        "durationSeconds": 193.632,
+        "sampleRateHz": 48000,
+        "channels": 2,
+        "byteExactAfterId3": true
+      },
+      "artwork": {
+        "action": "preserved",
+        "originalEmbeddedSha256": "c7401a58a43cd0e0b5dd3642443b3b8413a0cb38ac5a14f257746776431a82d6",
+        "deliveryEmbeddedSha256": "c7401a58a43cd0e0b5dd3642443b3b8413a0cb38ac5a14f257746776431a82d6",
+        "approvedSiteSha256": "35c9be0b8abeabb6dd4ff2bd4fa3b8813fd484610541d236863cc990b0072b48",
+        "approvedSourceUrl": "https://cdn2.suno.ai/image_large_801c5fd5-df0a-42be-a9ff-6746918205e1.jpeg"
+      },
+      "verification": {
+        "verifiedAt": "2026-12-05T22:50:23Z",
+        "anonymousGetStatus": 200,
+        "contentType": "audio/mpeg",
+        "cacheControl": "public,max-age=3600",
+        "ranges": [
+          {
+            "status": 206,
+            "contentRange": "bytes 0-1023/4359417"
+          },
+          {
+            "status": 206,
+            "contentRange": "bytes 2179708-2180731/4359417"
+          }
+        ],
+        "externalTagReader": "Windows media property handler",
+        "nativeDuration100ns": 1936320000,
+        "browser": {
+          "durationSeconds": 193.6,
+          "seekedToSeconds": 96.8,
+          "mutedPlaybackAdvanced": true,
+          "verifiedAt": "2026-12-05T22:55:36.132Z"
+        }
+      }
+    },
+    {
+      "sunoId": "19c05d47-42b7-481a-b38a-a26e930aa5aa",
+      "title": "Rooted and Built Up in Him",
+      "sha256": "751cd4bc96dae9dacb6982b0d7980f0ba5fd5d88d80adc99ca8733b147df6c3e",
+      "bytes": 3460834,
+      "storageGeneration": "1796511024633124",
+      "sourceExport": {
+        "sha256": "8c2596aac6ccdcaed6b1e4e5341714f3667da5a3ca469700ee3b098ac0e4d60c",
+        "bytes": 3456644,
+        "storageGeneration": "1796511023725332"
+      },
+      "metadata": {
+        "title": "Rooted and Built Up in Him",
+        "artist": "Word Made Fire",
+        "album": "Word Made Fire",
+        "albumArtist": "Word Made Fire",
+        "albumArtistCompatibility": "TPE2 and TXXX:ALBUMARTIST",
+        "id3Version": "2.4"
+      },
+      "audio": {
+        "sha256": "3498ceb0c7e1b6e8950b92a26c7c82fc6708bb266a812448eab738dba04e27ee",
+        "bytes": 3423696,
+        "durationSeconds": 145.992,
+        "sampleRateHz": 48000,
+        "channels": 2,
+        "byteExactAfterId3": true
+      },
+      "artwork": {
+        "action": "preserved",
+        "originalEmbeddedSha256": "89a612b0d5669109f221df94009d4dba297e54b5f60bdd83d7c328ebed7867fb",
+        "deliveryEmbeddedSha256": "89a612b0d5669109f221df94009d4dba297e54b5f60bdd83d7c328ebed7867fb",
+        "approvedSiteSha256": "f98786dc3f147ecdb7a52e854ce9f4ec9c3769d3b3a8004231cad34df6408b0c",
+        "approvedSourceUrl": "https://cdn2.suno.ai/image_large_19c05d47-42b7-481a-b38a-a26e930aa5aa.jpeg"
+      },
+      "verification": {
+        "verifiedAt": "2026-12-05T22:50:25Z",
+        "anonymousGetStatus": 200,
+        "contentType": "audio/mpeg",
+        "cacheControl": "public,max-age=3600",
+        "ranges": [
+          {
+            "status": 206,
+            "contentRange": "bytes 0-1023/3460834"
+          },
+          {
+            "status": 206,
+            "contentRange": "bytes 1730417-1731440/3460834"
+          }
+        ],
+        "externalTagReader": "Windows media property handler",
+        "nativeDuration100ns": 1459920000,
+        "browser": {
+          "durationSeconds": 145.96,
+          "seekedToSeconds": 72.98,
+          "mutedPlaybackAdvanced": true,
+          "verifiedAt": "2026-12-05T22:55:38.894Z"
+        }
+      }
+    },
+    {
+      "sunoId": "3bf84a69-c6e1-4c6b-8324-10f742bbbfab",
+      "title": "Deuteronomy 31",
+      "sha256": "82020650137a81cb72739ddb3ba1099f6b55525ddfb8a902a76fcfd3221f168d",
+      "bytes": 3406942,
+      "storageGeneration": "1796511026917060",
+      "sourceExport": {
+        "sha256": "da7653d4e7c2cca0e50785550a9748b229557e1db46bc1749f8e7e25efc7cd7d",
+        "bytes": 3402752,
+        "storageGeneration": "1796511025703453"
+      },
+      "metadata": {
+        "title": "Deuteronomy 31",
+        "artist": "Word Made Fire",
+        "album": "Word Made Fire",
+        "albumArtist": "Word Made Fire",
+        "albumArtistCompatibility": "TPE2 and TXXX:ALBUMARTIST",
+        "id3Version": "2.4"
+      },
+      "audio": {
+        "sha256": "166f65af4ac2b8b773257980b873a2a65775a0e2235ff006456233428267a8d8",
+        "bytes": 3371856,
+        "durationSeconds": 144.84,
+        "sampleRateHz": 48000,
+        "channels": 2,
+        "byteExactAfterId3": true
+      },
+      "artwork": {
+        "action": "preserved",
+        "originalEmbeddedSha256": "506ad225938ab080e6968fa08c0e21d2f12bd19c1ead1cce7920b32b59774211",
+        "deliveryEmbeddedSha256": "506ad225938ab080e6968fa08c0e21d2f12bd19c1ead1cce7920b32b59774211",
+        "approvedSiteSha256": "5bb71ce937c7dfde4736a8f51007b9fb44c3387e94d4920a468ddb60e480d20e",
+        "approvedSourceUrl": "https://cdn2.suno.ai/image_large_3bf84a69-c6e1-4c6b-8324-10f742bbbfab.jpeg"
+      },
+      "verification": {
+        "verifiedAt": "2026-12-05T22:50:27Z",
+        "anonymousGetStatus": 200,
+        "contentType": "audio/mpeg",
+        "cacheControl": "public,max-age=3600",
+        "ranges": [
+          {
+            "status": 206,
+            "contentRange": "bytes 0-1023/3406942"
+          },
+          {
+            "status": 206,
+            "contentRange": "bytes 1703471-1704494/3406942"
+          }
+        ],
+        "externalTagReader": "Windows media property handler",
+        "nativeDuration100ns": 1448400000,
+        "browser": {
+          "durationSeconds": 144.8,
+          "seekedToSeconds": 72.4,
+          "mutedPlaybackAdvanced": true,
+          "verifiedAt": "2026-12-05T22:55:41.879Z"
+        }
+      }
+    }
+  ],
+  "additions": [
+    {
+      "revision": "playlist-refresh-20261204",
+      "candidateManifestSha256": "bcd7b8035030919217b06263e84af3858bd32de71c2201f26b3e215b03e1b7c7",
+      "sunoIds": [
+        "86a5364c-c589-4a0e-8605-7eb83da0f205",
+        "63e55571-4e77-42ac-ac9c-00b1ab22ca14"
+      ],
+      "preparation": "Same Mutagen 1.47.0 tag-only method; embedded covers preserved.",
+      "independentReview": "Non-author code-review agent wmf-candidate-review APPROVED candidate manifest bcd7b8035030919217b06263e84af3858bd32de71c2201f26b3e215b03e1b7c7"
+    },
+    {
+      "revision": "playlist-sync-20261205",
+      "candidateManifestSha256": "dc8a91b13a889b9e06375538e4bb7df19dd1f17c8503f2f560084962098bd7a4",
+      "sunoIds": [
+        "801c5fd5-df0a-42be-a9ff-6746918205e1",
+        "19c05d47-42b7-481a-b38a-a26e930aa5aa",
+        "3bf84a69-c6e1-4c6b-8324-10f742bbbfab"
+      ],
+      "preparation": "Same Mutagen 1.47.0 tag-only method (re-proven byte-exact on 63e55571); embedded covers preserved.",
+      "independentReview": "Non-author code-review agent wmf-candidate-review-20261205 APPROVED candidate manifest dc8a91b13a889b9e06375538e4bb7df19dd1f17c8503f2f560084962098bd7a4"
+    }
+  ],
+  "removals": [
+    {
+      "revision": "playlist-sync-20261205",
+      "sunoIds": [
+        "a82c25d3-d734-40e0-8ad9-292a1f9b0668"
+      ],
+      "reason": "No longer on the Suno Bible playlist; owner decision 2026-12-05 to remove absences.",
+      "playlistCheckedAt": "2026-12-05T18:27:00Z",
+      "retainedObjects": [
+        {
+          "name": "songs/a82c25d3-d734-40e0-8ad9-292a1f9b0668/audio.mp3",
+          "generation": "1796221727863277",
+          "bytes": 2206294
+        }
+      ]
+    }
+  ]
+}

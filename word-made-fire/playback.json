@@ -5,545 +5,237 @@
   "createdAt": "2026-12-01T18:40:11.445898+00:00",
   "exportMethod": "Owner-authenticated Suno Download dialog, MP3 format",
   "identityKey": "sunoId",
+  "sourceReceipt": {
+    "commit": "10c1e749b2b950a708d8a335d8c5ad4075f34329",
+    "file": "word-made-fire/source-export-20261201.receipt",
+    "sha256": "a3ccb18848eeaf53f6f4006c65d74777970f45c2c3d3a4cd6ae76e20e5a3a742"
+  },
   "notes": [
     "Original Suno export bytes are preserved without transcoding or tag edits.",
-    "Title changes do not change the Suno ID or storage path.",
-    "Scripture associations are metadata, not verified recording translations.",
-    "Only public playback copies belong in this bucket; not private masters."
+    "These hashes, byte counts and generations describe original exports, not later tagged delivery copies.",
+    "Full original export and verification receipts remain in the byte-exact historical sourceReceipt above.",
+    "Current titles and Scripture associations belong in data.cjs, not this source inventory.",
+    "Only public playback copies belong in this bucket; not private masters.",
+    "2026-12-04 refresh added 2 owner exports; their originals are recorded here and in the cloud manifest, not in the pinned 2026-12-01 receipt.",
+    "2026-12-05 playlist sync removed a82c25d3-d734-40e0-8ad9-292a1f9b0668 (Shepherd with Justice), which left the playlist; its original export remains in the pinned receipt and the bucket object is retained for rollback.",
+    "2026-12-05 sync added 3 owner exports; their originals are recorded here and in the cloud manifest, not in the pinned 2026-12-01 receipt."
   ],
   "songs": [
     {
       "sunoId": "a6d81126-f152-4f1b-b696-98999dac5cb4",
       "originalTitle": "Death Swallowed Up",
-      "title": "Death Swallowed Up",
-      "reference": "1 Corinthians 15:54-57",
-      "expectedSeconds": 148,
-      "sunoUrl": "https://suno.com/song/a6d81126-f152-4f1b-b696-98999dac5cb4",
-      "objectName": "songs/a6d81126-f152-4f1b-b696-98999dac5cb4/audio.mp3",
-      "storageUri": "gs://stoked-516418-word-made-fire-media/songs/a6d81126-f152-4f1b-b696-98999dac5cb4/audio.mp3",
-      "publicUrl": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/a6d81126-f152-4f1b-b696-98999dac5cb4/audio.mp3",
-      "contentType": "audio/mpeg",
       "bytes": 3524496,
       "sha256": "786e46049b2ff0c0aea0426f582f51863acc9fdf0342d17d7e6e2906f4ac5194",
-      "downloadedFilename": "Death Swallowed Up.mp3",
-      "downloadedAt": "2026-12-01T18:31:48.841575+00:00",
-      "referenceEvidence": "Existing owner-request catalog association; not a verified transcript",
       "audio": {
         "durationSeconds": 148.824,
-        "averageBitrate": 187256,
         "sampleRateHz": 48000,
-        "channels": 2,
-        "measuredBy": "Windows media property handler"
+        "channels": 2
       },
-      "storageGeneration": "1796150652656117",
-      "verifiedAt": "2026-12-01T18:44:18.557958+00:00",
-      "verification": {
-        "anonymousGetStatus": 200,
-        "sha256MatchesSourceExport": true,
-        "byteRangeStatus": 206,
-        "contentRange": "bytes 0-1023/3524496",
-        "browser": {
-          "durationSeconds": 148.8,
-          "seekedToSeconds": 74.4,
-          "mutedPlaybackAdvanced": true,
-          "verifiedAt": "2026-12-01T18:46:12.581Z"
-        }
-      }
+      "storageGeneration": "1796150652656117"
     },
     {
       "sunoId": "6e4fce44-cb9c-4bff-a420-250524b25be3",
       "originalTitle": "Heart of Flesh",
-      "title": "Heart of Flesh",
-      "reference": "Ezekiel 11:19-20",
-      "expectedSeconds": 160,
-      "sunoUrl": "https://suno.com/song/6e4fce44-cb9c-4bff-a420-250524b25be3",
-      "objectName": "songs/6e4fce44-cb9c-4bff-a420-250524b25be3/audio.mp3",
-      "storageUri": "gs://stoked-516418-word-made-fire-media/songs/6e4fce44-cb9c-4bff-a420-250524b25be3/audio.mp3",
-      "publicUrl": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/6e4fce44-cb9c-4bff-a420-250524b25be3/audio.mp3",
-      "contentType": "audio/mpeg",
       "bytes": 3705974,
       "sha256": "a8992582097cd5dcb7c50318290272fa18b0c4532cf395d2eb96c8ae03034b3a",
-      "downloadedFilename": "Heart of Flesh.mp3",
-      "downloadedAt": "2026-12-01T18:33:21.129393+00:00",
-      "referenceEvidence": "Existing owner-request catalog association; not a verified transcript",
       "audio": {
         "durationSeconds": 160.824,
-        "averageBitrate": 182688,
         "sampleRateHz": 48000,
-        "channels": 2,
-        "measuredBy": "Windows media property handler"
+        "channels": 2
       },
-      "storageGeneration": "1796150669571203",
-      "verifiedAt": "2026-12-01T18:44:35.216751+00:00",
-      "verification": {
-        "anonymousGetStatus": 200,
-        "sha256MatchesSourceExport": true,
-        "byteRangeStatus": 206,
-        "contentRange": "bytes 0-1023/3705974",
-        "browser": {
-          "durationSeconds": 160.8,
-          "seekedToSeconds": 80.4,
-          "mutedPlaybackAdvanced": true,
-          "verifiedAt": "2026-12-01T18:46:12.653Z"
-        }
-      }
+      "storageGeneration": "1796150669571203"
     },
     {
       "sunoId": "9eb6a528-01e5-47fd-bae3-7a885e8c7c98",
       "originalTitle": "James One Twenty-Seven",
-      "title": "Pure & Faultless",
-      "reference": "James 1:27",
-      "expectedSeconds": 168,
-      "sunoUrl": "https://suno.com/song/9eb6a528-01e5-47fd-bae3-7a885e8c7c98",
-      "objectName": "songs/9eb6a528-01e5-47fd-bae3-7a885e8c7c98/audio.mp3",
-      "storageUri": "gs://stoked-516418-word-made-fire-media/songs/9eb6a528-01e5-47fd-bae3-7a885e8c7c98/audio.mp3",
-      "publicUrl": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/9eb6a528-01e5-47fd-bae3-7a885e8c7c98/audio.mp3",
-      "contentType": "audio/mpeg",
       "bytes": 4058049,
       "sha256": "c788ff0b6680f5c176e04c2597a7680313896aecf3ff5533244a88a2fb31e65b",
-      "downloadedFilename": "Pure & Faultless.mp3",
-      "downloadedAt": "2026-12-01T18:36:42.656586+00:00",
-      "referenceEvidence": "Existing owner-request catalog association; not a verified transcript",
       "audio": {
         "durationSeconds": 168.84,
-        "averageBitrate": 190768,
         "sampleRateHz": 48000,
-        "channels": 2,
-        "measuredBy": "Windows media property handler"
+        "channels": 2
       },
-      "storageGeneration": "1796150686525474",
-      "verifiedAt": "2026-12-01T18:44:52.237824+00:00",
-      "verification": {
-        "anonymousGetStatus": 200,
-        "sha256MatchesSourceExport": true,
-        "byteRangeStatus": 206,
-        "contentRange": "bytes 0-1023/4058049",
-        "browser": {
-          "durationSeconds": 168.8,
-          "seekedToSeconds": 84.4,
-          "mutedPlaybackAdvanced": true,
-          "verifiedAt": "2026-12-01T18:46:12.615Z"
-        }
-      }
+      "storageGeneration": "1796150686525474"
     },
     {
       "sunoId": "5e70d401-e4cc-4da5-9f53-d5d358fcf6d8",
       "originalTitle": "James One, Two Through Four",
-      "title": "Nothing Lacking",
-      "reference": "James 1:2-4",
-      "expectedSeconds": 131,
-      "sunoUrl": "https://suno.com/song/5e70d401-e4cc-4da5-9f53-d5d358fcf6d8",
-      "objectName": "songs/5e70d401-e4cc-4da5-9f53-d5d358fcf6d8/audio.mp3",
-      "storageUri": "gs://stoked-516418-word-made-fire-media/songs/5e70d401-e4cc-4da5-9f53-d5d358fcf6d8/audio.mp3",
-      "publicUrl": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/5e70d401-e4cc-4da5-9f53-d5d358fcf6d8/audio.mp3",
-      "contentType": "audio/mpeg",
       "bytes": 2990695,
       "sha256": "d79df572daf067734b919686d7926afff098c857495f769420582b7baa15e032",
-      "downloadedFilename": "Nothing Lacking.mp3",
-      "downloadedAt": "2026-12-01T18:36:42.617315+00:00",
-      "referenceEvidence": "Existing owner-request catalog association; not a verified transcript",
       "audio": {
         "durationSeconds": 131.76,
-        "averageBitrate": 179456,
         "sampleRateHz": 48000,
-        "channels": 2,
-        "measuredBy": "Windows media property handler"
+        "channels": 2
       },
-      "storageGeneration": "1796150703838500",
-      "verifiedAt": "2026-12-01T18:45:09.511210+00:00",
-      "verification": {
-        "anonymousGetStatus": 200,
-        "sha256MatchesSourceExport": true,
-        "byteRangeStatus": 206,
-        "contentRange": "bytes 0-1023/2990695",
-        "browser": {
-          "durationSeconds": 131.72,
-          "seekedToSeconds": 65.86,
-          "mutedPlaybackAdvanced": true,
-          "verifiedAt": "2026-12-01T18:46:12.504Z"
-        }
-      }
+      "storageGeneration": "1796150703838500"
     },
     {
       "sunoId": "bffc0b2c-ddb7-4d76-8cac-952f179fa356",
       "originalTitle": "Jeremiah 29",
-      "title": "Seek the Peace",
-      "reference": "Jeremiah 29:7",
-      "expectedSeconds": 182,
-      "sunoUrl": "https://suno.com/song/bffc0b2c-ddb7-4d76-8cac-952f179fa356",
-      "objectName": "songs/bffc0b2c-ddb7-4d76-8cac-952f179fa356/audio.mp3",
-      "storageUri": "gs://stoked-516418-word-made-fire-media/songs/bffc0b2c-ddb7-4d76-8cac-952f179fa356/audio.mp3",
-      "publicUrl": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/bffc0b2c-ddb7-4d76-8cac-952f179fa356/audio.mp3",
-      "contentType": "audio/mpeg",
       "bytes": 4262537,
       "sha256": "215d7caaac38c5afa8734fc2fd4fe513f34b2ed40feaae0bd7f385318a9a5e1c",
-      "downloadedFilename": "Seek the Peace.mp3",
-      "downloadedAt": "2026-12-01T18:36:42.550929+00:00",
-      "referenceEvidence": "Existing owner-request catalog association; not a verified transcript",
       "audio": {
         "durationSeconds": 182.424,
-        "averageBitrate": 185488,
         "sampleRateHz": 48000,
-        "channels": 2,
-        "measuredBy": "Windows media property handler"
+        "channels": 2
       },
-      "storageGeneration": "1796150721374673",
-      "verifiedAt": "2026-12-01T18:45:27.447580+00:00",
-      "verification": {
-        "anonymousGetStatus": 200,
-        "sha256MatchesSourceExport": true,
-        "byteRangeStatus": 206,
-        "contentRange": "bytes 0-1023/4262537",
-        "browser": {
-          "durationSeconds": 182.4,
-          "seekedToSeconds": 91.2,
-          "mutedPlaybackAdvanced": true,
-          "verifiedAt": "2026-12-01T18:46:12.887Z"
-        }
-      }
+      "storageGeneration": "1796150721374673"
     },
     {
       "sunoId": "527af301-10cd-4c71-8ade-896a1f7068eb",
       "originalTitle": "I Am Making Everything New",
-      "title": "I Am Making Everything New",
-      "reference": "Revelation 21:3-5",
-      "expectedSeconds": 238,
-      "sunoUrl": "https://suno.com/song/527af301-10cd-4c71-8ade-896a1f7068eb",
-      "objectName": "songs/527af301-10cd-4c71-8ade-896a1f7068eb/audio.mp3",
-      "storageUri": "gs://stoked-516418-word-made-fire-media/songs/527af301-10cd-4c71-8ade-896a1f7068eb/audio.mp3",
-      "publicUrl": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/527af301-10cd-4c71-8ade-896a1f7068eb/audio.mp3",
-      "contentType": "audio/mpeg",
       "bytes": 5683931,
       "sha256": "490cf4175e75ecebcc512782407c7ca93acd6eea7030c8cb607f0fb7cdf649df",
-      "downloadedFilename": "I Am Making Everything New.mp3",
-      "downloadedAt": "2026-12-01T18:36:42.699689+00:00",
-      "referenceEvidence": "Existing owner-request catalog association; not a verified transcript",
       "audio": {
         "durationSeconds": 238.032,
-        "averageBitrate": 189992,
         "sampleRateHz": 48000,
-        "channels": 2,
-        "measuredBy": "Windows media property handler"
+        "channels": 2
       },
-      "storageGeneration": "1796150738896195",
-      "verifiedAt": "2026-12-01T18:45:44.625211+00:00",
-      "verification": {
-        "anonymousGetStatus": 200,
-        "sha256MatchesSourceExport": true,
-        "byteRangeStatus": 206,
-        "contentRange": "bytes 0-1023/5683931",
-        "browser": {
-          "durationSeconds": 238,
-          "seekedToSeconds": 119,
-          "mutedPlaybackAdvanced": true,
-          "verifiedAt": "2026-12-01T18:46:12.648Z"
-        }
-      }
+      "storageGeneration": "1796150738896195"
     },
     {
       "sunoId": "f814a483-a16c-4887-a2a4-94ab11e40ed2",
       "originalTitle": "Joshua Three, Five",
-      "title": "Tomorrow's Wonders",
-      "reference": "Joshua 3:5",
-      "expectedSeconds": 171,
-      "sunoUrl": "https://suno.com/song/f814a483-a16c-4887-a2a4-94ab11e40ed2",
-      "objectName": "songs/f814a483-a16c-4887-a2a4-94ab11e40ed2/audio.mp3",
-      "storageUri": "gs://stoked-516418-word-made-fire-media/songs/f814a483-a16c-4887-a2a4-94ab11e40ed2/audio.mp3",
-      "publicUrl": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/f814a483-a16c-4887-a2a4-94ab11e40ed2/audio.mp3",
-      "contentType": "audio/mpeg",
       "bytes": 3856275,
       "sha256": "b056cfabf28dd1bec4a1c6d8219e26474938b5a99c1b5611f1bd47f1dfd8fd98",
-      "downloadedFilename": "Tomorrow's Wonders.mp3",
-      "downloadedAt": "2026-12-01T18:36:42.867960+00:00",
-      "referenceEvidence": "Existing owner-request catalog association; not a verified transcript",
       "audio": {
         "durationSeconds": 171.192,
-        "averageBitrate": 178920,
         "sampleRateHz": 48000,
-        "channels": 2,
-        "measuredBy": "Windows media property handler"
+        "channels": 2
       },
-      "storageGeneration": "1796150755997413",
-      "verifiedAt": "2026-12-01T18:46:01.959730+00:00",
-      "verification": {
-        "anonymousGetStatus": 200,
-        "sha256MatchesSourceExport": true,
-        "byteRangeStatus": 206,
-        "contentRange": "bytes 0-1023/3856275",
-        "browser": {
-          "durationSeconds": 171.16,
-          "seekedToSeconds": 85.58,
-          "mutedPlaybackAdvanced": true,
-          "verifiedAt": "2026-12-01T18:48:14.539Z"
-        }
-      }
-    },
-    {
-      "sunoId": "a82c25d3-d734-40e0-8ad9-292a1f9b0668",
-      "originalTitle": "Shepherd with Justice",
-      "title": "Shepherd with Justice",
-      "reference": "Ezekiel 34:15-16",
-      "expectedSeconds": 91,
-      "sunoUrl": "https://suno.com/song/a82c25d3-d734-40e0-8ad9-292a1f9b0668",
-      "objectName": "songs/a82c25d3-d734-40e0-8ad9-292a1f9b0668/audio.mp3",
-      "storageUri": "gs://stoked-516418-word-made-fire-media/songs/a82c25d3-d734-40e0-8ad9-292a1f9b0668/audio.mp3",
-      "publicUrl": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/a82c25d3-d734-40e0-8ad9-292a1f9b0668/audio.mp3",
-      "contentType": "audio/mpeg",
-      "bytes": 2202104,
-      "sha256": "c64d8140a08f07e43a3d4c546f2b49dfc43031fd7e0c9a20f1efab8fce4b507d",
-      "downloadedFilename": "Shepherd with Justice.mp3",
-      "downloadedAt": "2026-12-01T18:36:42.460826+00:00",
-      "referenceEvidence": "Existing owner-request catalog association; not a verified transcript",
-      "audio": {
-        "durationSeconds": 91.56,
-        "averageBitrate": 189104,
-        "sampleRateHz": 48000,
-        "channels": 2,
-        "measuredBy": "Windows media property handler"
-      },
-      "storageGeneration": "1796150773283364",
-      "verifiedAt": "2026-12-01T18:46:19.082167+00:00",
-      "verification": {
-        "anonymousGetStatus": 200,
-        "sha256MatchesSourceExport": true,
-        "byteRangeStatus": 206,
-        "contentRange": "bytes 0-1023/2202104",
-        "browser": {
-          "durationSeconds": 91.52,
-          "seekedToSeconds": 45.76,
-          "mutedPlaybackAdvanced": true,
-          "verifiedAt": "2026-12-01T18:48:14.398Z"
-        }
-      }
+      "storageGeneration": "1796150755997413"
     },
     {
       "sunoId": "dfea823a-2f75-4aca-ad33-228c14ccadd8",
       "originalTitle": "Sow in Peace",
-      "title": "Sow in Peace",
-      "reference": "James 3:16-18",
-      "expectedSeconds": 94,
-      "sunoUrl": "https://suno.com/song/dfea823a-2f75-4aca-ad33-228c14ccadd8",
-      "objectName": "songs/dfea823a-2f75-4aca-ad33-228c14ccadd8/audio.mp3",
-      "storageUri": "gs://stoked-516418-word-made-fire-media/songs/dfea823a-2f75-4aca-ad33-228c14ccadd8/audio.mp3",
-      "publicUrl": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/dfea823a-2f75-4aca-ad33-228c14ccadd8/audio.mp3",
-      "contentType": "audio/mpeg",
       "bytes": 2241135,
       "sha256": "2a8e07bc644768dcbc8dea5791460879f1f40af2d3ef940744588b7935eebaba",
-      "downloadedFilename": "Sow in Peace.mp3",
-      "downloadedAt": "2026-12-01T18:36:42.586669+00:00",
-      "referenceEvidence": "Existing owner-request catalog association; not a verified transcript",
       "audio": {
         "durationSeconds": 94.512,
-        "averageBitrate": 186528,
         "sampleRateHz": 48000,
-        "channels": 2,
-        "measuredBy": "Windows media property handler"
+        "channels": 2
       },
-      "storageGeneration": "1796150790937631",
-      "verifiedAt": "2026-12-01T18:46:37.800381+00:00",
-      "verification": {
-        "anonymousGetStatus": 200,
-        "sha256MatchesSourceExport": true,
-        "byteRangeStatus": 206,
-        "contentRange": "bytes 0-1023/2241135",
-        "browser": {
-          "durationSeconds": 94.48,
-          "seekedToSeconds": 47.24,
-          "mutedPlaybackAdvanced": true,
-          "verifiedAt": "2026-12-01T18:48:14.325Z"
-        }
-      }
+      "storageGeneration": "1796150790937631"
     },
     {
       "sunoId": "12b65510-1346-47e6-8fab-801e06d13cc5",
       "originalTitle": "I Will Be Their Possession",
-      "title": "I Will Be Their Possession",
-      "reference": "Ezekiel 44:28",
-      "expectedSeconds": 118,
-      "sunoUrl": "https://suno.com/song/12b65510-1346-47e6-8fab-801e06d13cc5",
-      "objectName": "songs/12b65510-1346-47e6-8fab-801e06d13cc5/audio.mp3",
-      "storageUri": "gs://stoked-516418-word-made-fire-media/songs/12b65510-1346-47e6-8fab-801e06d13cc5/audio.mp3",
-      "publicUrl": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/12b65510-1346-47e6-8fab-801e06d13cc5/audio.mp3",
-      "contentType": "audio/mpeg",
       "bytes": 2703614,
       "sha256": "5be2a1a8f9d351f7a07bc3929ac6309cca4a3450a4922e344ef1bd976f5901d6",
-      "downloadedFilename": "I Will Be Their Possession.mp3",
-      "downloadedAt": "2026-12-01T18:36:42.687339+00:00",
-      "referenceEvidence": "Existing owner-request catalog association; not a verified transcript",
       "audio": {
         "durationSeconds": 118.032,
-        "averageBitrate": 181552,
         "sampleRateHz": 48000,
-        "channels": 2,
-        "measuredBy": "Windows media property handler"
+        "channels": 2
       },
-      "storageGeneration": "1796150810052786",
-      "verifiedAt": "2026-12-01T18:46:56.779069+00:00",
-      "verification": {
-        "anonymousGetStatus": 200,
-        "sha256MatchesSourceExport": true,
-        "byteRangeStatus": 206,
-        "contentRange": "bytes 0-1023/2703614",
-        "browser": {
-          "durationSeconds": 118,
-          "seekedToSeconds": 59,
-          "mutedPlaybackAdvanced": true,
-          "verifiedAt": "2026-12-01T18:48:14.545Z"
-        }
-      }
+      "storageGeneration": "1796150810052786"
     },
     {
       "sunoId": "1b813699-bbee-42e4-a2df-17d3a44079cc",
       "originalTitle": "Glory of God",
-      "title": "Glory of God",
-      "reference": "1 Corinthians 10:31",
-      "expectedSeconds": 81,
-      "sunoUrl": "https://suno.com/song/1b813699-bbee-42e4-a2df-17d3a44079cc",
-      "objectName": "songs/1b813699-bbee-42e4-a2df-17d3a44079cc/audio.mp3",
-      "storageUri": "gs://stoked-516418-word-made-fire-media/songs/1b813699-bbee-42e4-a2df-17d3a44079cc/audio.mp3",
-      "publicUrl": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/1b813699-bbee-42e4-a2df-17d3a44079cc/audio.mp3",
-      "contentType": "audio/mpeg",
       "bytes": 1919795,
       "sha256": "3e5bd626960b426c759b00c48a8687e93148056148a07ff578e61f8a787a455f",
-      "downloadedFilename": "Glory of God.mp3",
-      "downloadedAt": "2026-12-01T18:36:42.651193+00:00",
-      "referenceEvidence": "Existing owner-request catalog association; not a verified transcript",
       "audio": {
         "durationSeconds": 81.624,
-        "averageBitrate": 185304,
         "sampleRateHz": 48000,
-        "channels": 2,
-        "measuredBy": "Windows media property handler"
+        "channels": 2
       },
-      "storageGeneration": "1796150828283846",
-      "verifiedAt": "2026-12-01T18:47:13.810894+00:00",
-      "verification": {
-        "anonymousGetStatus": 200,
-        "sha256MatchesSourceExport": true,
-        "byteRangeStatus": 206,
-        "contentRange": "bytes 0-1023/1919795",
-        "browser": {
-          "durationSeconds": 81.6,
-          "seekedToSeconds": 40.8,
-          "mutedPlaybackAdvanced": true,
-          "verifiedAt": "2026-12-01T18:48:14.460Z"
-        }
-      }
+      "storageGeneration": "1796150828283846"
     },
     {
       "sunoId": "5068350d-0b33-43e5-9b1b-88154420d61d",
       "originalTitle": "My Grace is Sufficient (Golden-Poppy)",
-      "title": "My Grace is Sufficient (Golden-Poppy)",
-      "reference": "2 Corinthians 12:9",
-      "expectedSeconds": 189,
-      "sunoUrl": "https://suno.com/song/5068350d-0b33-43e5-9b1b-88154420d61d",
-      "objectName": "songs/5068350d-0b33-43e5-9b1b-88154420d61d/audio.mp3",
-      "storageUri": "gs://stoked-516418-word-made-fire-media/songs/5068350d-0b33-43e5-9b1b-88154420d61d/audio.mp3",
-      "publicUrl": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/5068350d-0b33-43e5-9b1b-88154420d61d/audio.mp3",
-      "contentType": "audio/mpeg",
       "bytes": 4343194,
       "sha256": "c308fee58bab612f2ddd135b28267af422534c402abc5875ff45838a15a45fed",
-      "downloadedFilename": "My Grace is Sufficient (Golden-Poppy).mp3",
-      "downloadedAt": "2026-12-01T18:36:42.491585+00:00",
-      "referenceEvidence": "Existing owner-request catalog association; not a verified transcript",
       "audio": {
         "durationSeconds": 189.624,
-        "averageBitrate": 182312,
         "sampleRateHz": 48000,
-        "channels": 2,
-        "measuredBy": "Windows media property handler"
+        "channels": 2
       },
-      "storageGeneration": "1796150844847993",
-      "verifiedAt": "2026-12-01T18:47:31.105839+00:00",
-      "verification": {
-        "anonymousGetStatus": 200,
-        "sha256MatchesSourceExport": true,
-        "byteRangeStatus": 206,
-        "contentRange": "bytes 0-1023/4343194",
-        "browser": {
-          "durationSeconds": 189.6,
-          "seekedToSeconds": 94.8,
-          "mutedPlaybackAdvanced": true,
-          "verifiedAt": "2026-12-01T18:48:14.435Z"
-        }
-      }
+      "storageGeneration": "1796150844847993"
     },
     {
       "sunoId": "2ff7e852-3ff0-45a6-a8ac-5e8ee726c12a",
       "originalTitle": "Shepherd (Extended)",
-      "title": "Shepherd (Extended)",
-      "reference": "Ezekiel 34:15-16",
-      "expectedSeconds": 132,
-      "sunoUrl": "https://suno.com/song/2ff7e852-3ff0-45a6-a8ac-5e8ee726c12a",
-      "objectName": "songs/2ff7e852-3ff0-45a6-a8ac-5e8ee726c12a/audio.mp3",
-      "storageUri": "gs://stoked-516418-word-made-fire-media/songs/2ff7e852-3ff0-45a6-a8ac-5e8ee726c12a/audio.mp3",
-      "publicUrl": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/2ff7e852-3ff0-45a6-a8ac-5e8ee726c12a/audio.mp3",
-      "contentType": "audio/mpeg",
       "bytes": 3194527,
       "sha256": "642ba0ff4e975d8b416a400a579d1d5707fab2102cf06ab126ac9c386ce27f44",
-      "downloadedFilename": "Shepherd (Extended).mp3",
-      "downloadedAt": "2026-12-01T18:36:42.636158+00:00",
-      "referenceEvidence": "Existing owner-request catalog association; not a verified transcript",
       "audio": {
         "durationSeconds": 132.84,
-        "averageBitrate": 189928,
         "sampleRateHz": 48000,
-        "channels": 2,
-        "measuredBy": "Windows media property handler"
+        "channels": 2
       },
-      "storageGeneration": "1796150862414960",
-      "verifiedAt": "2026-12-01T18:47:48.221303+00:00",
-      "verification": {
-        "anonymousGetStatus": 200,
-        "sha256MatchesSourceExport": true,
-        "byteRangeStatus": 206,
-        "contentRange": "bytes 0-1023/3194527",
-        "browser": {
-          "durationSeconds": 132.8,
-          "seekedToSeconds": 66.4,
-          "mutedPlaybackAdvanced": true,
-          "verifiedAt": "2026-12-01T18:48:14.595Z"
-        }
-      }
+      "storageGeneration": "1796150862414960"
     },
     {
       "sunoId": "f65f0acc-6ee1-4070-b582-b0b10f24f531",
       "originalTitle": "Take Up Your Cross",
-      "title": "Take Up Your Cross",
-      "reference": "Matthew 16:24-26",
-      "referenceEvidence": "Public Suno lyrics explicitly identify Matthew 16:24-26; translation unverified.",
-      "expectedSeconds": 162,
-      "sunoUrl": "https://suno.com/song/f65f0acc-6ee1-4070-b582-b0b10f24f531",
-      "objectName": "songs/f65f0acc-6ee1-4070-b582-b0b10f24f531/audio.mp3",
-      "storageUri": "gs://stoked-516418-word-made-fire-media/songs/f65f0acc-6ee1-4070-b582-b0b10f24f531/audio.mp3",
-      "publicUrl": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/f65f0acc-6ee1-4070-b582-b0b10f24f531/audio.mp3",
-      "contentType": "audio/mpeg",
       "bytes": 3590317,
       "sha256": "57114ef3b4dfb801a08f4eef866f299426add0de837624a598efb7722be2a0ef",
-      "downloadedFilename": "Take Up Your Cross.mp3",
-      "downloadedAt": "2026-12-01T18:36:42.677402+00:00",
       "audio": {
         "durationSeconds": 162.024,
-        "averageBitrate": 175568,
         "sampleRateHz": 48000,
-        "channels": 2,
-        "measuredBy": "Windows media property handler"
+        "channels": 2
       },
-      "storageGeneration": "1796150880237289",
-      "verifiedAt": "2026-12-01T18:48:06.520087+00:00",
-      "verification": {
-        "anonymousGetStatus": 200,
-        "sha256MatchesSourceExport": true,
-        "byteRangeStatus": 206,
-        "contentRange": "bytes 0-1023/3590317",
-        "browser": {
-          "durationSeconds": 162,
-          "seekedToSeconds": 81,
-          "mutedPlaybackAdvanced": true,
-          "verifiedAt": "2026-12-01T18:48:14.766Z"
-        }
-      }
+      "storageGeneration": "1796150880237289"
+    },
+    {
+      "sunoId": "86a5364c-c589-4a0e-8605-7eb83da0f205",
+      "originalTitle": "The Prayer of a Righteous",
+      "bytes": 4514102,
+      "sha256": "d06a5e6b72b0aa1a3e8f1b87d8d2e745da7a685a1c61c7b80b3195e930c57a35",
+      "audio": {
+        "durationSeconds": 197.184,
+        "sampleRateHz": 48000,
+        "channels": 2
+      },
+      "storageGeneration": "1796409812894205"
+    },
+    {
+      "sunoId": "63e55571-4e77-42ac-ac9c-00b1ab22ca14",
+      "originalTitle": "Worthy Is the Lamb",
+      "bytes": 5409781,
+      "sha256": "8e67ce729a6b6cbc62ebd77a68915df8b7c73981b9c9885c6ef5dd182ce74f74",
+      "audio": {
+        "durationSeconds": 229.224,
+        "sampleRateHz": 48000,
+        "channels": 2
+      },
+      "storageGeneration": "1796409814837458"
+    },
+    {
+      "sunoId": "801c5fd5-df0a-42be-a9ff-6746918205e1",
+      "originalTitle": "Worthy Is The Lamb",
+      "bytes": 4355227,
+      "sha256": "876f49a0b683fbda8f6a35b9db159927a483be47fce6c19cfde1e35af1201229",
+      "audio": {
+        "durationSeconds": 193.632,
+        "sampleRateHz": 48000,
+        "channels": 2
+      },
+      "storageGeneration": "1796511021390987"
+    },
+    {
+      "sunoId": "19c05d47-42b7-481a-b38a-a26e930aa5aa",
+      "originalTitle": "Rooted and Built Up in Him",
+      "bytes": 3456644,
+      "sha256": "8c2596aac6ccdcaed6b1e4e5341714f3667da5a3ca469700ee3b098ac0e4d60c",
+      "audio": {
+        "durationSeconds": 145.992,
+        "sampleRateHz": 48000,
+        "channels": 2
+      },
+      "storageGeneration": "1796511023725332"
+    },
+    {
+      "sunoId": "3bf84a69-c6e1-4c6b-8324-10f742bbbfab",
+      "originalTitle": "Deuteronomy 31",
+      "bytes": 3402752,
+      "sha256": "da7653d4e7c2cca0e50785550a9748b229557e1db46bc1749f8e7e25efc7cd7d",
+      "audio": {
+        "durationSeconds": 144.84,
+        "sampleRateHz": 48000,
+        "channels": 2
+      },
+      "storageGeneration": "1796511025703453"
     }
-  ],
-  "lastVerifiedAt": "2026-12-01T18:49:05.469105+00:00"
+  ]
 }

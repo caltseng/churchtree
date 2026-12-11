@@ -1,44 +1,129 @@
-const fs=require('fs'),path=require('path'),vm=require('node:vm'),assert=require('node:assert/strict'),{spawnSync}=require('child_process');
-const root=path.resolve(__dirname,'..'),fixtures=path.join(root,'.tmp','build-guard-checks');
-const htmlEscape = require('../html-escape.js');
-const {asset} = require('./page-shell.cjs');
-const {createHash} = require('node:crypto');
+const fs = require('fs'),
+  path = require('path'),
+  vm = require('node:vm'),
+  assert = require('node:assert/strict'),
+  { spawnSync } = require('child_process');
+const root = path.resolve(__dirname, '..'),
+  fixtures = path.join(root, '.tmp', 'build-guard-checks');
+const htmlEscape = require('../shared/html-escape.js');
+const { asset } = require('./page-shell.cjs');
+const { createHash } = require('node:crypto');
+const fireData = require('../word-made-fire/data.cjs');
+const buildFire = require('../word-made-fire/build.cjs');
+const catalog = require('../word-made-fire/catalog.js');
+const sourceReceipt = JSON.parse(fs.readFileSync(path.join(root, fireData.playback.sourceReceipt.file), 'utf8'));
+for (const recording of fireData.playback.songs) {
+  const original = sourceReceipt.songs.find((song) => song.sunoId === recording.sunoId);
+  if (!original) {
+    const delivered = fireData.delivery.songs.find((song) => song.sunoId === recording.sunoId);
+    assert(
+      fireData.delivery.additions?.some((addition) => addition.sunoIds.includes(recording.sunoId)),
+      'Later export must be a recorded addition: ' + recording.sunoId,
+    );
+    for (const field of ['sha256', 'bytes', 'storageGeneration'])
+      assert.equal(delivered.sourceExport[field], recording[field], 'Added export ' + field + ': ' + recording.sunoId);
+    continue;
+  }
+  for (const field of ['originalTitle', 'sha256', 'bytes', 'storageGeneration'])
+    assert.equal(recording[field], original[field], 'Original export ' + field + ': ' + recording.sunoId);
+  for (const field of ['durationSeconds', 'sampleRateHz', 'channels'])
+    assert.equal(recording.audio[field], original.audio[field], 'Original audio ' + field + ': ' + recording.sunoId);
+}
+for (const change of [{ file: '../escape' }, { sha256: '0'.repeat(64) }]) {
+  const invalid = structuredClone(fireData);
+  Object.assign(invalid.playback.sourceReceipt, change);
+  assert.throws(() => buildFire(invalid), /Original Suno export receipt changed/);
+}
+for (const change of [
+  { bytes: 0 },
+  { sha256: 'not-a-digest' },
+  { storageGeneration: 'invalid' },
+  { audio: { durationSeconds: 0 } },
+]) {
+  const invalid = structuredClone(fireData);
+  Object.assign(invalid.playback.songs[0], change);
+  assert.throws(() => catalog.validate(invalid), /Mismatched playback mapping/);
+}
+{
+  const invalid = structuredClone(fireData);
+  invalid.delivery.removals = [
+    { revision: 'reappeared', sunoIds: [invalid.songs[0].id], retainedObjects: [{ generation: '1' }] },
+  ];
+  assert.throws(() => catalog.validate(invalid), /Invalid delivery removal/);
+}
 const browser = vm.createContext({});
-vm.runInContext(fs.readFileSync(path.join(root, 'html-escape.js'), 'utf8'), browser);
+vm.runInContext(fs.readFileSync(path.join(root, 'shared/html-escape.js'), 'utf8'), browser);
 vm.runInContext(fs.readFileSync(path.join(root, 'us-denominations/view.js'), 'utf8'), browser);
 for (const helpers of [htmlEscape, browser.HTMLEscape]) {
-    assert.equal(helpers.esc(`<&>"' &amp;`), '&lt;&amp;&gt;&quot;&#39; &amp;amp;');
-    assert.equal(helpers.escReader(`<&>"' &amp;`), '&lt;&amp;>&quot;\' &amp;amp;');
-    assert.deepEqual([null, undefined, 0, false].map(helpers.esc), ['null', 'undefined', '0', 'false']);
-    assert.deepEqual([null, undefined, 0, false].map(helpers.escNullable), ['', '', '0', 'false']);
-    assert.equal(helpers.esc('Plain text'), 'Plain text');
+  assert.equal(helpers.esc(`<&>"' &amp;`), '&lt;&amp;&gt;&quot;&#39; &amp;amp;');
+  assert.equal(helpers.escReader(`<&>"' &amp;`), "&lt;&amp;>&quot;' &amp;amp;");
+  assert.deepEqual([null, undefined, 0, false].map(helpers.esc), ['null', 'undefined', '0', 'false']);
+  assert.deepEqual([null, undefined, 0, false].map(helpers.escNullable), ['', '', '0', 'false']);
+  assert.equal(helpers.esc('Plain text'), 'Plain text');
 }
-if(path.dirname(fixtures)!==path.join(root,'.tmp')||path.basename(fixtures)!=='build-guard-checks'||(fs.existsSync(fixtures)&&fs.lstatSync(fixtures).isSymbolicLink()))throw Error('Unsafe fixture path');
-fs.rmSync(fixtures,{recursive:true,force:true});fs.mkdirSync(fixtures,{recursive:true});
-function run(script,arg){return spawnSync(process.execPath,[path.join(__dirname,script),arg],{encoding:'utf8'});}
-const data={nodes:[{id:'a',name:'Fixture',start_year:1600,citations:['missing']}],edges:[{id:'bad',from_id:'a',to_id:'absent'}],events:[],sources:[],citations:[]};
-const file=path.join(fixtures,'bad-data.js');fs.writeFileSync(file,'window.CHURCHTREE_DATA='+JSON.stringify(data)+';');
-const bad=run('validate-data.cjs',file);assert.notEqual(bad.status,0);assert.match(bad.stderr,/Dangling edge/);assert.match(bad.stderr,/Unresolved citation/);
-const site=path.join(fixtures,'site');fs.mkdirSync(site);fs.writeFileSync(path.join(site,'CNAME'),'main-branch.com\n');fs.writeFileSync(path.join(site,'index.html'),'<link rel="stylesheet" href="missing.css">');
-const missing=run('verify-site.cjs',site);assert.notEqual(missing.status,0);assert.match(missing.stderr,/missing missing.css/);
-fs.writeFileSync(path.join(site,'missing.css'),'');assert.equal(run('verify-site.cjs',site).status,0);
-fs.mkdirSync(path.join(site,'scripts'));const exposed=run('verify-site.cjs',site);assert.notEqual(exposed.status,0);assert.match(exposed.stderr,/Development files must not be published/);
-const buildCountry = require('./build-country-history.cjs');
-const country = {...require('../site.config.json').countryHistories[0], path: 'fixture-history/', title: 'Fixture <country> & "$&"', searchPlaceholder: 'Try "fixture" <search>'};
+if (
+  path.dirname(fixtures) !== path.join(root, '.tmp') ||
+  path.basename(fixtures) !== 'build-guard-checks' ||
+  (fs.existsSync(fixtures) && fs.lstatSync(fixtures).isSymbolicLink())
+)
+  throw Error('Unsafe fixture path');
+fs.rmSync(fixtures, { recursive: true, force: true });
+fs.mkdirSync(fixtures, { recursive: true });
+function run(script, arg) {
+  return spawnSync(process.execPath, [path.join(__dirname, script), arg], { encoding: 'utf8' });
+}
+const data = {
+  nodes: [{ id: 'a', name: 'Fixture', start_year: 1600, citations: ['missing'] }],
+  edges: [{ id: 'bad', from_id: 'a', to_id: 'absent' }],
+  events: [],
+  sources: [],
+  citations: [],
+};
+const file = path.join(fixtures, 'bad-data.js');
+fs.writeFileSync(file, 'window.CHURCHTREE_DATA=' + JSON.stringify(data) + ';');
+const bad = run('validate-data.cjs', file);
+assert.notEqual(bad.status, 0);
+assert.match(bad.stderr, /Dangling edge/);
+assert.match(bad.stderr, /Unresolved citation/);
+const site = path.join(fixtures, 'site');
+fs.mkdirSync(site);
+fs.writeFileSync(path.join(site, 'CNAME'), 'main-branch.com\n');
+fs.writeFileSync(path.join(site, 'index.html'), '<link rel="stylesheet" href="missing.css">');
+const missing = run('verify-site.cjs', site);
+assert.notEqual(missing.status, 0);
+assert.match(missing.stderr, /missing missing.css/);
+fs.writeFileSync(path.join(site, 'missing.css'), '');
+assert.equal(run('verify-site.cjs', site).status, 0);
+fs.mkdirSync(path.join(site, 'scripts'));
+const exposed = run('verify-site.cjs', site);
+assert.notEqual(exposed.status, 0);
+assert.match(exposed.stderr, /Development files must not be published/);
+const buildCountry = require('../country-history/build.cjs');
+const country = {
+  ...require('../site.config.json').countryHistories[0],
+  path: 'fixture-history/',
+  title: 'Fixture <country> & "$&"',
+  searchPlaceholder: 'Try "fixture" <search>',
+};
 const directory = path.join(fixtures, country.path);
 fs.mkdirSync(directory);
 fs.copyFileSync(path.join(root, 'china-history/data.cjs'), path.join(directory, 'data.cjs'));
 for (const name of ['reading.cjs', 'observations.cjs'])
-    fs.copyFileSync(path.join(root, 'china-history', name), path.join(directory, name));
-const {data: countryData} = buildCountry(country, {root: fixtures, domain: 'fixture.example'});
+  fs.copyFileSync(path.join(root, 'china-history', name), path.join(directory, name));
+fs.mkdirSync(path.join(fixtures, 'country-history'));
+fs.copyFileSync(path.join(root, 'country-history/records.cjs'), path.join(fixtures, 'country-history/records.cjs'));
+const { data: countryData } = buildCountry(country, { root: fixtures, domain: 'fixture.example' });
 function assertCompactBundle(file, name, expected) {
-    const text = fs.readFileSync(file, 'utf8');
-    const payload = text.slice(text.indexOf(' = ') + 3).trim().replace(/;$/, '');
-    assert(!/[\r\n\t]/.test(payload), 'Bundle payload must not contain indentation or line breaks');
-    assert.equal(payload, JSON.stringify(JSON.parse(payload)).replace(/</g, '\\u003c'));
-    const context = {window: {}};
-    vm.runInNewContext(text, context);
-    assert.deepEqual(JSON.parse(JSON.stringify(context.window[name])), JSON.parse(JSON.stringify(expected)));
+  const text = fs.readFileSync(file, 'utf8');
+  const payload = text
+    .slice(text.indexOf(' = ') + 3)
+    .trim()
+    .replace(/;$/, '');
+  assert(!/[\r\n\t]/.test(payload), 'Bundle payload must not contain indentation or line breaks');
+  assert.equal(payload, JSON.stringify(JSON.parse(payload)).replace(/</g, '\\u003c'));
+  const context = { window: {} };
+  vm.runInNewContext(text, context);
+  assert.deepEqual(JSON.parse(JSON.stringify(context.window[name])), JSON.parse(JSON.stringify(expected)));
 }
 assertCompactBundle(path.join(directory, 'public-data.js'), 'COUNTRY_HISTORY_DATA', countryData);
 const generated = fs.readFileSync(path.join(directory, 'index.html'), 'utf8');
@@ -47,75 +132,122 @@ assert(generated.includes('placeholder="Try &quot;fixture&quot; &lt;search&gt;"'
 assert(generated.includes('https://fixture.example/fixture-history/'));
 assert(generated.includes('../country-history/controller.js'));
 assert(!generated.includes('{{'));
-assert.throws(() => buildCountry({...country, path: '../escape/'}, {root: fixtures}), /Invalid country path/);
-assert.throws(() => buildCountry({...country, lastVerified: '2024-02-30'}, {root: fixtures}));
-assert.throws(() => buildCountry({...country, pageDescription: ''}, {root: fixtures}), /Missing country pageDescription/);
+assert.throws(() => buildCountry({ ...country, path: '../escape/' }, { root: fixtures }), /Invalid country path/);
+assert.throws(() => buildCountry({ ...country, lastVerified: '2024-02-30' }, { root: fixtures }));
+assert.throws(
+  () => buildCountry({ ...country, pageDescription: '' }, { root: fixtures }),
+  /Missing country pageDescription/,
+);
 const fixtureScripts = path.join(fixtures, 'scripts');
 fs.mkdirSync(fixtureScripts);
 fs.copyFileSync(path.join(__dirname, 'build-site.cjs'), path.join(fixtureScripts, 'build-site.cjs'));
-fs.writeFileSync(path.join(fixtureScripts, 'page-shell.cjs'), `module.exports = require(${JSON.stringify(path.join(__dirname, 'page-shell.cjs'))});`);
-for (const script of ['scripts/build-home.cjs', 'scripts/build-fire.cjs', 'westminster/build.cjs', 'scripts/build-catechisms.cjs', 'us-denominations/build.cjs']) {
-    fs.mkdirSync(path.dirname(path.join(fixtures, script)), {recursive: true});
-    fs.writeFileSync(path.join(fixtures, script), '');
+for (const name of ['content-release.cjs', 'validate-data.cjs'])
+  fs.copyFileSync(path.join(__dirname, name), path.join(fixtureScripts, name));
+fs.mkdirSync(path.join(fixtures, 'shared'), { recursive: true });
+fs.copyFileSync(path.join(root, 'shared', 'search-normalize.js'), path.join(fixtures, 'shared', 'search-normalize.js'));
+for (const route of ['wcf', 'wsc', 'wlc'])
+  fs.mkdirSync(path.join(fixtures, '.tmp', 'content', 'readers', route), { recursive: true });
+fs.writeFileSync(
+  path.join(fixtureScripts, 'page-shell.cjs'),
+  `module.exports = require(${JSON.stringify(path.join(__dirname, 'page-shell.cjs'))});`,
+);
+for (const script of [
+  'scripts/build-home.cjs',
+  'word-made-fire/build.cjs',
+  'westminster/build.cjs',
+  'westminster/build-catechisms.cjs',
+  'us-denominations/build.cjs',
+  'prayer-globe/build.cjs',
+]) {
+  fs.mkdirSync(path.dirname(path.join(fixtures, script)), { recursive: true });
+  fs.writeFileSync(path.join(fixtures, script), '');
 }
-fs.writeFileSync(path.join(fixtureScripts, 'build-country-history.cjs'),
-    `const build = require(${JSON.stringify(path.join(__dirname, 'build-country-history.cjs'))});
+fs.writeFileSync(
+  path.join(fixtures, 'country-history/build.cjs'),
+  `const build = require(${JSON.stringify(path.join(root, 'country-history/build.cjs'))});
 const config = require('../site.config.json');
-for (const country of config.countryHistories) build(country, {root: require('path').resolve(__dirname, '..'), domain: config.domain});`);
-fs.mkdirSync(path.join(fixtures, 'data/common'), {recursive: true});
+for (const country of config.countryHistories) build(country, {root: require('path').resolve(__dirname, '..'), domain: config.domain});`,
+);
+fs.mkdirSync(path.join(fixtures, 'data/common'), { recursive: true });
 fs.mkdirSync(path.join(fixtures, 'data/sets'));
 for (const type of ['sources', 'citations']) fs.writeFileSync(path.join(fixtures, 'data/common', type + '.json'), '[]');
 const fixtureSet = path.join(fixtures, 'data/sets/fixture');
 fs.mkdirSync(fixtureSet);
-const fixtureNodes = [{id: 'fixture', name: 'Keep  double spaces\nand a newline', start_year: 1600}];
+const fixtureNodes = [{ id: 'fixture', name: 'Keep  double spaces\nand a newline', start_year: 1600 }];
 fs.writeFileSync(path.join(fixtureSet, 'nodes.json'), JSON.stringify(fixtureNodes));
 fs.writeFileSync(path.join(fixtureSet, 'edges.json'), '[]');
 const assets = [...generated.matchAll(/\b(?:src|href)="([^"]+\.(?:js|css|svg))"/g)]
-    .map(match => match[1]).filter(url => !/^https?:/.test(url))
-    .map(url => path.relative(fixtures, path.resolve(directory, url)).split(path.sep).join('/'));
-for (const name of [...assets, 'theme-controls.css', 'assets/brand/logos/main-branch.svg']) {
-    if (name === country.path + 'public-data.js') continue;
-    const file = path.join(fixtures, name);
-    fs.mkdirSync(path.dirname(file), {recursive: true});
-    fs.writeFileSync(file, '');
+  .map((match) => match[1])
+  .filter((url) => !/^https?:/.test(url))
+  .map((url) => path.relative(fixtures, path.resolve(directory, url)).split(path.sep).join('/'));
+for (const name of [...assets, 'shared/theme-controls.css', 'assets/brand/logos/main-branch.svg']) {
+  if (name === country.path + 'public-data.js') continue;
+  const file = path.join(fixtures, name);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, '');
 }
-fs.writeFileSync(path.join(fixtures, 'theme.css'), '@import url("theme-controls.css");');
-fs.writeFileSync(path.join(fixtures, 'site.config.json'), JSON.stringify({
-    domain: 'fixture.example', publicDirectories: ['assets'], publicExtensions: ['.html', '.js', '.css', '.svg'],
-    publicFiles: assets.filter(name => name.startsWith('country-history/')), countryHistories: [country]
-}));
-const registered = spawnSync(process.execPath, [path.join(fixtureScripts, 'build-site.cjs')], {encoding: 'utf8'});
+fs.writeFileSync(path.join(fixtures, 'shared/theme.css'), '@import url("theme-controls.css");');
+fs.writeFileSync(
+  path.join(fixtures, 'site.config.json'),
+  JSON.stringify({
+    domain: 'fixture.example',
+    publicDirectories: ['shared', 'assets'],
+    publicExtensions: ['.html', '.js', '.css', '.svg'],
+    publicFiles: assets.filter((name) => name.startsWith('country-history/')),
+    countryHistories: [country],
+  }),
+);
+const registered = spawnSync(process.execPath, [path.join(fixtureScripts, 'build-site.cjs')], { encoding: 'utf8' });
 assert.equal(registered.status, 0, registered.stderr);
 const publishedHTML = fs.readFileSync(path.join(fixtures, 'dist', country.path, 'index.html'), 'utf8');
 assert.equal(publishedHTML.replace(/\?v=[a-f0-9]{64}/g, ''), generated);
-assertCompactBundle(path.join(fixtures, 'dist/data/data.js'), 'CHURCHTREE_DATA',
-    {nodes: fixtureNodes, edges: [], events: [], sources: [], citations: []});
-const assetFile = path.join(fixtures, 'theme-controls.css');
-const firstVersion = asset('theme-controls.css?mode=dark#controls', fixtures, fixtures);
+const fixtureRelease = JSON.parse(fs.readFileSync(path.join(fixtures, '.tmp', 'content', 'release.json'), 'utf8'));
+assertCompactBundle(path.join(fixtures, 'dist/data/data.js'), 'CHURCHTREE_DATA', {
+  ...fixtureRelease.graph,
+  release: fixtureRelease.release,
+  events: [],
+  sources: [],
+  citations: [],
+});
+const assetFile = path.join(fixtures, 'shared/theme-controls.css');
+const firstVersion = asset('shared/theme-controls.css?mode=dark#controls', fixtures, fixtures);
 assert.equal(asset(firstVersion, fixtures, fixtures), firstVersion, 'Versioning is idempotent');
 fs.writeFileSync(assetFile, 'body { color: red; }');
-assert.notEqual(asset('theme-controls.css?mode=dark#controls', fixtures, fixtures), firstVersion, 'Changed bytes change the version');
+assert.notEqual(
+  asset('shared/theme-controls.css?mode=dark#controls', fixtures, fixtures),
+  firstVersion,
+  'Changed bytes change the version',
+);
 assert.match(firstVersion, /\?mode=dark&v=[a-f0-9]{64}#controls$/);
 for (const url of ['https://cdn.example/a.js', '//cdn.example/a.css', 'data:image/png;base64,abc', '#graph', '../wcf/'])
-    assert.equal(asset(url, fixtures, fixtures), url);
+  assert.equal(asset(url, fixtures, fixtures), url);
 assert.throws(() => asset('missing.js', fixtures, fixtures), /ENOENT/);
 assert.throws(() => asset('../escape.js', fixtures, fixtures), /Asset escapes site/);
 function checkVersions(directory, siteRoot = directory) {
-    for (const entry of fs.readdirSync(directory, {withFileTypes: true})) {
-        const file = path.join(directory, entry.name);
-        if (entry.isDirectory()) { checkVersions(file, siteRoot); continue; }
-        if (!/\.(?:html|css)$/.test(file)) continue;
-        const text = fs.readFileSync(file, 'utf8');
-        const refs = file.endsWith('.html') ? [...text.matchAll(/\b(?:src|href|poster|data-layers)=["']([^"']+)["']/g)] :
-            [...text.matchAll(/url\(\s*["']?([^"')\s]+)["']?\s*\)/g)];
-        for (const [, ref] of refs) {
-            if (/^(?:[a-z][\w+.-]*:|\/\/|#)/i.test(ref)) continue;
-            const url = new URL(ref.replaceAll('&amp;', '&'), 'https://fixture.example/' + path.relative(siteRoot, file).split(path.sep).join('/'));
-            if (!/\.(?:css|js|json|svg|png|jpe?g|webp|gif|ico|avif|woff2?)$/i.test(url.pathname)) continue;
-            const expected = createHash('sha256').update(fs.readFileSync(path.join(siteRoot, decodeURIComponent(url.pathname)))).digest('hex');
-            assert.deepEqual(url.searchParams.getAll('v'), [expected], path.relative(siteRoot, file) + ': ' + ref);
-        }
+  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+    const file = path.join(directory, entry.name);
+    if (entry.isDirectory()) {
+      checkVersions(file, siteRoot);
+      continue;
     }
+    if (!/\.(?:html|css)$/.test(file)) continue;
+    const text = fs.readFileSync(file, 'utf8');
+    const refs = file.endsWith('.html')
+      ? [...text.matchAll(/\b(?:src|data-src|href|poster|data-layers)=["']([^"']+)["']/g)]
+      : [...text.matchAll(/url\(\s*["']?([^"')\s]+)["']?\s*\)/g)];
+    for (const [, ref] of refs) {
+      if (/^(?:[a-z][\w+.-]*:|\/\/|#)/i.test(ref)) continue;
+      const url = new URL(
+        ref.replaceAll('&amp;', '&'),
+        'https://fixture.example/' + path.relative(siteRoot, file).split(path.sep).join('/'),
+      );
+      if (!/\.(?:css|js|json|svg|png|jpe?g|webp|gif|ico|avif|woff2?)$/i.test(url.pathname)) continue;
+      const expected = createHash('sha256')
+        .update(fs.readFileSync(path.join(siteRoot, decodeURIComponent(url.pathname))))
+        .digest('hex');
+      assert.deepEqual(url.searchParams.getAll('v'), [expected], path.relative(siteRoot, file) + ': ' + ref);
+    }
+  }
 }
 checkVersions(path.join(fixtures, 'dist'));
 checkVersions(path.join(root, 'dist'));

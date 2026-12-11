@@ -3,7 +3,6 @@
     "id": "event-aelc-1976",
     "name": "AELC formed",
     "year": 1976,
-    "zoom_tier": "full",
     "description": "AELC formed in 1976 after separating from the LCMS.",
     "related_edge_ids": [
       "lcms-to-aelc-1976"
@@ -16,7 +15,6 @@
     "id": "event-elca-1987",
     "name": "ELCA begins operations after constituting convention",
     "year": 1988,
-    "zoom_tier": "full",
     "description": "ALC, LCA, and AELC constituted the ELCA in 1987; the new church began operations on January 1, 1988.",
     "related_edge_ids": [
       "alc-to-elca-1987",

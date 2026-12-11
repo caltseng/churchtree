@@ -12,6 +12,8 @@ rejects project repository/account Pages references anywhere in the text artifac
 source map references, and `.map` files. Run its regression cases with
 `node scripts/test-public-privacy.cjs`. Only the allowlisted `dist/` artifact is
 published; development docs, build scripts and Git metadata stay outside it.
+Shared runtime JS/CSS lives in the published `shared/` directory; the repository
+root publishes only the generated `index.html`, listed explicitly in `publicFiles`.
 
 Repository privacy is a separate decision. A private repository can serve a public
 Pages website with GitHub Pro or an eligible organization plan. GitHub Free only
@@ -24,20 +26,21 @@ assets, the hosting identity in DNS/HTTP, or copies and forks made while public.
 Never place secrets or private research in the publishable artifact. Removing
 backlinks reduces casual discovery; it does not provide anonymity or access control.
 
-The China timeline publishes only `china-history/index.html`, `history.css`,
-`controller.js` and `public-data.js`. Its canonical editorial input, H/C research
+The China timeline publishes only its generated `china-history/index.html` and
+`public-data.js`, plus the shared `country-history/` `controller.js`,
+`history.css` and `reading.css`. Its canonical editorial input, H/C research
 crosswalks, held-record ledger, template, validator and tests are not public files.
 The approved projection contains original summaries, critical caveats, source
 metadata and passage locators, not the staged research packet or copied media.
-China's Era navigator additionally uses shared `country-history/reading.css`,
-public chapter metadata and sourced observation HTML. Its `reading.cjs`,
-`observations.cjs` inputs and the shared `scripts/validate-reading.cjs` validator
+China's Era navigator additionally uses public chapter metadata and sourced
+observation HTML. Its `reading.cjs`,
+`observations.cjs` inputs and the shared `country-history/validate-reading.cjs` validator
 are not published.
 `npm run test:countries` checks this route-specific boundary as well as data isolation
 from the denomination explorer.
 
 The Cambodia route adds only `cambodia-history/index.html` and `public-data.js`
-to this explicit allowlist, reusing China's public controller/CSS. Its seven-file
+to this explicit allowlist, reusing the shared `country-history/` controller/CSS. Its seven-file
 research packet, editorial data, KH crosswalks, held ledger, template, builders
 and tests remain outside the artifact. `npm run test:countries` checks projection,
 research roster dispositions, citation links, no-JS fallback and data isolation.
@@ -46,7 +49,7 @@ the country registry does not recursively expose country folders.
 
 Thailand likewise adds only `thailand-history/index.html` and `public-data.js`,
 sharing the same renderer/assets. Its seven research documents, H/C crosswalks,
-four held rows, downloaded research sources and builder/test inputs remain
+five held rows, downloaded research sources and builder/test inputs remain
 outside `dist/`. `npm run test:countries` checks complete research-roster accounting,
 claim locators, public projection and source-linked fallback, alongside
 desktop, mobile portrait and short-landscape interactions.

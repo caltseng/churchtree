@@ -4,8 +4,8 @@ The standalone `/us-denominations/` route uses Pew Research Center's 2023-24
 Religious Landscape Study (RLS), published February 26, 2025. Estimates measure
 **adult self-identification**, not membership rolls, children or historical
 lineage. [`sources.json`](sources.json) records provenance and reuse decisions.
-The [route UI specification](../docs/us-denominations-spec.md#interaction-and-layout)
-owns interaction, URLs, chart behavior, accessibility and layout requirements.
+The [route specification](../docs/us-denominations-spec.md) owns intent, data
+caveats and non-goals.
 
 ## Offline commands
 
@@ -25,43 +25,14 @@ must remain offline. Ledgers resolve every cell's source title, panel/column/row
 or complete interactive path and each lens's subset mapping from the inputs,
 not a second copy of the values.
 
-## Inputs and API
+## Inputs
 
-| File | Contract |
-| --- | --- |
-| `sources.json` | Study, field period, geography, denominators, metrics, revisions/hashes, locators, reuse notices, precedence decisions and omissions. |
-| `affiliation.json` | Stable IDs, source/display labels, kind, classification scope, exact published string, status, precision and source row/path. |
-| `attendance.json` | Independent monthly in-person NETs; each `populationId` identifies respondents, not an affiliation-tree child. |
-| `demographics.json` | Broad affiliations within twelve populations, exact cells, subgroup denominators, definitions, nonresponse/uncertainty and renewed review/reuse record. |
-| `demographics.cjs` | Offline validation, intentional public projection and demographic ledger; no national substitution. |
-| `hierarchies.json` | Two trees referencing shared records, sourced subset edges and lens-specific panels. Absent panels are leaves; `coverage: selected` means **Published detail**, not closed totals. |
-| `data.cjs` | Authoritative CommonJS build-time loader, validation and pure helpers; no controller or requests. |
-| `view.js` | Pure CommonJS/browser presentation module shared by generator and controller. |
-| `controller.js`, `build.cjs` | Offline progressive enhancement and deterministic route generation. |
-
-`loadData()` validates inputs. `records(data)` and `getRecord(data, id)` resolve
-inherited `seriesId` into `series` (metric/denominator), `study`
-(wave/geography/population/field period) and `checkedDate`. Metadata is stored
-once; record IDs also identify groups.
-
-`getChildren(data, lens, id)` ranks numeric estimates descending, then thresholds,
-suppressed and unavailable rows, with ASCII-ID ties; source order is unchanged.
-`getAncestors(data, lens, id)` returns root-to-parent IDs. Both reject IDs outside
-the lens; the controller normalizes state first.
-
-`presentation(data, id)` exposes exact `valueText`, nullable `barValue`,
-denominator/population labels and resolved source. Plot only numeric
-`barValue !== null`; thresholds are not bounds-as-values or zero. Missing rows
-have reasons. The population root has no affiliation estimate. Affiliation
-denominators remain national; attendance uses adults in each named group, with
-all-U.S. adults identified explicitly.
-
-`deriveShare(data, lens, childId, parentId)` returns `null` or an approximate
-whole-percent conditional value with denominator, input IDs, formula and rounding
-disclosure. It requires an actual ancestor and compatible numeric national
-affiliation series. Whole-percent cells below 10%, thresholds, missing values,
-attendance and unrelated groups are excluded. SBC within Baptist is about 37%
-(4.4 / 12.0 * 100), never a replacement for **4.4% of U.S. adults**.
+Curated inputs are `sources.json` (provenance, revisions, locators, reuse and
+precedence decisions), `affiliation.json`, `attendance.json`, `demographics.json`
+and `hierarchies.json` (two lenses over shared records; `coverage: selected`
+means **Published detail**). [`data.cjs`](data.cjs) and
+[`demographics.cjs`](demographics.cjs) validate them and expose the build-time
+helpers; read them for the API.
 
 ## Source reconciliation
 

@@ -4,7 +4,6 @@
     "name": "Split over slavery",
     "from_id": "methodist-episcopal-church",
     "to_id": "methodist-episcopal-church-south",
-    "zoom_tier": "full",
     "type": "split",
     "year": 1845,
     "reasons": [
@@ -86,7 +85,6 @@
     "name": "Separation from MEC",
     "from_id": "methodist-episcopal-church",
     "to_id": "methodist-protestant-church",
-    "zoom_tier": "full",
     "type": "split",
     "year": 1828,
     "reasons": [
@@ -171,7 +169,6 @@
     "name": "Reunion into Methodist Church",
     "from_id": "methodist-episcopal-church",
     "to_id": "methodist-church",
-    "zoom_tier": "full",
     "type": "merge",
     "year": 1939,
     "reasons": [
@@ -244,7 +241,6 @@
     "name": "Reunion into Methodist Church",
     "from_id": "methodist-episcopal-church-south",
     "to_id": "methodist-church",
-    "zoom_tier": "full",
     "type": "merge",
     "year": 1939,
     "reasons": [
@@ -317,7 +313,6 @@
     "name": "Reunion into Methodist Church",
     "from_id": "methodist-protestant-church",
     "to_id": "methodist-church",
-    "zoom_tier": "full",
     "type": "merge",
     "year": 1939,
     "reasons": [
@@ -390,7 +385,6 @@
     "name": "Merger into United Methodist Church",
     "from_id": "methodist-church",
     "to_id": "united-methodist-church",
-    "zoom_tier": "full",
     "type": "merge",
     "year": 1968,
     "reasons": [
@@ -501,7 +495,6 @@
     "name": "Merger into United Methodist Church",
     "from_id": "evangelical-united-brethren-church",
     "to_id": "united-methodist-church",
-    "zoom_tier": "full",
     "type": "merge",
     "year": 1968,
     "reasons": [

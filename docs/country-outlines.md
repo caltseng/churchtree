@@ -23,14 +23,15 @@ Download that versioned GeoJSON outside the repository. Add the country's
 `outline` identifier to its existing registry entry, then run:
 
 ```sh
-node scripts/country-outlines.cjs --import <downloaded-geojson>
+node country-history/outlines.cjs --import <downloaded-geojson>
 npm run build
 ```
 
-Commit the subset and generated `global-church/index.html` alongside source edits.
+Commit the `data/country-outlines.geojson` subset alongside source edits; the
+generated `global-church/index.html` is ignored.
 Do not add unavailable destinations just because source geometry exists.
 
-`scripts/country-outlines.cjs` uses a local equirectangular projection with the
+`country-history/outlines.cjs` uses a local equirectangular projection with the
 standard parallel at the midpoint of each geometry's latitude bounds. Longitude
 is multiplied by the cosine of that latitude; latitude is inverted for SVG.
 All polygons, islands and interior rings are retained, uniformly fitted into a

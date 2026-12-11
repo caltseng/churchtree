@@ -1,7 +1,7 @@
 # Research-to-timeline handoff
 
 This assignment separately authorizes public selection, unlike the default
-research-only [skill](../../../.github/skills/country-church-history/SKILL.md).
+research-only [skill](../../../.agents/skills/country-church-history/SKILL.md).
 Use the [coverage standard](../../spec/historical-coverage-standard.md),
 [audit checklist](../../spec/data-audit-checklist.md) and
 [data model](../../architecture/data-model.md). Writer review is not the
@@ -47,7 +47,7 @@ renderer mode. All original stable public IDs remain.
 
 ## Model, build and UX contract
 
-The route uses Cambodia's shared `scripts/build-country-history.cjs` and country
+The route uses Cambodia's shared `country-history/build.cjs` and country
 registry/selector, not a second country-selection pattern. It reuses the China
 controller/CSS and established shared timeline model/layouts.
 China's public slugs and independent denomination dataset remain unchanged.
@@ -80,7 +80,7 @@ Run repository build/check/tests in the provisioned checks environment, then
 desktop, narrow mobile portrait and short landscape in vertical/horizontal
 modes, with keyboard selection, details/focus return, deep links, filters,
 resize/range retention, fallback text and public privacy. Commit generator
-inputs and tracked output together. Record actual results in the PR; do not
+inputs, not generated pages. Record actual results in the PR; do not
 equate automation with historical review.
 
 Remaining priority A claims are qualified or held, not smuggled into structural

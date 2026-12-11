@@ -1,138 +1,190 @@
 # Word Made Fire catalog editing
 
 Edit `word-made-fire/data.cjs`, not generated pages or bundles. For creating
-lyrics and style prompts, use the [Word Made Fire skill](../.github/skills/word-made-fire/SKILL.md).
+lyrics and style prompts, use the [Word Made Fire skill](../.agents/skills/word-made-fire/SKILL.md).
+To sync with the Suno Bible playlist (add new recordings, remove absent ones),
+follow the [playlist refresh skill](../.agents/skills/word-made-fire-playlist-refresh/SKILL.md).
+For music and lyric videos, follow the
+[video production guide](word-made-fire-video-production.md).
 
-## Add or correct a recording
+## Add or correct a song
 
 1. Check the actual public recording and the approved
    [Bible playlist](https://suno.com/playlist/b184ad9d-0841-4a49-822f-9f94f06e2706).
    Record the exact Suno UUID, title and public style labels. A replacement UUID
-   is a different inventory entry, not a same-ID rename; absence from the playlist
-   does not establish deletion from Suno. The catalog is a local snapshot, not an
-   automatic sync.
-   Detailed `mappingEvidence` remains editorial provenance; listening notes use
-   plain passage/recording qualifications rather than exposing intake terminology.
-2. Update the song's `references` and `styles` only from confirmed evidence.
-   Use empty arrays for unknown values. References use the full canonical `book`
-   name, positive `chapter`, and inclusive positive verse `start`/`end`; use
-   `null` for both verse bounds for a chapter-only reference. Multiple passages
-   and styles are supported. Book names, abbreviations and search aliases belong
-   in `word-made-fire/books.js`.
-3. Keep the owner production brief and `requests` separate from public `songs`.
-   Preserve `requestId` and `mappingEvidence` for a supported association.
-   A request's translation or musical inspiration does not verify the recording's
-   wording, edition or public genre. Ambiguous passage-only mappings require
-   explicit evidence; do not invent tracks for unmatched requests.
-4. Update verification comments, `verifiedOn` and UTC `verifiedAt` after checking
-   the source. Keep precise song links and correction evidence in the editorial
-   input. Do not copy lyrics, Scripture text, audio or account data into the catalog.
-5. Import a reviewed export snapshot in `word-made-fire/playback.json` and keep
-   its UUIDs, titles and associated references in exact correspondence with the
-   editorial songs. The builder validates a one-to-one inventory and derives
-   Suno source and GCS playback URLs from each UUID. Do not add audio bytes,
-   credentials, iframe markup or arbitrary playback URLs. The historical `embed`
-   flags are retained only as rollback metadata; the direct player ignores them.
-   The build never fetches the remote manifest.
+   is a different entry, not a rename. The playlist is authoritative: a catalog
+   UUID absent from a complete playlist listing is removed (owner decision,
+   2026-12-05), with its bucket objects retained for rollback. Syncs are run
+   manually, not automatically.
+2. Set `references` and `styles` only from confirmed evidence; use empty arrays
+   for unknown values. A reference has the full canonical `book` name, a positive
+   `chapter` and inclusive positive verse `start`/`end` (both `null` for a whole
+   chapter). Book names, abbreviations and search aliases live in
+   `word-made-fire/books.js`.
+3. Keep `requests` separate from public `songs`. Preserve `requestId` and
+   `mappingEvidence` for a supported association. A request's translation or
+   inspiration does not verify the recording's wording or genre; do not invent
+   tracks for unmatched requests.
+4. Keep source links and correction evidence in the editorial input. Do not copy
+   lyrics, Scripture text, audio or account data into the catalog.
+5. Add the reviewed export entry (UUID, original title, bytes, SHA-256, storage
+   generation and audio properties) to `word-made-fire/playback.json`, keeping
+   its UUIDs in exact one-to-one correspondence with the editorial songs.
+   Current titles and references belong only in `data.cjs`. The builder derives Suno source and
+   playback URLs from each UUID; do not add audio bytes, credentials, iframe
+   markup or arbitrary playback URLs.
 
-## Source artwork
+## Artwork
 
-Check that recording's actual public metadata rather than guessing from a nearby
-playlist row. For the owner's approved covers, save the original source JPEG
-bytes at `assets/word-made-fire/UUID.jpeg`; set `artwork` to the exact source URL,
-UTC retrieval time and SHA-256. Update the file and digest together. Do not
-generate, recompress or substitute artwork, or infer a general Suno artwork license.
-The source title link provides the recording's credit.
+Use the recording's actual public metadata, not a nearby playlist row. Save the
+original source JPEG at `assets/word-made-fire/UUID.jpeg` and set `artwork` to
+the exact source URL, source notes and SHA-256; update file and digest together.
+Do not generate, recompress or substitute artwork, or infer a general Suno
+artwork license. For asset-ID (`image_large_ast_...`) URLs, also set
+`sourceSongUrl` to the song page whose metadata identifies that image.
 
-The builder checks UUID correspondence and local bytes before publishing
-content-versioned image URLs. Builds use local originals, not live Suno requests.
-If source artwork is genuinely unavailable, use `artwork: null` with explicit
-`artworkGap` evidence. Only that documented gap permits the branded fallback and
-visible "Suno artwork unavailable" label; missing files and digest mismatches fail.
+If artwork is genuinely unavailable, use `artwork: null` with explicit
+`artworkGap` evidence; only that permits the branded fallback. Missing files and
+digest mismatches fail the build.
 
-## Rebuild and inspect
+After changing originals, run `node word-made-fire/prepare-images.cjs` and commit
+the optimized covers and `optimized/manifest.json` with the originals.
 
-Run `npm run build`, `npm run check`, `npm run test:fire` and
-`npm run test:fire-motion`. The added Emberline/mobile checks run separately
-with their own 30-second CI gate; the original Fire 30-second and core
-110-second limits and all behavioral checks remain in place. These different
-suite scopes are not comparable to the earlier combined-suite timings.
-Inspect the generated
-`dist/word-made-fire/` page at desktop and mobile sizes, including keyboard focus,
-book/reference/style filters, empty/reset states, artwork notes, reduced motion
-and shared playback, seeking, navigation, volume, failure/retry and filtering
-during playback. Counts come from actual song references, not requests.
-Commit source inputs and builders, not ignored `dist/` output.
+## Hosting
 
-Build-time validation rejects malformed or duplicate IDs, unsafe URLs, invalid
-references, ambiguous mappings and broken artwork provenance. The browser suite
-uses local media fixtures; it does not prove live GCS availability.
-For fresh-context real-media checks, run `FIRE_REAL_MEDIA=1 npm run test:fire`
-(set the environment variable using your shell's syntax). This exercises the
-first mouse, keyboard and touch gesture without browser muting or autoplay
-overrides, and verifies advancing media time, switching, ordered ended
-advancement and shuffled navigation. Set `FIRE_PUBLIC_BASE=https://main-branch.com`
-as well to verify the published page instead of the local build.
+Public MP3s live in Google Cloud project `stoked-516418`, bucket
+`stoked-516418-word-made-fire-media`, at `songs/UUID/audio.mp3`. Title changes
+never change identity or paths. The page plays them through one shared HTML audio
+element; it needs no CORS change, proxy, backend or credentials. Only public
+playback copies belong in the bucket; keep masters and all audio outside Git.
+Do not expand cloud permissions.
 
-## Direct playback and hosting
+The `playback.json` `sourceReceipt` pins the byte-exact original export receipt in
+`word-made-fire/source-export-20261201.receipt`, which the builder verifies
+offline. The build never fetches remote manifests or live Suno images.
 
-The [migration plan](../plans/word-made-fire-direct-player.md) records cutover,
-rollback and rights boundaries. Public MP3s live in project `stoked-516418`,
-bucket `stoked-516418-word-made-fire-media`, Standard storage in `us-east1`.
-Paths are `songs/UUID/audio.mp3`; title changes never change identity or paths.
-The checked-in export manifest preserves source links, original/current titles,
-SHA-256, byte counts, storage generations, durations and dated verification receipts.
-It is a reviewed snapshot, not a runtime remote dependency.
+## Build and validate
 
-One page-global audio element uses `preload="none"` with no source or autoplay
-on initial load. Card Play selects and starts that song in a persistent dock;
-the active card and dock share play/pause state. Selecting another song replaces
-the same element's source, never adding another player. Closing liner notes,
-scrolling and filtering (including hiding the current song) leave playback alone.
-Play All starts the full library in catalog order. Shuffle starts a Fisher-Yates
-queue containing every song once, with no repeats before the queue ends.
-Previous/next and ended advancement follow the active queue and stop at its
-boundaries, regardless of filters. Selecting a different card restores catalog
-order starting at that song; toggling the current card preserves the queue.
-The dock identifies the queue mode and position. Both library actions and card
-selection call `play()` synchronously within the initiating gesture; playing
-state is confirmed by actual playback, not merely a pending play request.
-The dock shows artwork, title, passage reference, seek/elapsed/duration and
-volume/mute controls (subject to browser/device volume support). Its measured
-height reserves page space, including after responsive layout changes.
-On mobile, volume and labelled source-link icons share a row, with compact
-status/queue information below; short landscape uses two rows. All playback
-and source controls retain 44-pixel touch targets and visible keyboard focus.
-Desktop keeps its original source labels and layout. Resizing does not reset
-the shared audio or queue, and decorative layers add no layout height.
-At 360 pixels and below, the decorative cover thumbnail gives its space to
-the title and passage instead of shrinking the controls or clipping the text.
-Failures show an explicit status, Retry and MP3/Suno fallback links; these source
-links are also available while playing. Song-title Suno links remain available
-without JavaScript. Decorative motion does not claim playback state. Playback
-does not persist across document navigation.
+Run `npm run build`, `npm run check` and `npm run test:fire` (or the full
+`npm test`). Validation rejects malformed or duplicate IDs, unsafe URLs, invalid
+references, ambiguous mappings, inventory mismatches and broken artwork
+provenance. The browser suite uses local media fixtures;
+`npm run test:fire-real-media` checks live playback.
 
-The dock's Emberline is decorative: a fine orange/gold upper edge with small
-drifting points inside the bar, behind the existing controls. It shares the
-site motion scheduler, runs at most 30 fps with at most 110 points and a
-1920-by-512 backing canvas, and never analyzes audio. Only the shared audio's
-`playing` event enables motion; pending play, pause, waiting, seeking, ended,
-error and source changes stop it. Hidden documents freeze it, and reduced
-motion (including preference changes) uses a static edge and glow instead.
-Neither fallback nor decoration changes playback, queue state or controls.
+Inspect `dist/word-made-fire/` at desktop and mobile sizes, including filters,
+keyboard focus and playback. Commit source inputs and builders, not `dist/`.
 
-Plain cross-origin HTML audio needs no JavaScript fetch, CORS change, proxy,
-backend, Google login, API key or service-account credential. Do not expand
-cloud permissions. Only public playback copies belong in this bucket; keep
-private archives and masters separate and all audio outside Git. Paid billing
-has a $10/month alert at 50%, 90% and 100%, not a spending cap.
+## Optional videos
 
-The 2026-12-01 snapshot contains 14 real recordings, totaling 48,276,643 bytes.
-Thirteen retain owner-request passage associations, not verified transcripts.
-Take Up Your Cross has Matthew 16:24-26 explicitly identified in its public
-Suno lyrics; its translation remains unverified. Its exact-song public page
-identified the local source artwork and hip-hop / urban gospel / soul labels
-on 2026-12-01. Existing cleared covers remain unchanged; this follows the same
-owner-approved-cover provenance workflow, not a general artwork-license claim.
-Exports/checksums do not establish music, artwork or Scripture-translation rights.
+Audio remains the default. `word-made-fire/videos.json` is a separate
+editorial list: do not add rough studies, placeholder cloud URLs or
+unapproved media. Each entry adds one secondary Watch control to its song.
+Songs without an entry keep their existing audio-only controls.
+
+The six selected previews are 30-second passage/chorus excerpts, with lyric
+captions, from Heart of Flesh, Seek the Peace, Sow in Peace, Nothing Lacking,
+I Am Making Everything New and Worthy Is the Lamb (UUID ending `00b1ab22ca14`).
+They retain the recording's speed and use digest-pinned public MP4s and posters.
+The earlier 15-second studies remain inactive; their retained media objects are
+not production availability. Their local review demo is not the production
+catalog.
+
+The current revision groups each title and numeric Scripture reference into one
+two-line header with matching typography. Phrase-level captions were rechecked
+with local speech-model evidence; sustained-note boundaries remain approximate.
+This is not a claim of human listening review or exact karaoke synchronization.
+Replacements retain the same source-audio offsets and encoded audio packets;
+older media objects remain preserved but inactive.
+
+An entry has these fields:
+
+| Field | Required value |
+| --- | --- |
+| `songId` | Existing recording UUID; at most one video per song |
+| `kind` | `preview` for an excerpt; `full` only for the entire recording |
+| `src` | Actual public HTTPS MP4 URL under this song's existing bucket directory |
+| `poster` | Actual public HTTPS JPEG or WebP URL under the same directory |
+| `durationSeconds` | Measured positive duration, including fractional seconds |
+| `width`, `height` | Actual encoded pixel dimensions (positive integers) |
+| `reviewNotes` | Public provenance, recording match, and remaining rights or timing qualifications |
+| `credit` | Visible creator/publisher credit and any caveat needed to interpret the imagery |
+| `sourceAudioStartSeconds` | Nonnegative recording-relative excerpt offset; `0` for a full video |
+| `sourceUrl`, `licenseUrl` | Optional direct HTTPS footage source and reuse-terms links |
+
+`reviewNotes` is public supporting detail behind **Video info**, alongside the
+recording offset and source/license links. Do not put private paths or internal
+notes there. Creator credit stays visible next to the video. Preserve meaningful
+qualifications, including symbolic imagery and upscaled source resolution.
+
+Both URLs must use
+`https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/UUID/`,
+a lowercase alphanumeric/hyphen filename, and `?v=SHA256` containing the
+respective file's full lowercase SHA-256. Pin the actual delivered bytes, not a
+local master. Filenames may differ from the audio filename. The build validates
+metadata offline; it does not fetch files or establish publication approval.
+
+Supply **H.264/yuv420p + AAC MP4, fast-start**, and a separately exported poster
+with the same composition/aspect ratio. Portrait 1080x1920 (9:16) is the existing
+production default, not a player restriction: landscape also fits without
+cropping. A roughly 540x960 poster is sufficient for a portrait dialog; prefer
+a small delivery file. No video, audio or poster bytes belong in Git.
+The [production guide](word-made-fire-video-production.md) still governs creative,
+lyric/readability, watermark, timing and rights review. Burning in lyrics does
+not verify the transcript or translation.
+
+Before adding an entry, verify the hosted MP4/poster bytes and hashes, MP4
+Content-Type and byte-range seeking, poster readability, and actual playback.
+Use the existing public-media hosting approach; do not broaden permissions.
+There is no new backend, cloud provisioning or CORS requirement for this native
+video player. If the object is not publicly playable under the existing policy,
+leave the entry out and report the hosting blocker.
+
+Watch opens a native modal dialog with a labeled preview/full-video distinction.
+Opening pauses audio without changing its position, selection or queue. Video
+and poster resources are not attached until Watch; video uses `preload="none"`
+and starts only from its native Play control. Closing (including Escape) releases
+the video, returns focus to Watch and leaves audio paused for intentional resume.
+Starting either medium pauses the other. Errors are visible; close/reopen retries.
+
+Run `npm run build`, `npm run check` and `npm run test:fire`. The browser suite
+includes a silent synthetic portrait clip, desktop, narrow portrait and short
+landscape checks, keyboard focus/Escape, deferred requests, playback coordination
+and recovery. It does not publish or evaluate production creative assets.
+For local review after building, run:
+
+```sh
+node word-made-fire/test-videos.cjs --preview
+```
+
+Open the printed loopback URL. Only the first two songs get fixture controls
+(one preview, one full-video label); the visible demo banner and synthetic frames
+identify them as test media. The fixture exists only in memory on this local
+server, not in `dist/`, the production catalog, cloud storage or Git. Audio still
+uses the unchanged existing delivery URLs. Stop this server after review.
+
+## Download metadata
+
+`delivery.json` separately pins every published tagged copy and original
+hashes/bytes/generations. Embedded Title matches the current UUID's catalog/Suno
+title; Artist, Album and Album Artist are **Word Made Fire** (`TPE2` and
+`TXXX:ALBUMARTIST`). Post-ID3 audio bytes, durations, lyrics and embedded
+covers are unchanged; only the two obsolete cross covers use exact approved
+replacement JPEGs. Source exports and their historical receipt remain immutable;
+later owner exports are appended to `playback.json` and listed under
+`delivery.json` `additions`. Removed songs leave `songs` in `data.cjs`,
+`playback.json` and `delivery.json` and the published manifest, and are listed
+under `delivery.json` `removals` with their retained object generations.
+
+Player and Open MP3 URLs append `?v=<full delivery SHA-256>` to stable UUID paths
+to bypass cached originals. Publish reviewed bytes with fresh object/manifest
+generation fences and verify actual downloads before changing these references.
+Windows native tag reads, hashes, exact 206 ranges and muted browser seek/play
+evidence are recorded per UUID; muted checks are not acoustic listening.
+Rollback restores retained exact originals and before-manifest only against
+actual replacement generations, then coordinates reviewed website references.
+
+## Rights
+
+Exports and checksums do not establish music, artwork or Scripture-translation
+rights. Passage associations from owner requests are not verified transcripts.
 Check permissions separately before commercial publication.

@@ -47,11 +47,11 @@ and an exhaustive overseas Cambodian history are intentionally out of scope.
 | [Handoff](handoff.md) | Exact publication crosswalk, review and engineering boundary |
 | [Audit](audit.md) | Frozen independent answers, comparison, repairs and residual questions |
 
-This follows the [research skill](../../../.github/skills/country-church-history/SKILL.md),
+This follows the [research skill](../../../.agents/skills/country-church-history/SKILL.md),
 [coverage standard](../../spec/historical-coverage-standard.md),
 [audit checklist](../../spec/data-audit-checklist.md) and
-[second-timeline guide](../../second-historical-timeline.md).
-The [audit skill](../../../.github/skills/country-church-history-audit/SKILL.md)
+[country registry](../../architecture/README.md#country-registry).
+The [audit skill](../../../.agents/skills/country-church-history-audit/SKILL.md)
 was applied separately to Cambodia after the foundation merged, retaining
 external answers before packet reading. It is an independent-sequence writer
 audit, not external scholarly or Khmer-language expert approval.

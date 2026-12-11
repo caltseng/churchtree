@@ -1,0 +1,136 @@
+const { esc } = require('../shared/html-escape.js');
+const fs = require('node:fs');
+const path = require('node:path');
+const { createHash } = require('node:crypto');
+const catalog = require('./catalog.js');
+const imageManifest = require('../assets/word-made-fire/optimized/manifest.json');
+const shell = require('../scripts/page-shell.cjs');
+const videoCatalog = require('./videos.cjs');
+function bookTile(book, abbreviation, count) {
+  if (!abbreviation) throw Error('Missing book abbreviation: ' + book);
+  const countLabel = count ? count + (count === 1 ? ' song' : ' songs') : 'no songs';
+  const id = 'book-count-' + (book ? book.toLowerCase().replaceAll(' ', '-') : 'all');
+  return `<label class="book-tile" title="${esc(book || 'All books')} (${countLabel})">
+<input class="sr-only" type="radio" name="book" value="${esc(book)}" aria-label="${esc(book || 'All books')}" aria-describedby="${id}"${book && count === 0 ? ' disabled' : ''}${book ? '' : ' checked'}>
+<span class="book-tile-face"><span>${esc(abbreviation)}</span><span id="${id}" class="book-count"><span aria-hidden="true">${count}</span><span class="sr-only">${countLabel}</span></span></span></label>`;
+}
+module.exports = function buildFire(input) {
+  const receipt = input?.playback?.sourceReceipt;
+  if (
+    receipt?.file !== 'word-made-fire/source-export-20261201.receipt' ||
+    createHash('sha256')
+      .update(fs.readFileSync(path.join(__dirname, '..', receipt.file), 'utf8').replaceAll('\r\n', '\n'))
+      .digest('hex') !== receipt.sha256
+  )
+    throw Error('Original Suno export receipt changed');
+  const data = catalog.validate(input);
+  const videos = videoCatalog.validate(require('./videos.json'), data.songs);
+  const styles = [...new Set(data.songs.flatMap((song) => song.styles))].sort();
+  const waves =
+    '<div class="song-waves" aria-hidden="true">' +
+    Array.from(
+      { length: 12 },
+      (_, index) =>
+        `<i style="--wave-height:${35 + Math.round(Math.abs(Math.sin(index * 0.65)) * 60)}%;--wave-delay:${-index * 0.18}s"></i>`,
+    ).join('') +
+    '</div>';
+  return {
+    bookTiles:
+      bookTile('', 'All', data.songs.length) +
+      catalog
+        .bookCounts(data.songs)
+        .map(
+          (group) =>
+            `<div class="book-group" role="group" aria-label="${esc(group.label)}"><p class="fire-note">${esc(group.label)}</p><div class="book-grid">${group.books
+              .map(({ book, abbreviation, count }) => bookTile(book, abbreviation, count))
+              .join('')}</div></div>`,
+        )
+        .join(''),
+    options: styles.map((style) => `<option value="${esc(style)}">${esc(style)}</option>`).join(''),
+    count: data.songs.length,
+    playlistUrl: data.playlistUrl,
+    cards: data.songs
+      .map((song) => {
+        const recording = data.delivery.songs.find((recording) => recording.sunoId === song.id);
+        const url = catalog.songUrl(song.id),
+          audio = catalog.audioUrl(song.id, recording.sha256);
+        const request = data.requests.find((request) => request.id === song.requestId);
+        const reference = song.references.length
+          ? song.references.map((ref) => esc(catalog.referenceLabel(ref))).join('; ')
+          : 'Verse reference unconfirmed';
+        const style = song.styles.length ? song.styles.map(esc).join(' / ') : 'Style unconfirmed';
+        let artwork =
+          '<img src="../assets/word-made-fire/optimized/mark.webp" width="36" height="36" alt="Word Made Fire">';
+        if (song.artwork) {
+          const file = catalog.artworkPath(song);
+          const hash = createHash('sha256')
+            .update(fs.readFileSync(path.join(__dirname, '..', file)))
+            .digest('hex');
+          if (hash !== song.artwork.sha256) throw Error('Suno artwork bytes do not match provenance: ' + song.id);
+          const derivative = imageManifest.covers[song.id];
+          if (
+            !derivative ||
+            derivative.sourceSha256 !== hash ||
+            createHash('sha256')
+              .update(fs.readFileSync(path.join(__dirname, '..', derivative.file)))
+              .digest('hex') !== derivative.sha256
+          ) {
+            throw Error('Suno thumbnail does not match its source: ' + song.id);
+          }
+          artwork = `<img class="song-artwork" data-src="../${derivative.file}" width="256" height="256" alt="${esc(song.title)} artwork from Suno" decoding="async">`;
+        }
+        return `<li class="song-card" data-references="${esc(JSON.stringify(song.references))}" data-styles="${esc(JSON.stringify(song.styles))}">
+<div class="song-cover">${waves}<div class="song-front">
+${artwork}
+${song.artwork ? '' : '<p class="fire-note">Suno artwork unavailable.</p>'}
+</div>
+<details class="song-details"><summary><span class="sr-only">Details: ${esc(song.title)}</span></summary>
+<div class="song-back" tabindex="0" aria-label="Metadata: ${esc(song.title)}">
+<p class="liner-label">Liner notes</p>
+<p>${reference} &middot; ${style}.</p>
+${request ? '<p class="fire-note">' + esc(request.inspiration) + '. ' + esc(request.descriptors) + '.</p>' : ''}
+<p class="fire-note">Recording wording and translation have not been independently verified.</p>
+</div></details>
+</div>
+<div class="song-caption">
+<h3><a href="${esc(url)}">${esc(song.title)}<span class="song-source" aria-hidden="true"> &nearr;</span><span class="sr-only"> on Suno</span></a></h3>
+<p>${reference}</p>
+<div class="song-caption-footer">
+<p class="song-genre fire-note">${style}</p>
+<div class="song-controls">${videoCatalog.control(
+          song,
+          videos.find((video) => video.songId === song.id),
+        )}<button hidden type="button" class="open-player" data-audio-url="${esc(audio)}" data-audio-version="${recording.sha256}" data-song-id="${song.id}" data-title="${esc(song.title)}" aria-controls="global-player" aria-label="Play: ${esc(song.title)}" title="Play"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4v16l14-8z" fill="currentColor"/></svg></button></div>
+</div>
+</div>
+</li>`;
+      })
+      .join('\n'),
+  };
+};
+
+if (require.main === module) {
+  const root = path.resolve(__dirname, '..');
+  const values = module.exports(require('./data.cjs'));
+  const html = fs
+    .readFileSync(path.join(root, 'templates/word-made-fire.html'), 'utf8')
+    .replace(/\{\{fire-(\w+)\}\}/g, (_, key) => {
+      if (!Object.hasOwn(values, key)) throw new Error('Unknown Fire template field: ' + key);
+      return values[key];
+    })
+    .replace('{{head}}', () =>
+      shell.head({
+        title: 'Word Made Fire',
+        description: 'Short Bible verses set to music. Listen to the Word Made Fire playlist.',
+        canonical: `https://${shell.domain}/word-made-fire/`,
+        siteName: 'Word Made Fire',
+        icon: 'assets/word-made-fire/optimized/poster.png',
+        themeScript: false,
+        brandStyles: false,
+      }),
+    )
+    .replace('{{skip}}', () => shell.skipLink('main', 'Skip to Word Made Fire'));
+  fs.mkdirSync(path.join(root, 'word-made-fire'), { recursive: true });
+  fs.writeFileSync(path.join(root, 'word-made-fire/index.html'), html);
+  console.log('Built Word Made Fire: ' + values.count + ' songs.');
+}

@@ -4,7 +4,6 @@
     "name": "Separation from LCMS",
     "from_id": "lutheran-church-missouri-synod",
     "to_id": "association-of-evangelical-lutheran-churches",
-    "zoom_tier": "full",
     "type": "split",
     "year": 1976,
     "reasons": [
@@ -93,7 +92,6 @@
     "name": "Merger into ELCA",
     "from_id": "american-lutheran-church",
     "to_id": "evangelical-lutheran-church-in-america",
-    "zoom_tier": "full",
     "type": "merge",
     "year": 1988,
     "reasons": [
@@ -186,7 +184,6 @@
     "name": "Merger into ELCA",
     "from_id": "lutheran-church-in-america",
     "to_id": "evangelical-lutheran-church-in-america",
-    "zoom_tier": "full",
     "type": "merge",
     "year": 1988,
     "reasons": [
@@ -279,7 +276,6 @@
     "name": "Merger into ELCA",
     "from_id": "association-of-evangelical-lutheran-churches",
     "to_id": "evangelical-lutheran-church-in-america",
-    "zoom_tier": "full",
     "type": "merge",
     "year": 1988,
     "reasons": [
