@@ -82,7 +82,8 @@ async function desktop(browser, base) {
   assert(await sourceDetails.isVisible(), 'A claim citation opens its source details');
   const researchDetails = page.locator('#lagos .profile-research');
   if (!(await researchDetails.evaluate((details) => details.open)))
-    await researchDetails.locator(':scope > summary').click();
+    if (!(await researchDetails.evaluate((details) => details.open)))
+      await researchDetails.locator(':scope > summary').click();
   assert(await researchDetails.locator('.source-locators a[href^="#"]').count(), 'Source locators link back to claims');
   const claimId = (await researchDetails.locator('.source-locators a[href^="#"]').first().getAttribute('href')).slice(
     1,
