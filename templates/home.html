@@ -1,8 +1,19 @@
 <!doctype html><html lang="en"><head>
 {{head}}
-<link rel="stylesheet" href="shared/home.css"></head><body>
-{{header}}
-<main><section class="introduction"><h1>Explore Christian living.<br><em>Learn differently.</em></h1><p class="lead">Explore fresh ways to live and learn as a Christian through history, foundational texts, music and data.</p></section>
-<section id="explore" tabindex="-1" aria-labelledby="explore-heading"><div class="section-heading"><h2 id="explore-heading">Choose an exploration</h2></div><div class="tool-grid">{{tiles}}</div></section></main>
+<link rel="stylesheet" href="shared/rabbit-trails.css">
+<script src="shared/rabbit-trails.js" defer></script></head><body>
+<div class="wrap">
+{{header}}<!--HEADER-CONTENT-->
+<nav class="site-links" aria-label="Homepage navigation"><a href="#explore">Have a look around</a><button type="button" class="small-button" id="surprise">Pick something for me <span class="arrow" aria-hidden="true">&#8599;</span></button></nav>
+<!--HEADER-END-->
+<main>
+<section class="play-intro"><h1>Faith has a lot<br>of <em>rabbit trails.</em></h1><p class="intro-copy">A globe to spin. A song to find. A question that leads somewhere unexpected.<br>Start anywhere. See what grows.</p></section>
+<div class="play-toolbar"><div class="toolbar-buttons"><button type="button" id="shuffle">Mix it up <span aria-hidden="true">&#8644;</span></button><button type="button" id="tidy">A little tidier <span aria-hidden="true">&#8862;</span></button></div></div>
+<section class="sandbox" id="explore" tabindex="-1" aria-label="Explorations"></section>
+<div class="home-fallback">{{fallback}}</div>
+</main>
 {{footer}}
+</div>
+<div class="visually-hidden" id="announcer" role="status" aria-live="polite"></div>
+<script type="application/json" id="home-items">{{items}}</script>
 </body></html>

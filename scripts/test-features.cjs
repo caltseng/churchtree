@@ -108,6 +108,11 @@ function luminance(rgb) {
     .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
     .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
 }
+async function followHomeCard(page, id) {
+  const card = page.locator(`.toy[data-id="${id}"]`);
+  await card.locator('.toy-trigger').focus();
+  await card.locator('.toy-action').click();
+}
 browserTest(root, async ({ browser, server }) => {
   const base = `http://127.0.0.1:${server.address().port}`;
   const context = await browser.newContext();
@@ -181,21 +186,19 @@ browserTest(root, async ({ browser, server }) => {
       continue;
     }
     assert.equal((await page.goto(base + '/')).status(), 200);
-    assert.equal(await page.locator('.tool-card').count(), pageCount);
-    const globalChurch = page.locator('.tool-card[data-id="global-church"]');
-    assert.equal(await globalChurch.getAttribute('href'), 'global-church/');
-    assert.equal(await globalChurch.getByRole('heading').innerText(), 'The global church');
+    assert.equal(await page.locator('.toy').count(), pageCount);
+    const globalChurch = page.locator('.toy[data-id="global-church"]');
+    await globalChurch.locator('.toy-trigger').focus();
+    assert.equal(await globalChurch.locator('.toy-action').getAttribute('href'), 'global-church/');
+    assert.equal(await globalChurch.locator('.toy-title-text').innerText(), 'The global church');
     const countryCopy = await globalChurch.innerText();
     for (const country of countryHistories)
       assert(countryCopy.includes(country.title), country.title + ' appears in the available-country copy');
-    assert.match(await globalChurch.locator('.card-action').innerText(), /Choose a country/);
-    assert.equal(await globalChurch.locator('.card-preview svg').count(), 1);
-    assert.match(await globalChurch.locator('.card-preview').textContent(), /COUNTRY HISTORIES.*SELECTED EPISODES/);
+    assert.match(await globalChurch.locator('.toy-action').innerText(), /Choose a country/);
+    assert.equal(await globalChurch.locator('.toy-visual svg').count(), 1);
     assert.doesNotMatch(await globalChurch.innerText(), /Questions and answers|QUESTION & ANSWER/);
-    assert.match(await page.locator('.card-preview.westminster').innerText(), /Confession & catechisms/);
     await globalChurch.screenshot({ path: path.join(output, `global-church-${size.width}.png`) });
-    await globalChurch.focus();
-    await page.keyboard.press('Enter');
+    await globalChurch.locator('.toy-action').click();
     await page.waitForURL('**/global-church/');
     const countryCards = page.locator('.country-card');
     assert.deepEqual(
@@ -338,18 +341,18 @@ browserTest(root, async ({ browser, server }) => {
     await page.reload();
     assert.equal(await page.locator('html').getAttribute('data-theme'), 'ink');
     await page.screenshot({ path: path.join(output, `home-ink-${size.width}.png`), fullPage: true });
-    await page.locator('.tool-card[data-id="church-history"]').click();
+    await followHomeCard(page, 'church-history');
     await page.locator('#graph svg[aria-label^="Proportional timeline"]').waitFor();
     assert.match(page.url(), /\/church-history\/$/);
     assert.equal(await page.locator('html').getAttribute('data-theme'), 'ink');
     await page.getByRole('link', { name: 'Main Branch home', exact: true }).click();
     await page.waitForURL(base + '/');
-    assert.equal(await page.locator('.tool-card').count(), pageCount);
+    assert.equal(await page.locator('.toy').count(), pageCount);
     assert.equal(
-      await page.locator('.tool-card[href="wcf/"], .tool-card[href="wsc/"], .tool-card[href="wlc/"]').count(),
+      await page.locator('.toy-action[href="wcf/"], .toy-action[href="wsc/"], .toy-action[href="wlc/"]').count(),
       0,
     );
-    await page.locator('.tool-card[data-id="westminster"]').click();
+    await followHomeCard(page, 'westminster');
     await page.waitForURL(/\/westminster-standards\/$/);
     assert.equal(await page.getByRole('heading', { name: 'Westminster Standards', exact: true }).count(), 1);
     assert.deepEqual(
@@ -450,7 +453,7 @@ browserTest(root, async ({ browser, server }) => {
       new URL(await page.locator('link[rel=icon]').getAttribute('href'), page.url()).pathname,
       '/assets/brand/main-branch.svg',
     );
-    await page.locator('.tool-card[data-id="church-history"]').click();
+    await followHomeCard(page, 'church-history');
     await page.locator('#graph svg[aria-label^="Proportional timeline"]').waitFor();
     assert.match(page.url(), /\/church-history\/$/);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));

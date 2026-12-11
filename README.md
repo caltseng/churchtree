@@ -9,7 +9,7 @@ or login required.
 
 | Page | Route | Current experience |
 | --- | --- | --- |
-| Home | `/` | Tile-based inventory of the available explorations |
+| Home | `/` | Draggable rabbit-trail cards with inline details and direct exploration links |
 | Prayer globe | `/prayer-globe/` | Spinning, zoomable globe of the 20 most populous countries and their largest cities; sourced briefings in World overview or Christian prayer mode ([maintainer notes](docs/prayer-globe.md)) |
 | Word Made Fire | `/word-made-fire/` | Black-and-orange song catalog, combined Bible-reference/style filters, one shared audio player and Suno source links |
 | Church History | `/church-history/` | Connected branch overview, compact lineage, vertical and horizontal timelines, search, sourced profiles, ancestry and successor navigation |
@@ -25,6 +25,16 @@ or login required.
 
 The home card **The global church** opens the country chooser. Existing country
 links and fragments remain country-specific.
+
+The homepage is generated from `templates/home.html` and `site.config.json`.
+Approved card copy and colors live in `scripts/home-cards.cjs`; illustrations,
+inline hover/focus/tap expansion and optional dragging live in
+`shared/rabbit-trails.js` and `shared/rabbit-trails.css`. Mix and tidy controls
+rearrange the board; the random picker opens a card in place. Reduced motion
+follows the OS preference. Without JavaScript, the manifest's destinations remain
+available as ordinary links.
+Run `npm run test:home` after a build for homepage interaction and responsive checks;
+this suite also runs in `npm test` and the deployment workflow.
 
 The **Word Made Fire** home card opens a standalone-feeling black-and-orange
 subsite with its own fixed theme. Song links and the Listen and About fragments

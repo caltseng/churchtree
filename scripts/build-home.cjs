@@ -17,12 +17,14 @@ function page(
     showBrand = false,
     brandHeading = false,
     skipTarget = 'explore',
+    headerClass,
+    tagline = !brandHeading,
   },
 ) {
   const headerOptions = {
-    className: brandHeading ? 'explorer-header' : 'home-header',
+    className: headerClass || (brandHeading ? 'explorer-header' : 'home-header'),
     prefix,
-    tagline: !brandHeading,
+    tagline,
     brandHeading,
     skipTarget,
     skipLabel,
@@ -75,17 +77,60 @@ function tilesFor(pages, prefix = '') {
     )
     .join('\n');
 }
-const tiles = tilesFor(config.pages);
+validatePages(config.pages);
+const approvedCards = require('./home-cards.cjs');
+const homeItems = config.pages.map((entry) => {
+  const design = approvedCards.find((card) => card.route === entry.path);
+  const links =
+    entry.id === 'global-church'
+      ? config.countryHistories.map((country) => [country.title, country.path])
+      : entry.id === 'westminster'
+        ? config.westminsterDocuments.map((document) => [
+            { wcf: 'Confession', wsc: 'Shorter', wlc: 'Larger' }[document.id] || document.title,
+            document.path,
+          ])
+        : undefined;
+  return {
+    ...design,
+    id: entry.id,
+    title: entry.title,
+    route: entry.path,
+    short: design?.short || entry.kind,
+    kind: design?.kind || entry.kind,
+    desc: design?.desc || entry.description,
+    meta: design?.meta || entry.tags.join(' / '),
+    action: design?.action || entry.action,
+    color: design?.color || '#b8d7c5',
+    art: design?.art || 'branch',
+    links,
+  };
+});
+homeItems.sort(
+  (a, b) =>
+    (approvedCards.findIndex((card) => card.route === a.route) + 1 || Infinity) -
+    (approvedCards.findIndex((card) => card.route === b.route) + 1 || Infinity),
+);
 let html = page(fs.readFileSync(path.join(root, 'templates/home.html'), 'utf8'), {
-  title: 'Main Branch · Christian living and learning, explored differently.',
+  title: 'Main Branch · Follow a rabbit trail',
   description:
     'Explore fresh ways to live and learn as a Christian through history, foundational texts, music and data.',
   prefix: './',
+  headerClass: 'home-header site-nav',
+  tagline: false,
   skipLabel: 'Skip to explorations',
-  showBrand: true,
   footerContent:
-    '<p>A work in progress, built with <a href="https://github.com/caltseng/phalanx">Phalanx</a> for clear explanations and traceable sources.</p>',
-}).replace('{{tiles}}', tiles);
+    '<strong>Follow your curiosity. Keep the sources.</strong><span>History, Scripture, music, and the world outside your window.</span><a href="https://calebtseng.com/" target="_blank" rel="noopener">About me &#8599;</a>',
+})
+  .replace('{{items}}', () => JSON.stringify(homeItems).replaceAll('<', '\\u003c'))
+  .replace(
+    '{{fallback}}',
+    homeItems
+      .map(
+        (item) =>
+          `<article><h2><a href="${esc(item.route)}">${esc(item.title)}</a></h2><p>${esc(item.desc)}</p></article>`,
+      )
+      .join('\n'),
+  );
 fs.writeFileSync(path.join(root, 'index.html'), html);
 console.log('Built landing: ' + config.pages.length + ' exploration tiles.');
 const collection = page(fs.readFileSync(path.join(root, 'templates/westminster-standards.html'), 'utf8'), {
