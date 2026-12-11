@@ -107,6 +107,7 @@ for (const name of [...(config.publicFiles || []), ...countryFiles]) {
   copyPublic(source, path.join(output, name.replace(/^westminster\//, 'wcf/')));
 }
 const revision = process.env.GITHUB_SHA || '';
+require('./publish-standalone.cjs')(repo, output);
 if (revision && !/^[0-9a-f]{40,64}$/.test(revision)) throw new Error('Invalid GitHub revision');
 const productionOrigin = revision
   ? `https://r-${revision.slice(0, 20)}---main-branch-production-am5wudfpdq-ue.a.run.app`

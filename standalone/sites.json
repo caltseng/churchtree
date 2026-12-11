@@ -1,0 +1,31 @@
+[
+  {
+    "path": "pink",
+    "source": "caltseng/churchtree",
+    "revision": "395a6d4b0b4d61abc7c37c760a6915833f2ea1c6",
+    "sourcePath": "prototypes/pink-foundation",
+    "files": [
+      "index.html", "explore.html", "concepts.css", "brand-ia.css", "source-content.css",
+      "flower.css", "site-content.css", "foundation-content.js", "bulgaria-geography.js",
+      "concepts.js", "slideshow.js", "site-content.js", "social-icons-LICENSE.txt",
+      "pink-arts-and-crafts.jpg", "pink-beginnings.jpg", "pink-community-work.jpg",
+      "pink-cooking.jpg", "pink-courtyard.jpg", "pink-english.jpg", "pink-founder.jpg",
+      "pink-games-2024.jpg", "pink-games-team.jpg", "pink-games.jpg",
+      "pink-innovaid-banner.png", "pink-innovaid-team.png", "pink-innovaid.jpg",
+      "pink-logo.png", "pink-nigeria.jpg", "pink-peshtera.jpg", "pink-seeds-2024.jpg",
+      "pink-seeds-community.jpg", "pink-socialization.jpg", "pink-summer-camp.jpg",
+      "pink-tran-partnership.jpg", "pink-tran.jpg"
+    ]
+  },
+  {
+    "path": "missions",
+    "source": "caltseng/caleb_tseng_home",
+    "revision": "4fcee0594fef0f1f8202343ea412e28ac435511d",
+    "sourcePath": "missions.html",
+    "files": [
+      "index.html", "scenes.css", "scenes.js", "mission-scenes.js",
+      "assets/missions-family.jpg", "assets/flag-exploring.svg",
+      "assets/flag-bulgaria.svg", "assets/flag-thailand.svg", "assets/flag-taiwan.svg"
+    ]
+  }
+]

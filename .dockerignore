@@ -7,6 +7,8 @@
 !cmd/**
 !scripts/
 !scripts/**
+!standalone/
+!standalone/**
 !templates/
 !templates/**
 !shared/
