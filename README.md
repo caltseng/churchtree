@@ -33,6 +33,8 @@ inline hover/focus/tap expansion and optional dragging live in
 rearrange the board; the random picker opens a card in place. Reduced motion
 follows the OS preference. Without JavaScript, the manifest's destinations remain
 available as ordinary links.
+Card expansion takes about 220 ms with no delayed text reveal. Size measurements
+are cached between openings and refreshed after viewport/board resizing or font loading.
 Run `npm run test:home` after a build for homepage interaction and responsive checks;
 this suite also runs in `npm test` and the deployment workflow.
 
