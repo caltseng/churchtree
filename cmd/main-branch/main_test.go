@@ -102,6 +102,11 @@ func TestReaderRoutes(t *testing.T) {
 	if response.Code != http.StatusOK || response.Body.String() != "chapter two" {
 		t.Fatalf("chapter: %d %q", response.Code, response.Body.String())
 	}
+	direct := httptest.NewRecorder()
+	h.ServeHTTP(direct, httptest.NewRequest(http.MethodGet, "/wcf/?chapter=2", nil))
+	if direct.Code != http.StatusOK || direct.Body.String() != "chapter two" || direct.Header().Get("X-Robots-Tag") != "noindex, nofollow" {
+		t.Fatalf("direct reader: %d %#v %q", direct.Code, direct.Header(), direct.Body.String())
+	}
 	for _, path := range []string{"/api/v1/revision/readers/wcf/0", "/api/v1/revision/readers/wcf/34", "/api/v1/revision/readers/wcf/02", "/api/v1/revision/readers/unknown/2", "/api/v1/old/readers/wcf/2"} {
 		response := httptest.NewRecorder()
 		h.ServeHTTP(response, httptest.NewRequest(http.MethodGet, path, nil))

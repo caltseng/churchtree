@@ -190,6 +190,7 @@ func handler(site, readers string, d *release, allowedOrigins map[string]bool) h
 	})
 	static := http.FileServer(http.Dir(site))
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("X-Robots-Tag", "noindex, nofollow")
 		type readerRoute struct {
 			kind  string
 			param string

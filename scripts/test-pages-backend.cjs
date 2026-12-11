@@ -19,7 +19,7 @@ async function run() {
   process.env.ALLOWED_ORIGINS = siteOrigin;
   try {
     await browserTest(root, async ({ browser, base: apiOrigin }) => {
-      const page = await browser.newPage();
+      const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
       await page.route(/\/shared\/backend-config\.js(?:\?.*)?$/, (route) =>
         route.fulfill({
           contentType: 'application/javascript',
@@ -41,6 +41,12 @@ async function run() {
         await page.goto(siteOrigin + url);
         await page.locator(selector).waitFor();
         assert.equal(new URL(page.url()).origin, siteOrigin);
+        await page.waitForFunction((id) => {
+          const target = document.querySelector(id);
+          if (!target) return false;
+          const { top, bottom } = target.getBoundingClientRect();
+          return top < innerHeight && bottom > 0;
+        }, selector);
       }
 
       await page.route(/\/readers\/wcf\/2$/, (route) => route.fulfill({ status: 503, body: 'Unavailable' }));

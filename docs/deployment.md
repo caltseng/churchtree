@@ -17,7 +17,8 @@ retarget an existing tag. Monitor Cloud Run tag/revision quotas and retain tags
 needed for supported rollback and cached pages. The API accepts browser origins
 `https://main-branch.com` and `https://www.main-branch.com`; it serves public
 content only. Pages reader shells require JavaScript, with a link to the
-server-hosted reader as the no-JavaScript fallback.
+server-hosted reader as the no-JavaScript fallback. That link opens the first
+chapter or question; subsequent navigation works without JavaScript.
 
 The billing-enabled project `main-branch-stage-fd4da059` has separate staging
 and production services, build identities, runtime identities, image
@@ -108,8 +109,9 @@ rating review or an administrator exception. See [#46](https://github.com/caltse
 
 Do not force-push main or disable the check. Revert the offending change on a topic
 branch, run CI and merge the repair through the same policy. A failing build or
-backend smoke test never replaces the last successful Pages artifact. To restore
-an earlier Pages deployment, redeploy its previously tested artifact while its
-matching Cloud Run tag is still present. Never retarget that tag to a different
-revision. A content/behavior error that passes existing tests requires a
-regression scenario and repair, not merely another retry.
+backend smoke test never replaces the last successful Pages artifact. A retained,
+previously tested Pages artifact can be redeployed while its matching Cloud Run
+tag is still present; artifact retention is limited. Otherwise revert the change
+through a checked PR and let its matching backend and Pages build deploy.
+Never retarget an existing tag. A content or behavior error that passes existing tests
+requires a regression scenario and repair, not merely another retry.
