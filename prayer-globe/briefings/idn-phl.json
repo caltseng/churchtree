@@ -1,0 +1,1127 @@
+{
+  "researchedOn": "2026-12-10",
+  "sources": [
+    {
+      "id": "indonesia-irf-2023",
+      "title": "2023 Report on International Religious Freedom: Indonesia",
+      "publisher": "U.S. Department of State, Office of International Religious Freedom",
+      "url": "https://www.state.gov/reports/2023-report-on-international-religious-freedom/indonesia/",
+      "published": "2024-06-26",
+      "kind": "religious-freedom-report"
+    },
+    {
+      "id": "indonesia-databoks-dukcapil-2024",
+      "title": "Mayoritas Penduduk Indonesia Beragama Islam pada Semester I 2024 (Dukcapil clean population data by religion)",
+      "publisher": "Databoks / Katadata",
+      "url": "https://databoks.katadata.co.id/demografi/statistik/66b45dd8e5dd0/mayoritas-penduduk-indonesia-beragama-islam-pada-semester-i-2024",
+      "published": "2024-08-08",
+      "kind": "news"
+    },
+    {
+      "id": "indonesia-kbb-monthly-nov-2026",
+      "title": "Laporan Bulanan KBB di Indonesia: November 2026",
+      "publisher": "Koalisi Advokasi Kebebasan Beragama atau Berkeyakinan (KBB) Indonesia / PUSAD Paramadina (kbb.id)",
+      "url": "https://kbb.id/2026/12/01/laporan-bulanan-kbb-di-indonesia-november-2026/",
+      "published": "2026-12-01",
+      "kind": "religious-freedom-report"
+    },
+    {
+      "id": "indonesia-bbc-minggu-kasih-2026",
+      "title": "Polisi sambangi gereja di tengah sikap kritis sejumlah pendeta – 'Berpotensi menjadi bentuk intimidasi'",
+      "publisher": "BBC News Indonesia",
+      "url": "https://www.bbc.com/indonesia/articles/ck79p95wy3neo",
+      "published": "2026-11-11",
+      "kind": "news"
+    },
+    {
+      "id": "indonesia-open-doors-wwl-2026",
+      "title": "World Watch List 2026 – Table of scores and ranks (countries scoring 50+ points)",
+      "publisher": "Open Doors International / Open Doors Analytical",
+      "url": "https://opendoorsanalytical.org/wp-content/uploads/2026/01/WWL-2026-Table-of-Scores-and-Ranks-50-points-v.2.pdf",
+      "published": "2026-01",
+      "kind": "religious-freedom-report"
+    },
+    {
+      "id": "indonesia-lai-bible-society",
+      "title": "Lembaga Alkitab Indonesia (Indonesian Bible Society) – news and about page",
+      "publisher": "Lembaga Alkitab Indonesia",
+      "url": "https://www.alkitab.or.id/en/berita",
+      "published": null,
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "jakarta-databoks-dki-religion-2024",
+      "title": "8.6% of Jakarta's Population is Protestant",
+      "publisher": "Databoks / Katadata",
+      "url": "https://databoks.katadata.co.id/en/demographics/statistics/766e5972827c3c1/86-of-jakartas-population-is-protestant",
+      "published": null,
+      "kind": "news"
+    },
+    {
+      "id": "jakarta-kompas-gkpi-rajeg-2026",
+      "title": "Kasus Pembubaran Ibadah Jemaat GKPI Tangerang Berakhir Damai",
+      "publisher": "Kompas.com (Megapolitan)",
+      "url": "https://megapolitan.kompas.com/read/2026/09/21/14541671/kasus-pembubaran-ibadah-jemaat-gkpi-tangerang-berakhir-damai",
+      "published": "2026-09-21",
+      "kind": "news"
+    },
+    {
+      "id": "jakarta-vatican-istiqlal-2024",
+      "title": "Interreligious Meeting, Istiqlal Mosque (Jakarta, 5 September 2024) – Address of Pope Francis",
+      "publisher": "Holy See (vatican.va)",
+      "url": "https://www.vatican.va/content/francesco/en/speeches/2024/september/documents/20240905-indonesia-incontro-interreligioso.html",
+      "published": "2024-09-05",
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "jakarta-straitstimes-subsidence-2026",
+      "title": "Jakarta sinks deeper as subsidence worsens flood risks",
+      "publisher": "The Straits Times (The Jakarta Post / Asia News Network)",
+      "url": "https://www.straitstimes.com/asia/se-asia/jakarta-sinks-deeper-as-subsidence-worsens-flood-risks",
+      "published": "2026-01-14",
+      "kind": "news"
+    },
+    {
+      "id": "philippines-psa-2020-religion-release",
+      "title": "Religious Affiliation in the Philippines (2020 Census of Population and Housing), Reference No. 2023-70 (archived copy)",
+      "publisher": "Philippine Statistics Authority",
+      "url": "https://web.archive.org/web/20240105125202/https://psa.gov.ph/content/religious-affiliation-philippines-2020-census-population-and-housing",
+      "published": "2023-02-22",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "philippines-psa-2020-religion-table-a",
+      "title": "Table A. Household Population by Religious Affiliation, Region, Province, and Highly Urbanized City: Philippines, 2020 (statistical tables workbook, archived copy)",
+      "publisher": "Philippine Statistics Authority",
+      "url": "https://web.archive.org/web/20240105125202/https://psa.gov.ph/system/files/phcd/3_Statistical%20Table%20for%20Religious%20Affiliation%20%28for%20Posting%29_RML_12082022_PMMJ_CRD_1.xlsx",
+      "published": "2023-02-22",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "philippines-psa-openstat-table-1-11",
+      "title": "Philippine Statistical Yearbook Table 1.11 Household Population by Religious Affiliation in the Philippines: 1990, 2000, 2010, 2015, and 2020 (PSA OpenSTAT; retrieved via its PxWeb API)",
+      "publisher": "Philippine Statistics Authority",
+      "url": "https://openstat.psa.gov.ph/PXWeb/pxweb/en/DB/DB__3S__C1/0111A2BPRA0.px",
+      "published": "2026-07-20",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "philippines-irf-2023",
+      "title": "2023 Report on International Religious Freedom: Philippines",
+      "publisher": "U.S. Department of State, Office of International Religious Freedom",
+      "url": "https://www.state.gov/reports/2023-report-on-international-religious-freedom/philippines/",
+      "published": "2024-06-26",
+      "kind": "religious-freedom-report"
+    },
+    {
+      "id": "philippines-christiandaily-pcec-family-2026",
+      "title": "Evangelical leaders call churches to strengthen Filipino families",
+      "publisher": "Christian Daily International",
+      "url": "https://www.christiandaily.com/news/evangelical-leaders-call-churches-to-strengthen-filipino-families",
+      "published": "2026-10-01",
+      "kind": "news"
+    },
+    {
+      "id": "philippines-ewtn-cbcp-discipleship-2026",
+      "title": "CBCP Head Urges Clergy to Lead Popular Devotions Toward Discipleship and Charity",
+      "publisher": "EWTN Asia Pacific",
+      "url": "https://ewtnasiapacific.com/cbcp-head-leading-to-discipleship-and-charity/",
+      "published": "2026-11-26",
+      "kind": "news"
+    },
+    {
+      "id": "philippines-gma-ocd-storms-2026",
+      "title": "Death toll from Luis, Maymay, Neneng, Habagat now at 39 — OCD",
+      "publisher": "GMA News Online",
+      "url": "https://www.gmanetwork.com/news/topstories/nation/1000825/death-toll-from-luis-maymay-neneng-habagat-now-at-39-ocd/story/",
+      "published": "2026-09-02",
+      "kind": "news"
+    },
+    {
+      "id": "manila-psa-city-of-manila-2020-census",
+      "title": "2020 Census of Population and Housing Results (City of Manila), Reference No. 2021-024 (archived copy)",
+      "publisher": "Philippine Statistics Authority, National Capital Region",
+      "url": "https://web.archive.org/web/20240721083612/https://rssoncr.psa.gov.ph/content/2020-census-population-and-housing-results-city-manila",
+      "published": "2021-08-16",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "manila-gma-guadalupe-2026",
+      "title": "Our Lady of Guadalupe nationwide pilgrimage ends in 2-day celebration in Manila",
+      "publisher": "GMA News Online",
+      "url": "https://www.gmanetwork.com/news/topstories/metro/1012291/our-lady-of-guadalupe-nationwide-pilgrimage-ends-in-2-day-celebration-in-manila/story/",
+      "published": "2026-12-11",
+      "kind": "news"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "indonesia",
+      "context": {
+        "summary": "Indonesia is the world's largest Muslim-majority country; the state recognizes six religions, and the religion recorded on identity documents is the basis of official religious statistics. Christian majorities exist in several eastern provinces (the Papua provinces, East Nusa Tenggara and North Sulawesi), while elsewhere congregations need community signatures and interfaith-forum approval to build a house of worship.",
+        "sources": [
+          {
+            "sourceId": "indonesia-irf-2023",
+            "locator": "Section I, Religious Demography (paras 1, 3, 4: MOHA 2022 shares, majority-Christian provinces, six recognized faiths on ID cards); Section II, Legal Framework (2006 joint ministerial decree on houses of worship)"
+          }
+        ]
+      },
+      "measures": [
+        {
+          "id": "indonesia-christian",
+          "category": "christian",
+          "status": "derived",
+          "value": 10.47,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Residents whose population-registry (Dukcapil, Ministry of Home Affairs) religion is 'Kristen' (Protestant) or 'Katolik' (Catholic); administrative registration on ID/family cards, not a belief survey.",
+          "denominator": "total registered population (all ages), 282,477,584, Semester I 2024 clean population data",
+          "geography": "Indonesia (national)",
+          "scope": "place",
+          "year": 2024,
+          "sources": [
+            {
+              "sourceId": "indonesia-databoks-dukcapil-2024",
+              "locator": "paragraphs 1 and 4: total 282,477,584; Kristen 20,911,697 (7.40%); Katholik 8,667,619 (3.07%)"
+            }
+          ],
+          "uncertainty": "Administrative register; small groups outside the six recognized religions are not separately captured.",
+          "note": "Christians who are not Protestant or Catholic (e.g. Orthodox) have no separate registry category. The U.S. State Department cites similar 2022 MOHA shares (7.4% Protestant, 3.0% Catholic).",
+          "derivation": "(20,911,697 Kristen + 8,667,619 Katolik) / 282,477,584 total = 10.47%; same source, same Semester I 2024 dataset and denominator."
+        },
+        {
+          "id": "indonesia-protestant",
+          "category": "protestant",
+          "status": "reported",
+          "value": 7.4,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Dukcapil registry category 'Kristen' (Protestant Christian), which administratively covers all non-Catholic Christians, including Pentecostal and evangelical churches.",
+          "denominator": "total registered population (all ages), Semester I 2024",
+          "geography": "Indonesia (national)",
+          "scope": "place",
+          "year": 2024,
+          "sources": [
+            {
+              "sourceId": "indonesia-databoks-dukcapil-2024",
+              "locator": "paragraph 4: Kristen 20,911,697 jiwa (7.40%)"
+            }
+          ],
+          "uncertainty": null,
+          "note": "'Kristen' in Indonesian usage means Protestant, not Christian in general; it is not an evangelical measure.",
+          "derivation": null
+        },
+        {
+          "id": "indonesia-catholic",
+          "category": "catholic",
+          "status": "reported",
+          "value": 3.07,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Dukcapil registry category 'Katolik' (Roman Catholic).",
+          "denominator": "total registered population (all ages), Semester I 2024",
+          "geography": "Indonesia (national)",
+          "scope": "place",
+          "year": 2024,
+          "sources": [
+            {
+              "sourceId": "indonesia-databoks-dukcapil-2024",
+              "locator": "paragraph 4: Katholik 8,667,619 jiwa (3.07%)"
+            }
+          ],
+          "uncertainty": null,
+          "note": null,
+          "derivation": null
+        },
+        {
+          "id": "indonesia-evangelical",
+          "category": "evangelical",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "No official or survey-based evangelical category located.",
+          "denominator": "n/a",
+          "geography": "Indonesia (national)",
+          "scope": "place",
+          "year": null,
+          "sources": [],
+          "uncertainty": null,
+          "note": "Searched Dukcapil/BPS/Ministry of Religious Affairs data (only six recognized religions; Protestants as one 'Kristen' category), the U.S. IRF 2023 report, and web searches for evangelical-fellowship (PGLII) or survey figures; no defensible published estimate of evangelicals was found. Excluded databases barred by the brief were not used.",
+          "derivation": null
+        },
+        {
+          "id": "indonesia-pentecostal-charismatic",
+          "category": "pentecostal-charismatic",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "No official or survey-based Pentecostal/charismatic category located.",
+          "denominator": "n/a",
+          "geography": "Indonesia (national)",
+          "scope": "place",
+          "year": null,
+          "sources": [],
+          "uncertainty": null,
+          "note": "Government registries record Pentecostals within 'Kristen' (Protestant); no national survey estimate was found in searches.",
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "indonesia-fact-1",
+          "category": "fact",
+          "title": "Religious majorities differ sharply between provinces",
+          "summary": "Although Muslims form about 87 percent of the national population in government data, Bali is predominantly Hindu, and the Papua provinces, East Nusa Tenggara and North Sulawesi are predominantly Christian. Many communities also blend traditional beliefs with the recognized religions, according to the U.S. State Department.",
+          "prayerFocus": "Pray for Christian-majority provinces to use their position to serve neighbours well and for Christians living as small minorities elsewhere.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2022,
+          "sources": [
+            {
+              "sourceId": "indonesia-irf-2023",
+              "locator": "Section I, Religious Demography, paragraphs 1, 3 and 4"
+            }
+          ]
+        },
+        {
+          "id": "indonesia-church-1",
+          "category": "church",
+          "title": "Bible Society translates Scripture into regional languages",
+          "summary": "The Indonesian Bible Society (Lembaga Alkitab Indonesia), based in Jakarta, translates the Bible from the original languages into Indonesian and into regional languages across the archipelago, and also prints and publishes Bibles for distribution across Indonesia.",
+          "prayerFocus": "Pray for translation teams and for Scripture to reach remote language communities in usable form.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "indonesia-lai-bible-society",
+              "locator": "organization description and head-office details in page footer/about block"
+            }
+          ]
+        },
+        {
+          "id": "indonesia-church-2",
+          "category": "church",
+          "title": "Churches coordinate aid for people displaced in Papua",
+          "summary": "On 2 November 2026 the Communion of Churches in Indonesia (PGI), with HONAI, a humanitarian initiative formed by churches in Papua with Catholic bishops' support, convened a roundtable in Jakarta on displacement caused by armed conflict in Papua. The churches aim to compile data on displaced congregants and push for non-military, dialogue-based approaches, according to the KBB coalition's monthly report.",
+          "prayerFocus": "Pray for displaced families in Papua and for church leaders seeking peace and accurate care for their members.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "indonesia-kbb-monthly-nov-2026",
+              "locator": "Section 3.1.1 (Diskusi meja bundar 'Strengthening Humanitarian Solidarity and Collaborative Action for Papua', 2 November 2026)"
+            }
+          ]
+        },
+        {
+          "id": "indonesia-current-1",
+          "category": "current",
+          "title": "Police 'Minggu Kasih' church visits draw criticism",
+          "summary": "After some pastors made a three-finger protest gesture from the pulpit on 1 November 2026 over social and environmental issues, police officers visited Sunday services in many provinces on 8 November under the national police 'Minggu Kasih' outreach programme. Police describe the visits as community relations and anti-drug education; human-rights groups such as Imparsial said uniformed officers addressing congregations could be intimidating.",
+          "prayerFocus": "Pray for pastors to speak with courage and wisdom, and for worship spaces to remain free of pressure.",
+          "scope": "place",
+          "eventDate": "2026-11-08",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "indonesia-bbc-minggu-kasih-2026",
+              "locator": "lead paragraphs; sections 'Apa itu program Minggu Kasih Kapolri?' and 'Di mana dan apa yang dilakukan polisi dalam gereja?'"
+            },
+            {
+              "sourceId": "indonesia-kbb-monthly-nov-2026",
+              "locator": "Section 2.1.2 (Kunjungan aparat kepolisian ke gereja melalui Program 'Minggu Kasih')"
+            }
+          ]
+        },
+        {
+          "id": "indonesia-freedom-1",
+          "category": "freedom",
+          "title": "Building permits remain a recurring hurdle for churches",
+          "summary": "A 2006 joint ministerial decree requires signatures from 90 congregants and 60 local residents of other faiths, plus approval from the local interfaith forum, before a house of worship can be built; NGOs report that local opposition can stall permits even when requirements are met. The KBB coalition reported that in Purwakarta, West Java, about 200 people rallied on 6 November 2026 against a planned Protestant church whose recommendations had been issued, and the regency said it was still verifying documents.",
+          "prayerFocus": "Pray for fair, timely permit decisions and for peaceful relations between congregations and their neighbours.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "indonesia-irf-2023",
+              "locator": "Section II, Legal Framework (2006 joint ministerial decree); Government Practices (paragraphs on building permits and delayed approvals)"
+            },
+            {
+              "sourceId": "indonesia-kbb-monthly-nov-2026",
+              "locator": "Section 2.2.1 (GKPS Cikopo, Purwakarta: 'Parade Tauhid' on 6 November 2026)"
+            }
+          ]
+        },
+        {
+          "id": "indonesia-freedom-2",
+          "category": "freedom",
+          "title": "Open Doors ranks Indonesia 59th on World Watch List 2026",
+          "summary": "Open Doors' World Watch List 2026 places Indonesia 59th, with a score of 62, compared with 61 in 2025. Open Doors' scoring combines pressure in private, family, community, national and church life with a violence score.",
+          "prayerFocus": "Pray for Christians facing social and family pressure, especially converts, and for those who exercise authority over them.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "indonesia-open-doors-wwl-2026",
+              "locator": "page 2 table, row 59 'Indonesia' (block scores, total 62, WWL 2025 rank 59/score 61, change +0.6)"
+            }
+          ]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "Recent window reporting includes the November 2026 police church-visit controversy (BBC News Indonesia, 11 Nov 2026) and the KBB coalition's November 2026 monitoring report."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "jakarta",
+      "context": {
+        "summary": "Jakarta's contiguous urban area (Jabodetabek) spreads well beyond DKI Jakarta province into Bogor, Depok, Tangerang and Bekasi; religion figures below are for DKI Jakarta province only. The city hosts national church bodies and Istiqlal, described as Asia's largest mosque, which faces the Catholic cathedral, while its low-lying north faces chronic flooding linked to land subsidence.",
+        "sources": [
+          {
+            "sourceId": "jakarta-databoks-dki-religion-2024",
+            "locator": "DKI Jakarta province religion breakdown, 2024"
+          },
+          {
+            "sourceId": "jakarta-vatican-istiqlal-2024",
+            "locator": "Address, paragraphs 2-3 (largest mosque, tunnel to Cathedral)"
+          },
+          {
+            "sourceId": "jakarta-straitstimes-subsidence-2026",
+            "locator": "paragraphs 2-5 (BRIN subsidence estimates, northern Jakarta)"
+          }
+        ]
+      },
+      "measures": [
+        {
+          "id": "jakarta-protestant",
+          "category": "protestant",
+          "status": "reported",
+          "value": 8.61,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Protestant ('Kristen') adherents in Ministry of Religious Affairs population-by-religion data as reported by Databoks; administrative category covering all non-Catholic Christians.",
+          "denominator": "total population of DKI Jakarta province (about 11.14 million), as of 31 Dec 2024",
+          "geography": "DKI Jakarta province (not the wider Jabodetabek urban area)",
+          "scope": "place",
+          "year": 2024,
+          "sources": [
+            {
+              "sourceId": "jakarta-databoks-dki-religion-2024",
+              "locator": "paragraphs 1-2 and religion list: Protestant 958,472 (8.61%)"
+            }
+          ],
+          "uncertainty": "Administrative records; Databoks notes the English text is an AI translation of its Indonesian original.",
+          "note": "Excludes Bogor, Depok, Tangerang and Bekasi, which belong to the WUP Jakarta urban area. A BPS DKI Jakarta table on the same topic could not be opened (access blocked) and is not cited.",
+          "derivation": null
+        },
+        {
+          "id": "jakarta-catholic",
+          "category": "catholic",
+          "status": "reported",
+          "value": 3.9,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Catholic ('Katolik') adherents in Ministry of Religious Affairs data as reported by Databoks.",
+          "denominator": "total population of DKI Jakarta province, 2024",
+          "geography": "DKI Jakarta province",
+          "scope": "place",
+          "year": 2024,
+          "sources": [
+            {
+              "sourceId": "jakarta-databoks-dki-religion-2024",
+              "locator": "religion list: Catholic 434,395 (3.9%)"
+            }
+          ],
+          "uncertainty": null,
+          "note": "Province only, not the wider urban area.",
+          "derivation": null
+        },
+        {
+          "id": "jakarta-christian",
+          "category": "christian",
+          "status": "derived",
+          "value": 12.51,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Protestant plus Catholic adherents in Ministry of Religious Affairs data (Databoks).",
+          "denominator": "total population of DKI Jakarta province, 2024",
+          "geography": "DKI Jakarta province",
+          "scope": "place",
+          "year": 2024,
+          "sources": [
+            {
+              "sourceId": "jakarta-databoks-dki-religion-2024",
+              "locator": "religion list: Protestant 8.61%, Catholic 3.9%"
+            }
+          ],
+          "uncertainty": null,
+          "note": "Province only; no figure found for the whole Jabodetabek urban area.",
+          "derivation": "8.61% Protestant + 3.90% Catholic = 12.51%, both from the same 2024 DKI Jakarta dataset and denominator."
+        },
+        {
+          "id": "jakarta-evangelical",
+          "category": "evangelical",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "No city-level evangelical measure located.",
+          "denominator": "n/a",
+          "geography": "Jakarta (DKI Jakarta province / Jabodetabek)",
+          "scope": "place",
+          "year": null,
+          "sources": [],
+          "uncertainty": null,
+          "note": "Official Jakarta data (BPS DKI Jakarta, Ministry of Religious Affairs via Databoks) only separates Protestant and Catholic; searches found no survey of evangelicals for Jakarta or Jabodetabek.",
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "jakarta-fact-1",
+          "category": "fact",
+          "title": "Istiqlal Mosque was designed by a Christian architect",
+          "summary": "Istiqlal, described by Pope Francis in 2024 as the largest mosque in Asia, was designed by Friedrich Silaban, a Christian who won the design competition. It stands opposite Jakarta's Catholic Cathedral, and an underground 'tunnel of friendship' links the two buildings.",
+          "prayerFocus": "Pray for genuine friendship and honest conversation between Jakarta's Christian and Muslim communities.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2024,
+          "sources": [
+            {
+              "sourceId": "jakarta-vatican-istiqlal-2024",
+              "locator": "Address, paragraphs 2-3 (architect Friedrich Silaban; tunnel of friendship)"
+            }
+          ]
+        },
+        {
+          "id": "jakarta-church-1",
+          "category": "church",
+          "title": "Jakarta hosts national church efforts on Papua",
+          "summary": "Jakarta is home to the Communion of Churches in Indonesia (PGI), whose Grha Oikoumene hosted a 2 November 2026 roundtable with HONAI, a church-formed humanitarian initiative, on people displaced by conflict in Papua. PGI's chair outlined principles of siding with victims, non-violence, dialogue and data-based advocacy, according to the KBB coalition.",
+          "prayerFocus": "Pray for Jakarta-based church leaders to serve churches across the nation with integrity and wise advocacy.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "indonesia-kbb-monthly-nov-2026",
+              "locator": "Section 3.1.1 (roundtable at Grha Oikoumene PGI, Jakarta, 2 November 2026)"
+            }
+          ]
+        },
+        {
+          "id": "jakarta-church-2",
+          "category": "church",
+          "title": "Bogor congregation opened church after 15-year dispute",
+          "summary": "In Bogor, within the Jabodetabek urban area, a GKI congregation opened its church in 2023 after a 15-year dispute over its building permit. Church officials credited the mayor with ending the deadlock by granting the congregation a plot about one kilometre from the original site, the U.S. State Department reported.",
+          "prayerFocus": "Pray for congregations across greater Jakarta still awaiting permits, and for local leaders who broker fair solutions.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2023,
+          "sources": [
+            {
+              "sourceId": "indonesia-irf-2023",
+              "locator": "Section IV, U.S. Government Policy and Engagement (embassy meeting with GKI Pengadilan Church, Bogor)"
+            }
+          ]
+        },
+        {
+          "id": "jakarta-current-1",
+          "category": "current",
+          "title": "Worship in Tangerang Regency disrupted, then mediated",
+          "summary": "Kompas reported that on 20 September 2026 a group, some carrying sharp weapons, disrupted the Sunday service of a small Protestant congregation meeting in a prayer house in Tangerang Regency, part of greater Jakarta. A mediation the same evening, attended by the regent, a religious affairs ministry adviser and the interfaith forum, produced a signed peace agreement and a pledge to provide a temporary worship site while permits are completed.",
+          "prayerFocus": "Pray for the congregation's safety and a lasting place to worship, and for reconciliation with neighbours.",
+          "scope": "place",
+          "eventDate": "2026-09-20",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "jakarta-kompas-gkpi-rajeg-2026",
+              "locator": "paragraphs 1-3 (incident and mediation) and final paragraphs (temporary worship site pledge)"
+            }
+          ]
+        },
+        {
+          "id": "jakarta-current-2",
+          "category": "current",
+          "title": "Police chief meets Catholic bishops on Christmas security",
+          "summary": "The national police chief met the Bishops' Conference of Indonesia (KWI) in Jakarta on 3 November 2026 to coordinate security for Christmas 2026 and New Year 2027 and to present the 'Minggu Kasih' church-visit programme, which had begun in Jakarta and Medan on 1 November. Rights groups have questioned uniformed officers addressing congregations during services.",
+          "prayerFocus": "Pray for safe Christmas gatherings in Jakarta and for worship to proceed without fear or interference.",
+          "scope": "place",
+          "eventDate": "2026-11-03",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "indonesia-bbc-minggu-kasih-2026",
+              "locator": "photo caption and paragraph on Kapolri's visit to KWI, Tuesday 3/11/2026"
+            },
+            {
+              "sourceId": "indonesia-kbb-monthly-nov-2026",
+              "locator": "Section 2.1.2 (Jakarta and Medan visits on 1 November 2026; KWI meeting 3 November)"
+            }
+          ]
+        },
+        {
+          "id": "jakarta-society-1",
+          "category": "society",
+          "title": "Sinking land deepens flood risk for coastal residents",
+          "summary": "Researchers at Indonesia's national research agency BRIN estimate Jakarta is sinking about 3.5 cm a year on average, and that parts of the north have dropped up to 4 metres over four decades, leaving about 40 percent of that area below sea level. Heavy reliance on groundwater is a main driver, and researchers note poorer coastal residents bear the greatest flood risk.",
+          "prayerFocus": "Pray for families in flood-prone coastal neighbourhoods and for churches serving them practically.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "jakarta-straitstimes-subsidence-2026",
+              "locator": "paragraphs 2-5 (BRIN estimates) and paragraphs on groundwater and coastal communities"
+            }
+          ]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "Window events found: disruption and mediation of worship in Tangerang Regency (20 Sept 2026, Kompas) and the police-KWI meeting in Jakarta (3 Nov 2026, BBC News Indonesia / KBB report)."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "philippines",
+      "context": {
+        "summary": "The Philippines is predominantly Catholic, with about four in five people reporting Roman Catholic affiliation in the 2020 census, alongside large homegrown churches such as Iglesia ni Cristo and a Muslim majority in the Bangsamoro region. The archipelago is repeatedly hit by typhoons and monsoon floods.",
+        "sources": [
+          {
+            "sourceId": "philippines-psa-2020-religion-release",
+            "locator": "paragraphs 1 and 6 (Roman Catholic 78.8%, Islam 6.4%, Iglesia ni Cristo 2.6%; Islam 90.9% in BARMM)"
+          },
+          {
+            "sourceId": "philippines-gma-ocd-storms-2026",
+            "locator": "paragraphs on affected population (Aug-Sep 2026 storms)"
+          }
+        ]
+      },
+      "measures": [
+        {
+          "id": "philippines-catholic",
+          "category": "catholic",
+          "status": "reported",
+          "value": 78.8,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "PSA census category 'Roman Catholic, excluding Catholic Charismatics' (self-reported affiliation; Catholic Charismatic is a separate 0.07% category).",
+          "denominator": "household population (all ages), 108,667,043",
+          "geography": "Philippines (national)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [
+            {
+              "sourceId": "philippines-psa-2020-religion-release",
+              "locator": "paragraph 1: 85,645,362 persons (78.8%)"
+            },
+            {
+              "sourceId": "philippines-psa-2020-religion-table-a",
+              "locator": "Table A, row 'Philippines', column 'Roman Catholic, excluding Catholic Charismatics'"
+            }
+          ],
+          "uncertainty": null,
+          "note": "Affiliation reported by one household respondent for all members.",
+          "derivation": null
+        },
+        {
+          "id": "philippines-christian",
+          "category": "christian",
+          "status": "derived",
+          "value": 91.5,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "All PSA affiliation categories except None, Buddhist, Islam, Tribal religion, 'Other religious affiliations' and Not reported; includes Catholic, Protestant, independent and Christian-origin groups such as Iglesia ni Cristo, Jehovah's Witnesses and Latter-day Saints as listed by PSA.",
+          "denominator": "household population (all ages), 108,667,043",
+          "geography": "Philippines (national)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [
+            {
+              "sourceId": "philippines-psa-2020-religion-table-a",
+              "locator": "Table A, row 'Philippines', all affiliation columns"
+            }
+          ],
+          "uncertainty": "'Other religious affiliations' (1.74%) may contain some Christian groups, so the true share may be slightly higher.",
+          "note": "PSA does not publish a Christian total; this grouping is the researcher's, applied to PSA categories.",
+          "derivation": "108,667,043 - (None 43,931 + Buddhist 39,158 + Islam 6,981,710 + Tribal religion 251,548 + Other religious affiliations 1,893,134 + Not reported 15,186 = 9,224,667) = 99,442,376; / 108,667,043 = 91.5%. Same table, geography and year."
+        },
+        {
+          "id": "philippines-evangelical",
+          "category": "evangelical",
+          "status": "reported",
+          "value": 2445113,
+          "low": null,
+          "high": null,
+          "unit": "people",
+          "definition": "PSA census category 'Evangelicals (Philippine Council of Evangelical Churches)', i.e. members of PCEC-affiliated churches as classified by PSA.",
+          "denominator": "count of household population reporting this affiliation",
+          "geography": "Philippines (national)",
+          "scope": "place",
+          "year": 2015,
+          "sources": [
+            {
+              "sourceId": "philippines-psa-openstat-table-1-11",
+              "locator": "Table 1.11, row 'Evangelicals (Philippine Council of Evangelical Churches)', column 2015 (2010: 2,469,957)"
+            }
+          ],
+          "uncertainty": null,
+          "note": "The 2020 census dropped this aggregate and lists individual evangelical denominations plus 'Other Evangelical Churches' (254,489) instead, so no comparable 2020 evangelical total exists. Evangelicals in other bodies may be counted elsewhere.",
+          "derivation": null
+        },
+        {
+          "id": "philippines-evangelical-percent",
+          "category": "evangelical",
+          "status": "derived",
+          "value": 2.42,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "PSA 'Evangelicals (Philippine Council of Evangelical Churches)' as a share of household population.",
+          "denominator": "household population (all ages), 100,979,303 (2015)",
+          "geography": "Philippines (national)",
+          "scope": "place",
+          "year": 2015,
+          "sources": [
+            {
+              "sourceId": "philippines-psa-openstat-table-1-11",
+              "locator": "Table 1.11, rows 'Philippines' and 'Evangelicals (Philippine Council of Evangelical Churches)', column 2015"
+            }
+          ],
+          "uncertainty": null,
+          "note": "PSA classification of PCEC churches only; not a theological or self-described evangelical measure.",
+          "derivation": "2,445,113 / 100,979,303 = 2.42%; both from Table 1.11, 2015 column."
+        },
+        {
+          "id": "philippines-other-inc",
+          "category": "other",
+          "status": "reported",
+          "value": 2.6,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "PSA census category 'Iglesia ni Cristo', a Philippine-founded church that PSA lists separately from Catholic and Protestant groups.",
+          "denominator": "household population (all ages), 2020",
+          "geography": "Philippines (national)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [
+            {
+              "sourceId": "philippines-psa-2020-religion-release",
+              "locator": "paragraph 1: 2,806,524 persons (2.6%)"
+            }
+          ],
+          "uncertainty": null,
+          "note": "Third-largest affiliation in 2015 and 2020.",
+          "derivation": null
+        },
+        {
+          "id": "philippines-protestant",
+          "category": "protestant",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "No Protestant total published by PSA.",
+          "denominator": "n/a",
+          "geography": "Philippines (national)",
+          "scope": "place",
+          "year": null,
+          "sources": [
+            {
+              "sourceId": "philippines-psa-openstat-table-1-11",
+              "locator": "Table 1.11 category list (2015: NCCP member churches 1,146,954; 'Other Protestants')"
+            }
+          ],
+          "uncertainty": null,
+          "note": "PSA lists more than 100 church categories and council groupings (PCEC, NCCP in 2015) but no Protestant total; summing them would require the researcher's own classification of many independent churches, so no figure is given.",
+          "derivation": null
+        },
+        {
+          "id": "philippines-pentecostal-charismatic",
+          "category": "pentecostal-charismatic",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "No aggregate Pentecostal/charismatic measure located.",
+          "denominator": "n/a",
+          "geography": "Philippines (national)",
+          "scope": "place",
+          "year": null,
+          "sources": [
+            {
+              "sourceId": "philippines-psa-2020-religion-table-a",
+              "locator": "Table A column headings (individual Pentecostal bodies; 'Catholic Charismatic' 74,096)"
+            }
+          ],
+          "uncertainty": null,
+          "note": "The census lists individual Pentecostal denominations and a small 'Catholic Charismatic' affiliation, but charismatic participation within Catholic and other churches is not measured by affiliation, so a total would be misleading.",
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "philippines-fact-1",
+          "category": "fact",
+          "title": "Religious make-up varies widely by region",
+          "summary": "In the 2020 census, Roman Catholics ranged from 93.5 percent of the household population in the Bicol Region to 5.3 percent in the Bangsamoro Autonomous Region in Muslim Mindanao, where 90.9 percent reported Islam. Iglesia ni Cristo, founded in the Philippines, was the third-largest affiliation nationally.",
+          "prayerFocus": "Pray for Christians in Muslim-majority Bangsamoro and for good relations between communities in Mindanao.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2020,
+          "sources": [
+            {
+              "sourceId": "philippines-psa-2020-religion-release",
+              "locator": "paragraphs 1, 2 and 6"
+            }
+          ]
+        },
+        {
+          "id": "philippines-church-1",
+          "category": "church",
+          "title": "Evangelical council urges churches to strengthen families",
+          "summary": "The Philippine Council of Evangelical Churches asked member churches to mark September 2026 as National Family Month, citing PSA figures on falling fertility, births outside marriage and some 15 million solo parents. It encouraged congregations to train volunteers in counselling, parenting and mental-health support and to engage schools and local officials.",
+          "prayerFocus": "Pray for evangelical churches equipping volunteers to support struggling parents, children and solo-parent households.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "philippines-christiandaily-pcec-family-2026",
+              "locator": "paragraphs 1-4 and 6-8"
+            }
+          ]
+        },
+        {
+          "id": "philippines-church-2",
+          "category": "church",
+          "title": "Catholic bishops call devotion to lead to discipleship",
+          "summary": "Speaking to bishops and clergy from northern and western Mindanao on 11 November 2026, the president of the Catholic Bishops' Conference of the Philippines urged priests to accompany popular devotions such as novenas and processions toward deeper discipleship, charity and mission, and highlighted the family's role in passing on faith.",
+          "prayerFocus": "Pray for Filipino Catholics to grow from inherited devotion into a living, active faith.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "philippines-ewtn-cbcp-discipleship-2026",
+              "locator": "paragraphs 1-2 and sections 'Popular Devotions Must Lead to Christ' and 'From Personal Prayer to Charity and Mission'"
+            }
+          ]
+        },
+        {
+          "id": "philippines-current-1",
+          "category": "current",
+          "title": "Evangelical family-month directive reported",
+          "summary": "Christian Daily International reported on 1 October 2026 that PCEC's directive also urged civic advocacy on family preservation, living wages and protection of children, while stressing that government action alone cannot address pressures on families.",
+          "prayerFocus": "Pray for church and civic leaders working on policies that protect children and support families.",
+          "scope": "place",
+          "eventDate": "2026-10-01",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "philippines-christiandaily-pcec-family-2026",
+              "locator": "dateline and closing paragraphs (civic advocacy, constitution and laws cited)"
+            }
+          ]
+        },
+        {
+          "id": "philippines-freedom-1",
+          "category": "freedom",
+          "title": "Red-tagging has affected some religious workers",
+          "summary": "The constitution guarantees free exercise of religion, but the U.S. State Department reported continued 'red-tagging' in 2023, publicly labelling some advocates and religious workers as fronts for insurgents, which can expose them to intimidation. A proposed Magna Carta of Religious Freedom passed the House and remained pending in the Senate at year's end.",
+          "prayerFocus": "Pray for protection and fair treatment for church workers serving the poor and for just laws on religious freedom.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2023,
+          "sources": [
+            {
+              "sourceId": "philippines-irf-2023",
+              "locator": "Section II, Legal Framework (constitution) and Government Practices (red tagging; Magna Carta of Religious Freedom Act)"
+            }
+          ]
+        },
+        {
+          "id": "philippines-society-1",
+          "category": "society",
+          "title": "Monsoon storms affected 8.8 million people in 2026",
+          "summary": "The combined effects of tropical cyclones Luis, Maymay and Neneng and the southwest monsoon in August and early September 2026 affected about 8.78 million people across nine regions, including Metro Manila, and left 39 dead, the Office of Civil Defense reported. A state of calamity was declared in 178 cities and municipalities.",
+          "prayerFocus": "Pray for families rebuilding after floods and landslides, and for churches involved in relief.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "philippines-gma-ocd-storms-2026",
+              "locator": "paragraphs 1-2 and section 'Affected population'"
+            }
+          ]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "Window reporting found on the CBCP president's 11 Nov 2026 address (EWTN Asia Pacific, 26 Nov 2026) and the PCEC family directive (Christian Daily International, 1 Oct 2026)."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "manila",
+      "context": {
+        "summary": "Metro Manila's contiguous urban area extends beyond the National Capital Region (NCR) into neighbouring provinces; the census figures here are for NCR or the City of Manila as labelled. The City of Manila is extremely dense, and the metropolis is a hub of national Catholic events as well as large independent and evangelical churches.",
+        "sources": [
+          {
+            "sourceId": "manila-psa-city-of-manila-2020-census",
+            "locator": "section 'Population Density increases by 3.7 percent'"
+          },
+          {
+            "sourceId": "philippines-psa-2020-religion-table-a",
+            "locator": "Table A, rows 'National Capital Region' and 'City of Manila'"
+          },
+          {
+            "sourceId": "manila-gma-guadalupe-2026",
+            "locator": "paragraphs 1-4"
+          }
+        ]
+      },
+      "measures": [
+        {
+          "id": "manila-christian",
+          "category": "christian",
+          "status": "derived",
+          "value": 96.9,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "All PSA affiliation categories except None, Buddhist, Islam, Tribal religion, 'Other religious affiliations' and Not reported (researcher's grouping of PSA categories).",
+          "denominator": "household population (all ages) of NCR, 13,403,551",
+          "geography": "National Capital Region (census region; not the full contiguous urban area)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [
+            {
+              "sourceId": "philippines-psa-2020-religion-table-a",
+              "locator": "Table A, row 'National Capital Region', all affiliation columns"
+            }
+          ],
+          "uncertainty": "'Other religious affiliations' (1.49%) may include some Christians.",
+          "note": "City of Manila alone: 95.7% by the same method (1,758,417 of 1,837,785).",
+          "derivation": "13,403,551 - (None 6,902 + Buddhist 22,877 + Islam 173,346 + Tribal 496 + Other religious affiliations 200,325 + Not reported 8,232 = 412,178) = 12,991,373; / 13,403,551 = 96.9%."
+        },
+        {
+          "id": "manila-catholic-ncr",
+          "category": "catholic",
+          "status": "derived",
+          "value": 88.4,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "PSA category 'Roman Catholic, excluding Catholic Charismatics'.",
+          "denominator": "household population (all ages) of NCR, 2020",
+          "geography": "National Capital Region (census region)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [
+            {
+              "sourceId": "philippines-psa-2020-religion-table-a",
+              "locator": "Table A, row 'National Capital Region', columns 'Household Population' and 'Roman Catholic, excluding Catholic Charismatics'"
+            }
+          ],
+          "uncertainty": null,
+          "note": "City of Manila: 1,624,939 of 1,837,785 = 88.4% as well.",
+          "derivation": "11,846,408 / 13,403,551 = 88.4%."
+        },
+        {
+          "id": "manila-other-inc",
+          "category": "other",
+          "status": "derived",
+          "value": 3.3,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "PSA category 'Iglesia ni Cristo'.",
+          "denominator": "household population (all ages) of NCR, 2020",
+          "geography": "National Capital Region (census region)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [
+            {
+              "sourceId": "philippines-psa-2020-religion-table-a",
+              "locator": "Table A, row 'National Capital Region', column 'Iglesia ni Cristo'"
+            }
+          ],
+          "uncertainty": null,
+          "note": "City of Manila: 52,974 (2.9%).",
+          "derivation": "441,815 / 13,403,551 = 3.30%."
+        },
+        {
+          "id": "manila-evangelical",
+          "category": "evangelical",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "No city/NCR evangelical aggregate located.",
+          "denominator": "n/a",
+          "geography": "National Capital Region / City of Manila",
+          "scope": "place",
+          "year": null,
+          "sources": [
+            {
+              "sourceId": "philippines-psa-2020-religion-table-a",
+              "locator": "Table A, NCR and City of Manila rows (individual denominations only)"
+            }
+          ],
+          "uncertainty": null,
+          "note": "The 2020 census gives NCR counts for individual churches (e.g. Jesus Is Lord Church 61,339; Christian Missions in the Philippines 52,560; Christ's Commission Fellowship 24,765; 'Other Evangelical Churches' 24,300) but no evangelical total; the 2015 PCEC aggregate was found only at national level.",
+          "derivation": null
+        },
+        {
+          "id": "manila-protestant",
+          "category": "protestant",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "No Protestant total published by PSA for NCR or Manila.",
+          "denominator": "n/a",
+          "geography": "National Capital Region / City of Manila",
+          "scope": "place",
+          "year": null,
+          "sources": [],
+          "uncertainty": null,
+          "note": "Same limitation as nationally: PSA lists denominations without a Protestant total, and no metro survey was found.",
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "manila-fact-1",
+          "category": "fact",
+          "title": "City of Manila has about 73,900 people per square km",
+          "summary": "With 1.85 million residents on under 25 square kilometres, the City of Manila recorded a population density of 73,920 persons per square kilometre in the 2020 census. Tondo alone had about 654,000 residents, over a third of the city's population.",
+          "prayerFocus": "Pray for congregations ministering in crowded neighbourhoods such as Tondo, and for families living in tight conditions.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2020,
+          "sources": [
+            {
+              "sourceId": "manila-psa-city-of-manila-2020-census",
+              "locator": "sections on total population, population density, and 'Tondo registers as the most populous administrative area'"
+            }
+          ]
+        },
+        {
+          "id": "manila-church-1",
+          "category": "church",
+          "title": "Catholic majority with a growing mix of other churches",
+          "summary": "In the 2020 census about 88 percent of NCR and City of Manila residents reported Roman Catholic affiliation. NCR also counted about 442,000 Iglesia ni Cristo members and tens of thousands each in churches such as Jesus Is Lord Church, Christian Missions in the Philippines, Seventh-day Adventists and Christ's Commission Fellowship.",
+          "prayerFocus": "Pray for unity, healthy teaching and outreach among Metro Manila's many Catholic parishes and other congregations.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2020,
+          "sources": [
+            {
+              "sourceId": "philippines-psa-2020-religion-table-a",
+              "locator": "Table A, rows 'National Capital Region' and 'City of Manila' (columns RC excl. Charismatics, Iglesia ni Cristo, Jesus is Lord Church, Christian Missions in the Philippines, Seventh Day Adventist, Christ's Commission Fellowship)"
+            }
+          ]
+        },
+        {
+          "id": "manila-church-2",
+          "category": "church",
+          "title": "Manila hosts close of national Guadalupe pilgrimage",
+          "summary": "The Archdiocese of Manila scheduled the culmination of a nationwide pilgrimage of an image of Our Lady of Guadalupe for 11-12 December 2026 at the Quirino Grandstand, with an overnight vigil and a Mass led by Cardinal Luis Antonio Tagle. The CBCP president described it as a chance to strengthen unity in the Church and attention to Jesus Christ.",
+          "prayerFocus": "Pray that large public gatherings in Manila lead participants into lasting discipleship.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "manila-gma-guadalupe-2026",
+              "locator": "paragraphs 1-4"
+            }
+          ]
+        },
+        {
+          "id": "manila-current-1",
+          "category": "current",
+          "title": "Devotees line up as pilgrimage image visits City Hall",
+          "summary": "Catholic devotees queued to venerate the pilgrimage image of Our Lady of Guadalupe at Manila City Hall on 10 December 2026, the day before the two-day closing celebration began, GMA News reported.",
+          "prayerFocus": "Pray for clergy and lay leaders to follow up with those drawn to the pilgrimage events.",
+          "scope": "place",
+          "eventDate": "2026-12-10",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "manila-gma-guadalupe-2026",
+              "locator": "photo caption and paragraph 1"
+            }
+          ]
+        },
+        {
+          "id": "manila-society-1",
+          "category": "society",
+          "title": "Monsoon floods reached Metro Manila in 2026",
+          "summary": "Metro Manila was among nine regions affected by tropical cyclones and the southwest monsoon in August-September 2026; the Office of Civil Defense recorded three drowning deaths in Caloocan and landslide and rockslide deaths in nearby Rizal province.",
+          "prayerFocus": "Pray for low-lying, flood-prone communities in the metro and for churches helping in evacuation centres.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "philippines-gma-ocd-storms-2026",
+              "locator": "paragraphs on Rizal and Caloocan deaths and section 'Affected population'"
+            }
+          ]
+        },
+        {
+          "id": "manila-freedom-1",
+          "category": "freedom",
+          "title": "Religious-offence law used in a 2023 Manila arrest",
+          "summary": "In October 2023 Manila police arrested a drag performer under a criminal-code provision against shows that 'offend any race or religion', after a video parodying the Lord's Prayer drew condemnation from religious groups, the U.S. State Department reported.",
+          "prayerFocus": "Pray for Christians in Manila to respond to offence with grace and to uphold free expression for all.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2023,
+          "sources": [
+            {
+              "sourceId": "philippines-irf-2023",
+              "locator": "Section II, Government Practices (paragraph on October arrest by Manila police)"
+            }
+          ]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "Window reporting found: Guadalupe pilgrimage events in Manila (GMA News, published 11 Dec 2026, describing 10-12 Dec). GMA item dated 11 Dec local Manila time."
+      },
+      "reviewedOn": "2026-12-10"
+    }
+  ],
+  "coverage": "Indonesia has official registry shares for Protestant ('Kristen') and Catholic adherents (national 2024; DKI Jakarta province 2024 via Databoks), from which Christian totals are derived; no evangelical or Pentecostal figures exist in official data and none were found in surveys. Philippine figures come from the PSA 2020 census (Catholic, Iglesia ni Cristo and a derived Christian total for the nation, NCR and City of Manila); the only evangelical aggregate is PSA's 2015 'Evangelicals (PCEC)' category (2.42%), which was not repeated in 2020, and PSA publishes no Protestant or Pentecostal totals. City figures cover DKI Jakarta province and NCR/City of Manila, not the full WUP contiguous urban areas. Open Doors' WWL 2026 50+ point table lists Indonesia (rank 59) but not the Philippines; the BPS Jakarta, PSA main site and State Department pages required workarounds (archived copies or curl)."
+}

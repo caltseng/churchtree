@@ -10,12 +10,12 @@
     "format": "prettier --write \"**/*.{js,cjs,mjs}\"",
     "format:check": "prettier --check \"**/*.{js,cjs,mjs}\"",
     "build": "node scripts/build-site.cjs",
-    "check": "npm run format:check && node scripts/check-code.cjs && node us-denominations/data.cjs && node country-history/validate.cjs && node scripts/validate-data.cjs dist/data/data.js && node scripts/verify-site.cjs && node scripts/check-doc-links.cjs",
+    "check": "npm run format:check && node scripts/check-code.cjs && node us-denominations/data.cjs && node country-history/validate.cjs && node prayer-globe/validate.cjs && node scripts/validate-data.cjs dist/data/data.js && node scripts/verify-site.cjs && node scripts/check-doc-links.cjs",
     "test:model": "node scripts/test-timeline-model.cjs",
     "test:desktop": "node scripts/test-explorer.cjs",
     "test:mobile": "node scripts/test-overview-touch.cjs && node scripts/test-mobile.cjs",
     "test:core": "npm run test:guards && npm run test:model && npm run test:desktop && npm run test:mobile && npm run test:reader && node westminster/test-catechisms.cjs && npm run test:features && npm run test:fire && node scripts/test-public-privacy.cjs",
-    "test": "npm run test:core && npm run test:us-denominations && npm run test:countries",
+    "test": "npm run test:core && npm run test:us-denominations && npm run test:countries && npm run test:prayer-globe",
     "ci": "npm run build && npm run check && npm test",
     "test:reader": "node westminster/test-reader.cjs",
     "test:features": "node scripts/test-features.cjs",
@@ -25,7 +25,8 @@
     "serve": "node scripts/serve-site.cjs",
     "test:guards": "node scripts/test-build-guards.cjs",
     "test:us-denominations": "node --test us-denominations/test-data.cjs us-denominations/test-route.cjs && node us-denominations/test-browser.cjs",
-    "test:countries": "node --test country-history/test-data.cjs && node country-history/test-browser.cjs"
+    "test:countries": "node --test country-history/test-data.cjs && node country-history/test-browser.cjs",
+    "test:prayer-globe": "node --test prayer-globe/test-data.cjs && node prayer-globe/test-browser.cjs"
   },
   "devDependencies": {
     "playwright": "1.65.2",

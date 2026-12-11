@@ -1,0 +1,1153 @@
+{
+  "researchedOn": "2026-12-10",
+  "sources": [
+    {
+      "id": "india-pib-census-2011-religion",
+      "title": "RGI releases Census 2011 data on Population by Religious Communities (press release, archived copy)",
+      "publisher": "Press Information Bureau, Ministry of Home Affairs, Government of India",
+      "url": "https://web.archive.org/web/20201218143154/https://pib.gov.in/newsite/PrintRelease.aspx?relid=126326",
+      "published": "2015-08-25",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "india-pew-christians-2021",
+      "title": "8 key findings about Christians in India",
+      "publisher": "Pew Research Center",
+      "url": "https://www.pewresearch.org/short-reads/2021/07/12/8-key-findings-about-christians-in-india/",
+      "published": "2021-07-12",
+      "kind": "survey-research"
+    },
+    {
+      "id": "india-pew-religious-identity-2021",
+      "title": "Religion in India: Tolerance and Segregation, Chapter 5: Religious identity",
+      "publisher": "Pew Research Center",
+      "url": "https://www.pewresearch.org/religion/2021/06/29/religious-identity-2/",
+      "published": "2021-06-29",
+      "kind": "survey-research"
+    },
+    {
+      "id": "india-hrw-2026-12-09",
+      "title": "India: Anti-Christian Violence on the Rise",
+      "publisher": "Human Rights Watch",
+      "url": "https://www.hrw.org/news/2026/12/09/india-anti-christian-violence-on-the-rise",
+      "published": "2026-12-09",
+      "kind": "religious-freedom-report"
+    },
+    {
+      "id": "india-pakistan-opendoors-wwl-2026",
+      "title": "World Watch List 2026 â€“ Table of scores and ranks (countries scoring 50+ points)",
+      "publisher": "Open Doors International / World Watch Research",
+      "url": "https://opendoorsanalytical.org/wp-content/uploads/2026/01/WWL-2026-Table-of-Scores-and-Ranks-50-points-v.2.pdf",
+      "published": "2026-01",
+      "kind": "religious-freedom-report"
+    },
+    {
+      "id": "india-uscirf-country",
+      "title": "India â€“ country page",
+      "publisher": "U.S. Commission on International Religious Freedom",
+      "url": "https://www.uscirf.gov/countries/india",
+      "published": null,
+      "kind": "religious-freedom-report"
+    },
+    {
+      "id": "india-unesco-goa-churches",
+      "title": "Churches and Convents of Goa",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/234/",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "delhi-census-2011-c01",
+      "title": "C-01 Population by religious community â€“ NCT of Delhi, Census 2011 (DDW07C-01 MDDS.XLS)",
+      "publisher": "Office of the Registrar General & Census Commissioner, India",
+      "url": "https://censusindia.gov.in/nada/index.php/catalog/11371/download/14484/DDW07C-01%20MDDS.XLS",
+      "published": "2015",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "delhi-mattersindia-carols-2026",
+      "title": "Delhi ecumenical carol program promotes Christian unity",
+      "publisher": "Matters India",
+      "url": "https://mattersindia.com/2026/12/delhi-ecumenical-carol-program-promotes-christian-unity/",
+      "published": "2026-12-08",
+      "kind": "news"
+    },
+    {
+      "id": "delhi-khalvontawi-tbc-advent-2026",
+      "title": "TBC Delhi Celebrates Advent Christmas 2026",
+      "publisher": "Khalvontawi (community news blog)",
+      "url": "https://www.khalvontawi.in/2026/12/tbc-delhi-celebrates-advent-christmas.html",
+      "published": "2026-12-07",
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "delhi-toi-grap3-revoked-2026",
+      "title": "Delhi schools resume physical classes after CAQM revokes GRAP-3 restrictions; Stage-I and II curbs continue",
+      "publisher": "The Times of India",
+      "url": "https://timesofindia.indiatimes.com/education/news/delhi-schools-resume-physical-classes-after-caqm-revokes-grap-3-restrictions-stage-i-and-ii-curbs-continue/articleshow/135957388.cms",
+      "published": "2026-11-18",
+      "kind": "news"
+    },
+    {
+      "id": "delhi-unesco-red-fort",
+      "title": "Red Fort Complex",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/231/",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "pakistan-pbs-2023-table9-national",
+      "title": "Census 2023, Table 9: Population by sex, religion and rural/urban â€“ Pakistan and provinces",
+      "publisher": "Pakistan Bureau of Statistics",
+      "url": "https://www.pbs.gov.pk/wp-content/uploads/census_tables/tables/table_9_national.pdf",
+      "published": "2024-06",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "pakistan-csif-christian-population-2026",
+      "title": "How many Christians are in Pakistan? 3.3 million (2026 guide)",
+      "publisher": "Christian Startup and Innovation Forum (CSIF) Pakistan",
+      "url": "https://csifpakistan.org/blog/christian-population-in-pakistan-2023-census/",
+      "published": "2026-11-09",
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "pakistan-csif-bible-society-2026",
+      "title": "Pakistan Bible Society: history, languages and work today",
+      "publisher": "Christian Startup and Innovation Forum (CSIF) Pakistan",
+      "url": "https://csifpakistan.org/blog/bible-societies-in-pakistan/",
+      "published": "2026-11-28",
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "pakistan-cwr-supreme-court-blasphemy-2026",
+      "title": "Pakistan's Supreme Court upholds Christian's death sentence for blasphemy",
+      "publisher": "Catholic World Report (EWTN News)",
+      "url": "https://www.catholicworldreport.com/2026/12/02/pakistans-supreme-court-upholds-christians-death-sentence-for-blasphemy/",
+      "published": "2026-12-02",
+      "kind": "news"
+    },
+    {
+      "id": "pakistan-cwr-sanitation-workers-2026",
+      "title": "Deaths of Christian sanitation workers in Pakistan highlight systemic discrimination",
+      "publisher": "Catholic World Report (EWTN News)",
+      "url": "https://www.catholicworldreport.com/2026/05/13/deaths-of-christian-sanitation-workers-in-pakistan-highlight-systemic-discrimination/",
+      "published": "2026-05-13",
+      "kind": "news"
+    },
+    {
+      "id": "pakistan-uscirf-country",
+      "title": "Pakistan â€“ country page",
+      "publisher": "U.S. Commission on International Religious Freedom",
+      "url": "https://www.uscirf.gov/countries/pakistan",
+      "published": null,
+      "kind": "religious-freedom-report"
+    },
+    {
+      "id": "pakistan-unesco-moenjodaro",
+      "title": "Archaeological Ruins at Moenjodaro",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/138/",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "karachi-pbs-2023-table9-sindh-districts",
+      "title": "Census 2023, Table 9: Population by sex, religion and rural/urban â€“ Sindh districts",
+      "publisher": "Pakistan Bureau of Statistics",
+      "url": "https://www.pbs.gov.pk/wp-content/uploads/census_tables/tables/table_9_sindh_districts.pdf",
+      "published": "2024-06",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "karachi-herald-coutts-road-2026",
+      "title": "Karachi renames historic road after Cardinal Coutts in recognition of interfaith service",
+      "publisher": "Herald Malaysia",
+      "url": "https://www.heraldmalaysia.com/news/karachi-renames-historic-road-after-cardinal-coutts-in-recognition-of-interfaith-service/93424/2",
+      "published": "2026-11-26",
+      "kind": "news"
+    },
+    {
+      "id": "karachi-christiandaily-family-law-2026",
+      "title": "Christian family law bill in Pakistan's Sindh sparks controversy as churches deny consent",
+      "publisher": "Christian Daily International",
+      "url": "https://www.christiandaily.com/news/christian-family-law-bill-in-pakistans-sindh-sparks-controversy-as-churches-deny-consent",
+      "published": "2026-09-16",
+      "kind": "news"
+    },
+    {
+      "id": "karachi-kpt-church-care-2026",
+      "title": "KPT Reaffirms Commitment to Minority Welfare Through Community Care Initiatives",
+      "publisher": "Karachi Port Trust",
+      "url": "https://www.kpt.gov.pk/events/418/kpt-reaffirms-commitment-to-minority-welfare-through-community-care-initiatives.",
+      "published": "2026-11-26",
+      "kind": "reference"
+    },
+    {
+      "id": "karachi-kpt-port-statistics",
+      "title": "Port Statistics â€“ FY 2025-26",
+      "publisher": "Karachi Port Trust",
+      "url": "https://kpt.gov.pk/pages/21/port-statistics",
+      "published": "2026",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "karachi-dawn-sanitation-deaths-2026",
+      "title": "Three sanitation workers die after inhaling toxic fumes in Surjani",
+      "publisher": "Dawn",
+      "url": "https://www.dawn.com/news/1992740",
+      "published": "2026-04-18",
+      "kind": "news"
+    },
+    {
+      "id": "karachi-dawn-heat-water-2026",
+      "title": "Sweltering heat, loadshedding and water shortages add to people's woes in Karachi",
+      "publisher": "Dawn",
+      "url": "https://www.dawn.com/news/1997309",
+      "published": "2026-05-04",
+      "kind": "news"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "india",
+      "context": {
+        "summary": "India's Christians are a small minority spread unevenly across the country, concentrated in the South and the tribal Northeast, with many drawn from Dalit and Adivasi communities. State anti-conversion laws and attacks on worship gatherings reported by rights groups shape the environment for churches in several northern and eastern states.",
+        "sources": [
+          {
+            "sourceId": "india-pew-christians-2021",
+            "locator": "Introduction (South and Northeast) and caste findings"
+          },
+          {
+            "sourceId": "india-hrw-2026-12-09",
+            "locator": "Paragraphs on anti-conversion laws in 13 states and attacks in BJP-run states"
+          }
+        ]
+      },
+      "measures": [
+        {
+          "id": "india-christian",
+          "category": "christian",
+          "status": "reported",
+          "value": 2.3,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Persons recorded as Christian in the Census of India religion question (Registrar General classification of religious community).",
+          "denominator": "total enumerated population, all ages (121.09 crore)",
+          "geography": "India (national)",
+          "scope": "place",
+          "year": 2011,
+          "sources": [
+            {
+              "sourceId": "india-pib-census-2011-religion",
+              "locator": "Paragraph 1: 'Christian 2.78 crores (2.3%)'"
+            }
+          ],
+          "uncertainty": null,
+          "note": "Census 2011 is the latest published religion count; the 2021 census was delayed. Pew (2021) cites 2.4% for Christians. Some observers argue census figures undercount Christians (e.g. Dalit Christians who register as Hindu to keep caste-based benefits), but no official alternative exists.",
+          "derivation": null
+        },
+        {
+          "id": "india-christian-count",
+          "category": "christian",
+          "status": "reported",
+          "value": 27800000,
+          "low": null,
+          "high": null,
+          "unit": "people",
+          "definition": "Persons recorded as Christian in the Census of India religion question.",
+          "denominator": "count of Christians, all ages",
+          "geography": "India (national)",
+          "scope": "place",
+          "year": 2011,
+          "sources": [
+            {
+              "sourceId": "india-pib-census-2011-religion",
+              "locator": "Paragraph 1: 'Christian 2.78 crores'"
+            }
+          ],
+          "uncertainty": "Rounded by the publisher to 2.78 crore (27.8 million).",
+          "note": null,
+          "derivation": null
+        },
+        {
+          "id": "india-catholic-share-of-christians",
+          "category": "catholic",
+          "status": "reported",
+          "value": 37,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Christian survey respondents who identify their denomination as Catholic (Pew Research Center classification).",
+          "denominator": "Christian adults (18+) in India, not the total population",
+          "geography": "India (national; 26 states and 3 union territories surveyed)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [
+            {
+              "sourceId": "india-pew-religious-identity-2021",
+              "locator": "Section on sects/denominations: 'Catholicism is the predominant denomination (37%)'"
+            },
+            {
+              "sourceId": "india-pew-christians-2021",
+              "locator": "Finding 2: 'no clear majority denomination'"
+            }
+          ],
+          "uncertainty": "Based on 1,011 Christian respondents interviewed Nov 2019â€“Mar 2020; sampling error applies.",
+          "note": "Share of Christians, not of all Indians. Pew also reports Baptists 13%, Church of North India 7% and Church of South India 7% of Christian adults.",
+          "derivation": null
+        },
+        {
+          "id": "india-evangelical",
+          "category": "evangelical",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "No publisher found that measures evangelical Christians in India with a reusable, documented method.",
+          "denominator": "n/a",
+          "geography": "India (national)",
+          "scope": "place",
+          "year": null,
+          "sources": [
+            {
+              "sourceId": "india-pew-religious-identity-2021",
+              "locator": "Denomination section lists Catholic and Protestant denominations but no evangelical category"
+            }
+          ],
+          "uncertainty": null,
+          "note": "Checked the Census 2011 religion release (no denominations), Pew's 2021 India survey (denominations only, no evangelical/born-again question) and searched for figures from the Evangelical Fellowship of India; no defensible published estimate found. Operation World/Joshua Project not used per brief.",
+          "derivation": null
+        },
+        {
+          "id": "india-protestant",
+          "category": "protestant",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "No aggregated Protestant share published by Pew or the census.",
+          "denominator": "n/a",
+          "geography": "India (national)",
+          "scope": "place",
+          "year": null,
+          "sources": [
+            {
+              "sourceId": "india-pew-christians-2021",
+              "locator": "Finding 2 (individual denominations only)"
+            }
+          ],
+          "uncertainty": null,
+          "note": "Pew lists several Protestant denominations (Baptist 13%, CNI 7%, CSI 7% of Christian adults) but does not publish a combined Protestant total; summing partial categories would be misleading.",
+          "derivation": null
+        },
+        {
+          "id": "india-pentecostal-charismatic",
+          "category": "pentecostal-charismatic",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "No published measure found.",
+          "denominator": "n/a",
+          "geography": "India (national)",
+          "scope": "place",
+          "year": null,
+          "sources": [
+            {
+              "sourceId": "india-pew-religious-identity-2021",
+              "locator": "Denomination section (no Pentecostal figure reported)"
+            }
+          ],
+          "uncertainty": null,
+          "note": "Searched the Pew 2021 India report chapter on religious identity; no Pentecostal/charismatic share is reported. Census does not record denomination.",
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "india-fact-1",
+          "category": "fact",
+          "title": "Goa's churches are a UNESCO World Heritage site",
+          "summary": "The churches and convents of Old Goa, former capital of the Portuguese Indies, are inscribed on UNESCO's World Heritage List. UNESCO highlights the Basilica of Bom Jesus, which holds the tomb of St Francis Xavier, and notes the site's influence on Manueline, Mannerist and Baroque art across Asia.",
+          "prayerFocus": "Give thanks for the long history of Christian witness in India and ask that it continue to bear fruit in every region today.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "india-unesco-goa-churches",
+              "locator": "Description paragraph"
+            }
+          ]
+        },
+        {
+          "id": "india-church-1",
+          "category": "church",
+          "title": "Indian Christians report high levels of prayer and Bible engagement",
+          "summary": "Pew Research Center's 2019â€“20 survey found that 77% of Indian Christian adults pray daily, 55% attend church weekly, 78% read or listen to the Bible at least weekly and 89% give to a church. Fewer affirmed some core teachings, such as belief in Judgment Day (49%) or miracles (48%), and 54% said they believe in karma.",
+          "prayerFocus": "Pray that strong habits of prayer and Scripture reading in Indian churches would deepen into confident, biblically grounded faith.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2020,
+          "sources": [
+            {
+              "sourceId": "india-pew-christians-2021",
+              "locator": "Finding 3: beliefs and practices of Indian Christians"
+            }
+          ]
+        },
+        {
+          "id": "india-church-2",
+          "category": "church",
+          "title": "A diverse church rooted among Dalit and tribal communities",
+          "summary": "No single denomination holds a majority among Indian Christians: Pew found 37% Catholic, 13% Baptist and 7% each Church of North India and Church of South India. About half of Christians live in the South, and in Pew's survey 33% of Christians identified as Scheduled Caste and 24% as Scheduled Tribe; most converts to Christianity reported lower-caste and poor backgrounds.",
+          "prayerFocus": "Pray for unity among India's many church traditions and for congregations serving poor Dalit and Adivasi families with dignity.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2020,
+          "sources": [
+            {
+              "sourceId": "india-pew-christians-2021",
+              "locator": "Introduction; Finding 1 (converts); Finding 2 (denominations); caste finding"
+            }
+          ]
+        },
+        {
+          "id": "india-current-1",
+          "category": "current",
+          "title": "Human Rights Watch reports rising attacks on Christians before Christmas",
+          "summary": "In a 9 December 2026 release, Human Rights Watch said Christian groups documented at least 416 attacks on Christians in India from January to September 2026, mostly in BJP-governed states such as Uttar Pradesh, Chhattisgarh, Madhya Pradesh, Odisha and West Bengal. It reported raids on prayer meetings and vandalised churches, and noted that the Delhi-based United Christian Forum wrote to the Prime Minister in November asking for a peaceful Christmas.",
+          "prayerFocus": "Pray for protection and peaceful Christmas gatherings for churches in affected states, and for fair action by police and courts.",
+          "scope": "place",
+          "eventDate": "2026-12-09",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "india-hrw-2026-12-09",
+              "locator": "Opening paragraphs; paragraph on '416 attacks through September'"
+            }
+          ]
+        },
+        {
+          "id": "india-freedom-1",
+          "category": "freedom",
+          "title": "State anti-conversion laws broadened and tightened",
+          "summary": "Human Rights Watch reports that 13 BJP-led states use anti-conversion laws that it says disproportionately target minorities. It cites Chhattisgarh's 2026 law allowing life imprisonment for forced mass conversion, Uttar Pradesh's 2024 amendment letting 'any person' file complaints (with at least 263 cases since), and Rajasthan provisions permitting demolition of buildings linked to unlawful conversion. Authorities say the laws prevent coerced conversions.",
+          "prayerFocus": "Pray for wisdom for lawmakers and judges, and for Christians to keep serving their neighbours freely without fear of false accusations.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "india-hrw-2026-12-09",
+              "locator": "Paragraphs on anti-conversion laws, Chhattisgarh, Uttar Pradesh and Rajasthan"
+            }
+          ]
+        },
+        {
+          "id": "india-freedom-2",
+          "category": "freedom",
+          "title": "Open Doors ranks India 12th on its 2026 World Watch List",
+          "summary": "Open Doors' World Watch List 2026 placed India 12th with a score of 84, compared with 11th (also 84) in 2025. USCIRF separately states that the Indian government tolerates and perpetrates harassment and violence against religious minorities, citing citizenship, security and state anti-conversion laws.",
+          "prayerFocus": "Pray for India's Christians under pressure to stand firm with grace, and for religious freedom to be protected for all communities.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "india-pakistan-opendoors-wwl-2026",
+              "locator": "Table row: rank 12, India, total score 84 (WWL 2025 rank 11, score 84)"
+            },
+            {
+              "sourceId": "india-uscirf-country",
+              "locator": "Country summary paragraph"
+            }
+          ]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "Human Rights Watch release dated 2026-12-09 covering events through December 2026."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "delhi",
+      "context": {
+        "summary": "Delhi, India's capital region, hosts long-established Catholic and Protestant churches alongside many congregations formed by migrants from the Northeast and other states. Each winter, severe air pollution periodically disrupts schooling and daily life across the region.",
+        "sources": [
+          {
+            "sourceId": "delhi-mattersindia-carols-2026",
+            "locator": "Paragraphs listing participating church groups"
+          },
+          {
+            "sourceId": "delhi-khalvontawi-tbc-advent-2026",
+            "locator": "Opening paragraph and speaker details (Northeast-origin congregations in Delhi)"
+          },
+          {
+            "sourceId": "delhi-toi-grap3-revoked-2026",
+            "locator": "Paragraphs on GRAP Stage III from 6 to 17 November 2026"
+          }
+        ]
+      },
+      "measures": [
+        {
+          "id": "delhi-christian-count",
+          "category": "christian",
+          "status": "reported",
+          "value": 146093,
+          "low": null,
+          "high": null,
+          "unit": "people",
+          "definition": "Persons recorded as Christian in the Census of India religion question.",
+          "denominator": "count of Christians, all ages",
+          "geography": "NCT of Delhi (census state; approximates but is not identical to the UN DEGURBA New Delhi urban area)",
+          "scope": "place",
+          "year": 2011,
+          "sources": [
+            {
+              "sourceId": "delhi-census-2011-c01",
+              "locator": "Table C-01, row 'State - NCT OF DELHI', Total, column 'Christian â€“ Persons'"
+            }
+          ],
+          "uncertainty": null,
+          "note": "Census 2011 is the latest religion count. The NCT excludes contiguous built-up areas in Haryana and Uttar Pradesh (e.g. Gurugram, Noida, Ghaziabad) that are part of the wider urban agglomeration.",
+          "derivation": null
+        },
+        {
+          "id": "delhi-christian",
+          "category": "christian",
+          "status": "derived",
+          "value": 0.87,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Persons recorded as Christian in the Census of India religion question.",
+          "denominator": "total population of NCT of Delhi, all ages (16,787,941)",
+          "geography": "NCT of Delhi (census state)",
+          "scope": "place",
+          "year": 2011,
+          "sources": [
+            {
+              "sourceId": "delhi-census-2011-c01",
+              "locator": "Table C-01, row 'State - NCT OF DELHI', Total: Total persons and Christian persons"
+            }
+          ],
+          "uncertainty": null,
+          "note": "Same caveats as the count; the urban portion of the NCT is 144,961 Christians of 16,368,899 people.",
+          "derivation": "146,093 Christians / 16,787,941 total persons (NCT of Delhi, Census 2011, Table C-01, Total row) Ã— 100 = 0.870%"
+        },
+        {
+          "id": "delhi-evangelical",
+          "category": "evangelical",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "No city-level measure of evangelical or Protestant Christians found.",
+          "denominator": "n/a",
+          "geography": "Delhi",
+          "scope": "place",
+          "year": null,
+          "sources": [
+            {
+              "sourceId": "delhi-census-2011-c01",
+              "locator": "Table C-01 (religion only, no denomination)"
+            }
+          ],
+          "uncertainty": null,
+          "note": "The census records religion but not denomination; Pew's India survey is not reported at city level. Searched for Delhi church-body membership data and found no comparable published total.",
+          "derivation": null
+        },
+        {
+          "id": "delhi-protestant",
+          "category": "protestant",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "No city-level Protestant figure found.",
+          "denominator": "n/a",
+          "geography": "Delhi",
+          "scope": "place",
+          "year": null,
+          "sources": [],
+          "uncertainty": null,
+          "note": "Same search as for evangelical; no denomination data published for Delhi.",
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "delhi-fact-1",
+          "category": "fact",
+          "title": "Red Fort: palace-fortress of Mughal Shahjahanabad",
+          "summary": "The Red Fort Complex, a UNESCO World Heritage site, was built as the palace fort of Shahjahanabad, the capital founded by the Mughal emperor Shah Jahan. Named for its red sandstone walls, it blends Persian, Timurid and Hindu architectural traditions and influenced later buildings and gardens across north India.",
+          "prayerFocus": "Pray for the many communities who share Delhi's long history to live together in peace and mutual respect.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "delhi-unesco-red-fort",
+              "locator": "Description paragraph"
+            }
+          ]
+        },
+        {
+          "id": "delhi-church-1",
+          "category": "church",
+          "title": "Week-long ecumenical carol programme opens at Sacred Heart Cathedral",
+          "summary": "The Archdiocese of Delhi's Ecumenical Commission opened a week-long carol-singing programme on 5 December 2026 at Sacred Heart Cathedral. Catholic, Salvation Army and other church and ministry groups performed, with organisers describing it as a way to build cooperation across denominations.",
+          "prayerFocus": "Pray that cooperation among Delhi's churches would grow beyond Christmas into shared witness and service in the city.",
+          "scope": "place",
+          "eventDate": "2026-12-05",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "delhi-mattersindia-carols-2026",
+              "locator": "Paragraphs 1-5"
+            }
+          ]
+        },
+        {
+          "id": "delhi-church-2",
+          "category": "church",
+          "title": "Migrant congregations from the Northeast add to Delhi's church life",
+          "summary": "Delhi has numerous congregations formed by migrants from India's northeastern states, worshipping in their own languages. A Baptist congregation of this kind held its Advent service on 6 December 2026, with a visiting pastor from a Manipur Lutheran congregation in Delhi preaching, followed by hymn-singing and a shared meal.",
+          "prayerFocus": "Pray for migrant churches in Delhi as they care for families far from home and reach out to their neighbours in the capital.",
+          "scope": "place",
+          "eventDate": "2026-12-06",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "delhi-khalvontawi-tbc-advent-2026",
+              "locator": "Opening paragraph and message summary"
+            }
+          ]
+        },
+        {
+          "id": "delhi-current-1",
+          "category": "current",
+          "title": "Severe smog triggers GRAP Stage III curbs and hybrid schooling",
+          "summary": "The Commission for Air Quality Management imposed Stage III of the Graded Response Action Plan on 6 November 2026 as Delhi's air quality deteriorated, moving younger schoolchildren to hybrid classes. The curbs were lifted on 17 November when the daily average AQI improved to 204, but Stage I and II measures stayed in force with poor air quality expected to continue.",
+          "prayerFocus": "Pray for children, elderly people and outdoor workers whose health suffers in Delhi's winter smog, and for effective long-term solutions.",
+          "scope": "place",
+          "eventDate": "2026-11-17",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "delhi-toi-grap3-revoked-2026",
+              "locator": "Paragraphs 1-4 (CAQM order, AQI 204, Stage I/II continue)"
+            }
+          ]
+        },
+        {
+          "id": "delhi-freedom-1",
+          "category": "freedom",
+          "title": "Delhi-based Christian forum appeals for a peaceful Christmas",
+          "summary": "Human Rights Watch reported that in November 2026 the United Christian Forum, a Delhi-based ecumenical organisation, wrote to Prime Minister Narendra Modi urging steps to ensure a peaceful Christmas, citing about 150 attacks on Christians around Christmas 2025. The incidents described were mainly in other states rather than Delhi itself.",
+          "prayerFocus": "Pray for Christian leaders in Delhi who advocate for persecuted believers nationwide, that their appeals would bring real protection.",
+          "scope": "country-context",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "india-hrw-2026-12-09",
+              "locator": "Paragraph 2 (United Christian Forum letter)"
+            }
+          ]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "Delhi church events on 5-6 December 2026 and the November 2026 air-quality emergency."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "pakistan",
+      "context": {
+        "summary": "Pakistan's Christians are a small, largely urban minority concentrated in Punjab, many of them in low-paid work such as sanitation. Blasphemy laws and the risk of mob violence after accusations are the main religious-freedom concerns reported by rights monitors.",
+        "sources": [
+          {
+            "sourceId": "pakistan-pbs-2023-table9-national",
+            "locator": "Table 9, Pakistan rows (Christian, urban/rural)"
+          },
+          {
+            "sourceId": "pakistan-csif-christian-population-2026",
+            "locator": "Sections 'Christian population by province' and 'Where do Christians live'"
+          },
+          {
+            "sourceId": "pakistan-cwr-sanitation-workers-2026",
+            "locator": "Paragraphs on sanitation work"
+          },
+          {
+            "sourceId": "pakistan-uscirf-country",
+            "locator": "Country summary"
+          }
+        ]
+      },
+      "measures": [
+        {
+          "id": "pakistan-christian-count",
+          "category": "christian",
+          "status": "reported",
+          "value": 3300788,
+          "low": null,
+          "high": null,
+          "unit": "people",
+          "definition": "Persons recorded as Christian in the 2023 Population and Housing Census religion question (Pakistan Bureau of Statistics).",
+          "denominator": "count of Christians, all ages",
+          "geography": "Pakistan (national)",
+          "scope": "place",
+          "year": 2023,
+          "sources": [
+            {
+              "sourceId": "pakistan-pbs-2023-table9-national",
+              "locator": "Table 9, Pakistan, All localities, All sexes, column 4 'Christian'"
+            }
+          ],
+          "uncertainty": "Church leaders cited by CSIF say Christians are undercounted; no official alternative exists.",
+          "note": "Religion table total is 240,458,089, slightly below the overall census total of about 241.5 million.",
+          "derivation": null
+        },
+        {
+          "id": "pakistan-christian",
+          "category": "christian",
+          "status": "derived",
+          "value": 1.37,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Persons recorded as Christian in the 2023 census religion question.",
+          "denominator": "total population in the census religion table, all ages (240,458,089)",
+          "geography": "Pakistan (national)",
+          "scope": "place",
+          "year": 2023,
+          "sources": [
+            {
+              "sourceId": "pakistan-pbs-2023-table9-national",
+              "locator": "Table 9, Pakistan, All localities, All sexes, columns 1 and 4"
+            },
+            {
+              "sourceId": "pakistan-csif-christian-population-2026",
+              "locator": "Key facts (same 1.37% calculation)"
+            }
+          ],
+          "uncertainty": "Possible undercount per church leaders.",
+          "note": "Christians are 2.24% of the urban and 0.83% of the rural population (same table).",
+          "derivation": "3,300,788 Christians / 240,458,089 total (PBS Census 2023 Table 9, Pakistan, all localities) Ã— 100 = 1.373%"
+        },
+        {
+          "id": "pakistan-evangelical",
+          "category": "evangelical",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "No published measure of evangelical Christians in Pakistan found.",
+          "denominator": "n/a",
+          "geography": "Pakistan (national)",
+          "scope": "place",
+          "year": null,
+          "sources": [
+            {
+              "sourceId": "pakistan-pbs-2023-table9-national",
+              "locator": "Table 9 (Christian category only)"
+            }
+          ],
+          "uncertainty": null,
+          "note": "The census records only 'Christian'. Searched for survey or church-body estimates of evangelical, Protestant or Pentecostal shares; none with a documented method found. Operation World/Joshua Project not used per brief.",
+          "derivation": null
+        },
+        {
+          "id": "pakistan-catholic",
+          "category": "catholic",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "No openable official Catholic Church statistic for Pakistan located.",
+          "denominator": "n/a",
+          "geography": "Pakistan (national)",
+          "scope": "place",
+          "year": null,
+          "sources": [],
+          "uncertainty": null,
+          "note": "Census does not split Christians by denomination; a Vatican/Pakistan Catholic Bishops' Conference membership figure could not be opened and verified for this briefing.",
+          "derivation": null
+        },
+        {
+          "id": "pakistan-protestant",
+          "category": "protestant",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "No published Protestant share found.",
+          "denominator": "n/a",
+          "geography": "Pakistan (national)",
+          "scope": "place",
+          "year": null,
+          "sources": [],
+          "uncertainty": null,
+          "note": "As for Catholic: no denominational breakdown in official statistics.",
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "pakistan-fact-1",
+          "category": "fact",
+          "title": "Moenjodaro: a planned city of the Indus civilisation",
+          "summary": "The ruins of Moenjodaro in Sindh, a UNESCO World Heritage site, belong to a large city built entirely of unbaked brick in the 3rd millennium BC. Its raised citadel, ramparts and strictly laid-out lower town are early evidence of urban planning.",
+          "prayerFocus": "Give thanks for Pakistan's rich heritage and pray for the wellbeing of all who live in the Indus valley today.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pakistan-unesco-moenjodaro",
+              "locator": "Description paragraph"
+            }
+          ]
+        },
+        {
+          "id": "pakistan-church-1",
+          "category": "church",
+          "title": "A mostly urban church concentrated in Punjab",
+          "summary": "The 2023 census counted 3.3 million Christians, about three-quarters of them in Punjab and roughly 63% in urban areas; Lahore district alone has about 602,000. Islamabad has the highest Christian share of any province or territory (4.26%). Church leaders, as reported by CSIF, believe the true number is higher than the census shows.",
+          "prayerFocus": "Pray for congregations in Pakistan's crowded cities to grow in faith and to care well for families facing poverty and pressure.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2023,
+          "sources": [
+            {
+              "sourceId": "pakistan-pbs-2023-table9-national",
+              "locator": "Table 9, Pakistan rows (urban 2,085,361; rural 1,215,427)"
+            },
+            {
+              "sourceId": "pakistan-csif-christian-population-2026",
+              "locator": "Key facts; province table; 'Why church leaders say the real number is higher'"
+            }
+          ]
+        },
+        {
+          "id": "pakistan-church-2",
+          "category": "church",
+          "title": "Scripture available in Urdu, Punjabi and Sindhi",
+          "summary": "The Pakistan Bible Society in Lahore, active since 1863 and a member of the United Bible Societies, publishes the Revised Urdu Bible, a revised Punjabi New Testament (2020) and a complete Sindhi Bible (2022), according to CSIF. Bible Society Australia reports that its women's literacy classes helped about 38,000 women graduate from 2014 to 2025.",
+          "prayerFocus": "Pray for affordable Scripture to reach every Christian household and for literacy work to open the Bible to more women.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [
+            {
+              "sourceId": "pakistan-csif-bible-society-2026",
+              "locator": "Key facts list"
+            }
+          ]
+        },
+        {
+          "id": "pakistan-current-1",
+          "category": "current",
+          "title": "Supreme Court upholds a Christian's blasphemy death sentence",
+          "summary": "On 7 October 2026 a three-judge Supreme Court bench dismissed the appeal of a Christian man jailed since 2014 under Section 295-C and acquitted his brother for lack of evidence. Rights groups say it is the first time the court has upheld a death sentence under that provision; his lawyers have filed a review petition (reported 11 November), and the court said forensic evidence supported the conviction.",
+          "prayerFocus": "Pray for justice and mercy in this case, for the family, and for an end to misuse of blasphemy accusations.",
+          "scope": "place",
+          "eventDate": "2026-10-07",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pakistan-cwr-supreme-court-blasphemy-2026",
+              "locator": "Paragraphs 1-10"
+            }
+          ]
+        },
+        {
+          "id": "pakistan-freedom-1",
+          "category": "freedom",
+          "title": "Open Doors ranks Pakistan 8th; USCIRF cites blasphemy laws",
+          "summary": "Open Doors' World Watch List 2026 ranks Pakistan 8th with a score of 87, unchanged from 2025. USCIRF says enforcement of blasphemy laws severely restricts religious freedom, especially for Ahmadiyya Muslims, and points to mob violence after accusations and forced conversions of Christian, Hindu and Sikh women and girls.",
+          "prayerFocus": "Pray for protection for people falsely accused, for courage for Christian families, and for reform that protects every community.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "india-pakistan-opendoors-wwl-2026",
+              "locator": "Table row: rank 8, Pakistan, total score 87 (WWL 2025 rank 8, score 87)"
+            },
+            {
+              "sourceId": "pakistan-uscirf-country",
+              "locator": "Country summary"
+            }
+          ]
+        },
+        {
+          "id": "pakistan-society-1",
+          "category": "society",
+          "title": "Deadly conditions for sewer workers, many of them Christian",
+          "summary": "At least six Christian sanitation workers died cleaning sewers in Punjab and Sindh in Aprilâ€“May 2026, according to the advocacy group Minority Concern, which links Christians' over-representation in such work to long-standing caste-based discrimination. Workers say protective equipment is rarely provided.",
+          "prayerFocus": "Pray for safe working conditions and fair job opportunities for sanitation workers, and comfort for grieving families.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "pakistan-cwr-sanitation-workers-2026",
+              "locator": "Paragraphs 1-7"
+            }
+          ]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "Supreme Court ruling of 2026-10-07 (reported 2026-12-02) and review petition filed in November 2026."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "karachi",
+      "context": {
+        "summary": "Karachi, Pakistan's largest city and main seaport, is home to the largest Christian community in Sindh, with historic Catholic and Anglican-heritage churches. Residents face recurring water shortages, power cuts and extreme heat.",
+        "sources": [
+          {
+            "sourceId": "karachi-pbs-2023-table9-sindh-districts",
+            "locator": "Table 9, Karachi Division districts"
+          },
+          {
+            "sourceId": "karachi-christiandaily-family-law-2026",
+            "locator": "Paragraphs naming the Catholic Archdiocese of Karachi and the Church of Pakistan's Karachi Diocese"
+          },
+          {
+            "sourceId": "karachi-dawn-heat-water-2026",
+            "locator": "Opening paragraphs"
+          }
+        ]
+      },
+      "measures": [
+        {
+          "id": "karachi-christian-count",
+          "category": "christian",
+          "status": "derived",
+          "value": 435621,
+          "low": null,
+          "high": null,
+          "unit": "people",
+          "definition": "Persons recorded as Christian in the 2023 census religion question (Pakistan Bureau of Statistics).",
+          "denominator": "count of Christians, all ages",
+          "geography": "Karachi Division (seven districts: Karachi Central, East, South, West, Keamari, Korangi, Malir)",
+          "scope": "place",
+          "year": 2023,
+          "sources": [
+            {
+              "sourceId": "karachi-pbs-2023-table9-sindh-districts",
+              "locator": "Table 9, district-level 'All localities, All sexes' rows for the seven Karachi districts, column 'Christian'"
+            },
+            {
+              "sourceId": "pakistan-csif-christian-population-2026",
+              "locator": "Paragraph on Karachi's seven districts (same 435,621 total)"
+            }
+          ],
+          "uncertainty": "Possible undercount per church leaders. Division boundaries include some rural parts of Malir and Karachi West.",
+          "note": "Largest district counts: Karachi East 121,401 and Korangi 107,008.",
+          "derivation": "Sum of Christian counts for the seven Karachi Division districts in PBS Census 2023 Table 9 (Sindh districts): 48,464 + 121,401 + 38,342 + 50,192 + 26,199 + 107,008 + 44,015 = 435,621"
+        },
+        {
+          "id": "karachi-christian",
+          "category": "christian",
+          "status": "derived",
+          "value": 2.14,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Persons recorded as Christian in the 2023 census religion question.",
+          "denominator": "total population of Karachi Division in the census religion table, all ages (20,357,474)",
+          "geography": "Karachi Division (seven districts)",
+          "scope": "place",
+          "year": 2023,
+          "sources": [
+            {
+              "sourceId": "karachi-pbs-2023-table9-sindh-districts",
+              "locator": "Table 9, district 'All localities, All sexes' rows: total population and Christian columns"
+            }
+          ],
+          "uncertainty": "Possible undercount per church leaders.",
+          "note": "District shares range from about 1.3% (Karachi Central) to about 3.4% (Korangi).",
+          "derivation": "435,621 Christians / 20,357,474 total (sum of district totals 3,820,388 + 3,913,656 + 2,329,764 + 2,679,380 + 2,066,574 + 3,127,976 + 2,419,736; PBS Census 2023 Table 9) Ã— 100 = 2.14%"
+        },
+        {
+          "id": "karachi-evangelical",
+          "category": "evangelical",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "No city-level evangelical figure found.",
+          "denominator": "n/a",
+          "geography": "Karachi",
+          "scope": "place",
+          "year": null,
+          "sources": [
+            {
+              "sourceId": "karachi-pbs-2023-table9-sindh-districts",
+              "locator": "Table 9 (Christian category only)"
+            }
+          ],
+          "uncertainty": null,
+          "note": "Census has no denominational breakdown; no survey or church-body estimate for Karachi with a documented method was found.",
+          "derivation": null
+        },
+        {
+          "id": "karachi-protestant",
+          "category": "protestant",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "No city-level Protestant figure found.",
+          "denominator": "n/a",
+          "geography": "Karachi",
+          "scope": "place",
+          "year": null,
+          "sources": [],
+          "uncertainty": null,
+          "note": "Same search as for evangelical; the Church of Pakistan and Catholic archdiocese do not publish verifiable membership totals online that could be opened.",
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "karachi-fact-1",
+          "category": "fact",
+          "title": "Karachi Port handles record cargo in FY 2025-26",
+          "summary": "Karachi Port Trust reports its busiest year yet in fiscal 2025-26, handling 55.4 million tonnes of cargo and 2.75 million TEUs of containers. Imports rose to 35.9 million tonnes and exports reached 19.5 million tonnes, underlining the port's role as Pakistan's main maritime gateway.",
+          "prayerFocus": "Pray for the dockworkers and families whose livelihoods depend on Karachi's port, and for honest, fair work across the city's economy.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "karachi-kpt-port-statistics",
+              "locator": "Year in Review section"
+            }
+          ]
+        },
+        {
+          "id": "karachi-church-1",
+          "category": "church",
+          "title": "Karachi churches contest proposed Sindh Christian family law",
+          "summary": "A private member's bill introduced on 8 September 2026 would replace colonial-era Christian marriage and divorce laws in Sindh, set 18 as the minimum marriage age, and add divorce and protection provisions. The Catholic Archdiocese of Karachi (10 September) and the Church of Pakistan's Karachi bishop (12 September) said they had not endorsed the draft and raised legal and church-related objections.",
+          "prayerFocus": "Pray for church leaders and lawmakers to agree on a law that protects Christian women and children while respecting church teaching.",
+          "scope": "place",
+          "eventDate": "2026-09-12",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "karachi-christiandaily-family-law-2026",
+              "locator": "Paragraphs 1-12"
+            }
+          ]
+        },
+        {
+          "id": "karachi-church-2",
+          "category": "church",
+          "title": "Large Christian communities in Karachi East and Korangi",
+          "summary": "The 2023 census counted about 436,000 Christians across Karachi's seven districts, roughly 2.1% of residents and about four in five of Sindh's Christians. The largest numbers live in Karachi East (about 121,000) and Korangi (about 107,000), where Christians make up roughly 3% of the population.",
+          "prayerFocus": "Pray for Karachi's congregations in densely populated neighbourhoods to be places of hope, discipleship and practical care.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2023,
+          "sources": [
+            {
+              "sourceId": "karachi-pbs-2023-table9-sindh-districts",
+              "locator": "Table 9, Karachi East and Korangi district rows"
+            },
+            {
+              "sourceId": "pakistan-csif-christian-population-2026",
+              "locator": "Paragraph on Karachi's seven districts"
+            }
+          ]
+        },
+        {
+          "id": "karachi-current-1",
+          "category": "current",
+          "title": "Karachi road renamed after Cardinal Joseph Coutts",
+          "summary": "The Town Municipal Corporation Saddar issued a notification on 23 November 2026 renaming McNeil Road in Frere Town after Cardinal Joseph Coutts, honouring his interfaith and peacebuilding work. Church leaders welcomed it as recognition of minorities' contribution. Separately, Karachi Port Trust reported cleaning two historic churches on 26 November ahead of Christmas.",
+          "prayerFocus": "Give thanks for these signs of goodwill and pray that interfaith respect in Karachi grows into lasting safety for Christians.",
+          "scope": "place",
+          "eventDate": "2026-11-23",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "karachi-herald-coutts-road-2026",
+              "locator": "Paragraphs 1-5"
+            },
+            {
+              "sourceId": "karachi-kpt-church-care-2026",
+              "locator": "Event description"
+            }
+          ]
+        },
+        {
+          "id": "karachi-society-1",
+          "category": "society",
+          "title": "Sewer-cleaning deaths highlight hazardous work",
+          "summary": "Dawn reported that three sanitation workers, identified by police as Christians, died from toxic fumes while cleaning a blocked sewer line in Surjani Town in April 2026. Rights advocates say Christians are over-represented in such dangerous work and that protective equipment is often lacking.",
+          "prayerFocus": "Pray for safety, fair pay and new opportunities for Karachi's sanitation workers, and comfort for bereaved families.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "karachi-dawn-sanitation-deaths-2026",
+              "locator": "Paragraphs 1-7"
+            },
+            {
+              "sourceId": "pakistan-cwr-sanitation-workers-2026",
+              "locator": "Paragraphs 1-5"
+            }
+          ]
+        },
+        {
+          "id": "karachi-society-2",
+          "category": "society",
+          "title": "Heat, power cuts and water shortfalls strain residents",
+          "summary": "In early May 2026 Karachi recorded 40.9Â°C with a feels-like temperature of 46Â°C while a pipeline breakdown left many areas without regular water. The water utility put supply at about 610 million gallons a day against a need of 650, and many households relied on costly private tankers amid power cuts.",
+          "prayerFocus": "Pray for reliable water and power for Karachi's poorest neighbourhoods and protection for vulnerable people during heatwaves.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "karachi-dawn-heat-water-2026",
+              "locator": "Opening bullet points and paragraphs 1-9"
+            }
+          ]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "Road renaming notification (2026-11-23), Karachi Port Trust church care (2026-11-26) and Sindh family-law statements (2026-09-12)."
+      },
+      "reviewedOn": "2026-12-10"
+    }
+  ],
+  "coverage": "Christian shares come from national censuses: India 2.3% (Census 2011, latest available) and NCT of Delhi 0.87% (Census 2011, Table C-01); Pakistan 1.37% and Karachi Division 2.14% (PBS Census 2023 Table 9, with percentages and the Karachi total derived from published counts). For India, Pew's 2019-20 survey gives denominational shares among Christian adults (Catholic 37%) but no evangelical, Protestant-total or Pentecostal measure. No defensible evangelical, Protestant, Pentecostal or Catholic figures were found for Pakistan, Karachi or Delhi. Church leaders contend Pakistan's census undercounts Christians, and Delhi figures use the NCT boundary, which is narrower than the wider urban area."
+}
