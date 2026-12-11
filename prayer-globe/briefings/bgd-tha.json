@@ -1,0 +1,1066 @@
+{
+  "researchedOn": "2026-12-10",
+  "sources": [
+    {
+      "id": "bangladesh-phc2022-national-report",
+      "title": "Population and Housing Census 2022, National Report (Volume I)",
+      "publisher": "Bangladesh Bureau of Statistics, Statistics and Informatics Division, Ministry of Planning",
+      "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bbs-satkhirasadar-satkhira/2024/12/866c891f2f724443ad6643a06c51c8a7.pdf",
+      "published": "2023-11",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "bangladesh-irf-2023",
+      "title": "2023 Report on International Religious Freedom: Bangladesh",
+      "publisher": "U.S. Department of State, Office of International Religious Freedom",
+      "url": "https://www.state.gov/reports/2023-report-on-international-religious-freedom/bangladesh/",
+      "published": "2024-06-26",
+      "kind": "religious-freedom-report"
+    },
+    {
+      "id": "bangladesh-opendoors-wwl-2026",
+      "title": "Bangladesh (World Watch List 2026 country profile)",
+      "publisher": "Open Doors International",
+      "url": "https://www.opendoors.org/wwl/bangladesh",
+      "published": "2026-01",
+      "kind": "religious-freedom-report"
+    },
+    {
+      "id": "bangladesh-pew-2010-christian-numbers",
+      "title": "Table: Christian Population in Numbers by Country",
+      "publisher": "Pew Research Center",
+      "url": "https://www.pewresearch.org/religion/2011/12/19/table-christian-population-in-numbers-by-country/",
+      "published": "2011-12-19",
+      "kind": "survey-research"
+    },
+    {
+      "id": "bangladesh-rva-barishal-assembly",
+      "title": "Bangladesh: Barishal Diocese Gathers 115 Participants to Plan Synodal Pastoral Renewal",
+      "publisher": "Radio Veritas Asia (RVA News)",
+      "url": "https://www.rvasia.org/asian-news/bangladesh-barishal-diocese-gathers-115-participants-plan-synodal-pastoral-renewal",
+      "published": "2026-11-23",
+      "kind": "news"
+    },
+    {
+      "id": "bangladesh-un-news-icj-rohingya",
+      "title": "World's top court finds Myanmar guilty of genocide against Rohingya",
+      "publisher": "UN News",
+      "url": "https://news.un.org/en/story/2026/11/1168836",
+      "published": "2026-11-19",
+      "kind": "news"
+    },
+    {
+      "id": "bangladesh-oxfam-rohingya-funding",
+      "title": "Rohingya crisis enters tenth year as funding cuts threaten vital services",
+      "publisher": "Oxfam Aotearoa",
+      "url": "https://www.oxfam.org.nz/news-media/media-releases/rohingya-crisis-tenth-year-funding-cuts/",
+      "published": "2026-08-25",
+      "kind": "news"
+    },
+    {
+      "id": "bangladesh-coxsbazarlife-rohingya-funding",
+      "title": "Rohingya Funding Crisis: Growing Risks for Cox's Bazar",
+      "publisher": "Cox's Bazar Life (editorial)",
+      "url": "https://coxsbazarlife.com/rohingya-funding-crisis-growing-risks-for-coxs-bazar/",
+      "published": "2026-12-10",
+      "kind": "news"
+    },
+    {
+      "id": "dhaka-rva-nccb-75-years",
+      "title": "Bangladesh Churches Mark 75 Years of Ecumenical Unity and Humanitarian Service",
+      "publisher": "Radio Veritas Asia (RVA News)",
+      "url": "https://www.rvasia.org/asian-news/bangladesh-churches-mark-75-years-ecumenical-unity-and-humanitarian-service",
+      "published": "2026-11-08",
+      "kind": "news"
+    },
+    {
+      "id": "dhaka-rva-church-security",
+      "title": "Bangladesh Catholics Raise Security Concerns after Church Bell Theft, Statue Desecration",
+      "publisher": "Radio Veritas Asia (RVA News)",
+      "url": "https://www.rvasia.org/asian-news/bangladesh-catholics-raise-security-concerns-after-church-bell-theft-statue-desecration",
+      "published": "2026-10-03",
+      "kind": "news"
+    },
+    {
+      "id": "dhaka-iqair-2026-11-15",
+      "title": "November 15, 2026: Dhaka among top 10 most polluted cities in the world",
+      "publisher": "IQAir",
+      "url": "https://www.iqair.com/as/newsroom/dhaka-among-top-10-most-polluted-cities-in-the-world-11-15-2026",
+      "published": "2026-11-15",
+      "kind": "news"
+    },
+    {
+      "id": "thailand-irf-2023",
+      "title": "2023 Report on International Religious Freedom: Thailand",
+      "publisher": "U.S. Department of State, Office of International Religious Freedom",
+      "url": "https://www.state.gov/reports/2023-report-on-international-religious-freedom/thailand/",
+      "published": "2024-06-26",
+      "kind": "religious-freedom-report"
+    },
+    {
+      "id": "thailand-pew-2010-christian-percent",
+      "title": "Table: Christian Population as Percentages of Total Population by Country",
+      "publisher": "Pew Research Center",
+      "url": "https://www.pewresearch.org/religion/2011/12/19/table-christian-population-as-percentages-of-total-population-by-country/",
+      "published": "2011-12-19",
+      "kind": "survey-research"
+    },
+    {
+      "id": "thailand-wcc-cct",
+      "title": "Church of Christ in Thailand (member church profile)",
+      "publisher": "World Council of Churches",
+      "url": "https://www.oikoumene.org/member-churches/church-of-christ-in-thailand",
+      "published": null,
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "thailand-licas-udon-thani",
+      "title": "Cathedral anniversary highlights call for renewed missionary commitment in Thailand",
+      "publisher": "LiCAS.news",
+      "url": "https://www.licas.news/2026/11/17/cathedral-anniversary-highlights-call-for-renewed-missionary-commitment-in-thailand/",
+      "published": "2026-11-17",
+      "kind": "news"
+    },
+    {
+      "id": "thailand-nation-floods-2026-10-23",
+      "title": "Thailand floods still affect 1.13 million people in 16 provinces and two Bangkok districts",
+      "publisher": "The Nation (Thailand)",
+      "url": "https://www.nationthailand.com/news/general/40072663",
+      "published": "2026-10-23",
+      "kind": "news"
+    },
+    {
+      "id": "bangkok-nso-key-indicators",
+      "title": "Key indicators of the population and housing 1990 - 2010: Bangkok",
+      "publisher": "National Statistical Office of Thailand",
+      "url": "https://www.nso.go.th/nsoweb/storage/title_presentation/2023/20230515142250_37288.pdf",
+      "published": "2023-05-15",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "bangkok-licas-vocations-grants",
+      "title": "Thai Church grants over 2 million baht to support priestly, religious vocations",
+      "publisher": "LiCAS.news",
+      "url": "https://www.licas.news/2026/11/23/thai-church-grants-over-2-million-baht-to-support-priestly-religious-vocations/",
+      "published": "2026-11-23",
+      "kind": "news"
+    },
+    {
+      "id": "bangkok-sp4coc-news-2026-09",
+      "title": "News - September 2026",
+      "publisher": "Somprasong 4 Church of Christ (Bangkok)",
+      "url": "https://www.sp4coc.org/en/news/2026-09",
+      "published": "2026-10",
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "bangkok-nation-adb-coastal-floods",
+      "title": "Bangkok could face 100-year coastal floods every few years by 2050",
+      "publisher": "The Nation (Thailand)",
+      "url": "https://www.nationthailand.com/news/40072615",
+      "published": "2026-10-22",
+      "kind": "news"
+    },
+    {
+      "id": "bangkok-nation-pm25-2026-12-07",
+      "title": "PM2.5 exceeds limit in 11 Bangkok districts with Prawet worst hit",
+      "publisher": "The Nation (Thailand)",
+      "url": "https://www.nationthailand.com/news/general/40074359",
+      "published": "2026-12-07",
+      "kind": "news"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "bangladesh",
+      "context": {
+        "summary": "Bangladesh is a densely populated, Muslim-majority republic whose constitution names Islam as the state religion while upholding secularism and equal rights for other faiths. Small Christian communities are found among both Bengalis and Indigenous peoples such as the Garo and Santal, and the country hosts close to 1.2 million Rohingya refugees in Cox's Bazar.",
+        "sources": [
+          {
+            "sourceId": "bangladesh-irf-2023",
+            "locator": "Section I. Religious Demography; Section II. Legal Framework, first paragraph"
+          },
+          {
+            "sourceId": "bangladesh-oxfam-rohingya-funding",
+            "locator": "Paragraph 4 ('Nearly 1.2 million Rohingya refugees...')"
+          }
+        ]
+      },
+      "measures": [
+        {
+          "id": "bangladesh-christian",
+          "category": "christian",
+          "status": "reported",
+          "value": 0.3,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Persons enumerated as Christian in the census religion question (BBS classification: Muslim, Hindu, Christian, Buddhist, Others).",
+          "denominator": "total enumerated population (all ages), 165,158,616",
+          "geography": "Bangladesh (national)",
+          "scope": "place",
+          "year": 2022,
+          "sources": [
+            {
+              "sourceId": "bangladesh-phc2022-national-report",
+              "locator": "Table 3.2.15 'Population by Religion, Division and Location, 2022', row 'National'; Figure 3.2.12 text ('0.30% Christian'), p. 68"
+            }
+          ],
+          "uncertainty": "Enumerated count; BBS reports a post-enumeration net coverage error of 2.75% for the census overall.",
+          "note": "Census figures are self-identification at enumeration (15-21 June 2022). Some church and advocacy bodies consider the census to undercount Christians (see Open Doors estimate below).",
+          "derivation": null
+        },
+        {
+          "id": "bangladesh-christian-count",
+          "category": "christian",
+          "status": "reported",
+          "value": 488583,
+          "low": null,
+          "high": null,
+          "unit": "people",
+          "definition": "Persons enumerated as Christian in the census religion question.",
+          "denominator": "total enumerated population (all ages)",
+          "geography": "Bangladesh (national)",
+          "scope": "place",
+          "year": 2022,
+          "sources": [
+            {
+              "sourceId": "bangladesh-phc2022-national-report",
+              "locator": "Table 3.2.15, row 'National', column 'Christian' (488,583); also Key Findings item 10 'Population by Religion'"
+            }
+          ],
+          "uncertainty": null,
+          "note": "Enumerated (not coverage-adjusted) figure.",
+          "derivation": null
+        },
+        {
+          "id": "bangladesh-christian-opendoors",
+          "category": "christian",
+          "status": "reported",
+          "value": 950000,
+          "low": null,
+          "high": null,
+          "unit": "people",
+          "definition": "Open Doors' estimate of the Christian population (all Christians, including converts not counted as Christian in official data), shown on its World Watch List 2026 country profile as 950,000 (0.5%).",
+          "denominator": "total population (all ages), Open Doors estimate",
+          "geography": "Bangladesh (national)",
+          "scope": "place",
+          "year": 2026,
+          "sources": [
+            {
+              "sourceId": "bangladesh-opendoors-wwl-2026",
+              "locator": "Profile header, 'Population of Christians: 950,000 (0.5%)'"
+            }
+          ],
+          "uncertainty": "Advocacy-organisation estimate; methodology not published on the profile page.",
+          "note": "Competing estimate, roughly double the 2022 census count; shown separately and attributed to Open Doors.",
+          "derivation": null
+        },
+        {
+          "id": "bangladesh-catholic",
+          "category": "catholic",
+          "status": "reported",
+          "value": 400000,
+          "low": null,
+          "high": null,
+          "unit": "people",
+          "definition": "Approximate number of Roman Catholics as cited by the U.S. State Department in its religious demography section.",
+          "denominator": "total population (all ages)",
+          "geography": "Bangladesh (national)",
+          "scope": "place",
+          "year": 2023,
+          "sources": [
+            {
+              "sourceId": "bangladesh-irf-2023",
+              "locator": "Section I. Religious Demography, sentence on 'approximately 400,000 Roman Catholics'"
+            }
+          ],
+          "uncertainty": "Rounded approximation; underlying source not specified.",
+          "note": "Pew Research Center's 2010 estimate was about 110,000 Catholics (see Pew table); the two figures are not comparable in method.",
+          "derivation": null
+        },
+        {
+          "id": "bangladesh-protestant",
+          "category": "protestant",
+          "status": "reported",
+          "value": 170000,
+          "low": null,
+          "high": null,
+          "unit": "people",
+          "definition": "Pew Research Center estimate of Protestants (Pew's Protestant category includes Anglicans and independent/Pentecostal churches) in 2010.",
+          "denominator": "total population (all ages), estimated 148,690,000 in 2010",
+          "geography": "Bangladesh (national)",
+          "scope": "place",
+          "year": 2010,
+          "sources": [
+            {
+              "sourceId": "bangladesh-pew-2010-christian-numbers",
+              "locator": "Row 'Bangladesh', column 'Estimated 2010 Protestant Population'"
+            }
+          ],
+          "uncertainty": "Rounded model-based estimate; Pew's total Christian estimate for 2010 was 280,000.",
+          "note": "Dated (2010). No more recent official Protestant breakdown was found; the census does not distinguish Christian denominations.",
+          "derivation": null
+        },
+        {
+          "id": "bangladesh-evangelical",
+          "category": "evangelical",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Evangelical Christians (no publisher-defined figure found).",
+          "denominator": "total population",
+          "geography": "Bangladesh (national)",
+          "scope": "place",
+          "year": null,
+          "sources": [],
+          "uncertainty": null,
+          "note": "Searched BBS census 2022 reports (religion only to Christian level), U.S. State Dept IRF 2023, Open Doors WWL 2026 profile, Pew tables and web searches for National Christian Fellowship / evangelical alliance statistics in Bangladesh; no published, reusable evangelical figure was found. Operation World/Joshua Project excluded by brief.",
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "bangladesh-fact-1",
+          "category": "fact",
+          "title": "One of the world's most densely populated countries",
+          "summary": "The 2022 census recorded about 165 million people (about 170 million after coverage adjustment) at a national density of 1,119 people per square kilometre, up from 976 in 2011. Roughly 32% of the adjusted population lived in urban areas.",
+          "prayerFocus": "Pray for families coping with crowded living conditions and for churches serving their neighbours in a land of great density.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2022,
+          "sources": [
+            {
+              "sourceId": "bangladesh-phc2022-national-report",
+              "locator": "Key Findings, item 13 'Population Density (Per Square Kilometer)' and item 05 'Population (Adjusted)'"
+            }
+          ]
+        },
+        {
+          "id": "bangladesh-church-1",
+          "category": "church",
+          "title": "A small church with a large role in schools and service",
+          "summary": "Christians make up about 0.3% of the population, living among Bengali communities and Indigenous peoples such as the Garo of Mymensingh and some Santal. The State Department, citing the Holy See's representative, reported that the Catholic Church runs about 270 schools, making it the second-largest education provider after the government.",
+          "prayerFocus": "Pray for Christian teachers, schools and congregations to serve faithfully and for the discipleship of the next generation.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2023,
+          "sources": [
+            {
+              "sourceId": "bangladesh-irf-2023",
+              "locator": "Section I. Religious Demography; Section II, Government Practices paragraph on Catholic schools"
+            },
+            {
+              "sourceId": "bangladesh-phc2022-national-report",
+              "locator": "Figure 3.2.12 text, p. 68"
+            }
+          ]
+        },
+        {
+          "id": "bangladesh-church-2",
+          "category": "church",
+          "title": "Barishal diocese plans parish renewal",
+          "summary": "About 115 clergy, religious and lay representatives of the Catholic Diocese of Barishal met from 19 to 21 November 2026 for their annual pastoral assembly. The gathering focused on renewing parish life, lay participation and missionary discipleship, and produced parish-based action plans.",
+          "prayerFocus": "Pray that renewal plans in Barishal's parishes bear fruit in deeper discipleship and wider lay participation.",
+          "scope": "place",
+          "eventDate": "2026-11-21",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "bangladesh-rva-barishal-assembly",
+              "locator": "Lead paragraph and paragraphs 2-3; closing paragraphs on action plans"
+            }
+          ]
+        },
+        {
+          "id": "bangladesh-freedom-1",
+          "category": "freedom",
+          "title": "Converts and minorities report pressure, says Open Doors",
+          "summary": "Open Doors ranks Bangladesh 33rd on its 2026 World Watch List, reporting that converts from Islam, Hinduism and Buddhism, Indigenous Christians and Christian Rohingya refugees face the strongest pressure, though verified violent incidents fell. The State Department's 2023 report likewise noted NGO reports of harassment and social isolation of converts and violence against religious minorities.",
+          "prayerFocus": "Pray for protection, courage and community support for converts and minority Christians who face family and social pressure.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "bangladesh-opendoors-wwl-2026",
+              "locator": "'World Watch Ranking: 33'; sections 'What does persecution look like', 'Who is most vulnerable', 'What has changed this year?'"
+            },
+            {
+              "sourceId": "bangladesh-irf-2023",
+              "locator": "Executive Summary; Section III. Status of Societal Respect for Religious Freedom"
+            }
+          ]
+        },
+        {
+          "id": "bangladesh-current-1",
+          "category": "current",
+          "title": "World Court finds Myanmar responsible for Rohingya genocide",
+          "summary": "On 19 November 2026 the International Court of Justice ruled in The Gambia v. Myanmar that Myanmar committed genocide against the Rohingya in 2017, ordering it to allow safe, voluntary and dignified return and to pay compensation. Most of the roughly 700,000 people who fled in 2017 crossed into Bangladesh.",
+          "prayerFocus": "Pray for justice, healing and a safe future for Rohingya refugees and for wisdom for Bangladesh's leaders hosting them.",
+          "scope": "place",
+          "eventDate": "2026-11-19",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "bangladesh-un-news-icj-rohingya",
+              "locator": "Opening paragraphs; section on 2017 exodus; 'What comes next'"
+            }
+          ]
+        },
+        {
+          "id": "bangladesh-society-1",
+          "category": "society",
+          "title": "Aid shortfalls strain Rohingya camps and host communities",
+          "summary": "Oxfam reports nearly 1.2 million Rohingya refugees in Bangladesh and a 2026 UN appeal 26% smaller than the previous year's, after 2025 funding reached only 46%. A Cox's Bazar editorial citing UN and WFP figures said the 2026 appeal was 69% funded as of 20 November, with food assistance secured only through April 2027.",
+          "prayerFocus": "Pray for food, health care and safety for refugee and host families, and for agencies including Christian ones serving in Cox's Bazar.",
+          "scope": "place",
+          "eventDate": "2026-12-10",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "bangladesh-oxfam-rohingya-funding",
+              "locator": "Paragraphs 4 and 6 (refugee numbers, 2026 JRP, 2025 funding)"
+            },
+            {
+              "sourceId": "bangladesh-coxsbazarlife-rohingya-funding",
+              "locator": "Paragraphs 2-3 (JRP funding as of 20 November; WFP November report)"
+            }
+          ]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "Recent items: ICJ Rohingya genocide judgment (19 Nov 2026), Barishal diocese pastoral assembly (19-21 Nov 2026), Rohingya funding update (published 10 Dec 2026)."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "dhaka",
+      "context": {
+        "summary": "Dhaka, Bangladesh's capital and largest urban area, is governed by the Dhaka North and Dhaka South city corporations, which together counted over 10 million residents in 2022. It hosts national church bodies, including the Catholic Bishops' Conference centre, and some of the country's long-established Christian neighbourhoods.",
+        "sources": [
+          {
+            "sourceId": "bangladesh-phc2022-national-report",
+            "locator": "Section 3.2, Table 3.2.6 'Population by City Corporation' and accompanying text, pp. 55-56"
+          },
+          {
+            "sourceId": "bangladesh-irf-2023",
+            "locator": "Section I. Religious Demography (Christian concentrations in Dhaka City)"
+          },
+          {
+            "sourceId": "dhaka-rva-nccb-75-years",
+            "locator": "Lead paragraph (event at the CBCB Centre in Dhaka)"
+          }
+        ]
+      },
+      "measures": [
+        {
+          "id": "dhaka-christian-district",
+          "category": "christian",
+          "status": "derived",
+          "value": 0.43,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Persons enumerated as Christian in the 2022 census religion question (BBS classification).",
+          "denominator": "sum of all religion categories for Dhaka District in Table P08 (14,734,024 persons, all ages)",
+          "geography": "Dhaka District (zila, census administrative district; includes Dhaka North and South city corporations plus surrounding urban and rural upazilas) - not identical to the UN DEGURBA contiguous urban area",
+          "scope": "place",
+          "year": 2022,
+          "sources": [
+            {
+              "sourceId": "bangladesh-phc2022-national-report",
+              "locator": "Table P08 'Population by Religion, Sex and District, 2022', row 'Dhaka' (Muslim 13,980,347; Hindu 672,218; Christian 63,402; Buddhist 16,161; Others 1,896), p. 191"
+            }
+          ],
+          "uncertainty": "Enumerated counts; census-wide net coverage error 2.75%.",
+          "note": "No census religion breakdown by city corporation was found in the National Report or Urban Area Report; the district is the closest published geography. The district's urban portion alone (Urban Area Report Table P07) gives 47,633 Christians of 9,565,664 (about 0.50%).",
+          "derivation": "63,402 Christians / (13,980,347 + 672,218 + 63,402 + 16,161 + 1,896 = 14,734,024) x 100 = 0.43%; all inputs from the same table, geography (Dhaka District), year (2022) and denominator."
+        },
+        {
+          "id": "dhaka-christian-district-count",
+          "category": "christian",
+          "status": "reported",
+          "value": 63402,
+          "low": null,
+          "high": null,
+          "unit": "people",
+          "definition": "Persons enumerated as Christian in the 2022 census religion question.",
+          "denominator": "Dhaka District total population (all ages)",
+          "geography": "Dhaka District (zila, census administrative district)",
+          "scope": "place",
+          "year": 2022,
+          "sources": [
+            {
+              "sourceId": "bangladesh-phc2022-national-report",
+              "locator": "Table P08, row 'Dhaka', column 'Christian - Total'"
+            }
+          ],
+          "uncertainty": null,
+          "note": "District, not city-corporation or contiguous urban-area figure.",
+          "derivation": null
+        },
+        {
+          "id": "dhaka-protestant",
+          "category": "protestant",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Protestant Christians in Dhaka (no figure found).",
+          "denominator": "city population",
+          "geography": "Dhaka (city corporations / urban area)",
+          "scope": "place",
+          "year": null,
+          "sources": [],
+          "uncertainty": null,
+          "note": "The census does not distinguish Christian denominations; no city-level Protestant survey or church-body total was found in searches of BBS reports, NCCB coverage and the State Department report.",
+          "derivation": null
+        },
+        {
+          "id": "dhaka-evangelical",
+          "category": "evangelical",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Evangelical Christians in Dhaka (no figure found).",
+          "denominator": "city population",
+          "geography": "Dhaka (city corporations / urban area)",
+          "scope": "place",
+          "year": null,
+          "sources": [],
+          "uncertainty": null,
+          "note": "No municipal or metropolitan evangelical estimate was found in official statistics, church-body publications or news searches.",
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "dhaka-fact-1",
+          "category": "fact",
+          "title": "Two city corporations, among the densest anywhere",
+          "summary": "The 2022 census counted 5,990,723 people in Dhaka North and 4,305,063 in Dhaka South, the two largest city corporations in Bangladesh. Dhaka South recorded 39,406 residents per square kilometre, the highest density of any city corporation.",
+          "prayerFocus": "Pray for the well-being of residents living in some of the most crowded urban neighbourhoods on earth.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2022,
+          "sources": [
+            {
+              "sourceId": "bangladesh-phc2022-national-report",
+              "locator": "Table 3.2.6 'Population by City Corporation by Sex' and accompanying text, pp. 55-56"
+            }
+          ]
+        },
+        {
+          "id": "dhaka-church-1",
+          "category": "church",
+          "title": "Council of churches marks 75 years in Dhaka",
+          "summary": "The National Council of Churches in Bangladesh celebrated its 75th anniversary in Dhaka on 30 October 2026 with church leaders, a government minister and representatives of other faiths. Its leaders pointed to decades of relief, education, health and disaster work and named interreligious dialogue, climate action and youth leadership as priorities.",
+          "prayerFocus": "Pray for unity among Dhaka's churches and for fresh leaders to carry their service and witness forward.",
+          "scope": "place",
+          "eventDate": "2026-10-30",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "dhaka-rva-nccb-75-years",
+              "locator": "Lead paragraph; paragraphs on minister's remarks and General Secretary's priorities"
+            }
+          ]
+        },
+        {
+          "id": "dhaka-church-2",
+          "category": "church",
+          "title": "A visible Christian minority in the capital district",
+          "summary": "The 2022 census counted 63,402 Christians in Dhaka District, about 0.4% of its residents and roughly one in eight of all Christians in Bangladesh. The State Department notes relatively high concentrations of Christians in particular neighbourhoods of Dhaka City and in nearby Gazipur.",
+          "prayerFocus": "Pray for Dhaka's congregations to be places of welcome, discipleship and hope amid the pressures of city life.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2022,
+          "sources": [
+            {
+              "sourceId": "bangladesh-phc2022-national-report",
+              "locator": "Table P08, row 'Dhaka' and row 'National', Christian columns"
+            },
+            {
+              "sourceId": "bangladesh-irf-2023",
+              "locator": "Section I. Religious Demography"
+            }
+          ]
+        },
+        {
+          "id": "dhaka-current-1",
+          "category": "current",
+          "title": "Church bell theft prompts calls for protection of worship sites",
+          "summary": "On 1 October 2026 thieves stole a 70-kilogram brass bell from a Catholic parish church in Dhaka's Mohammadpur area; police recovered it and the parish has since hired a guard. RVA News reported that Catholic leaders raised security concerns after this and a separate statue desecration in Bagerhat, while praising the police response and local Muslim leaders' condemnation.",
+          "prayerFocus": "Pray for safety for Dhaka's churches and for continued good relations between Christians, police and neighbours.",
+          "scope": "place",
+          "eventDate": "2026-10-01",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "dhaka-rva-church-security",
+              "locator": "Lead paragraph; paragraphs 2-5 (Dhaka incident and response); closing paragraphs on Muslim leaders' condemnation"
+            }
+          ]
+        },
+        {
+          "id": "dhaka-society-1",
+          "category": "society",
+          "title": "Winter brings very unhealthy air",
+          "summary": "On 15 November 2026 IQAir recorded an AQI of 204 ('very unhealthy') in Dhaka, ranking it the third most polluted major city that morning. IQAir reports Dhaka's 2025 average PM2.5 concentration at 68 micrograms per cubic metre, 13.6 times the WHO annual guideline, with pollution peaking in winter.",
+          "prayerFocus": "Pray for the health of children, the elderly and outdoor workers, and for effective action on Dhaka's air quality.",
+          "scope": "place",
+          "eventDate": "2026-11-15",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "dhaka-iqair-2026-11-15",
+              "locator": "Paragraphs 'Is the air quality good in Dhaka?' and 'When will air quality improve'"
+            }
+          ]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "Recent items: church bell theft (1 Oct 2026), NCCB 75th anniversary in Dhaka (30 Oct 2026), IQAir air-quality report (15 Nov 2026)."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "thailand",
+      "context": {
+        "summary": "Thailand is a Buddhist-majority kingdom whose constitution provides special promotion of Theravada Buddhism while officially recognising five religious groups, including Christians. Christians are a small minority, many of them ethnic Chinese or members of northern hill peoples, while Malay Muslims form the majority in three southern border provinces.",
+        "sources": [
+          {
+            "sourceId": "thailand-irf-2023",
+            "locator": "Section I. Religious Demography; Section II. Legal Framework; Executive Summary"
+          }
+        ]
+      },
+      "measures": [
+        {
+          "id": "thailand-christian",
+          "category": "christian",
+          "status": "reported",
+          "value": 1.2,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Christians as reported by Thailand's Department of Religious Affairs (Ministry of Culture), cited in the U.S. State Department report.",
+          "denominator": "total population",
+          "geography": "Thailand (national)",
+          "scope": "place",
+          "year": 2021,
+          "sources": [
+            {
+              "sourceId": "thailand-irf-2023",
+              "locator": "Section I. Religious Demography ('In December 2021, the Department of Religious Affairs reported ... 1.2 percent Christian')"
+            }
+          ],
+          "uncertainty": "Administrative figure; original DRA publication not accessed (Thai government data portal blocked).",
+          "note": "A 2018 National Statistical Office social survey reportedly gave 1.1%, but that source could not be opened and is not cited.",
+          "derivation": null
+        },
+        {
+          "id": "thailand-christian-pew-2010",
+          "category": "christian",
+          "status": "reported",
+          "value": 0.8,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Pew Research Center estimate of all Christians in 2010, based on censuses and surveys.",
+          "denominator": "total population (all ages), estimated 69,120,000",
+          "geography": "Thailand (national)",
+          "scope": "place",
+          "year": 2010,
+          "sources": [
+            {
+              "sourceId": "thailand-pew-2010-christian-percent",
+              "locator": "Row 'Thailand', column 'Percentage of 2010 Population that is Christian'"
+            }
+          ],
+          "uncertainty": "Rounded model-based estimate (550,000 Christians).",
+          "note": "Competing, older estimate, lower than the DRA figure.",
+          "derivation": null
+        },
+        {
+          "id": "thailand-catholic",
+          "category": "catholic",
+          "status": "reported",
+          "value": 0.3,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Pew Research Center estimate of Catholics in 2010.",
+          "denominator": "total population (all ages)",
+          "geography": "Thailand (national)",
+          "scope": "place",
+          "year": 2010,
+          "sources": [
+            {
+              "sourceId": "thailand-pew-2010-christian-percent",
+              "locator": "Row 'Thailand', column 'Percentage of 2010 Population that is Catholic'"
+            }
+          ],
+          "uncertainty": "Rounded estimate (about 240,000 people).",
+          "note": "The State Department reports that more than half of Thai Christians are Roman Catholic.",
+          "derivation": null
+        },
+        {
+          "id": "thailand-protestant",
+          "category": "protestant",
+          "status": "reported",
+          "value": 0.4,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Pew Research Center estimate of Protestants (including Anglican, independent and Pentecostal churches in Pew's classification) in 2010.",
+          "denominator": "total population (all ages)",
+          "geography": "Thailand (national)",
+          "scope": "place",
+          "year": 2010,
+          "sources": [
+            {
+              "sourceId": "thailand-pew-2010-christian-percent",
+              "locator": "Row 'Thailand', column 'Percentage of 2010 Population that is Protestant'"
+            }
+          ],
+          "uncertainty": "Rounded estimate (about 300,000 people).",
+          "note": "Dated; Protestant church bodies report growth since 2010 but no recent official figure was found.",
+          "derivation": null
+        },
+        {
+          "id": "thailand-evangelical",
+          "category": "evangelical",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Evangelical Christians (no publisher-defined figure found).",
+          "denominator": "total population",
+          "geography": "Thailand (national)",
+          "scope": "place",
+          "year": null,
+          "sources": [],
+          "uncertainty": null,
+          "note": "Searched for Evangelical Fellowship of Thailand and Thailand Church Growth Committee statistics, the Thai open-data portal (blocked), NSO religion tables, WCC and State Department material; only secondary/wiki or unverifiable dashboard figures were found, none citable.",
+          "derivation": null
+        },
+        {
+          "id": "thailand-pentecostal",
+          "category": "pentecostal-charismatic",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Pentecostal/charismatic Christians (no figure found).",
+          "denominator": "total population",
+          "geography": "Thailand (national)",
+          "scope": "place",
+          "year": null,
+          "sources": [],
+          "uncertainty": null,
+          "note": "No official or survey-based Pentecostal/charismatic figure was found.",
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "thailand-fact-1",
+          "category": "fact",
+          "title": "Five officially recognised religions",
+          "summary": "Thai law recognises five religious groups: Buddhists, Muslims, Brahmin-Hindus, Sikhs and Christians, and the Religious Affairs Department sets quotas for registered foreign missionaries. In the four southernmost provinces, Islamic law may be applied to Muslim family and inheritance matters outside the civil code.",
+          "prayerFocus": "Pray for respectful relations among Thailand's religious communities and for Christians to serve as good neighbours.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2023,
+          "sources": [
+            {
+              "sourceId": "thailand-irf-2023",
+              "locator": "Executive Summary, first paragraph; Section II. Legal Framework (missionary quotas)"
+            }
+          ]
+        },
+        {
+          "id": "thailand-church-1",
+          "category": "church",
+          "title": "Church of Christ in Thailand: schools, hospitals and seminaries",
+          "summary": "The Church of Christ in Thailand, formed in 1934 from Presbyterian mission work and self-governing since 1976, represents about half of the country's Protestant community according to the World Council of Churches. It runs two universities, two seminaries, seven hospitals and around 30 schools, and supports refugee work, mainly with people from Myanmar.",
+          "prayerFocus": "Pray for Thai pastors and seminary students, and for the church's schools and hospitals to reflect Christ's love.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "thailand-wcc-cct",
+              "locator": "Paragraphs 1-2"
+            }
+          ]
+        },
+        {
+          "id": "thailand-church-2",
+          "category": "church",
+          "title": "Northeast diocese marks Year of Evangelization",
+          "summary": "At a 14 November 2026 Mass marking the cathedral anniversary in Udon Thani, the local Catholic bishop urged Catholics in northeast Thailand, a small minority in a Buddhist-majority region, to live out their faith through service. The celebration also marked the diocese's Year of Evangelization.",
+          "prayerFocus": "Pray for small Christian communities in Thailand's northeast to grow in faith and in loving service to their neighbours.",
+          "scope": "place",
+          "eventDate": "2026-11-14",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "thailand-licas-udon-thani",
+              "locator": "Lead paragraph and paragraphs 2-3"
+            }
+          ]
+        },
+        {
+          "id": "thailand-freedom-1",
+          "category": "freedom",
+          "title": "Refugees in legal limbo; tensions in the Deep South",
+          "summary": "The State Department's 2023 report notes that Thai law does not recognise refugee status, and that asylum seekers fleeing religious persecution, including Christian Montagnards from Vietnam and Chinese Christians, were detained for immigration violations. It also records Muslim complaints of discriminatory treatment under emergency security laws in the southern border provinces.",
+          "prayerFocus": "Pray for fair and humane treatment of asylum seekers and for peace and justice in Thailand's southern provinces.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2023,
+          "sources": [
+            {
+              "sourceId": "thailand-irf-2023",
+              "locator": "Executive Summary; Section II. Government Practices (Montagnard and Shenzhen church detentions)"
+            }
+          ]
+        },
+        {
+          "id": "thailand-current-1",
+          "category": "current",
+          "title": "Floods affect over a million people in central Thailand",
+          "summary": "On 23 October 2026 Thailand's disaster agency reported 1,131,401 people in 375,726 households affected by flooding across 16 provinces and two Bangkok districts, with 64 deaths listed. Heavy rain combined with water flowing south from the North; water levels were falling as recovery work began.",
+          "prayerFocus": "Pray for families recovering from the floods and for churches and agencies providing relief.",
+          "scope": "place",
+          "eventDate": "2026-10-23",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "thailand-nation-floods-2026-10-23",
+              "locator": "Summary bullets and paragraphs 1-3"
+            }
+          ]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "Recent items: DDPM flood update (23 Oct 2026); Udon Thani cathedral anniversary and Year of Evangelization (14 Nov 2026)."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "bangkok",
+      "context": {
+        "summary": "Bangkok is Thailand's capital and primate city, home to over 8 million residents at the 2010 census, including a significant share of non-Thai nationals. The city is a centre of Catholic and Protestant church life and social work, and its low-lying eastern districts are exposed to seasonal flooding.",
+        "sources": [
+          {
+            "sourceId": "bangkok-nso-key-indicators",
+            "locator": "Rows 'Total population', 'Non Thai nationalities (%)', 2010 column"
+          },
+          {
+            "sourceId": "thailand-wcc-cct",
+            "locator": "Paragraph 2 (social work in Bangkok)"
+          },
+          {
+            "sourceId": "thailand-nation-floods-2026-10-23",
+            "locator": "Section 'Bangkok and central provinces account for most affected households'"
+          }
+        ]
+      },
+      "measures": [
+        {
+          "id": "bangkok-christian",
+          "category": "christian",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Christians in Bangkok (no accessible published figure).",
+          "denominator": "Bangkok population",
+          "geography": "Bangkok (Bangkok Metropolitan Administration)",
+          "scope": "place",
+          "year": null,
+          "sources": [
+            {
+              "sourceId": "bangkok-nso-key-indicators",
+              "locator": "Rows 'Buddhists (%)' 92.6 and 'Muslims (%)' 4.6, 2010 - no Christian row"
+            }
+          ],
+          "uncertainty": null,
+          "note": "The NSO 2010 census key indicators for Bangkok report only Buddhist (92.6%) and Muslim (4.6%) shares; the remainder mixes Christians, other religions and no religion, so a Christian share cannot be derived. Province-level religion tables on data.go.th and the NSO catalog could not be opened (access blocked).",
+          "derivation": null
+        },
+        {
+          "id": "bangkok-protestant",
+          "category": "protestant",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Protestant Christians in Bangkok (no figure found).",
+          "denominator": "Bangkok population",
+          "geography": "Bangkok (Bangkok Metropolitan Administration)",
+          "scope": "place",
+          "year": null,
+          "sources": [],
+          "uncertainty": null,
+          "note": "No city-level Protestant figure found in NSO, State Department, WCC or church-body sources searched.",
+          "derivation": null
+        },
+        {
+          "id": "bangkok-evangelical",
+          "category": "evangelical",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Evangelical Christians in Bangkok (no figure found).",
+          "denominator": "Bangkok population",
+          "geography": "Bangkok (Bangkok Metropolitan Administration)",
+          "scope": "place",
+          "year": null,
+          "sources": [],
+          "uncertainty": null,
+          "note": "No municipal or metropolitan evangelical survey was found; unverifiable online dashboards were not used.",
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "bangkok-fact-1",
+          "category": "fact",
+          "title": "A fast-growing, diverse capital",
+          "summary": "Bangkok's census population rose from 5.8 million in 1990 to 8.3 million in 2010, with annual growth of 2.68% in the 2000s. In 2010, 8.6% of the city's residents were non-Thai nationals, up from 1.0% in 2000, and the median age had risen to 33.6 years.",
+          "prayerFocus": "Pray for migrants and newcomers in Bangkok to find community, and for churches to welcome people of every nation.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2010,
+          "sources": [
+            {
+              "sourceId": "bangkok-nso-key-indicators",
+              "locator": "Rows 'Total population', 'Annual growth rate', 'Median age', 'Non Thai nationalities (%)'"
+            }
+          ]
+        },
+        {
+          "id": "bangkok-church-1",
+          "category": "church",
+          "title": "Bangkok Mass funds training of future priests",
+          "summary": "At a Christ the King Mass at a Bangkok parish church on 22 November 2026, the Catholic Church in Thailand distributed more than 2 million baht in grants to seminaries and religious formation houses in Thailand, Cambodia and Laos. The annual tradition, now 44 years old, is supported by the Serra Council of Thailand.",
+          "prayerFocus": "Pray for seminarians and those in religious formation, and for well-trained leaders for churches in Thailand and its neighbours.",
+          "scope": "place",
+          "eventDate": "2026-11-22",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "bangkok-licas-vocations-grants",
+              "locator": "Photo caption and lead paragraph; paragraphs 2-3"
+            }
+          ]
+        },
+        {
+          "id": "bangkok-church-2",
+          "category": "church",
+          "title": "Local congregation serves flood-hit neighbours",
+          "summary": "During heavy rain and flooding in Bangkok in late September 2026, a Bangkok Church of Christ congregation moved worship online and, with a partner foundation, prepared 200-300 meal boxes a day for residents of a flooded housing complex in Bang Khen District from 29 September to 2 October.",
+          "prayerFocus": "Pray for Bangkok congregations to keep serving their neighbours practically in times of disaster.",
+          "scope": "place",
+          "eventDate": "2026-10-02",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "bangkok-sp4coc-news-2026-09",
+              "locator": "Posts 'Worship Service During the heavy rains and flooding in Bangkok, September 25-27, 2026' and 'Sharing...helping people who have suffered During the flooding in Bangkok (29 Sep. - 2 Oct. 2026)'"
+            }
+          ]
+        },
+        {
+          "id": "bangkok-church-3",
+          "category": "church",
+          "title": "Protestant social work in Bangkok's low-income communities",
+          "summary": "The World Council of Churches reports that the Church of Christ in Thailand, the country's largest Protestant body, carries out social work in Bangkok's slum communities alongside its schools, hospitals and student ministry.",
+          "prayerFocus": "Pray for Christians serving in Bangkok's poorest neighbourhoods and for lasting change in the lives of families there.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "thailand-wcc-cct",
+              "locator": "Paragraph 2"
+            }
+          ]
+        },
+        {
+          "id": "bangkok-current-1",
+          "category": "current",
+          "title": "Eastern Bangkok districts hit by floods",
+          "summary": "Thailand's disaster agency reported on 23 October 2026 that 168,203 households in Bangkok's Lat Krabang and Nong Chok districts were affected by flooding, with four deaths listed in the capital. Water levels were falling as recovery work continued.",
+          "prayerFocus": "Pray for flood-affected households in eastern Bangkok as they rebuild homes and livelihoods.",
+          "scope": "place",
+          "eventDate": "2026-10-23",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "thailand-nation-floods-2026-10-23",
+              "locator": "Section 'Bangkok and central provinces account for most affected households', first paragraph"
+            }
+          ]
+        },
+        {
+          "id": "bangkok-society-1",
+          "category": "society",
+          "title": "Rising coastal flood risk for the capital",
+          "summary": "An Asian Development Bank climate report released on 21 October 2026 projects that by 2050 Bangkok could face severe coastal floods every few years at a severity historically seen about once a century. Under a high-emissions scenario, such extreme water levels could become annual by 2100; the ADB lists Bangkok with Jakarta, Kolkata and Mumbai among cities at rising risk.",
+          "prayerFocus": "Pray for wise long-term planning to protect Bangkok's low-lying communities, especially poorer households most exposed to flooding.",
+          "scope": "place",
+          "eventDate": "2026-10-21",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "bangkok-nation-adb-coastal-floods",
+              "locator": "Summary bullets and paragraphs 1-4 (ADB Asia-Pacific Climate Report 2026 projections for Bangkok)"
+            }
+          ]
+        },
+        {
+          "id": "bangkok-society-2",
+          "category": "society",
+          "title": "Seasonal fine-dust pollution returns",
+          "summary": "On 7 December 2026 the Bangkok Air Quality Information Centre reported PM2.5 above Thailand's 24-hour standard of 37.5 micrograms per cubic metre in 11 districts, peaking at 44.6 in Prawet, although the citywide average was 33.9. Residents, especially vulnerable groups, were advised to wear masks outdoors and limit strenuous activity.",
+          "prayerFocus": "Pray for the health of children, older people and outdoor workers in Bangkok during the dry-season pollution months.",
+          "scope": "place",
+          "eventDate": "2026-12-07",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "bangkok-nation-pm25-2026-12-07",
+              "locator": "Summary bullets; paragraphs 1-4 and list 'Bangkok's 12 districts with the highest PM2.5 levels'"
+            }
+          ]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "Recent items: congregational flood relief (29 Sep-2 Oct 2026), DDPM flood update for Bangkok (23 Oct 2026), vocations grants Mass in Bangkok (22 Nov 2026)."
+      },
+      "reviewedOn": "2026-12-10"
+    }
+  ],
+  "coverage": "Bangladesh has strong official Christian data from the 2022 census (national 0.30%, 488,583; Dhaka District 63,402, derived 0.43%), with competing estimates from Open Doors (950,000) and a State Department Catholic figure; no census breakdown by city corporation and no evangelical, Protestant (beyond Pew 2010) or Pentecostal figures were found. Thailand's Christian share is available from the Department of Religious Affairs via the State Department (1.2%, 2021) and Pew 2010 (0.8%, with Catholic 0.3% and Protestant 0.4%); evangelical and Pentecostal figures were unavailable, and Thai government open-data portals were blocked, so Bangkok Christian, Protestant and evangelical shares are unavailable. The most recent accessible State Department IRF reports were the 2023 editions; Open Doors' Thailand profile could not be loaded."
+}

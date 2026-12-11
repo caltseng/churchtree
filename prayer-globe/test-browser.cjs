@@ -1,0 +1,233 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const browserTest = require('../scripts/browser-test.cjs');
+const { DEVOTIONAL } = require('./data.cjs');
+
+const repo = path.resolve(__dirname, '..');
+const root = process.env.CHURCHTREE_TEST_ROOT
+  ? path.resolve(repo, process.env.CHURCHTREE_TEST_ROOT)
+  : path.join(repo, 'dist');
+const shots = path.join(repo, '.tmp/browser-check');
+fs.mkdirSync(shots, { recursive: true });
+const places = JSON.parse(fs.readFileSync(path.join(__dirname, 'places.json'), 'utf8'));
+
+const viewOf = async (page) => JSON.parse((await page.locator('#globe-canvas').getAttribute('data-view')) || '{}');
+const waitView = (page, predicate) =>
+  page.waitForFunction(
+    (source) =>
+      new Function('v', 'return (' + source + ')(v)')(JSON.parse(document.getElementById('globe-canvas').dataset.view)),
+    predicate.toString(),
+  );
+const visibleText = (page) => page.locator('article.profile.is-selected').innerText();
+
+async function open(context, url, errors) {
+  const page = await context.newPage();
+  page.on('pageerror', (error) => errors.push(error.message));
+  page.on('console', (message) => message.type() === 'error' && errors.push(message.text()));
+  await page.goto(url);
+  await page.waitForFunction(() => document.getElementById('globe-canvas').dataset.view);
+  return page;
+}
+
+async function desktop(browser, base) {
+  const errors = [];
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const page = await open(context, base + '/prayer-globe/', errors);
+  const spin = page.getByRole('button', { name: 'Automatic rotation' });
+  assert.equal(await spin.getAttribute('aria-pressed'), 'true', 'Globe spins when motion is allowed');
+  const before = (await viewOf(page)).lambda;
+  await page.waitForTimeout(400);
+  assert.notEqual((await viewOf(page)).lambda, before, 'Rotation advances');
+  await spin.click();
+  assert.equal(await spin.getAttribute('aria-pressed'), 'false');
+  const paused = (await viewOf(page)).lambda;
+  await page.waitForTimeout(300);
+  assert.equal((await viewOf(page)).lambda, paused, 'Pause stops rotation');
+
+  await page.getByRole('button', { name: 'Zoom in' }).click();
+  await waitView(page, (v) => v.scale > 1.4);
+  await page.getByRole('button', { name: 'Zoom out' }).click();
+  await waitView(page, (v) => v.scale === 1);
+  const canvas = page.locator('#globe-canvas');
+  const box = await canvas.boundingBox();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.wheel(0, -400);
+  await page.waitForFunction(() => JSON.parse(document.getElementById('globe-canvas').dataset.view).scale > 1.5);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width / 2 + 120, box.y + box.height / 2 + 40, { steps: 6 });
+  await page.mouse.up();
+  assert.notEqual((await viewOf(page)).lambda, paused, 'Drag rotates the globe');
+
+  // Turn Nigeria toward the viewer, then click its city marker on the canvas.
+  await page.evaluate(() => window.prayerGlobeView.setView({ lambda: 3.3, phi: 6.6, scale: 3 }));
+  await waitView(page, (v) => v.scale === 3 && Math.abs(v.lambda - 3.3) < 0.01);
+  const lagos = await page.evaluate(() => window.prayerGlobeView.screenPoint(3.31, 6.568));
+  await page.mouse.click(lagos.x, lagos.y);
+  await page.waitForURL(/#lagos$/);
+  assert.match(await visibleText(page), /Largest city of Nigeria/i);
+  const kept = await viewOf(page);
+  await page.getByRole('link', { name: 'Nigeria', exact: true }).first().click();
+  await page.waitForURL(/#nigeria$/);
+  assert.match(await visibleText(page), /Country · population rank 6/i);
+  await page.goBack();
+  await page.waitForURL(/#lagos$/);
+  assert.match(await visibleText(page), /Largest city of Nigeria/i);
+  await page.getByRole('button', { name: 'Close briefing and show all places' }).click();
+  assert(await page.locator('#directory').isVisible());
+  assert.equal(new URL(page.url()).hash, '');
+  await page.goBack();
+  await page.waitForURL(/#lagos$/);
+
+  // Mode switching keeps the place and the globe view once any fly-to animation has settled.
+  await page.waitForFunction(() => document.getElementById('globe-canvas').dataset.motion === 'still');
+  const viewBefore = await viewOf(page);
+  const sourcesBefore = await page
+    .locator('article.is-selected .profile-section:not(.prayer-only) .cite a')
+    .evaluateAll((a) => a.map((x) => x.href));
+  const overview = page.getByRole('button', { name: 'World overview' });
+  await overview.click();
+  assert.equal(await overview.getAttribute('aria-pressed'), 'true');
+  assert.match(page.url(), /\?mode=overview#lagos$/);
+  assert.deepEqual(await viewOf(page), viewBefore);
+  const overviewText = await visibleText(page);
+  assert.doesNotMatch(overviewText, DEVOTIONAL, 'World overview has no devotional text');
+  assert.doesNotMatch(overviewText, /Christians and church life|Prayer focuses/);
+  assert.match(overviewText, /Place context[\s\S]*Key concerns[\s\S]*Sources and freshness/);
+  assert.deepEqual(
+    await page
+      .locator('article.is-selected .profile-section:not(.prayer-only) .cite a')
+      .evaluateAll((a) => a.map((x) => x.href)),
+    sourcesBefore,
+    'Shared citations agree across modes',
+  );
+  assert.match(await page.locator('h1').innerText(), /World globe/);
+  await page.screenshot({ path: path.join(shots, 'prayer-globe-overview-1440.png') });
+  await page.getByRole('button', { name: 'Christian prayer' }).click();
+  assert.match(await visibleText(page), /Christians and church life[\s\S]*Prayer focuses/);
+  assert.deepEqual(await viewOf(page), viewBefore);
+  assert(kept.scale >= 3);
+
+  // Search by alias, then open with Enter.
+  await page.getByRole('button', { name: 'All places', exact: true }).click();
+  const search = page.getByRole('searchbox', { name: 'Search countries and cities' });
+  assert(await search.evaluate((el) => el === document.activeElement));
+  await search.fill('saigon');
+  assert.match(await page.locator('#search-status').innerText(), /1 place matches/);
+  await search.press('Enter');
+  await page.waitForURL(/#ho-chi-minh-city$/);
+  assert(await page.locator('#ho-chi-minh-city-title').evaluate((el) => el === document.activeElement));
+  const freshness = await page
+    .locator('.freshness[data-state]')
+    .evaluateAll((nodes) => nodes.map((n) => n.dataset.state));
+  assert(freshness.every((state) => ['recent', 'background', 'undated'].includes(state)));
+  await page.screenshot({ path: path.join(shots, 'prayer-globe-1440.png') });
+  assert.deepEqual(errors, []);
+  await context.close();
+}
+
+async function keyboardAndList(browser, base) {
+  const errors = [];
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
+  const page = await open(context, base + '/prayer-globe/', errors);
+  assert.equal(
+    await page.getByRole('button', { name: 'Automatic rotation' }).getAttribute('aria-pressed'),
+    'false',
+    'Reduced motion does not spin',
+  );
+  const start = await viewOf(page);
+  await page.waitForTimeout(300);
+  assert.deepEqual(await viewOf(page), start);
+  await page.locator('#globe-canvas').focus();
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('+');
+  await waitView(page, (v) => v.lambda > 40 && v.scale > 1);
+  const moved = await viewOf(page);
+  assert(moved.lambda > start.lambda && moved.scale > start.scale, 'Arrow and plus keys rotate and zoom');
+  assert(await page.locator('#globe-canvas').evaluate((el) => getComputedStyle(el).outlineStyle !== 'none'));
+  // Every profile is reachable from the list without the canvas.
+  const links = page.locator('#place-list [data-place-link]');
+  assert.equal(await links.count(), 40);
+  for (const country of places.countries.slice(0, 3)) {
+    await page.locator(`#place-list [data-place-link="${country.cityId}"]`).focus();
+    await page.keyboard.press('Enter');
+    await page.waitForURL(new RegExp('#' + country.cityId + '$'));
+    assert(await page.locator(`#${country.cityId}-title`).evaluate((el) => el === document.activeElement));
+    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press('Shift+Tab');
+    await page.getByRole('button', { name: 'Close briefing and show all places' }).press('Enter');
+    assert(
+      await page
+        .locator(`#place-list [data-place-link="${country.cityId}"]`)
+        .evaluate((el) => el === document.activeElement),
+    );
+  }
+  const details = page.locator('article.profile').first().locator('details').first();
+  assert(await details.count());
+  assert.deepEqual(errors, []);
+  await context.close();
+}
+
+async function mobile(browser, base, size) {
+  const errors = [];
+  const context = await browser.newContext({ viewport: size, hasTouch: true, isMobile: true });
+  const page = await open(context, base + '/prayer-globe/?mode=overview#tokyo', errors);
+  assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'No horizontal overflow');
+  assert(await page.locator('#tokyo').isVisible());
+  for (const name of ['Zoom in', 'Zoom out', 'Automatic rotation', 'Reset view', 'All places']) {
+    const target = await page.getByRole('button', { name, exact: true }).boundingBox();
+    assert(target.width >= 44 && target.height >= 44, name + ' is an easy touch target');
+  }
+  assert.equal(await page.getByRole('button', { name: 'World overview' }).getAttribute('aria-pressed'), 'true');
+  const stage = await page.locator('#globe').boundingBox();
+  assert(stage.height >= 200, 'Globe keeps usable space');
+  await page.getByRole('button', { name: 'Zoom in' }).tap();
+  await page.waitForFunction(() => JSON.parse(document.getElementById('globe-canvas').dataset.view).scale > 3);
+  await page.getByRole('button', { name: 'Christian prayer' }).tap();
+  assert.match(await visibleText(page), /Prayer focuses/);
+  assert.match(await visibleText(page), /Country context/);
+  await page.screenshot({ path: path.join(shots, `prayer-globe-${size.width}x${size.height}.png`), fullPage: false });
+  assert.deepEqual(errors, []);
+  await context.close();
+}
+
+async function noScript(browser, base) {
+  const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+  const page = await context.newPage();
+  await page.goto(base + '/prayer-globe/#cairo');
+  assert.equal(
+    await page.locator('article.profile:visible').count(),
+    40,
+    'Every briefing is readable without JavaScript',
+  );
+  assert(await page.locator('#globe').isHidden());
+  assert(await page.locator('#cairo .cite a').count());
+  await context.close();
+}
+
+async function home(browser, base) {
+  const context = await browser.newContext();
+  const page = await context.newPage();
+  await page.goto(base + '/');
+  const card = page.locator('.tool-card[data-id="prayer-globe"]');
+  assert.equal(await card.getAttribute('href'), 'prayer-globe/');
+  await card.click();
+  await page.waitForURL(/\/prayer-globe\/$/);
+  await context.close();
+}
+
+browserTest(root, async ({ browser, base }) => {
+  const started = performance.now();
+  await Promise.all([
+    desktop(browser, base),
+    keyboardAndList(browser, base),
+    mobile(browser, base, { width: 390, height: 844 }),
+    mobile(browser, base, { width: 844, height: 390 }),
+    noScript(browser, base),
+    home(browser, base),
+  ]);
+  console.log(`Prayer globe browser checks passed in ${((performance.now() - started) / 1000).toFixed(1)}s.`);
+}).catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});
