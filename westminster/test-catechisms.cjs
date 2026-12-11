@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const browserTest = require('../scripts/browser-test.cjs');
+const { esc } = require('../shared/html-escape.js');
 
 const repo = path.resolve(__dirname, '..');
 const root = path.resolve(repo, process.env.CHURCHTREE_TEST_ROOT || 'dist');
@@ -17,6 +18,12 @@ async function run() {
     for (const [route, title] of books) {
       const source = JSON.parse(fs.readFileSync(path.join(repo, route, 'questions.json'), 'utf8'));
       const count = source.length;
+      for (const { number, question, answer } of source) {
+        const html = fs.readFileSync(path.join(repo, '.tmp', 'content', 'readers', route, number + '.html'), 'utf8');
+        assert(html.includes(`<h2><a href="#q-${number}">Q. ${number}.</a> ${esc(question)}</h2>`));
+        assert(html.includes(`<p class="reading-prose"><b>A.</b> ${esc(answer)}</p>`));
+        assert.equal((html.match(/<article /g) || []).length, 1);
+      }
       await page.goto(base + '/');
       await page.locator('.tool-card[data-id="westminster"]').click();
       assert.equal(page.url(), base + '/westminster-standards/');
@@ -33,19 +40,19 @@ async function run() {
       );
       assert.deepEqual(
         actual,
-        source.map(({ question, answer }, index) => ({
+        source.slice(0, 1).map(({ question, answer }, index) => ({
           id: 'q-' + (index + 1),
           question: 'Q. ' + (index + 1) + '. ' + question,
           answer: 'A. ' + answer,
           permalink: '#q-' + (index + 1),
         })),
       );
-      assert.equal(await page.locator('section#reading article').count(), count);
+      assert.equal(await page.locator('section#reading article').count(), 1);
       assert(await page.locator('.main-branch-symbol').evaluate((img) => img.complete && img.naturalWidth > 0));
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       await page.getByRole('link', { name: '1–10', exact: true }).click();
       assert.equal(new URL(page.url()).hash, '#q-1');
-      await page.goto(base + '/' + route + '/#q-' + count);
+      await page.goto(base + '/' + route + '/?question=' + count + '#q-' + count);
       await page.reload();
       assert.equal(await page.locator(':target').getAttribute('id'), 'q-' + count);
       await page.waitForFunction(() => {
@@ -65,7 +72,7 @@ async function run() {
     }
 
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto(base + '/wlc/#q-109');
+    await page.goto(base + '/wlc/?question=109#q-109');
     assert(await page.locator('#q-109').isVisible());
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   });

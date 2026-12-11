@@ -4,10 +4,10 @@ const assert = require('node:assert/strict'),
   path = require('path');
 module.exports = async function testStudy({ browser, baseURL, root, repoRoot }) {
   const readerPath = fs.existsSync(path.join(root, 'wcf/index.html')) ? 'wcf' : 'westminster';
-  const readerURL = baseURL + '/' + readerPath + '/index.html';
+  const readerURL = baseURL + '/' + readerPath + '/';
+  const chapterURL = (number, fragment = '') => readerURL + `?chapter=${number}` + (fragment ? `#${fragment}` : '');
   const text = JSON.parse(fs.readFileSync(path.join(__dirname, 'content.json'), 'utf8'));
   const notes = JSON.parse(fs.readFileSync(path.join(__dirname, 'study-notes.json'), 'utf8'));
-  const expectedText = text.chapters.flatMap((c) => c.sections);
   for (const size of [
     { width: 1440, height: 1000 },
     { width: 390, height: 844 },
@@ -17,18 +17,15 @@ module.exports = async function testStudy({ browser, baseURL, root, repoRoot }) 
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
     await page.goto(readerURL);
-    assert.equal(await page.locator('.study').count(), notes.chapters.length);
+    assert.equal(await page.locator('.study').count(), 1);
     assert.equal(await page.locator('.study[open]').count(), 0, 'Study starts closed');
-    assert.equal(
-      await page.locator('.study-note').count(),
-      notes.chapters.reduce((count, chapter) => count + chapter.entries.length, 0),
-    );
-    assert.equal(await page.locator('.pca-comparison').count(), notes.chapters.length);
+    assert.equal(await page.locator('.study-note').count(), notes.chapters[0].entries.length);
+    assert.equal(await page.locator('.pca-comparison').count(), 1);
     if (size.width === 390)
       assert.deepEqual(
         await page.locator('.passage > p').allTextContents(),
-        expectedText,
-        'Every historical passage is unchanged',
+        text.chapters[0].sections,
+        'The first chapter is unchanged',
       );
     const summary = page.locator('#study-1>summary');
     await summary.focus();
@@ -42,7 +39,12 @@ module.exports = async function testStudy({ browser, baseURL, root, repoRoot }) 
     for (const chapter of notes.chapters) {
       if (size.width !== 390 && ![1, 19, 20, 31].includes(chapter.chapter)) continue;
       const id = chapter.entries[0].id;
-      await page.goto(readerURL + `#${id}`);
+      await page.goto(chapterURL(chapter.chapter, id));
+      if (size.width === 390)
+        assert.deepEqual(
+          await page.locator('.passage > p').allTextContents(),
+          text.chapters[chapter.chapter - 1].sections,
+        );
       assert(await page.locator('#pca-' + chapter.chapter).isVisible(), 'The chapter note reveals its comparison');
       if (chapter.chapter === 31) {
         assert.equal(await page.locator('.pca-numbering tbody tr').count(), 5);
@@ -73,19 +75,25 @@ module.exports = async function testStudy({ browser, baseURL, root, repoRoot }) 
         .locator(`#study-${chapter.chapter} .note-citations a`)
         .evaluateAll((links) =>
           links
-            .filter((a) => a.hash && a.origin === location.origin && !document.getElementById(a.hash.slice(1)))
+            .filter(
+              (a) =>
+                a.hash &&
+                a.origin === location.origin &&
+                a.search === location.search &&
+                !document.getElementById(a.hash.slice(1)),
+            )
             .map((a) => a.href),
         );
       assert.deepEqual(invalidLinks, [], 'Local citations resolve');
     }
     if (size.width === 390) {
-      await page.goto(readerURL + '#pca-31');
+      await page.goto(chapterURL(31, 'pca-31'));
       assert(
         await page.locator('#pca-31').isVisible(),
         'A direct PCA comparison permalink reveals its chapter with JavaScript',
       );
       assert.equal(await page.locator('article:visible').count(), 1);
-      await page.goto(readerURL + '#note-31-scottish-reception');
+      await page.goto(chapterURL(31, 'note-31-scottish-reception'));
       await page.reload();
       assert(await page.locator('#note-31-scottish-reception').isVisible());
       const sourceReturn = page.locator('#study-31 .study-tools [data-study-return]');
@@ -108,7 +116,7 @@ module.exports = async function testStudy({ browser, baseURL, root, repoRoot }) 
       assert(await page.locator('#study-method[open]').isVisible());
       assert.match(await page.locator('#study-method').innerText(), /No individual presbytery grants/);
     }
-    await page.goto(readerURL + '#note-29-presence');
+    await page.goto(chapterURL(29, 'note-29-presence'));
     await page.screenshot({ path: path.join(repoRoot, `.tmp/browser-check/westminster-study-body-${size.width}.png`) });
     for (const theme of ['parchment', 'slate', 'ink']) {
       await page.evaluate((theme) => (document.documentElement.dataset.theme = theme), theme);
@@ -125,18 +133,18 @@ module.exports = async function testStudy({ browser, baseURL, root, repoRoot }) 
   const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   const page = await context.newPage();
   await page.goto(readerURL);
-  assert.equal(await page.locator('article:visible').count(), text.chapters.length);
+  assert.equal(await page.locator('article:visible').count(), 1);
   await page.locator('#study-1>summary').click();
   assert(await page.locator('#note-1-authority').isVisible());
-  await page.goto(readerURL + '#note-31-scottish-reception');
+  await page.goto(chapterURL(31, 'note-31-scottish-reception'));
   // Native browsers reveal fragment targets in closed details. The summary remains an accessible fallback.
   if (!(await page.locator('#note-31-scottish-reception').isVisible())) await page.locator('#study-31>summary').click();
   assert(await page.locator('#note-31-scottish-reception').isVisible());
-  await page.goto(readerURL + '#pca-31');
+  await page.goto(chapterURL(31, 'pca-31'));
   if (!(await page.locator('#pca-31').isVisible())) await page.locator('#study-31>summary').click();
   assert(await page.locator('#pca-31').isVisible(), 'No-JavaScript PCA audit access');
-  assert.equal(await page.locator('.passage').count(), expectedText.length);
-  assert.deepEqual(await page.locator('.passage > p').allTextContents(), expectedText);
+  assert.equal(await page.locator('.passage').count(), text.chapters[30].sections.length);
+  assert.deepEqual(await page.locator('.passage > p').allTextContents(), text.chapters[30].sections);
   await context.close();
   console.log('No-JavaScript study and unchanged primary text: passed');
 };

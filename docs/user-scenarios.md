@@ -1,7 +1,7 @@
 # User scenarios
 
 Observable acceptance for Main Branch. Review the generated site (`npm run ci`,
-then `npm run serve` at `http://127.0.0.1:4173/`), not source files with an old
+then `npm run serve` at `http://127.0.0.1:8080/`), not source files with an old
 data bundle. The automated suites live under `scripts/`, `westminster/` and
 `us-denominations/`; see `package.json` for their commands.
 

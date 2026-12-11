@@ -463,8 +463,8 @@ browserTest(root, async ({ browser, server }) => {
   }
   await context.close();
   const redirectPage = await browser.newPage();
-  await redirectPage.goto(base + '/westminster/#section-23-3');
-  await redirectPage.waitForURL('**/wcf/#section-23-3');
+  await redirectPage.goto(base + '/westminster/?chapter=23#section-23-3');
+  await redirectPage.waitForURL('**/wcf/?chapter=23#section-23-3');
   assert(await redirectPage.locator('#section-23-3').isVisible());
   await redirectPage.close();
   assert(!fs.existsSync(path.join(root, 'assets/brand/logos')), 'Design studies are not published');

@@ -5,6 +5,7 @@ const output = path.join(repo, 'dist');
 const readJSON = (file) => JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
 const { spawnSync } = require('child_process');
 const shell = require('./page-shell.cjs');
+const { writeRelease } = require('./content-release.cjs');
 const config = readJSON(path.join(repo, 'site.config.json'));
 for (const script of [
   'scripts/build-home.cjs',
@@ -44,9 +45,18 @@ for (const set of fs.readdirSync(path.join(repo, 'data/sets')).sort()) {
     data[type].push(...rows);
   }
 }
+const contentDir = path.join(repo, '.tmp', 'content');
+fs.mkdirSync(contentDir, { recursive: true });
+const validationBundle = path.join(contentDir, 'validation-data.js');
+fs.writeFileSync(validationBundle, 'window.CHURCHTREE_DATA = ' + JSON.stringify(data) + ';\n');
+const validation = spawnSync(process.execPath, [path.join(repo, 'scripts', 'validate-data.cjs'), validationBundle], {
+  stdio: 'inherit',
+});
+if (validation.status !== 0) throw new Error('Content validation failed');
+const release = writeRelease(data, path.join(contentDir, 'release.json'));
 const bundle =
   '// Generated from local JSON sources. Do not edit by hand.\nwindow.CHURCHTREE_DATA = ' +
-  JSON.stringify(data) +
+  JSON.stringify({ ...release.graph, release: release.release, events: [], sources: [], citations: [] }) +
   ';\n';
 fs.writeFileSync(path.join(output, 'data/data.js'), bundle);
 const allowed = new Set(config.publicExtensions);
@@ -96,6 +106,34 @@ for (const name of [...(config.publicFiles || []), ...countryFiles]) {
   // The Westminster Confession reader is published at /wcf/.
   copyPublic(source, path.join(output, name.replace(/^westminster\//, 'wcf/')));
 }
+const revision = process.env.GITHUB_SHA || '';
+if (revision && !/^[0-9a-f]{40,64}$/.test(revision)) throw new Error('Invalid GitHub revision');
+const productionOrigin = revision
+  ? `https://r-${revision.slice(0, 20)}---main-branch-production-am5wudfpdq-ue.a.run.app`
+  : null;
+fs.writeFileSync(
+  path.join(output, 'shared', 'backend-config.js'),
+  `window.MAIN_BRANCH_CONTENT = { release: ${JSON.stringify(release.release)}, origin: location.hostname === 'main-branch.com' || location.hostname === 'www.main-branch.com' ? ${JSON.stringify(productionOrigin)} : '' };\n`,
+);
+for (const [route, title] of [
+  ['wcf', 'Westminster Confession of Faith'],
+  ['wsc', 'Westminster Shorter Catechism'],
+  ['wlc', 'Westminster Larger Catechism'],
+]) {
+  if (!fs.existsSync(path.join(output, route, 'index.html'))) continue;
+  const page = `<!doctype html><html lang="en"><head>${shell.head({
+    title: `${title} · Main Branch`,
+    description: `Read the ${title}.`,
+    canonical: `https://${config.domain}/${route}/`,
+  })}<script defer src="../shared/backend-config.js"></script><script defer src="../shared/reader-loader.js"></script></head><body>${shell.header(
+    {
+      className: 'site-header',
+      skipTarget: 'reading',
+      skipLabel: 'Skip to reading',
+    },
+  )}<main id="reading"><h1>${title}</h1><p id="reader-status" role="status">Loading reading…</p><noscript><p>JavaScript is unavailable. <a href="${productionOrigin || ''}/${route}/">Open the reader on the content server</a>.</p></noscript></main></body></html>`;
+  fs.writeFileSync(path.join(output, route, 'index.html'), page);
+}
 // Preserve existing bookmarks, including chapter and section fragments.
 fs.mkdirSync(path.join(output, 'westminster'), { recursive: true });
 fs.writeFileSync(
@@ -134,14 +172,19 @@ function versionCSS(file, visiting = new Set()) {
   versionedCSS.add(file);
 }
 for (const file of published.filter((file) => file.endsWith('.css'))) versionCSS(file);
-for (const file of published.filter((file) => file.endsWith('.html'))) {
+function versionHTML(file, directory) {
   const html = fs
     .readFileSync(file, 'utf8')
     .replace(
       /\b(src|data-src|href|poster|data-layers)\s*=\s*(["'])([^"']+)\2/g,
       (_, attribute, quote, url) =>
-        `${attribute}=${quote}${shell.asset(url.replaceAll('&amp;', '&'), path.dirname(file), output).replaceAll('&', '&amp;')}${quote}`,
+        `${attribute}=${quote}${shell.asset(url.replaceAll('&amp;', '&'), directory, output).replaceAll('&', '&amp;')}${quote}`,
     );
   fs.writeFileSync(file, html);
+}
+for (const file of published.filter((file) => file.endsWith('.html'))) versionHTML(file, path.dirname(file));
+for (const route of ['wcf', 'wsc', 'wlc']) {
+  const folder = path.join(contentDir, 'readers', route);
+  for (const file of fs.readdirSync(folder)) versionHTML(path.join(folder, file), path.join(output, route));
 }
 console.log(`Built dist/: ${data.nodes.length} nodes; website assets only.`);
