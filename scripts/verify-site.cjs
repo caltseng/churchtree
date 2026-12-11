@@ -12,7 +12,18 @@ const errors = [];
 // Inspect generated data and comments as well as visible links. Historical
 // citations and license notices for unrelated projects remain allowed.
 require('./verify-public-privacy.cjs')(root);
-for (const file of files(root).filter((n) => n.endsWith('.html') || n.endsWith('.css'))) {
+const publicFiles = files(root)
+  .filter((name) => name.endsWith('.html') || name.endsWith('.css'))
+  .map((file) => ({ file, directory: path.dirname(file) }));
+if (!process.argv[2]) {
+  const content = path.resolve(__dirname, '../.tmp/content');
+  require('./verify-public-privacy.cjs')(content);
+  for (const route of ['wcf', 'wsc', 'wlc']) {
+    const folder = path.join(content, 'readers', route);
+    for (const file of files(folder)) publicFiles.push({ file, directory: path.join(root, route) });
+  }
+}
+for (const { file, directory } of publicFiles) {
   const text = fs.readFileSync(file, 'utf8');
   const refs = file.endsWith('.html')
     ? [...text.matchAll(/\b(?:src|data-src|href)\s*=\s*["']([^"']+)["']/g)].map((m) => m[1])
@@ -20,7 +31,7 @@ for (const file of files(root).filter((n) => n.endsWith('.html') || n.endsWith('
   for (const ref of refs) {
     if (/^(?:[a-z][\w+.-]*:|\/\/|#)/i.test(ref)) continue;
     const clean = decodeURIComponent(ref.split(/[?#]/)[0]);
-    const target = clean.startsWith('/') ? path.join(root, clean) : path.resolve(path.dirname(file), clean);
+    const target = clean.startsWith('/') ? path.join(root, clean) : path.resolve(directory, clean);
     if (!target.startsWith(root + path.sep) && target !== root) {
       errors.push('Path escapes site: ' + ref);
       continue;

@@ -173,7 +173,7 @@ browserTest(root, async ({ browser, server }) => {
     assert.equal(await page.locator('#search').inputValue(), 'OPC');
     assert(await page.locator('#mobile-search-toggle').evaluate((el) => el === document.activeElement));
     await page.getByRole('button', { name: 'Search church history', exact: true }).tap();
-    assert(await page.getByRole('button', { name: /^OPC ·/ }).isVisible());
+    await page.getByRole('button', { name: /^OPC ·/ }).waitFor({ state: 'visible' });
     await page.keyboard.press('Escape');
     await page.getByRole('button', { name: 'Catholic', exact: true }).tap();
     assert.equal(

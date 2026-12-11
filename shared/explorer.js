@@ -3,7 +3,13 @@
   'use strict';
   const data = window.CHURCHTREE_DATA,
     $ = (id) => document.getElementById(id);
-  if (!data || !window.d3) {
+  if (
+    !data ||
+    !window.d3 ||
+    !window.MAIN_BRANCH_CONTENT ||
+    window.MAIN_BRANCH_CONTENT.release !== data.release ||
+    window.MAIN_BRANCH_CONTENT.origin === null
+  ) {
     $('graph').textContent = 'Unable to load graph data or D3. Check your connection and rebuild data/data.js.';
     return;
   }
@@ -28,11 +34,7 @@
   let graphControl = null,
     graphViewKey = '';
   const { escNullable: esc } = window.HTMLEscape;
-  const { evidence, list, people, reading, documents, lifespan } = window.ChurchDetailsHtml({
-    sources: d.sources,
-    citations: d.citations,
-    esc,
-  });
+  const { lifespan } = window.ChurchDetailsHtml({ sources: [], citations: [], esc });
   const label = (n) => n.short_label || n.name;
   const isActive = (n) => !n.aggregate && n.current_status === 'active';
   const searchInput = $('search'),
@@ -40,19 +42,8 @@
     searchStatus = $('search-status');
   const searchMore = $('search-more');
   const searchPageSize = 12;
-  const normalizeSearch = (value) =>
-    String(value ?? '')
-      .toLowerCase()
-      .normalize('NFKD')
-      .replace(/\p{M}/gu, '')
-      .replace(/['’‘]/g, '')
-      .replace(/[^\p{L}\p{N}]+/gu, ' ')
-      .trim();
-  const searchEntries = Array.from(nodes.values(), (node) => ({
-    node,
-    name: normalizeSearch(node.name),
-    terms: [node.short_label, ...(node.aliases || []), node.id].map(normalizeSearch).filter(Boolean),
-  }));
+  const normalizeSearch = window.normalizeChurchSearch;
+  let searchRequest;
   families.forEach((f) => {
     const o = document.createElement('option');
     o.value = f;
@@ -101,9 +92,59 @@
             .join('')
       : '';
   }
-  function showNode(id) {
-    const n = nodes.get(id);
+  let detailRequest;
+  let detailGeneration = 0;
+  let openedDetailGeneration = 0;
+  function beginDetails() {
+    detailRequest?.abort();
+    detailRequest = new AbortController();
+    detailGeneration++;
+    return detailRequest;
+  }
+  async function getDetails(kind, id, request) {
+    const response = await fetch(
+      `${window.MAIN_BRANCH_CONTENT.origin}/api/v1/${encodeURIComponent(data.release)}/${kind}/${encodeURIComponent(id)}`,
+      {
+        signal: request.signal,
+      },
+    );
+    if (!response.ok)
+      throw new Error(
+        response.status === 409 ? 'This version is no longer available. Reload the page.' : 'Unable to load details.',
+      );
+    const result = await response.json();
+    if (result.record?.id !== id || !Array.isArray(result.sources) || !Array.isArray(result.citations))
+      throw new Error('Invalid detail response.');
+    return result;
+  }
+  function detailFailure(error, retry) {
+    if (error.name === 'AbortError') return;
+    $('details').replaceChildren();
+    const message = document.createElement('p');
+    message.setAttribute('role', 'alert');
+    message.textContent = error.message || 'Unable to load details.';
+    const button = document.createElement('button');
+    button.textContent = 'Retry';
+    button.onclick = retry;
+    $('details').append(message, button);
+  }
+  async function showNode(id) {
+    const request = beginDetails();
+    const initial = nodes.get(id);
     selected = id;
+    $('details').innerHTML =
+      `<span class="badge">Historical body</span><h2>${esc(initial.name)}</h2><p role="status">Loading details…</p>`;
+    document.querySelectorAll('.node').forEach((el) => el.classList.toggle('selected', el.dataset.id === id));
+    let response;
+    try {
+      response = await getDetails('nodes', id, request);
+    } catch (error) {
+      if (!request.signal.aborted) detailFailure(error, () => showNode(id));
+      return;
+    }
+    if (request.signal.aborted) return;
+    const n = response.record;
+    const { evidence, list, people, reading, documents } = window.ChurchDetailsHtml({ ...response, esc });
     const relationships = d.edges.filter((e) => e.from_id === id || e.to_id === id);
     $('details').innerHTML =
       `<span class="badge">${esc(n.kind || 'Historical body')} · ${esc(lifespan(n))}</span><h2>${esc(n.name)}</h2><p>${esc(n.summary || n.notes || 'A detailed summary has not yet been recorded.')}</p><button id="ancestry">Trace ancestry</button><h3>Identity</h3><p>${[n.tradition_family, n.region, n.ecclesial_orientation, n.current_status].filter(Boolean).map(esc).join(' · ')}</p><h3>Why it formed</h3><p>${esc(n.formation_narrative || 'The causes and circumstances of formation have not yet been fully documented.')}</p><h3>What happened to it</h3><p>${esc(n.ending_narrative || (n.current_status === 'active' ? 'Recorded as active. Its later development has not yet been fully documented.' : 'Its ending or continuation has not yet been fully documented.'))}</p>${successors(n)}${list('Core beliefs', n.core_beliefs)}${list('Distinctives', n.distinctives)}${list(
@@ -132,7 +173,20 @@
     $('details').scrollTop = 0;
     document.querySelectorAll('.node').forEach((el) => el.classList.toggle('selected', el.dataset.id === id));
   }
-  function showEdge(e) {
+  async function showEdge(entry) {
+    const request = beginDetails();
+    $('details').innerHTML =
+      `<span class="badge">Historical relationship</span><h2>${esc(entry.name || 'Historical relationship')}</h2><p role="status">Loading details…</p>`;
+    let response;
+    try {
+      response = await getDetails('edges', entry.id, request);
+    } catch (error) {
+      if (!request.signal.aborted) detailFailure(error, () => showEdge(entry));
+      return;
+    }
+    if (request.signal.aborted) return;
+    const e = response.record;
+    const { evidence, list, people } = window.ChurchDetailsHtml({ ...response, esc });
     $('details').innerHTML =
       `<span class="badge">${esc(e.type)} · ${esc(e.year ?? 'Date unknown')}</span><h2>${esc(e.name || 'Historical relationship')}</h2><p>${esc(nodes.get(e.from_id)?.name)} → ${esc(nodes.get(e.to_id)?.name)}</p><p>${esc(e.narrative || e.description || 'Narrative not recorded.')}</p>${list('Reasons and drivers', [...new Set([...(e.reasons || []), ...(e.causes || [])])])}${list(
         'Milestones',
@@ -154,6 +208,7 @@
     );
   }
   function groupDetails(n) {
+    beginDetails();
     $('details').innerHTML =
       `<span class="badge">Collapsed historical group</span><h2>${esc(n.name)}</h2><p>A display group of ${n.members.length} recorded entries, not a separate denomination.</p><button id="expand-group">Expand group</button><h3>Included entries</h3><div id="group-members"></div>`;
     $('expand-group').onclick = () => {
@@ -173,6 +228,7 @@
     });
   }
   function scopeIntroduction() {
+    beginDetails();
     const title = family || 'Church history';
     $('details').innerHTML =
       '<span class="badge">Explore this scope</span><h2>' +
@@ -219,7 +275,13 @@
   $('mobile-close-details').onclick = () => detailsDialog.close();
   detailsDialog.addEventListener('close', () => detailsButton.focus({ preventScroll: true }));
   new MutationObserver(() => {
-    if (detailsPanel.querySelector('.badge')?.textContent !== 'Explore this scope') openDetails();
+    if (
+      detailsPanel.querySelector('.badge')?.textContent !== 'Explore this scope' &&
+      openedDetailGeneration !== detailGeneration
+    ) {
+      openedDetailGeneration = detailGeneration;
+      openDetails();
+    }
   }).observe(detailsPanel, { childList: true });
 
   const searchPanel = $('search-form');
@@ -232,6 +294,7 @@
     button.setAttribute('aria-expanded', String(open));
   }
   function closeSearch(restoreFocus = false) {
+    searchRequest?.abort();
     showPanel(searchPanel, searchButton, false);
     searchResults.replaceChildren();
     searchStatus.textContent = '';
@@ -342,6 +405,7 @@
         $('count').textContent = scoped.length + ' records in scope';
       },
       onCluster: (members, title) => {
+        beginDetails();
         $('details').innerHTML =
           '<span class="badge">Nearby records in time</span><h2>' +
           esc(title) +
@@ -377,6 +441,7 @@
       showEdge(e.originals[0]);
       return;
     }
+    beginDetails();
     $('details').innerHTML =
       `<span class="badge">${e.context ? 'Origin context' : 'Grouped relationships'}</span><h2>${e.originals.length} recorded connection${e.originals.length === 1 ? '' : 's'}</h2><p>${e.context ? 'Intermediate ancestors are collapsed. This does not assert a direct split.' : 'This line combines these recorded relationships.'}</p><div id="connection-list"></div>`;
     e.originals.forEach((original) => {
@@ -576,24 +641,41 @@
     family = nodes.get(selected)?.tradition_family || 'Presbyterian';
     render();
   };
-  function search() {
+  async function search() {
+    searchRequest?.abort();
     const query = normalizeSearch(searchInput.value);
     searchResults.replaceChildren();
     searchStatus.textContent = '';
     searchMore.hidden = true;
     searchPanel.scrollTop = 0;
     if (!query) return [];
-    const matches = searchEntries
-      .map(({ node, name, terms }) => {
-        if (name === query) return { node, rank: 0 };
-        if (terms.includes(query)) return { node, rank: 1 };
-        const values = [name, ...terms];
-        if (values.some((value) => value.startsWith(query))) return { node, rank: 2 };
-        if (values.some((value) => value.includes(query))) return { node, rank: 3 };
-        return null;
-      })
-      .filter(Boolean)
-      .sort((a, b) => a.rank - b.rank || a.node.name.localeCompare(b.node.name) || a.node.id.localeCompare(b.node.id));
+    const request = new AbortController();
+    searchRequest = request;
+    searchStatus.textContent = 'Searching…';
+    let matches;
+    try {
+      const response = await fetch(
+        `${window.MAIN_BRANCH_CONTENT.origin}/api/v1/${encodeURIComponent(data.release)}/search`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query }),
+          signal: request.signal,
+        },
+      );
+      if (!response.ok)
+        throw new Error(
+          response.status === 409 ? 'This version is no longer available. Reload the page.' : 'Search unavailable.',
+        );
+      const results = await response.json();
+      if (!Array.isArray(results) || results.some((result) => !nodes.has(result.id) || !Number.isInteger(result.rank)))
+        throw new Error('Invalid search response.');
+      matches = results.map((result) => ({ node: nodes.get(result.id), rank: result.rank }));
+    } catch (error) {
+      if (!request.signal.aborted) searchStatus.textContent = error.message || 'Search unavailable.';
+      return [];
+    }
+    if (request.signal.aborted) return [];
     if (!matches.length) {
       searchStatus.textContent = 'No matching entries.';
       return matches;
@@ -629,9 +711,9 @@
     return matches;
   }
   searchInput.oninput = search;
-  searchPanel.onsubmit = (e) => {
+  searchPanel.onsubmit = async (e) => {
     e.preventDefault();
-    const [first, second] = search();
+    const [first, second] = await search();
     const button = searchResults.firstElementChild;
     if (first && (!second || (first.rank <= 1 && first.rank < second.rank))) button.click();
     else button?.focus();

@@ -2,8 +2,8 @@
 
 Main Branch is a growing collection of explorations in Christian living and
 learning through history, foundational texts, music and data. The project began as ChurchTree; the public site is **Main Branch** at
-**main-branch.com**. It is a static website, with no application server, database,
-or login required.
+**main-branch.com**. GitHub Pages serves the frontend; a Go service delivers
+selected content on demand. No database or login is required.
 
 ## What's here
 
@@ -57,8 +57,9 @@ branch. They are not part of the Main Branch build.
 
 ## Run and test
 
-Use Node.js 20 or newer. CI uses Node 24 on **Ubuntu 24.04**, pinned because the
-current Playwright version does not support the newer `ubuntu-latest` image.
+Use Node.js 20 or newer and Go 1.24 or newer. CI uses Node 24 on **Ubuntu 24.04**,
+pinned because the current Playwright version does not support the newer
+`ubuntu-latest` image.
 
 ```sh
 npm ci
@@ -67,9 +68,10 @@ npm run build
 npm run serve
 ```
 
-Open **http://127.0.0.1:4173/**. The server serves the generated `dist/` website.
-Rebuild after editing source files. D3 currently loads from d3js.org, so the explorer
-needs access to that CDN. The home page and reader have no D3 dependency.
+Open **http://127.0.0.1:8080/**. The Go server serves `dist/` and the generated
+content release in `.tmp/content/`. Rebuild after editing source files. D3
+currently loads from d3js.org, so the explorer needs access to that CDN. The
+home page and reader have no D3 dependency.
 
 For the same checks used in GitHub Actions:
 
@@ -115,7 +117,7 @@ Follow [AGENTS.md](AGENTS.md) and preserve other chats' unrelated working files.
 - The active GitHub `main` ruleset requires a PR and the **Build and test** check.
   It blocks force pushes and has no bypass actors.
 - PRs are checked but do not publish. Main builds publish only after all checks pass.
-- The deployment uploads exactly `dist/`, not the repository or a local server.
+- Pages receives `dist/`; the matching Go service is deployed separately.
 - Passing trusted same-repository PRs can merge automatically for now. The automation
   honors branch rules; it does not merge arbitrary public-fork PRs or drafts. Set
   repository variable `MAIN_BRANCH_AUTOMERGE=false` to pause it.

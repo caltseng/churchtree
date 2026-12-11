@@ -48,6 +48,8 @@ jobs:
     env:
       PLAYWRIGHT_CHANNEL: chromium
       CHURCHTREE_TEST_ROOT: dist
+    outputs:
+      release: ${{ steps.release.outputs.id }}
     steps:
       - name: Check out code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -58,6 +60,11 @@ jobs:
         with:
           node-version: '24'
           cache: npm
+      - name: Set up Go
+        uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version-file: go.mod
+          cache: false
       - name: Install locked dependencies
         run: npm ci
       - name: Identify locked Playwright version
@@ -78,6 +85,8 @@ jobs:
           else
             npx playwright install chromium
           fi
+      - name: Test and build Go server
+        run: npm run test:backend && npm run build:server
       - name: Build, validate, and test the published site
         run: node scripts/ci-budget.cjs core bash -e -c 'node --test scripts/test-ci-budget.cjs && npm run build && npm run check && npm run test:core'
       - name: Emberline and compact mobile checks (separate 30-second budget)
@@ -88,6 +97,9 @@ jobs:
         run: node scripts/ci-budget.cjs data npm run test:countries
       - name: Prayer globe data and browser tests
         run: node scripts/ci-budget.cjs data npm run test:prayer-globe
+      - name: Identify tested content release
+        id: release
+        run: echo "id=$(node -p "require('./.tmp/content/release.json').release")" >> "$GITHUB_OUTPUT"
       - name: Save browser screenshots
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -102,9 +114,83 @@ jobs:
         with:
           path: dist
 
+  deploy-backend:
+    name: Publish matching content service
+    needs: [checks, clean-build]
+    if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write
+    environment: ${{ github.ref == 'refs/heads/main' && 'main-branch-production' || 'main-branch-staging' }}
+    env:
+      PROJECT: main-branch-stage-fd4da059
+      SERVICE: ${{ github.ref == 'refs/heads/main' && 'main-branch-production' || 'main-branch-staging' }}
+      REPOSITORY: ${{ github.ref == 'refs/heads/main' && 'main-branch-prod' || 'main-branch' }}
+      BUCKET: ${{ github.ref == 'refs/heads/main' && 'main-branch-build-fd4da059' || 'main-branch-stage-build-fd4da059' }}
+      BUILD_ACCOUNT: ${{ github.ref == 'refs/heads/main' && 'main-branch-build' || 'main-branch-stage-build' }}
+      DEPLOY_ACCOUNT: ${{ github.ref == 'refs/heads/main' && 'main-branch-prod-deploy' || 'main-branch-stage-deploy' }}
+      RUNTIME_ACCOUNT: ${{ github.ref == 'refs/heads/main' && 'main-branch-prod-runtime' || 'main-branch-stage-runtime' }}
+      PROVIDER: ${{ github.ref == 'refs/heads/main' && 'production' || 'staging' }}
+      CONTENT_RELEASE: ${{ needs.checks.outputs.release }}
+    steps:
+      - name: Check out tested revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
+        with:
+          workload_identity_provider: projects/904275054639/locations/global/workloadIdentityPools/github-main/providers/${{ env.PROVIDER }}
+          service_account: ${{ env.DEPLOY_ACCOUNT }}@main-branch-stage-fd4da059.iam.gserviceaccount.com
+      - name: Set up gcloud
+        uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3
+      - name: Find immutable revision
+        id: revision
+        run: |
+          tag="r-${GITHUB_SHA:0:20}"
+          url="$(gcloud run services describe "$SERVICE" --project="$PROJECT" --region=us-east1 --format=json | jq -r --arg tag "$tag" '.status.traffic[] | select(.tag == $tag) | .url')"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+      - name: Build and publish revision
+        if: steps.revision.outputs.url == ''
+        env:
+          TAG: ${{ steps.revision.outputs.tag }}
+        run: |
+          set -euo pipefail
+          context="$(mktemp -d)"
+          git archive "$GITHUB_SHA" | tar -x -C "$context"
+          image="us-east1-docker.pkg.dev/$PROJECT/$REPOSITORY/service:$TAG"
+          gcloud builds submit "$context" --project="$PROJECT" --region=us-east1 \
+            --ignore-file="$context/.dockerignore" --tag="$image" \
+            --service-account="projects/$PROJECT/serviceAccounts/$BUILD_ACCOUNT@$PROJECT.iam.gserviceaccount.com" \
+            --gcs-source-staging-dir="gs://$BUCKET/source" --gcs-log-dir="gs://$BUCKET/logs" --quiet
+          gcloud run deploy "$SERVICE" --project="$PROJECT" --region=us-east1 \
+            --image="$image" --service-account="$RUNTIME_ACCOUNT@$PROJECT.iam.gserviceaccount.com" \
+            --set-env-vars='^@^ALLOWED_ORIGINS=https://main-branch.com,https://www.main-branch.com' \
+            --tag="$TAG" --no-traffic --max-instances=2 --memory=256Mi --quiet
+      - name: Verify release and browser access
+        env:
+          TAG: ${{ steps.revision.outputs.tag }}
+        run: |
+          set -euo pipefail
+          url="$(gcloud run services describe "$SERVICE" --project="$PROJECT" --region=us-east1 --format=json | jq -r --arg tag "$TAG" '.status.traffic[] | select(.tag == $tag) | .url')"
+          test -n "$url"
+          if [ "$SERVICE" = main-branch-production ]; then
+            test "$url" = "https://$TAG---main-branch-production-am5wudfpdq-ue.a.run.app"
+          fi
+          curl --fail --silent --show-error --retry 3 -H 'Origin: https://main-branch.com' -D "$RUNNER_TEMP/headers" "$url/api/v1/$CONTENT_RELEASE/nodes/pca" -o "$RUNNER_TEMP/profile.json"
+          grep -iq '^access-control-allow-origin: https://main-branch.com' "$RUNNER_TEMP/headers"
+          node -e "const p=require(process.argv[1]); if(p.record.id!=='pca'||!p.citations.length) process.exit(1)" "$RUNNER_TEMP/profile.json"
+          curl --fail --silent --show-error "$url/api/v1/$CONTENT_RELEASE/readers/wcf/2" -o "$RUNNER_TEMP/reader.html"
+          grep -q 'id="chapter-2"' "$RUNNER_TEMP/reader.html"
+          curl --fail --silent --show-error -X OPTIONS -H 'Origin: https://main-branch.com' -H 'Access-Control-Request-Method: POST' -H 'Access-Control-Request-Headers: content-type' -D "$RUNNER_TEMP/preflight" -o /dev/null "$url/api/v1/$CONTENT_RELEASE/search"
+          grep -iq '^access-control-allow-origin: https://main-branch.com' "$RUNNER_TEMP/preflight"
+
   deploy:
     name: Publish passing build
-    needs: [checks, clean-build]
+    needs: [checks, clean-build, deploy-backend]
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 10

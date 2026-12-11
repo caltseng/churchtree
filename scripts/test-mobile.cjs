@@ -170,7 +170,7 @@ browserTest(root, async ({ browser, server }) => {
     assert(await searchToggle.evaluate((el) => el === document.activeElement), 'Escape returns toggle focus');
     await searchToggle.tap();
     assert.equal(await page.locator('#search').inputValue(), 'OPC', 'Closing preserves query');
-    assert(await page.getByRole('button', { name: /^OPC ·/ }).isVisible(), 'Reopening restores suggestions');
+    await page.getByRole('button', { name: /^OPC ·/ }).waitFor({ state: 'visible' });
     await searchToggle.tap();
     assert(!(await page.locator('#search-form').isVisible()));
     if (size.width === 390) {
@@ -341,11 +341,12 @@ browserTest(root, async ({ browser, server }) => {
     else if (size.width === 320)
       await page.locator('#search-form').getByRole('button', { name: 'Find', exact: true }).tap();
     else await page.getByRole('button', { name: /^PCA ·/ }).tap();
-    assert(!(await page.locator('#search-form').isVisible()), 'Choosing a result collapses mobile search');
+    await page.locator('#search-form').waitFor({ state: 'hidden' });
     assert.equal(await page.locator('#search').inputValue(), 'PCA', 'Result selection preserves query');
     const dialog = page.getByRole('dialog', { name: 'Historical details' });
     await dialog.waitFor();
     assert.match(await page.locator('#details h2').innerText(), /Presbyterian Church in America/);
+    await page.locator('#ancestry').waitFor();
     assert.match(await page.locator('#details').innerText(), /Why it formed/);
     assert(
       await page.locator('#details').evaluate((el) => el.scrollWidth <= el.clientWidth + 1),

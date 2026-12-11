@@ -21,6 +21,11 @@ body.catechism {
 .catechism h1, .catechism h2, .catechism article p { font-family: Georgia, 'Times New Roman', serif; }
 .catechism h1 { margin: 0; }
 .catechism-intro > p { color: var(--ct-text-secondary); }
+.catechism-intro input, .catechism-intro button { min-height: 44px; }
+.catechism-intro input { width: 5rem; }
+.catechism-intro button { min-width: 44px; }
+.question-navigation { display: flex; justify-content: space-between; gap: 1rem; }
+.question-navigation a { display: flex; align-items: center; min-height: 44px; }
 .question-index { margin: 2rem 0; padding: 1rem; border: 1px solid var(--ct-border-control); background: var(--ct-surface); border-radius: .6rem; }
 .question-index h2 { margin: 0 0 .5rem; font-size: 1.25rem; }
 .question-index ul { display: flex; flex-wrap: wrap; gap: .25rem .65rem; list-style: none; padding: 0; margin: 0; }
