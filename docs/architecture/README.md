@@ -1,11 +1,13 @@
 # Architecture
 
-Main Branch is a static multi-page site: Node builds, validates and tests it, and
-GitHub Pages serves the generated `dist/` artifact. There is no backend, database
-or login. Commands are the `scripts` in [package.json](../../package.json);
-`npm run ci` runs everything CI runs. Release and hosting policy is in
-[deployment](../deployment.md); the publication allowlist is in
-[public-site boundary](../public-site-boundary.md).
+Main Branch has a GitHub Pages frontend and a Go content service on Cloud Run.
+Node builds, validates and tests the frontend and generated content release;
+GitHub Actions publishes the `dist/` Pages artifact alongside the matching
+versioned service release. The service delivers public content and Westminster
+readers; no database or login is required. Commands are the `scripts` in
+[package.json](../../package.json); `npm run ci` runs everything CI runs.
+Release and hosting policy is in [deployment](../deployment.md); the
+publication allowlist is in [public-site boundary](../public-site-boundary.md).
 
 ## Source map
 
@@ -18,7 +20,9 @@ or login. Commands are the `scripts` in [package.json](../../package.json);
 | U.S. denominations | `us-denominations/` ([route documentation](../../us-denominations/README.md)) |
 | Westminster readers | `westminster/` (including `build-catechisms.cjs`) |
 | Shared shell and theme | `scripts/page-shell.cjs`, `shared/` (`html-escape.js`, `theme.css`, `theme.js`, `brand.css`) |
-| Release | `scripts/build-site.cjs` (sole denomination bundle generator), `.github/workflows/` |
+| Go content service | `cmd/main-branch/` serves the versioned public content API and Westminster readers; deployed to Cloud Run |
+| Generated release artifacts | `scripts/build-site.cjs` and page builders create `.tmp/content/release.json` and `.tmp/content/readers/` from source data; `scripts/content-release.cjs` assembles the versioned API payload, while the builder creates `dist/` and its compact denomination bundle |
+| Release and hosting | `.github/workflows/site.yml` tests the release, deploys the matching Go service revision and publishes the Pages artifact; `scripts/build-site.cjs` is the sole denomination bundle generator |
 
 Page-specific builders, validators and tests live in their page's source folder
 (`word-made-fire/`, `country-history/`, `us-denominations/`, `westminster/`);
