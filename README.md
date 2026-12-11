@@ -73,9 +73,11 @@ branch. They are not part of the Main Branch build.
 
 ## Run and test
 
-Use Node.js 20 or newer and Go 1.24 or newer. CI uses Node 24 on **Ubuntu 24.04**,
-pinned because the current Playwright version does not support the newer
-`ubuntu-latest` image.
+Use Node.js 20 or newer and Go 1.24 or newer. Go must be available on `PATH` for
+`npm run build:server`, `npm test` and `npm run ci`; `npm test` builds the Go
+server before its test suites run. `npm run build` only builds the site. CI uses
+Node 24 on **Ubuntu 24.04**, pinned because the current Playwright version does
+not support the newer `ubuntu-latest` image.
 
 ```sh
 npm ci
