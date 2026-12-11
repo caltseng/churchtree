@@ -77,6 +77,7 @@ for (const button of document.querySelectorAll('.watch-video')) {
     const video = document.createElement('video');
     video.controls = true;
     video.playsInline = true;
+    const preview = button.dataset.videoKind === 'preview';
     video.preload = 'none';
     video.width = Number(button.dataset.videoWidth);
     video.height = Number(button.dataset.videoHeight);
@@ -96,6 +97,11 @@ for (const button of document.querySelectorAll('.watch-video')) {
     });
     videoStage.append(video);
     videoDialog.showModal();
+    if (preview) {
+      video.play().catch(() => {
+        if (!video.error) videoStatus.textContent = 'Playback blocked. Press play to watch.';
+      });
+    }
   });
 }
 let current = -1,
