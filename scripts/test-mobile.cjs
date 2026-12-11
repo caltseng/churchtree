@@ -341,7 +341,7 @@ browserTest(root, async ({ browser, server }) => {
     else if (size.width === 320)
       await page.locator('#search-form').getByRole('button', { name: 'Find', exact: true }).tap();
     else await page.getByRole('button', { name: /^PCA ·/ }).tap();
-    assert(!(await page.locator('#search-form').isVisible()), 'Choosing a result collapses mobile search');
+    await page.locator('#search-form').waitFor({ state: 'hidden' });
     assert.equal(await page.locator('#search').inputValue(), 'PCA', 'Result selection preserves query');
     const dialog = page.getByRole('dialog', { name: 'Historical details' });
     await dialog.waitFor();
