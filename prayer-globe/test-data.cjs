@@ -1,0 +1,236 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const model = require('./model.js');
+const globe = require('./globe.js');
+const { loadData, validate, DEVOTIONAL } = require('./data.cjs');
+
+const clone = (value) => JSON.parse(JSON.stringify(value));
+const data = loadData();
+const firstProfile = (copy, id) => copy.batches.flatMap((b) => b.profiles).find((p) => p.placeId === id);
+
+test('published data is complete and valid', () => {
+  assert.deepEqual(validate(data), []);
+  assert.equal(data.places.countries.length, 20);
+  assert.equal(data.places.cities.length, 20);
+  const ids = data.batches.flatMap((b) => b.profiles.map((p) => p.placeId)).sort();
+  assert.deepEqual(ids, [...data.places.countries, ...data.places.cities].map((p) => p.id).sort());
+});
+
+test('roster follows the UN ranking and links each country to its largest city', () => {
+  const { countries, cities } = data.places;
+  for (const country of countries) {
+    const city = cities.find((c) => c.id === country.cityId);
+    assert.equal(city.countryId, country.id);
+    assert(city.population2025 > city.runnerUp.population2025, city.id + ' is the largest city');
+  }
+  assert.deepEqual(
+    countries.map((c) => c.iso3),
+    [
+      'IND',
+      'CHN',
+      'USA',
+      'IDN',
+      'PAK',
+      'NGA',
+      'BRA',
+      'BGD',
+      'RUS',
+      'ETH',
+      'MEX',
+      'JPN',
+      'EGY',
+      'PHL',
+      'COD',
+      'VNM',
+      'IRN',
+      'TUR',
+      'DEU',
+      'THA',
+    ],
+  );
+  // The capital is not substituted for a larger city.
+  assert.equal(cities.find((c) => c.countryId === 'turkiye').id, 'istanbul');
+  assert.equal(cities.find((c) => c.countryId === 'vietnam').id, 'ho-chi-minh-city');
+});
+
+test('validator rejects broken roster links, citations and measures', () => {
+  const broken = clone(data);
+  broken.places.cities[0].countryId = 'china';
+  assert(validate(broken).some((e) => e.includes('must belong to exactly one roster country')));
+
+  const missing = clone(data);
+  firstProfile(missing, 'india').items[0].sources = [{ sourceId: 'no-such-source', locator: 'x' }];
+  assert(validate(missing).some((e) => e.includes('cites unknown source no-such-source')));
+
+  const zero = clone(data);
+  const measure =
+    firstProfile(zero, 'india').measures.find((m) => m.status === 'unavailable') ||
+    firstProfile(zero, 'india').measures[0];
+  Object.assign(measure, { status: 'unavailable', value: 0, low: null, high: null, note: 'x' });
+  assert(
+    validate(zero).some((e) => e.includes('is unavailable but has a value')),
+    'missing data is not zero',
+  );
+
+  const derived = clone(data);
+  Object.assign(firstProfile(derived, 'india').measures[0], {
+    status: 'derived',
+    derivation: null,
+    value: 5,
+    low: null,
+    high: null,
+  });
+  assert(validate(derived).some((e) => e.includes('needs its derivation')));
+
+  const percent = clone(data);
+  Object.assign(firstProfile(percent, 'india').measures[0], {
+    status: 'reported',
+    unit: 'percent',
+    value: 140,
+    low: null,
+    high: null,
+    year: 2011,
+  });
+  assert(validate(percent).some((e) => e.includes('percent exceeds 100')));
+
+  const banned = clone(data);
+  banned.batches[0].sources[0].url = 'https://operationworld.org/locations/india/';
+  assert(validate(banned).some((e) => e.includes('excluded by reuse policy')));
+
+  for (const id of ['india', 'about', 'lagos-title']) {
+    const clash = clone(data);
+    firstProfile(clash, 'india').items[0].id = id;
+    assert(
+      validate(clash).some((e) => e.includes('duplicate item id: ' + id)),
+      id + ' would duplicate a page id',
+    );
+  }
+});
+
+test('validator keeps devotional framing and verses out of shared World overview content', () => {
+  const copy = clone(data);
+  const shared = firstProfile(copy, 'india').items.find((item) => item.category !== 'church');
+  shared.summary = 'Christians ask others to pray for this.';
+  assert(validate(copy).some((e) => e.includes('must not use devotional framing')));
+  const verse = clone(data);
+  firstProfile(verse, 'india').items[0].prayerFocus = 'As John 3:16 says.';
+  assert(validate(verse).some((e) => e.includes('Bible verse')));
+});
+
+test('recent-reporting status must match the dated items', () => {
+  const copy = clone(data);
+  const profile = firstProfile(copy, 'india');
+  profile.recent = { status: 'found', note: '' };
+  for (const item of profile.items) if (item.category === 'current') item.eventDate = '2020-01-01';
+  assert(validate(copy).some((e) => e.includes('declares recent reporting')));
+  profile.recent = { status: 'none-found', note: '' };
+  assert(validate(copy).some((e) => e.includes('explain the absence')));
+});
+
+test('freshness labels expire after the declared window', () => {
+  assert.equal(model.freshness('2026-11-20', '2026-12-10').state, 'recent');
+  assert.equal(model.freshness('2026-09-11', '2026-12-10').state, 'recent');
+  assert.equal(model.freshness('2026-09-10', '2026-12-10').state, 'background');
+  assert.match(model.freshness('2026-09-10', '2026-12-10').label, /Earlier development/);
+  assert.equal(model.freshness('2026-11-20', '2027-03-01').state, 'background');
+  assert.equal(model.freshness('not-a-date', '2026-12-10').state, 'undated');
+  assert.equal(model.reviewState('2026-12-10', '2027-07-01').state, 'due');
+  assert.equal(model.reviewState('2026-12-10', '2027-01-01').state, 'current');
+});
+
+test('measures format ranges, estimates and unavailable values distinctly', () => {
+  assert.equal(model.formatMeasure({ status: 'reported', unit: 'percent', value: 2.3 }), '2.3%');
+  assert.equal(
+    model.formatMeasure({ status: 'reported', unit: 'percent', value: null, low: 4.8, high: 10 }),
+    '4.8%–10%',
+  );
+  assert.equal(model.formatMeasure({ status: 'derived', unit: 'people', value: 435621 }), 'Estimate: 436,000');
+  assert.equal(
+    model.formatMeasure({ status: 'reported', unit: 'people', value: null, low: 200000, high: null }),
+    'More than 200,000',
+  );
+  assert.equal(
+    model.formatMeasure({ status: 'reported', unit: 'percent', value: null, low: null, high: 0.5 }),
+    'Less than 0.5%',
+  );
+  assert.equal(model.formatMeasure({ status: 'unavailable', unit: 'percent', value: null }), 'Unavailable');
+});
+
+test('search covers countries, cities and accent-insensitive aliases', () => {
+  const places = [
+    ...data.places.countries.map((c) => ({ ...c })),
+    ...data.places.cities.map((c) => ({
+      ...c,
+      countryName: data.places.countries.find((x) => x.id === c.countryId).name,
+    })),
+  ];
+  assert.equal(model.search(places, 'saigon')[0], 'ho-chi-minh-city');
+  assert.equal(model.search(places, 'sao paulo')[0], 'sao-paulo');
+  assert.equal(model.search(places, 'Turkey')[0], 'turkiye');
+  assert.equal(model.search(places, 'istanbul')[0], 'istanbul');
+  assert.equal(model.search(places, 'DRC')[0], 'dr-congo');
+  assert.equal(model.search(places, 'cdmx')[0], 'mexico-city');
+  assert.deepEqual(model.search(places, 'zzzz'), []);
+  assert.equal(model.search(places, '').length, 40);
+});
+
+test('URL state keeps mode and place for direct links and history', () => {
+  assert.deepEqual(model.parseState('?mode=overview', '#lagos'), { mode: 'overview', place: 'lagos' });
+  assert.deepEqual(model.parseState('?mode=other', ''), { mode: null, place: null });
+  assert.equal(model.stateURL('/prayer-globe/', '', 'overview', 'nigeria'), '/prayer-globe/?mode=overview#nigeria');
+  assert.equal(model.stateURL('/prayer-globe/', '?mode=overview', 'prayer', 'lagos'), '/prayer-globe/#lagos');
+});
+
+test('orthographic projection round-trips and hit-tests countries', () => {
+  const view = { lambda: 30, phi: 10 };
+  const p = globe.project(31.2, 30.1, view);
+  assert(p.visible);
+  const [lon, lat] = globe.invert(p.x, p.y, view);
+  assert(Math.abs(lon - 31.2) < 1e-6 && Math.abs(lat - 30.1) < 1e-6);
+  assert.equal(globe.project(-150, 0, view).visible, false);
+  const egypt = data.world.features.find((f) => f.id === 'EGY');
+  assert.equal(globe.featureAt(data.world.features, 30, 26).id, 'EGY');
+  const [cx, cy] = globe.featureCentre(egypt);
+  assert(cx > 25 && cx < 35 && cy > 22 && cy < 32);
+  assert.equal(globe.shortestLongitude(170, -170), 190);
+  // Rings straddling the horizon stay inside the disk and meet the limb at exact crossings.
+  const ring = [
+    [-40, 0],
+    [120, 0],
+    [120, 30],
+    [-40, 30],
+    [-40, 0],
+  ].map(([lon, lat]) => {
+    const p = globe.project(lon, lat, { lambda: 0, phi: 0 });
+    return [p.x, -p.y, p.z];
+  });
+  const clipped = globe.clipRing(ring);
+  assert(clipped.every(([x, y]) => Math.hypot(x, y) <= 1 + 1e-9));
+  assert(
+    clipped.some(([x, y]) => Math.abs(Math.hypot(x, y) - 1) < 1e-9 && Math.abs(y) < 1e-9),
+    'Equator crosses at the limb',
+  );
+  assert.equal(globe.clipRing(ring.map(([x, y, z]) => [x, y, -Math.abs(z) - 0.1])), null);
+});
+
+test('generated page keeps prayer content in the prayer-only layer', () => {
+  const root = path.resolve(__dirname, '..', process.env.CHURCHTREE_TEST_ROOT || 'dist');
+  const html = fs.readFileSync(path.join(root, 'prayer-globe/index.html'), 'utf8');
+  assert.equal((html.match(/<article class="profile"/g) || []).length, 40);
+  // Remove the prayer-only layer and check the World overview text for devotional words.
+  const overview = html
+    .replace(/<section class="profile-section prayer-only"[\s\S]*?<\/section>/g, '')
+    .replace(/<(span|details) class="prayer-only"[\s\S]*?<\/\1>/g, '')
+    .replace(/<[^>]+>/g, ' ');
+  const visibleOverview = overview.replace(/Prayer globe|prayer-globe|Christian prayer/g, '');
+  assert(
+    !DEVOTIONAL.test(visibleOverview),
+    'World overview text has no devotional framing: ' + (visibleOverview.match(/.{60}\bpray\w*.{60}/i) || [''])[0],
+  );
+  for (const country of data.places.countries) {
+    const article = html.match(new RegExp(`<article class="profile" id="${country.id}"[\\s\\S]*?</article>`))[0];
+    assert(article.includes(`href="#${country.cityId}"`), country.id + ' links to its city');
+  }
+});

@@ -1,0 +1,1206 @@
+{
+  "researchedOn": "2026-12-10",
+  "sources": [
+    {
+      "id": "russia-uscirf-2026-country-brief",
+      "title": "Country Brief: Russia (November 2026)",
+      "publisher": "U.S. Commission on International Religious Freedom (USCIRF)",
+      "url": "https://www.uscirf.gov/sites/default/files/2026-11/2026%20Russia%20Country%20Brief.pdf",
+      "published": "2026-11",
+      "kind": "religious-freedom-report"
+    },
+    {
+      "id": "russia-levada-2025-religious-preferences",
+      "title": "Религиозные предпочтения россиян (Religious preferences of Russians)",
+      "publisher": "Levada Center",
+      "url": "https://www.levada.ru/2025/10/28/religioznye-predpochteniya-rossiyan/",
+      "published": "2025-10-28",
+      "kind": "survey-research"
+    },
+    {
+      "id": "russia-pew-2017-key-findings",
+      "title": "9 key findings about religion and politics in Central and Eastern Europe",
+      "publisher": "Pew Research Center",
+      "url": "https://www.pewresearch.org/short-reads/2017/05/10/9-key-findings-about-religion-and-politics-in-central-and-eastern-europe/",
+      "published": "2017-05-10",
+      "kind": "survey-research"
+    },
+    {
+      "id": "russia-sreda-arena-2012-atlas",
+      "title": "Арена: Атлас религий и национальностей Российской Федерации (ARENA Atlas of Religions and Nationalities), full text",
+      "publisher": "Sreda Research Service (fieldwork by Public Opinion Foundation, MegaFOM 2012); text copy on Internet Archive",
+      "url": "https://archive.org/download/sredablokpresssm2/Sreda_blok_press_sm2_djvu.txt",
+      "published": "2012",
+      "kind": "survey-research"
+    },
+    {
+      "id": "russia-sreda-arena-method",
+      "title": "Проект «Арена»: метод опроса (ARENA project: survey method)",
+      "publisher": "Sreda Research Service",
+      "url": "https://sreda.org/arena",
+      "published": "2012",
+      "kind": "survey-research"
+    },
+    {
+      "id": "russia-minjust-2026-religious-organisations",
+      "title": "Минюст: в РФ продолжает расти число религиозных организаций",
+      "publisher": "Ministry of Justice of the Russian Federation (media monitoring, reproducing TASS)",
+      "url": "https://www.minjust.gov.ru/ru/events/51126/",
+      "published": "2026-02-16",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "russia-forum18-undesirable-2026-08",
+      "title": "RUSSIA: Prosecutions for cooperation with \"undesirable organisations\"",
+      "publisher": "Forum 18 News Service",
+      "url": "https://forum18.org/archive.php?article_id=3067",
+      "published": "2026-08-31",
+      "kind": "religious-freedom-report"
+    },
+    {
+      "id": "moscow-forum18-sipko-2026-11",
+      "title": "RUSSIA: Second known in absentia jailing for religious opposition to war on Ukraine",
+      "publisher": "Forum 18 News Service",
+      "url": "https://forum18.org/archive.php?article_id=3082",
+      "published": "2026-11-24",
+      "kind": "religious-freedom-report"
+    },
+    {
+      "id": "russia-invictory-missionary-stats-2026-11",
+      "title": "В России растет число дел за «незаконное миссионерство»",
+      "publisher": "inVictory (Christian news portal, citing Sova Center)",
+      "url": "https://www.invictory.org/news/society/48849-v-rossii-rastet-chislo-del-za-nezakonnoe-missionerstvo",
+      "published": "2026-11-26",
+      "kind": "news"
+    },
+    {
+      "id": "russia-tbv-baptist-congress-2026",
+      "title": "В Москве состоялся XXXVII Всероссийский Съезд РС ЕХБ",
+      "publisher": "TBV television (Christian broadcaster)",
+      "url": "https://tbv-tv.ru/the-xxxvii-all-russian-congress-of-the-rsexb-was-held-in-moscow/",
+      "published": "2026-05-21",
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "russia-hrwf-digest-2026-11",
+      "title": "RUSSIA: Religious issues and persecution – Bimonthly News Digest November 16-30",
+      "publisher": "Human Rights Without Frontiers",
+      "url": "https://hrwf.eu/russia-religious-issues-and-persecution-bimonthly-news-digest-november-16-30/",
+      "published": "2026-11-30",
+      "kind": "news"
+    },
+    {
+      "id": "russia-united24-fertility-2026",
+      "title": "Russia's Fertility Rate Falls for 10th Straight Year, Reaching New Low",
+      "publisher": "UNITED24 Media (citing Rosstat data reported by The Moscow Times)",
+      "url": "https://united24media.com/latest-news/russias-fertility-rate-falls-for-10th-straight-year-reaching-new-low-15285",
+      "published": "2026-01-23",
+      "kind": "news"
+    },
+    {
+      "id": "russia-unesco-lake-baikal",
+      "title": "Lake Baikal",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/754/",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "moscow-unesco-kremlin-red-square",
+      "title": "Kremlin and Red Square, Moscow",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/545/",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "germany-ekd-membership-report-2025",
+      "title": "Kirchenmitgliederzahlen, Stand 31.12.2025 (Ausgabe 12.10.2026)",
+      "publisher": "Kirchenamt der EKD, Referat Betriebswirtschaft, IT und Statistik",
+      "url": "https://www.ekd.de/ekd_de/ds_doc/Bericht_Kirchenmitglieder_2025.xlsx",
+      "published": "2026-10-12",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "germany-ekd-christians-in-germany",
+      "title": "Menschen christlichen Glaubens in Deutschland (EKD-Statistik: Kirchenmitglieder)",
+      "publisher": "Evangelische Kirche in Deutschland (EKD)",
+      "url": "https://www.ekd.de/statistik-kirchenmitglieder-17279.htm",
+      "published": "2026",
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "germany-fowid-religionszugehoerigkeiten-2025",
+      "title": "Religionszugehörigkeiten 2025 (with data sheet religionszugehoerigkeiten-2025.xlsx)",
+      "publisher": "Forschungsgruppe Weltanschauungen in Deutschland (fowid)",
+      "url": "https://fowid.de/meldung/religionszugehoerigkeiten-2025",
+      "published": "2026",
+      "kind": "academic"
+    },
+    {
+      "id": "germany-christiandaily-bfp-2026",
+      "title": "German Pentecostal federation reports 22% membership growth in two years",
+      "publisher": "Christian Daily International",
+      "url": "https://www.christiandaily.com/news/german-pentecostal-federation-reports-22-membership-growth-in-two-years",
+      "published": "2026-05-11",
+      "kind": "news"
+    },
+    {
+      "id": "germany-christiantoday-feg-2026",
+      "title": "2,700 conversions recorded as Germany's Free Evangelical Churches report renewed growth",
+      "publisher": "Christian Today",
+      "url": "https://www.christiantoday.com/news/2-700-conversions-recorded-as-germanys-free-evangelical-churches-report-renewed-growth",
+      "published": "2026-10-07",
+      "kind": "news"
+    },
+    {
+      "id": "germany-ekd-synod-2026",
+      "title": "EKD-Synode stellt Weichen für die Zukunft: Beschlüsse zu Demokratie, Klimaschutz und kirchlichen Reformen",
+      "publisher": "Evangelische Kirche in Deutschland (EKD)",
+      "url": "https://www.ekd.de/bilanz-ekd-synode-99191.htm",
+      "published": "2026-11-11",
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "germany-orf-oidac-2026",
+      "title": "Bericht: Beobachtungsstelle: Mehr Übergriffe auf Christen in Europa",
+      "publisher": "religion.ORF.at (citing Kathpress and OIDAC Europe)",
+      "url": "https://religion.orf.at/stories/3238221/",
+      "published": "2026-11-16",
+      "kind": "news"
+    },
+    {
+      "id": "germany-unesco-luther-memorials",
+      "title": "Luther Memorials in Eisleben and Wittenberg",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/783/",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "berlin-idea-church-study-2026",
+      "title": "Kirchliche Landschaft in Berlin ist vielfältiger als angenommen",
+      "publisher": "IDEA (evangelical news agency)",
+      "url": "https://www.idea.de/artikel/kirchliche-landschaft-in-berlin-ist-vielfaeltiger-als-angenommen",
+      "published": "2026-05-07",
+      "kind": "news"
+    },
+    {
+      "id": "berlin-erzbistum-gremienwahlen-2026",
+      "title": "Pfarreirat, Gemeinderat, Kirchenvorstand: Ergebnisse der Gremienwahlen liegen vor",
+      "publisher": "Erzbistum Berlin (Archdiocese of Berlin)",
+      "url": "https://www.erzbistumberlin.de/medien/pressestelle/aktuelle-pressemeldungen/pressemeldung/news-title/pfarreirat-gemeinderat-kirchenvorstand-ergebnisse-der-gremienwahlen-liegen-vor/",
+      "published": "2026-11-20",
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "berlin-erzbistum-advent-lighting-2026",
+      "title": "Symbolisches Einschalten der Weihnachtsbeleuchtung am Montag, 23. November 2026",
+      "publisher": "Erzbistum Berlin (Archdiocese of Berlin)",
+      "url": "https://www.erzbistumberlin.de/medien/pressestelle/aktuelle-pressemeldungen/pressemeldung/news-title/symbolisches-einschalten-der-weihnachtsbeleuchtung/",
+      "published": "2026-11-20",
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "berlin-senat-homelessness-2026",
+      "title": "Wohnungslose Menschen in Berlin – Statistik",
+      "publisher": "Senatsverwaltung für Soziales, Berlin (berlin.de)",
+      "url": "https://www.berlin.de/sen/soziales/besondere-lebenssituationen/wohnungslose/statistik/",
+      "published": "2026",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "berlin-unesco-museumsinsel",
+      "title": "Museumsinsel (Museum Island), Berlin",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/896/",
+      "published": null,
+      "kind": "reference"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "russia",
+      "context": {
+        "summary": "Most Russians identify with the Russian Orthodox Church, though regular church attendance is far lower than identification. A 1997 law names Christianity, Islam, Judaism and Buddhism as 'traditional' religions, and groups outside the Orthodox mainstream, including Protestants and Jehovah's Witnesses, face legal restrictions on missionary activity, registration and literature.",
+        "sources": [
+          {
+            "sourceId": "russia-levada-2025-religious-preferences",
+            "locator": "Main findings paragraph (73% Orthodox)"
+          },
+          {
+            "sourceId": "russia-pew-2017-key-findings",
+            "locator": "Finding on low weekly attendance (6% in Russia)"
+          },
+          {
+            "sourceId": "russia-uscirf-2026-country-brief",
+            "locator": "Background and 'Legal Restrictions on FoRB' sections"
+          }
+        ]
+      },
+      "measures": [
+        {
+          "status": "derived",
+          "value": null,
+          "low": 73,
+          "high": 75,
+          "unit": "percent",
+          "scope": "place",
+          "uncertainty": "Levada states sampling error up to 2.9 points for values near 25/75% and 1.5 points near 5/95%.",
+          "note": "Levada does not separate Christian from non-Christian minorities within its ~2% 'other religions' group, so the upper bound slightly overstates Christians.",
+          "derivation": "Low = Orthodox 73%. High = 73% + ~2% 'other religions' (includes Catholics and Protestants but also Jews, Buddhists, Hindus). Same survey, geography, year and denominator.",
+          "id": "russia-christian",
+          "category": "christian",
+          "definition": "Levada Center survey: respondents self-identifying as Orthodox (73%), plus up to the ~2% who name 'other religions' (Catholicism, Protestantism, Judaism, Buddhism, Hinduism), which Levada reports as one group.",
+          "denominator": "adults 18+, urban and rural population (n=1,610)",
+          "geography": "Russian Federation (national)",
+          "year": 2025,
+          "sources": [
+            {
+              "sourceId": "russia-levada-2025-religious-preferences",
+              "locator": "Paragraph '...считают себя православными – 73%' and '...порядка 2% ... другие религии'; Methodology section"
+            }
+          ]
+        },
+        {
+          "status": "reported",
+          "value": 73,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "scope": "place",
+          "uncertainty": "About ±2.9 points (Levada methodology note for values near 75%).",
+          "note": null,
+          "derivation": null,
+          "id": "russia-orthodox-levada",
+          "category": "orthodox",
+          "definition": "Levada Center: respondents who consider themselves Orthodox (self-identification).",
+          "denominator": "adults 18+ (n=1,610)",
+          "geography": "Russian Federation (national)",
+          "year": 2025,
+          "sources": [
+            {
+              "sourceId": "russia-levada-2025-religious-preferences",
+              "locator": "Main paragraph: 73% Orthodox; fieldwork 23 Sept–1 Oct 2025"
+            }
+          ]
+        },
+        {
+          "status": "reported",
+          "value": 71,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "scope": "place",
+          "uncertainty": null,
+          "note": "Survey fieldwork 2015-2016; published 2017. The same report finds only 6% of Orthodox Christians in Russia attend services weekly.",
+          "derivation": null,
+          "id": "russia-orthodox-pew",
+          "category": "orthodox",
+          "definition": "Pew Research Center: adults identifying as Orthodox Christians in its Central and Eastern Europe survey.",
+          "denominator": "adults 18+",
+          "geography": "Russian Federation (national)",
+          "year": 2015,
+          "sources": [
+            {
+              "sourceId": "russia-pew-2017-key-findings",
+              "locator": "Finding 'The percentage of Russians who identify as Orthodox Christians has risen ... from 37% in 1991 to 71%'"
+            }
+          ]
+        },
+        {
+          "status": "reported",
+          "value": null,
+          "low": null,
+          "high": 0.5,
+          "unit": "percent",
+          "scope": "place",
+          "uncertainty": "Reported only as '<0.5%' (shown as upper bound 0.5); Sreda warns small groups are estimated with low precision.",
+          "note": "Old (2012) but the largest religion survey in Russia; no newer survey reports Protestants separately (Levada 2025 groups them in a ~2% 'other religions' category).",
+          "derivation": null,
+          "id": "russia-protestant",
+          "category": "protestant",
+          "definition": "Sreda 'ARENA' survey: respondents agreeing 'I profess Protestantism (Lutheranism, Baptism, evangelicalism, Anglicanism)'; Pentecostals counted separately.",
+          "denominator": "adults 18+ (n=56,900, 79 federal subjects)",
+          "geography": "Russian Federation (79 surveyed federal subjects, ~98.8% of population)",
+          "year": 2012,
+          "sources": [
+            {
+              "sourceId": "russia-sreda-arena-2012-atlas",
+              "locator": "Contents and section 'Протестанты (<0,5%)'"
+            },
+            {
+              "sourceId": "russia-sreda-arena-method",
+              "locator": "Section 'МЕТОД ОПРОСА'"
+            }
+          ]
+        },
+        {
+          "status": "reported",
+          "value": null,
+          "low": null,
+          "high": 0.5,
+          "unit": "percent",
+          "scope": "place",
+          "uncertainty": "Reported only as '<0.5%'.",
+          "note": "Separate from the Protestant category in Sreda's questionnaire.",
+          "derivation": null,
+          "id": "russia-pentecostal",
+          "category": "pentecostal-charismatic",
+          "definition": "Sreda 'ARENA' survey: respondents agreeing 'I profess Pentecostalism'.",
+          "denominator": "adults 18+ (n=56,900)",
+          "geography": "Russian Federation (79 surveyed federal subjects)",
+          "year": 2012,
+          "sources": [
+            {
+              "sourceId": "russia-sreda-arena-2012-atlas",
+              "locator": "Contents and section 'Пятидесятники (<0,5%)'"
+            }
+          ]
+        },
+        {
+          "status": "reported",
+          "value": null,
+          "low": null,
+          "high": 0.5,
+          "unit": "percent",
+          "scope": "place",
+          "uncertainty": "Reported only as '<0.5%'.",
+          "note": null,
+          "derivation": null,
+          "id": "russia-catholic",
+          "category": "catholic",
+          "definition": "Sreda 'ARENA' survey: respondents agreeing 'I profess Catholicism'.",
+          "denominator": "adults 18+ (n=56,900)",
+          "geography": "Russian Federation (79 surveyed federal subjects)",
+          "year": 2012,
+          "sources": [
+            {
+              "sourceId": "russia-sreda-arena-2012-atlas",
+              "locator": "Contents: 'Католики (<0,5%)'"
+            }
+          ]
+        },
+        {
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "scope": "place",
+          "uncertainty": null,
+          "note": "Searched Levada, Pew 2017 and Sreda ARENA 2012. The Justice Ministry reports 1,142 registered Pentecostal ('Christians of Evangelical Faith') and 970 Evangelical Christian-Baptist organisations (Feb 2026), but these are organisation counts, not adherents, and many congregations are unregistered. No defensible population figure exists.",
+          "derivation": null,
+          "id": "russia-evangelical",
+          "category": "evangelical",
+          "definition": "No published survey measures 'evangelical' identity in Russia.",
+          "denominator": "n/a",
+          "geography": "Russian Federation (national)",
+          "year": null,
+          "sources": [
+            {
+              "sourceId": "russia-levada-2025-religious-preferences",
+              "locator": "Only Orthodox, Muslim, 'other religions', atheist and no religion reported"
+            },
+            {
+              "sourceId": "russia-minjust-2026-religious-organisations",
+              "locator": "Counts registered organisations, not people"
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "russia-fact-1",
+          "category": "fact",
+          "title": "Lake Baikal: the world's oldest and deepest lake",
+          "summary": "Lake Baikal in south-east Siberia is about 25 million years old and roughly 1,700 metres deep, according to UNESCO. It holds around a fifth of the world's unfrozen surface fresh water and many species found nowhere else, and is a World Heritage site.",
+          "prayerFocus": "Give thanks for the beauty of Russia's vast land and for those who care for it and its people.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "russia-unesco-lake-baikal",
+              "locator": "Description / brief synthesis"
+            }
+          ]
+        },
+        {
+          "id": "russia-church-1",
+          "category": "church",
+          "title": "Baptist Union reports steady baptisms and church building",
+          "summary": "At its four-yearly congress in Moscow in May 2026, the Russian Union of Evangelical Christians-Baptists said it has about 1,200 churches with 60,000-65,000 members and baptises up to 1,500 people a year. Leaders named street evangelism, Sunday schools, seminary training and rebuilding damaged or flooded prayer houses among current priorities.",
+          "prayerFocus": "Pray for Baptist and other Protestant congregations to grow in faith, train sound leaders and keep sharing the gospel despite pressure.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "russia-tbv-baptist-congress-2026",
+              "locator": "Chairman's opening address (sections on evangelism, teaching, baptism; church and member numbers)"
+            }
+          ]
+        },
+        {
+          "id": "russia-church-2",
+          "category": "church",
+          "title": "New Testaments ordered destroyed after publisher declared 'undesirable'",
+          "summary": "After the US-based Protestant mission Mission Eurasia was added to Russia's 'undesirable organisations' register in May 2026, courts fined a Moscow Region Baptist pastor and two Protestant higher-education institutions for holding its books, Forum 18 reports. A court ordered 178 New Testaments and 74 Gospel of John booklets seized from the church to be destroyed.",
+          "prayerFocus": "Pray that Christians in Russia keep free access to the Scriptures and teaching materials, and for wisdom for pastors and seminaries facing these cases.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "russia-forum18-undesirable-2026-08",
+              "locator": "Summary paragraph; paragraphs on Krasnogorsk City Court (23 June) and St Petersburg Christian University (20 August)"
+            }
+          ]
+        },
+        {
+          "id": "russia-freedom-1",
+          "category": "freedom",
+          "title": "USCIRF: 'particularly severe' religious freedom violations continue",
+          "summary": "USCIRF's November 2026 brief says Russia uses extremism, 'undesirable organisation' and blasphemy laws against peaceful religious practice. It reports that more than 530 Jehovah's Witnesses have been imprisoned since the 2017 ban, that at least 10 unregistered Baptist congregations remain barred from meeting, and that a draft bill would ban missionary activity in apartment buildings, which would especially affect Protestant house churches.",
+          "prayerFocus": "Pray for those imprisoned or fined for their faith, for their families, and for officials and judges to respect freedom of worship.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "russia-uscirf-2026-country-brief",
+              "locator": "Sections 'Bans on Religious Groups', 'New Legislation', 'Targeted Communities: Jehovah's Witnesses' and 'Evangelical Christian Missionaries'"
+            }
+          ]
+        },
+        {
+          "id": "russia-current-1",
+          "category": "current",
+          "title": "Court data show rise in religion-law cases in early 2026",
+          "summary": "Statistics published on 24 November 2026 by the Supreme Court's Judicial Department show 313 cases under the Administrative Code article on religion law (often used for 'illegal missionary activity') in the first half of 2026, up from 292 a year earlier, according to inVictory citing the Sova Center. Most ended in fines totalling about 3.04 million roubles; five also involved expulsion from the country.",
+          "prayerFocus": "Pray for congregations and individuals facing fines for sharing their faith, and for courage and wisdom in how they serve their neighbours.",
+          "scope": "place",
+          "eventDate": "2026-11-24",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "russia-invictory-missionary-stats-2026-11",
+              "locator": "Full article (case counts, penalties, total fines)"
+            }
+          ]
+        },
+        {
+          "id": "russia-society-1",
+          "category": "society",
+          "title": "Birth rate falls for a tenth straight year",
+          "summary": "Russia's total fertility rate fell to about 1.37 children per woman at the end of 2025, the lowest since 2006, according to Rosstat data reported in January 2026. Births in 2024 were the lowest since 1999, despite government programmes promoting larger families.",
+          "prayerFocus": "Pray for families in Russia facing economic strain and the burdens of war, and for churches supporting parents and children.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [
+            {
+              "sourceId": "russia-united24-fertility-2026",
+              "locator": "Paragraphs 1 and 3 (TFR 1.374; 1.222 million births in 2024)"
+            }
+          ]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "In-window items: Supreme Court Judicial Department statistics published 24 Nov 2026 (current item); USCIRF country brief published Nov 2026."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "moscow",
+      "context": {
+        "summary": "Moscow is the seat of the Patriarch of the Russian Orthodox Church and hosts the national headquarters and seminaries of several Protestant unions. Courts in the capital hear many high-profile religion-related cases, including prosecutions of clergy who publicly opposed the war in Ukraine.",
+        "sources": [
+          {
+            "sourceId": "russia-hrwf-digest-2026-11",
+            "locator": "Items dated 19.11.2026 (Patriarchal residence at St Daniel Monastery)"
+          },
+          {
+            "sourceId": "russia-tbv-baptist-congress-2026",
+            "locator": "Congress held at Golgotha church, Moscow; Moscow Theological Seminary"
+          },
+          {
+            "sourceId": "moscow-forum18-sipko-2026-11",
+            "locator": "Summary paragraph (Moscow courts)"
+          }
+        ]
+      },
+      "measures": [
+        {
+          "status": "reported",
+          "value": 53,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "scope": "place",
+          "uncertainty": "Sub-sample of roughly 500-800 respondents; sampling error of several points.",
+          "note": "Old (2012) but the only city-level religious breakdown found. Compares with 41% for Russia overall in the same survey (different wording from Levada/Pew).",
+          "derivation": null,
+          "id": "moscow-orthodox",
+          "category": "orthodox",
+          "definition": "Sreda 'ARENA' survey: respondents saying 'I profess Orthodoxy and belong to the Russian Orthodox Church'.",
+          "denominator": "adults 18+ in the city of Moscow (500-800 respondents per federal subject)",
+          "geography": "City of Moscow (federal subject)",
+          "year": 2012,
+          "sources": [
+            {
+              "sourceId": "russia-sreda-arena-2012-atlas",
+              "locator": "Section V 'Субъекты Федерации', page 'Москва', table 'Вероисповедание' (column 'По субъекту')"
+            },
+            {
+              "sourceId": "russia-sreda-arena-method",
+              "locator": "Survey method section"
+            }
+          ]
+        },
+        {
+          "status": "derived",
+          "value": null,
+          "low": 59,
+          "high": 60,
+          "unit": "percent",
+          "scope": "place",
+          "uncertainty": "Rounded sub-sample percentages; sampling error of several points.",
+          "note": "Respondents who 'believe in God but profess no specific religion' (19%) are not counted as Christian.",
+          "derivation": "53 + 3 + 2 + 1 = 59%; adding Protestant '<1%' gives an upper bound of 60%. Same survey, city, year and denominator.",
+          "id": "moscow-christian",
+          "category": "christian",
+          "definition": "Sum of Christian answer options in the Sreda ARENA survey for Moscow: Russian Orthodox Church 53%, Christian without denomination 3%, Orthodox outside the ROC and not Old Believer 2%, Old Believers 1%, Protestant <1%, Catholic 0%, Pentecostal 0%.",
+          "denominator": "adults 18+ in the city of Moscow",
+          "geography": "City of Moscow (federal subject)",
+          "year": 2012,
+          "sources": [
+            {
+              "sourceId": "russia-sreda-arena-2012-atlas",
+              "locator": "Page 'Москва', table 'Вероисповедание', column 'По субъекту'"
+            }
+          ]
+        },
+        {
+          "status": "reported",
+          "value": null,
+          "low": null,
+          "high": 1,
+          "unit": "percent",
+          "scope": "place",
+          "uncertainty": "Reported only as '<1%'; Pentecostals were 0% in the Moscow sub-sample.",
+          "note": "Very small sub-sample counts; not a precise estimate.",
+          "derivation": null,
+          "id": "moscow-protestant",
+          "category": "protestant",
+          "definition": "Sreda ARENA survey: 'I profess Protestantism (Lutheranism, Baptism, evangelicalism, Anglicanism)'.",
+          "denominator": "adults 18+ in the city of Moscow",
+          "geography": "City of Moscow (federal subject)",
+          "year": 2012,
+          "sources": [
+            {
+              "sourceId": "russia-sreda-arena-2012-atlas",
+              "locator": "Page 'Москва', table 'Вероисповедание', Protestantism row ('<1')"
+            }
+          ]
+        },
+        {
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "scope": "place",
+          "uncertainty": null,
+          "note": "Searched Sreda ARENA (city page), Levada (national only) and Russian Christian media; no defensible evangelical or born-again figure for Moscow was found.",
+          "derivation": null,
+          "id": "moscow-evangelical",
+          "category": "evangelical",
+          "definition": "No city-level survey of evangelical identity found.",
+          "denominator": "n/a",
+          "geography": "City of Moscow",
+          "year": null,
+          "sources": [
+            {
+              "sourceId": "russia-sreda-arena-2012-atlas",
+              "locator": "Moscow page lists only Protestant/Pentecostal options"
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "moscow-fact-1",
+          "category": "fact",
+          "title": "The Kremlin: Moscow's 12th-century core",
+          "summary": "First recorded in 1147 as a fortification on the Moskva river, the Kremlin is the oldest part of Moscow; its present walls and towers date from 1485-1516. Its Cathedral Square holds the Dormition, Archangel and Annunciation cathedrals, and together with Red Square it is a UNESCO World Heritage site.",
+          "prayerFocus": "Give thanks for Moscow's long Christian heritage and pray that its historic churches point people to living faith today.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "moscow-unesco-kremlin-red-square",
+              "locator": "Outstanding Universal Value, brief synthesis"
+            }
+          ]
+        },
+        {
+          "id": "moscow-church-1",
+          "category": "church",
+          "title": "Moscow Baptist seminary trains leaders under legal pressure",
+          "summary": "Moscow Theological Seminary of the Evangelical Christians-Baptists was named at the Baptist Union's 2026 congress among schools sending graduates into ministry. In 2026 a court fined the seminary after prosecutors found books from the newly 'undesirable' Mission Eurasia in its library, Forum 18 reports.",
+          "prayerFocus": "Pray for students and teachers at Moscow's theological schools to be well equipped, and for freedom to keep their libraries and teaching.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "russia-tbv-baptist-congress-2026",
+              "locator": "Opening address (list of schools training ministers)"
+            },
+            {
+              "sourceId": "russia-forum18-undesirable-2026-08",
+              "locator": "Summary paragraph and paragraph on Moscow Theological Seminary"
+            }
+          ]
+        },
+        {
+          "id": "moscow-church-2",
+          "category": "church",
+          "title": "Close ties between Patriarch Kirill and state leaders highlighted",
+          "summary": "On 19 November 2026 Patriarch Kirill received the director of the FSB security service at his Moscow residence and presented him with a church order, while Foreign Minister Sergey Lavrov said in an interview that he coordinates foreign-policy approaches with the Patriarch, according to reports compiled by Human Rights Without Frontiers.",
+          "prayerFocus": "Pray for the Orthodox Church in Moscow to be a faithful witness to Christ, and for clergy and laypeople seeking peace.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "russia-hrwf-digest-2026-11",
+              "locator": "Two items dated 19.11.2026 (Orthodox Times reports)"
+            }
+          ]
+        },
+        {
+          "id": "moscow-current-1",
+          "category": "current",
+          "title": "Moscow court sentences exiled Baptist pastor in absentia",
+          "summary": "On 28 October 2026 Moscow's Kuntsevo District Court sentenced a former head of the Russian Baptist Union, now living abroad, in absentia to five years' imprisonment over a 2022 interview condemning the invasion of Ukraine, Forum 18 reported on 24 November. An appeal was scheduled at Moscow City Court for 22 December.",
+          "prayerFocus": "Pray for church leaders who speak according to conscience, and for peace between Russia and Ukraine.",
+          "scope": "place",
+          "eventDate": "2026-10-28",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "moscow-forum18-sipko-2026-11",
+              "locator": "Summary and first three paragraphs"
+            }
+          ]
+        },
+        {
+          "id": "moscow-freedom-1",
+          "category": "freedom",
+          "title": "Moscow courts in blasphemy and Jehovah's Witness property cases",
+          "summary": "USCIRF reports that a Moscow district court in February 2026 sentenced a comedian to nearly six years partly over a joke about Jesus under the law on 'insulting the religious feelings of believers', and that a Moscow court in July 2026 seized 123 properties belonging to Jehovah's Witnesses.",
+          "prayerFocus": "Pray for justice and freedom of conscience in Moscow's courts and for all who are prosecuted for religious expression.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "russia-uscirf-2026-country-brief",
+              "locator": "Sections 'Blasphemy Laws' and 'Targeted Communities: Jehovah's Witnesses'"
+            }
+          ]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "Sipko verdict (28 Oct 2026, reported 24 Nov 2026) and the 19 Nov 2026 church-state meetings fall in the window."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "germany",
+      "context": {
+        "summary": "Germany is the homeland of the Lutheran Reformation, and its two large churches (the EKD regional Protestant churches and the Roman Catholic Church) are funded largely through a state-collected church tax on members. Their combined membership has been falling by more than a million a year, and people with no religious affiliation are close to becoming the majority.",
+        "sources": [
+          {
+            "sourceId": "germany-unesco-luther-memorials",
+            "locator": "Brief synthesis"
+          },
+          {
+            "sourceId": "germany-fowid-religionszugehoerigkeiten-2025",
+            "locator": "Opening paragraph; 'Prognose' paragraph"
+          },
+          {
+            "sourceId": "germany-christiandaily-bfp-2026",
+            "locator": "Paragraph explaining free churches outside the church-tax system"
+          }
+        ]
+      },
+      "measures": [
+        {
+          "status": "reported",
+          "value": 49.5,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "scope": "place",
+          "uncertainty": "Orthodox and smaller church figures are estimates with various reference dates.",
+          "note": "Membership-based, not self-identification. fowid puts EKD + Catholic at 43.8% plus about 2.5% other Christians.",
+          "derivation": null,
+          "id": "germany-christian",
+          "category": "christian",
+          "definition": "EKD compilation of church membership: EKD churches, Roman Catholic Church, VEF free churches, Orthodox churches, other ACK churches and new Christian communities (various reference dates).",
+          "denominator": "total population (all ages), 31.12.2025 (Statistisches Bundesamt)",
+          "geography": "Germany (national)",
+          "year": 2025,
+          "sources": [
+            {
+              "sourceId": "germany-ekd-christians-in-germany",
+              "locator": "Table 'Anteil der Christ*innen an der Bevölkerung' (41,343,000 of 83,467,000 = 49.5%)"
+            }
+          ]
+        },
+        {
+          "status": "reported",
+          "value": 20.8,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "scope": "place",
+          "uncertainty": null,
+          "note": "Excludes Protestant free churches (separate measure).",
+          "derivation": null,
+          "id": "germany-protestant-ekd",
+          "category": "protestant",
+          "definition": "Members of the 20 EKD regional churches (Lutheran, Reformed, United), from church registration records. 'Evangelisch' here means Protestant, NOT evangelical.",
+          "denominator": "total population (all ages), 31.12.2025",
+          "geography": "Germany (national)",
+          "year": 2025,
+          "sources": [
+            {
+              "sourceId": "germany-ekd-membership-report-2025",
+              "locator": "Methodische Anmerkungen; Tabelle 1 row 'Deutschland gesamt' (17,392,072; 20.8%)"
+            }
+          ]
+        },
+        {
+          "status": "reported",
+          "value": 298000,
+          "low": null,
+          "high": null,
+          "unit": "people",
+          "scope": "place",
+          "uncertainty": "Compiled from different reference dates.",
+          "note": "Formal members only; free churches report many regular attenders who are not members. Not a count of evangelicals.",
+          "derivation": null,
+          "id": "germany-free-church-members",
+          "category": "protestant",
+          "definition": "Members of member and guest churches of the Vereinigung Evangelischer Freikirchen (VEF: Baptist, Free Evangelical, Pentecostal, Methodist and other free churches), as compiled by the EKD.",
+          "denominator": "church members (count)",
+          "geography": "Germany (national)",
+          "year": 2025,
+          "sources": [
+            {
+              "sourceId": "germany-ekd-christians-in-germany",
+              "locator": "Table 'Christ*innen in Deutschland', row 'Evangelische Freikirchen, diverse Stände' and footnote 2"
+            }
+          ]
+        },
+        {
+          "status": "reported",
+          "value": 23,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "scope": "place",
+          "uncertainty": null,
+          "note": null,
+          "derivation": null,
+          "id": "germany-catholic",
+          "category": "catholic",
+          "definition": "Registered members of the Roman Catholic Church (Bishops' Conference data, reproduced in the EKD tables).",
+          "denominator": "total population (all ages), 31.12.2025",
+          "geography": "Germany (national)",
+          "year": 2025,
+          "sources": [
+            {
+              "sourceId": "germany-ekd-membership-report-2025",
+              "locator": "Tabelle 3, row 'Deutschland gesamt' (19,219,609; 23.0%)"
+            },
+            {
+              "sourceId": "germany-fowid-religionszugehoerigkeiten-2025",
+              "locator": "Paragraph citing the Bishops' Conference 'Kirchenstatistik 2025'"
+            }
+          ]
+        },
+        {
+          "status": "reported",
+          "value": 82717,
+          "low": null,
+          "high": null,
+          "unit": "people",
+          "scope": "place",
+          "uncertainty": null,
+          "note": "Lower bound only: excludes other Pentecostal/charismatic bodies, many independent and migrant churches, and charismatics in other churches.",
+          "derivation": null,
+          "id": "germany-pentecostal-bfp",
+          "category": "pentecostal-charismatic",
+          "definition": "Members of congregations of the Bund Freikirchlicher Pfingstgemeinden (BFP), Germany's largest Pentecostal federation; denominational count.",
+          "denominator": "church members (count) as of 1 January 2026",
+          "geography": "Germany (national)",
+          "year": 2026,
+          "sources": [
+            {
+              "sourceId": "germany-christiandaily-bfp-2026",
+              "locator": "Paragraphs 2-3 (82,717 members in 1,119 congregations)"
+            }
+          ]
+        },
+        {
+          "status": "reported",
+          "value": null,
+          "low": 1300000,
+          "high": 3876000,
+          "unit": "people",
+          "scope": "place",
+          "uncertainty": "No census count; estimates differ widely.",
+          "note": "Low bound reflects fowid's 1.5% of ~83.5 million (about 1.25 million), rounded to its separately stated range of 1.3-1.5 million.",
+          "derivation": null,
+          "id": "germany-orthodox",
+          "category": "orthodox",
+          "definition": "Competing estimates of Orthodox Christians: EKD compilation (high) versus fowid estimate of about 1.5% of the population (low).",
+          "denominator": "persons (count)",
+          "geography": "Germany (national)",
+          "year": 2025,
+          "sources": [
+            {
+              "sourceId": "germany-ekd-christians-in-germany",
+              "locator": "Row 'Orthodoxe Kirchen, diverse Stände' (3,876,000)"
+            },
+            {
+              "sourceId": "germany-fowid-religionszugehoerigkeiten-2025",
+              "locator": "Data sheet Tabelle 1, footnote: 'Orthodoxe Kirchen 1,5 %'"
+            }
+          ]
+        },
+        {
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "scope": "place",
+          "uncertainty": null,
+          "note": "Searched EKD, fowid, Evangelische Allianz in Deutschland (which reports about 900 local alliances but no headcount) and free-church federations. The VEF total (298,000) excludes evangelicals in EKD churches and non-VEF congregations, so it cannot stand for evangelicals.",
+          "derivation": null,
+          "id": "germany-evangelical",
+          "category": "evangelical",
+          "definition": "No survey or register measures evangelical identity in Germany.",
+          "denominator": "n/a",
+          "geography": "Germany (national)",
+          "year": null,
+          "sources": [
+            {
+              "sourceId": "germany-ekd-christians-in-germany",
+              "locator": "Membership by church body only"
+            },
+            {
+              "sourceId": "germany-fowid-religionszugehoerigkeiten-2025",
+              "locator": "No evangelical category"
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "germany-fact-1",
+          "category": "fact",
+          "title": "Birthplace of the Reformation",
+          "summary": "Martin Luther was born and died in Eisleben, and in Wittenberg in 1517 he posted his 95 Theses, launching the Protestant Reformation. Houses and churches linked to Luther and Philipp Melanchthon in both towns form a UNESCO World Heritage site.",
+          "prayerFocus": "Give thanks for the Reformation's recovery of the Scriptures, and pray for a renewed hunger for God's Word in Germany today.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 1517,
+          "sources": [
+            {
+              "sourceId": "germany-unesco-luther-memorials",
+              "locator": "Outstanding Universal Value, brief synthesis"
+            }
+          ]
+        },
+        {
+          "id": "germany-church-1",
+          "category": "church",
+          "title": "Large churches lose over a million members a year",
+          "summary": "The Catholic Church lost about 550,000 members and the EKD Protestant churches about 580,000 in 2025, according to fowid's compilation of church statistics. Together they now include 43.8% of the population, and fowid estimates that only around 5% of people in Germany actively practise their faith through worship attendance.",
+          "prayerFocus": "Pray for spiritual renewal in Germany's parishes, for people leaving the church to encounter Christ, and for faithful pastors in shrinking congregations.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [
+            {
+              "sourceId": "germany-fowid-religionszugehoerigkeiten-2025",
+              "locator": "Opening paragraphs; data sheet Tabelle 2 (changes 2025) and Tabelle 3 (worship attendance)"
+            }
+          ]
+        },
+        {
+          "id": "germany-church-2",
+          "category": "church",
+          "title": "Free churches report rising baptisms and church plants",
+          "summary": "The Federation of Free Pentecostal Churches (BFP) grew by more than 22% in two years to 82,717 members in 1,119 congregations, nearly half of them international churches, and recorded 6,389 baptisms in 2025. The Free Evangelical Churches (FeG) reported baptisms up about 76% over four years and attendance back to 92% of members.",
+          "prayerFocus": "Give thanks for growth in free and migrant churches, and pray for deep discipleship and unity with long-established congregations.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [
+            {
+              "sourceId": "germany-christiandaily-bfp-2026",
+              "locator": "Paragraphs 1-3 and paragraph on international churches"
+            },
+            {
+              "sourceId": "germany-christiantoday-feg-2026",
+              "locator": "Paragraphs 1-3 and attendance paragraph"
+            }
+          ]
+        },
+        {
+          "id": "germany-current-1",
+          "category": "current",
+          "title": "EKD synod adopts statements on democracy, migration and the Holy Land",
+          "summary": "Meeting in Würzburg, the EKD synod closed its term on 11 November 2026 after adopting more than 20 resolutions, including on strengthening democracy and voluntary service, human-rights safeguards in EU border operations, integration funding, and the situation of Christians in the Holy Land. It also approved further integration of the Union of Protestant Churches (UEK) into the EKD, targeted for 2030.",
+          "prayerFocus": "Pray for church leaders in Germany to speak with wisdom and biblical faithfulness on public questions and to lead congregations in mission.",
+          "scope": "place",
+          "eventDate": "2026-11-11",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "germany-ekd-synod-2026",
+              "locator": "News article of 11.11.2026 (all sections)"
+            }
+          ]
+        },
+        {
+          "id": "germany-freedom-1",
+          "category": "freedom",
+          "title": "337 anti-Christian incidents recorded by German authorities in 2025",
+          "summary": "A report by the Vienna-based observatory OIDAC Europe, published on 16 November 2026 alongside OSCE/ODIHR hate-crime data, lists Germany with 337 state-recorded anti-Christian incidents in 2025, the third-highest national total in Europe. OIDAC notes that German police count such crimes only as politically motivated offences, so many arson and vandalism cases at churches are not included.",
+          "prayerFocus": "Pray for the protection of churches and worshippers in Germany and for reconciliation where hostility toward Christians appears.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [
+            {
+              "sourceId": "germany-orf-oidac-2026",
+              "locator": "Paragraphs on highest national figures (Germany 337) and 'Statistische Lücken'"
+            }
+          ]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "EKD synod (closed 11 Nov 2026) and the OIDAC Europe report (16 Nov 2026) fall in the window."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "berlin",
+      "context": {
+        "summary": "Berlin is one of Europe's most secular capitals: about 63% of residents belonged to no religious community in 2025. It also has a dense and growing mix of congregations, including hundreds of free churches and many international, migrant-led churches.",
+        "sources": [
+          {
+            "sourceId": "berlin-idea-church-study-2026",
+            "locator": "Paragraphs on congregation counts and Berlin population by religion (2025)"
+          }
+        ]
+      },
+      "measures": [
+        {
+          "status": "reported",
+          "value": 18.6,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "scope": "place",
+          "uncertainty": null,
+          "note": "Lower bound for all Christians. A 2026 church study reports a further ~6% of Berliners in 'other confessions' (not all Christian).",
+          "derivation": null,
+          "id": "berlin-christian-ekd-catholic",
+          "category": "christian",
+          "definition": "Registered members of the EKD regional church plus the Roman Catholic Church (church registers), as tabulated by the EKD by federal state. Excludes Orthodox, free-church and other Christians.",
+          "denominator": "total population (all ages), 31.12.2025",
+          "geography": "Land Berlin (city-state)",
+          "year": 2025,
+          "sources": [
+            {
+              "sourceId": "germany-ekd-membership-report-2025",
+              "locator": "Tabelle 3 (sheet Tab3_Evang_Kath_Bev_nach_BL), row 'Berlin': 689,130 of 3,700,577 = 18.6%"
+            }
+          ]
+        },
+        {
+          "status": "reported",
+          "value": 11.6,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "scope": "place",
+          "uncertainty": null,
+          "note": null,
+          "derivation": null,
+          "id": "berlin-protestant-ekd",
+          "category": "protestant",
+          "definition": "EKD (Landeskirche) Protestant church members living in Berlin; 'evangelisch' = Protestant, not evangelical.",
+          "denominator": "total population (all ages), 31.12.2025",
+          "geography": "Land Berlin (city-state)",
+          "year": 2025,
+          "sources": [
+            {
+              "sourceId": "germany-ekd-membership-report-2025",
+              "locator": "Tabelle 2 and Tabelle 3, row 'Berlin' (430,712; 11.6%)"
+            }
+          ]
+        },
+        {
+          "status": "reported",
+          "value": 7,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "scope": "place",
+          "uncertainty": null,
+          "note": null,
+          "derivation": null,
+          "id": "berlin-catholic",
+          "category": "catholic",
+          "definition": "Registered Roman Catholic Church members living in Berlin (Bishops' Conference data reproduced in EKD tables).",
+          "denominator": "total population (all ages), 31.12.2025",
+          "geography": "Land Berlin (city-state)",
+          "year": 2025,
+          "sources": [
+            {
+              "sourceId": "germany-ekd-membership-report-2025",
+              "locator": "Tabelle 3, row 'Berlin' (258,418; 7.0%)"
+            }
+          ]
+        },
+        {
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "scope": "place",
+          "uncertainty": null,
+          "note": "Searched EKD state-level membership tables (EKD and Catholic only), the 2026 'Gemeinsam für Berlin' church study and Evangelische Allianz sources; no Berlin-level evangelical or free-church member count was found.",
+          "derivation": null,
+          "id": "berlin-evangelical",
+          "category": "evangelical",
+          "definition": "No membership or survey figure for evangelicals in Berlin found.",
+          "denominator": "n/a",
+          "geography": "Land Berlin",
+          "year": null,
+          "sources": [
+            {
+              "sourceId": "berlin-idea-church-study-2026",
+              "locator": "Reports congregations (551 free-church congregations in Berlin and Brandenburg combined) and attendance, not adherents"
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "berlin-fact-1",
+          "category": "fact",
+          "title": "Museum Island: five museums on the Spree",
+          "summary": "Berlin's Museumsinsel is an ensemble of five museums built between 1824 and 1930 on an island in the city centre. UNESCO lists it as a World Heritage site and an influential model for the modern art and archaeology museum.",
+          "prayerFocus": "Give thanks for Berlin's cultural richness and pray for its artists and thinkers to encounter the Creator.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "berlin-unesco-museumsinsel",
+              "locator": "Outstanding Universal Value, brief synthesis"
+            }
+          ]
+        },
+        {
+          "id": "berlin-church-1",
+          "category": "church",
+          "title": "Study finds 771 congregations and many international churches",
+          "summary": "A study by the network 'Gemeinsam für Berlin' and the International University Liebenzell, presented in May 2026, counted 771 Christian congregations in Berlin; 252 Berlin congregations have an international orientation. It estimates that about 84,000 Berliners attend a church service each Sunday.",
+          "prayerFocus": "Give thanks for Berlin's many congregations and pray for them to work together in reaching a largely unchurched city.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "berlin-idea-church-study-2026",
+              "locator": "Paragraphs on congregation numbers, international congregations and Sunday attendance"
+            }
+          ]
+        },
+        {
+          "id": "berlin-church-2",
+          "category": "church",
+          "title": "Catholic parish elections: higher turnout through online voting",
+          "summary": "In November 2026 the Archdiocese of Berlin (which also covers Brandenburg and Western Pomerania) reported that 19,454 of 294,328 eligible Catholics aged 14 and over voted in parish council elections across 33 parishes. The 6.61% turnout was higher than in earlier elections because 98% voted online; more than 1,000 people stood as candidates.",
+          "prayerFocus": "Pray for the newly elected lay leaders and for renewed participation and faith in Berlin's Catholic parishes.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "berlin-erzbistum-gremienwahlen-2026",
+              "locator": "Press release of 20.11.2026, paragraphs 1-2"
+            }
+          ]
+        },
+        {
+          "id": "berlin-current-1",
+          "category": "current",
+          "title": "Churches and retailers jointly open the Advent season",
+          "summary": "On 23 November 2026 the Catholic archdiocese, the regional Protestant church (EKBO) and the Berlin-Brandenburg retail association marked the start of Advent with a short service and a joint switching-on of Christmas lights on Friedrichstraße. By long-standing agreement, the lights go on only after the November memorial Sundays.",
+          "prayerFocus": "Pray that Advent in Berlin points people beyond shopping to the meaning of Christ's coming.",
+          "scope": "place",
+          "eventDate": "2026-11-23",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "berlin-erzbistum-advent-lighting-2026",
+              "locator": "Press release of 20.11.2026"
+            }
+          ]
+        },
+        {
+          "id": "berlin-society-1",
+          "category": "society",
+          "title": "More than 57,000 people in homelessness accommodation",
+          "summary": "According to Berlin's social affairs department, 57,575 homeless people were living in hostels, provider flats and emergency shelters on 31 January 2026. A further 3,090 people were sleeping rough or in makeshift shelters in early February, and 2,699 were 'hidden' homeless staying with others.",
+          "prayerFocus": "Pray for people without homes in Berlin and for churches and charities offering shelter, food and friendship.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "berlin-senat-homelessness-2026",
+              "locator": "Box 'Wohnungslose Menschen in Berlin (2026)'"
+            }
+          ]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "Archdiocese parish election results (20 Nov 2026) and the ecumenical Advent opening (23 Nov 2026) fall in the window."
+      },
+      "reviewedOn": "2026-12-10"
+    }
+  ],
+  "coverage": "Russia: Orthodox identification from Levada (2025, 73%) and Pew (2015, 71%); Christian total derived as a 73-75% range; Protestant, Pentecostal and Catholic shares only as '<0.5%' from the 2012 Sreda ARENA survey; no evangelical figure exists. Moscow: only the 2012 ARENA city sub-sample (ROC 53%, Christian ~59-60%, Protestant <1%). Germany: church-register data (EKD Protestant 20.8%, Catholic 23.0%, all Christians 49.5% per EKD), free-church and Pentecostal denominational counts, Orthodox as a wide range; evangelical unavailable (EKD 'evangelisch' means Protestant). Berlin: EKD/Catholic register shares for 2025 (11.6% and 7.0%); evangelical figures unavailable. The Bishops' Conference statistics page could not be opened directly, so Catholic figures are cited via EKD tables and fowid; Russian persecution reporting relies on USCIRF, Forum 18 and HRWF compilations."
+}

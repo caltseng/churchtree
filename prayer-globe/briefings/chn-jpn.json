@@ -1,0 +1,1204 @@
+{
+  "researchedOn": "2026-12-10",
+  "sources": [
+    {
+      "id": "china-pew-2023-measuring",
+      "title": "Measuring Religion in China",
+      "publisher": "Pew Research Center",
+      "url": "https://www.pewresearch.org/religion/2023/08/30/measuring-religion-in-china/",
+      "published": "2023-08-30",
+      "kind": "survey-research"
+    },
+    {
+      "id": "china-pew-2023-christianity",
+      "title": "Measuring Religion in China, Chapter 4: Christianity",
+      "publisher": "Pew Research Center",
+      "url": "https://www.pewresearch.org/religion/2023/08/30/christianity/",
+      "published": "2023-08-30",
+      "kind": "survey-research"
+    },
+    {
+      "id": "china-pew-composition-2025",
+      "title": "Religious Composition by Country, 2010-2020",
+      "publisher": "Pew Research Center",
+      "url": "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/",
+      "published": "2025",
+      "kind": "survey-research"
+    },
+    {
+      "id": "china-state-irf-2023",
+      "title": "2023 Report on International Religious Freedom: China (Includes Hong Kong, Macau, Tibet, and Xinjiang)",
+      "publisher": "U.S. Department of State, Office of International Religious Freedom",
+      "url": "https://www.state.gov/reports/2023-report-on-international-religious-freedom/china/",
+      "published": "2024-06-26",
+      "kind": "religious-freedom-report"
+    },
+    {
+      "id": "china-opendoors-uk-2026",
+      "title": "China: World Watch List country profile",
+      "publisher": "Open Doors UK & Ireland",
+      "url": "https://www.opendoorsuk.org/persecution/world-watch-list/china/",
+      "published": "2026",
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "china-opendoors-wwl-2026",
+      "title": "World Watch List 2026 (country rankings)",
+      "publisher": "Open Doors International",
+      "url": "https://www.opendoors.org/persecution/countries",
+      "published": "2026-01",
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "china-ap-beijing-pastor-2026",
+      "title": "Beijing church pastor has been arrested, says wife (Associated Press)",
+      "publisher": "The Asahi Shimbun Asia & Japan Watch (Associated Press)",
+      "url": "https://www.asahi.com/ajw/articles/17035068",
+      "published": "2026-11",
+      "kind": "news"
+    },
+    {
+      "id": "china-straitstimes-population-2026",
+      "title": "China's population drops for fourth year as fewer babies born",
+      "publisher": "The Straits Times",
+      "url": "https://www.straitstimes.com/asia/east-asia/chinas-population-falls-for-a-fourth-straight-year",
+      "published": "2026-01-19",
+      "kind": "news"
+    },
+    {
+      "id": "shanghai-mzzj-protestant-overview",
+      "title": "上海基督教概况 (Overview of Protestant Christianity in Shanghai)",
+      "publisher": "Shanghai Municipal Ethnic and Religious Affairs Bureau",
+      "url": "https://mzzj.sh.gov.cn/2021jdj_shjdjgk/20211231/35e3d6a7b9334757b04940952dbdbe0a.html",
+      "published": null,
+      "kind": "official-statistics"
+    },
+    {
+      "id": "shanghai-mzzj-catholic-overview",
+      "title": "上海天主教概况 (Overview of Catholicism in Shanghai)",
+      "publisher": "Shanghai Municipal Ethnic and Religious Affairs Bureau",
+      "url": "https://mzzj.sh.gov.cn/2021tzj_shtjzgk/index.html",
+      "published": null,
+      "kind": "official-statistics"
+    },
+    {
+      "id": "shanghai-mzzj-haishang-2026",
+      "title": "2026年上海基督教“海上论道”论坛总结交流会顺利举办",
+      "publisher": "Shanghai Municipal Ethnic and Religious Affairs Bureau",
+      "url": "https://mzzj.sh.gov.cn/2021xwzx_zxdt/20261116/1b0ec335e03f499090975dd4b2862364.html",
+      "published": "2026-11-16",
+      "kind": "news"
+    },
+    {
+      "id": "shanghai-mzzj-hk-seminar-2026",
+      "title": "第二届内地—香港基督教中国化研讨会在沪举办",
+      "publisher": "Shanghai Municipal Ethnic and Religious Affairs Bureau",
+      "url": "https://mzzj.sh.gov.cn/2021xwzx_zxdt/20261116/445fa8b5212d4489b2f77d82a2dec25b.html",
+      "published": "2026-11-16",
+      "kind": "news"
+    },
+    {
+      "id": "shanghai-mzj-elderly-2025",
+      "title": "上海户籍老人占总人口比重37.6% (2025 statistics on Shanghai's registered elderly population)",
+      "publisher": "Shanghai Municipal Civil Affairs Bureau",
+      "url": "https://mzj.sh.gov.cn/lnb-xw/20260518/d24c59386fd14b2c8de55ea3c2909019.html",
+      "published": "2026-05-18",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "japan-aca-religion-stats-2025",
+      "title": "令和7年の宗教統計調査の結果を公表します (Main results of the 2025 Survey of Religious Statistics)",
+      "publisher": "Agency for Cultural Affairs, Government of Japan",
+      "url": "https://www.bunka.go.jp/tokei_hakusho_shuppan/hakusho_nenjihokokusho/shukyo_nenkan/pdf/r07nenkan_gaiyo.pdf",
+      "published": "2025-12",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "japan-estat-religion-table3-2025",
+      "title": "宗教統計調査 令和7年度 第3表 系統別単位宗教団体・教師・信者数 (by prefecture)",
+      "publisher": "Agency for Cultural Affairs via e-Stat (Portal Site of Official Statistics of Japan)",
+      "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040387907&fileKind=0",
+      "published": "2025-12-24",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "japan-estat-religion-table2-2025",
+      "title": "宗教統計調査 令和7年度 第2表(2) 都道府県別 全国社寺教会等宗教団体・教師・信者数",
+      "publisher": "Agency for Cultural Affairs via e-Stat (Portal Site of Official Statistics of Japan)",
+      "url": "https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040387906&fileKind=0",
+      "published": "2025-12-24",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "japan-state-irf-2023",
+      "title": "2023 Report on International Religious Freedom: Japan",
+      "publisher": "U.S. Department of State, Office of International Religious Freedom",
+      "url": "https://www.state.gov/reports/2023-report-on-international-religious-freedom/japan/",
+      "published": "2024-06-26",
+      "kind": "religious-freedom-report"
+    },
+    {
+      "id": "japan-pew-east-asia-2024",
+      "title": "Religion and Spirituality in East Asian Societies, Chapter 1: Religious landscape and change",
+      "publisher": "Pew Research Center",
+      "url": "https://www.pewresearch.org/religion/2024/06/17/religious-landscape-and-change-in-east-asia/",
+      "published": "2024-06-17",
+      "kind": "survey-research"
+    },
+    {
+      "id": "japan-uccj-statistics",
+      "title": "統計 Statistics: 2023年度教勢（日本基督教団年鑑2025より）",
+      "publisher": "United Church of Christ in Japan (Nihon Kirisuto Kyodan)",
+      "url": "https://uccj.org/organization/organization15",
+      "published": "2025",
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "japan-omf-2030-problem",
+      "title": "Facing the 2030 Problem: how the Japanese Church is preparing for the future",
+      "publisher": "OMF International (UK)",
+      "url": "https://omf.org/uk/billions/articles/facing-the-2030-problem-how-the-japanese-church-is-preparing-for-the-future/",
+      "published": "2025-06-19",
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "japan-cbcj-statistics-2024",
+      "title": "カトリック教会現勢2024 (Statistics of the Catholic Church in Japan 2024)",
+      "publisher": "Catholic Bishops' Conference of Japan",
+      "url": "https://www.cbcj.catholic.jp/wp-content/uploads/2025/07/statistics2024.pdf",
+      "published": "2025-07",
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "japan-cbcj-bible-week-2026",
+      "title": "聖書週間2026年11月15日～22日 (Bible Week 2026)",
+      "publisher": "Catholic Bishops' Conference of Japan",
+      "url": "https://www.cbcj.catholic.jp/2026/10/28/40970/",
+      "published": "2026-10-28",
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "japan-asahi-unification-2026",
+      "title": "Termination of ex-Unification Church finalized by top court",
+      "publisher": "The Asahi Shimbun Asia & Japan Watch",
+      "url": "https://www.asahi.com/ajw/articles/16669392",
+      "published": "2026-06",
+      "kind": "news"
+    },
+    {
+      "id": "japan-nippon-births-2026",
+      "title": "Baby Decline: Births in Japan Drop for the Tenth Successive Year",
+      "publisher": "Nippon.com",
+      "url": "https://www.nippon.com/en/articles/-/55094",
+      "published": "2026-06-09",
+      "kind": "news"
+    },
+    {
+      "id": "tokyo-caritas-news-2026-11",
+      "title": "カリタス東京ニュース2026年11月号 (Caritas Tokyo News, November 2026)",
+      "publisher": "Caritas Tokyo, Catholic Archdiocese of Tokyo",
+      "url": "https://caritastokyo.jp/ctn/1798/",
+      "published": "2026-10-20",
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "tokyo-archdiocese-cathedral",
+      "title": "東京カテドラル聖マリア大聖堂 (St. Mary's Cathedral, Tokyo)",
+      "publisher": "Catholic Archdiocese of Tokyo",
+      "url": "https://tokyo.catholic.jp/archdiocese/cathedral/",
+      "published": null,
+      "kind": "church-or-ministry"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "china",
+      "context": {
+        "summary": "In mainland China (figures here exclude Hong Kong, Macao and Taiwan) the state recognizes five religions, and only congregations belonging to the state-sanctioned associations may legally hold worship services. Estimates of the Christian population range widely because surveys of formal religious identity, belief and practice give very different results, and political sensitivity may suppress self-reporting.",
+        "sources": [
+          {
+            "sourceId": "china-state-irf-2023",
+            "locator": "Section II, Legal Framework, paragraph on the five official religions and registration"
+          },
+          {
+            "sourceId": "china-pew-2023-christianity",
+            "locator": "Opening paragraphs and section 'Challenges of measuring Christianity in China: Political sensitivity'"
+          }
+        ]
+      },
+      "measures": [
+        {
+          "id": "china-christian-cgss",
+          "category": "christian",
+          "status": "reported",
+          "value": 2,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Adults who name Christianity (Protestant, Catholic or other) in answer to the Chinese General Social Survey question 'What is your religious (zongjiao) belief (xinyang)?', as analysed by Pew Research Center.",
+          "denominator": "adults 18+ in surveyed provinces of mainland China",
+          "geography": "Mainland China (28 of 31 provinces, municipalities and autonomous regions; excludes Hong Kong, Macao and Taiwan)",
+          "scope": "place",
+          "year": 2018,
+          "sources": [
+            {
+              "sourceId": "china-pew-2023-christianity",
+              "locator": "Chapter 4, second paragraph and footnote 54 (2018 CGSS: roughly 2% of adults, about 20 million)"
+            },
+            {
+              "sourceId": "china-pew-2023-measuring",
+              "locator": "Overview report and methodology (survey sources and how religion is measured in China)"
+            }
+          ],
+          "uncertainty": "Survey estimate; Pew notes Christians may under-report identity because of political sensitivity. The 2021 CGSS wave (19 provinces only) found about 1%.",
+          "note": "Measures formal identity only; Pew reports that belief-based measures produce higher figures.",
+          "derivation": null
+        },
+        {
+          "id": "china-christian-pew-2020",
+          "category": "christian",
+          "status": "reported",
+          "value": 1.8,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Pew Research Center demographic estimate of the share of the population that is Christian (all traditions), based on census and survey sources.",
+          "denominator": "total population (all ages)",
+          "geography": "China (Pew country unit; Hong Kong, Macao and Taiwan are listed separately)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [
+            {
+              "sourceId": "china-pew-composition-2025",
+              "locator": "Country table, China, 2020 row: Christians 1.8% (2010: 2.3%)"
+            }
+          ],
+          "uncertainty": "Modelled estimate; inherits the under-reporting limitations of Chinese survey data.",
+          "note": null,
+          "derivation": null
+        },
+        {
+          "id": "china-christian-opendoors",
+          "category": "christian",
+          "status": "reported",
+          "value": 6.7,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Open Doors' estimate of the number of Christians in China (96.7 million), shown in its World Watch List country profile; method not stated on the page.",
+          "denominator": "total population (all ages)",
+          "geography": "China (Open Doors country unit)",
+          "scope": "place",
+          "year": 2026,
+          "sources": [
+            {
+              "sourceId": "china-opendoors-uk-2026",
+              "locator": "Profile header, 'How many Christians?': 96.7 million (6.7%)"
+            }
+          ],
+          "uncertainty": "Advocacy-organization estimate; reference year not stated (shown with WWL 2026). Much higher than identity-based surveys.",
+          "note": "Shown alongside survey figures because estimates differ by method; State Dept cites Boston University's World Religion Database at 106 million (7.4%) for 2020.",
+          "derivation": null
+        },
+        {
+          "id": "china-believe-jesus-cfps",
+          "category": "other",
+          "status": "reported",
+          "value": 7,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Adults who say they believe in (xiangxin) Jesus Christ and/or Tianzhu in the 2018 China Family Panel Studies (CFPS); a belief measure, not religious identity. About 3% believe in Jesus/Tianzhu without also believing in non-Christian deities.",
+          "denominator": "adults 18+",
+          "geography": "Mainland China",
+          "scope": "place",
+          "year": 2018,
+          "sources": [
+            {
+              "sourceId": "china-pew-2023-christianity",
+              "locator": "Chapter 4, paragraphs on CFPS belief in Jesus Christ and/or Tianzhu (7%, roughly 81 million adults; about 3% exclusively)"
+            }
+          ],
+          "uncertainty": "Survey estimate; includes many who also believe in other deities.",
+          "note": "Pew notes that the broadest measures of Christian affinity reach as many as 8% of adults.",
+          "derivation": null
+        },
+        {
+          "id": "china-protestant-cgss",
+          "category": "protestant",
+          "status": "reported",
+          "value": 18000000,
+          "low": null,
+          "high": null,
+          "unit": "people",
+          "definition": "Adults self-identifying with Protestant Christianity in the 2018 CGSS, as estimated by Pew (Protestants are roughly 90% of self-identified Christian adults).",
+          "denominator": "count of adults 18+",
+          "geography": "Mainland China",
+          "scope": "place",
+          "year": 2018,
+          "sources": [
+            {
+              "sourceId": "china-pew-2023-christianity",
+              "locator": "Chapter 4, second paragraph: 'about 18 million adults'"
+            }
+          ],
+          "uncertainty": "Approximate survey-based count; likely understates unregistered Protestants.",
+          "note": null,
+          "derivation": null
+        },
+        {
+          "id": "china-protestant-scio",
+          "category": "protestant",
+          "status": "reported",
+          "value": 38000000,
+          "low": null,
+          "high": null,
+          "unit": "people",
+          "definition": "Number of Protestants stated in the 2018 white paper of China's State Council Information Office, as cited by the U.S. State Department.",
+          "denominator": "count, all ages",
+          "geography": "Mainland China",
+          "scope": "place",
+          "year": 2018,
+          "sources": [
+            {
+              "sourceId": "china-state-irf-2023",
+              "locator": "Section I, Religious Demography, paragraph beginning 'The SCIO's 2018 white paper'"
+            }
+          ],
+          "uncertainty": "Government figure without published method; State Dept notes accurate estimates are difficult because many worship outside state-sanctioned churches.",
+          "note": "The white paper itself could not be opened (site unreachable); figure is attributed via the State Department report. TSPM-affiliated Protestants were given as 20 million (2017).",
+          "derivation": null
+        },
+        {
+          "id": "china-catholic-scio",
+          "category": "catholic",
+          "status": "reported",
+          "value": 6000000,
+          "low": null,
+          "high": null,
+          "unit": "people",
+          "definition": "Number of Catholics stated in the 2018 State Council Information Office white paper, as cited by the U.S. State Department.",
+          "denominator": "count, all ages",
+          "geography": "Mainland China",
+          "scope": "place",
+          "year": 2018,
+          "sources": [
+            {
+              "sourceId": "china-state-irf-2023",
+              "locator": "Section I, Religious Demography, paragraph beginning 'The SCIO's 2018 white paper'"
+            }
+          ],
+          "uncertainty": "The same State Dept paragraph reports media and NGO estimates of 10-12 million Catholics, about half outside the official Catholic Patriotic Association.",
+          "note": null,
+          "derivation": null
+        },
+        {
+          "id": "china-evangelical",
+          "category": "evangelical",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "No published evangelical or born-again classification found for mainland China.",
+          "denominator": "n/a",
+          "geography": "Mainland China",
+          "scope": "place",
+          "year": null,
+          "sources": [
+            {
+              "sourceId": "china-pew-2023-christianity",
+              "locator": "Chapter 4 (reports Protestant/Catholic only)"
+            },
+            {
+              "sourceId": "china-state-irf-2023",
+              "locator": "Section I, Religious Demography"
+            }
+          ],
+          "uncertainty": null,
+          "note": "Checked Pew's China report, the State Dept IRF report and Open Doors; Chinese surveys (CGSS, CFPS, WVS) distinguish Protestant and Catholic but not evangelical or born-again, and foreign organizations cannot field such surveys in China.",
+          "derivation": null
+        },
+        {
+          "id": "china-pentecostal-charismatic",
+          "category": "pentecostal-charismatic",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "No defensible Pentecostal/charismatic figure found.",
+          "denominator": "n/a",
+          "geography": "Mainland China",
+          "scope": "place",
+          "year": null,
+          "sources": [],
+          "uncertainty": null,
+          "note": "Same sources checked as for evangelical; no survey or official statistic separates Pentecostal or charismatic Christians.",
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "china-fact-1",
+          "category": "fact",
+          "title": "Christianity's long history in China",
+          "summary": "Pew Research Center notes that Christianity probably reached China in the seventh century, during the Tang dynasty, through Syriac missionaries travelling the Silk Road. It gained a wider foothold only after Jesuit missionaries arrived in the 16th century, among them the Italian Matteo Ricci, who adapted to Chinese culture.",
+          "prayerFocus": "Give thanks for centuries of Christian witness in China and pray that the gospel continues to take root in ways that are deeply at home in Chinese culture.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "china-pew-2023-christianity",
+              "locator": "Box 'History of Christianity in China'"
+            }
+          ]
+        },
+        {
+          "id": "china-church-1",
+          "category": "church",
+          "title": "Registered churches steady, clergy thinly spread",
+          "summary": "Official figures cited by Pew put legal Protestant venues at about 60,000 in 2018, little changed from 2009, served by roughly 36,000 registered clergy, while around 6,300 students graduated from official seminaries between 2013 and 2018. Officially registered Catholic venues numbered 6,440 in 2022. Many more Christians gather in unregistered meetings that these statistics do not count.",
+          "prayerFocus": "Pray for pastors and seminary graduates serving very large congregations, and for sound teaching and faithful discipleship in registered and unregistered churches alike.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2018,
+          "sources": [
+            {
+              "sourceId": "china-pew-2023-christianity",
+              "locator": "Section 'Christian houses of worship' and 'Catholic churches and relations with the Vatican'"
+            }
+          ]
+        },
+        {
+          "id": "china-church-2",
+          "category": "church",
+          "title": "House churches under pressure yet continuing to share faith",
+          "summary": "Open Doors reports a renewed crackdown on house-church activity in late 2025, including coordinated raids on a prominent network, and links it to rules effective September 2025 that restrict religious content online to state-approved channels. It also says rules barring under-18s from church activities hamper youth discipleship, while many Christians continue to share their faith and care for vulnerable members.",
+          "prayerFocus": "Pray for courage, wisdom and protection for house-church leaders, and for creative ways to disciple children and young people under current restrictions.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [
+            {
+              "sourceId": "china-opendoors-uk-2026",
+              "locator": "Sections 'How are Christians persecuted in China?' and 'What has changed in China in the past year?'"
+            }
+          ]
+        },
+        {
+          "id": "china-freedom-1",
+          "category": "freedom",
+          "title": "Registration rules, surveillance and Open Doors ranking",
+          "summary": "The U.S. State Department reported that only groups within five state-sanctioned religious associations may register and legally hold services, and described extensive surveillance of religious sites, online censorship, and restrictions on printing and distributing Bibles. Open Doors ranks China 17th on its 2026 World Watch List of countries where it assesses Christians face the most severe persecution.",
+          "prayerFocus": "Pray for genuine freedom of worship in China and for officials who shape religious policy to act with justice.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2023,
+          "sources": [
+            {
+              "sourceId": "china-state-irf-2023",
+              "locator": "Section II, Legal Framework (five associations) and Executive Summary paragraph on surveillance and religious literature"
+            },
+            {
+              "sourceId": "china-opendoors-wwl-2026",
+              "locator": "World Watch List 2026 ranking list: 17 China"
+            }
+          ]
+        },
+        {
+          "id": "china-current-1",
+          "category": "current",
+          "title": "Beijing unregistered church pastor arrested on fraud charges",
+          "summary": "The Associated Press reported in November 2026 that the founding pastor of an unregistered Beijing congregation was formally arrested on 23 October on fraud charges, after being detained during a 4 September raid involving about 100 police officers, according to his wife. She said the allegations relate to members' offerings; Beijing police and the Foreign Ministry did not respond to AP's questions.",
+          "prayerFocus": "Pray for the detained pastor, his family and congregation, and for fair treatment of church leaders facing charges linked to offerings.",
+          "scope": "place",
+          "eventDate": "2026-10-23",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "china-ap-beijing-pastor-2026",
+              "locator": "Paragraphs 1-6"
+            }
+          ]
+        },
+        {
+          "id": "china-society-1",
+          "category": "society",
+          "title": "Population falls for a fourth year as births hit record low",
+          "summary": "Official data released in January 2026 showed mainland China's population fell by 3.39 million in 2025 to about 1.405 billion, with births down to 7.92 million and deaths rising to 11.31 million. People aged over 60 made up around 23% of the population, adding pressure on pensions and family care.",
+          "prayerFocus": "Pray for families, the growing number of older people, and churches seeking to care for the elderly and support young parents.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [
+            {
+              "sourceId": "china-straitstimes-population-2026",
+              "locator": "Paragraphs 1-4 and paragraph on over-60s share"
+            }
+          ]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "AP reporting (November 2026) on the 23 October 2026 arrest of a Beijing unregistered-church pastor after a 4 September raid."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "shanghai",
+      "context": {
+        "summary": "Shanghai has hosted Catholic mission since the early 17th century and today has municipal Protestant and Catholic bodies overseeing registered churches, a regional Protestant seminary, and church-run elder care. Official church bodies emphasize the 'Sinicization' of Christianity, and the city's registered population is among the oldest in China.",
+        "sources": [
+          {
+            "sourceId": "shanghai-mzzj-catholic-overview",
+            "locator": "Paragraphs 1-2 (history from 1608)"
+          },
+          {
+            "sourceId": "shanghai-mzzj-protestant-overview",
+            "locator": "Paragraphs 2-4 (councils, East China Theological Seminary, charity)"
+          },
+          {
+            "sourceId": "shanghai-mzzj-haishang-2026",
+            "locator": "Paragraphs 1-3"
+          },
+          {
+            "sourceId": "shanghai-mzj-elderly-2025",
+            "locator": "Paragraph 1"
+          }
+        ]
+      },
+      "measures": [
+        {
+          "id": "shanghai-protestant",
+          "category": "protestant",
+          "status": "reported",
+          "value": 164000,
+          "low": null,
+          "high": null,
+          "unit": "people",
+          "definition": "Baptized Protestant believers who regularly take part in collective worship at registered Protestant venues, per the Shanghai Municipal Ethnic and Religious Affairs Bureau ('约16.4万人').",
+          "denominator": "count of baptized regular attenders at the city's 165 registered Protestant venues",
+          "geography": "Shanghai Municipality (all 16 districts)",
+          "scope": "place",
+          "year": 2025,
+          "sources": [
+            {
+              "sourceId": "shanghai-mzzj-protestant-overview",
+              "locator": "Paragraph 1 ('根据2025年统计数据')"
+            }
+          ],
+          "uncertainty": "Approximate official figure; excludes unregistered gatherings, unbaptized attenders and non-attending Protestants.",
+          "note": "Page header carries an older posting date (2021-12-31) but the text cites 2025 statistics.",
+          "derivation": null
+        },
+        {
+          "id": "shanghai-catholic",
+          "category": "catholic",
+          "status": "reported",
+          "value": 115800,
+          "low": null,
+          "high": null,
+          "unit": "people",
+          "definition": "Catholic faithful ('信教群众') counted by the officially registered Catholic Church in Shanghai, per the Municipal Ethnic and Religious Affairs Bureau.",
+          "denominator": "count associated with 111 registered churches and venues",
+          "geography": "Shanghai Municipality",
+          "scope": "place",
+          "year": 2026,
+          "sources": [
+            {
+              "sourceId": "shanghai-mzzj-catholic-overview",
+              "locator": "Paragraph 1 ('截至2026年6月30日 ... 信教群众11.58万人')"
+            }
+          ],
+          "uncertainty": "Official count; method unstated; excludes Catholics outside the registered church.",
+          "note": null,
+          "derivation": null
+        },
+        {
+          "id": "shanghai-christian",
+          "category": "christian",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "No city-level share of Christians found.",
+          "denominator": "n/a",
+          "geography": "Shanghai Municipality",
+          "scope": "place",
+          "year": null,
+          "sources": [
+            {
+              "sourceId": "shanghai-mzzj-protestant-overview",
+              "locator": "Paragraph 1"
+            },
+            {
+              "sourceId": "shanghai-mzzj-catholic-overview",
+              "locator": "Paragraph 1"
+            }
+          ],
+          "uncertainty": null,
+          "note": "Only the official Protestant (2025) and Catholic (mid-2026) counts above were found; they use different definitions and dates and cover registered churches only, so they are not summed or converted to a share. No census or survey publishes a Shanghai Christian share; the State Department notes local religious statistics are generally unclear.",
+          "derivation": null
+        },
+        {
+          "id": "shanghai-evangelical",
+          "category": "evangelical",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "No evangelical or born-again figure for Shanghai.",
+          "denominator": "n/a",
+          "geography": "Shanghai Municipality",
+          "scope": "place",
+          "year": null,
+          "sources": [],
+          "uncertainty": null,
+          "note": "Searched Shanghai religious-affairs bureau pages, Pew's China report and the State Department report; none classify evangelicals.",
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "shanghai-fact-1",
+          "category": "fact",
+          "title": "Xu Guangqi and Shanghai's first church, 1608",
+          "summary": "According to the city's religious affairs bureau, the scholar-official Xu Guangqi invited the Italian missionary Lazzaro Cattaneo to Shanghai in 1608, and the city's first church was built beside Xu's residence. Shanghai's first public Catholic church, Jingyi Tang, followed around 1640.",
+          "prayerFocus": "Give thanks for the long Christian heritage of Shanghai and pray that it inspires faithful witness in the city today.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 1608,
+          "sources": [
+            {
+              "sourceId": "shanghai-mzzj-catholic-overview",
+              "locator": "Paragraph 2"
+            }
+          ]
+        },
+        {
+          "id": "shanghai-church-1",
+          "category": "church",
+          "title": "Registered Protestant churches, seminary and elder care",
+          "summary": "Official 2025 statistics list 165 registered Protestant venues, 316 recognized clergy and about 164,000 baptized regular attenders in Shanghai. The city's Protestant councils run East China Theological Seminary, founded in 1985 to train leaders for Shanghai and four neighbouring provinces, as well as an elder-care home opened in 1999 and a charitable foundation set up in 2015.",
+          "prayerFocus": "Pray for seminary students and the 316 registered clergy shepherding large congregations, and for compassionate service to Shanghai's elderly.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [
+            {
+              "sourceId": "shanghai-mzzj-protestant-overview",
+              "locator": "Paragraphs 1-4"
+            }
+          ]
+        },
+        {
+          "id": "shanghai-church-2",
+          "category": "church",
+          "title": "Catholic diocese: 111 venues and a contested bishop transfer",
+          "summary": "Shanghai's registered Catholic Church reported 111 churches and venues, 175 clergy and about 115,800 faithful as of mid-2026. In April 2023 Chinese authorities installed Bishop Joseph Shen Bin in Shanghai without consulting the Vatican, according to the State Department; Pope Francis later recognized the appointment, ending a ten-year vacancy.",
+          "prayerFocus": "Pray for Shanghai's Catholic clergy and faithful, for unity within the diocese, and for wisdom in Church-state relations.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2023,
+          "sources": [
+            {
+              "sourceId": "shanghai-mzzj-catholic-overview",
+              "locator": "Paragraph 1"
+            },
+            {
+              "sourceId": "china-state-irf-2023",
+              "locator": "Section IV / Holy See paragraphs on Bishop Shen Bin's April 4 transfer and July 15 papal appointment"
+            }
+          ]
+        },
+        {
+          "id": "shanghai-current-1",
+          "category": "current",
+          "title": "Shanghai hosts Christian 'Sinicization' forum and HK seminar",
+          "summary": "On 16 November 2026 Shanghai's religious affairs bureau reported that the city's Protestant councils had reviewed four years of their 'Haishang Lundao' forum on Sinicization, citing 73 training sessions and calling for doctrine and church management to be further adapted. The bureau also reported that the second mainland-Hong Kong seminar on the Sinicization of Christianity was held in Shanghai, with 18 clergy and scholars speaking on urban pastoral care, leadership training and Christian art.",
+          "prayerFocus": "Pray that church leaders in Shanghai remain faithful to the gospel while serving their city, and that exchanges on urban pastoral care strengthen congregations.",
+          "scope": "place",
+          "eventDate": "2026-11-16",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "shanghai-mzzj-haishang-2026",
+              "locator": "Paragraphs 1-4"
+            },
+            {
+              "sourceId": "shanghai-mzzj-hk-seminar-2026",
+              "locator": "Paragraphs 1-5"
+            }
+          ]
+        },
+        {
+          "id": "shanghai-freedom-1",
+          "category": "freedom",
+          "title": "Unregistered gatherings and incomplete official counts",
+          "summary": "Pew Research Center cites Shanghai's Fengxian district as an example of uncertain official religious data: local officials reported in 2018 that 73 of 86 unauthorized Christian sites had been brought into the official system, yet referred to only 24 registered Christian worship sites in 2019. Nationally, only state-sanctioned congregations may legally hold services, according to the State Department.",
+          "prayerFocus": "Pray for Christians in Shanghai who meet outside registered churches, and for freedom to worship without fear.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2019,
+          "sources": [
+            {
+              "sourceId": "china-pew-2023-christianity",
+              "locator": "Section 'Christian houses of worship', paragraph on Fengxian district of Shanghai"
+            },
+            {
+              "sourceId": "china-state-irf-2023",
+              "locator": "Section II, Legal Framework"
+            }
+          ]
+        },
+        {
+          "id": "shanghai-society-1",
+          "category": "society",
+          "title": "37.6% of registered residents are aged 60 or over",
+          "summary": "Official statistics show that at the end of 2025, 5.84 million of Shanghai's 15.56 million registered (hukou) residents were 60 or older, and about 368,000 older people lived alone. In some central districts, including Hongkou and Huangpu, more than 43% of registered residents were over 60.",
+          "prayerFocus": "Pray for lonely and frail older residents of Shanghai and for churches and neighbours who care for them.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [
+            {
+              "sourceId": "shanghai-mzj-elderly-2025",
+              "locator": "Paragraphs 1-3"
+            }
+          ]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "Shanghai Municipal Ethnic and Religious Affairs Bureau reports dated 16 November 2026 on the Protestant councils' forum review and the mainland-Hong Kong seminar held in Shanghai."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "japan",
+      "context": {
+        "summary": "Japan's constitution guarantees freedom of religion, and many people take part in both Shinto and Buddhist practices, so religious bodies collectively report more adherents than the country has people. Christians are a small minority, and churches face the same rapid ageing and population decline as wider society.",
+        "sources": [
+          {
+            "sourceId": "japan-state-irf-2023",
+            "locator": "Executive Summary paragraph 1 and Section I, Religious Demography"
+          },
+          {
+            "sourceId": "japan-nippon-births-2026",
+            "locator": "Paragraphs 1-2"
+          }
+        ]
+      },
+      "measures": [
+        {
+          "id": "japan-christian-pew-2020",
+          "category": "christian",
+          "status": "reported",
+          "value": 2.2,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Pew Research Center demographic estimate of the share of the population that is Christian (all traditions).",
+          "denominator": "total population (all ages)",
+          "geography": "Japan (national)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [
+            {
+              "sourceId": "china-pew-composition-2025",
+              "locator": "Country table, Japan, 2020 row: Christians 2.2%"
+            }
+          ],
+          "uncertainty": "Modelled estimate from census/survey sources.",
+          "note": null,
+          "derivation": null
+        },
+        {
+          "id": "japan-christian-aca",
+          "category": "christian",
+          "status": "reported",
+          "value": 1872320,
+          "low": null,
+          "high": null,
+          "unit": "people",
+          "definition": "Adherents ('信者') reported to the Agency for Cultural Affairs by religious bodies classified as Christian-lineage (キリスト教系); each body defines and counts members in its own way.",
+          "denominator": "count reported by registered religious bodies",
+          "geography": "Japan (national)",
+          "scope": "place",
+          "year": 2024,
+          "sources": [
+            {
+              "sourceId": "japan-aca-religion-stats-2025",
+              "locator": "Section （信者数）, as of 31 December 2024: キリスト教系 1,872,320"
+            },
+            {
+              "sourceId": "japan-estat-religion-table3-2025",
+              "locator": "Sheet 単位教師・信者数, national total row, キリスト教系 信者数"
+            }
+          ],
+          "uncertainty": "Self-reported by organizations with no common definition; the figure rose from 1,246,742 a year earlier, showing large year-to-year volatility in reporting.",
+          "note": "The State Department cited 1.9 million Christians (1.1%) from the 2021 survey. Not a survey of individuals.",
+          "derivation": null
+        },
+        {
+          "id": "japan-catholic",
+          "category": "catholic",
+          "status": "reported",
+          "value": 0.331,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Total Catholics (lay members registered in parish rolls plus clergy, religious and seminarians; 412,958 people) as a share of population, per the Catholic Bishops' Conference of Japan.",
+          "denominator": "total population used by CBCJ (124,885,175)",
+          "geography": "Japan (all 15 Catholic dioceses)",
+          "scope": "place",
+          "year": 2024,
+          "sources": [
+            {
+              "sourceId": "japan-cbcj-statistics-2024",
+              "locator": "Table 教区別信者数, 合計/Total row for 2024"
+            }
+          ],
+          "uncertainty": "Church registry count; may include inactive members and exclude unregistered foreign Catholics.",
+          "note": "Down from 418,101 (2023).",
+          "derivation": null
+        },
+        {
+          "id": "japan-protestant",
+          "category": "protestant",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "No national Protestant total found from an opened, accountable source.",
+          "denominator": "n/a",
+          "geography": "Japan (national)",
+          "scope": "place",
+          "year": null,
+          "sources": [
+            {
+              "sourceId": "japan-uccj-statistics",
+              "locator": "2023年度教勢 table"
+            },
+            {
+              "sourceId": "japan-aca-religion-stats-2025",
+              "locator": "信者数 section"
+            }
+          ],
+          "uncertainty": null,
+          "note": "Government statistics group all Christian-lineage bodies together. The largest Protestant denomination, the United Church of Christ in Japan, reported 154,787 members in FY2023, but that covers one denomination only. Cross-denominational yearbook totals (e.g. Kirisutokyo Nenkan) were not accessible online.",
+          "derivation": null
+        },
+        {
+          "id": "japan-evangelical",
+          "category": "evangelical",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "No published evangelical or born-again share for Japan found.",
+          "denominator": "n/a",
+          "geography": "Japan (national)",
+          "scope": "place",
+          "year": null,
+          "sources": [
+            {
+              "sourceId": "japan-pew-east-asia-2024",
+              "locator": "Chapter 1, note that Christians in the Japanese sample were too few to analyze separately"
+            }
+          ],
+          "uncertainty": null,
+          "note": "Pew's 2023 East Asia survey asked Christians about evangelical identity in other places but could not report Japan because of the small Christian sample. No Japan Evangelical Association or government statistic giving an evangelical total was found.",
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "japan-fact-1",
+          "category": "fact",
+          "title": "More reported religious adherents than people",
+          "summary": "Japan's Agency for Cultural Affairs counted 178,537 religious corporations and 175 million reported adherents at the end of 2024, well above the national population. The State Department explains that many people affiliate with more than one tradition, such as Shinto and Buddhism, and that each body counts followers differently.",
+          "prayerFocus": "Pray that people who take part in many traditions may come to know Jesus Christ personally.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2024,
+          "sources": [
+            {
+              "sourceId": "japan-aca-religion-stats-2025",
+              "locator": "Opening summary: 宗教法人数 178,537; 信者数 175,054,047"
+            },
+            {
+              "sourceId": "japan-state-irf-2023",
+              "locator": "Section I, Religious Demography, paragraph 1"
+            }
+          ]
+        },
+        {
+          "id": "japan-church-1",
+          "category": "church",
+          "title": "Largest Protestant denomination shrinks, but attendance rises",
+          "summary": "The United Church of Christ in Japan reported 1,648 churches and 154,787 members at the end of FY2023, down from 1,660 churches and 158,678 members two years earlier, with serving ministers falling from 1,918 to 1,846. Over the same period average Sunday attendance rose from 35,793 to 38,869, and 874 people were baptized in FY2023.",
+          "prayerFocus": "Give thanks for new baptisms and rising attendance, and pray for small congregations that are losing members and ministers.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2023,
+          "sources": [
+            {
+              "sourceId": "japan-uccj-statistics",
+              "locator": "Table '2023年度教勢', columns 2021-2023"
+            }
+          ]
+        },
+        {
+          "id": "japan-church-2",
+          "category": "church",
+          "title": "Ageing pastors and the '2030 problem'",
+          "summary": "In a 2025 OMF article, Japanese missionary Kenji Kondo estimated that 3,000 to 5,000 churches lack a pastor or have one near retirement, that Protestant Bible colleges supply about 120 new pastors a year, and that more than 100 churches close annually. He and other leaders are urging closer cooperation between churches and fresh outreach in rural areas.",
+          "prayerFocus": "Pray for a new generation of pastors and church leaders in Japan, and for churches to cooperate rather than close.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [
+            {
+              "sourceId": "japan-omf-2030-problem",
+              "locator": "Sections 'Not enough pastors' and 'God is faithful'"
+            }
+          ]
+        },
+        {
+          "id": "japan-current-1",
+          "category": "current",
+          "title": "Catholic Bible Week held 15-22 November with a theme of peace",
+          "summary": "The Catholic Bishops' Conference of Japan announced on 28 October 2026 that its annual Bible Week would run from 15 to 22 November, themed on a prophetic text about nations no longer learning war. The observance, held since 1977, distributes a free Scripture-reading leaflet and poster to parishes, religious houses and Catholic schools nationwide.",
+          "prayerFocus": "Pray that Japanese Christians grow in love for Scripture and become peacemakers in their communities.",
+          "scope": "place",
+          "eventDate": "2026-11-15",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "japan-cbcj-bible-week-2026",
+              "locator": "Sections '聖書週間について' and '今年の聖書週間'"
+            }
+          ]
+        },
+        {
+          "id": "japan-freedom-1",
+          "category": "freedom",
+          "title": "Court-ordered dissolution of the former Unification Church",
+          "summary": "Japan's Supreme Court in June 2026 finalized a dissolution order against the Family Federation for World Peace and Unification, upholding findings that its donation solicitation was unlawful; it is the first such order based on civil-law violations. Followers may still practise their faith as a voluntary group, but liquidation is selling properties and the group says its members are bearing a heavy burden.",
+          "prayerFocus": "Pray for those harmed by coercive fundraising, for affected families, and for justice that also respects freedom of conscience.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "japan-asahi-unification-2026",
+              "locator": "Paragraphs 1-12 and section 'Liquidation procedure advances'"
+            },
+            {
+              "sourceId": "japan-state-irf-2023",
+              "locator": "Executive Summary, paragraph 2 (October 2023 dissolution request)"
+            }
+          ]
+        },
+        {
+          "id": "japan-society-1",
+          "category": "society",
+          "title": "Births fall to a record low for the tenth straight year",
+          "summary": "Health ministry data reported in June 2026 show 671,236 births in Japan in 2025, the lowest since records began in 1899, with the total fertility rate at 1.14. Deaths exceeded births by more than 900,000 for the second consecutive year.",
+          "prayerFocus": "Pray for young families, for elderly people facing isolation, and for churches seeking to serve both.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [
+            {
+              "sourceId": "japan-nippon-births-2026",
+              "locator": "Section 'Falling Fertility Rates' and table 'Japan's Demographics'"
+            }
+          ]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "Catholic Bishops' Conference of Japan notice (28 October 2026) of Bible Week, 15-22 November 2026."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "tokyo",
+      "context": {
+        "summary": "Tokyo is Japan's capital and largest urban area, where many religious bodies are headquartered and where foreign-national clergy make up a notable share of Christian ministers. It has the lowest fertility rate of any Japanese prefecture.",
+        "sources": [
+          {
+            "sourceId": "japan-estat-religion-table2-2025",
+            "locator": "Sheet キリスト教系宗教団体, row 13 東京 (teachers incl. foreign nationals)"
+          },
+          {
+            "sourceId": "japan-nippon-births-2026",
+            "locator": "Section 'Falling Fertility Rates', paragraph 2"
+          }
+        ]
+      },
+      "measures": [
+        {
+          "id": "tokyo-christian-aca",
+          "category": "christian",
+          "status": "reported",
+          "value": 878497,
+          "low": null,
+          "high": null,
+          "unit": "people",
+          "definition": "Adherents reported to the Agency for Cultural Affairs by Christian-lineage religious bodies registered in Tokyo Metropolis; each body defines members its own way.",
+          "denominator": "count reported by religious bodies located in Tokyo (not residents)",
+          "geography": "Tokyo Metropolis (prefecture), by location of reporting bodies",
+          "scope": "place",
+          "year": 2024,
+          "sources": [
+            {
+              "sourceId": "japan-estat-religion-table3-2025",
+              "locator": "Sheet 単位教師・信者数, row 13 東京, キリスト教系 信者数"
+            }
+          ],
+          "uncertainty": "High. Counts are allocated by where religious bodies are registered, not where believers live: the same table assigns Tokyo 35.4 million Buddhist adherents, far more than its population.",
+          "note": "Not a resident count and must not be converted into a share of Tokyo's population; it does not match the UN urban-area boundary.",
+          "derivation": null
+        },
+        {
+          "id": "tokyo-protestant",
+          "category": "protestant",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "No city-level Protestant share found.",
+          "denominator": "n/a",
+          "geography": "Tokyo urban area",
+          "scope": "place",
+          "year": null,
+          "sources": [
+            {
+              "sourceId": "japan-uccj-statistics",
+              "locator": "Table 教勢（教区別）, 東京 and 西東京 rows"
+            }
+          ],
+          "uncertainty": null,
+          "note": "Japan's census has no religion question; Tokyo Metropolitan statistics do not publish religion. Only single-denomination data (e.g. UCCJ Tokyo District, 32,673 members) were found, which cannot represent all Protestants.",
+          "derivation": null
+        },
+        {
+          "id": "tokyo-evangelical",
+          "category": "evangelical",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "No city-level evangelical or born-again figure found.",
+          "denominator": "n/a",
+          "geography": "Tokyo urban area",
+          "scope": "place",
+          "year": null,
+          "sources": [],
+          "uncertainty": null,
+          "note": "Searched government religious statistics, Pew's East Asia survey (Japan Christian sample too small) and denominational sources; none report evangelicals for Tokyo.",
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "tokyo-fact-1",
+          "category": "fact",
+          "title": "Kenzo Tange's St. Mary's Cathedral, rebuilt with help from Cologne",
+          "summary": "Tokyo's Catholic cathedral at Sekiguchi began as a wooden Gothic chapel in 1899 and was destroyed in the 1945 air raids. Rebuilt with support from the Archdiocese of Cologne to a design by architect Kenzo Tange, the new cathedral was dedicated on 8 December 1964 and houses a full-size replica of Michelangelo's Pieta.",
+          "prayerFocus": "Give thanks for reconciliation and partnership across nations after war, and pray that Tokyo's churches remain places of welcome.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 1964,
+          "sources": [
+            {
+              "sourceId": "tokyo-archdiocese-cathedral",
+              "locator": "Section '東京カテドラル聖マリア大聖堂の歴史'"
+            }
+          ]
+        },
+        {
+          "id": "tokyo-church-1",
+          "category": "church",
+          "title": "UCCJ Tokyo District: 242 churches, about 7,300 in Sunday worship",
+          "summary": "The United Church of Christ in Japan's Tokyo District reported 242 churches and preaching stations, 283 serving ministers and 32,673 members as of March 2024, with average Sunday morning attendance of 7,286. It is the denomination's largest district by membership, though Sunday attendance equals only about one-fifth of enrolled members.",
+          "prayerFocus": "Pray for renewed engagement among Tokyo church members and for ministers serving many small congregations.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2024,
+          "sources": [
+            {
+              "sourceId": "japan-uccj-statistics",
+              "locator": "Table '教勢（教区別）一覧 2024年3月31日現在', row 東京"
+            }
+          ]
+        },
+        {
+          "id": "tokyo-church-2",
+          "category": "church",
+          "title": "Nearly a quarter of Tokyo's Christian ministers are foreign nationals",
+          "summary": "Government religious statistics for the end of 2024 list 991 Christian-lineage groups in Tokyo Metropolis, including 872 churches, served by 2,893 recognized teachers or ministers, of whom 692 are foreign nationals. Nationally, foreign nationals are about one-tenth of Christian ministers, so Tokyo's churches are markedly international.",
+          "prayerFocus": "Pray for foreign and Japanese ministers serving together in Tokyo, and for congregations reaching both migrants and Japanese neighbours.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2024,
+          "sources": [
+            {
+              "sourceId": "japan-estat-religion-table2-2025",
+              "locator": "Sheet キリスト教系宗教団体, national total row and row 13 東京 (団体数 and 教師数 incl. 外国人)"
+            }
+          ]
+        },
+        {
+          "id": "tokyo-current-1",
+          "category": "current",
+          "title": "Catholic poverty-support festival held at Tokyo cathedral",
+          "summary": "Caritas Tokyo, the Catholic archdiocese's social-action body, scheduled a 'support festival for people in hardship' for 14 November 2026 at the Sekiguchi cathedral grounds. The programme included soup-kitchen cooking, displays by groups supporting people in poverty, a lecture on globalization and inequality, and a Mass for the World Day of the Poor.",
+          "prayerFocus": "Pray for people in Tokyo struggling with poverty and for churches and volunteers who serve them.",
+          "scope": "place",
+          "eventDate": "2026-11-14",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "tokyo-caritas-news-2026-11",
+              "locator": "Section 'インフォーメーション' and programme"
+            }
+          ]
+        },
+        {
+          "id": "tokyo-society-1",
+          "category": "society",
+          "title": "Tokyo's fertility rate below 1 for a third year",
+          "summary": "Health ministry data for 2025 show Tokyo Metropolis with Japan's lowest total fertility rate, 0.96, the third straight year below one child per woman. The national rate was 1.14, the lowest on record.",
+          "prayerFocus": "Pray for young adults and families in Tokyo facing pressures of work, housing and childcare.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [
+            {
+              "sourceId": "japan-nippon-births-2026",
+              "locator": "Section 'Falling Fertility Rates', paragraph 2"
+            }
+          ]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "Caritas Tokyo's November 2026 newsletter announcing the 14 November 2026 poverty-support festival; the event itself was announced in advance and its outcome was not independently reported."
+      },
+      "reviewedOn": "2026-12-10"
+    }
+  ],
+  "coverage": "China: identity-based survey figures (CGSS 2018, Pew 2020), a belief-based CFPS figure, official Protestant/Catholic counts (via State Dept) and an Open Doors estimate were found; no evangelical or Pentecostal figure exists. Shanghai: only official counts for registered Protestant (2025) and Catholic (2026) believers were found; no city Christian share or evangelical figure. Japan: Pew 2020 estimate, Agency for Cultural Affairs organization-reported adherents and CBCJ Catholic statistics were found; no national Protestant or evangelical totals were accessible. Tokyo: only an organization-location-based government count (not residents) exists; no resident Christian, Protestant or evangelical shares. The China State Council white paper and some China/Japan news pages were unreachable, so figures are attributed via the State Department report or other opened sources."
+}

@@ -1,0 +1,1202 @@
+{
+  "researchedOn": "2026-12-10",
+  "sources": [
+    {
+      "id": "egypt-state-irf-2023",
+      "title": "2023 Report on International Religious Freedom: Egypt",
+      "publisher": "U.S. Department of State, Office of International Religious Freedom",
+      "url": "https://www.state.gov/reports/2023-report-on-international-religious-freedom/egypt/",
+      "published": "2024-06",
+      "kind": "religious-freedom-report"
+    },
+    {
+      "id": "egypt-uscirf-2025",
+      "title": "USCIRF 2025 Annual Report: Egypt chapter",
+      "publisher": "U.S. Commission on International Religious Freedom",
+      "url": "https://www.uscirf.gov/sites/default/files/2025-04/Egypt%202025%20USCIRF%20Annual%20Report.pdf",
+      "published": "2025-03",
+      "kind": "religious-freedom-report"
+    },
+    {
+      "id": "egypt-pew-religious-composition",
+      "title": "Religious Composition by Country, 2010-2020 (interactive data table)",
+      "publisher": "Pew Research Center",
+      "url": "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/",
+      "published": "2025-06-09",
+      "kind": "survey-research"
+    },
+    {
+      "id": "egypt-opendoors-wwl-2026",
+      "title": "World Watch List 2026: Egypt (country page)",
+      "publisher": "Open Doors (South Africa)",
+      "url": "https://www.opendoors.org.za/christian-persecution/world-watch-list/egypt/",
+      "published": "2026-01",
+      "kind": "religious-freedom-report"
+    },
+    {
+      "id": "egypt-christiandaily-zaki-interview",
+      "title": "'Part of the Egyptian fabric': Egypt's evangelical leader on growth, citizenship and the next generation",
+      "publisher": "Christian Daily International",
+      "url": "https://www.christiandaily.com/news/part-of-the-egyptian-fabric-egypts-evangelical-leader-on-growth-citizenship-and-the-next-generation",
+      "published": "2026-11-12",
+      "kind": "news"
+    },
+    {
+      "id": "egypt-christiandaily-191-churches",
+      "title": "Egypt legalizes 191 churches and affiliated buildings",
+      "publisher": "Christian Daily International",
+      "url": "https://www.christiandaily.com/news/egypt-legalizes-191-churches-and-affiliated-buildings",
+      "published": "2026-06-01",
+      "kind": "news"
+    },
+    {
+      "id": "egypt-cwr-convert-lawmakers-letter",
+      "title": "U.S. lawmakers demand Egypt release Christian convert facing execution for his faith",
+      "publisher": "Catholic World Report / EWTN News",
+      "url": "https://www.catholicworldreport.com/2026/11/20/u-s-lawmakers-demand-egypt-release-christian-convert-facing-execution-for-his-faith/",
+      "published": "2026-11-20",
+      "kind": "news"
+    },
+    {
+      "id": "egypt-unhcr-registered-population-2026-05",
+      "title": "Egypt: Registered Population (Refugees and Asylum Seekers) as of 31 May 2026",
+      "publisher": "UNHCR Egypt",
+      "url": "https://www.unhcr.org/eg/sites/eg/files/2026-06/registered-population-refugees-and-asylum-seekers-as-of-31-may-2026-english.pdf",
+      "published": "2026-06",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "cairo-coptic-church-consecration-old-cairo",
+      "title": "H.H. Pope Tawadros II Consecrates the Church of St. Philopater Mercurius Abu Sefein in Ezbet Khairallah, Old Cairo, and Elevates Four Priests to the Rank of Hegumen",
+      "publisher": "Coptic Orthodox Church (official website)",
+      "url": "https://copticorthodox.church/en/2026/10/22/h-h-pope-tawadros-ii-consecrates-the-church-of-st-philopater-mercurius-abu-sefein-in-ezbet-khairallah-old-cairo-and-elevates-four-priests-to-the-rank-of-hegumen/",
+      "published": "2026-10-22",
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "cairo-coptic-studies-conference",
+      "title": "H.H. Pope Tawadros II Inaugurates the Fourth Scientific Conference of the Institute of Coptic Studies",
+      "publisher": "Coptic Orthodox Church (official website)",
+      "url": "https://copticorthodox.church/en/2026/10/08/h-h-pope-tawadros-ii-inaugurates-the-fourth-scientific-conference-of-the-institute-of-coptic-studies/",
+      "published": "2026-10-08",
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "cairo-churchleaders-kasr-el-dobara",
+      "title": "Leading the Way in the Middle East: My Visit to Kasr El Dobara in Cairo",
+      "publisher": "ChurchLeaders (Ed Stetzer)",
+      "url": "https://churchleaders.com/voices/2213292-my-visit-to-kasr-el-dobara-in-cairo.html",
+      "published": "2026-02-10",
+      "kind": "news"
+    },
+    {
+      "id": "cairo-unesco-historic-cairo",
+      "title": "Historic Cairo (World Heritage List entry 89)",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/89/",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "turkiye-state-irf-2023",
+      "title": "2023 Report on International Religious Freedom: Turkey (Türkiye)",
+      "publisher": "U.S. Department of State, Office of International Religious Freedom",
+      "url": "https://www.state.gov/reports/2023-report-on-international-religious-freedom/turkey/",
+      "published": "2024-06",
+      "kind": "religious-freedom-report"
+    },
+    {
+      "id": "turkiye-uscirf-country-brief-2026",
+      "title": "Country Brief: Turkey (Türkiye)",
+      "publisher": "U.S. Commission on International Religious Freedom",
+      "url": "https://www.uscirf.gov/sites/default/files/2026-08/2026%20Turkey%20Country%20Brief.pdf",
+      "published": "2026-08",
+      "kind": "religious-freedom-report"
+    },
+    {
+      "id": "turkiye-pew-religious-composition",
+      "title": "Religious Composition by Country, 2010-2020 (interactive data table)",
+      "publisher": "Pew Research Center",
+      "url": "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/",
+      "published": "2025-06-09",
+      "kind": "survey-research"
+    },
+    {
+      "id": "turkiye-opendoors-wwl-2026",
+      "title": "World Watch List 2026: Türkiye (country page)",
+      "publisher": "Open Doors (South Africa)",
+      "url": "https://www.opendoors.org.za/christian-persecution/world-watch-list/turkiye/",
+      "published": "2026-01",
+      "kind": "religious-freedom-report"
+    },
+    {
+      "id": "turkiye-tek-2025-report",
+      "title": "2025 Report on Human Rights Violations in the Protestant Community",
+      "publisher": "Association of Protestant Churches (TeK), Türkiye",
+      "url": "https://protestankiliseler.org/2025-report-on-human-rights-violation-report/",
+      "published": "2026",
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "turkiye-eclj-osce-statement",
+      "title": "The sharp decline of religious freedom in Turkey (OSCE intervention)",
+      "publisher": "European Centre for Law and Justice",
+      "url": "https://eclj.org/religious-freedom/osce/le-declin-de-la-liberte-religieuse-en-turquie?lng=en",
+      "published": "2026-10-14",
+      "kind": "religious-freedom-report"
+    },
+    {
+      "id": "turkiye-unesco-ephesus",
+      "title": "Ephesus (World Heritage List entry 1018)",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/1018/",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "istanbul-who-earthquake-conference",
+      "title": "Preparing for the next big one: health ministers gather in Istanbul where scientists predict a major earthquake in the coming decades",
+      "publisher": "WHO Regional Office for Europe",
+      "url": "https://www.who.int/europe/news/item/01-07-2026-preparing-for-the-next-big-one--health-ministers-gather-in-istanbul-where-scientists-predict-a-major-earthquake-in-the-coming-decades",
+      "published": "2026-07-01",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "istanbul-unesco-historic-areas",
+      "title": "Historic Areas of Istanbul (World Heritage List entry 356)",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/356/",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "istanbul-archons-patriarch-35-years",
+      "title": "Ecumenical Patriarch Glorifies God As He Reflects Upon 35 Years on the Throne of Saint Andrew",
+      "publisher": "Archons of the Ecumenical Patriarchate",
+      "url": "https://archons.org/persecution/ecumenical-patriarch-reflects-35-years/",
+      "published": "2026-10-27",
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "istanbul-vaticannews-andreasfest-2026",
+      "title": "Türkei: Unstimmigkeiten am Andreasfest",
+      "publisher": "Vatican News (German edition)",
+      "url": "https://www.vaticannews.va/de/welt/news/2026-11/orthodox-christen-patriarchen-istanbul-konflikt-moskau-kirche.html",
+      "published": "2026-11-30",
+      "kind": "news"
+    },
+    {
+      "id": "istanbul-vaticannews-mor-ephrem",
+      "title": "Türkiye: First new church in 100 years opens its doors",
+      "publisher": "Vatican News",
+      "url": "https://www.vaticannews.va/en/world/news/2023-10/turkey-first-church-syriac-orthodox-mor-st-ephrem-istanbul.html",
+      "published": "2023-10",
+      "kind": "news"
+    },
+    {
+      "id": "istanbul-turkiyetoday-halki",
+      "title": "Türkiye plans to reopen Halki seminary as university after more than 50 years",
+      "publisher": "Türkiye Today",
+      "url": "https://www.turkiyetoday.com/nation/turkiye-plans-to-reopen-halki-seminary-as-university-after-more-than-50-years-3222222",
+      "published": "2026-06-18",
+      "kind": "news"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "egypt",
+      "context": {
+        "summary": "Egypt is home to the largest Christian community in the Middle East and North Africa, overwhelmingly Coptic Orthodox, alongside Protestant (evangelical), Catholic and other churches. The constitution names Islam the state religion and recognizes only Islam, Christianity and Judaism for public worship; church building is regulated under a 2016 law, and no official census figure for religious affiliation is published, so estimates of the Christian share vary widely.",
+        "sources": [
+          {
+            "sourceId": "egypt-state-irf-2023",
+            "locator": "Section I. Religious Demography; Section II. Legal Framework"
+          },
+          {
+            "sourceId": "egypt-uscirf-2025",
+            "locator": "Background, paragraphs 1-2"
+          }
+        ]
+      },
+      "measures": [
+        {
+          "id": "egypt-christian-pew",
+          "category": "christian",
+          "status": "reported",
+          "value": 4.8,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Pew Research Center estimate of people identifying as Christian (all Christian traditions), modelled from censuses and surveys",
+          "denominator": "total population (all ages)",
+          "geography": "Egypt (national)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [
+            {
+              "sourceId": "egypt-pew-religious-composition",
+              "locator": "Data table, row 'Egypt', year 2020, column 'Christians' (4.82%)"
+            }
+          ],
+          "uncertainty": "Model-based estimate; Egypt publishes no census religion data, so Pew relies on surveys that may under-capture Christians.",
+          "note": "Much lower than estimates cited by the State Department, USCIRF and Open Doors (about 9-10 percent); shown as one of several competing estimates.",
+          "derivation": null
+        },
+        {
+          "id": "egypt-christian-opendoors",
+          "category": "christian",
+          "status": "reported",
+          "value": 8.7,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Open Doors World Watch List estimate of the Christian population (all traditions)",
+          "denominator": "total population",
+          "geography": "Egypt (national)",
+          "scope": "place",
+          "year": 2025,
+          "sources": [
+            {
+              "sourceId": "egypt-opendoors-wwl-2026",
+              "locator": "Country header, 'Christian population 10 184 000 (8.7%)'"
+            }
+          ],
+          "uncertainty": "Advocacy-organization estimate; methodology not detailed on the page.",
+          "note": "Year set to the WWL 2026 reporting period (2025).",
+          "derivation": null
+        },
+        {
+          "id": "egypt-christian-statedept",
+          "category": "christian",
+          "status": "reported",
+          "value": 10,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Approximate Christian share as estimated by 'most experts and media sources' (State Department); USCIRF says Christians are at least 10 percent",
+          "denominator": "total population",
+          "geography": "Egypt (national)",
+          "scope": "place",
+          "year": 2023,
+          "sources": [
+            {
+              "sourceId": "egypt-state-irf-2023",
+              "locator": "Section I. Religious Demography, paragraph 1"
+            },
+            {
+              "sourceId": "egypt-uscirf-2025",
+              "locator": "Background, paragraph 1 ('at least 10 percent')"
+            }
+          ],
+          "uncertainty": "Approximate attributed estimate; church sources give higher figures and survey-based models lower ones.",
+          "note": "There is no official published census breakdown by religion; treat 4.8-10 percent (and church estimates above that) as the range of competing estimates.",
+          "derivation": null
+        },
+        {
+          "id": "egypt-orthodox-copts",
+          "category": "orthodox",
+          "status": "reported",
+          "value": 15000000,
+          "low": null,
+          "high": null,
+          "unit": "people",
+          "definition": "Coptic Orthodox Christians, as estimated by Coptic Orthodox Pope Tawadros II (reported by the State Department)",
+          "denominator": "count of Copts living in Egypt",
+          "geography": "Egypt (national)",
+          "scope": "place",
+          "year": 2023,
+          "sources": [
+            {
+              "sourceId": "egypt-state-irf-2023",
+              "locator": "Section I. Religious Demography, paragraph 2 (April meeting with journalists)"
+            }
+          ],
+          "uncertainty": "Church leader's estimate, not a census count.",
+          "note": "Christian leaders also say about 90 percent of Egypt's Christians belong to the Coptic Orthodox Church.",
+          "derivation": null
+        },
+        {
+          "id": "egypt-protestant",
+          "category": "protestant",
+          "status": "reported",
+          "value": null,
+          "low": 2000000,
+          "high": 3000000,
+          "unit": "people",
+          "definition": "Members of Egypt's evangelical (Injili) Protestant community – about 19 denominations under the General Council/Protestant Community of Egypt – as estimated by its president, Rev. Dr. Andrea Zaki",
+          "denominator": "count of people in the Protestant/evangelical community",
+          "geography": "Egypt (national)",
+          "scope": "place",
+          "year": 2026,
+          "sources": [
+            {
+              "sourceId": "egypt-christiandaily-zaki-interview",
+              "locator": "Section 'Second largest church in the whole Middle East', paragraph 4"
+            }
+          ],
+          "uncertainty": "Self-estimate by the community's leadership; wide range.",
+          "note": "In Egypt 'evangelical' is the name of the Protestant community as a whole (cf. German 'evangelisch'), so this is recorded as Protestant rather than as an evangelical-tradition survey figure. The State Department says all non-Coptic Orthodox Christian communities together are under 2 percent, which is hard to reconcile with this estimate.",
+          "derivation": null
+        },
+        {
+          "id": "egypt-evangelical",
+          "category": "evangelical",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Evangelical Christians by belief/tradition (distinct from denominational Protestant membership)",
+          "denominator": "total population",
+          "geography": "Egypt (national)",
+          "scope": "place",
+          "year": null,
+          "sources": [
+            {
+              "sourceId": "egypt-christiandaily-zaki-interview",
+              "locator": "Checked: gives a community-size estimate recorded under 'protestant'"
+            },
+            {
+              "sourceId": "egypt-state-irf-2023",
+              "locator": "Checked: Section I gives no evangelical figure"
+            }
+          ],
+          "uncertainty": null,
+          "note": "Searched State Department, USCIRF, Pew and church/ministry sources; no survey measuring evangelical belief or tradition separately from Protestant denominational membership was found.",
+          "derivation": null
+        },
+        {
+          "id": "egypt-catholic",
+          "category": "catholic",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Catholics of all rites",
+          "denominator": "total population",
+          "geography": "Egypt (national)",
+          "scope": "place",
+          "year": null,
+          "sources": [
+            {
+              "sourceId": "egypt-state-irf-2023",
+              "locator": "Checked: Section I groups Catholic rites with other non-Coptic Orthodox churches (together under 2 percent)"
+            }
+          ],
+          "uncertainty": null,
+          "note": "No separate, sourced Catholic figure was found in the reports opened; only a combined 'under 2 percent' for all other Christian communities.",
+          "derivation": null
+        },
+        {
+          "id": "egypt-pentecostal-charismatic",
+          "category": "pentecostal-charismatic",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Pentecostal/charismatic Christians",
+          "denominator": "total population",
+          "geography": "Egypt (national)",
+          "scope": "place",
+          "year": null,
+          "sources": [],
+          "uncertainty": null,
+          "note": "No accessible survey or official figure distinguishing Pentecostal/charismatic Christians in Egypt was found in State Department, USCIRF, Pew or church sources reviewed.",
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "egypt-church-1",
+          "category": "church",
+          "title": "Protestant (evangelical) churches report about 25% growth over 15 years",
+          "summary": "The president of the Protestant Community of Egypt told Christian Daily International in November 2026 that local evangelical churches have grown from about 1,200 to more than 1,500 in 15 years, across some 19 denominations. He said the government has granted over 56 free plots for churches in new cities, and that a youth leadership programme has trained hundreds of 15- to 20-year-olds, with its first cohort graduating this year. He also acknowledged that local tensions still occur from time to time.",
+          "prayerFocus": "Pray for the growing evangelical congregations and the young leaders being trained, that growth would be matched by deep discipleship and good relations with neighbours.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "egypt-christiandaily-zaki-interview",
+              "locator": "Sections 'Second largest church…', 'Part of the Egyptian fabric', 'A growing church investing in the next generation'"
+            }
+          ]
+        },
+        {
+          "id": "egypt-church-2",
+          "category": "church",
+          "title": "Church legalization passes 3,800 buildings; Christian family law advances",
+          "summary": "A May 2026 government order legalized 191 more churches and church buildings, bringing the total regularized since the 2016 church-building law to 3,804, a step welcomed by Baptist and other church leaders. USCIRF earlier noted that thousands of applications were still pending and that permits can trigger local hostility. In 2026 a unified personal status (family) law for Egyptian Christians, drafted with the churches, was sent to parliament.",
+          "prayerFocus": "Pray for congregations still awaiting legal status, for peaceful acceptance of new church buildings in local communities, and for a family law that serves Christian families well.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "egypt-christiandaily-191-churches",
+              "locator": "Paragraphs 1-5"
+            },
+            {
+              "sourceId": "egypt-uscirf-2025",
+              "locator": "Key Findings, paragraphs on church permits and al-Kom al-Ahmar violence"
+            }
+          ]
+        },
+        {
+          "id": "egypt-current-1",
+          "category": "current",
+          "title": "U.S. lawmakers urge release of detained convert facing severe sentence",
+          "summary": "On 19 November 2026 a group of U.S. lawmakers wrote to Egypt's president seeking the release of a man who converted from Islam to Christianity and has been detained since July 2025 on blasphemy and terrorism-related charges. Reports say prosecutors sought the maximum penalty, with a hearing set for 8 December. USCIRF and rights groups say the case concerns his peaceful expression of faith; the outcome had not been reported in the sources reviewed.",
+          "prayerFocus": "Pray for justice, protection and endurance for converts facing prosecution, and for authorities to uphold freedom of belief.",
+          "scope": "place",
+          "eventDate": "2026-11-19",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "egypt-cwr-convert-lawmakers-letter",
+              "locator": "Paragraphs 1-6 and USCIRF summary paragraphs"
+            }
+          ]
+        },
+        {
+          "id": "egypt-freedom-1",
+          "category": "freedom",
+          "title": "Blasphemy law and pressure on converts remain key concerns",
+          "summary": "USCIRF recommended Egypt for its Special Watch List, citing enforcement of the blasphemy article of the penal code, abuses against detained converts, and mob attacks in parts of Upper Egypt. Open Doors ranks Egypt 42nd on its 2026 World Watch List and reports that most violations occur at community level, mainly in rural Upper Egypt, while converts from Islam face strong family and security-service pressure and cannot change their official religion.",
+          "prayerFocus": "Pray for Christians in Upper Egypt villages and for converts living under family and official pressure, and for fair, even-handed law enforcement.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [
+            {
+              "sourceId": "egypt-uscirf-2025",
+              "locator": "Key Findings, paragraphs 1-3"
+            },
+            {
+              "sourceId": "egypt-opendoors-wwl-2026",
+              "locator": "Section '42 Egypt', paragraphs 1-3"
+            }
+          ]
+        },
+        {
+          "id": "egypt-society-1",
+          "category": "society",
+          "title": "Over 1.1 million refugees registered, mostly from Sudan",
+          "summary": "UNHCR records about 1.1 million registered refugees and asylum-seekers in Egypt as of 31 May 2026, roughly 77 percent of them Sudanese who fled the war, with Syrians the next largest group. About 73 percent are women and children, and nearly a fifth have specific needs such as disability or being children at risk.",
+          "prayerFocus": "Pray for Sudanese and other refugees rebuilding life in Egypt, and for churches and agencies serving them with practical care.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "egypt-unhcr-registered-population-2026-05",
+              "locator": "Page 1 headline totals, nationality breakdown and specific-needs panel"
+            }
+          ]
+        },
+        {
+          "id": "egypt-fact-1",
+          "category": "fact",
+          "title": "The Holy Family Trail links some 25 historic sites",
+          "summary": "Egyptian tradition holds that the infant Jesus, Mary and Joseph travelled through Egypt, and the state has promoted a Holy Family Trail of about 25 stops. One example is the cave site at Jebel al-Tayr in Minya, with its 4th-century church and monastery. Government agencies have continued work to revive the trail as a heritage route.",
+          "prayerFocus": "Give thanks for Egypt's ancient Christian heritage and pray that it would point visitors and residents alike to living faith.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2023,
+          "sources": [
+            {
+              "sourceId": "egypt-state-irf-2023",
+              "locator": "Section IV. U.S. Government Policy and Engagement, paragraph on Minya visit"
+            },
+            {
+              "sourceId": "egypt-uscirf-2025",
+              "locator": "Key Findings, paragraph on Holy Family Trail"
+            }
+          ]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "Recent reporting: U.S. lawmakers' 19 November 2026 letter on a detained convert's case; November 2026 interview on evangelical church growth."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "cairo",
+      "context": {
+        "summary": "Greater Cairo is the seat of the Coptic Orthodox Patriarchate and of Egypt's main Protestant and Catholic institutions, and its historic core is one of the world's oldest Islamic cities. The metropolis also hosts most of Egypt's large refugee population.",
+        "sources": [
+          {
+            "sourceId": "cairo-coptic-studies-conference",
+            "locator": "Paragraph 1 (St. Mark's Cathedral, Anba Rouis, Cairo)"
+          },
+          {
+            "sourceId": "cairo-unesco-historic-cairo",
+            "locator": "Description"
+          },
+          {
+            "sourceId": "egypt-unhcr-registered-population-2026-05",
+            "locator": "Governorate map: Giza and Cairo totals"
+          }
+        ]
+      },
+      "measures": [
+        {
+          "id": "cairo-christian",
+          "category": "christian",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Christians in Greater Cairo",
+          "denominator": "city/metro population",
+          "geography": "Greater Cairo (Al-Qahirah urban area)",
+          "scope": "place",
+          "year": null,
+          "sources": [
+            {
+              "sourceId": "egypt-state-irf-2023",
+              "locator": "Checked: Section I gives national estimates only and notes Christians reside throughout the country"
+            }
+          ],
+          "uncertainty": null,
+          "note": "Egypt publishes no census religion data at any level; no survey with a defensible Cairo-specific Christian share was found. National percentages are not applied to the city.",
+          "derivation": null
+        },
+        {
+          "id": "cairo-protestant",
+          "category": "protestant",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Protestant/evangelical Christians in Greater Cairo",
+          "denominator": "city/metro population",
+          "geography": "Greater Cairo (Al-Qahirah urban area)",
+          "scope": "place",
+          "year": null,
+          "sources": [
+            {
+              "sourceId": "cairo-churchleaders-kasr-el-dobara",
+              "locator": "Checked: gives attendance of one congregation only"
+            }
+          ],
+          "uncertainty": null,
+          "note": "No city-level Protestant or evangelical count found; the only figures are for single congregations (e.g. about 12,000 weekly attendees at one church), which cannot represent the city.",
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "cairo-church-1",
+          "category": "church",
+          "title": "A Cairo evangelical church draws about 12,000 worshippers weekly",
+          "summary": "Ed Stetzer, writing in ChurchLeaders, reports that Kasr El Dobara Evangelical Church in central Cairo hosts about 12,000 people across nine weekly services and describes it as the largest congregation in the Arabic-speaking world. It broadcasts across the region, gives a share of its income to mission, and is planting churches among marginalized communities in Upper Egypt.",
+          "prayerFocus": "Pray for Cairo's large evangelical congregations to keep making disciples and to support smaller churches across Egypt and the region.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "cairo-churchleaders-kasr-el-dobara",
+              "locator": "Opening paragraphs and section 'The Amazing Story of Kasr El Dobara'"
+            }
+          ]
+        },
+        {
+          "id": "cairo-church-2",
+          "category": "church",
+          "title": "Christian ministries serve poor neighbourhoods of Cairo",
+          "summary": "Think and Do, a ministry of the Evangelical Fellowship of Egypt, began in Upper Egypt villages and expanded into poor areas of Cairo, offering support to vulnerable women, micro-loans and vocational training alongside spiritual care. A youth leadership programme run with the fellowship draws students from Cairo among other regions.",
+          "prayerFocus": "Pray for church-based workers serving Cairo's poorer districts and for young Christians being trained as leaders.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "egypt-christiandaily-zaki-interview",
+              "locator": "Sections 'Serving the wider community' and 'A growing church investing in the next generation'"
+            }
+          ]
+        },
+        {
+          "id": "cairo-current-1",
+          "category": "current",
+          "title": "New Coptic church consecrated in Old Cairo",
+          "summary": "On 22 October 2026 Coptic Orthodox Pope Tawadros II consecrated five altars of a newly built church in Ezbet Khairallah, Old Cairo, with nine bishops present, and raised four local priests to the rank of hegumen. The local bishop said it is the sixth church in the Old Cairo district.",
+          "prayerFocus": "Pray for the new congregation in Old Cairo and its priests as they serve their neighbourhood.",
+          "scope": "place",
+          "eventDate": "2026-10-22",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "cairo-coptic-church-consecration-old-cairo",
+              "locator": "Paragraphs 1-6"
+            }
+          ]
+        },
+        {
+          "id": "cairo-current-2",
+          "category": "current",
+          "title": "Coptic Studies conference held at St. Mark's Cathedral",
+          "summary": "On 8 October 2026 the Institute of Coptic Studies opened its fourth international scientific conference at St. Mark's Cathedral in Cairo, on Coptic identity, with former ministers and academics attending. Speakers framed Coptic heritage as a core part of Egyptian national identity, and the Pope cited the church-building law and the President's annual Christmas visit as signs of equal citizenship.",
+          "prayerFocus": "Pray that Coptic scholarship and heritage work in Cairo would strengthen both faith and mutual respect among Egyptians.",
+          "scope": "place",
+          "eventDate": "2026-10-08",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "cairo-coptic-studies-conference",
+              "locator": "Paragraphs 1-5 and headline quotes"
+            }
+          ]
+        },
+        {
+          "id": "cairo-society-1",
+          "category": "society",
+          "title": "Giza and Cairo host about 900,000 registered refugees",
+          "summary": "UNHCR data for 31 May 2026 show about 574,000 registered refugees and asylum-seekers in Giza governorate and 323,000 in Cairo governorate, together around four-fifths of Egypt's 1.1 million total. Most are Sudanese who fled the war, and UNHCR's main registration office is in Greater Cairo.",
+          "prayerFocus": "Pray for refugee families in Greater Cairo and for Cairo churches and agencies providing shelter, schooling and care.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "egypt-unhcr-registered-population-2026-05",
+              "locator": "Governorate map figures (Giza 573,515; Cairo 323,249) and headline total"
+            }
+          ]
+        },
+        {
+          "id": "cairo-fact-1",
+          "category": "fact",
+          "title": "Historic Cairo is a UNESCO World Heritage site",
+          "summary": "Within the modern metropolis lies Historic Cairo, founded in the 10th century and described by UNESCO as one of the world's oldest Islamic cities. Its mosques, madrasas, bathhouses and fountains reflect a golden age in the 14th century.",
+          "prayerFocus": "Pray for the people who live and work among Cairo's historic quarters, and for Christians there to be good neighbours.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "cairo-unesco-historic-cairo",
+              "locator": "Description (English)"
+            }
+          ]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "Coptic Orthodox Church reports of a church consecration in Old Cairo (22 Oct 2026) and a Coptic Studies conference at St. Mark's Cathedral (8 Oct 2026)."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "turkiye",
+      "context": {
+        "summary": "Türkiye is officially secular, but the state oversees Islam through the Diyanet and other faiths through foundations law; no religious community can hold legal personality. Its small Christian population includes historic Armenian, Greek and Syriac communities, a few hundred Protestant fellowships, and newer arrivals, and the country hosts one of the world's largest refugee populations.",
+        "sources": [
+          {
+            "sourceId": "turkiye-uscirf-country-brief-2026",
+            "locator": "Background; Bureaucracy and Religious Autonomy; Refugees and Asylum Seekers"
+          },
+          {
+            "sourceId": "turkiye-state-irf-2023",
+            "locator": "Section I. Religious Demography"
+          }
+        ]
+      },
+      "measures": [
+        {
+          "id": "turkiye-christian-pew",
+          "category": "christian",
+          "status": "reported",
+          "value": 0.14,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Pew Research Center estimate of people identifying as Christian (all traditions)",
+          "denominator": "total population (all ages)",
+          "geography": "Türkiye (national)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [
+            {
+              "sourceId": "turkiye-pew-religious-composition",
+              "locator": "Data table, row 'Turkey', year 2020, column 'Christians' (0.136%)"
+            }
+          ],
+          "uncertainty": "Model-based estimate; very small shares are imprecise.",
+          "note": "Lower than Open Doors' estimate; recent migration (e.g. Russians and Ukrainians) may not be reflected.",
+          "derivation": null
+        },
+        {
+          "id": "turkiye-christian-opendoors",
+          "category": "christian",
+          "status": "reported",
+          "value": 0.3,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Open Doors World Watch List estimate of the Christian population (all traditions, including foreign residents)",
+          "denominator": "total population",
+          "geography": "Türkiye (national)",
+          "scope": "place",
+          "year": 2025,
+          "sources": [
+            {
+              "sourceId": "turkiye-opendoors-wwl-2026",
+              "locator": "Country header, 'Christian population 251 000 (0.3%)'"
+            }
+          ],
+          "uncertainty": "Advocacy-organization estimate; methodology not detailed on page.",
+          "note": "Year set to the WWL 2026 reporting period (2025).",
+          "derivation": null
+        },
+        {
+          "id": "turkiye-protestant",
+          "category": "protestant",
+          "status": "reported",
+          "value": null,
+          "low": 7000,
+          "high": 10000,
+          "unit": "people",
+          "definition": "'Protestants and evangelical Christians' (combined estimate reported by the State Department)",
+          "denominator": "count of people",
+          "geography": "Türkiye (national)",
+          "scope": "place",
+          "year": 2023,
+          "sources": [
+            {
+              "sourceId": "turkiye-state-irf-2023",
+              "locator": "Section I. Religious Demography, paragraph 3"
+            }
+          ],
+          "uncertainty": "Rough estimate; the Association of Protestant Churches (TeK) does not publish a membership count in its 2025 report.",
+          "note": "TeK counts about 217 Protestant churches/fellowships (2025), mostly in Istanbul, Ankara and Izmir.",
+          "derivation": null
+        },
+        {
+          "id": "turkiye-catholic",
+          "category": "catholic",
+          "status": "reported",
+          "value": 25000,
+          "low": null,
+          "high": null,
+          "unit": "people",
+          "definition": "Roman Catholics (self-reported by the community; includes migrants from African countries and the Philippines)",
+          "denominator": "count of people",
+          "geography": "Türkiye (national)",
+          "scope": "place",
+          "year": 2023,
+          "sources": [
+            {
+              "sourceId": "turkiye-state-irf-2023",
+              "locator": "Section I. Religious Demography, paragraph 2"
+            }
+          ],
+          "uncertainty": "Community self-estimate.",
+          "note": "Excludes Armenian Catholics (2,000-3,500) and Chaldean Christians (under 3,000), listed separately in the same source.",
+          "derivation": null
+        },
+        {
+          "id": "turkiye-orthodox",
+          "category": "orthodox",
+          "status": "reported",
+          "value": 200000,
+          "low": null,
+          "high": null,
+          "unit": "people",
+          "definition": "Eastern Orthodox Christians, including recent Russian and Ukrainian arrivals (media estimate reported by the State Department)",
+          "denominator": "count of people",
+          "geography": "Türkiye (national)",
+          "scope": "place",
+          "year": 2023,
+          "sources": [
+            {
+              "sourceId": "turkiye-state-irf-2023",
+              "locator": "Section I. Religious Demography, paragraph 2 ('more than 200,000')"
+            }
+          ],
+          "uncertainty": "Media estimate driven by migration; fluctuates.",
+          "note": "Media estimate of more than 200,000. Ethnically Greek Orthodox are fewer than 2,500. Oriental Orthodox are additional: about 90,000 Armenian Apostolic and 25,000 Syriac Orthodox (self-reported, same source).",
+          "derivation": null
+        },
+        {
+          "id": "turkiye-evangelical",
+          "category": "evangelical",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "people",
+          "definition": "Evangelical Christians as a distinct category",
+          "denominator": "count of people",
+          "geography": "Türkiye (national)",
+          "scope": "place",
+          "year": null,
+          "sources": [
+            {
+              "sourceId": "turkiye-state-irf-2023",
+              "locator": "Checked: Section I combines 'Protestants and evangelical Christians'"
+            },
+            {
+              "sourceId": "turkiye-tek-2025-report",
+              "locator": "Checked: counts congregations, not people"
+            }
+          ],
+          "uncertainty": null,
+          "note": "No separate evangelical figure found; the only estimate combines Protestants and evangelicals (recorded under 'protestant').",
+          "derivation": null
+        },
+        {
+          "id": "turkiye-pentecostal-charismatic",
+          "category": "pentecostal-charismatic",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "people",
+          "definition": "Pentecostal/charismatic Christians",
+          "denominator": "count of people",
+          "geography": "Türkiye (national)",
+          "scope": "place",
+          "year": null,
+          "sources": [],
+          "uncertainty": null,
+          "note": "No figure found in State Department, USCIRF, Pew, Open Doors or TeK sources reviewed.",
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "turkiye-church-1",
+          "category": "church",
+          "title": "About 217 Protestant fellowships, many meeting in rented space",
+          "summary": "The Association of Protestant Churches (TeK) counts about 217 Protestant churches and fellowships in 2025, three more than the previous year, mostly in Istanbul, Ankara and Izmir. Of these, 144 have some legal standing through foundations or associations; 115 rent public premises and 32 meet in homes. TeK reports that steep rent rises and inflation put some congregations at risk of closing.",
+          "prayerFocus": "Pray for Türkiye's small Protestant congregations to be sustained financially and to grow in faith and unity.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [
+            {
+              "sourceId": "turkiye-tek-2025-report",
+              "locator": "Background, paragraphs 3-6; Summary bullet on rents"
+            }
+          ]
+        },
+        {
+          "id": "turkiye-church-2",
+          "category": "church",
+          "title": "Churches train leaders informally amid clergy shortage",
+          "summary": "Protestants still cannot run a seminary within Türkiye's education system, so they raise leaders through apprenticeship within congregations, TeK reports. Since 2019, 178 foreign church workers – about 380 people with families – have been given entry or security codes forcing them to leave, which USCIRF says deepens leadership shortages, especially for Turkish Protestants.",
+          "prayerFocus": "Pray for Turkish pastors and lay leaders carrying more responsibility, and for sound, locally rooted leadership training.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [
+            {
+              "sourceId": "turkiye-tek-2025-report",
+              "locator": "Summary bullets; section on foreign church workers (coded individuals table 2019-2025)"
+            },
+            {
+              "sourceId": "turkiye-uscirf-country-brief-2026",
+              "locator": "Section 'Foreign Christian Clergy'"
+            }
+          ]
+        },
+        {
+          "id": "turkiye-current-1",
+          "category": "current",
+          "title": "OSCE meeting hears concerns on Christians' legal status in Türkiye",
+          "summary": "At an OSCE human-dimension session on 14 October 2026, the European Centre for Law and Justice said nearly 200 foreign Protestants had been targeted by security codes and that dozens of cases are now before the European Court of Human Rights. It also cited a May 2026 European Court ruling against Türkiye over Greek Orthodox priests serving on foundation boards, and a dispute over an Armenian foundation's property.",
+          "prayerFocus": "Pray for just outcomes in pending court cases and for families affected by deportation or entry bans.",
+          "scope": "place",
+          "eventDate": "2026-10-14",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "turkiye-eclj-osce-statement",
+              "locator": "Statement text, paragraphs 2-5"
+            }
+          ]
+        },
+        {
+          "id": "turkiye-freedom-1",
+          "category": "freedom",
+          "title": "Watch lists cite legal and registration barriers",
+          "summary": "USCIRF's August 2026 brief says no religious community in Türkiye can obtain legal personality, Protestants face zoning and registration hurdles for places of worship, and Iranian Christian converts wait years for asylum decisions. Open Doors ranks Türkiye 41st on its 2026 World Watch List, citing social pressure on converts from Islam, while noting that many Turkish Christians worship openly.",
+          "prayerFocus": "Pray for converts facing family rejection, for Christian refugees awaiting decisions, and for fair treatment of all faith communities.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "turkiye-uscirf-country-brief-2026",
+              "locator": "Bureaucracy and Religious Autonomy; Refugees and Asylum Seekers"
+            },
+            {
+              "sourceId": "turkiye-opendoors-wwl-2026",
+              "locator": "Section '41 Türkiye', paragraphs 1-3"
+            }
+          ]
+        },
+        {
+          "id": "turkiye-society-1",
+          "category": "society",
+          "title": "Recovery continues from the 2023 earthquakes",
+          "summary": "The February 2023 earthquakes in southern Türkiye killed 53,697 people, injured over 107,000 and forced more than 3.5 million to evacuate, according to official figures cited by WHO. WHO notes that mental-health and rehabilitation needs persist for years after such disasters, and that a large earthquake is also expected near Istanbul in coming decades.",
+          "prayerFocus": "Pray for survivors still rebuilding homes and lives in the south, and for churches and neighbours offering long-term care.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2023,
+          "sources": [
+            {
+              "sourceId": "istanbul-who-earthquake-conference",
+              "locator": "Section 'Lessons from Türkiye', paragraphs 1-2"
+            }
+          ]
+        },
+        {
+          "id": "turkiye-fact-1",
+          "category": "fact",
+          "title": "Ephesus: Roman port city and early pilgrimage site",
+          "summary": "The UNESCO-listed ancient city of Ephesus on Türkiye's Aegean coast preserves grand Roman monuments such as the Library of Celsus and the Great Theatre. Nearby, the House of the Virgin Mary chapel has drawn Christian pilgrims since the 5th century.",
+          "prayerFocus": "Give thanks for the deep Christian history of Anatolia and pray for living congregations in Türkiye today.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "turkiye-unesco-ephesus",
+              "locator": "Description (English)"
+            }
+          ]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "ECLJ statement to an OSCE session on 14 October 2026; see also Istanbul profile for October-November 2026 Orthodox church events."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "istanbul",
+      "context": {
+        "summary": "Istanbul, straddling the Bosphorus, is home to the Ecumenical Patriarchate and to Türkiye's main Armenian, Greek and Syriac Christian communities, as well as many Protestant fellowships. It is a city of more than 15 million people that sits near one of the world's most active fault lines.",
+        "sources": [
+          {
+            "sourceId": "istanbul-archons-patriarch-35-years",
+            "locator": "Paragraphs 1-5"
+          },
+          {
+            "sourceId": "turkiye-state-irf-2023",
+            "locator": "Section I: non-Muslim groups mostly concentrated in Istanbul"
+          },
+          {
+            "sourceId": "istanbul-who-earthquake-conference",
+            "locator": "Section 'Earthquake-prone region'"
+          }
+        ]
+      },
+      "measures": [
+        {
+          "id": "istanbul-christian",
+          "category": "christian",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Christians in Istanbul",
+          "denominator": "city population",
+          "geography": "Istanbul",
+          "scope": "place",
+          "year": null,
+          "sources": [
+            {
+              "sourceId": "turkiye-state-irf-2023",
+              "locator": "Checked: Section I says non-Muslim groups are concentrated in Istanbul but gives only national figures"
+            }
+          ],
+          "uncertainty": null,
+          "note": "Türkiye's census does not record religion; no survey or official figure for Istanbul's total Christian population was found. Only community estimates for individual churches exist.",
+          "derivation": null
+        },
+        {
+          "id": "istanbul-protestant",
+          "category": "protestant",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "people",
+          "definition": "Protestant/evangelical Christians in Istanbul",
+          "denominator": "count of people",
+          "geography": "Istanbul",
+          "scope": "place",
+          "year": null,
+          "sources": [
+            {
+              "sourceId": "turkiye-tek-2025-report",
+              "locator": "Checked: Background states most fellowships are in Istanbul, Ankara and Izmir, with no city count"
+            }
+          ],
+          "uncertainty": null,
+          "note": "TeK publishes national congregation counts only; no Istanbul membership figure found.",
+          "derivation": null
+        },
+        {
+          "id": "istanbul-syriac-orthodox",
+          "category": "orthodox",
+          "status": "reported",
+          "value": 20000,
+          "low": null,
+          "high": null,
+          "unit": "people",
+          "definition": "Syriac Orthodox Christians in Istanbul, as estimated by community sources quoted by Vatican News",
+          "denominator": "count of Syriac Orthodox residents",
+          "geography": "Istanbul (metropolis)",
+          "scope": "place",
+          "year": 2023,
+          "sources": [
+            {
+              "sourceId": "istanbul-vaticannews-mor-ephrem",
+              "locator": "Paragraph after Metropolitan Cetin quote ('Around 20,000 Syriac Orthodox live in the metropolis')"
+            }
+          ],
+          "uncertainty": "Approximate community estimate.",
+          "note": "Covers one Oriental Orthodox community only; not a total for Orthodox or Christian residents of Istanbul.",
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "istanbul-church-1",
+          "category": "church",
+          "title": "Ecumenical Patriarch marks 35 years at the Phanar",
+          "summary": "On 21-22 October 2026 clergy and guests from around the world gathered in Istanbul to mark 35 years since Bartholomew's enthronement as Ecumenical Patriarch, the longest tenure in the see's history. He thanked Istanbul's small Greek Orthodox community for standing with the Patriarchate through calm and turbulent times.",
+          "prayerFocus": "Pray for the Ecumenical Patriarchate and Istanbul's small Greek Orthodox community as they sustain worship and witness in the city.",
+          "scope": "place",
+          "eventDate": "2026-10-22",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "istanbul-archons-patriarch-35-years",
+              "locator": "Photo caption and paragraphs 1-5"
+            }
+          ]
+        },
+        {
+          "id": "istanbul-church-2",
+          "category": "church",
+          "title": "Syriac Orthodox opened the Republic's first newly built church",
+          "summary": "In October 2023 the Syriac Orthodox Church of Mor Ephrem opened in Istanbul, reported as the first Christian place of worship built since the Republic's founding in 1923. Community leaders said about 20,000 Syriac Orthodox live in the city and previously had only one church, often borrowing other communities' buildings.",
+          "prayerFocus": "Pray for Istanbul's Syriac Orthodox families and for their congregations to flourish in their new church home.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2023,
+          "sources": [
+            {
+              "sourceId": "istanbul-vaticannews-mor-ephrem",
+              "locator": "Paragraphs 1-6"
+            }
+          ]
+        },
+        {
+          "id": "istanbul-church-3",
+          "category": "church",
+          "title": "Istanbul is a hub for Türkiye's Protestant fellowships",
+          "summary": "Most of Türkiye's roughly 217 Protestant fellowships are in Istanbul, Ankara and Izmir, according to TeK. Its 2025 report records threatening phone calls to churches in several cities including Istanbul, and an official audit of a church association in Istanbul that disrupted its meetings.",
+          "prayerFocus": "Pray for Istanbul's Protestant congregations to be secure, to keep meeting freely, and to grow in witness across the city.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [
+            {
+              "sourceId": "turkiye-tek-2025-report",
+              "locator": "Background paragraph 3; Hate crimes section (threat calls); section on interference with worship (Beylikdüzü)"
+            }
+          ]
+        },
+        {
+          "id": "istanbul-current-1",
+          "category": "current",
+          "title": "Patriarchal gathering on St Andrew's Day exposes Orthodox divisions",
+          "summary": "Ecumenical Patriarch Bartholomew had invited the patriarchs of Alexandria, Antioch and Jerusalem to Istanbul for the 30 November 2026 feast of St Andrew. Vatican News reported that only Alexandria's patriarch took part fully: Antioch's did not come, and Jerusalem's attended but declined to celebrate jointly, reflecting wider tensions with Moscow over Ukraine.",
+          "prayerFocus": "Pray for reconciliation and unity among Orthodox churches, and for the Christians of Istanbul caught up in these divisions.",
+          "scope": "place",
+          "eventDate": "2026-11-30",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "istanbul-vaticannews-andreasfest-2026",
+              "locator": "Paragraphs 1-4 (German)"
+            }
+          ]
+        },
+        {
+          "id": "istanbul-freedom-1",
+          "category": "freedom",
+          "title": "Halki seminary, closed since 1971, moves toward reopening",
+          "summary": "The Halki theological school on Heybeliada, an island in Istanbul's Princes' Islands, was closed under a 1971 law on private higher education. In June 2026 Türkiye Today reported that the government planned to reopen it as a state-supervised university, though USCIRF noted in August 2026 that it had not yet reopened. Its closure has forced the Patriarchate to train clergy abroad.",
+          "prayerFocus": "Pray that Halki would reopen and that Orthodox clergy could be trained freely in Istanbul.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "istanbul-turkiyetoday-halki",
+              "locator": "Paragraphs 1-3 and section 'A seminary at the center of Orthodox Christianity'"
+            },
+            {
+              "sourceId": "turkiye-uscirf-country-brief-2026",
+              "locator": "Bureaucracy and Religious Autonomy, paragraph on Halki"
+            }
+          ]
+        },
+        {
+          "id": "istanbul-society-1",
+          "category": "society",
+          "title": "Major earthquake risk for a city of 15 million",
+          "summary": "WHO notes that the North Anatolian Fault runs south of Istanbul, and scientific estimates cited by WHO put the chance of a magnitude 7 or greater quake affecting the city in coming decades at about 40-60 percent. Many residents live and receive care in buildings that might not withstand such an event.",
+          "prayerFocus": "Pray for earthquake preparedness in Istanbul, for safer homes and hospitals, and for churches ready to serve neighbours in a crisis.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "istanbul-who-earthquake-conference",
+              "locator": "Section 'Earthquake-prone region'; Kluge quote"
+            }
+          ]
+        },
+        {
+          "id": "istanbul-fact-1",
+          "category": "fact",
+          "title": "Over 2,000 years at the crossroads of continents",
+          "summary": "UNESCO's Historic Areas of Istanbul include the Hippodrome of Constantine, the 6th-century Hagia Sophia and the 16th-century Süleymaniye Mosque. UNESCO notes the city's strategic position on the Bosphorus between the Balkans and Anatolia and between the Black Sea and the Mediterranean.",
+          "prayerFocus": "Give thanks for Istanbul's long Christian history and pray for its many communities today.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "istanbul-unesco-historic-areas",
+              "locator": "Description (English)"
+            }
+          ]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "Ecumenical Patriarch's 35th anniversary events (21-22 Oct 2026) and St Andrew's Day gathering (30 Nov 2026)."
+      },
+      "reviewedOn": "2026-12-10"
+    }
+  ],
+  "coverage": "Egypt has no official religion statistics; Christian share is given as attributed competing estimates (Pew 4.8% for 2020; Open Doors 8.7%; State Department/USCIRF about 10%), plus a Coptic Orthodox leader's 15 million and a Protestant leader's 2-3 million estimate. Türkiye figures are tiny and community-sourced (Pew 0.14%, Open Doors 0.3%; Protestants/evangelicals 7,000-10,000; Catholic and Orthodox counts via the State Department 2023 report, the latest available). Evangelical (as distinct from Protestant), Pentecostal/charismatic and Egyptian Catholic figures were unavailable. Neither Cairo nor Istanbul has defensible city-level Christian or Protestant figures; only a Syriac Orthodox community estimate for Istanbul was found."
+}

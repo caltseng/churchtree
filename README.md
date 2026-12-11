@@ -10,6 +10,7 @@ or login required.
 | Page | Route | Current experience |
 | --- | --- | --- |
 | Home | `/` | Tile-based inventory of the available explorations |
+| Prayer globe | `/prayer-globe/` | Spinning, zoomable globe of the 20 most populous countries and their largest cities; sourced briefings in World overview or Christian prayer mode ([maintainer notes](docs/prayer-globe.md)) |
 | Word Made Fire | `/word-made-fire/` | Black-and-orange song catalog, combined Bible-reference/style filters, one shared audio player and Suno source links |
 | Church History | `/church-history/` | Connected branch overview, compact lineage, vertical and horizontal timelines, search, sourced profiles, ancestry and successor navigation |
 | Church in China | `/china-history/` | Sourced chronology, 635-2024; Era navigator, reading chapters, timelines, search and evidence details |

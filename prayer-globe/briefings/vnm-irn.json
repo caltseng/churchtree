@@ -1,0 +1,1151 @@
+{
+  "researchedOn": "2026-12-10",
+  "sources": [
+    {
+      "id": "vietnam-census-2019-completed-results",
+      "title": "Completed Results of the 2019 Viet Nam Population and Housing Census",
+      "publisher": "General Statistics Office of Viet Nam (National Statistics Office)",
+      "url": "https://www.nso.gov.vn/wp-content/uploads/2019/12/Ket-qua-toan-bo-Tong-dieu-tra-dan-so-va-nha-o-2019.pdf",
+      "published": "2020-11",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "vietnam-state-irf-2023",
+      "title": "2023 Report on International Religious Freedom: Vietnam",
+      "publisher": "U.S. Department of State",
+      "url": "https://www.state.gov/reports/2023-report-on-international-religious-freedom/vietnam/",
+      "published": "2024-06-26",
+      "kind": "religious-freedom-report"
+    },
+    {
+      "id": "vietnam-uscirf-country-brief-2026",
+      "title": "Country Brief: Vietnam",
+      "publisher": "U.S. Commission on International Religious Freedom",
+      "url": "https://www.uscirf.gov/sites/default/files/2026-09/2026%20Vietnam%20Country%20Brief.pdf",
+      "published": "2026-09",
+      "kind": "religious-freedom-report"
+    },
+    {
+      "id": "vietnam-uscirf-ar-2026",
+      "title": "USCIRF 2026 Annual Report: Vietnam chapter",
+      "publisher": "U.S. Commission on International Religious Freedom",
+      "url": "https://www.uscirf.gov/sites/default/files/2026-03/USCIRF%202026%20Annual%20Report%20Vietnam.pdf",
+      "published": "2026-03",
+      "kind": "religious-freedom-report"
+    },
+    {
+      "id": "vietnam-vaticannews-catholic-stats-2025",
+      "title": "Cái nhìn tổng quát về Giáo hội Việt Nam qua số liệu thống kê năm 2025",
+      "publisher": "Vatican News (Vietnamese service)",
+      "url": "https://www.vaticannews.va/vi/church/news/2026-04/giao-hoi-viet-nam-qua-so-lieu-thong-ke-nam-2025.html",
+      "published": "2026-04-18",
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "vietnam-btgcp-ecvn-south-council-2026",
+      "title": "Trưởng ban Ban Tôn giáo Chính phủ chúc mừng Đại hội đồng Giáo phẩm Hội thánh Tin Lành Việt Nam (miền Nam)",
+      "publisher": "Government Committee for Religious Affairs (Ban Tôn giáo Chính phủ), Viet Nam",
+      "url": "https://btgcp.gov.vn/pages/detail/40616/Truong-ban-Ban-Ton-giao-Chinh-phu-chuc-mung-Dai-hoi-dong-Giao-pham-Hoi-thanh-Tin-Lanh-Viet-Nam-mien-Nam.html",
+      "published": "2026-12-01",
+      "kind": "news"
+    },
+    {
+      "id": "vietnam-unesco-ha-long-bay",
+      "title": "Ha Long Bay - Cat Ba Archipelago",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/672/",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "hcmc-congthuong-religion-ethnic-2025-review",
+      "title": "TP. Hồ Chí Minh tổng kết công tác dân tộc, tín ngưỡng, tôn giáo",
+      "publisher": "Báo Công Thương",
+      "url": "https://congthuong.vn/tp-ho-chi-minh-tong-ket-cong-tac-dan-toc-tin-nguong-ton-giao-437747.html",
+      "published": "2026-01-05",
+      "kind": "news"
+    },
+    {
+      "id": "hcmc-httlvn-pastors-prayer-2026-11",
+      "title": "TP. HCM: Bồi linh và Hiệp nguyện Giáo phẩm khu vực 1-4",
+      "publisher": "Hội Thánh Tin Lành Việt Nam (miền Nam) – httlvn.org",
+      "url": "https://httlvn.org/tp-hcm-boi-linh-va-hiep-nguyen-giao-pham-khu-vuc-1-4.html",
+      "published": "2026-11-03",
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "hcmc-tuoitre-flood-control-2026-11-28",
+      "title": "Ho Chi Minh City's $384mn flood-control project passes major test during heavy rain, high tide",
+      "publisher": "Tuoi Tre News",
+      "url": "https://news.tuoitre.vn/ho-chi-minh-citys-384mn-flood-control-project-passes-major-test-during-heavy-rain-high-tide-103261128200632677.htm",
+      "published": "2026-11-28",
+      "kind": "news"
+    },
+    {
+      "id": "iran-state-irf-2023",
+      "title": "2023 Report on International Religious Freedom: Iran",
+      "publisher": "U.S. Department of State",
+      "url": "https://www.state.gov/reports/2023-report-on-international-religious-freedom/iran/",
+      "published": "2024-06-26",
+      "kind": "religious-freedom-report"
+    },
+    {
+      "id": "iran-undata-census-2016-religion",
+      "title": "Population by religion, sex and urban/rural residence – Iran (Islamic Republic of), 2016 census",
+      "publisher": "United Nations Statistics Division, Demographic Yearbook (UNdata)",
+      "url": "https://data.un.org/Data.aspx?d=POP&f=tableCode%3A28%3BcountryCode%3A364",
+      "published": "2017",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "iran-gamaan-religion-2020-report",
+      "title": "Iranians' Attitudes Toward Religion: A 2020 Survey Report",
+      "publisher": "GAMAAN (Group for Analyzing and Measuring Attitudes in Iran)",
+      "url": "https://gamaan.org/wp-content/uploads/2020/09/GAMAAN-Iran-Religion-Survey-2020-English.pdf",
+      "published": "2020-08",
+      "kind": "survey-research"
+    },
+    {
+      "id": "iran-gamaan-religion-2020-results",
+      "title": "Iranians' Attitudes Toward Religion: A 2020 Survey Report (results page)",
+      "publisher": "GAMAAN",
+      "url": "https://results.gamaan.org/en/survey/iran-religion-2020",
+      "published": "2020-06",
+      "kind": "survey-research"
+    },
+    {
+      "id": "iran-uscirf-ar-2026",
+      "title": "USCIRF 2026 Annual Report: Iran chapter",
+      "publisher": "U.S. Commission on International Religious Freedom",
+      "url": "https://www.uscirf.gov/sites/default/files/2026-03/USCIRF%202026%20Annual%20Report%20Iran.pdf",
+      "published": "2026-03",
+      "kind": "religious-freedom-report"
+    },
+    {
+      "id": "iran-article18-annual-report-2026",
+      "title": "'Scapegoats' – 2026 annual report (Rights Violations Against Christians in Iran)",
+      "publisher": "Article18 with Open Doors, CSW and Middle East Concern",
+      "url": "https://articleeighteen.com/reports/23548/",
+      "published": "2026-02-19",
+      "kind": "religious-freedom-report"
+    },
+    {
+      "id": "iran-article18-christmas-directive-2026",
+      "title": "Leaked intelligence document appears to reveal plans for Christmas crackdown",
+      "publisher": "Article18",
+      "url": "https://articleeighteen.com/news/24840/",
+      "published": "2026-11-17",
+      "kind": "news"
+    },
+    {
+      "id": "iran-article18-mashhad-church-2026",
+      "title": "Demolition of Mashhad church completed despite promised rebuilding",
+      "publisher": "Article18",
+      "url": "https://articleeighteen.com/news/24856/",
+      "published": "2026-11-26",
+      "kind": "news"
+    },
+    {
+      "id": "iran-article18-un-st-peters-2026",
+      "title": "UN experts demand explanation for St Peter's Church confiscation",
+      "publisher": "Article18",
+      "url": "https://articleeighteen.com/news/24718/",
+      "published": "2026-09-11",
+      "kind": "news"
+    },
+    {
+      "id": "iran-iom-dtm-mobility-2026-11",
+      "title": "Escalation in the Middle East and Beyond — Mobility Report (03 to 16 November 2026)",
+      "publisher": "IOM Displacement Tracking Matrix",
+      "url": "https://dtm.iom.int/reports/escalation-middle-east-and-beyond-mobility-report-03-16-november-2026",
+      "published": "2026-11",
+      "kind": "news"
+    },
+    {
+      "id": "iran-unesco-persepolis",
+      "title": "Persepolis",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/114/",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "tehran-unesco-golestan",
+      "title": "Golestan Palace",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/1422/",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "tehran-persianweekly-dams-2026-11-30",
+      "title": "Tehran's dams have only 18% of water / the total water reserves of Tehran's five dams reached 358 million cubic meters",
+      "publisher": "Persian Weekly (citing Khabaronline and Tasnim)",
+      "url": "https://www.persianweekly.com/2026/11/30/tehrans-dams-have-only-18-of-water-the-total-water-reserves-of-tehrans-five-dams-reached-358-million-cubic-meters/",
+      "published": "2026-11-30",
+      "kind": "news"
+    },
+    {
+      "id": "hcmc-tcxd-subsidence-2026",
+      "title": "Phân tích các yếu tố chi phối sụt lún đất tại TP Hồ Chí Minh: Vai trò của điều kiện địa chất công trình và hoạt động nhân sinh",
+      "publisher": "Tạp chí Xây dựng (Ministry of Construction journal), via Vietnam Journals Online; authors Thiềm Quốc Tuấn and Trần Lê Thế Diễn, Ho Chi Minh City University of Natural Resources and Environment",
+      "url": "https://vjol.info.vn/tcxd/vi/article/view/260901/",
+      "published": "2026-08-20",
+      "kind": "academic"
+    },
+    {
+      "id": "hcmc-vna-pm25-2026-09-15",
+      "title": "Bụi mịn tăng cao tại TP. Hồ Chí Minh",
+      "publisher": "Vietnam News Agency (TTXVN / vnanet.vn)",
+      "url": "https://vnanet.vn/vi/anh/anh-thoi-su-trong-nuoc-1014/bui-min-tang-cao-tai-tp-ho-chi-minh-9026273.html",
+      "published": "2026-09-15",
+      "kind": "news"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "vietnam",
+      "context": {
+        "summary": "Viet Nam is a one-party state in which religious groups must pass a multistage registration and recognition process under the Law on Belief and Religion; amendments passed in 2026 and due to take effect in January 2027 add broadly worded 'prohibited acts' and shift more registration authority to local officials. Most Protestants belong to ethnic minorities in the Central and Northern Highlands, where the U.S. State Department and USCIRF report that pressure on unregistered congregations is concentrated.",
+        "sources": [
+          {
+            "sourceId": "vietnam-state-irf-2023",
+            "locator": "Executive Summary, para. 1; Section I, para. on ethnic minorities (two-thirds of Protestants are ethnic minorities)"
+          },
+          {
+            "sourceId": "vietnam-uscirf-country-brief-2026",
+            "locator": "p. 2, 'Legal Restrictions on FoRB' (April 2026 LoBR amendments effective January 2027; devolution to local administrators)"
+          }
+        ]
+      },
+      "measures": [
+        {
+          "id": "vietnam-christian-census-2019",
+          "category": "christian",
+          "status": "derived",
+          "value": 7.1,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Persons enumerated by the 2019 census as followers of Catholicism (Công giáo) or Protestantism (Tin lành), the two Christian traditions with separate rows in the GSO religion table; smaller Christian bodies listed separately (e.g. Latter-day Saints, Adventists) are not included.",
+          "denominator": "total enumerated population, all ages (96,208,984)",
+          "geography": "Viet Nam (national)",
+          "scope": "place",
+          "year": 2019,
+          "sources": [
+            {
+              "sourceId": "vietnam-census-2019-completed-results",
+              "locator": "Table 3 'Population by religion, urban/rural, sex, 01/4/2019', p. 210, rows 'Công giáo - Catholics' and 'Tin lành - Protestantism', column Total"
+            }
+          ],
+          "uncertainty": "Complete-count census; the census records only affiliation with state-recognised religions, and many people combine folk practice with or without formal affiliation.",
+          "note": "Members of unregistered churches may be under-reported in a state census. Government 'White Book' figures (reported by the U.S. State Department) give higher totals for 2021.",
+          "derivation": "(5,866,169 Catholics + 960,558 Protestants) / 96,208,984 total population × 100 = 7.096%, all from the same 2019 census table (Table 3, Total column)."
+        },
+        {
+          "id": "vietnam-catholic-census-2019",
+          "category": "catholic",
+          "status": "derived",
+          "value": 6.1,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Persons enumerated as followers of Catholicism (Công giáo) in the 2019 census religion question (GSO classification).",
+          "denominator": "total enumerated population, all ages (96,208,984)",
+          "geography": "Viet Nam (national)",
+          "scope": "place",
+          "year": 2019,
+          "sources": [
+            {
+              "sourceId": "vietnam-census-2019-completed-results",
+              "locator": "Table 3, p. 210, row 'Công giáo - Catholics', Total column (5,866,169)"
+            }
+          ],
+          "uncertainty": "Complete-count census.",
+          "note": "The Catholic Church's own statistics give a higher share for 2025 (see separate measure).",
+          "derivation": "5,866,169 / 96,208,984 × 100 = 6.097% (same census table, same year and denominator)."
+        },
+        {
+          "id": "vietnam-catholic-church-2025",
+          "category": "catholic",
+          "status": "reported",
+          "value": 7.4,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Catholic faithful counted in the Catholic Church in Viet Nam's own diocesan statistics (just over 7.57 million).",
+          "denominator": "total population of about 102.3 million as used by the Church statistics",
+          "geography": "Viet Nam (national, 27 dioceses)",
+          "scope": "place",
+          "year": 2025,
+          "sources": [
+            {
+              "sourceId": "vietnam-vaticannews-catholic-stats-2025",
+              "locator": "Opening paragraph (statistics as of 31/12/2025: over 7.57 million faithful, about 7.40% of population)"
+            }
+          ],
+          "uncertainty": "Church administrative counts, not a census or sample survey.",
+          "note": "Not directly comparable with the 2019 census figure because of different method and year.",
+          "derivation": null
+        },
+        {
+          "id": "vietnam-protestant-census-2019",
+          "category": "protestant",
+          "status": "derived",
+          "value": 1,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Persons enumerated as followers of Protestantism (Tin lành) in the 2019 census (GSO classification; covers all Protestant traditions).",
+          "denominator": "total enumerated population, all ages (96,208,984)",
+          "geography": "Viet Nam (national)",
+          "scope": "place",
+          "year": 2019,
+          "sources": [
+            {
+              "sourceId": "vietnam-census-2019-completed-results",
+              "locator": "Table 3, p. 210, row 'Tin lành - Protestantism', Total column (960,558)"
+            }
+          ],
+          "uncertainty": "Complete-count census; members of unregistered house churches may be under-counted.",
+          "note": "The government's 2023 White Book reported about 1.2 million Protestants as of December 2021 (about 1% of population), as cited by the U.S. State Department.",
+          "derivation": "960,558 / 96,208,984 × 100 = 0.998% (same census table, same year and denominator)."
+        },
+        {
+          "id": "vietnam-protestant-gcra-2021",
+          "category": "protestant",
+          "status": "reported",
+          "value": 1200000,
+          "low": null,
+          "high": null,
+          "unit": "people",
+          "definition": "Protestant followers according to the Government Committee for Religious Affairs' White Book on Religion (published March 2023), as reported by the U.S. State Department.",
+          "denominator": "count of followers nationwide",
+          "geography": "Viet Nam (national)",
+          "scope": "place",
+          "year": 2021,
+          "sources": [
+            {
+              "sourceId": "vietnam-state-irf-2023",
+              "locator": "Section I. Religious Demography, para. beginning 'According to the White Book, Protestants were the third largest group'"
+            }
+          ],
+          "uncertainty": "Government administrative estimate; methodology not published in the cited report.",
+          "note": "The State Department notes the White Book's total of religious adherents (26.5 million) is about double the 2019 census total, indicating a different counting basis.",
+          "derivation": null
+        },
+        {
+          "id": "vietnam-evangelical",
+          "category": "evangelical",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "No publisher measures 'evangelical' as distinct from Protestant in Viet Nam.",
+          "denominator": "n/a",
+          "geography": "Viet Nam (national)",
+          "scope": "place",
+          "year": null,
+          "sources": [
+            {
+              "sourceId": "vietnam-census-2019-completed-results",
+              "locator": "Table 3 (only 'Tin lành - Protestantism' category)"
+            },
+            {
+              "sourceId": "vietnam-state-irf-2023",
+              "locator": "Section I. Religious Demography"
+            }
+          ],
+          "uncertainty": null,
+          "note": "Checked the 2019 census religion table, the State Department 2023 IRF report and USCIRF 2026 materials. The Vietnamese term 'Tin Lành' is used for all Protestants, and the main Protestant bodies are named 'Evangelical Church of Vietnam', but no source separates evangelical identity from Protestant affiliation; the Protestant figures above should not be read as an evangelical count.",
+          "derivation": null
+        },
+        {
+          "id": "vietnam-pentecostal-charismatic",
+          "category": "pentecostal-charismatic",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "No official or survey measure found.",
+          "denominator": "n/a",
+          "geography": "Viet Nam (national)",
+          "scope": "place",
+          "year": null,
+          "sources": [
+            {
+              "sourceId": "vietnam-state-irf-2023",
+              "locator": "Section I (lists Assemblies of God and Full Gospel Church as registered/recognised bodies, no membership figures)"
+            }
+          ],
+          "uncertainty": null,
+          "note": "The State Department notes the Vietnam Full Gospel Church was recognised in 2023 and the Assemblies of God holds a registration certificate, but no membership figures for Pentecostal/charismatic Christians were found in the census or reports opened.",
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "vietnam-fact-1",
+          "category": "fact",
+          "title": "Ha Long Bay's 1,133 limestone islands",
+          "summary": "UNESCO's World Heritage listing for Ha Long Bay - Cat Ba Archipelago covers 65,650 hectares in Quang Ninh Province and Hai Phong City, with 1,133 islands and islets. UNESCO describes it as the most extensive and best-known example of sea-invaded tower karst.",
+          "prayerFocus": "Give thanks for the beauty of Viet Nam's land and for the communities whose livelihoods depend on its coasts and tourism.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "vietnam-unesco-ha-long-bay",
+              "locator": "Description paragraph (area, 1,133 islands and islets, tower karst)"
+            }
+          ]
+        },
+        {
+          "id": "vietnam-church-1",
+          "category": "church",
+          "title": "Catholic Church reports strong vocations and wide social service",
+          "summary": "Church statistics for the end of 2025 count about 7.57 million Catholics in 27 dioceses, served by 8,307 priests, with 4,636 major seminarians in training and nearly 28,500 men and women religious. The Church reported 146,378 baptisms in 2025 and runs 1,272 kindergartens, 135 clinics and hospitals and 229 charitable homes for people with disabilities, orphans and others.",
+          "prayerFocus": "Pray for Viet Nam's priests, seminarians, catechists and religious sisters as they teach, care for the poor and share their faith.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [
+            {
+              "sourceId": "vietnam-vaticannews-catholic-stats-2025",
+              "locator": "Sections '8.307 linh mục, 4.636 đại chủng sinh, 28.493 tu sĩ', '146.378 người lớn và trẻ em được rửa tội', 'Các hoạt động bác ái xã hội'"
+            }
+          ]
+        },
+        {
+          "id": "vietnam-church-2",
+          "category": "church",
+          "title": "Protestant growth concentrated among highland ethnic minorities",
+          "summary": "According to adherents' estimates cited by the U.S. State Department, about two-thirds of Viet Nam's Protestants belong to ethnic minorities such as the H'mong and Dzao in the north and the Ede, Jarai and others in the Central Highlands. In late 2023 the government recognised the Vietnam Full Gospel Church and approved a Baptist seminary in Ho Chi Minh City, the first new recognitions of their kind in years.",
+          "prayerFocus": "Pray for ethnic-minority congregations and their pastors to be well taught, united and able to worship without fear, and for new seminaries to train faithful leaders.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2023,
+          "sources": [
+            {
+              "sourceId": "vietnam-state-irf-2023",
+              "locator": "Section I, para. on ethnic minorities; Section II, para. 'In August and December, authorities recognized ... Vietnam Full Gospel Church ... Baptist seminary in Ho Chi Minh City'"
+            }
+          ]
+        },
+        {
+          "id": "vietnam-current-1",
+          "category": "current",
+          "title": "Evangelical Church of Vietnam (South) opens 12th General Council of Clergy",
+          "summary": "On 1 December 2026 the Evangelical Church of Vietnam (South), the largest organised Protestant body in the south, opened its 12th General Council of Clergy in Lam Dong Province with more than 3,200 clergy delegates. The head of the government's religious affairs committee attended and urged the church to adapt to administrative reforms such as digital registration and online public services.",
+          "prayerFocus": "Pray for wisdom, unity and spiritual renewal among the clergy of the Evangelical Church of Vietnam (South) as they set direction for the coming years.",
+          "scope": "place",
+          "eventDate": "2026-12-01",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "vietnam-btgcp-ecvn-south-council-2026",
+              "locator": "Opening paragraph (1/12, Lam Dong, 12th Council); attendance paragraph (over 3,200 delegates); speech paragraphs on administrative reform"
+            }
+          ]
+        },
+        {
+          "id": "vietnam-freedom-1",
+          "category": "freedom",
+          "title": "USCIRF reports tighter religion law ahead of January 2027",
+          "summary": "USCIRF's September 2026 country brief says amendments to the Law on Belief and Religion passed in April 2026 introduce vaguely defined 'prohibited acts', require notification or registration of online religious activity, and allow local officials to revoke registrations; they take effect in January 2027. USCIRF also noted some positive provisions, such as access to religious materials for prisoners, and has recommended Viet Nam be designated a Country of Particular Concern.",
+          "prayerFocus": "Pray for church leaders navigating the new legal requirements, and for officials to apply the law fairly and allow congregations to meet freely.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "vietnam-uscirf-country-brief-2026",
+              "locator": "p. 1 introduction (CPC recommendation); p. 2 'Legal Restrictions on FoRB' (amendments, prohibited acts, online activity, positive changes)"
+            },
+            {
+              "sourceId": "vietnam-uscirf-ar-2026",
+              "locator": "Key findings and recommendation to designate Vietnam a CPC"
+            }
+          ]
+        },
+        {
+          "id": "vietnam-freedom-2",
+          "category": "freedom",
+          "title": "Pressure on unregistered house churches in the highlands",
+          "summary": "The U.S. State Department and USCIRF report that authorities in parts of the Central and Northern Highlands have pressured members of unregistered Protestant groups through surveillance, summonses, fines, detentions and pressure to join state-recognised churches or renounce their affiliation. Officials have generally attributed such cases to security concerns, land disputes or family tensions.",
+          "prayerFocus": "Pray for protection, perseverance and wise leadership for unregistered congregations in the highlands, and for justice for those detained.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [
+            {
+              "sourceId": "vietnam-state-irf-2023",
+              "locator": "Section II, paras. on Central Highlands unregistered Protestant groups and Nghe An case (GCRA attribution to land disputes)"
+            },
+            {
+              "sourceId": "vietnam-uscirf-ar-2026",
+              "locator": "Key findings (Montagnard and Hmong Christians pressured to join Evangelical Church of Vietnam-affiliated churches or disband)"
+            }
+          ]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "Government religious-affairs reporting of the Evangelical Church of Vietnam (South) General Council (1 December 2026). Central Viet Nam flooding in November 2026 was also reported, but the primary ReliefWeb page could not be opened, so it is not included."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "ho-chi-minh-city",
+      "context": {
+        "summary": "Ho Chi Minh City was enlarged in 2025 by merger with neighbouring provinces and now covers about 6,773 km² organised into 168 communes, wards and a special zone. City religious-affairs officials report 13 religions with more than 4 million adherents.",
+        "sources": [
+          {
+            "sourceId": "hcmc-congthuong-religion-ethnic-2025-review",
+            "locator": "Paragraph 'Theo báo cáo của Sở Dân tộc và Tôn giáo...' (area, 168 units, 53 ethnic minorities) and paragraph 'Về tín ngưỡng, tôn giáo...' (13 religions, over 4 million adherents)"
+          }
+        ]
+      },
+      "measures": [
+        {
+          "id": "hcmc-catholic-archdiocese-2025",
+          "category": "catholic",
+          "status": "reported",
+          "value": 716927,
+          "low": null,
+          "high": null,
+          "unit": "people",
+          "definition": "Catholic faithful counted by the Archdiocese of Saigon in the Catholic Church in Viet Nam's 2025 statistics.",
+          "denominator": "count of Catholics in the Archdiocese of Saigon",
+          "geography": "Archdiocese of Saigon (ecclesiastical territory corresponding to pre-2025 Ho Chi Minh City; does not cover areas merged into the city in 2025)",
+          "scope": "place",
+          "year": 2025,
+          "sources": [
+            {
+              "sourceId": "vietnam-vaticannews-catholic-stats-2025",
+              "locator": "Section '27 giáo phận thuộc 3 giáo tỉnh' (Sài Gòn 716.927)"
+            }
+          ],
+          "uncertainty": "Church administrative count.",
+          "note": "Not a share of city population; the archdiocese boundary differs from the enlarged 2025 city boundary, so no percentage is derived.",
+          "derivation": null
+        },
+        {
+          "id": "hcmc-christian",
+          "category": "christian",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "No city-level census or survey figure for all Christians found.",
+          "denominator": "n/a",
+          "geography": "Ho Chi Minh City",
+          "scope": "place",
+          "year": null,
+          "sources": [
+            {
+              "sourceId": "vietnam-census-2019-completed-results",
+              "locator": "Table 3 (religion tabulated for the whole country by urban/rural and sex only, not by province)"
+            },
+            {
+              "sourceId": "hcmc-congthuong-religion-ethnic-2025-review",
+              "locator": "Religion paragraph (total adherents of all religions only)"
+            }
+          ],
+          "uncertainty": null,
+          "note": "The published 2019 census religion table is national only; the city's religious-affairs department publishes only a total for all religions (over 4 million). Searched Vietnamese-language city reporting without finding a Christian breakdown.",
+          "derivation": null
+        },
+        {
+          "id": "hcmc-protestant",
+          "category": "protestant",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "No city-level Protestant or evangelical figure found.",
+          "denominator": "n/a",
+          "geography": "Ho Chi Minh City",
+          "scope": "place",
+          "year": null,
+          "sources": [
+            {
+              "sourceId": "vietnam-census-2019-completed-results",
+              "locator": "Table 3 (national only)"
+            }
+          ],
+          "uncertainty": null,
+          "note": "No province-level religion tabulation in the census publication and no city religious-affairs breakdown by religion was found; evangelical is not measured separately from Protestant in Viet Nam.",
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "hcmc-fact-1",
+          "category": "fact",
+          "title": "An enlarged megacity of 168 local units and 53 ethnic groups",
+          "summary": "After the 2025 merger, Ho Chi Minh City covers about 6,773 km² and is organised into 168 communes, wards and a special zone. City officials report that members of 53 ethnic minority groups live there, more than 590,000 people or about 4.35% of residents.",
+          "prayerFocus": "Pray for the many peoples of Ho Chi Minh City, including ethnic-minority migrants, to find community, work and hope in the city.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [
+            {
+              "sourceId": "hcmc-congthuong-religion-ethnic-2025-review",
+              "locator": "Paragraph 'Theo báo cáo của Sở Dân tộc và Tôn giáo TP. Hồ Chí Minh, sau hợp nhất...'"
+            }
+          ]
+        },
+        {
+          "id": "hcmc-church-1",
+          "category": "church",
+          "title": "Archdiocese of Saigon among Viet Nam's largest Catholic dioceses",
+          "summary": "The Archdiocese of Saigon counted 716,927 Catholics at the end of 2025, the second largest diocese in Viet Nam after Xuan Loc. It is one of the country's three ecclesiastical provinces.",
+          "prayerFocus": "Pray for Saigon's parishes, priests and lay catechists as they serve a fast-changing city.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [
+            {
+              "sourceId": "vietnam-vaticannews-catholic-stats-2025",
+              "locator": "Section '27 giáo phận thuộc 3 giáo tỉnh'"
+            }
+          ]
+        },
+        {
+          "id": "hcmc-church-2",
+          "category": "church",
+          "title": "City hosts a newly approved Baptist seminary",
+          "summary": "In December 2023 authorities approved a Baptist seminary in Ho Chi Minh City, which the State Department described as the first Baptist and third evangelical seminary approved since 1975, expanding formal theological training in the south.",
+          "prayerFocus": "Pray for teachers and students at the city's theological schools to be grounded in Scripture and equipped to serve churches across Viet Nam.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2023,
+          "sources": [
+            {
+              "sourceId": "vietnam-state-irf-2023",
+              "locator": "Section II, para. 'In August and December, authorities recognized ... Also in December, authorities approved the establishment of a Baptist seminary in Ho Chi Minh City'"
+            }
+          ]
+        },
+        {
+          "id": "hcmc-current-1",
+          "category": "church",
+          "title": "Protestant clergy in Ho Chi Minh City hold a quarterly prayer retreat",
+          "summary": "On 3 November 2026 the Ho Chi Minh City representative board of the Evangelical Church of Vietnam (South) gathered more than 80 pastors and church workers from districts 1–4 for a morning of teaching, ministry updates and group prayer, led by the chair of the church's clergy council.",
+          "prayerFocus": "Pray for the pastors of Ho Chi Minh City to be spiritually renewed, physically well and supported by one another in their ministry.",
+          "scope": "place",
+          "eventDate": "2026-11-03",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "hcmc-httlvn-pastors-prayer-2026-11",
+              "locator": "Opening paragraph (date, organisers, over 80 participants); closing paragraphs (group prayer)"
+            }
+          ]
+        },
+        {
+          "id": "hcmc-current-2",
+          "category": "current",
+          "title": "Flood-control gates tested by heavy rain and high tide",
+          "summary": "On 28 November 2026 heavy rain coincided with high tides on the Saigon River, and the operator of the city's VND10-trillion (about US$384 million) flood-control project closed tidal gates. Tuoi Tre reported that historically flood-prone streets inside the protected area stayed largely clear, while flooding remains a recurring concern in low-lying parts of the city.",
+          "prayerFocus": "Pray for families in flood-prone neighbourhoods of Ho Chi Minh City and for sound planning as the city adapts to rising tides.",
+          "scope": "place",
+          "eventDate": "2026-11-28",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "hcmc-tuoitre-flood-control-2026-11-28",
+              "locator": "Lead paragraph and paragraphs on tidal gate closures and Tran Xuan Soan Street"
+            }
+          ]
+        },
+        {
+          "id": "hcmc-society-1",
+          "category": "society",
+          "title": "Land subsidence adds to the city's flood risk",
+          "summary": "A 2026 review in the construction ministry's journal Tạp chí Xây dựng, drawing on InSAR satellite data and geological studies, puts average land subsidence in Ho Chi Minh City at 2–5 cm per year, with some localized areas reaching 7–8 cm per year. The authors link this to soft, compressible river sediments combined with groundwater extraction, rapid urbanization, building loads and traffic. They warn it raises flood risk and damages infrastructure, and they recommend tighter control of groundwater pumping, aquifer recharge and better monitoring.",
+          "prayerFocus": "Pray for wisdom for city planners and for low-lying neighbourhoods of Ho Chi Minh City facing sinking ground and recurring floods.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "hcmc-tcxd-subsidence-2026",
+              "locator": "Abstract (Tóm tắt): subsidence rates, causes, impacts and recommendations"
+            }
+          ]
+        },
+        {
+          "id": "hcmc-society-2",
+          "category": "society",
+          "title": "Fine-dust pollution reaches unhealthy levels early in the season",
+          "summary": "On 15 September 2026, Vietnam News Agency reported that PM2.5 fine-dust concentrations in Ho Chi Minh City, as measured by IQAir, rose to 87.5 by midday, about 17.5 times the WHO annual guideline. The air quality index reached 173, in the 'unhealthy' range. The agency noted this came during the rainy season, although pollution usually peaks in the last months of the year, suggesting an early pollution season.",
+          "prayerFocus": "Pray for the health of children, older people and outdoor workers in Ho Chi Minh City, and for effective action on air pollution.",
+          "scope": "place",
+          "eventDate": "2026-09-15",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "hcmc-vna-pm25-2026-09-15",
+              "locator": "Article caption text dated 15/09/2026 15:28 (PM2.5 87.5, 17.5× WHO guideline, AQI 173)"
+            }
+          ]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "Church-published report of a city clergy prayer gathering (3 November 2026) and Tuoi Tre reporting on flood control (28 November 2026)."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "iran",
+      "context": {
+        "summary": "Iran's constitution recognises only Zoroastrians, Jews and Christians as religious minorities, and the state treats Christianity as legitimate only for ethnic Armenians and Assyrians or families Christian before 1979; Persian-speaking converts are not recognised. The country has been affected by a 2026 war with the United States and Israel, with a June memorandum on the cessation of hostilities followed by renewed escalations.",
+        "sources": [
+          {
+            "sourceId": "iran-state-irf-2023",
+            "locator": "Section II, Legal Framework, paras. on recognised minorities and recognition of Armenian/Assyrian Christianity"
+          },
+          {
+            "sourceId": "iran-iom-dtm-mobility-2026-11",
+            "locator": "Summary paras. 1–2 (17 June 2026 MOU; resurgence of hostilities; Iran situation)"
+          }
+        ]
+      },
+      "measures": [
+        {
+          "id": "iran-christian-census-2016",
+          "category": "christian",
+          "status": "reported",
+          "value": 130158,
+          "low": null,
+          "high": null,
+          "unit": "people",
+          "definition": "Persons recorded as Christian in Iran's 2016 national census (Statistical Centre of Iran), as reported to the UN Demographic Yearbook; the state recognises only Armenian, Assyrian/Chaldean and pre-1979 Christian families.",
+          "denominator": "total enumerated population, all ages (79,926,270)",
+          "geography": "Iran (national)",
+          "scope": "place",
+          "year": 2016,
+          "sources": [
+            {
+              "sourceId": "iran-undata-census-2016-religion",
+              "locator": "Iran 2016, Total, Both Sexes, row 'Christian' (130,158)"
+            },
+            {
+              "sourceId": "iran-state-irf-2023",
+              "locator": "Section I, para. 'The government-run Statistical Center of Iran reports there are 117,700 Christians of recognized denominations'"
+            }
+          ],
+          "uncertainty": "Census count of recognised Christians only; converts from Islam are legally considered Muslims and are not counted.",
+          "note": "The U.S. State Department cites a different SCI figure (117,700 Christians of recognised denominations) for the same census; the difference is unexplained. Equivalent to about 0.16% of the enumerated population.",
+          "derivation": null
+        },
+        {
+          "id": "iran-christian-gamaan-2020",
+          "category": "christian",
+          "status": "reported",
+          "value": 1.5,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Respondents choosing 'Christian' as closest to their beliefs in GAMAAN's online survey (GAMAAN classification; includes converts).",
+          "denominator": "literate Iranian residents aged 20 and over (about 85% of adults), weighted online sample of 39,981",
+          "geography": "Iran (national)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [
+            {
+              "sourceId": "iran-gamaan-religion-2020-results",
+              "locator": "Question 2 'Religious or philosophical self-identification', item 'Christian 1.5%'"
+            },
+            {
+              "sourceId": "iran-gamaan-religion-2020-report",
+              "locator": "Section 1 methodology bullets (target population, weighting) and Section 2 opening (5% credibility interval)"
+            }
+          ],
+          "uncertainty": "Non-probability online survey weighted to census characteristics; GAMAAN reports a 5% credibility interval at 95% credibility level; effective sample size 1,911.",
+          "note": "Not representative of illiterate people or those without internet access; results differ sharply from census figures and should be read as an attributed estimate. Do not apply to total population.",
+          "derivation": null
+        },
+        {
+          "id": "iran-christian-article18-estimate",
+          "category": "christian",
+          "status": "reported",
+          "value": null,
+          "low": 500000,
+          "high": 800000,
+          "unit": "people",
+          "definition": "Article18 (Christian advocacy NGO) estimate of all Christians in Iran, including converts, as cited by the U.S. State Department.",
+          "denominator": "count of Christians nationwide",
+          "geography": "Iran (national)",
+          "scope": "place",
+          "year": 2023,
+          "sources": [
+            {
+              "sourceId": "iran-state-irf-2023",
+              "locator": "Section I. Religious Demography, para. 'The Christian advocacy NGO Article 18 estimates there are 500,000 to 800,000 Christians'"
+            }
+          ],
+          "uncertainty": "Advocacy-group estimate; method not stated in the cited report. The same paragraph cites 579,000 (World Religion Database, 2020) and 1.24 million (Open Doors).",
+          "note": "Competing estimates; presented as a range attributed to Article18.",
+          "derivation": null
+        },
+        {
+          "id": "iran-protestant-evangelical",
+          "category": "evangelical",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "people",
+          "definition": "No authoritative figure for Protestants or evangelicals.",
+          "denominator": "n/a",
+          "geography": "Iran (national)",
+          "scope": "place",
+          "year": null,
+          "sources": [
+            {
+              "sourceId": "iran-state-irf-2023",
+              "locator": "Section I, para. 'There are also Protestant denominations, including evangelical groups, but there is no authoritative data on their numbers'"
+            },
+            {
+              "sourceId": "iran-gamaan-religion-2020-results",
+              "locator": "Question 2 (no denominational breakdown)"
+            }
+          ],
+          "uncertainty": null,
+          "note": "The State Department reports no authoritative data and that groups outside Iran disagree, with several estimates of the recognised Protestant community below 10,000; most converts meet in secret, so they cannot be counted. Census does not separate denominations.",
+          "derivation": null
+        },
+        {
+          "id": "iran-orthodox",
+          "category": "orthodox",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "people",
+          "definition": "No census breakdown of Armenian Apostolic or Assyrian Church of the East membership was found in an openable primary source.",
+          "denominator": "n/a",
+          "geography": "Iran (national)",
+          "scope": "place",
+          "year": null,
+          "sources": [
+            {
+              "sourceId": "iran-state-irf-2023",
+              "locator": "Section I (Armenian estimates 20,000–50,000; Assyrian estimates 7,000 to under 50,000)"
+            }
+          ],
+          "uncertainty": null,
+          "note": "The State Department cites community estimates of 20,000–50,000 Armenian Christians and between 7,000 and fewer than 50,000 Assyrian/Chaldean Christians, but these mix church traditions and are not a reliable Orthodox count.",
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "iran-fact-1",
+          "category": "fact",
+          "title": "Persepolis, ceremonial capital of the Achaemenid Empire",
+          "summary": "Persepolis was founded by Darius I in 518 BC as capital of the Achaemenid Empire and built on a vast part-natural, part-artificial terrace. UNESCO lists its monumental ruins as a World Heritage site of unique archaeological importance.",
+          "prayerFocus": "Give thanks for Iran's long history and rich culture, and pray for its people today.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "iran-unesco-persepolis",
+              "locator": "Description paragraph"
+            }
+          ]
+        },
+        {
+          "id": "iran-church-1",
+          "category": "church",
+          "title": "A small recognised church and a larger hidden convert community",
+          "summary": "The 2016 census recorded about 130,000 Christians, mostly Armenians and Assyrians, while advocacy groups estimate 500,000–800,000 or more including converts from Islam who meet privately. In GAMAAN's 2020 online survey of literate adults, 1.5% identified as Christian, and GAMAAN noted that a significant number of Christians had converted from another orientation.",
+          "prayerFocus": "Pray for both the historic Armenian and Assyrian churches and the many Persian-speaking believers to grow in faith, fellowship and maturity.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2020,
+          "sources": [
+            {
+              "sourceId": "iran-undata-census-2016-religion",
+              "locator": "Iran 2016 Total, 'Christian' row"
+            },
+            {
+              "sourceId": "iran-state-irf-2023",
+              "locator": "Section I, Christian estimates paragraph"
+            },
+            {
+              "sourceId": "iran-gamaan-religion-2020-report",
+              "locator": "Section 2.3 'Changes in religiosity', last paragraph (converts to Christianity)"
+            }
+          ]
+        },
+        {
+          "id": "iran-church-2",
+          "category": "church",
+          "title": "Scripture access and Persian-language worship heavily restricted",
+          "summary": "UN special rapporteurs noted in 2026 that Iran once had around 50 Protestant churches offering Persian-language services but now effectively has none, and that the Bible Society has remained closed since 1990. The 2026 joint annual report by Article18, Open Doors, CSW and Middle East Concern says people involved in Bible distribution were among those targeted in 2025.",
+          "prayerFocus": "Pray that Iranians can obtain Scripture in their own language and that Persian-speaking Christians can find safe ways to worship and be discipled.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "iran-article18-un-st-peters-2026",
+              "locator": "Paragraph quoting rapporteurs ('There were once around 50 Protestant churches...'); bullet on the Bible Society"
+            },
+            {
+              "sourceId": "iran-article18-annual-report-2026",
+              "locator": "'Trends' section (targeting of those involved in Bible distribution); 'Recommendations' (Bible Society reopening)"
+            }
+          ]
+        },
+        {
+          "id": "iran-freedom-1",
+          "category": "freedom",
+          "title": "Arrests of Christians nearly doubled in 2025, NGOs report",
+          "summary": "A joint report by Article18, Open Doors, CSW and Middle East Concern recorded 254 Christians arrested over their beliefs or activities in 2025, up from 139 in 2024, with a sharp rise after the June 2025 war with Israel. USCIRF's 2026 annual report says state media portrayed Christians as national enemies and recommends redesignating Iran a Country of Particular Concern.",
+          "prayerFocus": "Pray for detained and sentenced Christians and their families, and for courage and wisdom for those who face interrogation.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [
+            {
+              "sourceId": "iran-article18-annual-report-2026",
+              "locator": "'Key findings' (254 vs 139 arrests) and 'Trends' (increase after 12-day war)"
+            },
+            {
+              "sourceId": "iran-uscirf-ar-2026",
+              "locator": "Key Findings (state media portraying Christians as national enemies) and Recommendations (redesignate CPC)"
+            }
+          ]
+        },
+        {
+          "id": "iran-current-1",
+          "category": "current",
+          "title": "Leaked directive reportedly targets Christmas celebrations",
+          "summary": "Article18 reported on 17 November 2026 a leaked document, attributed to the Ministry of Intelligence and dated 2 November, instructing agencies to restrict Christmas and New Year observance, including banning school celebrations, curbing sales of Christian items and barring mayors from attending churches. Article18 notes Christmas is often a period of heightened arrests of house-church members.",
+          "prayerFocus": "Pray for Christians in Iran to celebrate Christmas in safety and for those gathering in homes to be protected this season.",
+          "scope": "place",
+          "eventDate": "2026-11-17",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "iran-article18-christmas-directive-2026",
+              "locator": "Opening paragraphs and bullet list of measures; 'Analysis' section (arrest risk at Christmas)"
+            }
+          ]
+        },
+        {
+          "id": "iran-current-2",
+          "category": "current",
+          "title": "Remains of historic Mashhad church demolished",
+          "summary": "Article18 reported that on the night of 5 November 2026 the remaining structure of the nearly century-old Evangelical (Presbyterian) Church of Mashhad was removed, despite earlier official pledges to rebuild it after a partial demolition in June. Article18 lists it among several 2026 incidents affecting historic churches.",
+          "prayerFocus": "Pray for Iran's Christian communities as they lose historic places of worship, and for respect for their heritage.",
+          "scope": "place",
+          "eventDate": "2026-11-05",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "iran-article18-mashhad-church-2026",
+              "locator": "Paragraphs 1–3 (5 November demolition, earlier pledges); final paragraphs (other 2026 incidents)"
+            }
+          ]
+        },
+        {
+          "id": "iran-society-1",
+          "category": "society",
+          "title": "Recurring hostilities strain services and humanitarian access",
+          "summary": "IOM reported in November 2026 that Iran's humanitarian situation continues to be shaped by recurring escalations after the June 2026 memorandum on the cessation of hostilities, with ongoing disruption to basic services and infrastructure and limits on air and sea transport. IOM observed population movements that were localised, temporary and economically driven rather than mass displacement.",
+          "prayerFocus": "Pray for Iranian families facing insecurity, economic strain and disrupted services, and for lasting peace in the region.",
+          "scope": "place",
+          "eventDate": "2026-11-16",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "iran-iom-dtm-mobility-2026-11",
+              "locator": "Summary paragraphs 1–2 (MOU, resurgence of hostilities, Iran-specific paragraph)"
+            }
+          ]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "Article18 reports dated 17 November and 26 November 2026 (event 5 November 2026) and IOM DTM report covering 3–16 November 2026."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "tehran",
+      "context": {
+        "summary": "Tehran, capital since the Qajar dynasty, is home, according to the Assyrian Policy Institute, to most of Iran's Assyrian Christians, and it hosts historic churches of the recognised Christian communities. The city faces a prolonged water shortage after years of drought.",
+        "sources": [
+          {
+            "sourceId": "tehran-unesco-golestan",
+            "locator": "Description (Qajar family made Tehran the capital)"
+          },
+          {
+            "sourceId": "iran-state-irf-2023",
+            "locator": "Section I, para. on Assyrian Christians (majority residing in Tehran)"
+          },
+          {
+            "sourceId": "tehran-persianweekly-dams-2026-11-30",
+            "locator": "Section 'Tehran's dam reserves reached 18% of capacity'"
+          }
+        ]
+      },
+      "measures": [
+        {
+          "id": "tehran-christian",
+          "category": "christian",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "people",
+          "definition": "No openable primary source for a Tehran city Christian count.",
+          "denominator": "n/a",
+          "geography": "Tehran (city)",
+          "scope": "place",
+          "year": null,
+          "sources": [
+            {
+              "sourceId": "iran-undata-census-2016-religion",
+              "locator": "National and urban/rural totals only"
+            },
+            {
+              "sourceId": "iran-state-irf-2023",
+              "locator": "Section I (Assyrians: majority in Tehran, no number for the city)"
+            }
+          ],
+          "uncertainty": null,
+          "note": "The 2016 census religion data opened (UNdata) is national/urban-rural only. A third-party compilation of province-level 2016 census religion tables exists, but the Statistical Centre of Iran site could not be reached to verify it, and province figures would not equal the city. Converts are not counted by the census in any case.",
+          "derivation": null
+        },
+        {
+          "id": "tehran-evangelical",
+          "category": "evangelical",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "people",
+          "definition": "No city-level Protestant or evangelical figure exists in sources found.",
+          "denominator": "n/a",
+          "geography": "Tehran (city)",
+          "scope": "place",
+          "year": null,
+          "sources": [
+            {
+              "sourceId": "iran-state-irf-2023",
+              "locator": "Section I ('no authoritative data' on Protestant numbers)"
+            }
+          ],
+          "uncertainty": null,
+          "note": "Even national Protestant/evangelical numbers are unavailable; most converts meet in secret.",
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "tehran-fact-1",
+          "category": "fact",
+          "title": "Golestan Palace, seat of the Qajar dynasty",
+          "summary": "The walled Golestan Palace is one of Tehran's oldest building complexes and became the seat of the Qajar rulers, who made Tehran the capital after coming to power in 1779. UNESCO lists it as a World Heritage site that integrates earlier Persian crafts and architecture with Western influences.",
+          "prayerFocus": "Give thanks for Tehran's cultural heritage and pray for the millions who live in the capital today.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "tehran-unesco-golestan",
+              "locator": "Description paragraph"
+            }
+          ]
+        },
+        {
+          "id": "tehran-church-1",
+          "category": "church",
+          "title": "Historic Armenian and Assyrian congregations centred in Tehran",
+          "summary": "According to the Assyrian Policy Institute, cited by the U.S. State Department, most of Iran's Assyrian Christians live in Tehran. These recognised communities may hold services in their own languages and have reserved parliamentary seats, but face restrictions on reaching Persian speakers.",
+          "prayerFocus": "Pray for Tehran's Armenian and Assyrian churches to remain strong, pass on their faith to the next generation and be encouraged despite pressure.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2023,
+          "sources": [
+            {
+              "sourceId": "iran-state-irf-2023",
+              "locator": "Section I, Assyrian paragraph; Section II, Legal Framework (reserved seats, recognised minorities' rites)"
+            }
+          ]
+        },
+        {
+          "id": "tehran-church-2",
+          "category": "church",
+          "title": "No open Persian-language church services in the capital",
+          "summary": "UN special rapporteurs noted that the Anglican church in Tehran, one of three permitted to preach in Persian, has not been allowed to reopen since the COVID-19 pandemic, leaving effectively no Persian-language Protestant services in the country. Persian-speaking Christians therefore meet privately, and the State Department cited Article18 reports of converts being held in Tehran's Evin Prison.",
+          "prayerFocus": "Pray for Persian-speaking believers in Tehran who gather in homes, for faithful leaders among them and for their protection.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "iran-article18-un-st-peters-2026",
+              "locator": "Paragraph quoting rapporteurs on Anglican churches in Tehran, Isfahan and Shiraz"
+            },
+            {
+              "sourceId": "iran-state-irf-2023",
+              "locator": "Section II, para. on converts held incommunicado in Evin Prison"
+            }
+          ]
+        },
+        {
+          "id": "tehran-current-1",
+          "category": "current",
+          "title": "UN experts question seizure of St Peter's Church compound",
+          "summary": "On 11 September 2026 Article18 reported the publication of a UN communication in which two special rapporteurs questioned Iran over the confiscation of St Peter's, described as the oldest Protestant church in Iran, and the eviction of Armenian and Assyrian families living in its Tehran compound. The rapporteurs said the government had not responded and that the church had been closed with guards posted outside.",
+          "prayerFocus": "Pray for the displaced families and worshippers of St Peter's Church and for the return of church property in Tehran.",
+          "scope": "place",
+          "eventDate": "2026-09-11",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "iran-article18-un-st-peters-2026",
+              "locator": "Paragraphs 1–3 and joint message paragraph ('Since then, the compound has been confiscated...')"
+            }
+          ]
+        },
+        {
+          "id": "tehran-current-2",
+          "category": "current",
+          "title": "Tehran's dams remain at 18% despite November rains",
+          "summary": "The head of Tehran Regional Water Company said on 30 November 2026 that the capital's five dams held 358 million cubic metres, about 18% of capacity. That is higher than a year earlier but still well below the 30-year average, and officials continued to urge water conservation ahead of summer demand.",
+          "prayerFocus": "Pray for Tehran's residents facing water shortages and for wise, fair management of scarce water.",
+          "scope": "place",
+          "eventDate": "2026-11-30",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "tehran-persianweekly-dams-2026-11-30",
+              "locator": "Section 'Tehran's dam reserves reached 18% of capacity'"
+            }
+          ]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "Article18 report (11 September 2026) on the UN communication about St Peter's Church, and Iranian media reporting (30 November 2026) on Tehran's water reserves."
+      },
+      "reviewedOn": "2026-12-10"
+    }
+  ],
+  "coverage": "Viet Nam: census-based Catholic, Protestant and derived Christian shares (2019) plus Church (2025) and government (2021) figures were found; evangelical and Pentecostal figures are unavailable because no source separates them from Protestant. Ho Chi Minh City has no city-level census religion breakdown; only a Catholic archdiocesan count (2025) whose boundary differs from the enlarged city. Iran: the 2016 census counts only recognised Christians (130,158), while GAMAAN's online survey (1.5% of literate adults) and NGO estimates (500,000–800,000) are much higher; Protestant/evangelical and Orthodox figures are unavailable. Tehran city figures are unavailable; the Statistical Centre of Iran site was unreachable and province data would not equal the city. U.S. State Department IRF reports for 2024 and 2025 could not be retrieved, so the 2023 edition is cited."
+}

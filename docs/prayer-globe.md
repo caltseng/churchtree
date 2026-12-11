@@ -1,0 +1,115 @@
+# Prayer globe
+
+Route: `/prayer-globe/`. An interactive globe of the 20 most populous countries and
+each country's largest city, with sourced briefings in two modes:
+
+- **World overview**: place context, interesting facts, dated developments and key
+  concerns. No devotional framing.
+- **Christian prayer**: the same shared material plus spiritual statistics, church
+  conditions and editorial prayer focuses. No written prayers or Bible verses.
+
+The globe is a dependency-free orthographic canvas renderer (`prayer-globe/globe.js`).
+Every briefing is also rendered as static HTML, so the list, direct links and all
+citations work without JavaScript or canvas support.
+
+## Files
+
+| File | Role |
+| --- | --- |
+| `prayer-globe/places.json` | Roster: countries, largest cities, UN codes, coordinates, aliases and the selection rule |
+| `prayer-globe/world-110m.json` | Natural Earth 1:110m Admin 0 v5.1.2 boundaries, reduced (public domain) |
+| `prayer-globe/briefings/*.json` | Researched batches: sources, profiles, measures, items, coverage notes |
+| `prayer-globe/data.cjs` | Loader and validator (`node prayer-globe/validate.cjs`) |
+| `prayer-globe/model.js` | Shared freshness, formatting, search and URL-state rules |
+| `prayer-globe/build.cjs` | Generates `index.html` and `public-data.js` (both untracked) |
+| `prayer-globe/test-data.cjs`, `test-browser.cjs` | `npm run test:prayer-globe` |
+
+## Roster
+
+Countries are the 20 largest by mid-2025 total population in UN World Urbanization
+Prospects 2025, File 1 (consistent with World Population Prospects 2024). Each city is
+the country's largest mid-2025 "city" in WUP 2025 File 21, which uses the Degree of
+Urbanisation definition (contiguous dense urban area), so cities are compared on one
+definition rather than mixing municipal and metropolitan limits. Capitals are never
+substituted. The 21st country and each city's runner-up are recorded so the
+validator can check the ranking. To refresh, download both files from
+<https://population.un.org/wup/downloads>, re-rank, and update `places.json`.
+
+## Data model
+
+Shared facts and their citations exist once. Each briefing item has a `category`:
+
+| Category | Shown in | Purpose |
+| --- | --- | --- |
+| `fact` | Both modes | Distinctive, interesting place fact |
+| `current` | Both modes | Dated development (`eventDate` required) |
+| `society` | Both modes | Civic, environmental, social or humanitarian concern |
+| `freedom` | Both modes | Neutral human-rights or religious-freedom reporting |
+| `church` | Christian prayer | Condition of Christians and churches |
+
+Every item also carries a `prayerFocus`, shown only in Christian prayer mode. The validator rejects devotional framing such as "pray for" or "prayer focus" in
+shared titles, summaries and context (factual phrases such as "prayer meetings" are
+allowed), and rejects anything that looks like a Bible-verse reference.
+
+Measures (`christian`, `protestant`, `evangelical`, `born-again`,
+`pentecostal-charismatic`, `catholic`, `orthodox`) keep the publisher's definition,
+denominator, geography, reference year, source locator and uncertainty. Status is
+`reported`, `derived` (requires a written derivation from same-geography,
+same-year inputs) or `unavailable` (requires a note on what was searched; never
+zero). Country figures appear on city pages only inside a labelled "Country context"
+disclosure.
+
+## Freshness
+
+Each batch has a fixed `researchedOn` date and each profile a `reviewedOn` date.
+Rebuilding never changes them. In the browser, a `current` item is labelled recent
+only while it is within 90 days of the viewer's date, then it becomes dated
+background. Profiles more than 180 days past review are marked "review due".
+
+## Refreshing briefings
+
+1. Give a researcher (human or AI agent with web access) the brief below and a
+   batch of place IDs. Model memory is not research: every cited source must be
+   opened and must support the claim at the stated geography and date.
+2. Review the output: open a sample of sources per profile, check measure
+   definitions and denominators, remove unsupported claims and any identifying
+   detail about vulnerable people. Set `reviewedOn` on each profile.
+3. Save it as `prayer-globe/briefings/<batch>.json`, run
+   `node prayer-globe/validate.cjs`, `npm run build` and `npm run test:prayer-globe`.
+4. Validation failures are build failures. Never patch around them with placeholder
+   or invented content.
+
+Do not use Operation World or Joshua Project content (reuse terms), Wikipedia as final
+evidence, or search snippets. There is no scheduled refresh and no visitor-triggered
+AI call.
+
+### Research brief
+
+The v1 briefings (researched 10 December 2026) used this brief, with a 90-day recent
+window ending on the research date:
+
+> Research factual, cited briefings for each assigned place. Write original summaries;
+> do not write prayers or quote Bible verses. For each profile provide: a neutral
+> 1-3 sentence context summary; 5-7 items including at least one interesting `fact`,
+> at least two `church` items (church vitality, discipleship, leadership, evangelism,
+> Scripture access, conditions of Christians and congregations, strengths as well as
+> hardships), a dated `current` item when reliable reporting exists inside the window
+> (otherwise state that none was found; never relabel older news), and `society` or
+> `freedom` concerns. Keep shared titles and summaries neutral; put devotional
+> framing only in `prayerFocus`. Attempt Christian and evangelical or born-again
+> measures for every country and city-level measures for every city, keeping
+> Christian, Protestant, evangelical, Pentecostal/charismatic and born again
+> distinct and attributed to the publisher's classification. Never apply an adult
+> survey share to a whole population or a national share to a city. Present
+> conflicting estimates as attributed ranges. Prefer census and statistics offices,
+> Pew Research Center, U.S. State Department and USCIRF reports, Open Doors
+> (attributed), academic work, credible news and accountable church bodies for their
+> own work. Never identify converts, house churches or vulnerable believers. Record a
+> precise locator for every citation.
+
+## Attribution
+
+- United Nations, DESA, Population Division (2025). World Urbanization Prospects:
+  The 2025 Revision. CC BY 3.0 IGO.
+- Natural Earth, Admin 0 Countries 1:110m, v5.1.2. Public domain.
+- Briefing sources are cited beside each claim and listed per profile.
