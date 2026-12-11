@@ -224,10 +224,11 @@ async function home(browser, base) {
   const context = await browser.newContext();
   const page = await context.newPage();
   await page.goto(base + '/');
-  const card = page.locator('.tool-card[data-id="prayer-globe"]');
-  assert.equal(await card.getAttribute('href'), 'prayer-globe/');
-  assert.match(await card.locator('.card-preview').textContent(), /COUNTRIES · CITIES · BRIEFINGS/);
-  await card.click();
+  const card = page.locator('.toy[data-id="prayer-globe"]');
+  await card.locator('.toy-trigger').focus();
+  assert.equal(await card.locator('.toy-action').getAttribute('href'), 'prayer-globe/');
+  assert.equal(await card.locator('.globe-art').count(), 1);
+  await card.locator('.toy-action').click();
   await page.waitForURL(/\/prayer-globe\/$/);
   await context.close();
 }
