@@ -18,6 +18,9 @@ module.exports = function verifyStandalone(root) {
     for (const file of published.filter((file) => file.endsWith('.html'))) {
       const html = fs.readFileSync(path.join(folder, file), 'utf8');
       assert.match(html, /<meta name="robots" content="noindex, nofollow">/, `${site.path}/${file}: noindex`);
+      const canonical = `https://main-branch.com/${site.path}/${file === 'index.html' ? '' : file}`;
+      assert.equal((html.match(/<link rel="canonical"/g) || []).length, 1, 'One standalone canonical');
+      assert(html.includes(`href="${canonical}"`), 'Standalone canonical matches its published route');
       assert(!/href=["'](?:playground|futures)\.html/i.test(html), 'No old concept destinations');
       assert(!/All concepts|Try concept 01/i.test(html), 'Do not publish the concept switcher');
     }
