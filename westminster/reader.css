@@ -96,8 +96,9 @@
 /* Shared reading typography keeps all three Westminster readers consistent. */
 .introduction h1{max-width:36rem}
 .passage p.reading-prose{font:var(--reading-size)/var(--reading-leading) var(--reading-font)}
-.chapter-picker{display:none;padding:0 6px 18px;font:12px/1.5 Arial,sans-serif}
-.enhanced .chapter-picker{display:block}
+.chapter-picker{display:block;padding:0 6px 18px;font:12px/1.5 Arial,sans-serif}
+.chapter-picker button{min-width:44px;min-height:44px}
+.enhanced .chapter-picker button{display:none}
 .chapter-picker label{display:block;margin-bottom:6px}
 .chapter-picker select{width:100%;min-height:44px;padding:8px;border:1px solid var(--ct-border-control);border-radius:4px;background:var(--ct-surface);color:var(--ct-text);font:14px Arial,sans-serif}
 select:focus-visible,details:focus-visible{outline:3px solid var(--ct-focus);outline-offset:3px}

@@ -9,6 +9,41 @@ deploy jobs: PR builds never deploy, and only a passing main build publishes `di
 Timing limits live in [`scripts/ci-budget.cjs`](../scripts/ci-budget.cjs). Do not change
 the pinned runner or browser versions without a passing hosted run.
 
+## Proposed Go deployment (not yet production)
+
+The Go service serves the built site, individual reader pages and release-pinned
+content APIs from one image. `npm run build`, `npm run build:server` and
+`npm run test:backend` prepare and check the local release. The image contains
+only the public `dist/` output, generated reader pages and public API release;
+it must not include the full validation bundle or research inputs. See
+[`Dockerfile`](../Dockerfile) and
+[`plans/progressive-content-delivery.md`](../plans/progressive-content-delivery.md).
+
+The intended production front end is Firebase Hosting with a pinned Cloud Run
+rewrite. Hosting exact files take precedence over rewrites, so the Hosting
+public directory must not contain files that shadow the service routes.
+Firebase requires public Cloud Run ingress for native rewrites and imposes a
+60-second timeout. Pinning the revision couples Hosting rollback to the service
+revision. Cloud Run's direct URL remains reachable and must serve only public
+content. Hosting transfer and storage quotas are project-wide; Cloud Run,
+builds, image storage and transfer can incur additional usage charges. Budget
+alerts do not cap charges.
+
+Before switching production, deploy and test an isolated staging service and
+Hosting site, including direct and rewritten HTTPS routes, citations, release
+skew, reader navigation and rollback. Configure the custom domain with
+Firebase's Advanced Setup and verify ownership and TLS before changing traffic.
+Record current DNS and Pages settings; preserve unrelated records and the
+Word Made Fire forward. Keep Pages serving the existing release until cutover
+is verified. The current workflow deploys `dist/` to Pages on main and cannot
+publish the backend-dependent shell safely on its own. Do not merge this change
+until the production deployment and rollback sequence is ready.
+
+References: [Firebase Cloud Run rewrites](https://firebase.google.com/docs/hosting/cloud-run),
+[Hosting configuration](https://firebase.google.com/docs/hosting/full-config),
+[Hosting pricing](https://firebase.google.com/docs/hosting/usage-quotas-pricing),
+and [custom domains](https://firebase.google.com/docs/hosting/custom-domain).
+
 ## Live GitHub policy
 
 The active ruleset is [Protect main with passing site checks](https://github.com/caltseng/churchtree/rules/27265401).

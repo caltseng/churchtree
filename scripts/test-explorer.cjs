@@ -71,6 +71,24 @@ async function assertExpandedCatalog(browser, url) {
       });
     },
   );
+  await page.route(
+    (url) => /\/api\/v1\/[^/]+\/(?:search|nodes\/coverage-fixture-\d+)$/.test(url.pathname),
+    async (route) => {
+      const requestURL = new URL(route.request().url());
+      if (requestURL.pathname.endsWith('/search')) {
+        const { query } = route.request().postDataJSON();
+        let matches = [];
+        if (query === 'shared name') matches = fixtures.map((node) => ({ id: node.id, rank: 1 }));
+        else if (query === 'graces fellowship') matches = [{ id: fixtures.at(-1).id, rank: 1 }];
+        else if (query === 'grace church 15') matches = [{ id: fixtures.at(-1).id, rank: 0 }];
+        await route.fulfill({ json: matches });
+      } else {
+        const id = requestURL.pathname.split('/').at(-1);
+        const record = fixtures.find((node) => node.id === id);
+        await route.fulfill({ json: { record, citations: [], sources: [] } });
+      }
+    },
+  );
   await page.goto(url);
   await page.locator('#graph .time-node').first().waitFor();
   const search = page.locator('#search');
@@ -166,6 +184,15 @@ async function assertActiveStatus(browser, url) {
               `\nwindow.CHURCHTREE_DATA.nodes.push(...${JSON.stringify(fixtures)});
                     window.CHURCHTREE_DATA.edges.push({id:'status-group-link',from_id:'status-group-1',to_id:'status-group-2',type:'continuation',year:3700});`,
           }),
+      );
+      await page.route(
+        (url) => /\/api\/v1\/[^/]+\/nodes\/status-/.test(url.pathname),
+        async (route) => {
+          const id = new URL(route.request().url()).pathname.split('/').at(-1);
+          await route.fulfill({
+            json: { record: fixtures.find((node) => node.id === id), citations: [], sources: [] },
+          });
+        },
       );
       await page.goto(url);
       await page.locator('#graph .node').first().waitFor();
@@ -267,14 +294,14 @@ async function assertCoverageDiscovery(browser, url, mobile) {
     await page.goto(url);
     await page.locator('#graph .time-node').first().waitFor();
     const hidden = ['church-of-jesus-christ-of-latter-day-saints', 'jehovahs-witnesses'];
-    const retained = await page.evaluate(
-      (ids) =>
-        CHURCHTREE_DATA.nodes
-          .filter((node) => ids.includes(node.id))
-          .map(({ id, name, aliases, tradition_family }) => ({ id, name, aliases, tradition_family })),
-      hidden,
+    const retained = require('../data/sets/us-coverage-restoration/nodes.json').filter((node) =>
+      hidden.includes(node.id),
     );
     assert.deepEqual(retained.map((node) => node.id).sort(), hidden);
+    assert(
+      await page.evaluate((ids) => CHURCHTREE_DATA.nodes.every((node) => !ids.includes(node.id)), hidden),
+      'Excluded records must not be sent in the graph',
+    );
     const search = page.getByRole('button', { name: 'Search church history', exact: true });
     const results = page.locator('#results');
     for (const view of ['timeline', 'horizontal', 'lineage']) {
@@ -300,6 +327,10 @@ async function assertCoverageDiscovery(browser, url, mobile) {
     for (const { name, aliases } of retained) {
       for (const query of [name, ...aliases]) {
         await page.locator('#search').fill(query);
+        await page.waitForFunction(() => {
+          const status = document.querySelector('#search-status').textContent;
+          return status && status !== 'Searching…';
+        });
         const displayed = await results.locator('button').allTextContents();
         for (const record of retained) {
           assert(
@@ -315,6 +346,7 @@ async function assertCoverageDiscovery(browser, url, mobile) {
       if ((await filters.getAttribute('aria-expanded')) === 'true') await filters.click();
       await search.click();
       await page.locator('#search').fill('Church of God');
+      await results.getByRole('button', { name: /Church of God.*Anderson/ }).waitFor();
       const names = await results.locator('button').allTextContents();
       assert(
         names.some((name) => name.includes('Anderson')),
@@ -452,39 +484,46 @@ browserTest(
     await page.getByRole('button', { name: 'Zoom in', exact: true }).click();
     assert((await page.locator('.node').count()) > grouped);
     await noOverlap(page);
-    await page.evaluate(() => {
-      const n = CHURCHTREE_DATA.nodes.find((n) => n.id === 'pca');
-      n.key_figures = [
-        {
-          name: 'Person fixture',
-          role: 'Role fixture',
-          summary: 'Biographical context fixture',
-          url: 'https://example.com/person',
-          citations: [],
-        },
-      ];
-      n.further_reading = [
-        { title: 'Article fixture', snippet: 'Article context fixture', url: 'https://example.com/article' },
-      ];
-      n.key_documents = [
-        {
-          title: 'Document fixture',
-          year: 1973,
-          significance: 'Document context fixture',
-          url: 'https://example.com/document',
-          citations: [],
-        },
-      ];
-    });
+    await page.route(
+      (url) => /\/api\/v1\/[^/]+\/nodes\/pca$/.test(url.pathname),
+      async (route) => {
+        const upstream = await route.fetch();
+        const result = await upstream.json();
+        result.record.key_figures = [
+          {
+            name: 'Person fixture',
+            role: 'Role fixture',
+            summary: 'Biographical context fixture',
+            url: 'https://example.com/person',
+            citations: [],
+          },
+        ];
+        result.record.further_reading = [
+          { title: 'Article fixture', snippet: 'Article context fixture', url: 'https://example.com/article' },
+        ];
+        result.record.key_documents = [
+          {
+            title: 'Document fixture',
+            year: 1973,
+            significance: 'Document context fixture',
+            url: 'https://example.com/document',
+            citations: [],
+          },
+        ];
+        await route.fulfill({ response: upstream, json: result });
+      },
+    );
     assert(!(await page.locator('#search').isVisible()), 'Desktop search starts collapsed');
     await page.getByRole('button', { name: 'Search church history' }).click();
     await page.locator('#search').fill('PCA');
     await page.getByRole('button', { name: /^PCA ·/ }).click();
+    await page.locator('#ancestry').waitFor();
     assert.match(await page.locator('#details').innerText(), /Why it formed/);
     assert(await page.locator('#details .badge').innerText());
     await page.locator('[data-id="pcus"]').click();
     assert(await page.locator('#details .badge').innerText());
     await page.locator('[data-id="pca"]').click();
+    await page.getByRole('link', { name: 'Person fixture', exact: true }).waitFor();
     assert(await page.locator('#details a').count());
     assert(await page.getByRole('link', { name: 'Person fixture', exact: true }).count());
     assert.match(await page.locator('#details').innerText(), /Biographical context fixture/);

@@ -58,6 +58,11 @@ jobs:
         with:
           node-version: '24'
           cache: npm
+      - name: Set up Go
+        uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version-file: go.mod
+          cache: false
       - name: Install locked dependencies
         run: npm ci
       - name: Identify locked Playwright version
@@ -78,6 +83,8 @@ jobs:
           else
             npx playwright install chromium
           fi
+      - name: Test and build Go server
+        run: npm run test:backend && npm run build:server
       - name: Build, validate, and test the published site
         run: node scripts/ci-budget.cjs core bash -e -c 'node --test scripts/test-ci-budget.cjs && npm run build && npm run check && npm run test:core'
       - name: Emberline and compact mobile checks (separate 30-second budget)

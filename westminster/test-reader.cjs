@@ -9,6 +9,7 @@ const readerPath = fs.existsSync(path.join(root, 'wcf/index.html')) ? 'wcf' : 'w
 const data = require('./content.json');
 const proofs = require('./scripture-proofs.json');
 const expectedProofs = proofs.chapters
+  .slice(0, 1)
   .flatMap((chapter) => chapter.sections)
   .flatMap((section) => section.groups)
   .flatMap((group) => group.references);
@@ -26,7 +27,8 @@ const typography = (page) =>
     });
 async function run() {
   return browserTest(root, async ({ browser, base: baseURL }) => {
-    const url = `${baseURL}/${readerPath}/index.html`;
+    const url = `${baseURL}/${readerPath}/`;
+    const chapterURL = (number, fragment = '') => url + `?chapter=${number}` + (fragment ? `#${fragment}` : '');
     await require('./test-study.cjs')({ browser, baseURL, root, repoRoot });
     for (const size of [
       { width: 1440, height: 1000 },
@@ -41,10 +43,7 @@ async function run() {
       page.on('pageerror', (error) => errors.push(error.message));
       await page.goto(url);
       assert.equal(await page.locator('article:visible').count(), 1);
-      assert.equal(
-        await page.locator('.passage').count(),
-        data.chapters.reduce((sum, chapter) => sum + chapter.sections.length, 0),
-      );
+      assert.equal(await page.locator('.passage').count(), data.chapters[0].sections.length);
       assert.equal(await page.locator('#sources[open]').count(), 0, 'Global footer starts collapsed');
       assert.equal(await page.locator('.proof-credit').count(), 1, 'Proof credit appears once per page');
       assert.equal(await page.locator('#sources .proof-credit').count(), 1, 'Proof credit lives in the edition note');
@@ -68,7 +67,7 @@ async function run() {
       }
       await page.goto(url);
       if (size.width !== 390) {
-        await page.goto(url + '#proofs-31-2');
+        await page.goto(chapterURL(31, 'proofs-31-2'));
         assert(await page.locator('#proofs-31-2[open]').isVisible());
         for (const theme of ['parchment', 'slate', 'ink']) {
           await page.evaluate((value) => (document.documentElement.dataset.theme = value), theme);
@@ -110,16 +109,16 @@ async function run() {
           .innerText()
           .then((text) => text.includes('bracketed American additions')),
       );
-      await page.goto(url + '#note-30-assembly-dissent');
+      await page.goto(chapterURL(30, 'note-30-assembly-dissent'));
       assert(await page.locator('#note-30-assembly-dissent').isVisible());
-      await page.goto(url + '#proofs-31-2');
+      await page.goto(chapterURL(31, 'proofs-31-2'));
       assert(await page.locator('#proofs-31-2[open]').isVisible(), 'Proof permalink reveals the right chapter');
       assert.equal(await page.locator('#chapter-select').inputValue(), '31');
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       await page.screenshot({
         path: path.join(repoRoot, `.tmp/browser-check/reader-${size.width}x${size.height}.png`),
       });
-      await page.goto(url + '#chapter-33');
+      await page.goto(chapterURL(33, 'chapter-33'));
       await page.locator('#chapter-33 .chapter-nav-top a').last().click();
       await page.locator('#chapter-1').waitFor({ state: 'visible' });
       await page.goBack();
@@ -133,17 +132,14 @@ async function run() {
       console.log(`Westminster ${size.width}x${size.height}: chapter navigation, proofs, typography and links passed`);
     }
     const page = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 320, height: 568 } });
-    await page.goto(url + '#chapter-23');
-    assert.equal(await page.locator('article:visible').count(), data.chapters.length);
+    await page.goto(chapterURL(23, 'chapter-23'));
+    assert.equal(await page.locator('article:visible').count(), 1);
     assert.equal(await page.locator('.proof-credit').count(), 1, 'No-JavaScript page has one proof credit');
     await page.locator('#chapter-23 .chapter-nav-top a').last().click();
     assert.equal(new URL(page.url()).hash, '#chapter-24');
     await page.locator('#proofs-24-1>summary').click();
     assert(await page.locator('#proofs-24-1 li>a').first().isVisible());
-    assert.deepEqual(
-      await page.locator('.passage > p').allTextContents(),
-      data.chapters.flatMap((chapter) => chapter.sections),
-    );
+    assert.deepEqual(await page.locator('.passage > p').allTextContents(), data.chapters[23].sections);
     await page.close();
     console.log('No-JavaScript complete text, chapter navigation and Scripture proofs: passed');
   });

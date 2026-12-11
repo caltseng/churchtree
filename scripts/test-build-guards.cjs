@@ -141,6 +141,12 @@ assert.throws(
 const fixtureScripts = path.join(fixtures, 'scripts');
 fs.mkdirSync(fixtureScripts);
 fs.copyFileSync(path.join(__dirname, 'build-site.cjs'), path.join(fixtureScripts, 'build-site.cjs'));
+for (const name of ['content-release.cjs', 'validate-data.cjs'])
+  fs.copyFileSync(path.join(__dirname, name), path.join(fixtureScripts, name));
+fs.mkdirSync(path.join(fixtures, 'shared'), { recursive: true });
+fs.copyFileSync(path.join(root, 'shared', 'search-normalize.js'), path.join(fixtures, 'shared', 'search-normalize.js'));
+for (const route of ['wcf', 'wsc', 'wlc'])
+  fs.mkdirSync(path.join(fixtures, '.tmp', 'content', 'readers', route), { recursive: true });
 fs.writeFileSync(
   path.join(fixtureScripts, 'page-shell.cjs'),
   `module.exports = require(${JSON.stringify(path.join(__dirname, 'page-shell.cjs'))});`,
@@ -194,9 +200,10 @@ const registered = spawnSync(process.execPath, [path.join(fixtureScripts, 'build
 assert.equal(registered.status, 0, registered.stderr);
 const publishedHTML = fs.readFileSync(path.join(fixtures, 'dist', country.path, 'index.html'), 'utf8');
 assert.equal(publishedHTML.replace(/\?v=[a-f0-9]{64}/g, ''), generated);
+const fixtureRelease = JSON.parse(fs.readFileSync(path.join(fixtures, '.tmp', 'content', 'release.json'), 'utf8'));
 assertCompactBundle(path.join(fixtures, 'dist/data/data.js'), 'CHURCHTREE_DATA', {
-  nodes: fixtureNodes,
-  edges: [],
+  ...fixtureRelease.graph,
+  release: fixtureRelease.release,
   events: [],
   sources: [],
   citations: [],

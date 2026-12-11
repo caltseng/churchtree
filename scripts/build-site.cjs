@@ -5,6 +5,7 @@ const output = path.join(repo, 'dist');
 const readJSON = (file) => JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
 const { spawnSync } = require('child_process');
 const shell = require('./page-shell.cjs');
+const { writeRelease } = require('./content-release.cjs');
 const config = readJSON(path.join(repo, 'site.config.json'));
 for (const script of [
   'scripts/build-home.cjs',
@@ -43,9 +44,18 @@ for (const set of fs.readdirSync(path.join(repo, 'data/sets')).sort()) {
     data[type].push(...rows);
   }
 }
+const contentDir = path.join(repo, '.tmp', 'content');
+fs.mkdirSync(contentDir, { recursive: true });
+const validationBundle = path.join(contentDir, 'validation-data.js');
+fs.writeFileSync(validationBundle, 'window.CHURCHTREE_DATA = ' + JSON.stringify(data) + ';\n');
+const validation = spawnSync(process.execPath, [path.join(repo, 'scripts', 'validate-data.cjs'), validationBundle], {
+  stdio: 'inherit',
+});
+if (validation.status !== 0) throw new Error('Content validation failed');
+const release = writeRelease(data, path.join(contentDir, 'release.json'));
 const bundle =
   '// Generated from local JSON sources. Do not edit by hand.\nwindow.CHURCHTREE_DATA = ' +
-  JSON.stringify(data) +
+  JSON.stringify({ ...release.graph, release: release.release, events: [], sources: [], citations: [] }) +
   ';\n';
 fs.writeFileSync(path.join(output, 'data/data.js'), bundle);
 const allowed = new Set(config.publicExtensions);
@@ -133,14 +143,19 @@ function versionCSS(file, visiting = new Set()) {
   versionedCSS.add(file);
 }
 for (const file of published.filter((file) => file.endsWith('.css'))) versionCSS(file);
-for (const file of published.filter((file) => file.endsWith('.html'))) {
+function versionHTML(file, directory) {
   const html = fs
     .readFileSync(file, 'utf8')
     .replace(
       /\b(src|data-src|href|poster|data-layers)\s*=\s*(["'])([^"']+)\2/g,
       (_, attribute, quote, url) =>
-        `${attribute}=${quote}${shell.asset(url.replaceAll('&amp;', '&'), path.dirname(file), output).replaceAll('&', '&amp;')}${quote}`,
+        `${attribute}=${quote}${shell.asset(url.replaceAll('&amp;', '&'), directory, output).replaceAll('&', '&amp;')}${quote}`,
     );
   fs.writeFileSync(file, html);
+}
+for (const file of published.filter((file) => file.endsWith('.html'))) versionHTML(file, path.dirname(file));
+for (const route of ['wcf', 'wsc', 'wlc']) {
+  const folder = path.join(contentDir, 'readers', route);
+  for (const file of fs.readdirSync(folder)) versionHTML(path.join(folder, file), path.join(output, route));
 }
 console.log(`Built dist/: ${data.nodes.length} nodes; website assets only.`);

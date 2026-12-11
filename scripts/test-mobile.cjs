@@ -346,6 +346,7 @@ browserTest(root, async ({ browser, server }) => {
     const dialog = page.getByRole('dialog', { name: 'Historical details' });
     await dialog.waitFor();
     assert.match(await page.locator('#details h2').innerText(), /Presbyterian Church in America/);
+    await page.locator('#ancestry').waitFor();
     assert.match(await page.locator('#details').innerText(), /Why it formed/);
     assert(
       await page.locator('#details').evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
