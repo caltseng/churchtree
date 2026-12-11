@@ -124,6 +124,17 @@ footers, skip links and SHA-256-versioned local asset URLs. Keep the Main Branch
 lockup there and page-specific controls in each template. Word Made Fire uses the
 shared helpers with its own identity, without the Main Branch lockup.
 
+## Agent tooling
+
+`AGENTS.md` is the shared source for repository working rules. Reusable task
+workflows live in `.agents/skills/<name>/SKILL.md`, using the open Agent Skills
+format supported by both Codex and GitHub Copilot. Keep shared requirements and
+project commands in these common files; use provider-specific configuration
+only for behavior that actually depends on that provider. Neither Codex-specific
+setup nor commands are required for ordinary repository work. See the
+[Codex instructions guide](https://developers.openai.com/codex/guides/agents-md)
+and [GitHub Copilot agent skills guide](https://docs.github.com/copilot/concepts/customizations/agent-skills).
+
 ## Delivery and hosting
 
 Changes go through **topic branch → pushed PR → required CI → merge → deployment**.

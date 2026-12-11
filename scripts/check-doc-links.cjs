@@ -11,6 +11,7 @@ const docs = [
   path.join(root, 'README.md'),
   path.join(root, 'AGENTS.md'),
   path.join(root, 'data/README.md'),
+  ...list(path.join(root, '.agents/skills')),
   ...list(path.join(root, 'docs')),
   ...list(path.join(root, 'plans')),
 ].filter((file) => file.endsWith('.md'));
