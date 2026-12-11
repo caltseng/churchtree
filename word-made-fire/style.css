@@ -103,7 +103,22 @@ button, summary { cursor: pointer; }
 .song-back { position: absolute; inset: 0; z-index: 4; padding: 20px; overflow-y: auto; background: #211b16; }
 .song-back .liner-label { color: var(--fire-accent); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; }
 .song-back:focus-visible { outline: 2px solid var(--fire-accent); outline-offset: 0; }
-.song-controls { display: flex; flex: none; }
+.song-controls { display: flex; flex: none; align-items: center; gap: 8px; }
+.song-caption-footer:has(.watch-video) { flex-wrap: wrap; }
+.song-caption-footer:has(.watch-video) .song-controls { margin-left: auto; max-width: 100%; flex-wrap: wrap; justify-content: flex-end; }
+.song-controls .watch-video { display: inline-flex; align-items: center; gap: 6px; padding: 6px; border: 0; background: transparent; color: #c7c2bb; font-size: .75rem; }
+.watch-video svg { flex: none; }
+.song-controls .watch-video:hover { background: #211b16; color: #faf7f2; }
+#video-dialog { width: min(760px, calc(100% - 24px)); max-height: calc(100dvh - 24px); padding: 16px; border: 1px solid #63503f; border-radius: 8px; color: var(--ct-text); background: #101010; overflow-y: auto; }
+#video-dialog::backdrop { background: #000d; }
+.video-heading { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+.video-heading > div { min-width: 0; overflow-wrap: anywhere; }
+.video-heading h2 { margin: 0; font-size: 1.15rem; }
+.video-heading p { margin: 4px 0 12px; }
+#video-close { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; padding: 10px; }
+#video-stage video { display: block; width: 100%; height: auto; max-height: calc(100dvh - 220px); object-fit: contain; background: #000; }
+#video-stage video:focus-visible { outline: 3px solid var(--fire-accent); outline-offset: 3px; }
+#video-status { margin: 12px 0 0; }
 .song-controls .open-player { border: 0; border-radius: 50%; background: var(--fire-accent); color: #000; }
 .song-controls button:hover { background: #ffad76; }
 .open-player { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 10px; }

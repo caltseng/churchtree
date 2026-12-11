@@ -74,6 +74,71 @@ provenance. The browser suite uses local media fixtures;
 Inspect `dist/word-made-fire/` at desktop and mobile sizes, including filters,
 keyboard focus and playback. Commit source inputs and builders, not `dist/`.
 
+## Optional videos
+
+Audio remains the default. `word-made-fire/videos.json` is a separate, initially
+empty editorial list: do not add rough studies, placeholder cloud URLs or
+unapproved media. Each entry adds one secondary Watch control to its song.
+Songs without an entry keep their existing audio-only controls.
+
+An entry has these fields:
+
+| Field | Required value |
+| --- | --- |
+| `songId` | Existing recording UUID; at most one video per song |
+| `kind` | `preview` for an excerpt, including 15-second clips; `full` only for the entire recording |
+| `src` | Actual public HTTPS MP4 URL under this song's existing bucket directory |
+| `poster` | Actual public HTTPS JPEG or WebP URL under the same directory |
+| `durationSeconds` | Measured positive duration, including fractional seconds |
+| `width`, `height` | Actual encoded pixel dimensions (positive integers) |
+| `reviewNotes` | Approval/provenance locator, recording match, excerpt offset for previews, and remaining rights or timing qualifications |
+
+Both URLs must use
+`https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/UUID/`,
+a lowercase alphanumeric/hyphen filename, and `?v=SHA256` containing the
+respective file's full lowercase SHA-256. Pin the actual delivered bytes, not a
+local master. Filenames may differ from the audio filename. The build validates
+metadata offline; it does not fetch files or establish publication approval.
+
+Supply **H.264/yuv420p + AAC MP4, fast-start**, and a separately exported poster
+with the same composition/aspect ratio. Portrait 1080x1920 (9:16) is the existing
+production default, not a player restriction: landscape also fits without
+cropping. A roughly 540x960 poster is sufficient for a portrait dialog; prefer
+a small delivery file. No video, audio or poster bytes belong in Git.
+The [production guide](word-made-fire-video-production.md) still governs creative,
+lyric/readability, watermark, timing and rights review. Burning in lyrics does
+not verify the transcript or translation.
+
+Before adding an entry, verify the hosted MP4/poster bytes and hashes, MP4
+Content-Type and byte-range seeking, poster readability, and actual playback.
+Use the existing public-media hosting approach; do not broaden permissions.
+There is no new backend, cloud provisioning or CORS requirement for this native
+video player. If the object is not publicly playable under the existing policy,
+leave the entry out and report the hosting blocker.
+
+Watch opens a native modal dialog with a labeled preview/full-video distinction.
+Opening pauses audio without changing its position, selection or queue. Video
+and poster resources are not attached until Watch; video uses `preload="none"`
+and starts only from its native Play control. Closing (including Escape) releases
+the video, returns focus to Watch and leaves audio paused for intentional resume.
+Starting either medium pauses the other. Errors are visible; close/reopen retries.
+
+Run `npm run build`, `npm run check` and `npm run test:fire`. The browser suite
+includes a silent synthetic portrait clip, desktop, narrow portrait and short
+landscape checks, keyboard focus/Escape, deferred requests, playback coordination
+and recovery. It does not publish or evaluate production creative assets.
+For local review after building, run:
+
+```sh
+node word-made-fire/test-videos.cjs --preview
+```
+
+Open the printed loopback URL. Only the first two songs get fixture controls
+(one preview, one full-video label); the visible demo banner and synthetic frames
+identify them as test media. The fixture exists only in memory on this local
+server, not in `dist/`, the production catalog, cloud storage or Git. Audio still
+uses the unchanged existing delivery URLs. Stop this server after review.
+
 ## Download metadata
 
 `delivery.json` separately pins every published tagged copy and original
