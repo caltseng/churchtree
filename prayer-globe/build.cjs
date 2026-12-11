@@ -180,7 +180,8 @@ function renderProfile(place, type, ctx) {
             `<li${ref.prayerOnly ? ' class="prayer-only"' : ''}><a href="#${esc(ref.claimId)}">${esc(ref.claimLabel)}</a>: ${esc(ref.locator)}</li>`,
         )
         .join('');
-      return `<li><strong>${esc(source.title)}</strong><ul class="source-locators">${locators}</ul></li>`;
+      const visibility = sourceReferences.some((ref) => !ref.prayerOnly) ? '' : ' class="prayer-only"';
+      return `<li${visibility}><strong>${esc(source.title)}</strong><ul class="source-locators">${locators}</ul></li>`;
     })
     .join('');
   const church =

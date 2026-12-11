@@ -81,7 +81,8 @@ async function desktop(browser, base) {
   const sourceDetails = page.locator(`#${sourceId}`);
   assert(await sourceDetails.isVisible(), 'A claim citation opens its source details');
   const researchDetails = page.locator('#lagos .profile-research');
-  await researchDetails.locator(':scope > summary').click();
+  if (!(await researchDetails.evaluate((details) => details.open)))
+    await researchDetails.locator(':scope > summary').click();
   assert(await researchDetails.locator('.source-locators a[href^="#"]').count(), 'Source locators link back to claims');
   const claimId = (await researchDetails.locator('.source-locators a[href^="#"]').first().getAttribute('href')).slice(
     1,
@@ -115,6 +116,13 @@ async function desktop(browser, base) {
     0,
     'World overview hides church-statistic notes, locators, and sources',
   );
+  const prayerOnlySourceTitles = await researchDetails
+    .locator('.source-locators > li.prayer-only > strong')
+    .allTextContents();
+  assert(prayerOnlySourceTitles.length > 0, 'The test profile has prayer-only sources');
+  const overviewResearchText = await researchDetails.innerText();
+  for (const title of prayerOnlySourceTitles)
+    assert(!overviewResearchText.includes(title.trim()), 'World overview hides prayer-only source titles');
   const overviewText = await visibleText(page);
   assert.doesNotMatch(overviewText, DEVOTIONAL, 'World overview has no devotional text');
   assert.doesNotMatch(overviewText, /Christians and church life|Prayer focuses/);
@@ -130,9 +138,16 @@ async function desktop(browser, base) {
   await page.screenshot({ path: path.join(shots, 'prayer-globe-overview-1440.png') });
   await page.getByRole('button', { name: 'Christian prayer' }).click();
   assert.match(await visibleText(page), /Christians and church life[\s\S]*Prayer focuses/);
+  if (!(await researchDetails.evaluate((details) => details.open)))
+    await researchDetails.locator(':scope > summary').click();
   assert(
     (await researchDetails.locator('.prayer-only:visible').count()) > 0,
     'Prayer mode restores its research notes',
+  );
+  const prayerResearchText = await researchDetails.innerText();
+  assert(
+    prayerOnlySourceTitles.some((title) => prayerResearchText.includes(title.trim())),
+    'Prayer mode restores prayer-only source titles',
   );
   assert.deepEqual(await viewOf(page), viewBefore);
   assert(kept.scale >= 3);
