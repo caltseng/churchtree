@@ -16,9 +16,25 @@ function validate(videos, songs) {
       !Number.isInteger(video.height) ||
       video.height < 1 ||
       typeof video.reviewNotes !== 'string' ||
-      !video.reviewNotes.trim()
+      !video.reviewNotes.trim() ||
+      typeof video.credit !== 'string' ||
+      !video.credit.trim() ||
+      !Number.isFinite(video.sourceAudioStartSeconds) ||
+      video.sourceAudioStartSeconds < 0 ||
+      (video.kind === 'full' && video.sourceAudioStartSeconds !== 0)
     )
       throw Error('Invalid video metadata: ' + video?.songId);
+    for (const field of ['sourceUrl', 'licenseUrl']) {
+      if (video[field] === undefined) continue;
+      let url;
+      try {
+        url = new URL(video[field]);
+      } catch {
+        throw Error('Invalid video ' + field + ': ' + video.songId);
+      }
+      if (url.protocol !== 'https:' || url.username || url.password)
+        throw Error('Invalid video ' + field + ': ' + video.songId);
+    }
     const prefix = 'https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/' + video.songId + '/';
     for (const [field, extension] of [
       ['src', 'mp4'],
@@ -47,7 +63,7 @@ function label(video) {
 function control(song, video) {
   if (!video) return '';
   const description = label(video);
-  return `<button hidden type="button" class="watch-video" data-video-src="${esc(video.src)}" data-video-poster="${esc(video.poster)}" data-video-width="${video.width}" data-video-height="${video.height}" data-video-label="${esc(description)}" data-title="${esc(song.title)}" aria-haspopup="dialog" aria-controls="video-dialog" aria-label="${esc('Watch ' + description + ': ' + song.title)}" title="${esc('Watch ' + description)}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10 9 6 3-6 3z" fill="currentColor"/></svg><span>${esc(video.kind === 'preview' ? Math.round(video.durationSeconds) + 's preview' : 'Full video')}</span></button>`;
+  return `<button hidden type="button" class="watch-video" data-video-src="${esc(video.src)}" data-video-poster="${esc(video.poster)}" data-video-width="${video.width}" data-video-height="${video.height}" data-video-label="${esc(description)}" data-video-credit="${esc(video.credit || '')}" data-video-notes="${esc(video.reviewNotes || '')}" data-video-offset="${video.sourceAudioStartSeconds || 0}" data-video-source="${esc(video.sourceUrl || '')}" data-video-license="${esc(video.licenseUrl || '')}" data-title="${esc(song.title)}" aria-haspopup="dialog" aria-controls="video-dialog" aria-label="${esc('Watch ' + description + ': ' + song.title)}" title="${esc('Watch ' + description)}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10 9 6 3-6 3z" fill="currentColor"/></svg><span>${esc(video.kind === 'preview' ? Math.round(video.durationSeconds) + 's preview' : 'Full video')}</span></button>`;
 }
 
 module.exports = { validate, control };

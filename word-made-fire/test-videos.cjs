@@ -17,9 +17,17 @@ function metadataTests() {
     width: 1080,
     height: 1920,
     reviewNotes: 'Synthetic metadata for validator tests only; not published.',
+    credit: 'Synthetic local playback fixture.',
+    sourceAudioStartSeconds: 0,
+    sourceUrl: 'https://example.com/footage',
+    licenseUrl: 'https://example.com/license',
   };
   assert.deepEqual(validate([video], data.songs), [video]);
   assert.deepEqual(validate([{ ...video, kind: 'full', durationSeconds: 185 }], data.songs).length, 1);
+  assert.throws(
+    () => validate([{ ...video, kind: 'full', sourceAudioStartSeconds: 1 }], data.songs),
+    /Invalid video metadata/,
+  );
   assert.equal(control(data.songs[0], null), '');
   assert.match(control({ title: '<script>"' }, video), /&lt;script&gt;&quot;/);
   assert.match(control(data.songs[0], video), /15s preview/);
@@ -32,6 +40,12 @@ function metadataTests() {
     { width: 0 },
     { height: 1.5 },
     { reviewNotes: '' },
+    { credit: '' },
+    { sourceAudioStartSeconds: -1 },
+    { sourceAudioStartSeconds: NaN },
+    { sourceUrl: 'javascript:alert(1)' },
+    { sourceUrl: 'https://user:password@example.com/' },
+    { licenseUrl: 'http://example.com/' },
     { src: 'javascript:alert(1)' },
     { src: prefix + '../preview.mp4?v=' + 'a'.repeat(64) },
     { src: prefix + 'preview.mp4' },
@@ -49,6 +63,7 @@ function fixturePage() {
   let index = 0;
   return fs
     .readFileSync(path.join(root, 'word-made-fire', 'index.html'), 'utf8')
+    .replace(/<button\b[^>]*\bclass="watch-video"[^>]*>[\s\S]*?<\/button>/g, '')
     .replace(
       '<p class="fire-eyebrow">Listen</p>',
       '<p class="fire-eyebrow">Local fixture demo - not approved media</p>',
@@ -65,6 +80,11 @@ function fixturePage() {
           durationSeconds: 2,
           width: 270,
           height: 480,
+          credit: 'Synthetic local playback fixture.',
+          reviewNotes: 'Not a production video.',
+          sourceAudioStartSeconds: 0,
+          sourceUrl: index === 1 ? 'https://example.com/footage' : undefined,
+          licenseUrl: index === 1 ? 'https://example.com/license' : undefined,
         })
       );
     });
@@ -184,12 +204,24 @@ async function testVideos(browser, base) {
       await page.keyboard.press('Enter');
       await dialog.waitFor();
       assert.match(await dialog.innerText(), /2-second preview/);
+      assert.equal(await page.locator('#video-credit').textContent(), 'Synthetic local playback fixture.');
+      assert(await page.locator('#video-credit').isVisible());
+      assert(!(await page.locator('#video-info').evaluate((element) => element.open)));
+      assert.equal(await page.locator('#video-source').getAttribute('href'), 'https://example.com/footage');
+      assert.equal(await page.locator('#video-license').getAttribute('href'), 'https://example.com/license');
       assert(await audio.evaluate((element) => element.paused));
       assert.equal(await page.locator('#player-play').getAttribute('aria-label'), 'Play');
       assert.equal(await audio.evaluate((element) => element.src), audioState.src);
       assert((await audio.evaluate((element) => element.currentTime)) >= audioState.time);
       assert.equal(await page.locator('#player-queue').textContent(), queue);
       assert(await close.evaluate((element) => element === document.activeElement));
+      const infoSummary = page.locator('#video-info summary');
+      await infoSummary.focus();
+      await page.keyboard.press('Enter');
+      assert(await page.locator('#video-notes').isVisible());
+      assert.equal(await page.locator('#video-offset').textContent(), 'Source audio offset: 0 seconds.');
+      await page.keyboard.press('Enter');
+      await close.focus();
       const video = page.locator('video');
       assert.equal(await video.getAttribute('preload'), 'none');
       assert.equal(await video.getAttribute('autoplay'), null);
@@ -219,6 +251,9 @@ async function testVideos(browser, base) {
       assert(await audio.evaluate((element) => element.paused), 'Closing never resumes audio unexpectedly');
       await watches.nth(1).click();
       assert.match(await dialog.innerText(), /Full video/);
+      assert(!(await page.locator('#video-source').isVisible()));
+      assert.equal(await page.locator('#video-source').getAttribute('href'), null);
+      assert.equal(await page.locator('#video-license').getAttribute('href'), null);
       failVideo = true;
       await page.locator('video').evaluate((element) => {
         element.src += '?failure';
