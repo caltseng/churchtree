@@ -7,7 +7,133 @@ const root = path.resolve(__dirname, '../dist');
 const output = path.resolve(__dirname, '../.tmp/browser-check');
 fs.mkdirSync(output, { recursive: true });
 
+async function openingSample(page) {
+  return page.evaluate(async () => {
+    const card = document.querySelector('.toy[data-id="global-church"]');
+    const trigger = card.querySelector('.toy-trigger');
+    const details = card.querySelector('.toy-details');
+    const transitions = [];
+    let clones = 0;
+    const observer = new MutationObserver((records) => {
+      for (const record of records)
+        for (const node of record.addedNodes) if (node instanceof Element && node.matches('.toy.measuring')) clones++;
+    });
+    observer.observe(document.querySelector('.sandbox'), { childList: true });
+    const onEnd = (event) => {
+      if (event.target === card || event.target === details)
+        transitions.push({ property: event.propertyName, milliseconds: event.elapsedTime * 1000 });
+    };
+    card.addEventListener('transitionend', onEnd);
+    const start = performance.now();
+    trigger.click();
+    const immediate = trigger.getAttribute('aria-expanded') === 'true';
+    let firstTextMs = null;
+    do {
+      await new Promise(requestAnimationFrame);
+      if (firstTextMs === null && Number(getComputedStyle(details).opacity) > 0)
+        firstTextMs = performance.now() - start;
+      if (performance.now() - start > 2000) throw Error('Card expansion did not settle');
+    } while (card.getAnimations({ subtree: true }).some((animation) => animation instanceof CSSTransition));
+    const settledMs = performance.now() - start;
+    observer.disconnect();
+    card.removeEventListener('transitionend', onEnd);
+    const box = card.getBoundingClientRect();
+    const board = document.querySelector('.sandbox').getBoundingClientRect();
+    return {
+      immediate,
+      clones,
+      firstTextMs,
+      settledMs,
+      transitions,
+      height: box.height,
+      fits: box.left >= board.left && box.top >= board.top && box.right <= board.right && box.bottom <= board.bottom,
+    };
+  });
+}
+async function checkOpeningPerformance(browser, base) {
+  const context = await browser.newContext({
+    viewport: { width: 1560, height: 1000 },
+    reducedMotion: 'no-preference',
+  });
+  const page = await context.newPage();
+  await page.goto(base);
+  const settleLayout = () =>
+    page.evaluate(async () => {
+      await document.fonts.ready;
+      for (let frame = 0; frame < 3; frame++) await new Promise(requestAnimationFrame);
+      await Promise.all(
+        document
+          .getAnimations()
+          .filter((animation) => animation instanceof CSSTransition)
+          .map((animation) => animation.finished),
+      );
+    });
+  const close = async () => {
+    await page.locator('.toy[data-id="global-church"] .toy-trigger').press('Escape');
+    await settleLayout();
+  };
+  await settleLayout();
+  const cold = await openingSample(page);
+  assert.equal(cold.clones, 1, 'Only the uncached expanded size requires a measurement clone');
+  await close();
+  const warm = await openingSample(page);
+  assert.equal(warm.clones, 0, 'Warmed opening inserts no measurement clones');
+  assert(warm.immediate, 'Opening responds in the input handler');
+  assert(warm.firstTextMs > 0 && warm.firstTextMs < 100, 'Text starts appearing without the old reveal delay');
+  assert(warm.settledMs < 400, 'Observed expansion settles promptly, not at the old 450–550 ms');
+  for (const property of ['width', 'transform', 'grid-template-rows']) {
+    const completed = warm.transitions.find((transition) => transition.property === property);
+    assert(completed, property + ' actually completed a browser transition');
+    assert(completed.milliseconds >= 200 && completed.milliseconds <= 250, property + ' takes about 220 ms');
+  }
+  assert(warm.fits);
+  await page.setViewportSize({ width: 1560, height: 900 });
+  await settleLayout();
+  assert.equal(
+    await page.locator('.toy[data-id="global-church"] .toy-trigger').getAttribute('aria-expanded'),
+    'true',
+    'Height-only viewport changes do not dismiss the card or invalidate its sizes',
+  );
+  await close();
+  const boardWidth = await page.locator('.sandbox').evaluate((element) => element.clientWidth);
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await settleLayout();
+  assert.equal(await page.locator('.sandbox').evaluate((element) => element.clientWidth), boardWidth);
+  const breakpoint = await openingSample(page);
+  assert.equal(breakpoint.clones, 1, 'Viewport breakpoints refresh sizes even when board width is unchanged');
+  assert(breakpoint.fits);
+  await close();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await settleLayout();
+  const mobile = await openingSample(page);
+  assert.equal(mobile.clones, 1, 'Mobile resizing refreshes the expanded measurement');
+  assert(mobile.fits);
+  await close();
+  await page.evaluate(async () => {
+    const font = new FontFace(
+      'HomeCacheTest',
+      'local("Courier New"), local("Liberation Mono"), local("DejaVu Sans Mono")',
+      { sizeAdjust: '150%' },
+    );
+    document.fonts.add(font);
+    document.documentElement.style.setProperty('--font', '"HomeCacheTest", monospace');
+    await document.fonts.load('14px HomeCacheTest');
+  });
+  await settleLayout();
+  const lateFont = await openingSample(page);
+  assert.equal(lateFont.clones, 1, 'A real late font load invalidates the expanded measurement');
+  assert.notEqual(lateFont.height, mobile.height, 'The late font exercises different card dimensions');
+  assert(lateFont.fits, 'Fresh font metrics keep the expanded card bounded');
+  await close();
+  assert.equal((await openingSample(page)).clones, 0, 'The new font measurements are reused on warmed opening');
+  console.log(
+    `Warmed opening: ${warm.settledMs.toFixed(0)} ms to settle, text visible at ${warm.firstTextMs.toFixed(0)} ms, zero measurement clones.`,
+  );
+  await context.close();
+}
+
 browserTest(root, async ({ browser, base }) => {
+  await checkOpeningPerformance(browser, base);
   for (const size of [
     { width: 1440, height: 1000 },
     { width: 390, height: 844 },

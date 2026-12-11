@@ -28,6 +28,7 @@ function art(type) {
 }
 const board = document.querySelector('#explore');
 const positions = new Map();
+const cardSizes = new Map();
 const cards = [];
 const fineHover = matchMedia('(hover: hover) and (pointer: fine)');
 let expanded = null,
@@ -52,6 +53,13 @@ function setPosition(card, x, y, rot) {
   positions.set(card.dataset.id, { x, y, rot });
 }
 function measureCard(card, isExpanded) {
+  const state = isExpanded ? 'expanded' : 'collapsed';
+  let sizes = cardSizes.get(card);
+  if (!sizes) {
+    sizes = {};
+    cardSizes.set(card, sizes);
+  }
+  if (sizes[state]) return sizes[state];
   const measure = card.cloneNode(true);
   measure.className = 'toy measuring' + (isExpanded ? ' is-expanded' : '');
   measure.setAttribute('aria-hidden', 'true');
@@ -60,6 +68,7 @@ function measureCard(card, isExpanded) {
   board.appendChild(measure);
   const size = { width: measure.offsetWidth, height: measure.offsetHeight };
   measure.remove();
+  sizes[state] = size;
   return size;
 }
 function closeCard({ restoreFocus = false, dismiss = false } = {}) {
@@ -338,13 +347,23 @@ let motionPaused = motionMedia.matches;
 motionMedia.addEventListener('change', (event) => {
   motionPaused = event.matches;
 });
-let boardWidth = 0;
-new ResizeObserver(() => {
-  if (board.clientWidth !== boardWidth) {
-    boardWidth = board.clientWidth;
+let layoutFrame = null;
+function refreshLayout() {
+  cardSizes.clear();
+  if (layoutFrame !== null) return;
+  layoutFrame = requestAnimationFrame(() => {
+    layoutFrame = null;
     layoutCards(layout);
-  }
-}).observe(board);
-document.fonts.ready.then(() => layoutCards(layout));
+  });
+}
+new ResizeObserver(refreshLayout).observe(board);
+let viewportWidth = innerWidth;
+window.addEventListener('resize', () => {
+  if (innerWidth === viewportWidth) return;
+  viewportWidth = innerWidth;
+  refreshLayout();
+});
+document.fonts.addEventListener('loadingdone', refreshLayout);
+document.fonts.ready.then(refreshLayout);
 document.documentElement.classList.add('playground-ready');
 layoutCards(layout);
