@@ -16,7 +16,12 @@ browserTest(root, async ({ browser, base }) => {
     { width: 568, height: 320 },
   ]) {
     const touch = size.width < 900;
-    const context = await browser.newContext({ viewport: size, hasTouch: touch, isMobile: touch });
+    const context = await browser.newContext({
+      viewport: size,
+      hasTouch: touch,
+      isMobile: touch,
+      reducedMotion: 'no-preference',
+    });
     const page = await context.newPage();
     const errors = [];
     page.on('pageerror', (error) => errors.push(error.message));
@@ -31,6 +36,15 @@ browserTest(root, async ({ browser, base }) => {
       /Hover a card|Drag its top edge|Pause motion|Not a published|prototype|oh, this looks interesting/i,
     );
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    assert(
+      await cards.evaluateAll((elements) => elements.every((el) => el.style.getPropertyValue('--rot') !== '0deg')),
+      'The default board is scattered, not a tidy grid',
+    );
+    await page.screenshot({
+      path: path.join(output, `rabbit-trails-scattered-${size.width}x${size.height}.png`),
+      fullPage: true,
+      animations: 'disabled',
+    });
     const destinations = await cards
       .locator('.toy-action')
       .evaluateAll((links) => links.map((a) => a.getAttribute('href')));
@@ -71,6 +85,12 @@ browserTest(root, async ({ browser, base }) => {
       assert.equal(await page.locator('dialog[open]').count(), 0, 'Explorations never open a dialog');
       assert(await boundsFit(), 'Expanded card remains inside board');
       assert(await card.locator('.toy-action').isVisible());
+      assert(
+        await card
+          .locator('.art *')
+          .evaluateAll((elements) => elements.some((el) => getComputedStyle(el).animationName !== 'none')),
+        'Each expanded illustration animates when reduced motion is not requested',
+      );
       await trigger.focus();
       await page.keyboard.press('Tab');
       await page.keyboard.press('Shift+Tab');
