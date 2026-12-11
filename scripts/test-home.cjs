@@ -114,6 +114,7 @@ browserTest(root, async ({ browser, base }) => {
     await page.getByRole('button', { name: /A little tidier/ }).click();
     await page.waitForTimeout(600);
     const first = cards.first();
+    await first.locator('.toy-top').scrollIntoViewIfNeeded();
     const grip = await first.locator('.toy-top').boundingBox();
     const before = await first.evaluate((el) => el.style.getPropertyValue('--x'));
     await page.mouse.move(grip.x + 30, grip.y + grip.height / 2);
