@@ -185,7 +185,8 @@ items.forEach((item, index) => {
   card.append(top, trigger, details);
   board.appendChild(card);
   cards.push(card);
-  card.addEventListener('pointerenter', (event) => {
+  card.addEventListener('pointerenter', () => clearTimeout(closeTimer));
+  trigger.addEventListener('pointerenter', (event) => {
     clearTimeout(closeTimer);
     if (event.pointerType === 'mouse' && fineHover.matches && !drag && !dismissed) openCard(card);
   });

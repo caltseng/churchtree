@@ -95,12 +95,17 @@ browserTest(root, async ({ browser, base }) => {
     await page.waitForTimeout(600);
     const first = cards.first();
     const grip = await first.locator('.toy-top').boundingBox();
-    const before = await first.getAttribute('style');
+    const before = await first.evaluate((el) => el.style.getPropertyValue('--x'));
     await page.mouse.move(grip.x + 30, grip.y + grip.height / 2);
     await page.mouse.down();
+    assert(await first.evaluate((el) => el.classList.contains('dragging')), 'Top edge captures the drag');
     await page.mouse.move(grip.x + 55, grip.y + grip.height / 2 + 20, { steps: 4 });
     await page.mouse.up();
-    assert.notEqual(await first.getAttribute('style'), before, 'Top-edge dragging moves a card');
+    assert.notEqual(
+      await first.evaluate((el) => el.style.getPropertyValue('--x')),
+      before,
+      'Top-edge dragging changes the card position',
+    );
     assert(await boundsFit(), 'Dragged cards stay inside the board');
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await first.locator('.toy-trigger').focus();
