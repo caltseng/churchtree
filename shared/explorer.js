@@ -87,9 +87,12 @@
       : '';
   }
   let detailRequest;
+  let detailGeneration = 0;
+  let openedDetailGeneration = 0;
   function beginDetails() {
     detailRequest?.abort();
     detailRequest = new AbortController();
+    detailGeneration++;
     return detailRequest;
   }
   async function getDetails(kind, id, request) {
@@ -263,7 +266,13 @@
   $('mobile-close-details').onclick = () => detailsDialog.close();
   detailsDialog.addEventListener('close', () => detailsButton.focus({ preventScroll: true }));
   new MutationObserver(() => {
-    if (detailsPanel.querySelector('.badge')?.textContent !== 'Explore this scope') openDetails();
+    if (
+      detailsPanel.querySelector('.badge')?.textContent !== 'Explore this scope' &&
+      openedDetailGeneration !== detailGeneration
+    ) {
+      openedDetailGeneration = detailGeneration;
+      openDetails();
+    }
   }).observe(detailsPanel, { childList: true });
 
   const searchPanel = $('search-form');

@@ -45,6 +45,27 @@ browserTest(root, async ({ browser, base }) => {
   await page.getByRole('alert').waitFor();
   assert.match(await page.getByRole('alert').innerText(), /Reload the page/);
   await page.close();
+
+  const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  let releaseResponse;
+  const responseAllowed = new Promise((resolve) => (releaseResponse = resolve));
+  await mobile.route(/\/nodes\/pca$/, async (route) => {
+    const response = await route.fetch();
+    await responseAllowed;
+    await route.fulfill({ response });
+  });
+  await mobile.goto(base + '/church-history/');
+  await mobile.getByRole('button', { name: 'Search church history' }).click();
+  await mobile.locator('#search').fill('PCA');
+  await mobile.getByRole('button', { name: /^PCA ·/ }).click();
+  const dialog = mobile.getByRole('dialog', { name: 'Historical details' });
+  await dialog.waitFor();
+  await mobile.keyboard.press('Escape');
+  await dialog.waitFor({ state: 'hidden' });
+  releaseResponse();
+  await mobile.locator('#ancestry').waitFor({ state: 'attached' });
+  assert(!(await dialog.isVisible()), 'Late details must not reopen a dismissed dialog');
+  await mobile.close();
   console.log('On-demand graph, search, evidence, retry and release mismatch: passed');
 }).catch((error) => {
   console.error(error);
