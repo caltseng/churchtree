@@ -232,5 +232,12 @@ test('generated page keeps prayer content in the prayer-only layer', () => {
   for (const country of data.places.countries) {
     const article = html.match(new RegExp(`<article class="profile" id="${country.id}"[\\s\\S]*?</article>`))[0];
     assert(article.includes(`href="#${country.cityId}"`), country.id + ' links to its city');
+    assert.match(article, /class="profile-research"/, country.id + ' has bottom research details');
+    assert.match(article, /class="source-note-link"/, country.id + ' links claims to source details');
+    assert.match(article, /Source claim locators/, country.id + ' retains source-to-claim locators');
+    assert.doesNotMatch(article, /class="locator"/, country.id + ' does not interrupt claims with full locators');
+    const city = html.match(new RegExp(`<article class="profile" id="${country.cityId}"[\\s\\S]*?</article>`))[0];
+    assert.match(city, /class="profile-research"/, country.cityId + ' has bottom research details');
+    assert.match(city, /Source claim locators/, country.cityId + ' retains source-to-claim locators');
   }
 });
