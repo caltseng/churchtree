@@ -166,7 +166,8 @@ browserTest(root, async ({ browser, base }) => {
         page.on('pageerror', (error) => errors.push(error.message));
         if (viewport.width === 390) {
           await page.goto(base + '/');
-          await page.locator('.tool-card[data-id="global-church"]').focus();
+          await page.locator('.toy[data-id="global-church"] .toy-trigger').focus();
+          await page.locator('.toy[data-id="global-church"] .toy-action').focus();
           await page.keyboard.press('Enter');
           await page.waitForURL('**/global-church/');
           await page.locator(`.tool-card[data-id="${country.id}"]`).focus();

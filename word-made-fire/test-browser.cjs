@@ -130,7 +130,8 @@ async function journey(browser, base) {
     await page.waitForFunction(() => [...document.images].every((image) => image.complete && image.naturalWidth > 0));
     const homeBytes = await Promise.all(homeImages.map(async (response) => (await response.body()).length));
     assert(homeBytes.reduce((sum, size) => sum + size, 0) <= 150000, 'Home images stay within 150 KB');
-    await page.locator('.tool-card[data-id="word-made-fire"]').focus();
+    await page.locator('.toy[data-id="word-made-fire"] .toy-trigger').focus();
+    await page.locator('.toy[data-id="word-made-fire"] .toy-action').focus();
     await page.keyboard.press('Enter');
     await page.waitForURL(base + '/word-made-fire/');
     const cards = page.locator('.song-card'),

@@ -91,6 +91,8 @@ jobs:
         run: node scripts/ci-budget.cjs core bash -e -c 'node --test scripts/test-ci-budget.cjs && npm run build && npm run check && npm run test:core'
       - name: Emberline and compact mobile checks (separate 30-second budget)
         run: npm run test:fire-motion
+      - name: Homepage hover, keyboard, touch and responsive checks
+        run: npm run test:home
       - name: U.S. data and browser tests
         run: node scripts/ci-budget.cjs data npm run test:us-denominations
       - name: Country data and browser tests
