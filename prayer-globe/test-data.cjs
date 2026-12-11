@@ -98,6 +98,15 @@ test('validator rejects broken roster links, citations and measures', () => {
   const banned = clone(data);
   banned.batches[0].sources[0].url = 'https://operationworld.org/locations/india/';
   assert(validate(banned).some((e) => e.includes('excluded by reuse policy')));
+
+  for (const id of ['india', 'about', 'lagos-title']) {
+    const clash = clone(data);
+    firstProfile(clash, 'india').items[0].id = id;
+    assert(
+      validate(clash).some((e) => e.includes('duplicate item id: ' + id)),
+      id + ' would duplicate a page id',
+    );
+  }
 });
 
 test('validator keeps devotional framing and verses out of shared World overview content', () => {
@@ -186,6 +195,24 @@ test('orthographic projection round-trips and hit-tests countries', () => {
   const [cx, cy] = globe.featureCentre(egypt);
   assert(cx > 25 && cx < 35 && cy > 22 && cy < 32);
   assert.equal(globe.shortestLongitude(170, -170), 190);
+  // Rings straddling the horizon stay inside the disk and meet the limb at exact crossings.
+  const ring = [
+    [-40, 0],
+    [120, 0],
+    [120, 30],
+    [-40, 30],
+    [-40, 0],
+  ].map(([lon, lat]) => {
+    const p = globe.project(lon, lat, { lambda: 0, phi: 0 });
+    return [p.x, -p.y, p.z];
+  });
+  const clipped = globe.clipRing(ring);
+  assert(clipped.every(([x, y]) => Math.hypot(x, y) <= 1 + 1e-9));
+  assert(
+    clipped.some(([x, y]) => Math.abs(Math.hypot(x, y) - 1) < 1e-9 && Math.abs(y) < 1e-9),
+    'Equator crosses at the limb',
+  );
+  assert.equal(globe.clipRing(ring.map(([x, y, z]) => [x, y, -Math.abs(z) - 0.1])), null);
 });
 
 test('generated page keeps prayer content in the prayer-only layer', () => {

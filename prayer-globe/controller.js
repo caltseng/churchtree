@@ -196,12 +196,28 @@
     if (selected) deselect();
     searchInput.focus();
   });
+  // A fragment names a place, or an element inside one place's briefing (an item or section).
+  function placeForFragment(fragment) {
+    if (!fragment) return null;
+    if (placeOf(fragment)) return { place: fragment, target: null };
+    const target = document.getElementById(fragment);
+    const article = target && target.closest('article.profile');
+    return article ? { place: article.id, target } : null;
+  }
+
+  function reveal(target) {
+    if (target) target.scrollIntoView({ block: 'nearest' });
+  }
+
   addEventListener('popstate', () => {
     const state = model.parseState(location.search, location.hash);
     setMode(state.mode || 'prayer', { replace: false, announceChange: false });
-    // In-page fragments such as #about or an item anchor keep the open briefing.
-    if (state.place && placeOf(state.place)) select(state.place);
-    else if (!state.place && selected) deselect({ push: false });
+    const found = placeForFragment(state.place);
+    if (found) {
+      if (found.place !== selected) select(found.place);
+      reveal(found.target);
+    } else if (!state.place && selected) deselect({ push: false });
+    // Other page fragments such as #about keep the open briefing.
   });
   motion.addEventListener?.('change', () => {
     if (motion.matches) view.setSpinning(false);
@@ -209,12 +225,14 @@
 
   const initial = model.parseState(location.search, location.hash);
   setMode(initial.mode || 'prayer', { replace: false, announceChange: false });
-  if (initial.place && placeOf(initial.place)) {
-    select(initial.place, { move: true, instant: true });
-    history.replaceState({ place: initial.place }, '', location.href);
+  const start = placeForFragment(initial.place);
+  if (start) {
+    select(start.place, { move: true, instant: true });
+    history.replaceState({ place: start.place }, '', location.href);
     // The fragment jumps to the article; keep the globe in view where the briefing sits beside it.
     const settle = () => {
       if (!matchMedia('(max-width: 820px)').matches) scrollTo(0, 0);
+      reveal(start.target);
     };
     settle();
     addEventListener('load', () => setTimeout(settle, 0), { once: true });

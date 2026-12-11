@@ -20,7 +20,38 @@ const VERSE_REFERENCE = /\b(?:[1-3]\s?)?[A-Z][a-z]+\.?\s\d{1,3}:\d{1,3}\b/;
 const DEVOTIONAL =
   /\b(?:let us pray|please pray|pray(?:ing)? (?:for|that|with|about)|we pray|lift (?:them|up) in prayer|prayer requests?|prayer focus(?:es)?)\b/i;
 const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const RESERVED_IDS = new Set(['main', 'globe', 'briefing', 'directory', 'about', 'place-search', 'explore']);
+// Fixed element ids in the generated page and shared site menu.
+const RESERVED_IDS = new Set([
+  'main',
+  'globe',
+  'globe-toolbar',
+  'globe-status',
+  'globe-canvas',
+  'globe-tooltip',
+  'globe-help',
+  'briefing',
+  'directory',
+  'directory-title',
+  'search-status',
+  'place-list',
+  'place-search',
+  'close-briefing',
+  'profiles',
+  'spin-toggle',
+  'zoom-in',
+  'zoom-out',
+  'reset-view',
+  'show-list',
+  'about',
+  'about-heading',
+  'explore',
+  'site-menu',
+  'site-menu-title',
+  'appearance-title',
+  'theme-options',
+  'theme-reset',
+  'theme-status',
+]);
 
 function readJSON(file) {
   return JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
@@ -133,6 +164,13 @@ function validate(data) {
   };
 
   const ids = new Set();
+  // Item and measure ids share the page with place articles, generated headings and fixed elements.
+  for (const id of placeIds) {
+    ids.add(id);
+    for (const suffix of ['title', 'context', 'church', 'current', 'concerns', 'focus', 'sources'])
+      ids.add(id + '-' + suffix);
+  }
+  const reserved = (id) => RESERVED_IDS.has(id) || ids.has(id);
   for (const id of placeIds) {
     const profile = profiles.get(id);
     if (!profile) {
@@ -156,7 +194,7 @@ function validate(data) {
       fail(id + ' needs at least three shared items for World overview');
     for (const item of items) {
       const owner = id + ' item ' + item.id;
-      if (!ID.test(item.id) || ids.has(item.id)) fail('Invalid or duplicate item id: ' + item.id);
+      if (!ID.test(item.id) || reserved(item.id)) fail('Invalid or duplicate item id: ' + item.id);
       ids.add(item.id);
       if (!ITEM_CATEGORIES.includes(item.category)) fail(owner + ' has an unknown category');
       if (!nonEmpty(item.title) || item.title.length > 100) fail(owner + ' needs a short title');
@@ -190,7 +228,7 @@ function validate(data) {
     const measures = profile.measures || [];
     for (const measure of measures) {
       const owner = id + ' measure ' + measure.id;
-      if (!ID.test(measure.id) || ids.has(measure.id)) fail('Invalid or duplicate measure id: ' + measure.id);
+      if (!ID.test(measure.id) || reserved(measure.id)) fail('Invalid or duplicate measure id: ' + measure.id);
       ids.add(measure.id);
       if (!MEASURE_CATEGORIES.includes(measure.category)) fail(owner + ' has an unknown category');
       if (!['reported', 'derived', 'unavailable'].includes(measure.status)) fail(owner + ' has an unknown status');

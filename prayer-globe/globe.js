@@ -30,6 +30,54 @@
     return { x, y: -y, visible: z >= 0, z };
   }
 
+  // Clips a ring of rotated unit vectors [x, y, z] to the visible hemisphere (z >= 0).
+  // Returns [x, y] points (y up) or null; hidden runs follow the horizon between exact crossings.
+  function clipRing(points) {
+    if (!points.some((p) => p[2] >= 0)) return null;
+    if (points.every((p) => p[2] >= 0)) return points.map((p) => [p[0], p[1]]);
+    const out = [];
+    const angle = (p) => Math.atan2(p[1], p[0]);
+    let limb = null;
+    const toLimb = (a) => {
+      if (limb !== null) {
+        let delta = a - limb;
+        delta = ((((delta + Math.PI) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)) - Math.PI;
+        const steps = Math.ceil(Math.abs(delta) / 0.15);
+        for (let s = 1; s < steps; s++) {
+          const t = limb + (delta * s) / steps;
+          out.push([Math.cos(t), Math.sin(t)]);
+        }
+      }
+      out.push([Math.cos(a), Math.sin(a)]);
+      limb = a;
+    };
+    for (let i = 0; i < points.length; i++) {
+      const p = points[i],
+        q = points[(i + 1) % points.length];
+      const pv = p[2] >= 0,
+        qv = q[2] >= 0;
+      if (pv) {
+        out.push([p[0], p[1]]);
+        limb = null;
+      } else if (Math.hypot(p[0], p[1]) > 1e-9) toLimb(angle(p));
+      if (pv !== qv) {
+        // The great-circle edge crosses the horizon where the chord does, normalized.
+        const t = p[2] / (p[2] - q[2]);
+        const x = p[0] + (q[0] - p[0]) * t,
+          y = p[1] + (q[1] - p[1]) * t;
+        const a = Math.atan2(y, x);
+        if (pv) {
+          limb = null;
+          toLimb(a);
+        } else {
+          toLimb(a);
+          limb = null;
+        }
+      }
+    }
+    return out;
+  }
+
   function invert(x, y, view) {
     const yy = -y;
     const rho = Math.hypot(x, yy);
@@ -151,19 +199,12 @@
       let any = false;
       const r = radius();
       for (const ring of polygon) {
-        const pts = ring.map(([lon, lat]) => project(lon, lat, view));
-        if (!pts.some((p) => p.visible)) continue;
+        const path = clipRing(ring.map(([lon, lat]) => rotate(lon, lat, view)));
+        if (!path) continue;
         any = true;
-        pts.forEach((p, i) => {
-          let { x, y } = p;
-          // Far-side points are pulled onto the horizon so visible fills follow the limb.
-          if (!p.visible) {
-            const n = Math.hypot(x, y) || 1;
-            x /= n;
-            y /= n;
-          }
+        path.forEach(([x, y], i) => {
           const sx = size.cx + x * r,
-            sy = size.cy + y * r;
+            sy = size.cy - y * r;
           if (i) ctx.lineTo(sx, sy);
           else ctx.moveTo(sx, sy);
         });
@@ -471,5 +512,15 @@
     };
   }
 
-  return { project, invert, pointInRing, featureAt, featureCentre, shortestLongitude, create, CITY_LABEL_SCALE };
+  return {
+    project,
+    invert,
+    clipRing,
+    pointInRing,
+    featureAt,
+    featureCentre,
+    shortestLongitude,
+    create,
+    CITY_LABEL_SCALE,
+  };
 });

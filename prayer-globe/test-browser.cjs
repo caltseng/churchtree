@@ -205,12 +205,28 @@ async function noScript(browser, base) {
   await context.close();
 }
 
+async function itemLinks(browser, base) {
+  const errors = [];
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const page = await open(context, base + '/prayer-globe/#nigeria-society-1', errors);
+  assert.match(await visibleText(page), /population rank 6/i, 'An item link opens its briefing');
+  assert(await page.locator('#nigeria-society-1').isVisible());
+  await page.locator('#nigeria .profile-links a').click();
+  await page.waitForURL(/#lagos$/);
+  await page.goBack();
+  await page.waitForURL(/#nigeria-society-1$/);
+  assert.match(await visibleText(page), /population rank 6/i, 'Back to an item link restores its briefing');
+  assert.deepEqual(errors, []);
+  await context.close();
+}
+
 async function home(browser, base) {
   const context = await browser.newContext();
   const page = await context.newPage();
   await page.goto(base + '/');
   const card = page.locator('.tool-card[data-id="prayer-globe"]');
   assert.equal(await card.getAttribute('href'), 'prayer-globe/');
+  assert.match(await card.locator('.card-preview').textContent(), /COUNTRIES · CITIES · BRIEFINGS/);
   await card.click();
   await page.waitForURL(/\/prayer-globe\/$/);
   await context.close();
@@ -224,6 +240,7 @@ browserTest(root, async ({ browser, base }) => {
     mobile(browser, base, { width: 390, height: 844 }),
     mobile(browser, base, { width: 844, height: 390 }),
     noScript(browser, base),
+    itemLinks(browser, base),
     home(browser, base),
   ]);
   console.log(`Prayer globe browser checks passed in ${((performance.now() - started) / 1000).toFixed(1)}s.`);
