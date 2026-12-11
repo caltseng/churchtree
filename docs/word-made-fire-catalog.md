@@ -89,6 +89,13 @@ The earlier 15-second studies remain inactive; their retained media objects are
 not production availability. Their local review demo is not the production
 catalog.
 
+The current revision groups each title and numeric Scripture reference into one
+two-line header with matching typography. Phrase-level captions were rechecked
+with local speech-model evidence; sustained-note boundaries remain approximate.
+This is not a claim of human listening review or exact karaoke synchronization.
+Replacements retain the same source-audio offsets and encoded audio packets;
+older media objects remain preserved but inactive.
+
 An entry has these fields:
 
 | Field | Required value |
