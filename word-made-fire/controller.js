@@ -28,6 +28,58 @@ const elapsed = document.querySelector('#player-elapsed');
 const durationLabel = document.querySelector('#player-duration');
 const queueLabel = document.querySelector('#player-queue');
 const libraryOrder = tracks.map((_, index) => index);
+const videoDialog = document.querySelector('#video-dialog');
+const videoStage = document.querySelector('#video-stage');
+let videoOpener;
+function pauseVideo() {
+  videoStage.querySelector('video')?.pause();
+}
+document.querySelector('#video-close').addEventListener('click', () => videoDialog.close());
+videoDialog.addEventListener('close', () => {
+  const video = videoStage.querySelector('video');
+  if (video) {
+    video.pause();
+    video.removeAttribute('src');
+    video.removeAttribute('poster');
+    video.load();
+    video.remove();
+  }
+  videoOpener?.focus({ preventScroll: true });
+});
+for (const button of document.querySelectorAll('.watch-video')) {
+  button.hidden = false;
+  button.addEventListener('click', () => {
+    resetPlayback(failed);
+    updateControls();
+    videoOpener = button;
+    document.querySelector('#video-title').textContent = button.dataset.title;
+    document.querySelector('#video-description').textContent = button.dataset.videoLabel;
+    const videoStatus = document.querySelector('#video-status');
+    videoStatus.textContent = 'Press play to watch. Audio stays paused when you close.';
+    const video = document.createElement('video');
+    video.controls = true;
+    video.playsInline = true;
+    video.preload = 'none';
+    video.width = Number(button.dataset.videoWidth);
+    video.height = Number(button.dataset.videoHeight);
+    video.setAttribute('aria-label', button.dataset.title + ' - ' + button.dataset.videoLabel);
+    video.poster = button.dataset.videoPoster;
+    video.src = button.dataset.videoSrc;
+    video.addEventListener('play', () => {
+      resetPlayback(failed);
+      updateControls();
+      videoStatus.textContent = 'Audio stays paused when you close.';
+    });
+    video.addEventListener('ended', () => {
+      videoStatus.textContent = 'Video ended. Close to continue listening.';
+    });
+    video.addEventListener('error', () => {
+      if (video.error) videoStatus.textContent = 'Video unavailable. Close to continue listening, or reopen to retry.';
+    });
+    videoStage.append(video);
+    videoDialog.showModal();
+  });
+}
 let current = -1,
   selection = 0,
   failed = false,
@@ -243,6 +295,7 @@ for (const event of ['timeupdate', 'durationchange', 'loadedmetadata', 'seeking'
   audio.addEventListener(event, updateProgress);
 }
 audio.addEventListener('play', () => {
+  pauseVideo();
   playbackStatus('Loading audio...');
   updateControls();
 });

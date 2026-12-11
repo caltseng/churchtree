@@ -5,6 +5,7 @@ const { createHash } = require('node:crypto');
 const catalog = require('./catalog.js');
 const imageManifest = require('../assets/word-made-fire/optimized/manifest.json');
 const shell = require('../scripts/page-shell.cjs');
+const videoCatalog = require('./videos.cjs');
 function bookTile(book, abbreviation, count) {
   if (!abbreviation) throw Error('Missing book abbreviation: ' + book);
   const countLabel = count ? count + (count === 1 ? ' song' : ' songs') : 'no songs';
@@ -23,6 +24,7 @@ module.exports = function buildFire(input) {
   )
     throw Error('Original Suno export receipt changed');
   const data = catalog.validate(input);
+  const videos = videoCatalog.validate(require('./videos.json'), data.songs);
   const styles = [...new Set(data.songs.flatMap((song) => song.styles))].sort();
   const waves =
     '<div class="song-waves" aria-hidden="true">' +
@@ -95,7 +97,10 @@ ${request ? '<p class="fire-note">' + esc(request.inspiration) + '. ' + esc(requ
 <p>${reference}</p>
 <div class="song-caption-footer">
 <p class="song-genre fire-note">${style}</p>
-<div class="song-controls"><button hidden type="button" class="open-player" data-audio-url="${esc(audio)}" data-audio-version="${recording.sha256}" data-song-id="${song.id}" data-title="${esc(song.title)}" aria-controls="global-player" aria-describedby="playback-gap" aria-label="Play: ${esc(song.title)}" title="Play"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4v16l14-8z" fill="currentColor"/></svg></button></div>
+<div class="song-controls">${videoCatalog.control(
+          song,
+          videos.find((video) => video.songId === song.id),
+        )}<button hidden type="button" class="open-player" data-audio-url="${esc(audio)}" data-audio-version="${recording.sha256}" data-song-id="${song.id}" data-title="${esc(song.title)}" aria-controls="global-player" aria-describedby="playback-gap" aria-label="Play: ${esc(song.title)}" title="Play"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4v16l14-8z" fill="currentColor"/></svg></button></div>
 </div>
 </div>
 </li>`;

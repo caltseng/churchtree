@@ -347,6 +347,7 @@ module.exports = async function testFire() {
       await freshStarts(browser, base);
       await journey(browser, base);
       await visibility(browser, base + '/word-made-fire/', fixture);
+      await require('./test-videos.cjs')(browser, base);
     },
     options,
   );
