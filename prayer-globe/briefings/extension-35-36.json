@@ -1,0 +1,526 @@
+{
+  "researchedOn": "2026-12-10",
+  "coverage": "Ranks 35-36 in the 2025 UN WUP country ranking: Argentina and Afghanistan, with Buenos Aires and Kabul as their largest Degree-of-Urbanization city centres. Argentina's evangelical figure is a survey estimate; Afghanistan's small Christian population is not quantified.",
+  "sources": [
+    {
+      "id": "un-wup-f01-r35-36",
+      "title": "World Urbanization Prospects 2025, File 1: Population by Degree of Urbanization at Mid-Year, 1950-2050",
+      "publisher": "United Nations, Department of Economic and Social Affairs, Population Division",
+      "url": "https://population.un.org/wup/assets/Download/Countries%20and%20Aggregates/WUP2025-F01-Degree-of-Urbanization_Pop_by_category.xlsx",
+      "published": "2025",
+      "license": "CC BY 3.0 IGO",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "un-wup-f21-r35-36",
+      "title": "World Urbanization Prospects 2025, File 21: Population of Cities (Degree of Urbanization) at Mid-Year, 1975-2050",
+      "publisher": "United Nations, Department of Economic and Social Affairs, Population Division",
+      "url": "https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx",
+      "published": "2025",
+      "license": "CC BY 3.0 IGO",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "pew-religion-composition-2020-r35-36",
+      "title": "Religious Composition by Country, 2010-2070",
+      "publisher": "Pew Research Center",
+      "url": "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2070/",
+      "published": "2026-11-18",
+      "kind": "survey-research"
+    },
+    {
+      "id": "argentina-conicet-survey-2019",
+      "title": "Second National Survey on Religious Beliefs and Attitudes in Argentina",
+      "publisher": "Centro de Estudios e Investigaciones Laborales (CEIL), CONICET",
+      "url": "https://datosdeinvestigacion.conicet.gov.ar/handle/11336/249205?show=full",
+      "published": "2019",
+      "kind": "survey-research"
+    },
+    {
+      "id": "argentina-evangelical-survey-summary",
+      "title": "Christianity in Argentina: Statistics and Numbers",
+      "publisher": "Pray Focus, citing CONICET/CEIL",
+      "url": "https://www.prayfocus.app/en/statistics/christianity-in-argentina",
+      "published": "2026-09-05",
+      "kind": "survey-research"
+    },
+    {
+      "id": "argentina-constitution-religion",
+      "title": "Constitution of the Argentine Nation, Article 14",
+      "publisher": "Government of Argentina",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/ley-24430-804/texto",
+      "published": "1994",
+      "kind": "reference"
+    },
+    {
+      "id": "buenos-aires-tango-unesco",
+      "title": "Tango",
+      "publisher": "UNESCO Intangible Cultural Heritage",
+      "url": "https://ich.unesco.org/en/RL/tango-00258",
+      "published": "2009",
+      "kind": "reference"
+    },
+    {
+      "id": "afghanistan-opendoors-wwl-2026",
+      "title": "Afghanistan",
+      "publisher": "Open Doors International",
+      "url": "https://www.opendoors.org/wwl/afghanistan",
+      "published": null,
+      "kind": "religious-freedom-report"
+    },
+    {
+      "id": "afghanistan-uscirf-2026",
+      "title": "USCIRF 2026 Annual Report: Afghanistan",
+      "publisher": "U.S. Commission on International Religious Freedom",
+      "url": "https://www.uscirf.gov/sites/default/files/2026-03/USCIRF%202026%20Annual%20Report%20Afghanistan.pdf",
+      "published": "2026-03",
+      "kind": "religious-freedom-report"
+    },
+    {
+      "id": "kabul-britannica",
+      "title": "Kabul",
+      "publisher": "Encyclopaedia Britannica",
+      "url": "https://www.britannica.com/place/Kabul",
+      "published": null,
+      "kind": "reference"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "argentina",
+      "context": {
+        "summary": "Argentina ranks 35th in the UN's 2025 mid-year population ranking, with Buenos Aires its largest UN-defined urban centre. Pew's 2020 modeled estimate places Christians at 88.5%; a separate 2019 CONICET/CEIL survey of adults in urban localities found 15.3% evangelical, a different population and method.",
+        "sources": [
+          { "sourceId": "un-wup-f01-r35-36", "locator": "Sheet \"Total\", Argentina, 2025 column; country rank 35" },
+          { "sourceId": "un-wup-f21-r35-36", "locator": "Sheet \"Data\", ISO3 ARG, Buenos Aires row, 2025 column" },
+          { "sourceId": "pew-religion-composition-2020-r35-36", "locator": "Country table, Argentina (2020), Christians column; methodology note" },
+          { "sourceId": "argentina-evangelical-survey-summary", "locator": "CONICET/CEIL 2019 survey description and evangelical estimate" }
+        ]
+      },
+      "measures": [
+        {
+          "id": "argentina-christian",
+          "category": "christian",
+          "status": "reported",
+          "value": 88.5,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Pew Research Center modeled estimate of people identifying as Christian.",
+          "denominator": "All-age population, Pew 2020 estimate",
+          "geography": "Argentina (national)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [{ "sourceId": "pew-religion-composition-2020-r35-36", "locator": "Country table, Argentina (2020), Christians column" }],
+          "uncertainty": "Rounded modeled estimate based on census and survey sources.",
+          "note": "The separate CONICET/CEIL survey covers adults in urban localities with at least 5,000 residents.",
+          "derivation": null
+        },
+        {
+          "id": "argentina-evangelical",
+          "category": "evangelical",
+          "status": "reported",
+          "value": 15.3,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Survey respondents identifying as Evangelical in the Second National Survey on Religious Beliefs and Attitudes.",
+          "denominator": "Adults aged 18+ living in urban localities/agglomerations with at least 5,000 residents",
+          "geography": "Argentina; survey's urban-population universe",
+          "scope": "place",
+          "year": 2019,
+          "sources": [
+            { "sourceId": "argentina-conicet-survey-2019", "locator": "Study universe, survey questionnaire and codebook; 2019 second survey dataset" },
+            { "sourceId": "argentina-evangelical-survey-summary", "locator": "2019 survey results; Evangelical 15.3%, compared with 9.0% in 2008" }
+          ],
+          "uncertainty": "Survey estimate for adults in urban localities, not a census share of the total population; exact margin not reproduced here.",
+          "note": "Not directly comparable with Pew's all-age Christian model.",
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "argentina-fact-1",
+          "category": "fact",
+          "title": "Buenos Aires leads the UN urban-centre ranking",
+          "summary": "The UN estimates 14.02 million residents in the Buenos Aires urban centre in 2025, far ahead of Córdoba at about 1.46 million. The first figure describes a harmonized settlement footprint, not the population inside the autonomous city boundary.",
+          "prayerFocus": "Pray for residents across Argentina's cities and for equitable services throughout the country.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [{ "sourceId": "un-wup-f21-r35-36", "locator": "Sheet \"Data\", ISO3 ARG, Buenos Aires and Cordoba rows, 2025 population column" }]
+        },
+        {
+          "id": "argentina-society-1",
+          "category": "society",
+          "title": "Religious identity has shifted across repeated surveys",
+          "summary": "The 2019 CONICET/CEIL survey found 62.9% Catholic, 15.3% Evangelical and 18.9% with no religion among its adult urban universe. The survey summary compares these with 2008 results, but the figures are not a national population census.",
+          "prayerFocus": "Pray for respectful relationships amid changing religious identities and beliefs.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2019,
+          "sources": [
+            { "sourceId": "argentina-conicet-survey-2019", "locator": "Second National Survey dataset and population universe" },
+            { "sourceId": "argentina-evangelical-survey-summary", "locator": "2019 estimates for Catholic, Evangelical and no-religion responses" }
+          ]
+        },
+        {
+          "id": "argentina-freedom-1",
+          "category": "freedom",
+          "title": "The constitution protects public religious practice",
+          "summary": "Article 14 of Argentina's Constitution lists the right of all inhabitants to profess their religion freely, subject to laws regulating its exercise. This legal guarantee does not by itself describe how every community experiences that right.",
+          "prayerFocus": "Pray for freedom of conscience and equal protection for all religious communities.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 1994,
+          "sources": [{ "sourceId": "argentina-constitution-religion", "locator": "Constitution, Part I, Chapter One, Article 14" }]
+        },
+        {
+          "id": "argentina-church-1",
+          "category": "church",
+          "title": "Evangelical affiliation rose in the 2019 survey",
+          "summary": "The CONICET/CEIL summary reports Evangelicals at 15.3% in 2019, up from 9.0% in its 2008 survey. Both figures describe survey responses in the specified adult urban universe, not a count of congregations.",
+          "prayerFocus": "Pray for churches to form communities that deepen faith and serve their neighbours.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2019,
+          "sources": [{ "sourceId": "argentina-evangelical-survey-summary", "locator": "2019 results and comparison with the 2008 survey" }]
+        },
+        {
+          "id": "argentina-church-2",
+          "category": "church",
+          "title": "Survey and model estimates answer different questions",
+          "summary": "Pew's 88.5% Christian estimate is an all-age modeled figure for 2020; CONICET's 15.3% Evangelical result comes from a 2019 adult survey limited to urban localities. The measures should be presented separately rather than added or treated as contradictory census totals.",
+          "prayerFocus": "Pray for researchers and churches to describe demographic evidence accurately.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2020,
+          "sources": [
+            { "sourceId": "pew-religion-composition-2020-r35-36", "locator": "Country table, Argentina (2020), Christians column and method note" },
+            { "sourceId": "argentina-conicet-survey-2019", "locator": "Survey universe and 2019 fieldwork" }
+          ]
+        }
+      ],
+      "recent": {
+        "status": "none-found",
+        "note": "The latest verified national evangelical survey is from 2019; no qualifying country-specific church or religious-freedom development within 90 days was established in the sources reviewed."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "buenos-aires",
+      "context": {
+        "summary": "Buenos Aires is Argentina's largest UN-defined urban centre, estimated at 14.02 million residents in 2025. Tango, recognized by UNESCO as shared intangible heritage of Argentina and Uruguay, is strongly associated with the city's cultural history. Argentina religious statistics shown here are country context.",
+        "sources": [
+          { "sourceId": "un-wup-f21-r35-36", "locator": "Sheet \"Data\", ISO3 ARG, Buenos Aires row, 2025 population column" },
+          { "sourceId": "buenos-aires-tango-unesco", "locator": "Tango inscription; Argentina and Uruguay participation" }
+        ]
+      },
+      "measures": [
+        {
+          "id": "buenos-aires-evangelical-context",
+          "category": "evangelical",
+          "status": "reported",
+          "value": 15.3,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "CONICET/CEIL 2019 survey estimate of Evangelical respondents; not a Buenos Aires city estimate.",
+          "denominator": "Argentina adults 18+ in urban localities with at least 5,000 residents",
+          "geography": "Country context: Argentina survey universe",
+          "scope": "country-context",
+          "year": 2019,
+          "sources": [
+            { "sourceId": "argentina-conicet-survey-2019", "locator": "Survey universe, country dataset and denomination response coding" },
+            { "sourceId": "argentina-evangelical-survey-summary", "locator": "2019 Evangelical survey estimate" }
+          ],
+          "uncertainty": "Urban adult survey; no Buenos Aires-specific share inferred.",
+          "note": null,
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "buenos-aires-fact-1",
+          "category": "fact",
+          "title": "The urban centre is much larger than the city proper",
+          "summary": "The UN estimates 14.02 million people in the Buenos Aires urban centre for 2025. This harmonized settlement measure includes a wider built-up area than the Autonomous City of Buenos Aires.",
+          "prayerFocus": "Pray for residents throughout the greater urban region, including those often missed in city-level planning.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [{ "sourceId": "un-wup-f21-r35-36", "locator": "Sheet \"Data\", ISO3 ARG, Buenos Aires row, 2025 population column" }]
+        },
+        {
+          "id": "buenos-aires-society-1",
+          "category": "society",
+          "title": "Tango is shared cultural heritage",
+          "summary": "UNESCO inscribed tango as intangible cultural heritage jointly nominated by Argentina and Uruguay. The tradition includes music, dance and social practice; it is not unique to Buenos Aires, though the city is closely associated with its development.",
+          "prayerFocus": "Pray for artists and communities who sustain cultural traditions and welcome newcomers.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2009,
+          "sources": [{ "sourceId": "buenos-aires-tango-unesco", "locator": "Inscription description; Argentina and Uruguay nomination" }]
+        },
+        {
+          "id": "buenos-aires-freedom-1",
+          "category": "freedom",
+          "title": "National law protects freedom of religion",
+          "summary": "Article 14 of Argentina's Constitution guarantees inhabitants the right to profess their religion freely, subject to laws regulating its exercise. The provision is national legal context, not a city-level assessment of implementation.",
+          "prayerFocus": "Pray for religious freedom to be protected in daily life for every community.",
+          "scope": "country-context",
+          "eventDate": null,
+          "referenceYear": 1994,
+          "sources": [{ "sourceId": "argentina-constitution-religion", "locator": "Constitution, Part I, Chapter One, Article 14" }]
+        },
+        {
+          "id": "buenos-aires-church-1",
+          "category": "church",
+          "title": "The evangelical survey covers urban adults, not this city alone",
+          "summary": "CONICET's 2019 survey found 15.3% Evangelical among adults in urban localities of at least 5,000 residents. It does not publish a Buenos Aires-only share in the cited summary.",
+          "prayerFocus": "Pray for local congregations to know and serve their own neighbourhoods.",
+          "scope": "country-context",
+          "eventDate": null,
+          "referenceYear": 2019,
+          "sources": [
+            { "sourceId": "argentina-conicet-survey-2019", "locator": "Adult urban survey universe and country dataset" },
+            { "sourceId": "argentina-evangelical-survey-summary", "locator": "Evangelical 15.3% estimate; survey reference year 2019" }
+          ]
+        },
+        {
+          "id": "buenos-aires-church-2",
+          "category": "church",
+          "title": "No current city evangelical count is inferred",
+          "summary": "The available 2019 national survey and 2020 Pew model do not provide a current Buenos Aires-specific evangelical measure. National percentages are retained as country context rather than applied to the city's population.",
+          "prayerFocus": "Pray for accurate local research and for churches to serve the whole city.",
+          "scope": "country-context",
+          "eventDate": null,
+          "referenceYear": 2020,
+          "sources": [
+            { "sourceId": "argentina-conicet-survey-2019", "locator": "Survey's national adult-urban universe" },
+            { "sourceId": "pew-religion-composition-2020-r35-36", "locator": "Country table, Argentina (2020), Christians column" }
+          ]
+        }
+      ],
+      "recent": {
+        "status": "none-found",
+        "note": "No current Buenos Aires-specific church or religious-freedom report within 90 days was verified; national religious survey evidence is from 2019-2020."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "afghanistan",
+      "context": {
+        "summary": "Afghanistan ranks 36th in the UN's 2025 mid-year population ranking, and Kabul is its largest UN-defined urban centre. Pew's 2020 model places Christians below 1% of the population; Open Doors describes the community as numbering in the thousands but says accurate assessment is extremely difficult.",
+        "sources": [
+          { "sourceId": "un-wup-f01-r35-36", "locator": "Sheet \"Total\", Afghanistan, 2025 column; country rank 36" },
+          { "sourceId": "un-wup-f21-r35-36", "locator": "Sheet \"Data\", ISO3 AFG, Kabul row, 2025 column" },
+          { "sourceId": "pew-religion-composition-2020-r35-36", "locator": "Country table, Afghanistan (2020), Christians column (<1%); methodology note" },
+          { "sourceId": "afghanistan-opendoors-wwl-2026", "locator": "Profile header and discussion of difficulty assessing Christian population" }
+        ]
+      },
+      "measures": [
+        {
+          "id": "afghanistan-christian-pew",
+          "category": "christian",
+          "status": "reported",
+          "value": null,
+          "low": null,
+          "high": 1,
+          "unit": "percent",
+          "definition": "Pew Research Center modeled estimate of people identifying as Christian, reported as less than 1%.",
+          "denominator": "All-age population, Pew 2020 estimate",
+          "geography": "Afghanistan (national)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [{ "sourceId": "pew-religion-composition-2020-r35-36", "locator": "Country table, Afghanistan (2020), Christians column (<1%)" }],
+          "uncertainty": "Rounded threshold; no defensible precise count.",
+          "note": "Open Doors describes the number as thousands but also says accurate assessment is difficult.",
+          "derivation": null
+        },
+        {
+          "id": "afghanistan-evangelical",
+          "category": "evangelical",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "National evangelical share (publisher-defined).",
+          "denominator": "All-age population",
+          "geography": "Afghanistan (national)",
+          "scope": "place",
+          "year": null,
+          "sources": [],
+          "uncertainty": null,
+          "note": "No safe, reliable national evangelical survey or count is available in the sources reviewed; most believers are converts who practise secretly.",
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "afghanistan-fact-1",
+          "category": "fact",
+          "title": "Kabul is the largest UN-defined urban centre",
+          "summary": "The UN estimates 5.64 million residents in Kabul's 2025 urban centre, compared with about 1.26 million in Herat. The estimates use a common settlement definition and are not counts of current residents after migration or displacement.",
+          "prayerFocus": "Pray for safety and basic needs for people in Kabul and across Afghanistan.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [{ "sourceId": "un-wup-f21-r35-36", "locator": "Sheet \"Data\", ISO3 AFG, Kabul and Herat rows, 2025 population column" }]
+        },
+        {
+          "id": "afghanistan-society-1",
+          "category": "society",
+          "title": "Return migration can expose people to new risks",
+          "summary": "Open Doors reports that Afghans returning from neighbouring countries may face suspicion and hostility, especially if their Christian identity is known. Its profile also describes phone inspections and restrictions on digital communication; these are national conditions, not a census of Kabul residents.",
+          "prayerFocus": "Pray for returning families and for protection of people whose faith places them at risk.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [{ "sourceId": "afghanistan-opendoors-wwl-2026", "locator": "What has changed this year; returns, phone inspections and digital restrictions" }]
+        },
+        {
+          "id": "afghanistan-freedom-1",
+          "category": "freedom",
+          "title": "Religious freedom remains severely constrained",
+          "summary": "USCIRF's 2026 annual report recommended Afghanistan for designation as a Country of Particular Concern. Open Doors describes Afghan Christians as mostly converts from Islam who meet in fragmented, secretive groups and face severe risks if discovered; accurate assessment is difficult.",
+          "prayerFocus": "Pray for safety, hope and confidential support for people practising their faith under pressure.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            { "sourceId": "afghanistan-uscirf-2026", "locator": "2026 Annual Report, Afghanistan chapter; CPC recommendation" },
+            { "sourceId": "afghanistan-opendoors-wwl-2026", "locator": "Persecution description; secret gatherings and limits on estimating the Christian community" }
+          ]
+        },
+        {
+          "id": "afghanistan-church-1",
+          "category": "church",
+          "title": "Christians often meet in secret and fragmented groups",
+          "summary": "Open Doors says nearly all Afghan believers are converts from Islam and describes the church as increasingly fragmented and secretive because meeting can be dangerous. The source withholds operational details, which also limits responsible public statistics.",
+          "prayerFocus": "Pray for believers to find safe, wise support without exposing people or meeting places.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [{ "sourceId": "afghanistan-opendoors-wwl-2026", "locator": "Persecution description; underground gatherings and source limitations" }]
+        },
+        {
+          "id": "afghanistan-church-2",
+          "category": "church",
+          "title": "Kabul is not outside the national surveillance environment",
+          "summary": "Open Doors specifically notes heightened control and CCTV surveillance in cities including Kabul. The report does not disclose congregation locations or a city-level Christian count, and no identifying details are added here.",
+          "prayerFocus": "Pray for Christian residents of Kabul to have protection and access to trusted support.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [{ "sourceId": "afghanistan-opendoors-wwl-2026", "locator": "Who is most vulnerable; urban surveillance and Kabul" }]
+        }
+      ],
+      "recent": {
+        "status": "none-found",
+        "note": "The latest specific report reviewed is USCIRF's 2026 annual report on 2025 conditions; no dated Afghanistan-specific Christian development within 90 days was verified."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "kabul",
+      "context": {
+        "summary": "Kabul is Afghanistan's largest UN-defined urban centre, estimated at 5.64 million residents in 2025, and lies in a high valley in the country's east. Open Doors specifically notes surveillance and control in the capital, while Christian population measures remain national and highly uncertain.",
+        "sources": [
+          { "sourceId": "un-wup-f21-r35-36", "locator": "Sheet \"Data\", ISO3 AFG, Kabul row, 2025 population column" },
+          { "sourceId": "kabul-britannica", "locator": "Overview; location and elevation in eastern Afghanistan" },
+          { "sourceId": "afghanistan-opendoors-wwl-2026", "locator": "Vulnerability section; Kabul and urban surveillance" }
+        ]
+      },
+      "measures": [
+        {
+          "id": "kabul-christian-context",
+          "category": "christian",
+          "status": "reported",
+          "value": null,
+          "low": null,
+          "high": 1,
+          "unit": "percent",
+          "definition": "Pew Research Center modeled national Christian estimate, below 1%; not a Kabul estimate.",
+          "denominator": "Afghanistan all-age population, Pew 2020 estimate",
+          "geography": "Country context: Afghanistan (national)",
+          "scope": "country-context",
+          "year": 2020,
+          "sources": [{ "sourceId": "pew-religion-composition-2020-r35-36", "locator": "Country table, Afghanistan (2020), Christians column (<1%)" }],
+          "uncertainty": "Rounded threshold and highly limited local evidence; no city-level count inferred.",
+          "note": null,
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "kabul-fact-1",
+          "category": "fact",
+          "title": "Kabul leads Afghanistan's urban-centre ranking",
+          "summary": "The UN estimates 5.64 million people in Kabul's 2025 urban centre, more than four times its next-largest listed urban centre, Herat. This is a harmonized model and not a real-time measure of occupancy.",
+          "prayerFocus": "Pray for safety, livelihoods and essential services for people in the capital.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [{ "sourceId": "un-wup-f21-r35-36", "locator": "Sheet \"Data\", ISO3 AFG, Kabul and Herat rows, 2025 population column" }]
+        },
+        {
+          "id": "kabul-society-1",
+          "category": "society",
+          "title": "The capital is subject to heightened monitoring",
+          "summary": "Open Doors reports high levels of control and increasing CCTV surveillance in Kabul, alongside broader restrictions across Afghanistan. The account gives no precise monitoring locations or congregation details, which are intentionally not reproduced.",
+          "prayerFocus": "Pray for residents' safety and privacy and for vulnerable people to find secure support.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [{ "sourceId": "afghanistan-opendoors-wwl-2026", "locator": "Vulnerability section; control and surveillance in Kabul" }]
+        },
+        {
+          "id": "kabul-freedom-1",
+          "category": "freedom",
+          "title": "National Christian figures cannot be applied to Kabul",
+          "summary": "Pew reports less than 1% Christian for Afghanistan as a whole, while Open Doors says the community is difficult to assess and mostly underground. Neither source supports a Kabul-specific religious percentage.",
+          "prayerFocus": "Pray for freedom of conscience and for vulnerable believers to remain safe.",
+          "scope": "country-context",
+          "eventDate": null,
+          "referenceYear": 2020,
+          "sources": [
+            { "sourceId": "pew-religion-composition-2020-r35-36", "locator": "Country table, Afghanistan (2020), Christians column (<1%)" },
+            { "sourceId": "afghanistan-opendoors-wwl-2026", "locator": "Christian population estimate and limits on assessment" }
+          ]
+        },
+        {
+          "id": "kabul-church-1",
+          "category": "church",
+          "title": "Believers in the capital face risks of exposure",
+          "summary": "Open Doors says Christians in Kabul face surveillance and that nearly all Afghan Christians are converts from Islam. The source avoids identifying meeting places; no congregation addresses or precise locations are published here.",
+          "prayerFocus": "Pray for protection and confidential pastoral support for people practising Christianity in Kabul.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [{ "sourceId": "afghanistan-opendoors-wwl-2026", "locator": "Kabul surveillance and Christian community description" }]
+        },
+        {
+          "id": "kabul-church-2",
+          "category": "church",
+          "title": "Estimates remain qualitative rather than precise",
+          "summary": "Open Doors describes Afghanistan's Christian population only as thousands and cautions that accurate assessment is difficult. Pew's under-1% estimate is a national model, not an enumerated count or an evangelical figure.",
+          "prayerFocus": "Pray for accurate, ethical reporting that does not put hidden believers at greater risk.",
+          "scope": "country-context",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            { "sourceId": "afghanistan-opendoors-wwl-2026", "locator": "Profile population of Christians and limits on assessment" },
+            { "sourceId": "pew-religion-composition-2020-r35-36", "locator": "Country table, Afghanistan (2020), Christians column and methodology note" }
+          ]
+        }
+      ],
+      "recent": {
+        "status": "none-found",
+        "note": "No dated Kabul-specific Christian report within 90 days was verified; national sources describe security conditions without identifying local groups."
+      },
+      "reviewedOn": "2026-12-10"
+    }
+  ]
+}

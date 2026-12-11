@@ -152,7 +152,7 @@
       row.hidden = ![...row.querySelectorAll('[data-place-link]')].some((link) => !link.hidden);
     searchStatus.textContent = searchInput.value.trim()
       ? `${matches.length} ${matches.length === 1 ? 'place matches' : 'places match'} “${searchInput.value.trim()}”.`
-      : '20 countries and their largest cities.';
+      : `${countries.size} countries and their largest cities.`;
     return matches;
   }
 

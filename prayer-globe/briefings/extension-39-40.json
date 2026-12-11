@@ -1,0 +1,538 @@
+{
+  "researchedOn": "2026-12-10",
+  "coverage": "Ranks 39-40 in the 2025 UN WUP country ranking: Angola and Ukraine, with Luanda and Kyiv as their largest Degree-of-Urbanization city centres. Angola's census categories and Ukraine's adult religious survey are reported with their dates and methods.",
+  "sources": [
+    {
+      "id": "un-wup-f01-r39-40",
+      "title": "World Urbanization Prospects 2025, File 1: Population by Degree of Urbanization at Mid-Year, 1950-2050",
+      "publisher": "United Nations, Department of Economic and Social Affairs, Population Division",
+      "url": "https://population.un.org/wup/assets/Download/Countries%20and%20Aggregates/WUP2025-F01-Degree-of-Urbanization_Pop_by_category.xlsx",
+      "published": "2025",
+      "license": "CC BY 3.0 IGO",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "un-wup-f21-r39-40",
+      "title": "World Urbanization Prospects 2025, File 21: Population of Cities (Degree of Urbanization) at Mid-Year, 1975-2050",
+      "publisher": "United Nations, Department of Economic and Social Affairs, Population Division",
+      "url": "https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx",
+      "published": "2025",
+      "license": "CC BY 3.0 IGO",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "pew-religion-composition-2020-r39-40",
+      "title": "Religious Composition by Country, 2010-2070",
+      "publisher": "Pew Research Center",
+      "url": "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2070/",
+      "published": "2026-11-18",
+      "kind": "survey-research"
+    },
+    {
+      "id": "angola-census-2024-final-report",
+      "title": "Censo 2024: Relatório dos Resultados Definitivos",
+      "publisher": "Instituto Nacional de Estatística de Angola",
+      "url": "https://censo2024.ine.gov.ao/Relatorio_Geral_Angola_Censo2024.pdf",
+      "published": "2025-11-28",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "angola-adventist-outreach-2026",
+      "title": "South-Western Angola Union Mission",
+      "publisher": "Seventh-day Adventist Church, Southern Africa-Indian Ocean Division News",
+      "url": "https://news.sid.adventist.africa/regional-news/south-western-angola-union-mission",
+      "published": "2026-08-29",
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "angola-luanda-adventist-2026",
+      "title": "North-Eastern Angola Union Mission",
+      "publisher": "Seventh-day Adventist Church, Southern Africa-Indian Ocean Division News",
+      "url": "https://news.sid.adventist.africa/regional-news/north-eastern-angola-union-mission",
+      "published": "2026-08-14",
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "luanda-britannica",
+      "title": "Luanda",
+      "publisher": "Encyclopaedia Britannica",
+      "url": "https://www.britannica.com/place/Luanda",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "ukraine-kas-religion-2025",
+      "title": "Ukrainian Society, State and Church in Wartime: Church and Religious Situation in Ukraine 2025",
+      "publisher": "Konrad-Adenauer-Stiftung, Ukraine Office",
+      "url": "https://www.kas.de/en/web/ukraine/single-title/-/content/ukrains-ke-suspil-stvo-derzava-i-cerkva-pid-cas-vijni-cerkovno-religijna-situacia-v-ukraini-2025",
+      "published": "2026-03-04",
+      "kind": "survey-research"
+    },
+    {
+      "id": "ukraine-ishr-church-damage-2026",
+      "title": "2026 brought no improvement for persecuted Christians or for religious freedom",
+      "publisher": "International Society for Human Rights",
+      "url": "https://ishr.org/2026-brought-no-improvement-for-persecuted-christians-or-for-religious-freedom/",
+      "published": "2026-11-04",
+      "kind": "religious-freedom-report"
+    },
+    {
+      "id": "kyiv-unesco-sophia-lavra",
+      "title": "Kyiv: Saint-Sophia Cathedral and Related Monastic Buildings, Kyiv-Pechersk Lavra",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/527/",
+      "published": null,
+      "license": "CC-BY-SA IGO 3.0",
+      "kind": "reference",
+      "license": "CC-BY-SA IGO 3.0"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "angola",
+      "context": {
+        "summary": "Angola ranks 39th in the UN's 2025 mid-year population ranking and Luanda is its largest urban centre. The 2024 census reports Catholic 41.1%, Protestant 38.3% and Other Christian 12.7%; these are census affiliation categories and do not identify evangelicals separately.",
+        "sources": [
+          { "sourceId": "un-wup-f01-r39-40", "locator": "Sheet \"Total\", Angola, 2025 column; country rank 39" },
+          { "sourceId": "un-wup-f21-r39-40", "locator": "Sheet \"Data\", ISO3 AGO, Luanda row, 2025 column" },
+          { "sourceId": "angola-census-2024-final-report", "locator": "Religious affiliation results, national population; Catholic, Protestant and Other Christian categories" }
+        ]
+      },
+      "measures": [
+        {
+          "id": "angola-christian",
+          "category": "christian",
+          "status": "derived",
+          "value": 92.1,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Sum of the census's Catholic, Protestant and Other Christian affiliation categories.",
+          "denominator": "All residents enumerated in Angola's 2024 census",
+          "geography": "Angola (national)",
+          "scope": "place",
+          "year": 2024,
+          "sources": [{ "sourceId": "angola-census-2024-final-report", "locator": "Religious affiliation results; Catholic 41.1%, Protestant 38.3%, Other Christian 12.7%" }],
+          "uncertainty": "Derived from rounded census percentages; enumerated population, not a population-wide coverage-adjusted estimate.",
+          "note": null,
+          "derivation": "41.1% Catholic + 38.3% Protestant + 12.7% Other Christian."
+        },
+        {
+          "id": "angola-evangelical",
+          "category": "evangelical",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "National evangelical share (publisher-defined).",
+          "denominator": "All-age population",
+          "geography": "Angola (national)",
+          "scope": "place",
+          "year": null,
+          "sources": [],
+          "uncertainty": null,
+          "note": "The 2024 census reports Protestant and Other Christian categories but does not publish an evangelical measure; Protestant affiliation is not used as a substitute.",
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "angola-fact-1",
+          "category": "fact",
+          "title": "Luanda is the country's largest urban centre",
+          "summary": "The UN estimates 11.37 million residents in Luanda's urban centre in 2025, far above Lubango at about 1.28 million. The city-level data use a harmonized settlement boundary rather than a municipal count.",
+          "prayerFocus": "Pray for families across Angola's cities and for public services to keep pace with growth.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [{ "sourceId": "un-wup-f21-r39-40", "locator": "Sheet \"Data\", ISO3 AGO, Luanda and Lubango rows, 2025 population column" }]
+        },
+        {
+          "id": "angola-society-1",
+          "category": "society",
+          "title": "The 2024 census recorded a rapid population increase",
+          "summary": "Angola's definitive census results counted 36.60 million residents on 19 September 2024 and reported 41.9% growth from 2014. The census coverage report estimated substantial household undercoverage, so the enumerated total is not silently treated as a fully adjusted count.",
+          "prayerFocus": "Pray for reliable local data to guide housing, education, healthcare and other public services.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2024,
+          "sources": [{ "sourceId": "angola-census-2024-final-report", "locator": "Definitive results; census reference date, population total and coverage-error discussion" }]
+        },
+        {
+          "id": "angola-current-1",
+          "category": "current",
+          "title": "A church campaign reported thousands of baptisms",
+          "summary": "The Seventh-day Adventist Southern Africa-Indian Ocean Division reports that its July-August 2026 Evangelistic Impact Project in Benguela and Cuanza Sul recorded 3,176 baptisms. These are denomination-reported totals, not a national measure of evangelical Christians.",
+          "prayerFocus": "Pray for new believers and congregations to grow in discipleship and community service.",
+          "scope": "place",
+          "eventDate": "2026-08-01",
+          "referenceYear": null,
+          "sources": [{ "sourceId": "angola-adventist-outreach-2026", "locator": "Evangelistic Impact Project, 17 July-1 August 2026; reported baptisms and provincial scope" }]
+        },
+        {
+          "id": "angola-church-1",
+          "category": "church",
+          "title": "Census categories show diverse Christian affiliations",
+          "summary": "The 2024 census reported 41.1% Catholic, 38.3% Protestant and 12.7% Other Christian in its religious-affiliation results. The categories describe respondents' reported affiliations and do not establish church attendance or an evangelical identity.",
+          "prayerFocus": "Pray for churches across traditions to serve communities faithfully and work together where appropriate.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2024,
+          "sources": [{ "sourceId": "angola-census-2024-final-report", "locator": "Religious affiliation results, national percentages and category labels" }]
+        },
+        {
+          "id": "angola-church-2",
+          "category": "church",
+          "title": "Baptism reports are denomination-specific",
+          "summary": "The 3,176 baptisms reported by the Adventist regional union concern its July-August campaign in two provinces. They do not measure all Christian growth in Angola or the size of the Evangelical category in the census.",
+          "prayerFocus": "Pray for churches to care for new members and remain accountable to the communities they serve.",
+          "scope": "place",
+          "eventDate": "2026-08-01",
+          "referenceYear": null,
+          "sources": [{ "sourceId": "angola-adventist-outreach-2026", "locator": "Project geography, timeframe and denomination-reported baptism count" }]
+        }
+      ],
+      "recent": {
+        "status": "none-found",
+        "note": "The latest dated church event verified in this source set was the July-August 2026 denominational campaign, outside the 90-day window."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "luanda",
+      "context": {
+        "summary": "Luanda is Angola's largest UN-defined urban centre, estimated at 11.37 million residents in 2025, on the Atlantic coast. A Seventh-day Adventist report also describes congregational activity in the city, but its baptism figures are denomination-specific rather than citywide church totals.",
+        "sources": [
+          { "sourceId": "un-wup-f21-r39-40", "locator": "Sheet \"Data\", ISO3 AGO, Luanda row, 2025 population column" },
+          { "sourceId": "luanda-britannica", "locator": "Overview; coastal location and port" },
+          { "sourceId": "angola-luanda-adventist-2026", "locator": "Metropolitan Adventist Church baptism report, 18 July 2026" }
+        ]
+      },
+      "measures": [
+        {
+          "id": "luanda-christian-context",
+          "category": "christian",
+          "status": "derived",
+          "value": 92.1,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Angola 2024 census sum of Catholic, Protestant and Other Christian categories; not a Luanda estimate.",
+          "denominator": "Angola residents enumerated in the 2024 census",
+          "geography": "Country context: Angola (national)",
+          "scope": "country-context",
+          "year": 2024,
+          "sources": [{ "sourceId": "angola-census-2024-final-report", "locator": "Religious affiliation results; Catholic, Protestant and Other Christian categories" }],
+          "uncertainty": "Rounded national census categories; no city-level share inferred.",
+          "note": null,
+          "derivation": "41.1% Catholic + 38.3% Protestant + 12.7% Other Christian."
+        }
+      ],
+      "items": [
+        {
+          "id": "luanda-fact-1",
+          "category": "fact",
+          "title": "A major Atlantic port and large urban centre",
+          "summary": "The UN estimates 11.37 million residents in Luanda's 2025 urban centre. Luanda's coastal position and port have long shaped its role in Angola's economy and links to the Atlantic.",
+          "prayerFocus": "Pray for safe livelihoods and for the city's growth to benefit residents across its neighbourhoods.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [
+            { "sourceId": "un-wup-f21-r39-40", "locator": "Sheet \"Data\", ISO3 AGO, Luanda row, 2025 population column" },
+            { "sourceId": "luanda-britannica", "locator": "Overview; coastal setting and port role" }
+          ]
+        },
+        {
+          "id": "luanda-society-1",
+          "category": "society",
+          "title": "The city population estimate is not a municipal count",
+          "summary": "The UN's Luanda urban centre is a settlement footprint; it is not the same geography as Luanda Province or the municipality. Angola's 2024 census separately reports 8.82 million residents in Luanda Province, a different year and boundary.",
+          "prayerFocus": "Pray for planners to use suitable geographic boundaries when directing housing and services.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [
+            { "sourceId": "un-wup-f21-r39-40", "locator": "File 21 urban-centre definition and Luanda row" },
+            { "sourceId": "angola-census-2024-final-report", "locator": "Census results; Luanda Province population and 19 September 2024 reference date" }
+          ]
+        },
+        {
+          "id": "luanda-freedom-1",
+          "category": "freedom",
+          "title": "Angola's religious census is not a city survey",
+          "summary": "The 2024 census gives national religious-affiliation categories but does not establish a separate evangelical share for Luanda. The national Christian estimate shown here is not applied to the city's urban-centre population.",
+          "prayerFocus": "Pray for freedom of conscience and for church communities to be treated fairly.",
+          "scope": "country-context",
+          "eventDate": null,
+          "referenceYear": 2024,
+          "sources": [{ "sourceId": "angola-census-2024-final-report", "locator": "Religious affiliation table; national scope and category definitions" }]
+        },
+        {
+          "id": "luanda-church-1",
+          "category": "church",
+          "title": "A Luanda congregation reported local baptisms",
+          "summary": "The Adventist regional union reports that 13 people were baptized at Metropolitan Adventist Church in Luanda on 18 July 2026, following Bible studies conducted by its headquarters employees. This is a local denominational account, not a citywide growth measure.",
+          "prayerFocus": "Pray for new believers and church workers to find supportive, grounded community.",
+          "scope": "place",
+          "eventDate": "2026-07-18",
+          "referenceYear": null,
+          "sources": [{ "sourceId": "angola-luanda-adventist-2026", "locator": "Metropolitan Adventist Church in Luanda; 13 baptisms, 18 July 2026" }]
+        },
+        {
+          "id": "luanda-church-2",
+          "category": "church",
+          "title": "National census categories do not equal evangelical identity",
+          "summary": "Angola's census separately lists Protestant and Other Christian affiliations, but it does not define an evangelical category. The census totals should not be used to infer Luanda's church membership or the size of a particular movement.",
+          "prayerFocus": "Pray for careful use of statistics and for churches to serve the whole city.",
+          "scope": "country-context",
+          "eventDate": null,
+          "referenceYear": 2024,
+          "sources": [{ "sourceId": "angola-census-2024-final-report", "locator": "Religious affiliation categories and national coverage" }]
+        }
+      ],
+      "recent": {
+        "status": "none-found",
+        "note": "The latest local church event verified was a 18 July 2026 Adventist baptism report, outside the 90-day window."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "ukraine",
+      "context": {
+        "summary": "Ukraine ranks 40th in the UN's 2025 mid-year population ranking, with Kyiv its largest urban centre. A 2025 Razumkov religious survey reported 58% Orthodox, 12% Greek Catholic, 10% identifying simply as Christian and 3% Protestant; Pew's 2020 model estimates Christians at 83.4%, with different timing and methods.",
+        "sources": [
+          { "sourceId": "un-wup-f01-r39-40", "locator": "Sheet \"Total\", Ukraine, 2025 column; country rank 40" },
+          { "sourceId": "un-wup-f21-r39-40", "locator": "Sheet \"Data\", ISO3 UKR, Kyiv row, 2025 column" },
+          { "sourceId": "ukraine-kas-religion-2025", "locator": "Survey results; religious affiliation in Ukraine, 2025" },
+          { "sourceId": "pew-religion-composition-2020-r39-40", "locator": "Country table, Ukraine (2020), Christians column; methodology note" }
+        ]
+      },
+      "measures": [
+        {
+          "id": "ukraine-christian-2025",
+          "category": "christian",
+          "status": "derived",
+          "value": 84,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Sum of rounded 2025 survey shares identifying as Orthodox, Greek Catholic, simply Christian, Protestant or Roman Catholic.",
+          "denominator": "Respondents to the 2025 national religious survey",
+          "geography": "Ukraine (national survey)",
+          "scope": "place",
+          "year": 2025,
+          "sources": [{ "sourceId": "ukraine-kas-religion-2025", "locator": "Survey result list: Orthodox 58%, Greek Catholic 12%, just Christian 10%, Protestant 3%, Roman Catholic 1%" }],
+          "uncertainty": "Derived from rounded survey categories; fieldwork and wartime access limitations affect interpretation.",
+          "note": "Pew's 83.4% estimate for 2020 is separate and not averaged with this survey.",
+          "derivation": "58% Orthodox + 12% Greek Catholic + 10% just Christian + 3% Protestant + 1% Roman Catholic."
+        },
+        {
+          "id": "ukraine-christian-pew-2020",
+          "category": "christian",
+          "status": "reported",
+          "value": 83.4,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Pew Research Center modeled estimate of people identifying as Christian.",
+          "denominator": "All-age population, Pew 2020 estimate",
+          "geography": "Ukraine (national)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [{ "sourceId": "pew-religion-composition-2020-r39-40", "locator": "Country table, Ukraine (2020), Christians column" }],
+          "uncertainty": "Rounded model estimate from a pre-full-scale-invasion reference year.",
+          "note": null,
+          "derivation": null
+        },
+        {
+          "id": "ukraine-evangelical",
+          "category": "evangelical",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "National evangelical share (publisher-defined).",
+          "denominator": "All-age population",
+          "geography": "Ukraine (national)",
+          "scope": "place",
+          "year": null,
+          "sources": [],
+          "uncertainty": null,
+          "note": "The 2025 survey reports Protestant affiliation but does not define it as evangelical; no compatible national evangelical estimate was established.",
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "ukraine-fact-1",
+          "category": "fact",
+          "title": "Kyiv is Ukraine's largest UN urban centre",
+          "summary": "The UN estimates 2.61 million residents in Kyiv's 2025 urban centre, about twice Kharkiv at 1.31 million. The estimate uses a common settlement definition and is not a live count during wartime displacement.",
+          "prayerFocus": "Pray for residents, displaced families and people rebuilding their lives across Ukraine.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [{ "sourceId": "un-wup-f21-r39-40", "locator": "Sheet \"Data\", ISO3 UKR, Kyiv and Kharkiv rows, 2025 population column" }]
+        },
+        {
+          "id": "ukraine-society-1",
+          "category": "society",
+          "title": "Churches report a heightened role in wartime society",
+          "summary": "A 2025 survey study describes changes in religious self-identification, public trust in churches and religious organizations' social activity during the full-scale invasion. Its national findings reflect a society under war conditions, not a uniform experience in every region.",
+          "prayerFocus": "Pray for churches and community organizations supporting people affected by war and displacement.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [{ "sourceId": "ukraine-kas-religion-2025", "locator": "Study overview; wartime role and social activity of religious organizations" }]
+        },
+        {
+          "id": "ukraine-current-1",
+          "category": "current",
+          "title": "Report documents damage to religious sites during the war",
+          "summary": "The International Society for Human Rights reported in November 2026 that Ukrainian authorities had recorded more than 640 places of worship damaged or destroyed since the invasion began, with at least 67 clergy killed by spring 2025. The figures are attributed to Ukraine's Ministry of Foreign Affairs and are not an independent site-by-site count.",
+          "prayerFocus": "Pray for civilians, clergy and communities whose worship places and homes have been damaged.",
+          "scope": "place",
+          "eventDate": "2026-11-04",
+          "referenceYear": null,
+          "sources": [{ "sourceId": "ukraine-ishr-church-damage-2026", "locator": "Opening paragraphs; Ministry of Foreign Affairs figures and attribution" }]
+        },
+        {
+          "id": "ukraine-church-1",
+          "category": "church",
+          "title": "Religious identity is changing during wartime",
+          "summary": "The 2025 survey reports 58% Orthodox, 12% Greek Catholic, 10% simply Christian, 3% Protestant and 1% Roman Catholic. Its categories reflect respondents' self-identification and should not be read as a count of church members or evangelical Christians.",
+          "prayerFocus": "Pray for unity, care and freedom of conscience among Ukraine's diverse Christian communities.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [{ "sourceId": "ukraine-kas-religion-2025", "locator": "Religious affiliation findings and survey interpretation" }]
+        },
+        {
+          "id": "ukraine-church-2",
+          "category": "church",
+          "title": "Some churches have become aid and refuge centres",
+          "summary": "The November 2026 report says parish halls have served as places of refuge and aid centres, and that displaced congregations have re-established themselves elsewhere. This is an account of wartime response, not a measure of how every church operates.",
+          "prayerFocus": "Pray for congregations providing shelter, aid and pastoral support to displaced neighbours.",
+          "scope": "place",
+          "eventDate": "2026-11-04",
+          "referenceYear": null,
+          "sources": [{ "sourceId": "ukraine-ishr-church-damage-2026", "locator": "Paragraph on parish halls as refuge and aid centres and displaced congregations" }]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "The International Society for Human Rights published the cited report on 4 November 2026; its church-damage total is attributed to Ukrainian authorities."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "kyiv",
+      "context": {
+        "summary": "Kyiv is Ukraine's largest UN-defined urban centre, estimated at 2.61 million residents in 2025. UNESCO lists Saint-Sophia Cathedral and Kyiv-Pechersk Lavra among the city's most important religious and architectural sites. Religious measures shown here are national survey context, not Kyiv estimates.",
+        "sources": [
+          { "sourceId": "un-wup-f21-r39-40", "locator": "Sheet \"Data\", ISO3 UKR, Kyiv row, 2025 population column" },
+          { "sourceId": "kyiv-unesco-sophia-lavra", "locator": "Property overview; Saint-Sophia Cathedral and Kyiv-Pechersk Lavra" }
+        ]
+      },
+      "measures": [
+        {
+          "id": "kyiv-christian-context",
+          "category": "christian",
+          "status": "derived",
+          "value": 84,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Sum of 2025 national survey categories identifying as Orthodox, Greek Catholic, simply Christian, Protestant or Roman Catholic; not a Kyiv estimate.",
+          "denominator": "Respondents to the 2025 national religious survey",
+          "geography": "Country context: Ukraine (national survey)",
+          "scope": "country-context",
+          "year": 2025,
+          "sources": [{ "sourceId": "ukraine-kas-religion-2025", "locator": "Survey result list and national scope" }],
+          "uncertainty": "Derived from rounded survey shares and not a city-level count.",
+          "note": null,
+          "derivation": "58% Orthodox + 12% Greek Catholic + 10% just Christian + 3% Protestant + 1% Roman Catholic."
+        }
+      ],
+      "items": [
+        {
+          "id": "kyiv-fact-1",
+          "category": "fact",
+          "title": "A large city with two UNESCO-listed sacred sites",
+          "summary": "The UN estimates 2.61 million residents in Kyiv's 2025 urban centre. UNESCO's listed property includes Saint-Sophia Cathedral and the Kyiv-Pechersk Lavra, a historic religious and architectural ensemble.",
+          "prayerFocus": "Pray for residents and for the protection of historic sites and communities affected by war.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [
+            { "sourceId": "un-wup-f21-r39-40", "locator": "Sheet \"Data\", ISO3 UKR, Kyiv row, 2025 population column" },
+            { "sourceId": "kyiv-unesco-sophia-lavra", "locator": "World Heritage property description and component sites" }
+          ]
+        },
+        {
+          "id": "kyiv-society-1",
+          "category": "society",
+          "title": "Worship places remain at risk during the war",
+          "summary": "An ISHR report citing Ukrainian authorities says more than 640 places of worship had been damaged or destroyed since Russia's full-scale invasion, and that churches also serve as aid and refuge centres. The source does not isolate a Kyiv-only total.",
+          "prayerFocus": "Pray for civilians and worship communities affected by attacks and displacement.",
+          "scope": "country-context",
+          "eventDate": "2026-11-04",
+          "referenceYear": null,
+          "sources": [{ "sourceId": "ukraine-ishr-church-damage-2026", "locator": "Ministry-attributed site damage figures and parish-hall response" }]
+        },
+        {
+          "id": "kyiv-current-1",
+          "category": "current",
+          "title": "Wartime survey records a changing religious landscape",
+          "summary": "A 2025 national survey reports a smaller Orthodox share and increases in Greek Catholic and unaffiliated identification compared with earlier survey years. These are national self-identification results, not Kyiv-only results.",
+          "prayerFocus": "Pray for people navigating grief, change and community ties during wartime.",
+          "scope": "country-context",
+          "eventDate": "2025-11-30",
+          "referenceYear": 2025,
+          "sources": [{ "sourceId": "ukraine-kas-religion-2025", "locator": "Longitudinal affiliation comparisons and survey geography" }]
+        },
+        {
+          "id": "kyiv-current-2",
+          "category": "current",
+          "title": "A national report counts damage to religious sites",
+          "summary": "A November 2026 report citing Ukraine's Ministry of Foreign Affairs says more than 640 places of worship were damaged or destroyed since the invasion began. It gives a nationwide total and does not provide a Kyiv-specific count.",
+          "prayerFocus": "Pray for protection of worshippers and for communities rebuilding after attacks.",
+          "scope": "country-context",
+          "eventDate": "2026-11-04",
+          "referenceYear": null,
+          "sources": [{ "sourceId": "ukraine-ishr-church-damage-2026", "locator": "Ministry-attributed national total of damaged or destroyed places of worship" }]
+        },
+        {
+          "id": "kyiv-church-1",
+          "category": "church",
+          "title": "Churches have served displaced people and neighbours",
+          "summary": "The November 2026 account describes parish halls used as shelters and aid centres and displaced congregations re-establishing themselves elsewhere. It does not disclose specific vulnerable groups or sites.",
+          "prayerFocus": "Pray for volunteers, displaced families and churches sustaining practical care.",
+          "scope": "country-context",
+          "eventDate": "2026-11-04",
+          "referenceYear": null,
+          "sources": [{ "sourceId": "ukraine-ishr-church-damage-2026", "locator": "Paragraph on parish halls as refuge and aid centres" }]
+        },
+        {
+          "id": "kyiv-church-2",
+          "category": "church",
+          "title": "The national affiliation survey is not an evangelical measure",
+          "summary": "The 2025 survey lists Protestants at 3% but does not establish a distinct evangelical share or a Kyiv-only result. Protestant is not treated as synonymous with evangelical, and the city profile does not infer a local percentage.",
+          "prayerFocus": "Pray for accurate research and for Christians across traditions to serve their neighbours.",
+          "scope": "country-context",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [{ "sourceId": "ukraine-kas-religion-2025", "locator": "Affiliation categories and national survey scope" }]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "A November 2026 report is recent but its church-damage count is nationwide, not Kyiv-specific."
+      },
+      "reviewedOn": "2026-12-10"
+    }
+  ]
+}

@@ -1,0 +1,557 @@
+{
+  "researchedOn": "2026-12-10",
+  "coverage": "Ranks 29-30 in the 2025 UN WUP country ranking: Republic of Korea and Sudan, with Seoul and Khartoum as their largest Degree-of-Urbanization city centres. South Korean survey estimates and Sudan's divergent Christian-population estimates are kept distinct.",
+  "sources": [
+    {
+      "id": "un-wup-f01-r29-30",
+      "title": "World Urbanization Prospects 2025, File 1: Population by Degree of Urbanization at Mid-Year, 1950-2050",
+      "publisher": "United Nations, Department of Economic and Social Affairs, Population Division",
+      "url": "https://population.un.org/wup/assets/Download/Countries%20and%20Aggregates/WUP2025-F01-Degree-of-Urbanization_Pop_by_category.xlsx",
+      "published": "2025",
+      "license": "CC BY 3.0 IGO",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "un-wup-f21-r29-30",
+      "title": "World Urbanization Prospects 2025, File 21: Population of Cities (Degree of Urbanization) at Mid-Year, 1975-2050",
+      "publisher": "United Nations, Department of Economic and Social Affairs, Population Division",
+      "url": "https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx",
+      "published": "2025",
+      "license": "CC BY 3.0 IGO",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "pew-religion-composition-2020-r29-30",
+      "title": "Religious Composition by Country, 2010-2070",
+      "publisher": "Pew Research Center",
+      "url": "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2070/",
+      "published": "2026-11-18",
+      "kind": "survey-research"
+    },
+    {
+      "id": "gallup-korea-religion-2025",
+      "title": "Religion Status and Social Influence, 2025 survey",
+      "publisher": "Gallup Korea",
+      "url": "https://www.gallup.co.kr/gallupdb/reportContent.asp?seqNo=1631",
+      "published": "2026-03",
+      "kind": "survey-research"
+    },
+    {
+      "id": "korea-times-seoul-cgi-2026",
+      "title": "Conference to serve as fresh catalyst for revival of churches, says CGI chairman",
+      "publisher": "The Korea Times",
+      "url": "https://www.koreatimes.co.kr/lifestyle/people-events/20261028/conference-to-serve-as-fresh-catalyst-for-revival-of-churches-says-cgi-chairman",
+      "published": "2026-10-28",
+      "kind": "news"
+    },
+    {
+      "id": "seoul-jongmyo-unesco",
+      "title": "Jongmyo Shrine",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/738/",
+      "published": null,
+      "license": "CC-BY-SA IGO 3.0",
+      "kind": "reference"
+    },
+    {
+      "id": "sudan-opendoors-wwl-2026",
+      "title": "Sudan",
+      "publisher": "Open Doors International",
+      "url": "https://www.opendoors.org/wwl/sudan",
+      "published": null,
+      "kind": "religious-freedom-report"
+    },
+    {
+      "id": "sudan-unhcr-october-2026",
+      "title": "Sudan Situation: UNHCR Monthly External Update #124, October 2026",
+      "publisher": "United Nations High Commissioner for Refugees",
+      "url": "https://reliefweb.int/report/sudan/sudan-situation-unhcr-monthly-external-update-124-october-2026",
+      "published": "2026-11-27",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "sudan-khartoum-britannica",
+      "title": "Khartoum",
+      "publisher": "Encyclopaedia Britannica",
+      "url": "https://www.britannica.com/place/Khartoum-Sudan",
+      "published": null,
+      "kind": "reference"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "south-korea",
+      "context": {
+        "summary": "The Republic of Korea ranks 29th in the UN's 2025 mid-year population ranking, with Seoul its largest urban centre. Pew's 2020 model estimates Christians at 32.0% of all ages; a separate 2025 Gallup Korea adult survey produced a lower derived combined Protestant-and-Catholic share, reflecting different years and methods.",
+        "sources": [
+          { "sourceId": "un-wup-f01-r29-30", "locator": "Sheet \"Total\", Republic of Korea, 2025 column; country rank 29" },
+          { "sourceId": "un-wup-f21-r29-30", "locator": "Sheet \"Data\", ISO3 KOR, Seoul row, 2025 column" },
+          { "sourceId": "pew-religion-composition-2020-r29-30", "locator": "Country table, South Korea (2020), Christians column; methodology note" },
+          { "sourceId": "gallup-korea-religion-2025", "locator": "2025 religion-status survey; national adult sample and affiliation shares" }
+        ]
+      },
+      "measures": [
+        {
+          "id": "south-korea-christian-pew",
+          "category": "christian",
+          "status": "reported",
+          "value": 32,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Pew Research Center modeled estimate of people identifying as Christian.",
+          "denominator": "All-age population, Pew 2020 estimate",
+          "geography": "Republic of Korea (national)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [{ "sourceId": "pew-religion-composition-2020-r29-30", "locator": "Country table, South Korea (2020), Christians column" }],
+          "uncertainty": "Rounded modeled estimate based on census and survey sources.",
+          "note": "The separate 2025 Gallup Korea adult survey uses a different year and respondent universe.",
+          "derivation": null
+        },
+        {
+          "id": "south-korea-christian-gallup",
+          "category": "christian",
+          "status": "derived",
+          "value": 23.8,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Sum of Gallup Korea respondents selecting Protestant (17.1%) or Catholic (6.7%).",
+          "denominator": "Adults aged 19+ in three national survey waves, n=4,606; Jeju excluded",
+          "geography": "Republic of Korea, excluding Jeju Island",
+          "scope": "place",
+          "year": 2025,
+          "sources": [{ "sourceId": "gallup-korea-religion-2025", "locator": "Religion-status survey; 2025 adult sample and Protestant/Catholic percentages" }],
+          "uncertainty": "Derived from two rounded, mutually exclusive survey categories; not a census estimate.",
+          "note": "Kept separate from Pew's 2020 all-age modeled estimate (32.0%); do not read as a direct change over time.",
+          "derivation": "17.1% Protestant + 6.7% Catholic in Gallup Korea's 2025 survey."
+        },
+        {
+          "id": "south-korea-evangelical",
+          "category": "evangelical",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "National evangelical share (publisher-defined).",
+          "denominator": "All-age population",
+          "geography": "Republic of Korea (national)",
+          "scope": "place",
+          "year": null,
+          "sources": [],
+          "uncertainty": null,
+          "note": "Gallup Korea reports Protestant affiliation, not an evangelical definition; no comparable national evangelical measure was verified.",
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "south-korea-fact-1",
+          "category": "fact",
+          "title": "Seoul dominates the urban-centre comparison",
+          "summary": "The UN estimates Seoul's 2025 urban centre at 22.49 million people, far above Busan at 3.26 million. The figure covers a harmonized built-up settlement and is not the population of Seoul's municipal boundary alone.",
+          "prayerFocus": "Pray for residents across the Seoul region and for communities shaped by rapid urban change.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [{ "sourceId": "un-wup-f21-r29-30", "locator": "Sheet \"Data\", ISO3 KOR, Seoul and Busan rows, 2025 column" }]
+        },
+        {
+          "id": "south-korea-society-1",
+          "category": "society",
+          "title": "Recent surveys find many adults report no religion",
+          "summary": "Gallup Korea's 2025 survey waves of 4,606 adults aged 19 and older found 65.2% reporting no religion. The sample excluded Jeju, and its adult self-identification result should not be compared directly with Pew's all-age 2020 modeled estimate.",
+          "prayerFocus": "Pray for honest, respectful relationships among religious and non-religious neighbours.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [{ "sourceId": "gallup-korea-religion-2025", "locator": "2025 religion-status survey; no-religion share, adult sample and geographic coverage" }]
+        },
+        {
+          "id": "south-korea-current-1",
+          "category": "current",
+          "title": "Seoul hosted an international church-growth congress",
+          "summary": "The Korea Times reported that Church Growth International planned its 50th conference in Seoul for 28–31 October 2026, with about 7,000 participants expected. The organizers framed the meeting around church growth, missions and passing knowledge to the next generation; actual attendance was not established in the report.",
+          "prayerFocus": "Pray for healthy intergenerational ministry and for churches to serve beyond their own institutions.",
+          "scope": "place",
+          "eventDate": "2026-10-31",
+          "referenceYear": null,
+          "sources": [{ "sourceId": "korea-times-seoul-cgi-2026", "locator": "Opening paragraphs; conference dates, expected participation and themes" }]
+        },
+        {
+          "id": "south-korea-church-1",
+          "category": "church",
+          "title": "Survey affiliation differs from Christian practice",
+          "summary": "Gallup Korea's survey asks respondents about current religious affiliation, not church membership, attendance or evangelical identity. Its 17.1% Protestant and 6.7% Catholic shares describe adult self-identification in the 2025 sample.",
+          "prayerFocus": "Pray for churches to listen well to people who are religious, uncertain or unaffiliated.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [{ "sourceId": "gallup-korea-religion-2025", "locator": "2025 religion-status survey; affiliation question, Protestant and Catholic shares" }]
+        },
+        {
+          "id": "south-korea-church-2",
+          "category": "church",
+          "title": "A global gathering focused on generations and mission",
+          "summary": "The announced Seoul conference brought church leaders from Korea and abroad together around passing faith and ministry experience to a younger generation. The cited article reports the planned event and expected attendance, not its final outcomes.",
+          "prayerFocus": "Pray for churches to nurture younger leaders while remaining accountable to local communities.",
+          "scope": "place",
+          "eventDate": "2026-10-31",
+          "referenceYear": null,
+          "sources": [{ "sourceId": "korea-times-seoul-cgi-2026", "locator": "Conference theme, expected participant count and intergenerational focus" }]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "The Seoul conference was scheduled for 28-31 October 2026; the cited article is a pre-event report."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "seoul",
+      "context": {
+        "summary": "Seoul is the Republic of Korea's largest UN-defined urban centre, estimated at 22.49 million residents in 2025. Jongmyo Shrine, in Seoul, is a UNESCO-listed Confucian royal ancestral shrine where ritual ceremonies continue. National religious measures shown here are country context.",
+        "sources": [
+          { "sourceId": "un-wup-f21-r29-30", "locator": "Sheet \"Data\", ISO3 KOR, Seoul row, 2025 population column" },
+          { "sourceId": "seoul-jongmyo-unesco", "locator": "Property description, location and continuing ritual ceremonies" }
+        ]
+      },
+      "measures": [
+        {
+          "id": "seoul-christian-context",
+          "category": "christian",
+          "status": "derived",
+          "value": 23.8,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Gallup Korea adult-survey share selecting Protestant or Catholic; national context, not a Seoul estimate.",
+          "denominator": "Adults aged 19+ in three national survey waves, n=4,606; Jeju excluded",
+          "geography": "Country context: Republic of Korea, excluding Jeju Island",
+          "scope": "country-context",
+          "year": 2025,
+          "sources": [{ "sourceId": "gallup-korea-religion-2025", "locator": "2025 religion-status survey; Protestant and Catholic shares" }],
+          "uncertainty": "Derived from rounded survey categories; no city-level share inferred.",
+          "note": null,
+          "derivation": "17.1% Protestant + 6.7% Catholic in Gallup Korea's 2025 survey."
+        }
+      ],
+      "items": [
+        {
+          "id": "seoul-fact-1",
+          "category": "fact",
+          "title": "A megacity beside a centuries-old shrine",
+          "summary": "The UN's Seoul urban-centre estimate is 22.49 million for 2025. Within the city, Jongmyo Shrine preserves royal ancestral tablets and rituals associated with the Joseon dynasty.",
+          "prayerFocus": "Pray for Seoul's residents and for respectful care of the city's living and historic communities.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [
+            { "sourceId": "un-wup-f21-r29-30", "locator": "Sheet \"Data\", ISO3 KOR, Seoul row, 2025 population column" },
+            { "sourceId": "seoul-jongmyo-unesco", "locator": "Description of Jongmyo Shrine and Joseon ancestral tablets" }
+          ]
+        },
+        {
+          "id": "seoul-society-1",
+          "category": "society",
+          "title": "A Confucian shrine keeps ritual practice visible",
+          "summary": "UNESCO describes Jongmyo as one of the oldest preserved Confucian royal shrines and notes that its ritual ceremonies continue. This heritage belongs to a particular site and tradition, not to all residents of Seoul.",
+          "prayerFocus": "Pray for respect among people who hold different religious and cultural traditions.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [{ "sourceId": "seoul-jongmyo-unesco", "locator": "Brief synthesis; shrine history and continuing ritual practices" }]
+        },
+        {
+          "id": "seoul-current-1",
+          "category": "current",
+          "title": "Church leaders planned an international Seoul congress",
+          "summary": "Church Growth International scheduled a four-day congress in Seoul on 28–31 October 2026, with an announced focus on the next generation, mission and church planting. The published estimate of about 7,000 participants was prospective, not verified attendance.",
+          "prayerFocus": "Pray for constructive learning between churches and for ministry that serves local communities.",
+          "scope": "place",
+          "eventDate": "2026-10-31",
+          "referenceYear": null,
+          "sources": [{ "sourceId": "korea-times-seoul-cgi-2026", "locator": "Conference dates, planned attendance and program themes" }]
+        },
+        {
+          "id": "seoul-church-1",
+          "category": "church",
+          "title": "National survey results are not Seoul congregation counts",
+          "summary": "Gallup Korea's 2025 survey sampled adults across the country excluding Jeju and did not publish the same affiliation split for Seoul in the cited report. Its national percentage should not be treated as a city-level estimate.",
+          "prayerFocus": "Pray for Seoul congregations to understand the neighbourhoods and people they serve.",
+          "scope": "country-context",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [{ "sourceId": "gallup-korea-religion-2025", "locator": "Survey method and national sample coverage" }]
+        },
+        {
+          "id": "seoul-church-2",
+          "category": "church",
+          "title": "The congress emphasized intergenerational ministry",
+          "summary": "The Korea Times account says organizers wanted to pass church-growth experience to younger generations and invite international participants. It previews a planned gathering and does not establish whether the hoped-for revival or attendance targets followed.",
+          "prayerFocus": "Pray for churches to encourage young people without putting undue pressure on them.",
+          "scope": "place",
+          "eventDate": "2026-10-31",
+          "referenceYear": null,
+          "sources": [{ "sourceId": "korea-times-seoul-cgi-2026", "locator": "Interview remarks on intergenerational ministry and conference purpose" }]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "A Seoul church conference was scheduled for late October 2026; the cited source is a preview."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "sudan",
+      "context": {
+        "summary": "Sudan ranks 30th in the UN's 2025 mid-year population ranking, with Khartoum its largest UN-defined urban centre. Christian population estimates differ substantially: Pew's 2020 model reports 0.5%, while Open Doors' 2026 World Watch List estimates 2.201 million (4.3%). These are separate sources and are not combined.",
+        "sources": [
+          { "sourceId": "un-wup-f01-r29-30", "locator": "Sheet \"Total\", Sudan, 2025 column; country rank 30" },
+          { "sourceId": "un-wup-f21-r29-30", "locator": "Sheet \"Data\", ISO3 SDN, Khartoum row, 2025 column" },
+          { "sourceId": "pew-religion-composition-2020-r29-30", "locator": "Country table, Sudan (2020), Christians column; methodology note" },
+          { "sourceId": "sudan-opendoors-wwl-2026", "locator": "Profile header, Christian population estimate 2,201,000 (4.3%)" }
+        ]
+      },
+      "measures": [
+        {
+          "id": "sudan-christian-pew",
+          "category": "christian",
+          "status": "reported",
+          "value": 0.5,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Pew Research Center modeled estimate of people identifying as Christian.",
+          "denominator": "All-age population, Pew 2020 estimate",
+          "geography": "Sudan (national)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [{ "sourceId": "pew-religion-composition-2020-r29-30", "locator": "Country table, Sudan (2020), Christians column" }],
+          "uncertainty": "Rounded modeled estimate based on census and survey sources.",
+          "note": "A substantially different 2026 Open Doors estimate is shown separately.",
+          "derivation": null
+        },
+        {
+          "id": "sudan-christian-opendoors",
+          "category": "christian",
+          "status": "reported",
+          "value": 4.3,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Open Doors World Watch List estimate of the Christian population.",
+          "denominator": "Open Doors 2026 estimated population base",
+          "geography": "Sudan (national)",
+          "scope": "place",
+          "year": 2026,
+          "sources": [{ "sourceId": "sudan-opendoors-wwl-2026", "locator": "Profile header; 2,201,000 Christians (4.3%)" }],
+          "uncertainty": "Advocacy-organization estimate; not directly comparable to Pew's 2020 model.",
+          "note": "Shown separately from Pew's 0.5% 2020 estimate rather than reconciled or averaged.",
+          "derivation": null
+        },
+        {
+          "id": "sudan-evangelical",
+          "category": "evangelical",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "National evangelical share (publisher-defined).",
+          "denominator": "All-age population",
+          "geography": "Sudan (national)",
+          "scope": "place",
+          "year": null,
+          "sources": [],
+          "uncertainty": null,
+          "note": "The reviewed sources give Christian totals and church conditions but no defensible national evangelical share. Christian estimates are already methodologically divergent.",
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "sudan-fact-1",
+          "category": "fact",
+          "title": "Khartoum is the largest UN urban centre",
+          "summary": "The UN estimates 6.81 million residents in the Khartoum urban centre for 2025, compared with about 951,000 in Nyala. This is a population model for the reference year and should not be read as the number currently present during conflict and displacement.",
+          "prayerFocus": "Pray for safety and shelter for people affected by conflict in Khartoum and across Sudan.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [{ "sourceId": "un-wup-f21-r29-30", "locator": "Sheet \"Data\", ISO3 SDN, Khartoum and Nyala rows, 2025 population column" }]
+        },
+        {
+          "id": "sudan-society-1",
+          "category": "society",
+          "title": "Millions remain displaced as returns resume",
+          "summary": "UNHCR's October 2026 update estimated nearly 8.6 million internally displaced people remained in Sudan and said more than 4.3 million people had returned to their areas of origin, mainly in Khartoum and Aj Jazirah. Returnees still faced damaged infrastructure and unmet shelter, health, water and food needs.",
+          "prayerFocus": "Pray for displaced families, safe returns and the restoration of essential services.",
+          "scope": "place",
+          "eventDate": "2026-10-31",
+          "referenceYear": null,
+          "sources": [{ "sourceId": "sudan-unhcr-october-2026", "locator": "Opening summary; internally displaced people, returns and continuing needs as of 31 October 2026" }]
+        },
+        {
+          "id": "sudan-current-1",
+          "category": "current",
+          "title": "Humanitarian needs persist alongside returns",
+          "summary": "UNHCR's October 2026 update reports that more than 4.3 million people had returned within Sudan since the conflict began, chiefly to Khartoum and Aj Jazirah, while insecurity and damaged services continued to complicate recovery. These are national return figures, not a current Khartoum population count.",
+          "prayerFocus": "Pray for safe, voluntary returns and practical support for people rebuilding homes and services.",
+          "scope": "place",
+          "eventDate": "2026-10-31",
+          "referenceYear": null,
+          "sources": [{ "sourceId": "sudan-unhcr-october-2026", "locator": "Returns and ongoing shelter, health, water and food needs" }]
+        },
+        {
+          "id": "sudan-church-1",
+          "category": "church",
+          "title": "Christian population estimates remain far apart",
+          "summary": "Pew's 2020 country model estimates 0.5% Christian, while Open Doors reports 2.201 million (4.3%) for 2026. The sources use different dates and methods; the difference is preserved rather than treated as growth or as a count of evangelical Christians.",
+          "prayerFocus": "Pray for Christian communities and their neighbours amid displacement and uncertainty.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            { "sourceId": "pew-religion-composition-2020-r29-30", "locator": "Country table, Sudan (2020), Christians column" },
+            { "sourceId": "sudan-opendoors-wwl-2026", "locator": "Profile header; Christian estimate and methodology context" }
+          ]
+        },
+        {
+          "id": "sudan-church-2",
+          "category": "church",
+          "title": "War sharply constrains Christian community life",
+          "summary": "Open Doors' 2026 profile describes Christians facing displacement, pressure on access to community resources and attacks or occupation of church buildings amid the civil war. This is an advocacy organization's account of church conditions, not a complete incident registry.",
+          "prayerFocus": "Pray for protection, pastoral care and access to food, water and healthcare for affected communities.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [{ "sourceId": "sudan-opendoors-wwl-2026", "locator": "Persecution description; displacement, church buildings and access to basic resources" }]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "UNHCR's October 2026 update was published 27 November and covers conditions through 31 October."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "khartoum",
+      "context": {
+        "summary": "Khartoum is Sudan's largest UN-defined urban centre, estimated at 6.81 million residents in 2025. It lies near the confluence of the Blue and White Nile. Because war and displacement continued through 2026, the UN figure is not a count of current occupancy; national Christian estimates are shown only as country context.",
+        "sources": [
+          { "sourceId": "un-wup-f21-r29-30", "locator": "Sheet \"Data\", ISO3 SDN, Khartoum row, 2025 population column" },
+          { "sourceId": "sudan-khartoum-britannica", "locator": "Overview; location at the confluence of the Blue and White Nile" }
+        ]
+      },
+      "measures": [
+        {
+          "id": "khartoum-christian-pew-context",
+          "category": "christian",
+          "status": "reported",
+          "value": 0.5,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Pew Research Center modeled national Christian estimate; not a Khartoum statistic.",
+          "denominator": "Sudan all-age population, Pew 2020 estimate",
+          "geography": "Country context: Sudan (national)",
+          "scope": "country-context",
+          "year": 2020,
+          "sources": [{ "sourceId": "pew-religion-composition-2020-r29-30", "locator": "Country table, Sudan (2020), Christians column" }],
+          "uncertainty": "Rounded 2020 model; no city-level share inferred.",
+          "note": "Open Doors' different 2026 estimate is reported separately for Sudan.",
+          "derivation": null
+        },
+        {
+          "id": "khartoum-christian-opendoors-context",
+          "category": "christian",
+          "status": "reported",
+          "value": 4.3,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Open Doors 2026 national estimate of the Christian population; not a Khartoum statistic.",
+          "denominator": "Sudan national estimated population base",
+          "geography": "Country context: Sudan (national)",
+          "scope": "country-context",
+          "year": 2026,
+          "sources": [{ "sourceId": "sudan-opendoors-wwl-2026", "locator": "Profile header; 2,201,000 Christians (4.3%)" }],
+          "uncertainty": "Advocacy-organization estimate; no city-level share inferred.",
+          "note": "Not directly comparable to Pew's 2020 model.",
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "khartoum-fact-1",
+          "category": "fact",
+          "title": "The city sits where two Nile branches meet",
+          "summary": "Khartoum stands near the confluence of the Blue and White Nile, where the river continues north as the Nile. The UN's 2025 urban-centre estimate covers a broader built-up settlement than the river junction or city-centre district.",
+          "prayerFocus": "Pray for people returning to the city and for the restoration of homes and essential services.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [
+            { "sourceId": "sudan-khartoum-britannica", "locator": "Location at the Blue Nile and White Nile confluence" },
+            { "sourceId": "un-wup-f21-r29-30", "locator": "Sheet \"Data\", ISO3 SDN, Khartoum row, 2025 population column" }
+          ]
+        },
+        {
+          "id": "khartoum-society-1",
+          "category": "society",
+          "title": "Returns meet damaged infrastructure",
+          "summary": "UNHCR reported that many of Sudan's returnees were heading to Khartoum and Aj Jazirah but faced damaged infrastructure and unmet shelter, health, water and food needs. The update does not provide a separate total for people currently in Khartoum.",
+          "prayerFocus": "Pray for returning households and for safe access to water, shelter, healthcare and livelihoods.",
+          "scope": "country-context",
+          "eventDate": "2026-10-31",
+          "referenceYear": null,
+          "sources": [{ "sourceId": "sudan-unhcr-october-2026", "locator": "Returns mainly to Khartoum and Aj Jazirah; damaged infrastructure and remaining needs" }]
+        },
+        {
+          "id": "khartoum-current-1",
+          "category": "current",
+          "title": "UNHCR reports continued displacement and return",
+          "summary": "In its October 2026 update, UNHCR reported more than 8.6 million people still internally displaced nationwide and more than 4.3 million returnees, mainly to Khartoum and Aj Jazirah. The totals are national and should not be read as the city's current population.",
+          "prayerFocus": "Pray for safe return, protection and support for civilians rebuilding their lives.",
+          "scope": "country-context",
+          "eventDate": "2026-10-31",
+          "referenceYear": null,
+          "sources": [{ "sourceId": "sudan-unhcr-october-2026", "locator": "Update summary; displacement and return totals as of 31 October 2026" }]
+        },
+        {
+          "id": "khartoum-church-1",
+          "category": "church",
+          "title": "Christian estimates are national and methodologically distinct",
+          "summary": "Pew's 0.5% estimate for Sudan in 2020 and Open Doors' 4.3% estimate for 2026 cannot be applied to Khartoum. Conflict, displacement and different source methods also make a city-level affiliation estimate especially uncertain.",
+          "prayerFocus": "Pray for local Christian communities and neighbours of all faiths affected by displacement.",
+          "scope": "country-context",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            { "sourceId": "pew-religion-composition-2020-r29-30", "locator": "Country table, Sudan (2020), Christians column" },
+            { "sourceId": "sudan-opendoors-wwl-2026", "locator": "Profile header and Christian-population estimate" }
+          ]
+        },
+        {
+          "id": "khartoum-church-2",
+          "category": "church",
+          "title": "Conflict reporting describes nationwide church pressures",
+          "summary": "Open Doors reports that Sudanese Christians face displacement, difficulty accessing basic resources and threats to church buildings amid the civil war. Its 2026 profile does not locate vulnerable congregations in Khartoum, so no sensitive site detail is repeated.",
+          "prayerFocus": "Pray for protection and practical support for congregations and displaced families.",
+          "scope": "country-context",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [{ "sourceId": "sudan-opendoors-wwl-2026", "locator": "Profile description of conflict, displacement and church conditions" }]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "UNHCR's November-published update covers October 2026; city-level occupancy and church conditions are not quantified."
+      },
+      "reviewedOn": "2026-12-10"
+    }
+  ]
+}

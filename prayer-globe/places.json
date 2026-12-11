@@ -1,13 +1,13 @@
 {
   "selection": {
     "referenceYear": 2025,
-    "countryRule": "The 20 countries or areas with the largest total mid-year 2025 population in World Urbanization Prospects 2025, File 1, sheet \"Total\" (LocTypeName \"Country/Area\"). WUP 2025 totals are consistent with World Population Prospects 2024.",
+    "countryRule": "The 40 sovereign countries with the largest total mid-year 2025 population in World Urbanization Prospects 2025, File 1, sheet \"Total\" (LocTypeName \"Country/Area\"). WUP 2025 totals are consistent with World Population Prospects 2024. The first release covers ranks 1-20; this extension adds ranks 21-40.",
     "cityRule": "For each selected country, the city with the largest mid-2025 population in World Urbanization Prospects 2025, File 21 (cities as defined by the Degree of Urbanization: contiguous grid cells of at least 1,500 inhabitants per km2 and at least 50,000 inhabitants). The capital is not substituted.",
     "next": {
-      "rank": 21,
-      "unName": "United Republic of Tanzania",
-      "iso3": "TZA",
-      "population2025": 70546000
+      "rank": 41,
+      "unName": "Morocco",
+      "iso3": "MAR",
+      "population2025": 38430770
     },
     "exceptions": [],
     "sources": [
@@ -315,6 +315,257 @@
       "aliases": [
         "Siam"
       ]
+    },
+    {
+      "id": "tanzania",
+      "name": "Tanzania",
+      "unName": "United Republic of Tanzania",
+      "iso3": "TZA",
+      "m49": 834,
+      "naturalEarthId": "TZA",
+      "rank": 21,
+      "population2025": 70545865,
+      "cityId": "dar-es-salaam",
+      "aliases": []
+    },
+    {
+      "id": "united-kingdom",
+      "name": "United Kingdom",
+      "unName": "United Kingdom",
+      "iso3": "GBR",
+      "m49": 826,
+      "naturalEarthId": "GBR",
+      "rank": 22,
+      "population2025": 69551332,
+      "cityId": "london",
+      "aliases": [
+        "UK",
+        "Britain",
+        "Great Britain"
+      ]
+    },
+    {
+      "id": "france",
+      "name": "France",
+      "unName": "France",
+      "iso3": "FRA",
+      "m49": 250,
+      "naturalEarthId": "FRA",
+      "rank": 23,
+      "population2025": 66650804,
+      "cityId": "paris",
+      "aliases": []
+    },
+    {
+      "id": "south-africa",
+      "name": "South Africa",
+      "unName": "South Africa",
+      "iso3": "ZAF",
+      "m49": 710,
+      "naturalEarthId": "ZAF",
+      "rank": 24,
+      "population2025": 64747319,
+      "cityId": "johannesburg",
+      "aliases": []
+    },
+    {
+      "id": "italy",
+      "name": "Italy",
+      "unName": "Italy",
+      "iso3": "ITA",
+      "m49": 380,
+      "naturalEarthId": "ITA",
+      "rank": 25,
+      "population2025": 59146260,
+      "cityId": "naples",
+      "aliases": []
+    },
+    {
+      "id": "kenya",
+      "name": "Kenya",
+      "unName": "Kenya",
+      "iso3": "KEN",
+      "m49": 404,
+      "naturalEarthId": "KEN",
+      "rank": 26,
+      "population2025": 57532492,
+      "cityId": "nairobi",
+      "aliases": []
+    },
+    {
+      "id": "myanmar",
+      "name": "Myanmar",
+      "unName": "Myanmar",
+      "iso3": "MMR",
+      "m49": 104,
+      "naturalEarthId": "MMR",
+      "rank": 27,
+      "population2025": 54850648,
+      "cityId": "yangon",
+      "aliases": [
+        "Burma"
+      ]
+    },
+    {
+      "id": "colombia",
+      "name": "Colombia",
+      "unName": "Colombia",
+      "iso3": "COL",
+      "m49": 170,
+      "naturalEarthId": "COL",
+      "rank": 28,
+      "population2025": 53425635,
+      "cityId": "bogota",
+      "aliases": []
+    },
+    {
+      "id": "south-korea",
+      "name": "South Korea",
+      "unName": "Republic of Korea",
+      "iso3": "KOR",
+      "m49": 410,
+      "naturalEarthId": "KOR",
+      "rank": 29,
+      "population2025": 51667029,
+      "cityId": "seoul",
+      "aliases": [
+        "Korea",
+        "Republic of Korea"
+      ]
+    },
+    {
+      "id": "sudan",
+      "name": "Sudan",
+      "unName": "Sudan",
+      "iso3": "SDN",
+      "m49": 729,
+      "naturalEarthId": "SDN",
+      "rank": 30,
+      "population2025": 51662148,
+      "cityId": "khartoum",
+      "aliases": []
+    },
+    {
+      "id": "uganda",
+      "name": "Uganda",
+      "unName": "Uganda",
+      "iso3": "UGA",
+      "m49": 800,
+      "naturalEarthId": "UGA",
+      "rank": 31,
+      "population2025": 51384894,
+      "cityId": "kampala",
+      "aliases": []
+    },
+    {
+      "id": "spain",
+      "name": "Spain",
+      "unName": "Spain",
+      "iso3": "ESP",
+      "m49": 724,
+      "naturalEarthId": "ESP",
+      "rank": 32,
+      "population2025": 47889958,
+      "cityId": "madrid",
+      "aliases": [
+        "España"
+      ]
+    },
+    {
+      "id": "algeria",
+      "name": "Algeria",
+      "unName": "Algeria",
+      "iso3": "DZA",
+      "m49": 12,
+      "naturalEarthId": "DZA",
+      "rank": 33,
+      "population2025": 47435312,
+      "cityId": "algiers",
+      "aliases": []
+    },
+    {
+      "id": "iraq",
+      "name": "Iraq",
+      "unName": "Iraq",
+      "iso3": "IRQ",
+      "m49": 368,
+      "naturalEarthId": "IRQ",
+      "rank": 34,
+      "population2025": 47020774,
+      "cityId": "baghdad",
+      "aliases": []
+    },
+    {
+      "id": "argentina",
+      "name": "Argentina",
+      "unName": "Argentina",
+      "iso3": "ARG",
+      "m49": 32,
+      "naturalEarthId": "ARG",
+      "rank": 35,
+      "population2025": 45851378,
+      "cityId": "buenos-aires",
+      "aliases": []
+    },
+    {
+      "id": "afghanistan",
+      "name": "Afghanistan",
+      "unName": "Afghanistan",
+      "iso3": "AFG",
+      "m49": 4,
+      "naturalEarthId": "AFG",
+      "rank": 36,
+      "population2025": 43844112,
+      "cityId": "kabul",
+      "aliases": []
+    },
+    {
+      "id": "yemen",
+      "name": "Yemen",
+      "unName": "Yemen",
+      "iso3": "YEM",
+      "m49": 887,
+      "naturalEarthId": "YEM",
+      "rank": 37,
+      "population2025": 41773878,
+      "cityId": "sanaa",
+      "aliases": []
+    },
+    {
+      "id": "canada",
+      "name": "Canada",
+      "unName": "Canada",
+      "iso3": "CAN",
+      "m49": 124,
+      "naturalEarthId": "CAN",
+      "rank": 38,
+      "population2025": 40126723,
+      "cityId": "toronto",
+      "aliases": []
+    },
+    {
+      "id": "angola",
+      "name": "Angola",
+      "unName": "Angola",
+      "iso3": "AGO",
+      "m49": 24,
+      "naturalEarthId": "AGO",
+      "rank": 39,
+      "population2025": 39040039,
+      "cityId": "luanda",
+      "aliases": []
+    },
+    {
+      "id": "ukraine",
+      "name": "Ukraine",
+      "unName": "Ukraine",
+      "iso3": "UKR",
+      "m49": 804,
+      "naturalEarthId": "UKR",
+      "rank": 40,
+      "population2025": 38980376,
+      "cityId": "kyiv",
+      "aliases": []
     }
   ],
   "cities": [
@@ -698,6 +949,361 @@
       },
       "aliases": [
         "Krung Thep"
+      ]
+    },
+    {
+      "id": "dar-es-salaam",
+      "name": "Dar es Salaam",
+      "unName": "Dar es Salaam",
+      "countryId": "tanzania",
+      "unCityCode": 3566,
+      "capital": false,
+      "longitude": 39.224142,
+      "latitude": -6.833528,
+      "population2025": 7795114,
+      "runnerUp": {
+        "unName": "Zanzibar City",
+        "unCityCode": 3670,
+        "population2025": 966642
+      },
+      "aliases": []
+    },
+    {
+      "id": "london",
+      "name": "London",
+      "unName": "London",
+      "countryId": "united-kingdom",
+      "unCityCode": 5938,
+      "capital": true,
+      "longitude": -0.126985,
+      "latitude": 51.508926,
+      "population2025": 10416420,
+      "runnerUp": {
+        "unName": "Birmingham",
+        "unCityCode": 3979,
+        "population2025": 2631757
+      },
+      "aliases": []
+    },
+    {
+      "id": "paris",
+      "name": "Paris",
+      "unName": "Paris",
+      "countryId": "france",
+      "unCityCode": 2994,
+      "capital": true,
+      "longitude": 2.355571,
+      "latitude": 48.849111,
+      "population2025": 9381921,
+      "runnerUp": {
+        "unName": "Lyon",
+        "unCityCode": 4068,
+        "population2025": 1202985
+      },
+      "aliases": []
+    },
+    {
+      "id": "johannesburg",
+      "name": "Johannesburg",
+      "unName": "Johannesburg",
+      "countryId": "south-africa",
+      "unCityCode": 3664,
+      "capital": false,
+      "longitude": 27.860092,
+      "latitude": -26.120449,
+      "population2025": 7077175,
+      "runnerUp": {
+        "unName": "Cape Town",
+        "unCityCode": 413,
+        "population2025": 4508921
+      },
+      "aliases": [
+        "Joburg",
+        "Jozi"
+      ]
+    },
+    {
+      "id": "naples",
+      "name": "Naples",
+      "unName": "Naples",
+      "countryId": "italy",
+      "unCityCode": 4726,
+      "capital": false,
+      "longitude": 14.309211,
+      "latitude": 40.861454,
+      "population2025": 2767923,
+      "runnerUp": {
+        "unName": "Milan",
+        "unCityCode": 1848,
+        "population2025": 2599022
+      },
+      "aliases": [
+        "Napoli"
+      ]
+    },
+    {
+      "id": "nairobi",
+      "name": "Nairobi",
+      "unName": "Nairobi",
+      "countryId": "kenya",
+      "unCityCode": 2033,
+      "capital": true,
+      "longitude": 36.845162,
+      "latitude": -1.265922,
+      "population2025": 6134334,
+      "runnerUp": {
+        "unName": "Mombasa",
+        "unCityCode": 3077,
+        "population2025": 1456207
+      },
+      "aliases": []
+    },
+    {
+      "id": "yangon",
+      "name": "Yangon",
+      "unName": "Yangon",
+      "countryId": "myanmar",
+      "unCityCode": 5433,
+      "capital": false,
+      "longitude": 96.145395,
+      "latitude": 16.86173,
+      "population2025": 5618303,
+      "runnerUp": {
+        "unName": "Mandalay",
+        "unCityCode": 3089,
+        "population2025": 1541309
+      },
+      "aliases": [
+        "Rangoon"
+      ]
+    },
+    {
+      "id": "bogota",
+      "name": "Bogotá",
+      "unName": "Bogotá",
+      "countryId": "colombia",
+      "unCityCode": 3883,
+      "capital": true,
+      "longitude": -74.11227,
+      "latitude": 4.643829,
+      "population2025": 10624315,
+      "runnerUp": {
+        "unName": "Medellín",
+        "unCityCode": 2525,
+        "population2025": 3350384
+      },
+      "aliases": [
+        "Bogota"
+      ]
+    },
+    {
+      "id": "seoul",
+      "name": "Seoul",
+      "unName": "Seoul",
+      "countryId": "south-korea",
+      "unCityCode": 332,
+      "capital": true,
+      "longitude": 126.948537,
+      "latitude": 37.497476,
+      "population2025": 22490482,
+      "runnerUp": {
+        "unName": "Busan",
+        "unCityCode": 3878,
+        "population2025": 3263221
+      },
+      "aliases": []
+    },
+    {
+      "id": "khartoum",
+      "name": "Khartoum",
+      "unName": "Al-Kharṭūm (Khartoum)",
+      "countryId": "sudan",
+      "unCityCode": 4325,
+      "capital": true,
+      "longitude": 32.495245,
+      "latitude": 15.633538,
+      "population2025": 6809355,
+      "runnerUp": {
+        "unName": "Nyala",
+        "unCityCode": 2409,
+        "population2025": 950803
+      },
+      "aliases": []
+    },
+    {
+      "id": "kampala",
+      "name": "Kampala",
+      "unName": "Kampala",
+      "countryId": "uganda",
+      "unCityCode": 1866,
+      "capital": true,
+      "longitude": 32.579498,
+      "latitude": 0.321225,
+      "population2025": 4880943,
+      "runnerUp": {
+        "unName": "Mbale City",
+        "unCityCode": 2565,
+        "population2025": 380565
+      },
+      "aliases": []
+    },
+    {
+      "id": "madrid",
+      "name": "Madrid",
+      "unName": "Madrid",
+      "countryId": "spain",
+      "unCityCode": 3440,
+      "capital": true,
+      "longitude": -3.707615,
+      "latitude": 40.40519,
+      "population2025": 5583601,
+      "runnerUp": {
+        "unName": "Barcelona",
+        "unCityCode": 5068,
+        "population2025": 3982704
+      },
+      "aliases": []
+    },
+    {
+      "id": "algiers",
+      "name": "Algiers",
+      "unName": "El Djazaïr (Algiers)",
+      "countryId": "algeria",
+      "unCityCode": 3444,
+      "capital": true,
+      "longitude": 3.087052,
+      "latitude": 36.738197,
+      "population2025": 3246400,
+      "runnerUp": {
+        "unName": "Oran",
+        "unCityCode": 922,
+        "population2025": 1192410
+      },
+      "aliases": [
+        "Alger"
+      ]
+    },
+    {
+      "id": "baghdad",
+      "name": "Baghdad",
+      "unName": "Baghdād (Baghdad)",
+      "countryId": "iraq",
+      "unCityCode": 3303,
+      "capital": true,
+      "longitude": 44.388635,
+      "latitude": 33.337123,
+      "population2025": 6390735,
+      "runnerUp": {
+        "unName": "Basra",
+        "unCityCode": 5262,
+        "population2025": 2033553
+      },
+      "aliases": []
+    },
+    {
+      "id": "buenos-aires",
+      "name": "Buenos Aires",
+      "unName": "Buenos Aires",
+      "countryId": "argentina",
+      "unCityCode": 4459,
+      "capital": true,
+      "longitude": -58.512819,
+      "latitude": -34.650789,
+      "population2025": 14017736,
+      "runnerUp": {
+        "unName": "Cordoba",
+        "unCityCode": 2381,
+        "population2025": 1460491
+      },
+      "aliases": []
+    },
+    {
+      "id": "kabul",
+      "name": "Kabul",
+      "unName": "Kābul (Kabul)",
+      "countryId": "afghanistan",
+      "unCityCode": 4703,
+      "capital": true,
+      "longitude": 69.15522,
+      "latitude": 34.529746,
+      "population2025": 5635737,
+      "runnerUp": {
+        "unName": "Herat",
+        "unCityCode": 742,
+        "population2025": 1259425
+      },
+      "aliases": []
+    },
+    {
+      "id": "sanaa",
+      "name": "Sana'a",
+      "unName": "Şan'ā' (Sana'a)",
+      "countryId": "yemen",
+      "unCityCode": 4328,
+      "capital": true,
+      "longitude": 44.20456,
+      "latitude": 15.358116,
+      "population2025": 4018856,
+      "runnerUp": {
+        "unName": "Ta'izz",
+        "unCityCode": 4441,
+        "population2025": 1586739
+      },
+      "aliases": [
+        "Sanaa"
+      ]
+    },
+    {
+      "id": "toronto",
+      "name": "Toronto",
+      "unName": "Toronto",
+      "countryId": "canada",
+      "unCityCode": 2925,
+      "capital": false,
+      "longitude": -79.473575,
+      "latitude": 43.719506,
+      "population2025": 5494431,
+      "runnerUp": {
+        "unName": "Montreal",
+        "unCityCode": 3645,
+        "population2025": 2668723
+      },
+      "aliases": []
+    },
+    {
+      "id": "luanda",
+      "name": "Luanda",
+      "unName": "Luanda",
+      "countryId": "angola",
+      "unCityCode": 939,
+      "capital": true,
+      "longitude": 13.297668,
+      "latitude": -8.878238,
+      "population2025": 11370127,
+      "runnerUp": {
+        "unName": "Lubango",
+        "unCityCode": 1169,
+        "population2025": 1280986
+      },
+      "aliases": []
+    },
+    {
+      "id": "kyiv",
+      "name": "Kyiv",
+      "unName": "Kyiv (Kiev)",
+      "countryId": "ukraine",
+      "unCityCode": 2178,
+      "capital": true,
+      "longitude": 30.519603,
+      "latitude": 50.449193,
+      "population2025": 2614581,
+      "runnerUp": {
+        "unName": "Kharkiv",
+        "unCityCode": 3991,
+        "population2025": 1308892
+      },
+      "aliases": [
+        "Kiev"
       ]
     }
   ]

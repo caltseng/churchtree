@@ -86,8 +86,8 @@ function validate(data) {
   const features = new Map(world.features.map((feature) => [feature.id, feature]));
 
   if (places.selection?.referenceYear !== 2025) fail('Roster must declare reference year 2025');
-  if (countries.length !== 20) fail(`Expected 20 countries, found ${countries.length}`);
-  if (cities.length !== 20) fail(`Expected 20 cities, found ${cities.length}`);
+  if (countries.length !== 40) fail(`Expected 40 countries, found ${countries.length}`);
+  if (cities.length !== 40) fail(`Expected 40 cities, found ${cities.length}`);
   const placeIds = new Set();
   for (const place of [...countries, ...cities]) {
     if (!ID.test(place.id) || RESERVED_IDS.has(place.id)) fail('Invalid place id: ' + place.id);
@@ -106,8 +106,9 @@ function validate(data) {
     if (!city || city.countryId !== country.id) fail(country.id + ' must link to a city that links back');
   });
   const next = places.selection?.next;
+  if (next?.rank !== countries.length + 1) fail('The next country rank must follow the covered roster');
   if (!next || next.population2025 >= countries[countries.length - 1]?.population2025)
-    fail('The 21st country must be recorded and less populous than the 20th');
+    fail('The next country must be recorded and less populous than the final covered country');
   for (const city of cities) {
     const country = countries.find((row) => row.id === city.countryId);
     if (!country || country.cityId !== city.id) fail(city.id + ' must belong to exactly one roster country');

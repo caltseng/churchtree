@@ -1,0 +1,543 @@
+{
+  "researchedOn": "2026-12-10",
+  "coverage": "Ranks 27-28 in the 2025 UN WUP country ranking: Myanmar and Colombia, with Yangon and Bogotá as their largest Degree-of-Urbanization city centres. Myanmar census coverage limits and Colombia's survey-based religious measures are stated.",
+  "sources": [
+    {
+      "id": "un-wup-f01-r27-28",
+      "title": "World Urbanization Prospects 2025, File 1: Population by Degree of Urbanization at Mid-Year, 1950-2050",
+      "publisher": "United Nations, Department of Economic and Social Affairs, Population Division",
+      "url": "https://population.un.org/wup/assets/Download/Countries%20and%20Aggregates/WUP2025-F01-Degree-of-Urbanization_Pop_by_category.xlsx",
+      "published": "2025",
+      "license": "CC BY 3.0 IGO",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "un-wup-f21-r27-28",
+      "title": "World Urbanization Prospects 2025, File 21: Population of Cities (Degree of Urbanization) at Mid-Year, 1975-2050",
+      "publisher": "United Nations, Department of Economic and Social Affairs, Population Division",
+      "url": "https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx",
+      "published": "2025",
+      "license": "CC BY 3.0 IGO",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "pew-religion-composition-2020-r27-28",
+      "title": "Religious Composition by Country, 2010-2070",
+      "publisher": "Pew Research Center",
+      "url": "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2070/",
+      "published": "2026-11-18",
+      "kind": "survey-research"
+    },
+    {
+      "id": "myanmar-census-religion-2014",
+      "title": "The 2014 Myanmar Population and Housing Census: The Union Report, Religion",
+      "publisher": "Department of Population, Ministry of Labour, Immigration and Population, Myanmar",
+      "url": "https://www.dop.gov.mm/sites/dop.gov.mm/files/publication_docs/union_2-c_religion_en_0.pdf",
+      "published": "2016",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "myanmar-bri-church-attacks-2026",
+      "title": "Burma: Severe Violations of Religious Freedom Against Christians",
+      "publisher": "Burma Research Institute",
+      "url": "https://burmari.org/2026/02/01/burma-research-institute-releases-new-report-documenting-severe-violations-of-religious-freedom-against-christians-in-burma/",
+      "published": "2026-02-01",
+      "kind": "religious-freedom-report"
+    },
+    {
+      "id": "myanmar-parliament-religious-minorities-2026",
+      "title": "Religious minority persecution in Myanmar",
+      "publisher": "House of Commons Library",
+      "url": "https://commonslibrary.parliament.uk/research-briefings/cdp-2026-0001/",
+      "published": "2026-01-05",
+      "kind": "religious-freedom-report"
+    },
+    {
+      "id": "yangon-heritage-trust",
+      "title": "Yangon Heritage Trust",
+      "publisher": "Yangon Heritage Trust",
+      "url": "https://www.yangonheritagetrust.org/",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "colombia-latinobarometro-2020",
+      "title": "Latinobarómetro 2020: Datos y Documentación",
+      "publisher": "Corporación Latinobarómetro",
+      "url": "https://www.latinobarometro.org/latinobarometro-2020",
+      "published": "2020",
+      "kind": "survey-research"
+    },
+    {
+      "id": "colombia-evangelical-survey-summary-2021",
+      "title": "Religious affiliation in Colombia 2020",
+      "publisher": "Statista, citing Latinobarómetro",
+      "url": "https://www.statista.com/statistics/1270738/religious-affiliation-colombia/",
+      "published": "2021-10-21",
+      "kind": "survey-research"
+    },
+    {
+      "id": "colombia-adventist-baptisms-2026",
+      "title": "Evangelism Surge Brings Nearly 9,000 Baptisms in Colombia",
+      "publisher": "Seventh-day Adventist Church, Inter-American Division",
+      "url": "https://interamerica.org/2026/11/evangelism-surge-brings-nearly-9000-baptisms-in-colombia/",
+      "published": "2026-11-06",
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "colombia-religious-liberty-summit-2026",
+      "title": "Adventist Leaders Call for Religious Freedom for All at Landmark Summit in Colombia",
+      "publisher": "Seventh-day Adventist Church, Inter-American Division",
+      "url": "https://interamerica.org/2026/11/adventist-leaders-call-for-religious-freedom-for-all-at-landmark-summit-in-colombia/",
+      "published": "2026-11-24",
+      "kind": "religious-freedom-report"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "myanmar",
+      "context": {
+        "summary": "Myanmar ranks 27th in the UN's 2025 mid-year population ranking, with Yangon its largest UN-defined urban centre. Pew's 2020 modeled estimate places Christians at 6.1%; the last complete national census religious table is older and warns that large populations were not enumerated.",
+        "sources": [
+          { "sourceId": "un-wup-f01-r27-28", "locator": "Sheet \"Total\", Myanmar, 2025 column; country rank 27" },
+          { "sourceId": "un-wup-f21-r27-28", "locator": "Sheet \"Data\", ISO3 MMR, Yangon row, 2025 column" },
+          { "sourceId": "pew-religion-composition-2020-r27-28", "locator": "Country table, Myanmar (2020), Christians column; methodology note" },
+          { "sourceId": "myanmar-census-religion-2014", "locator": "Union-level religious composition and non-enumerated population discussion" }
+        ]
+      },
+      "measures": [
+        {
+          "id": "myanmar-christian",
+          "category": "christian",
+          "status": "reported",
+          "value": 6.1,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Pew Research Center modeled estimate of people identifying as Christian.",
+          "denominator": "All-age population, Pew 2020 estimate",
+          "geography": "Myanmar (national)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [{ "sourceId": "pew-religion-composition-2020-r27-28", "locator": "Country table, Myanmar (2020), Christians column" }],
+          "uncertainty": "Rounded modeled estimate; census data are older and had significant non-enumeration.",
+          "note": "The 2014 census report listed 6.2% Christian using its combined total-population estimate; the sources use different years and methods.",
+          "derivation": null
+        },
+        {
+          "id": "myanmar-evangelical",
+          "category": "evangelical",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "National evangelical share (publisher-defined).",
+          "denominator": "All-age population",
+          "geography": "Myanmar (national)",
+          "scope": "place",
+          "year": null,
+          "sources": [],
+          "uncertainty": null,
+          "note": "The census and Pew country table report broader religious categories; no national evangelical classification with a comparable denominator was verified.",
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "myanmar-fact-1",
+          "category": "fact",
+          "title": "Yangon remains the largest urban centre",
+          "summary": "The UN estimates 5.62 million residents in Yangon's 2025 urban centre, compared with about 1.54 million in Mandalay. Yangon remains the largest settlement in the dataset even though it is not the seat of government.",
+          "prayerFocus": "Pray for people across Myanmar's urban communities and for safe access to essential services.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [{ "sourceId": "un-wup-f21-r27-28", "locator": "Sheet \"Data\", ISO3 MMR, Yangon and Mandalay rows, 2025 column" }]
+        },
+        {
+          "id": "myanmar-society-1",
+          "category": "society",
+          "title": "The 2014 census had substantial coverage gaps",
+          "summary": "Myanmar's 2014 census enumerated about 50.28 million people but estimated that roughly 1.2 million residents in Rakhine, Kayin and Kachin States were not counted. Religious percentages from that census must be read with this limitation and its dated reference period.",
+          "prayerFocus": "Pray for displaced and undercounted communities to be protected and included in public services.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2014,
+          "sources": [{ "sourceId": "myanmar-census-religion-2014", "locator": "Union report, census coverage and non-enumerated population estimates" }]
+        },
+        {
+          "id": "myanmar-current-1",
+          "category": "current",
+          "title": "A 2026 report documents attacks on Christian sites",
+          "summary": "The Burma Research Institute's February 2026 report documented attacks on Christian communities and church buildings since the 2021 coup through December 2025. Its estimate of 343 damaged or destroyed Christian buildings synthesizes multiple datasets and is not an official government count.",
+          "prayerFocus": "Pray for protection, shelter and support for displaced civilians and Christian communities affected by conflict.",
+          "scope": "place",
+          "eventDate": "2026-02-01",
+          "referenceYear": null,
+          "sources": [{ "sourceId": "myanmar-bri-church-attacks-2026", "locator": "Report summary; geographic coverage and 343-building estimate with stated synthesis method" }]
+        },
+        {
+          "id": "myanmar-church-1",
+          "category": "church",
+          "title": "Historic churches and newer congregations face conflict",
+          "summary": "The House of Commons Library's 2026 briefing describes attacks on places of worship and clergy, and displacement affecting Christian-majority Chin State and other conflict areas. It cites USCIRF and Open Doors and distinguishes nationwide conditions from the experience of individual communities.",
+          "prayerFocus": "Pray for displaced Christians, clergy and neighbours of all faiths who have lost safety and shelter.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [{ "sourceId": "myanmar-parliament-religious-minorities-2026", "locator": "Sections on attacks on places of worship, clergy and displacement in Chin State" }]
+        },
+        {
+          "id": "myanmar-church-2",
+          "category": "church",
+          "title": "Church-damage estimates are not a complete census",
+          "summary": "The Burma Research Institute reports that Christian sites have been attacked in multiple states and regions; its 343-building estimate compiles other datasets. The report does not establish current occupancy or identify precise congregations, which is important for protecting vulnerable people.",
+          "prayerFocus": "Pray for wise, confidential support for congregations and communities rebuilding after violence.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [{ "sourceId": "myanmar-bri-church-attacks-2026", "locator": "Report summary; timeframe through December 2025 and estimate methodology" }]
+        }
+      ],
+      "recent": {
+        "status": "none-found",
+        "note": "The latest dated church-condition sources verified here were published in January and February 2026; no country-specific report dated within the 90-day window was established."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "yangon",
+      "context": {
+        "summary": "Yangon is Myanmar's largest UN-defined urban centre, estimated at 5.62 million residents in 2025. Its historic building stock and street pattern are documented by Yangon Heritage Trust. National Christian measures shown here are country context, not a Yangon estimate.",
+        "sources": [
+          { "sourceId": "un-wup-f21-r27-28", "locator": "Sheet \"Data\", ISO3 MMR, Yangon row, 2025 population column" },
+          { "sourceId": "yangon-heritage-trust", "locator": "Overview of Yangon heritage, urban buildings and conservation work" }
+        ]
+      },
+      "measures": [
+        {
+          "id": "yangon-christian-context",
+          "category": "christian",
+          "status": "reported",
+          "value": 6.1,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Pew Research Center modeled national Christian estimate; not a Yangon statistic.",
+          "denominator": "Myanmar all-age population, Pew 2020 estimate",
+          "geography": "Country context: Myanmar (national)",
+          "scope": "country-context",
+          "year": 2020,
+          "sources": [{ "sourceId": "pew-religion-composition-2020-r27-28", "locator": "Country table, Myanmar (2020), Christians column" }],
+          "uncertainty": "Rounded national model; no city-level figure inferred.",
+          "note": null,
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "yangon-fact-1",
+          "category": "fact",
+          "title": "A large urban centre with a historic street fabric",
+          "summary": "The UN estimates 5.62 million people in Yangon's 2025 urban centre. Yangon Heritage Trust documents historic buildings and urban districts, while the UN settlement boundary covers a wider built-up area than the heritage sites.",
+          "prayerFocus": "Pray for residents to have safe homes, livelihoods and a voice in decisions about their city.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [
+            { "sourceId": "un-wup-f21-r27-28", "locator": "Sheet \"Data\", ISO3 MMR, Yangon row, 2025 population column" },
+            { "sourceId": "yangon-heritage-trust", "locator": "Trust overview; historic buildings and urban conservation work" }
+          ]
+        },
+        {
+          "id": "yangon-society-1",
+          "category": "society",
+          "title": "Heritage conservation works within a living city",
+          "summary": "Yangon Heritage Trust describes historic architecture as part of the city's identity and supports conservation and public awareness. Heritage descriptions concern particular buildings and districts, not every neighbourhood in the UN urban-centre footprint.",
+          "prayerFocus": "Pray for conservation that respects residents and supports a safe, livable city.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [{ "sourceId": "yangon-heritage-trust", "locator": "Trust overview and urban heritage conservation activities" }]
+        },
+        {
+          "id": "yangon-current-1",
+          "category": "current",
+          "title": "Conflict reporting is national, not a Yangon incident count",
+          "summary": "A February 2026 research report describes attacks on Christian sites in several states and regions since the 2021 coup. It does not establish a current incident total for Yangon or show that every congregation there faces the same conditions.",
+          "prayerFocus": "Pray for safety and essential services for people in Yangon and for families displaced from conflict areas.",
+          "scope": "country-context",
+          "eventDate": "2026-02-01",
+          "referenceYear": null,
+          "sources": [{ "sourceId": "myanmar-bri-church-attacks-2026", "locator": "Report scope; Christian sites in Chin, Kachin, Karenni, Karen and Sagaing" }]
+        },
+        {
+          "id": "yangon-church-1",
+          "category": "church",
+          "title": "Christian conditions vary sharply by region",
+          "summary": "The House of Commons Library describes attacks and displacement in Christian-majority Chin State and other conflict areas. The evidence is country context and should not be transferred to Yangon without local reporting.",
+          "prayerFocus": "Pray for those displaced by conflict and for local churches to support neighbours safely.",
+          "scope": "country-context",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [{ "sourceId": "myanmar-parliament-religious-minorities-2026", "locator": "Sections on Chin State, church attacks and displacement" }]
+        },
+        {
+          "id": "yangon-church-2",
+          "category": "church",
+          "title": "No city evangelical share is inferred from national data",
+          "summary": "Pew's national Christian estimate and the older census do not identify Yangon's evangelical share. Current city-level denominational data were not verified, so the national figure is presented only as context.",
+          "prayerFocus": "Pray for the well-being of Christian communities in Yangon without exposing vulnerable congregations.",
+          "scope": "country-context",
+          "eventDate": null,
+          "referenceYear": 2020,
+          "sources": [
+            { "sourceId": "pew-religion-composition-2020-r27-28", "locator": "Country table, Myanmar (2020), Christians column and method note" },
+            { "sourceId": "myanmar-census-religion-2014", "locator": "Religious composition and non-enumerated population limitations" }
+          ]
+        }
+      ],
+      "recent": {
+        "status": "none-found",
+        "note": "The reports reviewed describe national conflict and 2025 incidents; no dated Yangon-specific development within 90 days was verified."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "colombia",
+      "context": {
+        "summary": "Colombia ranks 28th in the UN's 2025 mid-year population ranking, with Bogotá its largest UN-defined urban centre. Pew's 2020 modeled estimate places Christians at 86.2% of the national population. A 2020 Latinobarómetro survey reports a separate evangelical trend, which is a survey estimate rather than a census result.",
+        "sources": [
+          { "sourceId": "un-wup-f01-r27-28", "locator": "Sheet \"Total\", Colombia, 2025 column; country rank 28" },
+          { "sourceId": "un-wup-f21-r27-28", "locator": "Sheet \"Data\", ISO3 COL, Bogotá row, 2025 column" },
+          { "sourceId": "pew-religion-composition-2020-r27-28", "locator": "Country table, Colombia (2020), Christians column; methodology note" },
+          { "sourceId": "colombia-latinobarometro-2020", "locator": "2020 aggregate survey files, questionnaire and codebook" }
+        ]
+      },
+      "measures": [
+        {
+          "id": "colombia-christian",
+          "category": "christian",
+          "status": "reported",
+          "value": 86.2,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Pew Research Center modeled estimate of people identifying as Christian.",
+          "denominator": "All-age population, Pew 2020 estimate",
+          "geography": "Colombia (national)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [{ "sourceId": "pew-religion-composition-2020-r27-28", "locator": "Country table, Colombia (2020), Christians column" }],
+          "uncertainty": "Rounded model estimate based on censuses and surveys.",
+          "note": "Not a religion question in a national census.",
+          "derivation": null
+        },
+        {
+          "id": "colombia-evangelical",
+          "category": "evangelical",
+          "status": "reported",
+          "value": 15.7,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Survey estimate of respondents identifying as Evangelical Protestant in the Latinobarómetro 2020 series.",
+          "denominator": "Weighted Colombia respondents in the 2020 Latinobarómetro survey; not all-age census population",
+          "geography": "Colombia (national survey)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [
+            { "sourceId": "colombia-latinobarometro-2020", "locator": "Colombia country file, religion/denomination questionnaire variable and codebook" },
+            { "sourceId": "colombia-evangelical-survey-summary-2021", "locator": "Colombia 2020 religious-affiliation chart; Evangelical trend estimate" }
+          ],
+          "uncertainty": "A survey estimate reported secondarily from Latinobarómetro; the underlying response-level weights and exact margin were not independently recalculated here.",
+          "note": "The survey estimate is distinct from Pew's all-age modeled Christian estimate.",
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "colombia-fact-1",
+          "category": "fact",
+          "title": "Bogotá is the largest UN-defined urban centre",
+          "summary": "The UN estimates 10.62 million residents in Bogotá's urban centre in 2025, ahead of Medellín at about 3.35 million. The measure uses a harmonized settlement boundary, not the municipality's administrative population.",
+          "prayerFocus": "Pray for people across Colombia's diverse regions and for public life that protects everyone's dignity.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [{ "sourceId": "un-wup-f21-r27-28", "locator": "Sheet \"Data\", ISO3 COL, Bogotá and Medellín rows, 2025 population column" }]
+        },
+        {
+          "id": "colombia-society-1",
+          "category": "society",
+          "title": "Religion is measured through surveys rather than a census",
+          "summary": "Colombia's recent national religious-affiliation figures come from survey programs such as Latinobarómetro and Pew, not from a religion question in the population census. Their age ranges, methods and years differ, so the percentages should not be combined as if they were one census result.",
+          "prayerFocus": "Pray for respectful public dialogue among people of different faiths and none.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2020,
+          "sources": [
+            { "sourceId": "colombia-latinobarometro-2020", "locator": "Survey scope, country files and religion questionnaire" },
+            { "sourceId": "pew-religion-composition-2020-r27-28", "locator": "Country table methodology note on modeled estimates" }
+          ]
+        },
+        {
+          "id": "colombia-current-1",
+          "category": "current",
+          "title": "Adventist reporting describes a year of outreach",
+          "summary": "The South Colombia Union reported 8,830 Seventh-day Adventist baptisms since the start of 2026, including more than 700 across Bogotá during three October evangelistic meetings. These are denomination-reported baptism counts, not a measure of Colombia's total evangelical population.",
+          "prayerFocus": "Pray for new believers and congregations to grow in care, discipleship and service.",
+          "scope": "place",
+          "eventDate": "2026-10-31",
+          "referenceYear": null,
+          "sources": [{ "sourceId": "colombia-adventist-baptisms-2026", "locator": "Opening paragraphs; South Colombia Union total and Bogotá meetings, 28-31 October 2026" }]
+        },
+        {
+          "id": "colombia-church-1",
+          "category": "church",
+          "title": "A city gathering calls for religious freedom for all",
+          "summary": "More than 10,000 participants gathered in Bogotá on 31 October 2026 for an Adventist-organized religious-liberty summit. Church leaders and other participants discussed freedom of conscience, interfaith cooperation, and the practical gap between legal guarantees and everyday accommodations.",
+          "prayerFocus": "Pray for freedom of conscience to be protected equally for every person and community.",
+          "scope": "place",
+          "eventDate": "2026-10-31",
+          "referenceYear": null,
+          "sources": [{ "sourceId": "colombia-religious-liberty-summit-2026", "locator": "Lead and sections on constitutional guarantees, workplace and education discussions" }]
+        },
+        {
+          "id": "colombia-church-2",
+          "category": "church",
+          "title": "Baptism totals describe one denomination's activity",
+          "summary": "The Seventh-day Adventist report attributes 8,830 baptisms to its South Colombia Union and describes more than 700 in Bogotá after city meetings. It is a ministry report, not a cross-denominational census or a direct measure of evangelical identity.",
+          "prayerFocus": "Pray for local congregations to accompany people entering Christian community with care and accountability.",
+          "scope": "place",
+          "eventDate": "2026-10-31",
+          "referenceYear": null,
+          "sources": [{ "sourceId": "colombia-adventist-baptisms-2026", "locator": "South Colombia Union and Bogotá baptism figures" }]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "Bogotá events on 31 October 2026 were reported in November 2026."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "bogota",
+      "context": {
+        "summary": "Bogotá is Colombia's largest UN-defined urban centre, estimated at 10.62 million residents in 2025. In October 2026, city congregations hosted evangelistic meetings and a religious-liberty summit. National Christian and evangelical measures shown here come from country-level models and surveys, not city counts.",
+        "sources": [
+          { "sourceId": "un-wup-f21-r27-28", "locator": "Sheet \"Data\", ISO3 COL, Bogotá row, 2025 population column" },
+          { "sourceId": "colombia-adventist-baptisms-2026", "locator": "Bogotá meetings, 28-31 October 2026" },
+          { "sourceId": "colombia-religious-liberty-summit-2026", "locator": "Bogotá summit, 31 October 2026" }
+        ]
+      },
+      "measures": [
+        {
+          "id": "bogota-christian-context",
+          "category": "christian",
+          "status": "reported",
+          "value": 86.2,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Pew Research Center modeled national Christian estimate; not a Bogotá statistic.",
+          "denominator": "Colombia all-age population, Pew 2020 estimate",
+          "geography": "Country context: Colombia (national)",
+          "scope": "country-context",
+          "year": 2020,
+          "sources": [{ "sourceId": "pew-religion-composition-2020-r27-28", "locator": "Country table, Colombia (2020), Christians column" }],
+          "uncertainty": "Rounded national estimate; no city-level religion share inferred.",
+          "note": null,
+          "derivation": null
+        },
+        {
+          "id": "bogota-evangelical-context",
+          "category": "evangelical",
+          "status": "reported",
+          "value": 15.7,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Latinobarómetro 2020 national survey estimate of Evangelical Protestant respondents; not a Bogotá estimate.",
+          "denominator": "Weighted Colombia survey respondents",
+          "geography": "Country context: Colombia (national survey)",
+          "scope": "country-context",
+          "year": 2020,
+          "sources": [
+            { "sourceId": "colombia-latinobarometro-2020", "locator": "Colombia country file and religion questionnaire/codebook" },
+            { "sourceId": "colombia-evangelical-survey-summary-2021", "locator": "Colombia 2020 religious-affiliation chart; Evangelical estimate" }
+          ],
+          "uncertainty": "Secondary summary of survey estimate; no city-level share inferred.",
+          "note": null,
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "bogota-fact-1",
+          "category": "fact",
+          "title": "Bogotá anchors Colombia's largest urban centre",
+          "summary": "The UN's 2025 estimate for Bogotá is 10.62 million, more than three times Medellín's 3.35 million urban-centre population. Both figures use the same harmonized urban-centre method.",
+          "prayerFocus": "Pray for the people of Bogotá and for equitable services across the metropolitan region.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [{ "sourceId": "un-wup-f21-r27-28", "locator": "Sheet \"Data\", ISO3 COL, Bogotá and Medellín rows, 2025 column" }]
+        },
+        {
+          "id": "bogota-society-1",
+          "category": "society",
+          "title": "Religious-liberty advocates met in the capital",
+          "summary": "The 31 October 2026 Bogotá summit brought church leaders, public officials, legal experts and representatives of other denominations together to discuss conscience rights in education, employment and community life.",
+          "prayerFocus": "Pray that legal protections are accessible in daily life and that people respect one another's convictions.",
+          "scope": "place",
+          "eventDate": "2026-10-31",
+          "referenceYear": null,
+          "sources": [{ "sourceId": "colombia-religious-liberty-summit-2026", "locator": "Summit attendance, participant groups and panel topics" }]
+        },
+        {
+          "id": "bogota-current-1",
+          "category": "current",
+          "title": "Evangelistic meetings draw church participants",
+          "summary": "A Seventh-day Adventist report says more than 700 people were baptized across Bogotá during meetings held 28–30 October 2026, within a South Colombia Union total of 8,830 baptisms year to date. The totals are denomination-reported, not a citywide religious survey.",
+          "prayerFocus": "Pray for people exploring faith and for congregations to offer sustained support.",
+          "scope": "place",
+          "eventDate": "2026-10-31",
+          "referenceYear": null,
+          "sources": [{ "sourceId": "colombia-adventist-baptisms-2026", "locator": "Bogotá meetings and baptism figure; union-wide total" }]
+        },
+        {
+          "id": "bogota-church-1",
+          "category": "church",
+          "title": "Leaders urged protections for every religious community",
+          "summary": "At the Bogotá summit, Adventist leaders argued that religious freedom should protect all people, not only their own denomination. Panels considered workplace and education accommodations and recognition of faith-based organizations.",
+          "prayerFocus": "Pray for public dialogue that defends the rights of neighbours with different beliefs.",
+          "scope": "place",
+          "eventDate": "2026-10-31",
+          "referenceYear": null,
+          "sources": [{ "sourceId": "colombia-religious-liberty-summit-2026", "locator": "Leaders' calls for universal freedom and panel on workplace/education" }]
+        },
+        {
+          "id": "bogota-church-2",
+          "category": "church",
+          "title": "National evangelical survey results do not describe Bogotá",
+          "summary": "The 15.7% Latinobarómetro estimate is a national survey result. The public source files and its secondary summary do not provide a verified Bogotá-specific evangelical share, so none is inferred from the city's baptism reports.",
+          "prayerFocus": "Pray for local church leaders to know their communities without reducing people to national estimates.",
+          "scope": "country-context",
+          "eventDate": null,
+          "referenceYear": 2020,
+          "sources": [
+            { "sourceId": "colombia-latinobarometro-2020", "locator": "National survey scope and country data files" },
+            { "sourceId": "colombia-evangelical-survey-summary-2021", "locator": "National 2020 survey estimate; no city-level breakdown" }
+          ]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "Evangelistic meetings and the religious-liberty summit took place in Bogotá on 28-31 October 2026."
+      },
+      "reviewedOn": "2026-12-10"
+    }
+  ]
+}

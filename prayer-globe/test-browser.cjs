@@ -192,8 +192,8 @@ async function keyboardAndList(browser, base) {
   assert(await page.locator('#globe-canvas').evaluate((el) => getComputedStyle(el).outlineStyle !== 'none'));
   // Every profile is reachable from the list without the canvas.
   const links = page.locator('#place-list [data-place-link]');
-  assert.equal(await links.count(), 40);
-  for (const country of places.countries.slice(0, 3)) {
+  assert.equal(await links.count(), 80);
+  for (const country of places.countries) {
     await page.locator(`#place-list [data-place-link="${country.cityId}"]`).focus();
     await page.keyboard.press('Enter');
     await page.waitForURL(new RegExp('#' + country.cityId + '$'));
@@ -242,7 +242,7 @@ async function noScript(browser, base) {
   await page.goto(base + '/prayer-globe/#cairo');
   assert.equal(
     await page.locator('article.profile:visible').count(),
-    40,
+    80,
     'Every briefing is readable without JavaScript',
   );
   assert(await page.locator('#globe').isHidden());

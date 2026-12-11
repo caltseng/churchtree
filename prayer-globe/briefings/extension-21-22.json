@@ -1,0 +1,510 @@
+{
+  "researchedOn": "2026-12-10",
+  "coverage": "Ranks 21-22 in the 2025 UN WUP country ranking: Tanzania and the United Kingdom, with Dar es Salaam and London as their largest Degree-of-Urbanization city centres. Country measures are national estimates; city profiles label them as country context.",
+  "sources": [
+    {
+      "id": "un-wup-f01-r21-22",
+      "title": "World Urbanization Prospects 2025, File 1: Population by Degree of Urbanization at Mid-Year, 1950-2050",
+      "publisher": "United Nations, Department of Economic and Social Affairs, Population Division",
+      "url": "https://population.un.org/wup/assets/Download/Countries%20and%20Aggregates/WUP2025-F01-Degree-of-Urbanization_Pop_by_category.xlsx",
+      "published": "2025",
+      "license": "CC BY 3.0 IGO",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "un-wup-f21-r21-22",
+      "title": "World Urbanization Prospects 2025, File 21: Population of Cities (Degree of Urbanization) at Mid-Year, 1975-2050",
+      "publisher": "United Nations, Department of Economic and Social Affairs, Population Division",
+      "url": "https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx",
+      "published": "2025",
+      "license": "CC BY 3.0 IGO",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "pew-religion-composition-2020-r21-22",
+      "title": "Religious Composition by Country, 2010-2070",
+      "publisher": "Pew Research Center",
+      "url": "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2070/",
+      "published": "2026-11-18",
+      "kind": "survey-research"
+    },
+    {
+      "id": "tanzania-dailynews-elct-rains-2026",
+      "title": "ELCT issues eight spiritual, preparatory guidelines ahead of El Niño",
+      "publisher": "Daily News Tanzania",
+      "url": "https://dailynews.co.tz/elct-issues-eight-spiritual-preparatory-guidelines-ahead-of-el-nino/",
+      "published": "2026-09-20",
+      "kind": "news"
+    },
+    {
+      "id": "tanzania-church-water-project-2026",
+      "title": "Church Partners with Water for Good to Support Clean Water Project in Tanzania",
+      "publisher": "The Church of Jesus Christ of Latter-day Saints, Africa Newsroom",
+      "url": "https://news-africa.churchofjesuschrist.org/article/church-partners-with-water-for-good-to-support-clean-water-project-in-tanzania",
+      "published": "2026-09-11",
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "dar-es-salaam-britannica",
+      "title": "Dar es Salaam",
+      "publisher": "Encyclopaedia Britannica",
+      "url": "https://www.britannica.com/place/Dar-es-Salaam-Tanzania",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "uk-ons-census-religion-2021",
+      "title": "Religion, England and Wales: Census 2021",
+      "publisher": "Office for National Statistics",
+      "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/culturalidentity/religion/bulletins/religionenglandandwales/census2021",
+      "published": "2022-11-29",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "oidac-report-2026-r21-22",
+      "title": "OIDAC Report 2026",
+      "publisher": "Observatory on Intolerance and Discrimination against Christians in Europe",
+      "url": "https://www.intoleranceagainstchristians.eu/resources/reports/oidac-report-2026",
+      "published": "2026-11-16",
+      "kind": "religious-freedom-report"
+    },
+    {
+      "id": "london-tower-unesco",
+      "title": "Tower of London",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/488/",
+      "published": null,
+      "license": "CC-BY-SA IGO 3.0",
+      "kind": "reference"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "tanzania",
+      "context": {
+        "summary": "Tanzania is a mainland-and-island republic ranked 21st by the UN's 2025 mid-year population estimates. Dar es Salaam is its largest UN-defined urban centre. Pew's 2020 modeled religious-composition estimate places Christians at 64.7% and Muslims at 29.9%; it is not a census count.",
+        "sources": [
+          { "sourceId": "un-wup-f01-r21-22", "locator": "Sheet \"Total\", United Republic of Tanzania, 2025 column; country rank 21" },
+          { "sourceId": "un-wup-f21-r21-22", "locator": "Sheet \"Data\", ISO3 TZA, Dar es Salaam row, 2025 column" },
+          { "sourceId": "pew-religion-composition-2020-r21-22", "locator": "Country table, Tanzania (2020), Christians and Muslims columns; methodology note" }
+        ]
+      },
+      "measures": [
+        {
+          "id": "tanzania-christian",
+          "category": "christian",
+          "status": "reported",
+          "value": 64.7,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Pew Research Center modeled estimate of people identifying as Christian.",
+          "denominator": "All-age population, Pew 2020 estimate",
+          "geography": "Tanzania (national)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [{ "sourceId": "pew-religion-composition-2020-r21-22", "locator": "Country table, Tanzania (2020), Christians column" }],
+          "uncertainty": "Rounded modeled estimate based on censuses and surveys; not a current census count.",
+          "note": null,
+          "derivation": null
+        },
+        {
+          "id": "tanzania-evangelical",
+          "category": "evangelical",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "National evangelical share (publisher-defined).",
+          "denominator": "All-age population",
+          "geography": "Tanzania (national)",
+          "scope": "place",
+          "year": null,
+          "sources": [],
+          "uncertainty": null,
+          "note": "Pew's country table does not separate evangelical Christians; Protestant affiliation is not treated as an evangelical measure. No comparable national evangelical survey estimate was located in the sources reviewed.",
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "tanzania-fact-1",
+          "category": "fact",
+          "title": "Dar es Salaam is the largest urban centre",
+          "summary": "The UN's 2025 Degree-of-Urbanization data rank Tanzania 21st by country population and estimate 7.80 million residents in the Dar es Salaam urban centre. This is a harmonized settlement estimate, not the population of a city-hall boundary.",
+          "prayerFocus": "Give thanks for Tanzania's many communities and pray for wise, locally informed service as towns and cities grow.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [
+            { "sourceId": "un-wup-f01-r21-22", "locator": "Sheet \"Total\", United Republic of Tanzania, 2025 column" },
+            { "sourceId": "un-wup-f21-r21-22", "locator": "Sheet \"Data\", ISO3 TZA, Dar es Salaam row, 2025 population column" }
+          ]
+        },
+        {
+          "id": "tanzania-society-1",
+          "category": "society",
+          "title": "Urban scale and national population are different measures",
+          "summary": "Dar es Salaam's UN urban-centre estimate is about 11.1% of Tanzania's mid-2025 national population. The share is a calculation from two same-year UN estimates, not an official municipal proportion.",
+          "prayerFocus": "Pray that public services and churches listen to the distinct needs of urban and rural neighbours.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [
+            { "sourceId": "un-wup-f01-r21-22", "locator": "Sheet \"Total\", United Republic of Tanzania, 2025 population column" },
+            { "sourceId": "un-wup-f21-r21-22", "locator": "Sheet \"Data\", ISO3 TZA, Dar es Salaam row, 2025 population column" }
+          ]
+        },
+        {
+          "id": "tanzania-current-1",
+          "category": "current",
+          "title": "Church calls for preparation before short rains",
+          "summary": "On 20 September 2026, the Evangelical Lutheran Church in Tanzania issued guidance ahead of the October–December short-rains season, when forecasters expected El Niño conditions and possible flooding. The church framed preparation as both practical disaster readiness and community care.",
+          "prayerFocus": "Pray for residents facing flood risk and for effective coordination among congregations, local authorities and emergency services.",
+          "scope": "place",
+          "eventDate": "2026-09-20",
+          "referenceYear": null,
+          "sources": [
+            { "sourceId": "tanzania-dailynews-elct-rains-2026", "locator": "Lead paragraphs; ELCT statement on October-December 2026 short rains and eight measures" }
+          ]
+        },
+        {
+          "id": "tanzania-church-1",
+          "category": "church",
+          "title": "The ELCT links congregational life with disaster readiness",
+          "summary": "The Evangelical Lutheran Church in Tanzania asked congregations to prepare for possible flooding and to support community response. This is a church-issued preparedness appeal, not evidence that the forecast impacts occurred.",
+          "prayerFocus": "Pray for church leaders to equip congregations for practical, compassionate service before and during emergencies.",
+          "scope": "place",
+          "eventDate": "2026-09-20",
+          "referenceYear": null,
+          "sources": [
+            { "sourceId": "tanzania-dailynews-elct-rains-2026", "locator": "ELCT presiding bishop's statement and preparedness recommendations" }
+          ]
+        },
+        {
+          "id": "tanzania-church-2",
+          "category": "church",
+          "title": "A church-water partnership supports rural households",
+          "summary": "A church and Water for Good partnership helped fund eight water points in villages around Bukene and Masekelo. The newsroom reported an estimated 2,686 residents served; the account concerns specific rural communities, not Dar es Salaam.",
+          "prayerFocus": "Pray for reliable water access and for partnerships that remain accountable to the communities they serve.",
+          "scope": "place",
+          "eventDate": "2026-08-20",
+          "referenceYear": null,
+          "sources": [
+            { "sourceId": "tanzania-church-water-project-2026", "locator": "Project description; eight water points and estimated population served; event dated 20 August 2026" }
+          ]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "ELCT preparedness guidance was published 20 September 2026, within the 90-day reporting window."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "dar-es-salaam",
+      "context": {
+        "summary": "Dar es Salaam is Tanzania's largest UN-defined urban centre, with an estimated 7.80 million residents in 2025. It is a major Indian Ocean port and commercial hub; national religious measures shown here are country context, not city estimates.",
+        "sources": [
+          { "sourceId": "un-wup-f21-r21-22", "locator": "Sheet \"Data\", ISO3 TZA, Dar es Salaam row, 2025 population column" },
+          { "sourceId": "dar-es-salaam-britannica", "locator": "Overview; port and commercial role" }
+        ]
+      },
+      "measures": [
+        {
+          "id": "dar-es-salaam-christian-context",
+          "category": "christian",
+          "status": "reported",
+          "value": 64.7,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Pew Research Center modeled national estimate of people identifying as Christian; not a city estimate.",
+          "denominator": "Tanzania all-age population, Pew 2020 estimate",
+          "geography": "Country context: Tanzania (national)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [{ "sourceId": "pew-religion-composition-2020-r21-22", "locator": "Country table, Tanzania (2020), Christians column" }],
+          "uncertainty": "Rounded modeled estimate; no city-level religious breakdown inferred.",
+          "note": null,
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "dar-es-salaam-fact-1",
+          "category": "fact",
+          "title": "A coastal city at national scale",
+          "summary": "The UN estimates Dar es Salaam's Degree-of-Urbanization centre at 7.80 million people in 2025, making it substantially larger than Tanzania's second-largest centre, Zanzibar City, at about 967,000. These estimates use consistent settlement boundaries.",
+          "prayerFocus": "Pray for families, workers and communities across this vast coastal urban area.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [{ "sourceId": "un-wup-f21-r21-22", "locator": "Sheet \"Data\", ISO3 TZA, Dar es Salaam and Zanzibar City rows, 2025 column" }]
+        },
+        {
+          "id": "dar-es-salaam-society-1",
+          "category": "society",
+          "title": "Port growth shaped the city's commercial role",
+          "summary": "Dar es Salaam's position on the Indian Ocean and its port helped make it Tanzania's leading commercial centre. The settlement boundary used for the UN population estimate is broader than the historic port or central business district.",
+          "prayerFocus": "Pray for fair livelihoods and for the city’s growth to benefit residents across its neighbourhoods.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            { "sourceId": "dar-es-salaam-britannica", "locator": "Overview; location and port/commercial role" },
+            { "sourceId": "un-wup-f21-r21-22", "locator": "File 21 definition and Dar es Salaam row, 2025" }
+          ]
+        },
+        {
+          "id": "dar-es-salaam-current-1",
+          "category": "current",
+          "title": "National church preparedness guidance applies beyond the city",
+          "summary": "The Evangelical Lutheran Church in Tanzania issued short-rains preparedness guidance on 20 September 2026. Its forecast concern was nationwide; it should not be read as a report that flooding occurred in Dar es Salaam.",
+          "prayerFocus": "Pray for sound local preparations and for support for residents affected by seasonal flooding wherever it occurs.",
+          "scope": "place",
+          "eventDate": "2026-09-20",
+          "referenceYear": null,
+          "sources": [{ "sourceId": "tanzania-dailynews-elct-rains-2026", "locator": "Opening paragraphs; national short-rains guidance" }]
+        },
+        {
+          "id": "dar-es-salaam-church-1",
+          "category": "church",
+          "title": "The Lutheran church issued a national readiness appeal",
+          "summary": "The ELCT's September statement linked congregational preparation with community disaster response. The article does not provide Dar es Salaam-specific forecasts or church membership statistics.",
+          "prayerFocus": "Pray for churches in the city to prepare wisely and serve neighbours without spreading alarm.",
+          "scope": "country-context",
+          "eventDate": "2026-09-20",
+          "referenceYear": null,
+          "sources": [{ "sourceId": "tanzania-dailynews-elct-rains-2026", "locator": "ELCT statement and recommendations; national scope" }]
+        },
+        {
+          "id": "dar-es-salaam-church-2",
+          "category": "church",
+          "title": "Rural water-project reporting is not city-level evidence",
+          "summary": "A church-supported water project reported eight new water points for villages in Tanzania's Tabora region. The report illustrates one form of church-linked service but gives no basis for estimating urban water access or religious affiliation in Dar es Salaam.",
+          "prayerFocus": "Pray for transparent, locally led service projects in both rural and urban communities.",
+          "scope": "country-context",
+          "eventDate": "2026-08-20",
+          "referenceYear": null,
+          "sources": [{ "sourceId": "tanzania-church-water-project-2026", "locator": "Project location, eight water points and population estimate" }]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "The recent ELCT report is national in scope, not a city-specific forecast."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "united-kingdom",
+      "context": {
+        "summary": "The United Kingdom ranks 22nd by UN mid-2025 population. London's Degree-of-Urbanization centre is the country's largest. Pew estimates that 49.4% of the UK's all-age population identified as Christian in 2020; separate national censuses use different dates and categories.",
+        "sources": [
+          { "sourceId": "un-wup-f01-r21-22", "locator": "Sheet \"Total\", United Kingdom, 2025 column; country rank 22" },
+          { "sourceId": "un-wup-f21-r21-22", "locator": "Sheet \"Data\", ISO3 GBR, London row, 2025 column" },
+          { "sourceId": "pew-religion-composition-2020-r21-22", "locator": "Country table, United Kingdom (2020), Christians column; methodology note" }
+        ]
+      },
+      "measures": [
+        {
+          "id": "united-kingdom-christian",
+          "category": "christian",
+          "status": "reported",
+          "value": 49.4,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Pew Research Center estimate of people identifying as Christian across its seven-group religious-composition model.",
+          "denominator": "All-age population, Pew 2020 estimate",
+          "geography": "United Kingdom (national)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [{ "sourceId": "pew-religion-composition-2020-r21-22", "locator": "Country table, United Kingdom (2020), Christians column" }],
+          "uncertainty": "Rounded modeled estimate based on censuses and surveys.",
+          "note": "Not directly interchangeable with individual UK censuses or adult survey results.",
+          "derivation": null
+        },
+        {
+          "id": "united-kingdom-evangelical",
+          "category": "evangelical",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Comparable national evangelical share (publisher-defined).",
+          "denominator": "All-age population",
+          "geography": "United Kingdom (national)",
+          "scope": "place",
+          "year": null,
+          "sources": [],
+          "uncertainty": null,
+          "note": "The Pew country table groups all Christians together, while the censuses distinguish broad affiliations rather than a common evangelical measure. No comparable all-UK evangelical estimate was established from the sources reviewed.",
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "united-kingdom-fact-1",
+          "category": "fact",
+          "title": "London leads the UN's consistent city comparison",
+          "summary": "The UN estimates London's urban centre at 10.42 million people in 2025, ahead of Birmingham at 2.63 million. This uses the harmonized Degree-of-Urbanization definition rather than metropolitan-administration totals.",
+          "prayerFocus": "Pray for people across the UK's large cities and for public life that serves communities fairly.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [{ "sourceId": "un-wup-f21-r21-22", "locator": "Sheet \"Data\", ISO3 GBR, London and Birmingham rows, 2025 population column" }]
+        },
+        {
+          "id": "united-kingdom-society-1",
+          "category": "society",
+          "title": "Census identity varies across the UK's nations",
+          "summary": "In England and Wales, 46.2% of residents selected Christian in the 2021 census, down from 59.3% in 2011; 37.2% selected no religion. These figures cover England and Wales only and are self-described affiliation, not a measure of belief or worship.",
+          "prayerFocus": "Pray for respectful conversation across religious and non-religious neighbours.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2021,
+          "sources": [{ "sourceId": "uk-ons-census-religion-2021", "locator": "Main findings; Christian and no-religion shares in England and Wales, 2011 and 2021" }]
+        },
+        {
+          "id": "united-kingdom-current-1",
+          "category": "current",
+          "title": "New report documents recorded anti-Christian offences",
+          "summary": "OIDAC Europe's November 2026 report lists 624 government-recorded anti-Christian hate crimes in England and Wales for April 2025–March 2026, 24% above the preceding reporting period. Recording rules differ by country, and the total is not a count of all hostility or a UK-wide measure.",
+          "prayerFocus": "Pray for the safety of people targeted for their beliefs and for fair, consistent protection of everyone's freedom of conscience.",
+          "scope": "place",
+          "eventDate": "2026-11-16",
+          "referenceYear": null,
+          "sources": [{ "sourceId": "oidac-report-2026-r21-22", "locator": "England and Wales government-recorded totals; scope and period note" }]
+        },
+        {
+          "id": "united-kingdom-church-1",
+          "category": "church",
+          "title": "Affiliation counts do not measure church participation",
+          "summary": "The ONS census records a voluntary religion answer, not worship frequency, church membership or an evangelical identity. Its England-and-Wales result therefore describes self-identification, not the vitality or size of local congregations across the UK.",
+          "prayerFocus": "Pray for congregations to welcome people honestly and serve their neighbours well.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2021,
+          "sources": [{ "sourceId": "uk-ons-census-religion-2021", "locator": "Religion question, response options and interpretation of census results" }]
+        },
+        {
+          "id": "united-kingdom-church-2",
+          "category": "church",
+          "title": "Reported incidents require careful interpretation",
+          "summary": "OIDAC combines national government figures with European monitoring and notes that police recording frameworks differ. Its England-and-Wales figure signals a rights concern, but should not be generalized to every UK nation or treated as a direct estimate of risk to each congregation.",
+          "prayerFocus": "Pray for churches and public institutions to protect peaceful religious expression and the rights of people of every belief.",
+          "scope": "place",
+          "eventDate": "2026-11-16",
+          "referenceYear": null,
+          "sources": [{ "sourceId": "oidac-report-2026-r21-22", "locator": "Method note on differing government and civil-society recording systems" }]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "OIDAC published the report on 16 November 2026; its underlying England-and-Wales data end in March 2026."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "london",
+      "context": {
+        "summary": "London is the UK's largest UN-defined urban centre, estimated at 10.42 million residents in 2025. The Tower of London is one of its UNESCO World Heritage properties. National religious measures shown here are country context and are not London survey results.",
+        "sources": [
+          { "sourceId": "un-wup-f21-r21-22", "locator": "Sheet \"Data\", ISO3 GBR, London row, 2025 population column" },
+          { "sourceId": "london-tower-unesco", "locator": "Property overview; Tower of London in central London" }
+        ]
+      },
+      "measures": [
+        {
+          "id": "london-christian-context",
+          "category": "christian",
+          "status": "reported",
+          "value": 49.4,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Pew Research Center modeled national estimate of people identifying as Christian; not a London estimate.",
+          "denominator": "United Kingdom all-age population, Pew 2020 estimate",
+          "geography": "Country context: United Kingdom (national)",
+          "scope": "country-context",
+          "year": 2020,
+          "sources": [{ "sourceId": "pew-religion-composition-2020-r21-22", "locator": "Country table, United Kingdom (2020), Christians column" }],
+          "uncertainty": "Rounded modeled estimate; no city-level religious figure inferred.",
+          "note": null,
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "london-fact-1",
+          "category": "fact",
+          "title": "A vast urban centre around a historic landmark",
+          "summary": "The UN's harmonized urban-centre estimate places 10.42 million people in Greater London's 2025 settlement footprint. Within the historic core, the Tower of London is a UNESCO-listed fortress and former royal residence.",
+          "prayerFocus": "Pray for residents and visitors across London's many neighbourhoods and communities.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [
+            { "sourceId": "un-wup-f21-r21-22", "locator": "Sheet \"Data\", ISO3 GBR, London row, 2025 population column" },
+            { "sourceId": "london-tower-unesco", "locator": "Property description and historical significance" }
+          ]
+        },
+        {
+          "id": "london-society-1",
+          "category": "society",
+          "title": "World Heritage status describes one site, not the whole city",
+          "summary": "UNESCO lists the Tower of London for its historical and architectural significance. That designation applies to the property, not to all of London or its diverse contemporary communities.",
+          "prayerFocus": "Pray for the care of shared heritage and for residents to have a voice in decisions about their city.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [{ "sourceId": "london-tower-unesco", "locator": "Property description; boundaries and statement of significance" }]
+        },
+        {
+          "id": "london-current-1",
+          "category": "current",
+          "title": "UK-wide data are not London-specific",
+          "summary": "OIDAC's November 2026 report counted 624 recorded incidents in England and Wales for April 2025–March 2026. The published figure is not disaggregated here to London and should not be used as a city-level risk rate.",
+          "prayerFocus": "Pray for peaceful worship and equal protection for all faith communities in London.",
+          "scope": "country-context",
+          "eventDate": "2026-11-16",
+          "referenceYear": null,
+          "sources": [{ "sourceId": "oidac-report-2026-r21-22", "locator": "England and Wales total and reporting-period qualification" }]
+        },
+        {
+          "id": "london-church-1",
+          "category": "church",
+          "title": "National affiliation data cannot describe London's churches",
+          "summary": "The Pew estimate and England-and-Wales census summarize different geographies and dates. Neither establishes the number, attendance or denomination of London's congregations, so no city-level evangelical share is inferred.",
+          "prayerFocus": "Pray for London's congregations to serve a city whose residents hold many beliefs and none.",
+          "scope": "country-context",
+          "eventDate": null,
+          "referenceYear": 2021,
+          "sources": [
+            { "sourceId": "pew-religion-composition-2020-r21-22", "locator": "Country table, United Kingdom (2020), Christians column and method note" },
+            { "sourceId": "uk-ons-census-religion-2021", "locator": "England and Wales census scope and religion-response definitions" }
+          ]
+        },
+        {
+          "id": "london-church-2",
+          "category": "church",
+          "title": "Incident totals need local and methodological context",
+          "summary": "OIDAC's cited police figure covers England and Wales, not London alone, and differs from civil-society case totals. The report calls for consistent recording and prevention rather than treating one count as a complete picture of church conditions.",
+          "prayerFocus": "Pray for those harmed by religiously motivated hostility and for accurate, even-handed public reporting.",
+          "scope": "country-context",
+          "eventDate": "2026-11-16",
+          "referenceYear": null,
+          "sources": [{ "sourceId": "oidac-report-2026-r21-22", "locator": "Methodology note; government-recorded totals compared with OIDAC/ODIHR data" }]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "The November report is recent but its figures are for England and Wales, not London alone."
+      },
+      "reviewedOn": "2026-12-10"
+    }
+  ]
+}
