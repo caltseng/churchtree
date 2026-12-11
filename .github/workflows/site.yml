@@ -93,6 +93,8 @@ jobs:
         run: npm run test:fire-motion
       - name: Unlisted standalone site checks
         run: npm run test:standalone
+      - name: Homepage hover, keyboard, touch and responsive checks
+        run: npm run test:home
       - name: U.S. data and browser tests
         run: node scripts/ci-budget.cjs data npm run test:us-denominations
       - name: Country data and browser tests

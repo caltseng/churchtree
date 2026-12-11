@@ -25,7 +25,7 @@ async function run() {
         assert.equal((html.match(/<article /g) || []).length, 1);
       }
       await page.goto(base + '/');
-      await page.locator('.tool-card[data-id="westminster"]').click();
+      await page.locator('.home-fallback a[href="westminster-standards/"]').click();
       assert.equal(page.url(), base + '/westminster-standards/');
       await page.locator('.tool-card[data-id="' + route + '"]').click();
       assert.equal(page.url(), base + '/' + route + '/');

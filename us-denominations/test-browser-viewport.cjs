@@ -667,7 +667,8 @@ async function checkViewport(browser, base, size) {
     errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto(base + '/');
-  await page.locator('.tool-card[data-id="us-denominations"]').click();
+  await page.locator('.toy[data-id="us-denominations"] .toy-trigger').focus();
+  await page.locator('.toy[data-id="us-denominations"] .toy-action').click();
   const content = page.locator('#interactive-view');
   const t = { page, context, content, base, size, ...viewportHelpers(page, content, size) };
   await checkPieLayouts(t);
