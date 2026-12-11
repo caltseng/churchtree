@@ -95,6 +95,8 @@ jobs:
         run: node scripts/ci-budget.cjs data npm run test:us-denominations
       - name: Country data and browser tests
         run: node scripts/ci-budget.cjs data npm run test:countries
+      - name: Prayer globe data and browser tests
+        run: node scripts/ci-budget.cjs data npm run test:prayer-globe
       - name: Identify tested content release
         id: release
         run: echo "id=$(node -p "require('./.tmp/content/release.json').release")" >> "$GITHUB_OUTPUT"

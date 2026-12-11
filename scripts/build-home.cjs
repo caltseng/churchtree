@@ -56,6 +56,7 @@ const globalPreview = countryHistory
   .replace('CHINA · SELECTED EPISODES', 'COUNTRY HISTORIES · SELECTED EPISODES')
   .replace('>635<', '>DATES<')
   .replace('>2024<', '>SOURCES<');
+const globe = `<svg viewBox="0 0 500 210" aria-hidden="true"><circle cx="250" cy="100" r="82" fill="var(--ct-surface)" stroke="var(--ct-node-border)" stroke-width="2.5"/><g fill="none" stroke="var(--ct-axis)" stroke-width="1.5"><ellipse cx="250" cy="100" rx="38" ry="82"/><ellipse cx="250" cy="100" rx="72" ry="82"/><path d="M168 100H332M180 60H320M180 140H320"/></g><path class="preview-path" fill="none" stroke-width="2.5" d="M205 70c18-14 40-8 46 8s28 20 38 6M220 128c14 8 30 6 40-6"/><g fill="var(--ct-accent)"><circle cx="228" cy="82" r="5"/><circle cx="282" cy="112" r="5"/><circle cx="262" cy="60" r="5"/></g><text x="175" y="203" class="preview-label">COUNTRIES · CITIES · BRIEFINGS</text></svg>`;
 const countryIds = new Set(config.countryHistories.map((page) => page.id));
 function validatePages(pages) {
   const ids = new Set();
@@ -70,7 +71,7 @@ function tilesFor(pages, prefix = '') {
   return pages
     .map(
       (page) =>
-        `<a class="tool-card" data-id="${esc(page.id)}" href="${prefix}${esc(page.path)}"><div class="card-preview ${esc(page.id)}">${page.previewImage ? `<img src="${prefix}${esc(page.previewImage)}" width="256" height="256" alt="">` : page.id === 'church-history' ? history : page.id === 'global-church' || countryIds.has(page.id) ? globalPreview : page.id === 'us-denominations' ? affiliation : page.id === 'westminster' ? collectionPreview : page.id === 'wcf' ? reader : catechismPreview(page.title)}</div><div class="card-copy"><p class="eyebrow">${esc(page.kind)}</p><h3>${esc(page.title)}</h3><p>${esc(page.description)}</p><ul class="tags">${page.tags.map((tag) => `<li>${esc(tag)}</li>`).join('')}</ul><span class="card-action">${esc(page.action)} <span aria-hidden="true">→</span></span></div></a>`,
+        `<a class="tool-card" data-id="${esc(page.id)}" href="${prefix}${esc(page.path)}"><div class="card-preview ${esc(page.id)}">${page.previewImage ? `<img src="${prefix}${esc(page.previewImage)}" width="256" height="256" alt="">` : page.id === 'church-history' ? history : page.id === 'global-church' || countryIds.has(page.id) ? globalPreview : page.id === 'prayer-globe' ? globe : page.id === 'us-denominations' ? affiliation : page.id === 'westminster' ? collectionPreview : page.id === 'wcf' ? reader : catechismPreview(page.title)}</div><div class="card-copy"><p class="eyebrow">${esc(page.kind)}</p><h3>${esc(page.title)}</h3><p>${esc(page.description)}</p><ul class="tags">${page.tags.map((tag) => `<li>${esc(tag)}</li>`).join('')}</ul><span class="card-action">${esc(page.action)} <span aria-hidden="true">→</span></span></div></a>`,
     )
     .join('\n');
 }

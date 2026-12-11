@@ -1,0 +1,1129 @@
+{
+  "researchedOn": "2026-12-10",
+  "sources": [
+    {
+      "id": "brazil-ibge-censo2022-religiao-agenciagov",
+      "title": "Censo 2022: evangélicos e sem religião crescem no País; católicos em queda (Agência Gov, via IBGE)",
+      "publisher": "Agência Gov (EBC), reproducing IBGE Agência de Notícias release",
+      "url": "https://agenciagov.ebc.com.br/noticias/202506/censo-2022-catolicos-seguem-em-queda-evangelicos-e-sem-religiao-crescem-no-pais",
+      "published": "2025-06-06",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "brazil-ibge-sidra-9537",
+      "title": "SIDRA Tabela 9537 – Pessoas de 10 anos ou mais de idade, por religião, segundo o sexo e os grupos de idade (Censo Demográfico 2022), Brasil and São Paulo (SP)",
+      "publisher": "Instituto Brasileiro de Geografia e Estatística (IBGE)",
+      "url": "https://servicodados.ibge.gov.br/api/v3/agregados/9537/periodos/2022/variaveis/140|13495?localidades=N1[all]|N6[3550308]&classificacao=133[all]|2[6794]|58[95253]",
+      "published": "2025-06-06",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "brazil-pew-latam-2026-affiliation",
+      "title": "1. Religious affiliation in Latin America (Catholicism Has Declined in Latin America Over the Past Decade)",
+      "publisher": "Pew Research Center",
+      "url": "https://www.pewresearch.org/religion/2026/01/21/religious-affiliation-in-latin-america/",
+      "published": "2026-01-21",
+      "kind": "survey-research"
+    },
+    {
+      "id": "brazil-pew-latam-2026-overview",
+      "title": "Catholicism Has Declined in Latin America Over the Past Decade",
+      "publisher": "Pew Research Center",
+      "url": "https://www.pewresearch.org/religion/2026/01/21/catholicism-has-declined-in-latin-america-over-the-past-decade",
+      "published": "2026-01-21",
+      "kind": "survey-research"
+    },
+    {
+      "id": "brazil-drc-pew-composition-2010-2020",
+      "title": "Religious Composition by Country, 2010-2020",
+      "publisher": "Pew Research Center",
+      "url": "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2020/",
+      "published": "2025-06",
+      "kind": "survey-research"
+    },
+    {
+      "id": "brazil-state-irf-2023",
+      "title": "2023 Report on International Religious Freedom: Brazil",
+      "publisher": "U.S. Department of State, Office of International Religious Freedom",
+      "url": "https://www.state.gov/reports/2023-report-on-international-religious-freedom/brazil/",
+      "published": "2024-06-26",
+      "kind": "religious-freedom-report"
+    },
+    {
+      "id": "brazil-sbb-distribuicao-2025",
+      "title": "Brasil lidera distribuição mundial de Bíblias",
+      "publisher": "Sociedade Bíblica do Brasil (SBB)",
+      "url": "https://www.sbb.org.br/artigos/brasil-lidera-distribuicao-mundial-de-biblias",
+      "published": "2026-08-03",
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "brazil-aljazeera-election-2026",
+      "title": "Brazil election results 2026: Key takeaways from Lula's historic win",
+      "publisher": "Al Jazeera (with Reuters)",
+      "url": "https://www.aljazeera.com/news/2026/10/26/brazil-election-2026-key-takeaways-from-lulas-historic-win",
+      "published": "2026-10-26",
+      "kind": "news"
+    },
+    {
+      "id": "brazil-cnn-datafolha-religiao-2026",
+      "title": "Datafolha: Veja como Flávio e Lula pontuam por renda, gênero e religião",
+      "publisher": "CNN Brasil",
+      "url": "https://www.cnnbrasil.com.br/eleicoes/datafolha-veja-como-flavio-e-lula-pontuam-por-renda-genero-e-religiao/",
+      "published": "2026-10-23",
+      "kind": "news"
+    },
+    {
+      "id": "brazil-ibge-sis-2026-pobreza",
+      "title": "Brasil tem a menor taxa de pobreza da série histórica (Síntese de Indicadores Sociais 2026, via IBGE)",
+      "publisher": "Agência Gov (EBC), via IBGE",
+      "url": "https://agenciagov.ebc.com.br/noticias/202612/brasil-tem-a-menor-taxa-de-pobreza-da-seria-historica",
+      "published": "2026-12-04",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "saopaulo-agenciabrasil-situacao-de-rua-2026",
+      "title": "População em situação de rua passa de 388 mil em maio; SP lidera",
+      "publisher": "Agência Brasil (EBC)",
+      "url": "https://agenciabrasil.ebc.com.br/direitos-humanos/noticia/2026-05/populacao-em-situacao-de-rua-passa-de-388-mil-em-maio-sp-lidera",
+      "published": "2026-05-29",
+      "kind": "news"
+    },
+    {
+      "id": "saopaulo-osaopaulo-triduo-2026",
+      "title": "Arquidiocese promove Tríduo Vocacional em preparação às ordenações sacerdotais e ao jubileu de Dom Odilo",
+      "publisher": "O São Paulo (newspaper of the Archdiocese of São Paulo)",
+      "url": "https://osaopaulo.org.br/sao-paulo/arquidiocese-promove-triduo-vocacional-em-preparacao-as-ordenacoes-sacerdotais-e-ao-jubileu-de-dom-odilo/",
+      "published": "2026-11-25",
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "saopaulo-casaejardim-pateo-do-collegio",
+      "title": "A história e a arquitetura do Pateo do Collegio, construção que fundou São Paulo",
+      "publisher": "Revista Casa e Jardim (Globo)",
+      "url": "https://revistacasaejardim.globo.com/arquitetura/noticia/2026/01/pateo-do-collegio-sao-paulo.ghtml",
+      "published": "2026-01-25",
+      "kind": "news"
+    },
+    {
+      "id": "drc-eds-iii-2023-2024",
+      "title": "République Démocratique du Congo – Enquête Démographique et de Santé (EDS-RDC III) 2023–2024, rapport final",
+      "publisher": "Institut National de la Statistique (RDC) with École de Santé Publique de l'Université de Kinshasa (document hosted by UNICEF DRC)",
+      "url": "https://www.unicef.org/drcongo/media/12811/file/RDC-EDS-III.pdf",
+      "published": "2025",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "drc-state-irf-2023",
+      "title": "2023 Report on International Religious Freedom: Democratic Republic of the Congo",
+      "publisher": "U.S. Department of State, Office of International Religious Freedom",
+      "url": "https://www.state.gov/reports/2023-report-on-international-religious-freedom/democratic-republic-of-the-congo/",
+      "published": "2024-06-26",
+      "kind": "religious-freedom-report"
+    },
+    {
+      "id": "drc-radiookapi-adf-cantine-2026",
+      "title": "Beni : au moins 24 civils tués dans une attaque attribuée aux ADF à Cantine-Aloya",
+      "publisher": "Radio Okapi",
+      "url": "https://www.radiookapi.net/2026/11/06/actualite/securite/beni-au-moins-24-civils-tues-dans-une-attaque-attribuee-aux-adf",
+      "published": "2026-11-06",
+      "kind": "news"
+    },
+    {
+      "id": "drc-state-doha-statement-2026",
+      "title": "Joint Statement Between the Representatives of the Government of the DRC and the Representatives of the AFC/M23 on the Doha Process",
+      "publisher": "U.S. Department of State, Office of the Spokesperson",
+      "url": "https://www.state.gov/releases/office-of-the-spokesperson/2026/08/joint-statement-between-the-representatives-of-the-government-of-the-democratic-republic-of-the-congo-and-the-representatives-of-the-alliance-fleuve-congo-march-23-movement-afc-m23-on-the-doha-proce",
+      "published": "2026-08-22",
+      "kind": "news"
+    },
+    {
+      "id": "drc-actualite-dialogue-ecc-2026",
+      "title": "Dialogue national en RDC: après la CENCO, Anthony Nkinzo poursuit les consultations avec l'ECC",
+      "publisher": "Actualite.cd",
+      "url": "https://actualite.cd/index.php/2026/10/09/dialogue-national-en-rdc-apres-la-cenco-anthony-nkinzo-poursuit-les-consultations-avec",
+      "published": "2026-10-09",
+      "kind": "news"
+    },
+    {
+      "id": "drc-usgs-mcs2026-cobalt",
+      "title": "Mineral Commodity Summaries 2026: Cobalt",
+      "publisher": "U.S. Geological Survey",
+      "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-cobalt.pdf",
+      "published": "2026-02",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "kinshasa-rfi-ambongo-jeunesse-2026",
+      "title": "RDC: le cardinal Ambongo contraint de délocaliser la célébration de la Journée diocésaine de la jeunesse",
+      "publisher": "RFI",
+      "url": "https://www.rfi.fr/fr/afrique/20261122-rdc-le-cardinal-ambongo-contraint-de-d%C3%A9localiser-la-c%C3%A9l%C3%A9bration-de-la-journ%C3%A9e-dioc%C3%A9saine-de-la-jeunesse",
+      "published": "2026-11-22",
+      "kind": "news"
+    },
+    {
+      "id": "kinshasa-vaticannews-ambongo-2026",
+      "title": "RDC: «Comment en sommes-nous arrivés là?», déplore le cardinal Ambongo",
+      "publisher": "Vatican News",
+      "url": "https://www.vaticannews.va/fr/eglise/news/2026-11/rdc-comment-en-sommes-nous-arrives-la-deplore-le-cardinal.html",
+      "published": "2026-11-23",
+      "kind": "news"
+    },
+    {
+      "id": "kinshasa-radiookapi-inondations-2026",
+      "title": "De fortes pluies provoquent des inondations et perturbent la circulation à Kinshasa",
+      "publisher": "Radio Okapi",
+      "url": "https://www.radiookapi.net/2026/11/11/actualite/societe/de-fortes-pluies-provoquent-des-inondations-et-perturbent-la",
+      "published": "2026-11-11",
+      "kind": "news"
+    },
+    {
+      "id": "kinshasa-radiookapi-nuisances-2026",
+      "title": "Les églises et commerces pointés du doigt pour les nuisances sonores",
+      "publisher": "Radio Okapi",
+      "url": "https://www.radiookapi.net/2026/04/21/actualite/societe/les-eglises-et-commerces-pointes-du-doigt-pour-les-naissances-sonores",
+      "published": "2026-04-21",
+      "kind": "news"
+    },
+    {
+      "id": "kinshasa-nepad-bridge",
+      "title": "Brazzaville-Kinshasa Road/Rail Bridge (PIDA T.19.01) – African Infrastructure Database",
+      "publisher": "AUDA-NEPAD",
+      "url": "https://aid.nepad.org/aid/public/project-details.php?id=2014",
+      "published": null,
+      "kind": "reference"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "brazil",
+      "context": {
+        "summary": "Brazil's 2022 census recorded the lowest Catholic share since religion was first counted in 1872, alongside record evangelical and non-religious shares, with evangelicals strongest in the North and Centre-West. Religion was again prominent in the closely fought October 2026 presidential election, in which polling showed sharply different preferences among evangelical and Catholic voters.",
+        "sources": [
+          {
+            "sourceId": "brazil-ibge-censo2022-religiao-agenciagov",
+            "locator": "Opening paragraphs and 'Resumo' bullets (regional shares)"
+          },
+          {
+            "sourceId": "brazil-cnn-datafolha-religiao-2026",
+            "locator": "Section 'Renda, gênero e religião', paragraphs on evangelical and Catholic voters"
+          }
+        ]
+      },
+      "measures": [
+        {
+          "id": "brazil-catholic-census",
+          "category": "catholic",
+          "status": "reported",
+          "value": 56.7,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "IBGE census religion question ('Qual é sua religião ou culto?'), responses coded to the large group 'Católica Apostólica Romana'.",
+          "denominator": "resident population aged 10 and over (religion not asked of younger children in 2022)",
+          "geography": "Brazil (national)",
+          "scope": "place",
+          "year": 2022,
+          "sources": [
+            {
+              "sourceId": "brazil-ibge-censo2022-religiao-agenciagov",
+              "locator": "First paragraph: 56,7% (100,2 milhões) in 2022"
+            },
+            {
+              "sourceId": "brazil-ibge-sidra-9537",
+              "locator": "Variable 140, Religião = Católica Apostólica Romana, Brasil: 100,216,153 of 176,600,150"
+            }
+          ],
+          "uncertainty": "Census sample-based result (Resultados preliminares da amostra); sampling error small at national level.",
+          "note": "Preliminary sample results released June 2025.",
+          "derivation": null
+        },
+        {
+          "id": "brazil-protestant-evangelicas-census",
+          "category": "protestant",
+          "status": "reported",
+          "value": 26.9,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "IBGE census large religious group 'Evangélicas': self-declared religion coded by IBGE to evangelical churches. In Brazilian usage and IBGE classification this is the broad Protestant family (historical/mission and Pentecostal/neo-Pentecostal churches), not a narrower theological 'evangelical' label.",
+          "denominator": "resident population aged 10 and over",
+          "geography": "Brazil (national)",
+          "scope": "place",
+          "year": 2022,
+          "sources": [
+            {
+              "sourceId": "brazil-ibge-censo2022-religiao-agenciagov",
+              "locator": "First paragraph: 26,9% in 2022 (47,4 milhões), up from 21,6% in 2010"
+            },
+            {
+              "sourceId": "brazil-ibge-sidra-9537",
+              "locator": "Variable 140, Religião = Evangélicas, Brasil: 47,418,024"
+            }
+          ],
+          "uncertainty": "Census sample-based; small sampling error nationally.",
+          "note": "IBGE had not (as of the g1 report) released denominational breakdowns (e.g. Assembleia de Deus, Batista) for 2022, so Pentecostal vs historical Protestant shares are not available from the 2022 census.",
+          "derivation": null
+        },
+        {
+          "id": "brazil-christian-census-derived",
+          "category": "christian",
+          "status": "derived",
+          "value": 83.6,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Sum of IBGE census large groups 'Católica Apostólica Romana' and 'Evangélicas'. Excludes Spiritists and any Christian groups IBGE places in 'Outras religiosidades', so it is a lower-bound Christian share.",
+          "denominator": "resident population aged 10 and over",
+          "geography": "Brazil (national)",
+          "scope": "place",
+          "year": 2022,
+          "sources": [
+            {
+              "sourceId": "brazil-ibge-sidra-9537",
+              "locator": "Variable 140, Brasil: Total 176,600,150; Católica 100,216,153; Evangélicas 47,418,024"
+            }
+          ],
+          "uncertainty": "Lower bound; see definition.",
+          "note": "IBGE does not publish a single 'Christian' total; Orthodox and some other Christian groups are not separately identified in the published large-group table.",
+          "derivation": "(100,216,153 + 47,418,024) / 176,600,150 × 100 = 83.6% (IBGE SIDRA table 9537, Censo 2022, Brazil, persons 10+)."
+        },
+        {
+          "id": "brazil-christian-pew-2020",
+          "category": "christian",
+          "status": "reported",
+          "value": 80.7,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Pew Research Center estimate of people identifying with any Christian group (modelled from censuses and surveys).",
+          "denominator": "total population (all ages)",
+          "geography": "Brazil (national)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [
+            {
+              "sourceId": "brazil-drc-pew-composition-2010-2020",
+              "locator": "Data table, row 'Brazil', Year 2020, Christians 80.655%"
+            }
+          ],
+          "uncertainty": "Modelled estimate.",
+          "note": "Pre-dates release of 2022 census religion results; different denominator from the census figure.",
+          "derivation": null
+        },
+        {
+          "id": "brazil-protestant-pew-2024",
+          "category": "protestant",
+          "status": "reported",
+          "value": 29,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Pew Research Center survey: adults identifying as 'any kind of Protestant'.",
+          "denominator": "adults 18+",
+          "geography": "Brazil (national)",
+          "scope": "place",
+          "year": 2024,
+          "sources": [
+            {
+              "sourceId": "brazil-pew-latam-2026-overview",
+              "locator": "Section 'How has the religious affiliation of Latin Americans changed?': 29% of Brazilian adults Protestant (26% in 2013-14)"
+            }
+          ],
+          "uncertainty": "Sample survey; Pew reports 313 Protestant respondents in Brazil, so subgroup margins are large.",
+          "note": "Comparable to but not identical with IBGE 'Evangélicas' (different denominator and method). Pew also found 46% of Brazilian adults Catholic in 2024, versus the census 56.7% of persons 10+.",
+          "derivation": null
+        },
+        {
+          "id": "brazil-pentecostal-pew-2024",
+          "category": "pentecostal-charismatic",
+          "status": "reported",
+          "value": 19,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Pew Research Center: Protestants who describe themselves as Pentecostal and/or belong to a Pentecostal church (e.g. Assemblies of God, Universal Church of the Kingdom of God). Pentecostal Catholics/charismatic Catholics not included.",
+          "denominator": "adults 18+",
+          "geography": "Brazil (national)",
+          "scope": "place",
+          "year": 2024,
+          "sources": [
+            {
+              "sourceId": "brazil-pew-latam-2026-affiliation",
+              "locator": "Section 'Pentecostalism': Pentecostal Protestants 19% of adults in Brazil; 65% of Brazilian Protestants are Pentecostal"
+            }
+          ],
+          "uncertainty": "Sample survey; decline in Pentecostal share among Protestants since 2013-14 described as statistically significant but with large margins.",
+          "note": "Brazil was the only one of six countries surveyed where a majority of Protestants were Pentecostal.",
+          "derivation": null
+        },
+        {
+          "id": "brazil-evangelical",
+          "category": "evangelical",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Evangelical as a category distinct from the broad Protestant family.",
+          "denominator": "total population (all ages)",
+          "geography": "Brazil (national)",
+          "scope": "place",
+          "year": null,
+          "sources": [],
+          "uncertainty": null,
+          "note": "IBGE 'Evangélicas' is the broad Protestant family (historical and Pentecostal churches) and is shown as Protestant; no separate evangelical measure was established.",
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "brazil-fact-1",
+          "category": "fact",
+          "title": "Brazil has counted religion in its census for 150 years",
+          "summary": "Brazil's census has asked about religion since the first national count in 1872, when enumerators could only record people as Catholic or non-Catholic and enslaved people were all counted as Catholic. In 2022, IBGE adapted the question in Indigenous lands to ask about belief, Indigenous ritual or religion, to better capture Indigenous traditions.",
+          "prayerFocus": "Give thanks for the long Christian heritage of Brazil and pray that faith today would be personal and living rather than nominal.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2022,
+          "sources": [
+            {
+              "sourceId": "brazil-ibge-censo2022-religiao-agenciagov",
+              "locator": "Quote of analyst Maria Goreth Santos on 1872 census; section 'Censo 2022 traz novas informações sobre tradições indígenas'"
+            }
+          ]
+        },
+        {
+          "id": "brazil-church-1",
+          "category": "church",
+          "title": "Evangelicals reach a record 26.9% and skew young",
+          "summary": "IBGE's 2022 census counted 47.4 million evangelicals (26.9% of people aged 10+), up from 21.6% in 2010, while the Catholic share fell to 56.7%. Evangelicals are proportionally strongest among the youngest group surveyed (31.6% of 10–14-year-olds) and in the North (36.8%), while 9.3% now report no religion. Pew's 2024 survey finds about two-thirds of Brazilian Protestants are Pentecostal.",
+          "prayerFocus": "Pray for healthy discipleship and sound teaching in fast-growing evangelical and Pentecostal congregations, especially among young people.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2022,
+          "sources": [
+            {
+              "sourceId": "brazil-ibge-censo2022-religiao-agenciagov",
+              "locator": "First two paragraphs; section 'Evangélicos têm perfil mais jovem'"
+            },
+            {
+              "sourceId": "brazil-pew-latam-2026-affiliation",
+              "locator": "Section 'Pentecostalism'"
+            }
+          ]
+        },
+        {
+          "id": "brazil-church-2",
+          "category": "church",
+          "title": "Brazil led the world in printed Bible distribution in 2025",
+          "summary": "According to the United Bible Societies' 2025 distribution statistics, as reported by the Bible Society of Brazil, 3.37 million complete printed Bibles were distributed in Brazil in 2025, more than in any other country. Portuguese was also the leading language for digital Scripture downloads among Bible Societies' platforms.",
+          "prayerFocus": "Pray that the Bibles distributed across Brazil would be read, understood and lived out in homes and churches.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [
+            {
+              "sourceId": "brazil-sbb-distribuicao-2025",
+              "locator": "Opening paragraphs and section 'Brasil em destaque no movimento bíblico global'"
+            }
+          ]
+        },
+        {
+          "id": "brazil-freedom-1",
+          "category": "freedom",
+          "title": "Afro-Brazilian religions report disproportionate intolerance",
+          "summary": "The U.S. State Department's 2023 report notes that Brazil's constitution protects freedom of belief and that a 2023 law set prison terms for obstructing or attacking religious practice. It also reports that practitioners of Afro-Brazilian religions such as Candomblé and Umbanda, though a small share of the population, accounted for a disproportionate number of religious-intolerance complaints, including vandalism and arson at places of worship.",
+          "prayerFocus": "Pray that Christians in Brazil would model respect and peace toward neighbours of every faith and stand against violence and harassment.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2023,
+          "sources": [
+            {
+              "sourceId": "brazil-state-irf-2023",
+              "locator": "Executive Summary, paragraphs 1-2; Section III, paragraph on Afro-Brazilian religions and the human rights hotline"
+            }
+          ]
+        },
+        {
+          "id": "brazil-current-1",
+          "category": "current",
+          "title": "Lula wins narrow runoff; evangelical voters leaned to his rival",
+          "summary": "On 25 October 2026 President Lula da Silva won a fourth term with just over 51% of the vote against Senator Flávio Bolsonaro, after trailing in the first round; Bolsonaro contested the result over a late extension of voting hours. A Datafolha poll days before the runoff gave Bolsonaro 73% of valid votes among evangelicals and Lula 59% among Catholics, reflecting a religious dimension to the country's political divide.",
+          "prayerFocus": "Pray for peace and reconciliation after a polarised election, and that churches would be known for unity and integrity rather than partisanship.",
+          "scope": "place",
+          "eventDate": "2026-10-25",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "brazil-aljazeera-election-2026",
+              "locator": "Opening paragraphs; sections 'Lula makes history...' and 'Brazil's last-minute voting extension sparks confusion'"
+            },
+            {
+              "sourceId": "brazil-cnn-datafolha-religiao-2026",
+              "locator": "Section 'Renda, gênero e religião', paragraphs on evangelical and Catholic voters"
+            }
+          ]
+        },
+        {
+          "id": "brazil-society-1",
+          "category": "society",
+          "title": "Poverty fell to a record low in 2025, but half live below minimum wage",
+          "summary": "IBGE's Síntese de Indicadores Sociais 2026, released on 4 December 2026, found poverty (World Bank line) fell from 26.5% in 2024 to 24.8% in 2025, while extreme poverty stayed at 4.6% (9.8 million people). Children aged 0–14 were most affected (42.1% in poverty), and median per-capita household income was below the 2025 minimum wage.",
+          "prayerFocus": "Pray for families and children still in poverty, and for churches serving them with practical care alongside the gospel.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [
+            {
+              "sourceId": "brazil-ibge-sis-2026-pobreza",
+              "locator": "Opening paragraphs; section 'Renda inferior ao salário-mínimo'"
+            }
+          ]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "October 2026 presidential runoff and Datafolha religious breakdown; IBGE social indicators released 4 Dec 2026."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "sao-paulo",
+      "context": {
+        "summary": "São Paulo, founded around a Jesuit college in 1554, is Brazil's largest city and its most religiously plural major centre: in the 2022 census the municipality's Catholic and evangelical shares were both below national levels, while shares reporting no religion or other religions were higher. The city also concentrates a large and growing homeless population.",
+        "sources": [
+          {
+            "sourceId": "saopaulo-casaejardim-pateo-do-collegio",
+            "locator": "Photo caption and opening paragraph"
+          },
+          {
+            "sourceId": "brazil-ibge-sidra-9537",
+            "locator": "Variable 140, localidade São Paulo (SP)"
+          },
+          {
+            "sourceId": "saopaulo-agenciabrasil-situacao-de-rua-2026",
+            "locator": "Paragraphs 2-3 and paragraph on share of state's homeless living in capitals"
+          }
+        ]
+      },
+      "measures": [
+        {
+          "id": "saopaulo-catholic-census",
+          "category": "catholic",
+          "status": "derived",
+          "value": 50.7,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "IBGE census large group 'Católica Apostólica Romana' (self-declared religion).",
+          "denominator": "resident population aged 10 and over",
+          "geography": "Município de São Paulo (IBGE code 3550308)",
+          "scope": "place",
+          "year": 2022,
+          "sources": [
+            {
+              "sourceId": "brazil-ibge-sidra-9537",
+              "locator": "Variable 140, São Paulo (SP): Católica 5,156,315; Total 10,165,251"
+            }
+          ],
+          "uncertainty": "Census sample estimate.",
+          "note": "Municipality only, not the wider metropolitan area / UN urban agglomeration.",
+          "derivation": "5,156,315 / 10,165,251 × 100 = 50.7% (IBGE SIDRA 9537, Censo 2022, Município de São Paulo, persons 10+)."
+        },
+        {
+          "id": "saopaulo-protestant-evangelicas-census",
+          "category": "protestant",
+          "status": "derived",
+          "value": 23.2,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "IBGE census large group 'Evangélicas' (broad Brazilian Protestant/evangelical family incl. historical and Pentecostal churches).",
+          "denominator": "resident population aged 10 and over",
+          "geography": "Município de São Paulo (IBGE code 3550308)",
+          "scope": "place",
+          "year": 2022,
+          "sources": [
+            {
+              "sourceId": "brazil-ibge-sidra-9537",
+              "locator": "Variable 140, São Paulo (SP): Evangélicas 2,355,647; Total 10,165,251"
+            }
+          ],
+          "uncertainty": "Census sample estimate.",
+          "note": "Municipality only. No 2022 denominational breakdown published.",
+          "derivation": "2,355,647 / 10,165,251 × 100 = 23.2% (IBGE SIDRA 9537, Censo 2022, Município de São Paulo, persons 10+)."
+        },
+        {
+          "id": "saopaulo-christian-census-derived",
+          "category": "christian",
+          "status": "derived",
+          "value": 73.9,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Sum of IBGE large groups 'Católica Apostólica Romana' and 'Evangélicas'; lower bound for Christians (excludes any Christian groups coded elsewhere).",
+          "denominator": "resident population aged 10 and over",
+          "geography": "Município de São Paulo (IBGE code 3550308)",
+          "scope": "place",
+          "year": 2022,
+          "sources": [
+            {
+              "sourceId": "brazil-ibge-sidra-9537",
+              "locator": "Variable 140, São Paulo (SP): Católica 5,156,315; Evangélicas 2,355,647; Total 10,165,251"
+            }
+          ],
+          "uncertainty": "Lower bound.",
+          "note": "Municipality only.",
+          "derivation": "(5,156,315 + 2,355,647) / 10,165,251 × 100 = 73.9%."
+        }
+      ],
+      "items": [
+        {
+          "id": "saopaulo-fact-1",
+          "category": "fact",
+          "title": "The city grew from a Jesuit college founded in 1554",
+          "summary": "São Paulo marks its founding on 25 January 1554, when Jesuit priests including Manuel da Nóbrega and José de Anchieta celebrated a Mass at a hut built by Indigenous people on the site now known as the Pateo do Collegio. A rammed-earth college replaced the first structure in 1556, and the preserved complex in the historic centre today houses collections on the city's origins.",
+          "prayerFocus": "Give thanks for the gospel's long history in São Paulo and pray for renewed faith in a city that began around a place of worship and learning.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 1554,
+          "sources": [
+            {
+              "sourceId": "saopaulo-casaejardim-pateo-do-collegio",
+              "locator": "Lead photo caption and paragraphs 1-3"
+            }
+          ]
+        },
+        {
+          "id": "saopaulo-church-1",
+          "category": "church",
+          "title": "A plural religious landscape in Brazil's largest city",
+          "summary": "In the 2022 census about half (50.7%) of São Paulo municipality residents aged 10+ identified as Catholic and 23.2% as evangelical, both below national shares. About 13.5% reported no religion, 6.3% other religions and 3.8% Spiritism, figures above national levels, making the city a setting where churches minister among a large non-religious and religiously diverse population.",
+          "prayerFocus": "Pray for Catholic and evangelical congregations in São Paulo to reach the city's many residents who report no religion with clear and gracious witness.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2022,
+          "sources": [
+            {
+              "sourceId": "brazil-ibge-sidra-9537",
+              "locator": "Variable 140, São Paulo (SP): Sem religião 1,371,590; Outras religiosidades 641,113; Espírita 383,816; Total 10,165,251"
+            }
+          ]
+        },
+        {
+          "id": "saopaulo-church-2",
+          "category": "church",
+          "title": "Brazil led the world in printed Bible distribution in 2025",
+          "summary": "The Bible Society of Brazil reports, citing United Bible Societies statistics, that 3.37 million complete printed Bibles were distributed in Brazil in 2025, the highest of any country, and that Portuguese led digital Scripture downloads.",
+          "prayerFocus": "Pray that Scripture reaches São Paulo's diverse neighbourhoods and is read and applied in churches and homes.",
+          "scope": "country-context",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [
+            {
+              "sourceId": "brazil-sbb-distribuicao-2025",
+              "locator": "Opening paragraphs"
+            }
+          ]
+        },
+        {
+          "id": "saopaulo-current-1",
+          "category": "current",
+          "title": "Archdiocese of São Paulo ordains six new priests in December",
+          "summary": "The Archdiocese of São Paulo announced on 25 November 2026 a vocations triduum (2–4 December) ahead of the ordination of six archdiocesan deacons to the priesthood at the Sé Cathedral on 5 December and a Mass on 6 December marking 50 years since Cardinal Odilo Pedro Scherer's priestly ordination.",
+          "prayerFocus": "Pray for the newly ordained priests and for more men and women called to serve the church in São Paulo.",
+          "scope": "place",
+          "eventDate": "2026-11-25",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "saopaulo-osaopaulo-triduo-2026",
+              "locator": "Paragraphs 1-3"
+            }
+          ]
+        },
+        {
+          "id": "saopaulo-society-1",
+          "category": "society",
+          "title": "São Paulo state homelessness roughly doubled since 2020; two-thirds in the capital",
+          "summary": "A UFMG observatory analysis of federal CadÚnico records, reported by Agência Brasil, counted 159,290 homeless people in São Paulo state in May 2026, the highest of any state, after the state's figure roughly doubled between 2020 and 2025. The same analysis found about 67% of the state's homeless population registered in the capital.",
+          "prayerFocus": "Pray for people living on São Paulo's streets and for churches and ministries offering shelter, food, recovery and friendship.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "saopaulo-agenciabrasil-situacao-de-rua-2026",
+              "locator": "Paragraphs 1-3; paragraph comparing capital shares (Rio 69,6%, São Paulo 67,2%)"
+            }
+          ]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "Archdiocesan announcement (25 Nov 2026) of December ordinations. Searches for other city-specific church or civic events in the window found no further qualifying reporting that I could open."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "dr-congo",
+      "context": {
+        "summary": "The DR Congo is overwhelmingly Christian, and Catholic and Protestant church bodies play an unusually large public role, including in electing the head of the electoral commission and in peace initiatives. Its east remains affected by armed groups, including the ISIS-linked ADF and the AFC/M23, even as a Doha-based peace process continues; the country is also the world's dominant source of mined cobalt.",
+        "sources": [
+          {
+            "sourceId": "drc-state-irf-2023",
+            "locator": "Executive Summary paragraph 1; Section II 'Foreign Forces and Nonstate Actors'"
+          },
+          {
+            "sourceId": "drc-state-doha-statement-2026",
+            "locator": "Statement text, paragraph 1"
+          },
+          {
+            "sourceId": "drc-usgs-mcs2026-cobalt",
+            "locator": "Events, Trends, and Issues, first sentence"
+          }
+        ]
+      },
+      "measures": [
+        {
+          "id": "drc-christian-dhs",
+          "category": "christian",
+          "status": "reported",
+          "value": null,
+          "low": 93,
+          "high": 96,
+          "unit": "percent",
+          "definition": "DHS (EDS-RDC III) respondents declaring a Christian religion (Catholic, Protestant, non-denominational church, other Christian).",
+          "denominator": "survey respondents aged 15-49 (women 96%, men 93%; separate samples)",
+          "geography": "DR Congo (national)",
+          "scope": "place",
+          "year": 2024,
+          "sources": [
+            {
+              "sourceId": "drc-eds-iii-2023-2024",
+              "locator": "Chapter 3 text ('Neuf personnes sur dix ... religion chrétienne (96 % des femmes et 93 % des hommes)') and Tableau 3.1, rows under 'Religion', p. 32"
+            }
+          ],
+          "uncertainty": "Household survey sample (about 27,600 women and 11,300 men weighted); fieldwork 2023–2024.",
+          "note": "Low = men, high = women; not a whole-population figure.",
+          "derivation": null
+        },
+        {
+          "id": "drc-christian-pew-2020",
+          "category": "christian",
+          "status": "reported",
+          "value": 96.3,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Pew Research Center modelled estimate of population identifying with any Christian group.",
+          "denominator": "total population (all ages)",
+          "geography": "DR Congo (national)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [
+            {
+              "sourceId": "brazil-drc-pew-composition-2010-2020",
+              "locator": "Data table, row 'Congo, Democratic Republic', Year 2020, Christians 96.26%"
+            }
+          ],
+          "uncertainty": "Modelled estimate.",
+          "note": null,
+          "derivation": null
+        },
+        {
+          "id": "drc-catholic-dhs",
+          "category": "catholic",
+          "status": "reported",
+          "value": null,
+          "low": 23.7,
+          "high": 25.8,
+          "unit": "percent",
+          "definition": "DHS respondents answering 'Catholique' to 'Quelle est votre religion?'.",
+          "denominator": "survey respondents aged 15-49 (women 23.7%, men 25.8%)",
+          "geography": "DR Congo (national)",
+          "scope": "place",
+          "year": 2024,
+          "sources": [
+            {
+              "sourceId": "drc-eds-iii-2023-2024",
+              "locator": "Tableau 3.1, row 'Religion – Catholique', p. 32"
+            }
+          ],
+          "uncertainty": "Sample survey.",
+          "note": "Much lower than older estimates: the State Department cites a Pew 2010 estimate that 47.3% of Christians were Catholic. Differences in question categories, age coverage and the large 'non-denominational' response likely explain part of the gap.",
+          "derivation": null
+        },
+        {
+          "id": "drc-protestant-dhs",
+          "category": "protestant",
+          "status": "reported",
+          "value": null,
+          "low": 26.7,
+          "high": 27.4,
+          "unit": "percent",
+          "definition": "DHS respondents answering 'Protestante' (questionnaire lists Protestant separately from Salvation Army, Kimbanguist and 'Église de réveil').",
+          "denominator": "survey respondents aged 15-49 (women 27.4%, men 26.7%)",
+          "geography": "DR Congo (national)",
+          "scope": "place",
+          "year": 2024,
+          "sources": [
+            {
+              "sourceId": "drc-eds-iii-2023-2024",
+              "locator": "Tableau 3.1, row 'Religion – Protestante', p. 32; questionnaire Q130 religion codes"
+            }
+          ],
+          "uncertainty": "Sample survey.",
+          "note": "Does not include respondents in the separate 'Église non dénominationelle' row.",
+          "derivation": null
+        },
+        {
+          "id": "drc-non-denominational-dhs",
+          "category": "other",
+          "status": "reported",
+          "value": null,
+          "low": 33.2,
+          "high": 39.1,
+          "unit": "percent",
+          "definition": "DHS tabulation category 'Église non dénominationelle'. The questionnaire offers 'Église de réveil' (revival churches) among its codes; the published table does not show that label, so this row appears to group revival and other independent churches, but the report table does not state the mapping.",
+          "denominator": "survey respondents aged 15-49 (women 39.1%, men 33.2%)",
+          "geography": "DR Congo (national)",
+          "scope": "place",
+          "year": 2024,
+          "sources": [
+            {
+              "sourceId": "drc-eds-iii-2023-2024",
+              "locator": "Tableau 3.1, row 'Église non dénominationelle', p. 32; questionnaire Q130 codes (Église de réveil = 06)"
+            }
+          ],
+          "uncertainty": "Category mapping uncertain; see definition.",
+          "note": "Largest single religious category among DHS respondents. Not labelled Pentecostal/charismatic here because the publisher does not use that term.",
+          "derivation": null
+        },
+        {
+          "id": "drc-evangelical",
+          "category": "evangelical",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "No published measure of evangelical identity found.",
+          "denominator": "n/a",
+          "geography": "DR Congo (national)",
+          "scope": "place",
+          "year": null,
+          "sources": [
+            {
+              "sourceId": "drc-eds-iii-2023-2024",
+              "locator": "Tableau 3.1 and questionnaire religion codes (no 'evangelical' category)"
+            },
+            {
+              "sourceId": "drc-state-irf-2023",
+              "locator": "Section I: Pew 2010 grouped evangelicals within Protestants (48.1% of Christians)"
+            }
+          ],
+          "uncertainty": null,
+          "note": "Searched DHS 2023-24, the State Department IRF report and Pew; none measures evangelicals separately. The DHS Protestant and 'non-denominational church' rows should not be summed into an 'evangelical' figure.",
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "drc-fact-1",
+          "category": "fact",
+          "title": "Source of nearly three-quarters of the world's mined cobalt",
+          "summary": "The U.S. Geological Survey estimates the DR Congo produced 230,000 tons of cobalt in 2025, about 73% of world mine output, and holds roughly half of known global reserves. In 2025 the government suspended cobalt exports and then replaced the ban with quotas for 2026 and 2027.",
+          "prayerFocus": "Pray that the Congo's mineral wealth would benefit ordinary families and that mining communities would be protected from exploitation.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [
+            {
+              "sourceId": "drc-usgs-mcs2026-cobalt",
+              "locator": "Events, Trends, and Issues paragraph; World Mine Production and Reserves table, row 'Congo (Kinshasa)'"
+            }
+          ]
+        },
+        {
+          "id": "drc-church-1",
+          "category": "church",
+          "title": "Catholic and Protestant bodies push a 'Social Pact for Peace'",
+          "summary": "The Catholic bishops' conference (CENCO) and the Church of Christ in Congo (ECC) jointly promote a 'Social Pact for Peace and Living Together in the DRC and the Great Lakes'. In October 2026 the president's chief of staff held consultations with both bodies, including a meeting with ECC president André Bokundoa on 8 October, about the presidency's separate national dialogue initiative, toward which the churches had expressed reservations.",
+          "prayerFocus": "Pray for wisdom, courage and unity for Catholic and Protestant leaders as they work for peace and reconciliation.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "drc-actualite-dialogue-ecc-2026",
+              "locator": "Paragraphs 1-4"
+            }
+          ]
+        },
+        {
+          "id": "drc-church-2",
+          "category": "church",
+          "title": "Churches hold a formal role in public life",
+          "summary": "By law, eight major religious groups choose the head of the national electoral commission (CENI), and Catholic, Protestant and Kimbanguist chaplains serve in the police and armed forces, according to the State Department. The latest DHS survey shows a fragmented Christian landscape: among adults 15–49, roughly a quarter are Catholic, a quarter Protestant and over a third belong to non-denominational churches.",
+          "prayerFocus": "Pray for integrity and faithfulness among church leaders entrusted with public responsibilities, and for sound teaching across the many independent churches.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2024,
+          "sources": [
+            {
+              "sourceId": "drc-state-irf-2023",
+              "locator": "Executive Summary paragraph 1; Section II paragraph on Muslim community and chaplains"
+            },
+            {
+              "sourceId": "drc-eds-iii-2023-2024",
+              "locator": "Tableau 3.1, Religion rows, p. 32"
+            }
+          ]
+        },
+        {
+          "id": "drc-freedom-1",
+          "category": "freedom",
+          "title": "ISIS-linked ADF attacks in the east have struck churches",
+          "summary": "The State Department reported that ISIS-DRC, locally known as the ADF, attacked civilians indiscriminately in North Kivu and Ituri, at times targeting churches and religious leaders; most victims were Christian, reflecting the population. It cited a January 2023 bombing of a church baptism service in Kasindi that killed 16. Christian and Muslim leaders jointly condemned the attacks.",
+          "prayerFocus": "Pray for protection and comfort for congregations in North Kivu and Ituri, and for perpetrators of violence to turn from it.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2023,
+          "sources": [
+            {
+              "sourceId": "drc-state-irf-2023",
+              "locator": "Executive Summary paragraph on ISIS-DRC/ADF; Section II 'Foreign Forces and Nonstate Actors'"
+            }
+          ]
+        },
+        {
+          "id": "drc-current-1",
+          "category": "current",
+          "title": "At least 24 civilians killed in ADF attack near Beni",
+          "summary": "Radio Okapi reported that at least 24 civilians were killed and homes and shops burned in an overnight attack attributed to the ADF on Cantine-Aloya, about 60 km west of Beni in North Kivu, on 5–6 November 2026. The toll was provisional and based on local civil-society sources.",
+          "prayerFocus": "Pray for grieving families around Beni and for local churches caring for survivors and the displaced.",
+          "scope": "place",
+          "eventDate": "2026-11-06",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "drc-radiookapi-adf-cantine-2026",
+              "locator": "Paragraphs 1-3"
+            }
+          ]
+        },
+        {
+          "id": "drc-society-1",
+          "category": "society",
+          "title": "Eastern conflict continues as Doha peace talks proceed",
+          "summary": "In August 2026 the DRC government and the AFC/M23 armed movement, with Qatar, the United States, the African Union and Switzerland, reviewed progress under the Doha Framework for a Comprehensive Peace Agreement signed in November 2025 and agreed a roadmap for negotiating remaining protocols. Violence by other armed groups, such as the ADF, continues in parts of North Kivu and Ituri.",
+          "prayerFocus": "Pray for a just and lasting peace in eastern Congo and for displaced families to return home safely.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "drc-state-doha-statement-2026",
+              "locator": "Statement text, paragraphs 1-2"
+            },
+            {
+              "sourceId": "drc-radiookapi-adf-cantine-2026",
+              "locator": "Paragraph 1"
+            }
+          ]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "ADF attack near Beni (6 Nov 2026); presidential consultations with ECC/CENCO (Oct 2026). Displacement figures for late 2026 exist on ReliefWeb/UNHCR but could not be opened for verification, so none are cited."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "kinshasa",
+      "context": {
+        "summary": "Kinshasa, the DR Congo's capital, sits on the Congo River directly across from Brazzaville, capital of the Republic of the Congo, with no fixed crossing between them. It hosts the headquarters of the country's main church bodies, and in November 2026 saw both heavy flooding and a public dispute between the authorities and the Catholic archdiocese.",
+        "sources": [
+          {
+            "sourceId": "kinshasa-nepad-bridge",
+            "locator": "Project Overview and Description"
+          },
+          {
+            "sourceId": "drc-actualite-dialogue-ecc-2026",
+            "locator": "Paragraph 1"
+          },
+          {
+            "sourceId": "kinshasa-radiookapi-inondations-2026",
+            "locator": "Paragraph 1"
+          },
+          {
+            "sourceId": "kinshasa-rfi-ambongo-jeunesse-2026",
+            "locator": "Lead paragraph"
+          }
+        ]
+      },
+      "measures": [
+        {
+          "id": "kinshasa-christian",
+          "category": "christian",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "No published city-level religious composition found.",
+          "denominator": "n/a",
+          "geography": "Kinshasa (ville-province)",
+          "scope": "place",
+          "year": null,
+          "sources": [
+            {
+              "sourceId": "drc-eds-iii-2023-2024",
+              "locator": "Tableau 3.1 (religion and province shown only as separate distributions, not cross-tabulated)"
+            }
+          ],
+          "uncertainty": null,
+          "note": "The DRC has had no census since 1984. The 2023–24 DHS publishes religion nationally and uses religion as a row variable in other tables, but does not publish religion by province. No city survey with a Christian share was found.",
+          "derivation": null
+        },
+        {
+          "id": "kinshasa-protestant",
+          "category": "protestant",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "No published city-level Protestant or evangelical share found.",
+          "denominator": "n/a",
+          "geography": "Kinshasa (ville-province)",
+          "scope": "place",
+          "year": null,
+          "sources": [
+            {
+              "sourceId": "drc-eds-iii-2023-2024",
+              "locator": "Tableau 3.1"
+            }
+          ],
+          "uncertainty": null,
+          "note": "Searched DHS 2023-24 tables and news/church sources; no Kinshasa-specific Protestant, evangelical or revival-church share is published. National figures should not be applied to the city.",
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "kinshasa-fact-1",
+          "category": "fact",
+          "title": "Two capitals face each other across the Congo River",
+          "summary": "Kinshasa and Brazzaville, the capitals of the two Congos, lie on opposite banks of the Congo River and are linked mainly by ferry. A road-and-rail bridge between the two cities, with one-stop border posts at each end, has long been planned under the African Union's PIDA infrastructure programme but remains at the PPP-structuring and tender-preparation stage.",
+          "prayerFocus": "Pray for good relations, trade and shared blessing between the peoples of Kinshasa and Brazzaville.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "kinshasa-nepad-bridge",
+              "locator": "Project Overview; Description"
+            }
+          ]
+        },
+        {
+          "id": "kinshasa-church-1",
+          "category": "church",
+          "title": "Thousands of Catholic youth gather despite stadium closure",
+          "summary": "For the archdiocesan Youth Day on 22 November 2026, priests and thousands of young people from Kinshasa parishes gathered for Mass; when the planned stadium was closed, the celebration moved to the grounds of a Catholic school, which RFI described as packed. Cardinal Fridolin Ambongo urged the young people to keep a steadfast faith and to reject violence, hatred and corruption.",
+          "prayerFocus": "Pray for Kinshasa's young Christians to stand firm in faith, reject violence and corruption, and find hope and purpose.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "kinshasa-rfi-ambongo-jeunesse-2026",
+              "locator": "Paragraphs 2-4 (relocation to terrain Saint-Raphaël, homily quote)"
+            }
+          ]
+        },
+        {
+          "id": "kinshasa-church-2",
+          "category": "church",
+          "title": "Lively worship, and neighbours' complaints about noise",
+          "summary": "Kinshasa's many churches hold frequent, amplified services. In April 2026 Radio Okapi reported residents of several neighbourhoods complaining about loudspeaker noise from some churches, bars and businesses and asking authorities to enforce existing rules. Kinshasa is also the seat of the Church of Christ in Congo (ECC), whose president received a presidential delegation there in October 2026.",
+          "prayerFocus": "Pray that Kinshasa's congregations would combine fervent worship with good neighbourliness and a witness that commends the gospel.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "kinshasa-radiookapi-nuisances-2026",
+              "locator": "Paragraphs 1-3"
+            },
+            {
+              "sourceId": "drc-actualite-dialogue-ecc-2026",
+              "locator": "Paragraph 1"
+            }
+          ]
+        },
+        {
+          "id": "kinshasa-current-1",
+          "category": "current",
+          "title": "Authorities block archdiocese's Youth Day Mass at stadium",
+          "summary": "On 22 November 2026, police prevented access to Tata Raphaël stadium, where the Archdiocese of Kinshasa had planned its Youth Day Mass. The archdiocese said it had prior authorisation and was told of the ban the night before without official notice; a minister cited security concerns, while Cardinal Ambongo called the decision political and said dialogue with the authorities remained open.",
+          "prayerFocus": "Pray for freedom of worship to be respected in Kinshasa and for honest, peaceful dialogue between church leaders and authorities.",
+          "scope": "place",
+          "eventDate": "2026-11-22",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "kinshasa-rfi-ambongo-jeunesse-2026",
+              "locator": "Lead and paragraphs 2-3; section 'Le cardinal Ambongo dénonce une provocation'"
+            },
+            {
+              "sourceId": "kinshasa-vaticannews-ambongo-2026",
+              "locator": "Opening paragraphs; section 'Le dialogue avec les autorités reste ouvert'"
+            }
+          ]
+        },
+        {
+          "id": "kinshasa-current-2",
+          "category": "current",
+          "title": "Heavy rain floods streets and homes across Kinshasa",
+          "summary": "Radio Okapi reported that torrential rain on 11 November 2026 flooded several Kinshasa neighbourhoods, damaged homes and made major roads hard to use as drains overflowed, disrupting movement and economic activity across several communes.",
+          "prayerFocus": "Pray for households affected by flooding and for lasting solutions to drainage and erosion in Kinshasa's neighbourhoods.",
+          "scope": "place",
+          "eventDate": "2026-11-11",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "kinshasa-radiookapi-inondations-2026",
+              "locator": "Paragraphs 1-4"
+            }
+          ]
+        },
+        {
+          "id": "kinshasa-society-1",
+          "category": "society",
+          "title": "Youth joblessness is a pressing concern in the capital",
+          "summary": "Speaking to Vatican media in November 2026, Cardinal Ambongo cited an estimated unemployment rate of about 60% in Kinshasa and warned that the lack of prospects could fuel anger among young people. He said responsibility for offering young people hope lies with government and society as a whole. The figure is his estimate, not an official statistic.",
+          "prayerFocus": "Pray for work, training and hope for Kinshasa's young people, and for churches equipping them for honest livelihoods.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "kinshasa-vaticannews-ambongo-2026",
+              "locator": "Section 'La jeunesse congolaise face au chômage et au désespoir' and 'Le «Kuluna», un frustré de la société' (≈60% unemployment estimate)"
+            }
+          ]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "Stadium ban on the archdiocesan Youth Day Mass (22 Nov 2026) and Kinshasa floods (11 Nov 2026)."
+      },
+      "reviewedOn": "2026-12-10"
+    }
+  ],
+  "coverage": "Brazil: IBGE Census 2022 gives Catholic (56.7%) and 'Evangélicas' (26.9%) shares for people 10+, nationally and for the Município de São Paulo (50.7% / 23.2%, computed from SIDRA counts); Pew 2024 adds Protestant (29%) and Pentecostal Protestant (19%) shares of adults. No 2022 denominational breakdown has been published, and no São Paulo metro/UN-agglomeration figure was found. DR Congo: the 2023–24 DHS gives respondents' religion (ages 15–49), but its large 'non-denominational church' category has an unclear mapping to revival churches, and no evangelical measure exists. No city-level religious data exist for Kinshasa. Recent UN displacement figures (ReliefWeb/UNHCR) could not be opened and were omitted."
+}

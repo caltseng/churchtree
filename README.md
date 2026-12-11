@@ -2,14 +2,15 @@
 
 Main Branch is a growing collection of explorations in Christian living and
 learning through history, foundational texts, music and data. The project began as ChurchTree; the public site is **Main Branch** at
-**main-branch.com**. It is a static website, with no application server, database,
-or login required.
+**main-branch.com**. GitHub Pages serves the frontend; a Go service delivers
+selected content on demand. No database or login is required.
 
 ## What's here
 
 | Page | Route | Current experience |
 | --- | --- | --- |
 | Home | `/` | Tile-based inventory of the available explorations |
+| Prayer globe | `/prayer-globe/` | Spinning, zoomable globe of the 20 most populous countries and their largest cities; sourced briefings in World overview or Christian prayer mode ([maintainer notes](docs/prayer-globe.md)) |
 | Word Made Fire | `/word-made-fire/` | Black-and-orange song catalog, combined Bible-reference/style filters, one shared audio player and Suno source links |
 | Church History | `/church-history/` | Connected branch overview, compact lineage, vertical and horizontal timelines, search, sourced profiles, ancestry and successor navigation |
 | Church in China | `/china-history/` | Sourced chronology, 635-2024; Era navigator, reading chapters, timelines, search and evidence details |
@@ -116,7 +117,7 @@ Follow [AGENTS.md](AGENTS.md) and preserve other chats' unrelated working files.
 - The active GitHub `main` ruleset requires a PR and the **Build and test** check.
   It blocks force pushes and has no bypass actors.
 - PRs are checked but do not publish. Main builds publish only after all checks pass.
-- The deployment uploads exactly `dist/`, not the repository or a local server.
+- Pages receives `dist/`; the matching Go service is deployed separately.
 - Passing trusted same-repository PRs can merge automatically for now. The automation
   honors branch rules; it does not merge arbitrary public-fork PRs or drafts. Set
   repository variable `MAIN_BRANCH_AUTOMERGE=false` to pause it.

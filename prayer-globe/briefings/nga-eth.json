@@ -1,0 +1,1298 @@
+{
+  "researchedOn": "2026-12-10",
+  "sources": [
+    {
+      "id": "nigeria-irf-2023",
+      "title": "2023 Report on International Religious Freedom: Nigeria",
+      "publisher": "U.S. Department of State, Office of International Religious Freedom",
+      "url": "https://www.state.gov/reports/2023-report-on-international-religious-freedom/nigeria/",
+      "published": "2024-06-26",
+      "kind": "religious-freedom-report"
+    },
+    {
+      "id": "nigeria-opendoors-wwl-2026",
+      "title": "World Watch List 2026 â€“ country rankings",
+      "publisher": "Open Doors International",
+      "url": "https://www.opendoors.org/persecution/countries",
+      "published": "2026",
+      "kind": "religious-freedom-report"
+    },
+    {
+      "id": "nigeria-ndhs-2024",
+      "title": "Nigeria Demographic and Health Survey 2024 (Final Report FR395)",
+      "publisher": "National Population Commission (NPC) [Nigeria] and ICF (The DHS Program)",
+      "url": "https://www.dhsprogram.com/pubs/pdf/FR395/FR395.pdf",
+      "published": "2025",
+      "kind": "survey-research"
+    },
+    {
+      "id": "nigeria-pew-spirit-power-2006",
+      "title": "Spirit and Power â€“ A 10-Country Survey of Pentecostals",
+      "publisher": "Pew Research Center (Pew Forum on Religion & Public Life)",
+      "url": "https://www.pewresearch.org/religion/2006/10/05/spirit-and-power/",
+      "published": "2006-10-05",
+      "kind": "survey-research"
+    },
+    {
+      "id": "nigeria-reuters-plateau-2026",
+      "title": "Death toll from attacks in central Nigeria rises to 80, local official says (Reuters, via The Jerusalem Post)",
+      "publisher": "Reuters / The Jerusalem Post",
+      "url": "https://www.jpost.com/international/article-917296",
+      "published": "2026-12-06",
+      "kind": "news"
+    },
+    {
+      "id": "nigeria-guardian-nuncio-2026",
+      "title": "Pope urges Christians to unite against attacks, persecution in Nigeria",
+      "publisher": "The Guardian (Nigeria)",
+      "url": "https://guardian.ng/news/pope-urges-christians-to-unite-against-attacks-persecution-in-nigeria/",
+      "published": "2026-11-15",
+      "kind": "news"
+    },
+    {
+      "id": "nigeria-punch-bsn-2026",
+      "title": "Nigeria must embrace tech to achieve credible election â€“ BSN CEO (interview on the Bible Society of Nigeria at 60)",
+      "publisher": "The Punch",
+      "url": "https://punchng.com/nigeria-must-embrace-tech-to-achieve-credible-election-bsn-ceo/",
+      "published": "2026-02-19",
+      "kind": "news"
+    },
+    {
+      "id": "nigeria-unesco-sukur",
+      "title": "Sukur Cultural Landscape",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/938/",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "lagos-britannica",
+      "title": "Lagos | Nigeria, City, Population, & History",
+      "publisher": "Encyclopaedia Britannica",
+      "url": "https://www.britannica.com/place/Lagos-Nigeria",
+      "published": "2026-12-05",
+      "kind": "reference"
+    },
+    {
+      "id": "lagos-rccg-2026",
+      "title": "The Redeemed Christian Church of God â€“ official website (Holy Ghost Congress 2026; Let's Go A Fishing 2026)",
+      "publisher": "The Redeemed Christian Church of God",
+      "url": "https://www.rccg.org/",
+      "published": "2026-11",
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "lagos-guardian-fountain-2026",
+      "title": "Leadership crisis: Fountain of Life Church holds service under tight security",
+      "publisher": "The Guardian (Nigeria)",
+      "url": "https://guardian.ng/news/leadership-crisis-fountain-of-life-church-holds-service-under-tight-security/",
+      "published": "2026-11-22",
+      "kind": "news"
+    },
+    {
+      "id": "lagos-channels-collapse-2026",
+      "title": "One Dead, Three Rescued As Building Collapses In Lagos",
+      "publisher": "Channels Television",
+      "url": "https://www.channelstv.com/2026/10/23/just-in-one-dead-three-rescued-as-building-collapses-in-lagos/",
+      "published": "2026-10-23",
+      "kind": "news"
+    },
+    {
+      "id": "ethiopia-irf-2023",
+      "title": "2023 Report on International Religious Freedom: Ethiopia",
+      "publisher": "U.S. Department of State, Office of International Religious Freedom",
+      "url": "https://www.state.gov/reports/2023-report-on-international-religious-freedom/ethiopia/",
+      "published": "2024-06-26",
+      "kind": "religious-freedom-report"
+    },
+    {
+      "id": "ethiopia-census-2007-summary",
+      "title": "Summary and Statistical Report of the 2007 Population and Housing Census Results (archived copy)",
+      "publisher": "Federal Democratic Republic of Ethiopia, Population Census Commission / Central Statistical Agency",
+      "url": "http://web.archive.org/web/20121018043157/http://www.csa.gov.et/pdf/Cen2007_firstdraft.pdf",
+      "published": "2008-12",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "addis-census-2007-statistical",
+      "title": "The 2007 Population and Housing Census of Ethiopia: Statistical Report for Addis Ababa City Administration (archived copy)",
+      "publisher": "Central Statistical Agency of Ethiopia / Population Census Commission",
+      "url": "http://web.archive.org/web/20241118031733/http://www.statsethiopia.gov.et/wp-content/uploads/2019/06/Population-and-Housing-Census-2007-Addis_Ababa_Statistical.pdf",
+      "published": null,
+      "kind": "official-statistics"
+    },
+    {
+      "id": "ethiopia-dhs-2016",
+      "title": "Ethiopia Demographic and Health Survey 2016 (Final Report FR328)",
+      "publisher": "Central Statistical Agency (CSA) [Ethiopia] and ICF (The DHS Program)",
+      "url": "https://dhsprogram.com/pubs/pdf/FR328/FR328.pdf",
+      "published": "2017",
+      "kind": "survey-research"
+    },
+    {
+      "id": "ethiopia-ap-arsi-2026",
+      "title": "Attacks kill at least 60 Orthodox Christians in Ethiopia, church says (Associated Press, via ABC27)",
+      "publisher": "Associated Press",
+      "url": "https://www.abc27.com/international/ap-attacks-kill-at-least-60-orthodox-christians-in-ethiopia-church-says/",
+      "published": "2026-10-27",
+      "kind": "news"
+    },
+    {
+      "id": "ethiopia-unesco-lalibela",
+      "title": "Rock-Hewn Churches, Lalibela",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/18/",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "addis-ircaa-eecmy",
+      "title": "Ethiopian Evangelical Church Mekane Yesus (member profile)",
+      "publisher": "Inter-Religious Council of Addis Ababa",
+      "url": "https://ircaddisababa.org/eecmy/",
+      "published": null,
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "addis-vaticannews-paxromana-2026",
+      "title": "Catholic Student Leaders Gathered in Addis Ababa commit to work together to Reimagine Youth Leadership and Synodality in Africa",
+      "publisher": "Vatican News",
+      "url": "https://www.vaticannews.va/en/africa/news/2026-11/catholic-students-leaders-addis-ababa-pax-romana.html",
+      "published": "2026-11-06",
+      "kind": "news"
+    },
+    {
+      "id": "addis-borkena-demolition-2026",
+      "title": "Addis Ababa Demolition Wave Displaces Historic Hubs",
+      "publisher": "Borkena",
+      "url": "https://borkena.com/addis-ababa-demolition-wave-displaces-historic-hubs/",
+      "published": "2026-09-15",
+      "kind": "news"
+    },
+    {
+      "id": "addis-au-overview",
+      "title": "About the African Union â€“ Overview",
+      "publisher": "African Union",
+      "url": "https://au.int/en/overview",
+      "published": null,
+      "kind": "reference"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "nigeria",
+      "context": {
+        "summary": "Nigeria, Africa's most populous country, has a mainly Muslim north and a mainly Christian south, with religiously mixed Middle Belt states such as Plateau where disputes over land, ethnicity and religion overlap. Sharia courts operate alongside civil courts in 12 northern states, and because the census does not record religion, religious composition is known only from surveys.",
+        "sources": [
+          {
+            "sourceId": "nigeria-irf-2023",
+            "locator": "Executive Summary, paragraph 1 (sharia courts in 12 northern states); Section I. Religious Demography"
+          },
+          {
+            "sourceId": "nigeria-reuters-plateau-2026",
+            "locator": "paragraphs 1 and 4 (Plateau where the mainly Muslim north meets the largely Christian south)"
+          }
+        ]
+      },
+      "measures": [
+        {
+          "status": "reported",
+          "value": 48.1,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "scope": "place",
+          "uncertainty": "Model-based estimate from survey data; no census religion count exists.",
+          "note": "Reported second-hand via the State Department; Nigeria's census does not ask religion.",
+          "derivation": null,
+          "id": "nigeria-christian-pew",
+          "category": "christian",
+          "definition": "Christians (all traditions) in Pew Research Center's demographic estimate, as cited by the U.S. State Department",
+          "denominator": "total population (all ages)",
+          "geography": "Nigeria (national)",
+          "year": 2015,
+          "sources": [
+            {
+              "sourceId": "nigeria-irf-2023",
+              "locator": "Section I. Religious Demography, paragraph 1 ('According to the Pew Research Center, as of 2015 ... 48.1 percent Christian')"
+            }
+          ]
+        },
+        {
+          "status": "derived",
+          "value": 41.9,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "scope": "place",
+          "uncertainty": "Household sample survey; women 15-49 only (men 15-49: 7.6% Catholic + 33.2% other Christian = 40.8%).",
+          "note": "Not representative of all ages; differs from Pew's whole-population estimate of 48.1% for 2015.",
+          "derivation": "8.2 (Catholic) + 33.7 (Other Christian) = 41.9 percent of women 15-49, NDHS 2024, same table and denominator.",
+          "id": "nigeria-christian-ndhs-women",
+          "category": "christian",
+          "definition": "Women who reported their religion as 'Catholic' or 'Other Christian' in the NDHS 2024 respondent questionnaire",
+          "denominator": "women age 15-49 (weighted)",
+          "geography": "Nigeria (national)",
+          "year": 2024,
+          "sources": [
+            {
+              "sourceId": "nigeria-ndhs-2024",
+              "locator": "Table 3.1 Background characteristics of respondents, 'Religion' rows (women weighted percent)"
+            }
+          ]
+        },
+        {
+          "status": "reported",
+          "value": 8.2,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "scope": "place",
+          "uncertainty": "Sample survey; men 15-49 show 7.6%.",
+          "note": "The State Department separately cites a 2011 Pew estimate that Catholics are about 25% of Christians.",
+          "derivation": null,
+          "id": "nigeria-catholic-ndhs-women",
+          "category": "catholic",
+          "definition": "Women self-reporting religion as 'Catholic' in NDHS 2024",
+          "denominator": "women age 15-49 (weighted)",
+          "geography": "Nigeria (national)",
+          "year": 2024,
+          "sources": [
+            {
+              "sourceId": "nigeria-ndhs-2024",
+              "locator": "Table 3.1, Religion: Catholic (women 8.2; men 7.6)"
+            }
+          ]
+        },
+        {
+          "status": "reported",
+          "value": 33.7,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "scope": "place",
+          "uncertainty": null,
+          "note": "Not a Protestant figure: the category also includes African-instituted and other non-Catholic churches.",
+          "derivation": null,
+          "id": "nigeria-other-christian-ndhs-women",
+          "category": "other",
+          "definition": "Women self-reporting religion as 'Other Christian' (all non-Catholic Christians: Protestant, Pentecostal, African-instituted, etc.) in NDHS 2024",
+          "denominator": "women age 15-49 (weighted)",
+          "geography": "Nigeria (national)",
+          "year": 2024,
+          "sources": [
+            {
+              "sourceId": "nigeria-ndhs-2024",
+              "locator": "Table 3.1, Religion: Other Christian (women 33.7; men 33.2)"
+            }
+          ]
+        },
+        {
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "scope": "place",
+          "uncertainty": null,
+          "note": "Searched NDHS 2024, State Department IRF 2023 and Pew; no defensible population-level Protestant figure separate from 'other Christian' was found. CAN estimates mainline Protestants at roughly 25-30% of Christians.",
+          "derivation": null,
+          "id": "nigeria-protestant",
+          "category": "protestant",
+          "definition": "Protestant share of total population",
+          "denominator": "total population",
+          "geography": "Nigeria (national)",
+          "year": null,
+          "sources": [
+            {
+              "sourceId": "nigeria-ndhs-2024",
+              "locator": "Table 3.1 (only 'Catholic' and 'Other Christian' categories)"
+            },
+            {
+              "sourceId": "nigeria-irf-2023",
+              "locator": "Section I (CAN shares are of Christians, not of population)"
+            }
+          ]
+        },
+        {
+          "status": "reported",
+          "value": 30,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "scope": "place",
+          "uncertainty": "Approximate denominational estimate by a church body; method not published.",
+          "note": "Share of Christians only. Year is the report year; CAN's own reference date is not stated.",
+          "derivation": null,
+          "id": "nigeria-pentecostal-can",
+          "category": "pentecostal-charismatic",
+          "definition": "Pentecostals as estimated by the Christian Association of Nigeria (CAN), cited by the State Department",
+          "denominator": "Christian population (not total population)",
+          "geography": "Nigeria (national)",
+          "year": 2023,
+          "sources": [
+            {
+              "sourceId": "nigeria-irf-2023",
+              "locator": "Section I. Religious Demography ('According to CAN ... Pentecostals, approximately 30 percent')"
+            }
+          ]
+        },
+        {
+          "status": "reported",
+          "value": 60,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "scope": "place",
+          "uncertainty": "'Six-in-ten' is a rounded statement from a general-public survey.",
+          "note": "Old (2006) and denominated on Protestants only.",
+          "derivation": null,
+          "id": "nigeria-renewalist-pew-2006",
+          "category": "pentecostal-charismatic",
+          "definition": "Renewalists (pentecostals and charismatics combined) as classified by Pew's 2006 Spirit and Power survey",
+          "denominator": "Protestants (survey respondents)",
+          "geography": "Nigeria (national)",
+          "year": 2006,
+          "sources": [
+            {
+              "sourceId": "nigeria-pew-spirit-power-2006",
+              "locator": "Overview: 'In Nigeria, renewalists account for six-in-ten Protestants'"
+            }
+          ]
+        },
+        {
+          "status": "reported",
+          "value": 10,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "scope": "place",
+          "uncertainty": "Approximate church-body estimate.",
+          "note": "A denomination-family label, not a belief-based measure; no national survey of evangelical identity was found.",
+          "derivation": null,
+          "id": "nigeria-evangelical-can",
+          "category": "evangelical",
+          "definition": "'Evangelical Christians' as a denominational family (e.g., ECWA, Fellowship of Churches of Christ) in CAN's estimate cited by the State Department; distinct from Pentecostal and mainline groups",
+          "denominator": "Christian population (not total population)",
+          "geography": "Nigeria (national)",
+          "year": 2023,
+          "sources": [
+            {
+              "sourceId": "nigeria-irf-2023",
+              "locator": "Section I. Religious Demography ('evangelical Christians, including ... Evangelical Church Winning All Fellowship, approximately 10 percent')"
+            }
+          ]
+        },
+        {
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "scope": "place",
+          "uncertainty": null,
+          "note": "Searched Pew, NDHS 2024 and State Department reporting; no openly published national born-again percentage was located.",
+          "derivation": null,
+          "id": "nigeria-born-again",
+          "category": "born-again",
+          "definition": "Self-identified born-again Christians",
+          "denominator": "adults",
+          "geography": "Nigeria (national)",
+          "year": null,
+          "sources": [
+            {
+              "sourceId": "nigeria-pew-spirit-power-2006",
+              "locator": "Overview (reports renewalist shares, not born-again identity)"
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "nigeria-fact-1",
+          "category": "fact",
+          "title": "Sukur: Nigeria's first World Heritage site",
+          "summary": "Sukur, in Adamawa State near the Cameroon border, was inscribed on UNESCO's World Heritage List in 1999. UNESCO describes a chief's palace on a hill above villages, terraced fields with sacred symbols, and remains of a once-thriving iron industry.",
+          "prayerFocus": "Give thanks for the creativity of Nigeria's many peoples and ask for peace in the north-eastern border areas around Sukur.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 1999,
+          "sources": [
+            {
+              "sourceId": "nigeria-unesco-sukur",
+              "locator": "Description; Brief synthesis; 'Date of Inscription: 1999'"
+            }
+          ]
+        },
+        {
+          "id": "nigeria-church-1",
+          "category": "church",
+          "title": "A large, diverse church with strong Pentecostal growth",
+          "summary": "CAN estimates cited by the State Department put Pentecostals at roughly 30% of Nigerian Christians, mainline Protestants at 25-30%, evangelical bodies such as ECWA at about 10% and African-instituted Aladura churches at 5-10%; Pew estimated Catholics at about a quarter. Pew's 2006 survey found renewalists made up about six in ten Protestants.",
+          "prayerFocus": "Pray for unity, sound teaching and mature discipleship across Nigeria's many church traditions.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2023,
+          "sources": [
+            {
+              "sourceId": "nigeria-irf-2023",
+              "locator": "Section I. Religious Demography, Pew and CAN denominational estimates"
+            },
+            {
+              "sourceId": "nigeria-pew-spirit-power-2006",
+              "locator": "Overview, renewalists six-in-ten Protestants"
+            }
+          ]
+        },
+        {
+          "id": "nigeria-church-2",
+          "category": "church",
+          "title": "Scripture in Nigerian languages",
+          "summary": "The Bible Society of Nigeria said in February 2026 that full Bibles exist in 27 Nigerian languages, New Testaments in more than 60 and portions in over 100, with about 10-11 translations under way. It also reported sign-language and Braille Scripture, and trauma-healing and relief programmes for displaced people.",
+          "prayerFocus": "Pray for translators working on the remaining languages and for Scripture to reach deaf, blind and displaced Nigerians.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "nigeria-punch-bsn-2026",
+              "locator": "Answer to first question (translation milestones, sign language, Braille, IDP and trauma-healing programmes)"
+            }
+          ]
+        },
+        {
+          "id": "nigeria-current-1",
+          "category": "current",
+          "title": "Attacks in Plateau State leave about 80 dead",
+          "summary": "Reuters reported on 6 December 2026 that attacks on two communities in Barkin Ladi, Plateau State, had killed about 80 people, citing a local government chair and a youth group. Officials blamed armed kidnapping gangs; the local chair said most victims were Christians. Reuters describes recurrent violence in the state fuelled by disputes over land, ethnicity and religion.",
+          "prayerFocus": "Pray for bereaved families in Barkin Ladi, for the wounded and missing, and for justice and lasting security.",
+          "scope": "place",
+          "eventDate": "2026-12-06",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "nigeria-reuters-plateau-2026",
+              "locator": "paragraphs 1-6"
+            }
+          ]
+        },
+        {
+          "id": "nigeria-current-2",
+          "category": "current",
+          "title": "Papal nuncio urges coordinated response to attacks",
+          "summary": "At a conference in Owerri reported on 15 November 2026, the papal nuncio, speaking for Pope Leo XIV, said violent attacks affecting Christians had increased over two decades and described barriers to land for places of worship in parts of the north. He warned against politicising the issue and acknowledged that people of other faiths also suffer from insecurity.",
+          "prayerFocus": "Pray for church leaders to respond with unity and wisdom, seeking protection for all victims without deepening division.",
+          "scope": "place",
+          "eventDate": "2026-11-15",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "nigeria-guardian-nuncio-2026",
+              "locator": "paragraphs 1-4"
+            }
+          ]
+        },
+        {
+          "id": "nigeria-freedom-1",
+          "category": "freedom",
+          "title": "Open Doors ranks Nigeria 7th on its 2026 list",
+          "summary": "Open Doors' World Watch List 2026 places Nigeria 7th, with a score of 89/100, among countries where it assesses Christians face the most severe persecution. The State Department's 2023 report records attacks by armed groups on churches and mosques; Reuters reports the U.S. designated Nigeria a 'country of particular concern', which Nigeria rejected as based on faulty data.",
+          "prayerFocus": "Pray for protection of vulnerable communities of every faith and for fair, effective government responses.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "nigeria-opendoors-wwl-2026",
+              "locator": "WWL 2026 rankings list, '07 Nigeria WWL Score 89'"
+            },
+            {
+              "sourceId": "nigeria-irf-2023",
+              "locator": "Executive Summary; passage on Global Terrorism Index (terrorist groups attacked churches and mosques)"
+            },
+            {
+              "sourceId": "nigeria-reuters-plateau-2026",
+              "locator": "final two paragraphs (CPC designation and Nigeria's response)"
+            }
+          ]
+        },
+        {
+          "id": "nigeria-society-1",
+          "category": "society",
+          "title": "About one in nine children dies before age five",
+          "summary": "The 2024 Nigeria Demographic and Health Survey estimated under-five mortality at 110 deaths per 1,000 live births for the five years before the survey, down from 132 in the 2018 survey. Neonatal deaths account for nearly two-thirds of infant deaths.",
+          "prayerFocus": "Pray for mothers and newborns, for health workers, and for churches serving families in under-resourced areas.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2024,
+          "sources": [
+            {
+              "sourceId": "nigeria-ndhs-2024",
+              "locator": "Chapter 8 Infant and Child Mortality, Key Findings and section 8.1 (Table 8.1)"
+            }
+          ]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "Reuters (6 Dec 2026) on Plateau attacks and The Guardian Nigeria (15 Nov 2026) on the papal nuncio's remarks, both inside the window."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "lagos",
+      "context": {
+        "summary": "Lagos, spread across islands, sandbars and lagoons, was Nigeria's federal capital until December 1991 and remains its commercial centre and a magnet for migrants. Rapid growth has brought overcrowding and congestion. Christianity is the majority faith in the South West, and Lagos also has a significant Muslim population.",
+        "sources": [
+          {
+            "sourceId": "lagos-britannica",
+            "locator": "introduction and landscape/history passages (islands and lagoons; capital until 1991; overcrowding)"
+          },
+          {
+            "sourceId": "nigeria-irf-2023",
+            "locator": "Section I. Religious Demography ('Christianity is the dominant religion in the South West, including Lagos ...')"
+          }
+        ]
+      },
+      "measures": [
+        {
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "scope": "place",
+          "uncertainty": null,
+          "note": "Nigeria's census has no religion question. NDHS 2024 tabulates religion nationally (Table 3.1); no Lagos-level religion table was found. State Department reporting is qualitative. Secondary web claims (e.g., '83% Christian') could not be traced to a primary source and are not used.",
+          "derivation": null,
+          "id": "lagos-christian",
+          "category": "christian",
+          "definition": "Christian share of residents of the Lagos urban area",
+          "denominator": "total population",
+          "geography": "Lagos urban area / Lagos State",
+          "year": null,
+          "sources": [
+            {
+              "sourceId": "nigeria-ndhs-2024",
+              "locator": "Table 3.1 (religion tabulated nationally)"
+            },
+            {
+              "sourceId": "nigeria-irf-2023",
+              "locator": "Section I (qualitative statement only)"
+            }
+          ]
+        },
+        {
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "scope": "place",
+          "uncertainty": null,
+          "note": "No municipal census or survey with Protestant, evangelical or Pentecostal shares for Lagos was found in NDHS, Pew or State Department sources.",
+          "derivation": null,
+          "id": "lagos-protestant",
+          "category": "protestant",
+          "definition": "Protestant/evangelical/Pentecostal share of Lagos residents",
+          "denominator": "total population",
+          "geography": "Lagos urban area",
+          "year": null,
+          "sources": []
+        }
+      ],
+      "items": [
+        {
+          "id": "lagos-fact-1",
+          "category": "fact",
+          "title": "A lagoon city that was Nigeria's capital until 1991",
+          "summary": "Lagos is built across islands, sandbars and lagoons on the Atlantic coast. It was the federal capital until December 1991, when Abuja replaced it partly because of congestion in Lagos, but it remains Nigeria's main commercial and port city.",
+          "prayerFocus": "Give thanks for the energy and enterprise of Lagos and pray for newcomers seeking work, housing and community.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 1991,
+          "sources": [
+            {
+              "sourceId": "lagos-britannica",
+              "locator": "introduction; history passage on the move to Abuja"
+            }
+          ]
+        },
+        {
+          "id": "lagos-church-1",
+          "category": "church",
+          "title": "Christian-majority city and home of major church movements",
+          "summary": "The State Department notes Christianity is dominant in the South West, including Lagos, alongside significant Muslim communities. The Redeemed Christian Church of God, which reports more than 50,000 parishes worldwide, is holding its Holy Ghost Congress from 7 to 12 December 2026 at Redemption City on the Lagos-Ibadan Expressway, just outside Lagos State in Ogun State.",
+          "prayerFocus": "Pray that large gatherings and megachurches produce lasting discipleship and practical love in Lagos neighbourhoods.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "nigeria-irf-2023",
+              "locator": "Section I. Religious Demography, South West/Lagos sentence"
+            },
+            {
+              "sourceId": "lagos-rccg-2026",
+              "locator": "'Two gatherings this December' and 'Holy Ghost Congress 2026' programme; membership statistics banner"
+            }
+          ]
+        },
+        {
+          "id": "lagos-church-2",
+          "category": "church",
+          "title": "Christmas-week evangelism outreach announced",
+          "summary": "RCCG has announced a 22-27 December 2026 evangelism outreach, 'Let's Go A Fishing', to involve all its parishes, areas and regions. The church describes its aim as planting congregations within five minutes of every home.",
+          "prayerFocus": "Pray for respectful, compassionate witness by Lagos congregations and for new believers to be welcomed and taught.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "lagos-rccg-2026",
+              "locator": "'Let's Go A Fishing' programme box; 'Who we are' section"
+            }
+          ]
+        },
+        {
+          "id": "lagos-current-1",
+          "category": "current",
+          "title": "Leadership dispute at a prominent Lagos church reaches court",
+          "summary": "A leadership dispute at Fountain of Life Church in Ilupeju became public on 17 November 2026, when a group of trustees said they no longer recognised the senior pastor. A Lagos High Court issued interim orders the next day, the pastor challenged the trustees' resolutions at the Federal High Court, and the 22 November service took place under heavy police presence.",
+          "prayerFocus": "Pray for a just and peaceful resolution, healing among members and integrity in church governance.",
+          "scope": "place",
+          "eventDate": "2026-11-22",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "lagos-guardian-fountain-2026",
+              "locator": "opening paragraphs and paragraphs on the 17-18 November actions and court cases"
+            }
+          ]
+        },
+        {
+          "id": "lagos-current-2",
+          "category": "current",
+          "title": "Another fatal building collapse in Lagos",
+          "summary": "A building collapsed in Fadeyi on 23 October 2026, killing one person and injuring three, according to the state emergency agency LASEMA. Channels Television noted earlier collapses in Alimosho in September and Amuwo-Odofin in June, where at least nine people died.",
+          "prayerFocus": "Pray for safe housing, honest enforcement of building rules and comfort for affected families.",
+          "scope": "place",
+          "eventDate": "2026-10-23",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "lagos-channels-collapse-2026",
+              "locator": "paragraphs 1-6"
+            }
+          ]
+        },
+        {
+          "id": "lagos-society-1",
+          "category": "society",
+          "title": "Nigeria's wealthiest state, under strain from rapid growth",
+          "summary": "The 2024 NDHS found 86% of households in Lagos State in the national highest wealth quintile, far above other states. Britannica notes the city's growth has brought overcrowding and heavy traffic congestion.",
+          "prayerFocus": "Pray for residents of informal settlements and for churches serving the urban poor with dignity.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2024,
+          "sources": [
+            {
+              "sourceId": "nigeria-ndhs-2024",
+              "locator": "Section 2.2 Household Wealth (Lagos 86% in highest quintile)"
+            },
+            {
+              "sourceId": "lagos-britannica",
+              "locator": "history passage on overcrowding and congestion"
+            }
+          ]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "The Guardian Nigeria (22 Nov 2026) on the Fountain of Life dispute; Channels Television (23 Oct 2026) on a building collapse; RCCG announcements of December 2026 events."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "ethiopia",
+      "context": {
+        "summary": "Ethiopia has one of the world's oldest Christian traditions, centred on the Ethiopian Orthodox Tewahedo Church, alongside a large Muslim population and fast-growing Protestant (P'ent'ay) churches. Armed conflict in Oromia and other regions, and an armed alliance against the federal government formed in September 2026, shape daily life for many communities.",
+        "sources": [
+          {
+            "sourceId": "ethiopia-census-2007-summary",
+            "locator": "Section 2.4 Religious Composition, Table 2.3"
+          },
+          {
+            "sourceId": "ethiopia-irf-2023",
+            "locator": "Section I. Religious Demography"
+          },
+          {
+            "sourceId": "ethiopia-ap-arsi-2026",
+            "locator": "paragraphs on the OLA conflict and the alliance formed in September"
+          }
+        ]
+      },
+      "measures": [
+        {
+          "status": "reported",
+          "value": 43.5,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "scope": "place",
+          "uncertainty": null,
+          "note": "Most recent census; the State Department notes observers believe Protestant and Muslim shares have grown since.",
+          "derivation": null,
+          "id": "ethiopia-orthodox",
+          "category": "orthodox",
+          "definition": "Census religion category 'Orthodox' (Tewahido and related) in the 2007 census",
+          "denominator": "total population (all ages)",
+          "geography": "Ethiopia (national)",
+          "year": 2007,
+          "sources": [
+            {
+              "sourceId": "ethiopia-census-2007-summary",
+              "locator": "Table 2.3, Country total, Orthodox 32,138,126 (43.5%)"
+            }
+          ]
+        },
+        {
+          "status": "reported",
+          "value": 18.6,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "scope": "place",
+          "uncertainty": null,
+          "note": null,
+          "derivation": null,
+          "id": "ethiopia-protestant",
+          "category": "protestant",
+          "definition": "Census category 'Protestant' (includes Pentecostal, Lutheran/Mekane Yesus, Kale Hiwot, Mulu Wengel, Adventist, Baptist, etc.)",
+          "denominator": "total population (all ages)",
+          "geography": "Ethiopia (national)",
+          "year": 2007,
+          "sources": [
+            {
+              "sourceId": "ethiopia-census-2007-summary",
+              "locator": "Table 2.3, Country total, Protestant 13,746,787 (18.6%)"
+            },
+            {
+              "sourceId": "addis-census-2007-statistical",
+              "locator": "Chapter III, definition of religion categories"
+            }
+          ]
+        },
+        {
+          "status": "reported",
+          "value": 0.7,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "scope": "place",
+          "uncertainty": null,
+          "note": null,
+          "derivation": null,
+          "id": "ethiopia-catholic",
+          "category": "catholic",
+          "definition": "Census religion category 'Catholic'",
+          "denominator": "total population (all ages)",
+          "geography": "Ethiopia (national)",
+          "year": 2007,
+          "sources": [
+            {
+              "sourceId": "ethiopia-census-2007-summary",
+              "locator": "Table 2.3, Country total, Catholic 536,827 (0.7%)"
+            }
+          ]
+        },
+        {
+          "status": "derived",
+          "value": 62.8,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "scope": "place",
+          "uncertainty": null,
+          "note": "Excludes any Christians counted under 'Others' (0.6%).",
+          "derivation": "(32,138,126 + 13,746,787 + 536,827) / 73,918,505 = 46,421,740 / 73,918,505 = 62.8%",
+          "id": "ethiopia-christian",
+          "category": "christian",
+          "definition": "Sum of census categories Orthodox, Protestant and Catholic",
+          "denominator": "total population (all ages)",
+          "geography": "Ethiopia (national)",
+          "year": 2007,
+          "sources": [
+            {
+              "sourceId": "ethiopia-census-2007-summary",
+              "locator": "Table 2.3, Country total"
+            }
+          ]
+        },
+        {
+          "status": "reported",
+          "value": 23.4,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "scope": "place",
+          "uncertainty": "Sample survey of women 15-49; not directly comparable with the all-ages census.",
+          "note": "Consistent with Protestant growth since 2007, but uses a different denominator.",
+          "derivation": null,
+          "id": "ethiopia-protestant-dhs-women",
+          "category": "protestant",
+          "definition": "Women self-reporting religion as 'Protestant' in EDHS 2016",
+          "denominator": "women age 15-49 (weighted)",
+          "geography": "Ethiopia (national)",
+          "year": 2016,
+          "sources": [
+            {
+              "sourceId": "ethiopia-dhs-2016",
+              "locator": "Table 3.1 Background characteristics of respondents, Religion (women: Orthodox 43.3, Catholic 0.8, Protestant 23.4, Muslim 31.2)"
+            }
+          ]
+        },
+        {
+          "status": "derived",
+          "value": 67.5,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "scope": "place",
+          "uncertainty": null,
+          "note": null,
+          "derivation": "43.3 (Orthodox) + 0.8 (Catholic) + 23.4 (Protestant) = 67.5 percent of women 15-49, same table.",
+          "id": "ethiopia-christian-dhs-women",
+          "category": "christian",
+          "definition": "Women reporting Orthodox, Catholic or Protestant religion in EDHS 2016",
+          "denominator": "women age 15-49 (weighted)",
+          "geography": "Ethiopia (national)",
+          "year": 2016,
+          "sources": [
+            {
+              "sourceId": "ethiopia-dhs-2016",
+              "locator": "Table 3.1, Religion rows (women)"
+            }
+          ]
+        },
+        {
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "scope": "place",
+          "uncertainty": null,
+          "note": "No separate evangelical measure exists; the census 'Protestant' category (P'ent'ay) is the closest proxy and is recorded under protestant. The State Department's 'evangelical and Pentecostal' wording describes that same census figure.",
+          "derivation": null,
+          "id": "ethiopia-evangelical",
+          "category": "evangelical",
+          "definition": "Evangelical share (separate from the census 'Protestant' category)",
+          "denominator": "total population",
+          "geography": "Ethiopia (national)",
+          "year": null,
+          "sources": [
+            {
+              "sourceId": "ethiopia-irf-2023",
+              "locator": "Section I (describes the ~19% census group as 'evangelical Christian and Pentecostal groups')"
+            },
+            {
+              "sourceId": "ethiopia-census-2007-summary",
+              "locator": "Table 2.3"
+            }
+          ]
+        },
+        {
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "scope": "place",
+          "uncertainty": null,
+          "note": "The census merges Pentecostal churches into 'Protestant'; no national Pentecostal-specific survey figure was found.",
+          "derivation": null,
+          "id": "ethiopia-pentecostal",
+          "category": "pentecostal-charismatic",
+          "definition": "Pentecostal/charismatic share",
+          "denominator": "total population",
+          "geography": "Ethiopia (national)",
+          "year": null,
+          "sources": [
+            {
+              "sourceId": "addis-census-2007-statistical",
+              "locator": "Chapter III: Pentecostal churches classified under Protestant"
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "ethiopia-fact-1",
+          "category": "fact",
+          "title": "Lalibela's rock-hewn churches",
+          "summary": "UNESCO lists the 11 medieval monolithic churches of Lalibela, carved from rock in the 13th century as a 'New Jerusalem', as a World Heritage site. They remain an active place of pilgrimage.",
+          "prayerFocus": "Give thanks for Ethiopia's ancient Christian heritage and pray that it nurtures living faith today.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "ethiopia-unesco-lalibela",
+              "locator": "Description"
+            }
+          ]
+        },
+        {
+          "id": "ethiopia-church-1",
+          "category": "church",
+          "title": "Rapid growth of Protestant (P'ent'ay) churches",
+          "summary": "Protestants were 18.6% of Ethiopians in the 2007 census; the 2016 DHS, which measures a different group (women aged 15-49), found 23.4%. The Ethiopian Evangelical Church Mekane Yesus alone reports about 11 million members and combines evangelism with development work across some 40 synods.",
+          "prayerFocus": "Pray for leaders, theological training and deep discipleship to keep pace with church growth.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2016,
+          "sources": [
+            {
+              "sourceId": "ethiopia-census-2007-summary",
+              "locator": "Table 2.3"
+            },
+            {
+              "sourceId": "ethiopia-dhs-2016",
+              "locator": "Table 3.1"
+            },
+            {
+              "sourceId": "addis-ircaa-eecmy",
+              "locator": "'About EECMY', paragraph 2"
+            }
+          ]
+        },
+        {
+          "id": "ethiopia-church-2",
+          "category": "church",
+          "title": "Orthodox Church came through a 2023 split",
+          "summary": "In January 2023 a group broke from the Ethiopian Orthodox Tewahedo Church to form a separate Oromia synod; disputes over church property followed, including a deadly police shooting at a church in Shashemene. The State Department reports that a settlement was negotiated in February 2023.",
+          "prayerFocus": "Pray for unity, reconciliation and faithful pastoral care in the Orthodox Church across language and ethnic lines.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2023,
+          "sources": [
+            {
+              "sourceId": "ethiopia-irf-2023",
+              "locator": "Executive Summary, paragraph 2"
+            }
+          ]
+        },
+        {
+          "id": "ethiopia-current-1",
+          "category": "current",
+          "title": "Orthodox Church reports about 60 killed in Arsi Zone",
+          "summary": "The Orthodox Church's Holy Synod said 14 people were killed in Merti district on 20 October 2026 and 46 in Shirka district on 24 October, both in Oromia's Arsi Zone, AP reported on 27 October. The regional government blamed the Oromo Liberation Army, which could not be reached; rights monitors have documented abuses by both rebels and government forces.",
+          "prayerFocus": "Pray for the bereaved and displaced in Arsi, for protection of civilians of every faith and for justice.",
+          "scope": "place",
+          "eventDate": "2026-10-27",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "ethiopia-ap-arsi-2026",
+              "locator": "paragraphs 1-12"
+            }
+          ]
+        },
+        {
+          "id": "ethiopia-freedom-1",
+          "category": "freedom",
+          "title": "Open Doors ranks Ethiopia 36th",
+          "summary": "Open Doors' World Watch List 2026 ranks Ethiopia 36th. The constitution establishes a secular state and freedom of religion; the State Department's 2023 report documented both attacks on Orthodox clergy and demolitions of mosques in Oromia.",
+          "prayerFocus": "Pray for religious freedom to be respected for all communities and for peaceful relations among them.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "nigeria-opendoors-wwl-2026",
+              "locator": "WWL 2026 rankings list, '36 Ethiopia'"
+            },
+            {
+              "sourceId": "ethiopia-irf-2023",
+              "locator": "Executive Summary, paragraphs 1-3"
+            }
+          ]
+        },
+        {
+          "id": "ethiopia-society-1",
+          "category": "society",
+          "title": "Conflict in Oromia and a new armed alliance",
+          "summary": "Oromia, home to about 40 million people, has seen fighting between government forces and the OLA since 2018, with civilians facing killings, extortion and kidnapping. In September 2026 seven armed groups, including the OLA, the TPLF and an Amhara Fano movement, formed an alliance seeking to remove the federal government, AP reported.",
+          "prayerFocus": "Pray for peace efforts, protection of civilians and relief for displaced families.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "ethiopia-ap-arsi-2026",
+              "locator": "paragraphs on the OLA, the September alliance and Oromia's conflict"
+            }
+          ]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "AP (27 Oct 2026) on the Arsi Zone killings reported by the Orthodox Holy Synod; the same report covers the September 2026 armed alliance."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "addis-ababa",
+      "context": {
+        "summary": "Addis Ababa, Ethiopia's capital and seat of the African Union, is a predominantly Orthodox Christian city with sizeable Muslim and Protestant communities. Large urban renewal and corridor projects have reshaped central neighbourhoods and displaced many residents and traders.",
+        "sources": [
+          {
+            "sourceId": "addis-census-2007-statistical",
+            "locator": "Table 3.4 Population by Religion and Sex: 2007"
+          },
+          {
+            "sourceId": "addis-au-overview",
+            "locator": "History paragraph and contact address"
+          },
+          {
+            "sourceId": "addis-borkena-demolition-2026",
+            "locator": "paragraphs 1-5"
+          }
+        ]
+      },
+      "measures": [
+        {
+          "status": "derived",
+          "value": 74.7,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "scope": "place",
+          "uncertainty": null,
+          "note": null,
+          "derivation": "2,045,445 Orthodox / 2,739,551 total = 74.7%",
+          "id": "addis-orthodox",
+          "category": "orthodox",
+          "definition": "Census category 'Orthodox' (2007 census)",
+          "denominator": "total population (all ages), Addis Ababa City Administration",
+          "geography": "Addis Ababa City Administration",
+          "year": 2007,
+          "sources": [
+            {
+              "sourceId": "addis-census-2007-statistical",
+              "locator": "Table 3.4, Addis Ababa City Administration, Both Sexes"
+            }
+          ]
+        },
+        {
+          "status": "derived",
+          "value": 7.8,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "scope": "place",
+          "uncertainty": null,
+          "note": "Likely grown since 2007; no newer city figure found.",
+          "derivation": "212,907 Protestant / 2,739,551 total = 7.8%",
+          "id": "addis-protestant",
+          "category": "protestant",
+          "definition": "Census category 'Protestant' (includes Pentecostal, Lutheran/Mekane Yesus, Kale Hiwot, Mulu Wengel, etc.)",
+          "denominator": "total population (all ages), Addis Ababa City Administration",
+          "geography": "Addis Ababa City Administration",
+          "year": 2007,
+          "sources": [
+            {
+              "sourceId": "addis-census-2007-statistical",
+              "locator": "Table 3.4 Both Sexes; Chapter III definitions"
+            }
+          ]
+        },
+        {
+          "status": "derived",
+          "value": 0.5,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "scope": "place",
+          "uncertainty": null,
+          "note": null,
+          "derivation": "13,202 Catholic / 2,739,551 total = 0.5%",
+          "id": "addis-catholic",
+          "category": "catholic",
+          "definition": "Census category 'Catholic'",
+          "denominator": "total population (all ages), Addis Ababa City Administration",
+          "geography": "Addis Ababa City Administration",
+          "year": 2007,
+          "sources": [
+            {
+              "sourceId": "addis-census-2007-statistical",
+              "locator": "Table 3.4 Both Sexes"
+            }
+          ]
+        },
+        {
+          "status": "derived",
+          "value": 82.9,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "scope": "place",
+          "uncertainty": null,
+          "note": null,
+          "derivation": "(2,045,445 + 212,907 + 13,202) / 2,739,551 = 2,271,554 / 2,739,551 = 82.9%",
+          "id": "addis-christian",
+          "category": "christian",
+          "definition": "Sum of census categories Orthodox, Protestant and Catholic",
+          "denominator": "total population (all ages), Addis Ababa City Administration",
+          "geography": "Addis Ababa City Administration",
+          "year": 2007,
+          "sources": [
+            {
+              "sourceId": "addis-census-2007-statistical",
+              "locator": "Table 3.4 Both Sexes"
+            }
+          ]
+        },
+        {
+          "status": "derived",
+          "value": 2271554,
+          "low": null,
+          "high": null,
+          "unit": "people",
+          "scope": "place",
+          "uncertainty": null,
+          "note": null,
+          "derivation": "2,045,445 + 212,907 + 13,202 = 2,271,554",
+          "id": "addis-christian-count",
+          "category": "christian",
+          "definition": "Persons in census categories Orthodox, Protestant and Catholic",
+          "denominator": "count of residents (all ages)",
+          "geography": "Addis Ababa City Administration",
+          "year": 2007,
+          "sources": [
+            {
+              "sourceId": "addis-census-2007-statistical",
+              "locator": "Table 3.4 Both Sexes"
+            }
+          ]
+        },
+        {
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "scope": "place",
+          "uncertainty": null,
+          "note": "The census has no evangelical category; Protestant (7.8% in 2007) is the closest proxy. No newer city survey found. EECMY reports over 750,000 members in its two synods covering Addis Ababa and surrounding areas, which cannot be converted into a city percentage.",
+          "derivation": null,
+          "id": "addis-evangelical",
+          "category": "evangelical",
+          "definition": "Evangelical share of city residents",
+          "denominator": "total population",
+          "geography": "Addis Ababa",
+          "year": null,
+          "sources": [
+            {
+              "sourceId": "addis-census-2007-statistical",
+              "locator": "Table 3.4 (only Orthodox/Protestant/Catholic categories)"
+            },
+            {
+              "sourceId": "addis-ircaa-eecmy",
+              "locator": "membership statement (not a city-only population share)"
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "addis-fact-1",
+          "category": "fact",
+          "title": "Birthplace of the Organisation of African Unity",
+          "summary": "In May 1963 leaders of 32 independent African states met in Addis Ababa to sign the charter founding the Organisation of African Unity. Its successor, the African Union, is headquartered in the city.",
+          "prayerFocus": "Pray for leaders who meet in Addis Ababa to pursue peace and justice across Africa.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 1963,
+          "sources": [
+            {
+              "sourceId": "addis-au-overview",
+              "locator": "'History' paragraph; contact address"
+            }
+          ]
+        },
+        {
+          "id": "addis-church-1",
+          "category": "church",
+          "title": "Mekane Yesus synods active across the capital",
+          "summary": "The Ethiopian Evangelical Church Mekane Yesus, named after its first Addis Ababa congregation, runs two synods in the city with 84 congregations and preaching stations and over 750,000 members including surrounding areas. They report 55 development projects in livelihoods, health, education and humanitarian response.",
+          "prayerFocus": "Pray for urban congregations to grow in discipleship and to serve the poor and displaced in the city.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "addis-ircaa-eecmy",
+              "locator": "'About EECMY', paragraphs 2-6"
+            }
+          ]
+        },
+        {
+          "id": "addis-church-2",
+          "category": "church",
+          "title": "Catholic student leaders from 25 countries meet in the capital",
+          "summary": "The Pan-African Assembly of the International Movement of Catholic Students (Pax Romana) met in Addis Ababa from 24 to 31 October 2026, with about 75 delegates from more than 25 countries. Speakers urged students toward ethical leadership and peace-building on university campuses.",
+          "prayerFocus": "Pray for Christian students and university chaplains in Addis Ababa to be faithful witnesses and peacemakers.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "addis-vaticannews-paxromana-2026",
+              "locator": "paragraphs 1-2"
+            }
+          ]
+        },
+        {
+          "id": "addis-current-1",
+          "category": "current",
+          "title": "New demolition wave in central neighbourhoods",
+          "summary": "Borkena reported on 15 September 2026 that residents and traders in several central districts, including historic markets, had received verbal notices to vacate for private redevelopment, with temporary shelter promised to low-income tenants. City officials say the renewal programme upgrades infrastructure; residents and preservationists have raised concerns about displacement, compensation and heritage.",
+          "prayerFocus": "Pray for displaced families and traders to receive fair treatment, secure housing and livelihoods.",
+          "scope": "place",
+          "eventDate": "2026-09-15",
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "addis-borkena-demolition-2026",
+              "locator": "paragraphs 1-6"
+            }
+          ]
+        },
+        {
+          "id": "addis-freedom-1",
+          "category": "freedom",
+          "title": "Religious tensions surfaced in the capital in 2023",
+          "summary": "The State Department reported that in February 2023 security forces prevented worshippers from entering some Orthodox churches in Addis Ababa during the church dispute, and that mid-2023 protests over mosque demolitions at the Anwar Grand Mosque led to injuries and more than 140 arrests.",
+          "prayerFocus": "Pray for mutual respect among Addis Ababa's faith communities and for authorities to protect worship for all.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2023,
+          "sources": [
+            {
+              "sourceId": "ethiopia-irf-2023",
+              "locator": "Section II, Government Practices (February church access; May-June Anwar Mosque protests)"
+            }
+          ]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "Borkena (15 Sep 2026) on demolitions; Vatican News (6 Nov 2026) on the Catholic students' assembly held 24-31 Oct 2026."
+      },
+      "reviewedOn": "2026-12-10"
+    }
+  ],
+  "coverage": "Nigeria has no census religion data: the Christian share is given as Pew's 2015 estimate (48.1%, via the State Department) and a derived NDHS 2024 figure for women 15-49 (41.9%); Pentecostal and 'evangelical' (denominational family) figures are CAN estimates of shares of Christians only, and no born-again or population-level Protestant figure was found. Ethiopia's figures come from the 2007 census (Orthodox 43.5%, Protestant 18.6%, Catholic 0.7%) and EDHS 2016 (women 15-49); evangelical and Pentecostal are unavailable as separate measures because the census merges them into 'Protestant'. Addis Ababa figures are derived from 2007 census Table 3.4; Lagos has no defensible city-level religion statistics. Ethiopian census data are nearly two decades old."
+}

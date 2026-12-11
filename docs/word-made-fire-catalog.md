@@ -76,17 +76,32 @@ keyboard focus and playback. Commit source inputs and builders, not `dist/`.
 
 ## Optional videos
 
-Audio remains the default. `word-made-fire/videos.json` is a separate, initially
-empty editorial list: do not add rough studies, placeholder cloud URLs or
+Audio remains the default. `word-made-fire/videos.json` is a separate
+editorial list: do not add rough studies, placeholder cloud URLs or
 unapproved media. Each entry adds one secondary Watch control to its song.
 Songs without an entry keep their existing audio-only controls.
+
+The six selected previews are 30-second passage/chorus excerpts, with lyric
+captions, from Heart of Flesh, Seek the Peace, Sow in Peace, Nothing Lacking,
+I Am Making Everything New and Worthy Is the Lamb (UUID ending `00b1ab22ca14`).
+They retain the recording's speed and use digest-pinned public MP4s and posters.
+The earlier 15-second studies remain inactive; their retained media objects are
+not production availability. Their local review demo is not the production
+catalog.
+
+The current revision groups each title and numeric Scripture reference into one
+two-line header with matching typography. Phrase-level captions were rechecked
+with local speech-model evidence; sustained-note boundaries remain approximate.
+This is not a claim of human listening review or exact karaoke synchronization.
+Replacements retain the same source-audio offsets and encoded audio packets;
+older media objects remain preserved but inactive.
 
 An entry has these fields:
 
 | Field | Required value |
 | --- | --- |
 | `songId` | Existing recording UUID; at most one video per song |
-| `kind` | `preview` for an excerpt, including 15-second clips; `full` only for the entire recording |
+| `kind` | `preview` for an excerpt; `full` only for the entire recording |
 | `src` | Actual public HTTPS MP4 URL under this song's existing bucket directory |
 | `poster` | Actual public HTTPS JPEG or WebP URL under the same directory |
 | `durationSeconds` | Measured positive duration, including fractional seconds |

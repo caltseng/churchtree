@@ -157,6 +157,7 @@ for (const script of [
   'westminster/build.cjs',
   'westminster/build-catechisms.cjs',
   'us-denominations/build.cjs',
+  'prayer-globe/build.cjs',
 ]) {
   fs.mkdirSync(path.dirname(path.join(fixtures, script)), { recursive: true });
   fs.writeFileSync(path.join(fixtures, script), '');

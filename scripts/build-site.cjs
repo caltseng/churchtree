@@ -14,6 +14,7 @@ for (const script of [
   'westminster/build-catechisms.cjs',
   'us-denominations/build.cjs',
   'country-history/build.cjs',
+  'prayer-globe/build.cjs',
 ]) {
   const result = spawnSync(process.execPath, [path.join(repo, script)], { stdio: 'inherit' });
   if (result.status !== 0) throw new Error('Page build failed: ' + script);
