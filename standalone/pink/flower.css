@@ -1,0 +1,120 @@
+.flower-explorer {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 48px;
+  margin-top: 40px;
+}
+
+.flower-selector { min-width: 0; }
+.flower-stage { position: relative; padding-bottom: 60px; }
+.flower-bloom { position: relative; width: 100%; aspect-ratio: 1; isolation: isolate; }
+.flower-stem { position: absolute; width: 44%; height: 45%; bottom: 0; left: 28%; }
+
+.flower-petal {
+  --angle: 0deg;
+  position: absolute;
+  left: 32%;
+  top: 2%;
+  width: 36%;
+  height: 48%;
+  padding: 0;
+  background: var(--pink-light);
+  color: var(--wine);
+  border: 1px solid var(--wine);
+  border-radius: 50% 50% 45% 45%;
+  clip-path: ellipse(50% 50% at 50% 50%);
+  transform: rotate(var(--angle));
+  transform-origin: 50% 100%;
+  transition: transform 220ms ease, background-color 180ms ease, color 180ms ease;
+}
+
+.flower-petal:nth-child(2) { --angle: 72deg; background: color-mix(in srgb, var(--pink) 17%, var(--cream)); }
+.flower-petal:nth-child(3) { --angle: 144deg; background: color-mix(in srgb, var(--pink) 32%, var(--cream)); }
+.flower-petal:nth-child(4) { --angle: 216deg; background: color-mix(in srgb, var(--pink) 21%, var(--cream)); }
+.flower-petal:nth-child(5) { --angle: 288deg; background: color-mix(in srgb, var(--pink) 29%, var(--cream)); }
+
+.flower-petal[aria-expanded="true"] {
+  z-index: 2;
+  background: var(--pink);
+  color: var(--cream);
+  transform: rotate(var(--angle)) scale(1.075);
+}
+
+.flower-petal:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 5px var(--yellow), inset 0 0 0 8px var(--wine);
+}
+
+.petal-label {
+  position: absolute;
+  left: 50%;
+  top: 39%;
+  width: 78%;
+  transform: translate(-50%, -50%) rotate(calc(-1 * var(--angle)));
+  text-align: center;
+  pointer-events: none;
+}
+
+.petal-number { display: block; font-size: 9px; letter-spacing: 1px; margin-bottom: 8px; }
+.petal-label strong { display: block; font-family: Georgia, serif; font-size: clamp(14px, 1.45vw, 22px); font-weight: 400; line-height: 1.1; letter-spacing: -.4px; }
+.petal-teaser { display: block; font-size: 10px; line-height: 1.5; margin-top: 10px; }
+.petal-teaser[hidden] { display: none; }
+
+.flower-heart {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 19%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #f5dc8e;
+  color: var(--wine);
+  border: 1px solid var(--wine);
+  border-radius: 50%;
+  z-index: 3;
+  font-family: Georgia, serif;
+  font-size: clamp(10px, 1.2vw, 18px);
+  line-height: 1.3;
+  pointer-events: none;
+}
+
+.flower-help { font-size: 10px; line-height: 1.7; text-align: center; margin-top: 12px; }
+.flower-explorer .future-program-detail { display: flex; align-items: center; min-height: 420px; border-top: 4px solid var(--pink); margin-top: 55px; }
+.flower-explorer .explorer-copy { padding: 42px; }
+.flower-explorer .explorer-copy h3 { font-size: clamp(30px, 3vw, 47px); margin-block: 22px; }
+.flower-explorer .explorer-copy > p { font-size: 14px; line-height: 1.85; }
+.flower-explorer .explorer-copy .activity { border-top: 1px solid #532d3d35; padding-top: 20px; margin-top: 24px !important; }
+.flower-explorer .explorer-copy .text-link { display: flex; width: fit-content; max-width: 100%; gap: 20px; font-size: 11px; text-align: left; }
+
+@media (max-width: 1050px) {
+  .flower-explorer { gap: 26px; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+  .flower-explorer .explorer-copy { padding: 28px; }
+  .petal-label strong { font-size: 16px; }
+  .petal-teaser { font-size: 9px; margin-top: 7px; }
+  .petal-number { font-size: 8px; margin-bottom: 6px; }
+  .flower-help { font-size: 9px; }
+}
+
+@media (max-width: 760px) {
+  .flower-explorer { grid-template-columns: 1fr; gap: 25px; margin-top: 24px; }
+  .flower-selector { width: 100%; max-width: 470px; margin-inline: auto; }
+  .flower-stage { padding-bottom: 38px; }
+  .flower-petal { border-width: .8px; }
+  .petal-label strong { font-size: clamp(12px, 3.6vw, 19px); }
+  .petal-number { font-size: 8px; margin-bottom: 5px; }
+  .petal-teaser { font-size: clamp(8px, 2.45vw, 11px); margin-top: 6px; line-height: 1.4; }
+  .flower-heart { font-size: clamp(10px, 2.8vw, 15px); }
+  .flower-help { font-size: 9px; margin-top: 5px; }
+  .flower-explorer .future-program-detail { min-height: 395px; margin-top: 0; }
+  .flower-explorer .explorer-copy { padding: 30px 25px; }
+  .flower-explorer .explorer-copy h3 { font-size: 34px; }
+  .flower-explorer .explorer-copy > p { font-size: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flower-petal { transition: none !important; }
+}

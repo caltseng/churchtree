@@ -73,6 +73,27 @@ async function desktop(browser, base) {
   await page.goBack();
   await page.waitForURL(/#lagos$/);
   assert.match(await visibleText(page), /Largest city of Nigeria/i);
+
+  const sourceMarker = page.locator('#lagos .source-note-link').first();
+  const sourceId = (await sourceMarker.getAttribute('href')).slice(1);
+  await sourceMarker.click();
+  await page.waitForURL(new RegExp('#' + sourceId + '$'));
+  const sourceDetails = page.locator(`#${sourceId}`);
+  assert(await sourceDetails.isVisible(), 'A claim citation opens its source details');
+  const researchDetails = page.locator('#lagos .profile-research');
+  if (!(await researchDetails.evaluate((details) => details.open)))
+    if (!(await researchDetails.evaluate((details) => details.open)))
+      await researchDetails.locator(':scope > summary').click();
+  assert(await researchDetails.locator('.source-locators a[href^="#"]').count(), 'Source locators link back to claims');
+  const claimId = (await researchDetails.locator('.source-locators a[href^="#"]').first().getAttribute('href')).slice(
+    1,
+  );
+  await researchDetails.locator(`.source-locators a[href="#${claimId}"]`).click();
+  await page.waitForURL(new RegExp('#' + claimId + '$'));
+  assert(await page.locator(`#${claimId}`).evaluate((el) => el === document.activeElement));
+  await page.goto(base + '/prayer-globe/#lagos');
+  await page.waitForFunction(() => document.getElementById('globe-canvas').dataset.view);
+
   await page.getByRole('button', { name: 'Close briefing and show all places' }).click();
   assert(await page.locator('#directory').isVisible());
   assert.equal(new URL(page.url()).hash, '');
@@ -83,20 +104,33 @@ async function desktop(browser, base) {
   await page.waitForFunction(() => document.getElementById('globe-canvas').dataset.motion === 'still');
   const viewBefore = await viewOf(page);
   const sourcesBefore = await page
-    .locator('article.is-selected .profile-section:not(.prayer-only) .cite a')
+    .locator('article.is-selected .profile-section:not(.prayer-only) .cite a:not(.source-note-link)')
     .evaluateAll((a) => a.map((x) => x.href));
   const overview = page.getByRole('button', { name: 'World overview' });
   await overview.click();
   assert.equal(await overview.getAttribute('aria-pressed'), 'true');
   assert.match(page.url(), /\?mode=overview#lagos$/);
   assert.deepEqual(await viewOf(page), viewBefore);
+  await researchDetails.locator(':scope > summary').click();
+  assert.equal(
+    await researchDetails.locator('.prayer-only:visible').count(),
+    0,
+    'World overview hides church-statistic notes, locators, and sources',
+  );
+  const prayerOnlySourceTitles = await researchDetails
+    .locator('.source-locators > li.prayer-only > strong')
+    .allTextContents();
+  assert(prayerOnlySourceTitles.length > 0, 'The test profile has prayer-only sources');
+  const overviewResearchText = await researchDetails.innerText();
+  for (const title of prayerOnlySourceTitles)
+    assert(!overviewResearchText.includes(title.trim()), 'World overview hides prayer-only source titles');
   const overviewText = await visibleText(page);
   assert.doesNotMatch(overviewText, DEVOTIONAL, 'World overview has no devotional text');
   assert.doesNotMatch(overviewText, /Christians and church life|Prayer focuses/);
-  assert.match(overviewText, /Place context[\s\S]*Key concerns[\s\S]*Sources and freshness/);
+  assert.match(overviewText, /Place context[\s\S]*Key concerns[\s\S]*Research notes and sources/);
   assert.deepEqual(
     await page
-      .locator('article.is-selected .profile-section:not(.prayer-only) .cite a')
+      .locator('article.is-selected .profile-section:not(.prayer-only) .cite a:not(.source-note-link)')
       .evaluateAll((a) => a.map((x) => x.href)),
     sourcesBefore,
     'Shared citations agree across modes',
@@ -105,6 +139,17 @@ async function desktop(browser, base) {
   await page.screenshot({ path: path.join(shots, 'prayer-globe-overview-1440.png') });
   await page.getByRole('button', { name: 'Christian prayer' }).click();
   assert.match(await visibleText(page), /Christians and church life[\s\S]*Prayer focuses/);
+  if (!(await researchDetails.evaluate((details) => details.open)))
+    await researchDetails.locator(':scope > summary').click();
+  assert(
+    (await researchDetails.locator('.prayer-only:visible').count()) > 0,
+    'Prayer mode restores its research notes',
+  );
+  const prayerResearchText = await researchDetails.innerText();
+  assert(
+    prayerOnlySourceTitles.some((title) => prayerResearchText.includes(title.trim())),
+    'Prayer mode restores prayer-only source titles',
+  );
   assert.deepEqual(await viewOf(page), viewBefore);
   assert(kept.scale >= 3);
 
@@ -202,6 +247,19 @@ async function noScript(browser, base) {
   );
   assert(await page.locator('#globe').isHidden());
   assert(await page.locator('#cairo .cite a').count());
+  const marker = page.locator('#cairo .source-note-link').first();
+  const sourceId = (await marker.getAttribute('href')).slice(1);
+  await marker.click();
+  await page.waitForURL(new RegExp('#' + sourceId + '$'));
+  const source = page.locator(`#${sourceId}`);
+  assert(await source.isVisible(), 'No-JS citations navigate to the bottom source details');
+  const researchDetails = page.locator('#cairo .profile-research');
+  await researchDetails.locator(':scope > summary').click();
+  const claimId = (await researchDetails.locator('.source-locators a[href^="#"]').first().getAttribute('href')).slice(
+    1,
+  );
+  await researchDetails.locator(`.source-locators a[href="#${claimId}"]`).click();
+  await page.waitForURL(new RegExp('#' + claimId + '$'));
   await context.close();
 }
 
