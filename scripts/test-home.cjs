@@ -113,6 +113,7 @@ async function checkOpeningPerformance(browser, base) {
     const font = new FontFace(
       'HomeCacheTest',
       'local("Courier New"), local("Liberation Mono"), local("DejaVu Sans Mono")',
+      { sizeAdjust: '150%' },
     );
     document.fonts.add(font);
     document.documentElement.style.setProperty('--font', '"HomeCacheTest", monospace');
