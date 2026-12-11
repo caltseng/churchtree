@@ -109,6 +109,12 @@ async function desktop(browser, base) {
   assert.equal(await overview.getAttribute('aria-pressed'), 'true');
   assert.match(page.url(), /\?mode=overview#lagos$/);
   assert.deepEqual(await viewOf(page), viewBefore);
+  await researchDetails.locator(':scope > summary').click();
+  assert.equal(
+    await researchDetails.locator('.prayer-only:visible').count(),
+    0,
+    'World overview hides church-statistic notes, locators, and sources',
+  );
   const overviewText = await visibleText(page);
   assert.doesNotMatch(overviewText, DEVOTIONAL, 'World overview has no devotional text');
   assert.doesNotMatch(overviewText, /Christians and church life|Prayer focuses/);
@@ -124,6 +130,10 @@ async function desktop(browser, base) {
   await page.screenshot({ path: path.join(shots, 'prayer-globe-overview-1440.png') });
   await page.getByRole('button', { name: 'Christian prayer' }).click();
   assert.match(await visibleText(page), /Christians and church life[\s\S]*Prayer focuses/);
+  assert(
+    (await researchDetails.locator('.prayer-only:visible').count()) > 0,
+    'Prayer mode restores its research notes',
+  );
   assert.deepEqual(await viewOf(page), viewBefore);
   assert(kept.scale >= 3);
 

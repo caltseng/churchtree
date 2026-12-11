@@ -95,8 +95,8 @@ function renderProfile(place, type, ctx) {
       : '';
   const countryMeasures = type === 'city' ? ctx.profiles.get(country.id).measures : [];
   const claimReferences = [];
-  const addClaimReferences = (claimId, claimLabel, refs) => {
-    for (const ref of refs || []) claimReferences.push({ ...ref, claimId, claimLabel });
+  const addClaimReferences = (claimId, claimLabel, refs, prayerOnly = false) => {
+    for (const ref of refs || []) claimReferences.push({ ...ref, claimId, claimLabel, prayerOnly });
   };
   addClaimReferences(`${place.id}-population`, 'Population estimate', [
     {
@@ -105,23 +105,29 @@ function renderProfile(place, type, ctx) {
     },
   ]);
   addClaimReferences(`${place.id}-context-summary`, 'Place context', profile.context.sources);
-  for (const item of items) addClaimReferences(item.id, item.title, item.sources);
+  for (const item of items) addClaimReferences(item.id, item.title, item.sources, item.category === 'church');
   for (const measure of profile.measures)
-    addClaimReferences(measure.id, model.measureLabel(measure.category), measure.sources);
+    addClaimReferences(measure.id, model.measureLabel(measure.category), measure.sources, true);
   for (const measure of countryMeasures)
     addClaimReferences(
       countryContextClaimId(place.id, measure.id),
       `Country context: ${model.measureLabel(measure.category)} (${country.name})`,
       measure.sources,
+      true,
     );
-  const usedSources = [...new Set(claimReferences.map((ref) => ref.sourceId))].map((sid) => ctx.sources.get(sid));
+  const sharedReferences = claimReferences.filter((ref) => !ref.prayerOnly);
+  const prayerReferences = claimReferences.filter((ref) => ref.prayerOnly);
+  const usedSources = [...new Set([...sharedReferences, ...prayerReferences].map((ref) => ref.sourceId))].map((sid) =>
+    ctx.sources.get(sid),
+  );
+  const sharedSources = new Set(sharedReferences.map((ref) => ref.sourceId));
   const sourceNumbers = new Map(usedSources.map((source, index) => [source.id, index + 1]));
   const researchNotes = [];
-  const addNote = (claimId, claimLabel, term, text) => {
-    if (text) researchNotes.push({ claimId, claimLabel, term, text });
+  const addNote = (claimId, claimLabel, term, text, prayerOnly = false) => {
+    if (text) researchNotes.push({ claimId, claimLabel, term, text, prayerOnly });
   };
   const addMeasureNotes = (measure, claimId, claimLabel) => {
-    addNote(claimId, claimLabel, 'Category definition', measure.definition);
+    addNote(claimId, claimLabel, 'Category definition', measure.definition, true);
     addNote(
       claimId,
       claimLabel,
@@ -131,10 +137,11 @@ function renderProfile(place, type, ctx) {
         : measure.status === 'reported'
           ? 'Reported by source'
           : 'Unavailable',
+      true,
     );
-    addNote(claimId, claimLabel, 'Calculation', measure.derivation);
-    addNote(claimId, claimLabel, 'Uncertainty', measure.uncertainty);
-    addNote(claimId, claimLabel, 'Supporting note', measure.note);
+    addNote(claimId, claimLabel, 'Calculation', measure.derivation, true);
+    addNote(claimId, claimLabel, 'Uncertainty', measure.uncertainty, true);
+    addNote(claimId, claimLabel, 'Supporting note', measure.note, true);
   };
   for (const measure of profile.measures) addMeasureNotes(measure, measure.id, model.measureLabel(measure.category));
   for (const measure of countryMeasures)
@@ -145,27 +152,33 @@ function renderProfile(place, type, ctx) {
     );
   if (profile.recent.status === 'none-found')
     addNote(`${place.id}-current`, 'Current developments', 'Recent-reporting review', profile.recent.note);
-  const notesList = researchNotes.length
-    ? `<ul class="research-note-list">${researchNotes
-        .map(
-          (note) =>
-            `<li><a href="#${esc(note.claimId)}">${esc(note.claimLabel)}</a> · ${esc(note.term)}: ${esc(note.text)}</li>`,
-        )
-        .join('')}</ul>`
-    : '<p>No additional supporting notes.</p>';
+  const renderNotes = (notes) =>
+    notes.length
+      ? `<ul class="research-note-list">${notes
+          .map(
+            (note) =>
+              `<li><a href="#${esc(note.claimId)}">${esc(note.claimLabel)}</a> · ${esc(note.term)}: ${esc(note.text)}</li>`,
+          )
+          .join('')}</ul>`
+      : '<p>No additional supporting notes for this mode.</p>';
+  const notesList = `<div class="overview-only">${renderNotes(researchNotes.filter((note) => !note.prayerOnly))}</div><div class="prayer-only">${renderNotes(researchNotes)}</div>`;
   const focusNote = items.some((item) => item.prayerFocus)
     ? '<details class="prayer-only"><summary>About prayer focuses</summary><p>These are editorial suggestions drawn from the reporting above, not written prayers.</p></details>'
     : '';
   const sourceList = usedSources
     .map((source) => {
-      return `<li id="${esc(sourceDetailId(place.id, source.id))}" tabindex="-1"><a href="${esc(source.url)}" aria-label="${esc(source.title)}">${esc(source.title)}</a>. ${esc(source.publisher)}${source.published ? ', ' + esc(model.formatDate(source.published)) : ''}.</li>`;
+      const visibility = sharedSources.has(source.id) ? '' : ' class="prayer-only"';
+      return `<li${visibility} id="${esc(sourceDetailId(place.id, source.id))}" tabindex="-1"><a href="${esc(source.url)}" aria-label="${esc(source.title)}">${esc(source.title)}</a>. ${esc(source.publisher)}${source.published ? ', ' + esc(model.formatDate(source.published)) : ''}.</li>`;
     })
     .join('');
   const sourceLocators = usedSources
     .map((source) => {
       const sourceReferences = claimReferences.filter((ref) => ref.sourceId === source.id);
       const locators = sourceReferences
-        .map((ref) => `<li><a href="#${esc(ref.claimId)}">${esc(ref.claimLabel)}</a>: ${esc(ref.locator)}</li>`)
+        .map(
+          (ref) =>
+            `<li${ref.prayerOnly ? ' class="prayer-only"' : ''}><a href="#${esc(ref.claimId)}">${esc(ref.claimLabel)}</a>: ${esc(ref.locator)}</li>`,
+        )
         .join('');
       return `<li><strong>${esc(source.title)}</strong><ul class="source-locators">${locators}</ul></li>`;
     })
@@ -217,7 +230,7 @@ ${section(
 ${section('focus', `<ul class="focus-list">${focuses}</ul>`, 'prayer-only')}
 ${section(
   'sources',
-  `<p>Research date: ${esc(model.formatDate(profile.researchedOn))}. Developments are labelled recent only within ${model.RECENT_WINDOW_DAYS} days of today; older items stay as dated background.</p><ol class="source-list">${sourceList}</ol><details class="profile-research"><summary>Supporting notes and claim locators for ${esc(place.name)} (${researchNotes.length} notes)</summary><div class="research-details"><h4>Supporting notes</h4>${notesList}<h4>Source claim locators</h4><ol class="source-locators">${sourceLocators}</ol>${focusNote}</div></details>`,
+  `<p>Research date: ${esc(model.formatDate(profile.researchedOn))}. Developments are labelled recent only within ${model.RECENT_WINDOW_DAYS} days of today; older items stay as dated background.</p><ol class="source-list">${sourceList}</ol><details class="profile-research"><summary>Supporting notes and claim locators for ${esc(place.name)} <span class="overview-only">(${researchNotes.filter((note) => !note.prayerOnly).length} notes, ${sharedSources.size} sources)</span><span class="prayer-only">(${researchNotes.length} notes, ${usedSources.length} sources)</span></summary><div class="research-details"><h4>Supporting notes</h4>${notesList}<h4>Source claim locators</h4><ol class="source-locators">${sourceLocators}</ol>${focusNote}</div></details>`,
 )}
 </article>`;
 }
