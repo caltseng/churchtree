@@ -10,7 +10,10 @@ each country's largest city, with sourced briefings in two modes:
 
 The globe is a dependency-free orthographic canvas renderer (`prayer-globe/globe.js`).
 Every briefing is also rendered as static HTML, so the list, direct links and all
-citations work without JavaScript or canvas support.
+citations work without JavaScript or canvas support. Claims retain compact publisher
+links and numbered in-profile references; full source locators, measure methodology,
+detailed category definitions and supporting notes are grouped at the bottom of each
+profile with links back to the claims they support.
 
 ## Files
 
@@ -113,3 +116,6 @@ window ending on the research date:
   The 2025 Revision. CC BY 3.0 IGO.
 - Natural Earth, Admin 0 Countries 1:110m, v5.1.2. Public domain.
 - Briefing sources are cited beside each claim and listed per profile.
+- Full source locators and supporting measure notes are grouped at the bottom of
+  each profile; inline publisher links and numbered references preserve claim-level
+  attribution and navigation.
