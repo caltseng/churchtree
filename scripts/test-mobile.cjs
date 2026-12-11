@@ -170,7 +170,7 @@ browserTest(root, async ({ browser, server }) => {
     assert(await searchToggle.evaluate((el) => el === document.activeElement), 'Escape returns toggle focus');
     await searchToggle.tap();
     assert.equal(await page.locator('#search').inputValue(), 'OPC', 'Closing preserves query');
-    assert(await page.getByRole('button', { name: /^OPC ·/ }).isVisible(), 'Reopening restores suggestions');
+    await page.getByRole('button', { name: /^OPC ·/ }).waitFor({ state: 'visible' });
     await searchToggle.tap();
     assert(!(await page.locator('#search-form').isVisible()));
     if (size.width === 390) {
