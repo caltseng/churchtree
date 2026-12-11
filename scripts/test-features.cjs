@@ -16,7 +16,11 @@ function files(folder) {
     return fs.statSync(file).isDirectory() ? files(file) : [file];
   });
 }
-const publishedPages = files(root).filter((file) => file.endsWith('.html'));
+// Standalone sites retain their own brands and styles, checked by test:standalone.
+const standaloneSites = require('../standalone/sites.json');
+const mainBranchFile = (file) =>
+  !standaloneSites.some((site) => path.relative(root, file).split(path.sep)[0] === site.path);
+const publishedPages = files(root).filter((file) => file.endsWith('.html') && mainBranchFile(file));
 for (const file of publishedPages) {
   const html = fs.readFileSync(file, 'utf8'),
     route = path.relative(root, file).split(path.sep).join('/');
@@ -50,7 +54,7 @@ assert.deepEqual(
   'Only the page shell owns brand markup',
 );
 const css = files(root)
-  .filter((file) => file.endsWith('.css'))
+  .filter((file) => file.endsWith('.css') && mainBranchFile(file))
   .map((file) => fs.readFileSync(file, 'utf8'))
   .join('\n');
 assert.equal((css.match(/\.skip-link\s*\{/g) || []).length, 1, 'One shared base skip-link rule');

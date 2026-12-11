@@ -61,6 +61,10 @@ in a mobile reading sheet or a resizable desktop panel. The Catholic Church's
 
 ## Design prototypes
 
+The selected Pink site and the existing missions profile are published as
+unlisted standalone sites; see [publication scope and source provenance](standalone/README.md).
+They are not part of Main Branch's discovery navigation or search.
+
 The standalone Pink Foundation concepts live on the
 [`codex/pink-foundation-prototype`](https://github.com/caltseng/churchtree/tree/codex/pink-foundation-prototype/prototypes/pink-foundation)
 branch. They are not part of the Main Branch build.

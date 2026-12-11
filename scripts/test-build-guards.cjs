@@ -141,6 +141,7 @@ assert.throws(
 const fixtureScripts = path.join(fixtures, 'scripts');
 fs.mkdirSync(fixtureScripts);
 fs.copyFileSync(path.join(__dirname, 'build-site.cjs'), path.join(fixtureScripts, 'build-site.cjs'));
+fs.writeFileSync(path.join(fixtureScripts, 'publish-standalone.cjs'), 'module.exports = () => {};');
 for (const name of ['content-release.cjs', 'validate-data.cjs'])
   fs.copyFileSync(path.join(__dirname, name), path.join(fixtureScripts, name));
 fs.mkdirSync(path.join(fixtures, 'shared'), { recursive: true });
