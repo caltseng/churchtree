@@ -124,14 +124,14 @@ func TestSearchHTTP(t *testing.T) {
 	h := handler(t.TempDir(), t.TempDir(), testRelease(), nil)
 	response := httptest.NewRecorder()
 	h.ServeHTTP(response, httptest.NewRequest(http.MethodPost, "/api/v1/revision/search", strings.NewReader(`{"query":"alpha"}`)))
-	if response.Code != http.StatusOK || response.Header().Get("Cache-Control") != "no-store" || !strings.Contains(response.Body.String(), `"beta"`) {
+	if response.Code != http.StatusOK || response.Header().Get("Cache-Control") != "private, max-age=300" || !strings.Contains(response.Body.String(), `"beta"`) {
 		t.Fatalf("search: %d %#v %q", response.Code, response.Header(), response.Body.String())
 	}
 
 	bad := httptest.NewRecorder()
 	h.ServeHTTP(bad, httptest.NewRequest(http.MethodPost, "/api/v1/revision/search", strings.NewReader(`{"query":"alpha"} {}`)))
-	if bad.Code != http.StatusBadRequest {
-		t.Fatalf("malformed search: %d", bad.Code)
+	if bad.Code != http.StatusBadRequest || bad.Header().Get("Cache-Control") != "no-store" {
+		t.Fatalf("malformed search: %d %#v", bad.Code, bad.Header())
 	}
 	get := httptest.NewRecorder()
 	h.ServeHTTP(get, httptest.NewRequest(http.MethodGet, "/api/v1/revision/search?q=alpha", nil))

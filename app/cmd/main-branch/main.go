@@ -81,27 +81,32 @@ type searchMatch struct {
 	Rank int    `json:"rank"`
 }
 
+func partialSearchRank(term, query string) int {
+	if strings.HasPrefix(term, query) {
+		return 2
+	}
+	if strings.Contains(term, query) {
+		return 3
+	}
+	return 4
+}
+
 func (d *release) search(query string) []searchMatch {
 	var matches []searchMatch
 	if query == "" {
 		return []searchMatch{}
 	}
 	for _, entry := range d.Search {
-		rank := 4
-		if entry.Name == query {
-			rank = 0
-		} else {
+		rank := 0
+		if entry.Name != query {
+			rank = partialSearchRank(entry.Name, query)
 			for _, term := range entry.Terms {
 				if term == query {
 					rank = 1
 					break
 				}
-			}
-			for _, term := range append([]string{entry.Name}, entry.Terms...) {
-				if strings.HasPrefix(term, query) && rank > 2 {
-					rank = 2
-				} else if strings.Contains(term, query) && rank > 3 {
-					rank = 3
+				if rank > 2 {
+					rank = min(rank, partialSearchRank(term, query))
 				}
 			}
 		}
@@ -162,6 +167,7 @@ func handler(site, readers string, d *release, allowedOrigins map[string]bool) h
 				return
 			}
 			w.Header().Set("Content-Type", "application/json; charset=utf-8")
+			w.Header().Set("Cache-Control", "private, max-age=300")
 			if err := json.NewEncoder(w).Encode(d.search(body.Query)); err != nil {
 				log.Printf("write search response: %v", err)
 			}

@@ -11,6 +11,9 @@ the existing Node builders and validators. GitHub Pages serves the frontend;
 a read-only Go service on Cloud Run serves content on demand. The initial church-history graph gets
 only the fields its layouts require; profile and relationship requests include
 the relevant citation and source records. Search executes on the service.
+The Explorer debounces typing and reuses validated results for the same
+release and normalized query in page memory for up to five minutes. Search
+terms stay in POST bodies, out of URLs and shared caches.
 Reader chapters and catechism questions are rendered at build time with the
 existing reader helpers and served individually, including their source and
 reuse notices. No database or Node runtime is required in production.

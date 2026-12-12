@@ -7,6 +7,14 @@ const root = path.resolve(__dirname, '../..', process.env.CHURCHTREE_TEST_ROOT |
 
 browserTest(root, async ({ browser, base }) => {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await page.addInitScript(() => {
+    const fetch = window.fetch;
+    window.searchFetches = [];
+    window.fetch = (url, options) => {
+      if (new URL(url, location.href).pathname.endsWith('/search')) window.searchFetches.push(url);
+      return fetch(url, options);
+    };
+  });
   const requests = [];
   page.on('request', (request) => {
     if (new URL(request.url()).pathname.startsWith('/api/')) requests.push(request);
@@ -19,8 +27,33 @@ browserTest(root, async ({ browser, base }) => {
       CHURCHTREE_DATA.nodes.every((node) => !('formation_narrative' in node) && !('citations' in node)),
     ),
   );
-  await page.getByRole('button', { name: 'Search church history' }).click();
-  await page.locator('#search').fill('PCA');
+  const searchToggle = page.getByRole('button', { name: 'Search church history' });
+  const input = page.locator('#search');
+  const searchStatus = page.locator('#search-status');
+  const searchFetchCount = () => page.evaluate(() => window.searchFetches.length);
+  await searchToggle.click();
+  await input.evaluate((element) => {
+    for (const char of 'Presbyterian') {
+      element.value += char;
+      element.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+  });
+  await page.locator('#results button').first().waitFor();
+  const firstSearches = await searchFetchCount();
+  assert(firstSearches > 0 && firstSearches <= 2, `12 keystrokes issued ${firstSearches} search fetches`);
+  const firstStatus = await searchStatus.textContent();
+  await searchToggle.click();
+  await searchToggle.click();
+  await page.locator('#results button').first().waitFor();
+  assert.equal(await searchStatus.textContent(), firstStatus);
+  assert.equal(await searchFetchCount(), firstSearches, 'Repeating a query on the same release uses page memory');
+
+  const searchRoute = /\/api\/v1\/[^/]+\/search$/;
+  await page.route(searchRoute, (route) => route.fulfill({ status: 503 }));
+  await input.fill('PCA');
+  await page.getByText('Search unavailable.', { exact: true }).waitFor();
+  await page.unroute(searchRoute);
+  await input.fill('pca ');
   await page.getByRole('button', { name: /^PCA ·/ }).click();
   await page.locator('#ancestry').waitFor();
   assert(await page.locator('#details .source a').count(), 'A fetched profile retains linked evidence');
