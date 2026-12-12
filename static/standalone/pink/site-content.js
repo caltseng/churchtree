@@ -22,7 +22,8 @@
   };
   const image = (id, className = '', loading = 'lazy') => {
     const item = photo(id);
-    return `<img class="${className}" src="${item.file}" alt="${escape(item.alt)}" width="${item.width}" height="${item.height}" loading="${loading}">`;
+    const source = reader ? `src="${item.file}" loading="${loading}"` : `data-visible-src="${item.file}"`;
+    return `<img class="${className}" ${source} alt="${escape(item.alt)}" width="${item.width}" height="${item.height}">`;
   };
   const date = (value) =>
     new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(
@@ -78,6 +79,33 @@
 
   const mapLabels = { tran: [105, 85], peshtera: [370, 330], breznik: [135, 235], sofia: [485, 120] };
   let selectedCommunity = 'tran';
+  let geographyLoad;
+  async function renderReaderMap(slot) {
+    if (typeof pinkGeography === 'undefined') {
+      geographyLoad ??= new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = 'bulgaria-geography.js';
+        script.onload = resolve;
+        script.onerror = () => {
+          script.remove();
+          geographyLoad = undefined;
+          reject(new Error('Could not load the Pink community map.'));
+        };
+        document.head.append(script);
+      });
+      try {
+        await geographyLoad;
+      } catch (error) {
+        slot.textContent = error.message;
+        console.error(error);
+        return;
+      }
+    }
+    if (!slot.isConnected) return;
+    slot.innerHTML = communityMap('about');
+    bindCommunityMap(slot);
+  }
+
   function projectCommunity([longitude, latitude]) {
     const scale = 420 / 1.65;
     return [360 + (longitude - 23.45) * Math.cos((42.325 * Math.PI) / 180) * scale, (43.15 - latitude) * scale];
@@ -338,11 +366,19 @@
       .join('');
     bindPhotos(gallery);
     document.querySelector('#document-preview').innerHTML = documents();
+    const images = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        target.src = target.dataset.visibleSrc;
+        images.unobserve(target);
+      }
+    });
+    document.querySelectorAll('img[data-visible-src]').forEach((image) => images.observe(image));
     return;
   }
 
   function renderSection(section, id) {
-    return `<section class="reading-section" id="${id}/${section.id}"><h2>${escape(section.title)}</h2>${section.photo ? `<figure class="section-photo">${image(section.photo)}<figcaption>${external(photo(section.photo).source, 'Photo: Pink Foundation')}</figcaption></figure>` : ''}${section.quote ? `<blockquote>${escape(section.quote)}</blockquote>` : ''}${(section.paragraphs || []).map((text) => `<p>${escape(text)}</p>`).join('')}${section.note ? `<p class="content-notice">${escape(section.note)}</p>` : ''}${section.links ? `<div class="reading-links">${section.links.map((link) => (link.page ? pageLink(link.page, link.label) : external(link.url, link.label, 'text-link'))).join('')}</div>` : ''}${id === 'about' && section.id === 'bulgaria' ? communityMap('about') : ''}</section>`;
+    return `<section class="reading-section" id="${id}/${section.id}"><h2>${escape(section.title)}</h2>${section.photo ? `<figure class="section-photo">${image(section.photo)}<figcaption>${external(photo(section.photo).source, 'Photo: Pink Foundation')}</figcaption></figure>` : ''}${section.quote ? `<blockquote>${escape(section.quote)}</blockquote>` : ''}${(section.paragraphs || []).map((text) => `<p>${escape(text)}</p>`).join('')}${section.note ? `<p class="content-notice">${escape(section.note)}</p>` : ''}${section.links ? `<div class="reading-links">${section.links.map((link) => (link.page ? pageLink(link.page, link.label) : external(link.url, link.label, 'text-link'))).join('')}</div>` : ''}${id === 'about' && section.id === 'bulgaria' ? '<div data-reader-map></div>' : ''}</section>`;
   }
 
   function renderReader() {
@@ -399,7 +435,8 @@
       ),
     ];
     reader.innerHTML = `<div class="reader-breadcrumb"><a href="./">Home</a><span aria-hidden="true">/</span>${isNews ? `<a href="${href('news')}">News</a><span aria-hidden="true">/</span>` : ''}<span>${escape(label)}</span></div><header class="reader-heading"><p class="eyebrow">${escape(label)}</p><h1 id="reader-title" tabindex="-1">${escape(item.title)}</h1>${isNews ? `<p class="article-byline"><time datetime="${item.date}">${escape(date(item.date))}</time> · ${item.author ? `By ${escape(item.author)}` : 'Published by Pink Foundation'}</p>` : ''}<p class="reader-intro">${escape(item.intro)}</p>${sourceLine(item)}${item.notice ? `<p class="content-notice">${escape(item.notice)}</p>` : ''}</header>${item.photo ? `<figure class="reader-cover">${image(item.photo, '', 'eager')}<figcaption>${external(photo(item.photo).source, 'Photo / artwork: Pink Foundation')}</figcaption></figure>` : ''}<div class="reader-layout${collection ? ' collection-layout' : ''}">${item.sections.length > 1 ? `<nav class="reading-toc" aria-label="On this page"><p class="eyebrow">ON THIS PAGE</p>${item.sections.map((entry) => `<a href="#${id}/${entry.id}">${escape(entry.title)}</a>`).join('')}</nav>` : ''}<div class="reading-body">${collection}${item.type === 'resources' ? `<section class="reading-section"><h2>Original publications</h2>${documents()}</section>` : ''}${item.type === 'brand' ? '<div class="brand-asset-preview"><img src="pink-logo.png" width="250" height="250" alt="Original Pink Foundation round logo"><span><b>#CC0066</b><br>Original primary pink</span></div>' : ''}${item.sections.map((entry) => renderSection(entry, id)).join('')}${item.type === 'contact' || item.type === 'resources' ? `<section class="reading-section"><h2>Find Pink on its official channels</h2>${socialLinks()}</section>` : ''}${item.extraPhotos ? `<div class="article-photo-grid">${item.extraPhotos.map((key) => `<figure>${image(key)}<figcaption>${external(photo(key).source, 'Photo / artwork: Pink Foundation')}</figcaption></figure>`).join('')}</div>` : ''}${item.document ? `<div class="reading-download">${external(content.documents.find((doc) => doc.id === item.document).url, 'Open the original release PDF', 'text-link')}</div>` : ''}${item.type === 'press' ? documents() : ''}</div></div><aside class="reader-related"><p class="eyebrow">KEEP EXPLORING</p><div>${[...new Set(related)].map((key) => pageLink(key, content.pages[key]?.label || content.news.find((entry) => entry.id === key)?.title)).join('')}</div></aside>`;
-    reader.querySelectorAll('[data-community-map]').forEach(bindCommunityMap);
+    const map = reader.querySelector('[data-reader-map]');
+    if (map) renderReaderMap(map);
     if (collection)
       bindCollection(
         reader,
