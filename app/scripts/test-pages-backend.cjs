@@ -58,6 +58,7 @@ async function run() {
       await page.locator('#chapter-2').waitFor();
 
       origin = null;
+      await page.route('https://d3js.org/**', (route) => route.abort());
       const requests = [];
       page.on('request', (request) => {
         if (new URL(request.url()).pathname.includes('/api/')) requests.push(request.url());

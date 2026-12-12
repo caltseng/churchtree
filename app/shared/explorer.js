@@ -4,7 +4,8 @@
   const data = window.CHURCHTREE_DATA,
     $ = (id) => document.getElementById(id);
   try {
-    if (!data || !window.d3 || window.ContentClient.getConfig().release !== data.release)
+    const { release } = window.ContentClient.getConfig();
+    if (!data || !window.d3 || release !== data.release)
       throw new Error('Unable to load graph data or D3. Check your connection and rebuild data/data.js.');
   } catch (error) {
     $('graph').textContent = error.message;
