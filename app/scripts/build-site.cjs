@@ -8,7 +8,7 @@ const shell = require('./page-shell.cjs');
 const { writeRelease } = require('./content-release.cjs');
 const config = readJSON(path.join(repo, 'site.config.json'));
 for (const script of [
-  'app/scripts/build-home.cjs',
+  'app/home/build-home.cjs',
   'app/word-made-fire/build.cjs',
   'app/westminster/build.cjs',
   'app/westminster/build-catechisms.cjs',
@@ -132,7 +132,6 @@ for (const entry of [...(config.publicFiles || []), ...countryFiles]) {
   copyPublic(source, destination);
 }
 const revision = process.env.GITHUB_SHA || '';
-require('./publish-standalone.cjs')(repo, output);
 if (revision && !/^[0-9a-f]{40,64}$/.test(revision)) throw new Error('Invalid GitHub revision');
 const productionOrigin = revision
   ? `https://r-${revision.slice(0, 20)}---main-branch-production-am5wudfpdq-ue.a.run.app`
@@ -213,4 +212,6 @@ for (const route of ['wcf', 'wsc', 'wlc']) {
   const folder = path.join(contentDir, 'readers', route);
   for (const file of fs.readdirSync(folder)) versionHTML(path.join(folder, file), path.join(output, route));
 }
+// Standalone runtime files are already in their published form.
+require('../standalone/publish-standalone.cjs')(repo, output);
 console.log(`Built dist/: ${data.nodes.length} nodes; website assets only.`);

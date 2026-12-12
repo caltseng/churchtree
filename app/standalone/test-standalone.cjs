@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
-const createServer = require('./test-server.cjs');
+const createServer = require('../scripts/test-server.cjs');
 const pink = require('../../static/standalone/pink/foundation-content.js');
 
 async function run() {

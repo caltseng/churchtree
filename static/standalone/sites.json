@@ -3,60 +3,12 @@
     "path": "pink",
     "source": "caltseng/churchtree",
     "revision": "395a6d4b0b4d61abc7c37c760a6915833f2ea1c6",
-    "sourcePath": "prototypes/pink-foundation",
-    "files": {
-      "index.html": "04891065953a6070a1fe65942b6e1b0d7506db1a6695b619d01a7bfe48e3e5f8",
-      "explore.html": "e70aa16bbe199a37db8aecdc130da199b8646406a268ead7ea13eb035d8328ee",
-      "concepts.css": "2db23a165b81150aeb941a4382228109528f237b74c2b78661fb11aedb7b8b54",
-      "brand-ia.css": "30ac501a2dab12294522a97040f1cfe823386541a84af0a913ed5bb5f4519e09",
-      "source-content.css": "0a152b875817d80e2eb900558a2923bb5a2087e8f75c8708220c2b189f93ef13",
-      "flower.css": "2ba7d808d0c038cabf9adc4a7c63b39ca7034d97252ff031169472ec1bc2212e",
-      "site-content.css": "f94cb52b7ab0c4afd3afcf320e52da2572fa5892f690bedcd0395df9a58b2895",
-      "foundation-content.js": "0a154ad7d7583abbb5cd9baef5688380f427221dbe07eeaab5256f497ca8dbae",
-      "bulgaria-geography.js": "f6deb6b0d550a78ef392ffb7e64ce5fc650c9af66a17576d481f76ba845d0ce3",
-      "concepts.js": "a8e8bbaf01e5a1cee3737c977bf3bbd2c55959e9ad2009d016c504259e3fa39c",
-      "slideshow.js": "9526ed1be6f25da7051db9082d9341bb7f01d2445ddd13ba6702c8c0fa4e34c7",
-      "site-content.js": "609e62d5c986a8ac57c17082ee7b855733b247e6d83b8f90da2dd3961c99a99f",
-      "social-icons-LICENSE.txt": "b0a16dfd382cac464c267d2e827364d1c524d5b8a88399c8c9f3e32c04ff29cc",
-      "pink-arts-and-crafts.jpg": "07392c100e259c0fed3069f7f4180cee380b333e124f9f3db35553dccedb5adf",
-      "pink-beginnings.jpg": "62a7bf9c1e492fc0c5aec7f1ab261a18732e0bd100abd52d5b0bfd2e2889b4c6",
-      "pink-community-work.jpg": "fcc389ec3877943560706cafa61e37f6de31e59d45666f74687b7b93bcd94aed",
-      "pink-cooking.jpg": "fb7546b4e8a555bdf03a420884de90c181c84a2d2357aa619e009f508df00bd2",
-      "pink-courtyard.jpg": "61ceea823d6a4b3a449939f59f54466f57c76ba0cde648d3e621a248bf4882f9",
-      "pink-english.jpg": "f22dc3a920015f1e281dc573d74c409368dbabed378dbeca2d0d0e6a13334ee5",
-      "pink-founder.jpg": "bea288f02c50b00099a1e757632f35c498d264926564afaa34d5e965df2d9dc3",
-      "pink-games-2024.jpg": "1a57c70d2829adb2a8cf989c65bb920ab4577188d41020a08ab684f2ddfb007d",
-      "pink-games-team.jpg": "ea98c8b0b0a1f4980a7f159ada9c56614e30757347e5e62133b9247ad0f5c1f0",
-      "pink-games.jpg": "a1a058bd82ddeec6376d7c60c59ba0b54599577d9503767666257ad7ce6a8a67",
-      "pink-innovaid-banner.png": "f04d7989a37953fe6089f38e6f9ac923d403f7527b40992089f30b302f567646",
-      "pink-innovaid-team.png": "fde3012c0aad85a10cd66b6fed470854f6b3c4b9033e17ce3e05c2989d65212d",
-      "pink-innovaid.jpg": "761528cb5bbfa4a70d3d0d5866d2c3bc4d90ad0da1e4891ccb158c7897a3e65e",
-      "pink-logo.png": "cbde08cb2833b9fdacaebed773aafee4011c4e8b198e48a0ac5d4bb6c7632298",
-      "pink-nigeria.jpg": "47c1ccd224b508a657a01430341588f9e891ad6033977134ac2bb913e6d9382a",
-      "pink-peshtera.jpg": "49a7e512e0b14a5077dd500686494d6d318870506b381c4c288874c30b1b1425",
-      "pink-seeds-2024.jpg": "4effd607f074adf9acb5ccf591daf7122ea61945a3d89483fd595e00acde5ce7",
-      "pink-seeds-community.jpg": "3a63ffdc9f305021663dadf70e07bf7d853d871e8e593bd32216515abf6f7dcb",
-      "pink-socialization.jpg": "dbe4509990cd436febebf17c9bff9d1896bf830fd99a1409097b22dc4cd52689",
-      "pink-summer-camp.jpg": "c342b577d33e76b2cb8c82ad42fc32a2ffd04f1a58acb00e0f8205c78c2d8f74",
-      "pink-tran-partnership.jpg": "74d162e0b868a0a833fcc18b7a637f8b3cf0a891ef337f9834462a913677c9e6",
-      "pink-tran.jpg": "5f9e5c8b7d2a274ccfa0a605e03da250813871855ee6630aec7f86d6748f668c"
-    }
+    "sourcePath": "prototypes/pink-foundation"
   },
   {
     "path": "missions",
     "source": "caltseng/caleb_tseng_home",
     "revision": "4fcee0594fef0f1f8202343ea412e28ac435511d",
-    "sourcePath": "missions.html",
-    "files": {
-      "index.html": "c58c6ba7f29bd67170efef2dfc4e9c65a0ba111d30f7bdbf2309f9cf61992ba3",
-      "scenes.css": "2b487658bee302ceeed2c4de2c07c9cfda47673156428093819b443f7ee0f4bc",
-      "scenes.js": "d50b24e56b6d96a127cf7811e912e5af3165de8559f54154dd64c4607a18435b",
-      "mission-scenes.js": "6a33e57728eba649bd7f3757d071fd1e9390740031fae9f92cc4c46a64cf7d52",
-      "assets/missions-family.jpg": "6e51a94db66103b761b47153dd8c337cf8aeee0729847b08ef3087cc7bd6a212",
-      "assets/flag-exploring.svg": "94de9f7d902cd98ab7a97d6debd151f55c49308e137ebee817c467ee245578f8",
-      "assets/flag-bulgaria.svg": "cc354d6a85e34263629b0da9d9a3338db2afe766aff0f89d84296ab3687e1ba3",
-      "assets/flag-thailand.svg": "b2eb7121cdb677feec18a8659f580bfed43d3eb8ed9671c6ad9019fa6e883b5f",
-      "assets/flag-taiwan.svg": "52fc0987fa9d78f6cde540ed75b131ca1adeada3475ae1cf87cc259848a48b6c"
-    }
+    "sourcePath": "missions.html"
   }
 ]
