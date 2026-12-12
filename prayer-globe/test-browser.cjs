@@ -13,11 +13,14 @@ fs.mkdirSync(shots, { recursive: true });
 const places = JSON.parse(fs.readFileSync(path.join(__dirname, 'places.json'), 'utf8'));
 
 const viewOf = async (page) => JSON.parse((await page.locator('#globe-canvas').getAttribute('data-view')) || '{}');
-const waitView = (page, predicate) =>
+const waitView = (page, predicate, expected) =>
   page.waitForFunction(
-    (source) =>
-      new Function('v', 'return (' + source + ')(v)')(JSON.parse(document.getElementById('globe-canvas').dataset.view)),
-    predicate.toString(),
+    ({ source, expected }) =>
+      new Function('v', 'expected', 'return (' + source + ')(v, expected)')(
+        JSON.parse(document.getElementById('globe-canvas').dataset.view),
+        expected,
+      ),
+    { source: predicate.toString(), expected },
   );
 const visibleText = (page) => page.locator('article.profile.is-selected').innerText();
 
@@ -37,7 +40,7 @@ async function desktop(browser, base) {
   const spin = page.getByRole('button', { name: 'Automatic rotation' });
   assert.equal(await spin.getAttribute('aria-pressed'), 'true', 'Globe spins when motion is allowed');
   const before = (await viewOf(page)).lambda;
-  await page.waitForTimeout(400);
+  await waitView(page, (v, before) => v.lambda !== before, before);
   assert.notEqual((await viewOf(page)).lambda, before, 'Rotation advances');
   await spin.click();
   assert.equal(await spin.getAttribute('aria-pressed'), 'false');
