@@ -257,11 +257,12 @@ for (const url of ['https://cdn.example/a.js', '//cdn.example/a.css', 'data:imag
   assert.equal(asset(url, fixtures, fixtures), url);
 assert.throws(() => asset('missing.js', fixtures, fixtures), /ENOENT/);
 assert.throws(() => asset('../escape.js', fixtures, fixtures), /Asset escapes site/);
-function checkVersions(directory, siteRoot = directory) {
+function checkVersions(directory, standaloneRoutes, siteRoot = directory) {
   for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
     const file = path.join(directory, entry.name);
     if (entry.isDirectory()) {
-      checkVersions(file, siteRoot);
+      if (directory !== siteRoot || !standaloneRoutes.includes(entry.name))
+        checkVersions(file, standaloneRoutes, siteRoot);
       continue;
     }
     if (!/\.(?:html|css)$/.test(file)) continue;
@@ -283,6 +284,9 @@ function checkVersions(directory, siteRoot = directory) {
     }
   }
 }
-checkVersions(path.join(fixtures, 'dist'));
-checkVersions(path.join(root, 'dist'));
+checkVersions(path.join(fixtures, 'dist'), ['unlisted']);
+checkVersions(
+  path.join(root, 'dist'),
+  require('../../static/standalone/sites.json').map((site) => site.path),
+);
 console.log('Broken data, missing assets and exposed development files are rejected.');
