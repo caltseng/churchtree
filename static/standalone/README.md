@@ -4,7 +4,7 @@ The normal build copies the runtime directories registered in `sites.json` verba
 to `/pink/` and `/missions/`. These are public direct URLs, not private or authenticated
 sites. Source HTML includes `noindex, nofollow` and the canonical URL for its public route.
 Keep only public runtime files in the registered directories; the publisher rejects
-hidden entries, symlinks and unsupported file types.
+hidden entries, symlinks and unsupported file extensions. Use lowercase extensions.
 They are deliberately absent from `site.config.json` discovery lists, shared
 navigation, backend search data and any sitemap. Do not disallow crawling in
 robots.txt: crawlers need to fetch the pages to see `noindex`.

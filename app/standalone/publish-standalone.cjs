@@ -18,7 +18,7 @@ module.exports = function publishStandalone(repo, output) {
         const stat = fs.lstatSync(file);
         if (
           !path.basename(file).startsWith('.') &&
-          (stat.isDirectory() || (stat.isFile() && extensions.has(path.extname(file).toLowerCase())))
+          (stat.isDirectory() || (stat.isFile() && extensions.has(path.extname(file))))
         )
           return true;
         throw new Error('Invalid standalone runtime entry: ' + file);

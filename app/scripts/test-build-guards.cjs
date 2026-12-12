@@ -226,11 +226,13 @@ fs.writeFileSync(
 const registered = spawnSync(process.execPath, [path.join(fixtureScripts, 'build-site.cjs')], { encoding: 'utf8' });
 assert.equal(registered.status, 0, registered.stderr);
 assert.equal(fs.readFileSync(path.join(fixtures, 'dist/unlisted/index.html'), 'utf8'), runtimeHTML);
-fs.writeFileSync(path.join(fixtureRuntime, '.private.txt'), 'Not public');
-assert.throws(
-  () => require(path.join(fixtureStandalone, 'publish-standalone.cjs'))(fixtures, path.join(fixtures, 'blocked')),
-  /Invalid standalone runtime entry/,
-);
+const publishStandalone = require(path.join(fixtureStandalone, 'publish-standalone.cjs'));
+for (const name of ['.private.txt', 'unchecked.HTML']) {
+  const file = path.join(fixtureRuntime, name);
+  fs.writeFileSync(file, 'Not public');
+  assert.throws(() => publishStandalone(fixtures, path.join(fixtures, 'blocked')), /Invalid standalone runtime entry/);
+  fs.unlinkSync(file);
+}
 const publishedHTML = fs.readFileSync(path.join(fixtures, 'dist', country.path, 'index.html'), 'utf8');
 assert.equal(publishedHTML.replace(/\?v=[a-f0-9]{64}/g, ''), generated);
 const fixtureRelease = JSON.parse(fs.readFileSync(path.join(fixtures, '.tmp', 'content', 'release.json'), 'utf8'));
