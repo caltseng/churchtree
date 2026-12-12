@@ -6,7 +6,7 @@ module.exports = function publishStandalone(repo, output) {
   for (const site of sites) {
     if (!/^[a-z][a-z-]+$/.test(site.path)) throw new Error('Invalid standalone path');
     const source = path.join(repo, 'static/standalone', site.path);
-    for (const name of site.files) {
+    for (const name of Object.keys(site.files)) {
       if (!/^(?:[a-z0-9_-]+\/)*[a-z0-9_.-]+\.(?:html|css|js|jpg|png|svg|txt)$/i.test(name))
         throw new Error('Invalid standalone file: ' + name);
       const file = path.join(source, name);

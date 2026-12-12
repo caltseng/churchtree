@@ -31,7 +31,13 @@ published. Its source repository is unchanged. The page becomes
 links resolve to the original `https://calebtseng.com/profile/` rather than a
 nonexistent Main Branch profile. The canonical is generated for the new URL.
 Copy, chapter order, photo, flags, animation and pinned Babylon.js script with SRI
-are preserved. JavaScript formatting follows this repository's Prettier rules.
+are preserved.
+
+When refreshing a snapshot, copy runtime files byte-for-byte from the new pinned
+revision and reapply only the documented HTML adaptations. Update the revision
+and each file's SHA-256 in `sites.json` from the resulting vendored bytes.
+Prettier and Git line-ending conversion are disabled for the snapshots. The
+standalone verifier checks the vendored bytes before any publish-time rewrites.
 
 Run `npm run build`, `npm run check` and `npm run test:standalone`. The browser
 check can also target the real deployment with
