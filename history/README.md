@@ -10,6 +10,8 @@ All curated historical inputs live under this directory:
   content, and catechism texts.
 - `us-denominations/` contains the cited survey excerpts used by that explorer.
 
+History JSON is the canonical record of facts, sources, and citations. Keep
+unresolved research questions and gaps in `research/`, not in the curated data.
 Research packets, audits, and open research notes are kept separately in
 [`../research/`](../research/README.md); they are not build inputs unless
 explicitly promoted into this directory. Static site assets and unlisted sites
