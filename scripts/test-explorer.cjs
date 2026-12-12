@@ -631,7 +631,7 @@ browserTest(
       draggedNodeName,
       'A regular node click still activates it',
     );
-    const graphBox = await page.locator('#graph').boundingBox();
+    const dragGraphBox = await page.locator('#graph').boundingBox();
     const nodeBeforeOutsideDrag = await dragNode.boundingBox();
     const detailsBeforeOutsideDrag = await page.locator('#details h2').textContent();
     await page.mouse.move(
@@ -640,7 +640,7 @@ browserTest(
     );
     await page.mouse.down();
     await page.mouse.move(
-      graphBox.x + graphBox.width + 10,
+      dragGraphBox.x + dragGraphBox.width + 10,
       nodeBeforeOutsideDrag.y + nodeBeforeOutsideDrag.height / 2,
       { steps: 8 },
     );
