@@ -81,10 +81,13 @@ editorial list: do not add rough studies, placeholder cloud URLs or
 unapproved media. Each entry adds one secondary Watch control to its song.
 Songs without an entry keep their existing audio-only controls.
 
-The six selected previews are 30-second passage/chorus excerpts, with lyric
-captions, from Heart of Flesh, Seek the Peace, Sow in Peace, Nothing Lacking,
-I Am Making Everything New and Worthy Is the Lamb (UUID ending `00b1ab22ca14`).
-They retain the recording's speed and use digest-pinned public MP4s and posters.
+All eighteen recordings have 30-second passage/chorus previews with lyric
+captions, original-speed audio and digest-pinned public MP4s and posters.
+The original six v2 entries remain unchanged. The cinematic Worthy Is The Lamb
+(UUID ending `6746918205e1`) is distinct from the theatrical recording
+(`00b1ab22ca14`); each has its own preview. Death Swallowed Up uses a true
+30-second excerpt of its retained space-flight production, starting at 23.8
+seconds in the recording.
 The earlier 15-second studies remain inactive; their retained media objects are
 not production availability. Their local review demo is not the production
 catalog.
@@ -93,8 +96,9 @@ The current revision groups each title and numeric Scripture reference into one
 two-line header with matching typography. Phrase-level captions were rechecked
 with local speech-model evidence; sustained-note boundaries remain approximate.
 This is not a claim of human listening review or exact karaoke synchronization.
-Replacements retain the same source-audio offsets and encoded audio packets;
-older media objects remain preserved but inactive.
+Each entry preserves its recording-relative source offset and public imagery
+provenance. Glory of God credits both footage creators and retains both footage
+source URLs in Video info. Older media objects remain preserved but inactive.
 
 An entry has these fields:
 
@@ -141,8 +145,9 @@ leave the entry out and report the hosting blocker.
 
 Watch opens a native modal dialog with a labeled preview/full-video distinction.
 Opening pauses audio without changing its position, selection or queue. Video
-and poster resources are not attached until Watch; video uses `preload="none"`
-and starts only from its native Play control. Closing (including Escape) releases
+and poster resources are not attached until Watch; video uses `preload="none"`.
+Watch starts a preview after that intentional click; full videos wait for their
+native Play control. Closing (including Escape) releases
 the video, returns focus to Watch and leaves audio paused for intentional resume.
 Starting either medium pauses the other. Errors are visible; close/reopen retries.
 
