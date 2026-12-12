@@ -9,19 +9,16 @@
 
   // Globe data comes from the Go content service; the bundled copy keeps the page working without it.
   async function loadData() {
-    const config = window.MAIN_BRANCH_CONTENT;
-    if (config && config.release && typeof fetch === 'function') {
+    if (typeof fetch === 'function') {
       const abort = new AbortController();
       const timer = setTimeout(() => abort.abort(), 8000);
       try {
-        const response = await fetch(
-          `${config.origin || ''}/api/v1/${encodeURIComponent(config.release)}/prayer-globe`,
-          { credentials: 'omit', signal: abort.signal },
-        );
-        if (response.ok) {
-          const data = await response.json();
-          if (usable(data)) return { data, source: 'service' };
-        }
+        const response = await window.ContentClient.fetchContent('prayer-globe', 'Unable to load prayer globe data.', {
+          credentials: 'omit',
+          signal: abort.signal,
+        });
+        const data = await response.json();
+        if (usable(data)) return { data, source: 'service' };
       } catch {
         // Fall through to the bundled copy.
       } finally {

@@ -151,7 +151,7 @@ for (const [route, title] of [
     title: `${title} · Main Branch`,
     description: `Read the ${title}.`,
     canonical: `https://${config.domain}/${route}/`,
-  })}<script defer src="../shared/backend-config.js"></script><script defer src="../shared/reader-loader.js"></script></head><body>${shell.header(
+  })}<script defer src="../shared/backend-config.js"></script><script defer src="../shared/content-client.js"></script><script defer src="../shared/reader-loader.js"></script></head><body>${shell.header(
     {
       className: 'site-header',
       skipTarget: 'reading',

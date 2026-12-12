@@ -3,14 +3,12 @@
   'use strict';
   const data = window.CHURCHTREE_DATA,
     $ = (id) => document.getElementById(id);
-  if (
-    !data ||
-    !window.d3 ||
-    !window.MAIN_BRANCH_CONTENT ||
-    window.MAIN_BRANCH_CONTENT.release !== data.release ||
-    window.MAIN_BRANCH_CONTENT.origin === null
-  ) {
-    $('graph').textContent = 'Unable to load graph data or D3. Check your connection and rebuild data/data.js.';
+  try {
+    const { release } = window.ContentClient.getConfig();
+    if (!data || !window.d3 || release !== data.release)
+      throw new Error('Unable to load graph data or D3. Check your connection and rebuild data/data.js.');
+  } catch (error) {
+    $('graph').textContent = error.message;
     return;
   }
   // Limit the Church History view while keeping the full catalog available to other views.
@@ -37,13 +35,6 @@
   const { lifespan } = window.ChurchDetailsHtml({ sources: [], citations: [], esc });
   const label = (n) => n.short_label || n.name;
   const isActive = (n) => !n.aggregate && n.current_status === 'active';
-  const searchInput = $('search'),
-    searchResults = $('results'),
-    searchStatus = $('search-status');
-  const searchMore = $('search-more');
-  const searchPageSize = 12;
-  const normalizeSearch = window.normalizeChurchSearch;
-  let searchRequest;
   families.forEach((f) => {
     const o = document.createElement('option');
     o.value = f;
@@ -102,16 +93,11 @@
     return detailRequest;
   }
   async function getDetails(kind, id, request) {
-    const response = await fetch(
-      `${window.MAIN_BRANCH_CONTENT.origin}/api/v1/${encodeURIComponent(data.release)}/${kind}/${encodeURIComponent(id)}`,
-      {
-        signal: request.signal,
-      },
+    const response = await window.ContentClient.fetchContent(
+      `${kind}/${encodeURIComponent(id)}`,
+      'Unable to load details.',
+      { signal: request.signal },
     );
-    if (!response.ok)
-      throw new Error(
-        response.status === 409 ? 'This version is no longer available. Reload the page.' : 'Unable to load details.',
-      );
     const result = await response.json();
     if (result.record?.id !== id || !Array.isArray(result.sources) || !Array.isArray(result.citations))
       throw new Error('Invalid detail response.');
@@ -289,16 +275,22 @@
   const searchButton = $('mobile-search-toggle');
   const filtersButton = $('mobile-settings-toggle');
   const rangeButton = $('mobile-range-toggle');
+  const { search, clear: clearSearch } = window.ChurchExplorerSearch({
+    panel: searchPanel,
+    nodes,
+    label,
+    onSelect(id) {
+      closeSearch(true);
+      openNode(id);
+    },
+  });
   function showPanel(panel, button, open) {
     panel.hidden = !open;
     button.setAttribute('aria-expanded', String(open));
   }
   function closeSearch(restoreFocus = false) {
-    searchRequest?.abort();
+    clearSearch();
     showPanel(searchPanel, searchButton, false);
-    searchResults.replaceChildren();
-    searchStatus.textContent = '';
-    searchMore.hidden = true;
     if (restoreFocus) searchButton.focus({ preventScroll: true });
   }
   searchButton.onclick = () => {
@@ -599,7 +591,7 @@
     level = 0;
     focus = null;
     selected = null;
-    searchInput.value = '';
+    $('search').value = '';
     search();
     scopeIntroduction();
     render();
@@ -640,83 +632,6 @@
     focus = null;
     family = nodes.get(selected)?.tradition_family || 'Presbyterian';
     render();
-  };
-  async function search() {
-    searchRequest?.abort();
-    const query = normalizeSearch(searchInput.value);
-    searchResults.replaceChildren();
-    searchStatus.textContent = '';
-    searchMore.hidden = true;
-    searchPanel.scrollTop = 0;
-    if (!query) return [];
-    const request = new AbortController();
-    searchRequest = request;
-    searchStatus.textContent = 'Searching…';
-    let matches;
-    try {
-      const response = await fetch(
-        `${window.MAIN_BRANCH_CONTENT.origin}/api/v1/${encodeURIComponent(data.release)}/search`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ query }),
-          signal: request.signal,
-        },
-      );
-      if (!response.ok)
-        throw new Error(
-          response.status === 409 ? 'This version is no longer available. Reload the page.' : 'Search unavailable.',
-        );
-      const results = await response.json();
-      if (!Array.isArray(results) || results.some((result) => !nodes.has(result.id) || !Number.isInteger(result.rank)))
-        throw new Error('Invalid search response.');
-      matches = results.map((result) => ({ node: nodes.get(result.id), rank: result.rank }));
-    } catch (error) {
-      if (!request.signal.aborted) searchStatus.textContent = error.message || 'Search unavailable.';
-      return [];
-    }
-    if (request.signal.aborted) return [];
-    if (!matches.length) {
-      searchStatus.textContent = 'No matching entries.';
-      return matches;
-    }
-    function appendResults(start) {
-      const end = Math.min(start + searchPageSize, matches.length);
-      for (const { node } of matches.slice(start, end)) {
-        const button = document.createElement('button');
-        button.type = 'button';
-        const short = label(node);
-        const title = short === node.name ? node.name : `${short} · ${node.name}`;
-        const year = node.start_year ?? 'Unknown origin';
-        button.textContent = `${title} · ${year} · ${node.tradition_family || 'Other'}`;
-        button.onclick = () => {
-          closeSearch(true);
-          openNode(node.id);
-        };
-        searchResults.append(button);
-      }
-      searchStatus.textContent =
-        end < matches.length
-          ? `Showing ${end} of ${matches.length} matches`
-          : `${matches.length} ${matches.length === 1 ? 'match' : 'matches'}`;
-      searchMore.hidden = end === matches.length;
-      searchMore.onclick = () => {
-        appendResults(end);
-        const firstAdded = searchResults.children[end];
-        firstAdded.focus({ preventScroll: true });
-        searchPanel.scrollTop += firstAdded.getBoundingClientRect().top - searchPanel.getBoundingClientRect().top - 8;
-      };
-    }
-    appendResults(0);
-    return matches;
-  }
-  searchInput.oninput = search;
-  searchPanel.onsubmit = async (e) => {
-    e.preventDefault();
-    const [first, second] = await search();
-    const button = searchResults.firstElementChild;
-    if (first && (!second || (first.rank <= 1 && first.rank < second.rank))) button.click();
-    else button?.focus();
   };
   const splitter = $('splitter');
   function resizeDetails(width) {
