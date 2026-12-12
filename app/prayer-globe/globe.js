@@ -14,14 +14,19 @@
   }
 
   // View: lambda = longitude at centre, phi = latitude at centre (degrees).
-  function rotate(lon, lat, view) {
+  function rotate(lon, lat, view, point = []) {
     const l = (lon - view.lambda) * RAD,
       p = lat * RAD,
       p0 = view.phi * RAD;
-    const x = Math.cos(p) * Math.sin(l);
-    const y = Math.cos(p0) * Math.sin(p) - Math.sin(p0) * Math.cos(p) * Math.cos(l);
-    const z = Math.sin(p0) * Math.sin(p) + Math.cos(p0) * Math.cos(p) * Math.cos(l);
-    return [x, y, z];
+    const cosP = Math.cos(p),
+      sinP = Math.sin(p),
+      cosL = Math.cos(l),
+      cosP0 = Math.cos(p0),
+      sinP0 = Math.sin(p0);
+    point[0] = cosP * Math.sin(l);
+    point[1] = cosP0 * sinP - sinP0 * cosP * cosL;
+    point[2] = sinP0 * sinP + cosP0 * cosP * cosL;
+    return point;
   }
 
   // Unit-sphere coordinates; z < 0 is the far hemisphere.
@@ -33,9 +38,18 @@
   // Clips a ring of rotated unit vectors [x, y, z] to the visible hemisphere (z >= 0).
   // Returns [x, y] points (y up) or null; hidden runs follow the horizon between exact crossings.
   function clipRing(points) {
-    if (!points.some((p) => p[2] >= 0)) return null;
-    if (points.every((p) => p[2] >= 0)) return points.map((p) => [p[0], p[1]]);
     const out = [];
+    return traceClippedRing(points, points.length, (x, y) => out.push([x, y])) ? out : null;
+  }
+
+  function traceClippedRing(points, count, emit) {
+    let visible = 0;
+    for (let i = 0; i < count; i++) if (points[i][2] >= 0) visible++;
+    if (!visible) return false;
+    if (visible === count) {
+      for (let i = 0; i < count; i++) emit(points[i][0], points[i][1]);
+      return true;
+    }
     const angle = (p) => Math.atan2(p[1], p[0]);
     let limb = null;
     const toLimb = (a) => {
@@ -45,19 +59,19 @@
         const steps = Math.ceil(Math.abs(delta) / 0.15);
         for (let s = 1; s < steps; s++) {
           const t = limb + (delta * s) / steps;
-          out.push([Math.cos(t), Math.sin(t)]);
+          emit(Math.cos(t), Math.sin(t));
         }
       }
-      out.push([Math.cos(a), Math.sin(a)]);
+      emit(Math.cos(a), Math.sin(a));
       limb = a;
     };
-    for (let i = 0; i < points.length; i++) {
+    for (let i = 0; i < count; i++) {
       const p = points[i],
-        q = points[(i + 1) % points.length];
+        q = points[(i + 1) % count];
       const pv = p[2] >= 0,
         qv = q[2] >= 0;
       if (pv) {
-        out.push([p[0], p[1]]);
+        emit(p[0], p[1]);
         limb = null;
       } else if (Math.hypot(p[0], p[1]) > 1e-9) toLimb(angle(p));
       if (pv !== qv) {
@@ -75,7 +89,7 @@
         }
       }
     }
-    return out;
+    return true;
   }
 
   function invert(x, y, view) {
@@ -148,19 +162,22 @@
       selectedCity = null,
       hoverId = null,
       spinning = false,
+      visible = false,
       animation = null,
       frame = 0,
       last = 0,
+      palette,
       size = { width: 0, height: 0, radius: 0, cx: 0, cy: 0 };
     const pointers = new Map();
+    const projectedRing = [];
     let drag = null,
       pinch = null,
       moved = false;
 
-    function colors() {
+    function refreshColors() {
       const style = getComputedStyle(canvas);
       const v = (name) => style.getPropertyValue(name).trim();
-      return {
+      palette = {
         ocean: v('--globe-ocean') || '#dfe9ee',
         land: v('--globe-land') || '#e6e2d3',
         covered: v('--globe-covered') || '#a8c79a',
@@ -171,6 +188,7 @@
         text: v('--ct-text') || '#253b36',
         halo: v('--ct-surface') || '#fffdf7',
       };
+      request();
     }
 
     function resize() {
@@ -186,7 +204,7 @@
         cy: rect.height / 2,
         radius: (Math.min(rect.width, rect.height) / 2) * 0.9,
       };
-      request();
+      refreshColors();
     }
 
     const radius = () => size.radius * view.scale;
@@ -199,23 +217,29 @@
       let any = false;
       const r = radius();
       for (const ring of polygon) {
-        const path = clipRing(ring.map(([lon, lat]) => rotate(lon, lat, view)));
-        if (!path) continue;
+        for (let i = 0; i < ring.length; i++) {
+          const [lon, lat] = ring[i];
+          rotate(lon, lat, view, (projectedRing[i] ??= []));
+        }
+        let started = false;
+        if (
+          !traceClippedRing(projectedRing, ring.length, (x, y) => {
+            const sx = size.cx + x * r,
+              sy = size.cy - y * r;
+            if (started) ctx.lineTo(sx, sy);
+            else ctx.moveTo(sx, sy);
+            started = true;
+          })
+        )
+          continue;
         any = true;
-        path.forEach(([x, y], i) => {
-          const sx = size.cx + x * r,
-            sy = size.cy - y * r;
-          if (i) ctx.lineTo(sx, sy);
-          else ctx.moveTo(sx, sy);
-        });
         ctx.closePath();
       }
       return any;
     }
 
     function draw() {
-      frame = 0;
-      const c = colors();
+      const c = palette;
       const r = radius();
       ctx.clearRect(0, 0, size.width, size.height);
       ctx.beginPath();
@@ -314,15 +338,13 @@
         view.scale = animation.from.scale + (animation.to.scale - animation.from.scale) * e;
         if (t < 1) again = true;
         else animation = null;
-      } else if (spinning) {
+      } else if (spinning && visible) {
         view.lambda -= dt * 0.006;
         again = true;
       }
       draw();
-      canvas.dataset.motion = animation ? 'animating' : spinning ? 'spinning' : 'still';
       if (again) request();
       else last = 0;
-      options.onViewChange?.(getView());
     }
 
     function getView() {
@@ -486,10 +508,21 @@
       return [rect.left + size.cx, rect.top + size.cy];
     }
     new ResizeObserver(resize).observe(canvas);
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      last = 0;
+      if (visible && spinning) request();
+    }).observe(canvas);
+    new MutationObserver(refreshColors).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    });
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', refreshColors);
     resize();
 
     return {
       getView,
+      isAnimating: () => animation !== null,
       setView(next) {
         animateTo(next, true);
       },
@@ -508,7 +541,6 @@
         const rect = canvas.getBoundingClientRect();
         return { x: rect.left + p.x, y: rect.top + p.y, visible: p.visible };
       },
-      redraw: request,
     };
   }
 
