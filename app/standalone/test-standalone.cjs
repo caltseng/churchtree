@@ -39,10 +39,23 @@ async function run() {
           errors.push(`${response.status()} ${response.url()}`);
       });
       for (const route of ['/pink/', '/missions/']) {
+        const images = [];
+        const recordImages = (response) => {
+          if (response.request().resourceType() === 'image') images.push(response);
+        };
+        if (route === '/pink/') page.on('response', recordImages);
         const response = await page.goto(base + route);
         assert.equal(response.status(), 200, route);
         assert.equal(await page.locator('meta[name=robots]').getAttribute('content'), 'noindex, nofollow');
         assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), `https://main-branch.com${route}`);
+        if (route === '/pink/') {
+          await page.waitForLoadState('networkidle');
+          page.off('response', recordImages);
+          const bytes = await Promise.all(images.map(async (image) => (await image.body()).length));
+          const total = bytes.reduce((sum, size) => sum + size, 0);
+          assert(total <= 150000, `Pink images before scrolling: ${total} B at ${width}x${height}`);
+          console.log(`Pink first-load images at ${width}x${height}: ${total} B`);
+        }
         await page.evaluate(async () => {
           await Promise.all(
             [...document.images]
@@ -58,6 +71,8 @@ async function run() {
           await assertPinkStyles(page);
           assert.equal(await page.locator('.prototype-bar').count(), 0);
           assert.equal(await page.locator('.hero-slide').count(), 5);
+          await page.locator('.place-card img').first().scrollIntoViewIfNeeded();
+          await page.waitForFunction(() => document.querySelector('.place-card img').naturalWidth > 0);
           const screenshots = path.resolve(__dirname, '../../.tmp/browser-check');
           fs.mkdirSync(screenshots, { recursive: true });
           await page
@@ -82,10 +97,10 @@ async function run() {
           await page.keyboard.press('ArrowRight');
           assert.equal(await page.locator('[data-program=education]').getAttribute('aria-pressed'), 'true');
           await page.locator('[data-slide-next]').click();
-          assert.match(await page.locator('#hero-slide-position').textContent(), /02 \/ 05/);
+          await page.locator('#hero-slide-position').filter({ hasText: '02 / 05' }).waitFor();
           await page.locator('[data-slide-previous]').focus();
           await page.keyboard.press('End');
-          assert.match(await page.locator('#hero-slide-position').textContent(), /05 \/ 05/);
+          await page.locator('#hero-slide-position').filter({ hasText: '05 / 05' }).waitFor();
           const homeLinks = await page.locator('a').evaluateAll((links) => links.map((link) => link.href));
           assert(homeLinks.every((url) => !/playground\.html|futures\.html/.test(url)));
           await page.goto(base + '/pink/explore.html#about/founder');
@@ -148,16 +163,55 @@ async function run() {
       );
     }
     const page = await browser.newPage({ reducedMotion: 'reduce', viewport: { width: 1440, height: 1000 } });
+    const requests = [];
+    page.on('request', (request) => requests.push(new URL(request.url()).pathname));
+    await page.clock.install();
+    await page.goto(base + '/pink/explore.html#contact');
+    await page.locator('#reader-title').waitFor();
+    assert(!requests.includes('/pink/bulgaria-geography.js'), 'A reader without the map does not load geography');
+    await page.goto(base + '/pink/explore.html#about/bulgaria');
+    await page.locator('[data-map-place=peshtera]').click();
+    assert.equal(await page.locator('[data-map-name]').textContent(), 'Peshtera');
+    assert.equal(requests.filter((request) => request === '/pink/bulgaria-geography.js').length, 1);
+    requests.length = 0;
     await page.goto(base + '/pink/');
+    const heroPaths = await page
+      .locator('.hero-slide img')
+      .evaluateAll((images) => images.map((image) => new URL(image.dataset.src || image.src, location.href).pathname));
+    const requestedHeroPaths = () => requests.filter((request) => heroPaths.includes(request));
     assert.equal(await page.locator('[data-slideshow-toggle]').getAttribute('aria-label'), 'Play photo slideshow');
+    await page.clock.fastForward(7000);
+    assert.deepEqual(requestedHeroPaths(), heroPaths.slice(0, 1), 'Only the first hero image loads before rotation');
+
+    let releaseLastSlide;
+    const lastSlideGate = new Promise((resolve) => (releaseLastSlide = resolve));
+    await page.route('**' + heroPaths.at(-1), async (route) => {
+      await lastSlideGate;
+      await route.continue();
+    });
+    const lastSlideRequest = page.waitForRequest((request) => new URL(request.url()).pathname === heroPaths.at(-1));
+    await page.locator('[data-slide-previous]').focus();
+    await page.keyboard.press('End');
+    await lastSlideRequest;
+    await page.locator('[data-slideshow-toggle]').press('Enter');
+    await page.clock.fastForward(6500);
+    releaseLastSlide();
+    assert.deepEqual(requestedHeroPaths(), [heroPaths[0], heroPaths.at(-1)], 'Play waits for the selected slide');
+    const position = page.locator('#hero-slide-position');
+    await position.filter({ hasText: '05 / 05' }).waitFor();
+    await page.clock.fastForward(6500);
+    await position.filter({ hasText: '01 / 05' }).waitFor();
+
     await page.emulateMedia({ reducedMotion: 'no-preference' });
-    await page.reload();
+    await page.goto(base + '/pink/');
     await page.mouse.move(0, 0);
-    await page.waitForFunction(
-      () => !document.querySelector('#hero-slide-position').textContent.startsWith('01'),
-      null,
-      { timeout: 12000 },
-    );
+    for (const index of [1, 2, 3, 4, 0]) {
+      await page.clock.fastForward(6500);
+      await page.waitForFunction((index) => {
+        const slide = document.querySelectorAll('.hero-slide')[index];
+        return slide.getAttribute('aria-hidden') === 'false' && slide.querySelector('img').naturalWidth > 0;
+      }, index);
+    }
     await page.goto(base + '/');
     assert.equal(await page.locator('a[href*="/pink"],a[href*="/missions"]').count(), 0);
     for (const file of ['sitemap.xml', 'sitemap_index.xml', 'search.json']) {
