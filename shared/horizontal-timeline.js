@@ -343,7 +343,7 @@ window.renderHorizontalTimeline = function ({
   };
   const pointerup = (event) => {
     if (!drag || drag.pointerId !== event.pointerId) return;
-    if (drag.moved && drag.activationTarget) {
+    if (event.type === 'pointerup' && drag.moved && drag.activationTarget) {
       suppressClick = drag.activationTarget;
       clearTimeout(suppressClickTimer);
       suppressClickTimer = setTimeout(() => (suppressClick = null), 500);
@@ -351,16 +351,18 @@ window.renderHorizontalTimeline = function ({
     drag = null;
   };
   const click = (event) => {
-    if (suppressClick && event.target.closest?.('.horizontal-node,.link') === suppressClick) {
+    if (!suppressClick) return;
+    const activationTarget = suppressClick;
+    suppressClick = null;
+    clearTimeout(suppressClickTimer);
+    if (event.target.closest?.('.horizontal-node,.link') === activationTarget) {
       event.preventDefault();
       event.stopImmediatePropagation();
-      suppressClick = null;
-      clearTimeout(suppressClickTimer);
     }
   };
   container.addEventListener('wheel', wheel, { passive: false });
   container.addEventListener('pointerdown', pointerdown);
-  container.addEventListener('click', click, true);
+  ownerDocument.addEventListener('click', click, true);
   ownerDocument.addEventListener('pointermove', pointermove);
   ownerDocument.addEventListener('pointerup', pointerup);
   ownerDocument.addEventListener('pointercancel', pointerup);
@@ -413,7 +415,7 @@ window.renderHorizontalTimeline = function ({
       stopTouch();
       container.removeEventListener('wheel', wheel);
       container.removeEventListener('pointerdown', pointerdown);
-      container.removeEventListener('click', click, true);
+      ownerDocument.removeEventListener('click', click, true);
       ownerDocument.removeEventListener('pointermove', pointermove);
       ownerDocument.removeEventListener('pointerup', pointerup);
       ownerDocument.removeEventListener('pointercancel', pointerup);

@@ -631,6 +631,35 @@ browserTest(
       draggedNodeName,
       'A regular node click still activates it',
     );
+    const graphBox = await page.locator('#graph').boundingBox();
+    const nodeBeforeOutsideDrag = await dragNode.boundingBox();
+    const detailsBeforeOutsideDrag = await page.locator('#details h2').textContent();
+    await page.mouse.move(
+      nodeBeforeOutsideDrag.x + nodeBeforeOutsideDrag.width / 2,
+      nodeBeforeOutsideDrag.y + nodeBeforeOutsideDrag.height / 2,
+    );
+    await page.mouse.down();
+    await page.mouse.move(
+      graphBox.x + graphBox.width + 10,
+      nodeBeforeOutsideDrag.y + nodeBeforeOutsideDrag.height / 2,
+      { steps: 8 },
+    );
+    await page.mouse.up();
+    assert.equal(
+      await page.locator('#details h2').textContent(),
+      detailsBeforeOutsideDrag,
+      'Dragging off the graph does not activate a node',
+    );
+    const nodeAfterOutsideDrag = await dragNode.boundingBox();
+    await page.mouse.click(
+      nodeAfterOutsideDrag.x + nodeAfterOutsideDrag.width / 2,
+      nodeAfterOutsideDrag.y + nodeAfterOutsideDrag.height / 2,
+    );
+    assert.equal(
+      await page.locator('#details h2').textContent(),
+      draggedNodeName,
+      'A click after a drag ending elsewhere still activates its node',
+    );
     const edgeClick = await page.locator('#graph path.link').evaluateAll((paths) => {
       const graph = document.getElementById('graph').getBoundingClientRect();
       for (const path of paths) {
