@@ -309,6 +309,13 @@ browserTest(root, async ({ browser, base }) => {
       fullPage: true,
     });
     assert.deepEqual(errors, []);
+    if (size.width === 360) {
+      await page.setViewportSize({ ...size, width: 361 });
+      assert(
+        await page.locator('h1 em').evaluate((element) => element.getBoundingClientRect().right <= innerWidth),
+        'The headline fits just above the narrowest card breakpoint',
+      );
+    }
     await context.close();
     console.log(`Rabbit trails ${size.width}x${size.height}: passed`);
   }

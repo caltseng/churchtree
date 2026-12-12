@@ -136,7 +136,7 @@ svg{display:block}
  .site-links>a{display:none}
  .small-button{font-size:11px;padding:8px 11px;gap:10px}
  .play-intro{grid-template-columns:1fr;padding:26px 0 17px;gap:23px}
- .play-intro h1{font-size:68px;line-height:.96}
+ .play-intro h1{font-size:clamp(54px,calc(20vw - 14px),68px);line-height:.96}
  .intro-copy{margin:0;max-width:310px}
  .play-toolbar{padding:19px 0 14px;gap:10px;align-items:start;flex-wrap:wrap}
  .toolbar-buttons{gap:5px;flex-wrap:wrap;justify-content:flex-end}
@@ -159,5 +159,5 @@ svg{display:block}
  .toy-action{margin:16px 19px 20px;min-height:46px}
  .home-footer{align-items:start;flex-direction:column;gap:6px;padding:22px 0 19px}
 }
-@media(max-width:360px){:root{--card-width:120px}.play-intro h1{font-size:58px}.toy-title{font-size:11px;gap:4px}.toy-title .arrow{font-size:14px}.toy-trigger{padding-inline:9px}.toolbar-buttons button{padding-inline:8px}}
+@media(max-width:360px){:root{--card-width:120px}.toy-title{font-size:11px;gap:4px}.toy-title .arrow{font-size:14px}.toy-trigger{padding-inline:9px}.toolbar-buttons button{padding-inline:8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.branch-art path{stroke-dashoffset:0!important}}
