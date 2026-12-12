@@ -360,7 +360,7 @@ function build() {
     canonical: `https://${shell.domain}/prayer-globe/`,
   })}
 <link rel="stylesheet" href="globe.css">
-<script defer src="public-data.js"></script><script defer src="model.js"></script><script defer src="globe.js"></script><script defer src="controller.js"></script>
+<script defer src="../shared/backend-config.js"></script><script defer src="model.js"></script><script defer src="globe.js"></script><script defer src="controller.js"></script>
 </head><body data-mode="prayer">${shell.header({
     className: 'site-header',
     tagline: true,
@@ -410,15 +410,21 @@ ${profiles}
 </section>
 </main></body></html>
 `;
+  const bundle = JSON.stringify(publicData(data, ctx))
+    .replace(/</g, '\\u003c')
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029');
+  // Fallback copy, loaded only when the Go content service is unreachable.
   fs.writeFileSync(
     path.join(__dirname, 'public-data.js'),
     '// Generated prayer globe navigation and geometry. Do not edit by hand.\nwindow.PRAYER_GLOBE_DATA = ' +
-      JSON.stringify(publicData(data, ctx))
-        .replace(/</g, '\\u003c')
-        .replace(/\u2028/g, '\\u2028')
-        .replace(/\u2029/g, '\\u2029') +
+      bundle +
       ';\n',
   );
+  // Served by the Go content service at /api/v1/<release>/prayer-globe.
+  const contentDir = path.resolve(__dirname, '../../.tmp/content');
+  fs.mkdirSync(contentDir, { recursive: true });
+  fs.writeFileSync(path.join(contentDir, 'prayer-globe.json'), bundle);
   fs.writeFileSync(path.join(__dirname, 'index.html'), html.replace(/^[ \t]+|[ \t]+$/gm, ''));
   console.log(`Built prayer globe: ${ctx.profiles.size} profiles, ${ctx.sources.size} sources.`);
 }
