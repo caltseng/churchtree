@@ -117,7 +117,8 @@ window ending on the research date:
 > Christian, Protestant, evangelical, Pentecostal/charismatic and born again
 > distinct and attributed to the publisher's classification. Never apply an adult
 > survey share to a whole population or a national share to a city. Present
-> conflicting estimates as attributed ranges. Prefer census and statistics offices,
+> ranges only for comparable estimates of the same measure; report differently
+> defined measures separately with attribution. Prefer census and statistics offices,
 > Pew Research Center, U.S. State Department and USCIRF reports, Open Doors
 > (attributed), academic work, credible news and accountable church bodies for their
 > own work. Never identify converts, house churches or vulnerable believers. Record a

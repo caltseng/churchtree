@@ -190,7 +190,7 @@
     {
       "placeId": "united-states",
       "context": {
-        "summary": "The U.S. census does not ask about religion. Pew's 2023-24 survey found that the Christian share of U.S. adults has been relatively stable since 2019, the share identifying with nondenominational Protestantism has grown, and young adults are less religious than older adults.",
+        "summary": "The U.S. census does not ask about religion. Pew's 2023-24 survey and other polling point to a relatively stable Christian share of U.S. adults since 2019. Pew also found that the share identifying with nondenominational Protestantism has grown and that young adults are less religious than older adults.",
         "sources": [
           {
             "sourceId": "us-pew-rls-about",
@@ -405,7 +405,7 @@
           "id": "us-church-1",
           "category": "church",
           "title": "Christian share steady after decades of decline",
-          "summary": "Pew's 2023-24 Religious Landscape Study found that 62% of U.S. adults identify as Christian and 23% are classified as evangelical Protestant. The Christian share has held fairly steady since about 2019 after years of decline. A growing share identifies with nondenominational Protestantism, while many denominational families have declined as a share of adults. Pew also found that young adults are less religious than older adults and less likely than older adults to still be highly religious if raised that way.",
+          "summary": "Pew's 2023-24 Religious Landscape Study found that 62% of U.S. adults identify as Christian and 23% are classified as evangelical Protestant. The study and other Pew polling suggest that the Christian share has held fairly steady since 2019 after years of decline. A growing share identifies with nondenominational Protestantism, while many denominational families have declined as a share of adults. Pew also found that young adults are less religious than older adults and less likely than older adults to still be highly religious if raised that way.",
           "prayerFocus": "Pray for churches to disciple young adults so that faith received in childhood takes deep root and continues into adult life.",
           "scope": "place",
           "eventDate": null,
@@ -1043,25 +1043,25 @@
         {
           "id": "cdmx-christian",
           "category": "christian",
-          "status": "derived",
-          "value": 83.2,
+          "status": "unavailable",
+          "value": null,
           "low": null,
           "high": null,
           "unit": "percent",
-          "definition": "Sum of INEGI categories Catholic and Protestant/evangelical.",
+          "definition": "Share declaring a Christian religion across traditions.",
           "denominator": "population aged 5+",
           "geography": "Ciudad de México (federal entity; not the full WUP urban area or metropolitan zone)",
           "scope": "place",
-          "year": 2020,
+          "year": null,
           "sources": [
             {
               "sourceId": "cdmx-inegi-censo2020-cdmx",
-              "locator": "Section 'Religión'"
+              "locator": "Page 4, section 'Religión'"
             }
           ],
-          "uncertainty": "Rounding of inputs (±0.1).",
-          "note": "Excludes 'other religion' and believers without affiliation.",
-          "derivation": "75.9 (católica) + 7.3 (protestante o evangélico) = 83.2; same INEGI bulletin, geography (CDMX), year (2020) and denominator (population aged 5+)."
+          "uncertainty": null,
+          "note": "The INEGI 2020 city bulletin reports Catholic and Protestant or evangelical shares separately but does not establish an all-Christian total. The two groups' sum does not account for any other Christian affiliations, so it is not reported here.",
+          "derivation": null
         },
         {
           "id": "cdmx-evangelical",
