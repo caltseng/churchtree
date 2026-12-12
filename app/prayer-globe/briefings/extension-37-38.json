@@ -1,0 +1,492 @@
+{
+  "researchedOn": "2026-12-10",
+  "coverage": "Ranks 37-38 in the 2025 UN WUP country ranking: Yemen and Canada, with Sana'a and Toronto as their largest Degree-of-Urbanization city centres. Canadian census affiliations and Yemen's very small Christian population are kept distinct from city estimates.",
+  "sources": [
+    {
+      "id": "un-wup-f01-r37-38",
+      "title": "World Urbanization Prospects 2025, File 1: Population by Degree of Urbanization at Mid-Year, 1950-2050",
+      "publisher": "United Nations, Department of Economic and Social Affairs, Population Division",
+      "url": "https://population.un.org/wup/assets/Download/Countries%20and%20Aggregates/WUP2025-F01-Degree-of-Urbanization_Pop_by_category.xlsx",
+      "published": "2025",
+      "license": "CC BY 3.0 IGO",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "un-wup-f21-r37-38",
+      "title": "World Urbanization Prospects 2025, File 21: Population of Cities (Degree of Urbanization) at Mid-Year, 1975-2050",
+      "publisher": "United Nations, Department of Economic and Social Affairs, Population Division",
+      "url": "https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx",
+      "published": "2025",
+      "license": "CC BY 3.0 IGO",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "pew-religion-composition-2020-r37-38",
+      "title": "Religious Composition by Country, 2010-2070",
+      "publisher": "Pew Research Center",
+      "url": "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2070/",
+      "published": "2026-11-18",
+      "kind": "survey-research"
+    },
+    {
+      "id": "canada-statcan-religion-2021",
+      "title": "Religion among Canadians, 2021 Census of Population",
+      "publisher": "Statistics Canada",
+      "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/220505/dq220505a-eng.htm",
+      "published": "2022-10-26",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "canada-charter-freedom-religion",
+      "title": "Canadian Charter of Rights and Freedoms, Section 2(a)",
+      "publisher": "Government of Canada, Department of Justice",
+      "url": "https://laws-lois.justice.gc.ca/eng/const/page-12.html",
+      "published": null,
+      "kind": "official-statistics"
+    },
+    {
+      "id": "toronto-britannica",
+      "title": "Toronto",
+      "publisher": "Encyclopaedia Britannica",
+      "url": "https://www.britannica.com/place/Toronto-Ontario",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "yemen-opendoors-wwl-2026",
+      "title": "Yemen",
+      "publisher": "Open Doors International",
+      "url": "https://www.opendoors.org/wwl/yemen",
+      "published": null,
+      "kind": "religious-freedom-report"
+    },
+    {
+      "id": "yemen-unesco-old-city-sanaa",
+      "title": "Old City of Sana'a",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/385/",
+      "published": null,
+      "license": "CC-BY-SA IGO 3.0",
+      "kind": "reference",
+      "license": "CC-BY-SA IGO 3.0"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "yemen",
+      "context": {
+        "summary": "Yemen ranks 37th in the UN's 2025 mid-year population ranking, with Sana'a its largest UN-defined urban centre. Pew's 2020 model reports Christians at less than 0.1%; Open Doors describes a small, largely underground church but does not publish an exact population count.",
+        "sources": [
+          { "sourceId": "un-wup-f01-r37-38", "locator": "Sheet \"Total\", Yemen, 2025 column; country rank 37" },
+          { "sourceId": "un-wup-f21-r37-38", "locator": "Sheet \"Data\", ISO3 YEM, Sana'a row, 2025 column" },
+          { "sourceId": "pew-religion-composition-2020-r37-38", "locator": "Country table, Yemen (2020), Christians column (<0.1%); methodology note" },
+          { "sourceId": "yemen-opendoors-wwl-2026", "locator": "Profile header and discussion of the small indigenous church" }
+        ]
+      },
+      "measures": [
+        {
+          "id": "yemen-christian",
+          "category": "christian",
+          "status": "reported",
+          "value": null,
+          "low": null,
+          "high": 0.1,
+          "unit": "percent",
+          "definition": "Pew Research Center modeled estimate of people identifying as Christian, reported as less than 0.1%.",
+          "denominator": "All-age population, Pew 2020 estimate",
+          "geography": "Yemen (national)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [{ "sourceId": "pew-religion-composition-2020-r37-38", "locator": "Country table, Yemen (2020), Christians column (<0.1%)" }],
+          "uncertainty": "Rounded threshold; no precise count is available.",
+          "note": "Open Doors describes the Christian community as small but does not quantify it.",
+          "derivation": null
+        },
+        {
+          "id": "yemen-evangelical",
+          "category": "evangelical",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "National evangelical share (publisher-defined).",
+          "denominator": "All-age population",
+          "geography": "Yemen (national)",
+          "scope": "place",
+          "year": null,
+          "sources": [],
+          "uncertainty": null,
+          "note": "No safe, defensible national evangelical estimate was found; the church is largely underground and available sources do not publish a count.",
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "yemen-fact-1",
+          "category": "fact",
+          "title": "Sana'a is Yemen's largest urban centre",
+          "summary": "The UN estimates 4.02 million residents in the Sana'a urban centre in 2025, ahead of Ta'izz at about 1.59 million. The count uses a harmonized settlement boundary and is not a real-time measure of occupancy.",
+          "prayerFocus": "Pray for families in Yemen's cities and for safety and essential services.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [{ "sourceId": "un-wup-f21-r37-38", "locator": "Sheet \"Data\", ISO3 YEM, Sana'a and Ta'izz rows, 2025 population column" }]
+        },
+        {
+          "id": "yemen-society-1",
+          "category": "society",
+          "title": "Conflict and economic collapse deepen humanitarian needs",
+          "summary": "Open Doors describes Yemen's prolonged conflict, weak governance and economic collapse as pressures affecting people across the country. It says Christians are particularly vulnerable where aid is distributed through religious networks that may exclude people not considered Muslim.",
+          "prayerFocus": "Pray for impartial relief, food and healthcare for families affected by conflict and poverty.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [{ "sourceId": "yemen-opendoors-wwl-2026", "locator": "Persecution description; humanitarian crisis and aid-distribution concerns" }]
+        },
+        {
+          "id": "yemen-freedom-1",
+          "category": "freedom",
+          "title": "Non-Muslim worship is not formally registered",
+          "summary": "Open Doors reports that conversion from Islam is forbidden, proselytizing is banned and non-Islamic groups cannot formally register with the authorities. It also describes the risks of family or community discovery for converts.",
+          "prayerFocus": "Pray for freedom of conscience and protection for people at risk because of their beliefs.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [{ "sourceId": "yemen-opendoors-wwl-2026", "locator": "Persecution description; legal environment and non-Muslim registration" }]
+        },
+        {
+          "id": "yemen-church-1",
+          "category": "church",
+          "title": "The indigenous church meets in secrecy",
+          "summary": "Open Doors says Yemen's indigenous Christians are mainly converts from Islam who practise in secret; it reports that discovery can carry serious personal risks. The publisher does not give a precise count, and this profile avoids naming vulnerable groups or meeting places.",
+          "prayerFocus": "Pray for safety and confidential support for believers and their families.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [{ "sourceId": "yemen-opendoors-wwl-2026", "locator": "Christian community description; secrecy and risks for converts" }]
+        },
+        {
+          "id": "yemen-church-2",
+          "category": "church",
+          "title": "Informal fellowships face pressure to stop meeting",
+          "summary": "Open Doors reports that worsening security and anti-Christian rhetoric have led dozens of informal fellowships to cease meeting. This is the organization's 2026 account; it is not a public registry or a city-by-city count.",
+          "prayerFocus": "Pray for courage and wise care for people who seek Christian fellowship.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [{ "sourceId": "yemen-opendoors-wwl-2026", "locator": "What has changed this year; informal fellowships and security pressures" }]
+        }
+      ],
+      "recent": {
+        "status": "none-found",
+        "note": "The sources reviewed provide 2026 annual church-condition reporting but no dated country-specific event within the 90-day window."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "sanaa",
+      "context": {
+        "summary": "Sana'a is Yemen's largest UN-defined urban centre, estimated at 4.02 million residents in 2025. UNESCO describes its Old City as a historic settlement with distinctive architecture. National religious measures shown here are country context and no vulnerable congregation locations are disclosed.",
+        "sources": [
+          { "sourceId": "un-wup-f21-r37-38", "locator": "Sheet \"Data\", ISO3 YEM, Sana'a row, 2025 population column" },
+          { "sourceId": "yemen-unesco-old-city-sanaa", "locator": "Property overview; Old City architecture and urban form" }
+        ]
+      },
+      "measures": [
+        {
+          "id": "sanaa-christian-context",
+          "category": "christian",
+          "status": "reported",
+          "value": null,
+          "low": null,
+          "high": 0.1,
+          "unit": "percent",
+          "definition": "Pew Research Center modeled national Christian estimate, below 0.1%; not a Sana'a estimate.",
+          "denominator": "Yemen all-age population, Pew 2020 estimate",
+          "geography": "Country context: Yemen (national)",
+          "scope": "country-context",
+          "year": 2020,
+          "sources": [{ "sourceId": "pew-religion-composition-2020-r37-38", "locator": "Country table, Yemen (2020), Christians column (<0.1%)" }],
+          "uncertainty": "Rounded national threshold; no city-level count inferred.",
+          "note": null,
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "sanaa-fact-1",
+          "category": "fact",
+          "title": "A large urban centre with a historic core",
+          "summary": "The UN estimates 4.02 million people in Sana'a's 2025 urban centre. UNESCO's Old City listing recognizes the historic settlement and distinctive architecture within a wider modern urban region.",
+          "prayerFocus": "Pray for residents and for the preservation of homes, livelihoods and historic places.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [
+            { "sourceId": "un-wup-f21-r37-38", "locator": "Sheet \"Data\", ISO3 YEM, Sana'a row, 2025 population column" },
+            { "sourceId": "yemen-unesco-old-city-sanaa", "locator": "Property overview and listed historic area" }
+          ]
+        },
+        {
+          "id": "sanaa-society-1",
+          "category": "society",
+          "title": "The Old City preserves a distinctive building tradition",
+          "summary": "UNESCO describes Sana'a's historic architecture and urban fabric as part of the Old City's heritage. That listed area is distinct from the larger urban centre used for the UN population estimate.",
+          "prayerFocus": "Pray for safe homes, community continuity and care for historic neighbourhoods.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [{ "sourceId": "yemen-unesco-old-city-sanaa", "locator": "Property description and architectural significance" }]
+        },
+        {
+          "id": "sanaa-freedom-1",
+          "category": "freedom",
+          "title": "National legal restrictions affect Christian practice",
+          "summary": "Open Doors reports that Yemen forbids conversion from Islam and proselytizing, and that non-Muslim groups cannot formally register. These are national conditions and the source does not identify city-specific Christian meeting places.",
+          "prayerFocus": "Pray for freedom of conscience and for people who face pressure because of their beliefs.",
+          "scope": "country-context",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [{ "sourceId": "yemen-opendoors-wwl-2026", "locator": "Persecution description; conversion, proselytizing and registration" }]
+        },
+        {
+          "id": "sanaa-church-1",
+          "category": "church",
+          "title": "The national church is small and not publicly counted",
+          "summary": "Pew's national model reports less than 0.1% Christian, while Open Doors describes a small, secretive indigenous church without a precise public count. Neither source identifies a Sana'a city percentage.",
+          "prayerFocus": "Pray for safety and dignity for people of every faith in Sana'a.",
+          "scope": "country-context",
+          "eventDate": null,
+          "referenceYear": 2020,
+          "sources": [
+            { "sourceId": "pew-religion-composition-2020-r37-38", "locator": "Country table, Yemen (2020), Christians column (<0.1%)" },
+            { "sourceId": "yemen-opendoors-wwl-2026", "locator": "Christian population and underground-church description" }
+          ]
+        },
+        {
+          "id": "sanaa-church-2",
+          "category": "church",
+          "title": "No local congregation details are published",
+          "summary": "The reviewed sources describe national restrictions and risks but do not publish safe, verifiable details about Christian congregations in Sana'a. No exact church locations or city-level evangelical estimate is inferred.",
+          "prayerFocus": "Pray for confidential, safe support for vulnerable people without exposing them.",
+          "scope": "country-context",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [{ "sourceId": "yemen-opendoors-wwl-2026", "locator": "National profile; security limits and absence of public church information" }]
+        }
+      ],
+      "recent": {
+        "status": "none-found",
+        "note": "No dated Sana'a-specific church or religious-freedom report within 90 days was verified; national conditions are shown without vulnerable-location details."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "canada",
+      "context": {
+        "summary": "Canada ranks 38th in the UN's 2025 mid-year population ranking, with Toronto its largest UN-defined urban centre. Statistics Canada's 2021 census found 53.3% Christian and 34.6% with no religion; the census reports affiliations, not worship frequency or a dedicated evangelical category.",
+        "sources": [
+          { "sourceId": "un-wup-f01-r37-38", "locator": "Sheet \"Total\", Canada, 2025 column; country rank 38" },
+          { "sourceId": "un-wup-f21-r37-38", "locator": "Sheet \"Data\", ISO3 CAN, Toronto row, 2025 column" },
+          { "sourceId": "canada-statcan-religion-2021", "locator": "2021 Census national results; Christian and no-religion shares" }
+        ]
+      },
+      "measures": [
+        {
+          "id": "canada-christian",
+          "category": "christian",
+          "status": "reported",
+          "value": 53.3,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "2021 census population reporting Christian religious affiliation.",
+          "denominator": "Canadian population in private households, 25% sample data",
+          "geography": "Canada (national)",
+          "scope": "place",
+          "year": 2021,
+          "sources": [{ "sourceId": "canada-statcan-religion-2021", "locator": "2021 Census religious diversity results; Canada total, Christian share" }],
+          "uncertainty": "Census self-identification; not a measure of practice or personal belief intensity.",
+          "note": null,
+          "derivation": null
+        },
+        {
+          "id": "canada-evangelical",
+          "category": "evangelical",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "National evangelical share (publisher-defined).",
+          "denominator": "All-age population",
+          "geography": "Canada (national)",
+          "scope": "place",
+          "year": null,
+          "sources": [],
+          "uncertainty": null,
+          "note": "Statistics Canada's census separates denominations such as Baptist and Pentecostal but does not define an evangelical category; those groups are not combined into an inferred evangelical figure.",
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "canada-fact-1",
+          "category": "fact",
+          "title": "Toronto is Canada's largest UN urban centre",
+          "summary": "The UN estimates 5.49 million people in Toronto's 2025 urban centre, ahead of Montreal at about 2.67 million. This is a harmonized settlement measure, distinct from municipal and census-metropolitan-area boundaries.",
+          "prayerFocus": "Pray for residents across Canada's cities and for communities to receive welcoming support.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [{ "sourceId": "un-wup-f21-r37-38", "locator": "Sheet \"Data\", ISO3 CAN, Toronto and Montreal rows, 2025 population column" }]
+        },
+        {
+          "id": "canada-society-1",
+          "category": "society",
+          "title": "The census records a wide range of affiliations",
+          "summary": "Statistics Canada found 53.3% Christian, 34.6% with no religion and 4.9% Muslim in 2021. Its classification also lists Buddhist, Hindu, Jewish, Sikh, Indigenous spirituality and many Christian denominations, reflecting a diverse national population.",
+          "prayerFocus": "Pray for mutual respect and belonging across Canada's religious and cultural communities.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2021,
+          "sources": [{ "sourceId": "canada-statcan-religion-2021", "locator": "2021 Census national results; religion distribution and category list" }]
+        },
+        {
+          "id": "canada-freedom-1",
+          "category": "freedom",
+          "title": "The Charter protects freedom of conscience and religion",
+          "summary": "Section 2(a) of Canada's Charter of Rights and Freedoms guarantees freedom of conscience and religion. The constitutional text is a legal protection; it does not by itself measure how different communities experience religious freedom.",
+          "prayerFocus": "Pray for equal protection of conscience and for thoughtful accommodation of religious diversity.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [{ "sourceId": "canada-charter-freedom-religion", "locator": "Canadian Charter of Rights and Freedoms, section 2(a)" }]
+        },
+        {
+          "id": "canada-church-1",
+          "category": "church",
+          "title": "Christian affiliation remains the largest census category",
+          "summary": "The 2021 census reports Christian affiliation for 53.3% of Canada's population, with Catholics, Anglicans, Baptists, Orthodox, Pentecostal and other categories listed separately. It does not measure attendance or congregational vitality.",
+          "prayerFocus": "Pray for churches to care for their neighbours and to welcome people across generations.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2021,
+          "sources": [{ "sourceId": "canada-statcan-religion-2021", "locator": "2021 Census, Christian denominations and national affiliation share" }]
+        },
+        {
+          "id": "canada-church-2",
+          "category": "church",
+          "title": "No evangelical total is inferred from denominations",
+          "summary": "Statistics Canada's census categories include Baptist and Pentecostal affiliations, but the census does not label these groups collectively as evangelical. Combining selected denominations would impose an external definition and risk double counting.",
+          "prayerFocus": "Pray for churches and researchers to describe different traditions accurately.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2021,
+          "sources": [{ "sourceId": "canada-statcan-religion-2021", "locator": "2021 Census religion categories; denominational distinctions" }]
+        }
+      ],
+      "recent": {
+        "status": "none-found",
+        "note": "No Canada-specific church or religious-freedom development dated within 90 days was verified in the sources reviewed."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "toronto",
+      "context": {
+        "summary": "Toronto is Canada's largest UN-defined urban centre, estimated at 5.49 million residents in 2025, on the northwestern shore of Lake Ontario. Canada's census religion figures shown here are national context, not a Toronto estimate.",
+        "sources": [
+          { "sourceId": "un-wup-f21-r37-38", "locator": "Sheet \"Data\", ISO3 CAN, Toronto row, 2025 population column" },
+          { "sourceId": "toronto-britannica", "locator": "Overview; location on Lake Ontario" }
+        ]
+      },
+      "measures": [
+        {
+          "id": "toronto-christian-context",
+          "category": "christian",
+          "status": "reported",
+          "value": 53.3,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Statistics Canada 2021 national Christian-affiliation share; not a Toronto estimate.",
+          "denominator": "Canadian population in private households, 25% sample data",
+          "geography": "Country context: Canada (national)",
+          "scope": "country-context",
+          "year": 2021,
+          "sources": [{ "sourceId": "canada-statcan-religion-2021", "locator": "2021 Census national results; Christian share and denominator" }],
+          "uncertainty": "National census affiliation; no city-level share inferred.",
+          "note": null,
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "toronto-fact-1",
+          "category": "fact",
+          "title": "The urban centre sits on Lake Ontario",
+          "summary": "The UN estimates Toronto's 2025 urban centre at 5.49 million residents. The city occupies the northwestern shore of Lake Ontario, while the urban-centre boundary extends beyond the municipal shoreline and city limits.",
+          "prayerFocus": "Pray for residents across the lakeshore communities and for care of shared public spaces.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [
+            { "sourceId": "un-wup-f21-r37-38", "locator": "Sheet \"Data\", ISO3 CAN, Toronto row, 2025 population column" },
+            { "sourceId": "toronto-britannica", "locator": "Overview; location on the northwestern shore of Lake Ontario" }
+          ]
+        },
+        {
+          "id": "toronto-society-1",
+          "category": "society",
+          "title": "Religious diversity data are available at several geographies",
+          "summary": "Statistics Canada publishes religion tables for Canada, provinces, census metropolitan areas and smaller geographies. The national share shown here cannot be transferred to Toronto; the city's own mix requires its separate census geography.",
+          "prayerFocus": "Pray for belonging and respectful relationships in Toronto's diverse neighbourhoods.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2021,
+          "sources": [{ "sourceId": "canada-statcan-religion-2021", "locator": "Ethnocultural and religious diversity tables; geographic coverage options" }]
+        },
+        {
+          "id": "toronto-freedom-1",
+          "category": "freedom",
+          "title": "Canadian law protects religious conscience",
+          "summary": "The Canadian Charter protects freedom of conscience and religion across the country. This constitutional provision is relevant to Toronto but does not replace local evidence about how rights are experienced.",
+          "prayerFocus": "Pray for fair treatment and practical respect for neighbours' beliefs and convictions.",
+          "scope": "country-context",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [{ "sourceId": "canada-charter-freedom-religion", "locator": "Canadian Charter of Rights and Freedoms, section 2(a)" }]
+        },
+        {
+          "id": "toronto-church-1",
+          "category": "church",
+          "title": "National Christian figures are not Toronto figures",
+          "summary": "The 2021 census found 53.3% Christian nationally, but Toronto has a distinct population and is separately tabulated. No Toronto-level religious share is inferred from the Canada total.",
+          "prayerFocus": "Pray for local congregations to listen to their own communities and serve well.",
+          "scope": "country-context",
+          "eventDate": null,
+          "referenceYear": 2021,
+          "sources": [{ "sourceId": "canada-statcan-religion-2021", "locator": "National Christian share and census geographic coverage" }]
+        },
+        {
+          "id": "toronto-church-2",
+          "category": "church",
+          "title": "Census categories do not provide an evangelical city count",
+          "summary": "The Canadian census lists multiple Christian traditions but does not define an evangelical category. No city-level evangelical share for Toronto is derived from Baptist, Pentecostal or other denominational rows.",
+          "prayerFocus": "Pray for accurate local research and for churches to welcome people without assumptions.",
+          "scope": "country-context",
+          "eventDate": null,
+          "referenceYear": 2021,
+          "sources": [{ "sourceId": "canada-statcan-religion-2021", "locator": "2021 Census denomination categories; no evangelical total" }]
+        }
+      ],
+      "recent": {
+        "status": "none-found",
+        "note": "No Toronto-specific church or religious-freedom development dated within 90 days was verified in the sources reviewed."
+      },
+      "reviewedOn": "2026-12-10"
+    }
+  ]
+}

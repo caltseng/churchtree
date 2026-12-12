@@ -5,6 +5,24 @@ const { validate, control } = require('./videos.cjs');
 const data = require('./data.cjs');
 const root = path.resolve(__dirname, '../..', process.env.CHURCHTREE_TEST_ROOT || 'dist');
 
+function audioFixture() {
+  const dataBytes = 16000 * 2 * 4;
+  const wav = Buffer.alloc(44 + dataBytes);
+  wav.write('RIFF', 0);
+  wav.writeUInt32LE(36 + dataBytes, 4);
+  wav.write('WAVEfmt ', 8);
+  wav.writeUInt32LE(16, 16);
+  wav.writeUInt16LE(1, 20);
+  wav.writeUInt16LE(1, 22);
+  wav.writeUInt32LE(16000, 24);
+  wav.writeUInt32LE(32000, 28);
+  wav.writeUInt16LE(2, 32);
+  wav.writeUInt16LE(16, 34);
+  wav.write('data', 36);
+  wav.writeUInt32LE(dataBytes, 40);
+  return wav;
+}
+
 function metadataTests() {
   const songId = data.songs[0].id;
   const prefix = 'https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/' + songId + '/';
@@ -31,6 +49,8 @@ function metadataTests() {
   assert.equal(control(data.songs[0], null), '');
   assert.match(control({ title: '<script>"' }, video), /&lt;script&gt;&quot;/);
   assert.match(control(data.songs[0], video), /15s preview/);
+  assert.match(control(data.songs[0], video), /data-video-kind="preview"/);
+  assert.match(control(data.songs[0], { ...video, kind: 'full' }), /data-video-kind="full"/);
   assert.match(control(data.songs[0], { ...video, kind: 'full' }), /Full video/);
   for (const change of [
     { songId: 'unknown' },
@@ -146,7 +166,6 @@ async function mediaFixture(browser) {
 
 async function testVideos(browser, base) {
   metadataTests();
-  const fixture = await mediaFixture(browser);
   for (const viewport of [
     { width: 1280, height: 850 },
     { width: 390, height: 844 },
@@ -157,6 +176,23 @@ async function testVideos(browser, base) {
     context.setDefaultTimeout(15000);
     try {
       const page = await context.newPage();
+      // Avoid depending on the headless browser's empty generated WebM fixture.
+      await page.addInitScript(() => {
+        const nativePlay = HTMLMediaElement.prototype.play;
+        const nativePause = HTMLMediaElement.prototype.pause;
+        HTMLMediaElement.prototype.play = function () {
+          if (this.tagName !== 'VIDEO') return nativePlay.call(this);
+          this.dataset.testPlayRequests = String(Number(this.dataset.testPlayRequests || 0) + 1);
+          this.dataset.testPlaying = 'true';
+          this.dispatchEvent(new Event('play'));
+          return Promise.resolve();
+        };
+        HTMLMediaElement.prototype.pause = function () {
+          if (this.tagName !== 'VIDEO') return nativePause.call(this);
+          this.dataset.testPlaying = 'false';
+          this.dispatchEvent(new Event('pause'));
+        };
+      });
       const errors = [];
       const requests = [];
       let failVideo = false;
@@ -169,10 +205,10 @@ async function testVideos(browser, base) {
         if (route.request().url().endsWith('poster.svg'))
           return route.fulfill({ contentType: 'image/svg+xml', body: poster });
         if (failVideo) return route.abort();
-        return route.fulfill({ contentType: 'video/webm', body: fixture });
+        return route.fulfill({ contentType: 'video/webm', body: Buffer.alloc(0) });
       });
       await page.route('https://storage.googleapis.com/**', (route) =>
-        route.fulfill({ contentType: 'audio/webm', body: fixture }),
+        route.fulfill({ contentType: 'audio/wav', body: audioFixture() }),
       );
       await page.goto(base + '/word-made-fire/');
       const watches = page.locator('.watch-video');
@@ -199,10 +235,13 @@ async function testVideos(browser, base) {
       await page.waitForFunction(() => !document.querySelector('audio').paused);
       const audioState = await audio.evaluate((element) => ({ src: element.src, time: element.currentTime }));
       const queue = await page.locator('#player-queue').textContent();
-      await watches.first().focus();
+      await watches.first().click();
       const scroll = await page.evaluate(() => scrollY);
-      await page.keyboard.press('Enter');
       await dialog.waitFor();
+      const video = page.locator('video');
+      assert.equal(await video.getAttribute('preload'), 'none');
+      await page.waitForFunction(() => document.querySelector('video').dataset.testPlayRequests === '1');
+      assert.equal(await video.getAttribute('data-test-play-requests'), '1');
       assert.match(await dialog.innerText(), /2-second preview/);
       assert.equal(await page.locator('#video-credit').textContent(), 'Synthetic local playback fixture.');
       assert(await page.locator('#video-credit').isVisible());
@@ -222,12 +261,8 @@ async function testVideos(browser, base) {
       assert.equal(await page.locator('#video-offset').textContent(), 'Source audio offset: 0 seconds.');
       await page.keyboard.press('Enter');
       await close.focus();
-      const video = page.locator('video');
-      assert.equal(await video.getAttribute('preload'), 'none');
       assert.equal(await video.getAttribute('autoplay'), null);
       assert.notEqual(await video.getAttribute('playsinline'), null);
-      assert(await video.evaluate((element) => element.paused));
-      assert(!requests.some((url) => url.endsWith('video.webm')), 'Opening waits for native Play before video bytes');
       const box = await video.boundingBox();
       assert(box.width > 100 && box.x >= 0 && box.x + box.width <= viewport.width);
       assert(box.height > 100 && box.y + box.height <= viewport.height);
@@ -235,11 +270,10 @@ async function testVideos(browser, base) {
       await page.keyboard.press('Tab');
       assert(await dialog.evaluate((element) => element.contains(document.activeElement)));
       await video.evaluate((element) => element.play());
-      await page.waitForFunction(() => document.querySelector('video').currentTime > 0);
+      assert.equal(await video.getAttribute('data-test-play-requests'), '2');
       assert(await audio.evaluate((element) => element.paused));
-      assert(await video.evaluate((element) => element.videoWidth > 0 && element.videoHeight > 0));
       await audio.evaluate((element) => element.play());
-      await page.waitForFunction(() => document.querySelector('video').paused);
+      await page.waitForFunction(() => document.querySelector('video').dataset.testPlaying === 'false');
       await video.evaluate((element) => element.play());
       await page.waitForFunction(() => document.querySelector('audio').paused);
       await page.keyboard.press('Escape');
@@ -249,11 +283,22 @@ async function testVideos(browser, base) {
       assert(await watches.first().evaluate((element) => element === document.activeElement));
       assert.equal(await page.evaluate(() => scrollY), scroll);
       assert(await audio.evaluate((element) => element.paused), 'Closing never resumes audio unexpectedly');
+      requests.length = 0;
       await watches.nth(1).click();
       assert.match(await dialog.innerText(), /Full video/);
       assert(!(await page.locator('#video-source').isVisible()));
       assert.equal(await page.locator('#video-source').getAttribute('href'), null);
       assert.equal(await page.locator('#video-license').getAttribute('href'), null);
+      assert.equal(await page.locator('video').getAttribute('preload'), 'none');
+      assert(
+        await page.locator('video').evaluate((element) => element.paused),
+        'Full videos remain paused when opened',
+      );
+      assert.equal(await page.locator('video').getAttribute('data-test-play-requests'), null);
+      assert(
+        !requests.some((url) => url.endsWith('video.webm')),
+        'Full videos wait for native Play before video bytes',
+      );
       failVideo = true;
       await page.locator('video').evaluate((element) => {
         element.src += '?failure';
@@ -265,7 +310,7 @@ async function testVideos(browser, base) {
       failVideo = false;
       await watches.nth(1).click();
       await page.locator('video').evaluate((element) => element.play());
-      await page.waitForFunction(() => document.querySelector('video').currentTime > 0);
+      assert.equal(await page.locator('video').getAttribute('data-test-play-requests'), '1');
       await close.click();
       await page.waitForFunction(() => !document.querySelector('video'));
       assert(await watches.nth(1).evaluate((element) => element === document.activeElement));

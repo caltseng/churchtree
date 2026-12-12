@@ -176,7 +176,14 @@ function renderProfile(place, type, ctx) {
   const sourceList = usedSources
     .map((source) => {
       const visibility = sharedSources.has(source.id) ? '' : ' class="prayer-only"';
-      return `<li${visibility} id="${esc(sourceDetailId(place.id, source.id))}" tabindex="-1"><a href="${esc(source.url)}" aria-label="${esc(source.title)}">${esc(source.title)}</a>. ${esc(source.publisher)}${source.published ? ', ' + esc(model.formatDate(source.published)) : ''}.</li>`;
+      const licenseUrls = {
+        'CC BY 3.0 IGO': 'https://creativecommons.org/licenses/by/3.0/igo/',
+        'CC-BY-SA IGO 3.0': 'https://creativecommons.org/licenses/by-sa/3.0/igo/',
+      };
+      const license = source.license
+        ? ` License: <a href="${licenseUrls[source.license] || esc(source.url)}">${esc(source.license)}</a>.`
+        : '';
+      return `<li${visibility} id="${esc(sourceDetailId(place.id, source.id))}" tabindex="-1"><a href="${esc(source.url)}" aria-label="${esc(source.title)}">${esc(source.title)}</a>. ${esc(source.publisher)}${source.published ? ', ' + esc(model.formatDate(source.published)) : ''}.${license}</li>`;
     })
     .join('');
   const sourceLocators = usedSources
@@ -383,7 +390,7 @@ function build() {
 <p id="globe-help" class="globe-legend"><span class="swatch covered"></span>Briefing <span class="swatch city"></span>City briefing <span class="swatch none"></span>No briefing yet<span class="legend-hint">. Zoom in to see city names.</span></p>
 </section>
 <div class="briefing-panel" id="briefing">
-<nav id="directory" class="directory" aria-labelledby="directory-title"><h2 id="directory-title">All places</h2><p id="search-status" class="search-status" role="status">20 countries and their largest cities.</p><ol class="place-list" id="place-list">${directory}</ol></nav>
+<nav id="directory" class="directory" aria-labelledby="directory-title"><h2 id="directory-title">All places</h2><p id="search-status" class="search-status" role="status">${data.places.countries.length} countries and their largest cities.</p><ol class="place-list" id="place-list">${directory}</ol></nav>
 <button type="button" class="close-briefing" id="close-briefing" aria-label="Close briefing and show all places" title="All places" hidden>${ICONS.close}</button>
 <div id="profiles" class="profiles">
 ${profiles}
