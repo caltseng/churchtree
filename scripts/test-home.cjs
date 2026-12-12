@@ -7,6 +7,18 @@ const root = path.resolve(__dirname, '../dist');
 const output = path.resolve(__dirname, '../.tmp/browser-check');
 fs.mkdirSync(output, { recursive: true });
 
+const settleLayout = (page) =>
+  page.evaluate(async () => {
+    await document.fonts.ready;
+    for (let frame = 0; frame < 3; frame++) await new Promise(requestAnimationFrame);
+    await Promise.all(
+      document
+        .getAnimations()
+        .filter((animation) => animation instanceof CSSTransition)
+        .map((animation) => animation.finished),
+    );
+  });
+
 async function openingSample(page) {
   return page.evaluate(async () => {
     const card = document.querySelector('.toy[data-id="global-church"]');
@@ -24,17 +36,18 @@ async function openingSample(page) {
         transitions.push({ property: event.propertyName, milliseconds: event.elapsedTime * 1000 });
     };
     card.addEventListener('transitionend', onEnd);
-    const start = performance.now();
     trigger.click();
     const immediate = trigger.getAttribute('aria-expanded') === 'true';
-    let firstTextMs = null;
-    do {
-      await new Promise(requestAnimationFrame);
-      if (firstTextMs === null && Number(getComputedStyle(details).opacity) > 0)
-        firstTextMs = performance.now() - start;
-      if (performance.now() - start > 2000) throw Error('Card expansion did not settle');
-    } while (card.getAnimations({ subtree: true }).some((animation) => animation instanceof CSSTransition));
-    const settledMs = performance.now() - start;
+    const opening = card.getAnimations({ subtree: true }).filter((animation) => animation instanceof CSSTransition);
+    // Sample the reveal at a controlled point, independent of the runner's frame rate.
+    for (const animation of opening) {
+      animation.pause();
+      animation.currentTime = 110;
+    }
+    const textVisibleDuringExpansion = Number(getComputedStyle(details).opacity) > 0;
+    for (const animation of opening) animation.play();
+    await Promise.all(opening.map((animation) => animation.finished));
+    await new Promise(requestAnimationFrame);
     observer.disconnect();
     card.removeEventListener('transitionend', onEnd);
     const box = card.getBoundingClientRect();
@@ -42,8 +55,7 @@ async function openingSample(page) {
     return {
       immediate,
       clones,
-      firstTextMs,
-      settledMs,
+      textVisibleDuringExpansion,
       transitions,
       height: box.height,
       fits: box.left >= board.left && box.top >= board.top && box.right <= board.right && box.bottom <= board.bottom,
@@ -57,30 +69,18 @@ async function checkOpeningPerformance(browser, base) {
   });
   const page = await context.newPage();
   await page.goto(base);
-  const settleLayout = () =>
-    page.evaluate(async () => {
-      await document.fonts.ready;
-      for (let frame = 0; frame < 3; frame++) await new Promise(requestAnimationFrame);
-      await Promise.all(
-        document
-          .getAnimations()
-          .filter((animation) => animation instanceof CSSTransition)
-          .map((animation) => animation.finished),
-      );
-    });
   const close = async () => {
     await page.locator('.toy[data-id="global-church"] .toy-trigger').press('Escape');
-    await settleLayout();
+    await settleLayout(page);
   };
-  await settleLayout();
+  await settleLayout(page);
   const cold = await openingSample(page);
   assert.equal(cold.clones, 1, 'Only the uncached expanded size requires a measurement clone');
   await close();
   const warm = await openingSample(page);
   assert.equal(warm.clones, 0, 'Warmed opening inserts no measurement clones');
   assert(warm.immediate, 'Opening responds in the input handler');
-  assert(warm.firstTextMs > 0 && warm.firstTextMs < 100, 'Text starts appearing without the old reveal delay');
-  assert(warm.settledMs < 400, 'Observed expansion settles promptly, not at the old 450–550 ms');
+  assert(warm.textVisibleDuringExpansion, 'Text is visible halfway through the 220 ms expansion');
   for (const property of ['width', 'transform', 'grid-template-rows']) {
     const completed = warm.transitions.find((transition) => transition.property === property);
     assert(completed, property + ' actually completed a browser transition');
@@ -88,7 +88,7 @@ async function checkOpeningPerformance(browser, base) {
   }
   assert(warm.fits);
   await page.setViewportSize({ width: 1560, height: 900 });
-  await settleLayout();
+  await settleLayout(page);
   assert.equal(
     await page.locator('.toy[data-id="global-church"] .toy-trigger').getAttribute('aria-expanded'),
     'true',
@@ -97,14 +97,14 @@ async function checkOpeningPerformance(browser, base) {
   await close();
   const boardWidth = await page.locator('.sandbox').evaluate((element) => element.clientWidth);
   await page.setViewportSize({ width: 1440, height: 1000 });
-  await settleLayout();
+  await settleLayout(page);
   assert.equal(await page.locator('.sandbox').evaluate((element) => element.clientWidth), boardWidth);
   const breakpoint = await openingSample(page);
   assert.equal(breakpoint.clones, 1, 'Viewport breakpoints refresh sizes even when board width is unchanged');
   assert(breakpoint.fits);
   await close();
   await page.setViewportSize({ width: 390, height: 844 });
-  await settleLayout();
+  await settleLayout(page);
   const mobile = await openingSample(page);
   assert.equal(mobile.clones, 1, 'Mobile resizing refreshes the expanded measurement');
   assert(mobile.fits);
@@ -119,16 +119,14 @@ async function checkOpeningPerformance(browser, base) {
     document.documentElement.style.setProperty('--font', '"HomeCacheTest", monospace');
     await document.fonts.load('14px HomeCacheTest');
   });
-  await settleLayout();
+  await settleLayout(page);
   const lateFont = await openingSample(page);
   assert.equal(lateFont.clones, 1, 'A real late font load invalidates the expanded measurement');
   assert.notEqual(lateFont.height, mobile.height, 'The late font exercises different card dimensions');
   assert(lateFont.fits, 'Fresh font metrics keep the expanded card bounded');
   await close();
   assert.equal((await openingSample(page)).clones, 0, 'The new font measurements are reused on warmed opening');
-  console.log(
-    `Warmed opening: ${warm.settledMs.toFixed(0)} ms to settle, text visible at ${warm.firstTextMs.toFixed(0)} ms, zero measurement clones.`,
-  );
+  console.log('Warmed opening: 220 ms transitions, text visible during expansion, zero measurement clones.');
   await context.close();
 }
 
@@ -190,11 +188,11 @@ browserTest(root, async ({ browser, base }) => {
         });
       });
     await page.getByRole('button', { name: /A little tidier/ }).click();
-    await page.waitForTimeout(600);
+    await settleLayout(page);
     assert(await boundsFit(), 'Tidy cards fit within the board');
     const tidy = await cards.evaluateAll((elements) => elements.map((card) => card.style.getPropertyValue('--x')));
     await page.getByRole('button', { name: /Mix it up/ }).click();
-    await page.waitForTimeout(600);
+    await settleLayout(page);
     assert.notDeepEqual(
       await cards.evaluateAll((elements) => elements.map((card) => card.style.getPropertyValue('--x'))),
       tidy,
@@ -205,7 +203,7 @@ browserTest(root, async ({ browser, base }) => {
       const trigger = card.locator('.toy-trigger');
       if (touch) await trigger.tap();
       else await trigger.hover();
-      await page.waitForTimeout(650);
+      await settleLayout(page);
       assert.equal(await trigger.getAttribute('aria-expanded'), 'true');
       assert.equal(await page.locator('.toy.is-expanded').count(), 1);
       assert.equal(await page.locator('dialog[open]').count(), 0, 'Explorations never open a dialog');
@@ -232,13 +230,13 @@ browserTest(root, async ({ browser, base }) => {
       assert.equal(await trigger.getAttribute('aria-expanded'), 'false');
     }
     await page.getByRole('button', { name: /Pick something for me/ }).click();
-    await page.waitForTimeout(650);
+    await settleLayout(page);
     assert.equal(await page.locator('.toy.is-expanded').count(), 1);
     assert(await boundsFit());
     await page.locator('h1').click();
     assert.equal(await page.locator('.toy.is-expanded').count(), 0, 'Outside pointer closes the card');
     await page.getByRole('button', { name: /A little tidier/ }).click();
-    await page.waitForTimeout(600);
+    await settleLayout(page);
     const first = cards.first();
     await first.locator('.toy-top').scrollIntoViewIfNeeded();
     const grip = await first.locator('.toy-top').boundingBox();
@@ -263,7 +261,7 @@ browserTest(root, async ({ browser, base }) => {
         .evaluateAll((elements) => elements.every((el) => getComputedStyle(el).animationName === 'none')),
     );
     await page.setViewportSize({ width: size.height, height: size.width });
-    await page.waitForTimeout(100);
+    await settleLayout(page);
     await first.locator('.toy-trigger').press('Enter');
     assert(await boundsFit(), 'Resize relayout keeps inline details inside board');
     await page.setViewportSize(size);
