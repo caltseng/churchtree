@@ -53,17 +53,21 @@ function validate(videos, songs) {
   return videos;
 }
 
-function label(video) {
+function labels(video) {
   const seconds = Math.round(video.durationSeconds);
-  return video.kind === 'preview'
-    ? seconds + '-second preview'
-    : 'Full video - ' + Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+  if (video.kind === 'preview') {
+    const text = seconds + 's preview';
+    return { text, name: text, description: seconds + '-second preview' };
+  }
+  const text = 'Full video';
+  const description = text + ' - ' + Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+  return { text, name: description, description };
 }
 
 function control(song, video) {
   if (!video) return '';
-  const description = label(video);
-  return `<button hidden type="button" class="watch-video" data-video-kind="${video.kind}" data-video-src="${esc(video.src)}" data-video-poster="${esc(video.poster)}" data-video-width="${video.width}" data-video-height="${video.height}" data-video-label="${esc(description)}" data-video-credit="${esc(video.credit || '')}" data-video-notes="${esc(video.reviewNotes || '')}" data-video-offset="${video.sourceAudioStartSeconds || 0}" data-video-source="${esc(video.sourceUrl || '')}" data-video-license="${esc(video.licenseUrl || '')}" data-title="${esc(song.title)}" aria-haspopup="dialog" aria-controls="video-dialog" aria-label="${esc('Watch ' + description + ': ' + song.title)}" title="${esc('Watch ' + description)}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10 9 6 3-6 3z" fill="currentColor"/></svg><span>${esc(video.kind === 'preview' ? Math.round(video.durationSeconds) + 's preview' : 'Full video')}</span></button>`;
+  const { text, name, description } = labels(video);
+  return `<button hidden type="button" class="watch-video" data-video-kind="${video.kind}" data-video-src="${esc(video.src)}" data-video-poster="${esc(video.poster)}" data-video-width="${video.width}" data-video-height="${video.height}" data-video-label="${esc(description)}" data-video-credit="${esc(video.credit || '')}" data-video-notes="${esc(video.reviewNotes || '')}" data-video-offset="${video.sourceAudioStartSeconds || 0}" data-video-source="${esc(video.sourceUrl || '')}" data-video-license="${esc(video.licenseUrl || '')}" data-title="${esc(song.title)}" aria-haspopup="dialog" aria-controls="video-dialog" aria-label="${esc(name + ': Watch ' + song.title)}" title="${esc('Watch ' + description)}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10 9 6 3-6 3z" fill="currentColor"/></svg><span>${esc(text)}</span></button>`;
 }
 
 module.exports = { validate, control };
