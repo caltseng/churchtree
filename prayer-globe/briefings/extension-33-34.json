@@ -1,0 +1,564 @@
+{
+  "researchedOn": "2026-12-10",
+  "coverage": "Ranks 33-34 in the 2025 UN WUP country ranking: Algeria and Iraq, with Algiers and Baghdad as their largest Degree-of-Urbanization city centres. Christian estimates and local church conditions are attributed to their publishers.",
+  "sources": [
+    {
+      "id": "un-wup-f01-r33-34",
+      "title": "World Urbanization Prospects 2025, File 1: Population by Degree of Urbanization at Mid-Year, 1950-2050",
+      "publisher": "United Nations, Department of Economic and Social Affairs, Population Division",
+      "url": "https://population.un.org/wup/assets/Download/Countries%20and%20Aggregates/WUP2025-F01-Degree-of-Urbanization_Pop_by_category.xlsx",
+      "published": "2025",
+      "license": "CC BY 3.0 IGO",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "un-wup-f21-r33-34",
+      "title": "World Urbanization Prospects 2025, File 21: Population of Cities (Degree of Urbanization) at Mid-Year, 1975-2050",
+      "publisher": "United Nations, Department of Economic and Social Affairs, Population Division",
+      "url": "https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx",
+      "published": "2025",
+      "license": "CC BY 3.0 IGO",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "pew-religion-composition-2020-r33-34",
+      "title": "Religious Composition by Country, 2010-2070",
+      "publisher": "Pew Research Center",
+      "url": "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2070/",
+      "published": "2026-11-18",
+      "kind": "survey-research"
+    },
+    {
+      "id": "algeria-opendoors-wwl-2026",
+      "title": "Algeria",
+      "publisher": "Open Doors International",
+      "url": "https://www.opendoors.org/wwl/algeria",
+      "published": null,
+      "kind": "religious-freedom-report"
+    },
+    {
+      "id": "algeria-eclj-raids-2026",
+      "title": "Algeria: Two Police Raids on Christian Communities in One Month",
+      "publisher": "European Centre for Law and Justice",
+      "url": "https://eclj.org/religious-autonomy/un/algerie-deux-descentes-de-police-en-un-mois-contre-des-communautes-chretiennes",
+      "published": "2026-10-16",
+      "kind": "religious-freedom-report"
+    },
+    {
+      "id": "algiers-kasbah-unesco",
+      "title": "Kasbah of Algiers",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/565/",
+      "published": "1992",
+      "license": "CC-BY-SA IGO 3.0",
+      "kind": "reference",
+      "license": "CC-BY-SA IGO 3.0"
+    },
+    {
+      "id": "iraq-opendoors-wwl-2026",
+      "title": "Iraq",
+      "publisher": "Open Doors International",
+      "url": "https://www.opendoors.org/wwl/iraq",
+      "published": null,
+      "kind": "religious-freedom-report"
+    },
+    {
+      "id": "iraq-cathedral-baghdad-2026-insight",
+      "title": "Iraq opens its first Coptic Orthodox cathedral in Baghdad and urges Christians abroad to return",
+      "publisher": "The Insight International",
+      "url": "https://theinsightinternational.com/iraq-opens-first-coptic-orthodox-cathedral-baghdad-november/",
+      "published": "2026-11-15",
+      "kind": "news"
+    },
+    {
+      "id": "iraq-cathedral-baghdad-2026-ibtimes",
+      "title": "Iraq urges Christians driven out by ISIS to return as new cathedral opens",
+      "publisher": "International Business Times UK",
+      "url": "https://www.ibtimes.co.uk/iraq-safe-needs-them-iraq-urges-christians-driven-out-isis-return-new-cathedral-opens-1832294",
+      "published": "2026-11-15",
+      "kind": "news"
+    },
+    {
+      "id": "baghdad-britannica",
+      "title": "Baghdad",
+      "publisher": "Encyclopaedia Britannica",
+      "url": "https://www.britannica.com/place/Baghdad",
+      "published": null,
+      "kind": "reference"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "algeria",
+      "context": {
+        "summary": "Algeria ranks 33rd in the UN's 2025 mid-year population ranking, with Algiers its largest UN-defined urban centre. Christian estimates differ by source: Pew's 2020 model places the share below 1%, while Open Doors estimates 156,000 people (0.3%) in its 2026 World Watch List profile.",
+        "sources": [
+          { "sourceId": "un-wup-f01-r33-34", "locator": "Sheet \"Total\", Algeria, 2025 column; country rank 33" },
+          { "sourceId": "un-wup-f21-r33-34", "locator": "Sheet \"Data\", ISO3 DZA, Algiers row, 2025 column" },
+          { "sourceId": "pew-religion-composition-2020-r33-34", "locator": "Country table, Algeria (2020), Christians column (<1%); methodology note" },
+          { "sourceId": "algeria-opendoors-wwl-2026", "locator": "Profile header; estimated Christian population 156,000 (0.3%)" }
+        ]
+      },
+      "measures": [
+        {
+          "id": "algeria-christian-pew",
+          "category": "christian",
+          "status": "reported",
+          "value": null,
+          "low": null,
+          "high": 1,
+          "unit": "percent",
+          "definition": "Pew Research Center modeled estimate of people identifying as Christian, reported as less than 1%.",
+          "denominator": "All-age population, Pew 2020 estimate",
+          "geography": "Algeria (national)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [{ "sourceId": "pew-religion-composition-2020-r33-34", "locator": "Country table, Algeria (2020), Christians column (<1%)" }],
+          "uncertainty": "Rounded threshold rather than a point estimate.",
+          "note": "Open Doors' separate 2026 estimate is reported below.",
+          "derivation": null
+        },
+        {
+          "id": "algeria-christian-opendoors",
+          "category": "christian",
+          "status": "reported",
+          "value": 0.3,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Open Doors estimate of the Christian population.",
+          "denominator": "Open Doors 2026 estimated population base",
+          "geography": "Algeria (national)",
+          "scope": "place",
+          "year": 2026,
+          "sources": [{ "sourceId": "algeria-opendoors-wwl-2026", "locator": "Profile header; 156,000 Christians (0.3%)" }],
+          "uncertainty": "Advocacy-organization estimate; not directly comparable to Pew's 2020 model.",
+          "note": "Kept separate from Pew's less-than-1% 2020 estimate.",
+          "derivation": null
+        },
+        {
+          "id": "algeria-evangelical",
+          "category": "evangelical",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "National evangelical share (publisher-defined).",
+          "denominator": "All-age population",
+          "geography": "Algeria (national)",
+          "scope": "place",
+          "year": null,
+          "sources": [],
+          "uncertainty": null,
+          "note": "Open Doors reports that all 47 Evangelical Protestant Church of Algeria congregations have halted activities, but it does not publish an evangelical population share. Church closures are not converted into a population estimate.",
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "algeria-fact-1",
+          "category": "fact",
+          "title": "Algiers is Algeria's largest urban centre",
+          "summary": "The UN estimates 3.25 million residents in the Algiers urban centre in 2025, compared with about 1.19 million in Oran. The city-level comparison uses one harmonized urban-centre definition.",
+          "prayerFocus": "Pray for residents across Algeria's cities and for communities to have space to live safely.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [{ "sourceId": "un-wup-f21-r33-34", "locator": "Sheet \"Data\", ISO3 DZA, Algiers and Oran rows, 2025 population column" }]
+        },
+        {
+          "id": "algeria-society-1",
+          "category": "society",
+          "title": "Protestant congregations report long-running closures",
+          "summary": "Open Doors says all 47 churches associated with the Evangelical Protestant Church of Algeria had halted activities by the time of its 2026 profile. It also reports that independent churches stopped meeting amid fear of government action; the account is the publisher's church-condition assessment.",
+          "prayerFocus": "Pray for freedom of conscience, safe fellowship and support for isolated Christian communities.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [{ "sourceId": "algeria-opendoors-wwl-2026", "locator": "Persecution description; closures of 47 EPA churches and independent congregations" }]
+        },
+        {
+          "id": "algeria-current-1",
+          "category": "current",
+          "title": "Police raids in Oran Province targeted Christian gatherings",
+          "summary": "The European Centre for Law and Justice reports that police detained 12 Christians at a worship gathering in El Ayaïda on 4 September 2026 and questioned a Christian woman in Aïn El Turk on 4 October. Both events were in Oran Province, not Algiers.",
+          "prayerFocus": "Pray for those questioned or detained and for the right to peaceful worship to be respected.",
+          "scope": "place",
+          "eventDate": "2026-10-04",
+          "referenceYear": null,
+          "sources": [{ "sourceId": "algeria-eclj-raids-2026", "locator": "Reports of 4 September and 4 October 2026 police interventions in Oran Province" }]
+        },
+        {
+          "id": "algeria-church-1",
+          "category": "church",
+          "title": "Believers and congregations face isolation",
+          "summary": "Open Doors describes converts from Islam as particularly vulnerable and says church closures have increased isolation among Christian communities. Its reported national Christian population is an estimate, while the closures are a distinct measure of institutional conditions.",
+          "prayerFocus": "Pray for isolated believers to find safe, supportive community and pastoral care.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [{ "sourceId": "algeria-opendoors-wwl-2026", "locator": "Who is most vulnerable; isolation and church-closure descriptions" }]
+        },
+        {
+          "id": "algeria-church-2",
+          "category": "church",
+          "title": "A worship raid is reported outside the capital",
+          "summary": "The September and October 2026 incidents described by ECLJ occurred in the Oran region. They document specific enforcement actions and should not be portrayed as events in Algiers or as representative of every Christian's experience.",
+          "prayerFocus": "Pray for communities in Oran and elsewhere to worship without intimidation.",
+          "scope": "place",
+          "eventDate": "2026-10-04",
+          "referenceYear": null,
+          "sources": [{ "sourceId": "algeria-eclj-raids-2026", "locator": "Locations and dates of both reported police interventions" }]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "The latest incident cited occurred on 4 October 2026 and was reported on 16 October; both incidents were in Oran Province."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "algiers",
+      "context": {
+        "summary": "Algiers is Algeria's largest UN-defined urban centre, estimated at 3.25 million residents in 2025. The UNESCO-listed Kasbah is the old medina of El Djazair, with a citadel, old mosques and Ottoman-era palaces. Christian population measures shown here are national context.",
+        "sources": [
+          { "sourceId": "un-wup-f21-r33-34", "locator": "Sheet \"Data\", ISO3 DZA, Algiers row, 2025 population column" },
+          { "sourceId": "algiers-kasbah-unesco", "locator": "Property overview; historic medina and coastal setting" }
+        ]
+      },
+      "measures": [
+        {
+          "id": "algiers-christian-context",
+          "category": "christian",
+          "status": "reported",
+          "value": 0.3,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Open Doors' 2026 modeled national Christian estimate; not an Algiers statistic.",
+          "denominator": "Algeria national estimated population base",
+          "geography": "Country context: Algeria (national)",
+          "scope": "country-context",
+          "year": 2026,
+          "sources": [{ "sourceId": "algeria-opendoors-wwl-2026", "locator": "Profile header; 156,000 Christians (0.3%)" }],
+          "uncertainty": "Advocacy-organization estimate; no city-level share inferred.",
+          "note": null,
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "algiers-fact-1",
+          "category": "fact",
+          "title": "A coastal city around a historic medina",
+          "summary": "The UN estimates 3.25 million residents in Algiers's 2025 urban centre. The UNESCO-listed Kasbah overlooks the Mediterranean and preserves a historic urban structure shaped by successive communities.",
+          "prayerFocus": "Pray for people across Algiers and for care of the city's shared heritage.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [
+            { "sourceId": "un-wup-f21-r33-34", "locator": "Sheet \"Data\", ISO3 DZA, Algiers row, 2025 population column" },
+            { "sourceId": "algiers-kasbah-unesco", "locator": "Property overview and coastal location" }
+          ]
+        },
+        {
+          "id": "algiers-society-1",
+          "category": "society",
+          "title": "The Kasbah retains a traditional urban structure",
+          "summary": "UNESCO describes the Kasbah as a Maghreb medina with a citadel, old mosques, Ottoman-style palaces and a strong sense of community. Its listed property is only one part of the wider Algiers urban centre.",
+          "prayerFocus": "Pray for residents and custodians who care for historic neighbourhoods and community life.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [{ "sourceId": "algiers-kasbah-unesco", "locator": "Statement of significance; medina, citadel, mosques and urban structure" }]
+        },
+        {
+          "id": "algiers-current-1",
+          "category": "current",
+          "title": "Recent worship raids were reported in Oran Province",
+          "summary": "ECLJ reported two 2026 police interventions at Christian places of worship in the Oran region. The report does not describe an Algiers incident; it is country context for legal and church conditions.",
+          "prayerFocus": "Pray for Christian communities across Algeria to worship peacefully and for due process.",
+          "scope": "country-context",
+          "eventDate": "2026-10-04",
+          "referenceYear": null,
+          "sources": [{ "sourceId": "algeria-eclj-raids-2026", "locator": "Locations and dates of reported incidents, both in Oran Province" }]
+        },
+        {
+          "id": "algiers-church-1",
+          "category": "church",
+          "title": "National church closures do not identify local congregations",
+          "summary": "Open Doors reports the closure or suspension of all 47 Evangelical Protestant Church of Algeria congregations but does not publish a location-by-location list. No congregation address or city-specific closure claim is inferred here.",
+          "prayerFocus": "Pray for safe, confidential fellowship and for leaders serving isolated believers.",
+          "scope": "country-context",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [{ "sourceId": "algeria-opendoors-wwl-2026", "locator": "National profile; 47 EPA churches and independent-church activities" }]
+        },
+        {
+          "id": "algiers-church-2",
+          "category": "church",
+          "title": "Population estimates do not show the city's Christian share",
+          "summary": "Open Doors' 156,000 Christian estimate is for Algeria as a whole; Pew's under-1% estimate is also national. Neither source publishes an Algiers religious-affiliation breakdown.",
+          "prayerFocus": "Pray for local communities to be treated with dignity and for sound, confidential research.",
+          "scope": "country-context",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            { "sourceId": "algeria-opendoors-wwl-2026", "locator": "Profile header and national population scope" },
+            { "sourceId": "pew-religion-composition-2020-r33-34", "locator": "Country table, Algeria (2020), Christians column" }
+          ]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "The recent worship-raid reporting concerns Oran Province; no Algiers-specific incident is claimed."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "iraq",
+      "context": {
+        "summary": "Iraq ranks 34th in the UN's 2025 mid-year population table, with Baghdad its largest UN-defined urban centre. Pew's 2020 model estimates Christians at 0.4%; Open Doors estimates 187,000 (also 0.4%) in 2026 and reports a much smaller Evangelical community in the Kurdistan Region.",
+        "sources": [
+          { "sourceId": "un-wup-f01-r33-34", "locator": "Sheet \"Total\", Iraq, 2025 column; country rank 34" },
+          { "sourceId": "un-wup-f21-r33-34", "locator": "Sheet \"Data\", ISO3 IRQ, Baghdad row, 2025 column" },
+          { "sourceId": "pew-religion-composition-2020-r33-34", "locator": "Country table, Iraq (2020), Christians column" },
+          { "sourceId": "iraq-opendoors-wwl-2026", "locator": "Profile header; Christian population estimate 187,000 (0.4%)" }
+        ]
+      },
+      "measures": [
+        {
+          "id": "iraq-christian-pew",
+          "category": "christian",
+          "status": "reported",
+          "value": 0.4,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Pew Research Center modeled estimate of people identifying as Christian.",
+          "denominator": "All-age population, Pew 2020 estimate",
+          "geography": "Iraq (national)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [{ "sourceId": "pew-religion-composition-2020-r33-34", "locator": "Country table, Iraq (2020), Christians column" }],
+          "uncertainty": "Rounded modeled estimate based on census and survey sources.",
+          "note": "Open Doors' separate 2026 estimate is shown for comparison.",
+          "derivation": null
+        },
+        {
+          "id": "iraq-christian-opendoors",
+          "category": "christian",
+          "status": "reported",
+          "value": 0.4,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Open Doors estimate of the Christian population.",
+          "denominator": "Open Doors 2026 estimated population base",
+          "geography": "Iraq (national)",
+          "scope": "place",
+          "year": 2026,
+          "sources": [{ "sourceId": "iraq-opendoors-wwl-2026", "locator": "Profile header; 187,000 Christians (0.4%)" }],
+          "uncertainty": "Advocacy-organization estimate; not directly comparable to Pew's 2020 model.",
+          "note": null,
+          "derivation": null
+        },
+        {
+          "id": "iraq-evangelical",
+          "category": "evangelical",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "National evangelical share (publisher-defined).",
+          "denominator": "All-age population",
+          "geography": "Iraq (national)",
+          "scope": "place",
+          "year": null,
+          "sources": [],
+          "uncertainty": null,
+          "note": "Open Doors reports around 2,000 Evangelicals registered in the Kurdistan Region, but no national evangelical population share; the regional count is not generalized to Iraq.",
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "iraq-fact-1",
+          "category": "fact",
+          "title": "Baghdad is Iraq's largest urban centre",
+          "summary": "The UN estimates 6.39 million residents in Baghdad's 2025 urban centre, compared with about 2.03 million in Basra. The settlement boundary is not the same as the governorate or municipality boundary.",
+          "prayerFocus": "Pray for safety and stability for families across Iraq's cities and regions.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [{ "sourceId": "un-wup-f21-r33-34", "locator": "Sheet \"Data\", ISO3 IRQ, Baghdad and Basra rows, 2025 population column" }]
+        },
+        {
+          "id": "iraq-society-1",
+          "category": "society",
+          "title": "Christian communities are concentrated in the north",
+          "summary": "Open Doors reports that most Iraqi Christians are concentrated in northern provinces including Nineveh, Erbil, Sulaymaniyah, Dohuk and northern Kirkuk. It says communities in Baghdad and southern regions have sharply declined, while converts can face particular pressure.",
+          "prayerFocus": "Pray for displaced families, minority communities and neighbours rebuilding trust after conflict.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [{ "sourceId": "iraq-opendoors-wwl-2026", "locator": "Christian population distribution and vulnerable groups" }]
+        },
+        {
+          "id": "iraq-current-1",
+          "category": "current",
+          "title": "A new Coptic Orthodox cathedral opened in Baghdad",
+          "summary": "On 12 November 2026, Iraq's prime minister inaugurated the country's first Coptic Orthodox cathedral, in New Baghdad. Officials used the ceremony to call on Christians who had left to return; that political statement is not an independent security assessment.",
+          "prayerFocus": "Pray for Christian families considering return and for safety, rights and lasting community support.",
+          "scope": "place",
+          "eventDate": "2026-11-12",
+          "referenceYear": null,
+          "sources": [
+            { "sourceId": "iraq-cathedral-baghdad-2026-insight", "locator": "Opening report; New Baghdad location and officials' statements" },
+            { "sourceId": "iraq-cathedral-baghdad-2026-ibtimes", "locator": "Cathedral inauguration, date and description as Iraq's first Coptic Orthodox cathedral" }
+          ]
+        },
+        {
+          "id": "iraq-church-1",
+          "category": "church",
+          "title": "Converts and historic churches face different pressures",
+          "summary": "Open Doors describes threats and discrimination affecting historical and Evangelical churches, with converts from Islam facing family and social pressure. It notes that about 2,000 Evangelicals are registered in the Kurdistan Region, a regional count rather than a national share.",
+          "prayerFocus": "Pray for safety, freedom of conscience and support for Christians who face pressure from family or institutions.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [{ "sourceId": "iraq-opendoors-wwl-2026", "locator": "Persecution description; Evangelical groups and Kurdistan Region population distribution" }]
+        },
+        {
+          "id": "iraq-church-2",
+          "category": "church",
+          "title": "The new cathedral is a local sign of community life",
+          "summary": "The Coptic Orthodox cathedral opened in New Baghdad on 12 November 2026, distinct from Iraq's older Chaldean, Assyrian and Syriac churches. The report describes one community and should not be generalized to all Christians or to national safety conditions.",
+          "prayerFocus": "Pray for the Coptic community and for cooperation among Iraq's Christian traditions.",
+          "scope": "place",
+          "eventDate": "2026-11-12",
+          "referenceYear": null,
+          "sources": [
+            { "sourceId": "iraq-cathedral-baghdad-2026-insight", "locator": "Coptic Orthodox community and cathedral opening in New Baghdad" },
+            { "sourceId": "iraq-cathedral-baghdad-2026-ibtimes", "locator": "The Coptic cathedral's distinction from other Iraqi Christian traditions" }
+          ]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "The New Baghdad Coptic Orthodox cathedral was inaugurated on 12 November 2026."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "baghdad",
+      "context": {
+        "summary": "Baghdad is Iraq's largest UN-defined urban centre, estimated at 6.39 million people in 2025, and stretches along both banks of the Tigris. In November 2026, the city opened Iraq's first Coptic Orthodox cathedral. National Christian measures shown here are country context.",
+        "sources": [
+          { "sourceId": "un-wup-f21-r33-34", "locator": "Sheet \"Data\", ISO3 IRQ, Baghdad row, 2025 population column" },
+          { "sourceId": "baghdad-britannica", "locator": "Overview; location on the Tigris River" },
+          { "sourceId": "iraq-cathedral-baghdad-2026-ibtimes", "locator": "New Baghdad cathedral opening, 12 November 2026" }
+        ]
+      },
+      "measures": [
+        {
+          "id": "baghdad-christian-context",
+          "category": "christian",
+          "status": "reported",
+          "value": 0.4,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Pew Research Center modeled national Christian estimate; not a Baghdad statistic.",
+          "denominator": "Iraq all-age population, Pew 2020 estimate",
+          "geography": "Country context: Iraq (national)",
+          "scope": "country-context",
+          "year": 2020,
+          "sources": [{ "sourceId": "pew-religion-composition-2020-r33-34", "locator": "Country table, Iraq (2020), Christians column" }],
+          "uncertainty": "Rounded national model; no city-level share inferred.",
+          "note": "Open Doors' 2026 estimate is also national.",
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "baghdad-fact-1",
+          "category": "fact",
+          "title": "The Tigris links the city's two banks",
+          "summary": "Baghdad extends along both banks of the Tigris, with bridges connecting east- and west-bank districts. The UN's urban-centre estimate of 6.39 million covers a wider built-up settlement than the riverfront or city administrative boundary.",
+          "prayerFocus": "Pray for safe journeys and for residents across both sides of the city.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [
+            { "sourceId": "baghdad-britannica", "locator": "Geography; Tigris River and city banks" },
+            { "sourceId": "un-wup-f21-r33-34", "locator": "Sheet \"Data\", ISO3 IRQ, Baghdad row, 2025 population column" }
+          ]
+        },
+        {
+          "id": "baghdad-society-1",
+          "category": "society",
+          "title": "A new cathedral opened in New Baghdad",
+          "summary": "The Cathedral of the Virgin Mary, St. Paul and St. Anthony opened in Baghdad on 12 November 2026. It is Iraq's first Coptic Orthodox cathedral, not the country's first Christian church, and belongs to a small community with roots in Egypt.",
+          "prayerFocus": "Pray for new and historic Christian communities to find safety and a place in civic life.",
+          "scope": "place",
+          "eventDate": "2026-11-12",
+          "referenceYear": null,
+          "sources": [
+            { "sourceId": "iraq-cathedral-baghdad-2026-insight", "locator": "Cathedral name, New Baghdad location and Coptic Orthodox community" },
+            { "sourceId": "iraq-cathedral-baghdad-2026-ibtimes", "locator": "Clarification that the cathedral is Iraq's first Coptic Orthodox cathedral, not its first Christian church" }
+          ]
+        },
+        {
+          "id": "baghdad-current-1",
+          "category": "current",
+          "title": "Officials used the opening to invite displaced Christians back",
+          "summary": "At the November cathedral inauguration, Iraqi officials urged Christians abroad to return, while the report also notes families displaced by past attacks have not all returned. The ceremony is a public event, not proof that security concerns have ended.",
+          "prayerFocus": "Pray for people weighing return and for conditions that make return voluntary and safe.",
+          "scope": "place",
+          "eventDate": "2026-11-12",
+          "referenceYear": null,
+          "sources": [
+            { "sourceId": "iraq-cathedral-baghdad-2026-insight", "locator": "Official invitation to Christians abroad and context on displacement" },
+            { "sourceId": "iraq-cathedral-baghdad-2026-ibtimes", "locator": "Return appeal and caveat on continuing security concerns" }
+          ]
+        },
+        {
+          "id": "baghdad-church-1",
+          "category": "church",
+          "title": "National estimates do not describe the city's churches",
+          "summary": "Pew and Open Doors estimate Iraq's Christian population nationally, while Open Doors locates most remaining Christian communities in northern provinces. Neither source provides a current Christian percentage for Baghdad.",
+          "prayerFocus": "Pray for Baghdad's Christian communities and for families who have been displaced from their homes.",
+          "scope": "country-context",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            { "sourceId": "pew-religion-composition-2020-r33-34", "locator": "Country table, Iraq (2020), Christians column" },
+            { "sourceId": "iraq-opendoors-wwl-2026", "locator": "National Christian distribution; northern provinces and Baghdad" }
+          ]
+        },
+        {
+          "id": "baghdad-church-2",
+          "category": "church",
+          "title": "The Coptic congregation is one part of Iraq's church landscape",
+          "summary": "The new Coptic Orthodox cathedral adds a worship site in New Baghdad, while most Iraqi Christians are Chaldean Catholic or Assyrian according to Open Doors. The opening does not establish a change in national Christian numbers.",
+          "prayerFocus": "Pray for cooperation among Christian traditions and for the safety of all worshippers.",
+          "scope": "country-context",
+          "eventDate": "2026-11-12",
+          "referenceYear": null,
+          "sources": [
+            { "sourceId": "iraq-cathedral-baghdad-2026-insight", "locator": "Coptic congregation and cathedral opening" },
+            { "sourceId": "iraq-opendoors-wwl-2026", "locator": "Main Christian traditions in Iraq" }
+          ]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "The Coptic Orthodox cathedral opening took place in New Baghdad on 12 November 2026."
+      },
+      "reviewedOn": "2026-12-10"
+    }
+  ]
+}

@@ -12,8 +12,8 @@ const firstProfile = (copy, id) => copy.batches.flatMap((b) => b.profiles).find(
 
 test('published data is complete and valid', () => {
   assert.deepEqual(validate(data), []);
-  assert.equal(data.places.countries.length, 20);
-  assert.equal(data.places.cities.length, 20);
+  assert.equal(data.places.countries.length, 40);
+  assert.equal(data.places.cities.length, 40);
   const ids = data.batches.flatMap((b) => b.profiles.map((p) => p.placeId)).sort();
   assert.deepEqual(ids, [...data.places.countries, ...data.places.cities].map((p) => p.id).sort());
 });
@@ -48,11 +48,35 @@ test('roster follows the UN ranking and links each country to its largest city',
       'TUR',
       'DEU',
       'THA',
+      'TZA',
+      'GBR',
+      'FRA',
+      'ZAF',
+      'ITA',
+      'KEN',
+      'MMR',
+      'COL',
+      'KOR',
+      'SDN',
+      'UGA',
+      'ESP',
+      'DZA',
+      'IRQ',
+      'ARG',
+      'AFG',
+      'YEM',
+      'CAN',
+      'AGO',
+      'UKR',
     ],
   );
   // The capital is not substituted for a larger city.
   assert.equal(cities.find((c) => c.countryId === 'turkiye').id, 'istanbul');
   assert.equal(cities.find((c) => c.countryId === 'vietnam').id, 'ho-chi-minh-city');
+  assert.equal(countries[20].id, 'tanzania');
+  assert.equal(countries[39].id, 'ukraine');
+  assert.equal(cities.find((c) => c.countryId === 'italy').id, 'naples');
+  assert.equal(cities.find((c) => c.countryId === 'south-africa').id, 'johannesburg');
 });
 
 test('validator rejects broken roster links, citations and measures', () => {
@@ -172,8 +196,12 @@ test('search covers countries, cities and accent-insensitive aliases', () => {
   assert.equal(model.search(places, 'istanbul')[0], 'istanbul');
   assert.equal(model.search(places, 'DRC')[0], 'dr-congo');
   assert.equal(model.search(places, 'cdmx')[0], 'mexico-city');
+  assert.equal(model.search(places, 'Rangoon')[0], 'yangon');
+  assert.equal(model.search(places, 'Kiev')[0], 'kyiv');
+  assert.equal(model.search(places, 'Napoli')[0], 'naples');
+  assert.equal(model.search(places, 'Jozi')[0], 'johannesburg');
   assert.deepEqual(model.search(places, 'zzzz'), []);
-  assert.equal(model.search(places, '').length, 40);
+  assert.equal(model.search(places, '').length, 80);
 });
 
 test('URL state keeps mode and place for direct links and history', () => {
@@ -218,7 +246,7 @@ test('orthographic projection round-trips and hit-tests countries', () => {
 test('generated page keeps prayer content in the prayer-only layer', () => {
   const root = path.resolve(__dirname, '..', process.env.CHURCHTREE_TEST_ROOT || 'dist');
   const html = fs.readFileSync(path.join(root, 'prayer-globe/index.html'), 'utf8');
-  assert.equal((html.match(/<article class="profile"/g) || []).length, 40);
+  assert.equal((html.match(/<article class="profile"/g) || []).length, 80);
   // Remove the prayer-only layer and check the World overview text for devotional words.
   const overview = html
     .replace(/<section class="profile-section prayer-only"[\s\S]*?<\/section>/g, '')
@@ -256,4 +284,6 @@ test('generated page keeps prayer content in the prayer-only layer', () => {
       assert(profile.indexOf('Research notes and sources') < profile.indexOf('not judgments of anyone’s faith'));
     }
   }
+  assert.match(html, /CC-BY-SA IGO 3\.0/, 'UNESCO reuse terms remain available in source details');
+  assert.match(html, /https:\/\/creativecommons\.org\/licenses\/by-sa\/3\.0\/igo\//);
 });

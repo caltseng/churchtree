@@ -1,0 +1,510 @@
+{
+  "researchedOn": "2026-12-10",
+  "coverage": "Ranks 25-26 in the 2025 UN WUP country ranking: Italy and Kenya, with Naples and Nairobi as their largest Degree-of-Urbanization city centres. Kenya religious affiliation comes from its 2019 census; Italy's modeled estimate is from Pew.",
+  "sources": [
+    {
+      "id": "un-wup-f01-r25-26",
+      "title": "World Urbanization Prospects 2025, File 1: Population by Degree of Urbanization at Mid-Year, 1950-2050",
+      "publisher": "United Nations, Department of Economic and Social Affairs, Population Division",
+      "url": "https://population.un.org/wup/assets/Download/Countries%20and%20Aggregates/WUP2025-F01-Degree-of-Urbanization_Pop_by_category.xlsx",
+      "published": "2025",
+      "license": "CC BY 3.0 IGO",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "un-wup-f21-r25-26",
+      "title": "World Urbanization Prospects 2025, File 21: Population of Cities (Degree of Urbanization) at Mid-Year, 1975-2050",
+      "publisher": "United Nations, Department of Economic and Social Affairs, Population Division",
+      "url": "https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx",
+      "published": "2025",
+      "license": "CC BY 3.0 IGO",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "pew-religion-composition-2020-r25-26",
+      "title": "Religious Composition by Country, 2010-2070",
+      "publisher": "Pew Research Center",
+      "url": "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2070/",
+      "published": "2026-11-18",
+      "kind": "survey-research"
+    },
+    {
+      "id": "italy-annual-statistical-yearbook-2025",
+      "title": "Annuario statistico italiano 2025",
+      "publisher": "Istituto Nazionale di Statistica (Istat)",
+      "url": "https://www.istat.it/produzione-editoriale/annuario-statistico-italiano-2025/",
+      "published": "2025-12-15",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "italy-oidac-november-2026",
+      "title": "Anti-Christian Incidents November 2026",
+      "publisher": "Observatory on Intolerance and Discrimination against Christians in Europe",
+      "url": "https://www.intoleranceagainstchristians.eu/resources/reports/anti-christian-incidents-november-2026",
+      "published": null,
+      "kind": "religious-freedom-report"
+    },
+    {
+      "id": "naples-historic-centre-unesco",
+      "title": "Historic Centre of Naples",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/726/",
+      "published": null,
+      "kind": "reference",
+      "license": "CC-BY-SA IGO 3.0"
+    },
+    {
+      "id": "kenya-census-volume-iv-2019",
+      "title": "2019 Kenya Population and Housing Census: Volume IV, Distribution of Population by Socio-Economic Characteristics",
+      "publisher": "Kenya National Bureau of Statistics",
+      "url": "https://www.knbs.or.ke/wp-content/uploads/2023/09/2019-Kenya-population-and-Housing-Census-Volume-4-Distribution-of-Population-by-Socio-Economic-Characteristics.pdf",
+      "published": null,
+      "kind": "official-statistics"
+    },
+    {
+      "id": "kenya-irck-newsletter-november-2026",
+      "title": "IRCK Newsletter, October to mid-November 2026",
+      "publisher": "Inter-Religious Council of Kenya",
+      "url": "https://interreligiouscouncil.or.ke/irck-newsletter-november-2026/",
+      "published": "2026-11-28",
+      "kind": "news"
+    },
+    {
+      "id": "nairobi-national-park-kws",
+      "title": "Nairobi National Park",
+      "publisher": "Kenya Wildlife Service",
+      "url": "https://kws.go.ke/park/nairobi-national-park/",
+      "published": null,
+      "kind": "reference"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "italy",
+      "context": {
+        "summary": "Italy ranks 25th in the UN's 2025 mid-year population table, with Naples its largest UN-defined urban centre. Pew's 2020 modeled estimate places Christians at 80.5% of the national population; Italy's official statistics separately track attendance at places of worship.",
+        "sources": [
+          { "sourceId": "un-wup-f01-r25-26", "locator": "Sheet \"Total\", Italy, 2025 column; country rank 25" },
+          { "sourceId": "un-wup-f21-r25-26", "locator": "Sheet \"Data\", ISO3 ITA, Naples row, 2025 column" },
+          { "sourceId": "pew-religion-composition-2020-r25-26", "locator": "Country table, Italy (2020), Christians column; methodology note" }
+        ]
+      },
+      "measures": [
+        {
+          "id": "italy-christian",
+          "category": "christian",
+          "status": "reported",
+          "value": 80.5,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Pew Research Center modeled estimate of people identifying as Christian.",
+          "denominator": "All-age population, Pew 2020 estimate",
+          "geography": "Italy (national)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [{ "sourceId": "pew-religion-composition-2020-r25-26", "locator": "Country table, Italy (2020), Christians column" }],
+          "uncertainty": "Rounded modeled estimate based on census and survey sources.",
+          "note": "The figure does not measure worship attendance or evangelical identification.",
+          "derivation": null
+        },
+        {
+          "id": "italy-evangelical",
+          "category": "evangelical",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "National evangelical share (publisher-defined).",
+          "denominator": "All-age population",
+          "geography": "Italy (national)",
+          "scope": "place",
+          "year": null,
+          "sources": [],
+          "uncertainty": null,
+          "note": "Pew does not separate evangelical Christians in its country table. Istat's worship-attendance measure is not an affiliation measure, and Protestant is not treated as synonymous with evangelical.",
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "italy-fact-1",
+          "category": "fact",
+          "title": "Naples leads Italy's UN urban-centre comparison",
+          "summary": "The UN estimates 2.77 million people in Naples's urban centre in 2025, slightly more than Milan's 2.60 million under the same Degree-of-Urbanization definition. This does not mean Naples has the largest municipality by administrative population.",
+          "prayerFocus": "Pray for people across Italy's varied cities and regions.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [{ "sourceId": "un-wup-f21-r25-26", "locator": "Sheet \"Data\", ISO3 ITA, Naples and Milan rows, 2025 population column" }]
+        },
+        {
+          "id": "italy-society-1",
+          "category": "society",
+          "title": "National worship attendance is not the same as affiliation",
+          "summary": "Istat's annual statistical yearbook reports survey measures of religious practice separately from religious identity. These indicators describe participation among residents, not the share who identify as Christian or evangelical.",
+          "prayerFocus": "Pray for communities to make room for both active faith and honest questions.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2024,
+          "sources": [{ "sourceId": "italy-annual-statistical-yearbook-2025", "locator": "Chapter 3, Population and families; survey measures of religious practice and frequency" }]
+        },
+        {
+          "id": "italy-current-1",
+          "category": "current",
+          "title": "November monitoring records incidents in Italy",
+          "summary": "OIDAC's November 2026 monitoring page reports 32 anti-Christian incidents across 15 European countries, including 10 in Italy. The figure is a monitored incident count for that month, not a population rate or a complete measure of hostility.",
+          "prayerFocus": "Pray for people affected by threats or damage to worship places and for fair protection of peaceful religious practice.",
+          "scope": "place",
+          "eventDate": "2026-11-30",
+          "referenceYear": null,
+          "sources": [{ "sourceId": "italy-oidac-november-2026", "locator": "November 2026 report; Italy count and Europe-wide total" }]
+        },
+        {
+          "id": "italy-church-1",
+          "category": "church",
+          "title": "Worship participation varies by age and region",
+          "summary": "Istat's social statistics distinguish weekly attendance at a place of worship from religious affiliation. The yearbook's survey framework offers a way to discuss church participation without treating Catholic identity or a national Christian estimate as evidence of regular practice.",
+          "prayerFocus": "Pray for churches to nurture faithful community and serve neighbours across generations.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2024,
+          "sources": [{ "sourceId": "italy-annual-statistical-yearbook-2025", "locator": "Chapter 3, population survey tables on frequency of attendance at a place of worship" }]
+        },
+        {
+          "id": "italy-church-2",
+          "category": "church",
+          "title": "Religious buildings are part of Naples's layered heritage",
+          "summary": "UNESCO describes Naples's historic centre as retaining successive Mediterranean and European cultural layers, including the Church of Santa Chiara. Heritage recognition documents a historic site; it does not measure the present size or vitality of local churches.",
+          "prayerFocus": "Pray for historic congregations and newer communities to care for neighbours and shared heritage.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [{ "sourceId": "naples-historic-centre-unesco", "locator": "Property description; Santa Chiara and historic-centre cultural layers" }]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "OIDAC's November 2026 monitoring covers incidents reported during that month; 30 November marks the end of the reporting period, not an individual incident date."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "naples",
+      "context": {
+        "summary": "Naples is Italy's largest UN-defined urban centre, estimated at 2.77 million residents in 2025. UNESCO traces the city's history from the Greek-founded Neapolis and identifies the Church of Santa Chiara among the historic centre's major monuments. The religious affiliation measure shown is national context.",
+        "sources": [
+          { "sourceId": "un-wup-f21-r25-26", "locator": "Sheet \"Data\", ISO3 ITA, Naples row, 2025 population column" },
+          { "sourceId": "naples-historic-centre-unesco", "locator": "Property description and historical overview" }
+        ]
+      },
+      "measures": [
+        {
+          "id": "naples-christian-context",
+          "category": "christian",
+          "status": "reported",
+          "value": 80.5,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Pew Research Center modeled national estimate of people identifying as Christian; not a Naples estimate.",
+          "denominator": "Italy all-age population, Pew 2020 estimate",
+          "geography": "Country context: Italy (national)",
+          "scope": "country-context",
+          "year": 2020,
+          "sources": [{ "sourceId": "pew-religion-composition-2020-r25-26", "locator": "Country table, Italy (2020), Christians column" }],
+          "uncertainty": "Rounded modeled estimate; no city-level religious figure inferred.",
+          "note": null,
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "naples-fact-1",
+          "category": "fact",
+          "title": "Naples leads on a consistent urban-centre definition",
+          "summary": "The UN's 2025 estimate for Naples is 2.77 million, compared with Milan at 2.60 million. The UNESCO-listed historic centre is a narrower heritage property within the much larger urban settlement.",
+          "prayerFocus": "Pray for the people of Naples and for a city where history and contemporary life can flourish together.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [
+            { "sourceId": "un-wup-f21-r25-26", "locator": "Sheet \"Data\", ISO3 ITA, Naples and Milan rows, 2025 column" },
+            { "sourceId": "naples-historic-centre-unesco", "locator": "World Heritage property overview and boundaries" }
+          ]
+        },
+        {
+          "id": "naples-society-1",
+          "category": "society",
+          "title": "Greek foundations remain visible in the historic centre",
+          "summary": "UNESCO traces Naples from Neapolis, founded by Greek settlers in 470 BCE, to a city shaped by successive Mediterranean and European cultures. Santa Chiara and Castel Nuovo are among the monuments named in the site's description.",
+          "prayerFocus": "Pray for care of cultural heritage and for residents to benefit from the city's public life.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [{ "sourceId": "naples-historic-centre-unesco", "locator": "Brief synthesis; Greek foundation and named monuments" }]
+        },
+        {
+          "id": "naples-current-1",
+          "category": "current",
+          "title": "Monthly monitoring identifies incidents in Italy",
+          "summary": "OIDAC's November 2026 page records 10 incidents in Italy among 32 cases reported across 15 European countries. The report does not break the Italy count down to Naples, so it is national context rather than a city risk rate.",
+          "prayerFocus": "Pray for peaceful worship and for the safety of people and places affected by hostility.",
+          "scope": "country-context",
+          "eventDate": "2026-11-30",
+          "referenceYear": null,
+          "sources": [{ "sourceId": "italy-oidac-november-2026", "locator": "November 2026 report; Italy count and Europe-wide total" }]
+        },
+        {
+          "id": "naples-church-1",
+          "category": "church",
+          "title": "A national worship survey cannot describe Naples alone",
+          "summary": "Istat's survey framework distinguishes religious practice from affiliation. National attendance figures do not establish how often Neapolitans attend, or whether local residents identify with Catholic, evangelical or other Christian traditions.",
+          "prayerFocus": "Pray for local churches to welcome people and respond to the needs of their neighbourhoods.",
+          "scope": "country-context",
+          "eventDate": null,
+          "referenceYear": 2024,
+          "sources": [{ "sourceId": "italy-annual-statistical-yearbook-2025", "locator": "Chapter 3, population survey tables on religious practice; national coverage" }]
+        },
+        {
+          "id": "naples-church-2",
+          "category": "church",
+          "title": "Historic churches are part of the listed urban fabric",
+          "summary": "UNESCO's account names Santa Chiara among the historic centre's monuments and describes the area as a site of layered civic and religious history. This heritage source does not establish current church attendance or denominational membership.",
+          "prayerFocus": "Pray for the congregations that care for historic places and serve people in the present day.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [{ "sourceId": "naples-historic-centre-unesco", "locator": "Property description; Church of Santa Chiara and related monuments" }]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "OIDAC's November report is recent European monitoring; its Italy total is not disaggregated to Naples."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "kenya",
+      "context": {
+        "summary": "Kenya ranks 26th in the UN's 2025 mid-year population ranking, with Nairobi as its largest UN-defined urban centre. In the 2019 census, 85.5% identified as Christian and 20.4% selected the separately reported Evangelical category; those are census affiliations, not measures of worship frequency.",
+        "sources": [
+          { "sourceId": "un-wup-f01-r25-26", "locator": "Sheet \"Total\", Kenya, 2025 column; country rank 26" },
+          { "sourceId": "un-wup-f21-r25-26", "locator": "Sheet \"Data\", ISO3 KEN, Nairobi row, 2025 column" },
+          { "sourceId": "kenya-census-volume-iv-2019", "locator": "Population by religious affiliation, Kenya total; Christian and Evangelical categories; census reference year 2019" }
+        ]
+      },
+      "measures": [
+        {
+          "id": "kenya-christian",
+          "category": "christian",
+          "status": "reported",
+          "value": 85.5,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Census respondents identifying with Christian religious-affiliation categories.",
+          "denominator": "Total enumerated population, 47,564,296",
+          "geography": "Kenya (national)",
+          "scope": "place",
+          "year": 2019,
+          "sources": [{ "sourceId": "kenya-census-volume-iv-2019", "locator": "Population by religious affiliation, Kenya total; Christian categories combined" }],
+          "uncertainty": "Census self-identification; reference year 2019, not a current estimate.",
+          "note": null,
+          "derivation": null
+        },
+        {
+          "id": "kenya-evangelical",
+          "category": "evangelical",
+          "status": "reported",
+          "value": 20.4,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Respondents selecting the census's Evangelical religious-affiliation category.",
+          "denominator": "Total enumerated population, 47,564,296",
+          "geography": "Kenya (national)",
+          "scope": "place",
+          "year": 2019,
+          "sources": [{ "sourceId": "kenya-census-volume-iv-2019", "locator": "Population by religious affiliation, Kenya total; Evangelical category" }],
+          "uncertainty": "Self-reported census category; it reflects the census classification and is not a theological assessment.",
+          "note": null,
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "kenya-fact-1",
+          "category": "fact",
+          "title": "The census lists Evangelical as a separate category",
+          "summary": "Kenya's 2019 census counted 85.5% of residents in Christian categories and separately recorded 20.4% as Evangelical. Because Protestant and Evangelical are separate census categories, these percentages should not be added as if they were disjoint Christian populations.",
+          "prayerFocus": "Pray for Christian communities across Kenya to serve faithfully amid their diversity.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2019,
+          "sources": [{ "sourceId": "kenya-census-volume-iv-2019", "locator": "Population by religious affiliation; Christian, Protestant and Evangelical categories, Kenya total" }]
+        },
+        {
+          "id": "kenya-society-1",
+          "category": "society",
+          "title": "Nairobi's wildlife park borders the capital region",
+          "summary": "Kenya Wildlife Service describes Nairobi National Park as about 8–10 kilometres from the central business district, with open plains, riverine habitat and wildlife framed by the city skyline. The park demonstrates how urban growth meets a protected landscape.",
+          "prayerFocus": "Pray for conservation, nearby communities and decisions that balance livelihoods with wildlife protection.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [{ "sourceId": "nairobi-national-park-kws", "locator": "About the park; distance from the CBD, habitats and urban skyline" }]
+        },
+        {
+          "id": "kenya-current-1",
+          "category": "current",
+          "title": "Faith groups launch civic education ahead of 2027 elections",
+          "summary": "The Inter-Religious Council of Kenya's October–November newsletter reports that it joined the Evangelical Alliance of Kenya and other partners to launch a civic-education programme at Nairobi's KICC on 15 October 2026, promoting informed and peaceful participation in the 2027 general election.",
+          "prayerFocus": "Pray for peaceful public life, wise leadership and civic participation that respects every community.",
+          "scope": "place",
+          "eventDate": "2026-10-15",
+          "referenceYear": null,
+          "sources": [{ "sourceId": "kenya-irck-newsletter-november-2026", "locator": "October activities; civic education programme at KICC, 15 October 2026" }]
+        },
+        {
+          "id": "kenya-church-1",
+          "category": "church",
+          "title": "Evangelical and interfaith leaders take part in public dialogue",
+          "summary": "The Inter-Religious Council newsletter describes Evangelical Alliance of Kenya participation in the civic-education launch and a workshop on freedom of religion or belief. The events show specific public engagement but do not represent every church or religious community.",
+          "prayerFocus": "Pray for churches and interfaith partners to uphold peaceful participation and freedom of conscience for all.",
+          "scope": "place",
+          "eventDate": "2026-10-15",
+          "referenceYear": null,
+          "sources": [{ "sourceId": "kenya-irck-newsletter-november-2026", "locator": "Civic education launch and Faith in Freedom co-creation workshop entries" }]
+        },
+        {
+          "id": "kenya-church-2",
+          "category": "church",
+          "title": "The census provides a dated, defined evangelical measure",
+          "summary": "The 2019 census's Evangelical category gives a published national measure instead of an estimate inferred from church counts. Its 20.4% share describes the people enumerated in 2019, not the present membership of any denomination or a city-specific rate.",
+          "prayerFocus": "Pray for churches to use demographic information carefully and to see people beyond statistics.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2019,
+          "sources": [{ "sourceId": "kenya-census-volume-iv-2019", "locator": "Population by religious affiliation, Kenya total; Evangelical category and census denominator" }]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "The KICC civic-education launch took place on 15 October 2026 and was covered in the council's November newsletter."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "nairobi",
+      "context": {
+        "summary": "Nairobi is Kenya's largest UN-defined urban centre, estimated at 6.13 million residents in 2025. Nairobi National Park sits about 8–10 kilometres from the central business district, placing a major protected habitat beside the urban skyline. Kenya census affiliation measures are country context, not Nairobi estimates.",
+        "sources": [
+          { "sourceId": "un-wup-f21-r25-26", "locator": "Sheet \"Data\", ISO3 KEN, Nairobi row, 2025 population column" },
+          { "sourceId": "nairobi-national-park-kws", "locator": "About the park; location relative to Nairobi CBD" }
+        ]
+      },
+      "measures": [
+        {
+          "id": "nairobi-christian-context",
+          "category": "christian",
+          "status": "reported",
+          "value": 85.5,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Kenya 2019 census national Christian-affiliation share; not a Nairobi estimate.",
+          "denominator": "Kenya total enumerated population",
+          "geography": "Country context: Kenya (national)",
+          "scope": "country-context",
+          "year": 2019,
+          "sources": [{ "sourceId": "kenya-census-volume-iv-2019", "locator": "Population by religious affiliation, Kenya total; Christian categories combined" }],
+          "uncertainty": "National self-identification data from 2019; no city-level share inferred.",
+          "note": null,
+          "derivation": null
+        },
+        {
+          "id": "nairobi-evangelical-context",
+          "category": "evangelical",
+          "status": "reported",
+          "value": 20.4,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Kenya 2019 census national Evangelical category; not a Nairobi estimate.",
+          "denominator": "Kenya total enumerated population",
+          "geography": "Country context: Kenya (national)",
+          "scope": "country-context",
+          "year": 2019,
+          "sources": [{ "sourceId": "kenya-census-volume-iv-2019", "locator": "Population by religious affiliation, Kenya total; Evangelical category" }],
+          "uncertainty": "National self-identification data from 2019; no city-level share inferred.",
+          "note": null,
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "nairobi-fact-1",
+          "category": "fact",
+          "title": "Nairobi leads Kenya's urban-centre ranking",
+          "summary": "The UN estimates 6.13 million people in Nairobi's 2025 urban centre, compared with about 1.46 million in Mombasa. This is a harmonized settlement estimate, not the city's administrative population.",
+          "prayerFocus": "Pray for residents across Nairobi and for services that reach the full urban region.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [{ "sourceId": "un-wup-f21-r25-26", "locator": "Sheet \"Data\", ISO3 KEN, Nairobi and Mombasa rows, 2025 population column" }]
+        },
+        {
+          "id": "nairobi-society-1",
+          "category": "society",
+          "title": "A wildlife reserve sits beside the urban skyline",
+          "summary": "The Kenya Wildlife Service places Nairobi National Park roughly 8–10 kilometres from the central business district. Its 117 square kilometres of plains and riverine habitats create a sharp edge between a growing city and protected wildlife.",
+          "prayerFocus": "Pray for wise urban planning and for conservation that also respects nearby communities.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [{ "sourceId": "nairobi-national-park-kws", "locator": "About and Park History; distance to CBD, area and habitat description" }]
+        },
+        {
+          "id": "nairobi-current-1",
+          "category": "current",
+          "title": "Civic education launch brings faith partners together",
+          "summary": "The Inter-Religious Council newsletter reports that the Evangelical Alliance of Kenya and other partners launched a peaceful-election civic education programme at KICC on 15 October 2026. The initiative is about public participation, not endorsement of a candidate or party.",
+          "prayerFocus": "Pray for peaceful elections, trustworthy civic dialogue and respect across political and religious differences.",
+          "scope": "place",
+          "eventDate": "2026-10-15",
+          "referenceYear": null,
+          "sources": [{ "sourceId": "kenya-irck-newsletter-november-2026", "locator": "Civic education programme at KICC, 15 October 2026" }]
+        },
+        {
+          "id": "nairobi-church-1",
+          "category": "church",
+          "title": "Evangelical partners joined interfaith civic work",
+          "summary": "The council's newsletter names the Evangelical Alliance of Kenya among the organizations supporting civic education and peaceful participation. This documented Nairobi event is one example of engagement, not a census of local churches.",
+          "prayerFocus": "Pray for churches to promote peaceful participation and protect their neighbours' rights.",
+          "scope": "place",
+          "eventDate": "2026-10-15",
+          "referenceYear": null,
+          "sources": [{ "sourceId": "kenya-irck-newsletter-november-2026", "locator": "Civic education launch and participating Evangelical Alliance of Kenya" }]
+        },
+        {
+          "id": "nairobi-church-2",
+          "category": "church",
+          "title": "National religious measures are not local estimates",
+          "summary": "Kenya's census counted 20.4% nationally in the Evangelical category in 2019. It does not show the current share of Nairobi residents or distinguish the city centre from the wider urban area used by the UN.",
+          "prayerFocus": "Pray for local churches to understand and serve the communities around them.",
+          "scope": "country-context",
+          "eventDate": null,
+          "referenceYear": 2019,
+          "sources": [{ "sourceId": "kenya-census-volume-iv-2019", "locator": "Population by religious affiliation, Kenya total; Evangelical category and 2019 reference year" }]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "The Nairobi civic-education event took place on 15 October 2026; the 2019 religion measures are national context."
+      },
+      "reviewedOn": "2026-12-10"
+    }
+  ]
+}

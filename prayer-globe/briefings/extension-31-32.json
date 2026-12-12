@@ -1,0 +1,523 @@
+{
+  "researchedOn": "2026-12-10",
+  "coverage": "Ranks 31-32 in the 2025 UN WUP country ranking: Uganda and Spain, with Kampala and Madrid as their largest Degree-of-Urbanization city centres. Uganda census categories retain their reference years and are not assumed to be interchangeable.",
+  "sources": [
+    {
+      "id": "un-wup-f01-r31-32",
+      "title": "World Urbanization Prospects 2025, File 1: Population by Degree of Urbanization at Mid-Year, 1950-2050",
+      "publisher": "United Nations, Department of Economic and Social Affairs, Population Division",
+      "url": "https://population.un.org/wup/assets/Download/Countries%20and%20Aggregates/WUP2025-F01-Degree-of-Urbanization_Pop_by_category.xlsx",
+      "published": "2025",
+      "license": "CC BY 3.0 IGO",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "un-wup-f21-r31-32",
+      "title": "World Urbanization Prospects 2025, File 21: Population of Cities (Degree of Urbanization) at Mid-Year, 1975-2050",
+      "publisher": "United Nations, Department of Economic and Social Affairs, Population Division",
+      "url": "https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx",
+      "published": "2025",
+      "license": "CC BY 3.0 IGO",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "pew-religion-composition-2020-r31-32",
+      "title": "Religious Composition by Country, 2010-2070",
+      "publisher": "Pew Research Center",
+      "url": "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2070/",
+      "published": "2026-11-18",
+      "kind": "survey-research"
+    },
+    {
+      "id": "uganda-census-2024-volume1",
+      "title": "National Population and Housing Census 2024: Final Report, Volume I (Main)",
+      "publisher": "Uganda Bureau of Statistics",
+      "url": "https://statistics.ubos.org/nphc/reports/National-Population-and-Housing-Census-2024-Final-Report-Volume-1-Main.pdf",
+      "published": "2025-09-30",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "uganda-census-2024-community-module",
+      "title": "National Population and Housing Census 2024: Community Module Report",
+      "publisher": "Uganda Bureau of Statistics",
+      "url": "https://statistics.ubos.org/nphc/reports/National-Population-and-Housing-Census-2024-Community-Module-Report.pdf",
+      "published": "2026-06-15",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "uganda-census-religion-2014",
+      "title": "National Population and Housing Census 2014: Main Report",
+      "publisher": "Uganda Bureau of Statistics",
+      "url": "https://www.ubos.org/wp-content/uploads/publications/03_20182014_National_Census_Main_Report.pdf",
+      "published": "2016-03-23",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "kasubi-tombs-unesco",
+      "title": "Tombs of Buganda Kings at Kasubi",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/1022/",
+      "published": null,
+      "license": "CC-BY-SA IGO 3.0",
+      "kind": "reference"
+    },
+    {
+      "id": "oidac-spain-november-2026",
+      "title": "Anti-Christian Incidents November 2026",
+      "publisher": "Observatory on Intolerance and Discrimination against Christians in Europe",
+      "url": "https://www.intoleranceagainstchristians.eu/resources/reports/anti-christian-incidents-november-2026",
+      "published": null,
+      "kind": "religious-freedom-report"
+    },
+    {
+      "id": "madrid-landscape-light-unesco",
+      "title": "Paseo del Prado and Buen Retiro, a landscape of Arts and Sciences",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/1618/",
+      "published": "2021-07-25",
+      "kind": "reference"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "uganda",
+      "context": {
+        "summary": "Uganda ranks 31st in the UN's 2025 mid-year population ranking and is estimated at 51.38 million people. The 2024 census reports that about 82% identified as Christian; Pew's 2020 all-age model gives 87.7%, a different source and reference period. A 2014 combined Pentecostal/Born Again/Evangelical census category is shown separately as historical.",
+        "sources": [
+          { "sourceId": "un-wup-f01-r31-32", "locator": "Sheet \"Total\", Uganda, 2025 column; country rank 31" },
+          { "sourceId": "pew-religion-composition-2020-r31-32", "locator": "Country table, Uganda (2020), Christians column; methodology note" },
+          { "sourceId": "uganda-census-2024-volume1", "locator": "Religious affiliation, national population, 2024 census" },
+          { "sourceId": "uganda-census-religion-2014", "locator": "Religion table; Pentecostal/Born Again/Evangelical category" }
+        ]
+      },
+      "measures": [
+        {
+          "id": "uganda-christian-census-2024",
+          "category": "christian",
+          "status": "reported",
+          "value": 82,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "2024 census respondents reporting Christian religious affiliation.",
+          "denominator": "Uganda population enumerated in the May 2024 census",
+          "geography": "Uganda (national)",
+          "scope": "place",
+          "year": 2024,
+          "sources": [{ "sourceId": "uganda-census-2024-volume1", "locator": "Religion by affiliation, national row, NPHC 2024" }],
+          "uncertainty": "Rounded census share; self-reported affiliation.",
+          "note": "The census result differs from Pew's 87.7% modeled Christian estimate for 2020; the methods and years are not directly comparable.",
+          "derivation": null
+        },
+        {
+          "id": "uganda-christian-pew-2020",
+          "category": "christian",
+          "status": "reported",
+          "value": 87.7,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Pew Research Center modeled estimate of people identifying as Christian.",
+          "denominator": "All-age population, Pew 2020 estimate",
+          "geography": "Uganda (national)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [{ "sourceId": "pew-religion-composition-2020-r31-32", "locator": "Country table, Uganda (2020), Christians column" }],
+          "uncertainty": "Rounded modeled estimate based on census and survey sources.",
+          "note": "Kept separate from the 2024 census count.",
+          "derivation": null
+        },
+        {
+          "id": "uganda-evangelical-born-again-2014",
+          "category": "evangelical",
+          "status": "reported",
+          "value": 11.1,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Uganda's 2014 census combined category: Pentecostal/Born Again/Evangelical.",
+          "denominator": "Total enumerated population, 2014 census",
+          "geography": "Uganda (national)",
+          "scope": "place",
+          "year": 2014,
+          "sources": [{ "sourceId": "uganda-census-religion-2014", "locator": "Main report, religion table; Pentecostal/Born Again/Evangelical column, national row" }],
+          "uncertainty": "Historical combined category; not a current standalone evangelical estimate.",
+          "note": "The 2024 census reports Pentecostal separately; that newer label is not substituted for this combined measure.",
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "uganda-fact-1",
+          "category": "fact",
+          "title": "Kampala is the largest UN-defined urban centre",
+          "summary": "The UN estimates 4.88 million residents in Kampala's 2025 urban centre, far above the next listed centre, Mbale City, at about 381,000. The measure uses settlement boundaries rather than a municipal-only count.",
+          "prayerFocus": "Pray for families in Kampala and for public services to keep pace with urban growth.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [{ "sourceId": "un-wup-f21-r31-32", "locator": "Sheet \"Data\", ISO3 UGA, Kampala and Mbale City rows, 2025 column" }]
+        },
+        {
+          "id": "uganda-society-1",
+          "category": "society",
+          "title": "Census releases add layers to population information",
+          "summary": "UBOS conducted Uganda's first digital population census in May 2024 and published the final main report and later a community-module report. The census gives a dated national snapshot; it is not a real-time measure of migration or Kampala's present occupancy.",
+          "prayerFocus": "Pray for accurate public information to guide services for households and communities.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2024,
+          "sources": [
+            { "sourceId": "uganda-census-2024-volume1", "locator": "Census methods, reference date and national population" },
+            { "sourceId": "uganda-census-2024-community-module", "locator": "Report publication and community-module scope" }
+          ]
+        },
+        {
+          "id": "uganda-current-1",
+          "category": "current",
+          "title": "UBOS released a community census module",
+          "summary": "In June 2026, the Uganda Bureau of Statistics published a community-module report from the 2024 census. It extends official information about local conditions, while the core headcount remains tied to the May 2024 enumeration.",
+          "prayerFocus": "Pray for local leaders to use community data responsibly and direct support where it is most needed.",
+          "scope": "place",
+          "eventDate": "2026-06-15",
+          "referenceYear": null,
+          "sources": [{ "sourceId": "uganda-census-2024-community-module", "locator": "Publication page; national community-module report and June 2026 release" }]
+        },
+        {
+          "id": "uganda-church-1",
+          "category": "church",
+          "title": "Recent census and older church categories differ",
+          "summary": "UBOS's 2024 census reports a broad Christian share and a separate Pentecostal category. The 2014 census had a combined Pentecostal/Born Again/Evangelical category, so its 11.1% result cannot be compared directly with the newer Pentecostal label.",
+          "prayerFocus": "Pray for churches to understand demographic change without flattening distinct traditions.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2024,
+          "sources": [
+            { "sourceId": "uganda-census-2024-volume1", "locator": "Religion affiliation categories in NPHC 2024" },
+            { "sourceId": "uganda-census-religion-2014", "locator": "Religion table; combined Pentecostal/Born Again/Evangelical category" }
+          ]
+        },
+        {
+          "id": "uganda-church-2",
+          "category": "church",
+          "title": "Christian affiliation remains distinct from practice",
+          "summary": "The 2024 census describes religious self-identification, not church attendance, congregational membership or evangelical conviction. Pew's separate 2020 model provides a different estimate and should not be averaged with the census.",
+          "prayerFocus": "Pray for Christian communities to nurture discipleship and care across Uganda's generations.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2024,
+          "sources": [
+            { "sourceId": "uganda-census-2024-volume1", "locator": "Religion category definition and census reference period" },
+            { "sourceId": "pew-religion-composition-2020-r31-32", "locator": "Country table and modeled-estimate methodology" }
+          ]
+        }
+      ],
+      "recent": {
+        "status": "none-found",
+        "note": "No dated Uganda church or religious-freedom development within the 90-day window was verified in the sources reviewed; the latest detailed official source is the June 2026 census module."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "kampala",
+      "context": {
+        "summary": "Kampala is Uganda's largest UN-defined urban centre, estimated at 4.88 million residents in 2025. The Kasubi Tombs in Kampala are a UNESCO-listed spiritual and burial site of the Buganda kings. Uganda's religious measures shown here are national census or model estimates, not city figures.",
+        "sources": [
+          { "sourceId": "un-wup-f21-r31-32", "locator": "Sheet \"Data\", ISO3 UGA, Kampala row, 2025 population column" },
+          { "sourceId": "kasubi-tombs-unesco", "locator": "Property description, location and spiritual significance" }
+        ]
+      },
+      "measures": [
+        {
+          "id": "kampala-christian-context",
+          "category": "christian",
+          "status": "reported",
+          "value": 82,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Uganda 2024 census Christian affiliation; not a Kampala estimate.",
+          "denominator": "Uganda population enumerated in the May 2024 census",
+          "geography": "Country context: Uganda (national)",
+          "scope": "country-context",
+          "year": 2024,
+          "sources": [{ "sourceId": "uganda-census-2024-volume1", "locator": "Religion by affiliation, national row, NPHC 2024" }],
+          "uncertainty": "Rounded national census share; no city-level rate inferred.",
+          "note": null,
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "kampala-fact-1",
+          "category": "fact",
+          "title": "Kampala anchors Uganda's urban population",
+          "summary": "The UN's Kampala urban-centre estimate is 4.88 million for 2025. The Kasubi Tombs, on Kampala's outskirts, are a royal burial ground and spiritual centre associated with the Buganda kings.",
+          "prayerFocus": "Pray for Kampala's residents and for respectful care of the city's living heritage.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [
+            { "sourceId": "un-wup-f21-r31-32", "locator": "Sheet \"Data\", ISO3 UGA, Kampala row, 2025 population column" },
+            { "sourceId": "kasubi-tombs-unesco", "locator": "Property description and spiritual/cultural significance" }
+          ]
+        },
+        {
+          "id": "kampala-society-1",
+          "category": "society",
+          "title": "Kasubi preserves Buganda royal heritage",
+          "summary": "UNESCO describes the Kasubi Tombs as a spiritual centre and burial site for four Buganda kings, combining royal architecture, ritual and cultural practice. The property is a specific heritage site, not a proxy for the beliefs of all Kampala residents.",
+          "prayerFocus": "Pray for cultural stewardship and respectful relationships among Kampala's communities.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [{ "sourceId": "kasubi-tombs-unesco", "locator": "Brief synthesis; spiritual centre and royal burial grounds" }]
+        },
+        {
+          "id": "kampala-current-1",
+          "category": "current",
+          "title": "The latest official population data remain census-based",
+          "summary": "Uganda's 2024 census and 2026 community-module release provide official population and neighbourhood information, but they do not measure current arrivals or church conditions in Kampala in real time.",
+          "prayerFocus": "Pray for reliable local information and for services to reach residents affected by rapid change.",
+          "scope": "country-context",
+          "eventDate": "2026-06-15",
+          "referenceYear": null,
+          "sources": [{ "sourceId": "uganda-census-2024-community-module", "locator": "Report publication and scope; population base is the 2024 census" }]
+        },
+        {
+          "id": "kampala-church-1",
+          "category": "church",
+          "title": "National census affiliation is not a Kampala church count",
+          "summary": "The 82% Christian share is a national self-identification result from Uganda's 2024 census. It does not show the current affiliation or worship patterns of residents within the Kampala urban centre.",
+          "prayerFocus": "Pray for churches in Kampala to understand and serve the neighbours around them.",
+          "scope": "country-context",
+          "eventDate": null,
+          "referenceYear": 2024,
+          "sources": [{ "sourceId": "uganda-census-2024-volume1", "locator": "Religion by affiliation, national population and census year" }]
+        },
+        {
+          "id": "kampala-church-2",
+          "category": "church",
+          "title": "The older evangelical grouping is not a current city estimate",
+          "summary": "Uganda's 2014 census combined Pentecostal, Born Again and Evangelical responses into one category. Its 11.1% national share is historical and cannot be transferred to Kampala or treated as a current standalone evangelical measure.",
+          "prayerFocus": "Pray for accurate research that respects differences among Christian traditions.",
+          "scope": "country-context",
+          "eventDate": null,
+          "referenceYear": 2014,
+          "sources": [{ "sourceId": "uganda-census-religion-2014", "locator": "Religion table; combined Pentecostal/Born Again/Evangelical category, national row" }]
+        }
+      ],
+      "recent": {
+        "status": "none-found",
+        "note": "No dated Kampala-specific church development within 90 days was verified; the 2026 census module and 2014 affiliation category are country context."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "spain",
+      "context": {
+        "summary": "Spain ranks 32nd in the UN's 2025 mid-year population ranking and Madrid is its largest UN-defined urban centre. Pew's 2020 modeled estimate places Christians at 69.5% and the religiously unaffiliated at 26.4%; it does not report a separate evangelical share.",
+        "sources": [
+          { "sourceId": "un-wup-f01-r31-32", "locator": "Sheet \"Total\", Spain, 2025 column; country rank 32" },
+          { "sourceId": "un-wup-f21-r31-32", "locator": "Sheet \"Data\", ISO3 ESP, Madrid row, 2025 column" },
+          { "sourceId": "pew-religion-composition-2020-r31-32", "locator": "Country table, Spain (2020), Christians and unaffiliated columns; method note" }
+        ]
+      },
+      "measures": [
+        {
+          "id": "spain-christian",
+          "category": "christian",
+          "status": "reported",
+          "value": 69.5,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Pew Research Center modeled estimate of people identifying as Christian.",
+          "denominator": "All-age population, Pew 2020 estimate",
+          "geography": "Spain (national)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [{ "sourceId": "pew-religion-composition-2020-r31-32", "locator": "Country table, Spain (2020), Christians column" }],
+          "uncertainty": "Rounded modeled estimate based on census and survey sources.",
+          "note": null,
+          "derivation": null
+        },
+        {
+          "id": "spain-evangelical",
+          "category": "evangelical",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "National evangelical share (publisher-defined).",
+          "denominator": "All-age population",
+          "geography": "Spain (national)",
+          "scope": "place",
+          "year": null,
+          "sources": [],
+          "uncertainty": null,
+          "note": "Pew's country composition table reports Christianity as a whole; no comparably defined all-age evangelical estimate was verified in the sources reviewed.",
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "spain-fact-1",
+          "category": "fact",
+          "title": "Madrid leads Spain's urban-centre ranking",
+          "summary": "The UN estimates 5.58 million people in Madrid's 2025 urban centre, compared with about 3.98 million in Barcelona. The values use harmonized settlement boundaries, not municipal population totals.",
+          "prayerFocus": "Pray for residents across Spain's cities and the communities beyond them.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [{ "sourceId": "un-wup-f21-r31-32", "locator": "Sheet \"Data\", ISO3 ESP, Madrid and Barcelona rows, 2025 column" }]
+        },
+        {
+          "id": "spain-society-1",
+          "category": "society",
+          "title": "Religious estimates distinguish Christians and non-affiliation",
+          "summary": "Pew's 2020 model estimates 69.5% Christian and 26.4% unaffiliated in Spain. These rounded, modeled figures describe affiliation and should not be read as church attendance, Catholic-only identity or a current census result.",
+          "prayerFocus": "Pray for respectful public life among people of different beliefs and none.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2020,
+          "sources": [{ "sourceId": "pew-religion-composition-2020-r31-32", "locator": "Country table, Spain (2020), Christians and unaffiliated columns; methodology note" }]
+        },
+        {
+          "id": "spain-current-1",
+          "category": "current",
+          "title": "November monitoring records incidents in Spain",
+          "summary": "OIDAC's November 2026 monitoring page lists three anti-Christian incidents in Spain among 32 cases across 15 European countries. The count is a monitored incident tally for the month, not a population rate or a complete measure of hostility.",
+          "prayerFocus": "Pray for those affected by hostility and for equal protection of peaceful religious practice.",
+          "scope": "place",
+          "eventDate": "2026-11-30",
+          "referenceYear": null,
+          "sources": [{ "sourceId": "oidac-spain-november-2026", "locator": "November 2026 report; Spain count and Europe-wide total" }]
+        },
+        {
+          "id": "spain-church-1",
+          "category": "church",
+          "title": "A national estimate is not an evangelical count",
+          "summary": "Pew's 69.5% Christian estimate includes multiple Christian traditions and offers no separate evangelical share. It therefore cannot establish the size of evangelical churches or the number of people attending worship.",
+          "prayerFocus": "Pray for churches to welcome people honestly and serve their communities with humility.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2020,
+          "sources": [{ "sourceId": "pew-religion-composition-2020-r31-32", "locator": "Country table group definitions and Spain (2020) Christian row" }]
+        },
+        {
+          "id": "spain-church-2",
+          "category": "church",
+          "title": "Incident monitoring should not be mistaken for church vitality",
+          "summary": "OIDAC's Spain count records incidents affecting Christians and religious sites; it does not measure congregational growth, attendance or the experience of every church. Its month-by-month coverage is a limited but dated rights indicator.",
+          "prayerFocus": "Pray for people harmed by hostility and for churches to support those affected.",
+          "scope": "place",
+          "eventDate": "2026-11-30",
+          "referenceYear": null,
+          "sources": [{ "sourceId": "oidac-spain-november-2026", "locator": "November 2026 incident-count scope and categories" }]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "OIDAC's November 2026 monitoring lists three Spain incidents; this is not a countrywide church-condition survey."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "madrid",
+      "context": {
+        "summary": "Madrid is Spain's largest UN-defined urban centre, estimated at 5.58 million residents in 2025. The Paseo del Prado and Buen Retiro cultural landscape occupies the city's urban heart and includes public parks, avenues and monumental fountains. Spain-wide religious estimates shown here are country context.",
+        "sources": [
+          { "sourceId": "un-wup-f21-r31-32", "locator": "Sheet \"Data\", ISO3 ESP, Madrid row, 2025 population column" },
+          { "sourceId": "madrid-landscape-light-unesco", "locator": "Property description; location at Madrid's urban heart" }
+        ]
+      },
+      "measures": [
+        {
+          "id": "madrid-christian-context",
+          "category": "christian",
+          "status": "reported",
+          "value": 69.5,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Pew Research Center modeled national Christian estimate; not a Madrid estimate.",
+          "denominator": "Spain all-age population, Pew 2020 estimate",
+          "geography": "Country context: Spain (national)",
+          "scope": "country-context",
+          "year": 2020,
+          "sources": [{ "sourceId": "pew-religion-composition-2020-r31-32", "locator": "Country table, Spain (2020), Christians column" }],
+          "uncertainty": "Rounded national model; no city-level religious share inferred.",
+          "note": null,
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "madrid-fact-1",
+          "category": "fact",
+          "title": "The largest urban centre surrounds a cultural landscape",
+          "summary": "The UN estimates 5.58 million residents in Madrid's urban centre in 2025. At its heart, UNESCO's Paseo del Prado and Buen Retiro property includes tree-lined avenues, fountains, public gardens and cultural institutions.",
+          "prayerFocus": "Pray for residents to have welcoming public spaces and for stewardship of the city's shared heritage.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [
+            { "sourceId": "un-wup-f21-r31-32", "locator": "Sheet \"Data\", ISO3 ESP, Madrid row, 2025 population column" },
+            { "sourceId": "madrid-landscape-light-unesco", "locator": "Property description and listed cultural landscape" }
+          ]
+        },
+        {
+          "id": "madrid-society-1",
+          "category": "society",
+          "title": "The Prado and Retiro landscape serves public life",
+          "summary": "UNESCO describes the 200-hectare cultural landscape as part of central Madrid, with the Paseo del Prado and Buen Retiro park forming a designed public space. The listed boundaries cover a defined heritage area, not the whole city.",
+          "prayerFocus": "Pray for public spaces to remain accessible and for the city to care for residents as well as visitors.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [{ "sourceId": "madrid-landscape-light-unesco", "locator": "Property area and description of Paseo del Prado and Buen Retiro" }]
+        },
+        {
+          "id": "madrid-current-1",
+          "category": "current",
+          "title": "Spain's November count is not Madrid-specific",
+          "summary": "OIDAC's November 2026 monitoring lists three incidents in Spain, but its country count does not identify Madrid's share. The figure is a limited monitoring total, not a city risk rate or a complete account of religious freedom.",
+          "prayerFocus": "Pray for safety and equal freedom of conscience for people in Madrid and throughout Spain.",
+          "scope": "country-context",
+          "eventDate": "2026-11-30",
+          "referenceYear": null,
+          "sources": [{ "sourceId": "oidac-spain-november-2026", "locator": "November 2026 report; Spain count and monitoring scope" }]
+        },
+        {
+          "id": "madrid-church-1",
+          "category": "church",
+          "title": "National affiliation estimates do not describe Madrid churches",
+          "summary": "Pew's 2020 estimate of 69.5% Christian covers Spain as a whole. It does not give Madrid-specific membership, attendance or evangelical figures, so the national estimate is shown only as context.",
+          "prayerFocus": "Pray for local churches to serve people across Madrid's varied neighbourhoods.",
+          "scope": "country-context",
+          "eventDate": null,
+          "referenceYear": 2020,
+          "sources": [{ "sourceId": "pew-religion-composition-2020-r31-32", "locator": "Country table, Spain (2020), Christians column; country scope" }]
+        },
+        {
+          "id": "madrid-church-2",
+          "category": "church",
+          "title": "Incident monitoring is not a measure of local church life",
+          "summary": "The November incident count does not identify Madrid or measure worship attendance, congregation size or the experience of all faith communities. It is retained as a dated country-level rights signal with those limits visible.",
+          "prayerFocus": "Pray for people affected by hostility and for fair protection of peaceful worship.",
+          "scope": "country-context",
+          "eventDate": "2026-11-30",
+          "referenceYear": null,
+          "sources": [{ "sourceId": "oidac-spain-november-2026", "locator": "November 2026 Spain count and report scope" }]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "The recent OIDAC report includes a Spain-wide count only; no Madrid-specific incident total is cited."
+      },
+      "reviewedOn": "2026-12-10"
+    }
+  ]
+}
