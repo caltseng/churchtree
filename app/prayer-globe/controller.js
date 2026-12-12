@@ -111,9 +111,6 @@
         spinButton.setAttribute('aria-pressed', String(spinning));
         spinButton.title = spinning ? 'Pause rotation' : 'Start rotation';
       },
-      onViewChange(state) {
-        canvas.dataset.view = JSON.stringify(state);
-      },
     });
     window.prayerGlobeView = view;
 

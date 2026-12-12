@@ -12,14 +12,11 @@ const shots = path.join(repo, '.tmp/browser-check');
 fs.mkdirSync(shots, { recursive: true });
 const places = JSON.parse(fs.readFileSync(path.join(__dirname, 'places.json'), 'utf8'));
 
-const viewOf = async (page) => JSON.parse((await page.locator('#globe-canvas').getAttribute('data-view')) || '{}');
+const viewOf = (page) => page.evaluate(() => window.prayerGlobeView.getView());
 const waitView = (page, predicate, expected) =>
   page.waitForFunction(
     ({ source, expected }) =>
-      new Function('v', 'expected', 'return (' + source + ')(v, expected)')(
-        JSON.parse(document.getElementById('globe-canvas').dataset.view),
-        expected,
-      ),
+      new Function('v', 'expected', 'return (' + source + ')(v, expected)')(window.prayerGlobeView.getView(), expected),
     { source: predicate.toString(), expected },
   );
 const visibleText = (page) => page.locator('article.profile.is-selected').innerText();
@@ -29,7 +26,7 @@ async function open(context, url, errors) {
   page.on('pageerror', (error) => errors.push(error.message));
   page.on('console', (message) => message.type() === 'error' && errors.push(message.text()));
   await page.goto(url);
-  await page.waitForFunction(() => document.getElementById('globe-canvas').dataset.view);
+  await page.waitForFunction(() => window.prayerGlobeView);
   return page;
 }
 
@@ -56,7 +53,7 @@ async function desktop(browser, base) {
   const box = await canvas.boundingBox();
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
   await page.mouse.wheel(0, -400);
-  await page.waitForFunction(() => JSON.parse(document.getElementById('globe-canvas').dataset.view).scale > 1.5);
+  await waitView(page, (v) => v.scale > 1.5);
   await page.mouse.down();
   await page.mouse.move(box.x + box.width / 2 + 120, box.y + box.height / 2 + 40, { steps: 6 });
   await page.mouse.up();
@@ -95,7 +92,7 @@ async function desktop(browser, base) {
   await page.waitForURL(new RegExp('#' + claimId + '$'));
   assert(await page.locator(`#${claimId}`).evaluate((el) => el === document.activeElement));
   await page.goto(base + '/prayer-globe/#lagos');
-  await page.waitForFunction(() => document.getElementById('globe-canvas').dataset.view);
+  await page.waitForFunction(() => window.prayerGlobeView);
 
   await page.getByRole('button', { name: 'Close briefing and show all places' }).click();
   assert(await page.locator('#directory').isVisible());
@@ -104,7 +101,7 @@ async function desktop(browser, base) {
   await page.waitForURL(/#lagos$/);
 
   // Mode switching keeps the place and the globe view once any fly-to animation has settled.
-  await page.waitForFunction(() => document.getElementById('globe-canvas').dataset.motion === 'still');
+  await page.waitForFunction(() => !window.prayerGlobeView.isAnimating());
   const viewBefore = await viewOf(page);
   const sourcesBefore = await page
     .locator('article.is-selected .profile-section:not(.prayer-only) .cite a:not(.source-note-link)')
@@ -219,7 +216,30 @@ async function keyboardAndList(browser, base) {
 async function mobile(browser, base, size) {
   const errors = [];
   const context = await browser.newContext({ viewport: size, hasTouch: true, isMobile: true });
-  const page = await open(context, base + '/prayer-globe/?mode=overview#tokyo', errors);
+  const deepLink = base + '/prayer-globe/?mode=overview#tokyo';
+  const portrait = size.height > size.width;
+  const page = await open(context, portrait ? base + '/prayer-globe/' : deepLink, errors);
+  if (portrait) {
+    const before = (await viewOf(page)).lambda;
+    await waitView(page, (v, before) => v.lambda !== before, before);
+    await page.evaluate(() => document.getElementById('directory').scrollIntoView());
+    await page.waitForFunction(() => document.getElementById('globe').getBoundingClientRect().bottom < 0);
+    const [paused, later] = await page.evaluate(async () => {
+      const { getView } = window.prayerGlobeView;
+      const nextFrame = () => new Promise(requestAnimationFrame);
+      await nextFrame();
+      await nextFrame();
+      const before = getView();
+      for (let i = 0; i < 8; i++) await nextFrame();
+      return [before, getView()];
+    });
+    assert.deepEqual(later, paused, 'Globe stops rotating while the stage is offscreen');
+    assert.equal(await page.getByRole('button', { name: 'Automatic rotation' }).getAttribute('aria-pressed'), 'true');
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await waitView(page, (v, paused) => v.lambda !== paused.lambda, paused);
+    await page.goto(deepLink);
+    await page.waitForFunction(() => window.prayerGlobeView);
+  }
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'No horizontal overflow');
   assert(await page.locator('#tokyo').isVisible());
   for (const name of ['Zoom in', 'Zoom out', 'Automatic rotation', 'Reset view', 'All places']) {
@@ -230,7 +250,7 @@ async function mobile(browser, base, size) {
   const stage = await page.locator('#globe').boundingBox();
   assert(stage.height >= 200, 'Globe keeps usable space');
   await page.getByRole('button', { name: 'Zoom in' }).tap();
-  await page.waitForFunction(() => JSON.parse(document.getElementById('globe-canvas').dataset.view).scale > 3);
+  await waitView(page, (v) => v.scale > 3);
   await page.getByRole('button', { name: 'Christian prayer' }).tap();
   assert.match(await visibleText(page), /Prayer focuses/);
   assert.match(await visibleText(page), /Country context/);
