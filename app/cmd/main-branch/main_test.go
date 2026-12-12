@@ -101,6 +101,25 @@ func TestContentHTTP(t *testing.T) {
 
 }
 
+func TestPrayerGlobeHTTP(t *testing.T) {
+	data := testRelease()
+	data.PrayerGlobe = json.RawMessage(`{"countries":[]}`)
+	h := handler(t.TempDir(), t.TempDir(), data, map[string]bool{"https://main-branch.com": true})
+	request := httptest.NewRequest(http.MethodGet, "/api/v1/revision/prayer-globe", nil)
+	request.Header.Set("Origin", "https://main-branch.com")
+	response := httptest.NewRecorder()
+	h.ServeHTTP(response, request)
+	if response.Code != http.StatusOK || response.Body.String() != `{"countries":[]}` ||
+		response.Header().Get("Access-Control-Allow-Origin") != "https://main-branch.com" {
+		t.Fatalf("globe: %d %#v %q", response.Code, response.Header(), response.Body.String())
+	}
+	stale := httptest.NewRecorder()
+	h.ServeHTTP(stale, httptest.NewRequest(http.MethodGet, "/api/v1/old/prayer-globe", nil))
+	if stale.Code != http.StatusConflict {
+		t.Fatalf("stale release: %d", stale.Code)
+	}
+}
+
 func TestSearchHTTP(t *testing.T) {
 	h := handler(t.TempDir(), t.TempDir(), testRelease(), nil)
 	response := httptest.NewRecorder()

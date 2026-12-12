@@ -24,8 +24,18 @@ profile with links back to the claims they support.
 | `app/prayer-globe/briefings/*.json` | Researched batches: sources, profiles, measures, items, coverage notes |
 | `app/prayer-globe/data.cjs` | Loader and validator (`node app/prayer-globe/validate.cjs`) |
 | `app/prayer-globe/model.js` | Shared freshness, formatting, search and URL-state rules |
-| `app/prayer-globe/build.cjs` | Generates the `/prayer-globe/` route and its public data bundle |
+| `app/prayer-globe/build.cjs` | Generates the `/prayer-globe/` route, its fallback bundle (`public-data.js`) and the service copy (`.tmp/content/prayer-globe.json`) |
 | `app/prayer-globe/test-data.cjs`, `test-browser.cjs` | `npm run test:prayer-globe` |
+
+## Data delivery
+
+GitHub Pages serves the page itself, including the static no-JavaScript briefings.
+The interactive globe fetches its data from the Go content service at
+`/api/v1/<release>/prayer-globe` on the tagged Cloud Run revision for that release
+(the same origin used by profiles and readers; same-origin in local tests). If the
+request fails, times out after 8 seconds, or returns malformed data, the page loads
+the bundled `public-data.js` instead. The source in use is exposed as
+`data-globe-data="service|bundled|unavailable"` on the `<html>` element.
 
 ## Roster
 
