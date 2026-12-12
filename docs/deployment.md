@@ -9,13 +9,15 @@ GitHub Actions is the Pages publishing source. PRs run checks without deploying.
 See [`.github/workflows/site.yml`](../.github/workflows/site.yml) and
 [`plans/progressive-content-delivery.md`](../plans/progressive-content-delivery.md).
 
-The workflow builds the tested commit's public content into a Go image and
-deploys a Cloud Run revision tagged `r-` plus the first 20 commit characters.
-It verifies the release ID, citations, reader and CORS before publishing the
-matching Pages artifact. Each frontend references its own tagged revision, so
-older open pages and Pages rollbacks continue to use matching content. Do not
-retarget an existing tag. Monitor Cloud Run tag/revision quotas and retain tags
-needed for supported rollback and cached pages. The API accepts browser origins
+The workflow stages the Dockerfile, Go build inputs, generated API release and
+Prayer Globe data, and the generated reader HTML and its assets from the tested
+site build. The Cloud Run tag is `r-` plus the first 20 hex characters of a
+SHA-256 over those staged paths and bytes. If that tag already exists, the
+workflow reuses it without running Cloud Build or deploying a revision. Otherwise
+it builds the staged Go image and deploys a new tagged revision. Either way, it
+verifies the release ID, citations, reader and CORS before publishing Pages.
+Each frontend points at the matching immutable tag; retain tags needed for
+rollbacks and cached pages, and never retarget an existing tag. The API accepts browser origins
 `https://main-branch.com` and `https://www.main-branch.com`; it serves public
 content only. Pages reader shells require JavaScript, with a link to the
 server-hosted reader as the no-JavaScript fallback. That link opens the first
@@ -36,8 +38,10 @@ The experimental Firebase Hosting sites are not used for production routing.
 Do not change the existing DNS or Word Made Fire forward for this architecture.
 
 `npm run build`, `npm run build:server` and `npm run test:backend` prepare and
-check a local release. The container includes only the built site, reader
-pages and public API release, not the validation bundle or research inputs.
+check a local release. Set `CHURCHTREE_DEPLOY=true` for `npm run build` to stage
+the Docker build context at `.tmp/backend-context`. The image serves only API
+content, Westminster reader pages and their assets (including linked downloads).
+Reader links to the home page and Westminster Standards go back to Pages.
 
 ## Live GitHub policy
 

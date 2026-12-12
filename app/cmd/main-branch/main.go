@@ -121,7 +121,7 @@ func (d *release) search(query string) []searchMatch {
 	return matches
 }
 
-func handler(site, readers string, d *release, allowedOrigins map[string]bool) http.Handler {
+func handler(site, readers string, d *release, allowedOrigins map[string]bool, pagesOrigin string) http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("/api/v1/", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("X-Content-Type-Options", "nosniff")
@@ -222,6 +222,23 @@ func handler(site, readers string, d *release, allowedOrigins map[string]bool) h
 		}
 		route, ok := routes[r.URL.Path]
 		if !ok {
+			if pagesOrigin != "" {
+				switch r.URL.Path {
+				case "/", "/westminster-standards", "/westminster-standards/":
+					http.Redirect(w, r, pagesOrigin+r.URL.RequestURI(), http.StatusTemporaryRedirect)
+					return
+				}
+				if _, ok := routes[r.URL.Path+"/"]; ok {
+					target := *r.URL
+					target.Path += "/"
+					http.Redirect(w, r, target.RequestURI(), http.StatusMovedPermanently)
+					return
+				}
+				if strings.HasSuffix(r.URL.Path, "/") {
+					http.NotFound(w, r)
+					return
+				}
+			}
 			static.ServeHTTP(w, r)
 			return
 		}
@@ -294,7 +311,7 @@ func main() {
 		}
 	}
 	server := &http.Server{
-		Handler:           handler(site, readers, data, origins),
+		Handler:           handler(site, readers, data, origins, os.Getenv("PAGES_ORIGIN")),
 		ReadHeaderTimeout: 10 * time.Second,
 	}
 	log.Printf("serving release %s on %s", data.ID, listener.Addr())

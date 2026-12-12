@@ -50,6 +50,7 @@ jobs:
       CHURCHTREE_TEST_ROOT: dist
     outputs:
       release: ${{ steps.release.outputs.id }}
+      backend-tag: ${{ steps.release.outputs.tag }}
     steps:
       - name: Check out code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -88,7 +89,9 @@ jobs:
       - name: Test and build Go server
         run: npm run test:backend && npm run build:server
       - name: Build, validate, and test the published site
-        run: node app/scripts/ci-budget.cjs core bash -e -c 'node --test app/scripts/test-ci-budget.cjs && npm run build && npm run check && npm run test:core'
+        run: node app/scripts/ci-budget.cjs core bash -e -c 'node --test app/scripts/test-ci-budget.cjs && CHURCHTREE_DEPLOY=true npm run build && npm run check && npm run test:core'
+      - name: Check content service build inputs and routing
+        run: node --test app/scripts/test-backend-context.cjs
       - name: Emberline and compact mobile checks (separate 30-second budget)
         run: npm run test:fire-motion
       - name: Unlisted standalone site checks
@@ -101,9 +104,22 @@ jobs:
         run: node app/scripts/ci-budget.cjs data npm run test:countries
       - name: Prayer globe data and browser tests
         run: node app/scripts/ci-budget.cjs data npm run test:prayer-globe
-      - name: Identify tested content release
+      - name: Identify tested content service
         id: release
-        run: echo "id=$(node -p "require('./.tmp/content/release.json').release")" >> "$GITHUB_OUTPUT"
+        run: |
+          tag="$(cat .tmp/backend-tag)"
+          [[ "$tag" =~ ^r-[0-9a-f]{20}$ ]]
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "id=$(node -p "require('./.tmp/content/release.json').release")" >> "$GITHUB_OUTPUT"
+      - name: Package the tested content service inputs
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: backend-context
+          path: .tmp/backend-context/
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 7
       - name: Save browser screenshots
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -122,6 +138,9 @@ jobs:
     name: Publish matching content service
     needs: [checks, clean-build]
     if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+    concurrency:
+      group: content-service-${{ github.ref == 'refs/heads/main' && 'production' || 'staging' }}
+      cancel-in-progress: false
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:
@@ -138,6 +157,7 @@ jobs:
       RUNTIME_ACCOUNT: ${{ github.ref == 'refs/heads/main' && 'main-branch-prod-runtime' || 'main-branch-stage-runtime' }}
       PROVIDER: ${{ github.ref == 'refs/heads/main' && 'production' || 'staging' }}
       CONTENT_RELEASE: ${{ needs.checks.outputs.release }}
+      TAG: ${{ needs.checks.outputs.backend-tag }}
     steps:
       - name: Check out tested revision
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -153,21 +173,27 @@ jobs:
       - name: Find immutable revision
         id: revision
         run: |
-          tag="r-${GITHUB_SHA:0:20}"
-          url="$(gcloud run services describe "$SERVICE" --project="$PROJECT" --region=us-east1 --format=json | jq -r --arg tag "$tag" '.status.traffic[] | select(.tag == $tag) | .url')"
-          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          set -euo pipefail
+          [[ "$TAG" =~ ^r-[0-9a-f]{20}$ ]]
+          url="$(gcloud run services describe "$SERVICE" --project="$PROJECT" --region=us-east1 --format=json | jq -r --arg tag "$TAG" '(.status.traffic // [])[] | select(.tag == $tag) | .url')"
+          if [ -n "$url" ]; then
+            echo "Reusing Cloud Run revision tagged $TAG ($url); skipping Cloud Build and deploy."
+          fi
           echo "url=$url" >> "$GITHUB_OUTPUT"
+      - name: Download tested content service inputs
+        if: steps.revision.outputs.url == ''
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: backend-context
+          path: ${{ runner.temp }}/backend-context
       - name: Build and publish revision
         if: steps.revision.outputs.url == ''
-        env:
-          TAG: ${{ steps.revision.outputs.tag }}
         run: |
           set -euo pipefail
-          context="$(mktemp -d)"
-          git archive "$GITHUB_SHA" | tar -x -C "$context"
+          context="$RUNNER_TEMP/backend-context"
           image="us-east1-docker.pkg.dev/$PROJECT/$REPOSITORY/service:$TAG"
           gcloud builds submit "$context" --project="$PROJECT" --region=us-east1 \
-            --ignore-file="$context/.dockerignore" --tag="$image" \
+            --tag="$image" \
             --service-account="projects/$PROJECT/serviceAccounts/$BUILD_ACCOUNT@$PROJECT.iam.gserviceaccount.com" \
             --gcs-source-staging-dir="gs://$BUCKET/source" --gcs-log-dir="gs://$BUCKET/logs" --quiet
           gcloud run deploy "$SERVICE" --project="$PROJECT" --region=us-east1 \
@@ -175,8 +201,6 @@ jobs:
             --set-env-vars='^@^ALLOWED_ORIGINS=https://main-branch.com,https://www.main-branch.com' \
             --tag="$TAG" --no-traffic --max-instances=2 --memory=256Mi --quiet
       - name: Verify release and browser access
-        env:
-          TAG: ${{ steps.revision.outputs.tag }}
         run: |
           set -euo pipefail
           url="$(gcloud run services describe "$SERVICE" --project="$PROJECT" --region=us-east1 --format=json | jq -r --arg tag "$TAG" '.status.traffic[] | select(.tag == $tag) | .url')"
@@ -192,6 +216,10 @@ jobs:
           node -e "const g=require(process.argv[1]); if(!g.countries.length||!g.cities.length||!g.features.length) process.exit(1)" "$RUNNER_TEMP/globe.json"
           curl --fail --silent --show-error "$url/api/v1/$CONTENT_RELEASE/readers/wcf/2" -o "$RUNNER_TEMP/reader.html"
           grep -q 'id="chapter-2"' "$RUNNER_TEMP/reader.html"
+          curl --fail --silent --show-error "$url/wcf/?chapter=2" -o "$RUNNER_TEMP/fallback.html"
+          grep -q 'id="chapter-2"' "$RUNNER_TEMP/fallback.html"
+          curl --fail --silent --show-error "$url/shared/theme-controls.css" -o /dev/null
+          curl --fail --silent --show-error "$url/wcf/scripture-proofs.json" -o /dev/null
           curl --fail --silent --show-error -X OPTIONS -H 'Origin: https://main-branch.com' -H 'Access-Control-Request-Method: POST' -H 'Access-Control-Request-Headers: content-type' -D "$RUNNER_TEMP/preflight" -o /dev/null "$url/api/v1/$CONTENT_RELEASE/search"
           grep -iq '^access-control-allow-origin: https://main-branch.com' "$RUNNER_TEMP/preflight"
 

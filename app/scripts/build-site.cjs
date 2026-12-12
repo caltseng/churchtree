@@ -131,11 +131,18 @@ for (const entry of [...(config.publicFiles || []), ...countryFiles]) {
     throw new Error('Invalid public file: ' + JSON.stringify(entry));
   copyPublic(source, destination);
 }
-const revision = process.env.GITHUB_SHA || '';
-if (revision && !/^[0-9a-f]{40,64}$/.test(revision)) throw new Error('Invalid GitHub revision');
-const productionOrigin = revision
-  ? `https://r-${revision.slice(0, 20)}---main-branch-production-am5wudfpdq-ue.a.run.app`
-  : null;
+const versionedCSS = new Set();
+for (const file of files(output).filter((file) => file.endsWith('.css'))) versionCSS(file);
+for (const route of ['wcf', 'wsc', 'wlc']) {
+  const folder = path.join(contentDir, 'readers', route);
+  for (const file of fs.readdirSync(folder)) versionHTML(path.join(folder, file), path.join(output, route));
+}
+const backendTag =
+  process.env.CHURCHTREE_DEPLOY === 'true'
+    ? require('./backend-context.cjs').stageBackend(repo, output, contentDir)
+    : null;
+if (backendTag) fs.writeFileSync(path.join(repo, '.tmp', 'backend-tag'), backendTag + '\n');
+const productionOrigin = backendTag ? `https://${backendTag}---main-branch-production-am5wudfpdq-ue.a.run.app` : null;
 fs.writeFileSync(
   path.join(output, 'shared', 'backend-config.js'),
   `window.MAIN_BRANCH_CONTENT = { release: ${JSON.stringify(release.release)}, origin: location.hostname === 'main-branch.com' || location.hostname === 'www.main-branch.com' ? ${JSON.stringify(productionOrigin)} : '' };\n`,
@@ -178,9 +185,7 @@ function files(directory) {
     return fs.statSync(file).isDirectory() ? files(file) : [file];
   });
 }
-const published = files(output);
 // Version CSS dependencies before hashing their parent stylesheets in page URLs.
-const versionedCSS = new Set();
 function versionCSS(file, visiting = new Set()) {
   if (versionedCSS.has(file)) return;
   if (visiting.has(file)) throw new Error('Circular CSS dependency: ' + file);
@@ -196,7 +201,6 @@ function versionCSS(file, visiting = new Set()) {
   visiting.delete(file);
   versionedCSS.add(file);
 }
-for (const file of published.filter((file) => file.endsWith('.css'))) versionCSS(file);
 function versionHTML(file, directory) {
   const html = fs
     .readFileSync(file, 'utf8')
@@ -207,11 +211,7 @@ function versionHTML(file, directory) {
     );
   fs.writeFileSync(file, html);
 }
-for (const file of published.filter((file) => file.endsWith('.html'))) versionHTML(file, path.dirname(file));
-for (const route of ['wcf', 'wsc', 'wlc']) {
-  const folder = path.join(contentDir, 'readers', route);
-  for (const file of fs.readdirSync(folder)) versionHTML(path.join(folder, file), path.join(output, route));
-}
+for (const file of files(output).filter((file) => file.endsWith('.html'))) versionHTML(file, path.dirname(file));
 // Standalone runtime files are already in their published form.
 require('../standalone/publish-standalone.cjs')(repo, output);
 console.log(`Built dist/: ${data.nodes.length} nodes; website assets only.`);
