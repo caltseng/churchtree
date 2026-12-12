@@ -359,7 +359,7 @@ function build() {
     canonical: `https://${shell.domain}/prayer-globe/`,
   })}
 <link rel="stylesheet" href="globe.css">
-<script defer src="../shared/backend-config.js"></script><script defer src="../shared/content-client.js"></script><script defer src="model.js"></script><script defer src="globe.js"></script><script defer src="controller.js"></script>
+<script defer src="../shared/backend-config.js"></script><script defer src="../shared/content-client.js"></script><script defer src="../shared/search-normalize.js"></script><script defer src="model.js"></script><script defer src="globe.js"></script><script defer src="controller.js"></script>
 </head><body data-mode="prayer">${shell.header({
     className: 'site-header',
     tagline: true,
