@@ -35,8 +35,10 @@ follows the OS preference. Without JavaScript, the manifest's destinations remai
 available as ordinary links.
 Card expansion takes about 220 ms with no delayed text reveal. Size measurements
 are cached between openings and refreshed after viewport/board resizing or font loading.
-Run `npm run test:home` after a build for homepage interaction and responsive checks;
-this suite also runs in `npm test` and the deployment workflow.
+Run `npm run test:home` after `npm run build` and `npm run build:server`. The
+responsive checks include 44 × 44 CSS pixel touch targets, an 11px text floor,
+and no Google Fonts requests at 360px. The suite also runs in `npm test` and
+the deployment workflow.
 
 The **Word Made Fire** home card opens a standalone-feeling black-and-orange
 subsite with its own fixed theme. Song links and the Listen and About fragments

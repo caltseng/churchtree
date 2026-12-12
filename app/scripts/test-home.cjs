@@ -19,6 +19,28 @@ const settleLayout = (page) =>
     );
   });
 
+async function checkMobileSizing(page) {
+  const undersized = await page.evaluate(() => {
+    const visible = (element) =>
+      element.getClientRects().length && !element.closest('[aria-hidden="true"], .visually-hidden');
+    const targets = [...document.querySelectorAll('a[href], button, .toy-top, .theme-option')]
+      .filter(visible)
+      .filter((element) => element.offsetWidth < 44 || element.offsetHeight < 44)
+      .map((element) => `${element.textContent.trim()} (${element.offsetWidth}x${element.offsetHeight})`);
+    const text = [];
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const element = node.parentElement;
+      if (node.textContent.trim() && visible(element)) {
+        const size = parseFloat(getComputedStyle(element).fontSize);
+        if (size < 11) text.push(`${node.textContent.trim()} (${size}px)`);
+      }
+    }
+    return { targets, text };
+  });
+  assert.deepEqual(undersized, { targets: [], text: [] });
+}
+
 async function openingSample(page) {
   return page.evaluate(async () => {
     const card = document.querySelector('.toy[data-id="global-church"]');
@@ -135,6 +157,7 @@ browserTest(root, async ({ browser, base }) => {
   for (const size of [
     { width: 1440, height: 1000 },
     { width: 390, height: 844 },
+    { width: 360, height: 800 },
     { width: 320, height: 568 },
     { width: 844, height: 390 },
     { width: 568, height: 320 },
@@ -148,6 +171,10 @@ browserTest(root, async ({ browser, base }) => {
     });
     const page = await context.newPage();
     const errors = [];
+    const googleFonts = [];
+    page.on('request', (request) => {
+      if (new URL(request.url()).hostname === 'fonts.googleapis.com') googleFonts.push(request.url());
+    });
     page.on('pageerror', (error) => errors.push(error.message));
     await page.goto(base);
     await page.evaluate(() => document.fonts.ready);
@@ -160,6 +187,16 @@ browserTest(root, async ({ browser, base }) => {
       /Hover a card|Drag its top edge|Pause motion|Not a published|prototype|oh, this looks interesting/i,
     );
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    if (size.width === 360) {
+      assert.equal(await page.evaluate(() => innerWidth), 360);
+      await checkMobileSizing(page);
+      await page.getByRole('button', { name: 'Site menu' }).click();
+      await checkMobileSizing(page);
+      await page.getByRole('button', { name: /Settings/ }).click();
+      await checkMobileSizing(page);
+      await page.getByRole('button', { name: 'Close', exact: true }).click();
+      assert.deepEqual(googleFonts, []);
+    }
     assert(
       await cards.evaluateAll((elements) => elements.every((el) => el.style.getPropertyValue('--rot') !== '0deg')),
       'The default board is scattered, not a tidy grid',
@@ -209,6 +246,7 @@ browserTest(root, async ({ browser, base }) => {
       assert.equal(await page.locator('dialog[open]').count(), 0, 'Explorations never open a dialog');
       assert(await boundsFit(), 'Expanded card remains inside board');
       assert(await card.locator('.toy-action').isVisible());
+      if (size.width === 360) await checkMobileSizing(page);
       assert(
         await card
           .locator('.art *')
@@ -271,14 +309,25 @@ browserTest(root, async ({ browser, base }) => {
       fullPage: true,
     });
     assert.deepEqual(errors, []);
+    if (size.width === 360) {
+      await page.setViewportSize({ ...size, width: 361 });
+      assert(
+        await page.locator('h1 em').evaluate((element) => element.getBoundingClientRect().right <= innerWidth),
+        'The headline fits just above the narrowest card breakpoint',
+      );
+    }
     await context.close();
     console.log(`Rabbit trails ${size.width}x${size.height}: passed`);
   }
-  const noScript = await browser.newContext({ javaScriptEnabled: false });
+  const noScript = await browser.newContext({
+    javaScriptEnabled: false,
+    viewport: { width: 360, height: 800 },
+  });
   const fallback = await noScript.newPage();
   await fallback.goto(base);
   assert.equal(await fallback.locator('.home-fallback a:visible').count(), pages.length);
   assert.equal(await fallback.locator('#surprise:visible').count(), 0);
+  await checkMobileSizing(fallback);
   await noScript.close();
   console.log('Rabbit trails: hover, keyboard, touch, drag, layouts, links, reduced motion and no-JS fallback pass.');
 }).catch((error) => {
