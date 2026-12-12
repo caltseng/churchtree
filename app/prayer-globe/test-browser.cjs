@@ -194,9 +194,10 @@ async function keyboardAndList(browser, base) {
   const moved = await viewOf(page);
   assert(moved.lambda > start.lambda && moved.scale > start.scale, 'Arrow and plus keys rotate and zoom');
   assert(await page.locator('#globe-canvas').evaluate((el) => getComputedStyle(el).outlineStyle !== 'none'));
-  // Every profile is reachable from the list without the canvas.
   const links = page.locator('#place-list [data-place-link]');
-  assert.equal(await links.count(), 80);
+  const listedIds = await links.evaluateAll((elements) => elements.map((el) => el.dataset.placeLink));
+  const expectedIds = places.countries.flatMap((country) => [country.id, country.cityId]);
+  assert.deepEqual(listedIds.sort(), expectedIds.sort(), 'The directory lists every country and city profile');
   for (const country of places.countries) {
     await page.locator(`#place-list [data-place-link="${country.cityId}"]`).focus();
     await page.keyboard.press('Enter');
