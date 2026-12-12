@@ -1,6 +1,6 @@
 # Word Made Fire catalog editing
 
-Edit `word-made-fire/data.cjs`, not generated pages or bundles. For creating
+Edit `app/word-made-fire/data.cjs`, not generated pages or bundles. For creating
 lyrics and style prompts, use the [Word Made Fire skill](../.agents/skills/word-made-fire/SKILL.md).
 To sync with the Suno Bible playlist (add new recordings, remove absent ones),
 follow the [playlist refresh skill](../.agents/skills/word-made-fire-playlist-refresh/SKILL.md).
@@ -20,7 +20,7 @@ For music and lyric videos, follow the
    for unknown values. A reference has the full canonical `book` name, a positive
    `chapter` and inclusive positive verse `start`/`end` (both `null` for a whole
    chapter). Book names, abbreviations and search aliases live in
-   `word-made-fire/books.js`.
+   `app/word-made-fire/books.js`.
 3. Keep `requests` separate from public `songs`. Preserve `requestId` and
    `mappingEvidence` for a supported association. A request's translation or
    inspiration does not verify the recording's wording or genre; do not invent
@@ -28,16 +28,16 @@ For music and lyric videos, follow the
 4. Keep source links and correction evidence in the editorial input. Do not copy
    lyrics, Scripture text, audio or account data into the catalog.
 5. Add the reviewed export entry (UUID, original title, bytes, SHA-256, storage
-   generation and audio properties) to `word-made-fire/playback.json`, keeping
+   generation and audio properties) to `app/word-made-fire/playback.json`, keeping
    its UUIDs in exact one-to-one correspondence with the editorial songs.
-   Current titles and references belong only in `data.cjs`. The builder derives Suno source and
+   Current titles and references belong only in `app/word-made-fire/data.cjs`. The builder derives Suno source and
    playback URLs from each UUID; do not add audio bytes, credentials, iframe
    markup or arbitrary playback URLs.
 
 ## Artwork
 
 Use the recording's actual public metadata, not a nearby playlist row. Save the
-original source JPEG at `assets/word-made-fire/UUID.jpeg` and set `artwork` to
+original source JPEG at `static/assets/word-made-fire/UUID.jpeg` and set `artwork` to
 the exact source URL, source notes and SHA-256; update file and digest together.
 Do not generate, recompress or substitute artwork, or infer a general Suno
 artwork license. For asset-ID (`image_large_ast_...`) URLs, also set
@@ -47,7 +47,7 @@ If artwork is genuinely unavailable, use `artwork: null` with explicit
 `artworkGap` evidence; only that permits the branded fallback. Missing files and
 digest mismatches fail the build.
 
-After changing originals, run `node word-made-fire/prepare-images.cjs` and commit
+After changing originals, run `node app/word-made-fire/prepare-images.cjs` and commit
 the optimized covers and `optimized/manifest.json` with the originals.
 
 ## Hosting
@@ -60,7 +60,7 @@ playback copies belong in the bucket; keep masters and all audio outside Git.
 Do not expand cloud permissions.
 
 The `playback.json` `sourceReceipt` pins the byte-exact original export receipt in
-`word-made-fire/source-export-20261201.receipt`, which the builder verifies
+`app/word-made-fire/source-export-20261201.receipt`, which the builder verifies
 offline. The build never fetches remote manifests or live Suno images.
 
 ## Build and validate
@@ -76,7 +76,7 @@ keyboard focus and playback. Commit source inputs and builders, not `dist/`.
 
 ## Optional videos
 
-Audio remains the default. `word-made-fire/videos.json` is a separate
+Audio remains the default. `app/word-made-fire/videos.json` is a separate
 editorial list: do not add rough studies, placeholder cloud URLs or
 unapproved media. Each entry adds one secondary Watch control to its song.
 Songs without an entry keep their existing audio-only controls.
@@ -153,7 +153,7 @@ and recovery. It does not publish or evaluate production creative assets.
 For local review after building, run:
 
 ```sh
-node word-made-fire/test-videos.cjs --preview
+node app/word-made-fire/test-videos.cjs --preview
 ```
 
 Open the printed loopback URL. Only the first two songs get fixture controls
@@ -164,16 +164,17 @@ uses the unchanged existing delivery URLs. Stop this server after review.
 
 ## Download metadata
 
-`delivery.json` separately pins every published tagged copy and original
+`app/word-made-fire/delivery.json` separately pins every published tagged copy and original
 hashes/bytes/generations. Embedded Title matches the current UUID's catalog/Suno
 title; Artist, Album and Album Artist are **Word Made Fire** (`TPE2` and
 `TXXX:ALBUMARTIST`). Post-ID3 audio bytes, durations, lyrics and embedded
 covers are unchanged; only the two obsolete cross covers use exact approved
 replacement JPEGs. Source exports and their historical receipt remain immutable;
 later owner exports are appended to `playback.json` and listed under
-`delivery.json` `additions`. Removed songs leave `songs` in `data.cjs`,
-`playback.json` and `delivery.json` and the published manifest, and are listed
-under `delivery.json` `removals` with their retained object generations.
+`app/word-made-fire/delivery.json` `additions`. Removed songs leave `songs` in
+`app/word-made-fire/data.cjs`, `playback.json` and `delivery.json` and the
+published manifest, and are listed under `delivery.json` `removals` with their
+retained object generations.
 
 Player and Open MP3 URLs append `?v=<full delivery SHA-256>` to stable UUID paths
 to bypass cached originals. Publish reviewed bytes with fresh object/manifest

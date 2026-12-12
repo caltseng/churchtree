@@ -6,10 +6,11 @@ Follow [Historical coverage and completeness](historical-coverage-standard.md);
 extracting a founding year and attaching citations is not a complete historical account.
 
 ## Output location
-The set's JSON is the single record of facts, sources and citations. Save only
-unresolved items from the coverage review and missing-node register to
-`data/sets/[set-id]/notes/[denomination-slug].md`; don't copy facts, sources or
-citations into notes.
+The set's JSON is the single record of facts, sources and citations under
+`history/denominations/sets/[set-id]/`. Save only unresolved items from the
+coverage review and missing-node register to
+`research/denominations/sets/[set-id]/notes/[denomination-slug].md`; don't copy
+facts, sources or citations into notes.
 
 ## Prompt Template
 ```

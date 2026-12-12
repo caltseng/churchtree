@@ -6,8 +6,8 @@ RUN npm run build
 FROM golang:1.24-bookworm AS server
 WORKDIR /src
 COPY go.mod .
-COPY cmd ./cmd
-RUN CGO_ENABLED=0 go build -trimpath -o /main-branch ./cmd/main-branch
+COPY app/cmd ./app/cmd
+RUN CGO_ENABLED=0 go build -trimpath -o /main-branch ./app/cmd/main-branch
 
 FROM gcr.io/distroless/static-debian12:nonroot
 WORKDIR /app

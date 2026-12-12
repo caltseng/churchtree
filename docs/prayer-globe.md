@@ -8,7 +8,7 @@ each country's largest city, with sourced briefings in two modes:
 - **Christian prayer**: the same shared material plus spiritual statistics, church
   conditions and editorial prayer focuses. No written prayers or Bible verses.
 
-The globe is a dependency-free orthographic canvas renderer (`prayer-globe/globe.js`).
+The globe is a dependency-free orthographic canvas renderer (`app/prayer-globe/globe.js`).
 Every briefing is also rendered as static HTML, so the list, direct links and all
 citations work without JavaScript or canvas support. Claims retain compact publisher
 links and numbered in-profile references; full source locators, measure methodology,
@@ -19,13 +19,13 @@ profile with links back to the claims they support.
 
 | File | Role |
 | --- | --- |
-| `prayer-globe/places.json` | Roster: countries, largest cities, UN codes, coordinates, aliases and the selection rule |
-| `prayer-globe/world-110m.json` | Natural Earth 1:110m Admin 0 v5.1.2 boundaries, reduced (public domain) |
-| `prayer-globe/briefings/*.json` | Researched batches: sources, profiles, measures, items, coverage notes |
-| `prayer-globe/data.cjs` | Loader and validator (`node prayer-globe/validate.cjs`) |
-| `prayer-globe/model.js` | Shared freshness, formatting, search and URL-state rules |
-| `prayer-globe/build.cjs` | Generates `index.html` and `public-data.js` (both untracked) |
-| `prayer-globe/test-data.cjs`, `test-browser.cjs` | `npm run test:prayer-globe` |
+| `app/prayer-globe/places.json` | Roster: countries, largest cities, UN codes, coordinates, aliases and the selection rule |
+| `app/prayer-globe/world-110m.json` | Natural Earth 1:110m Admin 0 v5.1.2 boundaries, reduced (public domain) |
+| `app/prayer-globe/briefings/*.json` | Researched batches: sources, profiles, measures, items, coverage notes |
+| `app/prayer-globe/data.cjs` | Loader and validator (`node app/prayer-globe/validate.cjs`) |
+| `app/prayer-globe/model.js` | Shared freshness, formatting, search and URL-state rules |
+| `app/prayer-globe/build.cjs` | Generates the `/prayer-globe/` route and its public data bundle |
+| `app/prayer-globe/test-data.cjs`, `test-browser.cjs` | `npm run test:prayer-globe` |
 
 ## Roster
 
@@ -36,7 +36,7 @@ Urbanisation definition (contiguous dense urban area), so cities are compared on
 definition rather than mixing municipal and metropolitan limits. Capitals are never
 substituted. The 21st country and each city's runner-up are recorded so the
 validator can check the ranking. To refresh, download both files from
-<https://population.un.org/wup/downloads>, re-rank, and update `places.json`.
+<https://population.un.org/wup/downloads>, re-rank, and update `app/prayer-globe/places.json`.
 
 ## Data model
 
@@ -77,8 +77,8 @@ background. Profiles more than 180 days past review are marked "review due".
 2. Review the output: open a sample of sources per profile, check measure
    definitions and denominators, remove unsupported claims and any identifying
    detail about vulnerable people. Set `reviewedOn` on each profile.
-3. Save it as `prayer-globe/briefings/<batch>.json`, run
-   `node prayer-globe/validate.cjs`, `npm run build` and `npm run test:prayer-globe`.
+3. Save it as `app/prayer-globe/briefings/<batch>.json`, run
+   `node app/prayer-globe/validate.cjs`, `npm run build` and `npm run test:prayer-globe`.
 4. Validation failures are build failures. Never patch around them with placeholder
    or invented content.
 

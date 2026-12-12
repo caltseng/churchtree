@@ -48,7 +48,7 @@ repository. Only public playback copies belong in the bucket.
    `num_total_results` and `playlist_clips[].clip` (`id`, `title`,
    `created_at`, `metadata.tags`, `image_large_url`). Read pages until the count
    is reached; cross-check the signed-out playlist page if the API changes.
-2. Compare UUIDs, not titles, with `songs` in `word-made-fire/data.cjs`.
+2. Compare UUIDs, not titles, with `songs` in `app/word-made-fire/data.cjs`.
    - New UUID: candidate addition. A replacement UUID is a new entry, not a rename.
    - Catalog UUID missing from the playlist: **remove it** (owner decision,
      2026-12-05; this reverses the earlier keep-absences rule). See
@@ -64,8 +64,8 @@ repository. Only public playback copies belong in the bucket.
 ## 2. Artwork
 
 Download `https://cdn2.suno.ai/image_large_<uuid>.jpeg` to
-`assets/word-made-fire/<uuid>.jpeg` and record its URL and SHA-256 in the
-entry's `artwork`. Run `node word-made-fire/prepare-images.cjs`; commit the new
+`static/assets/word-made-fire/<uuid>.jpeg` and record its URL and SHA-256 in the
+entry's `artwork`. Run `node app/word-made-fire/prepare-images.cjs`; commit the new
 `.webp` files and `optimized/manifest.json` with the originals. Existing outputs
 must stay byte-identical. The MP3's embedded cover normally differs from the
 site JPEG; preserve it.
@@ -127,13 +127,13 @@ Retain the exact originals, candidates, before-manifest and receipts for rollbac
 
 ## 6. Repository changes
 
-- `word-made-fire/data.cjs`: append each song (UUID, title, references, styles,
+- `app/word-made-fire/data.cjs`: append each song (UUID, title, references, styles,
   `embed: 'suno'`, `mappingEvidence` naming source and date, `artwork`) and
   update the header comment's inventory and dates.
-- `word-made-fire/playback.json`: append original-export records (UUID,
+- `app/word-made-fire/playback.json`: append original-export records (UUID,
   `originalTitle`, bytes, sha256, audio, original `storageGeneration`) plus a
   dated note. Keep `sourceReceipt` unchanged.
-- `word-made-fire/delivery.json`: append each delivery record (`sourceExport`,
+- `app/word-made-fire/delivery.json`: append each delivery record (`sourceExport`,
   `metadata`, `audio`, `artwork`, `verification`), add an `additions` entry
   (`revision`, `candidateManifestSha256`, `sunoIds`, `preparation`,
   `independentReview`) and update `publishedManifest` to the new generation,
@@ -146,7 +146,7 @@ For each catalog UUID absent from the playlist:
 
 - Delete its `songs` entry from `data.cjs` (keep its owner `requests`; fix any
   other entry's `mappingEvidence` that names it), its `playback.json` and
-  `delivery.json` `songs` records, its `assets/word-made-fire/<uuid>.jpeg`,
+  `delivery.json` `songs` records, its `static/assets/word-made-fire/<uuid>.jpeg`,
   optimized `.webp` and `optimized/manifest.json` cover. Git history retains them.
 - Add a `delivery.json` `removals` entry (`revision`, `sunoIds`, `reason`,
   `playlistCheckedAt`, `retainedObjects` with object name and generation).
@@ -156,7 +156,7 @@ For each catalog UUID absent from the playlist:
 - Its original export stays in the pinned receipt; the build guard only checks
   receipt entries that remain in `playback.json`.
 
-`scripts/test-build-guards.cjs` rejects any playback song absent from the pinned
+`app/scripts/test-build-guards.cjs` rejects any playback song absent from the pinned
 receipt unless `additions` lists it with a matching `sourceExport`.
 
 ## 7. Validate and deliver

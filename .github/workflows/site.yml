@@ -81,14 +81,14 @@ jobs:
           CACHE_HIT: ${{ steps.chromium-cache.outputs.cache-hit }}
         run: |
           if [ "$CACHE_HIT" = true ]; then
-            node scripts/ci-budget.cjs chromium npx playwright install chromium
+            node app/scripts/ci-budget.cjs chromium npx playwright install chromium
           else
             npx playwright install chromium
           fi
       - name: Test and build Go server
         run: npm run test:backend && npm run build:server
       - name: Build, validate, and test the published site
-        run: node scripts/ci-budget.cjs core bash -e -c 'node --test scripts/test-ci-budget.cjs && npm run build && npm run check && npm run test:core'
+        run: node app/scripts/ci-budget.cjs core bash -e -c 'node --test app/scripts/test-ci-budget.cjs && npm run build && npm run check && npm run test:core'
       - name: Emberline and compact mobile checks (separate 30-second budget)
         run: npm run test:fire-motion
       - name: Unlisted standalone site checks
@@ -96,11 +96,11 @@ jobs:
       - name: Homepage hover, keyboard, touch and responsive checks
         run: npm run test:home
       - name: U.S. data and browser tests
-        run: node scripts/ci-budget.cjs data npm run test:us-denominations
+        run: node app/scripts/ci-budget.cjs data npm run test:us-denominations
       - name: Country data and browser tests
-        run: node scripts/ci-budget.cjs data npm run test:countries
+        run: node app/scripts/ci-budget.cjs data npm run test:countries
       - name: Prayer globe data and browser tests
-        run: node scripts/ci-budget.cjs data npm run test:prayer-globe
+        run: node app/scripts/ci-budget.cjs data npm run test:prayer-globe
       - name: Identify tested content release
         id: release
         run: echo "id=$(node -p "require('./.tmp/content/release.json').release")" >> "$GITHUB_OUTPUT"
