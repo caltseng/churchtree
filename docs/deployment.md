@@ -52,9 +52,10 @@ Its checked-in template is `.github/rulesets/main.json`:
 A JSON file alone does not enforce rules. Verify the GitHub ruleset's active state.
 `.github/workflows/auto-merge.yml` does not merge a PR when it is published or when
 checks finish. After the latest `Site checks and deployment` run succeeds for the
-current PR head and required reviews are complete, the trusted PR author can comment
-`/merge` to request a merge. The workflow rechecks the exact head, uses the normal
-merge API (so GitHub branch rules remain enforced), does not check out PR code, and
+current PR head, the trusted PR author can comment `/merge` to request a merge. The
+normal merge API still enforces active branch rules: required checks must pass and
+review conversations must be resolved; the current ruleset requires no approving
+reviewers. The workflow rechecks the exact head, does not check out PR code, and
 dispatches the main workflow after a successful merge. Set repository variable
 `MAIN_BRANCH_AUTOMERGE=false` to disable merge requests.
 

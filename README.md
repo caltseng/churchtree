@@ -148,9 +148,10 @@ Follow [AGENTS.md](AGENTS.md) and preserve other chats' unrelated working files.
 - PRs are checked but do not publish. Main builds publish only after all checks pass.
 - Pages receives `dist/`; the matching Go service is deployed separately.
 - Trusted same-repository PRs do not merge on publication. After the latest
-  `Site checks and deployment` run succeeds for the PR's current head and required
-  reviews are complete, the PR author can comment `/merge` to request a merge. GitHub
-  branch rules still apply; drafts and fork PRs are not merged. Set repository variable
+  `Site checks and deployment` run succeeds for the PR's current head, its author can
+  comment `/merge` to request a merge. GitHub branch rules still apply: required checks
+  must pass and review conversations must be resolved; the current ruleset requires no
+  approving reviewers. Drafts and fork PRs are not merged. Set repository variable
   `MAIN_BRANCH_AUTOMERGE=false` to disable these requests.
 - GitHub Pages serves `main-branch.com` through GitHub Actions; see the
   [deployment guide](docs/deployment.md#domain-and-dns).
