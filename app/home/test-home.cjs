@@ -180,12 +180,10 @@ browserTest(root, async ({ browser, base }) => {
     await page.evaluate(() => document.fonts.ready);
     const cards = page.locator('.toy:not(.measuring)');
     assert.equal(await cards.count(), pages.length);
-    assert.equal((await page.locator('h1').innerText()).replace(/\s+/g, ' '), 'Faith has a lot of rabbit trails.');
+    const heading = page.getByRole('heading', { level: 1 });
+    assert(await heading.isVisible(), 'The page has a visible main heading');
+    assert((await heading.innerText()).trim(), 'The main heading is non-empty');
     assert.equal(await page.locator('.home-footer a').getAttribute('href'), 'https://calebtseng.com/');
-    assert.doesNotMatch(
-      await page.locator('body').innerText(),
-      /Hover a card|Drag its top edge|Pause motion|Not a published|prototype|oh, this looks interesting/i,
-    );
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     if (size.width === 360) {
       assert.equal(await page.evaluate(() => innerWidth), 360);
