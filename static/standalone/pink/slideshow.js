@@ -63,7 +63,14 @@ function syncRotation() {
   rotationButton.title = label;
   rotationButton.querySelector('[data-pause-icon]').toggleAttribute('hidden', !rotationRequested);
   rotationButton.querySelector('[data-play-icon]').toggleAttribute('hidden', rotationRequested);
-  if (rotationRequested && !pointerInside && visible && !document.hidden && !document.querySelector('dialog[open]')) {
+  if (
+    rotationRequested &&
+    requestedSlide === currentSlide &&
+    !pointerInside &&
+    visible &&
+    !document.hidden &&
+    !document.querySelector('dialog[open]')
+  ) {
     const timer = setTimeout(async () => {
       const next = wrapSlide(currentSlide + 1);
       await loadSlide(next);
@@ -81,7 +88,10 @@ async function selectSlide(index) {
   rotationRequested = false;
   syncRotation();
   await loadSlide(next);
-  if (request === selection) showSlide(next, true);
+  if (request === selection) {
+    showSlide(next, true);
+    syncRotation();
+  }
 }
 
 controls.querySelector('[data-slide-previous]').addEventListener('click', () => selectSlide(requestedSlide - 1));

@@ -182,6 +182,26 @@ async function run() {
     assert.equal(await page.locator('[data-slideshow-toggle]').getAttribute('aria-label'), 'Play photo slideshow');
     await page.clock.fastForward(7000);
     assert.deepEqual(requestedHeroPaths(), heroPaths.slice(0, 1), 'Only the first hero image loads before rotation');
+
+    let releaseLastSlide;
+    const lastSlideGate = new Promise((resolve) => (releaseLastSlide = resolve));
+    await page.route('**' + heroPaths.at(-1), async (route) => {
+      await lastSlideGate;
+      await route.continue();
+    });
+    const lastSlideRequest = page.waitForRequest((request) => new URL(request.url()).pathname === heroPaths.at(-1));
+    await page.locator('[data-slide-previous]').focus();
+    await page.keyboard.press('End');
+    await lastSlideRequest;
+    await page.locator('[data-slideshow-toggle]').press('Enter');
+    await page.clock.fastForward(6500);
+    releaseLastSlide();
+    assert.deepEqual(requestedHeroPaths(), [heroPaths[0], heroPaths.at(-1)], 'Play waits for the selected slide');
+    const position = page.locator('#hero-slide-position');
+    await position.filter({ hasText: '05 / 05' }).waitFor();
+    await page.clock.fastForward(6500);
+    await position.filter({ hasText: '01 / 05' }).waitFor();
+
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.goto(base + '/pink/');
     await page.mouse.move(0, 0);
