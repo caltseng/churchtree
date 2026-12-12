@@ -601,6 +601,101 @@ browserTest(
     await page.screenshot({ path: path.join(output, 'review-horizontal-initial.png') });
     await openFilters(page);
     await page.locator('#branch').selectOption('');
+    await page.getByRole('button', { name: 'Zoom in', exact: true }).click();
+    assert(await page.locator('#graph').evaluate((el) => el.scrollWidth > el.clientWidth));
+    const dragNode = page.locator('#graph .horizontal-node[data-id]').first();
+    await dragNode.scrollIntoViewIfNeeded();
+    const dragNodeBox = await dragNode.boundingBox();
+    const beforeDrag = await page.locator('#graph').evaluate((el) => el.scrollLeft);
+    const detailsBeforeDrag = await page.locator('#details h2').textContent();
+    await page.mouse.move(dragNodeBox.x + dragNodeBox.width / 2, dragNodeBox.y + dragNodeBox.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(dragNodeBox.x + dragNodeBox.width / 2 - 60, dragNodeBox.y + dragNodeBox.height / 2, {
+      steps: 6,
+    });
+    await page.mouse.up();
+    await page.waitForFunction((left) => document.getElementById('graph').scrollLeft > left + 40, beforeDrag);
+    const draggedNodeId = await dragNode.getAttribute('data-id');
+    const draggedNodeName = await page.evaluate(
+      (id) => CHURCHTREE_DATA.nodes.find((node) => node.id === id).name,
+      draggedNodeId,
+    );
+    assert.equal(
+      await page.locator('#details h2').textContent(),
+      detailsBeforeDrag,
+      'Dragging a node pans without activating it',
+    );
+    await dragNode.click();
+    assert.equal(
+      await page.locator('#details h2').textContent(),
+      draggedNodeName,
+      'A regular node click still activates it',
+    );
+    const dragGraphBox = await page.locator('#graph').boundingBox();
+    const nodeBeforeOutsideDrag = await dragNode.boundingBox();
+    const detailsBeforeOutsideDrag = await page.locator('#details h2').textContent();
+    await page.mouse.move(
+      nodeBeforeOutsideDrag.x + nodeBeforeOutsideDrag.width / 2,
+      nodeBeforeOutsideDrag.y + nodeBeforeOutsideDrag.height / 2,
+    );
+    await page.mouse.down();
+    await page.mouse.move(
+      dragGraphBox.x + dragGraphBox.width + 10,
+      nodeBeforeOutsideDrag.y + nodeBeforeOutsideDrag.height / 2,
+      { steps: 8 },
+    );
+    await page.mouse.up();
+    assert.equal(
+      await page.locator('#details h2').textContent(),
+      detailsBeforeOutsideDrag,
+      'Dragging off the graph does not activate a node',
+    );
+    const nodeAfterOutsideDrag = await dragNode.boundingBox();
+    await page.mouse.click(
+      nodeAfterOutsideDrag.x + nodeAfterOutsideDrag.width / 2,
+      nodeAfterOutsideDrag.y + nodeAfterOutsideDrag.height / 2,
+    );
+    assert.equal(
+      await page.locator('#details h2').textContent(),
+      draggedNodeName,
+      'A click after a drag ending elsewhere still activates its node',
+    );
+    const edgeClick = await page.locator('#graph path.link').evaluateAll((paths) => {
+      const graph = document.getElementById('graph').getBoundingClientRect();
+      for (const path of paths) {
+        const length = path.getTotalLength(),
+          matrix = path.getScreenCTM();
+        for (const fraction of [0.25, 0.5, 0.75]) {
+          const point = path.ownerSVGElement.createSVGPoint(),
+            local = path.getPointAtLength(length * fraction);
+          point.x = local.x;
+          point.y = local.y;
+          const screen = point.matrixTransform(matrix);
+          if (
+            screen.x >= graph.left &&
+            screen.x <= graph.right &&
+            screen.y >= graph.top &&
+            screen.y <= graph.bottom &&
+            document.elementFromPoint(screen.x, screen.y) === path
+          )
+            return {
+              x: screen.x,
+              y: screen.y,
+              title:
+                path.__data__.edges.length === 1
+                  ? path.__data__.edges[0].name || 'Historical relationship'
+                  : 'Historical connections',
+            };
+        }
+      }
+      return null;
+    });
+    assert(edgeClick, 'A visible horizontal relationship can be clicked');
+    await page.mouse.click(edgeClick.x, edgeClick.y);
+    await page.waitForFunction(
+      (title) => document.querySelector('#details h2')?.textContent === title,
+      edgeClick.title,
+    );
     await noOverlap(page);
     await page.locator('#graph').evaluate((el) => (el.scrollTop = 350));
     await page.waitForFunction(
