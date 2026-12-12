@@ -158,10 +158,10 @@ fs.writeFileSync(path.join(fixtureRuntime, 'index.html'), runtimeHTML);
 fs.writeFileSync(path.join(fixtureRuntime, 'site.css'), '');
 for (const name of ['content-release.cjs', 'validate-data.cjs'])
   fs.copyFileSync(path.join(__dirname, name), path.join(fixtureScripts, name));
-fs.mkdirSync(path.join(fixtures, 'app/church-history'), { recursive: true });
+fs.mkdirSync(path.join(fixtures, 'app/shared'), { recursive: true });
 fs.copyFileSync(
-  path.join(root, 'app/church-history/search-normalize.js'),
-  path.join(fixtures, 'app/church-history/search-normalize.js'),
+  path.join(root, 'app/shared/search-normalize.js'),
+  path.join(fixtures, 'app/shared/search-normalize.js'),
 );
 fs.mkdirSync(path.join(fixtures, 'shared'), { recursive: true });
 for (const route of ['wcf', 'wsc', 'wlc'])

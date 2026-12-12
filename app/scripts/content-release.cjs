@@ -2,7 +2,7 @@
 const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
-const normalize = require('../church-history/search-normalize.js');
+const normalize = require('../shared/search-normalize.js');
 
 function makeRelease(data) {
   const citations = new Map(data.citations.map((item) => [item.id, item]));

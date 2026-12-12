@@ -2,8 +2,9 @@
   'use strict';
   const $ = (id) => document.getElementById(id),
     data = window.COUNTRY_HISTORY_DATA,
-    dates = window.HistoricalDates;
-  if (!data || !dates || !window.ChurchTimelineModel) {
+    dates = window.HistoricalDates,
+    normalize = window.normalizeChurchSearch;
+  if (!data || !dates || !window.ChurchTimelineModel || !normalize) {
     $('load-status').textContent =
       'Interactive data could not load. The complete sourced text remains available below.';
     return;
@@ -34,7 +35,6 @@
     trigger = null;
   let renderedQuery = '',
     resizeTimer;
-  const normalize = (value) => value.toLowerCase().normalize('NFKD').replace(/\p{M}/gu, '');
   function readQuery() {
     const query = new URLSearchParams(location.search);
     $('search').value = query.get('q') || '';
@@ -89,7 +89,7 @@
     return [from, to + 1];
   }
   function filtered() {
-    const q = normalize($('search').value.trim()),
+    const q = normalize($('search').value),
       lane = $('lane').value,
       limits = period();
     return nodes.filter(
