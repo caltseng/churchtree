@@ -3,7 +3,8 @@
 ## Architecture
 
 GitHub Pages hosts the frontend at `main-branch.com`; Google Cloud Run serves
-individual profiles, citations, search results and Westminster readings.
+individual profiles, citations, search results, Westminster readings and the
+Prayer Globe data (the globe page itself stays on Pages, with a bundled fallback).
 GitHub Actions is the Pages publishing source. PRs run checks without deploying.
 See [`.github/workflows/site.yml`](../.github/workflows/site.yml) and
 [`plans/progressive-content-delivery.md`](../plans/progressive-content-delivery.md).

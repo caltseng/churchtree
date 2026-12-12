@@ -29,7 +29,7 @@ stable record IDs, sources and claim-specific citations, followed by reviewed
 conversion. Do not equate complete fields with complete history.
 
 Unless separately authorized, stage under
-`docs/research/<country-slug>/`, outside `data/sets/` auto-discovery and outside
+`research/countries/<country-slug>/`, outside `history/denominations/sets/` auto-discovery and outside
 the public folders/files in `site.config.json`. Do not add a route, home card,
 production data, generated source bundle, or copied asset. Link the handoff to
 this skill and the applicable repository standards.

@@ -11,6 +11,9 @@ the existing Node builders and validators. GitHub Pages serves the frontend;
 a read-only Go service on Cloud Run serves content on demand. The initial church-history graph gets
 only the fields its layouts require; profile and relationship requests include
 the relevant citation and source records. Search executes on the service.
+The Explorer debounces typing and reuses validated results for the same
+release and normalized query in page memory for up to five minutes. Search
+terms stay in POST bodies, out of URLs and shared caches.
 Reader chapters and catechism questions are rendered at build time with the
 existing reader helpers and served individually, including their source and
 reuse notices. No database or Node runtime is required in production.
@@ -40,14 +43,14 @@ Keep main's required checks and branch protections intact.
 
 ## Current delivery
 
-[The release build](../scripts/build-site.cjs) generates the landing and reader
+[The release build](../app/scripts/build-site.cjs) generates the landing and reader
 HTML, merges canonical set JSON and shared citations/sources into
 dist/data/data.js, and copies allowed website directories and file types.
 [The site workflow](../.github/workflows/site.yml)
 builds and tests dist on PRs, and deploys the tested artifact from main through
 GitHub Pages. There is no application server or database.
 
-[The explorer](../shared/explorer.js) loads the full CHURCHTREE_DATA bundle and D3
+[The explorer](../app/shared/explorer.js) loads the full CHURCHTREE_DATA bundle and D3
 before initializing. Search, grouped overview, branch filtering, compact
 lineage and both proportional orientations run locally. Node and edge
 selections are in memory. The details renderer joins claims, citations and

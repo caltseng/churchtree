@@ -2,5 +2,5 @@ node_modules/
 dist/
 .tmp/
 .private/
-data/data.js
+/static/standalone/
 **/public-data.js
