@@ -5,6 +5,13 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const createServer = require('../scripts/test-server.cjs');
 const pink = require('../../static/standalone/pink/foundation-content.js');
 
+async function assertPinkStyles(page) {
+  const styles = await page
+    .locator('link[rel=stylesheet]')
+    .evaluateAll((links) => links.map((link) => [new URL(link.href).pathname, Boolean(link.sheet)]));
+  assert.deepEqual(styles, [['/pink/pink.css', true]]);
+}
+
 async function run() {
   const site = process.argv[2] ? null : createServer(path.resolve(__dirname, '../../dist'));
   let browser;
@@ -48,6 +55,7 @@ async function run() {
         });
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), route + ' overflow');
         if (route === '/pink/') {
+          await assertPinkStyles(page);
           assert.equal(await page.locator('.prototype-bar').count(), 0);
           assert.equal(await page.locator('.hero-slide').count(), 5);
           const screenshots = path.resolve(__dirname, '../../.tmp/browser-check');
@@ -82,6 +90,7 @@ async function run() {
           assert(homeLinks.every((url) => !/playground\.html|futures\.html/.test(url)));
           await page.goto(base + '/pink/explore.html#about/founder');
           await page.locator('[id="about/founder"]').waitFor();
+          await assertPinkStyles(page);
           assert.equal(await page.locator('meta[name=robots]').getAttribute('content'), 'noindex, nofollow');
           assert.match(await page.locator('[id="about/founder"]').textContent(), /Bob Faber/);
           assert.match(await page.locator('[id="about/founder"] p').first().textContent(), /^I\b/);
