@@ -5,8 +5,10 @@ window.ChurchExplorerSearch = function ({ panel, nodes, label, onSelect }) {
   const more = document.getElementById('search-more');
   const pageSize = 12;
   const unavailable = 'Search unavailable.';
-  let request;
+  const cache = new Map();
+  let request, timer;
   function clear() {
+    clearTimeout(timer);
     request?.abort();
     results.replaceChildren();
     status.textContent = '';
@@ -22,16 +24,33 @@ window.ChurchExplorerSearch = function ({ panel, nodes, label, onSelect }) {
     status.textContent = 'Searching…';
     let matches;
     try {
-      const response = await window.ContentClient.fetchContent('search', unavailable, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ query }),
-        signal,
-      });
-      const payload = await response.json();
-      if (!Array.isArray(payload) || payload.some((result) => !nodes.has(result.id) || !Number.isInteger(result.rank)))
-        throw new Error('Invalid search response.');
-      matches = payload.map((result) => ({ node: nodes.get(result.id), rank: result.rank }));
+      const { release } = window.ContentClient.getConfig();
+      const key = JSON.stringify([release, query]);
+      const cached = cache.get(key);
+      if (cached?.expires > Date.now()) {
+        matches = cached.matches;
+      } else {
+        cache.delete(key);
+        const response = await window.ContentClient.fetchContent('search', unavailable, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query }),
+          signal,
+        });
+        const payload = await response.json();
+        if (signal.aborted) return [];
+        if (
+          !Array.isArray(payload) ||
+          payload.some((result) => !nodes.has(result?.id) || !Number.isInteger(result.rank))
+        )
+          throw new Error('Invalid search response.');
+        matches = payload.map((result) => ({ node: nodes.get(result.id), rank: result.rank }));
+        const maxAge = Number(/^private, max-age=(\d+)$/.exec(response.headers.get('Cache-Control'))?.[1]);
+        if (maxAge > 0) {
+          if (cache.size === 32) cache.delete(cache.keys().next().value);
+          cache.set(key, { matches, expires: Date.now() + maxAge * 1000 });
+        }
+      }
     } catch (error) {
       if (!signal.aborted) status.textContent = error.message || unavailable;
       return [];
@@ -68,7 +87,12 @@ window.ChurchExplorerSearch = function ({ panel, nodes, label, onSelect }) {
     appendResults(0);
     return matches;
   }
-  input.oninput = search;
+  input.oninput = () => {
+    clear();
+    if (!input.value.trim()) return;
+    status.textContent = 'Searching…';
+    timer = setTimeout(search, 200);
+  };
   panel.onsubmit = async (e) => {
     e.preventDefault();
     const [first, second] = await search();
