@@ -1,21 +1,20 @@
 .tmp/
 node_modules/
 dist/
-data/data.js
 .private/contacts/
 
 # Generated pages and public bundles; edit their templates/builders instead.
 /index.html
 /church-history/index.html
 /global-church/index.html
-/word-made-fire/index.html
 /westminster-standards/index.html
-/westminster/index.html
 /wsc/index.html
 /wlc/index.html
-/us-denominations/index.html
 /china-history/index.html
 /cambodia-history/index.html
 /thailand-history/index.html
-/prayer-globe/index.html
+/app/word-made-fire/index.html
+/app/westminster/index.html
+/app/us-denominations/index.html
+/app/prayer-globe/index.html
 public-data.js

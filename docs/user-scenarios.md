@@ -1,9 +1,9 @@
 # User scenarios
 
 Observable acceptance for Main Branch. Review the generated site (`npm run ci`,
-then `npm run serve` at `http://127.0.0.1:4173/`), not source files with an old
-data bundle. The automated suites live under `scripts/`, `westminster/` and
-`us-denominations/`; see `package.json` for their commands.
+then `npm run serve` at `http://127.0.0.1:8080/`), not source files with an old
+data bundle. The automated suites live under `app/scripts/`,
+`app/westminster/` and `app/us-denominations/`; see `package.json` for their commands.
 
 Check desktop (1100px and wider uses the split view), 320px portrait, a phone
 width and short landscape, plus both a fresh and a saved theme preference.

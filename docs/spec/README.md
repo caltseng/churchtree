@@ -7,6 +7,7 @@ The current spec is [product-spec.md](product-spec.md). Supporting standards:
 - [Data model](../architecture/data-model.md)
 - [Data audit checklist](data-audit-checklist.md)
 - [User acceptance scenarios](../user-scenarios.md)
+- [Timeline library requirements RFC (proposed)](timeline-library-requirements.md)
 
 Current implementation and source-of-truth paths take precedence over old phased
 plans. Distinguish implementation completeness from historical completeness.

@@ -1,0 +1,515 @@
+{
+  "researchedOn": "2026-12-10",
+  "coverage": "Ranks 23-24 in the 2025 UN WUP country ranking: France and South Africa, with Paris and Johannesburg as their largest Degree-of-Urbanization city centres. National and survey geographies are stated explicitly.",
+  "sources": [
+    {
+      "id": "un-wup-f01-r23-24",
+      "title": "World Urbanization Prospects 2025, File 1: Population by Degree of Urbanization at Mid-Year, 1950-2050",
+      "publisher": "United Nations, Department of Economic and Social Affairs, Population Division",
+      "url": "https://population.un.org/wup/assets/Download/Countries%20and%20Aggregates/WUP2025-F01-Degree-of-Urbanization_Pop_by_category.xlsx",
+      "published": "2025",
+      "license": "CC BY 3.0 IGO",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "un-wup-f21-r23-24",
+      "title": "World Urbanization Prospects 2025, File 21: Population of Cities (Degree of Urbanization) at Mid-Year, 1975-2050",
+      "publisher": "United Nations, Department of Economic and Social Affairs, Population Division",
+      "url": "https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx",
+      "published": "2025",
+      "license": "CC BY 3.0 IGO",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "pew-religion-composition-2020-r23-24",
+      "title": "Religious Composition by Country, 2010-2070",
+      "publisher": "Pew Research Center",
+      "url": "https://www.pewresearch.org/religion/feature/religious-composition-by-country-2010-2070/",
+      "published": "2026-11-18",
+      "kind": "survey-research"
+    },
+    {
+      "id": "insee-france-religious-diversity-2023",
+      "title": "Religious diversity in France: intergenerational transmissions and practices by origins",
+      "publisher": "Institut national de la statistique et des études économiques (Insee), with Ined research",
+      "url": "https://www.insee.fr/en/statistiques/7342918?sommaire=7344042",
+      "published": "2023-04-11",
+      "kind": "survey-research"
+    },
+    {
+      "id": "stats-sa-census2022-r23-24",
+      "title": "Census 2022 Statistical Release, P0301.4",
+      "publisher": "Statistics South Africa",
+      "url": "https://census.statssa.gov.za/assets/documents/2022/P03014_Census_2022_Statistical_Release.pdf",
+      "published": "2023-10-07",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "oidac-report-2026-r23-24",
+      "title": "OIDAC Report 2026",
+      "publisher": "Observatory on Intolerance and Discrimination against Christians in Europe",
+      "url": "https://www.intoleranceagainstchristians.eu/resources/reports/oidac-report-2026",
+      "published": "2026-11-16",
+      "kind": "religious-freedom-report"
+    },
+    {
+      "id": "paris-seine-unesco",
+      "title": "Paris, Banks of the Seine",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/600/",
+      "published": null,
+      "license": "CC-BY-SA IGO 3.0",
+      "kind": "reference"
+    },
+    {
+      "id": "johannesburg-apartheid-museum",
+      "title": "Apartheid Museum",
+      "publisher": "Apartheid Museum",
+      "url": "https://www.apartheidmuseum.org/",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "global-ministries-johannesburg-gathering-2026",
+      "title": "Building Belonging: Global Ministries, UCCSA, and Global Partners Gather in South Africa",
+      "publisher": "Global Ministries of the Christian Church (Disciples of Christ) and United Church of Christ",
+      "url": "https://www.globalministries.org/building-belonging-global-ministries-uccsa-and-global-partners-gather-in-south-africa-to-explore-identity-justice-and-resistance/",
+      "published": "2026-11-11",
+      "kind": "church-or-ministry"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "france",
+      "context": {
+        "summary": "France ranks 23rd in the UN's 2025 mid-year population table, and Paris is its largest UN-defined urban centre. Pew's 2020 model estimates 46.5% Christian across the national population; a separate Insee-Ined survey found 9% identifying with Christian religions other than Catholicism among metropolitan residents aged 18-59 in 2019-2020.",
+        "sources": [
+          { "sourceId": "un-wup-f01-r23-24", "locator": "Sheet \"Total\", France, 2025 column; country rank 23" },
+          { "sourceId": "un-wup-f21-r23-24", "locator": "Sheet \"Data\", ISO3 FRA, Paris row, 2025 column" },
+          { "sourceId": "pew-religion-composition-2020-r23-24", "locator": "Country table, France (2020), Christians column; methodology note" },
+          { "sourceId": "insee-france-religious-diversity-2023", "locator": "Opening summary; metropolitan France, ages 18-59, 2019-2020" }
+        ]
+      },
+      "measures": [
+        {
+          "id": "france-christian",
+          "category": "christian",
+          "status": "reported",
+          "value": 46.5,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Pew Research Center modeled estimate of people identifying as Christian.",
+          "denominator": "All-age population, Pew 2020 estimate",
+          "geography": "France (national)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [{ "sourceId": "pew-religion-composition-2020-r23-24", "locator": "Country table, France (2020), Christians column" }],
+          "uncertainty": "Rounded modeled estimate based on census and survey sources.",
+          "note": "The separate Insee-Ined survey covers metropolitan residents aged 18-59 and is not directly comparable.",
+          "derivation": null
+        },
+        {
+          "id": "france-other-christian",
+          "category": "other",
+          "status": "reported",
+          "value": 9,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Respondents reporting a Christian religion other than Catholic in the TeO2 survey.",
+          "denominator": "Residents aged 18-59 in metropolitan France",
+          "geography": "Metropolitan France; not overseas departments",
+          "scope": "place",
+          "year": 2019,
+          "sources": [{ "sourceId": "insee-france-religious-diversity-2023", "locator": "Opening summary; 'other Christian' affiliation, 2019-2020" }],
+          "uncertainty": "Survey estimate; the article reports the two-year fieldwork period.",
+          "note": "This category is not synonymous with evangelical.",
+          "derivation": null
+        },
+        {
+          "id": "france-evangelical",
+          "category": "evangelical",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "National evangelical share (publisher-defined).",
+          "denominator": "All-age population",
+          "geography": "France (national)",
+          "scope": "place",
+          "year": null,
+          "sources": [],
+          "uncertainty": null,
+          "note": "Pew and Insee-Ined use broader Christian or non-Catholic Christian categories; neither establishes an evangelical share. No compatible all-age national estimate was verified.",
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "france-fact-1",
+          "category": "fact",
+          "title": "Paris is the largest UN-defined urban centre",
+          "summary": "The UN estimates 9.38 million residents in the Paris urban centre for 2025, well ahead of Lyon at about 1.20 million. These figures use a harmonized built-up settlement definition rather than city or metropolitan administrative borders.",
+          "prayerFocus": "Pray for residents across France's cities and the communities beyond them.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [{ "sourceId": "un-wup-f21-r23-24", "locator": "Sheet \"Data\", ISO3 FRA, Paris and Lyon rows, 2025 column" }]
+        },
+        {
+          "id": "france-society-1",
+          "category": "society",
+          "title": "Survey results show varied religious identification",
+          "summary": "In the Insee-Ined TeO2 survey, 51% of metropolitan residents aged 18-59 reported no religion in 2019-2020; 29% reported Catholic affiliation and 9% another Christian religion. These are survey responses for a defined age and geography, not a census of all France.",
+          "prayerFocus": "Pray for mutual respect and the freedom of neighbours with different beliefs or none.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2019,
+          "sources": [{ "sourceId": "insee-france-religious-diversity-2023", "locator": "Opening summary; affiliation shares and population scope" }]
+        },
+        {
+          "id": "france-current-1",
+          "category": "current",
+          "title": "Annual report records anti-Christian offences",
+          "summary": "OIDAC's November 2026 report lists 843 government-recorded anti-Christian offences in France in 2025 and reports a 70% rise in recorded offences against individuals. The report notes that national systems differ and that such figures do not represent every incident.",
+          "prayerFocus": "Pray for people harmed because of their beliefs and for equal protection of religious freedom.",
+          "scope": "place",
+          "eventDate": "2026-11-16",
+          "referenceYear": null,
+          "sources": [{ "sourceId": "oidac-report-2026-r23-24", "locator": "France government-recorded total; note on attacks against individuals and national recording methods" }]
+        },
+        {
+          "id": "france-church-1",
+          "category": "church",
+          "title": "Other Christian affiliations include regular worshippers",
+          "summary": "The Insee-Ined study found that more than one in five respondents identifying with a Christian religion other than Catholic regularly attended a place of worship, compared with 8% of Catholic respondents. The finding applies to its metropolitan 18-59 survey population, not every Christian in France.",
+          "prayerFocus": "Pray for Christian communities across traditions to form welcoming, sustainable congregations.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2019,
+          "sources": [{ "sourceId": "insee-france-religious-diversity-2023", "locator": "Opening summary; regular worship attendance by religious affiliation" }]
+        },
+        {
+          "id": "france-church-2",
+          "category": "church",
+          "title": "Incident counts require consistent definitions",
+          "summary": "OIDAC's report combines government and European monitoring data but cautions that recording approaches differ. The high France total deserves attention while remaining distinct from a complete count of hostility or a direct measure of church attendance.",
+          "prayerFocus": "Pray for churches to care for those affected and for fair reporting that protects every community.",
+          "scope": "place",
+          "eventDate": "2026-11-16",
+          "referenceYear": null,
+          "sources": [{ "sourceId": "oidac-report-2026-r23-24", "locator": "Methodology and data limitations; government and civil-society totals" }]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "OIDAC published its report on 16 November 2026; its country incident data concern calendar year 2025."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "paris",
+      "context": {
+        "summary": "Paris is France's largest UN-defined urban centre, estimated at 9.38 million residents in 2025. UNESCO recognizes the Banks of the Seine for their concentration of monuments and urban history. France-wide religious measures shown here are country context, not Paris estimates.",
+        "sources": [
+          { "sourceId": "un-wup-f21-r23-24", "locator": "Sheet \"Data\", ISO3 FRA, Paris row, 2025 population column" },
+          { "sourceId": "paris-seine-unesco", "locator": "Statement of significance; urban ensemble along the Seine" }
+        ]
+      },
+      "measures": [
+        {
+          "id": "paris-christian-context",
+          "category": "christian",
+          "status": "reported",
+          "value": 46.5,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Pew Research Center modeled national estimate of people identifying as Christian; not a Paris estimate.",
+          "denominator": "France all-age population, Pew 2020 estimate",
+          "geography": "Country context: France (national)",
+          "scope": "country-context",
+          "year": 2020,
+          "sources": [{ "sourceId": "pew-religion-composition-2020-r23-24", "locator": "Country table, France (2020), Christians column" }],
+          "uncertainty": "Rounded modeled estimate; no city-level religious statistic inferred.",
+          "note": null,
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "paris-fact-1",
+          "category": "fact",
+          "title": "A world-scale urban centre and historic river corridor",
+          "summary": "The UN's Paris urban-centre estimate is 9.38 million for 2025. UNESCO's listed Banks of the Seine link major monuments and public spaces along the river; the World Heritage boundary is a specific property, not the whole metropolitan area.",
+          "prayerFocus": "Pray for the people who live and work in Paris and for stewardship of shared public places.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [
+            { "sourceId": "un-wup-f21-r23-24", "locator": "Sheet \"Data\", ISO3 FRA, Paris row, 2025 population column" },
+            { "sourceId": "paris-seine-unesco", "locator": "Property overview and listed boundaries" }
+          ]
+        },
+        {
+          "id": "paris-society-1",
+          "category": "society",
+          "title": "The Seine is part of the city's shared urban heritage",
+          "summary": "UNESCO describes the riverbanks as an urban ensemble that includes bridges, quays and landmarks from the Louvre toward the Eiffel Tower. That heritage recognition coexists with the everyday needs of people across a much larger city.",
+          "prayerFocus": "Pray for accessible public spaces and for communities to care for one another across the city.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [{ "sourceId": "paris-seine-unesco", "locator": "Description of the listed riverbank ensemble and monuments" }]
+        },
+        {
+          "id": "paris-current-1",
+          "category": "current",
+          "title": "France-level incident data do not isolate Paris",
+          "summary": "OIDAC's 2026 report lists 843 recorded anti-Christian offences across France in 2025. It does not provide a Paris city total in the cited country figure, so the national count should not be attributed to the capital.",
+          "prayerFocus": "Pray for peace and safety for religious communities throughout France, including those in Paris.",
+          "scope": "country-context",
+          "eventDate": "2026-11-16",
+          "referenceYear": null,
+          "sources": [{ "sourceId": "oidac-report-2026-r23-24", "locator": "France total and report's national recording-method caveat" }]
+        },
+        {
+          "id": "paris-church-1",
+          "category": "church",
+          "title": "National survey categories are not local congregation counts",
+          "summary": "Insee-Ined found 9% of metropolitan residents aged 18-59 identified with a Christian religion other than Catholic in 2019-2020. The figure is not a Paris estimate and cannot establish how many evangelical congregations or worshippers are in the city.",
+          "prayerFocus": "Pray for Christian communities in Paris to serve neighbours across the city's varied backgrounds.",
+          "scope": "country-context",
+          "eventDate": null,
+          "referenceYear": 2019,
+          "sources": [{ "sourceId": "insee-france-religious-diversity-2023", "locator": "Opening summary; other-Christian affiliation and survey scope" }]
+        },
+        {
+          "id": "paris-church-2",
+          "category": "church",
+          "title": "Country reporting points to a need for careful protection",
+          "summary": "OIDAC documents attacks and restrictions affecting Christians in France, but its national total is not evidence that every Paris church faces the same conditions. Local incidence and community experience are not quantified by the cited figure.",
+          "prayerFocus": "Pray for those affected by hostility and for equal freedom of worship in Paris.",
+          "scope": "country-context",
+          "eventDate": "2026-11-16",
+          "referenceYear": null,
+          "sources": [{ "sourceId": "oidac-report-2026-r23-24", "locator": "France findings and limitation on national recording systems" }]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "The recent OIDAC report's France figures are national, not city-specific."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "south-africa",
+      "context": {
+        "summary": "South Africa ranks 24th in the UN's 2025 mid-year population table. Statistics South Africa's 2022 census statistical release reports Christianity as the affiliation of 85.3% of people; Pew's independent 2020 model reports the same rounded share. Johannesburg is the largest UN-defined urban centre, though it is not the national capital.",
+        "sources": [
+          { "sourceId": "un-wup-f01-r23-24", "locator": "Sheet \"Total\", South Africa, 2025 column; country rank 24" },
+          { "sourceId": "un-wup-f21-r23-24", "locator": "Sheet \"Data\", ISO3 ZAF, Johannesburg row, 2025 column" },
+          { "sourceId": "stats-sa-census2022-r23-24", "locator": "Religion results; 85.3% reporting Christianity" },
+          { "sourceId": "pew-religion-composition-2020-r23-24", "locator": "Country table, South Africa (2020), Christians column" }
+        ]
+      },
+      "measures": [
+        {
+          "id": "south-africa-christian",
+          "category": "christian",
+          "status": "reported",
+          "value": 85.3,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Census respondents reporting Christianity as their affiliation or belief.",
+          "denominator": "South Africa's 2022 census population",
+          "geography": "South Africa (national)",
+          "scope": "place",
+          "year": 2022,
+          "sources": [{ "sourceId": "stats-sa-census2022-r23-24", "locator": "Religion results; Christianity, national share" }],
+          "uncertainty": "Self-reported census category; it does not measure practice or individual belief intensity.",
+          "note": "Statistics South Africa's statistical release reports 85.3%; its separate thematic report uses a different 84.5% classification in one comparison.",
+          "derivation": null
+        },
+        {
+          "id": "south-africa-evangelical",
+          "category": "evangelical",
+          "status": "unavailable",
+          "value": null,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "National evangelical share (publisher-defined).",
+          "denominator": "All-age population",
+          "geography": "South Africa (national)",
+          "scope": "place",
+          "year": null,
+          "sources": [],
+          "uncertainty": null,
+          "note": "The census reports Christianity and other affiliation categories but does not publish an evangelical classification; Protestant, Pentecostal and African-initiated categories are not substituted for it.",
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "south-africa-fact-1",
+          "category": "fact",
+          "title": "Johannesburg leads the UN urban-centre ranking",
+          "summary": "The UN estimates 7.08 million residents in Johannesburg's urban centre in 2025, compared with 4.51 million in Cape Town. The South African national capital functions are divided among Pretoria, Cape Town and Bloemfontein; Johannesburg is not a capital.",
+          "prayerFocus": "Pray for people across South Africa's cities and for wise service in fast-growing urban communities.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [{ "sourceId": "un-wup-f21-r23-24", "locator": "Sheet \"Data\", ISO3 ZAF, Johannesburg and Cape Town rows, 2025 column" }]
+        },
+        {
+          "id": "south-africa-society-1",
+          "category": "society",
+          "title": "Census data distinguish religious affiliation",
+          "summary": "Census 2022 found Christianity was the most commonly reported affiliation, followed by Traditional African religion; 2.9% reported no religious affiliation. The source also notes substantial differences between population groups and provinces, so the national majority does not describe every community.",
+          "prayerFocus": "Pray for dignity and mutual understanding across South Africa's religious and cultural communities.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2022,
+          "sources": [{ "sourceId": "stats-sa-census2022-r23-24", "locator": "Religion results and provincial/population-group comparisons" }]
+        },
+        {
+          "id": "south-africa-current-1",
+          "category": "current",
+          "title": "Church partners gather in Johannesburg around belonging",
+          "summary": "From 9–12 October 2026, Global Ministries, the United Congregational Church of Southern Africa and international partners met in Johannesburg. Their discussions considered migration, nationalism, colonial histories and how churches can respond to exclusion while affirming dignity.",
+          "prayerFocus": "Pray for churches to build hospitable communities and address exclusion with humility and solidarity.",
+          "scope": "place",
+          "eventDate": "2026-10-12",
+          "referenceYear": null,
+          "sources": [{ "sourceId": "global-ministries-johannesburg-gathering-2026", "locator": "Opening paragraphs; meeting dates, participants and themes" }]
+        },
+        {
+          "id": "south-africa-church-1",
+          "category": "church",
+          "title": "A national Christian majority spans many traditions",
+          "summary": "The census's broad Christian category includes diverse traditions and congregational forms. It does not separately identify evangelical Christians, so this measure should not be used to infer the size of one church movement.",
+          "prayerFocus": "Pray for churches across traditions to serve communities faithfully and work for the common good.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2022,
+          "sources": [{ "sourceId": "stats-sa-census2022-r23-24", "locator": "Religion results; Christian affiliation and classification limits" }]
+        },
+        {
+          "id": "south-africa-church-2",
+          "category": "church",
+          "title": "Johannesburg gathering reflects on justice and belonging",
+          "summary": "The October gathering included worship and visits to the Nelson Mandela Foundation and Hector Pieterson Museum. Participants discussed apartheid's continuing effects, migration, nationalism and the challenges and opportunities facing younger generations.",
+          "prayerFocus": "Pray for local congregations and young people as they pursue justice, reconciliation and genuine belonging.",
+          "scope": "place",
+          "eventDate": "2026-10-12",
+          "referenceYear": null,
+          "sources": [{ "sourceId": "global-ministries-johannesburg-gathering-2026", "locator": "Paragraphs on local church visits and conversations about apartheid, nationalism and younger generations" }]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "A Johannesburg church-partner gathering concluded on 12 October 2026."
+      },
+      "reviewedOn": "2026-12-10"
+    },
+    {
+      "placeId": "johannesburg",
+      "context": {
+        "summary": "Johannesburg is South Africa's largest UN-defined urban centre, estimated at 7.08 million residents in 2025. The city is also home to the Apartheid Museum, whose exhibitions document the country's history of racial segregation and the struggle against apartheid. National religious measures shown here are country context.",
+        "sources": [
+          { "sourceId": "un-wup-f21-r23-24", "locator": "Sheet \"Data\", ISO3 ZAF, Johannesburg row, 2025 population column" },
+          { "sourceId": "johannesburg-apartheid-museum", "locator": "Museum overview and exhibition scope" }
+        ]
+      },
+      "measures": [
+        {
+          "id": "johannesburg-christian-context",
+          "category": "christian",
+          "status": "reported",
+          "value": 85.3,
+          "low": null,
+          "high": null,
+          "unit": "percent",
+          "definition": "Census respondents reporting Christianity nationally; not a Johannesburg estimate.",
+          "denominator": "South Africa's 2022 census population",
+          "geography": "Country context: South Africa (national)",
+          "scope": "country-context",
+          "year": 2022,
+          "sources": [{ "sourceId": "stats-sa-census2022-r23-24", "locator": "Religion results; Christianity, national share" }],
+          "uncertainty": "Self-reported national census classification; no city statistic inferred.",
+          "note": null,
+          "derivation": null
+        }
+      ],
+      "items": [
+        {
+          "id": "johannesburg-fact-1",
+          "category": "fact",
+          "title": "A large urban centre, not a national capital",
+          "summary": "Johannesburg's UN urban-centre population is estimated at 7.08 million for 2025. Pretoria, Cape Town and Bloemfontein share South Africa's executive, legislative and judicial capital functions; the country's largest urban centre is therefore not its national capital.",
+          "prayerFocus": "Pray for Johannesburg's residents and for public institutions to serve the whole urban region.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [
+            { "sourceId": "un-wup-f21-r23-24", "locator": "Sheet \"Data\", ISO3 ZAF, Johannesburg row, 2025 population column" },
+            { "sourceId": "johannesburg-apartheid-museum", "locator": "Museum location in Johannesburg" }
+          ]
+        },
+        {
+          "id": "johannesburg-society-1",
+          "category": "society",
+          "title": "The city holds places for remembering apartheid",
+          "summary": "The Apartheid Museum documents the system of racial segregation and the resistance that challenged it. Its subject is part of Johannesburg's public memory, while the UN urban-centre population includes a much wider settlement than the museum site.",
+          "prayerFocus": "Pray for truth, reconciliation and continued work against exclusion and injustice.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [{ "sourceId": "johannesburg-apartheid-museum", "locator": "Museum overview; apartheid history and resistance exhibitions" }]
+        },
+        {
+          "id": "johannesburg-current-1",
+          "category": "current",
+          "title": "Church partners met in the city in October",
+          "summary": "A cross-regional church gathering in Johannesburg from 9–12 October 2026 explored identity, migration, nationalism and belonging. Participants visited local churches and discussed the continuing effects of apartheid and the needs of younger generations.",
+          "prayerFocus": "Pray that dialogue becomes practical care and that young people find belonging and opportunity.",
+          "scope": "place",
+          "eventDate": "2026-10-12",
+          "referenceYear": null,
+          "sources": [{ "sourceId": "global-ministries-johannesburg-gathering-2026", "locator": "Opening and local church visit paragraphs; event dates and themes" }]
+        },
+        {
+          "id": "johannesburg-church-1",
+          "category": "church",
+          "title": "Local churches hosted visiting partners",
+          "summary": "Global Ministries reports that Johannesburg-area congregations welcomed gathering participants for worship, conversation and a shared meal. The article describes those visits but does not claim to represent all local churches.",
+          "prayerFocus": "Pray for hospitable congregations and meaningful relationships between local and international partners.",
+          "scope": "place",
+          "eventDate": "2026-10-12",
+          "referenceYear": null,
+          "sources": [{ "sourceId": "global-ministries-johannesburg-gathering-2026", "locator": "Paragraph on visits to local churches, worship, conversation and shared meal" }]
+        },
+        {
+          "id": "johannesburg-church-2",
+          "category": "church",
+          "title": "National census affiliation is not a city church count",
+          "summary": "Statistics South Africa's 85.3% figure describes national Christian affiliation. It does not measure Johannesburg's religious composition, the number of congregations, weekly attendance or evangelical identification.",
+          "prayerFocus": "Pray for honest local research and for churches to serve the city's many communities.",
+          "scope": "country-context",
+          "eventDate": null,
+          "referenceYear": 2022,
+          "sources": [{ "sourceId": "stats-sa-census2022-r23-24", "locator": "Religion results; national population denominator and Christian category" }]
+        }
+      ],
+      "recent": {
+        "status": "found",
+        "note": "The Johannesburg gathering concluded on 12 October 2026; the census figure is national context only."
+      },
+      "reviewedOn": "2026-12-10"
+    }
+  ]
+}

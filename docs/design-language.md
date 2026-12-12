@@ -3,7 +3,7 @@
 Interface palettes are Parchment (default), Slate and Ink. Choose one under
 **Site menu → Settings → Appearance**; the browser remembers it locally
 (`churchtree.theme`) and **Reset to Parchment** clears it. The logo is fixed
-(see the [logo record](../assets/brand/logos/README.md)); palettes never recolor it.
+(see the [logo record](../static/assets/brand/logos/README.md)); palettes never recolor it.
 
 ## Theme contract
 

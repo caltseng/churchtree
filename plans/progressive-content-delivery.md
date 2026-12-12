@@ -1,19 +1,56 @@
 # Progressive content delivery for Main Branch
 
-This is a proposal. Start by deferring explorer profiles and relationship
-narratives on GitHub Pages. Use the same release format for a read-only service
-if measurements justify one. Keep Westminster's primary text in HTML.
+## Decision: Go service on Google Cloud
+
+The owner selected a Go backend and on-demand profiles, reader content and
+search. The static-first and Cloudflare proposal below is historical context,
+not the implementation or deployment plan.
+
+Build the public site and its runtime content from the same Git snapshot using
+the existing Node builders and validators. GitHub Pages serves the frontend;
+a read-only Go service on Cloud Run serves content on demand. The initial church-history graph gets
+only the fields its layouts require; profile and relationship requests include
+the relevant citation and source records. Search executes on the service.
+The Explorer debounces typing and reuses validated results for the same
+release and normalized query in page memory for up to five minutes. Search
+terms stay in POST bodies, out of URLs and shared caches.
+Reader chapters and catechism questions are rendered at build time with the
+existing reader helpers and served individually, including their source and
+reuse notices. No database or Node runtime is required in production.
+
+The build must explicitly select public content; data available through an
+anonymous endpoint is public, even if it is not in the static site directory.
+Keep research inputs, credentials and unpublished records out of the image.
+Validate citation closure and reader output, and do not invent missing rights
+metadata. The current explorer bundle is 1,081,892 uncompressed bytes; measure
+the new initial payload against it. Preserve graph interactions and reader
+navigation, provenance, accessibility, and explicit error and retry states.
+
+Pin each Pages build to its own Cloud Run revision tag and content release.
+A server receiving an unknown release must fail visibly rather than
+returning a different release's content. Exercise mixed-revision and stale-tab
+behavior, rapid selection, missing content, server errors, keyboard navigation
+and mobile portrait and landscape layouts against the Go server. Run the
+existing site checks, adapting tests for the intentionally changed delivery.
+
+Build and verify a separate Cloud Run staging service before changing production.
+The Pages workflow must not publish the new shell until its matching production
+revision passes HTTPS, citation, reader and CORS checks. Keep the existing DNS
+and Word Made Fire subdomain forward. Do not change the existing Phalanx service.
+Keep main's required checks and branch protections intact.
+
+## Earlier static-first proposal (superseded)
 
 ## Current delivery
 
-[The release build](../scripts/build-site.cjs) generates the landing and reader
+[The release build](../app/scripts/build-site.cjs) generates the landing and reader
 HTML, merges canonical set JSON and shared citations/sources into
 dist/data/data.js, and copies allowed website directories and file types.
 [The site workflow](../.github/workflows/site.yml)
 builds and tests dist on PRs, and deploys the tested artifact from main through
 GitHub Pages. There is no application server or database.
 
-[The explorer](../shared/explorer.js) loads the full CHURCHTREE_DATA bundle and D3
+[The explorer](../app/church-history/explorer.js) loads the full CHURCHTREE_DATA bundle and D3
 before initializing. Search, grouped overview, branch filtering, compact
 lineage and both proportional orientations run locally. Node and edge
 selections are in memory. The details renderer joins claims, citations and

@@ -1,18 +1,17 @@
-name: Merge passing trusted PRs
+name: Merge trusted PRs on author request
 on:
-  workflow_run:
-    workflows: [Site checks and deployment]
-    types: [completed]
+  issue_comment:
+    types: [created]
 permissions:
+  actions: write
   contents: write
   pull-requests: write
-  actions: write
 concurrency:
   group: automatic-pr-merge
   cancel-in-progress: false
 jobs:
   merge:
-    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'pull_request' && vars.MAIN_BRANCH_AUTOMERGE != 'false'
+    if: github.event.issue.pull_request && github.event.comment.body == '/merge' && vars.MAIN_BRANCH_AUTOMERGE != 'false'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -20,26 +19,54 @@ jobs:
       - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |
-            const run = context.payload.workflow_run;
-            if (run.head_repository?.full_name !== `${context.repo.owner}/${context.repo.repo}`) return;
-            const {data: prs} = await github.rest.pulls.list({
-              ...context.repo, state: 'open', base: 'main',
-              head: `${context.repo.owner}:${run.head_branch}`
+            const issue = context.payload.issue;
+            const comment = context.payload.comment;
+            if (!issue.pull_request || comment.body.trim() !== '/merge') return;
+
+            const {data: pr} = await github.rest.pulls.get({
+              ...context.repo, pull_number: issue.number
             });
-            for (const candidate of prs) {
-              const {data: pr} = await github.rest.pulls.get({...context.repo, pull_number: candidate.number});
-              const trusted = ['OWNER','MEMBER','COLLABORATOR'].includes(pr.author_association) || pr.user.login === 'dependabot[bot]';
-              if (!trusted || pr.draft || pr.head.sha !== run.head_sha || pr.head.repo?.full_name !== run.head_repository.full_name) continue;
-              try {
-                const {data: merged} = await github.rest.pulls.merge({
-                  ...context.repo, pull_number: pr.number, sha: run.head_sha, merge_method: 'squash'
-                });
-                if (!merged.merged) continue;
-                // GITHUB_TOKEN merges do not emit another push workflow run.
-                await github.rest.actions.createWorkflowDispatch({...context.repo, workflow_id: 'site.yml', ref: 'main'});
-                core.info(`Merged PR #${pr.number}; dispatched main validation and deployment.`);
-              } catch (error) {
-                if ([405,409].includes(error.status)) core.notice(`PR #${pr.number} is not currently mergeable; branch rules remain enforced.`);
-                else throw error;
+            const repository = `${context.repo.owner}/${context.repo.repo}`;
+            const trusted = ['OWNER', 'MEMBER', 'COLLABORATOR'].includes(pr.author_association) ||
+              pr.user.login === 'dependabot[bot]';
+            if (!trusted || pr.user.id !== comment.user.id || pr.state !== 'open' || pr.draft ||
+                pr.base.ref !== 'main' || pr.base.repo?.full_name !== repository ||
+                pr.head.repo?.full_name !== repository || !pr.head.sha) return;
+
+            const {data: runs} = await github.rest.actions.listWorkflowRunsForRepo({
+              ...context.repo, workflow_id: 'site.yml', head_sha: pr.head.sha,
+              event: 'pull_request', per_page: 100
+            });
+            const matchingRuns = runs.workflow_runs
+              .filter(run => run.head_sha === pr.head.sha &&
+                Array.isArray(run.pull_requests) &&
+                run.pull_requests.some(candidate => candidate.number === pr.number))
+              .sort((a, b) => b.run_number - a.run_number || b.run_attempt - a.run_attempt);
+            const latestRun = matchingRuns[0];
+            const requestedAt = Date.parse(comment.created_at);
+            const completedAt = Date.parse(latestRun?.completed_at ?? '');
+            if (!latestRun || latestRun.status !== 'completed' ||
+                latestRun.conclusion !== 'success' ||
+                !Number.isFinite(requestedAt) || !Number.isFinite(completedAt) ||
+                completedAt > requestedAt) {
+              core.notice(`PR #${pr.number} needs a successful current-head check before the author requests a merge.`);
+              return;
+            }
+
+            try {
+              const {data: merged} = await github.rest.pulls.merge({
+                ...context.repo, pull_number: pr.number, sha: pr.head.sha, merge_method: 'squash'
+              });
+              if (!merged.merged) return;
+              // GITHUB_TOKEN merges do not emit another push workflow run.
+              await github.rest.actions.createWorkflowDispatch({
+                ...context.repo, workflow_id: 'site.yml', ref: 'main'
+              });
+              core.info(`Merged PR #${pr.number}; dispatched main validation and deployment.`);
+            } catch (error) {
+              if ([405, 409].includes(error.status)) {
+                core.notice(`PR #${pr.number} is not currently mergeable; branch rules remain enforced.`);
+              } else {
+                throw error;
               }
             }

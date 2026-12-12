@@ -1,9 +1,15 @@
 {
   "domain": "main-branch.com",
   "publicDirectories": [
-    "shared",
+    {
+      "source": "app/shared",
+      "destination": "shared"
+    },
     "church-history",
-    "assets"
+    {
+      "source": "static/assets",
+      "destination": "assets"
+    }
   ],
   "publicExtensions": [
     ".html",
@@ -23,39 +29,162 @@
   ],
   "publicFiles": [
     "index.html",
-    "word-made-fire/index.html",
-    "word-made-fire/style.css",
-    "word-made-fire/catalog.js",
-    "word-made-fire/books.js",
-    "word-made-fire/controller.js",
-    "word-made-fire/scene.js",
-    "word-made-fire/motion.js",
+    {
+      "source": "app/home/rabbit-trails.css",
+      "destination": "shared/rabbit-trails.css"
+    },
+    {
+      "source": "app/home/rabbit-trails.js",
+      "destination": "shared/rabbit-trails.js"
+    },
+    {
+      "source": "app/church-history/explorer-details.js",
+      "destination": "shared/explorer-details.js"
+    },
+    {
+      "source": "app/church-history/explorer-search.js",
+      "destination": "shared/explorer-search.js"
+    },
+    {
+      "source": "app/church-history/explorer.js",
+      "destination": "shared/explorer.js"
+    },
+    {
+      "source": "app/church-history/graph-groups.js",
+      "destination": "shared/graph-groups.js"
+    },
+    {
+      "source": "app/church-history/lineage.js",
+      "destination": "shared/lineage.js"
+    },
+    {
+      "source": "app/church-history/search-normalize.js",
+      "destination": "shared/search-normalize.js"
+    },
+    {
+      "source": "app/country-history/global-church.css",
+      "destination": "shared/global-church.css"
+    },
+    {
+      "source": "app/word-made-fire/index.html",
+      "destination": "word-made-fire/index.html"
+    },
+    {
+      "source": "app/word-made-fire/style.css",
+      "destination": "word-made-fire/style.css"
+    },
+    {
+      "source": "app/word-made-fire/catalog.js",
+      "destination": "word-made-fire/catalog.js"
+    },
+    {
+      "source": "app/word-made-fire/books.js",
+      "destination": "word-made-fire/books.js"
+    },
+    {
+      "source": "app/word-made-fire/controller.js",
+      "destination": "word-made-fire/controller.js"
+    },
+    {
+      "source": "app/word-made-fire/scene.js",
+      "destination": "word-made-fire/scene.js"
+    },
+    {
+      "source": "app/word-made-fire/motion.js",
+      "destination": "word-made-fire/motion.js"
+    },
     "westminster-standards/index.html",
-    "westminster/index.html",
-    "westminster/reader.css",
-    "westminster/reader.js",
-    "westminster/content.json",
-    "westminster/scripture-proofs.json",
-    "westminster/study-notes.json",
-    "westminster/study-sources.json",
-    "westminster/pca-audit.json",
+    {
+      "source": "app/westminster/index.html",
+      "destination": "wcf/index.html"
+    },
+    {
+      "source": "app/westminster/reader.css",
+      "destination": "wcf/reader.css"
+    },
+    {
+      "source": "app/westminster/reader.js",
+      "destination": "wcf/reader.js"
+    },
+    {
+      "source": "history/westminster/content.json",
+      "destination": "wcf/content.json"
+    },
+    {
+      "source": "history/westminster/scripture-proofs.json",
+      "destination": "wcf/scripture-proofs.json"
+    },
+    {
+      "source": "history/westminster/study-notes.json",
+      "destination": "wcf/study-notes.json"
+    },
+    {
+      "source": "history/westminster/study-sources.json",
+      "destination": "wcf/study-sources.json"
+    },
+    {
+      "source": "history/westminster/pca-audit.json",
+      "destination": "wcf/pca-audit.json"
+    },
     "wsc/index.html",
     "wlc/index.html",
     "global-church/index.html",
-    "country-history/history.css",
-    "country-history/controller.js",
-    "country-history/reading.css",
-    "us-denominations/index.html",
-    "us-denominations/affiliation.css",
-    "us-denominations/controller.js",
-    "us-denominations/view.js",
-    "us-denominations/public-data.js",
-    "prayer-globe/index.html",
-    "prayer-globe/globe.css",
-    "prayer-globe/model.js",
-    "prayer-globe/globe.js",
-    "prayer-globe/controller.js",
-    "prayer-globe/public-data.js"
+    {
+      "source": "app/country-history/history.css",
+      "destination": "country-history/history.css"
+    },
+    {
+      "source": "app/country-history/controller.js",
+      "destination": "country-history/controller.js"
+    },
+    {
+      "source": "app/country-history/reading.css",
+      "destination": "country-history/reading.css"
+    },
+    {
+      "source": "app/us-denominations/index.html",
+      "destination": "us-denominations/index.html"
+    },
+    {
+      "source": "app/us-denominations/affiliation.css",
+      "destination": "us-denominations/affiliation.css"
+    },
+    {
+      "source": "app/us-denominations/controller.js",
+      "destination": "us-denominations/controller.js"
+    },
+    {
+      "source": "app/us-denominations/view.js",
+      "destination": "us-denominations/view.js"
+    },
+    {
+      "source": "app/us-denominations/public-data.js",
+      "destination": "us-denominations/public-data.js"
+    },
+    {
+      "source": "app/prayer-globe/index.html",
+      "destination": "prayer-globe/index.html"
+    },
+    {
+      "source": "app/prayer-globe/globe.css",
+      "destination": "prayer-globe/globe.css"
+    },
+    {
+      "source": "app/prayer-globe/model.js",
+      "destination": "prayer-globe/model.js"
+    },
+    {
+      "source": "app/prayer-globe/globe.js",
+      "destination": "prayer-globe/globe.js"
+    },
+    {
+      "source": "app/prayer-globe/controller.js",
+      "destination": "prayer-globe/controller.js"
+    },
+    {
+      "source": "app/prayer-globe/public-data.js",
+      "destination": "prayer-globe/public-data.js"
+    }
   ],
   "pages": [
     {
@@ -125,6 +254,7 @@
   "countryHistories": [
     {
       "id": "china-history",
+      "source": "history/countries/china",
       "readingChapters": true,
       "roster": {"prefix": "H", "count": 54},
       "outline": "CHN",
@@ -140,6 +270,7 @@
     },
     {
       "id": "cambodia-history",
+      "source": "history/countries/cambodia",
       "roster": {"prefix": "KH", "count": 57},
       "outline": "KHM",
       "title": "Cambodia",
@@ -157,6 +288,7 @@
     },
     {
       "id": "thailand-history",
+      "source": "history/countries/thailand",
       "roster": {"prefix": "H", "count": 50},
       "outline": "THA",
       "title": "Thailand",

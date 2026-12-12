@@ -1,0 +1,14 @@
+[
+  {
+    "path": "pink",
+    "source": "caltseng/churchtree",
+    "revision": "395a6d4b0b4d61abc7c37c760a6915833f2ea1c6",
+    "sourcePath": "prototypes/pink-foundation"
+  },
+  {
+    "path": "missions",
+    "source": "caltseng/caleb_tseng_home",
+    "revision": "4fcee0594fef0f1f8202343ea412e28ac435511d",
+    "sourcePath": "missions.html"
+  }
+]

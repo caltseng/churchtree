@@ -2,14 +2,14 @@
 
 Main Branch is a growing collection of explorations in Christian living and
 learning through history, foundational texts, music and data. The project began as ChurchTree; the public site is **Main Branch** at
-**main-branch.com**. It is a static website, with no application server, database,
-or login required.
+**main-branch.com**. GitHub Pages serves the frontend; a Go service delivers
+selected content on demand. No database or login is required.
 
 ## What's here
 
 | Page | Route | Current experience |
 | --- | --- | --- |
-| Home | `/` | Tile-based inventory of the available explorations |
+| Home | `/` | Draggable rabbit-trail cards with inline details and direct exploration links |
 | Prayer globe | `/prayer-globe/` | Spinning, zoomable globe of the 20 most populous countries and their largest cities; sourced briefings in World overview or Christian prayer mode ([maintainer notes](docs/prayer-globe.md)) |
 | Word Made Fire | `/word-made-fire/` | Black-and-orange song catalog, combined Bible-reference/style filters, one shared audio player and Suno source links |
 | Church History | `/church-history/` | Connected branch overview, compact lineage, vertical and horizontal timelines, search, sourced profiles, ancestry and successor navigation |
@@ -26,21 +26,35 @@ or login required.
 The home card **The global church** opens the country chooser. Existing country
 links and fragments remain country-specific.
 
+The homepage is generated from `app/templates/home.html` and `site.config.json`.
+Approved card copy and colors live in `app/home/home-cards.cjs`; illustrations,
+inline hover/focus/tap expansion and optional dragging live in
+`app/home/rabbit-trails.js` and `app/home/rabbit-trails.css`. Mix and tidy controls
+rearrange the board; the random picker opens a card in place. Reduced motion
+follows the OS preference. Without JavaScript, the manifest's destinations remain
+available as ordinary links.
+Card expansion takes about 220 ms with no delayed text reveal. Size measurements
+are cached between openings and refreshed after viewport/board resizing or font loading.
+Run `npm run test:home` after `npm run build` and `npm run build:server`. The
+responsive checks include 44 × 44 CSS pixel touch targets, an 11px text floor,
+and no Google Fonts requests at 360px. The suite also runs in `npm test` and
+the deployment workflow.
+
 The **Word Made Fire** home card opens a standalone-feeling black-and-orange
 subsite with its own fixed theme. Song links and the Listen and About fragments
 work without JavaScript. Filters match confirmed references only. One shared
 player streams songs on request without autoplay, with MP3 and Suno fallback links.
-Its source is `templates/word-made-fire.html`, styles are
-`word-made-fire/style.css`, and `word-made-fire/build.cjs` generates its page.
+Its source is `app/templates/word-made-fire.html`, styles are
+`app/word-made-fire/style.css`, and `app/word-made-fire/build.cjs` generates its page.
 See [catalog editing and source notes](docs/word-made-fire-catalog.md) to add songs,
 correct metadata or update artwork, and the
 [video production guide](docs/word-made-fire-video-production.md) for sample-first
 music and lyric videos. Published images are precomputed 256px/WebP
-derivatives tracked in `assets/word-made-fire/optimized/`; home and Word Made Fire
+derivatives tracked in `static/assets/word-made-fire/optimized/`; home and Word Made Fire
 each stay within 150 KB of images before scrolling.
 
 The reader hosts the historical 1647 English text in Schaff's 1919 edition, with
-specified exclusions and spelling conventions; see the [source/licensing memo](docs/westminster-content-sources.md).
+specified exclusions and spelling conventions; see the [source/licensing memo](research/westminster/content-sources.md).
 Research plans and incomplete study notes are not published scholarly commentary.
 
 The history explorer opens on the vertical timeline. Choose Compact lineage for
@@ -51,14 +65,21 @@ in a mobile reading sheet or a resizable desktop panel. The Catholic Church's
 
 ## Design prototypes
 
+The selected Pink site and the existing missions profile are published as
+unlisted standalone sites; see [publication scope and source provenance](static/standalone/README.md).
+They are not part of Main Branch's discovery navigation or search.
+
 The standalone Pink Foundation concepts live on the
 [`codex/pink-foundation-prototype`](https://github.com/caltseng/churchtree/tree/codex/pink-foundation-prototype/prototypes/pink-foundation)
 branch. They are not part of the Main Branch build.
 
 ## Run and test
 
-Use Node.js 20 or newer. CI uses Node 24 on **Ubuntu 24.04**, pinned because the
-current Playwright version does not support the newer `ubuntu-latest` image.
+Use Node.js 20 or newer and Go 1.24 or newer. Go must be available on `PATH` for
+`npm run build:server`, `npm test` and `npm run ci`; `npm test` builds the Go
+server before its test suites run. `npm run build` only builds the site. CI uses
+Node 24 on **Ubuntu 24.04**, pinned because the current Playwright version does
+not support the newer `ubuntu-latest` image.
 
 ```sh
 npm ci
@@ -67,9 +88,14 @@ npm run build
 npm run serve
 ```
 
-Open **http://127.0.0.1:4173/**. The server serves the generated `dist/` website.
-Rebuild after editing source files. D3 currently loads from d3js.org, so the explorer
-needs access to that CDN. The home page and reader have no D3 dependency.
+Open **http://127.0.0.1:8080/**. The Go server serves `dist/` and the generated
+content release in `.tmp/content/`. The service keeps its existing `:PORT`
+listener by default (`PORT=8080` when unset). Automated browser tests set
+`LISTEN_HOST=127.0.0.1` and `PORT=0`; their startup check verifies the Go
+listener's reported socket address is loopback-only. This is limited to the
+local test server and does not change firewall settings. Rebuild after editing
+source files. D3 currently loads from d3js.org, so the explorer needs access to
+that CDN. The home page and reader have no D3 dependency.
 
 For the same checks used in GitHub Actions:
 
@@ -95,16 +121,27 @@ not speedups.
 Word Made Fire player/filter journeys, layout smokes and motion fallbacks run in
 `npm run test:fire`, part of `npm test`; they use local media fixtures.
 `npm run test:fire-real-media` opts into live GCS playback. CI timing limits live
-in [`scripts/ci-budget.cjs`](scripts/ci-budget.cjs).
+in [`app/scripts/ci-budget.cjs`](app/scripts/ci-budget.cjs).
 
 `npm run ci` builds the artifact, checks syntax, validates data and asset
 references, and runs the browser suites. See [user scenarios](docs/user-scenarios.md)
 for manual steps, expected behavior and automated coverage.
 
-Page builders share `scripts/page-shell.cjs` for head metadata, branded headers,
+Page builders share `app/scripts/page-shell.cjs` for head metadata, branded headers,
 footers, skip links and SHA-256-versioned local asset URLs. Keep the Main Branch
 lockup there and page-specific controls in each template. Word Made Fire uses the
 shared helpers with its own identity, without the Main Branch lockup.
+
+## Agent tooling
+
+`AGENTS.md` is the shared source for repository working rules. Reusable task
+workflows live in `.agents/skills/<name>/SKILL.md`, using the open Agent Skills
+format supported by both Codex and GitHub Copilot. Keep shared requirements and
+project commands in these common files; use provider-specific configuration
+only for behavior that actually depends on that provider. Neither Codex-specific
+setup nor commands are required for ordinary repository work. See the
+[Codex instructions guide](https://developers.openai.com/codex/guides/agents-md)
+and [GitHub Copilot agent skills guide](https://docs.github.com/copilot/concepts/customizations/agent-skills).
 
 ## Delivery and hosting
 
@@ -115,10 +152,13 @@ Follow [AGENTS.md](AGENTS.md) and preserve other chats' unrelated working files.
 - The active GitHub `main` ruleset requires a PR and the **Build and test** check.
   It blocks force pushes and has no bypass actors.
 - PRs are checked but do not publish. Main builds publish only after all checks pass.
-- The deployment uploads exactly `dist/`, not the repository or a local server.
-- Passing trusted same-repository PRs can merge automatically for now. The automation
-  honors branch rules; it does not merge arbitrary public-fork PRs or drafts. Set
-  repository variable `MAIN_BRANCH_AUTOMERGE=false` to pause it.
+- Pages receives `dist/`; the matching Go service is deployed separately.
+- Trusted same-repository PRs do not merge on publication. After the latest
+  `Site checks and deployment` run succeeds for the PR's current head, its author can
+  comment `/merge` to request a merge. GitHub branch rules still apply: required checks
+  must pass and review conversations must be resolved; the current ruleset requires no
+  approving reviewers. Drafts and fork PRs are not merged. Set repository variable
+  `MAIN_BRANCH_AUTOMERGE=false` to disable these requests.
 - GitHub Pages serves `main-branch.com` through GitHub Actions; see the
   [deployment guide](docs/deployment.md#domain-and-dns).
   Fortinet "Newly Registered Domain" blocks are a known issue
@@ -130,18 +170,21 @@ workflow templates alone. Passing CI, merging and production deployment are dist
 
 ## Data and historical coverage
 
-Canonical denomination JSON and research notes live under `data/sets/<set>/`;
-shared evidence lives under `data/common/`. The current baseline has
-94 nodes across 20 sets. It is **not exhaustive**. Read the
-[open data gaps](docs/data-gaps.md) and
+History content is grouped under `history/`: denomination graph JSON lives in
+`history/denominations/`, country chronologies in `history/countries/`,
+Westminster texts in `history/westminster/`, and survey inputs in
+`history/us-denominations/`. Research notes and audit packets live separately
+under `research/`. The current Church History baseline has 94 nodes across 20
+sets. It is **not exhaustive**. Read the
+[open data gaps](research/denominations/data-gaps.md) and
 [historical coverage standard](docs/spec/historical-coverage-standard.md) before
 adding records. Resolved citations do not prove historical accuracy.
 
-Country editorial inputs are separate `*-history/data.cjs` files; their research
+Country editorial inputs are in `history/countries/<country>/`; their research
 packets and held crosswalks stay outside the public artifact and denomination
 catalog. Research packets and gap registers:
-[China](docs/research/china/README.md), [Cambodia](docs/research/cambodia/README.md)
-and [Thailand](docs/research/thailand/README.md).
+[China](research/countries/china/README.md), [Cambodia](research/countries/cambodia/README.md)
+and [Thailand](research/countries/thailand/README.md).
 These introductory selections are not exhaustive histories or independent
 scholarly approval. Contemporary vulnerable rosters and copied media are excluded.
 Use the [country research skill](.agents/skills/country-church-history/SKILL.md)
@@ -151,8 +194,8 @@ for further research.
 ## Design language and identity
 
 **Woodland solid** is the side-graft mark, with fixed bark `#9B7555`, leaf
-`#6E9D50` and straw `#D6B579` colors. Shared lockups use `shared/brand.css` and canonical
-SVGs under `assets/brand/logos/`. **Site menu → Settings → Appearance** selects
+`#6E9D50` and straw `#D6B579` colors. Shared lockups use `app/shared/brand.css` and canonical
+SVGs under `static/assets/brand/logos/`. **Site menu → Settings → Appearance** selects
 Parchment (default), Slate or Ink across pages. Interface palettes are separate
 from logo colors; see the [design-language contract](docs/design-language.md).
 

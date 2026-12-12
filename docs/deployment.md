@@ -2,12 +2,42 @@
 
 ## Architecture
 
-GitHub Pages hosts the static site; its publishing source is **GitHub Actions**,
-not Deploy from a branch. There is no application backend. See
-[`.github/workflows/site.yml`](../.github/workflows/site.yml) for the build, test and
-deploy jobs: PR builds never deploy, and only a passing main build publishes `dist/`.
-Timing limits live in [`scripts/ci-budget.cjs`](../scripts/ci-budget.cjs). Do not change
-the pinned runner or browser versions without a passing hosted run.
+GitHub Pages hosts the frontend at `main-branch.com`; Google Cloud Run serves
+individual profiles, citations, search results, Westminster readings and the
+Prayer Globe data (the globe page itself stays on Pages, with a bundled fallback).
+GitHub Actions is the Pages publishing source. PRs run checks without deploying.
+See [`.github/workflows/site.yml`](../.github/workflows/site.yml) and
+[`plans/progressive-content-delivery.md`](../plans/progressive-content-delivery.md).
+
+The workflow builds the tested commit's public content into a Go image and
+deploys a Cloud Run revision tagged `r-` plus the first 20 commit characters.
+It verifies the release ID, citations, reader and CORS before publishing the
+matching Pages artifact. Each frontend references its own tagged revision, so
+older open pages and Pages rollbacks continue to use matching content. Do not
+retarget an existing tag. Monitor Cloud Run tag/revision quotas and retain tags
+needed for supported rollback and cached pages. The API accepts browser origins
+`https://main-branch.com` and `https://www.main-branch.com`; it serves public
+content only. Pages reader shells require JavaScript, with a link to the
+server-hosted reader as the no-JavaScript fallback. That link opens the first
+chapter or question; subsequent navigation works without JavaScript.
+
+The billing-enabled project `main-branch-stage-fd4da059` has separate staging
+and production services, build identities, runtime identities, image
+repositories and build buckets. The immutable project ID retains its original
+staging name. IAM, quotas and billing are shared at project level; these are not
+separate security projects. Workload identity federation restricts production
+deployment to the protected main workflow and environment. A manual workflow
+dispatch on a non-main branch tests the staging service without publishing
+Pages. Build-source and build-log buckets expire objects after 30 days.
+
+Cloud Run, Cloud Build, image storage and network transfer can incur charges;
+budget alerts do not cap them. Services scale to zero between requests.
+The experimental Firebase Hosting sites are not used for production routing.
+Do not change the existing DNS or Word Made Fire forward for this architecture.
+
+`npm run build`, `npm run build:server` and `npm run test:backend` prepare and
+check a local release. The container includes only the built site, reader
+pages and public API release, not the validation bundle or research inputs.
 
 ## Live GitHub policy
 
@@ -21,10 +51,14 @@ Its checked-in template is `.github/rulesets/main.json`:
   and the branch rules remain mandatory; do not conflate this with a human review.
 
 A JSON file alone does not enforce rules. Verify the GitHub ruleset's active state.
-Repository auto-merge is enabled. `.github/workflows/auto-merge.yml` merges passing,
-trusted same-repository non-draft PRs at the exact tested head through the normal
-merge API, without checking out PR code, then dispatches the main workflow. Set
-repository variable `MAIN_BRANCH_AUTOMERGE=false` to pause it.
+`.github/workflows/auto-merge.yml` does not merge a PR when it is published or when
+checks finish. After the latest `Site checks and deployment` run succeeds for the
+current PR head, the trusted PR author can comment `/merge` to request a merge. The
+normal merge API still enforces active branch rules: required checks must pass and
+review conversations must be resolved; the current ruleset requires no approving
+reviewers. The workflow rechecks the exact head, does not check out PR code, and
+dispatches the main workflow after a successful merge. Set repository variable
+`MAIN_BRANCH_AUTOMERGE=false` to disable merge requests.
 
 ## Contributor/release sequence
 
@@ -79,6 +113,10 @@ rating review or an administrator exception. See [#46](https://github.com/caltse
 ## Recovering from a bad release
 
 Do not force-push main or disable the check. Revert the offending change on a topic
-branch, run CI and merge the repair through the same policy. A failing build never
-replaces the last successful Pages artifact. A content/behavior error that passes
-existing tests requires a regression scenario and repair, not merely another retry.
+branch, run CI and merge the repair through the same policy. A failing build or
+backend smoke test never replaces the last successful Pages artifact. A retained,
+previously tested Pages artifact can be redeployed while its matching Cloud Run
+tag is still present; artifact retention is limited. Otherwise revert the change
+through a checked PR and let its matching backend and Pages build deploy.
+Never retarget an existing tag. A content or behavior error that passes existing tests
+requires a regression scenario and repair, not merely another retry.

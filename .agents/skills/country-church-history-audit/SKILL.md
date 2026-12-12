@@ -92,7 +92,7 @@ Use the existing packet plus a concise `audit.md` (or its existing equivalent):
 scope/exposure declaration; retained independent Q/answer/evidence baseline;
 exact before/after record and public crosswalk; prioritized findings and repairs;
 post-remediation assessment and precise outstanding questions. See
-[the applied China audit](../../../docs/research/china/audit.md) for a worked
+[the applied China audit](../../../research/countries/china/audit.md) for a worked
 case, including failed source access and sources that disagree with themselves.
 The example's historical boundaries and residual gaps are not a country template.
 
