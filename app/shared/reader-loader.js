@@ -18,15 +18,10 @@
   async function load() {
     status.textContent = 'Loading reading…';
     try {
-      const { origin, release } = window.MAIN_BRANCH_CONTENT;
-      if (origin === null) throw new Error('Content service is not configured.');
-      const response = await fetch(`${origin}/api/v1/${encodeURIComponent(release)}/readers/${kind}/${number}`);
-      if (!response.ok)
-        throw new Error(
-          response.status === 409
-            ? 'This version is no longer available. Reload the page.'
-            : 'Unable to load this reading.',
-        );
+      const response = await window.ContentClient.fetchContent(
+        `readers/${kind}/${number}`,
+        'Unable to load this reading.',
+      );
       if (!response.headers.get('Content-Type')?.startsWith('text/html')) throw new Error('Invalid reading response.');
       const html = await response.text();
       document.open();

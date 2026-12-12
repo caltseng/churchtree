@@ -32,9 +32,10 @@ profile with links back to the claims they support.
 GitHub Pages serves the page itself, including the static no-JavaScript briefings.
 The interactive globe fetches its data from the Go content service at
 `/api/v1/<release>/prayer-globe` on the tagged Cloud Run revision for that release
-(the same origin used by profiles and readers; same-origin in local tests). If the
-request fails, times out after 8 seconds, or returns malformed data, the page loads
-the bundled `public-data.js` instead. The source in use is exposed as
+through the same content client used by the explorer and readers (same-origin in
+local tests). If the service isn't configured, the request fails or times out after
+8 seconds, or the response is malformed, the page loads the bundled `public-data.js`
+instead. The source in use is exposed as
 `data-globe-data="service|bundled|unavailable"` on the `<html>` element.
 
 ## Roster

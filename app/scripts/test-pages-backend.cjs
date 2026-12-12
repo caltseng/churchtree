@@ -20,10 +20,11 @@ async function run() {
   try {
     await browserTest(root, async ({ browser, base: apiOrigin }) => {
       const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+      let origin = apiOrigin;
       await page.route(/\/shared\/backend-config\.js(?:\?.*)?$/, (route) =>
         route.fulfill({
           contentType: 'application/javascript',
-          body: `window.MAIN_BRANCH_CONTENT = ${JSON.stringify({ release, origin: apiOrigin })};`,
+          body: `window.MAIN_BRANCH_CONTENT = ${JSON.stringify({ release, origin })};`,
         }),
       );
       await page.goto(siteOrigin + '/church-history/');
@@ -55,6 +56,20 @@ async function run() {
       await page.unroute(/\/readers\/wcf\/2$/);
       await page.getByRole('button', { name: 'Retry' }).click();
       await page.locator('#chapter-2').waitFor();
+
+      origin = null;
+      const requests = [];
+      page.on('request', (request) => {
+        if (new URL(request.url()).pathname.includes('/api/')) requests.push(request.url());
+      });
+      for (const [url, selector] of [
+        ['/church-history/', '#graph'],
+        ['/wcf/', '#reader-status'],
+      ]) {
+        await page.goto(siteOrigin + url);
+        await page.locator(selector).filter({ hasText: 'Content service is not configured.' }).waitFor();
+      }
+      assert.deepEqual(requests, [], 'An unconfigured page does not request content');
       await page.close();
       console.log('Pages and cross-origin backend: search, citations, readers and retry passed');
     });

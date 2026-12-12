@@ -290,7 +290,7 @@ async function dataSource(browser, base) {
   await context.close();
 
   const offline = await browser.newContext({ viewport: { width: 1280, height: 900 } });
-  await offline.route('**/api/v1/*/prayer-globe', (route) => route.abort());
+  await offline.route(/\/api\/v1\/[^/]+\/prayer-globe$/, (route) => route.abort());
   const fallback = await open(offline, base + '/prayer-globe/#lagos', []);
   assert.equal(
     await fallback.evaluate(() => document.documentElement.dataset.globeData),

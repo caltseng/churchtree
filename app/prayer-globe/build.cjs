@@ -360,7 +360,7 @@ function build() {
     canonical: `https://${shell.domain}/prayer-globe/`,
   })}
 <link rel="stylesheet" href="globe.css">
-<script defer src="../shared/backend-config.js"></script><script defer src="model.js"></script><script defer src="globe.js"></script><script defer src="controller.js"></script>
+<script defer src="../shared/backend-config.js"></script><script defer src="../shared/content-client.js"></script><script defer src="model.js"></script><script defer src="globe.js"></script><script defer src="controller.js"></script>
 </head><body data-mode="prayer">${shell.header({
     className: 'site-header',
     tagline: true,
@@ -421,7 +421,7 @@ ${profiles}
       bundle +
       ';\n',
   );
-  // Served by the Go content service at /api/v1/<release>/prayer-globe.
+  // Served by the Go content service as the release's prayer-globe resource.
   const contentDir = path.resolve(__dirname, '../../.tmp/content');
   fs.mkdirSync(contentDir, { recursive: true });
   fs.writeFileSync(path.join(contentDir, 'prayer-globe.json'), bundle);
