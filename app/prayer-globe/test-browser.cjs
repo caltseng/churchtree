@@ -74,11 +74,15 @@ async function desktop(browser, base) {
   await page.waitForURL(/#lagos$/);
   assert.match(await visibleText(page), /Largest city of Nigeria/i);
 
-  const sourceMarker = page.locator('#lagos .source-note-link').first();
+  const sourceMarker = page.locator('#lagos .cite a').first();
   const sourceId = (await sourceMarker.getAttribute('href')).slice(1);
+  const sourceDetails = page.locator(`#lagos .source-list a[id="${sourceId}"]`);
+  assert.equal(await sourceDetails.count(), 1);
+  const sourceTitle = await sourceDetails.innerText();
+  assert(sourceTitle.trim());
+  assert(await page.locator('#lagos .cite').first().getByRole('link', { name: sourceTitle, exact: true }).isVisible());
   await sourceMarker.click();
   await page.waitForURL(new RegExp('#' + sourceId + '$'));
-  const sourceDetails = page.locator(`#${sourceId}`);
   assert(await sourceDetails.isVisible(), 'A claim citation opens its source details');
   const researchDetails = page.locator('#lagos .profile-research');
   if (!(await researchDetails.evaluate((details) => details.open)))
@@ -104,8 +108,8 @@ async function desktop(browser, base) {
   await page.waitForFunction(() => !window.prayerGlobeView.isAnimating());
   const viewBefore = await viewOf(page);
   const sourcesBefore = await page
-    .locator('article.is-selected .profile-section:not(.prayer-only) .cite a:not(.source-note-link)')
-    .evaluateAll((a) => a.map((x) => x.href));
+    .locator('article.is-selected .profile-section:not(.prayer-only) .cite a')
+    .evaluateAll((a) => a.map((x) => x.getAttribute('href')));
   const overview = page.getByRole('button', { name: 'World overview' });
   await overview.click();
   assert.equal(await overview.getAttribute('aria-pressed'), 'true');
@@ -130,8 +134,8 @@ async function desktop(browser, base) {
   assert.match(overviewText, /Place context[\s\S]*Key concerns[\s\S]*Research notes and sources/);
   assert.deepEqual(
     await page
-      .locator('article.is-selected .profile-section:not(.prayer-only) .cite a:not(.source-note-link)')
-      .evaluateAll((a) => a.map((x) => x.href)),
+      .locator('article.is-selected .profile-section:not(.prayer-only) .cite a')
+      .evaluateAll((a) => a.map((x) => x.getAttribute('href'))),
     sourcesBefore,
     'Shared citations agree across modes',
   );
@@ -276,6 +280,7 @@ async function noScript(browser, base) {
   await page.waitForURL(new RegExp('#' + sourceId + '$'));
   const source = page.locator(`#${sourceId}`);
   assert(await source.isVisible(), 'No-JS citations navigate to the bottom source details');
+  assert.match(await source.getAttribute('href'), /^https?:\/\//);
   const researchDetails = page.locator('#cairo .profile-research');
   await researchDetails.locator(':scope > summary').click();
   const claimId = (await researchDetails.locator('.source-locators a[href^="#"]').first().getAttribute('href')).slice(

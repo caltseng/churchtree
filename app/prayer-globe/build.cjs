@@ -37,38 +37,37 @@ function countryContextClaimId(profileId, measureId) {
   return `country_context_${profileId}_${measureId}`;
 }
 
-function citations(refs, ctx, sourceNumbers, profileId, label = 'Source') {
+function citations(refs, sourceNumbers, profileId) {
   if (!refs || !refs.length) return '';
-  const links = refs.map((ref) => {
-    const source = ctx.sources.get(ref.sourceId);
-    const number = sourceNumbers.get(source.id);
-    return `<span><a href="${esc(source.url)}" aria-label="${esc(source.title)}">${esc(source.publisher)}</a> <a class="source-note-link" href="#${esc(sourceDetailId(profileId, source.id))}" aria-label="Citation details for ${esc(source.title)}">[${number}]</a></span>`;
+  const links = refs.map(({ sourceId }) => {
+    const id = esc(sourceDetailId(profileId, sourceId));
+    return `<a class="source-note-link" href="#${id}" aria-labelledby="${id}">[${sourceNumbers.get(sourceId)}]</a>`;
   });
-  return `<p class="cite">${esc(refs.length > 1 ? label + 's' : label)}: ${links.join('; ')}</p>`;
+  return `<p class="cite">${refs.length > 1 ? 'Sources' : 'Source'}: ${links.join('; ')}</p>`;
 }
 
 function scopeTag(scope) {
   return scope === 'country-context' ? '<span class="scope-tag">Country context</span>' : '';
 }
 
-function renderItem(item, ctx, sourceNumbers, profileId) {
+function renderItem(item, sourceNumbers, profileId) {
   const dated =
     item.category === 'current'
       ? `<p class="freshness" data-event-date="${esc(item.eventDate)}">Reported ${esc(model.formatDate(item.eventDate))}</p>`
       : item.referenceYear
         ? `<p class="freshness background">Background · ${esc(item.referenceYear)}</p>`
         : '';
-  return `<div class="briefing-item" id="${esc(item.id)}" tabindex="-1" data-category="${esc(item.category)}"><h4>${esc(item.title)}${scopeTag(item.scope)}</h4>${dated}<p>${esc(item.summary)}</p>${citations(item.sources, ctx, sourceNumbers, profileId)}</div>`;
+  return `<div class="briefing-item" id="${esc(item.id)}" tabindex="-1" data-category="${esc(item.category)}"><h4>${esc(item.title)}${scopeTag(item.scope)}</h4>${dated}<p>${esc(item.summary)}</p>${citations(item.sources, sourceNumbers, profileId)}</div>`;
 }
 
-function renderMeasure(measure, ctx, sourceNumbers, profileId, claimId = measure.id) {
+function renderMeasure(measure, sourceNumbers, profileId, claimId = measure.id) {
   const value = model.formatMeasure(measure);
   const meta = [measure.denominator, measure.geography, measure.year].filter(Boolean).map(esc).join(' · ');
-  return `<li class="measure" id="${esc(claimId)}" tabindex="-1" data-status="${esc(measure.status)}" data-category="${esc(measure.category)}"><span class="measure-label">${esc(model.measureLabel(measure.category))}${scopeTag(measure.scope)}</span> <strong class="measure-value">${esc(value)}</strong>${measure.status === 'unavailable' ? ' <span class="measure-meta">Not established; not zero.</span>' : ` <span class="measure-meta">${meta}</span>`}${citations(measure.sources, ctx, sourceNumbers, profileId)}</li>`;
+  return `<li class="measure" id="${esc(claimId)}" tabindex="-1" data-status="${esc(measure.status)}" data-category="${esc(measure.category)}"><span class="measure-label">${esc(model.measureLabel(measure.category))}${scopeTag(measure.scope)}</span> <strong class="measure-value">${esc(value)}</strong>${measure.status === 'unavailable' ? ' <span class="measure-meta">Not established; not zero.</span>' : ` <span class="measure-meta">${meta}</span>`}${citations(measure.sources, sourceNumbers, profileId)}</li>`;
 }
 
-function renderMeasures(measures, ctx, sourceNumbers, profileId, claimIdFor = (measure) => measure.id) {
-  return `<ul class="measures">${measures.map((measure) => renderMeasure(measure, ctx, sourceNumbers, profileId, claimIdFor(measure))).join('')}</ul>`;
+function renderMeasures(measures, sourceNumbers, profileId, claimIdFor = (measure) => measure.id) {
+  return `<ul class="measures">${measures.map((measure) => renderMeasure(measure, sourceNumbers, profileId, claimIdFor(measure))).join('')}</ul>`;
 }
 
 function renderProfile(place, type, ctx) {
@@ -183,7 +182,8 @@ function renderProfile(place, type, ctx) {
       const license = source.license
         ? ` License: <a href="${licenseUrls[source.license] || esc(source.url)}">${esc(source.license)}</a>.`
         : '';
-      return `<li${visibility} id="${esc(sourceDetailId(place.id, source.id))}" tabindex="-1"><a href="${esc(source.url)}" aria-label="${esc(source.title)}">${esc(source.title)}</a>. ${esc(source.publisher)}${source.published ? ', ' + esc(model.formatDate(source.published)) : ''}.${license}</li>`;
+      const id = esc(sourceDetailId(place.id, source.id));
+      return `<li${visibility}><a id="${id}" href="${esc(source.url)}">${esc(source.title)}</a>. ${esc(source.publisher)}${source.published ? ', ' + esc(model.formatDate(source.published)) : ''}.${license}</li>`;
     })
     .join('');
   const sourceLocators = usedSources
@@ -201,18 +201,17 @@ function renderProfile(place, type, ctx) {
     .join('');
   const church =
     '<p class="caveat">Statistics use publisher-defined categories.</p>' +
-    (profile.measures.length ? renderMeasures(profile.measures, ctx, sourceNumbers, place.id) : '') +
+    (profile.measures.length ? renderMeasures(profile.measures, sourceNumbers, place.id) : '') +
     (countryMeasures.length
       ? `<details class="country-context-measures"><summary>Country context: ${esc(country.name)} figures</summary>${renderMeasures(
           countryMeasures.map((m) => ({ ...m, scope: 'country-context' })),
-          ctx,
           sourceNumbers,
           place.id,
           (measure) => countryContextClaimId(place.id, measure.id),
         )}</details>`
       : '') +
     byCategory('church')
-      .map((item) => renderItem(item, ctx, sourceNumbers, place.id))
+      .map((item) => renderItem(item, sourceNumbers, place.id))
       .join('');
   const focuses = items
     .map((item) => `<li><a href="#${esc(item.id)}">${esc(item.title)}</a>: ${esc(item.prayerFocus)}</li>`)
@@ -223,10 +222,10 @@ function renderProfile(place, type, ctx) {
 <p class="profile-dates">Researched ${esc(model.formatDate(profile.researchedOn))} · <span class="review-state" data-reviewed="${esc(profile.reviewedOn)}">Last reviewed ${esc(model.formatDate(profile.reviewedOn))}</span></p></header>
 ${section(
   'context',
-  `<p class="population" id="${id}-population" tabindex="-1">${esc(populationText)}</p>${citations([{ sourceId: populationSource }], ctx, sourceNumbers, place.id)}<p id="${id}-context-summary" tabindex="-1">${esc(profile.context.summary)}</p>${citations(profile.context.sources, ctx, sourceNumbers, place.id)}${byCategory(
+  `<p class="population" id="${id}-population" tabindex="-1">${esc(populationText)}</p>${citations([{ sourceId: populationSource }], sourceNumbers, place.id)}<p id="${id}-context-summary" tabindex="-1">${esc(profile.context.summary)}</p>${citations(profile.context.sources, sourceNumbers, place.id)}${byCategory(
     'fact',
   )
-    .map((item) => renderItem(item, ctx, sourceNumbers, place.id))
+    .map((item) => renderItem(item, sourceNumbers, place.id))
     .join('')}`,
 )}
 ${section('church', church, 'prayer-only')}
@@ -234,13 +233,13 @@ ${section(
   'current',
   recentNote +
     byCategory('current')
-      .map((item) => renderItem(item, ctx, sourceNumbers, place.id))
+      .map((item) => renderItem(item, sourceNumbers, place.id))
       .join(''),
 )}
 ${section(
   'concerns',
   byCategory('society', 'freedom')
-    .map((item) => renderItem(item, ctx, sourceNumbers, place.id))
+    .map((item) => renderItem(item, sourceNumbers, place.id))
     .join('') || '<p class="empty-state">No additional concerns are listed beyond the developments above.</p>',
 )}
 ${section('focus', `<ul class="focus-list">${focuses}</ul>`, 'prayer-only')}

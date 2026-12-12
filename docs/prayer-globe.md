@@ -10,22 +10,23 @@ each country's largest city, with sourced briefings in two modes:
 
 The globe is a dependency-free orthographic canvas renderer (`app/prayer-globe/globe.js`).
 Every briefing is also rendered as static HTML, so the list, direct links and all
-citations work without JavaScript or canvas support. Claims retain compact publisher
-links and numbered in-profile references; full source locators, measure methodology,
+citations work without JavaScript or canvas support. Each numbered citation links to
+its exact source entry and takes its accessible name from the source title. Publisher
+credits and external URLs are listed there; full source locators, measure methodology,
 detailed category definitions and supporting notes are grouped at the bottom of each
 profile with links back to the claims they support.
 
 ## Files
 
-| File | Role |
-| --- | --- |
-| `app/prayer-globe/places.json` | Roster: countries, largest cities, UN codes, coordinates, aliases and the selection rule |
-| `app/prayer-globe/world-110m.json` | Natural Earth 1:110m Admin 0 v5.1.2 boundaries, reduced (public domain) |
-| `app/prayer-globe/briefings/*.json` | Researched batches: sources, profiles, measures, items, coverage notes |
-| `app/prayer-globe/data.cjs` | Loader and validator (`node app/prayer-globe/validate.cjs`) |
-| `app/prayer-globe/model.js` | Shared freshness, formatting, search and URL-state rules |
-| `app/prayer-globe/build.cjs` | Generates the `/prayer-globe/` route, its fallback bundle (`public-data.js`) and the service copy (`.tmp/content/prayer-globe.json`) |
-| `app/prayer-globe/test-data.cjs`, `test-browser.cjs` | `npm run test:prayer-globe` |
+| File                                                 | Role                                                                                                                                 |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `app/prayer-globe/places.json`                       | Roster: countries, largest cities, UN codes, coordinates, aliases and the selection rule                                             |
+| `app/prayer-globe/world-110m.json`                   | Natural Earth 1:110m Admin 0 v5.1.2 boundaries, reduced (public domain)                                                              |
+| `app/prayer-globe/briefings/*.json`                  | Researched batches: sources, profiles, measures, items, coverage notes                                                               |
+| `app/prayer-globe/data.cjs`                          | Loader and validator (`node app/prayer-globe/validate.cjs`)                                                                          |
+| `app/prayer-globe/model.js`                          | Shared freshness, formatting, search and URL-state rules                                                                             |
+| `app/prayer-globe/build.cjs`                         | Generates the `/prayer-globe/` route, its fallback bundle (`public-data.js`) and the service copy (`.tmp/content/prayer-globe.json`) |
+| `app/prayer-globe/test-data.cjs`, `test-browser.cjs` | `npm run test:prayer-globe`                                                                                                          |
 
 ## Data delivery
 
@@ -53,13 +54,13 @@ validator can check the ranking. To refresh, download both files from
 
 Shared facts and their citations exist once. Each briefing item has a `category`:
 
-| Category | Shown in | Purpose |
-| --- | --- | --- |
-| `fact` | Both modes | Distinctive, interesting place fact |
-| `current` | Both modes | Dated development (`eventDate` required) |
-| `society` | Both modes | Civic, environmental, social or humanitarian concern |
-| `freedom` | Both modes | Neutral human-rights or religious-freedom reporting |
-| `church` | Christian prayer | Condition of Christians and churches |
+| Category  | Shown in         | Purpose                                              |
+| --------- | ---------------- | ---------------------------------------------------- |
+| `fact`    | Both modes       | Distinctive, interesting place fact                  |
+| `current` | Both modes       | Dated development (`eventDate` required)             |
+| `society` | Both modes       | Civic, environmental, social or humanitarian concern |
+| `freedom` | Both modes       | Neutral human-rights or religious-freedom reporting  |
+| `church`  | Christian prayer | Condition of Christians and churches                 |
 
 Every item also carries a `prayerFocus`, shown only in Christian prayer mode. The validator rejects devotional framing such as "pray for" or "prayer focus" in
 shared titles, summaries and context (factual phrases such as "prayer meetings" are
