@@ -153,9 +153,12 @@ Follow [AGENTS.md](AGENTS.md) and preserve other chats' unrelated working files.
   It blocks force pushes and has no bypass actors.
 - PRs are checked but do not publish. Main builds publish only after all checks pass.
 - Pages receives `dist/`; the matching Go service is deployed separately.
-- Passing trusted same-repository PRs can merge automatically for now. The automation
-  honors branch rules; it does not merge arbitrary public-fork PRs or drafts. Set
-  repository variable `MAIN_BRANCH_AUTOMERGE=false` to pause it.
+- Trusted same-repository PRs do not merge on publication. After the latest
+  `Site checks and deployment` run succeeds for the PR's current head, its author can
+  comment `/merge` to request a merge. GitHub branch rules still apply: required checks
+  must pass and review conversations must be resolved; the current ruleset requires no
+  approving reviewers. Drafts and fork PRs are not merged. Set repository variable
+  `MAIN_BRANCH_AUTOMERGE=false` to disable these requests.
 - GitHub Pages serves `main-branch.com` through GitHub Actions; see the
   [deployment guide](docs/deployment.md#domain-and-dns).
   Fortinet "Newly Registered Domain" blocks are a known issue
