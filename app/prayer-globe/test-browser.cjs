@@ -301,6 +301,26 @@ async function itemLinks(browser, base) {
   await context.close();
 }
 
+async function dataSource(browser, base) {
+  const errors = [];
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const page = await open(context, base + '/prayer-globe/#lagos', errors);
+  assert.equal(await page.evaluate(() => document.documentElement.dataset.globeData), 'service');
+  assert.deepEqual(errors, []);
+  await context.close();
+
+  const offline = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  await offline.route('**/api/v1/*/prayer-globe', (route) => route.abort());
+  const fallback = await open(offline, base + '/prayer-globe/#lagos', []);
+  assert.equal(
+    await fallback.evaluate(() => document.documentElement.dataset.globeData),
+    'bundled',
+    'The globe falls back to bundled data when the content service is unreachable',
+  );
+  assert.match(await visibleText(fallback), /Lagos/);
+  await offline.close();
+}
+
 async function home(browser, base) {
   const context = await browser.newContext();
   const page = await context.newPage();
@@ -323,6 +343,7 @@ browserTest(root, async ({ browser, base }) => {
     mobile(browser, base, { width: 844, height: 390 }),
     noScript(browser, base),
     itemLinks(browser, base),
+    dataSource(browser, base),
     home(browser, base),
   ]);
   console.log(`Prayer globe browser checks passed in ${((performance.now() - started) / 1000).toFixed(1)}s.`);

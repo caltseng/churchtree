@@ -14,6 +14,7 @@ WORKDIR /app
 COPY --from=server /main-branch /app/main-branch
 COPY --from=content /src/dist /app/dist
 COPY --from=content /src/.tmp/content/release.json /app/content/release.json
+COPY --from=content /src/.tmp/content/prayer-globe.json /app/content/prayer-globe.json
 COPY --from=content /src/.tmp/content/readers /app/content/readers
 ENV SITE_ROOT=/app/dist CONTENT_FILE=/app/content/release.json
 EXPOSE 8080

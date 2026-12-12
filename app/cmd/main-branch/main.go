@@ -29,6 +29,8 @@ type release struct {
 	Nodes  map[string]json.RawMessage `json:"nodes"`
 	Edges  map[string]json.RawMessage `json:"edges"`
 	Search []searchEntry              `json:"search"`
+	// PrayerGlobe is the Prayer Globe navigation and geometry bundle, loaded from a sibling file.
+	PrayerGlobe json.RawMessage `json:"-"`
 }
 
 func loadRelease(name string) (*release, error) {
@@ -179,6 +181,10 @@ func handler(site, readers string, d *release, allowedOrigins map[string]bool) h
 				return
 			}
 		}
+		if len(parts) == 2 && parts[1] == "prayer-globe" && d.PrayerGlobe != nil {
+			respondJSON(w, r, d.PrayerGlobe)
+			return
+		}
 		if len(parts) == 3 {
 			var data json.RawMessage
 			switch parts[1] {
@@ -251,6 +257,14 @@ func main() {
 	if err != nil {
 		log.Fatalf("load content release: %v", err)
 	}
+	globe, err := os.ReadFile(filepath.Join(filepath.Dir(content), "prayer-globe.json"))
+	if err != nil {
+		log.Fatalf("load prayer globe data: %v", err)
+	}
+	if !json.Valid(globe) {
+		log.Fatal("load prayer globe data: invalid JSON")
+	}
+	data.PrayerGlobe = globe
 	readers := filepath.Join(filepath.Dir(content), "readers")
 	for kind, count := range map[string]int{"wcf": 33, "wsc": 107, "wlc": 196} {
 		for number := 1; number <= count; number++ {
