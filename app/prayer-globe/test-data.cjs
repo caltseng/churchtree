@@ -198,6 +198,10 @@ test('search covers countries, cities and accent-insensitive aliases', () => {
   assert.equal(model.search(places, 'istanbul')[0], 'istanbul');
   assert.equal(model.search(places, '\u0131stanbul')[0], 'istanbul');
   assert.deepEqual(model.search([{ id: 'ci', name: 'C\u00f4te d\u2019Ivoire' }], 'cote divoire'), ['ci']);
+  for (const query of ["Sana'a", 'sanaa', 'sana a', 'sana-a']) {
+    assert.equal(model.search(places, query)[0], 'sanaa');
+  }
+  assert.equal(model.search(places, 'people s republic of china')[0], 'china');
   assert.equal(model.search(places, 'DRC')[0], 'dr-congo');
   assert.equal(model.search(places, 'cdmx')[0], 'mexico-city');
   assert.equal(model.search(places, 'Rangoon')[0], 'yangon');
