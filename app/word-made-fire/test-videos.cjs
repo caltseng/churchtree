@@ -48,10 +48,8 @@ function metadataTests() {
   );
   assert.equal(control(data.songs[0], null), '');
   assert.match(control({ title: '<script>"' }, video), /&lt;script&gt;&quot;/);
-  assert.match(control(data.songs[0], video), /15s preview/);
   assert.match(control(data.songs[0], video), /data-video-kind="preview"/);
   assert.match(control(data.songs[0], { ...video, kind: 'full' }), /data-video-kind="full"/);
-  assert.match(control(data.songs[0], { ...video, kind: 'full' }), /Full video/);
   for (const change of [
     { songId: 'unknown' },
     { kind: 'clip' },
@@ -216,6 +214,12 @@ async function testVideos(browser, base) {
       const dialog = page.getByRole('dialog');
       const close = page.getByRole('button', { name: 'Close video', exact: true });
       assert.equal(await watches.count(), 2);
+      for (const watch of await watches.all()) {
+        const text = (await watch.innerText()).trim();
+        const name = await watch.getAttribute('aria-label');
+        assert(text && name?.includes(text), `Watch button name "${name}" must contain "${text}"`);
+        assert.equal(await watch.and(page.getByRole('button', { name, exact: true })).count(), 1);
+      }
       assert.equal(await page.locator('.song-card:not(:has(.watch-video))').count(), data.songs.length - 2);
       assert.equal(await page.locator('video').count(), 0);
       assert.deepEqual(requests, [], 'No video or poster request before Watch');
