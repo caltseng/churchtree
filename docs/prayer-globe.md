@@ -86,9 +86,10 @@ background. Profiles more than 180 days past review are marked "review due".
 1. Give a researcher (human or AI agent with web access) the brief below and a
    batch of place IDs. Model memory is not research: every cited source must be
    opened and must support the claim at the stated geography and date.
-2. Review the output: open a sample of sources per profile, check measure
-   definitions and denominators, remove unsupported claims and any identifying
-   detail about vulnerable people. Set `reviewedOn` on each profile.
+2. Use the [Prayer Globe research audit skill](../.agents/skills/prayer-globe-research-audit/SKILL.md)
+   to independently verify every new or changed claim before publication. The
+   skill also covers scoped spot audits of existing briefings. Set `reviewedOn`
+   only after completing a profile review, not after a spot audit.
 3. Save it as `app/prayer-globe/briefings/<batch>.json`, run
    `node app/prayer-globe/validate.cjs`, `npm run build` and `npm run test:prayer-globe`.
 4. Validation failures are build failures. Never patch around them with placeholder
@@ -116,7 +117,8 @@ window ending on the research date:
 > Christian, Protestant, evangelical, Pentecostal/charismatic and born again
 > distinct and attributed to the publisher's classification. Never apply an adult
 > survey share to a whole population or a national share to a city. Present
-> conflicting estimates as attributed ranges. Prefer census and statistics offices,
+> ranges only for comparable estimates of the same measure; report differently
+> defined measures separately with attribution. Prefer census and statistics offices,
 > Pew Research Center, U.S. State Department and USCIRF reports, Open Doors
 > (attributed), academic work, credible news and accountable church bodies for their
 > own work. Never identify converts, house churches or vulnerable believers. Record a

@@ -190,7 +190,7 @@
     {
       "placeId": "united-states",
       "context": {
-        "summary": "The U.S. census does not ask about religion, so national religious data come from large private surveys. Pew's 2023-24 study found that the long decline in the Christian share has slowed since about 2019, while nondenominational Protestant churches are growing and young adults are markedly less religious than older generations.",
+        "summary": "The U.S. census does not ask about religion. Pew's 2023-24 survey and other polling point to a relatively stable Christian share of U.S. adults since 2019. Pew also found that the share identifying with nondenominational Protestantism has grown and that young adults are less religious than older adults.",
         "sources": [
           {
             "sourceId": "us-pew-rls-about",
@@ -405,7 +405,7 @@
           "id": "us-church-1",
           "category": "church",
           "title": "Christian share steady after decades of decline",
-          "summary": "Pew's 2023-24 Religious Landscape Study found 62% of U.S. adults identify as Christian, a share that has held fairly steady since about 2019 after years of decline. Evangelical Protestants make up 23% of adults, and nondenominational Protestantism is growing while many older denominational families shrink. Pew also found young adults far less religious than older adults, and a religious upbringing less likely to carry into adulthood than before.",
+          "summary": "Pew's 2023-24 Religious Landscape Study found that 62% of U.S. adults identify as Christian and 23% are classified as evangelical Protestant. The study and other Pew polling suggest that the Christian share has held fairly steady since 2019 after years of decline. A growing share identifies with nondenominational Protestantism, while many denominational families have declined as a share of adults. Pew also found that young adults are less religious than older adults and less likely than older adults to still be highly religious if raised that way.",
           "prayerFocus": "Pray for churches to disciple young adults so that faith received in childhood takes deep root and continues into adult life.",
           "scope": "place",
           "eventDate": null,
@@ -491,7 +491,7 @@
     {
       "placeId": "new-york",
       "context": {
-        "summary": "New York is one of the world's most religiously diverse cities: in Pew's metro-area data Catholics are the largest Christian group, alongside sizeable Jewish, Muslim, Hindu and nonreligious populations. High housing costs drive a severe homelessness crisis, with nearly 97,000 people in city shelters each night in October 2026, according to the Coalition for the Homeless.",
+        "summary": "In Pew's 2023-24 survey of adults in the New York City metro area, Catholics were the largest Christian group; respondents also identified as Jewish, Muslim, Hindu or religiously unaffiliated, among other responses. The Coalition for the Homeless reported that nearly 97,000 people slept in New York City shelters each night in October 2026.",
         "sources": [
           {
             "sourceId": "nyc-pew-rls-metro",
@@ -647,7 +647,7 @@
         {
           "id": "nyc-church-1",
           "category": "church",
-          "title": "Mostly Catholic, with a smaller evangelical presence",
+          "title": "Catholics are the largest Christian group in the metro area",
           "summary": "In Pew's 2023-24 data for the New York metro area, 57% of adults are Christian, including 32% Catholic and 8% evangelical Protestant (versus 23% evangelical nationally), and 26% are religiously unaffiliated. A 2012 Southern Baptist seminary thesis argued that Manhattan's evangelical population grew from under 1% to over 3% between 1990 and 2010, linking this to church-planting work associated with Redeemer Presbyterian Church, the Brooklyn Tabernacle and others.",
           "prayerFocus": "Pray for church planters and congregations across the boroughs to reach their neighbours and form lasting communities of disciples.",
           "scope": "place",
@@ -1043,25 +1043,25 @@
         {
           "id": "cdmx-christian",
           "category": "christian",
-          "status": "derived",
-          "value": 83.2,
+          "status": "unavailable",
+          "value": null,
           "low": null,
           "high": null,
           "unit": "percent",
-          "definition": "Sum of INEGI categories Catholic and Protestant/evangelical.",
+          "definition": "Share declaring a Christian religion across traditions.",
           "denominator": "population aged 5+",
           "geography": "Ciudad de México (federal entity; not the full WUP urban area or metropolitan zone)",
           "scope": "place",
-          "year": 2020,
+          "year": null,
           "sources": [
             {
               "sourceId": "cdmx-inegi-censo2020-cdmx",
-              "locator": "Section 'Religión'"
+              "locator": "Page 4, section 'Religión'"
             }
           ],
-          "uncertainty": "Rounding of inputs (±0.1).",
-          "note": "Excludes 'other religion' and believers without affiliation.",
-          "derivation": "75.9 (católica) + 7.3 (protestante o evangélico) = 83.2; same INEGI bulletin, geography (CDMX), year (2020) and denominator (population aged 5+)."
+          "uncertainty": null,
+          "note": "The INEGI 2020 city bulletin reports Catholic and Protestant or evangelical shares separately but does not establish an all-Christian total. The two groups' sum does not account for any other Christian affiliations, so it is not reported here.",
+          "derivation": null
         },
         {
           "id": "cdmx-evangelical",
