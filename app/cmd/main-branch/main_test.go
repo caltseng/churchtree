@@ -2,6 +2,7 @@ package main
 
 import (
 	"encoding/json"
+	"net"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -9,6 +10,38 @@ import (
 	"strings"
 	"testing"
 )
+
+func TestListenerAddress(t *testing.T) {
+	tests := []struct {
+		name string
+		host string
+		port string
+		want string
+	}{
+		{name: "default listener", port: "8080", want: ":8080"},
+		{name: "explicit loopback", host: "127.0.0.1", port: "0", want: "127.0.0.1:0"},
+	}
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			if got := listenerAddress(test.host, test.port); got != test.want {
+				t.Fatalf("listenerAddress(%q, %q) = %q, want %q", test.host, test.port, got, test.want)
+			}
+		})
+	}
+}
+
+func TestListenerBindsIPv4Loopback(t *testing.T) {
+	listener, err := net.Listen("tcp", listenerAddress("127.0.0.1", "0"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer listener.Close()
+
+	address, ok := listener.Addr().(*net.TCPAddr)
+	if !ok || !address.IP.Equal(net.IPv4(127, 0, 0, 1)) {
+		t.Fatalf("listener bound to %v, want 127.0.0.1", listener.Addr())
+	}
+}
 
 func testRelease() *release {
 	return &release{

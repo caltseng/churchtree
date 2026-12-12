@@ -67,6 +67,13 @@ func respondJSON(w http.ResponseWriter, r *http.Request, data []byte) {
 	}
 }
 
+func listenerAddress(host, port string) string {
+	if host == "" {
+		return ":" + port
+	}
+	return net.JoinHostPort(host, port)
+}
+
 type searchMatch struct {
 	ID   string `json:"id"`
 	Rank int    `json:"rank"`
@@ -256,7 +263,7 @@ func main() {
 	if port == "" {
 		port = "8080"
 	}
-	listener, err := net.Listen("tcp", ":"+port)
+	listener, err := net.Listen("tcp", listenerAddress(os.Getenv("LISTEN_HOST"), port))
 	if err != nil {
 		log.Fatalf("listen: %v", err)
 	}

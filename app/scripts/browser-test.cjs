@@ -4,17 +4,19 @@ const { spawn } = require('node:child_process');
 
 module.exports = async function browserTest(root, run, options = {}) {
   const repo = path.resolve(__dirname, '../..');
+  const listenHost = '127.0.0.1';
   const child = spawn(path.join(repo, '.tmp', 'main-branch.exe'), [], {
     cwd: repo,
     env: {
       ...process.env,
       SITE_ROOT: root,
       CONTENT_FILE: path.join(repo, '.tmp', 'content', 'release.json'),
+      LISTEN_HOST: listenHost,
       PORT: '0',
     },
     stdio: ['ignore', 'ignore', 'pipe'],
   });
-  let browser, port;
+  let browser, address, port;
   const exited = new Promise((resolve) => child.once('close', resolve));
   try {
     await new Promise((resolve, reject) => {
@@ -30,11 +32,16 @@ module.exports = async function browserTest(root, run, options = {}) {
       });
       child.stderr.on('data', (chunk) => {
         output += chunk;
-        const match = /serving release \S+ on .*:(\d+)/.exec(output);
+        const match = /serving release \S+ on (\S*):(\d+)/.exec(output);
         if (match) {
-          port = Number(match[1]);
+          address = match[1];
+          port = Number(match[2]);
           clearTimeout(timer);
-          resolve();
+          if (address !== listenHost) {
+            reject(new Error(`Go test server listened on ${address}, expected ${listenHost}`));
+          } else {
+            resolve();
+          }
         }
       });
     });
@@ -44,7 +51,11 @@ module.exports = async function browserTest(root, run, options = {}) {
       headless: true,
       ...options,
     });
-    await run({ browser, server: { address: () => ({ port }) }, base: `http://127.0.0.1:${port}` });
+    await run({
+      browser,
+      server: { address: () => ({ address, family: 'IPv4', port }) },
+      base: `http://${listenHost}:${port}`,
+    });
   } finally {
     try {
       await browser?.close();
