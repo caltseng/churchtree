@@ -30,10 +30,10 @@ For recording identity, delivery and rights conventions, read the
   in a compositing derivative; do not redesign or recolor the logo or alter
   originals.
 
-Use [the existing site logo](../assets/word-made-fire/optimized/poster.png),
-derived from [the original](../assets/brand/word-made-fire.png).
-The [optimized asset manifest](../assets/word-made-fire/optimized/manifest.json)
-pins their provenance; [the image preparation script](../word-made-fire/prepare-images.cjs)
+Use [the existing site logo](../static/assets/word-made-fire/optimized/poster.png),
+derived from [the original](../static/assets/brand/word-made-fire.png).
+The [optimized asset manifest](../static/assets/word-made-fire/optimized/manifest.json)
+pins their provenance; [the image preparation script](../app/word-made-fire/prepare-images.cjs)
 defines the site's derivatives. Record the source asset/hash and compositing
 transformation with video artifacts; a video matte-removal derivative does not
 replace the site's tracked assets.
@@ -44,8 +44,8 @@ replace the site's tracked assets.
    Record its Suno UUID/source URL, duration, source evidence and available
    delivery SHA-256; compare downloaded bytes with the pinned hash when available.
    Consult the [public media manifest](https://storage.googleapis.com/stoked-516418-word-made-fire-media/manifest.json)
-   and repository [delivery records](../word-made-fire/delivery.json) and
-   [original-export records](../word-made-fire/playback.json).
+   and repository [delivery records](../app/word-made-fire/delivery.json) and
+   [original-export records](../app/word-made-fire/playback.json).
    Catalog request wording or translation is not a verified sung transcript.
    Preserve the original MP3 unchanged.
 2. **Make a plain timing/readability study.** Listen to the actual recording and

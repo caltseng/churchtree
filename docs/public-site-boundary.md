@@ -7,10 +7,10 @@ required third-party license notices.
 
 The artifact audit on 2026-11-14 found no project backlinks in page templates,
 navigation, metadata, generated data, JavaScript, CSS, or SVG assets. No visible
-page edits were needed. `verify-site.cjs`, run by the required build check, now
+page edits were needed. `app/scripts/verify-site.cjs`, run by the required build check, now
 rejects project repository/account Pages references anywhere in the text artifact,
 source map references, and `.map` files. Run its regression cases with
-`node scripts/test-public-privacy.cjs`. Only the allowlisted `dist/` artifact is
+`node app/scripts/test-public-privacy.cjs`. Only the allowlisted `dist/` artifact is
 published; development docs, build scripts and Git metadata stay outside it.
 Shared runtime JS/CSS lives in the published `shared/` directory; the repository
 root publishes only the generated `index.html`, listed explicitly in `publicFiles`.
@@ -34,7 +34,7 @@ The approved projection contains original summaries, critical caveats, source
 metadata and passage locators, not the staged research packet or copied media.
 China's Era navigator additionally uses public chapter metadata and sourced
 observation HTML. Its `reading.cjs`,
-`observations.cjs` inputs and the shared `country-history/validate-reading.cjs` validator
+`observations.cjs` inputs and the `app/country-history/validate-reading.cjs` validator
 are not published.
 `npm run test:countries` checks this route-specific boundary as well as data isolation
 from the denomination explorer.

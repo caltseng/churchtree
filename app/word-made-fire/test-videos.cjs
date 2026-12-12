@@ -1,0 +1,322 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { validate, control } = require('./videos.cjs');
+const data = require('./data.cjs');
+const root = path.resolve(__dirname, '../..', process.env.CHURCHTREE_TEST_ROOT || 'dist');
+
+function metadataTests() {
+  const songId = data.songs[0].id;
+  const prefix = 'https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/' + songId + '/';
+  const video = {
+    songId,
+    kind: 'preview',
+    src: prefix + 'preview.mp4?v=' + 'a'.repeat(64),
+    poster: prefix + 'preview.jpg?v=' + 'b'.repeat(64),
+    durationSeconds: 15,
+    width: 1080,
+    height: 1920,
+    reviewNotes: 'Synthetic metadata for validator tests only; not published.',
+    credit: 'Synthetic local playback fixture.',
+    sourceAudioStartSeconds: 0,
+    sourceUrl: 'https://example.com/footage',
+    licenseUrl: 'https://example.com/license',
+  };
+  assert.deepEqual(validate([video], data.songs), [video]);
+  assert.deepEqual(validate([{ ...video, kind: 'full', durationSeconds: 185 }], data.songs).length, 1);
+  assert.throws(
+    () => validate([{ ...video, kind: 'full', sourceAudioStartSeconds: 1 }], data.songs),
+    /Invalid video metadata/,
+  );
+  assert.equal(control(data.songs[0], null), '');
+  assert.match(control({ title: '<script>"' }, video), /&lt;script&gt;&quot;/);
+  assert.match(control(data.songs[0], video), /15s preview/);
+  assert.match(control(data.songs[0], { ...video, kind: 'full' }), /Full video/);
+  for (const change of [
+    { songId: 'unknown' },
+    { kind: 'clip' },
+    { durationSeconds: 0 },
+    { durationSeconds: NaN },
+    { width: 0 },
+    { height: 1.5 },
+    { reviewNotes: '' },
+    { credit: '' },
+    { sourceAudioStartSeconds: -1 },
+    { sourceAudioStartSeconds: NaN },
+    { sourceUrl: 'javascript:alert(1)' },
+    { sourceUrl: 'https://user:password@example.com/' },
+    { licenseUrl: 'http://example.com/' },
+    { src: 'javascript:alert(1)' },
+    { src: prefix + '../preview.mp4?v=' + 'a'.repeat(64) },
+    { src: prefix + 'preview.mp4' },
+    { poster: prefix + 'poster.svg?v=' + 'a'.repeat(64) },
+    { poster: video.poster + '&extra=1' },
+    { poster: video.poster.replace('storage.googleapis.com', 'example.com') },
+  ])
+    assert.throws(() => validate([{ ...video, ...change }], data.songs), /Invalid video/);
+  assert.throws(() => validate([video, video], data.songs), /Invalid video/);
+  assert.throws(() => validate({}, data.songs), /Expected a video list/);
+  validate(require('./videos.json'), data.songs);
+}
+
+function fixturePage() {
+  let index = 0;
+  return fs
+    .readFileSync(path.join(root, 'word-made-fire', 'index.html'), 'utf8')
+    .replace(/<button\b[^>]*\bclass="watch-video"[^>]*>[\s\S]*?<\/button>/g, '')
+    .replace(
+      '<p class="fire-eyebrow">Listen</p>',
+      '<p class="fire-eyebrow">Local fixture demo - not approved media</p>',
+    )
+    .replaceAll('<div class="song-controls">', (match) => {
+      const song = data.songs[index++];
+      if (index > 2) return match;
+      return (
+        match +
+        control(song, {
+          kind: index === 1 ? 'preview' : 'full',
+          src: './__fixture/video.webm',
+          poster: './__fixture/poster.svg',
+          durationSeconds: 2,
+          width: 270,
+          height: 480,
+          credit: 'Synthetic local playback fixture.',
+          reviewNotes: 'Not a production video.',
+          sourceAudioStartSeconds: 0,
+          sourceUrl: index === 1 ? 'https://example.com/footage' : undefined,
+          licenseUrl: index === 1 ? 'https://example.com/license' : undefined,
+        })
+      );
+    });
+}
+
+const poster = `<svg xmlns="http://www.w3.org/2000/svg" width="270" height="480" viewBox="0 0 270 480"><rect width="270" height="480" fill="#171717"/><text x="135" y="215" fill="#ff8a3d" text-anchor="middle" font-family="sans-serif" font-size="18">Local playback fixture</text><text x="135" y="250" fill="white" text-anchor="middle" font-family="sans-serif" font-size="13">Not a production video</text></svg>`;
+
+async function mediaFixture(browser) {
+  const page = await browser.newPage();
+  try {
+    const bytes = await page.evaluate(async () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = 270;
+      canvas.height = 480;
+      const ctx = canvas.getContext('2d');
+      const stream = canvas.captureStream(12);
+      const audio = new AudioContext();
+      await audio.resume();
+      const oscillator = audio.createOscillator();
+      const gain = audio.createGain();
+      gain.gain.value = 0;
+      const destination = audio.createMediaStreamDestination();
+      oscillator.connect(gain).connect(destination);
+      oscillator.start();
+      stream.addTrack(destination.stream.getAudioTracks()[0]);
+      const recorder = new MediaRecorder(stream, { mimeType: 'video/webm;codecs=vp8,opus' });
+      const chunks = [];
+      const done = new Promise((resolve) => {
+        recorder.addEventListener('dataavailable', (event) => chunks.push(event.data));
+        recorder.addEventListener('stop', resolve, { once: true });
+      });
+      let frame = 0;
+      const paint = setInterval(() => {
+        ctx.fillStyle = '#171717';
+        ctx.fillRect(0, 0, 270, 480);
+        ctx.fillStyle = '#ff8a3d';
+        ctx.fillRect(24, 300, (frame++ % 24) * 9, 4);
+        ctx.font = '18px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Local playback fixture', 135, 215);
+        ctx.font = '13px sans-serif';
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText('Not a production video', 135, 250);
+      }, 80);
+      recorder.start();
+      await new Promise((resolve) => setTimeout(resolve, 2100));
+      recorder.stop();
+      await done;
+      clearInterval(paint);
+      stream.getTracks().forEach((track) => track.stop());
+      await audio.close();
+      return Array.from(new Uint8Array(await new Blob(chunks).arrayBuffer()));
+    });
+    return Buffer.from(bytes);
+  } finally {
+    await page.close();
+  }
+}
+
+async function testVideos(browser, base) {
+  metadataTests();
+  const fixture = await mediaFixture(browser);
+  for (const viewport of [
+    { width: 1280, height: 850 },
+    { width: 390, height: 844 },
+    { width: 844, height: 390 },
+    { width: 320, height: 568 },
+  ]) {
+    const context = await browser.newContext({ viewport, hasTouch: viewport.width < 900, reducedMotion: 'reduce' });
+    context.setDefaultTimeout(15000);
+    try {
+      const page = await context.newPage();
+      const errors = [];
+      const requests = [];
+      let failVideo = false;
+      page.on('pageerror', (error) => errors.push(error.message));
+      await page.route(base + '/word-made-fire/', (route) =>
+        route.fulfill({ contentType: 'text/html', body: fixturePage() }),
+      );
+      await page.route('**/__fixture/**', (route) => {
+        requests.push(route.request().url());
+        if (route.request().url().endsWith('poster.svg'))
+          return route.fulfill({ contentType: 'image/svg+xml', body: poster });
+        if (failVideo) return route.abort();
+        return route.fulfill({ contentType: 'video/webm', body: fixture });
+      });
+      await page.route('https://storage.googleapis.com/**', (route) =>
+        route.fulfill({ contentType: 'audio/webm', body: fixture }),
+      );
+      await page.goto(base + '/word-made-fire/');
+      const watches = page.locator('.watch-video');
+      const audio = page.locator('#library-audio');
+      const dialog = page.getByRole('dialog');
+      const close = page.getByRole('button', { name: 'Close video', exact: true });
+      assert.equal(await watches.count(), 2);
+      assert.equal(await page.locator('.song-card:not(:has(.watch-video))').count(), data.songs.length - 2);
+      assert.equal(await page.locator('video').count(), 0);
+      assert.deepEqual(requests, [], 'No video or poster request before Watch');
+      assert(
+        await page.locator('.song-card:has(.watch-video)').evaluateAll((cards) =>
+          cards.every((card) => {
+            const bounds = card.getBoundingClientRect();
+            return [...card.querySelectorAll('.song-controls button')].every((button) => {
+              const box = button.getBoundingClientRect();
+              return box.width >= 44 && box.height >= 44 && box.left >= bounds.left && box.right <= bounds.right;
+            });
+          }),
+        ),
+        'Watch and Play remain unclipped touch targets on narrow cards',
+      );
+      await page.locator('.open-player').first().click();
+      await page.waitForFunction(() => !document.querySelector('audio').paused);
+      const audioState = await audio.evaluate((element) => ({ src: element.src, time: element.currentTime }));
+      const queue = await page.locator('#player-queue').textContent();
+      await watches.first().focus();
+      const scroll = await page.evaluate(() => scrollY);
+      await page.keyboard.press('Enter');
+      await dialog.waitFor();
+      assert.match(await dialog.innerText(), /2-second preview/);
+      assert.equal(await page.locator('#video-credit').textContent(), 'Synthetic local playback fixture.');
+      assert(await page.locator('#video-credit').isVisible());
+      assert(!(await page.locator('#video-info').evaluate((element) => element.open)));
+      assert.equal(await page.locator('#video-source').getAttribute('href'), 'https://example.com/footage');
+      assert.equal(await page.locator('#video-license').getAttribute('href'), 'https://example.com/license');
+      assert(await audio.evaluate((element) => element.paused));
+      assert.equal(await page.locator('#player-play').getAttribute('aria-label'), 'Play');
+      assert.equal(await audio.evaluate((element) => element.src), audioState.src);
+      assert((await audio.evaluate((element) => element.currentTime)) >= audioState.time);
+      assert.equal(await page.locator('#player-queue').textContent(), queue);
+      assert(await close.evaluate((element) => element === document.activeElement));
+      const infoSummary = page.locator('#video-info summary');
+      await infoSummary.focus();
+      await page.keyboard.press('Enter');
+      assert(await page.locator('#video-notes').isVisible());
+      assert.equal(await page.locator('#video-offset').textContent(), 'Source audio offset: 0 seconds.');
+      await page.keyboard.press('Enter');
+      await close.focus();
+      const video = page.locator('video');
+      assert.equal(await video.getAttribute('preload'), 'none');
+      assert.equal(await video.getAttribute('autoplay'), null);
+      assert.notEqual(await video.getAttribute('playsinline'), null);
+      assert(await video.evaluate((element) => element.paused));
+      assert(!requests.some((url) => url.endsWith('video.webm')), 'Opening waits for native Play before video bytes');
+      const box = await video.boundingBox();
+      assert(box.width > 100 && box.x >= 0 && box.x + box.width <= viewport.width);
+      assert(box.height > 100 && box.y + box.height <= viewport.height);
+      assert(await close.evaluate((element) => element.getBoundingClientRect().top >= 0));
+      await page.keyboard.press('Tab');
+      assert(await dialog.evaluate((element) => element.contains(document.activeElement)));
+      await video.evaluate((element) => element.play());
+      await page.waitForFunction(() => document.querySelector('video').currentTime > 0);
+      assert(await audio.evaluate((element) => element.paused));
+      assert(await video.evaluate((element) => element.videoWidth > 0 && element.videoHeight > 0));
+      await audio.evaluate((element) => element.play());
+      await page.waitForFunction(() => document.querySelector('video').paused);
+      await video.evaluate((element) => element.play());
+      await page.waitForFunction(() => document.querySelector('audio').paused);
+      await page.keyboard.press('Escape');
+      await dialog.waitFor({ state: 'hidden' });
+      await page.waitForFunction(() => !document.querySelector('video'));
+      assert.equal(await page.locator('video').count(), 0);
+      assert(await watches.first().evaluate((element) => element === document.activeElement));
+      assert.equal(await page.evaluate(() => scrollY), scroll);
+      assert(await audio.evaluate((element) => element.paused), 'Closing never resumes audio unexpectedly');
+      await watches.nth(1).click();
+      assert.match(await dialog.innerText(), /Full video/);
+      assert(!(await page.locator('#video-source').isVisible()));
+      assert.equal(await page.locator('#video-source').getAttribute('href'), null);
+      assert.equal(await page.locator('#video-license').getAttribute('href'), null);
+      failVideo = true;
+      await page.locator('video').evaluate((element) => {
+        element.src += '?failure';
+        element.load();
+      });
+      await page.locator('#video-status').filter({ hasText: 'Video unavailable' }).waitFor();
+      await close.click();
+      await page.waitForFunction(() => !document.querySelector('video'));
+      failVideo = false;
+      await watches.nth(1).click();
+      await page.locator('video').evaluate((element) => element.play());
+      await page.waitForFunction(() => document.querySelector('video').currentTime > 0);
+      await close.click();
+      await page.waitForFunction(() => !document.querySelector('video'));
+      assert(await watches.nth(1).evaluate((element) => element === document.activeElement));
+      await page.locator('#player-play').click();
+      await page.waitForFunction(() => !document.querySelector('audio').paused);
+      assert.deepEqual(errors, []);
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    } finally {
+      await context.close();
+    }
+  }
+}
+
+async function preview() {
+  const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+  const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL || 'msedge' });
+  let fixture;
+  try {
+    fixture = await mediaFixture(browser);
+  } finally {
+    await browser.close();
+  }
+  const server = require('../scripts/test-server.cjs')(root);
+  const serve = server.listeners('request')[0];
+  server.removeAllListeners('request');
+  server.on('request', (request, response) => {
+    const pathname = new URL(request.url, 'http://localhost').pathname;
+    if (pathname === '/word-made-fire/' || pathname === '/word-made-fire/index.html') {
+      response.writeHead(200, { 'Content-Type': 'text/html', 'Cache-Control': 'no-store' });
+      response.end(fixturePage());
+    } else if (pathname === '/word-made-fire/__fixture/video.webm') {
+      response.writeHead(200, { 'Content-Type': 'video/webm' });
+      response.end(fixture);
+    } else if (pathname === '/word-made-fire/__fixture/poster.svg') {
+      response.writeHead(200, { 'Content-Type': 'image/svg+xml' });
+      response.end(poster);
+    } else serve(request, response);
+  });
+  server.listen(0, '127.0.0.1', () =>
+    console.log(`Local-only fixture demo: http://127.0.0.1:${server.address().port}/word-made-fire/`),
+  );
+}
+
+module.exports = testVideos;
+if (require.main === module) {
+  const run =
+    process.argv[2] === '--preview'
+      ? preview
+      : () => require('../scripts/browser-test.cjs')(root, ({ browser, base }) => testVideos(browser, base));
+  run().catch((error) => {
+    console.error(error);
+    process.exitCode = 1;
+  });
+}

@@ -40,14 +40,14 @@ Keep main's required checks and branch protections intact.
 
 ## Current delivery
 
-[The release build](../scripts/build-site.cjs) generates the landing and reader
+[The release build](../app/scripts/build-site.cjs) generates the landing and reader
 HTML, merges canonical set JSON and shared citations/sources into
 dist/data/data.js, and copies allowed website directories and file types.
 [The site workflow](../.github/workflows/site.yml)
 builds and tests dist on PRs, and deploys the tested artifact from main through
 GitHub Pages. There is no application server or database.
 
-[The explorer](../shared/explorer.js) loads the full CHURCHTREE_DATA bundle and D3
+[The explorer](../app/shared/explorer.js) loads the full CHURCHTREE_DATA bundle and D3
 before initializing. Search, grouped overview, branch filtering, compact
 lineage and both proportional orientations run locally. Node and edge
 selections are in memory. The details renderer joins claims, citations and

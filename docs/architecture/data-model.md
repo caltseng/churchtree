@@ -1,10 +1,11 @@
 # Data model
 
 Church history is stored as a directed graph and rendered as a timeline or tree.
-Each folder in `data/sets/` holds bare JSON arrays: `nodes.json`, `edges.json`,
-`events.json` and optional `sources.json`/`citations.json`. Shared tags, sources
-and citations live in `data/common/`. See
-[presbyterian-us/nodes.json](../../data/sets/presbyterian-us/nodes.json) for a
+Each folder in `history/denominations/sets/` holds bare JSON arrays:
+`nodes.json`, `edges.json`, `events.json` and optional
+`sources.json`/`citations.json`. Shared tags, sources and citations live in
+`history/denominations/common/`. See
+[presbyterian-us/nodes.json](../../history/denominations/sets/presbyterian-us/nodes.json) for a
 real record.
 
 ## Semantics
@@ -26,7 +27,7 @@ real record.
 
 ## Authority
 
-[scripts/validate-data.cjs](../../scripts/validate-data.cjs) enforces unique IDs,
+[app/scripts/validate-data.cjs](../../app/scripts/validate-data.cjs) enforces unique IDs,
 names, start years, edge endpoints, successors and citation references. The
 explorer source defines which fields are displayed. Editorial standards are in
 [Historical coverage](../spec/historical-coverage-standard.md); a populated

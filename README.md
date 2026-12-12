@@ -26,10 +26,10 @@ selected content on demand. No database or login is required.
 The home card **The global church** opens the country chooser. Existing country
 links and fragments remain country-specific.
 
-The homepage is generated from `templates/home.html` and `site.config.json`.
-Approved card copy and colors live in `scripts/home-cards.cjs`; illustrations,
+The homepage is generated from `app/templates/home.html` and `site.config.json`.
+Approved card copy and colors live in `app/scripts/home-cards.cjs`; illustrations,
 inline hover/focus/tap expansion and optional dragging live in
-`shared/rabbit-trails.js` and `shared/rabbit-trails.css`. Mix and tidy controls
+`app/shared/rabbit-trails.js` and `app/shared/rabbit-trails.css`. Mix and tidy controls
 rearrange the board; the random picker opens a card in place. Reduced motion
 follows the OS preference. Without JavaScript, the manifest's destinations remain
 available as ordinary links.
@@ -42,17 +42,17 @@ The **Word Made Fire** home card opens a standalone-feeling black-and-orange
 subsite with its own fixed theme. Song links and the Listen and About fragments
 work without JavaScript. Filters match confirmed references only. One shared
 player streams songs on request without autoplay, with MP3 and Suno fallback links.
-Its source is `templates/word-made-fire.html`, styles are
-`word-made-fire/style.css`, and `word-made-fire/build.cjs` generates its page.
+Its source is `app/templates/word-made-fire.html`, styles are
+`app/word-made-fire/style.css`, and `app/word-made-fire/build.cjs` generates its page.
 See [catalog editing and source notes](docs/word-made-fire-catalog.md) to add songs,
 correct metadata or update artwork, and the
 [video production guide](docs/word-made-fire-video-production.md) for sample-first
 music and lyric videos. Published images are precomputed 256px/WebP
-derivatives tracked in `assets/word-made-fire/optimized/`; home and Word Made Fire
+derivatives tracked in `static/assets/word-made-fire/optimized/`; home and Word Made Fire
 each stay within 150 KB of images before scrolling.
 
 The reader hosts the historical 1647 English text in Schaff's 1919 edition, with
-specified exclusions and spelling conventions; see the [source/licensing memo](docs/westminster-content-sources.md).
+specified exclusions and spelling conventions; see the [source/licensing memo](research/westminster/content-sources.md).
 Research plans and incomplete study notes are not published scholarly commentary.
 
 The history explorer opens on the vertical timeline. Choose Compact lineage for
@@ -64,7 +64,7 @@ in a mobile reading sheet or a resizable desktop panel. The Catholic Church's
 ## Design prototypes
 
 The selected Pink site and the existing missions profile are published as
-unlisted standalone sites; see [publication scope and source provenance](standalone/README.md).
+unlisted standalone sites; see [publication scope and source provenance](static/standalone/README.md).
 They are not part of Main Branch's discovery navigation or search.
 
 The standalone Pink Foundation concepts live on the
@@ -115,13 +115,13 @@ not speedups.
 Word Made Fire player/filter journeys, layout smokes and motion fallbacks run in
 `npm run test:fire`, part of `npm test`; they use local media fixtures.
 `npm run test:fire-real-media` opts into live GCS playback. CI timing limits live
-in [`scripts/ci-budget.cjs`](scripts/ci-budget.cjs).
+in [`app/scripts/ci-budget.cjs`](app/scripts/ci-budget.cjs).
 
 `npm run ci` builds the artifact, checks syntax, validates data and asset
 references, and runs the browser suites. See [user scenarios](docs/user-scenarios.md)
 for manual steps, expected behavior and automated coverage.
 
-Page builders share `scripts/page-shell.cjs` for head metadata, branded headers,
+Page builders share `app/scripts/page-shell.cjs` for head metadata, branded headers,
 footers, skip links and SHA-256-versioned local asset URLs. Keep the Main Branch
 lockup there and page-specific controls in each template. Word Made Fire uses the
 shared helpers with its own identity, without the Main Branch lockup.
@@ -161,18 +161,21 @@ workflow templates alone. Passing CI, merging and production deployment are dist
 
 ## Data and historical coverage
 
-Canonical denomination JSON and research notes live under `data/sets/<set>/`;
-shared evidence lives under `data/common/`. The current baseline has
-94 nodes across 20 sets. It is **not exhaustive**. Read the
-[open data gaps](docs/data-gaps.md) and
+History content is grouped under `history/`: denomination graph JSON lives in
+`history/denominations/`, country chronologies in `history/countries/`,
+Westminster texts in `history/westminster/`, and survey inputs in
+`history/us-denominations/`. Research notes and audit packets live separately
+under `research/`. The current Church History baseline has 94 nodes across 20
+sets. It is **not exhaustive**. Read the
+[open data gaps](research/denominations/data-gaps.md) and
 [historical coverage standard](docs/spec/historical-coverage-standard.md) before
 adding records. Resolved citations do not prove historical accuracy.
 
-Country editorial inputs are separate `*-history/data.cjs` files; their research
+Country editorial inputs are in `history/countries/<country>/`; their research
 packets and held crosswalks stay outside the public artifact and denomination
 catalog. Research packets and gap registers:
-[China](docs/research/china/README.md), [Cambodia](docs/research/cambodia/README.md)
-and [Thailand](docs/research/thailand/README.md).
+[China](research/countries/china/README.md), [Cambodia](research/countries/cambodia/README.md)
+and [Thailand](research/countries/thailand/README.md).
 These introductory selections are not exhaustive histories or independent
 scholarly approval. Contemporary vulnerable rosters and copied media are excluded.
 Use the [country research skill](.agents/skills/country-church-history/SKILL.md)
@@ -182,8 +185,8 @@ for further research.
 ## Design language and identity
 
 **Woodland solid** is the side-graft mark, with fixed bark `#9B7555`, leaf
-`#6E9D50` and straw `#D6B579` colors. Shared lockups use `shared/brand.css` and canonical
-SVGs under `assets/brand/logos/`. **Site menu → Settings → Appearance** selects
+`#6E9D50` and straw `#D6B579` colors. Shared lockups use `app/shared/brand.css` and canonical
+SVGs under `static/assets/brand/logos/`. **Site menu → Settings → Appearance** selects
 Parchment (default), Slate or Ink across pages. Interface palettes are separate
 from logo colors; see the [design-language contract](docs/design-language.md).
 
