@@ -319,7 +319,53 @@ window.renderHorizontalTimeline = function ({
       container.scrollLeft += event.deltaY;
     }
   };
+  let drag = null,
+    suppressClick = null,
+    suppressClickTimer;
+  const ownerDocument = container.ownerDocument;
+  const pointerdown = (event) => {
+    if (event.pointerType !== 'mouse' || event.button !== 0 || drag) return;
+    drag = {
+      pointerId: event.pointerId,
+      x: event.clientX,
+      scrollLeft: container.scrollLeft,
+      moved: false,
+      activationTarget: event.target.closest?.('.horizontal-node,.link') || null,
+    };
+  };
+  const pointermove = (event) => {
+    if (!drag || drag.pointerId !== event.pointerId) return;
+    const dx = event.clientX - drag.x;
+    if (!drag.moved && Math.abs(dx) <= 4) return;
+    drag.moved = true;
+    container.scrollLeft = drag.scrollLeft - dx;
+    event.preventDefault();
+  };
+  const pointerup = (event) => {
+    if (!drag || drag.pointerId !== event.pointerId) return;
+    if (event.type === 'pointerup' && drag.moved && drag.activationTarget) {
+      suppressClick = drag.activationTarget;
+      clearTimeout(suppressClickTimer);
+      suppressClickTimer = setTimeout(() => (suppressClick = null), 500);
+    }
+    drag = null;
+  };
+  const click = (event) => {
+    if (!suppressClick) return;
+    const activationTarget = suppressClick;
+    suppressClick = null;
+    clearTimeout(suppressClickTimer);
+    if (event.target.closest?.('.horizontal-node,.link') === activationTarget) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }
+  };
   container.addEventListener('wheel', wheel, { passive: false });
+  container.addEventListener('pointerdown', pointerdown);
+  ownerDocument.addEventListener('click', click, true);
+  ownerDocument.addEventListener('pointermove', pointermove);
+  ownerDocument.addEventListener('pointerup', pointerup);
+  ownerDocument.addEventListener('pointercancel', pointerup);
   container.onscroll = report;
   const stopTouch = window.ChurchTimelineModel.touch(container, {
     pan: (dx, dy) => {
@@ -368,6 +414,12 @@ window.renderHorizontalTimeline = function ({
     destroy: () => {
       stopTouch();
       container.removeEventListener('wheel', wheel);
+      container.removeEventListener('pointerdown', pointerdown);
+      ownerDocument.removeEventListener('click', click, true);
+      ownerDocument.removeEventListener('pointermove', pointermove);
+      ownerDocument.removeEventListener('pointerup', pointerup);
+      ownerDocument.removeEventListener('pointercancel', pointerup);
+      clearTimeout(suppressClickTimer);
       container.onscroll = null;
     },
   };

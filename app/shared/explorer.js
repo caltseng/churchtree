@@ -386,7 +386,7 @@
     $('scope-title').title = scopeTitle;
     $('scope-note').textContent =
       layout === 'horizontal'
-        ? 'Shift + wheel moves through time; +/− or Ctrl + wheel zooms. Nearby records form named groups.'
+        ? 'Drag or Shift + wheel moves through time; +/− or Ctrl + wheel zooms. Nearby records form named groups.'
         : 'Wheel zooms; drag pans. Nearby records cluster until you zoom in.';
     timelineControl = (layout === 'horizontal' ? window.renderHorizontalTimeline : window.renderChurchTimeline)({
       container: graph,
