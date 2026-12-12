@@ -143,13 +143,25 @@ assert.throws(
 const fixtureScripts = path.join(fixtures, 'app/scripts');
 fs.mkdirSync(fixtureScripts);
 fs.copyFileSync(path.join(__dirname, 'build-site.cjs'), path.join(fixtureScripts, 'build-site.cjs'));
-fs.writeFileSync(path.join(fixtureScripts, 'publish-standalone.cjs'), 'module.exports = () => {};');
+const fixtureStandalone = path.join(fixtures, 'app/standalone');
+fs.mkdirSync(fixtureStandalone);
+fs.copyFileSync(
+  path.join(root, 'app/standalone/publish-standalone.cjs'),
+  path.join(fixtureStandalone, 'publish-standalone.cjs'),
+);
+const fixtureSnapshot = path.join(fixtures, 'static/standalone');
+const fixtureRuntime = path.join(fixtureSnapshot, 'unlisted');
+fs.mkdirSync(fixtureRuntime, { recursive: true });
+fs.writeFileSync(path.join(fixtureSnapshot, 'sites.json'), JSON.stringify([{ path: 'unlisted' }]));
+const runtimeHTML = '<link rel="stylesheet" href="site.css">';
+fs.writeFileSync(path.join(fixtureRuntime, 'index.html'), runtimeHTML);
+fs.writeFileSync(path.join(fixtureRuntime, 'site.css'), '');
 for (const name of ['content-release.cjs', 'validate-data.cjs'])
   fs.copyFileSync(path.join(__dirname, name), path.join(fixtureScripts, name));
-fs.mkdirSync(path.join(fixtures, 'app/shared'), { recursive: true });
+fs.mkdirSync(path.join(fixtures, 'app/church-history'), { recursive: true });
 fs.copyFileSync(
-  path.join(root, 'app/shared/search-normalize.js'),
-  path.join(fixtures, 'app/shared/search-normalize.js'),
+  path.join(root, 'app/church-history/search-normalize.js'),
+  path.join(fixtures, 'app/church-history/search-normalize.js'),
 );
 fs.mkdirSync(path.join(fixtures, 'shared'), { recursive: true });
 for (const route of ['wcf', 'wsc', 'wlc'])
@@ -159,7 +171,7 @@ fs.writeFileSync(
   `module.exports = require(${JSON.stringify(path.join(__dirname, 'page-shell.cjs'))});`,
 );
 for (const script of [
-  'app/scripts/build-home.cjs',
+  'app/home/build-home.cjs',
   'app/word-made-fire/build.cjs',
   'app/westminster/build.cjs',
   'app/westminster/build-catechisms.cjs',
@@ -213,6 +225,12 @@ fs.writeFileSync(
 );
 const registered = spawnSync(process.execPath, [path.join(fixtureScripts, 'build-site.cjs')], { encoding: 'utf8' });
 assert.equal(registered.status, 0, registered.stderr);
+assert.equal(fs.readFileSync(path.join(fixtures, 'dist/unlisted/index.html'), 'utf8'), runtimeHTML);
+fs.writeFileSync(path.join(fixtureRuntime, '.private.txt'), 'Not public');
+assert.throws(
+  () => require(path.join(fixtureStandalone, 'publish-standalone.cjs'))(fixtures, path.join(fixtures, 'blocked')),
+  /Invalid standalone runtime entry/,
+);
 const publishedHTML = fs.readFileSync(path.join(fixtures, 'dist', country.path, 'index.html'), 'utf8');
 assert.equal(publishedHTML.replace(/\?v=[a-f0-9]{64}/g, ''), generated);
 const fixtureRelease = JSON.parse(fs.readFileSync(path.join(fixtures, '.tmp', 'content', 'release.json'), 'utf8'));

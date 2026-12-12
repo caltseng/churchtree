@@ -30,6 +30,42 @@
   "publicFiles": [
     "index.html",
     {
+      "source": "app/home/rabbit-trails.css",
+      "destination": "shared/rabbit-trails.css"
+    },
+    {
+      "source": "app/home/rabbit-trails.js",
+      "destination": "shared/rabbit-trails.js"
+    },
+    {
+      "source": "app/church-history/explorer-details.js",
+      "destination": "shared/explorer-details.js"
+    },
+    {
+      "source": "app/church-history/explorer-search.js",
+      "destination": "shared/explorer-search.js"
+    },
+    {
+      "source": "app/church-history/explorer.js",
+      "destination": "shared/explorer.js"
+    },
+    {
+      "source": "app/church-history/graph-groups.js",
+      "destination": "shared/graph-groups.js"
+    },
+    {
+      "source": "app/church-history/lineage.js",
+      "destination": "shared/lineage.js"
+    },
+    {
+      "source": "app/church-history/search-normalize.js",
+      "destination": "shared/search-normalize.js"
+    },
+    {
+      "source": "app/country-history/global-church.css",
+      "destination": "shared/global-church.css"
+    },
+    {
       "source": "app/word-made-fire/index.html",
       "destination": "word-made-fire/index.html"
     },

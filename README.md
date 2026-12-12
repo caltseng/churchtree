@@ -27,9 +27,9 @@ The home card **The global church** opens the country chooser. Existing country
 links and fragments remain country-specific.
 
 The homepage is generated from `app/templates/home.html` and `site.config.json`.
-Approved card copy and colors live in `app/scripts/home-cards.cjs`; illustrations,
+Approved card copy and colors live in `app/home/home-cards.cjs`; illustrations,
 inline hover/focus/tap expansion and optional dragging live in
-`app/shared/rabbit-trails.js` and `app/shared/rabbit-trails.css`. Mix and tidy controls
+`app/home/rabbit-trails.js` and `app/home/rabbit-trails.css`. Mix and tidy controls
 rearrange the board; the random picker opens a card in place. Reduced motion
 follows the OS preference. Without JavaScript, the manifest's destinations remain
 available as ordinary links.

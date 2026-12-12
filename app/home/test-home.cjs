@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const fs = require('node:fs');
-const browserTest = require('./browser-test.cjs');
+const browserTest = require('../scripts/browser-test.cjs');
 const { pages, countryHistories, westminsterDocuments } = require('../../site.config.json');
 const root = path.resolve(__dirname, '../../dist');
 const output = path.resolve(__dirname, '../../.tmp/browser-check');

@@ -4,7 +4,7 @@ const countryOutline = require('../country-history/outlines.cjs');
 const root = path.resolve(__dirname, '../..');
 const config = JSON.parse(fs.readFileSync(path.join(root, 'site.config.json'), 'utf8'));
 const { esc } = require('../shared/html-escape.js');
-const shell = require('./page-shell.cjs');
+const shell = require('../scripts/page-shell.cjs');
 function page(
   template,
   {
