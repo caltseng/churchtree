@@ -350,13 +350,9 @@ async function pagesDelivery(browser, base) {
     assert.deepEqual(documentOrigins, [new URL(entryURL).origin, base]);
     assert(await reader.locator('#nigeria .source-note-link').first().isVisible());
 
-    await plain.route(globeURL, (route) =>
-      route.fulfill({ status: 503, body: 'Content service unavailable.' }),
-    );
+    await plain.route(globeURL, (route) => route.fulfill({ status: 503, body: 'Content service unavailable.' }));
     await reader.goto(entryURL);
-    const unavailable = reader.waitForResponse(
-      (response) => response.url() === globeURL && response.status() === 503,
-    );
+    const unavailable = reader.waitForResponse((response) => response.url() === globeURL && response.status() === 503);
     await link.click();
     await unavailable;
     await reader.getByText('Content service unavailable.').waitFor();
