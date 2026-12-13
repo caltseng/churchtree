@@ -81,6 +81,7 @@ module.exports = async function testStudy({ browser, baseURL, root, repoRoot }) 
               (a) =>
                 a.hash &&
                 a.origin === location.origin &&
+                a.pathname === location.pathname &&
                 a.search === location.search &&
                 !document.getElementById(a.hash.slice(1)),
             )

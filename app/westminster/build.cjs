@@ -79,8 +79,9 @@ ${shell.footer({ tag: 'div', className: 'page-footer', showBrand: true, content:
       : `href="${number === '1' ? './' : `${number}.html`}#${kind}-${number}${tail}"`,
   );
 }
-const output = path.resolve(__dirname, '../../.tmp/content/readers/wcf');
+const output = path.resolve(__dirname, process.argv.includes('--site') ? '../../dist/wcf' : '../../.tmp/readers/wcf');
 fs.mkdirSync(output, { recursive: true });
-for (const chapter of chapters) fs.writeFileSync(path.join(output, chapter.number + '.html'), readerPage(chapter));
+for (const chapter of chapters.slice(1))
+  fs.writeFileSync(path.join(output, chapter.number + '.html'), readerPage(chapter));
 fs.writeFileSync(path.join(__dirname, 'index.html'), readerPage(chapters[0]));
 console.log('Built Westminster: 33 chapter pages, 172 sections, linked historical Scripture proofs.');

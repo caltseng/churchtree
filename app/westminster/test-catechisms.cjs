@@ -21,7 +21,7 @@ async function run() {
       );
       const count = source.length;
       for (const { number, question, answer } of source) {
-        const html = fs.readFileSync(path.join(root, route, number + '.html'), 'utf8');
+        const html = fs.readFileSync(path.join(root, route, number === 1 ? 'index.html' : `${number}.html`), 'utf8');
         assert(html.includes(`<h2><a href="#q-${number}">Q. ${number}.</a> ${esc(question)}</h2>`));
         assert(html.includes(`<p class="reading-prose"><b>A.</b> ${esc(answer)}</p>`));
         assert.equal((html.match(/<article /g) || []).length, 1);

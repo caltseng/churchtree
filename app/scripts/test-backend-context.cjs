@@ -35,7 +35,7 @@ test('only API inputs are packaged and Pages pins their matching release', () =>
   }
   for (const [route, count] of Object.entries({ wcf: 33, wsc: 107, wlc: 196 })) {
     for (let number = 1; number <= count; number++) {
-      const html = read(path.join(site, route, `${number}.html`));
+      const html = read(path.join(site, route, number === 1 ? 'index.html' : `${number}.html`));
       assert.match(html, new RegExp(`id="${route === 'wcf' ? 'chapter' : 'q'}-${number}"`));
       assert.doesNotMatch(html, /\.run\.app|backend-config\.js|content-client\.js/);
     }
@@ -63,8 +63,10 @@ test('Go is API-only and ordinary Pages documents navigate without JavaScript', 
         await page.locator('#q-2').waitFor();
       }
       await page.goto(`${base}/church-history/`);
-      await page.getByText('The Church History graph, search and details require JavaScript.').waitFor();
-      await page.getByRole('link', { name: 'Read country histories' }).click();
+      const notice = page.locator('noscript p');
+      await notice.waitFor();
+      assert.match(await notice.textContent(), /require JavaScript/);
+      await notice.locator('a').click();
       assert.equal(page.url(), `${base}/global-church/`);
       await page.close();
     },

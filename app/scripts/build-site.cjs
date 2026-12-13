@@ -10,8 +10,6 @@ const config = readJSON(path.join(repo, 'site.config.json'));
 for (const script of [
   'app/home/build-home.cjs',
   'app/word-made-fire/build.cjs',
-  'app/westminster/build.cjs',
-  'app/westminster/build-catechisms.cjs',
   'app/us-denominations/build.cjs',
   'app/country-history/build.cjs',
   'app/prayer-globe/build.cjs',
@@ -28,6 +26,10 @@ if (
   throw new Error('Unsafe build output directory');
 fs.rmSync(output, { recursive: true, force: true });
 fs.mkdirSync(path.join(output, 'data'), { recursive: true });
+for (const script of ['app/westminster/build.cjs', 'app/westminster/build-catechisms.cjs']) {
+  const result = spawnSync(process.execPath, [path.join(repo, script), '--site'], { stdio: 'inherit' });
+  if (result.status !== 0) throw new Error('Reader build failed: ' + script);
+}
 const data = { nodes: [], edges: [], events: [], sources: [], citations: [] };
 for (const type of ['sources', 'citations'])
   data[type].push(...readJSON(path.join(repo, 'history/denominations/common', type + '.json')));
@@ -134,10 +136,6 @@ for (const entry of [...(config.publicFiles || []), ...countryFiles]) {
 const versionedCSS = new Set();
 for (const file of files(output).filter((file) => file.endsWith('.css'))) versionCSS(file);
 const deploy = process.env.CHURCHTREE_DEPLOY === 'true';
-for (const route of ['wcf', 'wsc', 'wlc']) {
-  const folder = path.join(contentDir, 'readers', route);
-  for (const file of fs.readdirSync(folder)) copyPublic(path.join(folder, file), path.join(output, route, file));
-}
 // Preserve existing bookmarks, including chapter and section fragments.
 fs.mkdirSync(path.join(output, 'westminster'), { recursive: true });
 fs.writeFileSync(

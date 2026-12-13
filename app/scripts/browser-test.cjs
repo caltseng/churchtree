@@ -29,7 +29,6 @@ module.exports = async function browserTest(
     },
     stdio: ['ignore', 'ignore', 'pipe'],
   });
-  apiBase = `http://${listenHost}:${port}`;
   let browser, address, port;
   const exited = new Promise((resolve) => child.once('close', resolve));
   try {
@@ -59,6 +58,7 @@ module.exports = async function browserTest(
         }
       });
     });
+    apiBase = `http://${listenHost}:${port}`;
     const channel = process.env.PLAYWRIGHT_CHANNEL || 'msedge';
     browser = await chromium.launch({
       ...(channel === 'chromium' ? {} : { channel }),

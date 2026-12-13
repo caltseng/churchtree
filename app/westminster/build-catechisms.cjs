@@ -93,9 +93,9 @@ ${questions[number - 1]}
 </html>
 `;
   }
-  const output = path.join(root, '.tmp', 'content', 'readers', route);
+  const output = path.join(root, process.argv.includes('--site') ? 'dist' : '.tmp/readers', route);
   fs.mkdirSync(output, { recursive: true });
-  for (const entry of entries) fs.writeFileSync(path.join(output, entry.number + '.html'), page(entry.number));
+  for (const entry of entries.slice(1)) fs.writeFileSync(path.join(output, entry.number + '.html'), page(entry.number));
   fs.mkdirSync(folder, { recursive: true });
   fs.writeFileSync(path.join(folder, 'index.html'), page(1));
   console.log(`Built ${title}: ${count} questions.`);
