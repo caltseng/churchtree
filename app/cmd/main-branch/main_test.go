@@ -132,6 +132,7 @@ func TestPrayerGlobePage(t *testing.T) {
 	if err := mountPrayerGlobe(h, directory); err != nil {
 		t.Fatal(err)
 	}
+	tags := make(map[string]string)
 	for _, mode := range []string{"prayer", "overview"} {
 		for _, method := range []string{http.MethodGet, http.MethodHead} {
 			result := httptest.NewRecorder()
@@ -142,9 +143,24 @@ func TestPrayerGlobePage(t *testing.T) {
 			}
 			if result.Code != http.StatusOK || result.Body.String() != want ||
 				result.Header().Get("Content-Type") != "text/html; charset=utf-8" ||
-				result.Header().Get("Referrer-Policy") != "no-referrer" {
+				result.Header().Get("Referrer-Policy") != "no-referrer" || result.Header().Get("ETag") == "" {
 				t.Fatalf("%s %s: %d %#v %q", method, mode, result.Code, result.Header(), result.Body.String())
 			}
+			if method == http.MethodGet {
+				tags[mode] = result.Header().Get("ETag")
+			} else if result.Header().Get("ETag") != tags[mode] {
+				t.Fatalf("HEAD and GET differ for %s", mode)
+			}
+		}
+	}
+	for mode, status := range map[string]int{"overview": http.StatusNotModified, "prayer": http.StatusOK} {
+		result := httptest.NewRecorder()
+		request := httptest.NewRequest(http.MethodGet, "/prayer-globe/?mode="+mode, nil)
+		request.Header.Set("If-None-Match", tags["overview"])
+		h.ServeHTTP(result, request)
+		if result.Code != status || result.Header().Get("ETag") != tags[mode] ||
+			(status == http.StatusNotModified && result.Body.Len() != 0) {
+			t.Fatalf("revalidate %s: %d %#v", mode, result.Code, result.Header())
 		}
 	}
 	for _, route := range []string{"/prayer-globe", "/prayer-globe/index.html"} {

@@ -20,6 +20,7 @@ func mountPrayerGlobe(mux *http.ServeMux, directory string) error {
 		return errors.New("expected one Prayer Globe body with the default mode")
 	}
 	overview := bytes.Replace(prayer, mode, []byte(`<body data-mode="overview">`), 1)
+	prayerETag, overviewETag := contentETag(prayer), contentETag(overview)
 
 	serve := func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("X-Robots-Tag", "noindex, nofollow")
@@ -36,12 +37,13 @@ func mountPrayerGlobe(mux *http.ServeMux, directory string) error {
 			target.Path = "/prayer-globe/"
 			http.Redirect(w, r, target.RequestURI(), http.StatusMovedPermanently)
 		case "/prayer-globe/":
-			html := prayer
+			html, etag := prayer, prayerETag
 			if r.URL.Query().Get("mode") == "overview" {
-				html = overview
+				html, etag = overview, overviewETag
 			}
 			w.Header().Set("Content-Type", "text/html; charset=utf-8")
 			w.Header().Set("Cache-Control", "no-cache")
+			w.Header().Set("ETag", etag)
 			http.ServeContent(w, r, "prayer-globe.html", time.Time{}, bytes.NewReader(html))
 		case "/prayer-globe/content-config.js", "/prayer-globe/controller.js", "/prayer-globe/globe.css",
 			"/prayer-globe/globe.js", "/prayer-globe/model.js", "/prayer-globe/public-data.js":

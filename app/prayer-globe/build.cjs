@@ -344,7 +344,7 @@ function renderEntry(origin, places) {
   })}
 <meta name="referrer" content="no-referrer">
 <style>main{max-width:42rem;margin:2rem auto;padding:0 1rem}.place-entry{display:none}.place-entry:target{display:block}main:has(.place-entry:target) #default-entry{display:none}</style>
-</head><body>${shell.header({ className: 'site-header', skipTarget: 'main', skipLabel: 'Skip to briefing links' })}
+</head><body><header class="site-header">${shell.brand()}</header>
 <main id="main" tabindex="-1">
 <h1>Prayer globe</h1>
 <p>Open the globe and briefings on the content server.</p>
