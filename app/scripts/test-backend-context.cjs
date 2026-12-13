@@ -29,21 +29,23 @@ test('Pages and Go resolve to the same API release without a self-referential ta
     assert.ok(read(path.join(root, 'church-history/index.html')).includes(`backend-config.js?v=${version}`));
   }
 
-  const readerRoutes = new Set(['/wcf/', '/wsc/', '/wlc/', '/', '/westminster-standards/']);
+  const pageRoutes = new Set(['/wcf/', '/wsc/', '/wlc/', '/', '/westminster-standards/', '/prayer-globe/']);
   const verified = new Set();
+  const resolveAsset = (pathname) =>
+    path.join(pathname.startsWith('/prayer-globe/') ? path.join(staged, 'content') : stagedSite, pathname);
   function verifyAssets(html, page) {
     for (const [, ref] of html.matchAll(/\b(?:href|src)=["']([^"']+)["']/g)) {
       const url = new URL(ref, page);
-      if (url.origin !== origin || readerRoutes.has(url.pathname)) continue;
+      if (url.origin !== origin || pageRoutes.has(url.pathname)) continue;
       if (verified.has(url.pathname)) continue;
       verified.add(url.pathname);
-      const file = path.join(stagedSite, decodeURIComponent(url.pathname));
+      const file = resolveAsset(decodeURIComponent(url.pathname));
       assert.ok(fs.existsSync(file), `${page}: missing ${ref}`);
       if (url.pathname.endsWith('.css')) {
         for (const [, css] of read(file).matchAll(/url\(\s*["']?([^"')\s]+)/g)) {
           const dep = new URL(css, url);
           if (dep.origin === origin) {
-            assert.ok(fs.existsSync(path.join(stagedSite, dep.pathname)), `${ref}: missing ${css}`);
+            assert.ok(fs.existsSync(resolveAsset(dep.pathname)), `${ref}: missing ${css}`);
           }
         }
       }
@@ -57,8 +59,21 @@ test('Pages and Go resolve to the same API release without a self-referential ta
       verifyAssets(read(path.join(readers, `${number}.html`)), `${origin}/${route}/`);
     }
   }
+  const globe = path.join(site, 'prayer-globe');
+  assert.deepEqual(fs.readdirSync(globe), ['index.html'], 'Pages ships only the Globe handoff');
+  const entry = read(path.join(globe, 'index.html'));
+  assert.ok(entry.includes(`id="globe-entry-link" href="${origin}/prayer-globe/"`));
+  assert.doesNotMatch(entry, /<script\b|class="profile"|source_detail_|Prayer focuses|Supporting notes/);
+  const globePage = read(path.join(staged, 'content/prayer-globe/index.html'));
+  assert.match(globePage, /<article class="profile" id="lagos"/);
+  assert.match(globePage, /Prayer focuses/);
+  assert.match(globePage, /Source claim locators/);
+  verifyAssets(globePage, `${origin}/prayer-globe/`);
+  const globeConfig = read(path.join(staged, 'content/prayer-globe/content-config.js'));
+  const { release } = JSON.parse(read(contentFile));
+  assert.equal(globeConfig, `window.MAIN_BRANCH_CONTENT = ${JSON.stringify({ release, origin: '' })};\n`);
   assert.doesNotMatch(read(path.join(stagedSite, 'wcf/index.html')), /id="reader-status"/);
-  for (const name of ['CNAME', '.nojekyll', 'app', 'docs', 'history', 'research', '.git']) {
+  for (const name of ['CNAME', '.nojekyll', 'app', 'docs', 'history', 'research', '.git', 'prayer-globe']) {
     assert.ok(!fs.existsSync(path.join(stagedSite, name)), name);
   }
   require('./verify-public-privacy.cjs')(stagedSite);
@@ -75,6 +90,13 @@ test('Go serves the staged release, including navigation without JavaScript', as
       await page.getByRole('link', { name: 'Main Branch home' }).first().click();
       assert.equal(page.url(), `${base}/`);
       await page.getByRole('heading', { name: /rabbit trails/i }).waitFor();
+      for (const mode of ['prayer', 'overview']) {
+        const response = await page.goto(`${base}/prayer-globe/?mode=${mode}#cairo`);
+        assert.equal(response.status(), 200);
+        assert.equal(await page.locator('body').getAttribute('data-mode'), mode);
+        assert.equal(await page.locator('#cairo-focus').isVisible(), mode === 'prayer');
+        assert.ok(await page.locator('#cairo .source-note-link').first().isVisible());
+      }
       await page.close();
     },
     { contentFile },
@@ -95,7 +117,14 @@ test('only service inputs change the tag', (t) => {
     fs.writeFileSync(file, 'site input');
   }
   fs.mkdirSync(path.join(fixtureContent, 'readers/wcf'), { recursive: true });
-  for (const file of ['release.json', 'prayer-globe.json', 'readers/wcf/2.html']) {
+  fs.mkdirSync(path.join(fixtureContent, 'prayer-globe'));
+  for (const file of [
+    'release.json',
+    'prayer-globe.json',
+    'readers/wcf/2.html',
+    'prayer-globe/index.html',
+    'prayer-globe/globe.css',
+  ]) {
     fs.writeFileSync(path.join(fixtureContent, file), 'content input');
   }
   const tag = () => stageBackend(fixture, fixtureSite, fixtureContent);
@@ -109,6 +138,8 @@ test('only service inputs change the tag', (t) => {
     'Dockerfile',
     'content/release.json',
     'content/prayer-globe.json',
+    'content/prayer-globe/index.html',
+    'content/prayer-globe/globe.css',
     'content/readers/wcf/2.html',
     'site/index.html',
     'site/pink/explore.html',

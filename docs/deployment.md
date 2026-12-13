@@ -10,14 +10,16 @@ PRs run checks without deploying.
 See [`.github/workflows/site.yml`](../.github/workflows/site.yml) and
 [`plans/progressive-content-delivery.md`](../plans/progressive-content-delivery.md).
 
-The workflow stages the Dockerfile, Go inputs, public site, API release and
-reader documents. It hashes the same-origin tree **before** adding Pages-only
-redirect/configuration links and metadata. The tag is `r-` plus the first 20
+The workflow stages the Dockerfile, Go inputs, public site, API release, reader
+documents and the dedicated Prayer Globe document and assets. It hashes the
+same-origin tree **before** adding Pages-only links, configuration and metadata.
+The tag is `r-` plus the first 20
 hex characters of a SHA-256 over staged paths and bytes; static content changes
 now select a new Go revision even when the API release ID has not changed. The
 workflow reuses an existing exact tag or creates a new revision with
-`--no-traffic`. After checking the API, CORS and site routes/assets on that
-revision, the workflow reports the verified revision URL in its run summary.
+`--no-traffic`. After checking the API, CORS, both Globe modes and the site
+routes and assets on that revision, the workflow reports the verified revision
+URL in its run summary.
 The production hostname without the tag is **not** advanced by this workflow.
 
 Pages retains its own artifact and fetches the matching tagged API. The API
@@ -25,9 +27,11 @@ accepts cross-origin calls from `https://main-branch.com` and
 `https://www.main-branch.com` without changing the existing CORS policy. Pages
 reader shells link to the Go reader when JavaScript is unavailable. The Go
 readers serve their text and chapter/question links directly even with JavaScript
-disabled. The release host remains excluded from search indexing; existing
-canonical URLs are unchanged. Static files are served with revalidation, MIME
-sniffing disabled and no directory listings.
+disabled. The Pages Globe entry links to the matching Go release without
+carrying a copy of the briefings. See [Prayer Globe data delivery](prayer-globe.md#data-delivery)
+for direct no-JavaScript links. The release host remains excluded from search
+indexing; existing canonical URLs are unchanged. Static files are served with
+revalidation, MIME sniffing disabled and no directory listings.
 
 The billing-enabled project `main-branch-stage-fd4da059` has separate staging
 and production services, build identities, runtime identities, image
@@ -47,8 +51,8 @@ Do not change the existing DNS or Word Made Fire forward for this architecture.
 check a local release. Set `CHURCHTREE_DEPLOY=true` for `npm run build` to stage
 the Docker build context at `.tmp/backend-context`. Run
 `node --test app/scripts/test-backend-context.cjs` to check the staged files, run
-the same HTTP probes used for Cloud Run, and exercise the reader with JavaScript
-disabled. For an authorized published release, use
+the site HTTP probes used for Cloud Run, and exercise the reader and both Globe
+modes with JavaScript disabled. For an authorized published release, use
 `node app/scripts/smoke-go-site.cjs <revision-url> <api-release-id>` to rerun the
 network probes. They require direct responses on the Go URL, not redirects to
 the existing site.
@@ -66,7 +70,7 @@ standalone registry; the Go image does not copy repository source or research.
 | `/china-history/`, `/cambodia-history/`, `/thailand-history/` | Country narratives, source credits, timeline data and the existing text fallbacks |
 | `/wcf/`, `/wsc/`, `/wlc/` | Confession and catechism text, source notes, proof downloads and chapter/question navigation |
 | `/westminster/` | Existing in-site alias for the Confession |
-| `/prayer-globe/` | Globe navigation, geometry, briefings, source credits and existing fallbacks; mode-specific Go behavior is tracked separately in [#219](https://github.com/caltseng/churchtree/pull/219) |
+| `/prayer-globe/` | Globe navigation, geometry, briefings, source credits, and the two no-JavaScript modes served by the dedicated Go route from [#219](https://github.com/caltseng/churchtree/pull/219) |
 | `/word-made-fire/` | Catalog, controls, local artwork, media links and playback metadata |
 | `/pink/`, `/pink/explore.html`, `/missions/` | Unlisted standalone documents, their runtime files and photo/source credits |
 | `/assets/`, `/shared/` and route-local asset files | Public images, CSS, JS and data; no directory listings |

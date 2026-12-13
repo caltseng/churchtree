@@ -211,20 +211,26 @@ for (const name of [...assets, 'shared/theme-controls.css', 'assets/brand/logos/
   fs.writeFileSync(file, '');
 }
 fs.writeFileSync(path.join(fixtures, 'shared/theme.css'), '@import url("theme-controls.css");');
+const globeFixture = '<script src="content-config.js"></script><body data-mode="prayer">Globe fixture</body>';
+fs.writeFileSync(path.join(fixtures, 'app/prayer-globe/index.html'), globeFixture);
 fs.writeFileSync(
   path.join(fixtures, 'site.config.json'),
   JSON.stringify({
     domain: 'fixture.example',
     publicDirectories: ['shared', { source: 'static/assets', destination: 'assets' }],
     publicExtensions: ['.html', '.js', '.css', '.svg'],
-    publicFiles: assets
-      .filter((name) => name.startsWith('country-history/'))
-      .map((name) => ({ source: 'app/' + name, destination: name })),
+    publicFiles: [...assets.filter((name) => name.startsWith('country-history/')), 'prayer-globe/index.html'].map(
+      (name) => ({ source: 'app/' + name, destination: name }),
+    ),
     countryHistories: [country],
   }),
 );
 const registered = spawnSync(process.execPath, [path.join(fixtureScripts, 'build-site.cjs')], { encoding: 'utf8' });
 assert.equal(registered.status, 0, registered.stderr);
+assert.equal(
+  fs.readFileSync(path.join(fixtures, '.tmp/content/prayer-globe/index.html'), 'utf8').replace(/\?v=[a-f0-9]{64}/g, ''),
+  globeFixture,
+);
 assert.equal(fs.readFileSync(path.join(fixtures, 'dist/unlisted/index.html'), 'utf8'), runtimeHTML);
 const publishStandalone = require(path.join(fixtureStandalone, 'publish-standalone.cjs'));
 for (const name of ['.private.txt', 'unchecked.HTML']) {

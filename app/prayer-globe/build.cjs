@@ -326,6 +326,24 @@ const ICONS = {
   list: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h2v2H4zm4 0h12v2H8zM4 11h2v2H4zm4 0h12v2H8zm-4 5h2v2H4zm4 0h12v2H8z"/></svg>',
 };
 
+function renderEntry(origin) {
+  return `<!doctype html>
+<html lang="en"><head>${shell.head({
+    title: 'Prayer globe · Main Branch',
+    description: 'Open the Prayer Globe and its sourced briefings on the content server.',
+    canonical: `https://${shell.domain}/prayer-globe/`,
+    themeScript: false,
+  })}
+<meta name="referrer" content="no-referrer">
+<style>main{max-width:42rem;margin:2rem auto;padding:0 1rem}</style>
+</head><body>${shell.header({ className: 'site-header', skipTarget: 'main', skipLabel: 'Skip to Prayer Globe link' })}
+<main id="main" tabindex="-1">
+<h1>Prayer globe</h1>
+<p><a id="globe-entry-link" href="${esc(origin)}/prayer-globe/">Open the Prayer Globe</a></p>
+</main>
+</body></html>`;
+}
+
 function build() {
   const data = loadData();
   const errors = validate(data);
@@ -351,15 +369,16 @@ function build() {
     })
     .join('');
   const coverageNotes = data.batches.map((batch) => `<li>${esc(batch.coverage)}</li>`).join('');
+  const countryCount = data.places.countries.length;
   const html = `<!doctype html>
 <html lang="en"><head>${shell.head({
     title: 'Prayer globe · Main Branch',
-    description:
-      'Spin a globe of the 20 most populous countries and their largest cities. Read sourced briefings in World overview or Christian prayer mode.',
+    description: `Spin a globe of the ${countryCount} most populous countries and their largest cities. Read sourced briefings in World overview or Christian prayer mode.`,
     canonical: `https://${shell.domain}/prayer-globe/`,
   })}
+<meta name="referrer" content="no-referrer">
 <link rel="stylesheet" href="globe.css">
-<script defer src="../shared/backend-config.js"></script><script defer src="../shared/content-client.js"></script><script defer src="../shared/search-normalize.js"></script><script defer src="model.js"></script><script defer src="globe.js"></script><script defer src="controller.js"></script>
+<script defer src="content-config.js"></script><script defer src="../shared/content-client.js"></script><script defer src="../shared/search-normalize.js"></script><script defer src="model.js"></script><script defer src="globe.js"></script><script defer src="controller.js"></script>
 </head><body data-mode="prayer">${shell.header({
     className: 'site-header',
     tagline: true,
@@ -369,7 +388,8 @@ function build() {
   })}
 <main id="main" tabindex="-1">
 <div class="globe-heading"><h1><span class="prayer-only">Prayer globe</span><span class="overview-only">World globe</span></h1>
-<p class="intro"><span class="overview-only">Interesting facts, recent developments and key concerns for the 20 most populous countries and their largest cities.</span><span class="prayer-only">Sourced briefings on the 20 most populous countries and their largest cities, with church context and prayer focuses.</span></p></div>
+<p class="intro"><span class="overview-only">Interesting facts, recent developments and key concerns for the ${countryCount} most populous countries and their largest cities.</span><span class="prayer-only">Sourced briefings on the ${countryCount} most populous countries and their largest cities, with church context and prayer focuses.</span></p></div>
+<nav class="briefing-mode-links" aria-label="Briefing mode"><a class="overview-only" href="./">Christian prayer</a><a class="prayer-only" href="?mode=overview">World overview</a></nav>
 <div class="globe-toolbar" id="globe-toolbar" hidden>
 <div class="mode-toggle" role="group" aria-label="Briefing mode"><button type="button" data-mode-choice="overview" aria-pressed="false">World overview</button><button type="button" data-mode-choice="prayer" aria-pressed="true">Christian prayer</button></div>
 <div class="search-box"><label for="place-search" class="visually-hidden">Search countries and cities</label><input id="place-search" type="search" placeholder="Search countries and cities" autocomplete="off" aria-describedby="search-status"></div>
@@ -404,7 +424,7 @@ ${profiles}
 <p>${selection.sources.map((s) => `<a href="${esc(s.url)}">${esc(s.title)}</a>`).join(' · ')}</p></details>
 <details><summary>Freshness and review</summary><p>Each development shows its event or report date. It is labelled recent only within ${model.RECENT_WINDOW_DAYS} days of today and then becomes dated background. Research dates never change when the site is rebuilt. A briefing older than ${model.REVIEW_DUE_DAYS} days since review is marked as due for review.</p></details>
 <details class="prayer-only"><summary>Spiritual statistics: definitions and coverage</summary><p>Christian, Protestant, evangelical, Pentecostal or charismatic, and born-again figures are kept separate and use each publisher’s definition, denominator, geography and year. Survey shares of adults are never applied to whole populations, and national figures are never applied to cities; city pages show them only as country context. “Unavailable” means the figure was researched but not established; it does not mean zero.</p>${coverageTable(data, ctx)}<ul>${coverageNotes}</ul></details>
-<details><summary>Reuse and limits</summary><p>No Operation World or Joshua Project content is used. Sources are cited for verification; citation does not imply their endorsement. World overview hides the Christian layer of church statistics and suggested focuses; your mode choice is kept only in this page’s address and is not tracked.</p></details>
+<details><summary>Reuse and limits</summary><p>No Operation World or Joshua Project content is used. Sources are cited for verification; citation does not imply their endorsement. World overview hides the Christian layer of church statistics and suggested focuses. The mode is part of the address so you can link directly to it.</p></details>
 <p><a href="#main">Return to globe</a> · <a href="../#explore">All Main Branch explorations</a></p>
 </section>
 </main></body></html>
@@ -428,5 +448,5 @@ ${profiles}
   console.log(`Built prayer globe: ${ctx.profiles.size} profiles, ${ctx.sources.size} sources.`);
 }
 
-module.exports = { build, renderProfile, index, publicData };
+module.exports = { build, renderEntry, renderProfile, index, publicData };
 if (require.main === module) build();
