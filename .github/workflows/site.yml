@@ -201,6 +201,7 @@ jobs:
             --set-env-vars='^@^ALLOWED_ORIGINS=https://main-branch.com,https://www.main-branch.com' \
             --tag="$TAG" --no-traffic --max-instances=2 --memory=256Mi --quiet
       - name: Verify release and browser access
+        id: verify-backend
         run: |
           set -euo pipefail
           url="$(gcloud run services describe "$SERVICE" --project="$PROJECT" --region=us-east1 --format=json | jq -r --arg tag "$TAG" '.status.traffic[] | select(.tag == $tag) | .url')"
@@ -222,6 +223,13 @@ jobs:
           curl --fail --silent --show-error "$url/wcf/scripture-proofs.json" -o /dev/null
           curl --fail --silent --show-error -X OPTIONS -H 'Origin: https://main-branch.com' -H 'Access-Control-Request-Method: POST' -H 'Access-Control-Request-Headers: content-type' -D "$RUNNER_TEMP/preflight" -o /dev/null "$url/api/v1/$CONTENT_RELEASE/search"
           grep -iq '^access-control-allow-origin: https://main-branch.com' "$RUNNER_TEMP/preflight"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+      - name: Verify the full site on the tagged Go revision
+        env:
+          BACKEND_URL: ${{ steps.verify-backend.outputs.url }}
+        run: |
+          node app/scripts/smoke-go-site.cjs "$BACKEND_URL" "$CONTENT_RELEASE"
+          printf 'Verified full Main Branch site on Go: [%s](%s)\n' "$TAG" "$BACKEND_URL" >> "$GITHUB_STEP_SUMMARY"
 
   deploy:
     name: Publish passing build

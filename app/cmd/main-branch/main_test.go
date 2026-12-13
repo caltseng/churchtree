@@ -188,6 +188,50 @@ func TestContentServiceNavigation(t *testing.T) {
 	}
 }
 
+func TestPublicSiteRoutes(t *testing.T) {
+	site := t.TempDir()
+	for name, content := range map[string]string{
+		"index.html":                "<h1>Main Branch</h1>",
+		"church-history/index.html": "<h1>Church History</h1>",
+		"assets/marks/leaf.svg":     `<svg xmlns="http://www.w3.org/2000/svg"/>`,
+		"assets/.private.txt":       "not public",
+		"CNAME":                     "main-branch.com",
+	} {
+		file := filepath.Join(site, name)
+		if err := os.MkdirAll(filepath.Dir(file), 0755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(file, []byte(content), 0644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	h := handler(site, t.TempDir(), testRelease(), nil, "")
+	for _, tt := range []struct {
+		method, path, body, location string
+		status                       int
+	}{
+		{"GET", "/", "<h1>Main Branch</h1>", "", 200},
+		{"GET", "/church-history/?view=other", "<h1>Church History</h1>", "", 200},
+		{"GET", "/wcf?chapter=2", "", "/wcf/?chapter=2", 301},
+		{"HEAD", "/assets/marks/leaf.svg", "", "", 200},
+		{"POST", "/church-history/", "", "", 405},
+		{"GET", "/assets/marks/", "", "", 404},
+		{"GET", "/assets/.private.txt", "", "", 404},
+		{"GET", "/CNAME", "", "", 404},
+	} {
+		response := httptest.NewRecorder()
+		h.ServeHTTP(response, httptest.NewRequest(tt.method, tt.path, nil))
+		if response.Code != tt.status || response.Header().Get("Location") != tt.location ||
+			(tt.status == 200 && response.Body.String() != tt.body) {
+			t.Fatalf("%s %s: %d %#v %q", tt.method, tt.path, response.Code, response.Header(), response.Body.String())
+		}
+		if (tt.status == 200 && response.Header().Get("Cache-Control") != "no-cache") ||
+			response.Header().Get("X-Content-Type-Options") != "nosniff" {
+			t.Fatalf("%s %s: missing site headers: %#v", tt.method, tt.path, response.Header())
+		}
+	}
+}
+
 func TestCORS(t *testing.T) {
 	h := handler(t.TempDir(), t.TempDir(), testRelease(), map[string]bool{"https://main-branch.com": true}, "")
 	for _, origin := range []string{"https://main-branch.com", "https://other.example"} {

@@ -2,15 +2,20 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const path = require('node:path');
 const { spawn } = require('node:child_process');
 
-module.exports = async function browserTest(root, run, options = {}) {
-  const repo = path.resolve(__dirname, '../..');
+const repo = path.resolve(__dirname, '../..');
+
+module.exports = async function browserTest(
+  root,
+  run,
+  { contentFile = path.join(repo, '.tmp', 'content', 'release.json'), ...options } = {},
+) {
   const listenHost = '127.0.0.1';
   const child = spawn(path.join(repo, '.tmp', 'main-branch.exe'), [], {
     cwd: repo,
     env: {
       ...process.env,
       SITE_ROOT: root,
-      CONTENT_FILE: path.join(repo, '.tmp', 'content', 'release.json'),
+      CONTENT_FILE: contentFile,
       LISTEN_HOST: listenHost,
       PORT: '0',
     },
