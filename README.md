@@ -53,6 +53,10 @@ music and lyric videos. Published images are precomputed 256px/WebP
 derivatives tracked in `static/assets/word-made-fire/optimized/`; home and Word Made Fire
 each stay within 150 KB of images before scrolling.
 
+The published Pink homepage uses the same 150 KB initial image budget: it loads
+the first slideshow photo and logo, then loads other photos when their slide is
+selected or their section enters the viewport.
+
 The reader hosts the historical 1647 English text in Schaff's 1919 edition, with
 specified exclusions and spelling conventions; see the [source/licensing memo](research/westminster/content-sources.md).
 Research plans and incomplete study notes are not published scholarly commentary.

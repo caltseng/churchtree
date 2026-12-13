@@ -311,7 +311,7 @@ browserTest(root, async ({ browser, base }) => {
         if (viewport.width < 1100) await page.keyboard.press('Escape');
         if (fullFlow) {
           await page.getByRole('button', { name: 'Search', exact: true }).click();
-          await page.locator('#search').fill(record.title);
+          await page.locator('#search').fill(record.title.toUpperCase().replaceAll(' ', '-'));
           await page.locator('#search-panel button').click();
           assert(await page.locator(`#record-list #${record.id}`).isVisible());
           assert((await page.locator('#record-list article:visible').count()) < data.events.length);

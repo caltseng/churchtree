@@ -1,8 +1,8 @@
 /* Shared Prayer Globe rules used by the build, tests and browser controller. */
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) module.exports = factory();
-  else root.PrayerGlobeModel = factory();
-})(typeof globalThis === 'object' ? globalThis : this, function () {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('../shared/search-normalize.js'));
+  else if (root.normalizeChurchSearch) root.PrayerGlobeModel = factory(root.normalizeChurchSearch);
+})(typeof globalThis === 'object' ? globalThis : this, function (normalize) {
   'use strict';
   const DAY = 86400000;
   const RECENT_WINDOW_DAYS = 90;
@@ -105,16 +105,6 @@
 
   function measureLabel(category) {
     return MEASURE_LABELS[category] || category;
-  }
-
-  function normalize(text) {
-    return String(text)
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .replace(/ı/g, 'i')
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, ' ')
-      .trim();
   }
 
   // Places are {id, name, aliases, type, countryName}; best matches first.

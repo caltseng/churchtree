@@ -10,6 +10,8 @@ const caption = slideshow.querySelector('#hero-photo-description');
 const status = slideshow.querySelector('#hero-slide-status');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let currentSlide = 0;
+let requestedSlide = 0;
+let selection = 0;
 let rotationRequested = !reducedMotion.matches;
 let pointerRotationRequested = false;
 let pointerInside = false;
@@ -17,7 +19,7 @@ let visible = false;
 let rotationTimer;
 
 function showSlide(index, announce = false) {
-  currentSlide = (index + slides.length) % slides.length;
+  currentSlide = requestedSlide = index;
   slides.forEach((slide, slideIndex) => {
     slide.setAttribute('aria-hidden', String(slideIndex !== currentSlide));
     slide.setAttribute('aria-label', `${slideIndex + 1} of ${slides.length}`);
@@ -38,29 +40,62 @@ function showSlide(index, announce = false) {
     status.textContent = `Photo ${currentSlide + 1} of ${slides.length}. ${active.querySelector('img').alt}`;
 }
 
+function wrapSlide(index) {
+  return (index + slides.length) % slides.length;
+}
+
+async function loadSlide(index) {
+  const image = slides[index].querySelector('img');
+  if (!image.hasAttribute('src')) image.src = image.dataset.src;
+  if (image.complete) return;
+  try {
+    await image.decode();
+  } catch (error) {
+    console.error(`Could not decode Pink slideshow photo: ${image.src}`, error);
+  }
+}
+
 function syncRotation() {
   clearTimeout(rotationTimer);
+  rotationTimer = undefined;
   const label = rotationRequested ? 'Pause photo slideshow' : 'Play photo slideshow';
   rotationButton.setAttribute('aria-label', label);
   rotationButton.title = label;
   rotationButton.querySelector('[data-pause-icon]').toggleAttribute('hidden', !rotationRequested);
   rotationButton.querySelector('[data-play-icon]').toggleAttribute('hidden', rotationRequested);
-  if (rotationRequested && !pointerInside && visible && !document.hidden && !document.querySelector('dialog[open]')) {
-    rotationTimer = setTimeout(() => {
-      showSlide(currentSlide + 1);
+  if (
+    rotationRequested &&
+    requestedSlide === currentSlide &&
+    !pointerInside &&
+    visible &&
+    !document.hidden &&
+    !document.querySelector('dialog[open]')
+  ) {
+    const timer = setTimeout(async () => {
+      const next = wrapSlide(currentSlide + 1);
+      await loadSlide(next);
+      if (rotationTimer !== timer) return;
+      showSlide(next);
       syncRotation();
     }, 6000);
+    rotationTimer = timer;
   }
 }
 
-function selectSlide(index) {
+async function selectSlide(index) {
+  const request = ++selection;
+  const next = (requestedSlide = wrapSlide(index));
   rotationRequested = false;
-  showSlide(index, true);
   syncRotation();
+  await loadSlide(next);
+  if (request === selection) {
+    showSlide(next, true);
+    syncRotation();
+  }
 }
 
-controls.querySelector('[data-slide-previous]').addEventListener('click', () => selectSlide(currentSlide - 1));
-controls.querySelector('[data-slide-next]').addEventListener('click', () => selectSlide(currentSlide + 1));
+controls.querySelector('[data-slide-previous]').addEventListener('click', () => selectSlide(requestedSlide - 1));
+controls.querySelector('[data-slide-next]').addEventListener('click', () => selectSlide(requestedSlide + 1));
 rotationButton.addEventListener('pointerdown', () => {
   // Capture the intended action before focus pauses rotation.
   pointerRotationRequested = rotationRequested;
@@ -84,7 +119,7 @@ slideshow.addEventListener('pointerleave', (event) => {
   syncRotation();
 });
 controls.addEventListener('keydown', (event) => {
-  const next = { ArrowLeft: currentSlide - 1, ArrowRight: currentSlide + 1, Home: 0, End: slides.length - 1 }[
+  const next = { ArrowLeft: requestedSlide - 1, ArrowRight: requestedSlide + 1, Home: 0, End: slides.length - 1 }[
     event.key
   ];
   if (next === undefined) return;

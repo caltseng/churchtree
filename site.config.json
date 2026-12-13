@@ -58,7 +58,7 @@
       "destination": "shared/lineage.js"
     },
     {
-      "source": "app/church-history/search-normalize.js",
+      "source": "app/shared/search-normalize.js",
       "destination": "shared/search-normalize.js"
     },
     {

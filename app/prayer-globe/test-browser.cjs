@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const browserTest = require('../scripts/browser-test.cjs');
+const createServer = require('../scripts/test-server.cjs');
 const { DEVOTIONAL } = require('./data.cjs');
 
 const repo = path.resolve(__dirname, '../..');
@@ -74,11 +75,15 @@ async function desktop(browser, base) {
   await page.waitForURL(/#lagos$/);
   assert.match(await visibleText(page), /Largest city of Nigeria/i);
 
-  const sourceMarker = page.locator('#lagos .source-note-link').first();
+  const sourceMarker = page.locator('#lagos .cite a').first();
   const sourceId = (await sourceMarker.getAttribute('href')).slice(1);
+  const sourceDetails = page.locator(`#lagos .source-list a[id="${sourceId}"]`);
+  assert.equal(await sourceDetails.count(), 1);
+  const sourceTitle = await sourceDetails.innerText();
+  assert(sourceTitle.trim());
+  assert(await page.locator('#lagos .cite').first().getByRole('link', { name: sourceTitle, exact: true }).isVisible());
   await sourceMarker.click();
   await page.waitForURL(new RegExp('#' + sourceId + '$'));
-  const sourceDetails = page.locator(`#${sourceId}`);
   assert(await sourceDetails.isVisible(), 'A claim citation opens its source details');
   const researchDetails = page.locator('#lagos .profile-research');
   if (!(await researchDetails.evaluate((details) => details.open)))
@@ -104,8 +109,8 @@ async function desktop(browser, base) {
   await page.waitForFunction(() => !window.prayerGlobeView.isAnimating());
   const viewBefore = await viewOf(page);
   const sourcesBefore = await page
-    .locator('article.is-selected .profile-section:not(.prayer-only) .cite a:not(.source-note-link)')
-    .evaluateAll((a) => a.map((x) => x.href));
+    .locator('article.is-selected .profile-section:not(.prayer-only) .cite a')
+    .evaluateAll((a) => a.map((x) => x.getAttribute('href')));
   const overview = page.getByRole('button', { name: 'World overview' });
   await overview.click();
   assert.equal(await overview.getAttribute('aria-pressed'), 'true');
@@ -130,8 +135,8 @@ async function desktop(browser, base) {
   assert.match(overviewText, /Place context[\s\S]*Key concerns[\s\S]*Research notes and sources/);
   assert.deepEqual(
     await page
-      .locator('article.is-selected .profile-section:not(.prayer-only) .cite a:not(.source-note-link)')
-      .evaluateAll((a) => a.map((x) => x.href)),
+      .locator('article.is-selected .profile-section:not(.prayer-only) .cite a')
+      .evaluateAll((a) => a.map((x) => x.getAttribute('href'))),
     sourcesBefore,
     'Shared citations agree across modes',
   );
@@ -190,9 +195,10 @@ async function keyboardAndList(browser, base) {
   const moved = await viewOf(page);
   assert(moved.lambda > start.lambda && moved.scale > start.scale, 'Arrow and plus keys rotate and zoom');
   assert(await page.locator('#globe-canvas').evaluate((el) => getComputedStyle(el).outlineStyle !== 'none'));
-  // Every profile is reachable from the list without the canvas.
   const links = page.locator('#place-list [data-place-link]');
-  assert.equal(await links.count(), 80);
+  const listedIds = await links.evaluateAll((elements) => elements.map((el) => el.dataset.placeLink));
+  const expectedIds = places.countries.flatMap((country) => [country.id, country.cityId]);
+  assert.deepEqual(listedIds.sort(), expectedIds.sort(), 'The directory lists every country and city profile');
   for (const country of places.countries) {
     await page.locator(`#place-list [data-place-link="${country.cityId}"]`).focus();
     await page.keyboard.press('Enter');
@@ -265,7 +271,7 @@ async function noScript(browser, base) {
   await page.goto(base + '/prayer-globe/#cairo');
   assert.equal(
     await page.locator('article.profile:visible').count(),
-    80,
+    places.countries.length + places.cities.length,
     'Every briefing is readable without JavaScript',
   );
   assert(await page.locator('#globe').isHidden());
@@ -276,6 +282,7 @@ async function noScript(browser, base) {
   await page.waitForURL(new RegExp('#' + sourceId + '$'));
   const source = page.locator(`#${sourceId}`);
   assert(await source.isVisible(), 'No-JS citations navigate to the bottom source details');
+  assert.match(await source.getAttribute('href'), /^https?:\/\//);
   const researchDetails = page.locator('#cairo .profile-research');
   await researchDetails.locator(':scope > summary').click();
   const claimId = (await researchDetails.locator('.source-locators a[href^="#"]').first().getAttribute('href')).slice(
@@ -283,7 +290,77 @@ async function noScript(browser, base) {
   );
   await researchDetails.locator(`.source-locators a[href="#${claimId}"]`).click();
   await page.waitForURL(new RegExp('#' + claimId + '$'));
+  const cityLink = base + '/prayer-globe/?ref=bookmark%20test&mode=overview#cairo';
+  const response = await page.goto(cityLink);
+  assert.equal(response.status(), 200);
+  assert.equal(page.url(), cityLink);
+  assert.equal(await page.locator('body').getAttribute('data-mode'), 'overview');
+  assert(await page.locator('#cairo-focus').isHidden());
+  assert(await page.locator('#cairo .source-note-link').first().isVisible());
+  const claimLink = base + '/prayer-globe/?mode=overview#nigeria-society-1';
+  await page.goto(claimLink);
+  assert.equal(page.url(), claimLink);
+  await page.waitForFunction(() => {
+    const target = document.querySelector('#nigeria-society-1:target');
+    if (!target) return false;
+    const { top, bottom } = target.getBoundingClientRect();
+    return top < innerHeight && bottom > 0;
+  });
+  await page.getByRole('link', { name: 'Christian prayer', exact: true }).click();
+  assert.equal(await page.locator('body').getAttribute('data-mode'), 'prayer');
+  assert(await page.locator('#cairo-focus').isVisible());
   await context.close();
+}
+
+async function pagesDelivery(browser, base) {
+  const entry = fs.readFileSync(path.join(root, 'prayer-globe/index.html'), 'utf8');
+  const production = entry.match(/id="globe-entry-link" href="(https:\/\/[^/]+)\/prayer-globe\/"/)?.[1];
+  if (!production) return; // Local builds retain a full copy for static previews.
+
+  const site = createServer(root);
+  await new Promise((resolve, reject) => {
+    site.once('error', reject);
+    site.listen(0, '127.0.0.1', resolve);
+  });
+  const entryURL = `http://127.0.0.1:${site.address().port}/prayer-globe/`;
+  const globeURL = base + '/prayer-globe/';
+  const plain = await browser.newContext({ javaScriptEnabled: false });
+  try {
+    await plain.route(entryURL, async (route) => {
+      const response = await route.fetch();
+      await route.fulfill({ response, body: (await response.text()).replaceAll(production, base) });
+    });
+    const reader = await plain.newPage();
+    const documentOrigins = [];
+    reader.on('response', (response) => {
+      if (response.request().resourceType() === 'document') documentOrigins.push(new URL(response.url()).origin);
+    });
+    await reader.goto(entryURL);
+    assert.equal(await reader.locator('article.profile').count(), 0, 'Pages contains no briefings');
+    const skip = reader.getByRole('link', { name: 'Skip to Prayer Globe link' });
+    const link = reader.getByRole('link', { name: 'Open the Prayer Globe' });
+    assert.equal(await link.getAttribute('href'), globeURL);
+    await reader.keyboard.press('Tab');
+    assert(await skip.evaluate((element) => document.activeElement === element));
+    await reader.keyboard.press('Enter');
+    await reader.keyboard.press('Tab');
+    assert(await link.evaluate((element) => document.activeElement === element));
+    await reader.keyboard.press('Enter');
+    await reader.waitForURL(globeURL);
+    assert.deepEqual(documentOrigins, [new URL(entryURL).origin, base]);
+    assert(await reader.locator('#nigeria .source-note-link').first().isVisible());
+
+    await plain.route(globeURL, (route) => route.fulfill({ status: 503, body: 'Content service unavailable.' }));
+    await reader.goto(entryURL);
+    const unavailable = reader.waitForResponse((response) => response.url() === globeURL && response.status() === 503);
+    await link.click();
+    await unavailable;
+    await reader.getByText('Content service unavailable.').waitFor();
+    assert.equal(await reader.locator('article.profile').count(), 0, 'A Go outage does not serve a stale Pages copy');
+  } finally {
+    await plain.close();
+    await new Promise((resolve, reject) => site.close((error) => (error ? reject(error) : resolve())));
+  }
 }
 
 async function itemLinks(browser, base) {
@@ -318,6 +395,10 @@ async function dataSource(browser, base) {
     'The globe falls back to bundled data when the content service is unreachable',
   );
   assert.match(await visibleText(fallback), /Lagos/);
+  await offline.route('**/prayer-globe/public-data.js', (route) => route.abort());
+  await fallback.reload();
+  await fallback.getByText('The interactive globe is unavailable.', { exact: false }).waitFor();
+  assert(await fallback.locator('#lagos .source-note-link').first().isVisible());
   await offline.close();
 }
 
@@ -342,6 +423,7 @@ browserTest(root, async ({ browser, base }) => {
     mobile(browser, base, { width: 390, height: 844 }),
     mobile(browser, base, { width: 844, height: 390 }),
     noScript(browser, base),
+    pagesDelivery(browser, base),
     itemLinks(browser, base),
     dataSource(browser, base),
     home(browser, base),

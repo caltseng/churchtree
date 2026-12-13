@@ -36,7 +36,13 @@
 
   loadData().then(({ data, source }) => {
     document.documentElement.dataset.globeData = data ? source : 'unavailable';
-    if (data) start(data);
+    if (data) {
+      start(data);
+    } else {
+      const status = document.getElementById('globe-status');
+      status.classList.remove('visually-hidden');
+      status.textContent = 'The interactive globe is unavailable. Use the place list to read the briefings.';
+    }
   });
 
   function start(data) {

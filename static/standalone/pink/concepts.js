@@ -414,7 +414,7 @@ document.querySelector('#dialogs').innerHTML = `
   <dialog id="story-dialog" aria-labelledby="story-title">
     <button class="dialog-close circle-button" aria-label="Close Pink Foundation story">×</button>
     <p class="eyebrow">FROM PINK FOUNDATION / BY PAIGE CATES</p>
-    <img class="source-story-photo" src="pink-games.jpg" width="1024" height="683" alt="Two participants wearing medals stand together on a podium outdoors.">
+    <img class="source-story-photo" src="pink-games.jpg" loading="lazy" width="1024" height="683" alt="Two participants wearing medals stand together on a podium outdoors.">
     <h2 id="story-title">Cheering for Everyone</h2>
     <blockquote><p>The children wanted each other to succeed.</p></blockquote>
     <p>These kids reminded us that community can be built in small moments.</p>

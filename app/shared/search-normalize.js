@@ -5,6 +5,7 @@
       .toLowerCase()
       .normalize('NFKD')
       .replace(/\p{M}/gu, '')
+      .replace(/\u0131/g, 'i')
       .replace(/['’‘]/g, '')
       .replace(/[^\p{L}\p{N}]+/gu, ' ')
       .trim();

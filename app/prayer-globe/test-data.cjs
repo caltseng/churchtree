@@ -5,6 +5,8 @@ const path = require('node:path');
 const model = require('./model.js');
 const globe = require('./globe.js');
 const { loadData, validate, DEVOTIONAL } = require('./data.cjs');
+const { index } = require('./build.cjs');
+const { esc } = require('../shared/html-escape.js');
 
 const clone = (value) => JSON.parse(JSON.stringify(value));
 const data = loadData();
@@ -194,6 +196,12 @@ test('search covers countries, cities and accent-insensitive aliases', () => {
   assert.equal(model.search(places, 'sao paulo')[0], 'sao-paulo');
   assert.equal(model.search(places, 'Turkey')[0], 'turkiye');
   assert.equal(model.search(places, 'istanbul')[0], 'istanbul');
+  assert.equal(model.search(places, '\u0131stanbul')[0], 'istanbul');
+  assert.deepEqual(model.search([{ id: 'ci', name: 'C\u00f4te d\u2019Ivoire' }], 'cote divoire'), ['ci']);
+  for (const query of ["Sana'a", 'sanaa', 'sana a', 'sana-a']) {
+    assert.equal(model.search(places, query)[0], 'sanaa');
+  }
+  assert.equal(model.search(places, 'people s republic of china')[0], 'china');
   assert.equal(model.search(places, 'DRC')[0], 'dr-congo');
   assert.equal(model.search(places, 'cdmx')[0], 'mexico-city');
   assert.equal(model.search(places, 'Rangoon')[0], 'yangon');
@@ -244,9 +252,9 @@ test('orthographic projection round-trips and hit-tests countries', () => {
 });
 
 test('generated page keeps prayer content in the prayer-only layer', () => {
-  const root = path.resolve(__dirname, '../..', process.env.CHURCHTREE_TEST_ROOT || 'dist');
-  const html = fs.readFileSync(path.join(root, 'prayer-globe/index.html'), 'utf8');
-  assert.equal((html.match(/<article class="profile"/g) || []).length, 80);
+  const html = fs.readFileSync(path.resolve(__dirname, '../../.tmp/content/prayer-globe/index.html'), 'utf8');
+  assert.equal((html.match(/<article class="profile"/g) || []).length, data.places.countries.length * 2);
+  const { sources } = index(data);
   // Remove the prayer-only layer and check the World overview text for devotional words.
   const overview = html
     .replace(/<section class="profile-section prayer-only"[\s\S]*?<\/section>/g, '')
@@ -271,6 +279,20 @@ test('generated page keeps prayer content in the prayer-only layer', () => {
       [article, country.id],
       [city, country.cityId],
     ]) {
+      const entries = Array.from(profile.matchAll(/<a id="(source_detail_[^"]+)" href="([^"]+)">([^<]+)<\/a>/g));
+      const markers = Array.from(
+        profile.matchAll(/<a class="source-note-link" href="#([^"]+)" aria-labelledby="\1">\[(\d+)\]<\/a>/g),
+      );
+      const citationCount = [...profile.matchAll(/<p class="cite">([\s\S]*?)<\/p>/g)].reduce(
+        (count, [, citation]) => count + (citation.match(/<a /g) || []).length,
+        0,
+      );
+      assert.equal(markers.length, citationCount, id + ' labels every citation with its exact fragment target');
+      for (const [, target, number] of markers) {
+        const source = sources.get(target.slice(`source_detail_${id}_`.length));
+        assert(source, target + ' names a known source');
+        assert.deepEqual(entries[Number(number) - 1]?.slice(1), [target, esc(source.url), esc(source.title)]);
+      }
       assert.match(
         profile,
         /Statistics use publisher-defined categories/,

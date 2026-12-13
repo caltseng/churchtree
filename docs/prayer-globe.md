@@ -1,6 +1,6 @@
 # Prayer globe
 
-Route: `/prayer-globe/`. An interactive globe of the 20 most populous countries and
+Route: `/prayer-globe/`. An interactive globe of the 40 most populous countries and
 each country's largest city, with sourced briefings in two modes:
 
 - **World overview**: place context, interesting facts, dated developments and key
@@ -9,43 +9,57 @@ each country's largest city, with sourced briefings in two modes:
   conditions and editorial prayer focuses. No written prayers or Bible verses.
 
 The globe is a dependency-free orthographic canvas renderer (`app/prayer-globe/globe.js`).
-Every briefing is also rendered as static HTML, so the list, direct links and all
-citations work without JavaScript or canvas support. Claims retain compact publisher
-links and numbered in-profile references; full source locators, measure methodology,
+Go serves every briefing as HTML, so the list, direct links and all
+citations work without JavaScript or canvas support. Each numbered citation links to
+its exact source entry and takes its accessible name from the source title. Publisher
+credits and external URLs are listed there; full source locators, measure methodology,
 detailed category definitions and supporting notes are grouped at the bottom of each
 profile with links back to the claims they support.
 
 ## Files
 
-| File | Role |
-| --- | --- |
-| `app/prayer-globe/places.json` | Roster: countries, largest cities, UN codes, coordinates, aliases and the selection rule |
-| `app/prayer-globe/world-110m.json` | Natural Earth 1:110m Admin 0 v5.1.2 boundaries, reduced (public domain) |
-| `app/prayer-globe/briefings/*.json` | Researched batches: sources, profiles, measures, items, coverage notes |
-| `app/prayer-globe/data.cjs` | Loader and validator (`node app/prayer-globe/validate.cjs`) |
-| `app/prayer-globe/model.js` | Shared freshness, formatting, search and URL-state rules |
-| `app/prayer-globe/build.cjs` | Generates the `/prayer-globe/` route, its fallback bundle (`public-data.js`) and the service copy (`.tmp/content/prayer-globe.json`) |
-| `app/prayer-globe/test-data.cjs`, `test-browser.cjs` | `npm run test:prayer-globe` |
+| File                                                 | Role                                                                                                                                 |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `app/prayer-globe/places.json`                       | Roster: countries, largest cities, UN codes, coordinates, aliases and the selection rule                                             |
+| `app/prayer-globe/world-110m.json`                   | Natural Earth 1:110m Admin 0 v5.1.2 boundaries, reduced (public domain)                                                              |
+| `app/prayer-globe/briefings/*.json`                  | Researched batches: sources, profiles, measures, items, coverage notes                                                               |
+| `app/prayer-globe/data.cjs`                          | Loader and validator (`node app/prayer-globe/validate.cjs`)                                                                          |
+| `app/prayer-globe/model.js`                          | Shared freshness, formatting, search and URL-state rules                                                                             |
+| `app/prayer-globe/build.cjs`                         | Generates the briefing HTML, geographic fallback bundle, and production Pages handoff                                              |
+| `app/prayer-globe/test-data.cjs`, `test-browser.cjs` | `npm run test:prayer-globe`                                                                                                          |
 
 ## Data delivery
 
-GitHub Pages serves the page itself, including the static no-JavaScript briefings.
-The interactive globe fetches its data from the Go content service at
-`/api/v1/<release>/prayer-globe` on the tagged Cloud Run revision for that release
-through the same content client used by the explorer and readers (same-origin in
-local tests). If the service isn't configured, the request fails or times out after
-8 seconds, or the response is malformed, the page loads the bundled `public-data.js`
-instead. The source in use is exposed as
-`data-globe-data="service|bundled|unavailable"` on the `<html>` element.
+The deployment build puts the full HTML and route assets in `.tmp/content/prayer-globe`
+for Go, not in the Pages artifact. Use `/prayer-globe/` on the matching tagged
+Cloud Run revision to read or bookmark a briefing. Go selects the initial mode
+from `?mode=overview` and defaults to Christian prayer. Add a fragment such as
+`#nigeria` or `#lagos` to link directly to a country or city in either mode, even
+without JavaScript. Tagged URLs identify one release; they do not track later updates.
+
+The Pages build leaves a small discovery page with a regular link to the current
+release, not a redirect or a copy of the briefings. The link needs no JavaScript.
+Legacy queries and bookmarks are not migrated at launch. If a future HTTPS
+front door owns the legacy route, it can redirect with the original query and
+omit a fragment in `Location` so the browser carries it to the new URL. Retain
+place and citation IDs and verify old links without JavaScript before enabling
+that redirect. If Go is down, Pages does not serve stale briefings.
+
+The interactive globe uses the same content client as the explorer and readers to
+request `/api/v1/<release>/prayer-globe` from its own Go origin. If this geographic
+request fails, times out after 8 seconds, or returns malformed data, it tries the
+geographic `public-data.js` from the same origin. If both fail, the list and served
+briefings are still readable. `data-globe-data="service|bundled|unavailable"` exposes
+the geographic data source. Neither fallback reloads the briefings from Pages.
 
 ## Roster
 
-Countries are the 20 largest by mid-2025 total population in UN World Urbanization
+Countries are the 40 largest by mid-2025 total population in UN World Urbanization
 Prospects 2025, File 1 (consistent with World Population Prospects 2024). Each city is
 the country's largest mid-2025 "city" in WUP 2025 File 21, which uses the Degree of
 Urbanisation definition (contiguous dense urban area), so cities are compared on one
 definition rather than mixing municipal and metropolitan limits. Capitals are never
-substituted. The 21st country and each city's runner-up are recorded so the
+substituted. The next country and each city's runner-up are recorded so the
 validator can check the ranking. To refresh, download both files from
 <https://population.un.org/wup/downloads>, re-rank, and update `app/prayer-globe/places.json`.
 
@@ -53,13 +67,13 @@ validator can check the ranking. To refresh, download both files from
 
 Shared facts and their citations exist once. Each briefing item has a `category`:
 
-| Category | Shown in | Purpose |
-| --- | --- | --- |
-| `fact` | Both modes | Distinctive, interesting place fact |
-| `current` | Both modes | Dated development (`eventDate` required) |
-| `society` | Both modes | Civic, environmental, social or humanitarian concern |
-| `freedom` | Both modes | Neutral human-rights or religious-freedom reporting |
-| `church` | Christian prayer | Condition of Christians and churches |
+| Category  | Shown in         | Purpose                                              |
+| --------- | ---------------- | ---------------------------------------------------- |
+| `fact`    | Both modes       | Distinctive, interesting place fact                  |
+| `current` | Both modes       | Dated development (`eventDate` required)             |
+| `society` | Both modes       | Civic, environmental, social or humanitarian concern |
+| `freedom` | Both modes       | Neutral human-rights or religious-freedom reporting  |
+| `church`  | Christian prayer | Condition of Christians and churches                 |
 
 Every item also carries a `prayerFocus`, shown only in Christian prayer mode. The validator rejects devotional framing such as "pray for" or "prayer focus" in
 shared titles, summaries and context (factual phrases such as "prayer meetings" are
@@ -85,9 +99,10 @@ background. Profiles more than 180 days past review are marked "review due".
 1. Give a researcher (human or AI agent with web access) the brief below and a
    batch of place IDs. Model memory is not research: every cited source must be
    opened and must support the claim at the stated geography and date.
-2. Review the output: open a sample of sources per profile, check measure
-   definitions and denominators, remove unsupported claims and any identifying
-   detail about vulnerable people. Set `reviewedOn` on each profile.
+2. Use the [Prayer Globe research audit skill](../.agents/skills/prayer-globe-research-audit/SKILL.md)
+   to independently verify every new or changed claim before publication. The
+   skill also covers scoped spot audits of existing briefings. Set `reviewedOn`
+   only after completing a profile review, not after a spot audit.
 3. Save it as `app/prayer-globe/briefings/<batch>.json`, run
    `node app/prayer-globe/validate.cjs`, `npm run build` and `npm run test:prayer-globe`.
 4. Validation failures are build failures. Never patch around them with placeholder
@@ -115,7 +130,8 @@ window ending on the research date:
 > Christian, Protestant, evangelical, Pentecostal/charismatic and born again
 > distinct and attributed to the publisher's classification. Never apply an adult
 > survey share to a whole population or a national share to a city. Present
-> conflicting estimates as attributed ranges. Prefer census and statistics offices,
+> ranges only for comparable estimates of the same measure; report differently
+> defined measures separately with attribution. Prefer census and statistics offices,
 > Pew Research Center, U.S. State Department and USCIRF reports, Open Doors
 > (attributed), academic work, credible news and accountable church bodies for their
 > own work. Never identify converts, house churches or vulnerable believers. Record a

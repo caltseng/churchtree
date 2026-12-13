@@ -37,38 +37,37 @@ function countryContextClaimId(profileId, measureId) {
   return `country_context_${profileId}_${measureId}`;
 }
 
-function citations(refs, ctx, sourceNumbers, profileId, label = 'Source') {
+function citations(refs, sourceNumbers, profileId) {
   if (!refs || !refs.length) return '';
-  const links = refs.map((ref) => {
-    const source = ctx.sources.get(ref.sourceId);
-    const number = sourceNumbers.get(source.id);
-    return `<span><a href="${esc(source.url)}" aria-label="${esc(source.title)}">${esc(source.publisher)}</a> <a class="source-note-link" href="#${esc(sourceDetailId(profileId, source.id))}" aria-label="Citation details for ${esc(source.title)}">[${number}]</a></span>`;
+  const links = refs.map(({ sourceId }) => {
+    const id = esc(sourceDetailId(profileId, sourceId));
+    return `<a class="source-note-link" href="#${id}" aria-labelledby="${id}">[${sourceNumbers.get(sourceId)}]</a>`;
   });
-  return `<p class="cite">${esc(refs.length > 1 ? label + 's' : label)}: ${links.join('; ')}</p>`;
+  return `<p class="cite">${refs.length > 1 ? 'Sources' : 'Source'}: ${links.join('; ')}</p>`;
 }
 
 function scopeTag(scope) {
   return scope === 'country-context' ? '<span class="scope-tag">Country context</span>' : '';
 }
 
-function renderItem(item, ctx, sourceNumbers, profileId) {
+function renderItem(item, sourceNumbers, profileId) {
   const dated =
     item.category === 'current'
       ? `<p class="freshness" data-event-date="${esc(item.eventDate)}">Reported ${esc(model.formatDate(item.eventDate))}</p>`
       : item.referenceYear
         ? `<p class="freshness background">Background · ${esc(item.referenceYear)}</p>`
         : '';
-  return `<div class="briefing-item" id="${esc(item.id)}" tabindex="-1" data-category="${esc(item.category)}"><h4>${esc(item.title)}${scopeTag(item.scope)}</h4>${dated}<p>${esc(item.summary)}</p>${citations(item.sources, ctx, sourceNumbers, profileId)}</div>`;
+  return `<div class="briefing-item" id="${esc(item.id)}" tabindex="-1" data-category="${esc(item.category)}"><h4>${esc(item.title)}${scopeTag(item.scope)}</h4>${dated}<p>${esc(item.summary)}</p>${citations(item.sources, sourceNumbers, profileId)}</div>`;
 }
 
-function renderMeasure(measure, ctx, sourceNumbers, profileId, claimId = measure.id) {
+function renderMeasure(measure, sourceNumbers, profileId, claimId = measure.id) {
   const value = model.formatMeasure(measure);
   const meta = [measure.denominator, measure.geography, measure.year].filter(Boolean).map(esc).join(' · ');
-  return `<li class="measure" id="${esc(claimId)}" tabindex="-1" data-status="${esc(measure.status)}" data-category="${esc(measure.category)}"><span class="measure-label">${esc(model.measureLabel(measure.category))}${scopeTag(measure.scope)}</span> <strong class="measure-value">${esc(value)}</strong>${measure.status === 'unavailable' ? ' <span class="measure-meta">Not established; not zero.</span>' : ` <span class="measure-meta">${meta}</span>`}${citations(measure.sources, ctx, sourceNumbers, profileId)}</li>`;
+  return `<li class="measure" id="${esc(claimId)}" tabindex="-1" data-status="${esc(measure.status)}" data-category="${esc(measure.category)}"><span class="measure-label">${esc(model.measureLabel(measure.category))}${scopeTag(measure.scope)}</span> <strong class="measure-value">${esc(value)}</strong>${measure.status === 'unavailable' ? ' <span class="measure-meta">Not established; not zero.</span>' : ` <span class="measure-meta">${meta}</span>`}${citations(measure.sources, sourceNumbers, profileId)}</li>`;
 }
 
-function renderMeasures(measures, ctx, sourceNumbers, profileId, claimIdFor = (measure) => measure.id) {
-  return `<ul class="measures">${measures.map((measure) => renderMeasure(measure, ctx, sourceNumbers, profileId, claimIdFor(measure))).join('')}</ul>`;
+function renderMeasures(measures, sourceNumbers, profileId, claimIdFor = (measure) => measure.id) {
+  return `<ul class="measures">${measures.map((measure) => renderMeasure(measure, sourceNumbers, profileId, claimIdFor(measure))).join('')}</ul>`;
 }
 
 function renderProfile(place, type, ctx) {
@@ -183,7 +182,8 @@ function renderProfile(place, type, ctx) {
       const license = source.license
         ? ` License: <a href="${licenseUrls[source.license] || esc(source.url)}">${esc(source.license)}</a>.`
         : '';
-      return `<li${visibility} id="${esc(sourceDetailId(place.id, source.id))}" tabindex="-1"><a href="${esc(source.url)}" aria-label="${esc(source.title)}">${esc(source.title)}</a>. ${esc(source.publisher)}${source.published ? ', ' + esc(model.formatDate(source.published)) : ''}.${license}</li>`;
+      const id = esc(sourceDetailId(place.id, source.id));
+      return `<li${visibility}><a id="${id}" href="${esc(source.url)}">${esc(source.title)}</a>. ${esc(source.publisher)}${source.published ? ', ' + esc(model.formatDate(source.published)) : ''}.${license}</li>`;
     })
     .join('');
   const sourceLocators = usedSources
@@ -201,18 +201,17 @@ function renderProfile(place, type, ctx) {
     .join('');
   const church =
     '<p class="caveat">Statistics use publisher-defined categories.</p>' +
-    (profile.measures.length ? renderMeasures(profile.measures, ctx, sourceNumbers, place.id) : '') +
+    (profile.measures.length ? renderMeasures(profile.measures, sourceNumbers, place.id) : '') +
     (countryMeasures.length
       ? `<details class="country-context-measures"><summary>Country context: ${esc(country.name)} figures</summary>${renderMeasures(
           countryMeasures.map((m) => ({ ...m, scope: 'country-context' })),
-          ctx,
           sourceNumbers,
           place.id,
           (measure) => countryContextClaimId(place.id, measure.id),
         )}</details>`
       : '') +
     byCategory('church')
-      .map((item) => renderItem(item, ctx, sourceNumbers, place.id))
+      .map((item) => renderItem(item, sourceNumbers, place.id))
       .join('');
   const focuses = items
     .map((item) => `<li><a href="#${esc(item.id)}">${esc(item.title)}</a>: ${esc(item.prayerFocus)}</li>`)
@@ -223,10 +222,10 @@ function renderProfile(place, type, ctx) {
 <p class="profile-dates">Researched ${esc(model.formatDate(profile.researchedOn))} · <span class="review-state" data-reviewed="${esc(profile.reviewedOn)}">Last reviewed ${esc(model.formatDate(profile.reviewedOn))}</span></p></header>
 ${section(
   'context',
-  `<p class="population" id="${id}-population" tabindex="-1">${esc(populationText)}</p>${citations([{ sourceId: populationSource }], ctx, sourceNumbers, place.id)}<p id="${id}-context-summary" tabindex="-1">${esc(profile.context.summary)}</p>${citations(profile.context.sources, ctx, sourceNumbers, place.id)}${byCategory(
+  `<p class="population" id="${id}-population" tabindex="-1">${esc(populationText)}</p>${citations([{ sourceId: populationSource }], sourceNumbers, place.id)}<p id="${id}-context-summary" tabindex="-1">${esc(profile.context.summary)}</p>${citations(profile.context.sources, sourceNumbers, place.id)}${byCategory(
     'fact',
   )
-    .map((item) => renderItem(item, ctx, sourceNumbers, place.id))
+    .map((item) => renderItem(item, sourceNumbers, place.id))
     .join('')}`,
 )}
 ${section('church', church, 'prayer-only')}
@@ -234,13 +233,13 @@ ${section(
   'current',
   recentNote +
     byCategory('current')
-      .map((item) => renderItem(item, ctx, sourceNumbers, place.id))
+      .map((item) => renderItem(item, sourceNumbers, place.id))
       .join(''),
 )}
 ${section(
   'concerns',
   byCategory('society', 'freedom')
-    .map((item) => renderItem(item, ctx, sourceNumbers, place.id))
+    .map((item) => renderItem(item, sourceNumbers, place.id))
     .join('') || '<p class="empty-state">No additional concerns are listed beyond the developments above.</p>',
 )}
 ${section('focus', `<ul class="focus-list">${focuses}</ul>`, 'prayer-only')}
@@ -327,6 +326,24 @@ const ICONS = {
   list: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h2v2H4zm4 0h12v2H8zM4 11h2v2H4zm4 0h12v2H8zm-4 5h2v2H4zm4 0h12v2H8z"/></svg>',
 };
 
+function renderEntry(origin) {
+  return `<!doctype html>
+<html lang="en"><head>${shell.head({
+    title: 'Prayer globe · Main Branch',
+    description: 'Open the Prayer Globe and its sourced briefings on the content server.',
+    canonical: `https://${shell.domain}/prayer-globe/`,
+    themeScript: false,
+  })}
+<meta name="referrer" content="no-referrer">
+<style>main{max-width:42rem;margin:2rem auto;padding:0 1rem}</style>
+</head><body>${shell.header({ className: 'site-header', skipTarget: 'main', skipLabel: 'Skip to Prayer Globe link' })}
+<main id="main" tabindex="-1">
+<h1>Prayer globe</h1>
+<p><a id="globe-entry-link" href="${esc(origin)}/prayer-globe/">Open the Prayer Globe</a></p>
+</main>
+</body></html>`;
+}
+
 function build() {
   const data = loadData();
   const errors = validate(data);
@@ -352,15 +369,16 @@ function build() {
     })
     .join('');
   const coverageNotes = data.batches.map((batch) => `<li>${esc(batch.coverage)}</li>`).join('');
+  const countryCount = data.places.countries.length;
   const html = `<!doctype html>
 <html lang="en"><head>${shell.head({
     title: 'Prayer globe · Main Branch',
-    description:
-      'Spin a globe of the 20 most populous countries and their largest cities. Read sourced briefings in World overview or Christian prayer mode.',
+    description: `Spin a globe of the ${countryCount} most populous countries and their largest cities. Read sourced briefings in World overview or Christian prayer mode.`,
     canonical: `https://${shell.domain}/prayer-globe/`,
   })}
+<meta name="referrer" content="no-referrer">
 <link rel="stylesheet" href="globe.css">
-<script defer src="../shared/backend-config.js"></script><script defer src="../shared/content-client.js"></script><script defer src="model.js"></script><script defer src="globe.js"></script><script defer src="controller.js"></script>
+<script defer src="content-config.js"></script><script defer src="../shared/content-client.js"></script><script defer src="../shared/search-normalize.js"></script><script defer src="model.js"></script><script defer src="globe.js"></script><script defer src="controller.js"></script>
 </head><body data-mode="prayer">${shell.header({
     className: 'site-header',
     tagline: true,
@@ -370,7 +388,8 @@ function build() {
   })}
 <main id="main" tabindex="-1">
 <div class="globe-heading"><h1><span class="prayer-only">Prayer globe</span><span class="overview-only">World globe</span></h1>
-<p class="intro"><span class="overview-only">Interesting facts, recent developments and key concerns for the 20 most populous countries and their largest cities.</span><span class="prayer-only">Sourced briefings on the 20 most populous countries and their largest cities, with church context and prayer focuses.</span></p></div>
+<p class="intro"><span class="overview-only">Interesting facts, recent developments and key concerns for the ${countryCount} most populous countries and their largest cities.</span><span class="prayer-only">Sourced briefings on the ${countryCount} most populous countries and their largest cities, with church context and prayer focuses.</span></p></div>
+<nav class="briefing-mode-links" aria-label="Briefing mode"><a class="overview-only" href="./">Christian prayer</a><a class="prayer-only" href="?mode=overview">World overview</a></nav>
 <div class="globe-toolbar" id="globe-toolbar" hidden>
 <div class="mode-toggle" role="group" aria-label="Briefing mode"><button type="button" data-mode-choice="overview" aria-pressed="false">World overview</button><button type="button" data-mode-choice="prayer" aria-pressed="true">Christian prayer</button></div>
 <div class="search-box"><label for="place-search" class="visually-hidden">Search countries and cities</label><input id="place-search" type="search" placeholder="Search countries and cities" autocomplete="off" aria-describedby="search-status"></div>
@@ -405,7 +424,7 @@ ${profiles}
 <p>${selection.sources.map((s) => `<a href="${esc(s.url)}">${esc(s.title)}</a>`).join(' · ')}</p></details>
 <details><summary>Freshness and review</summary><p>Each development shows its event or report date. It is labelled recent only within ${model.RECENT_WINDOW_DAYS} days of today and then becomes dated background. Research dates never change when the site is rebuilt. A briefing older than ${model.REVIEW_DUE_DAYS} days since review is marked as due for review.</p></details>
 <details class="prayer-only"><summary>Spiritual statistics: definitions and coverage</summary><p>Christian, Protestant, evangelical, Pentecostal or charismatic, and born-again figures are kept separate and use each publisher’s definition, denominator, geography and year. Survey shares of adults are never applied to whole populations, and national figures are never applied to cities; city pages show them only as country context. “Unavailable” means the figure was researched but not established; it does not mean zero.</p>${coverageTable(data, ctx)}<ul>${coverageNotes}</ul></details>
-<details><summary>Reuse and limits</summary><p>No Operation World or Joshua Project content is used. Sources are cited for verification; citation does not imply their endorsement. World overview hides the Christian layer of church statistics and suggested focuses; your mode choice is kept only in this page’s address and is not tracked.</p></details>
+<details><summary>Reuse and limits</summary><p>No Operation World or Joshua Project content is used. Sources are cited for verification; citation does not imply their endorsement. World overview hides the Christian layer of church statistics and suggested focuses. The mode is part of the address so you can link directly to it.</p></details>
 <p><a href="#main">Return to globe</a> · <a href="../#explore">All Main Branch explorations</a></p>
 </section>
 </main></body></html>
@@ -429,5 +448,5 @@ ${profiles}
   console.log(`Built prayer globe: ${ctx.profiles.size} profiles, ${ctx.sources.size} sources.`);
 }
 
-module.exports = { build, renderProfile, index, publicData };
+module.exports = { build, renderEntry, renderProfile, index, publicData };
 if (require.main === module) build();
