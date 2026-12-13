@@ -182,8 +182,8 @@
       "destination": "prayer-globe/controller.js"
     },
     {
-      "source": "app/prayer-globe/public-data.js",
-      "destination": "prayer-globe/public-data.js"
+      "source": "app/prayer-globe/render.js",
+      "destination": "prayer-globe/render.js"
     }
   ],
   "pages": [

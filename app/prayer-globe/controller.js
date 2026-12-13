@@ -2,48 +2,42 @@
   'use strict';
   const model = window.PrayerGlobeModel;
   const canvas = document.getElementById('globe-canvas');
-  if (!model || !window.PrayerGlobe || !canvas || !canvas.getContext) return;
+  const loadStatus = document.getElementById('globe-load-status');
+  const retry = document.getElementById('globe-retry');
+  retry.addEventListener('click', loadData);
+  loadData();
 
-  const usable = (data) =>
-    data && Array.isArray(data.countries) && Array.isArray(data.cities) && Array.isArray(data.features);
-
-  // Globe data comes from the Go content service; the bundled copy keeps the page working without it.
   async function loadData() {
-    if (typeof fetch === 'function') {
-      const abort = new AbortController();
-      const timer = setTimeout(() => abort.abort(), 8000);
-      try {
-        const response = await window.ContentClient.fetchContent('prayer-globe', 'Unable to load prayer globe data.', {
-          credentials: 'omit',
-          signal: abort.signal,
-        });
-        const data = await response.json();
-        if (usable(data)) return { data, source: 'service' };
-      } catch {
-        // Fall through to the bundled copy.
-      } finally {
-        clearTimeout(timer);
-      }
+    retry.disabled = true;
+    loadStatus.textContent = 'Loading globe and briefings…';
+    let data, rendered;
+    try {
+      const response = await window.ContentClient.fetchContent('prayer-globe', 'Unable to load globe data.', {
+        credentials: 'omit',
+        signal: AbortSignal.timeout(15000),
+      });
+      data = await response.json();
+      if (data?.schemaVersion !== 2 || !Array.isArray(data.features) || !data.features.length)
+        throw new Error('Unexpected Globe data format');
+      rendered = window.PrayerGlobeRender.renderContent(data);
+    } catch (error) {
+      console.error('Unable to load Globe data:', error);
+      loadStatus.textContent = 'Unable to load the globe and briefings.';
+      retry.disabled = false;
+      retry.hidden = false;
+      return;
     }
-    await new Promise((resolve) => {
-      const script = document.createElement('script');
-      script.src = 'public-data.js';
-      script.onload = script.onerror = resolve;
-      document.head.append(script);
-    });
-    return { data: usable(window.PRAYER_GLOBE_DATA) ? window.PRAYER_GLOBE_DATA : null, source: 'bundled' };
+    document.getElementById('place-list').innerHTML = rendered.directory;
+    document.getElementById('profiles').innerHTML = rendered.profiles;
+    document.getElementById('globe-methods').innerHTML = rendered.methods;
+    document.getElementById('directory').hidden = false;
+    const wasRetry = !retry.hidden;
+    retry.hidden = true;
+    loadStatus.textContent = '';
+    start(data);
+    document.documentElement.dataset.globeData = 'service';
+    if (wasRetry) document.getElementById('place-search').focus();
   }
-
-  loadData().then(({ data, source }) => {
-    document.documentElement.dataset.globeData = data ? source : 'unavailable';
-    if (data) {
-      start(data);
-    } else {
-      const status = document.getElementById('globe-status');
-      status.classList.remove('visually-hidden');
-      status.textContent = 'The interactive globe is unavailable. Use the place list to read the briefings.';
-    }
-  });
 
   function start(data) {
     const body = document.body;
@@ -57,13 +51,14 @@
     const tooltip = document.getElementById('globe-tooltip');
     const spinButton = document.getElementById('spin-toggle');
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    const countries = new Map(data.countries.map((c) => [c.id, c]));
-    const cities = new Map(data.cities.map((c) => [c.id, c]));
-    const byFeature = new Map(data.countries.map((c) => [c.featureId, c]));
+    const roster = data.places;
+    const countries = new Map(roster.countries.map((c) => [c.id, c]));
+    const cities = new Map(roster.cities.map((c) => [c.id, c]));
+    const byFeature = new Map(roster.countries.map((c) => [c.featureId, c]));
     const articles = new Map([...document.querySelectorAll('article.profile')].map((a) => [a.id, a]));
     const searchable = [
-      ...data.countries.map((c) => ({ ...c, type: 'country' })),
-      ...data.cities.map((c) => ({ ...c, type: 'city', countryName: countries.get(c.countryId).name })),
+      ...roster.countries.map((c) => ({ ...c, type: 'country' })),
+      ...roster.cities.map((c) => ({ ...c, type: 'city', countryName: countries.get(c.countryId).name })),
     ];
     const DEFAULT_VIEW = { lambda: 40, phi: 20, scale: 1 };
     let selected = null;
@@ -76,7 +71,7 @@
     // Freshness depends on the viewer's date, not the build date.
     const today = model.todayISO();
     for (const node of document.querySelectorAll('.freshness[data-event-date]')) {
-      const state = model.freshness(node.dataset.eventDate, today, data.recentWindowDays);
+      const state = model.freshness(node.dataset.eventDate, today);
       node.textContent = state.label;
       node.dataset.state = state.state;
     }
@@ -88,8 +83,8 @@
 
     const view = window.PrayerGlobe.create(canvas, {
       features: data.features,
-      coveredFeatureIds: data.countries.map((c) => c.featureId),
-      cities: data.cities,
+      coveredFeatureIds: roster.countries.map((c) => c.featureId),
+      cities: roster.cities,
       ...DEFAULT_VIEW,
       reducedMotion: () => motion.matches,
       onSelect(target) {
@@ -262,6 +257,7 @@
       if (motion.matches) view.setSpinning(false);
     });
 
+    applySearch();
     const initial = model.parseState(location.search, location.hash);
     setMode(initial.mode || 'prayer', { replace: false, announceChange: false });
     const start = placeForFragment(initial.place);

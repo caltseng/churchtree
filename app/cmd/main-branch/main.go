@@ -314,9 +314,6 @@ func main() {
 		}
 	}
 	mux := handler(site, readers, data, origins, os.Getenv("PAGES_ORIGIN"))
-	if err := mountPrayerGlobe(mux, filepath.Join(filepath.Dir(content), "prayer-globe")); err != nil {
-		log.Fatalf("load prayer globe page: %v", err)
-	}
 	server := &http.Server{
 		Handler:           mux,
 		ReadHeaderTimeout: 10 * time.Second,

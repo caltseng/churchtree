@@ -214,18 +214,7 @@ jobs:
           node -e "const p=require(process.argv[1]); if(p.record.id!=='pca'||!p.citations.length) process.exit(1)" "$RUNNER_TEMP/profile.json"
           curl --fail --silent --show-error -H 'Origin: https://main-branch.com' -D "$RUNNER_TEMP/globe-headers" "$url/api/v1/$CONTENT_RELEASE/prayer-globe" -o "$RUNNER_TEMP/globe.json"
           grep -iq '^access-control-allow-origin: https://main-branch.com' "$RUNNER_TEMP/globe-headers"
-          node -e "const g=require(process.argv[1]); if(!g.countries.length||!g.cities.length||!g.features.length) process.exit(1)" "$RUNNER_TEMP/globe.json"
-          curl --fail --silent --show-error "$url/prayer-globe/" -o "$RUNNER_TEMP/globe-prayer.html"
-          curl --fail --silent --show-error "$url/prayer-globe/?mode=overview" -o "$RUNNER_TEMP/globe-overview.html"
-          grep -q '<body data-mode="prayer">' "$RUNNER_TEMP/globe-prayer.html"
-          grep -q '<body data-mode="overview">' "$RUNNER_TEMP/globe-overview.html"
-          grep -q '<article class="profile" id="nigeria"' "$RUNNER_TEMP/globe-prayer.html"
-          grep -q '<article class="profile" id="lagos"' "$RUNNER_TEMP/globe-overview.html"
-          grep -q 'Source claim locators' "$RUNNER_TEMP/globe-overview.html"
-          grep -q 'Prayer focuses' "$RUNNER_TEMP/globe-prayer.html"
-          curl --fail --silent --show-error "$url/prayer-globe/content-config.js" -o "$RUNNER_TEMP/globe-config.js"
-          grep -Fq "\"release\":\"$CONTENT_RELEASE\",\"origin\":\"\"" "$RUNNER_TEMP/globe-config.js"
-          curl --fail --silent --show-error "$url/prayer-globe/globe.css" -o /dev/null
+          node -e "const g=require(process.argv[1]); if(g.schemaVersion!==2||!g.places.countries.length||!g.places.cities.length||!g.features[0].polygons.length||!g.batches[0].profiles.length) process.exit(1)" "$RUNNER_TEMP/globe.json"
           curl --fail --silent --show-error "$url/api/v1/$CONTENT_RELEASE/readers/wcf/2" -o "$RUNNER_TEMP/reader.html"
           grep -q 'id="chapter-2"' "$RUNNER_TEMP/reader.html"
           curl --fail --silent --show-error "$url/wcf/?chapter=2" -o "$RUNNER_TEMP/fallback.html"
@@ -235,12 +224,12 @@ jobs:
           curl --fail --silent --show-error -X OPTIONS -H 'Origin: https://main-branch.com' -H 'Access-Control-Request-Method: POST' -H 'Access-Control-Request-Headers: content-type' -D "$RUNNER_TEMP/preflight" -o /dev/null "$url/api/v1/$CONTENT_RELEASE/search"
           grep -iq '^access-control-allow-origin: https://main-branch.com' "$RUNNER_TEMP/preflight"
           echo "url=$url" >> "$GITHUB_OUTPUT"
-      - name: Verify the full site on the tagged Go revision
+      - name: Verify site routes and content on the tagged Go revision
         env:
           BACKEND_URL: ${{ steps.verify-backend.outputs.url }}
         run: |
           node app/scripts/smoke-go-site.cjs "$BACKEND_URL" "$CONTENT_RELEASE"
-          printf 'Verified full Main Branch site on Go: [%s](%s)\n' "$TAG" "$BACKEND_URL" >> "$GITHUB_STEP_SUMMARY"
+          printf 'Verified Main Branch content revision: [%s](%s)\n' "$TAG" "$BACKEND_URL" >> "$GITHUB_STEP_SUMMARY"
 
   deploy:
     name: Publish passing build
@@ -260,4 +249,32 @@ jobs:
       - name: Deploy the tested artifact
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - name: Verify the Globe on the Pages origin
+        env:
+          TAG: ${{ needs.checks.outputs.backend-tag }}
+          CONTENT_RELEASE: ${{ needs.checks.outputs.release }}
+        run: |
+          set -euo pipefail
+          pages=https://main-branch.com
+          verify_globe() {
+            test "$(curl -sS -o "$RUNNER_TEMP/globe.html" -w '%{http_code}' "$pages/prayer-globe/")" = 200 &&
+            grep -q 'id="globe-canvas"' "$RUNNER_TEMP/globe.html" &&
+            ! grep -Eq 'id="globe-entry-link"|<article class="profile"' "$RUNNER_TEMP/globe.html" &&
+            config="$(grep -oE '\.\./shared/backend-config\.js\?v=[a-f0-9]{64}' "$RUNNER_TEMP/globe.html" | cut -c4-)" &&
+            test "$(curl -sS -o "$RUNNER_TEMP/backend-config.js" -w '%{http_code}' "$pages/$config")" = 200 &&
+            grep -Fq "release: \"$CONTENT_RELEASE\"" "$RUNNER_TEMP/backend-config.js" &&
+            grep -Fq "https://$TAG---main-branch-production-am5wudfpdq-ue.a.run.app" "$RUNNER_TEMP/backend-config.js"
+          }
+          for attempt in {1..12}; do
+            if verify_globe; then break; fi
+            if [ "$attempt" = 12 ]; then echo 'Pages did not serve the matching Globe release'; exit 1; fi
+            sleep 5
+          done
+          test "$(curl -sS -o "$RUNNER_TEMP/home.html" -w '%{http_code}' "$pages/")" = 200
+          grep -Fq '<a href="prayer-globe/">Prayer globe</a>' "$RUNNER_TEMP/home.html"
+          grep -Fq '"route":"prayer-globe/"' "$RUNNER_TEMP/home.html"
+          for asset in globe.css render.js controller.js; do
+            ref="$(grep -oE "$asset\\?v=[a-f0-9]{64}" "$RUNNER_TEMP/globe.html")"
+            test "$(curl -sS -o /dev/null -w '%{http_code}' "$pages/prayer-globe/$ref")" = 200
+          done
 

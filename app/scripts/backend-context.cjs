@@ -30,15 +30,12 @@ function stageBackend(repo, site, content) {
   for (const file of files(repo, 'app/cmd').sort()) {
     if (!file.endsWith('_test.go') && !file.split('/').includes('testdata')) include(repo, file);
   }
-  for (const file of [
-    'release.json',
-    'prayer-globe.json',
-    ...files(content, 'readers').sort(),
-    ...files(content, 'prayer-globe').sort(),
-  ]) {
+  for (const file of ['release.json', 'prayer-globe.json', ...files(content, 'readers').sort()]) {
     include(content, file, `content/${file}`);
   }
-  for (const file of files(site).sort()) include(site, file, `site/${file}`);
+  for (const file of files(site).sort()) {
+    if (!file.startsWith('prayer-globe/')) include(site, file, `site/${file}`);
+  }
   return `r-${hash.digest('hex').slice(0, 20)}`;
 }
 

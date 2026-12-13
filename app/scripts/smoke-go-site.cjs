@@ -17,7 +17,6 @@ async function smokeGoSite(origin, release) {
     ['/wsc/?question=3', /text\/html/, /id="q-3"/],
     ['/wlc/?question=4', /text\/html/, /id="q-4"/],
     ['/word-made-fire/', /text\/html/, /https:\/\/storage\.googleapis\.com\/[^"]+\.mp3/],
-    ['/prayer-globe/', /text\/html/, /Source claim locators/],
     ['/pink/', /text\/html/, /id="hero-photos"/],
     ['/pink/explore.html', /text\/html/, /id="reader-main"/],
     ['/missions/', /text\/html/, /id="scene-fallback"/],
@@ -29,6 +28,7 @@ async function smokeGoSite(origin, release) {
     ['/assets/brand/main-branch.svg', /image\/svg\+xml/, /<svg/],
     ['/wcf/scripture-proofs.json', /application\/json/, /\S/],
     [`/api/v1/${release}/nodes/pca`, /application\/json/, /"id":"pca"/],
+    [`/api/v1/${release}/prayer-globe`, /application\/json/, /"schemaVersion":2/],
   ];
   await Promise.all(
     probes.map(async ([path, type, content]) => {
@@ -41,8 +41,17 @@ async function smokeGoSite(origin, release) {
       assert.match(await response.text(), content, path);
     }),
   );
-  for (const path of ['/assets/', '/CNAME', '/.nojekyll', '/research/', '/content/release.json']) {
-    const response = await fetch(new URL(path, origin), { signal: AbortSignal.timeout(15000) });
+  for (const path of [
+    '/assets/',
+    '/CNAME',
+    '/.nojekyll',
+    '/research/',
+    '/content/release.json',
+    '/prayer-globe/',
+    '/prayer-globe/globe.css',
+    '/prayer-globe/render.js',
+  ]) {
+    const response = await fetch(new URL(path, origin), { redirect: 'manual', signal: AbortSignal.timeout(15000) });
     assert.equal(response.status, 404, path);
   }
 }

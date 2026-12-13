@@ -133,20 +133,7 @@ for (const entry of [...(config.publicFiles || []), ...countryFiles]) {
 }
 const versionedCSS = new Set();
 for (const file of files(output).filter((file) => file.endsWith('.css'))) versionCSS(file);
-const globeSite = path.join(output, 'prayer-globe');
-const globeContent = path.join(contentDir, 'prayer-globe');
-fs.writeFileSync(
-  path.join(globeSite, 'content-config.js'),
-  `window.MAIN_BRANCH_CONTENT = ${JSON.stringify({ release: release.release, origin: '' })};\n`,
-);
-versionHTML(path.join(globeSite, 'index.html'), globeSite);
-fs.rmSync(globeContent, { recursive: true, force: true });
 const deploy = process.env.CHURCHTREE_DEPLOY === 'true';
-if (deploy) {
-  fs.renameSync(globeSite, globeContent);
-} else {
-  fs.cpSync(globeSite, globeContent, { recursive: true });
-}
 for (const route of ['wcf', 'wsc', 'wlc']) {
   const folder = path.join(contentDir, 'readers', route);
   for (const file of fs.readdirSync(folder)) versionHTML(path.join(folder, file), path.join(output, route));
@@ -219,11 +206,6 @@ if (backendTag) {
   for (const file of pages) {
     if (fs.readFileSync(file, 'utf8').includes('backend-config.js')) versionHTML(file, path.dirname(file));
   }
-  const { renderEntry } = require('../prayer-globe/build.cjs');
-  const entry = path.join(globeSite, 'index.html');
-  fs.mkdirSync(globeSite);
-  fs.writeFileSync(entry, renderEntry(productionOrigin));
-  versionHTML(entry, globeSite);
 }
 for (const { id: route, title } of config.westminsterDocuments || []) {
   const file = path.join(output, route, 'index.html');
