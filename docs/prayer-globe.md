@@ -31,14 +31,19 @@ profile with links back to the claims they support.
 ## Data delivery
 
 The deployment build puts the full HTML and route assets in `.tmp/content/prayer-globe`
-for Go, not in the Pages artifact. `https://main-branch.com/prayer-globe/` is the public
-entry and forwards to `/prayer-globe/` on the matching tagged Cloud Run revision.
-JavaScript forwards the full query and fragment. With JavaScript off, the Pages entry
-offers both reading modes and carries recognized country/city fragments onto those
-links. Static Pages cannot forward arbitrary queries or other fragments without
-JavaScript; use the service URL directly to bookmark a no-JavaScript mode and any
-place, section, claim or source. Go selects the initial mode from `?mode=overview`
-and defaults to Christian prayer. The briefings are not available if Go is down.
+for Go, not in the Pages artifact. Use `/prayer-globe/` on the matching tagged
+Cloud Run revision to read or bookmark a briefing. Go selects the initial mode
+from `?mode=overview` and defaults to Christian prayer. Add a fragment such as
+`#nigeria` or `#lagos` to link directly to a country or city in either mode, even
+without JavaScript. Tagged URLs identify one release; they do not track later updates.
+
+The Pages build leaves a small discovery page with a regular link to the current
+release, not a redirect or a copy of the briefings. The link needs no JavaScript.
+Legacy queries and bookmarks are not migrated at launch. If a future HTTPS
+front door owns the legacy route, it can redirect with the original query and
+omit a fragment in `Location` so the browser carries it to the new URL. Retain
+place and citation IDs and verify old links without JavaScript before enabling
+that redirect. If Go is down, Pages does not serve stale briefings.
 
 The interactive globe uses the same content client as the explorer and readers to
 request `/api/v1/<release>/prayer-globe` from its own Go origin. If this geographic

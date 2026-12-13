@@ -34,19 +34,6 @@ test('Pages points to the staged backend and the fallback readers have their loc
           if (dep.origin === origin) {
             assert.ok(fs.existsSync(resolveAsset(dep.pathname)), `${ref}: missing ${css}`);
           }
-          const globe = path.join(site, 'prayer-globe');
-          assert.deepEqual(fs.readdirSync(globe), ['index.html'], 'Pages ships only the Globe handoff');
-          const entry = read(path.join(globe, 'index.html'));
-          assert.ok(entry.includes(`id="globe-entry-link" href="${origin}/prayer-globe/"`));
-          assert.doesNotMatch(entry, /class="profile"|source_detail_|Prayer focuses|Supporting notes/);
-          const globePage = read(path.join(staged, 'content/prayer-globe/index.html'));
-          assert.match(globePage, /<article class="profile" id="lagos"/);
-          assert.match(globePage, /Prayer focuses/);
-          assert.match(globePage, /Source claim locators/);
-          verifyAssets(globePage, `${origin}/prayer-globe/`);
-          const globeConfig = read(path.join(staged, 'content/prayer-globe/content-config.js'));
-          const { release } = JSON.parse(read(path.join(staged, 'content/release.json')));
-          assert.equal(globeConfig, `window.MAIN_BRANCH_CONTENT = ${JSON.stringify({ release, origin: '' })};\n`);
         }
       }
     }
@@ -59,6 +46,19 @@ test('Pages points to the staged backend and the fallback readers have their loc
       verifyAssets(read(path.join(readers, `${number}.html`)), `${origin}/${route}/`);
     }
   }
+  const globe = path.join(site, 'prayer-globe');
+  assert.deepEqual(fs.readdirSync(globe), ['index.html'], 'Pages ships only the Globe handoff');
+  const entry = read(path.join(globe, 'index.html'));
+  assert.ok(entry.includes(`id="globe-entry-link" href="${origin}/prayer-globe/"`));
+  assert.doesNotMatch(entry, /<script\b|class="profile"|source_detail_|Prayer focuses|Supporting notes/);
+  const globePage = read(path.join(staged, 'content/prayer-globe/index.html'));
+  assert.match(globePage, /<article class="profile" id="lagos"/);
+  assert.match(globePage, /Prayer focuses/);
+  assert.match(globePage, /Source claim locators/);
+  verifyAssets(globePage, `${origin}/prayer-globe/`);
+  const globeConfig = read(path.join(staged, 'content/prayer-globe/content-config.js'));
+  const { release } = JSON.parse(read(path.join(staged, 'content/release.json')));
+  assert.equal(globeConfig, `window.MAIN_BRANCH_CONTENT = ${JSON.stringify({ release, origin: '' })};\n`);
   assert.equal(fs.existsSync(path.join(staged, 'reader-assets/index.html')), false);
   assert.equal(fs.existsSync(path.join(staged, 'reader-assets/church-history')), false);
 });

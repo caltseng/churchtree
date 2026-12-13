@@ -155,10 +155,9 @@ const backendTag = deploy ? require('./backend-context.cjs').stageBackend(repo, 
 if (backendTag) fs.writeFileSync(path.join(repo, '.tmp', 'backend-tag'), backendTag + '\n');
 const productionOrigin = backendTag ? `https://${backendTag}---main-branch-production-am5wudfpdq-ue.a.run.app` : null;
 if (productionOrigin) {
-  const { countries, cities } = readJSON(path.join(contentDir, 'prayer-globe.json'));
   const { renderEntry } = require('../prayer-globe/build.cjs');
   fs.mkdirSync(globeSite);
-  fs.writeFileSync(path.join(globeSite, 'index.html'), renderEntry(productionOrigin, [...countries, ...cities]));
+  fs.writeFileSync(path.join(globeSite, 'index.html'), renderEntry(productionOrigin));
 }
 fs.writeFileSync(
   path.join(output, 'shared', 'backend-config.js'),

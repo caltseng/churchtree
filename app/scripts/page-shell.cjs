@@ -68,4 +68,4 @@ function footer({ className, content, prefix, showBrand = false, id, tag = 'foot
   return `<${tag}${className ? ` class="${esc(className)}"` : ''}${id ? ` id="${esc(id)}"` : ''}>${showBrand ? brand({ prefix }) : ''}${content}</${tag}>`;
 }
 
-module.exports = { head, header, brand, footer, skipLink, domain, asset };
+module.exports = { head, header, footer, skipLink, domain, asset };

@@ -323,58 +323,46 @@ async function pagesDelivery(browser, base) {
     site.listen(0, '127.0.0.1', resolve);
   });
   const entryURL = `http://127.0.0.1:${site.address().port}/prayer-globe/`;
-  const script = await browser.newContext();
+  const globeURL = base + '/prayer-globe/';
   const plain = await browser.newContext({ javaScriptEnabled: false });
   try {
-    for (const context of [script, plain]) {
-      await context.route(
-        (url) => url.href.startsWith(entryURL),
-        async (route) => {
-          const response = await route.fetch();
-          await route.fulfill({ response, body: (await response.text()).replaceAll(production, base) });
-        },
-      );
-    }
-    const enhanced = await script.newPage();
+    await plain.route(entryURL, async (route) => {
+      const response = await route.fetch();
+      await route.fulfill({ response, body: (await response.text()).replaceAll(production, base) });
+    });
+    const reader = await plain.newPage();
     const documentOrigins = [];
-    enhanced.on('response', (response) => {
+    reader.on('response', (response) => {
       if (response.request().resourceType() === 'document') documentOrigins.push(new URL(response.url()).origin);
     });
-    await enhanced.goto(entryURL + '?ref=bookmark&mode=overview#nigeria-society-1');
-    await enhanced.waitForURL(base + '/prayer-globe/?ref=bookmark&mode=overview#nigeria-society-1');
-    await enhanced.locator('#nigeria-society-1').waitFor();
-    await enhanced.waitForFunction(() => document.documentElement.dataset.globeData === 'service');
-    assert.deepEqual(documentOrigins, [new URL(entryURL).origin, base]);
-
-    const reader = await plain.newPage();
-    await reader.goto(entryURL + '?mode=overview#tokyo');
+    await reader.goto(entryURL);
     assert.equal(await reader.locator('article.profile').count(), 0, 'Pages contains no briefings');
-    assert.equal(await reader.getByRole('link', { name: 'Skip to briefing links' }).count(), 0);
-    const place = reader.locator('#tokyo');
-    const overview = place.getByRole('link', { name: 'World overview' });
-    assert.equal(await overview.getAttribute('href'), base + '/prayer-globe/?mode=overview#tokyo');
-    await place.getByRole('link', { name: 'Christian prayer' }).focus();
+    const skip = reader.getByRole('link', { name: 'Skip to Prayer Globe link' });
+    const link = reader.getByRole('link', { name: 'Open the Prayer Globe' });
+    assert.equal(await link.getAttribute('href'), globeURL);
     await reader.keyboard.press('Tab');
-    assert.equal(await overview.evaluate((link) => document.activeElement === link), true);
-    assert.equal(new URL(reader.url()).hash, '#tokyo');
-    await overview.press('Enter');
-    await reader.waitForURL(base + '/prayer-globe/?mode=overview#tokyo');
-    assert(await reader.locator('#tokyo .source-note-link').first().isVisible());
-    assert(await reader.locator('#tokyo-focus').isHidden());
+    assert(await skip.evaluate((element) => document.activeElement === element));
+    await reader.keyboard.press('Enter');
+    await reader.keyboard.press('Tab');
+    assert(await link.evaluate((element) => document.activeElement === element));
+    await reader.keyboard.press('Enter');
+    await reader.waitForURL(globeURL);
+    assert.deepEqual(documentOrigins, [new URL(entryURL).origin, base]);
+    assert(await reader.locator('#nigeria .source-note-link').first().isVisible());
 
-    await plain.route(base + '/prayer-globe/**', (route) =>
+    await plain.route(globeURL, (route) =>
       route.fulfill({ status: 503, body: 'Content service unavailable.' }),
     );
-    await reader.goto(entryURL + '#nigeria');
+    await reader.goto(entryURL);
     const unavailable = reader.waitForResponse(
-      (response) => response.url().startsWith(base) && response.status() === 503,
+      (response) => response.url() === globeURL && response.status() === 503,
     );
-    await reader.locator('#nigeria').getByRole('link', { name: 'Christian prayer' }).click();
+    await link.click();
     await unavailable;
     await reader.getByText('Content service unavailable.').waitFor();
     assert.equal(await reader.locator('article.profile').count(), 0, 'A Go outage does not serve a stale Pages copy');
   } finally {
-    await Promise.all([script.close(), plain.close()]);
+    await plain.close();
     await new Promise((resolve, reject) => site.close((error) => (error ? reject(error) : resolve())));
   }
 }

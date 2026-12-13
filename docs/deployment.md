@@ -4,9 +4,9 @@
 
 GitHub Pages hosts the frontend at `main-branch.com`; Google Cloud Run serves
 individual profiles, citations, search results, Westminster readings and the
-Prayer Globe document and data. Pages keeps the public Prayer Globe entry, not
-its briefings. See [Prayer Globe data delivery](prayer-globe.md#data-delivery)
-for the static entry's no-JavaScript link behavior.
+Prayer Globe document and data. Pages links to the matching Go-hosted Globe
+release without carrying its briefings. See [Prayer Globe data delivery](prayer-globe.md#data-delivery)
+for direct no-JavaScript links and the future legacy-routing approach.
 GitHub Actions is the Pages publishing source. PRs run checks without deploying.
 See [`.github/workflows/site.yml`](../.github/workflows/site.yml) and
 [`plans/progressive-content-delivery.md`](../plans/progressive-content-delivery.md).

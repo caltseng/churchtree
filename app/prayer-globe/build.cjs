@@ -326,15 +326,7 @@ const ICONS = {
   list: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h2v2H4zm4 0h12v2H8zM4 11h2v2H4zm4 0h12v2H8zm-4 5h2v2H4zm4 0h12v2H8z"/></svg>',
 };
 
-function renderEntry(origin, places) {
-  const url = `${origin}/prayer-globe/`;
-  const links = (fragment, id = '') =>
-    `<a${id} href="${url}${fragment}">Christian prayer</a> · <a href="${url}?mode=overview${fragment}">World overview</a>`;
-  const targets = places
-    .map(
-      (place) => `<p class="place-entry" id="${esc(place.id)}">${esc(place.name)}: ${links('#' + esc(place.id))}</p>`,
-    )
-    .join('\n');
+function renderEntry(origin) {
   return `<!doctype html>
 <html lang="en"><head>${shell.head({
     title: 'Prayer globe · Main Branch',
@@ -343,20 +335,12 @@ function renderEntry(origin, places) {
     themeScript: false,
   })}
 <meta name="referrer" content="no-referrer">
-<style>main{max-width:42rem;margin:2rem auto;padding:0 1rem}.place-entry{display:none}.place-entry:target{display:block}main:has(.place-entry:target) #default-entry{display:none}</style>
-</head><body><header class="site-header">${shell.brand()}</header>
+<style>main{max-width:42rem;margin:2rem auto;padding:0 1rem}</style>
+</head><body>${shell.header({ className: 'site-header', skipTarget: 'main', skipLabel: 'Skip to Prayer Globe link' })}
 <main id="main" tabindex="-1">
 <h1>Prayer globe</h1>
-<p>Open the globe and briefings on the content server.</p>
-<p id="default-entry">${links('', ' id="globe-entry-link"')}</p>
-<noscript>${targets}</noscript>
+<p><a id="globe-entry-link" href="${esc(origin)}/prayer-globe/">Open the Prayer Globe</a></p>
 </main>
-<script>
-const globeDestination = new URL(document.getElementById('globe-entry-link').href);
-globeDestination.search = location.search;
-globeDestination.hash = location.hash;
-location.replace(globeDestination.href);
-</script>
 </body></html>`;
 }
 
