@@ -233,14 +233,24 @@
     // A fragment names a place, or an element inside one place's briefing (an item or section).
     function placeForFragment(fragment) {
       if (!fragment) return null;
-      if (placeOf(fragment)) return { place: fragment, target: null };
+      if (placeOf(fragment)) {
+        const target = matchMedia('(max-width: 820px)').matches ? articles.get(fragment).querySelector('h2') : null;
+        return { place: fragment, target };
+      }
       const target = document.getElementById(fragment);
       const article = target && target.closest('article.profile');
       return article ? { place: article.id, target } : null;
     }
 
     function reveal(target) {
-      if (target) target.scrollIntoView({ block: 'nearest' });
+      if (!target) return;
+      for (
+        let disclosure = target.closest('details');
+        disclosure;
+        disclosure = disclosure.parentElement.closest('details')
+      )
+        disclosure.open = true;
+      target.scrollIntoView({ block: 'nearest' });
     }
 
     addEventListener('popstate', () => {

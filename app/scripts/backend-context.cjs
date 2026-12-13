@@ -12,12 +12,11 @@ function files(root, dir = '') {
   });
 }
 
-function stageBackend(repo, site, content) {
+function stageBackend(repo, site, content, pagesOrigin) {
   const context = path.join(repo, '.tmp', 'backend-context');
   fs.rmSync(context, { recursive: true, force: true });
   const hash = createHash('sha256');
-  function include(root, source, target = source) {
-    const bytes = fs.readFileSync(path.join(root, source));
+  function include(root, source, target = source, bytes = fs.readFileSync(path.join(root, source))) {
     const file = path.join(context, target);
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, bytes);
@@ -34,7 +33,15 @@ function stageBackend(repo, site, content) {
     include(content, file, `content/${file}`);
   }
   for (const file of files(site).sort()) {
-    if (!file.startsWith('prayer-globe/')) include(site, file, `site/${file}`);
+    if (file.startsWith('prayer-globe/')) continue;
+    if (file === 'index.html' && pagesOrigin) {
+      const globe = new URL('/prayer-globe/', pagesOrigin).href;
+      const home = fs
+        .readFileSync(path.join(site, file), 'utf8')
+        .replace('"route":"prayer-globe/"', `"route":"${globe}"`)
+        .replace('href="prayer-globe/"', `href="${globe}"`);
+      include(site, file, `site/${file}`, Buffer.from(home));
+    } else include(site, file, `site/${file}`);
   }
   return `r-${hash.digest('hex').slice(0, 20)}`;
 }

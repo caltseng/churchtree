@@ -198,7 +198,9 @@ for (const file of pages) versionHTML(file, path.dirname(file));
 require('../standalone/publish-standalone.cjs')(repo, output);
 
 // Hash the same-origin site before adding Pages links that depend on the resulting tag.
-const backendTag = deploy ? require('./backend-context.cjs').stageBackend(repo, output, contentDir) : null;
+const backendTag = deploy
+  ? require('./backend-context.cjs').stageBackend(repo, output, contentDir, `https://${config.domain}`)
+  : null;
 const productionOrigin = backendTag ? `https://${backendTag}---main-branch-production-am5wudfpdq-ue.a.run.app` : null;
 if (backendTag) {
   fs.writeFileSync(path.join(repo, '.tmp', 'backend-tag'), backendTag + '\n');

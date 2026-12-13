@@ -76,6 +76,9 @@ test('Pages and Go resolve to the same API release without a self-referential ta
   assert.ok(globeConfig.includes(`release: "${release}"`));
   assert.ok(globePage.includes(`backend-config.js?v=${createHash('sha256').update(globeConfig).digest('hex')}`));
   assert.ok(!fs.existsSync(path.join(staged, 'content/prayer-globe')));
+  const goHome = read(path.join(stagedSite, 'index.html'));
+  assert.match(goHome, /"route":"https:\/\/main-branch\.com\/prayer-globe\/"/);
+  assert.match(goHome, /href="https:\/\/main-branch\.com\/prayer-globe\/"/);
   assert.doesNotMatch(read(path.join(stagedSite, 'wcf/index.html')), /id="reader-status"/);
   for (const name of ['CNAME', '.nojekyll', 'app', 'docs', 'history', 'research', '.git', 'prayer-globe']) {
     assert.ok(!fs.existsSync(path.join(stagedSite, name)), name);
@@ -112,7 +115,7 @@ test('one homepage click loads the Pages Globe and only fetches its data from Go
   await browserTest(
     stagedSite,
     async ({ browser, base }) => {
-      const page = await browser.newPage();
+      const page = await browser.newPage({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
       await page.route(`${pages}/shared/backend-config.js?*`, async (route) => {
         const response = await route.fetch();
         const config = (await response.text()).replace(
@@ -132,14 +135,12 @@ test('one homepage click loads the Pages Globe and only fetches its data from Go
         if (request.resourceType() === 'document') documents.push(request.url());
         if (['script', 'stylesheet'].includes(request.resourceType())) assets.push(request.url());
       });
-      const card = page.locator('.toy[data-id="prayer-globe"]');
-      await card.locator('.toy-trigger').focus();
-      await card.locator('.toy-action').click();
+      await page.locator('.toy[data-id="prayer-globe"] a.toy-trigger').tap();
       const document = await goto;
       assert.equal(document.status(), 200);
       assert.equal(document.request().redirectedFrom(), null);
       await page.locator('#globe-canvas').waitFor();
-      await page.locator('#directory [data-place-link="lagos"]').click();
+      await page.locator('#directory [data-place-link="lagos"]').tap();
       await page.locator('#lagos .source-note-link').first().waitFor();
       assert.equal(page.url(), `${pages}/prayer-globe/#lagos`);
       assert.deepEqual(documents, [`${pages}/prayer-globe/`]);

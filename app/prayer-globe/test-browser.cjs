@@ -295,6 +295,40 @@ async function itemLinks(browser, base) {
   await context.close();
 }
 
+async function delayedMobileLinks(browser, base) {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const page = await context.newPage();
+  for (const [suffix, target] of [
+    ['?mode=overview#tokyo', '#tokyo h2'],
+    ['#country_context_lagos_nigeria-christian-pew', '#country_context_lagos_nigeria-christian-pew'],
+  ]) {
+    let release;
+    const ready = new Promise((resolve) => (release = resolve));
+    await page.route(
+      '**/api/v1/*/prayer-globe',
+      async (route) => {
+        await ready;
+        await route.continue();
+      },
+      { times: 1 },
+    );
+    try {
+      await page.goto(base + '/prayer-globe/' + suffix);
+      assert.equal(await page.locator('article.profile').count(), 0);
+    } finally {
+      release();
+    }
+    await page.waitForFunction((selector) => {
+      const element = document.querySelector(selector);
+      if (!element) return false;
+      const { top, bottom, height } = element.getBoundingClientRect();
+      return height > 0 && top < innerHeight && bottom > 0;
+    }, target);
+    assert.equal(page.url(), base + '/prayer-globe/' + suffix);
+  }
+  await context.close();
+}
+
 async function dataSource(browser, base) {
   const errors = [];
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
@@ -321,10 +355,10 @@ async function home(browser, base) {
   const page = await context.newPage();
   await page.goto(base + '/');
   const card = page.locator('.toy[data-id="prayer-globe"]');
-  await card.locator('.toy-trigger').focus();
-  assert.equal(await card.locator('.toy-action').getAttribute('href'), 'prayer-globe/');
+  const link = card.locator('a.toy-trigger');
+  assert.equal(await link.getAttribute('href'), 'prayer-globe/');
   assert.equal(await card.locator('.globe-art').count(), 1);
-  await card.locator('.toy-action').click();
+  await link.press('Enter');
   await page.waitForURL(/\/prayer-globe\/$/);
   await context.close();
 }
@@ -338,6 +372,7 @@ browserTest(root, async ({ browser, base }) => {
     mobile(browser, base, { width: 844, height: 390 }),
     noScript(browser, base),
     itemLinks(browser, base),
+    delayedMobileLinks(browser, base),
     dataSource(browser, base),
     home(browser, base),
   ]);
