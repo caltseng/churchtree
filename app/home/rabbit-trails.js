@@ -142,9 +142,11 @@ items.forEach((item, index) => {
   close.setAttribute('aria-label', 'Close ' + item.title + ' details');
   close.addEventListener('click', () => closeCard({ restoreFocus: true, dismiss: true }));
   top.appendChild(close);
-  const trigger = document.createElement('button');
+  const direct = item.id === 'prayer-globe';
+  const trigger = document.createElement(direct ? 'a' : 'button');
   trigger.className = 'toy-trigger';
-  trigger.type = 'button';
+  if (direct) trigger.href = item.route;
+  else trigger.type = 'button';
   trigger.setAttribute('aria-label', 'Explore ' + item.title);
   trigger.setAttribute('aria-expanded', 'false');
   trigger.setAttribute('aria-controls', 'details-' + item.id);
@@ -156,10 +158,11 @@ items.forEach((item, index) => {
     '</span><span class="arrow" aria-hidden="true">\u2197</span></span><span class="toy-sub">' +
     item.short +
     '</span>';
-  trigger.addEventListener('click', () => {
-    dismissed = null;
-    openCard(card);
-  });
+  if (!direct)
+    trigger.addEventListener('click', () => {
+      dismissed = null;
+      openCard(card);
+    });
   const details = document.createElement('div');
   details.className = 'toy-details';
   details.id = 'details-' + item.id;
@@ -204,7 +207,7 @@ items.forEach((item, index) => {
     if (event.pointerType === 'mouse' && !drag) scheduleClose(card);
   });
   card.addEventListener('focusin', () => {
-    if (!suppressFocus) openCard(card);
+    if (!suppressFocus && (!direct || fineHover.matches)) openCard(card);
   });
   card.addEventListener('focusout', (event) => {
     if (!card.contains(event.relatedTarget)) {

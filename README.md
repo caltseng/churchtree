@@ -3,7 +3,7 @@
 Main Branch is a growing collection of explorations in Christian living and
 learning through history, foundational texts, music and data. The project began as ChurchTree; the public site is **Main Branch** at
 **main-branch.com**. GitHub Pages is the existing domain origin; the production
-Go release can serve the complete site on its own revision URL. No database or
+Go release supplies the Globe data and can serve other site routes on its own revision URL. No database or
 login is required.
 
 ## What's here
@@ -157,8 +157,9 @@ Follow [AGENTS.md](AGENTS.md) and preserve other chats' unrelated working files.
 - The active GitHub `main` ruleset requires a PR and the **Build and test** check.
   It blocks force pushes and has no bypass actors.
 - PRs are checked but do not publish. Main builds publish only after all checks pass.
-- Pages receives `dist/`; the matching tagged Go revision receives the full
-  same-origin site and API. Its verified URL appears in the deployment summary.
+- Pages receives `dist/`, including the Globe page and its assets. The matching
+  tagged Go revision receives the API, including Globe data, and the other staged
+  site routes. Its verified URL appears in the deployment summary.
 - Trusted same-repository PRs do not merge on publication. After the latest
   `Site checks and deployment` run succeeds for the PR's current head, its author can
   comment `/merge` to request a merge. GitHub branch rules still apply: required checks

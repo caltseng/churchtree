@@ -7,7 +7,7 @@ const repo = path.resolve(__dirname, '../..');
 module.exports = async function browserTest(
   root,
   run,
-  { contentFile = path.join(repo, '.tmp', 'content', 'release.json'), ...options } = {},
+  { contentFile = path.join(repo, '.tmp', 'content', 'release.json'), allowedOrigins, ...options } = {},
 ) {
   const listenHost = '127.0.0.1';
   const child = spawn(path.join(repo, '.tmp', 'main-branch.exe'), [], {
@@ -18,6 +18,7 @@ module.exports = async function browserTest(
       CONTENT_FILE: contentFile,
       LISTEN_HOST: listenHost,
       PORT: '0',
+      ...(allowedOrigins ? { ALLOWED_ORIGINS: allowedOrigins } : {}),
     },
     stdio: ['ignore', 'ignore', 'pipe'],
   });

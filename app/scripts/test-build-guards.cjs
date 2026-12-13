@@ -211,7 +211,7 @@ for (const name of [...assets, 'shared/theme-controls.css', 'assets/brand/logos/
   fs.writeFileSync(file, '');
 }
 fs.writeFileSync(path.join(fixtures, 'shared/theme.css'), '@import url("theme-controls.css");');
-const globeFixture = '<script src="content-config.js"></script><body data-mode="prayer">Globe fixture</body>';
+const globeFixture = '<script src="../shared/backend-config.js"></script><body data-mode="prayer">Globe fixture</body>';
 fs.writeFileSync(path.join(fixtures, 'app/prayer-globe/index.html'), globeFixture);
 fs.writeFileSync(
   path.join(fixtures, 'site.config.json'),
@@ -228,7 +228,7 @@ fs.writeFileSync(
 const registered = spawnSync(process.execPath, [path.join(fixtureScripts, 'build-site.cjs')], { encoding: 'utf8' });
 assert.equal(registered.status, 0, registered.stderr);
 assert.equal(
-  fs.readFileSync(path.join(fixtures, '.tmp/content/prayer-globe/index.html'), 'utf8').replace(/\?v=[a-f0-9]{64}/g, ''),
+  fs.readFileSync(path.join(fixtures, 'dist/prayer-globe/index.html'), 'utf8').replace(/\?v=[a-f0-9]{64}/g, ''),
   globeFixture,
 );
 assert.equal(fs.readFileSync(path.join(fixtures, 'dist/unlisted/index.html'), 'utf8'), runtimeHTML);

@@ -2,7 +2,6 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const browserTest = require('../scripts/browser-test.cjs');
-const createServer = require('../scripts/test-server.cjs');
 const { DEVOTIONAL } = require('./data.cjs');
 
 const repo = path.resolve(__dirname, '../..');
@@ -268,99 +267,17 @@ async function mobile(browser, base, size) {
 async function noScript(browser, base) {
   const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   const page = await context.newPage();
-  await page.goto(base + '/prayer-globe/#cairo');
-  assert.equal(
-    await page.locator('article.profile:visible').count(),
-    places.countries.length + places.cities.length,
-    'Every briefing is readable without JavaScript',
-  );
+  const url = base + '/prayer-globe/?mode=overview#cairo';
+  await page.goto(url);
+  const notice = page.locator('noscript p');
+  assert(await notice.isVisible());
+  assert.match(await notice.innerText(), /JavaScript is required to load the globe, its place list, and briefings/);
+  assert.equal(page.url(), url);
   assert(await page.locator('#globe').isHidden());
-  assert(await page.locator('#cairo .cite a').count());
-  const marker = page.locator('#cairo .source-note-link').first();
-  const sourceId = (await marker.getAttribute('href')).slice(1);
-  await marker.click();
-  await page.waitForURL(new RegExp('#' + sourceId + '$'));
-  const source = page.locator(`#${sourceId}`);
-  assert(await source.isVisible(), 'No-JS citations navigate to the bottom source details');
-  assert.match(await source.getAttribute('href'), /^https?:\/\//);
-  const researchDetails = page.locator('#cairo .profile-research');
-  await researchDetails.locator(':scope > summary').click();
-  const claimId = (await researchDetails.locator('.source-locators a[href^="#"]').first().getAttribute('href')).slice(
-    1,
-  );
-  await researchDetails.locator(`.source-locators a[href="#${claimId}"]`).click();
-  await page.waitForURL(new RegExp('#' + claimId + '$'));
-  const cityLink = base + '/prayer-globe/?ref=bookmark%20test&mode=overview#cairo';
-  const response = await page.goto(cityLink);
-  assert.equal(response.status(), 200);
-  assert.equal(page.url(), cityLink);
-  assert.equal(await page.locator('body').getAttribute('data-mode'), 'overview');
-  assert(await page.locator('#cairo-focus').isHidden());
-  assert(await page.locator('#cairo .source-note-link').first().isVisible());
-  const claimLink = base + '/prayer-globe/?mode=overview#nigeria-society-1';
-  await page.goto(claimLink);
-  assert.equal(page.url(), claimLink);
-  await page.waitForFunction(() => {
-    const target = document.querySelector('#nigeria-society-1:target');
-    if (!target) return false;
-    const { top, bottom } = target.getBoundingClientRect();
-    return top < innerHeight && bottom > 0;
-  });
-  await page.getByRole('link', { name: 'Christian prayer', exact: true }).click();
-  assert.equal(await page.locator('body').getAttribute('data-mode'), 'prayer');
-  assert(await page.locator('#cairo-focus').isVisible());
+  assert.equal(await page.locator('article.profile').count(), 0);
+  await page.getByRole('link', { name: 'Main Branch home' }).first().click();
+  assert.equal(page.url(), `${base}/`);
   await context.close();
-}
-
-async function pagesDelivery(browser, base) {
-  const entry = fs.readFileSync(path.join(root, 'prayer-globe/index.html'), 'utf8');
-  const production = entry.match(/id="globe-entry-link" href="(https:\/\/[^/]+)\/prayer-globe\/"/)?.[1];
-  if (!production) return; // Local builds retain a full copy for static previews.
-
-  const site = createServer(root);
-  await new Promise((resolve, reject) => {
-    site.once('error', reject);
-    site.listen(0, '127.0.0.1', resolve);
-  });
-  const entryURL = `http://127.0.0.1:${site.address().port}/prayer-globe/`;
-  const globeURL = base + '/prayer-globe/';
-  const plain = await browser.newContext({ javaScriptEnabled: false });
-  try {
-    await plain.route(entryURL, async (route) => {
-      const response = await route.fetch();
-      await route.fulfill({ response, body: (await response.text()).replaceAll(production, base) });
-    });
-    const reader = await plain.newPage();
-    const documentOrigins = [];
-    reader.on('response', (response) => {
-      if (response.request().resourceType() === 'document') documentOrigins.push(new URL(response.url()).origin);
-    });
-    await reader.goto(entryURL);
-    assert.equal(await reader.locator('article.profile').count(), 0, 'Pages contains no briefings');
-    const skip = reader.getByRole('link', { name: 'Skip to Prayer Globe link' });
-    const link = reader.getByRole('link', { name: 'Open the Prayer Globe' });
-    assert.equal(await link.getAttribute('href'), globeURL);
-    await reader.keyboard.press('Tab');
-    assert(await skip.evaluate((element) => document.activeElement === element));
-    await reader.keyboard.press('Enter');
-    await reader.keyboard.press('Tab');
-    assert(await link.evaluate((element) => document.activeElement === element));
-    await reader.keyboard.press('Enter');
-    await reader.waitForURL(globeURL);
-    assert.deepEqual(documentOrigins, [new URL(entryURL).origin, base]);
-    assert(await reader.locator('#nigeria .source-note-link').first().isVisible());
-
-    await plain.route(globeURL, (route) => route.fulfill({ status: 503, body: 'Content service unavailable.' }));
-    await reader.goto(entryURL);
-    const unavailable = reader.waitForResponse((response) => response.url() === globeURL && response.status() === 503);
-    await link.click();
-    await unavailable;
-    await reader.getByText('Content service unavailable.').waitFor();
-    assert.equal(await reader.locator('article.profile').count(), 0, 'A Go outage does not serve a stale Pages copy');
-  } finally {
-    await plain.close();
-    await new Promise((resolve, reject) => site.close((error) => (error ? reject(error) : resolve())));
-  }
 }
 
 async function itemLinks(browser, base) {
@@ -378,6 +295,40 @@ async function itemLinks(browser, base) {
   await context.close();
 }
 
+async function delayedMobileLinks(browser, base) {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const page = await context.newPage();
+  for (const [suffix, target] of [
+    ['?mode=overview#tokyo', '#tokyo h2'],
+    ['#country_context_lagos_nigeria-christian-pew', '#country_context_lagos_nigeria-christian-pew'],
+  ]) {
+    let release;
+    const ready = new Promise((resolve) => (release = resolve));
+    await page.route(
+      '**/api/v1/*/prayer-globe',
+      async (route) => {
+        await ready;
+        await route.continue();
+      },
+      { times: 1 },
+    );
+    try {
+      await page.goto(base + '/prayer-globe/' + suffix);
+      assert.equal(await page.locator('article.profile').count(), 0);
+    } finally {
+      release();
+    }
+    await page.waitForFunction((selector) => {
+      const element = document.querySelector(selector);
+      if (!element) return false;
+      const { top, bottom, height } = element.getBoundingClientRect();
+      return height > 0 && top < innerHeight && bottom > 0;
+    }, target);
+    assert.equal(page.url(), base + '/prayer-globe/' + suffix);
+  }
+  await context.close();
+}
+
 async function dataSource(browser, base) {
   const errors = [];
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
@@ -387,18 +338,15 @@ async function dataSource(browser, base) {
   await context.close();
 
   const offline = await browser.newContext({ viewport: { width: 1280, height: 900 } });
-  await offline.route(/\/api\/v1\/[^/]+\/prayer-globe$/, (route) => route.abort());
-  const fallback = await open(offline, base + '/prayer-globe/#lagos', []);
-  assert.equal(
-    await fallback.evaluate(() => document.documentElement.dataset.globeData),
-    'bundled',
-    'The globe falls back to bundled data when the content service is unreachable',
-  );
-  assert.match(await visibleText(fallback), /Lagos/);
-  await offline.route('**/prayer-globe/public-data.js', (route) => route.abort());
-  await fallback.reload();
-  await fallback.getByText('The interactive globe is unavailable.', { exact: false }).waitFor();
-  assert(await fallback.locator('#lagos .source-note-link').first().isVisible());
+  await offline.route(/\/api\/v1\/[^/]+\/prayer-globe$/, (route) => route.fulfill({ status: 503 }), { times: 1 });
+  const retry = await offline.newPage();
+  await retry.goto(base + '/prayer-globe/?mode=overview#lagos');
+  await retry.getByText('Unable to load the globe and briefings.').waitFor();
+  assert.equal(await retry.locator('article.profile').count(), 0);
+  await retry.getByRole('button', { name: 'Retry' }).click();
+  await retry.locator('#lagos .source-note-link').first().waitFor();
+  assert.equal(await retry.locator('body').getAttribute('data-mode'), 'overview');
+  assert(await retry.locator('#lagos-focus').isHidden());
   await offline.close();
 }
 
@@ -407,10 +355,10 @@ async function home(browser, base) {
   const page = await context.newPage();
   await page.goto(base + '/');
   const card = page.locator('.toy[data-id="prayer-globe"]');
-  await card.locator('.toy-trigger').focus();
-  assert.equal(await card.locator('.toy-action').getAttribute('href'), 'prayer-globe/');
+  const link = card.locator('a.toy-trigger');
+  assert.equal(await link.getAttribute('href'), 'prayer-globe/');
   assert.equal(await card.locator('.globe-art').count(), 1);
-  await card.locator('.toy-action').click();
+  await link.press('Enter');
   await page.waitForURL(/\/prayer-globe\/$/);
   await context.close();
 }
@@ -423,8 +371,8 @@ browserTest(root, async ({ browser, base }) => {
     mobile(browser, base, { width: 390, height: 844 }),
     mobile(browser, base, { width: 844, height: 390 }),
     noScript(browser, base),
-    pagesDelivery(browser, base),
     itemLinks(browser, base),
+    delayedMobileLinks(browser, base),
     dataSource(browser, base),
     home(browser, base),
   ]);

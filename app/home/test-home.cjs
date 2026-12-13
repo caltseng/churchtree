@@ -236,6 +236,15 @@ browserTest(root, async ({ browser, base }) => {
     for (let i = 0; i < pages.length; i++) {
       const card = cards.nth(i);
       const trigger = card.locator('.toy-trigger');
+      if ((await card.getAttribute('data-id')) === 'prayer-globe') {
+        assert.equal(await trigger.getAttribute('href'), 'prayer-globe/');
+        if (!touch) {
+          await trigger.hover();
+          assert(await card.locator('.toy-action').isVisible());
+          await card.locator('.toy-close').click();
+        }
+        continue;
+      }
       if (touch) await trigger.tap();
       else await trigger.hover();
       await settleLayout(page);
@@ -298,7 +307,7 @@ browserTest(root, async ({ browser, base }) => {
     );
     await page.setViewportSize({ width: size.height, height: size.width });
     await settleLayout(page);
-    await first.locator('.toy-trigger').press('Enter');
+    await cards.locator('button.toy-trigger').first().press('Enter');
     assert(await boundsFit(), 'Resize relayout keeps inline details inside board');
     await page.setViewportSize(size);
     await page.getByRole('button', { name: /A little tidier/ }).click();

@@ -5,7 +5,7 @@ const path = require('node:path');
 const model = require('./model.js');
 const globe = require('./globe.js');
 const { loadData, validate, DEVOTIONAL } = require('./data.cjs');
-const { index } = require('./build.cjs');
+const { index, renderContent } = require('./render.js');
 const { esc } = require('../shared/html-escape.js');
 
 const clone = (value) => JSON.parse(JSON.stringify(value));
@@ -251,8 +251,9 @@ test('orthographic projection round-trips and hit-tests countries', () => {
   assert.equal(globe.clipRing(ring.map(([x, y, z]) => [x, y, -Math.abs(z) - 0.1])), null);
 });
 
-test('generated page keeps prayer content in the prayer-only layer', () => {
-  const html = fs.readFileSync(path.resolve(__dirname, '../../.tmp/content/prayer-globe/index.html'), 'utf8');
+test('rendered release briefings keep prayer content in the prayer-only layer', () => {
+  const bundle = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../.tmp/content/prayer-globe.json'), 'utf8'));
+  const { profiles: html } = renderContent(bundle);
   assert.equal((html.match(/<article class="profile"/g) || []).length, data.places.countries.length * 2);
   const { sources } = index(data);
   // Remove the prayer-only layer and check the World overview text for devotional words.

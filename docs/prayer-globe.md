@@ -9,8 +9,7 @@ each country's largest city, with sourced briefings in two modes:
   conditions and editorial prayer focuses. No written prayers or Bible verses.
 
 The globe is a dependency-free orthographic canvas renderer (`app/prayer-globe/globe.js`).
-Go serves every briefing as HTML, so the list, direct links and all
-citations work without JavaScript or canvas support. Each numbered citation links to
+The Pages front end renders sourced briefings from the Go content API. Each numbered citation links to
 its exact source entry and takes its accessible name from the source title. Publisher
 credits and external URLs are listed there; full source locators, measure methodology,
 detailed category definitions and supporting notes are grouped at the bottom of each
@@ -25,32 +24,23 @@ profile with links back to the claims they support.
 | `app/prayer-globe/briefings/*.json`                  | Researched batches: sources, profiles, measures, items, coverage notes                                                               |
 | `app/prayer-globe/data.cjs`                          | Loader and validator (`node app/prayer-globe/validate.cjs`)                                                                          |
 | `app/prayer-globe/model.js`                          | Shared freshness, formatting, search and URL-state rules                                                                             |
-| `app/prayer-globe/build.cjs`                         | Generates the briefing HTML, geographic fallback bundle, and production Pages handoff                                              |
+| `app/prayer-globe/build.cjs`, `render.js`           | Build the Pages document and Go JSON payload; render the fetched briefings, directory and source details in the browser              |
 | `app/prayer-globe/test-data.cjs`, `test-browser.cjs` | `npm run test:prayer-globe`                                                                                                          |
 
 ## Data delivery
 
-The deployment build puts the full HTML and route assets in `.tmp/content/prayer-globe`
-for Go, not in the Pages artifact. Use `/prayer-globe/` on the matching tagged
-Cloud Run revision to read or bookmark a briefing. Go selects the initial mode
-from `?mode=overview` and defaults to Christian prayer. Add a fragment such as
-`#nigeria` or `#lagos` to link directly to a country or city in either mode, even
-without JavaScript. Tagged URLs identify one release; they do not track later updates.
+Open [the Globe](https://main-branch.com/prayer-globe/) directly from the Main Branch
+homepage. GitHub Pages serves its document, styles and scripts; the browser uses
+the same content client as the explorer and readers to fetch geometry, the roster,
+briefings and source data from `/api/v1/<release>/prayer-globe` on the matching
+tagged Go revision. The Go release does not ship the Globe document or its assets,
+and Pages does not ship a fallback dataset.
 
-The Pages build leaves a small discovery page with a regular link to the current
-release, not a redirect or a copy of the briefings. The link needs no JavaScript.
-Legacy queries and bookmarks are not migrated at launch. If a future HTTPS
-front door owns the legacy route, it can redirect with the original query and
-omit a fragment in `Location` so the browser carries it to the new URL. Retain
-place and citation IDs and verify old links without JavaScript before enabling
-that redirect. If Go is down, Pages does not serve stale briefings.
-
-The interactive globe uses the same content client as the explorer and readers to
-request `/api/v1/<release>/prayer-globe` from its own Go origin. If this geographic
-request fails, times out after 8 seconds, or returns malformed data, it tries the
-geographic `public-data.js` from the same origin. If both fail, the list and served
-briefings are still readable. `data-globe-data="service|bundled|unavailable"` exposes
-the geographic data source. Neither fallback reloads the briefings from Pages.
+The browser defaults to Christian prayer. Use `?mode=overview` for World overview
+and fragments such as `#nigeria` or `#lagos` for direct links in either mode.
+JavaScript is required for the globe, place list and briefings. Without it,
+the page explains the limitation and retains the site navigation and basic
+source credits. A failed data request displays a retry button rather than stale content.
 
 ## Roster
 
