@@ -2,36 +2,38 @@
 
 ## Architecture
 
-GitHub Pages is the existing origin for `main-branch.com`. The Go service
+GitHub Pages is the only website origin, `https://main-branch.com/`. It serves
+every site document, reader and first-party frontend asset. The Go content API
 publishes to an immutable HTTPS revision URL on the existing production Cloud
-Run service. On that origin the documents, site-owned assets and versioned API
-come from the same tested build. It does not proxy requests back to Pages.
-PRs run checks without deploying.
+Run service. It serves versioned JSON, not pages, HTML readers, assets or
+redirects to Pages. PRs run checks without deploying.
 See [`.github/workflows/site.yml`](../.github/workflows/site.yml) and
 [`plans/progressive-content-delivery.md`](../plans/progressive-content-delivery.md).
 
-The workflow stages the Dockerfile, Go inputs, public site, API release, reader
-documents and the Prayer Globe JSON data, but not the Globe document or route assets. It hashes the
-same-origin tree **before** adding Pages-only links, configuration and metadata.
-The tag is `r-` plus the first 20
-hex characters of a SHA-256 over staged paths and bytes; static content changes
-now select a new Go revision even when the API release ID has not changed. The
+The workflow stages only the Dockerfile, Go inputs, versioned Church History
+release and Prayer Globe JSON data. The tag is `r-` plus the first 20 hex
+characters of a SHA-256 over staged paths and bytes. Pages-only changes can
+reuse a matching Go revision. The
 workflow reuses an existing exact tag or creates a new revision with
-`--no-traffic`. After checking the API, CORS, Globe data and the site
-routes and assets on that revision, the workflow reports the verified revision
+`--no-traffic`. After checking the API, CORS and the absence of public site
+routes on that revision, the workflow reports the verified revision
 URL in its run summary.
 The production hostname without the tag is **not** advanced by this workflow.
 
-Pages retains its own artifact and fetches the matching tagged API. The API
-accepts cross-origin calls from `https://main-branch.com` and
-`https://www.main-branch.com` without changing the existing CORS policy. Pages
-reader shells link to the Go reader when JavaScript is unavailable. The Go
-readers serve their text and chapter/question links directly even with JavaScript
-disabled. Pages serves the full Globe front end and requests its data from the
-matching Go release; there is no intermediate page or navigation to Go.
-See [Prayer Globe data delivery](prayer-globe.md#data-delivery). The release host remains excluded from search
-indexing; existing canonical URLs are unchanged. Static files are served with
-revalidation, MIME sniffing disabled and no directory listings.
+Pages pins the API release ID and the exact tagged HTTPS origin in its generated
+configuration. The API allows browser origins `https://main-branch.com` and
+`https://www.main-branch.com` and rejects other cross-origin requests.
+
+Ordinary Pages documents, including Westminster text, citations and chapter or
+question links, work without JavaScript and during API outages. Use the reader
+contents links without JavaScript; older `?chapter=` and `?question=` bookmarks
+are translated to same-site numbered pages with JavaScript and preserve their
+fragments. Church History needs JavaScript for the graph and API-backed search
+and details. During an API outage the shipped graph can still render if its
+scripts load, but search and extended details cannot. The Prayer Globe shows a
+no-JavaScript notice or a retry on data failure; its data is not mirrored in
+Pages. No fallback sends readers or visitors to another website.
+See [Prayer Globe data delivery](prayer-globe.md#data-delivery).
 
 The billing-enabled project `main-branch-stage-fd4da059` has separate staging
 and production services, build identities, runtime identities, image
@@ -51,7 +53,7 @@ Do not change the existing DNS or Word Made Fire forward for this architecture.
 check a local release. Set `CHURCHTREE_DEPLOY=true` for `npm run build` to stage
 the Docker build context at `.tmp/backend-context`. Run
 `node --test app/scripts/test-backend-context.cjs` to check the staged files, run
-the site HTTP probes used for Cloud Run, exercise no-JavaScript reader navigation
+the API-only HTTP probes used for Cloud Run, exercise no-JavaScript reader navigation
 and verify the Globe's one-click Pages navigation and cross-origin data request.
 The deployment workflow also checks the published Globe route and tagged configuration.
 For an authorized published release, use
@@ -61,21 +63,10 @@ the existing site.
 
 ### Public route and resource inventory
 
-The inventory comes from the actual published build, not only the homepage
-tiles. Public files are generated or copied by `site.config.json` and the
-standalone registry; the Go image does not copy repository source or research.
-
-| Routes | Content served by Go |
+| Origin | Content |
 | --- | --- |
-| `/`, `/westminster-standards/`, `/global-church/` | Landing pages, navigation, branded assets and country outlines |
-| `/church-history/`, `/us-denominations/` | Explorer pages and data, styles and scripts; versioned Church History profiles, citations, edge details and search |
-| `/china-history/`, `/cambodia-history/`, `/thailand-history/` | Country narratives, source credits, timeline data and the existing text fallbacks |
-| `/wcf/`, `/wsc/`, `/wlc/` | Confession and catechism text, source notes, proof downloads and chapter/question navigation |
-| `/westminster/` | Existing in-site alias for the Confession |
-| `/api/v1/<release>/prayer-globe` | Structured geometry, place roster, briefings and source data for the Globe front end on Pages |
-| `/word-made-fire/` | Catalog, controls, local artwork, media links and playback metadata |
-| `/pink/`, `/pink/explore.html`, `/missions/` | Unlisted standalone documents, their runtime files and photo/source credits |
-| `/assets/`, `/shared/` and route-local asset files | Public images, CSS, JS and data; no directory listings |
+| Pages (`https://main-branch.com`) | Home and collections, Church History, Prayer Globe, country histories, Westminster readers, Word Made Fire, standalone pages, and site-owned styles, scripts and images |
+| Tagged Go revision | `/api/v1/<release>/nodes/<id>`, `/edges/<id>`, `/search` and `/prayer-globe`: structured records, cited historical text, search results and Globe data |
 
 Exceptions: Word Made Fire MP3/MP4 objects and their bucket-hosted media
 derivatives remain direct Google Cloud Storage requests, preserving byte-range
@@ -173,9 +164,10 @@ rating review or an administrator exception. See [#46](https://github.com/caltse
 
 ## Recovering from a bad release
 
-Use the preceding verified full-site revision URL or the unchanged Pages
-entry while investigating a bad tagged release. Retain the matching revisions
-for supported Go and Pages rollbacks, and never retarget a tag. A failed
+Keep visitors on Pages while investigating a bad tagged release. Retain
+previously published revisions for authorized rollback, including historical
+full-site tags; they are not current website origins. Never retarget a tag.
+A failed
 Cloud Run smoke blocks Pages publication; it does not delete the failed tag or
 send stable-service traffic to it. The previous Pages build remains active.
 To restore a deployed Pages artifact, redeploy it only while its matching tag

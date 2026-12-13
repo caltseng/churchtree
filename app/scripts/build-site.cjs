@@ -136,7 +136,7 @@ for (const file of files(output).filter((file) => file.endsWith('.css'))) versio
 const deploy = process.env.CHURCHTREE_DEPLOY === 'true';
 for (const route of ['wcf', 'wsc', 'wlc']) {
   const folder = path.join(contentDir, 'readers', route);
-  for (const file of fs.readdirSync(folder)) versionHTML(path.join(folder, file), path.join(output, route));
+  for (const file of fs.readdirSync(folder)) copyPublic(path.join(folder, file), path.join(output, route, file));
 }
 // Preserve existing bookmarks, including chapter and section fragments.
 fs.mkdirSync(path.join(output, 'westminster'), { recursive: true });
@@ -191,40 +191,15 @@ function writeBackendConfig(origin) {
   );
 }
 
-writeBackendConfig();
+const backendTag = deploy ? require('./backend-context.cjs').stageBackend(repo, contentDir) : null;
+const productionOrigin = backendTag ? `https://${backendTag}---main-branch-production-am5wudfpdq-ue.a.run.app` : null;
+if (backendTag) fs.writeFileSync(path.join(repo, '.tmp', 'backend-tag'), backendTag + '\n');
+writeBackendConfig(productionOrigin);
 const pages = files(output).filter((file) => file.endsWith('.html'));
 for (const file of pages) versionHTML(file, path.dirname(file));
 // Standalone runtime files are already in their published form.
 require('../standalone/publish-standalone.cjs')(repo, output);
 
-// Hash the same-origin site before adding Pages links that depend on the resulting tag.
-const backendTag = deploy
-  ? require('./backend-context.cjs').stageBackend(repo, output, contentDir, `https://${config.domain}`)
-  : null;
-const productionOrigin = backendTag ? `https://${backendTag}---main-branch-production-am5wudfpdq-ue.a.run.app` : null;
-if (backendTag) {
-  fs.writeFileSync(path.join(repo, '.tmp', 'backend-tag'), backendTag + '\n');
-  writeBackendConfig(productionOrigin);
-  for (const file of pages) {
-    if (fs.readFileSync(file, 'utf8').includes('backend-config.js')) versionHTML(file, path.dirname(file));
-  }
-}
-for (const { id: route, title } of config.westminsterDocuments || []) {
-  const file = path.join(output, route, 'index.html');
-  const page = `<!doctype html><html lang="en"><head>${shell.head({
-    title: `${title} · Main Branch`,
-    description: `Read the ${title}.`,
-    canonical: `https://${config.domain}/${route}/`,
-  })}<script defer src="../shared/backend-config.js"></script><script defer src="../shared/content-client.js"></script><script defer src="../shared/reader-loader.js"></script></head><body>${shell.header(
-    {
-      className: 'site-header',
-      skipTarget: 'reading',
-      skipLabel: 'Skip to reading',
-    },
-  )}<main id="reading"><h1>${title}</h1><p id="reader-status" role="status">Loading reading…</p><noscript><p>JavaScript is unavailable. <a href="${productionOrigin || ''}/${route}/">Open the reader on the content server</a>.</p></noscript></main></body></html>`;
-  fs.writeFileSync(file, page);
-  versionHTML(file, path.dirname(file));
-}
 fs.writeFileSync(path.join(output, 'CNAME'), config.domain + '\n');
 fs.writeFileSync(path.join(output, '.nojekyll'), '');
 console.log(`Built dist/: ${data.nodes.length} nodes; website assets only.`);

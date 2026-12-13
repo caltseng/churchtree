@@ -18,10 +18,6 @@ const publicFiles = files(root)
 if (!process.argv[2]) {
   const content = path.resolve(__dirname, '../../.tmp/content');
   require('./verify-public-privacy.cjs')(content);
-  for (const route of ['wcf', 'wsc', 'wlc']) {
-    const folder = path.join(content, 'readers', route);
-    for (const file of files(folder)) publicFiles.push({ file, directory: path.join(root, route) });
-  }
 }
 for (const { file, directory } of publicFiles) {
   const text = fs.readFileSync(file, 'utf8');

@@ -48,8 +48,8 @@ function readerPage(chapter) {
     title: 'Westminster Confession of Faith · Main Branch',
     description:
       'Read the Westminster Confession of Faith, chapter by chapter. The historical 1647 English text, with all 33 chapters, linked Scripture references and stable section links.',
-    canonical: `https://${shell.domain}/wcf/${chapter.number === 1 ? '' : `?chapter=${chapter.number}`}`,
-  })}<link rel="stylesheet" href="reader.css"><link rel="stylesheet" href="../shared/reading.css"><script defer src="reader.js"></script></head>
+    canonical: `https://${shell.domain}/wcf/${chapter.number === 1 ? '' : `${chapter.number}.html`}`,
+  })}<link rel="stylesheet" href="reader.css"><link rel="stylesheet" href="../shared/reading.css"><script defer src="../shared/reader-loader.js"></script><script defer src="reader.js"></script></head>
 <body>${shell.header({
     className: 'site-header',
     tagline: true,
@@ -58,7 +58,7 @@ function readerPage(chapter) {
     content: '<a class="back" href="../westminster-standards/">← Westminster Standards</a>',
   })}
 <div class="introduction"><div><p class="eyebrow">THE WESTMINSTER STANDARDS · 1646–1647</p><h1 class="reading-title">Westminster Confession of Faith<span class="title-dot">.</span></h1><p class="dek">A historic expression of Reformed belief, in 33 chapters.</p><p><a href="../wsc/">Westminster Shorter Catechism</a> · <a href="../wlc/">Westminster Larger Catechism</a></p></div><div class="edition"><span class="edition-mark" aria-hidden="true">W</span><p>THE HISTORICAL TEXT</p><p>1647 English edition<br>Schaff’s spelling &amp; punctuation</p><a href="#sources">About this edition ↗</a></div></div>
-<div class="reader-layout"><aside class="contents"><form class="chapter-picker" method="get"><label for="chapter-select">Jump to chapter</label><select name="chapter" id="chapter-select">${options(chapter.number)}</select><button type="submit" aria-label="Go to selected chapter" title="Go to selected chapter">→</button></form><details open><summary>All chapters <span>33</span></summary><nav aria-label="Table of contents"><ol>${toc}</ol></nav></details></aside>
+<div class="reader-layout"><aside class="contents"><form class="chapter-picker" hidden data-reader-jump data-count="33" data-anchor="chapter-" action="./" method="get"><label for="chapter-select">Jump to chapter</label><select name="chapter" id="chapter-select">${options(chapter.number)}</select><button type="submit" aria-label="Go to selected chapter" title="Go to selected chapter">→</button></form><noscript><p>Use the chapter links below to navigate without JavaScript.</p></noscript><details open><summary>All chapters <span>33</span></summary><nav aria-label="Table of contents"><ol>${toc}</ol></nav></details></aside>
 <main id="reading" tabindex="-1">${articles[chapter.number - 1]}
 ${shell.footer({
   content: `<details class="edition-note" id="sources"><summary>Edition, sources &amp; study-note limits</summary><div>
@@ -74,7 +74,9 @@ ${study.renderPolicy()}<a href="#chapter-1">Return to chapter 1 ↑</a>
 ${shell.footer({ tag: 'div', className: 'page-footer', showBrand: true, content: ' <span>Follow the history. Read the sources.</span>' })}</body></html>
 `;
   return html.replace(/href="#(chapter|section|study|note|pca|proofs)-(\d+)([^"]*)"/g, (match, kind, number, tail) =>
-    Number(number) === chapter.number ? match : `href="?chapter=${number}#${kind}-${number}${tail}"`,
+    Number(number) === chapter.number
+      ? match
+      : `href="${number === '1' ? './' : `${number}.html`}#${kind}-${number}${tail}"`,
   );
 }
 const output = path.resolve(__dirname, '../../.tmp/content/readers/wcf');

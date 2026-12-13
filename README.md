@@ -90,17 +90,16 @@ not support the newer `ubuntu-latest` image.
 npm ci
 npx playwright install chromium
 npm run build
-npm run serve
 ```
 
-Open **http://127.0.0.1:8080/**. The Go server serves `dist/` and the generated
-content release in `.tmp/content/`. The service keeps its existing `:PORT`
-listener by default (`PORT=8080` when unset). Automated browser tests set
-`LISTEN_HOST=127.0.0.1` and `PORT=0`; their startup check verifies the Go
-listener's reported socket address is loopback-only. This is limited to the
-local test server and does not change firewall settings. Rebuild after editing
-source files. D3 currently loads from d3js.org, so the explorer needs access to
-that CDN. The home page and reader have no D3 dependency.
+In one terminal, run `npm run serve` with `LISTEN_HOST=127.0.0.1` and
+`ALLOWED_ORIGINS=http://127.0.0.1:8000` set. Go serves only the generated
+content API from `.tmp/content/` on port 8080 by default. In another terminal,
+run `node app/scripts/test-server.cjs` and open **http://127.0.0.1:8000/**.
+This local-only helper serves `dist/` and forwards versioned API requests to Go.
+Automated browser tests start both on ephemeral loopback ports. Rebuild after
+editing source files. D3 currently loads from d3js.org, so the explorer needs
+access to that CDN; the home page and readers do not.
 
 For the same checks used in GitHub Actions:
 

@@ -5,7 +5,8 @@ const assert = require('node:assert/strict'),
 module.exports = async function testStudy({ browser, baseURL, root, repoRoot }) {
   const readerPath = fs.existsSync(path.join(root, 'wcf/index.html')) ? 'wcf' : 'westminster';
   const readerURL = baseURL + '/' + readerPath + '/';
-  const chapterURL = (number, fragment = '') => readerURL + `?chapter=${number}` + (fragment ? `#${fragment}` : '');
+  const chapterURL = (number, fragment = '') =>
+    readerURL + (number === 1 ? '' : `${number}.html`) + (fragment ? `#${fragment}` : '');
   const history = path.resolve(__dirname, '../../history/westminster');
   const text = JSON.parse(fs.readFileSync(path.join(history, 'content.json'), 'utf8'));
   const notes = JSON.parse(fs.readFileSync(path.join(history, 'study-notes.json'), 'utf8'));

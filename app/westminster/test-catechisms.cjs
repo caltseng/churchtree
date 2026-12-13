@@ -21,7 +21,7 @@ async function run() {
       );
       const count = source.length;
       for (const { number, question, answer } of source) {
-        const html = fs.readFileSync(path.join(repo, '.tmp', 'content', 'readers', route, number + '.html'), 'utf8');
+        const html = fs.readFileSync(path.join(root, route, number + '.html'), 'utf8');
         assert(html.includes(`<h2><a href="#q-${number}">Q. ${number}.</a> ${esc(question)}</h2>`));
         assert(html.includes(`<p class="reading-prose"><b>A.</b> ${esc(answer)}</p>`));
         assert.equal((html.match(/<article /g) || []).length, 1);
@@ -54,7 +54,7 @@ async function run() {
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       await page.getByRole('link', { name: '1–10', exact: true }).click();
       assert.equal(new URL(page.url()).hash, '#q-1');
-      await page.goto(base + '/' + route + '/?question=' + count + '#q-' + count);
+      await page.goto(base + '/' + route + '/' + count + '.html#q-' + count);
       await page.reload();
       assert.equal(await page.locator(':target').getAttribute('id'), 'q-' + count);
       await page.waitForFunction(() => {
@@ -74,7 +74,7 @@ async function run() {
     }
 
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto(base + '/wlc/?question=109#q-109');
+    await page.goto(base + '/wlc/109.html#q-109');
     assert(await page.locator('#q-109').isVisible());
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   });

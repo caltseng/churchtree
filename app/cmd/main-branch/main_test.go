@@ -5,8 +5,6 @@ import (
 	"net"
 	"net/http"
 	"net/http/httptest"
-	"os"
-	"path/filepath"
 	"strings"
 	"testing"
 )
@@ -69,7 +67,7 @@ func TestSearchRanking(t *testing.T) {
 }
 
 func TestContentHTTP(t *testing.T) {
-	h := handler(t.TempDir(), t.TempDir(), testRelease(), nil, "")
+	h := handler(testRelease(), nil)
 	get := httptest.NewRecorder()
 	h.ServeHTTP(get, httptest.NewRequest(http.MethodGet, "/api/v1/revision/nodes/alpha", nil))
 	if get.Code != http.StatusOK || !strings.Contains(get.Body.String(), `"alpha"`) {
@@ -104,7 +102,7 @@ func TestContentHTTP(t *testing.T) {
 func TestPrayerGlobeHTTP(t *testing.T) {
 	data := testRelease()
 	data.PrayerGlobe = json.RawMessage(`{"countries":[]}`)
-	h := handler(t.TempDir(), t.TempDir(), data, map[string]bool{"https://main-branch.com": true}, "")
+	h := handler(data, map[string]bool{"https://main-branch.com": true})
 	request := httptest.NewRequest(http.MethodGet, "/api/v1/revision/prayer-globe", nil)
 	request.Header.Set("Origin", "https://main-branch.com")
 	response := httptest.NewRecorder()
@@ -121,7 +119,7 @@ func TestPrayerGlobeHTTP(t *testing.T) {
 }
 
 func TestSearchHTTP(t *testing.T) {
-	h := handler(t.TempDir(), t.TempDir(), testRelease(), nil, "")
+	h := handler(testRelease(), nil)
 	response := httptest.NewRecorder()
 	h.ServeHTTP(response, httptest.NewRequest(http.MethodPost, "/api/v1/revision/search", strings.NewReader(`{"query":"alpha"}`)))
 	if response.Code != http.StatusOK || response.Header().Get("Cache-Control") != "private, max-age=300" || !strings.Contains(response.Body.String(), `"beta"`) {
@@ -140,103 +138,24 @@ func TestSearchHTTP(t *testing.T) {
 	}
 }
 
-func TestReaderRoutes(t *testing.T) {
-	readers := t.TempDir()
-	if err := os.Mkdir(filepath.Join(readers, "wcf"), 0755); err != nil {
-		t.Fatal(err)
-	}
-	if err := os.WriteFile(filepath.Join(readers, "wcf", "2.html"), []byte("chapter two"), 0644); err != nil {
-		t.Fatal(err)
-	}
-	h := handler(t.TempDir(), readers, testRelease(), nil, "https://main-branch.com")
-	response := httptest.NewRecorder()
-	h.ServeHTTP(response, httptest.NewRequest(http.MethodGet, "/api/v1/revision/readers/wcf/2", nil))
-	if response.Code != http.StatusOK || response.Body.String() != "chapter two" {
-		t.Fatalf("chapter: %d %q", response.Code, response.Body.String())
-	}
-	direct := httptest.NewRecorder()
-	h.ServeHTTP(direct, httptest.NewRequest(http.MethodGet, "/wcf/?chapter=2", nil))
-	if direct.Code != http.StatusOK || direct.Body.String() != "chapter two" || direct.Header().Get("X-Robots-Tag") != "noindex, nofollow" {
-		t.Fatalf("direct reader: %d %#v %q", direct.Code, direct.Header(), direct.Body.String())
-	}
-	for _, path := range []string{"/api/v1/revision/readers/wcf/0", "/api/v1/revision/readers/wcf/34", "/api/v1/revision/readers/wcf/02", "/api/v1/revision/readers/unknown/2", "/api/v1/old/readers/wcf/2"} {
+func TestNoWebsiteOrHTMLReader(t *testing.T) {
+	h := handler(testRelease(), nil)
+	for _, path := range []string{"/", "/church-history/", "/wcf/?chapter=2", "/wcf/2.html", "/shared/theme.css", "/api/v1/revision/readers/wcf/2"} {
 		response := httptest.NewRecorder()
 		h.ServeHTTP(response, httptest.NewRequest(http.MethodGet, path, nil))
-		want := http.StatusNotFound
-		if strings.Contains(path, "/old/") {
-			want = http.StatusConflict
-		}
-		if response.Code != want {
-			t.Fatalf("%s: %d", path, response.Code)
-		}
-	}
-}
-
-func TestContentServiceNavigation(t *testing.T) {
-	h := handler(t.TempDir(), t.TempDir(), testRelease(), nil, "https://main-branch.com")
-	for _, path := range []string{"/", "/westminster-standards/?ref=wcf"} {
-		response := httptest.NewRecorder()
-		h.ServeHTTP(response, httptest.NewRequest(http.MethodGet, path, nil))
-		if response.Code != http.StatusTemporaryRedirect || response.Header().Get("Location") != "https://main-branch.com"+path {
-			t.Fatalf("%s: got %d, location %q", path, response.Code, response.Header().Get("Location"))
-		}
-	}
-	response := httptest.NewRecorder()
-	h.ServeHTTP(response, httptest.NewRequest(http.MethodGet, "/church-history/", nil))
-	if response.Code != http.StatusNotFound {
-		t.Fatalf("frontend route: got %d, want 404", response.Code)
-	}
-}
-
-func TestPublicSiteRoutes(t *testing.T) {
-	site := t.TempDir()
-	for name, content := range map[string]string{
-		"index.html":                "<h1>Main Branch</h1>",
-		"church-history/index.html": "<h1>Church History</h1>",
-		"assets/marks/leaf.svg":     `<svg xmlns="http://www.w3.org/2000/svg"/>`,
-		"assets/.private.txt":       "not public",
-		"CNAME":                     "main-branch.com",
-	} {
-		file := filepath.Join(site, name)
-		if err := os.MkdirAll(filepath.Dir(file), 0755); err != nil {
-			t.Fatal(err)
-		}
-		if err := os.WriteFile(file, []byte(content), 0644); err != nil {
-			t.Fatal(err)
-		}
-	}
-	h := handler(site, t.TempDir(), testRelease(), nil, "")
-	for _, tt := range []struct {
-		method, path, body, location string
-		status                       int
-	}{
-		{"GET", "/", "<h1>Main Branch</h1>", "", 200},
-		{"GET", "/church-history/?view=other", "<h1>Church History</h1>", "", 200},
-		{"GET", "/wcf?chapter=2", "", "/wcf/?chapter=2", 301},
-		{"HEAD", "/assets/marks/leaf.svg", "", "", 200},
-		{"POST", "/church-history/", "", "", 405},
-		{"GET", "/assets/marks/", "", "", 404},
-		{"GET", "/assets/.private.txt", "", "", 404},
-		{"GET", "/CNAME", "", "", 404},
-	} {
-		response := httptest.NewRecorder()
-		h.ServeHTTP(response, httptest.NewRequest(tt.method, tt.path, nil))
-		if response.Code != tt.status || response.Header().Get("Location") != tt.location ||
-			(tt.status == 200 && response.Body.String() != tt.body) {
-			t.Fatalf("%s %s: %d %#v %q", tt.method, tt.path, response.Code, response.Header(), response.Body.String())
-		}
-		if (tt.status == 200 && response.Header().Get("Cache-Control") != "no-cache") ||
-			response.Header().Get("X-Content-Type-Options") != "nosniff" {
-			t.Fatalf("%s %s: missing site headers: %#v", tt.method, tt.path, response.Header())
+		if response.Code != http.StatusNotFound || response.Header().Get("Location") != "" ||
+			response.Header().Get("Cache-Control") != "no-store" || !strings.HasPrefix(response.Header().Get("Content-Type"), "text/plain") {
+			t.Fatalf("%s: %d %#v %q", path, response.Code, response.Header(), response.Body.String())
 		}
 	}
 }
 
 func TestCORS(t *testing.T) {
-	h := handler(t.TempDir(), t.TempDir(), testRelease(), map[string]bool{"https://main-branch.com": true}, "")
-	for _, origin := range []string{"https://main-branch.com", "https://other.example"} {
+	allowed := map[string]bool{"https://main-branch.com": true, "https://www.main-branch.com": true}
+	h := handler(testRelease(), allowed)
+	for _, origin := range []string{"https://main-branch.com", "https://www.main-branch.com", "https://other.example", "https://api.example"} {
 		for _, method := range []string{http.MethodGet, http.MethodOptions} {
-			req := httptest.NewRequest(method, "/api/v1/revision/nodes/alpha", nil)
+			req := httptest.NewRequest(method, "https://api.example/api/v1/revision/nodes/alpha", nil)
 			req.Header.Set("Origin", origin)
 			if method == http.MethodOptions {
 				req.Header.Set("Access-Control-Request-Method", "POST")
@@ -244,7 +163,7 @@ func TestCORS(t *testing.T) {
 			}
 			res := httptest.NewRecorder()
 			h.ServeHTTP(res, req)
-			if origin == "https://main-branch.com" {
+			if allowed[origin] {
 				if res.Header().Get("Access-Control-Allow-Origin") != origin || (method == http.MethodOptions && res.Code != http.StatusNoContent) {
 					t.Fatalf("%s %s: %d %#v", method, origin, res.Code, res.Header())
 				}

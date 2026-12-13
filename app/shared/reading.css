@@ -15,3 +15,6 @@
   line-height: 1.12;
   letter-spacing: -.035em;
 }
+[data-reader-jump][hidden] {
+  display: none;
+}
