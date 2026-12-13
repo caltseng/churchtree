@@ -209,9 +209,16 @@ func handler(site, readers string, d *release, allowedOrigins map[string]bool, p
 		w.Header().Set("Cache-Control", "no-store")
 		http.NotFound(w, r)
 	})
-	static := http.FileServer(http.Dir(site))
+	static := http.FileServer(siteFiles{http.Dir(site)})
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("X-Robots-Tag", "noindex, nofollow")
+		w.Header().Set("X-Content-Type-Options", "nosniff")
+		w.Header().Set("Cache-Control", "no-cache")
+		if r.Method != http.MethodGet && r.Method != http.MethodHead {
+			w.Header().Set("Allow", "GET, HEAD")
+			http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+			return
+		}
 		type readerRoute struct {
 			kind  string
 			param string
@@ -224,16 +231,16 @@ func handler(site, readers string, d *release, allowedOrigins map[string]bool, p
 		}
 		route, ok := routes[r.URL.Path]
 		if !ok {
+			if _, ok := routes[r.URL.Path+"/"]; ok {
+				target := *r.URL
+				target.Path += "/"
+				http.Redirect(w, r, target.RequestURI(), http.StatusMovedPermanently)
+				return
+			}
 			if pagesOrigin != "" {
 				switch r.URL.Path {
 				case "/", "/westminster-standards", "/westminster-standards/":
 					http.Redirect(w, r, pagesOrigin+r.URL.RequestURI(), http.StatusTemporaryRedirect)
-					return
-				}
-				if _, ok := routes[r.URL.Path+"/"]; ok {
-					target := *r.URL
-					target.Path += "/"
-					http.Redirect(w, r, target.RequestURI(), http.StatusMovedPermanently)
 					return
 				}
 				if strings.HasSuffix(r.URL.Path, "/") {
@@ -242,11 +249,6 @@ func handler(site, readers string, d *release, allowedOrigins map[string]bool, p
 				}
 			}
 			static.ServeHTTP(w, r)
-			return
-		}
-		if r.Method != http.MethodGet && r.Method != http.MethodHead {
-			w.Header().Set("Allow", "GET, HEAD")
-			http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
 			return
 		}
 		values := r.URL.Query()[route.param]
@@ -263,7 +265,6 @@ func handler(site, readers string, d *release, allowedOrigins map[string]bool, p
 				return
 			}
 		}
-		w.Header().Set("Cache-Control", "no-cache")
 		http.ServeFile(w, r, filepath.Join(readers, route.kind, strconv.Itoa(number)+".html"))
 	})
 	return mux

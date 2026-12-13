@@ -2,28 +2,36 @@
 
 ## Architecture
 
-GitHub Pages hosts the frontend at `main-branch.com`; Google Cloud Run serves
-individual profiles, citations, search results, Westminster readings and the
-Prayer Globe document and data. Pages links to the matching Go-hosted Globe
-release without carrying its briefings. See [Prayer Globe data delivery](prayer-globe.md#data-delivery)
-for direct no-JavaScript links and the future legacy-routing approach.
-GitHub Actions is the Pages publishing source. PRs run checks without deploying.
+GitHub Pages is the existing origin for `main-branch.com`. The full Go site
+publishes to an immutable HTTPS revision URL on the existing production Cloud
+Run service. On that origin the documents, site-owned assets and versioned API
+come from the same tested build. It does not proxy requests back to Pages.
+PRs run checks without deploying.
 See [`.github/workflows/site.yml`](../.github/workflows/site.yml) and
 [`plans/progressive-content-delivery.md`](../plans/progressive-content-delivery.md).
 
-The workflow stages the Dockerfile, Go build inputs, generated API release,
-Prayer Globe document, assets and geographic data, and the generated reader HTML
-and its assets from the tested site build. The Cloud Run tag is `r-` plus the first 20 hex characters of a
-SHA-256 over those staged paths and bytes. If that tag already exists, the
-workflow reuses it without running Cloud Build or deploying a revision. Otherwise
-it builds the staged Go image and deploys a new tagged revision. Either way, it
-verifies the release ID, citations, reader, both Globe modes and CORS before publishing Pages.
-Each frontend points at the matching immutable tag; retain tags needed for
-rollbacks and cached pages, and never retarget an existing tag. The API accepts browser origins
-`https://main-branch.com` and `https://www.main-branch.com`; it serves public
-content only. Pages reader shells require JavaScript, with a link to the
-server-hosted reader as the no-JavaScript fallback. That link opens the first
-chapter or question; subsequent navigation works without JavaScript.
+The workflow stages the Dockerfile, Go inputs, public site, API release, reader
+documents and the dedicated Prayer Globe document and assets. It hashes the
+same-origin tree **before** adding Pages-only links, configuration and metadata.
+The tag is `r-` plus the first 20
+hex characters of a SHA-256 over staged paths and bytes; static content changes
+now select a new Go revision even when the API release ID has not changed. The
+workflow reuses an existing exact tag or creates a new revision with
+`--no-traffic`. After checking the API, CORS, both Globe modes and the site
+routes and assets on that revision, the workflow reports the verified revision
+URL in its run summary.
+The production hostname without the tag is **not** advanced by this workflow.
+
+Pages retains its own artifact and fetches the matching tagged API. The API
+accepts cross-origin calls from `https://main-branch.com` and
+`https://www.main-branch.com` without changing the existing CORS policy. Pages
+reader shells link to the Go reader when JavaScript is unavailable. The Go
+readers serve their text and chapter/question links directly even with JavaScript
+disabled. The Pages Globe entry links to the matching Go release without
+carrying a copy of the briefings. See [Prayer Globe data delivery](prayer-globe.md#data-delivery)
+for direct no-JavaScript links. The release host remains excluded from search
+indexing; existing canonical URLs are unchanged. Static files are served with
+revalidation, MIME sniffing disabled and no directory listings.
 
 The billing-enabled project `main-branch-stage-fd4da059` has separate staging
 and production services, build identities, runtime identities, image
@@ -41,9 +49,40 @@ Do not change the existing DNS or Word Made Fire forward for this architecture.
 
 `npm run build`, `npm run build:server` and `npm run test:backend` prepare and
 check a local release. Set `CHURCHTREE_DEPLOY=true` for `npm run build` to stage
-the Docker build context at `.tmp/backend-context`. The image serves only API
-content, Westminster readers, the Prayer Globe and their assets (including linked
-downloads). Links to the home page and Westminster Standards go back to Pages.
+the Docker build context at `.tmp/backend-context`. Run
+`node --test app/scripts/test-backend-context.cjs` to check the staged files, run
+the site HTTP probes used for Cloud Run, and exercise the reader and both Globe
+modes with JavaScript disabled. For an authorized published release, use
+`node app/scripts/smoke-go-site.cjs <revision-url> <api-release-id>` to rerun the
+network probes. They require direct responses on the Go URL, not redirects to
+the existing site.
+
+### Public route and resource inventory
+
+The inventory comes from the actual published build, not only the homepage
+tiles. Public files are generated or copied by `site.config.json` and the
+standalone registry; the Go image does not copy repository source or research.
+
+| Routes | Content served by Go |
+| --- | --- |
+| `/`, `/westminster-standards/`, `/global-church/` | Landing pages, navigation, branded assets and country outlines |
+| `/church-history/`, `/us-denominations/` | Explorer pages and data, styles and scripts; versioned Church History profiles, citations, edge details and search |
+| `/china-history/`, `/cambodia-history/`, `/thailand-history/` | Country narratives, source credits, timeline data and the existing text fallbacks |
+| `/wcf/`, `/wsc/`, `/wlc/` | Confession and catechism text, source notes, proof downloads and chapter/question navigation |
+| `/westminster/` | Existing in-site alias for the Confession |
+| `/prayer-globe/` | Globe navigation, geometry, briefings, source credits, and the two no-JavaScript modes served by the dedicated Go route from [#219](https://github.com/caltseng/churchtree/pull/219) |
+| `/word-made-fire/` | Catalog, controls, local artwork, media links and playback metadata |
+| `/pink/`, `/pink/explore.html`, `/missions/` | Unlisted standalone documents, their runtime files and photo/source credits |
+| `/assets/`, `/shared/` and route-local asset files | Public images, CSS, JS and data; no directory listings |
+
+Exceptions: Word Made Fire MP3/MP4 objects and their bucket-hosted media
+derivatives remain direct Google Cloud Storage requests, preserving byte-range
+streaming and independent media versioning. The existing external D3 and
+Babylon.js runtimes, off-site citations, and Suno and standalone third-party
+destinations also stay on their original hosts. These are not Pages-served
+site text or assets. Moving media to Go or self-hosting external runtimes would
+require an explicit owner decision on egress, caching, updates and licensing.
+Pages publishing metadata such as `CNAME` and `.nojekyll` is not served by Go.
 
 ## Live GitHub policy
 
@@ -77,6 +116,20 @@ Production content is generated from canonical JSON and page sources. Editing
 defines the domain, landing inventory and allowed public directories and files.
 
 ## Domain and DNS
+
+Publishing a tagged revision exposes it on Cloud Run without changing site
+traffic or domain settings. Merging this repository's release workflow to main
+normally triggers both Cloud Run and Pages publication; do not merge to trigger
+publication without applicable release authorization. No DNS, TLS, forwarding,
+primary-origin cutover or new spend is part of this migration.
+
+Legacy URLs are not a launch dependency. If the owner later authorizes
+compatibility, use an approved stable origin and a reviewed old-to-new route map
+from the inventory above. Use temporary same-path redirects first and preserve
+query strings. Fragments are not sent to servers: if exact former anchors need
+translation, keep a small accessible handoff page on the old route with a
+client-side mapping and a plain destination link. Verify HTTPS, media links
+and rollback before changing DNS or the Word Made Fire forward.
 
 Pages serves `main-branch.com` with HTTPS enforced; GoDaddy hosts DNS.
 For setup or an authorized DNS repair, the website records are:
@@ -118,11 +171,12 @@ rating review or an administrator exception. See [#46](https://github.com/caltse
 
 ## Recovering from a bad release
 
-Do not force-push main or disable the check. Revert the offending change on a topic
-branch, run CI and merge the repair through the same policy. A failing build or
-backend smoke test never replaces the last successful Pages artifact. A retained,
-previously tested Pages artifact can be redeployed while its matching Cloud Run
-tag is still present; artifact retention is limited. Otherwise revert the change
-through a checked PR and let its matching backend and Pages build deploy.
-Never retarget an existing tag. A content or behavior error that passes existing tests
-requires a regression scenario and repair, not merely another retry.
+Use the preceding verified full-site revision URL or the unchanged Pages
+entry while investigating a bad tagged release. Retain the matching revisions
+for supported Go and Pages rollbacks, and never retarget a tag. A failed
+Cloud Run smoke blocks Pages publication; it does not delete the failed tag or
+send stable-service traffic to it. The previous Pages build remains active.
+To restore a deployed Pages artifact, redeploy it only while its matching tag
+still exists; otherwise revert through a checked PR and release the matching
+pair. Do not force-push main or disable checks. Add a regression scenario for a
+reproducible content or behavior failure.

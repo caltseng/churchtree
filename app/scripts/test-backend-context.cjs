@@ -3,23 +3,36 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const test = require('node:test');
+const { createHash } = require('node:crypto');
 const { stageBackend } = require('./backend-context.cjs');
+const browserTest = require('./browser-test.cjs');
+const smokeGoSite = require('./smoke-go-site.cjs');
 
 const repo = path.resolve(__dirname, '../..');
 const staged = path.join(repo, '.tmp', 'backend-context');
+const stagedSite = path.join(staged, 'site');
+const contentFile = path.join(staged, 'content', 'release.json');
 const site = path.join(repo, 'dist');
 const read = (file) => fs.readFileSync(file, 'utf8');
 
-test('Pages points to the staged backend and the fallback readers have their local assets', () => {
+test('Pages and Go resolve to the same API release without a self-referential tag', () => {
   const tag = read(path.join(repo, '.tmp', 'backend-tag')).trim();
   assert.match(tag, /^r-[0-9a-f]{20}$/);
   const origin = `https://${tag}---main-branch-production-am5wudfpdq-ue.a.run.app`;
-  assert.ok(read(path.join(site, 'shared/backend-config.js')).includes(origin));
+  for (const [root, expected] of [
+    [site, origin],
+    [stagedSite, "origin: ''"],
+  ]) {
+    const config = read(path.join(root, 'shared/backend-config.js'));
+    assert.ok(config.includes(expected));
+    const version = createHash('sha256').update(config).digest('hex');
+    assert.ok(read(path.join(root, 'church-history/index.html')).includes(`backend-config.js?v=${version}`));
+  }
 
   const pageRoutes = new Set(['/wcf/', '/wsc/', '/wlc/', '/', '/westminster-standards/', '/prayer-globe/']);
   const verified = new Set();
   const resolveAsset = (pathname) =>
-    path.join(staged, pathname.startsWith('/prayer-globe/') ? 'content' : 'reader-assets', pathname);
+    path.join(pathname.startsWith('/prayer-globe/') ? path.join(staged, 'content') : stagedSite, pathname);
   function verifyAssets(html, page) {
     for (const [, ref] of html.matchAll(/\b(?:href|src)=["']([^"']+)["']/g)) {
       const url = new URL(ref, page);
@@ -57,20 +70,52 @@ test('Pages points to the staged backend and the fallback readers have their loc
   assert.match(globePage, /Source claim locators/);
   verifyAssets(globePage, `${origin}/prayer-globe/`);
   const globeConfig = read(path.join(staged, 'content/prayer-globe/content-config.js'));
-  const { release } = JSON.parse(read(path.join(staged, 'content/release.json')));
+  const { release } = JSON.parse(read(contentFile));
   assert.equal(globeConfig, `window.MAIN_BRANCH_CONTENT = ${JSON.stringify({ release, origin: '' })};\n`);
-  assert.equal(fs.existsSync(path.join(staged, 'reader-assets/index.html')), false);
-  assert.equal(fs.existsSync(path.join(staged, 'reader-assets/church-history')), false);
+  assert.doesNotMatch(read(path.join(stagedSite, 'wcf/index.html')), /id="reader-status"/);
+  for (const name of ['CNAME', '.nojekyll', 'app', 'docs', 'history', 'research', '.git', 'prayer-globe']) {
+    assert.ok(!fs.existsSync(path.join(stagedSite, name)), name);
+  }
+  require('./verify-public-privacy.cjs')(stagedSite);
+});
+
+test('Go serves the staged release, including navigation without JavaScript', async () => {
+  await browserTest(
+    stagedSite,
+    async ({ base, browser }) => {
+      await smokeGoSite(base, JSON.parse(read(contentFile)).release);
+      const page = await browser.newPage({ javaScriptEnabled: false });
+      await page.goto(`${base}/wcf/?chapter=2#chapter-2`);
+      await page.locator('#chapter-2').waitFor();
+      await page.getByRole('link', { name: 'Main Branch home' }).first().click();
+      assert.equal(page.url(), `${base}/`);
+      await page.getByRole('heading', { name: /rabbit trails/i }).waitFor();
+      for (const mode of ['prayer', 'overview']) {
+        const response = await page.goto(`${base}/prayer-globe/?mode=${mode}#cairo`);
+        assert.equal(response.status(), 200);
+        assert.equal(await page.locator('body').getAttribute('data-mode'), mode);
+        assert.equal(await page.locator('#cairo-focus').isVisible(), mode === 'prayer');
+        assert.ok(await page.locator('#cairo .source-note-link').first().isVisible());
+      }
+      await page.close();
+    },
+    { contentFile },
+  );
 });
 
 test('only service inputs change the tag', (t) => {
   const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'backend-context-'));
   t.after(() => fs.rmSync(fixture, { recursive: true, force: true }));
-  for (const file of ['Dockerfile', 'go.mod', 'app', 'reader-assets']) {
+  for (const file of ['Dockerfile', 'go.mod', 'app']) {
     fs.cpSync(path.join(staged, file), path.join(fixture, file), { recursive: true });
   }
-  const fixtureSite = path.join(fixture, 'reader-assets');
+  const fixtureSite = path.join(fixture, 'site');
   const fixtureContent = path.join(fixture, 'content');
+  for (const name of ['index.html', 'shared/theme-controls.css', 'pink/explore.html']) {
+    const file = path.join(fixtureSite, name);
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, 'site input');
+  }
   fs.mkdirSync(path.join(fixtureContent, 'readers/wcf'), { recursive: true });
   fs.mkdirSync(path.join(fixtureContent, 'prayer-globe'));
   for (const file of [
@@ -84,12 +129,7 @@ test('only service inputs change the tag', (t) => {
   }
   const tag = () => stageBackend(fixture, fixtureSite, fixtureContent);
   const baseline = tag();
-  for (const file of [
-    'README.md',
-    'app/cmd/main-branch/new_test.go',
-    'reader-assets/index.html',
-    'package-lock.json',
-  ]) {
+  for (const file of ['README.md', 'app/cmd/main-branch/new_test.go', 'package-lock.json']) {
     fs.writeFileSync(path.join(fixture, file), 'non-service change');
   }
   assert.equal(tag(), baseline);
@@ -101,7 +141,9 @@ test('only service inputs change the tag', (t) => {
     'content/prayer-globe/index.html',
     'content/prayer-globe/globe.css',
     'content/readers/wcf/2.html',
-    'reader-assets/shared/theme-controls.css',
+    'site/index.html',
+    'site/pink/explore.html',
+    'site/shared/theme-controls.css',
   ]) {
     const input = path.join(fixture, file);
     const original = fs.readFileSync(input);

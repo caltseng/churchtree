@@ -10,8 +10,11 @@ navigation, metadata, generated data, JavaScript, CSS, or SVG assets. No visible
 page edits were needed. `app/scripts/verify-site.cjs`, run by the required build check, now
 rejects project repository/account Pages references anywhere in the text artifact,
 source map references, and `.map` files. Run its regression cases with
-`node app/scripts/test-public-privacy.cjs`. Only the allowlisted `dist/` artifact is
-published; development docs, build scripts and Git metadata stay outside it.
+`node app/scripts/test-public-privacy.cjs`. Pages and Go publish the same
+allowlisted public assets; development docs, build scripts and Git metadata
+stay outside their site roots. CI checks the staged Go site for repository
+references and source maps. Go serves no directory listings and keeps its
+release files outside the static root.
 Shared runtime JS/CSS lives in the published `shared/` directory; the repository
 root publishes only the generated `index.html`, listed explicitly in `publicFiles`.
 

@@ -2,28 +2,12 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { createHash } = require('node:crypto');
 
-const siteAssets = [
-  'assets/brand/main-branch.svg',
-  'shared/brand.css',
-  'shared/catechisms.css',
-  'shared/content-client.js',
-  'shared/reading.css',
-  'shared/search-normalize.js',
-  'shared/theme-controls.css',
-  'shared/theme.css',
-  'shared/theme.js',
-  'wcf/content.json',
-  'wcf/pca-audit.json',
-  'wcf/reader.css',
-  'wcf/reader.js',
-  'wcf/scripture-proofs.json',
-  'wcf/study-notes.json',
-  'wcf/study-sources.json',
-];
-
-function files(root, dir) {
+function files(root, dir = '') {
   return fs.readdirSync(path.join(root, dir), { withFileTypes: true }).flatMap((entry) => {
-    const name = `${dir}/${entry.name}`;
+    const name = dir ? `${dir}/${entry.name}` : entry.name;
+    if (entry.name.startsWith('.') || (!entry.isDirectory() && !entry.isFile())) {
+      throw new Error('Invalid service build input: ' + path.join(root, name));
+    }
     return entry.isDirectory() ? files(root, name) : [name];
   });
 }
@@ -54,7 +38,7 @@ function stageBackend(repo, site, content) {
   ]) {
     include(content, file, `content/${file}`);
   }
-  for (const file of siteAssets) include(site, file, `reader-assets/${file}`);
+  for (const file of files(site).sort()) include(site, file, `site/${file}`);
   return `r-${hash.digest('hex').slice(0, 20)}`;
 }
 

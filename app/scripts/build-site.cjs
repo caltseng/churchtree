@@ -151,37 +151,6 @@ for (const route of ['wcf', 'wsc', 'wlc']) {
   const folder = path.join(contentDir, 'readers', route);
   for (const file of fs.readdirSync(folder)) versionHTML(path.join(folder, file), path.join(output, route));
 }
-const backendTag = deploy ? require('./backend-context.cjs').stageBackend(repo, output, contentDir) : null;
-if (backendTag) fs.writeFileSync(path.join(repo, '.tmp', 'backend-tag'), backendTag + '\n');
-const productionOrigin = backendTag ? `https://${backendTag}---main-branch-production-am5wudfpdq-ue.a.run.app` : null;
-if (productionOrigin) {
-  const { renderEntry } = require('../prayer-globe/build.cjs');
-  fs.mkdirSync(globeSite);
-  fs.writeFileSync(path.join(globeSite, 'index.html'), renderEntry(productionOrigin));
-}
-fs.writeFileSync(
-  path.join(output, 'shared', 'backend-config.js'),
-  `window.MAIN_BRANCH_CONTENT = { release: ${JSON.stringify(release.release)}, origin: location.hostname === 'main-branch.com' || location.hostname === 'www.main-branch.com' ? ${JSON.stringify(productionOrigin)} : '' };\n`,
-);
-for (const [route, title] of [
-  ['wcf', 'Westminster Confession of Faith'],
-  ['wsc', 'Westminster Shorter Catechism'],
-  ['wlc', 'Westminster Larger Catechism'],
-]) {
-  if (!fs.existsSync(path.join(output, route, 'index.html'))) continue;
-  const page = `<!doctype html><html lang="en"><head>${shell.head({
-    title: `${title} · Main Branch`,
-    description: `Read the ${title}.`,
-    canonical: `https://${config.domain}/${route}/`,
-  })}<script defer src="../shared/backend-config.js"></script><script defer src="../shared/content-client.js"></script><script defer src="../shared/reader-loader.js"></script></head><body>${shell.header(
-    {
-      className: 'site-header',
-      skipTarget: 'reading',
-      skipLabel: 'Skip to reading',
-    },
-  )}<main id="reading"><h1>${title}</h1><p id="reader-status" role="status">Loading reading…</p><noscript><p>JavaScript is unavailable. <a href="${productionOrigin || ''}/${route}/">Open the reader on the content server</a>.</p></noscript></main></body></html>`;
-  fs.writeFileSync(path.join(output, route, 'index.html'), page);
-}
 // Preserve existing bookmarks, including chapter and section fragments.
 fs.mkdirSync(path.join(output, 'westminster'), { recursive: true });
 fs.writeFileSync(
@@ -193,8 +162,6 @@ fs.writeFileSync(
   })}<script>location.replace('../wcf/'+location.search+location.hash);</script><noscript><meta http-equiv="refresh" content="0;url=../wcf/"></noscript></head><body>${shell.skipLink('main', 'Skip to reader link')}<main id="main" tabindex="-1"><p>The reader has moved to <a href="../wcf/">the Westminster Confession</a>.</p></main></body></html>`,
 );
 
-fs.writeFileSync(path.join(output, 'CNAME'), config.domain + '\n');
-fs.writeFileSync(path.join(output, '.nojekyll'), '');
 function files(directory) {
   return fs.readdirSync(directory).flatMap((name) => {
     const file = path.join(directory, name);
@@ -227,7 +194,53 @@ function versionHTML(file, directory) {
     );
   fs.writeFileSync(file, html);
 }
-for (const file of files(output).filter((file) => file.endsWith('.html'))) versionHTML(file, path.dirname(file));
+function writeBackendConfig(origin) {
+  const expression = origin
+    ? `location.hostname === ${JSON.stringify(config.domain)} || location.hostname === ${JSON.stringify(`www.${config.domain}`)} ? ${JSON.stringify(origin)} : ''`
+    : "''";
+  fs.writeFileSync(
+    path.join(output, 'shared', 'backend-config.js'),
+    `window.MAIN_BRANCH_CONTENT = { release: ${JSON.stringify(release.release)}, origin: ${expression} };\n`,
+  );
+}
+
+writeBackendConfig();
+const pages = files(output).filter((file) => file.endsWith('.html'));
+for (const file of pages) versionHTML(file, path.dirname(file));
 // Standalone runtime files are already in their published form.
 require('../standalone/publish-standalone.cjs')(repo, output);
+
+// Hash the same-origin site before adding Pages links that depend on the resulting tag.
+const backendTag = deploy ? require('./backend-context.cjs').stageBackend(repo, output, contentDir) : null;
+const productionOrigin = backendTag ? `https://${backendTag}---main-branch-production-am5wudfpdq-ue.a.run.app` : null;
+if (backendTag) {
+  fs.writeFileSync(path.join(repo, '.tmp', 'backend-tag'), backendTag + '\n');
+  writeBackendConfig(productionOrigin);
+  for (const file of pages) {
+    if (fs.readFileSync(file, 'utf8').includes('backend-config.js')) versionHTML(file, path.dirname(file));
+  }
+  const { renderEntry } = require('../prayer-globe/build.cjs');
+  const entry = path.join(globeSite, 'index.html');
+  fs.mkdirSync(globeSite);
+  fs.writeFileSync(entry, renderEntry(productionOrigin));
+  versionHTML(entry, globeSite);
+}
+for (const { id: route, title } of config.westminsterDocuments || []) {
+  const file = path.join(output, route, 'index.html');
+  const page = `<!doctype html><html lang="en"><head>${shell.head({
+    title: `${title} · Main Branch`,
+    description: `Read the ${title}.`,
+    canonical: `https://${config.domain}/${route}/`,
+  })}<script defer src="../shared/backend-config.js"></script><script defer src="../shared/content-client.js"></script><script defer src="../shared/reader-loader.js"></script></head><body>${shell.header(
+    {
+      className: 'site-header',
+      skipTarget: 'reading',
+      skipLabel: 'Skip to reading',
+    },
+  )}<main id="reading"><h1>${title}</h1><p id="reader-status" role="status">Loading reading…</p><noscript><p>JavaScript is unavailable. <a href="${productionOrigin || ''}/${route}/">Open the reader on the content server</a>.</p></noscript></main></body></html>`;
+  fs.writeFileSync(file, page);
+  versionHTML(file, path.dirname(file));
+}
+fs.writeFileSync(path.join(output, 'CNAME'), config.domain + '\n');
+fs.writeFileSync(path.join(output, '.nojekyll'), '');
 console.log(`Built dist/: ${data.nodes.length} nodes; website assets only.`);
