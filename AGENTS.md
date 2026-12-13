@@ -39,3 +39,8 @@
 - Give the graph priority in narrow portrait and short landscape layouts. Move lower-priority legend content below the initial view when it frees useful graph space. Integrate explanatory context into the timeline when a separate section would crowd the graph.
 - Default the explorer to the all-branches proportional timeline and keep Compact lineage selectable. Preserve the user's filters, date range, and zoom when they inspect details and return to the graph.
 - Browser-test both vertical and horizontal timeline modes in narrow mobile portrait and short landscape. Check how much graph is visible on load, whether header and filter controls are usable by touch, and whether opening details preserves the view. Also check desktop layout and keyboard access, including focus visibility and order.
+
+## Word Made Fire
+
+- Before video or publishing work, read the [production guide](docs/word-made-fire-video-production.md), [catalog guide](docs/word-made-fire-catalog.md), and [Instagram publishing runbook](docs/word-made-fire-instagram.md). They preserve recording identity, media verification, restrained caption preferences, account/input gotchas and publication confirmation rules.
+- Use recording UUIDs, never titles alone: the Theatrical and Cinematic Worthy Is The Lamb recordings are distinct. Keep audio primary; adding previews must not change existing recordings or unrelated approved video entries.

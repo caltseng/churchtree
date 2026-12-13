@@ -1,10 +1,12 @@
 # Word Made Fire music and lyric videos
 
-Reusable workflow, recording the creative decisions and prototype evidence from
-2026-12-05. This is a production guide, not a renderer or a published video.
+Reusable workflow, preserving creative decisions and production lessons.
+This is a production guide, not a renderer or a publication-status record.
 For recording identity, delivery and rights conventions, read the
 [catalog guide](word-made-fire-catalog.md); for new songs, use the
-[Word Made Fire skill](../.agents/skills/word-made-fire/SKILL.md).
+[Word Made Fire skill](../.agents/skills/word-made-fire/SKILL.md). For social
+captions, account checks and upload gotchas, use the
+[Instagram publishing runbook](word-made-fire-instagram.md).
 
 ## Confirmed creative preferences
 
@@ -23,6 +25,8 @@ For recording identity, delivery and rights conventions, read the
 - Keep lyric text and numeric references typographically consistent within the
   chosen treatment: matching lettering, color/emphasis hierarchy and compatible
   motion. Do not switch to a different font/style for the Scripture reference.
+- Group the song title and Scripture reference in one two-line header with
+  shared typography, rather than separating them at opposite ends of the frame.
 - Pair the actual logo with the words **Word Made Fire** in a **small,
   translucent lower-right watermark**; do not show the icon alone or place a
   large logo above the title. Keep both elements fairly small and clear of
@@ -125,6 +129,42 @@ An illustrative watermark trial used a 96px mark at about 52% opacity near
 platform-safe-area review, allowing room for the accompanying Word Made Fire
 text; these coordinates are not locked requirements.
 
+## Passage-preview and delivery lessons
+
+- The owner approved the final visual treatments for eighteen distinct
+  recordings. This does not establish human listening review or exact caption
+  timing, and does not mean every social upload is published. Match by UUID:
+  Worthy Is The Lamb has separate Theatrical (`63e55571-4e77-42ac-ac9c-00b1ab22ca14`)
+  and Cinematic (`801c5fd5-df0a-42be-a9ff-6746918205e1`) recordings.
+- Publication previews use meaningful **30-second** verses, promises or choruses,
+  not energy-selected drops alone. Keep the source recording at its original
+  speed and use authored lyrics supported by the recording; recognition output
+  is evidence, not replacement copy. Record exact source-audio offsets. The
+  shorter studies above describe iteration, not the current publication format.
+- Whisper word attention, independent recognition passes and audio correlation
+  help find drift or mismatched recordings. They are not human listening,
+  verified translation or exact-karaoke approval; held-note releases remain
+  approximate. Keep those qualifications in public review notes.
+- Credit licensed filmed backgrounds and retain source/license evidence for
+  every contributing shot. Glory of God uses both Misbaa eri and cottonbro
+  studio footage; retain both source URLs. Distinguish original animation,
+  upscaled source material and symbolic imagery from filmed or literal scenes.
+- Deliver immutable checksum-named MP4/poster pairs in the existing GCS song
+  directory, with full digest query strings. Use create-only generation fences;
+  verify anonymous full-download hashes, MIME types and actual `206` byte-range
+  bodies. Do not overwrite older objects, broaden permissions or upload native
+  renders/source footage as delivery media.
+- Website activation is a separate catalog change. When adding recordings,
+  preserve the original six v2 entries and unrelated approved entries exactly;
+  account for all eighteen UUIDs without title deduplication. Use the
+  [catalog schema and player contract](word-made-fire-catalog.md#optional-videos).
+- Verify actual encoded media, not just manifest shape: full decode, duration,
+  dimensions, phone-size headers/lyrics, movement, playback, seeking and cue
+  midpoints. Then check the deployed player for deferred media requests,
+  audio/video mutual exclusion, unchanged audio URLs/queue/nonzero position,
+  touch/keyboard activation, dialog focus return and responsive layout.
+  Muted browser checks establish functional behavior, not audible lyric sync.
+
 ## Acceptance and handoff
 
 - Inspect actual rendered frames at phone size: opening, sustained text and
@@ -146,4 +186,4 @@ text; these coordinates are not locked requirements.
 - Keep large media, temporary conversions, binaries/models and session-specific
   artifacts outside Git. Do not commit local user paths, ephemeral preview URLs,
   credentials or copied lyrics. This guide adds no scripts, dependencies,
-  samples, publication steps or runtime changes.
+  samples or runtime changes.
