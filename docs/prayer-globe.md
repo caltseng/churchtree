@@ -1,6 +1,6 @@
 # Prayer globe
 
-Route: `/prayer-globe/`. An interactive globe of the 20 most populous countries and
+Route: `/prayer-globe/`. An interactive globe of the 40 most populous countries and
 each country's largest city, with sourced briefings in two modes:
 
 - **World overview**: place context, interesting facts, dated developments and key
@@ -9,7 +9,7 @@ each country's largest city, with sourced briefings in two modes:
   conditions and editorial prayer focuses. No written prayers or Bible verses.
 
 The globe is a dependency-free orthographic canvas renderer (`app/prayer-globe/globe.js`).
-Every briefing is also rendered as static HTML, so the list, direct links and all
+Go serves every briefing as HTML, so the list, direct links and all
 citations work without JavaScript or canvas support. Each numbered citation links to
 its exact source entry and takes its accessible name from the source title. Publisher
 credits and external URLs are listed there; full source locators, measure methodology,
@@ -25,28 +25,36 @@ profile with links back to the claims they support.
 | `app/prayer-globe/briefings/*.json`                  | Researched batches: sources, profiles, measures, items, coverage notes                                                               |
 | `app/prayer-globe/data.cjs`                          | Loader and validator (`node app/prayer-globe/validate.cjs`)                                                                          |
 | `app/prayer-globe/model.js`                          | Shared freshness, formatting, search and URL-state rules                                                                             |
-| `app/prayer-globe/build.cjs`                         | Generates the `/prayer-globe/` route, its fallback bundle (`public-data.js`) and the service copy (`.tmp/content/prayer-globe.json`) |
+| `app/prayer-globe/build.cjs`                         | Generates the briefing HTML, geographic fallback bundle, and production Pages handoff                                              |
 | `app/prayer-globe/test-data.cjs`, `test-browser.cjs` | `npm run test:prayer-globe`                                                                                                          |
 
 ## Data delivery
 
-GitHub Pages serves the page itself, including the static no-JavaScript briefings.
-The interactive globe fetches its data from the Go content service at
-`/api/v1/<release>/prayer-globe` on the tagged Cloud Run revision for that release
-through the same content client used by the explorer and readers (same-origin in
-local tests). If the service isn't configured, the request fails or times out after
-8 seconds, or the response is malformed, the page loads the bundled `public-data.js`
-instead. The source in use is exposed as
-`data-globe-data="service|bundled|unavailable"` on the `<html>` element.
+The deployment build puts the full HTML and route assets in `.tmp/content/prayer-globe`
+for Go, not in the Pages artifact. `https://main-branch.com/prayer-globe/` is the public
+entry and forwards to `/prayer-globe/` on the matching tagged Cloud Run revision.
+JavaScript forwards the full query and fragment. With JavaScript off, the Pages entry
+offers both reading modes and carries recognized country/city fragments onto those
+links. Static Pages cannot forward arbitrary queries or other fragments without
+JavaScript; use the service URL directly to bookmark a no-JavaScript mode and any
+place, section, claim or source. Go selects the initial mode from `?mode=overview`
+and defaults to Christian prayer. The briefings are not available if Go is down.
+
+The interactive globe uses the same content client as the explorer and readers to
+request `/api/v1/<release>/prayer-globe` from its own Go origin. If this geographic
+request fails, times out after 8 seconds, or returns malformed data, it tries the
+geographic `public-data.js` from the same origin. If both fail, the list and served
+briefings are still readable. `data-globe-data="service|bundled|unavailable"` exposes
+the geographic data source. Neither fallback reloads the briefings from Pages.
 
 ## Roster
 
-Countries are the 20 largest by mid-2025 total population in UN World Urbanization
+Countries are the 40 largest by mid-2025 total population in UN World Urbanization
 Prospects 2025, File 1 (consistent with World Population Prospects 2024). Each city is
 the country's largest mid-2025 "city" in WUP 2025 File 21, which uses the Degree of
 Urbanisation definition (contiguous dense urban area), so cities are compared on one
 definition rather than mixing municipal and metropolitan limits. Capitals are never
-substituted. The 21st country and each city's runner-up are recorded so the
+substituted. The next country and each city's runner-up are recorded so the
 validator can check the ranking. To refresh, download both files from
 <https://population.un.org/wup/downloads>, re-rank, and update `app/prayer-globe/places.json`.
 

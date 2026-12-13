@@ -16,22 +16,37 @@ test('Pages points to the staged backend and the fallback readers have their loc
   const origin = `https://${tag}---main-branch-production-am5wudfpdq-ue.a.run.app`;
   assert.ok(read(path.join(site, 'shared/backend-config.js')).includes(origin));
 
-  const readerRoutes = new Set(['/wcf/', '/wsc/', '/wlc/', '/', '/westminster-standards/']);
+  const pageRoutes = new Set(['/wcf/', '/wsc/', '/wlc/', '/', '/westminster-standards/', '/prayer-globe/']);
   const verified = new Set();
+  const resolveAsset = (pathname) =>
+    path.join(staged, pathname.startsWith('/prayer-globe/') ? 'content' : 'reader-assets', pathname);
   function verifyAssets(html, page) {
     for (const [, ref] of html.matchAll(/\b(?:href|src)=["']([^"']+)["']/g)) {
       const url = new URL(ref, page);
-      if (url.origin !== origin || readerRoutes.has(url.pathname)) continue;
+      if (url.origin !== origin || pageRoutes.has(url.pathname)) continue;
       if (verified.has(url.pathname)) continue;
       verified.add(url.pathname);
-      const file = path.join(staged, 'reader-assets', decodeURIComponent(url.pathname));
+      const file = resolveAsset(decodeURIComponent(url.pathname));
       assert.ok(fs.existsSync(file), `${page}: missing ${ref}`);
       if (url.pathname.endsWith('.css')) {
         for (const [, css] of read(file).matchAll(/url\(\s*["']?([^"')\s]+)/g)) {
           const dep = new URL(css, url);
           if (dep.origin === origin) {
-            assert.ok(fs.existsSync(path.join(staged, 'reader-assets', dep.pathname)), `${ref}: missing ${css}`);
+            assert.ok(fs.existsSync(resolveAsset(dep.pathname)), `${ref}: missing ${css}`);
           }
+          const globe = path.join(site, 'prayer-globe');
+          assert.deepEqual(fs.readdirSync(globe), ['index.html'], 'Pages ships only the Globe handoff');
+          const entry = read(path.join(globe, 'index.html'));
+          assert.ok(entry.includes(`id="globe-entry-link" href="${origin}/prayer-globe/"`));
+          assert.doesNotMatch(entry, /class="profile"|source_detail_|Prayer focuses|Supporting notes/);
+          const globePage = read(path.join(staged, 'content/prayer-globe/index.html'));
+          assert.match(globePage, /<article class="profile" id="lagos"/);
+          assert.match(globePage, /Prayer focuses/);
+          assert.match(globePage, /Source claim locators/);
+          verifyAssets(globePage, `${origin}/prayer-globe/`);
+          const globeConfig = read(path.join(staged, 'content/prayer-globe/content-config.js'));
+          const { release } = JSON.parse(read(path.join(staged, 'content/release.json')));
+          assert.equal(globeConfig, `window.MAIN_BRANCH_CONTENT = ${JSON.stringify({ release, origin: '' })};\n`);
         }
       }
     }
@@ -57,7 +72,14 @@ test('only service inputs change the tag', (t) => {
   const fixtureSite = path.join(fixture, 'reader-assets');
   const fixtureContent = path.join(fixture, 'content');
   fs.mkdirSync(path.join(fixtureContent, 'readers/wcf'), { recursive: true });
-  for (const file of ['release.json', 'prayer-globe.json', 'readers/wcf/2.html']) {
+  fs.mkdirSync(path.join(fixtureContent, 'prayer-globe'));
+  for (const file of [
+    'release.json',
+    'prayer-globe.json',
+    'readers/wcf/2.html',
+    'prayer-globe/index.html',
+    'prayer-globe/globe.css',
+  ]) {
     fs.writeFileSync(path.join(fixtureContent, file), 'content input');
   }
   const tag = () => stageBackend(fixture, fixtureSite, fixtureContent);
@@ -76,6 +98,8 @@ test('only service inputs change the tag', (t) => {
     'Dockerfile',
     'content/release.json',
     'content/prayer-globe.json',
+    'content/prayer-globe/index.html',
+    'content/prayer-globe/globe.css',
     'content/readers/wcf/2.html',
     'reader-assets/shared/theme-controls.css',
   ]) {

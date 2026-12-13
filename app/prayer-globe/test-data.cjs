@@ -252,9 +252,8 @@ test('orthographic projection round-trips and hit-tests countries', () => {
 });
 
 test('generated page keeps prayer content in the prayer-only layer', () => {
-  const root = path.resolve(__dirname, '../..', process.env.CHURCHTREE_TEST_ROOT || 'dist');
-  const html = fs.readFileSync(path.join(root, 'prayer-globe/index.html'), 'utf8');
-  assert.equal((html.match(/<article class="profile"/g) || []).length, 80);
+  const html = fs.readFileSync(path.resolve(__dirname, '../../.tmp/content/prayer-globe/index.html'), 'utf8');
+  assert.equal((html.match(/<article class="profile"/g) || []).length, data.places.countries.length * 2);
   const { sources } = index(data);
   // Remove the prayer-only layer and check the World overview text for devotional words.
   const overview = html

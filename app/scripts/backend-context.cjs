@@ -2,11 +2,13 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { createHash } = require('node:crypto');
 
-const readerAssets = [
+const siteAssets = [
   'assets/brand/main-branch.svg',
   'shared/brand.css',
   'shared/catechisms.css',
+  'shared/content-client.js',
   'shared/reading.css',
+  'shared/search-normalize.js',
   'shared/theme-controls.css',
   'shared/theme.css',
   'shared/theme.js',
@@ -44,10 +46,15 @@ function stageBackend(repo, site, content) {
   for (const file of files(repo, 'app/cmd').sort()) {
     if (!file.endsWith('_test.go') && !file.split('/').includes('testdata')) include(repo, file);
   }
-  for (const file of ['release.json', 'prayer-globe.json', ...files(content, 'readers').sort()]) {
+  for (const file of [
+    'release.json',
+    'prayer-globe.json',
+    ...files(content, 'readers').sort(),
+    ...files(content, 'prayer-globe').sort(),
+  ]) {
     include(content, file, `content/${file}`);
   }
-  for (const file of readerAssets) include(site, file, `reader-assets/${file}`);
+  for (const file of siteAssets) include(site, file, `reader-assets/${file}`);
   return `r-${hash.digest('hex').slice(0, 20)}`;
 }
 

@@ -121,7 +121,7 @@ func (d *release) search(query string) []searchMatch {
 	return matches
 }
 
-func handler(site, readers string, d *release, allowedOrigins map[string]bool, pagesOrigin string) http.Handler {
+func handler(site, readers string, d *release, allowedOrigins map[string]bool, pagesOrigin string) *http.ServeMux {
 	mux := http.NewServeMux()
 	mux.HandleFunc("/api/v1/", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("X-Content-Type-Options", "nosniff")
@@ -310,8 +310,12 @@ func main() {
 			origins[origin] = true
 		}
 	}
+	mux := handler(site, readers, data, origins, os.Getenv("PAGES_ORIGIN"))
+	if err := mountPrayerGlobe(mux, filepath.Join(filepath.Dir(content), "prayer-globe")); err != nil {
+		log.Fatalf("load prayer globe page: %v", err)
+	}
 	server := &http.Server{
-		Handler:           handler(site, readers, data, origins, os.Getenv("PAGES_ORIGIN")),
+		Handler:           mux,
 		ReadHeaderTimeout: 10 * time.Second,
 	}
 	log.Printf("serving release %s on %s", data.ID, listener.Addr())

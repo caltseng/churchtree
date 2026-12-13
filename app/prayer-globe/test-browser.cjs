@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const browserTest = require('../scripts/browser-test.cjs');
+const createServer = require('../scripts/test-server.cjs');
 const { DEVOTIONAL } = require('./data.cjs');
 
 const repo = path.resolve(__dirname, '../..');
@@ -270,7 +271,7 @@ async function noScript(browser, base) {
   await page.goto(base + '/prayer-globe/#cairo');
   assert.equal(
     await page.locator('article.profile:visible').count(),
-    80,
+    places.countries.length + places.cities.length,
     'Every briefing is readable without JavaScript',
   );
   assert(await page.locator('#globe').isHidden());
@@ -289,7 +290,76 @@ async function noScript(browser, base) {
   );
   await researchDetails.locator(`.source-locators a[href="#${claimId}"]`).click();
   await page.waitForURL(new RegExp('#' + claimId + '$'));
+  await page.goto(base + '/prayer-globe/?mode=overview#cairo');
+  assert.equal(await page.locator('body').getAttribute('data-mode'), 'overview');
+  assert(await page.locator('#cairo-focus').isHidden());
+  assert(await page.locator('#cairo .source-note-link').first().isVisible());
+  await page.getByRole('link', { name: 'Christian prayer', exact: true }).click();
+  assert.equal(await page.locator('body').getAttribute('data-mode'), 'prayer');
+  assert(await page.locator('#cairo-focus').isVisible());
   await context.close();
+}
+
+async function pagesDelivery(browser, base) {
+  const entry = fs.readFileSync(path.join(root, 'prayer-globe/index.html'), 'utf8');
+  const production = entry.match(/id="globe-entry-link" href="(https:\/\/[^/]+)\/prayer-globe\/"/)?.[1];
+  if (!production) return; // Local builds retain a full copy for static previews.
+
+  const site = createServer(root);
+  await new Promise((resolve, reject) => {
+    site.once('error', reject);
+    site.listen(0, '127.0.0.1', resolve);
+  });
+  const entryURL = `http://127.0.0.1:${site.address().port}/prayer-globe/`;
+  const script = await browser.newContext();
+  const plain = await browser.newContext({ javaScriptEnabled: false });
+  try {
+    for (const context of [script, plain]) {
+      await context.route(
+        (url) => url.href.startsWith(entryURL),
+        async (route) => {
+          const response = await route.fetch();
+          await route.fulfill({ response, body: (await response.text()).replaceAll(production, base) });
+        },
+      );
+    }
+    const enhanced = await script.newPage();
+    const documentOrigins = [];
+    enhanced.on('response', (response) => {
+      if (response.request().resourceType() === 'document') documentOrigins.push(new URL(response.url()).origin);
+    });
+    await enhanced.goto(entryURL + '?ref=bookmark&mode=overview#nigeria-society-1');
+    await enhanced.waitForURL(base + '/prayer-globe/?ref=bookmark&mode=overview#nigeria-society-1');
+    await enhanced.locator('#nigeria-society-1').waitFor();
+    await enhanced.waitForFunction(() => document.documentElement.dataset.globeData === 'service');
+    assert.deepEqual(documentOrigins, [new URL(entryURL).origin, base]);
+
+    const reader = await plain.newPage();
+    await reader.goto(entryURL + '?mode=overview#tokyo');
+    assert.equal(await reader.locator('article.profile').count(), 0, 'Pages contains no briefings');
+    const overview = reader.locator('#tokyo').getByRole('link', { name: 'World overview' });
+    assert.equal(await overview.getAttribute('href'), base + '/prayer-globe/?mode=overview#tokyo');
+    await overview.focus();
+    await overview.press('Enter');
+    await reader.waitForURL(base + '/prayer-globe/?mode=overview#tokyo');
+    assert(await reader.locator('#tokyo .source-note-link').first().isVisible());
+    assert(await reader.locator('#tokyo-focus').isHidden());
+
+    await plain.route(base + '/prayer-globe/**', (route) =>
+      route.fulfill({ status: 503, body: 'Content service unavailable.' }),
+    );
+    await reader.goto(entryURL + '#nigeria');
+    const unavailable = reader.waitForResponse(
+      (response) => response.url().startsWith(base) && response.status() === 503,
+    );
+    await reader.locator('#nigeria').getByRole('link', { name: 'Christian prayer' }).click();
+    await unavailable;
+    await reader.getByText('Content service unavailable.').waitFor();
+    assert.equal(await reader.locator('article.profile').count(), 0, 'A Go outage does not serve a stale Pages copy');
+  } finally {
+    await Promise.all([script.close(), plain.close()]);
+    await new Promise((resolve, reject) => site.close((error) => (error ? reject(error) : resolve())));
+  }
 }
 
 async function itemLinks(browser, base) {
@@ -324,6 +394,10 @@ async function dataSource(browser, base) {
     'The globe falls back to bundled data when the content service is unreachable',
   );
   assert.match(await visibleText(fallback), /Lagos/);
+  await offline.route('**/prayer-globe/public-data.js', (route) => route.abort());
+  await fallback.reload();
+  await fallback.getByText('The interactive globe is unavailable.', { exact: false }).waitFor();
+  assert(await fallback.locator('#lagos .source-note-link').first().isVisible());
   await offline.close();
 }
 
@@ -348,6 +422,7 @@ browserTest(root, async ({ browser, base }) => {
     mobile(browser, base, { width: 390, height: 844 }),
     mobile(browser, base, { width: 844, height: 390 }),
     noScript(browser, base),
+    pagesDelivery(browser, base),
     itemLinks(browser, base),
     dataSource(browser, base),
     home(browser, base),

@@ -120,6 +120,56 @@ func TestPrayerGlobeHTTP(t *testing.T) {
 	}
 }
 
+func TestPrayerGlobePage(t *testing.T) {
+	directory := t.TempDir()
+	h := handler(t.TempDir(), t.TempDir(), testRelease(), nil, "https://main-branch.com")
+	if err := mountPrayerGlobe(h, directory); err == nil {
+		t.Fatal("missing briefing should prevent startup")
+	}
+	if err := os.WriteFile(filepath.Join(directory, "index.html"), []byte(`<body data-mode="prayer">Briefing</body>`), 0644); err != nil {
+		t.Fatal(err)
+	}
+	if err := mountPrayerGlobe(h, directory); err != nil {
+		t.Fatal(err)
+	}
+	for _, mode := range []string{"prayer", "overview"} {
+		for _, method := range []string{http.MethodGet, http.MethodHead} {
+			result := httptest.NewRecorder()
+			h.ServeHTTP(result, httptest.NewRequest(method, "/prayer-globe/?mode="+mode, nil))
+			want := `<body data-mode="` + mode + `">Briefing</body>`
+			if method == http.MethodHead {
+				want = ""
+			}
+			if result.Code != http.StatusOK || result.Body.String() != want ||
+				result.Header().Get("Content-Type") != "text/html; charset=utf-8" ||
+				result.Header().Get("Referrer-Policy") != "no-referrer" {
+				t.Fatalf("%s %s: %d %#v %q", method, mode, result.Code, result.Header(), result.Body.String())
+			}
+		}
+	}
+	for _, route := range []string{"/prayer-globe", "/prayer-globe/index.html"} {
+		result := httptest.NewRecorder()
+		h.ServeHTTP(result, httptest.NewRequest(http.MethodGet, route+"?mode=overview", nil))
+		if result.Code != http.StatusMovedPermanently || result.Header().Get("Location") != "/prayer-globe/?mode=overview" {
+			t.Fatalf("%s: %d %#v", route, result.Code, result.Header())
+		}
+	}
+	for _, tc := range []struct {
+		method, path string
+		status       int
+	}{
+		{http.MethodGet, "/prayer-globe/content-config.js", http.StatusNotFound},
+		{http.MethodGet, "/prayer-globe/briefings/", http.StatusNotFound},
+		{http.MethodPost, "/prayer-globe/", http.StatusMethodNotAllowed},
+	} {
+		result := httptest.NewRecorder()
+		h.ServeHTTP(result, httptest.NewRequest(tc.method, tc.path, nil))
+		if result.Code != tc.status {
+			t.Fatalf("%s %s: %d, want %d", tc.method, tc.path, result.Code, tc.status)
+		}
+	}
+}
+
 func TestSearchHTTP(t *testing.T) {
 	h := handler(t.TempDir(), t.TempDir(), testRelease(), nil, "")
 	response := httptest.NewRecorder()
