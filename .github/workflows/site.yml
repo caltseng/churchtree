@@ -204,10 +204,16 @@ jobs:
         id: verify-backend
         run: |
           set -euo pipefail
-          cors_origin() {
-            awk 'tolower($0) ~ /^access-control-allow-origin:/ {
-              sub(/^[^:]*:[ \t]*/, ""); sub(/\r$/, ""); print
-            }' "$1"
+          verify_cors_origin() {
+            awk -v expected="$2" '
+              /^HTTP\// { count = 0 }
+              tolower($0) ~ /^access-control-allow-origin:/ {
+                sub(/^[^:]*:[ \t]*/, ""); sub(/[ \t\r]+$/, "")
+                origin = $0
+                count++
+              }
+              END { exit !(count == 1 && origin == expected) }
+            ' "$1"
           }
           url="$(gcloud run services describe "$SERVICE" --project="$PROJECT" --region=us-east1 --format=json | jq -r --arg tag "$TAG" '.status.traffic[] | select(.tag == $tag) | .url')"
           test -n "$url"
@@ -215,15 +221,15 @@ jobs:
             test "$url" = "https://$TAG---main-branch-production-am5wudfpdq-ue.a.run.app"
           fi
           curl --fail --silent --show-error --retry 3 -H 'Origin: https://main-branch.com' -D "$RUNNER_TEMP/headers" "$url/api/v1/$CONTENT_RELEASE/nodes/pca" -o "$RUNNER_TEMP/profile.json"
-          test "$(cors_origin "$RUNNER_TEMP/headers")" = https://main-branch.com
+          verify_cors_origin "$RUNNER_TEMP/headers" https://main-branch.com
           node -e "const p=require(process.argv[1]); if(p.record.id!=='pca'||!p.citations.length) process.exit(1)" "$RUNNER_TEMP/profile.json"
           curl --fail --silent --show-error -H 'Origin: https://main-branch.com' -D "$RUNNER_TEMP/globe-headers" "$url/api/v1/$CONTENT_RELEASE/prayer-globe" -o "$RUNNER_TEMP/globe.json"
-          test "$(cors_origin "$RUNNER_TEMP/globe-headers")" = https://main-branch.com
+          verify_cors_origin "$RUNNER_TEMP/globe-headers" https://main-branch.com
           node -e "const g=require(process.argv[1]); if(g.schemaVersion!==2||!g.places.countries.length||!g.places.cities.length||!g.features[0].polygons.length||!g.batches[0].profiles.length) process.exit(1)" "$RUNNER_TEMP/globe.json"
           curl --fail --silent --show-error -X OPTIONS -H 'Origin: https://main-branch.com' -H 'Access-Control-Request-Method: POST' -H 'Access-Control-Request-Headers: content-type' -D "$RUNNER_TEMP/preflight" -o /dev/null "$url/api/v1/$CONTENT_RELEASE/search"
-          test "$(cors_origin "$RUNNER_TEMP/preflight")" = https://main-branch.com
+          verify_cors_origin "$RUNNER_TEMP/preflight" https://main-branch.com
           curl --fail --silent --show-error -H 'Origin: https://www.main-branch.com' -D "$RUNNER_TEMP/www" -o /dev/null "$url/api/v1/$CONTENT_RELEASE/nodes/pca"
-          test "$(cors_origin "$RUNNER_TEMP/www")" = https://www.main-branch.com
+          verify_cors_origin "$RUNNER_TEMP/www" https://www.main-branch.com
           test "$(curl -sS -H 'Origin: https://other.example' -D "$RUNNER_TEMP/denied" -o /dev/null -w '%{http_code}' "$url/api/v1/$CONTENT_RELEASE/nodes/pca")" = 403
           if grep -iq '^access-control-allow-origin:' "$RUNNER_TEMP/denied"; then
             echo 'Unexpected CORS allow-origin header for denied origin' >&2
