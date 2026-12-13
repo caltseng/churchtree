@@ -133,16 +133,32 @@ for (const entry of [...(config.publicFiles || []), ...countryFiles]) {
 }
 const versionedCSS = new Set();
 for (const file of files(output).filter((file) => file.endsWith('.css'))) versionCSS(file);
+const globeSite = path.join(output, 'prayer-globe');
+const globeContent = path.join(contentDir, 'prayer-globe');
+fs.writeFileSync(
+  path.join(globeSite, 'content-config.js'),
+  `window.MAIN_BRANCH_CONTENT = ${JSON.stringify({ release: release.release, origin: '' })};\n`,
+);
+versionHTML(path.join(globeSite, 'index.html'), globeSite);
+fs.rmSync(globeContent, { recursive: true, force: true });
+const deploy = process.env.CHURCHTREE_DEPLOY === 'true';
+if (deploy) {
+  fs.renameSync(globeSite, globeContent);
+} else {
+  fs.cpSync(globeSite, globeContent, { recursive: true });
+}
 for (const route of ['wcf', 'wsc', 'wlc']) {
   const folder = path.join(contentDir, 'readers', route);
   for (const file of fs.readdirSync(folder)) versionHTML(path.join(folder, file), path.join(output, route));
 }
-const backendTag =
-  process.env.CHURCHTREE_DEPLOY === 'true'
-    ? require('./backend-context.cjs').stageBackend(repo, output, contentDir)
-    : null;
+const backendTag = deploy ? require('./backend-context.cjs').stageBackend(repo, output, contentDir) : null;
 if (backendTag) fs.writeFileSync(path.join(repo, '.tmp', 'backend-tag'), backendTag + '\n');
 const productionOrigin = backendTag ? `https://${backendTag}---main-branch-production-am5wudfpdq-ue.a.run.app` : null;
+if (productionOrigin) {
+  const { renderEntry } = require('../prayer-globe/build.cjs');
+  fs.mkdirSync(globeSite);
+  fs.writeFileSync(path.join(globeSite, 'index.html'), renderEntry(productionOrigin));
+}
 fs.writeFileSync(
   path.join(output, 'shared', 'backend-config.js'),
   `window.MAIN_BRANCH_CONTENT = { release: ${JSON.stringify(release.release)}, origin: location.hostname === 'main-branch.com' || location.hostname === 'www.main-branch.com' ? ${JSON.stringify(productionOrigin)} : '' };\n`,
