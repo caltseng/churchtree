@@ -12,9 +12,14 @@ captions, account checks and upload gotchas, use the
 
 - Start small and iterate before making a full-song video. Use portrait **9:16**
   for Shorts/Reels.
-- Use an active background and imagery tied to the actual song, not generic
-  fire. Expressive typography and animation should support the lyrics rather
-  than leave a static, unchanging font.
+- Use an active background. The current website/local replacement direction is
+  real filmed fire in varied scenic settings, mixing wide, medium and close
+  framing; the owner rejected the abstract and food treatments. Do not reuse
+  footage across recordings: another crop, trim, grade or playback speed of the
+  same source does not make it distinct. These decisions supersede the earlier
+  preference against generic fire for the nine recordings listed below.
+  Expressive typography and animation should support the lyrics rather than
+  leave a static, unchanging font.
 - Preserve approved cue boundaries when changing visuals. Generally good phrase
   timing does not make draft word-level timing approved; review it by listening.
 - Make both the permanent Scripture reference and the sung-reference-chant
@@ -116,10 +121,12 @@ has UUID `a6d81126-f152-4f1b-b696-98999dac5cb4` and is associated with
 The user initially liked embers/light but rejected the larger literal-flame
 version. The chosen direction was **abstract darkness overcome by expanding
 golden light**, moving shadow fragments and dust. This theme is specific to this
-song, not a default for every passage. **Option #3, Anchor words, is the selected
-treatment for this sample**, using oversized words such as God, victory and
-Jesus Christ. Its numeric Scripture references must match the lyrics' condensed
-lettering, color/emphasis hierarchy and compatible motion, including the
+song, not a default for every passage. This is historical study context: the
+owner subsequently explicitly chose fire for Death Swallowed Up too, replacing
+its website preview's space-flight background, not its retained full-song video.
+**Option #3, Anchor words, was selected for this sample**, using oversized words
+such as God, victory and Jesus Christ. Its numeric Scripture references must
+match the lyrics' condensed lettering, color/emphasis hierarchy and compatible motion, including the
 reference chant. Earlier comparisons used cinematic phrase reveal and
 word-by-word build. Anchor words is not a required design for every future song,
 and treatment selection is not final word-timing approval.
@@ -146,9 +153,11 @@ text; these coordinates are not locked requirements.
   verified translation or exact-karaoke approval; held-note releases remain
   approximate. Keep those qualifications in public review notes.
 - Credit licensed filmed backgrounds and retain source/license evidence for
-  every contributing shot. Glory of God uses both Misbaa eri and cottonbro
-  studio footage; retain both source URLs. Distinguish original animation,
-  upscaled source material and symbolic imagery from filmed or literal scenes.
+  every contributing shot. The superseded Glory of God production used both
+  Misbaa eri and cottonbro studio footage; preserve those historical artifacts
+  with both source URLs, not as credits for its new fire preview. Distinguish
+  original animation, upscaled source material and symbolic imagery from filmed
+  or literal scenes.
 - Deliver immutable checksum-named MP4/poster pairs in the existing GCS song
   directory, with full digest query strings. Use create-only generation fences;
   verify anonymous full-download hashes, MIME types and actual `206` byte-range
@@ -164,6 +173,62 @@ text; these coordinates are not locked requirements.
   audio/video mutual exclusion, unchanged audio URLs/queue/nonzero position,
   touch/keyboard activation, dialog focus return and responsive layout.
   Muted browser checks establish functional behavior, not audible lyric sync.
+
+### Website/local fire replacement decision (2026-12-13)
+
+The owner's final direction is distinct real footage for every recording,
+interesting scenic settings and varied fire framing, including an explicit
+override of the previously retained Death Swallowed Up space animation. The
+earlier three-background/repeated-footage proposal is superseded, not approved
+for website activation. Only these nine website previews change. The other nine
+previews, all full-song videos, original audio, recording UUIDs and authored
+excerpt offsets remain unchanged. This decision does **not** authorize Instagram
+changes or modify its publication journal.
+
+| Recording UUID | Recording | Background |
+| --- | --- | --- |
+| `6e4fce44-cb9c-4bff-a420-250524b25be3` | Heart of Flesh | Medium blue-hour woodland campsite with tent and evening sky |
+| `63e55571-4e77-42ac-ac9c-00b1ab22ca14` | Worthy Is the Lamb (Theatrical) | Wide mountain foothills, smaller foreground fire beneath ridge, trees and boulders |
+| `1b813699-bbee-42e4-a2df-17d3a44079cc` | Glory of God | Medium rocky-ledge fire with golden hills behind it |
+| `9eb6a528-01e5-47fd-bae3-7a885e8c7c98` | Pure & Faultless | Quiet gravel lakeshore, water and forest behind the fire |
+| `f814a483-a16c-4887-a2a4-94ab11e40ed2` | Tomorrow's Wonders | Beach bonfire under an open sunset sky |
+| `a6d81126-f152-4f1b-b696-98999dac5cb4` | Death Swallowed Up | Fire in snow |
+| `12b65510-1346-47e6-8fab-801e06d13cc5` | I Will Be Their Possession | Close indoor hearth |
+| `86a5364c-c589-4a0e-8605-7eb83da0f205` | The Prayer of a Righteous | Close flames and embers |
+| `801c5fd5-df0a-42be-a9ff-6746918205e1` | Worthy Is The Lamb (Cinematic) | Wood fire beside a flowing forest stream |
+
+Footage comes from Pexels under its [reuse license](https://www.pexels.com/license/),
+which permits editing; do not imply creator endorsement or redistribute source
+footage as stock. Precise source files and transformations:
+
+| Background and creator | Source file SHA-256 | Composition |
+| --- | --- | --- |
+| [Woodland campsite, Okan Demiray](https://www.pexels.com/video/camping-adventure-by-the-campfire-in-nature-32151264/) | `7cdc45a10e066458a350df8a9a5486fad447b604357d242eb1563489084a88ef` | 1080x1920 source; starts at 0.5s, background speed 0.65x; brightness -0.025, saturation 0.94 |
+| [Mountain foothills, Roman Pan](https://www.pexels.com/video/scenic-mountain-landscape-with-a-campfire-41078751/) | `24c18732ffdf75d5720547811e3ae238acf3763307ee97616a8478a1646486cf` | 2560x1440 source cropped/upscaled for portrait, cropX 0.65; starts at 0.3s, background speed 0.45x; brightness -0.025, saturation 0.94 |
+| [Golden hillside, doğa babasi](https://www.pexels.com/video/a-campfire-in-the-middle-of-a-rocky-hill-19202441/) | `699d4679532adaabe602ef0cc7505a23354523608e188918614f84bc5c151ab9` | 2560x1440 source center-cropped/upscaled for portrait; starts at 0.3s, background speed 0.5x; brightness -0.025, saturation 0.9 |
+| [Lakeshore, Thomas Svensson](https://www.pexels.com/video/cozy-campfire-by-a-lakeside-with-autumn-vibes-34931262/) | `513a5b66a8d75b29a396c9288e03f5d44126edf61fe7d136105146abe1812d98` | 1080x1920 source; starts at 0.25s, background speed 0.5x; brightness -0.035, saturation 0.9 |
+| [Beach sunset, Soly Moses](https://www.pexels.com/video/serene-beach-bonfire-at-sunset-34495364/) | `bc70f041667582ab4a6f140be1c6b52f0abb4ba3f18e6416800d3dadb66cb1f8` | 1440x2560 source; starts at 3s, background speed 1x; brightness -0.025, saturation 0.9 |
+| [Indoor hearth, Mikhail Nilov](https://www.pexels.com/video/a-fire-is-burning-in-a-fireplace-with-logs-6507518/) | `c1fa1c7ed9ae38fbb9978307adb85eb8b8a66c861381b8b6d571d1ac67375e07` | 1920x1080 source center-cropped/upscaled for portrait; starts at 0.2s, background speed 0.6x; brightness -0.04, saturation 0.92 |
+| [Fire in snow, Dmitry Marchenkov](https://www.pexels.com/video/campfire-burning-in-winter-11020375/) | `192faf0366fdb02b4c1c45eb77660ac9a7543cb0e7ce8b622bb13664575bcac8` | 1080x1920 source; starts at 2s, background speed 1x; brightness -0.025, saturation 0.88 |
+| [Flames and embers, K](https://www.pexels.com/video/a-slow-motion-shot-of-woods-burning-4108546/) | `d28afaa473d8468d9392ab66035eb688ee7409e98632f0e6268ed067c0bcd763` | 1920x1080 source center-cropped/upscaled for portrait; starts at 0s, background speed 1x; brightness -0.045, saturation 0.94 |
+| [Forest stream, K](https://www.pexels.com/video/campfire-by-a-tranquil-forest-stream-31236187/) | `ba0b8dc535d52374306da3727a8b1784dc72b48b8da2da9a9d6d5aab57925072` | 1440x2560 source; starts at 0.5s, background speed 0.85x; brightness -0.025, saturation 0.9 |
+
+Each final [catalog source URL](../app/word-made-fire/videos.json) identifies a
+different Pexels video: eighteen recordings, eighteen distinct source video IDs.
+All nine replacement raw-source hashes above are distinct too. Neither the
+original three-source proposal nor the intermediate setting selections are the
+final catalog; their immutable delivery objects remain preserved but inactive.
+
+The 30-second backgrounds do not loop. Final captioned composites are
+1080x1920, 24 fps and 720 frames, with matching posters and readability shading
+including the lower watermark and bright scenic headers. The production receipts
+verify full decode, unchanged authored ASS caption hashes, and identical AAC packets **and PTS/DTS**
+against each exact previously deployed composite. They establish retained
+alignment, not new human listening or exact-karaoke approval. Background speed
+changes do not change recording speed. Public preview/poster hashes and source
+links are pinned per UUID in [the catalog](../app/word-made-fire/videos.json).
+Old immutable objects remain available for rollback; only new final edited
+delivery pairs are published, never source footage or background masters.
 
 ## Acceptance and handoff
 

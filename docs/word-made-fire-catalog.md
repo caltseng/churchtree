@@ -83,11 +83,16 @@ Songs without an entry keep their existing audio-only controls.
 
 All eighteen recordings have 30-second passage/chorus previews with lyric
 captions, original-speed audio and digest-pinned public MP4s and posters.
-The original six v2 entries remain unchanged. The cinematic Worthy Is The Lamb
+Nine previews now use distinct owner-selected filmed fire settings with wide,
+medium and close framing; the other nine entries are unchanged. No source
+footage is shared across any of the eighteen recordings. See the
+[replacement decision and footage provenance](word-made-fire-video-production.md#websitelocal-fire-replacement-decision-2026-12-13).
+The cinematic Worthy Is The Lamb
 (UUID ending `6746918205e1`) is distinct from the theatrical recording
-(`00b1ab22ca14`); each has its own preview. Death Swallowed Up uses a true
-30-second excerpt of its retained space-flight production, starting at 23.8
-seconds in the recording.
+(`00b1ab22ca14`); each has its own preview. Death Swallowed Up now uses fire in
+snow, explicitly replacing its website space-flight preview while retaining
+the exact 30-second audio excerpt starting at 23.8 seconds and its authored
+caption cues. Its full-song production is unchanged.
 The earlier 15-second studies remain inactive; their retained media objects are
 not production availability. Their local review demo is not the production
 catalog.
@@ -97,8 +102,10 @@ two-line header with matching typography. Phrase-level captions were rechecked
 with local speech-model evidence; sustained-note boundaries remain approximate.
 This is not a claim of human listening review or exact karaoke synchronization.
 Each entry preserves its recording-relative source offset and public imagery
-provenance. Glory of God credits both footage creators and retains both footage
-source URLs in Video info. Older media objects remain preserved but inactive.
+provenance. Fire previews credit their current footage creator with a source
+and license link in Video info; superseded footage credits remain with their
+historical production artifacts. Older media objects remain preserved but inactive.
+This website/local revision leaves Instagram and its publication journal untouched.
 
 An entry has these fields:
 
