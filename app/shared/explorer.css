@@ -483,3 +483,4 @@ main.details-collapsed { grid-template-columns: minmax(0,1fr); }
 .explorer-header:has(> .graph-tools) .main-branch-symbol { width: 28px; flex-basis: 28px; }
 .explorer-header > .graph-tools { margin: 0 4px 0 0; }
 body:has(.explorer-header > .graph-tools) .graph-stage { min-height: 160px; }
+.lineage-lane { fill: var(--ct-text-secondary); font: 12px system-ui, sans-serif; }

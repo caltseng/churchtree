@@ -128,6 +128,14 @@ a.pie-center:focus-visible circle { stroke: var(--ct-focus); stroke-width: 4; }
 .attendance-table tbody th { font-weight: normal; }
 .attendance-table .row-source { font-weight: normal; }
 .attendance-table .bar-track { height: .8rem; }
+#interactive-view .graphiti-bars {
+  --gb-ink: var(--ct-text);
+  --gb-paper: var(--ct-surface);
+  --gb-mark: var(--ct-accent);
+  --gb-track: var(--ct-grid);
+  border: 0;
+  padding: 0;
+}
 summary { min-height: 44px; padding: .6rem .25rem; overflow-wrap: anywhere; }
 .row-source { font-size: .9rem; }
 .row-source p, .source-context, .panel-source, .credit, .coverage, .precision-note { overflow-wrap: anywhere; }

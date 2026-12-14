@@ -90,8 +90,8 @@ jobs:
         run: npm run test:backend && npm run build:server
       - name: Build, validate, and test the published site
         run: node app/scripts/ci-budget.cjs core bash -e -c 'node --test app/scripts/test-ci-budget.cjs && CHURCHTREE_DEPLOY=true npm run build && npm run check && npm run test:core'
-      - name: Graphiti affiliation pies and Church History pilot parity
-        run: node app/scripts/test-graphiti.cjs
+      - name: Graphiti charts and Church History pilot parity
+        run: node app/scripts/test-graphiti.cjs && node app/scripts/test-graphiti-comparisons.cjs
       - name: Check content service build inputs and routing
         run: node --test app/scripts/test-backend-context.cjs
       - name: Emberline and compact mobile checks (separate 30-second budget)

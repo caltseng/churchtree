@@ -29,6 +29,7 @@
         id: g.id,
         name: g.name,
         short_label: g.name,
+        tradition_family: nodes.get(members[0]).tradition_family || 'Other',
         members,
         start_year: Math.min(...members.map((id) => nodes.get(id).start_year)),
         aggregate: true,
@@ -239,11 +240,11 @@
       .attr(
         'aria-label',
         (e) =>
-          `${entries.find((n) => n.id === e.from_id).name} to ${entries.find((n) => n.id === e.to_id).name}, ${e.originals.length} relationships`,
+          `${entries.find((n) => n.id === e.from_id).name} to ${entries.find((n) => n.id === e.to_id).name}, ${e.originals.length} relationships${e.context ? ', collapsed origin context, not a direct split' : ''}`,
       )
       .attr('marker-end', 'url(#arrow)')
       .attr('stroke-dasharray', (e) => (e.context ? '5 4' : null))
-      .attr('d', (e) => edgePath(e, entries, positions))
+      .attr('d', (e) => e.graphitiPath || edgePath(e, entries, positions))
       .on('mouseenter', function (_, e) {
         svg.selectAll('.link').style('opacity', (other) => (other === e ? 1 : 0.12));
         d3.select(this).raise();
@@ -327,7 +328,7 @@
   }
 
   /* Returns the graph gesture control, or null when nothing is in scope. */
-  window.renderCompactLineage = function ({
+  function renderLineage({
     container,
     entries,
     edges: rawEdges,
@@ -338,6 +339,7 @@
     onNode,
     onConnection,
     onLayout,
+    graphitiLayout,
   }) {
     if (!entries.length) {
       container.innerHTML = '<p class="empty">No entries in this period. Widen the date range.</p>';
@@ -349,18 +351,91 @@
     onLayout?.({ edges });
     const positions = new Map(),
       width = Math.max(650, container.clientWidth - 20);
-    let height = overview
-      ? overviewPositions(entries, width, positions)
-      : chronologyPositions(entries, edges, width, positions);
-    const laneCount = assignLanes(edges, positions);
+    let height;
+    let laneCount = 0;
+    let lineage;
+    if (graphitiLayout) {
+      const familyOf = (n) => n.family || n.tradition_family || 'Other';
+      const laneOf = (n) => (overview ? String(majorRows[familyOf(n)] ?? 5) : familyOf(n));
+      const laneIds = [...new Set(entries.map(laneOf))].sort((a, b) =>
+        overview ? Number(a) - Number(b) : (majorRows[a] ?? 5) - (majorRows[b] ?? 5) || a.localeCompare(b),
+      );
+      const years = (list) => list.map((n) => n.start_year).filter(Number.isFinite);
+      const datedYears = years(entries.filter((n) => !n.context));
+      const firstYear = Math.min(...(datedYears.length ? datedYears : years(entries)), 1e4);
+      const result = graphitiLayout(
+        {
+          nodes: entries.map((n) => ({
+            id: n.id,
+            kind: n.aggregate ? 'aggregate' : 'body',
+            label: label(n),
+            laneId: laneOf(n),
+            ordinal: overview
+              ? (majorRows[familyOf(n)] ?? 5)
+              : n.context
+                ? firstYear - 1
+                : Number.isFinite(n.start_year)
+                  ? n.start_year
+                  : firstYear,
+            ...(n.aggregate ? { aggregate: { memberIds: n.members } } : {}),
+          })),
+          edges: edges.map((e) => ({
+            id: e.id,
+            kind: e.type,
+            source: e.from_id,
+            target: e.to_id,
+            label: e.originals.map((original) => original.name || original.type).join('; '),
+            ...(e.context
+              ? {
+                  role: 'collapsed-ancestry',
+                  hiddenHops: Math.max(...e.originals.map((original) => original.path?.length || 1)),
+                }
+              : { role: 'split' }),
+          })),
+          lanes: laneIds.map((id) => ({
+            id,
+            label: overview
+              ? entries
+                  .filter((n) => laneOf(n) === id)
+                  .map(familyOf)
+                  .join(' / ')
+              : id,
+          })),
+        },
+        { cardWidth: 205, cardHeight: 54, columnGap: 40, laneGap: 32 },
+      );
+      if (!result.ok) {
+        container.innerHTML =
+          '<p class="empty" role="alert">The lineage could not be laid out. Please use the timeline or search.</p>';
+        throw new Error(`Graphiti rejected the lineage: ${JSON.stringify(result.diagnostics)}`);
+      }
+      lineage = result.value;
+      lineage.nodes.forEach((card) => positions.set(card.node.id, { x: card.x, y: card.y }));
+      const routes = new Map(lineage.edges.map((route) => [route.edge.id, route.path]));
+      edges.forEach((edge) => {
+        edge.graphitiPath = routes.get(edge.id);
+      });
+      height = lineage.bounds.height;
+    } else {
+      // The former D3 layout runs only after a Graphiti asset load failure.
+      height = overview
+        ? overviewPositions(entries, width, positions)
+        : chronologyPositions(entries, edges, width, positions);
+      laneCount = assignLanes(edges, positions);
+    }
     const right = overview ? width - 5 : Math.max(...[...positions.values()].map((p) => p.x + 205)) + 25;
-    const actualWidth = overview ? width : Math.max(width, right + laneCount * 16 + 25);
+    const actualWidth = lineage
+      ? Math.max(width, lineage.bounds.width)
+      : overview
+        ? width
+        : Math.max(width, right + laneCount * 16 + 25);
     height = Math.max(height, container.clientHeight - 20);
     const svg = d3
       .select(container)
       .append('svg')
       .attr('width', actualWidth)
       .attr('height', height)
+      .attr('data-renderer', lineage ? 'graphiti-lineage' : 'fallback-lineage')
       .attr('aria-label', overview ? 'Connected major traditions' : 'Historical lineage graph');
     svg
       .append('defs')
@@ -376,9 +451,70 @@
       .attr('d', 'M0,-3L7,0L0,3Z')
       .attr('fill', 'var(--ct-arrow)');
     const scene = svg.append('g').attr('class', 'graph-scene');
+    if (lineage) {
+      scene
+        .append('g')
+        .attr('aria-hidden', 'true')
+        .selectAll('text')
+        .data(lineage.lanes)
+        .join('text')
+        .attr('class', 'lineage-lane')
+        .attr('x', 24)
+        .attr('y', (lane) => lane.y + 19)
+        .text((lane) => lane.label);
+    }
     const control = window.ChurchTimelineModel.graphGestures(container, svg, scene, actualWidth, height, scale);
     drawEdges(scene, svg, edges, entries, positions, onConnection);
     drawCards(scene, entries, positions, { selected, isActive, label, onNode });
     return control;
+  }
+
+  const scriptURL = document.currentScript.src;
+  let loading;
+  let loadedLayout;
+  function loadLayout() {
+    loading ||= Promise.race([
+      import(new URL('./graphiti/lineage.js', scriptURL)),
+      new Promise((resolve, reject) => setTimeout(() => reject(new Error('Graphiti lineage assets timed out')), 4000)),
+    ]).then(
+      (module) => (loadedLayout = module.layoutLineage),
+      (error) => {
+        console.error('Graphiti lineage assets unavailable', error);
+        return null;
+      },
+    );
+    return loading;
+  }
+  window.renderCompactLineage = function (options) {
+    if (!options.entries.length) return renderLineage(options);
+    if (loadedLayout) return renderLineage({ ...options, graphitiLayout: loadedLayout });
+    let destroyed = false;
+    let control;
+    options.container.setAttribute('aria-busy', 'true');
+    loadLayout().then((graphitiLayout) => {
+      if (destroyed) return;
+      options.container.removeAttribute('aria-busy');
+      if (!graphitiLayout) {
+        const note = document.createElement('p');
+        note.setAttribute('role', 'status');
+        note.textContent = 'Graphiti is unavailable. Showing the fallback lineage.';
+        options.container.append(note);
+      }
+      try {
+        control = renderLineage({ ...options, graphitiLayout });
+      } catch (error) {
+        options.container.innerHTML =
+          '<p class="empty" role="alert">The lineage could not be laid out. Please use the timeline or search.</p>';
+        console.error('Lineage rendering failed', error);
+      }
+    });
+    return {
+      snapshot: () => control?.snapshot() || { scale: options.scale || 1, left: 0, top: 0 },
+      destroy() {
+        destroyed = true;
+        control?.destroy();
+        options.container.removeAttribute('aria-busy');
+      },
+    };
   };
 })();

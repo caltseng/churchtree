@@ -5,6 +5,9 @@ const { stripTypeScriptTypes } = require('node:module');
 const revision = '23fa4c30c57b5075d2c838f7478bc183dd8517ad';
 const globeRevision = 'd114158331a6fb164e43bad62176d784e809e6d0';
 const globeDirectory = `shared/graphiti/prayer-globe/${globeRevision}`;
+// Lineage and quantitative bars need a newer Graphiti than the timeline and pie modules.
+const comparisonRevision = '03968a84329ed180de36ada549bd15e91d474c23';
+const comparisonFiles = ['src/lineage.ts', 'src/bars.ts', 'src/bars-browser.ts', 'src/bars-browser.css'];
 // Pinned, dependency-free browser modules and their redistribution notices.
 const files = [
   'src/index.ts',
@@ -47,6 +50,9 @@ module.exports = async function buildGraphiti(output) {
     publishRevision(path.join(output, 'shared', 'graphiti'), revision, files, [
       ['pilot.js', '../church-history/graphiti-pilot.mjs'],
       ['affiliation-pie.js', '../us-denominations/graphiti-pie.mjs'],
+    ]),
+    publishRevision(path.join(output, 'shared', 'graphiti'), comparisonRevision, comparisonFiles, [
+      ['affiliation-bars.js', '../us-denominations/graphiti-bars.mjs'],
     ]),
     publishRevision(
       path.join(output, globeDirectory),

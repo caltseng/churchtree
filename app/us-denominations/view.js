@@ -316,9 +316,9 @@
       ${context(data)}${helpText}`,
     )}`;
   }
-  function renderView(data, state, { graphitiPie = false } = {}) {
-    if (state.view === 'demographics') return renderDemographics(data, state);
-    if (state.view === 'attendance') return renderAttendance(data, state.format);
+  function renderView(data, state, { graphitiPie = false, graphitiBars = false } = {}) {
+    if (state.view === 'demographics') return renderDemographics(data, state, false, undefined, graphitiBars);
+    if (state.view === 'attendance') return renderAttendance(data, state.format, false, undefined, graphitiBars);
     const record = data.records[state.group];
     const panel = panelFor(data, state);
     const path = [...ancestors(data, state.view, state.group), state.group];
@@ -358,7 +358,7 @@
       )}`
       }`;
   }
-  function renderAttendance(data, format, staticMode = false, staticSources) {
+  function renderAttendance(data, format, staticMode = false, staticSources, graphitiBars = false) {
     const attendance = data.attendance;
     return `<h2 id="${staticMode ? 'static-attendance-heading' : 'group-heading'}" tabindex="-1">Religious service attendance</h2>
       <p><strong>${esc(attendance.denominatorLabel)}</strong>. ${esc(attendance.metric)}, excluding weddings and funerals.</p>
@@ -377,7 +377,7 @@
             : `<details class="row-source"><summary>Source and caveats for ${esc(record.label)}</summary>
         <p>${citation(sourceFor(data, record))}</p><p>Published label: ${esc(record.sourceLabel)}. ${esc(sourceFor(data, record).caveat)}</p></details>`
         }</th>
-        <td><strong>${esc(record.valueText)}</strong>${!staticMode ? `<div class="bar-track" aria-hidden="true"><span class="bar" style="width:${record.barValue}%"></span></div>` : ''}</td>
+        <td><strong>${esc(record.valueText)}</strong>${!staticMode && !graphitiBars ? `<div class="bar-track" aria-hidden="true"><span class="bar" style="width:${record.barValue}%"></span></div>` : ''}</td>
       </tr>`,
         )
         .join('')}</tbody></table></div>
@@ -411,7 +411,7 @@
             )}`
       }`;
   }
-  function renderDemographics(data, state, staticMode = false, staticSources) {
+  function renderDemographics(data, state, staticMode = false, staticSources, graphitiBars = false) {
     const demographics = data.demographics;
     const population = demographics.populations.find((row) => row.id === state.population);
     const dimension = demographics.dimensions.find((row) => row.id === population.dimension);
@@ -432,7 +432,7 @@
         <p>${citation(sourceFor(data, record))}</p><p>Denominator: ${esc(population.denominatorLabel)}.</p></details>`
         }</th>
         <td><strong>${esc(record.valueText)}</strong>
-        ${record.barValue !== null && !staticMode ? `<div class="bar-track" aria-hidden="true"><span class="bar" style="width:${record.barValue}%"></span></div>` : ''}
+        ${record.barValue !== null && !staticMode && !graphitiBars ? `<div class="bar-track" aria-hidden="true"><span class="bar" style="width:${record.barValue}%"></span></div>` : ''}
         ${record.status === 'threshold' ? '<small>Published upper threshold; no numeric bar.</small>' : ''}
         ${record.reason ? `<small>${esc(record.reason)}; no numeric bar.</small>` : ''}</td>
       </tr>`,
