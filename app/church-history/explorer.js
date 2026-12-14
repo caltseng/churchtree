@@ -1,6 +1,7 @@
 /* Graph selection is independent of SVG rendering so a future renderer can reuse it. */
-(() => {
+(async () => {
   'use strict';
+  const scriptURL = document.currentScript?.src;
   const data = window.CHURCHTREE_DATA,
     $ = (id) => document.getElementById(id);
   try {
@@ -35,6 +36,22 @@
   const { lifespan } = window.ChurchDetailsHtml({ sources: [], citations: [], esc });
   const label = (n) => n.short_label || n.name;
   const isActive = (n) => !n.aggregate && n.current_status === 'active';
+  let graphiti;
+  const pilotStatus = $('timeline-pilot-status');
+  function pilotUnavailable(error) {
+    console.error('Graphiti timeline pilot unavailable', error);
+    pilotStatus.hidden = false;
+    pilotStatus.textContent = 'Graphiti is unavailable. Showing the standard timeline.';
+  }
+  if (new URLSearchParams(location.search).get('timeline') === 'graphiti') {
+    try {
+      const pilot = await import(new URL('./graphiti/pilot.js', scriptURL));
+      await pilot.loadStyles();
+      graphiti = pilot.renderGraphiti;
+    } catch (error) {
+      pilotUnavailable(error);
+    }
+  }
   families.forEach((f) => {
     const o = document.createElement('option');
     o.value = f;
@@ -255,11 +272,18 @@
     }
   }
   detailsButton.onclick = () => {
-    if (!mobile.matches && !detailsPanel.hidden) setDesktopDetails(false);
-    else openDetails();
+    if (!mobile.matches && !detailsPanel.hidden) {
+      setDesktopDetails(false);
+      timelineControl?.clearSelection?.();
+    } else openDetails();
   };
   $('mobile-close-details').onclick = () => detailsDialog.close();
-  detailsDialog.addEventListener('close', () => detailsButton.focus({ preventScroll: true }));
+  detailsDialog.addEventListener('close', () => {
+    timelineControl?.clearSelection?.();
+    const graph = $('graph');
+    if (!graph.classList.contains('graphiti-pilot') || !graph.contains(document.activeElement))
+      detailsButton.focus({ preventScroll: true });
+  });
   new MutationObserver(() => {
     if (
       detailsPanel.querySelector('.badge')?.textContent !== 'Explore this scope' &&
@@ -352,7 +376,7 @@
   syncDetailLayout();
   mobile.addEventListener('change', () => {
     syncDetailLayout();
-    render();
+    if (!$('graph').classList.contains('graphiti-pilot')) render();
   });
   function renderTimeline(graph) {
     $('zoom-out').disabled = false;
@@ -380,7 +404,7 @@
       layout === 'horizontal'
         ? 'Drag or Shift + wheel moves through time; +/− or Ctrl + wheel zooms. Nearby records form named groups.'
         : 'Wheel zooms; drag pans. Nearby records cluster until you zoom in.';
-    timelineControl = (layout === 'horizontal' ? window.renderHorizontalTimeline : window.renderChurchTimeline)({
+    const options = {
       container: graph,
       entries: scoped,
       edges,
@@ -413,7 +437,33 @@
           $('cluster-members').append(b);
         });
       },
-    });
+    };
+    if (graphiti) {
+      try {
+        timelineControl = graphiti({
+          ...options,
+          orientation: layout === 'horizontal' ? 'horizontal' : 'vertical',
+          label,
+          isActive,
+        });
+        graph.classList.add('graphiti-pilot');
+        pilotStatus.hidden = false;
+        const standard = new URL(location.href);
+        standard.searchParams.delete('timeline');
+        const rollback = document.createElement('a');
+        rollback.href = standard.href;
+        rollback.textContent = 'Use the standard timeline';
+        pilotStatus.replaceChildren('Graphiti pilot. ', rollback);
+      } catch (error) {
+        graphiti = null;
+        graph.replaceChildren();
+        pilotUnavailable(error);
+      }
+    }
+    if (!timelineControl)
+      timelineControl = (layout === 'horizontal' ? window.renderHorizontalTimeline : window.renderChurchTimeline)(
+        options,
+      );
     if (!timelineControl) {
       $('zoom-in').disabled = true;
       $('zoom-out').disabled = true;
@@ -423,7 +473,9 @@
     }
     timeNavigation.hidden = !timelineControl;
     placeGraphTools();
-    if (mobile.matches)
+    if (graph.classList.contains('graphiti-pilot'))
+      $('scope-note').textContent = 'Drag to pan. Pinch or use +/− to zoom.';
+    else if (mobile.matches)
       $('scope-note').textContent =
         layout === 'horizontal' ? 'Drag through time; pinch to zoom.' : 'Drag to pan; pinch or +/− to zoom.';
     window.CHURCHTREE_TIMELINE = timelineControl;
@@ -493,6 +545,8 @@
     $('clear-focus').hidden = !focus;
     const graph = $('graph');
     timelineControl?.destroy?.();
+    graph.classList.remove('graphiti-pilot');
+    if (graphiti) pilotStatus.hidden = true;
     graph.replaceChildren();
     timelineControl = null;
     if (layout === 'timeline' || layout === 'horizontal') {
@@ -579,7 +633,8 @@
   $('reset').onclick = () => {
     graphViewKey = '';
     if (timelineControl) {
-      if (layout === 'horizontal') {
+      if ($('graph').classList.contains('graphiti-pilot')) period = null;
+      if (layout === 'horizontal' || $('graph').classList.contains('graphiti-pilot')) {
         timelineControl.reset();
         return;
       }
@@ -623,6 +678,10 @@
       Number.isInteger(b) &&
       a < b
     ) {
+      if ($('graph').classList.contains('graphiti-pilot') && (a < 1 || b > 9998)) {
+        $('period-error').textContent = 'Enter years from 1 through 9998 for the Graphiti pilot.';
+        return;
+      }
       $('period-error').textContent = '';
       period = [a, b];
       render();
@@ -672,8 +731,16 @@
     if (size === previousSize) return;
     previousSize = size;
     clearTimeout(resizeTimer);
+    if (graph.classList.contains('graphiti-pilot')) {
+      graph.removeAttribute('aria-busy');
+      return;
+    }
     graph.setAttribute('aria-busy', 'true');
     resizeTimer = setTimeout(() => {
+      if (graph.classList.contains('graphiti-pilot')) {
+        graph.removeAttribute('aria-busy');
+        return;
+      }
       const left = graph.scrollLeft,
         top = graph.scrollTop;
       if (timelineControl && layout !== 'horizontal') period = timelineControl.snapshot().domain;

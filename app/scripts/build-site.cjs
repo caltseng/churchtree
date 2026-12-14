@@ -193,11 +193,18 @@ const backendTag = deploy ? require('./backend-context.cjs').stageBackend(repo, 
 const productionOrigin = backendTag ? `https://${backendTag}---main-branch-production-am5wudfpdq-ue.a.run.app` : null;
 if (backendTag) fs.writeFileSync(path.join(repo, '.tmp', 'backend-tag'), backendTag + '\n');
 writeBackendConfig(productionOrigin);
-const pages = files(output).filter((file) => file.endsWith('.html'));
-for (const file of pages) versionHTML(file, path.dirname(file));
-// Standalone runtime files are already in their published form.
-require('../standalone/publish-standalone.cjs')(repo, output);
+async function finish() {
+  if (process.env.CHURCHTREE_GRAPHITI_PILOT === 'true') await require('./build-graphiti.cjs')(output);
+  const pages = files(output).filter((file) => file.endsWith('.html'));
+  for (const file of pages) versionHTML(file, path.dirname(file));
+  // Standalone runtime files are already in their published form.
+  require('../standalone/publish-standalone.cjs')(repo, output);
 
-fs.writeFileSync(path.join(output, 'CNAME'), config.domain + '\n');
-fs.writeFileSync(path.join(output, '.nojekyll'), '');
-console.log(`Built dist/: ${data.nodes.length} nodes; website assets only.`);
+  fs.writeFileSync(path.join(output, 'CNAME'), config.domain + '\n');
+  fs.writeFileSync(path.join(output, '.nojekyll'), '');
+  console.log(`Built dist/: ${data.nodes.length} nodes; website assets only.`);
+}
+finish().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});
