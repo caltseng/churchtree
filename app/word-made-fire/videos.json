@@ -236,5 +236,33 @@
     "reviewNotes": "Death's sting, the power of sin, and the answer of victory through Jesus Christ, with the sung Scripture reference. Retains the existing 30-second excerpt, original-speed audio packets and timestamps, and authored full-song phrase boundaries unchanged. Real campfire surrounded by snow replaces the space-flight background for this preview only; the full-song production is unchanged. Automated phrase alignment, not an ear-verified or sample-perfect karaoke review.",
     "sourceUrl": "https://www.pexels.com/video/campfire-burning-in-winter-11020375/",
     "licenseUrl": "https://www.pexels.com/license/"
+  },
+  {
+    "songId": "0d2c3356-fc12-4119-93b7-841453923321",
+    "kind": "preview",
+    "src": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/0d2c3356-fc12-4119-93b7-841453923321/scenic-preview-30-9743f96076505c07.mp4?v=9743f96076505c07ef8a6ea6956a8c72037e1ac6922579fbad0fd9b8ce57d310",
+    "poster": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/0d2c3356-fc12-4119-93b7-841453923321/scenic-preview-30-200a435f05b1bd7b.jpg?v=200a435f05b1bd7b97fb3db632e89d5bf8a39e0eae951bff660099dcc6788b81",
+    "durationSeconds": 30,
+    "width": 1080,
+    "height": 1920,
+    "sourceAudioStartSeconds": 11,
+    "credit": "Footage by Matthias Groeneveld / Pexels; landscape source cropped/upscaled for portrait.",
+    "reviewNotes": "A 30-second passage from the actual recording: the royal-priesthood, holy-nation and chosen-people statements lead into declaring praise and being called out of darkness into wonderful light. Real forest sunlight; the 1920x1080 landscape source is center-cropped/upscaled for portrait. Original-speed audio, independently edited cream/gold phrase captions, grouped numeric reference/title and original logo watermark. Automated phrase alignment compared across full and wider-context speech-model evidence; collapsed repeat timings and invalid attention anchors were rejected. Sustained-note boundaries remain approximate; not human listening approval or exact karaoke synchronization. Translation unverified.",
+    "sourceUrl": "https://www.pexels.com/video/sun-rays-in-the-forest-5692323/",
+    "licenseUrl": "https://www.pexels.com/license/"
+  },
+  {
+    "songId": "926d7fcf-8590-44f5-a639-89bf44c48953",
+    "kind": "preview",
+    "src": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/926d7fcf-8590-44f5-a639-89bf44c48953/scenic-preview-30-232b04d1cd9a679b.mp4?v=232b04d1cd9a679bd32e08121d70f2569c9dc124fb34e89399fbb97c48b0046c",
+    "poster": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/926d7fcf-8590-44f5-a639-89bf44c48953/scenic-preview-30-66d50da265cd08cf.jpg?v=66d50da265cd08cfdd26c6aee6194854cafb11754b310cd8159164c17b66b746",
+    "durationSeconds": 30,
+    "width": 1080,
+    "height": 1920,
+    "sourceAudioStartSeconds": 61.35,
+    "credit": "Footage by VENTARA FILMS / Pexels. Illustrative scenery, not an endorsement.",
+    "reviewNotes": "A 30-second passage from the actual recording: knowing Christ and resurrection power, participation in suffering and the resurrection-from-the-dead thought, resolving in the repeated chorus. Real mountain forest walk; illustrative scenery, not a literal biblical scene or endorsement. Original-speed audio, independently edited cream/gold phrase captions, grouped numeric reference/title and original logo watermark. Wider-context and full-recording speech-model evidence compared; an earlier cut that truncated the next resurrection phrase was rejected. Sustained-note boundaries remain approximate; not human listening approval or exact karaoke synchronization. Translation unverified.",
+    "sourceUrl": "https://www.pexels.com/video/scenic-hiking-adventure-in-mountain-forest-34292668/",
+    "licenseUrl": "https://www.pexels.com/license/"
   }
 ]

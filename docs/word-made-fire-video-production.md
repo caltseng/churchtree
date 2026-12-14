@@ -241,9 +241,10 @@ footage as stock. Precise source files and transformations:
 | [Flames and embers, K](https://www.pexels.com/video/a-slow-motion-shot-of-woods-burning-4108546/) | `d28afaa473d8468d9392ab66035eb688ee7409e98632f0e6268ed067c0bcd763` | 1920x1080 source center-cropped/upscaled for portrait; starts at 0s, background speed 1x; brightness -0.045, saturation 0.94 |
 | [Forest stream, K](https://www.pexels.com/video/campfire-by-a-tranquil-forest-stream-31236187/) | `ba0b8dc535d52374306da3727a8b1784dc72b48b8da2da9a9d6d5aab57925072` | 1440x2560 source; starts at 0.5s, background speed 0.85x; brightness -0.025, saturation 0.9 |
 
-Each final [catalog source URL](../app/word-made-fire/videos.json) identifies a
-different Pexels video: eighteen recordings, eighteen distinct source video IDs.
-All nine replacement raw-source hashes above are distinct too. Neither the
+Each [catalog source URL](../app/word-made-fire/videos.json) identifies a
+different Pexels video. The 2026-12-13 set had eighteen recordings and eighteen
+distinct source video IDs; all nine replacement raw-source hashes above are
+distinct too. Neither the
 original three-source proposal nor the intermediate setting selections are the
 final catalog; their immutable delivery objects remain preserved but inactive.
 
@@ -257,6 +258,40 @@ changes do not change recording speed. Public preview/poster hashes and source
 links are pinned per UUID in [the catalog](../app/word-made-fire/videos.json).
 Old immutable objects remain available for rollback; only new final edited
 delivery pairs are published, never source footage or background masters.
+
+## New-playlist scenic previews (2026-12-14)
+
+The two added recording UUIDs use different realistic scenic sources, also
+absent from the prior footage ledger and committed video-catalog history.
+Both preserve original recording speed, cream/gold animated phrase captions,
+the grouped numeric-reference/title header and the small lower-right
+logo-and-Word Made Fire mark. Existing recordings and previews are unchanged.
+
+| Recording | Footage and source SHA-256 | Treatment |
+| --- | --- | --- |
+| Out of Darkness (`0d2c3356-fc12-4119-93b7-841453923321`), 1 Peter 2:9-10 | [Sun rays in the forest, Matthias Groeneveld / Pexels](https://www.pexels.com/video/sun-rays-in-the-forest-5692323/), `5c3e838cce7dba2f38fff133c5f4ad17c3729f5204139896d3144249997db67c` | 1920x1080 landscape source center-cropped/upscaled for portrait; footage starts at 0.25s, visual speed 1x. Recording excerpt starts at 11s. |
+| I Want to Know Christ (`926d7fcf-8590-44f5-a639-89bf44c48953`), Philippians 3:7-11 | [Mountain forest walk, VENTARA FILMS / Pexels](https://www.pexels.com/video/scenic-hiking-adventure-in-mountain-forest-34292668/), `38946b309dda3fc0c6386da30c778771f1bc4b222acd7d314b658a3aed737a36` | 1440x2560 portrait source downscaled; footage starts at 0.25s, visual speed 1x. Recording excerpt starts at 61.35s. Illustrative scenery, not a literal biblical scene or endorsement. |
+
+[Pexels reuse terms](https://www.pexels.com/license/) were read on 2026-12-14;
+the edited composites retain visible creator credit and direct source/license
+links in Video info. Source footage and intermediate masters are not hosted
+as delivery files.
+
+The 30-second composites use 1080x1920, 24 fps and 720 frames. Production
+receipts retain editable source-relative phrase cues, caption and source hashes,
+full decode, original-excerpt PCM correlation and preserved prepared AAC
+packets. Full-recording and wider-context speech-model evidence were compared;
+collapsed repeated-phrase output and invalid attention anchors were rejected,
+not counted as independent timing proof. Sustained-note boundaries remain
+approximate; this is not human listening approval or exact karaoke timing.
+The high-detail mountain source initially exceeded the 64 MiB delivery budget;
+that candidate was rejected, not published. Its final encode uses CRF 23 with
+an 8 Mbps VBV ceiling/16 Mb buffer and retains byte-identical authored captions
+and prepared AAC packets. Measure delivered size rather than assuming a CRF
+value limits bitrate.
+The [video catalog](../app/word-made-fire/videos.json) pins delivered MP4/poster
+hashes and the [tracking matrix](word-made-fire-tracking.md) records actual
+website and Instagram states separately.
 
 ## Acceptance and handoff
 

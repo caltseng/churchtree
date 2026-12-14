@@ -2,16 +2,16 @@
   "schemaVersion": 1,
   "playlist": {
     "url": "https://suno.com/playlist/b184ad9d-0841-4a49-822f-9f94f06e2706",
-    "checkedAt": "2026-12-14T13:24:42.861Z",
+    "checkedAt": "2026-12-14T15:22:34.126Z",
     "reportedTotal": 19,
     "pages": [
       {
         "page": 0,
         "count": 19,
-        "sha256": "5a8081360653726f4f9d2188dedcfeb4620506320fa87bdccf6ca4ede447aa3f"
+        "sha256": "b561b1ca87bc6ab3b7f826d492df32350850754a2a6a067eefa06041a8a61216"
       }
     ],
-    "corroboration": "Signed-out playlist page independently displayed 19 songs and both new recording links.",
+    "corroboration": "Signed-out playlist page independently displayed these same 19 recordings and both new links at the initial 2026-12-14 check; the complete API listing was rechecked at checkedAt.",
     "songIds": [
       "a6d81126-f152-4f1b-b696-98999dac5cb4",
       "6e4fce44-cb9c-4bff-a420-250524b25be3",
@@ -532,22 +532,28 @@
     {
       "songId": "0d2c3356-fc12-4119-93b7-841453923321",
       "title": "Out of Darkness",
-      "state": "blocked",
+      "state": "active",
       "blockers": [
-        "Owner-authenticated MP3 export required; tagged delivery and finished 30-second scenic/lyric preview pending. Instagram waits for verified final video and publication receipt."
+        "Instagram publication pending; song/audio and finished scenic preview are verified and in the checked-in catalog."
       ],
       "reels": [],
-      "history": []
+      "history": [
+        "2026-12-14 official owner MP3 acquired through normal signed-in Suno Download, preserved unchanged, and published with independently approved tag-only delivery. Original SHA-256 f223bf65920ab7fa44d5672db406142be031d486c28e1334299d3263eb6a2895.",
+        "Finished 30-second forest-light preview starts at recording offset 11s; unique Pexels source 5692323. Public MP4/poster bytes, ranges, phone frames and actual Edge playback verified. Machine phrase timing remains qualified, not human listening approval."
+      ]
     },
     {
       "songId": "926d7fcf-8590-44f5-a639-89bf44c48953",
       "title": "I Want to Know Christ",
-      "state": "blocked",
+      "state": "active",
       "blockers": [
-        "Owner-authenticated MP3 export required; tagged delivery and finished 30-second scenic/lyric preview pending. Instagram waits for verified final video and publication receipt."
+        "Instagram publication pending; song/audio and finished scenic preview are verified and in the checked-in catalog."
       ],
       "reels": [],
-      "history": []
+      "history": [
+        "2026-12-14 official owner MP3 acquired through normal signed-in Suno Download, preserved unchanged, and published with independently approved tag-only delivery. Original SHA-256 2c2d56acff38f33983dcc63296d65192e331abd87d1c6583682e86664f95dff6.",
+        "Finished 30-second mountain-walk preview starts at recording offset 61.35s; unique Pexels source 34292668. Public MP4/poster bytes, ranges, phone frames and actual Edge playback verified. Machine phrase timing remains qualified, not human listening approval."
+      ]
     },
     {
       "songId": "a82c25d3-d734-40e0-8ad9-292a1f9b0668",

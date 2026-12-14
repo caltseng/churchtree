@@ -67,6 +67,9 @@ digest mismatches fail the build.
 
 After changing originals, run `node app/word-made-fire/prepare-images.cjs` and commit
 the optimized covers and `optimized/manifest.json` with the originals.
+Like the browser checks, preparation accepts `PLAYWRIGHT_CHANNEL=msedge` to use
+an existing Edge installation; otherwise it uses provisioned Chromium. Verify
+that retained derivatives remain byte-identical when adding artwork.
 
 ## Hosting
 
@@ -122,8 +125,9 @@ The retired cinematic Worthy Is The Lamb
 (UUID ending `6746918205e1`) is distinct from the theatrical recording
 (`00b1ab22ca14`); their independent preview assets remain retained. Cinematic
 left the complete Suno playlist on 2026-12-14 and is no longer active on the
-website; theatrical remains active. See the matrix for current availability
-and unfinished new recordings. Death Swallowed Up now uses fire in
+website; theatrical remains active. The two 2026-12-14 additions use distinct
+[forest sunlight and mountain-walk footage](word-made-fire-video-production.md#new-playlist-scenic-previews-2026-12-14).
+See the matrix for current availability and social history. Death Swallowed Up now uses fire in
 snow, explicitly replacing its website space-flight preview while retaining
 the exact 30-second audio excerpt starting at 23.8 seconds and its authored
 caption cues. Its full-song production is unchanged.
@@ -139,7 +143,8 @@ Each entry preserves its recording-relative source offset and public imagery
 provenance. Fire previews credit their current footage creator with a source
 and license link in Video info; superseded footage credits remain with their
 historical production artifacts. Older media objects remain preserved but inactive.
-This website/local revision leaves Instagram and its publication journal untouched.
+Website video availability does not establish Instagram publication; verified
+social outcomes and historical posts are tracked separately in the matrix.
 
 An entry has these fields:
 
