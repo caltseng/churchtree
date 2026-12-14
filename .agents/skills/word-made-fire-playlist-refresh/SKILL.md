@@ -12,6 +12,12 @@ Read [the catalog guide](../../../docs/word-made-fire-catalog.md) and `AGENTS.md
 first; they remain authoritative. To write new songs, use the
 [word-made-fire](../word-made-fire/SKILL.md) skill instead.
 
+Also use this skill when the owner says "update everything", "sync with Suno",
+or "update with the playlist". Reuse this workflow, not another refresh skill.
+The [tracking matrix](../../../docs/word-made-fire-tracking.md) records each
+UUID across Suno, website song/audio, website video/poster, and Instagram.
+This is a manual request, not permission to create a recurring schedule.
+
 **New-recording default:** each newly discovered distinct UUID needs both its
 song and a finished **30-second music-and-animated-lyric preview on the website**.
 Prioritize fitting realistic scenic footage; if no good scenic fit is available,
@@ -70,6 +76,12 @@ repository. Only public playback copies belong in the bucket.
    Take styles from public `display_tags` or playlist labels, and the reference
    only from lyrics that explicitly name it. Translation stays unverified.
    Unknown values remain empty arrays.
+4. Update `app/word-made-fire/tracking.json` with the complete playlist snapshot:
+   check time, total, unique UUIDs, and each captured page's count and SHA-256.
+   Preserve raw captures outside Git. Keep every previously tracked UUID;
+   never remove historical rows. New recordings stay `blocked` with concrete
+   dependencies until their reviewed song and finished preview can activate.
+   Partial progress must not be reported as a completed synchronization.
 
 ## 2. Artwork
 
@@ -176,6 +188,51 @@ For each catalog UUID absent from the playlist:
   removed records from Git and the before-manifest against the new generation.
 - Its original export stays in the pinned receipt; the build guard only checks
   receipt entries that remain in `playback.json`.
+- Remove its active `videos.json` entry too; retain its full immutable
+  audio/video/poster URLs and audio generation in the tracking row's `retained`.
+  Mark the row `retired`, retaining prior Reel identities and media digests.
+  Never delete cloud media. **Keep matching Instagram Reels online as historical
+  posts**, for this and future playlist removals (owner decision, 2026-12-14).
+  Do not ask for social deletion each refresh. Hand off exact UUID/permalink
+  mappings as retained history; preserve prior verified deletions as facts.
+  In particular preserve the original space/victory Death Swallowed Up Reel
+  unless the owner explicitly changes that protection.
+
+### Cross-platform receipts and matrix
+
+The Instagram operator may work separately. Do not race their browser or infer
+publication from an MP4, a batch count, or a stale journal. Request their final
+per-recording receipts. Distinguish website availability from social publication,
+and keep all old/new Reel identities. A newer verified deletion receipt takes
+precedence over an earlier "archive unavailable / original preserved" entry.
+
+Record only public evidence in `tracking.json`: matching immutable video URL
+and full SHA-256, optional poster SHA-256, exact permalink, verified status,
+and source receipt SHA-256 plus entry/event locator. Never copy private journals,
+local paths, lyrics, credentials or account session information into Git.
+The operator can provide a public-only `{songId, reel}` receipt for:
+
+```sh
+node app/word-made-fire/tracking.cjs --import-instagram <public-receipt.json>
+```
+
+This only records evidence, never posts/deletes. It rejects protected deletions,
+media reassignment and stale publication receipts over verified deletions.
+For other changes edit the JSON, then regenerate the readable matrix:
+
+```sh
+node app/word-made-fire/tracking.cjs --write
+node app/word-made-fire/tracking.cjs
+```
+
+The build checks consistency against the active catalog and complete playlist
+snapshot; it does not fetch Suno or prove live deployment. Hand off new videos
+with exact UUID, video/cover paths and SHA-256, excerpt offset, source/license
+credit, restrained caption (never "30-second"), AI disclosure on and Facebook
+off. Reconcile confirmed Instagram outcomes before claiming the entire
+multi-platform request complete; report missing exports, preview review or
+unverified publication as explicit blockers. Retained historical Reels are not
+a retirement blocker.
 
 `app/scripts/test-build-guards.cjs` rejects any playback song absent from the pinned
 receipt unless `additions` lists it with a matching `sourceExport`.

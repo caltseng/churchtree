@@ -2,6 +2,8 @@
 // exports added 2026-12-04 from the refreshed playlist. 2026-12-05 sync with the
 // playlist (authoritative): 3 owner exports added and Shepherd with Justice
 // (a82c25d3) removed because it left the playlist.
+// 2026-12-14 complete playlist: Cinematic Lamb (801c5fd5) retired; two new
+// recordings await owner exports and finished previews (see tracking.json).
 // Existing style labels: signed-out playlist DOM, 2026-11-28T22:02:43.065Z;
 // later songs: signed-out playlist API and song pages, 2026-12-04 and 2026-12-05.
 // Styles are public labels. References/translation mappings are owner requests,
@@ -328,19 +330,6 @@ module.exports = {
       artwork: {
         sourceUrl: 'https://cdn2.suno.ai/image_large_63e55571-4e77-42ac-ac9c-00b1ab22ca14.jpeg',
         sha256: '3c0b40d2cb4f93b8874a6bc67dcc0a098105ed34bebd08b3cf8d4125d1618d2e',
-      },
-    },
-    {
-      id: '801c5fd5-df0a-42be-a9ff-6746918205e1',
-      title: 'Worthy Is The Lamb',
-      references: [{ book: 'Revelation', chapter: 5, start: 11, end: 14 }],
-      styles: ['alternative pop', 'electro-pop', 'cinematic'],
-      embed: 'suno',
-      mappingEvidence:
-        'Suno song-page lyrics explicitly identify Revelation 5:11-14, viewed signed-out 2026-12-05. Song style labels: alternative pop, electro-pop, cinematic. A separate recording from 63e55571 with a near-identical title; both are on the playlist. Translation unverified; not mapped to an owner request in the original brief.',
-      artwork: {
-        sourceUrl: 'https://cdn2.suno.ai/image_large_801c5fd5-df0a-42be-a9ff-6746918205e1.jpeg',
-        sha256: '35c9be0b8abeabb6dd4ff2bd4fa3b8813fd484610541d236863cc990b0072b48',
       },
     },
     {

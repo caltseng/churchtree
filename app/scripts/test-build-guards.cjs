@@ -173,6 +173,7 @@ fs.writeFileSync(
 for (const script of [
   'app/home/build-home.cjs',
   'app/word-made-fire/build.cjs',
+  'app/word-made-fire/tracking.cjs',
   'app/westminster/build.cjs',
   'app/westminster/build-catechisms.cjs',
   'app/us-denominations/build.cjs',
