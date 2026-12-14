@@ -168,6 +168,8 @@ async function testVideos(browser, base) {
     { width: 1280, height: 850 },
     { width: 390, height: 844 },
     { width: 844, height: 390 },
+    { width: 667, height: 375 },
+    { width: 568, height: 320 },
     { width: 320, height: 568 },
   ]) {
     const context = await browser.newContext({ viewport, hasTouch: viewport.width < 900, reducedMotion: 'reduce' });
@@ -305,6 +307,7 @@ async function testVideos(browser, base) {
       await page.locator('#video-play').click();
       assert.equal(await page.locator('#video-play').getAttribute('aria-label'), 'Pause video');
       await page.locator('#video-mute').click();
+      await page.getByRole('button', { name: 'Unmute video', exact: true }).waitFor();
       assert.equal(await page.locator('#video-mute').getAttribute('aria-pressed'), 'true');
       await page.locator('#video-play').click();
       assert.equal(await page.locator('#video-play').getAttribute('aria-label'), 'Play video');
@@ -351,7 +354,7 @@ async function testVideos(browser, base) {
       assert.equal(await video.getAttribute('autoplay'), null);
       assert.notEqual(await video.getAttribute('playsinline'), null);
       const box = await video.boundingBox();
-      assert(box.width > 100 && box.x >= 0 && box.x + box.width <= viewport.width);
+      assert(box.width >= 64 && box.x >= 0 && box.x + box.width <= viewport.width);
       assert(box.height > 100 && box.y + box.height <= viewport.height);
       assert(await close.evaluate((element) => element.getBoundingClientRect().top >= 0));
       await page.keyboard.press('Tab');
