@@ -97,9 +97,14 @@ Songs without an entry keep their existing audio-only controls.
 The schema remains optional; the new-recording workflow above expects a finished
 preview without changing existing audio-first playback or unrelated entries.
 
-The video dialog browses available videos in catalog order, wrapping at either
-end. Previous/next controls show adjacent titles; Left/Right also navigate when
-a dialog button has focus, leaving native video keyboard controls unchanged.
+The Ember Room video dialog browses available videos in catalog order, wrapping
+at either end. Smaller Previous/Next poster cards flank the centered current
+video on desktop and phones, with titles and style labels distinguishing
+recordings. Only the current video is loaded; neighbors use posters, never
+additional players. Navigation preserves paused/playing intent for previews;
+full videos still wait for Play. Left/Right navigate from the close and neighbor
+buttons, leaving seek-slider and native fullscreen keyboard controls unchanged.
+The viewer includes labeled play/pause, seek, mute and fullscreen controls.
 Browsing replaces and unloads the prior video without changing the audio queue.
 Closing returns focus to the original Watch control and never resumes audio.
 
