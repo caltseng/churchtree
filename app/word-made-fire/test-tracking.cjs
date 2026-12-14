@@ -9,13 +9,22 @@ test('tracking requires complete unique playlist evidence and explicit blocked d
     (state) => state.playlist.songIds.pop(),
     (state) => (state.playlist.songIds[1] = state.playlist.songIds[0]),
     (state) => state.recordings.splice(0, 1),
-    (state) => (state.recordings.find((row) => row.state === 'blocked').blockers = []),
     (state) => (state.recordings.find((row) => row.state === 'active').state = 'retired'),
   ]) {
     const state = copy();
     mutate(state);
     assert.throws(() => validate(state));
   }
+  const state = copy();
+  const row = state.recordings.find((entry) => entry.state === 'active');
+  row.state = 'blocked';
+  row.blockers = [];
+  const catalog = structuredClone(require('./data.cjs'));
+  catalog.songs = catalog.songs.filter((song) => song.id !== row.songId);
+  const videos = require('./videos.json').filter((video) => video.songId !== row.songId);
+  assert.throws(() => validate(state, catalog, videos), /Blocked recording needs a reason/);
+  row.blockers.push('Owner export and reviewed preview pending.');
+  assert.doesNotThrow(() => validate(state, catalog, videos));
 });
 
 test('publication requires matching recording media and a located receipt', () => {
@@ -36,21 +45,21 @@ test('receipt import preserves deleted history and explicitly protected original
   const state = copy();
   const row = state.recordings.find((entry) => entry.reels.some((reel) => reel.protected));
   const protectedReel = row.reels.find((reel) => reel.protected);
-  assert.throws(() =>
+  assert.throws(() => {
     mergeReel(state, {
       songId: row.songId,
       reel: { ...protectedReel, status: 'deleted-verified' },
-    }),
-  );
+    });
+  });
   const ordinary = state.recordings.find((entry) => entry.reels.some((reel) => !reel.protected));
   const reel = structuredClone(ordinary.reels.find((entry) => !entry.protected));
   mergeReel(state, { songId: ordinary.songId, reel: { ...reel, status: 'deleted-verified' } });
-  assert.throws(() =>
-    mergeReel(state, { songId: ordinary.songId, reel: { ...reel, status: 'published-verified' } }),
-  );
-  assert.throws(() =>
-    mergeReel(state, { songId: ordinary.songId, reel: { ...reel, videoSha256: '0'.repeat(64) } }),
-  );
+  assert.throws(() => {
+    mergeReel(state, { songId: ordinary.songId, reel: { ...reel, status: 'published-verified' } });
+  });
+  assert.throws(() => {
+    mergeReel(state, { songId: ordinary.songId, reel: { ...reel, videoSha256: '0'.repeat(64) } });
+  });
 });
 
 test('human view preserves inactive media, multiple Reels and honest unfinished states', () => {

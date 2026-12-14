@@ -136,10 +136,11 @@ function render(state, catalog = data, videoList = videos) {
       : 'blocked / unavailable';
     const reels = row.reels.length
       ? row.reels
-          .map(
-            (reel) =>
-              `${link(reel.status, reel.permalink)}${reel.protected ? ' (protected space original)' : ''}${video && reel.videoUrl === video.src ? ' (current website video)' : ''}`,
-          )
+          .map((reel) => {
+            const protection = reel.protected ? ' (protected space original)' : '';
+            const currentVideo = video && reel.videoUrl === video.src ? ' (current website video)' : '';
+            return `${link(reel.status, reel.permalink)}${protection}${currentVideo}`;
+          })
           .join('<br>')
       : 'unknown / no publication receipt';
     lines.push(
