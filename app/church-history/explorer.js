@@ -44,6 +44,14 @@
   const rollbackLegacy = $('timeline-rollback-legacy');
   const zoomControls = document.querySelector('.graph-tools .zoom');
   const graphStage = document.querySelector('.graph-stage');
+  const graph = $('graph');
+  const graphSize = () => graph.clientWidth + 'x' + graph.clientHeight;
+  let resizeTimer, previousSize;
+  function rememberRenderedSize() {
+    // View changes already draw at the new size; a queued resize would discard that drawing.
+    clearTimeout(resizeTimer);
+    previousSize = graphSize();
+  }
   let mount3D, spatialNote;
   let loading3D = false;
   let rendererRequest = 0;
@@ -615,13 +623,14 @@
     $('zoom-out').disabled = level === 0;
     $('zoom-in').disabled = level === 2;
     $('clear-focus').hidden = !focus;
-    const graph = $('graph');
     timelineControl?.destroy?.();
     graph.classList.remove('graphiti-host');
     graph.replaceChildren();
     timelineControl = null;
     if (layout === 'timeline' || layout === 'horizontal') {
       renderTimeline(graph);
+      rememberRenderedSize();
+      graph.removeAttribute('aria-busy');
       return;
     }
     syncTimelineMode();
@@ -666,6 +675,7 @@
       },
     });
     window.CHURCHTREE_GRAPH = graphControl;
+    rememberRenderedSize();
   }
   $('zoom-in').onclick = () => {
     if (timelineControl) {
@@ -794,10 +804,6 @@
   splitter.setAttribute('aria-valuemin', '300');
   splitter.setAttribute('aria-valuemax', Math.round(innerWidth * 0.55));
   render();
-  const graph = $('graph');
-  const graphSize = () => graph.clientWidth + 'x' + graph.clientHeight;
-  let resizeTimer,
-    previousSize = graphSize();
   new ResizeObserver(() => {
     const size = graphSize();
     if (size === previousSize) return;
