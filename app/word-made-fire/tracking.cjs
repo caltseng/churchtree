@@ -23,11 +23,20 @@ function validate(state, catalog = data, videoList = videos) {
   assert.equal(playlist.songIds.length, playlist.reportedTotal, 'Incomplete playlist snapshot');
   assert.equal(new Set(playlist.songIds).size, playlist.reportedTotal, 'Duplicate playlist UUID');
   assert.ok(playlist.pages.length && playlist.pages.every((page) => sha.test(page.sha256)));
-  assert.equal(playlist.pages.reduce((sum, page) => sum + page.count, 0), playlist.reportedTotal);
+  assert.equal(
+    playlist.pages.reduce((sum, page) => sum + page.count, 0),
+    playlist.reportedTotal,
+  );
   assert.equal(new Set(recordings.map((row) => row.songId)).size, recordings.length);
   const known = new Set(recordings.map((row) => row.songId));
-  assert.ok(playlist.songIds.every((id) => known.has(id)), 'Untracked playlist UUID');
-  assert.ok(catalog.songs.every((song) => known.has(song.id)), 'Untracked website UUID');
+  assert.ok(
+    playlist.songIds.every((id) => known.has(id)),
+    'Untracked playlist UUID',
+  );
+  assert.ok(
+    catalog.songs.every((song) => known.has(song.id)),
+    'Untracked website UUID',
+  );
   const permalinks = new Set();
   for (const row of recordings) {
     assert.ok(uuid.test(row.songId) && row.title && Array.isArray(row.blockers));
