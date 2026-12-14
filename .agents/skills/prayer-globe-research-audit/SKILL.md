@@ -11,6 +11,15 @@ Audit canonical `app/prayer-globe/briefings/*.json` against the roster in
 `app/prayer-globe/places.json`. Do not expand the roster or change how the Go
 content service, static route, or fallback deliver briefings as part of a research audit.
 
+## Retrieval and model cost
+
+Prefer deterministic authoritative APIs and search when feasible. For LLM-assisted
+discovery or structured extraction, default to the lowest-cost capable model; do
+not generate factual claims from memory. Escalate to a frontier model for difficult
+source discovery, ambiguous or conflicting evidence, or nuanced synthesis. In all
+cases, record source URLs and dates and verify claims against the actual source
+material; model choice never substitutes for evidence.
+
 ## Scope and evidence
 
 1. Record the candidate revision, retrieval date, actual supported as-of dates,
