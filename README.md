@@ -143,8 +143,10 @@ Word Made Fire player/filter journeys, layout smokes and motion fallbacks run in
 `npm run test:fire`, part of `npm test`; they use local media fixtures.
 `npm run test:fire-real-media` opts into live GCS playback. CI timing limits live
 in [`app/scripts/ci-budget.cjs`](app/scripts/ci-budget.cjs).
-`npm run test:core` runs its independent browser suites concurrently (three lanes by
-default; set `CORE_TEST_LANES` to change it) and reports each suite's duration.
+`npm run test:core` reports each suite's duration. It runs the other suites
+concurrently (up to three lanes by default; set `CORE_TEST_LANES` to change it),
+then runs the Word Made Fire suite alone. CI enforces its 30-second budget
+within the unchanged 110-second core budget.
 
 `npm run ci` builds the artifact, checks syntax, validates data and asset
 references, and runs the browser suites. See [user scenarios](docs/user-scenarios.md)

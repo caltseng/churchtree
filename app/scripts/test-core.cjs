@@ -6,6 +6,7 @@
 const { spawn } = require('node:child_process');
 const os = require('node:os');
 const path = require('node:path');
+const { checkBudget } = require('./ci-budget.cjs');
 
 const repo = path.resolve(__dirname, '../..');
 const suites = [
@@ -18,7 +19,6 @@ const suites = [
       ['app/scripts/test-pages-backend.cjs'],
     ],
   },
-  { name: 'fire', runs: [['--test', 'app/word-made-fire/test-tracking.cjs'], ['app/word-made-fire/test-browser.cjs']] },
   { name: 'features', runs: [['app/scripts/test-features.cjs']] },
   { name: 'reader', runs: [['app/westminster/test-reader.cjs'], ['app/westminster/test-catechisms.cjs']] },
   {
@@ -30,6 +30,10 @@ const suites = [
     ],
   },
 ];
+const fire = {
+  name: 'fire',
+  runs: [['--test', 'app/word-made-fire/test-tracking.cjs'], ['app/word-made-fire/test-browser.cjs']],
+};
 
 function run(args) {
   return new Promise((resolve) => {
@@ -62,21 +66,25 @@ async function main() {
   const queue = [...suites];
   const results = [];
   const start = performance.now();
+  async function recordSuite(suite) {
+    const result = await runSuite(suite);
+    process.stdout.write(`\n=== ${result.name}: ${result.ok ? 'passed' : 'FAILED'} in ${result.seconds.toFixed(1)}s\n`);
+    process.stdout.write(result.output);
+    results.push(result);
+    return result;
+  }
+
   await Promise.all(
     Array.from({ length: lanes }, async () => {
       for (let suite = queue.shift(); suite; suite = queue.shift()) {
-        const result = await runSuite(suite);
-        process.stdout.write(
-          `\n=== ${result.name}: ${result.ok ? 'passed' : 'FAILED'} in ${result.seconds.toFixed(1)}s\n`,
-        );
-        process.stdout.write(result.output);
-        results.push(result);
+        await recordSuite(suite);
       }
     }),
   );
+  const fireResult = await recordSuite(fire);
   const failed = results.filter((result) => !result.ok);
   console.log(
-    `\nCore suites in ${lanes} lanes: ${((performance.now() - start) / 1000).toFixed(1)}s (` +
+    `\nCore suites (${lanes} parallel lanes, then serial fire): ${((performance.now() - start) / 1000).toFixed(1)}s (` +
       results.map((result) => `${result.name} ${result.seconds.toFixed(1)}s`).join(', ') +
       ')',
   );
@@ -84,6 +92,7 @@ async function main() {
     console.error('Failed core suites: ' + failed.map((result) => result.name).join(', '));
     process.exitCode = 1;
   }
+  if (fireResult.ok) checkBudget('fire', fireResult.seconds);
 }
 
 main().catch((error) => {
