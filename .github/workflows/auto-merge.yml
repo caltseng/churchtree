@@ -33,22 +33,27 @@ jobs:
                 pr.base.ref !== 'main' || pr.base.repo?.full_name !== repository ||
                 pr.head.repo?.full_name !== repository || !pr.head.sha) return;
 
-            const {data: runs} = await github.rest.actions.listWorkflowRunsForRepo({
+            const {data: runs} = await github.rest.actions.listWorkflowRuns({
               ...context.repo, workflow_id: 'site.yml', head_sha: pr.head.sha,
               event: 'pull_request', per_page: 100
             });
+            // GitHub can omit PR linkage; site.yml only runs on PRs targeting main.
             const matchingRuns = runs.workflow_runs
               .filter(run => run.head_sha === pr.head.sha &&
+                run.head_branch === pr.head.ref &&
+                run.head_repository?.id === pr.head.repo.id &&
                 Array.isArray(run.pull_requests) &&
-                run.pull_requests.some(candidate => candidate.number === pr.number))
+                (run.pull_requests.length === 0 ||
+                  run.pull_requests.some(candidate => candidate.number === pr.number)))
               .sort((a, b) => b.run_number - a.run_number || b.run_attempt - a.run_attempt);
             const latestRun = matchingRuns[0];
             const requestedAt = Date.parse(comment.created_at);
-            const completedAt = Date.parse(latestRun?.completed_at ?? '');
+            // The runs API exposes updated_at, not completed_at. Reject updates after the request.
+            const updatedAt = Date.parse(latestRun?.updated_at ?? '');
             if (!latestRun || latestRun.status !== 'completed' ||
                 latestRun.conclusion !== 'success' ||
-                !Number.isFinite(requestedAt) || !Number.isFinite(completedAt) ||
-                completedAt > requestedAt) {
+                !Number.isFinite(requestedAt) || !Number.isFinite(updatedAt) ||
+                updatedAt > requestedAt) {
               core.notice(`PR #${pr.number} needs a successful current-head check before the author requests a merge.`);
               return;
             }

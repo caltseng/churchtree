@@ -29,17 +29,19 @@ function fixture(overrides = {}) {
     draft: false,
     user: { id: 7, login: 'writer' },
     base: { ref: 'main', repo: { full_name: 'owner/repo' } },
-    head: { sha: 'current-head', repo: { full_name: 'owner/repo' } },
+    head: { sha: 'current-head', ref: 'topic', repo: { id: 17, full_name: 'owner/repo' } },
     ...overrides.pr,
   };
   const run = {
     head_sha: 'current-head',
+    head_branch: 'topic',
+    head_repository: { id: 17 },
     run_number: 1,
     run_attempt: 1,
     status: 'completed',
     conclusion: 'success',
-    completed_at: '2026-12-11T12:00:00Z',
-    pull_requests: [{ number: 42 }],
+    updated_at: '2026-12-11T12:00:00Z',
+    pull_requests: [],
     ...overrides.run,
   };
   const comment = {
@@ -58,8 +60,16 @@ function fixture(overrides = {}) {
         },
       },
       actions: {
-        listWorkflowRunsForRepo: async () => {
+        listWorkflowRuns: async (request) => {
           calls.listRuns += 1;
+          assert.deepEqual(request, {
+            owner: 'owner',
+            repo: 'repo',
+            workflow_id: 'site.yml',
+            head_sha: pr.head.sha,
+            event: 'pull_request',
+            per_page: 100,
+          });
           return { data: { workflow_runs: overrides.runs ?? [run] } };
         },
         createWorkflowDispatch: async (request) => calls.dispatches.push(request),
@@ -97,7 +107,11 @@ test('does not merge until the latest successful current-head check predates the
     { conclusion: 'failure' },
     { status: 'in_progress', conclusion: null },
     { head_sha: 'old-head' },
-    { completed_at: '2026-12-11T12:02:00Z' },
+    { head_branch: 'other-topic' },
+    { head_repository: { id: 18 } },
+    { pull_requests: [{ number: 43 }] },
+    { updated_at: '2026-12-11T12:02:00Z' },
+    { updated_at: undefined },
   ]) {
     const state = fixture({ run });
     await runWorkflowScript(state.github, state.context, state.core);
@@ -107,18 +121,20 @@ test('does not merge until the latest successful current-head check predates the
 
   const passedRun = {
     head_sha: 'current-head',
+    head_branch: 'topic',
+    head_repository: { id: 17 },
     run_number: 1,
     run_attempt: 1,
     status: 'completed',
     conclusion: 'success',
-    completed_at: '2026-12-11T12:00:00Z',
+    updated_at: '2026-12-11T12:00:00Z',
     pull_requests: [{ number: 42 }],
   };
   const failedRerun = {
     ...passedRun,
-    run_number: 2,
+    run_attempt: 2,
     conclusion: 'failure',
-    completed_at: '2026-12-11T12:00:30Z',
+    updated_at: '2026-12-11T12:00:30Z',
   };
   const state = fixture({ runs: [passedRun, failedRerun] });
   await runWorkflowScript(state.github, state.context, state.core);
@@ -126,7 +142,7 @@ test('does not merge until the latest successful current-head check predates the
   assert.equal(state.calls.dispatches.length, 0);
 });
 
-test('merges the exact current head and dispatches main after an author request', async () => {
+test('merges a green exact head without completed_at or PR linkage and dispatches main', async () => {
   const state = fixture();
   await runWorkflowScript(state.github, state.context, state.core);
   assert.equal(state.calls.listRuns, 1);
