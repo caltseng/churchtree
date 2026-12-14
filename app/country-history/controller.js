@@ -1,15 +1,32 @@
-(() => {
+(async () => {
   'use strict';
   const $ = (id) => document.getElementById(id),
     data = window.COUNTRY_HISTORY_DATA,
     dates = window.HistoricalDates,
     normalize = window.normalizeChurchSearch;
-  if (!data || !dates || !window.ChurchTimelineModel || !normalize) {
+  if (!data || !dates || !normalize) {
     $('load-status').textContent =
       'Interactive data could not load. The complete sourced text remains available below.';
     return;
   }
-  const graphical = Boolean(window.d3 && window.renderChurchTimeline && window.renderHorizontalTimeline);
+  const { graphiti } = await window.loadTimelineRenderer([
+    'https://d3js.org/d3.v7.min.js',
+    'timeline-model.js',
+    'timeline.js',
+    'horizontal-timeline.js',
+  ]);
+  const graphical = Boolean(
+    graphiti ||
+      (window.d3 && window.ChurchTimelineModel && window.renderChurchTimeline && window.renderHorizontalTimeline),
+  );
+  const placementOf = ({ date }) =>
+    date.kind === 'unknown'
+      ? { kind: 'unplaced' }
+      : date.kind === 'point'
+        ? { kind: 'point', date: { value: date.start } }
+        : date.kind === 'uncertain'
+          ? { kind: 'uncertain', earliest: { value: date.start }, latest: { value: date.end } }
+          : { kind: 'interval', start: { value: date.start }, end: { kind: 'known', date: { value: date.end } } };
   const nodes = data.events.map((e) => {
     const bounds = dates.bounds(e.date);
     return {
@@ -211,6 +228,7 @@
     if (preserve && control) range = control.snapshot().domain;
     control?.destroy();
     control = null;
+    graph.classList.remove('graphiti-host');
     graph.replaceChildren();
     const ids = new Set(visible.map((n) => n.id));
     for (const [id, article] of originals) article.hidden = !ids.has(id);
@@ -235,8 +253,7 @@
     $('vertical').setAttribute('aria-pressed', orientation === 'vertical');
     $('horizontal').setAttribute('aria-pressed', orientation === 'horizontal');
     if (mode === 'timeline') {
-      const renderer = orientation === 'vertical' ? window.renderChurchTimeline : window.renderHorizontalTimeline;
-      control = renderer({
+      const options = {
         container: graph,
         entries: visible,
         edges: [],
@@ -247,8 +264,29 @@
         onRange: (domain) => {
           $('visible-range').textContent = `${Math.floor(domain[0])}-${Math.ceil(domain[1])} CE`;
         },
-      });
-      if (!control) graph.textContent = 'No dated records match. Unplaced gaps remain in Text view.';
+      };
+      if (graphiti) {
+        try {
+          control = graphiti({
+            ...options,
+            name: graph.getAttribute('aria-label'),
+            orientation,
+            lanes: data.lanes.map(({ id, label }) => ({ id, title: label })),
+            laneOf: (n) => n.lane_id,
+            placementOf,
+            label: (n) => n.title,
+          });
+          graph.classList.add('graphiti-host');
+        } catch (error) {
+          console.error('Graphiti could not draw the timeline', error);
+          graph.replaceChildren();
+          graph.textContent = 'The timeline could not be drawn. The complete sourced text remains in Text view.';
+        }
+      } else {
+        const renderer = orientation === 'vertical' ? window.renderChurchTimeline : window.renderHorizontalTimeline;
+        control = renderer(options);
+        if (!control) graph.textContent = 'No dated records match. Unplaced gaps remain in Text view.';
+      }
       if (selected)
         graph
           .querySelectorAll('.node')
@@ -258,8 +296,9 @@
       mode === 'era'
         ? 'Editorial chapters / sourced episodes / no institutional bridges inferred across gaps.'
         : graphical
-          ? 'Source-linked records / no institutional bridges are inferred across gaps.'
-          : 'D3 could not load. Search, filters and the complete sourced text remain available.';
+          ? (graphiti || mode !== 'timeline' ? '' : 'Graphiti is unavailable. Showing the standard timeline. ') +
+            'Source-linked records / no institutional bridges are inferred across gaps.'
+          : 'The interactive timeline could not load. Search, filters and the complete sourced text remain available.';
     updateQuery();
     return true;
   }
@@ -506,7 +545,7 @@
   const resize = new ResizeObserver(() => {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
-      if (mode === 'timeline') draw(true);
+      if (mode === 'timeline' && !graphiti) draw(true);
     }, 100);
   });
   resize.observe(graph);

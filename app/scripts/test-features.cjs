@@ -346,7 +346,7 @@ browserTest(root, async ({ browser, server }) => {
     assert.equal(await page.locator('html').getAttribute('data-theme'), 'ink');
     await page.screenshot({ path: path.join(output, `home-ink-${size.width}.png`), fullPage: true });
     await followHomeCard(page, 'church-history');
-    await page.locator('#graph svg[aria-label^="Proportional timeline"]').waitFor();
+    await page.locator('#graph .graphiti-timeline').waitFor();
     assert.match(page.url(), /\/church-history\/$/);
     assert.equal(await page.locator('html').getAttribute('data-theme'), 'ink');
     await page.getByRole('link', { name: 'Main Branch home', exact: true }).click();
@@ -458,7 +458,7 @@ browserTest(root, async ({ browser, server }) => {
       '/assets/brand/main-branch.svg',
     );
     await followHomeCard(page, 'church-history');
-    await page.locator('#graph svg[aria-label^="Proportional timeline"]').waitFor();
+    await page.locator('#graph .graphiti-timeline').waitFor();
     assert.match(page.url(), /\/church-history\/$/);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     assert.deepEqual(errors, []);

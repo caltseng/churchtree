@@ -132,14 +132,14 @@ main {
   height: 0;
 }
 
-#timeline-pilot-status {
+#timeline-status {
   margin: 0;
   padding: 4px 16px;
   font-size: .85rem;
 }
 
-#graph.graphiti-pilot { container-type: size; }
-#graph.graphiti-pilot .graphiti-timeline {
+#graph.graphiti-host { container-type: size; }
+#graph.graphiti-host .graphiti-timeline {
   --gt-ink: var(--ct-text);
   --gt-muted: var(--ct-text-muted);
   --gt-paper: var(--ct-surface);
@@ -152,7 +152,9 @@ main {
   border: 0;
   padding: .35rem;
 }
-.graph-stage:has(.graphiti-pilot) + .legend { display: none; }
+.graph-stage:has(.graphiti-host) + .legend { display: none; }
+/* Host toolbars own zoom, pan, fit and orientation, so the page and URL state stay in sync. */
+#graph.graphiti-host .gt-controls { display: none; }
 
 aside {
   overflow: auto;

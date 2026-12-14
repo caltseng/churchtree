@@ -815,7 +815,7 @@ browserTest(
       }),
     );
   },
-  { headless: !process.env.HEADED },
+  { headless: !process.env.HEADED, rendererFallback: true },
 ).catch((error) => {
   console.error(error);
   process.exitCode = 1;

@@ -71,18 +71,22 @@ data displays an explicit error instead of silently falling back. Run
 `node app/scripts/test-graphiti-comparisons.cjs` for desktop, phone and short
 landscape checks and screenshots under `.tmp/browser-check/`.
 
-Church History timelines keep the standard renderer by default. Open
-`/church-history/?timeline=graphiti` to opt into the Graphiti pilot. Use **Use the
-standard timeline** to roll back without losing other query parameters or the
-fragment. The pilot maps year precision to Graphiti's calendar, keeps known,
-ongoing and unknown endings distinct, and carries actual node and relationship
-IDs into the existing detail panel.
+Church History and the China, Cambodia and Thailand timelines use Graphiti by
+default through the shared adapter `app/shared/graphiti-timeline.mjs`, loaded by
+`app/shared/timeline-renderer.js`. They show calendar ticks on a pinned axis,
+titled lanes (tradition families or country lanes) and compact density; the host
+toolbars own zoom, pan, fit and orientation. The adapter maps year precision to
+Graphiti's calendar, keeps known, ongoing and unknown endings distinct, and
+carries actual node and relationship IDs into the existing detail panels. D3 is
+not requested for these timelines unless Graphiti fails: an asset failure or a
+four-second loading timeout lazily loads the former D3 timeline with a visible
+status message. Model errors are reported, not disguised as load failures.
 
 | Surface | Renderer | Tracked gap |
 | --- | --- | --- |
 | U.S. families/traditions affiliation pies | Graphiti pie (default) | None. List and evidence views remain HTML |
-| Church History vertical/horizontal timelines | D3, with opt-in Graphiti pilot | Graphiti `0cf1105d`: calendar ticks with BCE, sticky axis, lane titles and compact density. ChurchTree `c715360b` switches the default after it lands |
-| China, Cambodia, Thailand proportional timelines | D3 | Same as Church History (`0cf1105d`, `c715360b`). Era and text modes remain HTML |
+| Church History vertical/horizontal timelines | Graphiti timeline (default), D3 only on load failure | None. Era and text views remain HTML |
+| China, Cambodia, Thailand proportional timelines | Graphiti timeline (default), D3 only on load failure | None. Era and text modes remain HTML |
 | Church History compact lineage, ancestry and major-branch overview | Graphiti lineage layout (default), host SVG interactions | None; prior D3 geometry is a load-failure fallback |
 | U.S. attendance and demographic comparisons | Graphiti bars (default) | None; native bars are a load-failure fallback |
 | Global-church chooser and historical size-evidence tables | Native HTML/SVG outlines and tables | Navigation and tabular evidence, not graph renderers |

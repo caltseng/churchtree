@@ -10,7 +10,7 @@ const view = (page) => page.evaluate(() => window.CHURCHTREE_TIMELINE.snapshot()
 const near = (a, b) => a.every((year, i) => Math.abs(year - b[i]) < 0.00001);
 
 browserTest(root, async ({ browser, base }) => {
-  const url = `${base}/church-history/?timeline=graphiti&example=keep#graph`;
+  const url = `${base}/church-history/?example=keep#graph`;
   const desktop = await browser.newPage({ viewport: { width: 1200, height: 800 } });
   await desktop.goto(url);
   const plot = desktop.getByRole('group', { name: /timeline plot/i });
@@ -58,20 +58,68 @@ browserTest(root, async ({ browser, base }) => {
   await edge.press('Enter');
   await desktop.locator('#details h3', { hasText: 'Evidence' }).waitFor();
   assert(near(await view(desktop), zoomed), 'Reading a relationship preserves the visible time domain');
-
-  const rollback = desktop.getByRole('link', { name: 'Use the standard timeline' });
-  assert.equal(await rollback.getAttribute('href'), `${base}/church-history/?example=keep#graph`);
-  await rollback.click();
-  await desktop.locator('#graph .time-node').first().waitFor();
-  assert.equal(await desktop.locator('.graphiti-timeline').count(), 0);
+  assert.equal(await desktop.locator('#graph .time-node').count(), 0, 'Graphiti is the default timeline');
+  assert.equal(await desktop.getByText(/standard timeline/i).count(), 0, 'No opt-in or rollback link remains');
   await desktop.close();
 
   const fallback = await browser.newPage();
-  await fallback.route('**/shared/graphiti/pilot.js', (route) => route.abort());
+  await fallback.route('**/shared/graphiti/timeline-adapter.js', (route) => route.abort());
   await fallback.goto(url);
   await fallback.getByText('Graphiti is unavailable. Showing the standard timeline.').waitFor();
   await fallback.locator('#graph .time-node').first().waitFor();
   await fallback.close();
+
+  // Default Graphiti timelines: calendar ticks, a pinned axis and titled tradition/country lanes.
+  for (const route of ['church-history', 'china-history', 'cambodia-history', 'thailand-history']) {
+    for (const size of [
+      { width: 1440, height: 900 },
+      { width: 375, height: 812 },
+    ]) {
+      // Coarse pointers keep 44px Graphiti targets; the 1440 fit is for a desktop (fine) pointer.
+      const page = await browser.newPage({ viewport: size, isMobile: size.width < 1100, hasTouch: size.width < 1100 });
+      const errors = [];
+      page.on('pageerror', (error) => errors.push(error.message));
+      const fallbackRequests = [];
+      page.on('request', (request) => {
+        const legacy = /\/shared\/(horizontal-)?timeline\.js$/.test(request.url());
+        if (legacy || (route !== 'church-history' && /d3js\.org/.test(request.url())))
+          fallbackRequests.push(request.url());
+      });
+      await page.goto(`${base}/${route}/${route === 'church-history' ? '' : '?view=timeline'}`);
+      const host = page.locator('#graph .graphiti-timeline, #timeline .graphiti-timeline').first();
+      await host.waitFor();
+      await host.locator('.gt-axis .gt-date').first().waitFor();
+      assert(await host.locator('.gt-lane-title').count(), `${route} titles its lanes`);
+      if (size.width === 1440)
+        for (const orientation of route === 'church-history' ? ['vertical', 'horizontal'] : ['vertical']) {
+          if (orientation === 'horizontal')
+            await page.evaluate(() => document.getElementById('orientation-horizontal').click());
+          await page.locator(`#graph [data-orientation="${orientation}"]`).first().waitFor();
+          const outside = await page.evaluate(() => {
+            const plot = document.querySelector('.gt-viewport').getBoundingClientRect();
+            return [...document.querySelectorAll('.gt-lane-title')]
+              .filter((title) => {
+                const box = title.getBoundingClientRect();
+                return (
+                  box.left < plot.left - 1 ||
+                  box.right > plot.right + 1 ||
+                  box.top < plot.top - 1 ||
+                  box.bottom > plot.bottom + 1
+                );
+              })
+              .map((title) => title.textContent);
+          });
+          assert.deepEqual(outside, [], `${route} fits every lane at 1440 in ${orientation} orientation`);
+          if (orientation === 'horizontal')
+            await page.evaluate(() => document.getElementById('orientation-vertical').click());
+        }
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${route} fits`);
+      assert.deepEqual(fallbackRequests, [], `${route} does not load the D3 timeline when Graphiti succeeds`);
+      assert.deepEqual(errors, [], `${route} has no uncaught browser errors`);
+      await page.screenshot({ path: path.join(output, `graphiti-${route}-${size.width}.png`) });
+      await page.close();
+    }
+  }
 
   const mobile = await browser.newPage({
     viewport: { width: 320, height: 640 },

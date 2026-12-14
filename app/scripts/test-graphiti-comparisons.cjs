@@ -52,13 +52,13 @@ browserTest(root, async ({ browser, base }) => {
     const errors = [];
     page.on('pageerror', (error) => errors.push(error.message));
     await page.goto(`${base}/church-history/`);
-    await page.locator('#graph .time-node').first().waitFor();
+    await page.locator('#graph .graphiti-timeline').waitFor();
     await lineage(page);
     assert.equal(await page.locator('[data-renderer="fallback-lineage"]').count(), 0);
     const overview = page.locator('[data-id="family:Presbyterian"]');
     assert.equal(await overview.getAttribute('role'), 'button');
     await overview.press('Enter');
-    await page.locator('#graph .time-node').first().waitFor();
+    await page.locator('#graph .graphiti-timeline').waitFor();
     await lineage(page);
     await page.locator('#graph:not([aria-busy="true"]) .node[data-id="pca"]').waitFor();
     await page.waitForTimeout(500);
@@ -107,7 +107,7 @@ browserTest(root, async ({ browser, base }) => {
   await fallback.route('**/shared/graphiti/lineage.js', (route) => route.abort());
   await fallback.route('**/shared/graphiti/affiliation-bars.js', (route) => route.abort());
   await fallback.goto(`${base}/church-history/`);
-  await fallback.locator('#graph .time-node').first().waitFor();
+  await fallback.locator('#graph .graphiti-timeline').waitFor();
   await filters(fallback);
   await fallback.selectOption('#layout', 'lineage');
   await fallback.locator('[data-renderer="fallback-lineage"]').waitFor();
