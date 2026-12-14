@@ -321,7 +321,7 @@ ${section(
     return { directory, profiles, methods };
   }
 
-  function renderPage(shell) {
+  function renderPage(shell, geometryModule) {
     return `<!doctype html>
 <html lang="en"><head>${shell.head({
       title: 'Prayer globe · Main Branch',
@@ -331,7 +331,7 @@ ${section(
     })}
 <meta name="referrer" content="no-referrer">
 <link rel="stylesheet" href="globe.css">
-<script defer src="../shared/backend-config.js"></script><script defer src="../shared/content-client.js"></script><script defer src="../shared/html-escape.js"></script><script defer src="../shared/search-normalize.js"></script><script defer src="model.js"></script><script defer src="globe.js"></script><script defer src="render.js"></script><script defer src="controller.js"></script>
+<script defer src="../shared/backend-config.js"></script><script defer src="../shared/content-client.js"></script><script defer src="../shared/html-escape.js"></script><script defer src="../shared/search-normalize.js"></script><script defer src="model.js"></script><script defer src="globe.js"></script><script defer src="render.js"></script><script defer src="controller.js" data-src="${esc(geometryModule)}"></script>
 </head><body data-mode="prayer">${shell.header({
       className: 'site-header',
       tagline: true,

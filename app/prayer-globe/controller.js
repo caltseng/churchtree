@@ -4,8 +4,29 @@
   const canvas = document.getElementById('globe-canvas');
   const loadStatus = document.getElementById('globe-load-status');
   const retry = document.getElementById('globe-retry');
+  const script = document.currentScript;
+  const geometryModuleURL = new URL(script.dataset.src, script.src);
+  const GRAPHITI_TIMEOUT_MS = 4000;
   retry.addEventListener('click', loadData);
   loadData();
+
+  async function loadGeometry(data) {
+    if (new URLSearchParams(location.search).get('renderer') === 'legacy') return;
+    let timer;
+    try {
+      const { createGlobeGeometry } = await Promise.race([
+        import(geometryModuleURL),
+        new Promise((_, reject) => {
+          timer = setTimeout(() => reject(new Error('Graphiti Globe assets timed out')), GRAPHITI_TIMEOUT_MS);
+        }),
+      ]);
+      return createGlobeGeometry(data.features, data.places.cities);
+    } catch (error) {
+      console.warn('Graphiti Globe unavailable; using the legacy renderer:', error);
+    } finally {
+      clearTimeout(timer);
+    }
+  }
 
   async function loadData() {
     retry.disabled = true;
@@ -27,6 +48,7 @@
       retry.hidden = false;
       return;
     }
+    const geometry = await loadGeometry(data);
     document.getElementById('place-list').innerHTML = rendered.directory;
     document.getElementById('profiles').innerHTML = rendered.profiles;
     document.getElementById('globe-methods').innerHTML = rendered.methods;
@@ -34,12 +56,13 @@
     const wasRetry = !retry.hidden;
     retry.hidden = true;
     loadStatus.textContent = '';
-    start(data);
+    start(data, geometry);
+    document.documentElement.dataset.globeRenderer = geometry ? 'graphiti' : 'legacy';
     document.documentElement.dataset.globeData = 'service';
     if (wasRetry) document.getElementById('place-search').focus();
   }
 
-  function start(data) {
+  function start(data, geometry) {
     const body = document.body;
     const stage = document.getElementById('globe');
     const toolbar = document.getElementById('globe-toolbar');
@@ -85,6 +108,7 @@
       features: data.features,
       coveredFeatureIds: roster.countries.map((c) => c.featureId),
       cities: roster.cities,
+      geometry,
       ...DEFAULT_VIEW,
       reducedMotion: () => motion.matches,
       onSelect(target) {

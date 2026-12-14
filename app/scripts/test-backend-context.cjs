@@ -5,6 +5,7 @@ const path = require('node:path');
 const test = require('node:test');
 const vm = require('node:vm');
 const { createHash } = require('node:crypto');
+const { globeDirectory } = require('./build-graphiti.cjs');
 const { stageBackend } = require('./backend-context.cjs');
 const browserTest = require('./browser-test.cjs');
 const smokeGoSite = require('./smoke-go-site.cjs');
@@ -108,6 +109,9 @@ test('one homepage click loads the Pages Globe and only fetches its data from Go
       assert.deepEqual(documents, [`${pages}/prayer-globe/`]);
       assert.ok(assets.some((url) => url.startsWith(`${pages}/prayer-globe/render.js?`)));
       assert.ok(assets.some((url) => url.startsWith(`${pages}/prayer-globe/globe.css?`)));
+      assert.equal(await page.locator('html').getAttribute('data-globe-renderer'), 'graphiti');
+      assert.ok(assets.some((url) => url.startsWith(`${pages}/${globeDirectory}/adapter.js?v=`)));
+      assert.ok(assets.includes(`${pages}/${globeDirectory}/globe.js`));
       assert.ok(assets.every((url) => new URL(url).origin === pages));
       const api = await data;
       assert.equal(api.url(), `${apiBase}/api/v1/${release}/prayer-globe`);

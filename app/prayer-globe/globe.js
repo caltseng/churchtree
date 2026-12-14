@@ -152,11 +152,61 @@
     return from + ((((to - from + 180) % 360) + 360) % 360) - 180;
   }
 
+  function legacyGeometry(features, cities) {
+    const projectedRing = [];
+
+    return {
+      project,
+      traceFeature(feature, view, path) {
+        let any = false;
+        for (const polygon of feature.polygons) {
+          for (const ring of polygon) {
+            for (let i = 0; i < ring.length; i++) {
+              const [lon, lat] = ring[i];
+              rotate(lon, lat, view, (projectedRing[i] ??= []));
+            }
+            let started = false;
+            if (
+              !traceClippedRing(projectedRing, ring.length, (x, y) => {
+                if (started) path.lineTo(x, -y);
+                else path.moveTo(x, -y);
+                started = true;
+              })
+            )
+              continue;
+            any = true;
+            path.closePath();
+          }
+        }
+        return any;
+      },
+      targetAt(x, y, view, tolerance) {
+        let best = null;
+        let bestDistance = tolerance;
+        for (const city of cities) {
+          const p = project(city.longitude, city.latitude, view);
+          if (!p.visible) continue;
+          const distance = Math.hypot(p.x - x, p.y - y);
+          if (distance < bestDistance) {
+            best = { type: 'city', id: city.id };
+            bestDistance = distance;
+          }
+        }
+        if (best) return best;
+        const lonLat = invert(x, y, view);
+        if (!lonLat) return null;
+        const feature = featureAt(features, lonLat[0], lonLat[1]);
+        return feature ? { type: 'country', id: feature.id, name: feature.name } : null;
+      },
+    };
+  }
+
   function create(canvas, options) {
     const ctx = canvas.getContext('2d');
     const features = options.features;
     const covered = new Set(options.coveredFeatureIds);
     const cities = options.cities;
+    const geometry = options.geometry ?? legacyGeometry(features, cities);
     const view = { lambda: options.lambda ?? 20, phi: options.phi ?? 15, scale: 1 };
     let selectedFeature = null,
       selectedCity = null,
@@ -169,7 +219,6 @@
       palette,
       size = { width: 0, height: 0, radius: 0, cx: 0, cy: 0 };
     const pointers = new Map();
-    const projectedRing = [];
     let drag = null,
       pinch = null,
       moved = false;
@@ -209,33 +258,8 @@
 
     const radius = () => size.radius * view.scale;
     function screen(lon, lat) {
-      const p = project(lon, lat, view);
+      const p = geometry.project(lon, lat, view);
       return { x: size.cx + p.x * radius(), y: size.cy + p.y * radius(), visible: p.visible, z: p.z };
-    }
-
-    function tracePolygon(polygon) {
-      let any = false;
-      const r = radius();
-      for (const ring of polygon) {
-        for (let i = 0; i < ring.length; i++) {
-          const [lon, lat] = ring[i];
-          rotate(lon, lat, view, (projectedRing[i] ??= []));
-        }
-        let started = false;
-        if (
-          !traceClippedRing(projectedRing, ring.length, (x, y) => {
-            const sx = size.cx + x * r,
-              sy = size.cy - y * r;
-            if (started) ctx.lineTo(sx, sy);
-            else ctx.moveTo(sx, sy);
-            started = true;
-          })
-        )
-          continue;
-        any = true;
-        ctx.closePath();
-      }
-      return any;
     }
 
     function draw() {
@@ -270,11 +294,14 @@
         }
       }
       ctx.stroke();
+      const path = {
+        moveTo: (x, y) => ctx.moveTo(size.cx + x * r, size.cy + y * r),
+        lineTo: (x, y) => ctx.lineTo(size.cx + x * r, size.cy + y * r),
+        closePath: () => ctx.closePath(),
+      };
       for (const feature of features) {
         ctx.beginPath();
-        let any = false;
-        for (const polygon of feature.polygons) any = tracePolygon(polygon) || any;
-        if (!any) continue;
+        if (!geometry.traceFeature(feature, view, path)) continue;
         ctx.fillStyle = feature.id === selectedFeature ? c.selected : covered.has(feature.id) ? c.covered : c.land;
         ctx.fill('evenodd');
         ctx.strokeStyle = feature.id === hoverId ? c.text : c.border;
@@ -381,24 +408,9 @@
 
     function hit(clientX, clientY) {
       const rect = canvas.getBoundingClientRect();
-      const x = clientX - rect.left,
-        y = clientY - rect.top;
-      let best = null,
-        bestDistance = 14;
-      for (const city of cities) {
-        const p = screen(city.longitude, city.latitude);
-        if (!p.visible) continue;
-        const d = Math.hypot(p.x - x, p.y - y);
-        if (d < bestDistance) {
-          best = { type: 'city', id: city.id };
-          bestDistance = d;
-        }
-      }
-      if (best) return best;
-      const lonLat = invert((x - size.cx) / radius(), (y - size.cy) / radius(), view);
-      if (!lonLat) return null;
-      const feature = featureAt(features, lonLat[0], lonLat[1]);
-      return feature ? { type: 'country', id: feature.id, name: feature.name } : null;
+      const r = radius();
+      if (!r) return null;
+      return geometry.targetAt((clientX - rect.left - size.cx) / r, (clientY - rect.top - size.cy) / r, view, 14 / r);
     }
 
     function userInteracted() {
