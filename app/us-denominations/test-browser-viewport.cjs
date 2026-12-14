@@ -121,6 +121,8 @@ function viewportHelpers(page, content, size) {
 
 async function checkPieLayouts({ page, content, base, size, heading }) {
   await heading(data.records[rootId].label);
+  // With Graphiti blocked, the native pie arrives after the asynchronous load failure.
+  await content.locator('.pie-slice').first().waitFor();
   assert(await content.locator('.pie-slice').count(), 'Root pie has numeric affiliation slices');
   assert.equal(await content.locator('.chart-viewport').count(), 0, 'Pie replaces the pan/zoom bar chart');
   assert.match(await content.locator('.pie-help').textContent(), /Full circle: all U\.S\. adults\./);

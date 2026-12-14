@@ -33,8 +33,10 @@ publication allowlist is in [public-site boundary](../public-site-boundary.md).
 
 ### Graphiti rendering
 
-Every build compiles allowlisted timeline and pie modules from the exact Graphiti
-commit pinned in `app/scripts/build-graphiti.cjs`, which needs Node.js 24. Only
+Every build compiles allowlisted Graphiti modules from the exact commits pinned
+in `app/scripts/build-graphiti.cjs`, which needs Node.js 24. Lineage and bars
+are pinned separately so their adoption does not upgrade the existing timeline
+or pie modules. Only
 same-origin browser assets and the upstream MIT license and notices are published
 under `shared/graphiti/`. No upstream demo, test data, runtime service, or
 dependency is shipped. To reproduce, run `npm run build`, `npm run build:server`
@@ -47,10 +49,27 @@ are preserved, and slice colors match the host's source rows. Drill-down and
 detail actions use the host URL and history. Source locators stay in those rows
 and disclosures. Focusing a source row outlines its wedge and dims the others,
 including repeated-color wedges without callouts; forced colors retain the outline.
-Graphiti modules and styles load only when an affiliation chart needs them, without
+Pie modules and styles load only when an affiliation chart needs them, without
 delaying attendance, demographic, list or detail views. Asset failures or a
 four-second loading timeout render the native pie with a visible status message
 (a corrected-link message takes priority). Model errors are not disguised as load failures.
+
+Attendance and demographic comparisons use Graphiti's bar model and browser
+renderer on the explicit `[0, 100]` domain. Each record keeps its published text,
+independent denominator and row-level source disclosure in the accessible table.
+Threshold and withheld values are unplotted, never treated as zero. Static/no-JS
+and list views remain text tables. The former HTML bars run only after a bar
+module or stylesheet fails to load within four seconds.
+
+Compact lineage uses Graphiti's pure `layoutLineage` API by default, including
+the major-family overview, aggregates and collapsed origin-context connections.
+Ranks show order, not elapsed time; family lanes and gutter-routed connectors
+come from Graphiti. The host retains SVG binding, pan/zoom, keyboard activation
+and evidence/drill-down callbacks. The old D3 geometry is used only if the
+same-origin Graphiti module fails to load within four seconds. Invalid model
+data displays an explicit error instead of silently falling back. Run
+`node app/scripts/test-graphiti-comparisons.cjs` for desktop, phone and short
+landscape checks and screenshots under `.tmp/browser-check/`.
 
 Church History timelines keep the standard renderer by default. Open
 `/church-history/?timeline=graphiti` to opt into the Graphiti pilot. Use **Use the
@@ -64,8 +83,8 @@ IDs into the existing detail panel.
 | U.S. families/traditions affiliation pies | Graphiti pie (default) | None. List and evidence views remain HTML |
 | Church History vertical/horizontal timelines | D3, with opt-in Graphiti pilot | Graphiti `0cf1105d`: calendar ticks with BCE, sticky axis, lane titles and compact density. ChurchTree `c715360b` switches the default after it lands |
 | China, Cambodia, Thailand proportional timelines | D3 | Same as Church History (`0cf1105d`, `c715360b`). Era and text modes remain HTML |
-| Church History compact lineage, ancestry and major-branch overview | D3 | Graphiti has no chronological tree or ancestor layout (`2fa12c36`) |
-| U.S. attendance and demographic comparisons | Native HTML/CSS bars | Graphiti has no fixed zero-based quantitative bars (`2fa12c36`) |
+| Church History compact lineage, ancestry and major-branch overview | Graphiti lineage layout (default), host SVG interactions | None; prior D3 geometry is a load-failure fallback |
+| U.S. attendance and demographic comparisons | Graphiti bars (default) | None; native bars are a load-failure fallback |
 | Global-church chooser and historical size-evidence tables | Native HTML/SVG outlines and tables | Navigation and tabular evidence, not graph renderers |
 | Prayer Globe | Graphiti projection and hit testing (default), with ChurchTree's canvas and controls | Separately pinned Pages assets and [legacy rollback](../prayer-globe.md#renderer-rollback) |
 | 3D option | Unchanged | Out of scope; separate work item |

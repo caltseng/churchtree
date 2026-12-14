@@ -14,11 +14,15 @@
   const toggle = document.getElementById('list-toggle');
   const status = document.getElementById('route-status');
   const graphitiURL = new URL('../shared/graphiti/affiliation-pie.js', document.currentScript.src);
+  const graphitiBarsURL = new URL('../shared/graphiti/affiliation-bars.js', document.currentScript.src);
   const GRAPHITI_TIMEOUT_MS = 4000;
   // undefined until the first pie needs it; null once Graphiti failed or timed out (native pie fallback).
   let graphiti;
   let graphitiLoad;
   let pieControl;
+  let graphitiBars;
+  let barsLoad;
+  let barsControl;
   let rendererNote = '';
   // Only affiliation charts use Graphiti, and other routes never wait for it.
   function loadGraphiti() {
@@ -41,6 +45,27 @@
       },
     );
     return graphitiLoad;
+  }
+  function loadBars() {
+    barsLoad ||= Promise.race([
+      import(graphitiBarsURL).then(async (module) => {
+        await module.loadStyles();
+        return module;
+      }),
+      new Promise((resolve, reject) =>
+        setTimeout(() => reject(new Error('Graphiti bar assets timed out')), GRAPHITI_TIMEOUT_MS),
+      ),
+    ]).then(
+      (module) => {
+        graphitiBars = module;
+      },
+      (error) => {
+        graphitiBars = null;
+        console.error('Graphiti bar assets unavailable', error);
+        rendererNote = 'Graphiti is unavailable. Showing the fallback chart.';
+      },
+    );
+    return barsLoad;
   }
   const initial = view.readURL(data, location.search);
   let state = initial.state;
@@ -173,6 +198,20 @@
     highlight({ target: document.activeElement }, true);
   }
 
+  function mountComparison(chart) {
+    chart.removeAttribute('aria-busy');
+    try {
+      barsControl = graphitiBars.renderComparisonBars({ container: chart, data, state });
+    } catch (error) {
+      console.error('Graphiti comparison rendering failed', error);
+      const note = document.createElement('p');
+      note.setAttribute('role', 'alert');
+      note.textContent =
+        'The comparison chart could not be rendered. Published values and sources remain in the table.';
+      chart.prepend(note);
+    }
+  }
+
   function enhanceChart() {
     const chart = container.querySelector('.chart');
     if (!chart) {
@@ -246,6 +285,34 @@
         connect();
       }
       return;
+    }
+    if (state.format === 'chart' && graphitiBars !== null) {
+      if (graphitiBars) mountComparison(chart);
+      else {
+        const pending = renders;
+        chart.setAttribute('aria-busy', 'true');
+        loadBars().then(() => {
+          if (pending !== renders) return;
+          chart.removeAttribute('aria-busy');
+          if (graphitiBars) mountComparison(chart);
+          else {
+            const active = container.contains(document.activeElement) ? document.activeElement : null;
+            const row = active?.closest('[data-attendance], [data-demographic]');
+            saveChart();
+            render(null, false);
+            if (!status.textContent) status.textContent = rendererNote;
+            if (active?.id) document.getElementById(active.id)?.focus();
+            else if (row) {
+              const attr = row.hasAttribute('data-attendance') ? 'data-attendance' : 'data-demographic';
+              container
+                .querySelector(
+                  `[${attr}="${CSS.escape(row.getAttribute(attr))}"] summary, [${attr}="${CSS.escape(row.getAttribute(attr))}"] a`,
+                )
+                ?.focus();
+            }
+          }
+        });
+      }
     }
     const shell = document.createElement('div');
     shell.className = 'chart-shell';
@@ -401,7 +468,12 @@
     chartResize?.disconnect();
     pieControl?.destroy();
     pieControl = null;
-    container.innerHTML = view.renderView(data, state, { graphitiPie: graphiti !== null });
+    barsControl?.destroy();
+    barsControl = null;
+    container.innerHTML = view.renderView(data, state, {
+      graphitiPie: graphiti !== null,
+      graphitiBars: graphitiBars !== null,
+    });
     enhanceChart();
     const fill = pendingFill;
     pendingFill = null;

@@ -70,8 +70,8 @@ module.exports = async function browserTest(
       headless: true,
       ...options,
     });
-    // Keep renderer-specific legacy geometry/animation contracts exercised on the
-    // actual asset-failure path; test-graphiti covers the default Graphiti pie.
+    // Keep legacy geometry/animation contracts on the actual asset-failure path.
+    // Graphiti suites cover the default renderers.
     const testedBrowser = rendererFallback
       ? new Proxy(browser, {
           get(target, key) {
@@ -80,6 +80,7 @@ module.exports = async function browserTest(
                 const result = await target[key](...args);
                 const context = key === 'newPage' ? result.context() : result;
                 await context.route('**/shared/graphiti/affiliation-pie.js', (route) => route.abort());
+                await context.route('**/shared/graphiti/affiliation-bars.js', (route) => route.abort());
                 return result;
               };
             const value = Reflect.get(target, key);

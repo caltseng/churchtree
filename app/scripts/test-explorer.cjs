@@ -14,6 +14,7 @@ async function openFilters(page) {
 async function setView(page, value) {
   await openFilters(page);
   await page.locator('#layout').selectOption(value === 'lineage' ? 'lineage' : 'timeline');
+  if (value === 'lineage') await page.locator('#graph svg[data-renderer]').waitFor();
   if (value !== 'lineage')
     await page.getByRole('button', { name: value === 'horizontal' ? 'Horizontal' : 'Vertical', exact: true }).click();
 }
@@ -755,10 +756,16 @@ browserTest(
     await page.locator('#splitter').focus();
     await page.keyboard.press('ArrowLeft');
     assert((await page.locator('#details').evaluate((el) => el.clientWidth)) > before);
-    await page.waitForFunction(
-      () =>
-        document.querySelector('#graph svg').getBoundingClientRect().width <=
-        document.getElementById('graph').clientWidth,
+    // Graphiti assigns each ordered card its own column; the overview pans inside the graph pane.
+    assert(
+      await page.evaluate(() => {
+        const graph = document.getElementById('graph');
+        return (
+          graph.getBoundingClientRect().right <= innerWidth &&
+          graph.scrollWidth > graph.clientWidth &&
+          getComputedStyle(graph).overflowX !== 'visible'
+        );
+      }),
     );
     await page.screenshot({ path: path.join(output, 'review-desktop.png') });
     await setView(page, 'horizontal');
