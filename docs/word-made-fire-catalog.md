@@ -6,6 +6,10 @@ To sync with the Suno Bible playlist (add new recordings, remove absent ones),
 follow the [playlist refresh skill](../.agents/skills/word-made-fire-playlist-refresh/SKILL.md).
 For music and lyric videos, follow the
 [video production guide](word-made-fire-video-production.md).
+The [tracking matrix](word-made-fire-tracking.md) distinguishes playlist
+membership, website availability, finished previews, verified Instagram
+publication and retired history by recording UUID. It also names incomplete
+dependencies; an available video is not proof of a published Reel.
 
 ## New playlist recordings: song and preview
 
@@ -108,15 +112,18 @@ The viewer includes labeled play/pause, seek, mute and fullscreen controls.
 Browsing replaces and unloads the prior video without changing the audio queue.
 Closing returns focus to the original Watch control and never resumes audio.
 
-All eighteen recordings have 30-second passage/chorus previews with lyric
+The previously published recordings have 30-second passage/chorus previews with lyric
 captions, original-speed audio and digest-pinned public MP4s and posters.
-Nine previews now use distinct owner-selected filmed fire settings with wide,
-medium and close framing; the other nine entries are unchanged. No source
-footage is shared across any of the eighteen recordings. See the
+The 2026-12-13 revision changed nine previews to distinct owner-selected filmed
+fire settings with wide, medium and close framing; the other entries were
+unchanged. No source footage was shared across that revision's recordings. See the
 [replacement decision and footage provenance](word-made-fire-video-production.md#websitelocal-fire-replacement-decision-2026-12-13).
-The cinematic Worthy Is The Lamb
+The retired cinematic Worthy Is The Lamb
 (UUID ending `6746918205e1`) is distinct from the theatrical recording
-(`00b1ab22ca14`); each has its own preview. Death Swallowed Up now uses fire in
+(`00b1ab22ca14`); their independent preview assets remain retained. Cinematic
+left the complete Suno playlist on 2026-12-14 and is no longer active on the
+website; theatrical remains active. See the matrix for current availability
+and unfinished new recordings. Death Swallowed Up now uses fire in
 snow, explicitly replacing its website space-flight preview while retaining
 the exact 30-second audio excerpt starting at 23.8 seconds and its authored
 caption cues. Its full-song production is unchanged.

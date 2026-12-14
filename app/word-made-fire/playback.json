@@ -18,7 +18,8 @@
     "Only public playback copies belong in this bucket; not private masters.",
     "2026-12-04 refresh added 2 owner exports; their originals are recorded here and in the cloud manifest, not in the pinned 2026-12-01 receipt.",
     "2026-12-05 playlist sync removed a82c25d3-d734-40e0-8ad9-292a1f9b0668 (Shepherd with Justice), which left the playlist; its original export remains in the pinned receipt and the bucket object is retained for rollback.",
-    "2026-12-05 sync added 3 owner exports; their originals are recorded here and in the cloud manifest, not in the pinned 2026-12-01 receipt."
+    "2026-12-05 sync added 3 owner exports; their originals are recorded here and in the cloud manifest, not in the pinned 2026-12-01 receipt.",
+    "2026-12-14 complete playlist check removed Cinematic Lamb 801c5fd5-df0a-42be-a9ff-6746918205e1 from the active inventory; immutable media and tracking history remain retained."
   ],
   "songs": [
     {
@@ -200,18 +201,6 @@
         "channels": 2
       },
       "storageGeneration": "1796409814837458"
-    },
-    {
-      "sunoId": "801c5fd5-df0a-42be-a9ff-6746918205e1",
-      "originalTitle": "Worthy Is The Lamb",
-      "bytes": 4355227,
-      "sha256": "876f49a0b683fbda8f6a35b9db159927a483be47fce6c19cfde1e35af1201229",
-      "audio": {
-        "durationSeconds": 193.632,
-        "sampleRateHz": 48000,
-        "channels": 2
-      },
-      "storageGeneration": "1796511021390987"
     },
     {
       "sunoId": "19c05d47-42b7-481a-b38a-a26e930aa5aa",

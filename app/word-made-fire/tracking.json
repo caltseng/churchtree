@@ -1,0 +1,569 @@
+{
+  "schemaVersion": 1,
+  "playlist": {
+    "url": "https://suno.com/playlist/b184ad9d-0841-4a49-822f-9f94f06e2706",
+    "checkedAt": "2026-12-14T13:24:42.861Z",
+    "reportedTotal": 19,
+    "pages": [
+      {
+        "page": 0,
+        "count": 19,
+        "sha256": "5a8081360653726f4f9d2188dedcfeb4620506320fa87bdccf6ca4ede447aa3f"
+      }
+    ],
+    "corroboration": "Signed-out playlist page independently displayed 19 songs and both new recording links.",
+    "songIds": [
+      "a6d81126-f152-4f1b-b696-98999dac5cb4",
+      "6e4fce44-cb9c-4bff-a420-250524b25be3",
+      "9eb6a528-01e5-47fd-bae3-7a885e8c7c98",
+      "5e70d401-e4cc-4da5-9f53-d5d358fcf6d8",
+      "bffc0b2c-ddb7-4d76-8cac-952f179fa356",
+      "527af301-10cd-4c71-8ade-896a1f7068eb",
+      "f814a483-a16c-4887-a2a4-94ab11e40ed2",
+      "dfea823a-2f75-4aca-ad33-228c14ccadd8",
+      "12b65510-1346-47e6-8fab-801e06d13cc5",
+      "1b813699-bbee-42e4-a2df-17d3a44079cc",
+      "5068350d-0b33-43e5-9b1b-88154420d61d",
+      "2ff7e852-3ff0-45a6-a8ac-5e8ee726c12a",
+      "f65f0acc-6ee1-4070-b582-b0b10f24f531",
+      "86a5364c-c589-4a0e-8605-7eb83da0f205",
+      "63e55571-4e77-42ac-ac9c-00b1ab22ca14",
+      "19c05d47-42b7-481a-b38a-a26e930aa5aa",
+      "3bf84a69-c6e1-4c6b-8324-10f742bbbfab",
+      "0d2c3356-fc12-4119-93b7-841453923321",
+      "926d7fcf-8590-44f5-a639-89bf44c48953"
+    ]
+  },
+  "recordings": [
+    {
+      "songId": "a6d81126-f152-4f1b-b696-98999dac5cb4",
+      "title": "Death Swallowed Up",
+      "state": "active",
+      "blockers": [],
+      "reels": [
+        {
+          "permalink": "https://www.instagram.com/wordmadefire/reel/Dg4BjmTSLJO/",
+          "status": "published-verified",
+          "videoSha256": "856aa15879829a54c6902fd5d8ab2f4cb7b47aa89bc9dd194c14e292d13d71c7",
+          "videoUrl": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/a6d81126-f152-4f1b-b696-98999dac5cb4/visual-preview-30-856aa15879829a54.mp4?v=856aa15879829a54c6902fd5d8ab2f4cb7b47aa89bc9dd194c14e292d13d71c7",
+          "protected": true,
+          "evidence": {
+            "receiptSha256": "06b05c9aafcf730085480b8ad618f4f1179817c0bcac1185c9e4c28bcedbe954",
+            "locator": "instagram-publishing.json entries/a6d81126-f152-4f1b-b696-98999dac5cb4 status/captionStatus"
+          }
+        },
+        {
+          "permalink": "https://www.instagram.com/wordmadefire/reel/Dg6ZfwvSx-R/",
+          "status": "published-verified",
+          "videoSha256": "53c46514931aaa2e6c1ae0151510ae3398c6b055fb8fc60497cae3f38987aaf5",
+          "videoUrl": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/a6d81126-f152-4f1b-b696-98999dac5cb4/fire-preview-30-53c46514931aaa2e.mp4?v=53c46514931aaa2e6c1ae0151510ae3398c6b055fb8fc60497cae3f38987aaf5",
+          "posterSha256": "fcfde1fab5e49edc0a0c6779c4e0830aca97b4ee2d40291af33fff484d988ff7",
+          "evidence": {
+            "receiptSha256": "5394c2dd6109064ce21ffcb90e149e06c35a264924db98a00c0f7b3cfe85cc4c",
+            "locator": "instagram-fire-refresh.json entries/a6d81126-f152-4f1b-b696-98999dac5cb4/events/verified"
+          }
+        }
+      ],
+      "history": []
+    },
+    {
+      "songId": "6e4fce44-cb9c-4bff-a420-250524b25be3",
+      "title": "Heart of Flesh",
+      "state": "active",
+      "blockers": [],
+      "reels": [
+        {
+          "permalink": "https://www.instagram.com/wordmadefire/reel/Dg38kkJylPh/",
+          "status": "deleted-verified",
+          "videoSha256": "efc8c57f9513d754712b0f4e0ecfa034bf73c7fe84bc04c762e1efca407942e5",
+          "videoUrl": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/6e4fce44-cb9c-4bff-a420-250524b25be3/visual-preview-30-efc8c57f9513d754.mp4?v=efc8c57f9513d754712b0f4e0ecfa034bf73c7fe84bc04c762e1efca407942e5",
+          "evidence": {
+            "receiptSha256": "2a1a76cc5a18aa9e466376aab0ebf0be65a87555deb485f1d3c25de03de9872e",
+            "locator": "instagram-old-reel-removal.json entries/6e4fce44-cb9c-4bff-a420-250524b25be3/events/verified"
+          },
+          "publicationEvidence": {
+            "receiptSha256": "06b05c9aafcf730085480b8ad618f4f1179817c0bcac1185c9e4c28bcedbe954",
+            "locator": "instagram-publishing.json entries/6e4fce44-cb9c-4bff-a420-250524b25be3 status/captionStatus"
+          }
+        },
+        {
+          "permalink": "https://www.instagram.com/wordmadefire/reel/Dg6XMQjyuC3/",
+          "status": "published-verified",
+          "videoSha256": "ab1af47dc2d41219b5759a853d8c01912629ade0f2f58f03421833899a15f23c",
+          "videoUrl": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/6e4fce44-cb9c-4bff-a420-250524b25be3/fire-preview-30-ab1af47dc2d41219.mp4?v=ab1af47dc2d41219b5759a853d8c01912629ade0f2f58f03421833899a15f23c",
+          "posterSha256": "d0a71771a056584e822f1b68690929fec94336eadae2a7e602b1adc8cebc105d",
+          "evidence": {
+            "receiptSha256": "5394c2dd6109064ce21ffcb90e149e06c35a264924db98a00c0f7b3cfe85cc4c",
+            "locator": "instagram-fire-refresh.json entries/6e4fce44-cb9c-4bff-a420-250524b25be3/events/verified"
+          }
+        }
+      ],
+      "history": []
+    },
+    {
+      "songId": "9eb6a528-01e5-47fd-bae3-7a885e8c7c98",
+      "title": "Pure & Faultless",
+      "state": "active",
+      "blockers": [],
+      "reels": [
+        {
+          "permalink": "https://www.instagram.com/wordmadefire/reel/Dg3__5aSS1C/",
+          "status": "deleted-verified",
+          "videoSha256": "f842eb1c4b8ecae5693d0fe40d56ccf49f1b10254655140dbad97f8de52c2069",
+          "videoUrl": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/9eb6a528-01e5-47fd-bae3-7a885e8c7c98/visual-preview-30-f842eb1c4b8ecae5.mp4?v=f842eb1c4b8ecae5693d0fe40d56ccf49f1b10254655140dbad97f8de52c2069",
+          "evidence": {
+            "receiptSha256": "2a1a76cc5a18aa9e466376aab0ebf0be65a87555deb485f1d3c25de03de9872e",
+            "locator": "instagram-old-reel-removal.json entries/9eb6a528-01e5-47fd-bae3-7a885e8c7c98/events/verified"
+          },
+          "publicationEvidence": {
+            "receiptSha256": "06b05c9aafcf730085480b8ad618f4f1179817c0bcac1185c9e4c28bcedbe954",
+            "locator": "instagram-publishing.json entries/9eb6a528-01e5-47fd-bae3-7a885e8c7c98 status/captionStatus"
+          }
+        },
+        {
+          "permalink": "https://www.instagram.com/wordmadefire/reel/Dg6X8UVSPNX/",
+          "status": "published-verified",
+          "videoSha256": "fd8a3d83cbd8fe96457bea6480d28b8ce5b6b4ea2c22d8614c956b2bcd913a5a",
+          "videoUrl": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/9eb6a528-01e5-47fd-bae3-7a885e8c7c98/fire-preview-30-fd8a3d83cbd8fe96.mp4?v=fd8a3d83cbd8fe96457bea6480d28b8ce5b6b4ea2c22d8614c956b2bcd913a5a",
+          "posterSha256": "452efc5f00a644b86ee628f8fa8edb9197d9fe016f584b20192ad38fffc0cca3",
+          "evidence": {
+            "receiptSha256": "5394c2dd6109064ce21ffcb90e149e06c35a264924db98a00c0f7b3cfe85cc4c",
+            "locator": "instagram-fire-refresh.json entries/9eb6a528-01e5-47fd-bae3-7a885e8c7c98/events/verified"
+          }
+        }
+      ],
+      "history": []
+    },
+    {
+      "songId": "5e70d401-e4cc-4da5-9f53-d5d358fcf6d8",
+      "title": "Nothing Lacking",
+      "state": "active",
+      "blockers": [],
+      "reels": [
+        {
+          "permalink": "https://www.instagram.com/wordmadefire/reel/Dg3_R80SjPN/",
+          "status": "published-verified",
+          "videoSha256": "0187d7cb1e6a44a6ca0cd3b919548c7c9a5287f5433dde5244d48665ee12ec0d",
+          "videoUrl": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/5e70d401-e4cc-4da5-9f53-d5d358fcf6d8/visual-preview-30-0187d7cb1e6a44a6.mp4?v=0187d7cb1e6a44a6ca0cd3b919548c7c9a5287f5433dde5244d48665ee12ec0d",
+          "evidence": {
+            "receiptSha256": "06b05c9aafcf730085480b8ad618f4f1179817c0bcac1185c9e4c28bcedbe954",
+            "locator": "instagram-publishing.json entries/5e70d401-e4cc-4da5-9f53-d5d358fcf6d8 status/captionStatus"
+          }
+        }
+      ],
+      "history": []
+    },
+    {
+      "songId": "bffc0b2c-ddb7-4d76-8cac-952f179fa356",
+      "title": "Seek the Peace",
+      "state": "active",
+      "blockers": [],
+      "reels": [
+        {
+          "permalink": "https://www.instagram.com/wordmadefire/reel/Dg387QaSLmg/",
+          "status": "published-verified",
+          "videoSha256": "c76ad1926a137178de7fee3375c9cc446dab208f7f9266271fcbcd46fdd91c9d",
+          "videoUrl": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/bffc0b2c-ddb7-4d76-8cac-952f179fa356/visual-preview-30-c76ad1926a137178.mp4?v=c76ad1926a137178de7fee3375c9cc446dab208f7f9266271fcbcd46fdd91c9d",
+          "evidence": {
+            "receiptSha256": "06b05c9aafcf730085480b8ad618f4f1179817c0bcac1185c9e4c28bcedbe954",
+            "locator": "instagram-publishing.json entries/bffc0b2c-ddb7-4d76-8cac-952f179fa356 status/captionStatus"
+          }
+        }
+      ],
+      "history": []
+    },
+    {
+      "songId": "527af301-10cd-4c71-8ade-896a1f7068eb",
+      "title": "I Am Making Everything New",
+      "state": "active",
+      "blockers": [],
+      "reels": [
+        {
+          "permalink": "https://www.instagram.com/wordmadefire/reel/Dg3_j4yS_Qa/",
+          "status": "published-verified",
+          "videoSha256": "6afaaad060ca975db69375fa6af4b254ca8e6e9292c28911e835b7a9c31dcf03",
+          "videoUrl": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/527af301-10cd-4c71-8ade-896a1f7068eb/visual-preview-30-6afaaad060ca975d.mp4?v=6afaaad060ca975db69375fa6af4b254ca8e6e9292c28911e835b7a9c31dcf03",
+          "evidence": {
+            "receiptSha256": "06b05c9aafcf730085480b8ad618f4f1179817c0bcac1185c9e4c28bcedbe954",
+            "locator": "instagram-publishing.json entries/527af301-10cd-4c71-8ade-896a1f7068eb status/captionStatus"
+          }
+        }
+      ],
+      "history": []
+    },
+    {
+      "songId": "f814a483-a16c-4887-a2a4-94ab11e40ed2",
+      "title": "Tomorrow's Wonders",
+      "state": "active",
+      "blockers": [],
+      "reels": [
+        {
+          "permalink": "https://www.instagram.com/wordmadefire/reel/Dg4AHnzy2qG/",
+          "status": "deleted-verified",
+          "videoSha256": "0fa3de2c01b9ccc0d857b8e34fa6369d182acf98aa1b0c62a3c07be83d4a7f88",
+          "videoUrl": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/f814a483-a16c-4887-a2a4-94ab11e40ed2/visual-preview-30-0fa3de2c01b9ccc0.mp4?v=0fa3de2c01b9ccc0d857b8e34fa6369d182acf98aa1b0c62a3c07be83d4a7f88",
+          "evidence": {
+            "receiptSha256": "2a1a76cc5a18aa9e466376aab0ebf0be65a87555deb485f1d3c25de03de9872e",
+            "locator": "instagram-old-reel-removal.json entries/f814a483-a16c-4887-a2a4-94ab11e40ed2/events/verified"
+          },
+          "publicationEvidence": {
+            "receiptSha256": "06b05c9aafcf730085480b8ad618f4f1179817c0bcac1185c9e4c28bcedbe954",
+            "locator": "instagram-publishing.json entries/f814a483-a16c-4887-a2a4-94ab11e40ed2 status/captionStatus"
+          }
+        },
+        {
+          "permalink": "https://www.instagram.com/wordmadefire/reel/Dg6YMPiS5bl/",
+          "status": "published-verified",
+          "videoSha256": "cee3734d781deffbc28486ad4d83f2eb3fd260cdb7e670746bb16d6af5464c28",
+          "videoUrl": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/f814a483-a16c-4887-a2a4-94ab11e40ed2/fire-preview-30-cee3734d781deffb.mp4?v=cee3734d781deffbc28486ad4d83f2eb3fd260cdb7e670746bb16d6af5464c28",
+          "posterSha256": "f869451cc93e5b380798213de63627ac53fdb12b13e07dd136ef3f97e4f2e5f3",
+          "evidence": {
+            "receiptSha256": "5394c2dd6109064ce21ffcb90e149e06c35a264924db98a00c0f7b3cfe85cc4c",
+            "locator": "instagram-fire-refresh.json entries/f814a483-a16c-4887-a2a4-94ab11e40ed2/events/verified"
+          }
+        }
+      ],
+      "history": []
+    },
+    {
+      "songId": "dfea823a-2f75-4aca-ad33-228c14ccadd8",
+      "title": "Sow in Peace",
+      "state": "active",
+      "blockers": [],
+      "reels": [
+        {
+          "permalink": "https://www.instagram.com/wordmadefire/reel/Dg3-sgOyrhe/",
+          "status": "published-verified",
+          "videoSha256": "e73bfd41a557f51689b2c03e24cffe6fba9e18af0fa06a2d8fd5216620f23ee8",
+          "videoUrl": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/dfea823a-2f75-4aca-ad33-228c14ccadd8/visual-preview-30-e73bfd41a557f516.mp4?v=e73bfd41a557f51689b2c03e24cffe6fba9e18af0fa06a2d8fd5216620f23ee8",
+          "evidence": {
+            "receiptSha256": "06b05c9aafcf730085480b8ad618f4f1179817c0bcac1185c9e4c28bcedbe954",
+            "locator": "instagram-publishing.json entries/dfea823a-2f75-4aca-ad33-228c14ccadd8 status/captionStatus"
+          }
+        }
+      ],
+      "history": []
+    },
+    {
+      "songId": "12b65510-1346-47e6-8fab-801e06d13cc5",
+      "title": "I Will Be Their Possession",
+      "state": "active",
+      "blockers": [],
+      "reels": [
+        {
+          "permalink": "https://www.instagram.com/wordmadefire/reel/Dg4AR7rSIXm/",
+          "status": "deleted-verified",
+          "videoSha256": "dce2d55bda2e73b5322db587a3417dd590a7070ae42b73a8b43c8d064e50cc59",
+          "videoUrl": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/12b65510-1346-47e6-8fab-801e06d13cc5/visual-preview-30-dce2d55bda2e73b5.mp4?v=dce2d55bda2e73b5322db587a3417dd590a7070ae42b73a8b43c8d064e50cc59",
+          "evidence": {
+            "receiptSha256": "2a1a76cc5a18aa9e466376aab0ebf0be65a87555deb485f1d3c25de03de9872e",
+            "locator": "instagram-old-reel-removal.json entries/12b65510-1346-47e6-8fab-801e06d13cc5/events/verified"
+          },
+          "publicationEvidence": {
+            "receiptSha256": "06b05c9aafcf730085480b8ad618f4f1179817c0bcac1185c9e4c28bcedbe954",
+            "locator": "instagram-publishing.json entries/12b65510-1346-47e6-8fab-801e06d13cc5 status/captionStatus"
+          }
+        },
+        {
+          "permalink": "https://www.instagram.com/wordmadefire/reel/Dg6Ycp7SHQV/",
+          "status": "published-verified",
+          "videoSha256": "cd8e713959eaaa094df4eb4b7a76afd1f0f0e4d753e229ada3d3ce244d16c962",
+          "videoUrl": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/12b65510-1346-47e6-8fab-801e06d13cc5/fire-preview-30-cd8e713959eaaa09.mp4?v=cd8e713959eaaa094df4eb4b7a76afd1f0f0e4d753e229ada3d3ce244d16c962",
+          "posterSha256": "8e29e63efc17d0a318d29631dedc7888ed412d0eda545775e19e51fc81cb7ab9",
+          "evidence": {
+            "receiptSha256": "5394c2dd6109064ce21ffcb90e149e06c35a264924db98a00c0f7b3cfe85cc4c",
+            "locator": "instagram-fire-refresh.json entries/12b65510-1346-47e6-8fab-801e06d13cc5/events/verified"
+          }
+        }
+      ],
+      "history": []
+    },
+    {
+      "songId": "1b813699-bbee-42e4-a2df-17d3a44079cc",
+      "title": "Glory of God",
+      "state": "active",
+      "blockers": [],
+      "reels": [
+        {
+          "permalink": "https://www.instagram.com/wordmadefire/reel/Dg4AbPTyCrD/",
+          "status": "deleted-verified",
+          "videoSha256": "3115462231c61385450cc22a189f3f71e894dacfcb08d0647198cc85db4c4cf7",
+          "videoUrl": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/1b813699-bbee-42e4-a2df-17d3a44079cc/visual-preview-30-3115462231c61385.mp4?v=3115462231c61385450cc22a189f3f71e894dacfcb08d0647198cc85db4c4cf7",
+          "evidence": {
+            "receiptSha256": "2a1a76cc5a18aa9e466376aab0ebf0be65a87555deb485f1d3c25de03de9872e",
+            "locator": "instagram-old-reel-removal.json entries/1b813699-bbee-42e4-a2df-17d3a44079cc/events/verified"
+          },
+          "publicationEvidence": {
+            "receiptSha256": "06b05c9aafcf730085480b8ad618f4f1179817c0bcac1185c9e4c28bcedbe954",
+            "locator": "instagram-publishing.json entries/1b813699-bbee-42e4-a2df-17d3a44079cc status/captionStatus"
+          }
+        },
+        {
+          "permalink": "https://www.instagram.com/wordmadefire/reel/Dg6Yyi4SuA2/",
+          "status": "published-verified",
+          "videoSha256": "a64455d938293854c82ca68849293ac558f518ef5d1cc96659530020ae299e5f",
+          "videoUrl": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/1b813699-bbee-42e4-a2df-17d3a44079cc/fire-preview-30-a64455d938293854.mp4?v=a64455d938293854c82ca68849293ac558f518ef5d1cc96659530020ae299e5f",
+          "posterSha256": "18550baf37e8381885e4135cf99570456c4ed76cfef7320e1aae2ca1768aaad4",
+          "evidence": {
+            "receiptSha256": "5394c2dd6109064ce21ffcb90e149e06c35a264924db98a00c0f7b3cfe85cc4c",
+            "locator": "instagram-fire-refresh.json entries/1b813699-bbee-42e4-a2df-17d3a44079cc/events/verified"
+          }
+        }
+      ],
+      "history": []
+    },
+    {
+      "songId": "5068350d-0b33-43e5-9b1b-88154420d61d",
+      "title": "My Grace is Sufficient (Golden-Poppy)",
+      "state": "active",
+      "blockers": [],
+      "reels": [
+        {
+          "permalink": "https://www.instagram.com/wordmadefire/reel/Dg4AlM_SXWu/",
+          "status": "published-verified",
+          "videoSha256": "22e84e1810b28d2734188775e3adf987c869b305886dbfa4cfcdc4ce2a8a19d1",
+          "videoUrl": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/5068350d-0b33-43e5-9b1b-88154420d61d/visual-preview-30-22e84e1810b28d27.mp4?v=22e84e1810b28d2734188775e3adf987c869b305886dbfa4cfcdc4ce2a8a19d1",
+          "evidence": {
+            "receiptSha256": "06b05c9aafcf730085480b8ad618f4f1179817c0bcac1185c9e4c28bcedbe954",
+            "locator": "instagram-publishing.json entries/5068350d-0b33-43e5-9b1b-88154420d61d status/captionStatus"
+          }
+        }
+      ],
+      "history": []
+    },
+    {
+      "songId": "2ff7e852-3ff0-45a6-a8ac-5e8ee726c12a",
+      "title": "Shepherd (Extended)",
+      "state": "active",
+      "blockers": [],
+      "reels": [
+        {
+          "permalink": "https://www.instagram.com/wordmadefire/reel/Dg4Aug5SRrR/",
+          "status": "published-verified",
+          "videoSha256": "7fe75fc57cd34e79e03102fa268ef45dbdc0be90999c91a07d1f51ae86dbcef8",
+          "videoUrl": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/2ff7e852-3ff0-45a6-a8ac-5e8ee726c12a/visual-preview-30-7fe75fc57cd34e79.mp4?v=7fe75fc57cd34e79e03102fa268ef45dbdc0be90999c91a07d1f51ae86dbcef8",
+          "evidence": {
+            "receiptSha256": "06b05c9aafcf730085480b8ad618f4f1179817c0bcac1185c9e4c28bcedbe954",
+            "locator": "instagram-publishing.json entries/2ff7e852-3ff0-45a6-a8ac-5e8ee726c12a status/captionStatus"
+          }
+        }
+      ],
+      "history": []
+    },
+    {
+      "songId": "f65f0acc-6ee1-4070-b582-b0b10f24f531",
+      "title": "Take Up Your Cross",
+      "state": "active",
+      "blockers": [],
+      "reels": [
+        {
+          "permalink": "https://www.instagram.com/wordmadefire/reel/Dg4A1ODS3To/",
+          "status": "published-verified",
+          "videoSha256": "8a6f19166a3892f103a317a104968abf5056f85c47dc3ab7fa10163a36cba8df",
+          "videoUrl": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/f65f0acc-6ee1-4070-b582-b0b10f24f531/visual-preview-30-8a6f19166a3892f1.mp4?v=8a6f19166a3892f103a317a104968abf5056f85c47dc3ab7fa10163a36cba8df",
+          "evidence": {
+            "receiptSha256": "06b05c9aafcf730085480b8ad618f4f1179817c0bcac1185c9e4c28bcedbe954",
+            "locator": "instagram-publishing.json entries/f65f0acc-6ee1-4070-b582-b0b10f24f531 status/captionStatus"
+          }
+        }
+      ],
+      "history": []
+    },
+    {
+      "songId": "86a5364c-c589-4a0e-8605-7eb83da0f205",
+      "title": "The Prayer of a Righteous",
+      "state": "active",
+      "blockers": [],
+      "reels": [
+        {
+          "permalink": "https://www.instagram.com/wordmadefire/reel/Dg4A-w3SJTa/",
+          "status": "deleted-verified",
+          "videoSha256": "1b4969480c83c5a9d8c6bd416921da51e3636a78edd3354e8aa34f36462b3974",
+          "videoUrl": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/86a5364c-c589-4a0e-8605-7eb83da0f205/visual-preview-30-1b4969480c83c5a9.mp4?v=1b4969480c83c5a9d8c6bd416921da51e3636a78edd3354e8aa34f36462b3974",
+          "evidence": {
+            "receiptSha256": "2a1a76cc5a18aa9e466376aab0ebf0be65a87555deb485f1d3c25de03de9872e",
+            "locator": "instagram-old-reel-removal.json entries/86a5364c-c589-4a0e-8605-7eb83da0f205/events/verified"
+          },
+          "publicationEvidence": {
+            "receiptSha256": "06b05c9aafcf730085480b8ad618f4f1179817c0bcac1185c9e4c28bcedbe954",
+            "locator": "instagram-publishing.json entries/86a5364c-c589-4a0e-8605-7eb83da0f205 status/captionStatus"
+          }
+        },
+        {
+          "permalink": "https://www.instagram.com/wordmadefire/reel/Dg6ZEn-yLuQ/",
+          "status": "published-verified",
+          "videoSha256": "11959f45ecf78159874d00f6b225629e8e08c4c3a1b57c368bed655a755d7eaa",
+          "videoUrl": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/86a5364c-c589-4a0e-8605-7eb83da0f205/fire-preview-30-11959f45ecf78159.mp4?v=11959f45ecf78159874d00f6b225629e8e08c4c3a1b57c368bed655a755d7eaa",
+          "posterSha256": "5b1a9f94c0689b87c0e3bff0803a9deafc1b174eae4689a8f811fa5ab7a6c2f8",
+          "evidence": {
+            "receiptSha256": "5394c2dd6109064ce21ffcb90e149e06c35a264924db98a00c0f7b3cfe85cc4c",
+            "locator": "instagram-fire-refresh.json entries/86a5364c-c589-4a0e-8605-7eb83da0f205/events/verified"
+          }
+        }
+      ],
+      "history": []
+    },
+    {
+      "songId": "63e55571-4e77-42ac-ac9c-00b1ab22ca14",
+      "title": "Worthy Is the Lamb",
+      "state": "active",
+      "blockers": [],
+      "reels": [
+        {
+          "permalink": "https://www.instagram.com/wordmadefire/reel/Dg3_3v6SKjg/",
+          "status": "deleted-verified",
+          "videoSha256": "11d036de0d6358bd98b8ef93c648fd298a59b645b958dadeed7fe001b055ff5d",
+          "videoUrl": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/63e55571-4e77-42ac-ac9c-00b1ab22ca14/visual-preview-30-11d036de0d6358bd.mp4?v=11d036de0d6358bd98b8ef93c648fd298a59b645b958dadeed7fe001b055ff5d",
+          "evidence": {
+            "receiptSha256": "2a1a76cc5a18aa9e466376aab0ebf0be65a87555deb485f1d3c25de03de9872e",
+            "locator": "instagram-old-reel-removal.json entries/63e55571-4e77-42ac-ac9c-00b1ab22ca14/events/verified"
+          },
+          "publicationEvidence": {
+            "receiptSha256": "06b05c9aafcf730085480b8ad618f4f1179817c0bcac1185c9e4c28bcedbe954",
+            "locator": "instagram-publishing.json entries/63e55571-4e77-42ac-ac9c-00b1ab22ca14 status/captionStatus"
+          }
+        },
+        {
+          "permalink": "https://www.instagram.com/wordmadefire/reel/Dg6XoIuSb--/",
+          "status": "published-verified",
+          "videoSha256": "dbce918ee3621f1b0d5889a248452daca2efc0ac2f70e4d1c9b85df979f4f9d8",
+          "videoUrl": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/63e55571-4e77-42ac-ac9c-00b1ab22ca14/fire-preview-30-dbce918ee3621f1b.mp4?v=dbce918ee3621f1b0d5889a248452daca2efc0ac2f70e4d1c9b85df979f4f9d8",
+          "posterSha256": "df176a8a412d275136a6638c1c2c0acc5bcc485b9e17f114d32c3fe0a527087c",
+          "evidence": {
+            "receiptSha256": "5394c2dd6109064ce21ffcb90e149e06c35a264924db98a00c0f7b3cfe85cc4c",
+            "locator": "instagram-fire-refresh.json entries/63e55571-4e77-42ac-ac9c-00b1ab22ca14/events/verified"
+          }
+        }
+      ],
+      "history": []
+    },
+    {
+      "songId": "801c5fd5-df0a-42be-a9ff-6746918205e1",
+      "title": "Worthy Is The Lamb (Cinematic)",
+      "state": "retired",
+      "blockers": [
+        "Separate Instagram retirement decision pending; updated Cinematic Lamb Reel remains published."
+      ],
+      "reels": [
+        {
+          "permalink": "https://www.instagram.com/wordmadefire/reel/Dg4BI9-S3Uz/",
+          "status": "deleted-verified",
+          "videoSha256": "f30521ade2ab12b653d4fda0dbe4b706325fd8413173ec57258d02d6fa914736",
+          "videoUrl": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/801c5fd5-df0a-42be-a9ff-6746918205e1/visual-preview-30-f30521ade2ab12b6.mp4?v=f30521ade2ab12b653d4fda0dbe4b706325fd8413173ec57258d02d6fa914736",
+          "evidence": {
+            "receiptSha256": "2a1a76cc5a18aa9e466376aab0ebf0be65a87555deb485f1d3c25de03de9872e",
+            "locator": "instagram-old-reel-removal.json entries/801c5fd5-df0a-42be-a9ff-6746918205e1/events/verified"
+          },
+          "publicationEvidence": {
+            "receiptSha256": "06b05c9aafcf730085480b8ad618f4f1179817c0bcac1185c9e4c28bcedbe954",
+            "locator": "instagram-publishing.json entries/801c5fd5-df0a-42be-a9ff-6746918205e1 status/captionStatus"
+          }
+        },
+        {
+          "permalink": "https://www.instagram.com/wordmadefire/reel/Dg6ZSO1yGkW/",
+          "status": "published-verified",
+          "videoSha256": "cd3b4c48a646be1b4a7aa482e05ec80db2d7ac06795618c1c5ae4b7be300972c",
+          "videoUrl": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/801c5fd5-df0a-42be-a9ff-6746918205e1/fire-preview-30-cd3b4c48a646be1b.mp4?v=cd3b4c48a646be1b4a7aa482e05ec80db2d7ac06795618c1c5ae4b7be300972c",
+          "posterSha256": "bf869bed22f0665edcf6478b0ca0c7331f17e991be19b73652f5cb816f471c58",
+          "evidence": {
+            "receiptSha256": "5394c2dd6109064ce21ffcb90e149e06c35a264924db98a00c0f7b3cfe85cc4c",
+            "locator": "instagram-fire-refresh.json entries/801c5fd5-df0a-42be-a9ff-6746918205e1/events/verified"
+          }
+        }
+      ],
+      "history": [
+        "Removed from complete Suno playlist 2026-12-14. Immutable audio/video/poster retained. Existing Reel preserved pending a separate social decision."
+      ],
+      "retained": {
+        "audioUrl": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/801c5fd5-df0a-42be-a9ff-6746918205e1/audio.mp3?v=ab0b915e826ba9c0e7f822b75077dddc71d036bef9d533b3703b7532a03da9e3",
+        "audioGeneration": "1796511022575110",
+        "video": {
+          "songId": "801c5fd5-df0a-42be-a9ff-6746918205e1",
+          "kind": "preview",
+          "src": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/801c5fd5-df0a-42be-a9ff-6746918205e1/fire-preview-30-cd3b4c48a646be1b.mp4?v=cd3b4c48a646be1b4a7aa482e05ec80db2d7ac06795618c1c5ae4b7be300972c",
+          "poster": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/801c5fd5-df0a-42be-a9ff-6746918205e1/fire-preview-30-bf869bed22f0665e.jpg?v=bf869bed22f0665edcf6478b0ca0c7331f17e991be19b73652f5cb816f471c58",
+          "durationSeconds": 30,
+          "width": 1080,
+          "height": 1920,
+          "sourceAudioStartSeconds": 53.6,
+          "credit": "Footage by K / Pexels.",
+          "reviewNotes": "The Cinematic recording's complete Lamb-who-was-slain chorus, its power/wealth/wisdom/strength/honor/glory/praise declaration, and the resolving worthiness refrains. Focused small.en locates the first two choruses and virtue list; base.en independently supports the list's word anchors. Medium.en corroborates the final two worthiness refrains while failing to recover the earlier dense passage, so it is partial supporting evidence, not an all-words pass. Rejected small.en's final stalled-attention duplicate. Restored authored wording from phonetic errors; sustained-note releases remain approximate. Automated phrase alignment, not an ear-verified or sample-perfect karaoke review. Wood fire beside flowing water in a shaded forest; background slowed to 0.85x. Existing original-speed audio packets, timestamps and authored animated cues retained unchanged.",
+          "sourceUrl": "https://www.pexels.com/video/campfire-by-a-tranquil-forest-stream-31236187/",
+          "licenseUrl": "https://www.pexels.com/license/"
+        }
+      }
+    },
+    {
+      "songId": "19c05d47-42b7-481a-b38a-a26e930aa5aa",
+      "title": "Rooted and Built Up in Him",
+      "state": "active",
+      "blockers": [],
+      "reels": [
+        {
+          "permalink": "https://www.instagram.com/wordmadefire/reel/Dg4BRlFSt6_/",
+          "status": "published-verified",
+          "videoSha256": "e29bbec581a2ac7c0d3c40f180528e0e04c2d2073c8896ef05e76ed6596a5f62",
+          "videoUrl": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/19c05d47-42b7-481a-b38a-a26e930aa5aa/visual-preview-30-e29bbec581a2ac7c.mp4?v=e29bbec581a2ac7c0d3c40f180528e0e04c2d2073c8896ef05e76ed6596a5f62",
+          "evidence": {
+            "receiptSha256": "06b05c9aafcf730085480b8ad618f4f1179817c0bcac1185c9e4c28bcedbe954",
+            "locator": "instagram-publishing.json entries/19c05d47-42b7-481a-b38a-a26e930aa5aa status/captionStatus"
+          }
+        }
+      ],
+      "history": []
+    },
+    {
+      "songId": "3bf84a69-c6e1-4c6b-8324-10f742bbbfab",
+      "title": "Deuteronomy 31",
+      "state": "active",
+      "blockers": [],
+      "reels": [
+        {
+          "permalink": "https://www.instagram.com/wordmadefire/reel/Dg4BaTjS-zP/",
+          "status": "published-verified",
+          "videoSha256": "2884e6dac3a7a87ca2e7d85a5be5d33adf6006e3342dd4d5d9e1ed5cc7f0b6a7",
+          "videoUrl": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/3bf84a69-c6e1-4c6b-8324-10f742bbbfab/visual-preview-30-2884e6dac3a7a87c.mp4?v=2884e6dac3a7a87ca2e7d85a5be5d33adf6006e3342dd4d5d9e1ed5cc7f0b6a7",
+          "evidence": {
+            "receiptSha256": "06b05c9aafcf730085480b8ad618f4f1179817c0bcac1185c9e4c28bcedbe954",
+            "locator": "instagram-publishing.json entries/3bf84a69-c6e1-4c6b-8324-10f742bbbfab status/captionStatus"
+          }
+        }
+      ],
+      "history": []
+    },
+    {
+      "songId": "0d2c3356-fc12-4119-93b7-841453923321",
+      "title": "Out of Darkness",
+      "state": "blocked",
+      "blockers": [
+        "Owner-authenticated MP3 export required; tagged delivery and finished 30-second scenic/lyric preview pending. Instagram waits for verified final video and publication receipt."
+      ],
+      "reels": [],
+      "history": []
+    },
+    {
+      "songId": "926d7fcf-8590-44f5-a639-89bf44c48953",
+      "title": "I Want to Know Christ",
+      "state": "blocked",
+      "blockers": [
+        "Owner-authenticated MP3 export required; tagged delivery and finished 30-second scenic/lyric preview pending. Instagram waits for verified final video and publication receipt."
+      ],
+      "reels": [],
+      "history": []
+    },
+    {
+      "songId": "a82c25d3-d734-40e0-8ad9-292a1f9b0668",
+      "title": "Shepherd with Justice",
+      "state": "retired",
+      "blockers": [],
+      "reels": [],
+      "retained": {
+        "audioUrl": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/a82c25d3-d734-40e0-8ad9-292a1f9b0668/audio.mp3",
+        "audioGeneration": "1796221727863277"
+      },
+      "history": [
+        "Removed from playlist and website 2026-12-05; audio object retained. No Instagram publication receipt known."
+      ]
+    }
+  ]
+}

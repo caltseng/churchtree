@@ -8,10 +8,10 @@
   "candidateManifestSha256": "da6e3a413b9fb4a0658750f2683bfa3de8efe08d9889662b1e38e7f96e4667a7",
   "publishedManifest": {
     "url": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/manifest.json",
-    "generation": "1796511028078738",
-    "sha256": "2cc715718fa8e7008661cbac40d38e3eccf238bc89bc912c8464e65d5e23e07a",
-    "bytes": 71807,
-    "verifiedAt": "2026-12-05T22:50:28Z"
+    "generation": "1797255389327672",
+    "sha256": "07e618f65848a9e222f071f82689ef082a677dd378a8df001d1e6a9b9f4b5a3d",
+    "bytes": 68083,
+    "verifiedAt": "2026-12-14T13:36:29.689Z"
   },
   "preparation": {
     "tool": "Mutagen 1.47.0",
@@ -907,65 +907,6 @@
       }
     },
     {
-      "sunoId": "801c5fd5-df0a-42be-a9ff-6746918205e1",
-      "title": "Worthy Is The Lamb",
-      "sha256": "ab0b915e826ba9c0e7f822b75077dddc71d036bef9d533b3703b7532a03da9e3",
-      "bytes": 4359417,
-      "storageGeneration": "1796511022575110",
-      "sourceExport": {
-        "sha256": "876f49a0b683fbda8f6a35b9db159927a483be47fce6c19cfde1e35af1201229",
-        "bytes": 4355227,
-        "storageGeneration": "1796511021390987"
-      },
-      "metadata": {
-        "title": "Worthy Is The Lamb",
-        "artist": "Word Made Fire",
-        "album": "Word Made Fire",
-        "albumArtist": "Word Made Fire",
-        "albumArtistCompatibility": "TPE2 and TXXX:ALBUMARTIST",
-        "id3Version": "2.4"
-      },
-      "audio": {
-        "sha256": "aaf53c942a7fafcffa14cab87ebe1a1471691a516ad680b20e8c7f9a03e99913",
-        "bytes": 4327728,
-        "durationSeconds": 193.632,
-        "sampleRateHz": 48000,
-        "channels": 2,
-        "byteExactAfterId3": true
-      },
-      "artwork": {
-        "action": "preserved",
-        "originalEmbeddedSha256": "c7401a58a43cd0e0b5dd3642443b3b8413a0cb38ac5a14f257746776431a82d6",
-        "deliveryEmbeddedSha256": "c7401a58a43cd0e0b5dd3642443b3b8413a0cb38ac5a14f257746776431a82d6",
-        "approvedSiteSha256": "35c9be0b8abeabb6dd4ff2bd4fa3b8813fd484610541d236863cc990b0072b48",
-        "approvedSourceUrl": "https://cdn2.suno.ai/image_large_801c5fd5-df0a-42be-a9ff-6746918205e1.jpeg"
-      },
-      "verification": {
-        "verifiedAt": "2026-12-05T22:50:23Z",
-        "anonymousGetStatus": 200,
-        "contentType": "audio/mpeg",
-        "cacheControl": "public,max-age=3600",
-        "ranges": [
-          {
-            "status": 206,
-            "contentRange": "bytes 0-1023/4359417"
-          },
-          {
-            "status": 206,
-            "contentRange": "bytes 2179708-2180731/4359417"
-          }
-        ],
-        "externalTagReader": "Windows media property handler",
-        "nativeDuration100ns": 1936320000,
-        "browser": {
-          "durationSeconds": 193.6,
-          "seekedToSeconds": 96.8,
-          "mutedPlaybackAdvanced": true,
-          "verifiedAt": "2026-12-05T22:55:36.132Z"
-        }
-      }
-    },
-    {
       "sunoId": "19c05d47-42b7-481a-b38a-a26e930aa5aa",
       "title": "Rooted and Built Up in Him",
       "sha256": "751cd4bc96dae9dacb6982b0d7980f0ba5fd5d88d80adc99ca8733b147df6c3e",
@@ -1108,6 +1049,31 @@
     }
   ],
   "removals": [
+    {
+      "revision": "playlist-sync-20261214",
+      "sunoIds": [
+        "801c5fd5-df0a-42be-a9ff-6746918205e1"
+      ],
+      "reason": "Cinematic Lamb absent from complete Suno playlist listing (19 unique UUIDs); theatrical Lamb and Death Swallowed Up retained. Two additions remain blocked pending owner exports and finished previews; see tracking.json.",
+      "playlistCheckedAt": "2026-12-14T13:24:42.861Z",
+      "retainedObjects": [
+        {
+          "name": "songs/801c5fd5-df0a-42be-a9ff-6746918205e1/audio.mp3",
+          "generation": "1796511022575110",
+          "bytes": 4359417
+        },
+        {
+          "name": "songs/801c5fd5-df0a-42be-a9ff-6746918205e1/fire-preview-30-cd3b4c48a646be1b.mp4",
+          "generation": "1797190512109031",
+          "bytes": 21944695
+        },
+        {
+          "name": "songs/801c5fd5-df0a-42be-a9ff-6746918205e1/fire-preview-30-bf869bed22f0665e.jpg",
+          "generation": "1797190513248064",
+          "bytes": 102266
+        }
+      ]
+    },
     {
       "revision": "playlist-sync-20261205",
       "sunoIds": [

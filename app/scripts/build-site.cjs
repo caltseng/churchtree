@@ -10,6 +10,7 @@ const config = readJSON(path.join(repo, 'site.config.json'));
 for (const script of [
   'app/home/build-home.cjs',
   'app/word-made-fire/build.cjs',
+  'app/word-made-fire/tracking.cjs',
   'app/us-denominations/build.cjs',
   'app/country-history/build.cjs',
   'app/prayer-globe/build.cjs',
