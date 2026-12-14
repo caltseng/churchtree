@@ -1,4 +1,4 @@
-(async () => {
+(() => {
   'use strict';
   const data = window.US_AFFILIATION_DATA;
   const view = window.USAffiliationView;
@@ -13,16 +13,34 @@
   const reset = document.getElementById('reset');
   const toggle = document.getElementById('list-toggle');
   const status = document.getElementById('route-status');
+  const graphitiURL = new URL('../shared/graphiti/affiliation-pie.js', document.currentScript.src);
+  const GRAPHITI_TIMEOUT_MS = 4000;
+  // undefined until the first pie needs it; null once Graphiti failed or timed out (native pie fallback).
   let graphiti;
+  let graphitiLoad;
   let pieControl;
   let rendererNote = '';
-  try {
-    graphiti = await import(new URL('../shared/graphiti/affiliation-pie.js', document.currentScript.src));
-    await graphiti.loadStyles();
-  } catch (error) {
-    graphiti = null;
-    console.error('Graphiti assets unavailable', error);
-    rendererNote = 'Graphiti is unavailable. Showing the fallback chart.';
+  // Only affiliation charts use Graphiti, and other routes never wait for it.
+  function loadGraphiti() {
+    graphitiLoad ||= Promise.race([
+      import(graphitiURL).then(async (module) => {
+        await module.loadStyles();
+        return module;
+      }),
+      new Promise((resolve, reject) =>
+        setTimeout(() => reject(new Error('Graphiti assets timed out')), GRAPHITI_TIMEOUT_MS),
+      ),
+    ]).then(
+      (module) => {
+        graphiti = module;
+      },
+      (error) => {
+        graphiti = null;
+        console.error('Graphiti assets unavailable', error);
+        rendererNote = 'Graphiti is unavailable. Showing the fallback chart.';
+      },
+    );
+    return graphitiLoad;
   }
   const initial = view.readURL(data, location.search);
   let state = initial.state;
@@ -32,6 +50,7 @@
   const chartViews = new Map();
   let saveChart = () => {};
   let chartResize;
+  let renders = 0;
   let animating = false;
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -138,6 +157,22 @@
     );
   }
 
+  function mountGraphiti(chart, host) {
+    host.removeAttribute('aria-busy');
+    pieControl = graphiti.renderAffiliationPie({
+      container: host,
+      data,
+      state,
+      view,
+      onNavigate: (group) => navigate({ ...state, group }),
+    });
+    for (const slice of host.querySelectorAll('.gp-slice')) {
+      const swatch = chart.querySelector(`.estimate-row[data-record="${CSS.escape(slice.dataset.gpId)}"] .swatch`);
+      if (swatch) swatch.style.background = slice.getAttribute('fill');
+    }
+    highlight({ target: document.activeElement }, true);
+  }
+
   function enhanceChart() {
     const chart = container.querySelector('.chart');
     if (!chart) {
@@ -152,19 +187,23 @@
       sources.forEach((source, index) => (source.open = saved.sources.includes(index)));
       saveChart = () =>
         chartViews.set(key, { ...saved, sources: sources.flatMap((source, index) => (source.open ? [index] : [])) });
-      if (graphiti && state.format === 'chart' && view.panelFor(data, state)) {
+      if (graphiti !== null && state.format === 'chart' && view.panelFor(data, state)) {
         const host = chart.querySelector('.affiliation-graphiti');
-        pieControl = graphiti.renderAffiliationPie({
-          container: host,
-          data,
-          state,
-          view,
-          onNavigate: (group) => navigate({ ...state, group }),
+        if (graphiti) return mountGraphiti(chart, host);
+        host.setAttribute('aria-busy', 'true');
+        const pending = renders;
+        loadGraphiti().then(() => {
+          if (pending !== renders) return;
+          if (graphiti) mountGraphiti(chart, host);
+          else {
+            const row = container.contains(document.activeElement) && document.activeElement.closest('.estimate-row');
+            saveChart();
+            render(null, false);
+            if (!status.textContent) status.textContent = rendererNote;
+            if (row)
+              container.querySelector(`.estimate-row[data-record="${CSS.escape(row.dataset.record)}"] a`)?.focus();
+          }
         });
-        for (const slice of host.querySelectorAll('.gp-slice')) {
-          const swatch = chart.querySelector(`.estimate-row[data-record="${CSS.escape(slice.dataset.gpId)}"] .swatch`);
-          if (swatch) swatch.style.background = slice.getAttribute('fill');
-        }
         return;
       }
       const plot = chart.querySelector('.pie-plot');
@@ -357,11 +396,12 @@
   }
 
   function render(previous, focus) {
+    renders += 1;
     settle();
     chartResize?.disconnect();
     pieControl?.destroy();
     pieControl = null;
-    container.innerHTML = view.renderView(data, state, { graphitiPie: Boolean(graphiti) });
+    container.innerHTML = view.renderView(data, state, { graphitiPie: graphiti !== null });
     enhanceChart();
     const fill = pendingFill;
     pendingFill = null;
@@ -485,14 +525,16 @@
     slices.forEach((el, i) => el.setAttribute('tabindex', i === index ? '0' : '-1'));
     slices[index].focus();
   });
+  const linked = '.pie-slice, .pie-callout, .estimate-row, .gp-slice, .gp-left button, .gp-right button';
+  const linkId = (el) => el.dataset.slice || el.dataset.callout || el.dataset.record || el.dataset.gpId;
   function highlight(event, on) {
-    const source = event.target.closest && event.target.closest('.pie-slice, .pie-callout, .estimate-row');
-    if (!source || !container.querySelector('.pie')) return;
-    const id = source.dataset.slice || source.dataset.callout || source.dataset.record;
+    const source = event.target.closest && event.target.closest(linked);
+    if (!source || !container.querySelector('.pie, .graphiti-pie')) return;
+    const id = linkId(source);
     container.querySelectorAll('.is-active').forEach((el) => el.classList.remove('is-active'));
     if (!on) return;
-    container.querySelectorAll('.pie-slice, .pie-callout, .estimate-row').forEach((el) => {
-      if ((el.dataset.slice || el.dataset.callout || el.dataset.record) === id) el.classList.add('is-active');
+    container.querySelectorAll(linked).forEach((el) => {
+      if (linkId(el) === id) el.classList.add('is-active');
     });
   }
   container.addEventListener('pointerover', (event) => highlight(event, true));
