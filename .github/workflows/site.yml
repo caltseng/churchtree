@@ -33,8 +33,6 @@ jobs:
           node-version: '24'
       - name: Build from source and require clean Git status
         shell: bash
-        env:
-          CHURCHTREE_GRAPHITI_PILOT: 'true'
         run: |
           npm run build
           status="$(git status --porcelain --untracked-files=all)"
@@ -91,8 +89,8 @@ jobs:
       - name: Test and build Go server
         run: npm run test:backend && npm run build:server
       - name: Build, validate, and test the published site
-        run: node app/scripts/ci-budget.cjs core bash -e -c 'node --test app/scripts/test-ci-budget.cjs && CHURCHTREE_DEPLOY=true CHURCHTREE_GRAPHITI_PILOT=true npm run build && npm run check && npm run test:core'
-      - name: Graphiti Church History pilot parity
+        run: node app/scripts/ci-budget.cjs core bash -e -c 'node --test app/scripts/test-ci-budget.cjs && CHURCHTREE_DEPLOY=true npm run build && npm run check && npm run test:core'
+      - name: Graphiti affiliation pies and Church History pilot parity
         run: node app/scripts/test-graphiti.cjs
       - name: Check content service build inputs and routing
         run: node --test app/scripts/test-backend-context.cjs
@@ -286,7 +284,10 @@ jobs:
             grep -Fq 'id="timeline-pilot-status"' "$RUNNER_TEMP/church-history.html" &&
             curl --fail --silent --show-error "$pages/shared/graphiti/pilot.js" -o "$RUNNER_TEMP/graphiti.js" &&
             grep -Fq 'export function renderGraphiti' "$RUNNER_TEMP/graphiti.js" &&
-            curl --fail --silent --show-error "$pages/shared/graphiti/timeline-browser.css" -o /dev/null
+            curl --fail --silent --show-error "$pages/shared/graphiti/timeline-browser.css" -o /dev/null &&
+            curl --fail --silent --show-error "$pages/shared/graphiti/affiliation-pie.js" -o "$RUNNER_TEMP/pie.js" &&
+            grep -Fq 'export function renderAffiliationPie' "$RUNNER_TEMP/pie.js" &&
+            curl --fail --silent --show-error "$pages/shared/graphiti/pie-browser.css" -o /dev/null
           }
           for attempt in {1..12}; do
             if verify_globe && verify_graphiti; then break; fi

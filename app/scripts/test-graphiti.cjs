@@ -1,8 +1,11 @@
 const assert = require('node:assert/strict');
 const path = require('node:path');
+const fs = require('node:fs');
 const browserTest = require('./browser-test.cjs');
 
 const root = path.resolve(__dirname, '../../dist');
+const output = path.resolve(__dirname, '../../.tmp/browser-check');
+fs.mkdirSync(output, { recursive: true });
 const view = (page) => page.evaluate(() => window.CHURCHTREE_TIMELINE.snapshot().domain);
 const near = (a, b) => a.every((year, i) => Math.abs(year - b[i]) < 0.00001);
 
@@ -120,6 +123,89 @@ browserTest(root, async ({ browser, base }) => {
     await mobile.waitForFunction(() => document.activeElement?.dataset.gtAction === '["node","pca"]');
   }
   await mobile.close();
+  for (const size of [
+    { width: 1440, height: 900 },
+    { width: 320, height: 640 },
+    { width: 640, height: 360 },
+  ]) {
+    const page = await browser.newPage({
+      viewport: size,
+      reducedMotion: 'reduce',
+      isMobile: size.width < 1100,
+      hasTouch: true,
+    });
+    const errors = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    await page.goto(`${base}/us-denominations/`);
+    await page.locator('.graphiti-pie').waitFor();
+    assert.equal(await page.locator('.pie-figure').count(), 0, 'The native pie only renders after asset failure');
+    await page.screenshot({ path: path.join(output, `graphiti-affiliations-${size.width}.png`), fullPage: true });
+    for (const lens of ['families', 'traditions']) {
+      const panels = await page.evaluate((lens) => US_AFFILIATION_DATA.lenses[lens].panels, lens);
+      for (const panel of panels) {
+        await page.goto(`${base}/us-denominations/?view=${lens}&group=${panel.parentId}`);
+        await page.locator('.graphiti-pie').waitFor();
+        const rows = await page
+          .locator('.gp-catalogue .gp-row-action')
+          .evaluateAll((buttons) => buttons.map((button) => button.dataset.gpId));
+        assert.deepEqual(rows, panel.children, 'Both affiliation lenses preserve every published child');
+        const numerical = await page.evaluate(
+          (children) => children.filter((id) => US_AFFILIATION_DATA.records[id].barValue > 0),
+          panel.children,
+        );
+        assert.equal(
+          await page.locator('.gp-slice').count(),
+          numerical.length,
+          'Thresholds and missing estimates have no slices',
+        );
+        assert(
+          await page.locator('.gp-slice').evaluateAll((slices) =>
+            slices.every((slice) => {
+              const swatch = document.querySelector(
+                `.estimate-row[data-record="${CSS.escape(slice.dataset.gpId)}"] .swatch`,
+              );
+              return swatch && getComputedStyle(swatch).backgroundColor === getComputedStyle(slice).fill;
+            }),
+          ),
+          'The source key matches Graphiti slice colors',
+        );
+        assert(await page.locator('#interactive-view .source-line a').count());
+        assert(
+          await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+          'Affiliation pie fits viewport',
+        );
+      }
+    }
+    await page.goto(`${base}/us-denominations/`);
+    assert(await page.locator('.gp-catalogue').isHidden(), 'Host source rows replace the duplicate Graphiti catalogue');
+    await page
+      .locator('.gp-left button[data-gp-id="christian"], .gp-right button[data-gp-id="christian"]')
+      .press('Enter');
+    const group = new URL(page.url()).searchParams.get('group');
+    assert.notEqual(group, 'us-adults', 'Keyboard pie activation uses the host URL');
+    await page.locator('#back').click();
+    assert.equal(new URL(page.url()).searchParams.get('group'), 'us-adults');
+    await page.goBack();
+    assert.equal(new URL(page.url()).searchParams.get('group'), group, 'History restores the drilled chart');
+    await page.locator('#list-toggle').click();
+    assert.equal(
+      await page.locator('.graphiti-pie').count(),
+      0,
+      'List mode retains the source rows, not another chart',
+    );
+    assert(await page.locator('#interactive-view .estimate-row').count());
+    assert.deepEqual(errors, [], 'Default surfaces have no uncaught browser errors');
+    await page.close();
+  }
+  const pieFallback = await browser.newPage();
+  await pieFallback.route('**/shared/graphiti/affiliation-pie.js', (request) => request.abort());
+  await pieFallback.goto(`${base}/us-denominations/`);
+  await pieFallback.getByText(/Graphiti is unavailable/).waitFor();
+  await pieFallback.locator('.pie').first().waitFor();
+  await pieFallback.close();
+  console.log(
+    'Graphiti affiliation pies: data, evidence, keyboard, history, responsive screenshots and load-failure fallback passed',
+  );
 }).catch((error) => {
   console.error(error);
   process.exitCode = 1;

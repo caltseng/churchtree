@@ -63,5 +63,5 @@ Use [user scenarios](../user-scenarios.md) for observable acceptance and
   a generated scaffold must not be counted as completed coverage.
 
 The earlier Phase 0/Mermaid and single-Presbyterian prototype phasing is historical.
-The current site is static multi-page HTML/CSS/JavaScript with D3 for the explorer;
+The current site is static multi-page HTML/CSS/JavaScript with D3 for the explorer and Graphiti for U.S. affiliation pies;
 there is no authentication, remote data service or doctrinal-apologetics product.

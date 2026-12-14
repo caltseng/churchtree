@@ -80,7 +80,7 @@ branch. They are not part of the Main Branch build.
 
 ## Run and test
 
-Use Node.js 20 or newer and Go 1.24 or newer. Go must be available on `PATH` for
+Use Node.js 24 or newer and Go 1.24 or newer. Go must be available on `PATH` for
 `npm run build:server`, `npm test` and `npm run ci`; `npm test` builds the Go
 server before its test suites run. `npm run build` only builds the site. CI uses
 Node 24 on **Ubuntu 24.04**, pinned because the current Playwright version does
@@ -98,8 +98,9 @@ content API from `.tmp/content/` on port 8080 by default. In another terminal,
 run `node app/scripts/test-server.cjs` and open **http://127.0.0.1:8000/**.
 This local-only helper serves `dist/` and forwards versioned API requests to Go.
 Automated browser tests start both on ephemeral loopback ports. Rebuild after
-editing source files. D3 currently loads from d3js.org, so the explorer needs
-access to that CDN; the home page and readers do not.
+editing source files. The build downloads pinned Graphiti modules for the U.S.
+affiliation pies and the Church History pilot. D3 currently loads from d3js.org,
+so the explorer needs access to that CDN; the home page and readers do not.
 
 For the same checks used in GitHub Actions:
 
