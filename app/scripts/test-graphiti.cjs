@@ -9,8 +9,70 @@ fs.mkdirSync(output, { recursive: true });
 const view = (page) => page.evaluate(() => window.CHURCHTREE_TIMELINE.snapshot().domain);
 const near = (a, b) => a.every((year, i) => Math.abs(year - b[i]) < 0.00001);
 
+async function assertUprightTimelineText(plot, width, orientation) {
+  await plot.locator('.gt-lane-title').first().waitFor({ state: 'attached' });
+  await plot.locator('.gt-axis .gt-date').first().waitFor({ state: 'attached' });
+  const sideways = await plot.evaluate((root) => {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const failures = new Set();
+    const rotated = (matrix) =>
+      Math.abs(matrix.b) > 0.0001 || Math.abs(matrix.c) > 0.0001 || matrix.a < 0 || matrix.d < 0;
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      if (!node.textContent.trim()) continue;
+      const element = node.parentElement;
+      if (element.closest('script, style, svg title, svg desc')) continue;
+      for (let ancestor = element; ancestor && root.contains(ancestor); ancestor = ancestor.parentElement) {
+        const style = getComputedStyle(ancestor);
+        if (
+          style.writingMode !== 'horizontal-tb' ||
+          (style.rotate !== 'none' && style.rotate !== '0deg') ||
+          (style.transform !== 'none' && rotated(new DOMMatrixReadOnly(style.transform))) ||
+          (ancestor instanceof SVGTextContentElement && ancestor.getScreenCTM() && rotated(ancestor.getScreenCTM()))
+        ) {
+          failures.add(node.textContent.trim());
+          break;
+        }
+      }
+    }
+    return [...failures];
+  });
+  assert.deepEqual(sideways, [], `Church History timeline text is upright at ${width}px (${orientation})`);
+  const brokenWords = await plot.locator('.gt-labels .gt-lane-title').evaluateAll((titles) =>
+    titles.flatMap((title) => {
+      if (/\s/.test(title.textContent.trim())) return [];
+      const range = document.createRange();
+      range.selectNodeContents(title);
+      return range.getClientRects().length > 1 ? [title.textContent] : [];
+    }),
+  );
+  assert.deepEqual(brokenWords, [], `Single-word lane titles stay on one line at ${width}px (${orientation})`);
+}
+
 browserTest(root, async ({ browser, base }) => {
   const url = `${base}/church-history/?example=keep#graph`;
+  for (const [width, height] of [
+    [360, 800],
+    [830, 824],
+    [844, 390],
+    [1100, 800],
+    [1920, 900],
+  ]) {
+    const hasTouch = width === 360 || height === 390;
+    const page = await browser.newPage({ viewport: { width, height }, isMobile: hasTouch, hasTouch });
+    await page.goto(url);
+    const timeline = page.locator('#graph .graphiti-timeline');
+    for (const orientation of ['vertical', 'horizontal']) {
+      if (orientation === 'horizontal')
+        await page.locator('#orientation-horizontal').evaluate((button) => button.click());
+      await assertUprightTimelineText(
+        timeline.and(page.locator(`[data-orientation="${orientation}"]`)),
+        width,
+        orientation,
+      );
+    }
+    await page.close();
+  }
+
   const desktop = await browser.newPage({ viewport: { width: 1200, height: 800 } });
   await desktop.goto(url);
   const plot = desktop.getByRole('group', { name: /timeline plot/i });
@@ -95,21 +157,32 @@ browserTest(root, async ({ browser, base }) => {
           if (orientation === 'horizontal')
             await page.evaluate(() => document.getElementById('orientation-horizontal').click());
           await page.locator(`#graph [data-orientation="${orientation}"]`).first().waitFor();
-          const outside = await page.evaluate(() => {
-            const plot = document.querySelector('.gt-viewport').getBoundingClientRect();
-            return [...document.querySelectorAll('.gt-lane-title')]
-              .filter((title) => {
-                const box = title.getBoundingClientRect();
-                return (
-                  box.left < plot.left - 1 ||
-                  box.right > plot.right + 1 ||
-                  box.top < plot.top - 1 ||
-                  box.bottom > plot.bottom + 1
-                );
-              })
-              .map((title) => title.textContent);
-          });
-          assert.deepEqual(outside, [], `${route} fits every lane at 1440 in ${orientation} orientation`);
+          const canScroll = route === 'church-history' && orientation === 'vertical';
+          const outside = await host.evaluate((timeline, canScroll) => {
+            const viewport = timeline.querySelector('.gt-viewport');
+            const plot = viewport.getBoundingClientRect();
+            const start = viewport.scrollLeft;
+            const left = canScroll ? timeline.querySelector('.gt-axis').getBoundingClientRect().right : plot.left;
+            const right = canScroll ? plot.left + viewport.clientLeft + viewport.clientWidth : plot.right;
+            const titles = [...timeline.querySelectorAll('.gt-labels .gt-lane-title')];
+            const outside = titles.filter((title) => {
+              if (canScroll) {
+                viewport.scrollLeft = start;
+                viewport.scrollLeft = Math.max(start, start + title.getBoundingClientRect().right - right + 1);
+              }
+              const box = title.getBoundingClientRect();
+              return (
+                box.left < left - 1 ||
+                box.right > right + 1 ||
+                box.top < plot.top - 1 ||
+                box.bottom > plot.bottom + 1 ||
+                (canScroll && title.scrollHeight > title.clientHeight + 1)
+              );
+            });
+            viewport.scrollLeft = start;
+            return outside.map((title) => title.textContent);
+          }, canScroll);
+          assert.deepEqual(outside, [], `${route} can show every lane at 1440 in ${orientation} orientation`);
           if (orientation === 'horizontal')
             await page.evaluate(() => document.getElementById('orientation-vertical').click());
         }

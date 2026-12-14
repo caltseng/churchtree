@@ -75,9 +75,12 @@ Church History and the China, Cambodia and Thailand timelines use Graphiti by
 default through the shared adapter `app/shared/graphiti-timeline.mjs`, loaded by
 `app/shared/timeline-renderer.js`. They show calendar ticks on a pinned axis,
 titled lanes (tradition families or country lanes) and compact density; the host
-toolbars own zoom, pan, fit and orientation. The adapter maps year precision to
-Graphiti's calendar, keeps known, ongoing and unknown endings distinct, and
-carries actual node and relationship IDs into the existing detail panels. D3 is
+toolbars own zoom, pan, fit and orientation. Church History keeps text upright
+in both orientations, including the labels Graphiti measures before layout.
+The vertical plot scrolls across lanes when upright labels need more room.
+The adapter maps year precision to Graphiti's calendar, keeps known, ongoing and
+unknown endings distinct, and carries actual node and relationship IDs into the
+existing detail panels. D3 is
 not requested for these timelines unless Graphiti fails: an asset failure or a
 four-second loading timeout lazily loads the former D3 timeline with a visible
 status message. Model errors are reported, not disguised as load failures.
