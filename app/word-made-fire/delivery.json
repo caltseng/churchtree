@@ -8,10 +8,10 @@
   "candidateManifestSha256": "da6e3a413b9fb4a0658750f2683bfa3de8efe08d9889662b1e38e7f96e4667a7",
   "publishedManifest": {
     "url": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/manifest.json",
-    "generation": "1797255389327672",
-    "sha256": "07e618f65848a9e222f071f82689ef082a677dd378a8df001d1e6a9b9f4b5a3d",
-    "bytes": 68083,
-    "verifiedAt": "2026-12-14T13:36:29.689Z"
+    "generation": "1797259118879184",
+    "sha256": "44a60710f9744a3966ee1f8e490287a49b5d2e5087d5bd53d913266b45fe3540",
+    "bytes": 76179,
+    "verifiedAt": "2026-12-14T14:38:39.165Z"
   },
   "preparation": {
     "tool": "Mutagen 1.47.0",
@@ -1023,6 +1023,124 @@
           "verifiedAt": "2026-12-05T22:55:41.879Z"
         }
       }
+    },
+    {
+      "sunoId": "0d2c3356-fc12-4119-93b7-841453923321",
+      "title": "Out of Darkness",
+      "sha256": "27046c060f44fd2ce0e7cc11b2b434de5c514e09c930a46a7c32de3c933c5b95",
+      "bytes": 2369808,
+      "storageGeneration": "1797259113980284",
+      "sourceExport": {
+        "sha256": "f223bf65920ab7fa44d5672db406142be031d486c28e1334299d3263eb6a2895",
+        "bytes": 2365618,
+        "storageGeneration": "1797259111352211"
+      },
+      "metadata": {
+        "title": "Out of Darkness",
+        "artist": "Word Made Fire",
+        "album": "Word Made Fire",
+        "albumArtist": "Word Made Fire",
+        "albumArtistCompatibility": "TPE2 and TXXX:ALBUMARTIST",
+        "id3Version": "2.4"
+      },
+      "audio": {
+        "sha256": "7cc7c3fdcb6681563d5098f9942b3d366393f791a65aeeca40fa66a6b366c0b3",
+        "bytes": 2317392,
+        "durationSeconds": 105.504,
+        "sampleRateHz": 48000,
+        "channels": 2,
+        "byteExactAfterId3": true
+      },
+      "artwork": {
+        "action": "preserved",
+        "originalEmbeddedSha256": "a8570af45f4d0cf209157a2d8cd82a6ed8fc339638544749d2965e10b9399164",
+        "deliveryEmbeddedSha256": "a8570af45f4d0cf209157a2d8cd82a6ed8fc339638544749d2965e10b9399164",
+        "approvedSiteSha256": "63d036dc6c0fb6a5181c67714576e75eb4e2c35dcc2567136a3c85578b18504b",
+        "approvedSourceUrl": "https://cdn2.suno.ai/image_large_0d2c3356-fc12-4119-93b7-841453923321.jpeg"
+      },
+      "verification": {
+        "verifiedAt": "2026-12-14T14:38:34.674Z",
+        "anonymousGetStatus": 200,
+        "contentType": "audio/mpeg",
+        "cacheControl": "public,max-age=3600",
+        "ranges": [
+          {
+            "status": 206,
+            "contentRange": "bytes 0-1023/2369808"
+          },
+          {
+            "status": 206,
+            "contentRange": "bytes 1184904-1185927/2369808"
+          }
+        ],
+        "externalTagReader": "Windows media property handler",
+        "nativeDuration100ns": 1055040000,
+        "browser": {
+          "durationSeconds": 105.48,
+          "seekedToSeconds": 52.74,
+          "mutedPlaybackAdvanced": true,
+          "verifiedAt": "2026-12-14T14:41:59.458Z"
+        }
+      }
+    },
+    {
+      "sunoId": "926d7fcf-8590-44f5-a639-89bf44c48953",
+      "title": "I Want to Know Christ",
+      "sha256": "3c1b558469540c14d5058a8d8ca946db7a2796eb06d3fd336f9ee42f7d50a4b5",
+      "bytes": 2669136,
+      "storageGeneration": "1797259117662983",
+      "sourceExport": {
+        "sha256": "2c2d56acff38f33983dcc63296d65192e331abd87d1c6583682e86664f95dff6",
+        "bytes": 2664946,
+        "storageGeneration": "1797259116154090"
+      },
+      "metadata": {
+        "title": "I Want to Know Christ",
+        "artist": "Word Made Fire",
+        "album": "Word Made Fire",
+        "albumArtist": "Word Made Fire",
+        "albumArtistCompatibility": "TPE2 and TXXX:ALBUMARTIST",
+        "id3Version": "2.4"
+      },
+      "audio": {
+        "sha256": "627c6798bda47e2a240acc1796e723dd2dcf22dedfe43618b53997e013c9d92e",
+        "bytes": 2632272,
+        "durationSeconds": 118.824,
+        "sampleRateHz": 48000,
+        "channels": 2,
+        "byteExactAfterId3": true
+      },
+      "artwork": {
+        "action": "preserved",
+        "originalEmbeddedSha256": "772dc623150106c8de6bdc069d414b424540f66845367ff83e2f4a7489b755ae",
+        "deliveryEmbeddedSha256": "772dc623150106c8de6bdc069d414b424540f66845367ff83e2f4a7489b755ae",
+        "approvedSiteSha256": "eca429b3236e156c88388740ddecc57165662cb707f03f065a2d8206f0951e7a",
+        "approvedSourceUrl": "https://cdn2.suno.ai/image_large_926d7fcf-8590-44f5-a639-89bf44c48953.jpeg"
+      },
+      "verification": {
+        "verifiedAt": "2026-12-14T14:38:38.195Z",
+        "anonymousGetStatus": 200,
+        "contentType": "audio/mpeg",
+        "cacheControl": "public,max-age=3600",
+        "ranges": [
+          {
+            "status": 206,
+            "contentRange": "bytes 0-1023/2669136"
+          },
+          {
+            "status": 206,
+            "contentRange": "bytes 1334568-1335591/2669136"
+          }
+        ],
+        "externalTagReader": "Windows media property handler",
+        "nativeDuration100ns": 1188240000,
+        "browser": {
+          "durationSeconds": 118.8,
+          "seekedToSeconds": 59.4,
+          "mutedPlaybackAdvanced": true,
+          "verifiedAt": "2026-12-14T14:42:06.127Z"
+        }
+      }
     }
   ],
   "additions": [
@@ -1046,6 +1164,16 @@
       ],
       "preparation": "Same Mutagen 1.47.0 tag-only method (re-proven byte-exact on 63e55571); embedded covers preserved.",
       "independentReview": "Non-author code-review agent wmf-candidate-review-20261205 APPROVED candidate manifest dc8a91b13a889b9e06375538e4bb7df19dd1f17c8503f2f560084962098bd7a4"
+    },
+    {
+      "revision": "playlist-sync-20261214-additions",
+      "candidateManifestSha256": "04450b305fc671370a926973549afe61c486c914d8de785948b2e371d0adefe0",
+      "sunoIds": [
+        "0d2c3356-fc12-4119-93b7-841453923321",
+        "926d7fcf-8590-44f5-a639-89bf44c48953"
+      ],
+      "preparation": "Same Mutagen 1.47.0 raw-frame tag-only method, re-proven byte-for-byte against published theatrical Lamb; original audio payloads and embedded covers preserved.",
+      "independentReview": "Non-author code-review agent 5b8f0cba-3629-4b2a-a6ed-4e198accf91f APPROVED exact candidate manifest 04450b305fc671370a926973549afe61c486c914d8de785948b2e371d0adefe0 and publisher 2c7ac2dbc1188dded579b3bb75a815d3fe0eae6199bad6adfeaf34ee072fd093."
     }
   ],
   "removals": [

@@ -2,10 +2,10 @@
 // exports added 2026-12-04 from the refreshed playlist. 2026-12-05 sync with the
 // playlist (authoritative): 3 owner exports added and Shepherd with Justice
 // (a82c25d3) removed because it left the playlist.
-// 2026-12-14 complete playlist: Cinematic Lamb (801c5fd5) retired; two new
-// recordings await owner exports and finished previews (see tracking.json).
+// 2026-12-14 complete playlist: Cinematic Lamb (801c5fd5) retired; two distinct
+// owner exports added (19 active recording UUIDs; see tracking.json).
 // Existing style labels: signed-out playlist DOM, 2026-11-28T22:02:43.065Z;
-// later songs: signed-out playlist API and song pages, 2026-12-04 and 2026-12-05.
+// later songs: signed-out playlist API and song pages, 2026-12-04, 2026-12-05 and 2026-12-14.
 // Styles are public labels. References/translation mappings are owner requests,
 // supported by unique title/passage correspondence, not verified recording text.
 // Artwork: exact-song large image preloads and loaded playlist thumbnails,
@@ -356,6 +356,32 @@ module.exports = {
       artwork: {
         sourceUrl: 'https://cdn2.suno.ai/image_large_3bf84a69-c6e1-4c6b-8324-10f742bbbfab.jpeg',
         sha256: '5bb71ce937c7dfde4736a8f51007b9fb44c3387e94d4920a468ddb60e480d20e',
+      },
+    },
+    {
+      id: '0d2c3356-fc12-4119-93b7-841453923321',
+      title: 'Out of Darkness',
+      references: [{ book: '1 Peter', chapter: 2, start: 9, end: 10 }],
+      styles: ['Alternative hip-hop', 'indie electronic pop', 'sample-driven global pop'],
+      embed: 'suno',
+      mappingEvidence:
+        'Exact Suno song-page lyrics explicitly identify 1 Peter 2:9-10, viewed signed-out 2026-12-14. Public style labels: Alternative hip-hop, indie electronic pop, sample-driven global pop. Translation unverified; not mapped to an owner request in the original brief.',
+      artwork: {
+        sourceUrl: 'https://cdn2.suno.ai/image_large_0d2c3356-fc12-4119-93b7-841453923321.jpeg',
+        sha256: '63d036dc6c0fb6a5181c67714576e75eb4e2c35dcc2567136a3c85578b18504b',
+      },
+    },
+    {
+      id: '926d7fcf-8590-44f5-a639-89bf44c48953',
+      title: 'I Want to Know Christ',
+      references: [{ book: 'Philippians', chapter: 3, start: 7, end: 11 }],
+      styles: ['alternative pop-rock', 'pop-punk', 'grunge-pop'],
+      embed: 'suno',
+      mappingEvidence:
+        'Exact Suno song-page lyrics explicitly identify Philippians 3:7-11, viewed signed-out 2026-12-14. Public style labels: alternative pop-rock, pop-punk, grunge-pop. Translation unverified; not mapped to an owner request in the original brief.',
+      artwork: {
+        sourceUrl: 'https://cdn2.suno.ai/image_large_926d7fcf-8590-44f5-a639-89bf44c48953.jpeg',
+        sha256: 'eca429b3236e156c88388740ddecc57165662cb707f03f065a2d8206f0951e7a',
       },
     },
   ],

@@ -91,14 +91,31 @@ entry's `artwork`. Run `node app/word-made-fire/prepare-images.cjs`; commit the 
 `.webp` files and `optimized/manifest.json` with the originals. Existing outputs
 must stay byte-identical. The MP3's embedded cover normally differs from the
 site JPEG; preserve it.
+Preparation accepts `PLAYWRIGHT_CHANNEL=msedge` for an existing Edge install.
+Browser/encoder changes can regenerate different bytes for unchanged inputs;
+retain those inputs' verified existing derivatives and manifest entries while
+adding only new covers. Do not commit unrelated logo/background/cover churn
+or overwrite another session's edits during reconciliation.
 
 ## 3. Owner export
 
-Ask the owner (a Needs-you question under Phalanx) to export each new song,
-either in a shared browser panel signed in to Suno or in their own browser,
-keeping Suno's default filename `<Title>.mp3` in Downloads. The in-app browser
-panel cannot hand off Windows Hello passkeys; offer **Try another way** (phone
-prompt or password) or a normal-browser download. Do other work while waiting.
+Check the owner's existing normal browser profile through ordinary UI before
+asking them to export manually. A signed-out isolated browser canvas does not
+mean their normal Edge profile is signed out. The existing owner profile
+resolved the 2026-12-14 refresh without a new login: the exact song page exposed
+**Edit song details** and **More options → Download → MP3 → Unlock & Download**.
+Never read cookies, tokens, private authentication stores or hidden APIs.
+
+Verify the intended format and enabled action before downloading. Suno's format
+buttons toggle, and the previous MP3 selection persists across songs: blindly
+clicking MP3 again can deselect it and disable **Unlock & Download**. Invoke the
+download once, then reconcile the actual completed Downloads file before any
+retry. Keep Suno's default filename `<Title>.mp3` and preserve the original.
+
+Only if normal owner UI access remains unavailable, ask the owner (a Needs-you
+question under Phalanx) for the export or a signed-in browser. The in-app browser
+cannot hand off Windows Hello passkeys; offer **Try another way** (phone prompt
+or password) or a normal-browser download. Do other work while waiting.
 
 ## 4. Prepare tagged delivery copies
 

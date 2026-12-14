@@ -8,7 +8,7 @@ const output = path.join(root, 'static/assets/word-made-fire/optimized');
 const digest = (bytes) => createHash('sha256').update(bytes).digest('hex');
 async function main() {
   fs.mkdirSync(output, { recursive: true });
-  const browser = await chromium.launch({ headless: true });
+  const browser = await chromium.launch({ headless: true, channel: process.env.PLAYWRIGHT_CHANNEL });
   try {
     const page = await browser.newPage();
     async function convert(file, width, type = 'image/webp', quality = 0.8, layers = false) {
