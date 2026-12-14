@@ -296,20 +296,22 @@
           chart.removeAttribute('aria-busy');
           if (graphitiBars) mountComparison(chart);
           else {
-            const active = container.contains(document.activeElement) ? document.activeElement : null;
-            const row = active?.closest('[data-attendance], [data-demographic]');
-            saveChart();
-            render(null, false);
+            // Add the native bars in place so focus and open sources survive the fallback.
+            const attendance = state.view === 'attendance';
+            const attr = attendance ? 'data-attendance' : 'data-demographic';
+            const records = attendance
+              ? data.attendance.records
+              : data.demographics.populations.find((row) => row.id === state.population).records;
+            records.forEach((record) => {
+              if (record.barValue === null) return;
+              chart
+                .querySelector(`[${attr}="${CSS.escape(record.id)}"] td strong`)
+                ?.insertAdjacentHTML(
+                  'afterend',
+                  `<div class="bar-track" aria-hidden="true"><span class="bar" style="width:${Number(record.barValue)}%"></span></div>`,
+                );
+            });
             if (!status.textContent) status.textContent = rendererNote;
-            if (active?.id) document.getElementById(active.id)?.focus();
-            else if (row) {
-              const attr = row.hasAttribute('data-attendance') ? 'data-attendance' : 'data-demographic';
-              container
-                .querySelector(
-                  `[${attr}="${CSS.escape(row.getAttribute(attr))}"] summary, [${attr}="${CSS.escape(row.getAttribute(attr))}"] a`,
-                )
-                ?.focus();
-            }
           }
         });
       }
