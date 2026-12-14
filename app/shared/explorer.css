@@ -132,10 +132,16 @@ main {
   height: 0;
 }
 
-#timeline-status {
+#timeline-status, #timeline-spatial-status {
   margin: 0;
   padding: 4px 16px;
   font-size: .85rem;
+}
+#timeline-spatial-status a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  margin-inline-end: .5em;
 }
 
 #graph.graphiti-host { container-type: size; }
@@ -163,8 +169,14 @@ main {
 #canvas #graph .graphiti-timeline[data-orientation="vertical"] .gt-measure .gt-lane-title {
   inline-size: max-content;
 }
-/* Host toolbars own zoom, pan, fit and orientation, so the page and URL state stay in sync. */
-#graph.graphiti-host .gt-controls { display: none; }
+@media (pointer: coarse) {
+  #graph .gt3d button, #graph .gt3d summary {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+/* The host controls the date range; the 3D toolbar controls only the camera. */
+#graph.graphiti-host .graphiti-timeline:not(.gt3d) .gt-controls { display: none; }
 
 aside {
   overflow: auto;
@@ -439,7 +451,7 @@ aside p,aside li {
 #view-settings label { display: grid; gap: 3px; font-size: 12px; }
 #view-settings select, #view-settings button, #search-form button { min-width: 0; min-height: 40px; padding: 5px 8px; font: 13px/1.25 system-ui; }
 #view-settings select { width: 100%; }
-#view-settings .orientation, #period, #clear-focus { grid-column: 1 / -1; }
+#view-settings .orientation, #timeline-renderers, #period, #clear-focus { grid-column: 1 / -1; }
 #view-settings .orientation button { flex: 1; }
 #period { display: none; align-items: center; gap: 6px; flex-wrap: wrap; }
 .dates-open #period:not([hidden]) { display: flex; }

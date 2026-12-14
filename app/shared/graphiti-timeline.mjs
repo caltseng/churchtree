@@ -57,6 +57,7 @@ export function renderGraphiti({
   onRange,
   onNode,
   onEdge,
+  onSpatialFallback,
 }) {
   const nodes = entries.map((record) => ({ id: record.id, kind: 'historical-body', record }));
   const ids = new Set(nodes.map(({ id }) => id));
@@ -81,12 +82,11 @@ export function renderGraphiti({
   const years = ({ start, end }) => [fractionalYear(start), fractionalYear(end)];
   let selected = null;
   let revealing = false;
-  const browser = mountTimeline(container, model, {
+  const options = {
     name,
     nodeLabel: ({ record }) => label(record),
     laneTitle: (id) => titles.get(id),
     density: 'compact',
-    initialView,
     onViewChange: ({ domain, selection }) => {
       onRange(years(domain));
       const changed = selected?.id !== selection?.id || selected?.kind !== selection?.kind;
@@ -95,12 +95,65 @@ export function renderGraphiti({
       if (selection.kind === 'node') onNode(selection.id);
       else onEdge?.(model.graph.edge(selection.id).record);
     },
-  });
+  };
+  let browser = mountTimeline(container, model, { ...options, initialView });
+  let spatial = false;
+  function setSpatial(mount3D) {
+    if (Boolean(mount3D) === spatial) return;
+    const view = browser.getView();
+    const hadFocus = container.contains(document.activeElement);
+    browser.destroy();
+    spatial = false;
+    if (mount3D) {
+      let mounted;
+      try {
+        mounted = mount3D(container, model, {
+          ...options,
+          name: `${name} in 3D`,
+          laneLabel: (id) => titles.get(id) ?? id,
+          initialView: view,
+          onFallback(error) {
+            // A failed WebGL mount can report before the renderer handle exists.
+            queueMicrotask(() => {
+              if (!mounted || browser !== mounted) return;
+              setSpatial(null);
+              onSpatialFallback(error);
+            });
+          },
+        });
+        browser = mounted;
+        spatial = true;
+        const stage = container.querySelector('.gt3d-stage');
+        // Keep the canvas and entry list ahead of secondary controls in short viewports.
+        stage.parentElement.prepend(stage, container.querySelector('.gt-catalogue'));
+      } catch (error) {
+        mounted?.destroy();
+        spatial = false;
+        container.replaceChildren();
+        browser = mountTimeline(container, model, { ...options, initialView: view });
+        onSpatialFallback(error);
+      }
+    } else browser = mountTimeline(container, model, { ...options, initialView: view });
+    if (hadFocus) {
+      const catalogue = container.querySelector('.gt-catalogue');
+      const action = view.selection && JSON.stringify([view.selection.kind, view.selection.id]);
+      const control = [...catalogue.querySelectorAll('button[data-gt-action]')].find(
+        (button) => button.dataset.gtAction === action,
+      );
+      if (control) catalogue.open = true;
+      (control || catalogue.querySelector('summary')).focus();
+    }
+  }
   const snapshot = () => ({ domain: years(browser.getView().domain) });
   onRange(snapshot().domain);
   return {
     snapshot,
-    reset: browser.fit,
+    setSpatial,
+    refreshTheme: () => browser.refreshTheme?.(),
+    reset() {
+      if (spatial) browser.reset();
+      else browser.fit();
+    },
     step(factor) {
       if (!model.extent) return;
       const view = browser.getView();
@@ -112,7 +165,13 @@ export function renderGraphiti({
       const delta = fraction * (view.domain.end - view.domain.start);
       browser.setView({ ...view, domain: panDomain(view.domain, delta, model.extent).domain });
     },
-    clearSelection() {
+    clearSelection(restoreFocus = false) {
+      // The 3D inspector records which control opened details; its close action restores focus.
+      const close = restoreFocus && spatial && container.querySelector('.gt-inspector button[data-gt-control="close"]');
+      if (close) {
+        close.click();
+        return;
+      }
       browser.setView({ ...browser.getView(), selection: null });
     },
     reveal(id) {
@@ -123,6 +182,9 @@ export function renderGraphiti({
         revealing = false;
       }
     },
-    destroy: browser.destroy,
+    destroy() {
+      browser.destroy();
+      browser = null;
+    },
   };
 }

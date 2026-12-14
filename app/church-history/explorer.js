@@ -35,15 +35,107 @@
   const { lifespan } = window.ChurchDetailsHtml({ sources: [], citations: [], esc });
   const label = (n) => n.short_label || n.name;
   const isActive = (n) => !n.aggregate && n.current_status === 'active';
+  const spatialMode = 'graphiti-3d';
+  const initialMode = new URL(location.href).searchParams.get('timeline');
+  const legacy = initialMode === 'legacy';
   const timelineStatus = $('timeline-status');
+  const rendererSelect = $('timeline-renderer');
+  const rollback2D = $('timeline-rollback-2d');
+  const rollbackLegacy = $('timeline-rollback-legacy');
+  let mount3D, spatialNote;
+  let loading3D = false;
+  let rendererRequest = 0;
   function timelineUnavailable(message) {
     timelineStatus.hidden = false;
     timelineStatus.textContent = message;
   }
   // Load the timeline renderer alongside setup so search, details and filters respond immediately.
-  const rendererReady = window.loadTimelineRenderer(['timeline.js', 'horizontal-timeline.js']);
+  const rendererReady = window.loadTimelineRenderer(['timeline.js', 'horizontal-timeline.js'], { legacy });
   let renderer = null,
     graphiti = null;
+  function rendererURL(mode) {
+    const url = new URL(location.href);
+    if (mode) url.searchParams.set('timeline', mode);
+    else url.searchParams.delete('timeline');
+    return url.href;
+  }
+  function syncTimelineMode() {
+    const lineage = layout === 'lineage';
+    const spatialStatus = $('timeline-spatial-status');
+    $('timeline-renderers').hidden = lineage;
+    $('orientation').hidden = lineage || Boolean(mount3D);
+    rendererSelect.disabled = !renderer;
+    rendererSelect.value = loading3D || mount3D ? spatialMode : legacy || (renderer && !graphiti) ? 'legacy' : '';
+    spatialStatus.hidden = lineage || !spatialNote;
+    const note = $('timeline-spatial-note');
+    if (note.textContent !== (spatialNote || '')) note.textContent = spatialNote || '';
+    rollback2D.href = rendererURL('');
+    rollbackLegacy.href = rendererURL('legacy');
+    if (lineage) return;
+    const scope = focus ? label(nodes.get(selected)) + ' · ancestry' : family || 'All branches';
+    const title =
+      scope +
+      (mount3D ? ' · 3D timeline' : layout === 'horizontal' ? ' · horizontal timeline' : ' · proportional timeline');
+    $('scope-title').textContent = mobile.matches ? scope : title;
+    $('scope-title').setAttribute('aria-label', title);
+    $('scope-title').title = title;
+    if ($('graph').classList.contains('graphiti-host'))
+      $('scope-note').textContent = mount3D
+        ? 'Drag to orbit. Pinch or scroll to zoom.'
+        : 'Drag to pan. Pinch or use +/− to zoom.';
+  }
+  function spatialUnavailable(error) {
+    console.warn('Graphiti 3D unavailable; using Graphiti 2D', error);
+    mount3D = null;
+    loading3D = false;
+    spatialNote = '3D is unavailable. Showing Graphiti 2D.';
+    syncTimelineMode();
+  }
+  async function chooseRenderer(mode, updateURL = true) {
+    if (mode === 'legacy' || !graphiti) {
+      location.assign(rendererURL(mode));
+      return;
+    }
+    const request = ++rendererRequest;
+    if (updateURL) history.replaceState(history.state, '', rendererURL(mode));
+    if (mode !== spatialMode) {
+      mount3D = spatialNote = null;
+      loading3D = false;
+      timelineControl?.setSpatial?.(null);
+      syncTimelineMode();
+      return;
+    }
+    loading3D = true;
+    spatialNote = 'Loading Graphiti 3D…';
+    syncTimelineMode();
+    let timer;
+    try {
+      const mount = await Promise.race([
+        renderer.loadSpatial(),
+        new Promise((_, reject) => {
+          timer = setTimeout(() => reject(new Error('Graphiti 3D assets timed out')), 4000);
+        }),
+      ]);
+      if (request !== rendererRequest) return;
+      mount3D = mount;
+      loading3D = false;
+      spatialNote = 'Graphiti 3D.';
+      timelineControl?.setSpatial?.(mount);
+      syncTimelineMode();
+    } catch (error) {
+      if (request === rendererRequest) spatialUnavailable(error);
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  rendererSelect.onchange = () => chooseRenderer(rendererSelect.value);
+  rollback2D.onclick = (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !graphiti) return;
+    event.preventDefault();
+    const hadFocus = rollback2D === document.activeElement;
+    chooseRenderer('');
+    if (hadFocus) $('mobile-settings-toggle').focus({ preventScroll: true });
+  };
   const placementOf = (record) => {
     if (!Number.isInteger(record.start_year)) return renderer.yearPoint(record.start_year);
     const start = renderer.yearDate(record.start_year);
@@ -278,7 +370,7 @@
   };
   $('mobile-close-details').onclick = () => detailsDialog.close();
   detailsDialog.addEventListener('close', () => {
-    timelineControl?.clearSelection?.();
+    timelineControl?.clearSelection?.(true);
     const graph = $('graph');
     if (!graph.classList.contains('graphiti-host') || !graph.contains(document.activeElement))
       detailsButton.focus({ preventScroll: true });
@@ -376,6 +468,7 @@
   mobile.addEventListener('change', () => {
     syncDetailLayout();
     if (!$('graph').classList.contains('graphiti-host')) render();
+    else syncTimelineMode();
   });
   function renderTimeline(graph) {
     if (!renderer) return;
@@ -390,16 +483,6 @@
       $('year-from').value = period?.[0] ?? Math.min(...years) - 10;
       $('year-to').value = period?.[1] ?? Math.max(...years) + 10;
     }
-    const scopeTitle =
-      (focus ? label(nodes.get(selected)) + ' · ancestry' : family || 'All branches') +
-      (layout === 'horizontal' ? ' · horizontal timeline' : ' · proportional timeline');
-    $('scope-title').textContent = mobile.matches
-      ? focus
-        ? label(nodes.get(selected)) + ' · ancestry'
-        : family || 'All branches'
-      : scopeTitle;
-    $('scope-title').setAttribute('aria-label', scopeTitle);
-    $('scope-title').title = scopeTitle;
     $('scope-note').textContent =
       layout === 'horizontal'
         ? 'Drag or Shift + wheel moves through time; +/− or Ctrl + wheel zooms. Nearby records form named groups.'
@@ -448,11 +531,15 @@
           laneOf: (n) => n.tradition_family || 'Other',
           placementOf,
           label,
+          onSpatialFallback: spatialUnavailable,
         });
         graph.classList.add('graphiti-host');
         timelineStatus.hidden = true;
+        timelineControl.setSpatial(mount3D);
       } catch (error) {
         console.error('Graphiti could not draw the timeline', error);
+        timelineControl?.destroy();
+        graph.classList.remove('graphiti-host');
         graph.replaceChildren();
         timelineControl = null;
         timelineUnavailable('The timeline could not be drawn. Search and details remain available.');
@@ -470,11 +557,10 @@
     }
     timeNavigation.hidden = !timelineControl;
     placeGraphTools();
-    if (graph.classList.contains('graphiti-host'))
-      $('scope-note').textContent = 'Drag to pan. Pinch or use +/− to zoom.';
-    else if (mobile.matches)
+    if (!graph.classList.contains('graphiti-host') && mobile.matches)
       $('scope-note').textContent =
         layout === 'horizontal' ? 'Drag through time; pinch to zoom.' : 'Drag to pan; pinch or +/− to zoom.';
+    syncTimelineMode();
     window.CHURCHTREE_TIMELINE = timelineControl;
   }
   function showConnection(e) {
@@ -532,7 +618,6 @@
     placeGraphTools();
     $('branch').value = family;
     $('layout').value = layout === 'lineage' ? 'lineage' : 'timeline';
-    $('orientation').hidden = layout === 'lineage';
     $('orientation-vertical').setAttribute('aria-pressed', String(layout === 'timeline'));
     $('orientation-horizontal').setAttribute('aria-pressed', String(layout === 'horizontal'));
     $('period').hidden = layout !== 'timeline' || level === 0;
@@ -549,6 +634,7 @@
       renderTimeline(graph);
       return;
     }
+    syncTimelineMode();
     window.CHURCHTREE_TIMELINE = null;
     $('scope-title').removeAttribute('aria-label');
     $('scope-title').removeAttribute('title');
@@ -748,6 +834,13 @@
   }).observe(graph);
   renderer = await rendererReady;
   graphiti = renderer.graphiti;
-  if (!graphiti) timelineUnavailable('Graphiti is unavailable. Showing the standard timeline.');
+  if (renderer.fallbackFailed)
+    timelineUnavailable('The timeline could not be loaded. Search and details remain available.');
+  else if (!graphiti && !legacy) timelineUnavailable('Graphiti is unavailable. Showing the standard timeline.');
   if (layout === 'timeline' || layout === 'horizontal') render();
+  if (graphiti && initialMode === spatialMode) chooseRenderer(initialMode, false);
+  new MutationObserver(() => timelineControl?.refreshTheme?.()).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-theme'],
+  });
 })();

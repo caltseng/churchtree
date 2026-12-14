@@ -287,6 +287,7 @@ jobs:
           verify_graphiti() {
             curl --fail --silent --show-error "$pages/church-history/" -o "$RUNNER_TEMP/church-history.html" &&
             grep -Fq 'id="timeline-status"' "$RUNNER_TEMP/church-history.html" &&
+            grep -Fq '<option value="graphiti-3d">Graphiti 3D</option>' "$RUNNER_TEMP/church-history.html" &&
             grep -Fq 'shared/timeline-renderer.js' "$RUNNER_TEMP/church-history.html" &&
             curl --fail --silent --show-error "$pages/china-history/" -o "$RUNNER_TEMP/china-history.html" &&
             grep -Fq 'shared/timeline-renderer.js' "$RUNNER_TEMP/china-history.html" &&
@@ -294,6 +295,8 @@ jobs:
             grep -Fq 'export function renderGraphiti' "$RUNNER_TEMP/graphiti.js" &&
             curl --fail --silent --show-error "$pages/shared/graphiti/timeline-calendar.js" -o "$RUNNER_TEMP/calendar.js" &&
             grep -Fq 'export function calendarTicks' "$RUNNER_TEMP/calendar.js" &&
+            curl --fail --silent --show-error "$pages/shared/graphiti/timeline-3d.js" -o "$RUNNER_TEMP/graphiti-3d.js" &&
+            grep -Fq 'export function mountTimeline3D' "$RUNNER_TEMP/graphiti-3d.js" &&
             curl --fail --silent --show-error "$pages/shared/graphiti/timeline-browser.css" -o /dev/null &&
             curl --fail --silent --show-error "$pages/shared/graphiti/affiliation-pie.js" -o "$RUNNER_TEMP/pie.js" &&
             grep -Fq 'export function renderAffiliationPie' "$RUNNER_TEMP/pie.js" &&
