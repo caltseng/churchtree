@@ -533,26 +533,48 @@
       "songId": "0d2c3356-fc12-4119-93b7-841453923321",
       "title": "Out of Darkness",
       "state": "active",
-      "blockers": [
-        "Instagram publication pending; song/audio and finished scenic preview are verified and in the checked-in catalog."
+      "blockers": [],
+      "reels": [
+        {
+          "permalink": "https://www.instagram.com/wordmadefire/reel/Dg703N3SPD8/",
+          "status": "published-verified",
+          "videoSha256": "9743f96076505c07ef8a6ea6956a8c72037e1ac6922579fbad0fd9b8ce57d310",
+          "videoUrl": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/0d2c3356-fc12-4119-93b7-841453923321/scenic-preview-30-9743f96076505c07.mp4?v=9743f96076505c07ef8a6ea6956a8c72037e1ac6922579fbad0fd9b8ce57d310",
+          "posterSha256": "200a435f05b1bd7b97fb3db632e89d5bf8a39e0eae951bff660099dcc6788b81",
+          "evidence": {
+            "receiptSha256": "57b66211010455bb99d8edac032ccd38129ce6652bc34859dd55db668d59606f",
+            "locator": "entries[0]"
+          }
+        }
       ],
-      "reels": [],
       "history": [
         "2026-12-14 official owner MP3 acquired through normal signed-in Suno Download, preserved unchanged, and published with independently approved tag-only delivery. Original SHA-256 f223bf65920ab7fa44d5672db406142be031d486c28e1334299d3263eb6a2895.",
-        "Finished 30-second forest-light preview starts at recording offset 11s; unique Pexels source 5692323. Public MP4/poster bytes, ranges, phone frames and actual Edge playback verified. Machine phrase timing remains qualified, not human listening approval."
+        "Finished 30-second forest-light preview starts at recording offset 11s; unique Pexels source 5692323. Public MP4/poster bytes, ranges, phone frames and actual Edge playback verified. Machine phrase timing remains qualified, not human listening approval.",
+        "2026-12-14 matching scenic Reel published and publicly verified with Scripture/footage credit and AI disclosure; Facebook cross-posting was off."
       ]
     },
     {
       "songId": "926d7fcf-8590-44f5-a639-89bf44c48953",
       "title": "I Want to Know Christ",
       "state": "active",
-      "blockers": [
-        "Instagram publication pending; song/audio and finished scenic preview are verified and in the checked-in catalog."
+      "blockers": [],
+      "reels": [
+        {
+          "permalink": "https://www.instagram.com/wordmadefire/reel/Dg71qEby0CB/",
+          "status": "published-verified",
+          "videoSha256": "232b04d1cd9a679bd32e08121d70f2569c9dc124fb34e89399fbb97c48b0046c",
+          "videoUrl": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/926d7fcf-8590-44f5-a639-89bf44c48953/scenic-preview-30-232b04d1cd9a679b.mp4?v=232b04d1cd9a679bd32e08121d70f2569c9dc124fb34e89399fbb97c48b0046c",
+          "posterSha256": "66d50da265cd08cfdd26c6aee6194854cafb11754b310cd8159164c17b66b746",
+          "evidence": {
+            "receiptSha256": "57b66211010455bb99d8edac032ccd38129ce6652bc34859dd55db668d59606f",
+            "locator": "entries[1]"
+          }
+        }
       ],
-      "reels": [],
       "history": [
         "2026-12-14 official owner MP3 acquired through normal signed-in Suno Download, preserved unchanged, and published with independently approved tag-only delivery. Original SHA-256 2c2d56acff38f33983dcc63296d65192e331abd87d1c6583682e86664f95dff6.",
-        "Finished 30-second mountain-walk preview starts at recording offset 61.35s; unique Pexels source 34292668. Public MP4/poster bytes, ranges, phone frames and actual Edge playback verified. Machine phrase timing remains qualified, not human listening approval."
+        "Finished 30-second mountain-walk preview starts at recording offset 61.35s; unique Pexels source 34292668. Public MP4/poster bytes, ranges, phone frames and actual Edge playback verified. Machine phrase timing remains qualified, not human listening approval.",
+        "2026-12-14 matching scenic Reel published and publicly verified with Scripture/footage credit and AI disclosure; Facebook cross-posting was off."
       ]
     },
     {
