@@ -1,10 +1,12 @@
 # Architecture
 
-Main Branch has a GitHub Pages frontend and a Go content service on Cloud Run.
+GitHub Pages is the only Main Branch website, at `https://main-branch.com/`.
+Cloud Run serves the versioned Go content API, not pages or frontend assets.
 Node builds, validates and tests the frontend and generated content release;
 GitHub Actions publishes the `dist/` Pages artifact alongside the matching
-versioned service release. The service delivers public content and Westminster
-readers; no database or login is required. Application code lives under
+versioned service release. Westminster is statically generated on Pages;
+Church History and the Prayer Globe fetch data from Go. No database or login
+is required. Application code lives under
 [`app/`](../../app/README.md), static content under
 [`static/`](../../static/README.md), curated history inputs under
 [`history/`](../../history/README.md), and research under
@@ -19,13 +21,14 @@ publication allowlist is in [public-site boundary](../public-site-boundary.md).
 | --- | --- |
 | Home and collection pages | `site.config.json`, `app/templates/`, `app/home/` |
 | Church History | `app/templates/church-history.html`, `app/shared/` renderers and controls; graph data in `history/denominations/` ([data model](data-model.md)) |
+| Prayer Globe | `app/prayer-globe/` builds the Pages document and separate Go data payload ([data delivery](../prayer-globe.md#data-delivery)) |
 | Word Made Fire | `app/templates/word-made-fire.html`, `app/word-made-fire/`; published artwork in `static/assets/` |
 | Country histories | Editorial inputs in `history/countries/<country>/`; renderer, validator, tests and runtime assets in `app/country-history/` |
 | U.S. denominations | `app/us-denominations/` and `history/us-denominations/` ([route documentation](../../app/us-denominations/README.md)) |
 | Westminster readers | Reader code in `app/westminster/`; source texts and proofs in `history/westminster/` |
 | Shared shell and theme | `app/scripts/page-shell.cjs`, `app/shared/` (`html-escape.js`, `theme.css`, `theme.js`, `brand.css`) |
-| Go content service | `app/cmd/main-branch/` serves the versioned public content API and Westminster readers; deployed to Cloud Run |
-| Generated release artifacts | `app/scripts/build-site.cjs` and page builders create `.tmp/content/release.json` and `.tmp/content/readers/` from source data; `app/scripts/content-release.cjs` assembles the versioned API payload, while the builder creates `dist/` and its compact denomination bundle |
+| Go content API | `app/cmd/main-branch/` serves versioned Church History profiles, edge details and search, plus Prayer Globe data |
+| Generated release artifacts | `app/scripts/build-site.cjs` and page builders create `dist/` (including Westminster readers and the compact Church History graph) and `.tmp/content/` API data. `app/scripts/content-release.cjs` assembles the denomination API release; `app/scripts/backend-context.cjs` stages only the Go build inputs and API data for Cloud Run |
 | Release and hosting | `.github/workflows/site.yml` tests the release, deploys the matching Go service revision and publishes the Pages artifact; `app/scripts/build-site.cjs` is the sole denomination bundle generator |
 
 Page-specific builders, validators and tests live in their page's source folder

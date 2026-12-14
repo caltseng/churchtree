@@ -38,9 +38,6 @@
     }
   }
   addEventListener('hashchange', () => show(true));
-  picker.addEventListener('change', () => {
-    location.href = '?chapter=' + encodeURIComponent(picker.value) + '#chapter-' + encodeURIComponent(picker.value);
-  });
   document.querySelector('.contents nav').addEventListener('click', (event) => {
     const link = event.target.closest('a');
     if (link && link.hash === location.hash) show(true);

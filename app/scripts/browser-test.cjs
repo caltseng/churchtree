@@ -1,6 +1,7 @@
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const path = require('node:path');
 const { spawn } = require('node:child_process');
+const createServer = require('./test-server.cjs');
 
 const repo = path.resolve(__dirname, '../..');
 
@@ -10,15 +11,21 @@ module.exports = async function browserTest(
   { contentFile = path.join(repo, '.tmp', 'content', 'release.json'), allowedOrigins, ...options } = {},
 ) {
   const listenHost = '127.0.0.1';
+  let apiBase;
+  const site = createServer(root, () => apiBase);
+  await new Promise((resolve, reject) => {
+    site.once('error', reject);
+    site.listen(0, listenHost, resolve);
+  });
+  const base = `http://${listenHost}:${site.address().port}`;
   const child = spawn(path.join(repo, '.tmp', 'main-branch.exe'), [], {
     cwd: repo,
     env: {
       ...process.env,
-      SITE_ROOT: root,
       CONTENT_FILE: contentFile,
       LISTEN_HOST: listenHost,
       PORT: '0',
-      ...(allowedOrigins ? { ALLOWED_ORIGINS: allowedOrigins } : {}),
+      ALLOWED_ORIGINS: [base, allowedOrigins, process.env.ALLOWED_ORIGINS].filter(Boolean).join(','),
     },
     stdio: ['ignore', 'ignore', 'pipe'],
   });
@@ -51,6 +58,7 @@ module.exports = async function browserTest(
         }
       });
     });
+    apiBase = `http://${listenHost}:${port}`;
     const channel = process.env.PLAYWRIGHT_CHANNEL || 'msedge';
     browser = await chromium.launch({
       ...(channel === 'chromium' ? {} : { channel }),
@@ -59,8 +67,9 @@ module.exports = async function browserTest(
     });
     await run({
       browser,
-      server: { address: () => ({ address, family: 'IPv4', port }) },
-      base: `http://${listenHost}:${port}`,
+      server: site,
+      base,
+      apiBase,
     });
   } finally {
     try {
@@ -68,6 +77,7 @@ module.exports = async function browserTest(
     } finally {
       if (child.exitCode === null && child.signalCode === null) child.kill();
       await exited;
+      await new Promise((resolve, reject) => site.close((error) => (error ? reject(error) : resolve())));
     }
   }
 };

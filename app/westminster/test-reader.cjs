@@ -28,7 +28,8 @@ const typography = (page) =>
 async function run() {
   return browserTest(root, async ({ browser, base: baseURL }) => {
     const url = `${baseURL}/${readerPath}/`;
-    const chapterURL = (number, fragment = '') => url + `?chapter=${number}` + (fragment ? `#${fragment}` : '');
+    const chapterURL = (number, fragment = '') =>
+      url + (number === 1 ? '' : `${number}.html`) + (fragment ? `#${fragment}` : '');
     await require('./test-study.cjs')({ browser, baseURL, root, repoRoot });
     for (const size of [
       { width: 1440, height: 1000 },

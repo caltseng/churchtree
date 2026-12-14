@@ -7,8 +7,7 @@ RUN CGO_ENABLED=0 go build -trimpath -o /main-branch ./app/cmd/main-branch
 FROM gcr.io/distroless/static-debian12:nonroot
 WORKDIR /app
 COPY --from=server /main-branch /app/main-branch
-COPY site /app/site
 COPY content /app/content
-ENV SITE_ROOT=/app/site CONTENT_FILE=/app/content/release.json
+ENV CONTENT_FILE=/app/content/release.json
 EXPOSE 8080
 ENTRYPOINT ["/app/main-branch"]

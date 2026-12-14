@@ -123,13 +123,18 @@ func (d *release) search(query string) []searchMatch {
 	return matches
 }
 
-func handler(site, readers string, d *release, allowedOrigins map[string]bool, pagesOrigin string) *http.ServeMux {
-	mux := http.NewServeMux()
-	mux.HandleFunc("/api/v1/", func(w http.ResponseWriter, r *http.Request) {
+func handler(d *release, allowedOrigins map[string]bool) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("X-Content-Type-Options", "nosniff")
+		if !strings.HasPrefix(r.URL.Path, "/api/v1/") {
+			w.Header().Set("X-Robots-Tag", "noindex, nofollow")
+			w.Header().Set("Cache-Control", "no-store")
+			http.NotFound(w, r)
+			return
+		}
 		w.Header().Add("Vary", "Origin")
 		if origin := r.Header.Get("Origin"); origin != "" {
-			if !allowedOrigins[origin] && origin != "https://"+r.Host && origin != "http://"+r.Host {
+			if !allowedOrigins[origin] {
 				http.Error(w, "origin not allowed", http.StatusForbidden)
 				return
 			}
@@ -180,15 +185,6 @@ func handler(site, readers string, d *release, allowedOrigins map[string]bool, p
 			http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
 			return
 		}
-		if len(parts) == 4 && parts[1] == "readers" {
-			counts := map[string]int{"wcf": 33, "wsc": 107, "wlc": 196}
-			number, err := strconv.Atoi(parts[3])
-			if count, ok := counts[parts[2]]; ok && err == nil && number > 0 && number <= count && strconv.Itoa(number) == parts[3] {
-				w.Header().Set("Cache-Control", "no-cache")
-				http.ServeFile(w, r, filepath.Join(readers, parts[2], parts[3]+".html"))
-				return
-			}
-		}
 		if len(parts) == 2 && parts[1] == "prayer-globe" && d.PrayerGlobe != nil {
 			respondJSON(w, r, d.PrayerGlobe)
 			return
@@ -208,73 +204,10 @@ func handler(site, readers string, d *release, allowedOrigins map[string]bool, p
 		}
 		w.Header().Set("Cache-Control", "no-store")
 		http.NotFound(w, r)
-	})
-	static := http.FileServer(siteFiles{http.Dir(site)})
-	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("X-Robots-Tag", "noindex, nofollow")
-		w.Header().Set("X-Content-Type-Options", "nosniff")
-		w.Header().Set("Cache-Control", "no-cache")
-		if r.Method != http.MethodGet && r.Method != http.MethodHead {
-			w.Header().Set("Allow", "GET, HEAD")
-			http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
-			return
-		}
-		type readerRoute struct {
-			kind  string
-			param string
-			count int
-		}
-		routes := map[string]readerRoute{
-			"/wcf/": {kind: "wcf", param: "chapter", count: 33},
-			"/wsc/": {kind: "wsc", param: "question", count: 107},
-			"/wlc/": {kind: "wlc", param: "question", count: 196},
-		}
-		route, ok := routes[r.URL.Path]
-		if !ok {
-			if _, ok := routes[r.URL.Path+"/"]; ok {
-				target := *r.URL
-				target.Path += "/"
-				http.Redirect(w, r, target.RequestURI(), http.StatusMovedPermanently)
-				return
-			}
-			if pagesOrigin != "" {
-				switch r.URL.Path {
-				case "/", "/westminster-standards", "/westminster-standards/":
-					http.Redirect(w, r, pagesOrigin+r.URL.RequestURI(), http.StatusTemporaryRedirect)
-					return
-				}
-				if strings.HasSuffix(r.URL.Path, "/") {
-					http.NotFound(w, r)
-					return
-				}
-			}
-			static.ServeHTTP(w, r)
-			return
-		}
-		values := r.URL.Query()[route.param]
-		number := 1
-		if len(values) > 0 {
-			if len(values) != 1 {
-				http.NotFound(w, r)
-				return
-			}
-			var err error
-			number, err = strconv.Atoi(values[0])
-			if err != nil || number < 1 || number > route.count || strconv.Itoa(number) != values[0] {
-				http.NotFound(w, r)
-				return
-			}
-		}
-		http.ServeFile(w, r, filepath.Join(readers, route.kind, strconv.Itoa(number)+".html"))
-	})
-	return mux
+	}
 }
 
 func main() {
-	site := os.Getenv("SITE_ROOT")
-	if site == "" {
-		site = "dist"
-	}
 	content := os.Getenv("CONTENT_FILE")
 	if content == "" {
 		content = filepath.Join(".tmp", "content", "release.json")
@@ -291,14 +224,6 @@ func main() {
 		log.Fatal("load prayer globe data: invalid JSON")
 	}
 	data.PrayerGlobe = globe
-	readers := filepath.Join(filepath.Dir(content), "readers")
-	for kind, count := range map[string]int{"wcf": 33, "wsc": 107, "wlc": 196} {
-		for number := 1; number <= count; number++ {
-			if _, err := os.Stat(filepath.Join(readers, kind, strconv.Itoa(number)+".html")); err != nil {
-				log.Fatalf("load reader %s %d: %v", kind, number, err)
-			}
-		}
-	}
 	port := os.Getenv("PORT")
 	if port == "" {
 		port = "8080"
@@ -313,9 +238,8 @@ func main() {
 			origins[origin] = true
 		}
 	}
-	mux := handler(site, readers, data, origins, os.Getenv("PAGES_ORIGIN"))
 	server := &http.Server{
-		Handler:           mux,
+		Handler:           handler(data, origins),
 		ReadHeaderTimeout: 10 * time.Second,
 	}
 	log.Printf("serving release %s on %s", data.ID, listener.Addr())

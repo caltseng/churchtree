@@ -18,7 +18,7 @@ async function run() {
   const siteOrigin = `http://127.0.0.1:${site.address().port}`;
   process.env.ALLOWED_ORIGINS = siteOrigin;
   try {
-    await browserTest(root, async ({ browser, base: apiOrigin }) => {
+    await browserTest(root, async ({ browser, apiBase: apiOrigin }) => {
       const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
       let origin = apiOrigin;
       await page.route(/\/shared\/backend-config\.js(?:\?.*)?$/, (route) =>
@@ -34,14 +34,20 @@ async function run() {
       await page.locator('#ancestry').waitFor();
       assert(await page.locator('#details .source a').count());
 
-      for (const [url, selector] of [
-        ['/wcf/?chapter=2#chapter-2', '#chapter-2'],
-        ['/wsc/?question=3#q-3', '#q-3'],
-        ['/wlc/?question=4#q-4', '#q-4'],
+      await page.route(`${apiOrigin}/**`, (route) => route.abort());
+      const readerAPIRequests = [];
+      const recordAPI = (request) => {
+        if (new URL(request.url()).origin === apiOrigin) readerAPIRequests.push(request.url());
+      };
+      page.on('request', recordAPI);
+      for (const [url, target, selector] of [
+        ['/wcf/?chapter=2#chapter-2', '/wcf/2.html#chapter-2', '#chapter-2'],
+        ['/wsc/?question=3#q-3', '/wsc/3.html#q-3', '#q-3'],
+        ['/wlc/?question=4#q-4', '/wlc/4.html#q-4', '#q-4'],
       ]) {
         await page.goto(siteOrigin + url);
         await page.locator(selector).waitFor();
-        assert.equal(new URL(page.url()).origin, siteOrigin);
+        assert.equal(page.url(), siteOrigin + target);
         await page.waitForFunction((id) => {
           const target = document.querySelector(id);
           if (!target) return false;
@@ -49,13 +55,8 @@ async function run() {
           return top < innerHeight && bottom > 0;
         }, selector);
       }
-
-      await page.route(/\/readers\/wcf\/2$/, (route) => route.fulfill({ status: 503, body: 'Unavailable' }));
-      await page.goto(siteOrigin + '/wcf/?chapter=2');
-      await page.getByRole('alert').waitFor();
-      await page.unroute(/\/readers\/wcf\/2$/);
-      await page.getByRole('button', { name: 'Retry' }).click();
-      await page.locator('#chapter-2').waitFor();
+      assert.deepEqual(readerAPIRequests, [], 'Static readers must not contact the unavailable API');
+      page.off('request', recordAPI);
 
       origin = null;
       await page.route('https://d3js.org/**', (route) => route.abort());
@@ -63,16 +64,11 @@ async function run() {
       page.on('request', (request) => {
         if (new URL(request.url()).pathname.includes('/api/')) requests.push(request.url());
       });
-      for (const [url, selector] of [
-        ['/church-history/', '#graph'],
-        ['/wcf/', '#reader-status'],
-      ]) {
-        await page.goto(siteOrigin + url);
-        await page.locator(selector).filter({ hasText: 'Content service is not configured.' }).waitFor();
-      }
+      await page.goto(siteOrigin + '/church-history/');
+      await page.locator('#graph').filter({ hasText: 'Content service is not configured.' }).waitFor();
       assert.deepEqual(requests, [], 'An unconfigured page does not request content');
       await page.close();
-      console.log('Pages and cross-origin backend: search, citations, readers and retry passed');
+      console.log('Pages and cross-origin API: search, citations, static readers and legacy bookmarks passed');
     });
   } finally {
     await new Promise((resolve, reject) => site.close((error) => (error ? reject(error) : resolve())));

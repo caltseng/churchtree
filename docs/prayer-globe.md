@@ -31,7 +31,7 @@ profile with links back to the claims they support.
 
 Open [the Globe](https://main-branch.com/prayer-globe/) directly from the Main Branch
 homepage. GitHub Pages serves its document, styles and scripts; the browser uses
-the same content client as the explorer and readers to fetch geometry, the roster,
+the same content client as the Church History explorer to fetch geometry, the roster,
 briefings and source data from `/api/v1/<release>/prayer-globe` on the matching
 tagged Go revision. The Go release does not ship the Globe document or its assets,
 and Pages does not ship a fallback dataset.
