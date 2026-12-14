@@ -191,8 +191,10 @@ For each catalog UUID absent from the playlist:
 - Remove its active `videos.json` entry too; retain its full immutable
   audio/video/poster URLs and audio generation in the tracking row's `retained`.
   Mark the row `retired`, retaining prior Reel identities and media digests.
-  Never delete cloud media. Website retirement does not authorize social
-  deletion: hand off exact UUID/permalink mappings and any protected versions.
+  Never delete cloud media. **Keep matching Instagram Reels online as historical
+  posts**, for this and future playlist removals (owner decision, 2026-12-14).
+  Do not ask for social deletion each refresh. Hand off exact UUID/permalink
+  mappings as retained history; preserve prior verified deletions as facts.
   In particular preserve the original space/victory Death Swallowed Up Reel
   unless the owner explicitly changes that protection.
 
@@ -229,7 +231,8 @@ with exact UUID, video/cover paths and SHA-256, excerpt offset, source/license
 credit, restrained caption (never "30-second"), AI disclosure on and Facebook
 off. Reconcile confirmed Instagram outcomes before claiming the entire
 multi-platform request complete; report missing exports, preview review or
-social decisions as explicit blockers.
+unverified publication as explicit blockers. Retained historical Reels are not
+a retirement blocker.
 
 `app/scripts/test-build-guards.cjs` rejects any playback song absent from the pinned
 receipt unless `additions` lists it with a matching `sourceExport`.

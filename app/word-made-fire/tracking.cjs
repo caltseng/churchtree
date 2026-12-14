@@ -114,6 +114,7 @@ function render(state, catalog = data, videoList = videos) {
     `Suno is authoritative for active website membership. Complete [playlist](${state.playlist.url}) checked ${state.playlist.checkedAt}: **${state.playlist.reportedTotal} unique recordings**.`,
     '',
     'Website columns describe the checked-in catalog, not an unverified deployment. Blocked means unfinished, not available. Retired media stays immutable and linked below; website retirement never authorizes Instagram deletion.',
+    'Instagram retirement policy: keep matching Reels online as historical posts when songs leave the playlist or website. Do not request deletion approval during ordinary refreshes.',
     'Reel publication requires a matching immutable video and a publication receipt. Deleted originals remain in history. Unknown means no verified receipt, not proof of absence.',
     '',
     '| Recording / Suno | Website song / audio | Website video / poster | Instagram Reels | Dependencies / history |',
@@ -143,9 +144,8 @@ function render(state, catalog = data, videoList = videos) {
       : 'unknown / no publication receipt';
     const membership = row.state === 'retired' ? 'removed from playlist' : 'playlist member';
     const dependencies = cell([...row.blockers, ...(row.history || [])].join(' ')) || '-';
-    lines.push(
-      `| ${source}<br>\`${row.songId}\`<br>${membership} | ${songCell} | ${videoCell} | ${reels} | ${dependencies} |`,
-    );
+    const recordingCell = `${source}<br>\`${row.songId}\`<br>${membership}`;
+    lines.push(`| ${recordingCell} | ${songCell} | ${videoCell} | ${reels} | ${dependencies} |`);
   }
   lines.push(
     '',
