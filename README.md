@@ -1,10 +1,26 @@
 # Main Branch
 
 Main Branch is a growing collection of explorations in Christian living and
-learning through history, foundational texts, music and data. The project began as ChurchTree; the public site is **Main Branch** at
-**main-branch.com**. GitHub Pages is the existing domain origin; the production
-Go release supplies the Globe data and can serve other site routes on its own revision URL. No database or
-login is required.
+learning through history, foundational texts, music and data. The project began
+as ChurchTree; GitHub Pages serves the public site at **main-branch.com**. The Go
+service on Cloud Run serves the versioned content API, not site pages or assets.
+No database or login is required.
+
+## Repository layout
+
+| Path | What to edit there |
+| --- | --- |
+| [`app/`](app/README.md) | Feature code, builders, and tests grouped by page. HTML templates are in [`app/templates/`](app/templates/), shared browser code and styles in [`app/shared/`](app/shared/), site-wide tooling in [`app/scripts/`](app/scripts/), and the Go API in [`app/cmd/main-branch/`](app/cmd/main-branch/). |
+| [`history/`](history/README.md) | Curated inputs for denomination graphs, country chronologies, Westminster readers, and U.S. affiliation data. |
+| [`static/`](static/README.md) | Site-owned images, maps, and standalone site sources. The build publishes only selected files. |
+| [`research/`](research/README.md) | Source notes, audit packets, and open data gaps; not published site content. |
+| [`docs/`](docs/) and [`plans/`](plans/) | Maintainer guides, specifications, and planning documents. |
+| [`site.config.json`](site.config.json) | Route mappings, home card registration, and the country-history registry. Public URLs do not mirror the source tree. |
+
+`npm run build` generates the Pages site in `dist/` and Go API data in
+`.tmp/content/`. Edit the sources above rather than either generated output.
+For page-by-page entry points, country registration, and adding records, see the
+[architecture source map](docs/architecture/README.md#source-map).
 
 ## What's here
 
@@ -160,8 +176,8 @@ Follow [AGENTS.md](AGENTS.md) and preserve other chats' unrelated working files.
   It blocks force pushes and has no bypass actors.
 - PRs are checked but do not publish. Main builds publish only after all checks pass.
 - Pages receives `dist/`, including the Globe page and its assets. The matching
-  tagged Go revision receives the API, including Globe data, and the other staged
-  site routes. Its verified URL appears in the deployment summary.
+  tagged Go revision serves API data for Church History and the Globe. Its
+  verified URL appears in the deployment summary.
 - Trusted same-repository PRs do not merge on publication. After the latest
   `Site checks and deployment` run succeeds for the PR's current head, its author can
   comment `/merge` to request a merge. GitHub branch rules still apply: required checks
@@ -210,12 +226,10 @@ from logo colors; see the [design-language contract](docs/design-language.md).
 
 ## Where to make changes
 
-Start with [architecture](docs/architecture/README.md) for source locations,
-country registration and adding records.
 Add card metadata, build the page and cover its scenario before exposing a new
 exploration. Keep ordinary reading/navigation simple and deeper tools optional.
 
-[Architecture](docs/architecture/README.md) · [Product spec](docs/spec/product-spec.md)
+See the [product spec](docs/spec/product-spec.md) for the site's scope.
 
 Tracing the history of beliefs and disagreements is **planned**, not implemented:
 [future belief-history plan](plans/belief-history-future.md).
