@@ -40,9 +40,10 @@
     timelineStatus.hidden = false;
     timelineStatus.textContent = message;
   }
-  const renderer = await window.loadTimelineRenderer(['timeline.js', 'horizontal-timeline.js']);
-  const graphiti = renderer.graphiti;
-  if (!graphiti) timelineUnavailable('Graphiti is unavailable. Showing the standard timeline.');
+  // Load the timeline renderer alongside setup so search, details and filters respond immediately.
+  const rendererReady = window.loadTimelineRenderer(['timeline.js', 'horizontal-timeline.js']);
+  let renderer = null,
+    graphiti = null;
   const placementOf = (record) => {
     if (!Number.isInteger(record.start_year)) return renderer.yearPoint(record.start_year);
     const start = renderer.yearDate(record.start_year);
@@ -377,6 +378,7 @@
     if (!$('graph').classList.contains('graphiti-host')) render();
   });
   function renderTimeline(graph) {
+    if (!renderer) return;
     $('zoom-out').disabled = false;
     $('zoom-in').disabled = false;
     $('period').hidden = false;
@@ -744,4 +746,8 @@
       graph.setAttribute('aria-busy', 'false');
     }, 100);
   }).observe(graph);
+  renderer = await rendererReady;
+  graphiti = renderer.graphiti;
+  if (!graphiti) timelineUnavailable('Graphiti is unavailable. Showing the standard timeline.');
+  if (layout === 'timeline' || layout === 'horizontal') render();
 })();
