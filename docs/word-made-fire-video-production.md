@@ -8,11 +8,39 @@ For recording identity, delivery and rights conventions, read the
 captions, account checks and upload gotchas, use the
 [Instagram publishing runbook](word-made-fire-instagram.md).
 
+## New playlist recordings: standing default
+
+When a manual [playlist refresh](../.agents/skills/word-made-fire-playlist-refresh/SKILL.md)
+finds a new distinct recording UUID, complete the website addition with both
+the song and a **finished 30-second music-and-animated-lyric preview**. Prioritize
+realistic scenic footage that fits the recording and passage. If no good scenic
+fit is available, use real filmed fire, varying scenic settings and wide,
+medium and close framing across recordings. Never reuse source footage across
+recordings, including footage already in the catalog: different crops, trims,
+speeds or grades of the same source do not make it new footage.
+
+Use the sample-first process below to develop the preview, not as the final
+delivery length or a requirement to make a full-song video. Select a meaningful
+30-second passage or chorus at original recording speed; verify lyrics and cue
+timing against that exact UUID and retain the recording-relative offset.
+Preserve the numeric references, title/reference header, small lower-right
+logo-and-Word Made Fire watermark, provenance and rights safeguards below.
+
+Complete media acceptance, immutable MP4/poster hosting and the
+[website video entry](word-made-fire-catalog.md#optional-videos), then follow the
+playlist refresh's PR, checks, merge and deployed-player verification steps.
+An audio-only addition, rough study or placeholder does not fulfill this
+default; report any input, rights, review or hosting blocker explicitly.
+This instruction adds no discovery schedule or automation and does not
+authorize future Instagram posting. It does not replace existing approved
+previews or the recording-specific fire decisions below.
+
 ## Confirmed creative preferences
 
 - Start small and iterate before making a full-song video. Use portrait **9:16**
   for Shorts/Reels.
-- Use an active background. The current website/local replacement direction is
+- Use an active background. For new recordings, follow the scenic-first default
+  above. The existing website/local replacement direction is
   real filmed fire in varied scenic settings, mixing wide, medium and close
   framing; the owner rejected the abstract and food treatments. Do not reuse
   footage across recordings: another crop, trim, grade or playback speed of the

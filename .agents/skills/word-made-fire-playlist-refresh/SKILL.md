@@ -12,6 +12,16 @@ Read [the catalog guide](../../../docs/word-made-fire-catalog.md) and `AGENTS.md
 first; they remain authoritative. To write new songs, use the
 [word-made-fire](../word-made-fire/SKILL.md) skill instead.
 
+**New-recording default:** each newly discovered distinct UUID needs both its
+song and a finished **30-second music-and-animated-lyric preview on the website**.
+Prioritize fitting realistic scenic footage; if no good scenic fit is available,
+use real filmed fire with varied scenic settings and framing across recordings.
+Never reuse source footage across recordings; crops, trims, speeds and grades
+do not make a new source. Read the
+[standing production workflow](../../../docs/word-made-fire-video-production.md#new-playlist-recordings-standing-default)
+before starting. This is a manual refresh workflow, not scheduled or automatic
+discovery, and does not authorize future Instagram posts.
+
 The playlist is authoritative: the site shows exactly its UUIDs. Never re-export,
 re-tag or re-upload existing songs, edit the pinned
 `source-export-20261201.receipt`, or change or delete existing GCS objects;
@@ -139,6 +149,17 @@ Retain the exact originals, candidates, before-manifest and receipts for rollbac
   `independentReview`) and update `publishedManifest` to the new generation,
   SHA-256, bytes and verification time.
 - Replace hard-coded song counts in docs with count-free wording.
+- For each new UUID, produce and review the finished 30-second preview under the
+  [production guide](../../../docs/word-made-fire-video-production.md), preserving
+  original-speed audio, verified lyrics/cues, exact source offset, numeric
+  references, branding and source/license/hash provenance. Use unique footage,
+  scenic-first with real-fire fallback; vary fire settings and wide, medium and
+  close framing across recordings. Host immutable checksum-pinned MP4/poster
+  pairs and add their reviewed `app/word-made-fire/videos.json` entries under the
+  [video contract](../../../docs/word-made-fire-catalog.md#optional-videos).
+  Preserve unrelated approved video entries and existing audio. An audio-only
+  addition or draft video is incomplete; report input, rights, review or hosting
+  blockers rather than activating placeholders.
 
 ### Removals
 
@@ -165,9 +186,12 @@ Run `npm run ci` and `npm run test:fire-real-media` (live GCS playback). Confirm
 `dist/word-made-fire/` shows every card with its `?v=<delivery sha256>` audio
 URL and no card for a removed UUID. Then follow `AGENTS.md`: commit only source
 inputs and open a PR to `main` listing added and removed UUIDs, the unchanged
-count, retained bucket objects, media proof and checks. Obtain any
+count, retained bucket objects, new previews, media proof and checks. Complete
+the production guide's encoded-media, listening, timing, phone-readability and
+player checks for each new preview. Obtain any
 required independent final-head approval and merge only with green CI. After
-merge, confirm the deployed page lists exactly the playlist's songs.
+merge, confirm the deployed page lists exactly the playlist's songs and each
+new UUID's Watch control plays its matching finished 30-second preview.
 
 ## Pitfalls
 

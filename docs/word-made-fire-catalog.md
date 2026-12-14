@@ -7,6 +7,20 @@ follow the [playlist refresh skill](../.agents/skills/word-made-fire-playlist-re
 For music and lyric videos, follow the
 [video production guide](word-made-fire-video-production.md).
 
+## New playlist recordings: song and preview
+
+Every new distinct UUID discovered during a manual playlist refresh defaults to
+adding both the song and a finished **30-second music-and-animated-lyric preview**
+to the website. Prioritize fitting realistic scenic footage; use real filmed
+fire if no good scenic fit is available, with varied scenic settings and framing
+across recordings. Never reuse source footage across recordings, even with a
+different crop, trim, speed or grade. Follow the
+[standing production workflow](word-made-fire-video-production.md#new-playlist-recordings-standing-default)
+and [video delivery contract](#optional-videos), preserving original-speed audio,
+UUID identity, timing, branding, provenance and existing publication safeguards.
+Report blockers instead of treating an audio-only addition as complete.
+This default adds neither automatic discovery nor future Instagram publishing.
+
 ## Add or correct a song
 
 1. Check the actual public recording and the approved
@@ -80,6 +94,8 @@ Audio remains the default. `app/word-made-fire/videos.json` is a separate
 editorial list: do not add rough studies, placeholder cloud URLs or
 unapproved media. Each entry adds one secondary Watch control to its song.
 Songs without an entry keep their existing audio-only controls.
+The schema remains optional; the new-recording workflow above expects a finished
+preview without changing existing audio-first playback or unrelated entries.
 
 The video dialog browses available videos in catalog order, wrapping at either
 end. Previous/next controls show adjacent titles; Left/Right also navigate when
