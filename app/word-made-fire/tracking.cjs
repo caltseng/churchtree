@@ -143,8 +143,10 @@ function render(state, catalog = data, videoList = videos) {
           })
           .join('<br>')
       : 'unknown / no publication receipt';
+    const membership = row.state === 'retired' ? 'removed from playlist' : 'playlist member';
+    const dependencies = cell([...row.blockers, ...(row.history || [])].join(' ')) || '-';
     lines.push(
-      `| ${source}<br>\`${row.songId}\`<br>${row.state === 'retired' ? 'removed from playlist' : 'playlist member'} | ${songCell} | ${videoCell} | ${reels} | ${cell([...row.blockers, ...(row.history || [])].join(' ')) || '-'} |`,
+      `| ${source}<br>\`${row.songId}\`<br>${membership} | ${songCell} | ${videoCell} | ${reels} | ${dependencies} |`,
     );
   }
   lines.push(
@@ -174,8 +176,9 @@ if (require.main === module) {
     mergeReel(state, read(path.resolve(args[1])));
     fs.writeFileSync(statePath, JSON.stringify(state, null, 2) + '\n');
     fs.writeFileSync(viewPath, render(state));
-  } else if (args.length === 1 && args[0] === '--write') fs.writeFileSync(viewPath, render(state));
-  else {
+  } else if (args.length === 1 && args[0] === '--write') {
+    fs.writeFileSync(viewPath, render(state));
+  } else {
     assert.equal(args.length, 0, 'Use --write or --import-instagram <public-receipt.json>');
     assert.equal(fs.readFileSync(viewPath, 'utf8').replaceAll('\r\n', '\n'), render(state), 'Tracking view is stale');
     console.log('Word Made Fire tracking matrix is consistent.');
