@@ -1,8 +1,12 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const { pathToFileURL } = require('node:url');
 const browserTest = require('../scripts/browser-test.cjs');
+const { globeDirectory } = require('../scripts/build-graphiti.cjs');
 const { DEVOTIONAL } = require('./data.cjs');
+const { featureAt, invert } = require('./globe.js');
+const { features } = require('./world-110m.json');
 
 const repo = path.resolve(__dirname, '../..');
 const root = process.env.CHURCHTREE_TEST_ROOT
@@ -416,6 +420,79 @@ async function home(browser, base) {
   await context.close();
 }
 
+function nearBoundary(feature, [lon, lat]) {
+  // Graphiti follows great-circle edges; legacy interpolates longitude and latitude.
+  const longitudeScale = Math.cos((lat * Math.PI) / 180);
+  return feature.polygons.some((polygon) =>
+    polygon.some((ring) =>
+      ring.some(([ax, ay], i) => {
+        const [bx, by] = ring[(i + 1) % ring.length];
+        const dx = (bx - ax) * longitudeScale;
+        const dy = by - ay;
+        if (dx === 0 && dy === 0) return false;
+        const x = (lon - ax) * longitudeScale;
+        const y = lat - ay;
+        const fraction = Math.max(0, Math.min(1, (x * dx + y * dy) / (dx * dx + dy * dy)));
+        return Math.hypot(x - fraction * dx, y - fraction * dy) <= 1;
+      }),
+    ),
+  );
+}
+
+async function geometrySweep() {
+  const { createGlobeGeometry } = await import(pathToFileURL(path.join(root, globeDirectory, 'adapter.js')).href);
+  const geometry = createGlobeGeometry(features, []);
+  const byId = new Map(features.map((feature) => [feature.id, feature]));
+  const cap = Math.PI / 3;
+  assert.equal(geometry.targetAt(0, 0, { lambda: -65, phi: 15 }, 0), null, 'Sudan must not claim Atlantic water');
+
+  const longitudes = Array.from({ length: 12 }, (_, i) => -155 + i * 30);
+  for (let phi = -75; phi <= 75; phi += 30) {
+    const views = phi === 15 ? [...longitudes, -70, -60, 120, 125, 130] : longitudes;
+    for (const lambda of views) {
+      const view = { lambda, phi };
+      for (const feature of features) {
+        let startX, startY, lastX, lastY;
+        let ringArea = 0;
+        let area = 0;
+        geometry.traceFeature(feature, view, {
+          moveTo(x, y) {
+            startX = lastX = x;
+            startY = lastY = y;
+          },
+          lineTo(x, y) {
+            ringArea += lastX * y - x * lastY;
+            lastX = x;
+            lastY = y;
+          },
+          closePath() {
+            area += Math.abs(ringArea + lastX * startY - startX * lastY) / 2;
+            ringArea = 0;
+          },
+        });
+        assert(area <= cap, `${feature.id} covers ${area} at ${lambda}, ${phi} (cap ${cap})`);
+      }
+
+      for (let j = -4; j <= 4; j++) {
+        for (let i = -4; i <= 4; i++) {
+          const x = i / 5;
+          const y = j / 5;
+          if (x * x + y * y >= 1) continue;
+          const lonLat = invert(x, y, view);
+          const legacy = featureAt(features, ...lonLat);
+          const graphiti = geometry.targetAt(x, y, view, 0);
+          if (legacy?.id === graphiti?.id) continue;
+          const differing = [legacy, byId.get(graphiti?.id)].filter(Boolean);
+          assert(
+            differing.every((feature) => nearBoundary(feature, lonLat)),
+            `At view ${lambda}, ${phi}, point ${x}, ${y} (${lonLat}): Graphiti ${graphiti?.id ?? 'ocean'}, legacy ${legacy?.id ?? 'ocean'}`,
+          );
+        }
+      }
+    }
+  }
+}
+
 browserTest(root, async ({ browser, base }) => {
   const started = performance.now();
   await Promise.all([
@@ -430,6 +507,7 @@ browserTest(root, async ({ browser, base }) => {
     rollback(browser, base),
     home(browser, base),
   ]);
+  await geometrySweep();
   console.log(`Prayer globe browser checks passed in ${((performance.now() - started) / 1000).toFixed(1)}s.`);
 }).catch((error) => {
   console.error(error);
