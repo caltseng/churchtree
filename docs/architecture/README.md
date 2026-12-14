@@ -45,9 +45,12 @@ U.S. affiliation pies use Graphiti by default in both classification lenses
 overflow, hatched unitemized gaps and unsliced threshold or unavailable values
 are preserved, and slice colors match the host's source rows. Drill-down and
 detail actions use the host URL and history. Source locators stay in those rows
-and disclosures. The native pie renders only if the Graphiti assets fail to load,
-and a visible status message says so. Model errors are not disguised as load
-failures.
+and disclosures. Focusing a source row outlines its wedge and dims the others,
+including repeated-color wedges without callouts; forced colors retain the outline.
+Graphiti modules and styles load only when an affiliation chart needs them, without
+delaying attendance, demographic, list or detail views. Asset failures or a
+four-second loading timeout render the native pie with a visible status message
+(a corrected-link message takes priority). Model errors are not disguised as load failures.
 
 Church History timelines keep the standard renderer by default. Open
 `/church-history/?timeline=graphiti` to opt into the Graphiti pilot. Use **Use the

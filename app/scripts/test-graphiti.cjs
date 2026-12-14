@@ -178,6 +178,49 @@ browserTest(root, async ({ browser, base }) => {
     }
     await page.goto(`${base}/us-denominations/`);
     assert(await page.locator('.gp-catalogue').isHidden(), 'Host source rows replace the duplicate Graphiti catalogue');
+    if (size.width === 1440) {
+      // Every category stays keyboard-identifiable: a host row outside the callouts highlights only its own wedge,
+      // even when the palette repeats its color.
+      const widest = await page.evaluate(() =>
+        US_AFFILIATION_DATA.lenses.families.panels.reduce((a, b) => (b.children.length > a.children.length ? b : a)),
+      );
+      await page.goto(`${base}/us-denominations/?view=families&group=${widest.parentId}`);
+      await page.locator('.graphiti-pie .gp-slice').first().waitFor();
+      const target = await page.evaluate(() => {
+        const slices = [...document.querySelectorAll('.gp-slice')];
+        const called = new Set(
+          [...document.querySelectorAll('.gp-left button, .gp-right button')].map((b) => b.dataset.gpId),
+        );
+        const shared = (slice) =>
+          slices.some((other) => other !== slice && other.getAttribute('fill') === slice.getAttribute('fill'));
+        return slices.find((slice) => !called.has(slice.dataset.gpId) && shared(slice))?.dataset.gpId;
+      });
+      assert(target, 'The widest families panel has a repeated-color category outside the callouts');
+      await page.locator(`.estimate-row[data-record="${target}"] a`).first().focus();
+      assert.deepEqual(
+        await page.locator('.gp-slice.is-active').evaluateAll((slices) => slices.map((slice) => slice.dataset.gpId)),
+        [target],
+        'Focusing a host row highlights only its own wedge',
+      );
+      assert(
+        await page
+          .locator('.gp-slice:not(.is-active)')
+          .first()
+          .evaluate((slice) => Number(getComputedStyle(slice).opacity) < 1),
+        'Other wedges recede so same-colored wedges stay distinguishable',
+      );
+      await page.screenshot({ path: path.join(output, 'graphiti-affiliations-row-focus.png') });
+      await page.emulateMedia({ forcedColors: 'active' });
+      assert(
+        await page.locator('.gp-slice.is-active').evaluate((slice) => {
+          const style = getComputedStyle(slice);
+          return style.stroke !== 'none' && Number.parseFloat(style.strokeWidth) >= 3;
+        }),
+        'Forced colors retain the focused wedge outline',
+      );
+      await page.emulateMedia({ forcedColors: 'none' });
+      await page.goto(`${base}/us-denominations/`);
+    }
     await page
       .locator('.gp-left button[data-gp-id="christian"], .gp-right button[data-gp-id="christian"]')
       .press('Enter');
@@ -203,6 +246,49 @@ browserTest(root, async ({ browser, base }) => {
   await pieFallback.getByText(/Graphiti is unavailable/).waitFor();
   await pieFallback.locator('.pie').first().waitFor();
   await pieFallback.close();
+  // A stylesheet that never arrives must not delay other routes, and the pie falls back within its bound.
+  const stalled = await browser.newPage();
+  await stalled.route('**/shared/graphiti/pie-browser.css', () => {});
+  const began = Date.now();
+  await stalled.goto(`${base}/us-denominations/?view=attendance`, { waitUntil: 'domcontentloaded' });
+  await stalled.locator('#interactive-view:not([hidden]) .attendance-chart').waitFor({ timeout: 2000 });
+  assert(Date.now() - began < 2000, 'Attendance renders without waiting for Graphiti');
+  await stalled.selectOption('#affiliation-view', 'families');
+  const fallbackStart = Date.now();
+  await stalled.locator('#interactive-view .pie').first().waitFor({ timeout: 8000 });
+  assert(Date.now() - fallbackStart < 6000, 'A stalled Graphiti stylesheet falls back within its bound');
+  await stalled.getByText(/Graphiti is unavailable/).waitFor();
+  await stalled.close();
+
+  const missingModule = await browser.newPage();
+  await missingModule.route('**/shared/graphiti/affiliation-pie.js', () => {});
+  await missingModule.goto(`${base}/us-denominations/?group=invalid`, { waitUntil: 'domcontentloaded' });
+  await missingModule.locator('#interactive-view .pie').first().waitFor({ timeout: 6000 });
+  assert.equal(
+    await missingModule.locator('#route-status').textContent(),
+    'Invalid or incompatible link corrected to a supported view.',
+    'An asset timeout must not replace the corrected-link message',
+  );
+  await missingModule.close();
+
+  const delayed = await browser.newPage();
+  let releaseStyles;
+  const styleRequest = new Promise((resolve) => {
+    delayed.route('**/shared/graphiti/pie-browser.css', (route) => {
+      releaseStyles = () => route.continue();
+      resolve();
+    });
+  });
+  await delayed.goto(`${base}/us-denominations/`, { waitUntil: 'domcontentloaded' });
+  await styleRequest;
+  const row = delayed.locator('.estimate-row[data-record="christian"] a').first();
+  await row.focus();
+  await releaseStyles();
+  await delayed.locator('.gp-slice.is-active[data-gp-id="christian"]').waitFor();
+  assert(await row.evaluate((anchor) => anchor === document.activeElement), 'Lazy mounting retains row focus');
+  await delayed.locator('#list-toggle').focus();
+  assert.equal(await delayed.locator('.gp-slice.is-active').count(), 0, 'Leaving the row clears wedge emphasis');
+  await delayed.close();
   console.log(
     'Graphiti affiliation pies: data, evidence, keyboard, history, responsive screenshots and load-failure fallback passed',
   );

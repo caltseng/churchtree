@@ -60,8 +60,14 @@ button[aria-pressed="true"] { background: var(--ct-accent); color: var(--ct-on-a
 }
 #interactive-view .gp-controls,
 #interactive-view .gp-title { display: none; }
-/* The host's estimate rows are the full category list, with source links and drill-down. */
+/* Host rows identify every wedge on focus, including repeated colors outside the callouts. */
 #interactive-view .gp-catalogue { display: none; }
+#interactive-view .gp-slice.is-active { stroke: var(--ct-text); stroke-width: 3px; vector-effect: non-scaling-stroke; }
+#interactive-view .graphiti-pie:has(.gp-slice.is-active) .gp-slice:not(.is-active) { opacity: .3; }
+#interactive-view .graphiti-pie button.is-active { background: var(--ct-hover); border-color: var(--ct-focus); }
+@media (forced-colors: active) {
+  #interactive-view .gp-slice.is-active { stroke: Highlight; }
+}
 #interactive-view .graphiti-pie button { min-height: 44px; }
 .pie-plot { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) clamp(6rem, 36vw, 22rem) minmax(0, 1fr); align-items: center; gap: .65rem; width: 100%; }
 .pie-callouts { display: grid; gap: .85rem; min-width: 0; }

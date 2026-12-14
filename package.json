@@ -4,7 +4,7 @@
   "private": true,
   "description": "Church-history explorer and reading library",
   "engines": {
-    "node": ">=20"
+    "node": ">=24"
   },
   "scripts": {
     "format": "prettier --write \"**/*.{js,cjs,mjs}\"",
