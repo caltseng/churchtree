@@ -123,16 +123,14 @@ function render(state, catalog = data, videoList = videos) {
     const delivery = catalog.delivery.songs.find((song) => song.sunoId === row.songId);
     const video = videoList.find((entry) => entry.songId === row.songId);
     const source = link(cell(row.title), 'https://suno.com/song/' + row.songId);
-    const audio = delivery
-      ? mediaPrefix + row.songId + '/audio.mp3?v=' + delivery.sha256
-      : row.retained?.audioUrl;
+    const audio = delivery ? mediaPrefix + row.songId + '/audio.mp3?v=' + delivery.sha256 : row.retained?.audioUrl;
     const songCell =
       row.state === 'active'
-        ? `active · ${link('site', 'https://main-branch.com/word-made-fire/')} · ${link('MP3', audio)}`
-        : row.state + (audio ? ` · retained ${link('MP3', audio)}` : '');
+        ? `active / ${link('site', 'https://main-branch.com/word-made-fire/')} / ${link('MP3', audio)}`
+        : row.state + (audio ? ` / retained ${link('MP3', audio)}` : '');
     const asset = video || row.retained?.video;
     const videoCell = asset
-      ? `${video ? 'active' : 'retained, inactive'} · ${link('video', asset.src)} · ${link('poster', asset.poster)}`
+      ? `${video ? 'active' : 'retained, inactive'} / ${link('video', asset.src)} / ${link('poster', asset.poster)}`
       : 'blocked / unavailable';
     const reels = row.reels.length
       ? row.reels
