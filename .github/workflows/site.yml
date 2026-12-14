@@ -90,7 +90,7 @@ jobs:
         run: npm run test:backend && npm run build:server
       - name: Build, validate, and test the published site
         run: node app/scripts/ci-budget.cjs core bash -e -c 'node --test app/scripts/test-ci-budget.cjs && CHURCHTREE_DEPLOY=true npm run build && npm run check && npm run test:core'
-      - name: Graphiti charts and Church History pilot parity
+      - name: Graphiti charts and default timelines
         run: node app/scripts/test-graphiti.cjs && node app/scripts/test-graphiti-comparisons.cjs
       - name: Check content service build inputs and routing
         run: node --test app/scripts/test-backend-context.cjs
@@ -285,10 +285,15 @@ jobs:
             grep -Fq 'export function projectGlobePolygon' "$RUNNER_TEMP/graphiti-globe.js"
           }
           verify_graphiti() {
-            curl --fail --silent --show-error "$pages/church-history/?timeline=graphiti" -o "$RUNNER_TEMP/church-history.html" &&
-            grep -Fq 'id="timeline-pilot-status"' "$RUNNER_TEMP/church-history.html" &&
-            curl --fail --silent --show-error "$pages/shared/graphiti/pilot.js" -o "$RUNNER_TEMP/graphiti.js" &&
+            curl --fail --silent --show-error "$pages/church-history/" -o "$RUNNER_TEMP/church-history.html" &&
+            grep -Fq 'id="timeline-status"' "$RUNNER_TEMP/church-history.html" &&
+            grep -Fq 'shared/timeline-renderer.js' "$RUNNER_TEMP/church-history.html" &&
+            curl --fail --silent --show-error "$pages/china-history/" -o "$RUNNER_TEMP/china-history.html" &&
+            grep -Fq 'shared/timeline-renderer.js' "$RUNNER_TEMP/china-history.html" &&
+            curl --fail --silent --show-error "$pages/shared/graphiti/timeline-adapter.js" -o "$RUNNER_TEMP/graphiti.js" &&
             grep -Fq 'export function renderGraphiti' "$RUNNER_TEMP/graphiti.js" &&
+            curl --fail --silent --show-error "$pages/shared/graphiti/timeline-calendar.js" -o "$RUNNER_TEMP/calendar.js" &&
+            grep -Fq 'export function calendarTicks' "$RUNNER_TEMP/calendar.js" &&
             curl --fail --silent --show-error "$pages/shared/graphiti/timeline-browser.css" -o /dev/null &&
             curl --fail --silent --show-error "$pages/shared/graphiti/affiliation-pie.js" -o "$RUNNER_TEMP/pie.js" &&
             grep -Fq 'export function renderAffiliationPie' "$RUNNER_TEMP/pie.js" &&

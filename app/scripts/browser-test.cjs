@@ -81,6 +81,7 @@ module.exports = async function browserTest(
                 const context = key === 'newPage' ? result.context() : result;
                 await context.route('**/shared/graphiti/affiliation-pie.js', (route) => route.abort());
                 await context.route('**/shared/graphiti/affiliation-bars.js', (route) => route.abort());
+                await context.route('**/shared/graphiti/timeline-adapter.js', (route) => route.abort());
                 return result;
               };
             const value = Reflect.get(target, key);

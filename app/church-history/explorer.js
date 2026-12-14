@@ -1,7 +1,6 @@
 /* Graph selection is independent of SVG rendering so a future renderer can reuse it. */
 (async () => {
   'use strict';
-  const scriptURL = document.currentScript?.src;
   const data = window.CHURCHTREE_DATA,
     $ = (id) => document.getElementById(id);
   try {
@@ -36,22 +35,21 @@
   const { lifespan } = window.ChurchDetailsHtml({ sources: [], citations: [], esc });
   const label = (n) => n.short_label || n.name;
   const isActive = (n) => !n.aggregate && n.current_status === 'active';
-  let graphiti;
-  const pilotStatus = $('timeline-pilot-status');
-  function pilotUnavailable(error) {
-    console.error('Graphiti timeline pilot unavailable', error);
-    pilotStatus.hidden = false;
-    pilotStatus.textContent = 'Graphiti is unavailable. Showing the standard timeline.';
+  const timelineStatus = $('timeline-status');
+  function timelineUnavailable(message) {
+    timelineStatus.hidden = false;
+    timelineStatus.textContent = message;
   }
-  if (new URLSearchParams(location.search).get('timeline') === 'graphiti') {
-    try {
-      const pilot = await import(new URL('./graphiti/pilot.js', scriptURL));
-      await pilot.loadStyles();
-      graphiti = pilot.renderGraphiti;
-    } catch (error) {
-      pilotUnavailable(error);
-    }
-  }
+  const renderer = await window.loadTimelineRenderer(['timeline.js', 'horizontal-timeline.js']);
+  const graphiti = renderer.graphiti;
+  if (!graphiti) timelineUnavailable('Graphiti is unavailable. Showing the standard timeline.');
+  const placementOf = (record) => {
+    if (!Number.isInteger(record.start_year)) return renderer.yearPoint(record.start_year);
+    const start = renderer.yearDate(record.start_year);
+    if (Number.isInteger(record.end_year))
+      return { kind: 'interval', start, end: { kind: 'known', date: renderer.yearDate(record.end_year) } };
+    return { kind: 'interval', start, end: { kind: isActive(record) ? 'ongoing' : 'unknown' } };
+  };
   families.forEach((f) => {
     const o = document.createElement('option');
     o.value = f;
@@ -281,7 +279,7 @@
   detailsDialog.addEventListener('close', () => {
     timelineControl?.clearSelection?.();
     const graph = $('graph');
-    if (!graph.classList.contains('graphiti-pilot') || !graph.contains(document.activeElement))
+    if (!graph.classList.contains('graphiti-host') || !graph.contains(document.activeElement))
       detailsButton.focus({ preventScroll: true });
   });
   new MutationObserver(() => {
@@ -376,7 +374,7 @@
   syncDetailLayout();
   mobile.addEventListener('change', () => {
     syncDetailLayout();
-    if (!$('graph').classList.contains('graphiti-pilot')) render();
+    if (!$('graph').classList.contains('graphiti-host')) render();
   });
   function renderTimeline(graph) {
     $('zoom-out').disabled = false;
@@ -442,25 +440,22 @@
       try {
         timelineControl = graphiti({
           ...options,
+          name: 'Church History timeline',
           orientation: layout === 'horizontal' ? 'horizontal' : 'vertical',
+          lanes: families.map((f) => ({ id: f, title: f })),
+          laneOf: (n) => n.tradition_family || 'Other',
+          placementOf,
           label,
-          isActive,
         });
-        graph.classList.add('graphiti-pilot');
-        pilotStatus.hidden = false;
-        const standard = new URL(location.href);
-        standard.searchParams.delete('timeline');
-        const rollback = document.createElement('a');
-        rollback.href = standard.href;
-        rollback.textContent = 'Use the standard timeline';
-        pilotStatus.replaceChildren('Graphiti pilot. ', rollback);
+        graph.classList.add('graphiti-host');
+        timelineStatus.hidden = true;
       } catch (error) {
-        graphiti = null;
+        console.error('Graphiti could not draw the timeline', error);
         graph.replaceChildren();
-        pilotUnavailable(error);
+        timelineControl = null;
+        timelineUnavailable('The timeline could not be drawn. Search and details remain available.');
       }
-    }
-    if (!timelineControl)
+    } else if (window.renderChurchTimeline && window.renderHorizontalTimeline)
       timelineControl = (layout === 'horizontal' ? window.renderHorizontalTimeline : window.renderChurchTimeline)(
         options,
       );
@@ -473,7 +468,7 @@
     }
     timeNavigation.hidden = !timelineControl;
     placeGraphTools();
-    if (graph.classList.contains('graphiti-pilot'))
+    if (graph.classList.contains('graphiti-host'))
       $('scope-note').textContent = 'Drag to pan. Pinch or use +/− to zoom.';
     else if (mobile.matches)
       $('scope-note').textContent =
@@ -545,8 +540,7 @@
     $('clear-focus').hidden = !focus;
     const graph = $('graph');
     timelineControl?.destroy?.();
-    graph.classList.remove('graphiti-pilot');
-    if (graphiti) pilotStatus.hidden = true;
+    graph.classList.remove('graphiti-host');
     graph.replaceChildren();
     timelineControl = null;
     if (layout === 'timeline' || layout === 'horizontal') {
@@ -633,8 +627,8 @@
   $('reset').onclick = () => {
     graphViewKey = '';
     if (timelineControl) {
-      if ($('graph').classList.contains('graphiti-pilot')) period = null;
-      if (layout === 'horizontal' || $('graph').classList.contains('graphiti-pilot')) {
+      if ($('graph').classList.contains('graphiti-host')) period = null;
+      if (layout === 'horizontal' || $('graph').classList.contains('graphiti-host')) {
         timelineControl.reset();
         return;
       }
@@ -678,8 +672,8 @@
       Number.isInteger(b) &&
       a < b
     ) {
-      if ($('graph').classList.contains('graphiti-pilot') && (a < 1 || b > 9998)) {
-        $('period-error').textContent = 'Enter years from 1 through 9998 for the Graphiti pilot.';
+      if ($('graph').classList.contains('graphiti-host') && (a < 1 || b > 9998)) {
+        $('period-error').textContent = 'Enter years from 1 through 9998.';
         return;
       }
       $('period-error').textContent = '';
@@ -731,13 +725,13 @@
     if (size === previousSize) return;
     previousSize = size;
     clearTimeout(resizeTimer);
-    if (graph.classList.contains('graphiti-pilot')) {
+    if (graph.classList.contains('graphiti-host')) {
       graph.removeAttribute('aria-busy');
       return;
     }
     graph.setAttribute('aria-busy', 'true');
     resizeTimer = setTimeout(() => {
-      if (graph.classList.contains('graphiti-pilot')) {
+      if (graph.classList.contains('graphiti-host')) {
         graph.removeAttribute('aria-busy');
         return;
       }

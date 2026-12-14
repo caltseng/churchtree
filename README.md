@@ -115,8 +115,10 @@ run `node app/scripts/test-server.cjs` and open **http://127.0.0.1:8000/**.
 This local-only helper serves `dist/` and forwards versioned API requests to Go.
 Automated browser tests start both on ephemeral loopback ports. Rebuild after
 editing source files. The build downloads pinned Graphiti modules for the U.S.
-affiliation pies and the Church History pilot. D3 currently loads from d3js.org,
-so the explorer needs access to that CDN; the home page and readers do not.
+U.S. charts and the Church History and country timelines and lineage. D3 still loads
+from d3js.org on Church History for its SVG interactions and renderer fallbacks;
+country pages request it only if Graphiti fails, and the home page and readers
+do not need it.
 
 For the same checks used in GitHub Actions:
 

@@ -4,9 +4,7 @@
 {{head}}
 <link rel="stylesheet" href="../shared/explorer.css"><link rel="stylesheet" href="../country-history/history.css">
 {{readingAssets}}
-<script defer src="https://d3js.org/d3.v7.min.js"></script>
-<script defer src="../shared/historical-dates.js"></script><script defer src="../shared/timeline-model.js"></script>
-<script defer src="../shared/timeline.js"></script><script defer src="../shared/horizontal-timeline.js"></script>
+<script defer src="../shared/historical-dates.js"></script><script defer src="../shared/timeline-renderer.js"></script>
 <script defer src="public-data.js"></script><script defer src="../shared/search-normalize.js"></script><script defer src="../country-history/controller.js"></script>
 </head>
 <body class="country-history">
@@ -40,7 +38,7 @@
 <div class="country-toolbar"><button id="earlier">← Earlier</button><button id="later">Later →</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-in" aria-label="Zoom in">+</button><span id="visible-range"></span></div>
 <p id="graph-help">Arrow keys pan; + / − zoom. All records and sources are also available in Text view without dragging or color.</p>
 </div>
-<p id="load-status" role="status">Sourced chronology. Interactive timeline requires JavaScript and D3; the complete text remains below.</p>
+<p id="load-status" role="status">Sourced chronology. Interactive timeline requires JavaScript; the complete text remains below.</p>
 <div id="text-controls" hidden><button id="timeline-view">Back to timeline</button></div>
 <p id="count" role="status"></p>
 <div id="record-list" tabindex="-1" aria-label="Sourced chronology"><!--RECORDS--></div>
