@@ -80,21 +80,30 @@ in both orientations, including the labels Graphiti measures before layout.
 The vertical plot scrolls across lanes when upright labels need more room.
 The adapter maps year precision to Graphiti's calendar, keeps known, ongoing and
 unknown endings distinct, and carries actual node and relationship IDs into the
-existing detail panels. D3 is
-not requested for these timelines unless Graphiti fails: an asset failure or a
-four-second loading timeout lazily loads the former D3 timeline with a visible
-status message. Model errors are reported, not disguised as load failures.
+existing detail panels. An asset failure or a four-second loading timeout lazily
+loads the former D3 timeline with a visible status message. Model errors are
+reported, not disguised as load failures.
+
+Church History defaults to Graphiti 2D, including at the existing
+`?timeline=graphiti` URL. Choose **Graphiti 3D** under **Filters → Timeline
+renderer**, or open `?timeline=graphiti-3d`. The 3D assets load on opt-in from
+the [integrated Graphiti revision](https://github.com/caltseng/graphiti/tree/dd4944dea6449a5fd5d649c7797ce25f0a84dc80).
+Both views use the same timeline model and details. Camera movement changes
+the view, not dates or relationships. A blocked 3D asset, unavailable WebGL2
+or a lost context returns to the plotted 2D timeline. **Use Graphiti 2D**
+preserves the current date range and selection. **Use the standard timeline**
+selects the D3 renderer (`?timeline=legacy`). Both links keep other query
+parameters and the fragment.
 
 | Surface | Renderer | Tracked gap |
 | --- | --- | --- |
 | U.S. families/traditions affiliation pies | Graphiti pie (default) | None. List and evidence views remain HTML |
-| Church History vertical/horizontal timelines | Graphiti timeline (default), D3 only on load failure | None. Era and text views remain HTML |
+| Church History vertical/horizontal timelines | Graphiti 2D (default), Graphiti 3D (opt-in), D3 fallback/opt-out | 3D time axis runs left to right |
 | China, Cambodia, Thailand proportional timelines | Graphiti timeline (default), D3 only on load failure | None. Era and text modes remain HTML |
 | Church History compact lineage, ancestry and major-branch overview | Graphiti lineage layout (default), host SVG interactions | None; prior D3 geometry is a load-failure fallback |
 | U.S. attendance and demographic comparisons | Graphiti bars (default) | None; native bars are a load-failure fallback |
 | Global-church chooser and historical size-evidence tables | Native HTML/SVG outlines and tables | Navigation and tabular evidence, not graph renderers |
 | Prayer Globe | Graphiti projection and hit testing (default), with ChurchTree's canvas and controls | Separately pinned Pages assets and [legacy rollback](../prayer-globe.md#renderer-rollback) |
-| 3D option | Unchanged | Out of scope; separate work item |
 
 Page-specific builders, validators and tests live in their page's source folder
 under `app/`; site-wide tooling lives in `app/scripts/`. Static sources are

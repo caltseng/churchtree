@@ -8,6 +8,16 @@ const output = path.resolve(__dirname, '../../.tmp/browser-check');
 fs.mkdirSync(output, { recursive: true });
 const view = (page) => page.evaluate(() => window.CHURCHTREE_TIMELINE.snapshot().domain);
 const near = (a, b) => a.every((year, i) => Math.abs(year - b[i]) < 0.00001);
+const catalogueActions = (page) =>
+  page
+    .locator('.gt-catalogue button[data-gt-action]')
+    .evaluateAll((buttons) => buttons.map((button) => button.dataset.gtAction).sort());
+async function selectRenderer(page, value) {
+  const filters = page.getByRole('button', { name: 'Filters', exact: true });
+  if ((await filters.getAttribute('aria-expanded')) === 'false') await filters.click();
+  await page.getByLabel('Timeline renderer').selectOption(value);
+  if ((await filters.getAttribute('aria-expanded')) === 'true') await filters.click();
+}
 
 async function assertUprightTimelineText(plot, width, orientation) {
   await plot.locator('.gt-lane-title').first().waitFor({ state: 'attached' });
@@ -48,8 +58,9 @@ async function assertUprightTimelineText(plot, width, orientation) {
   assert.deepEqual(brokenWords, [], `Single-word lane titles stay on one line at ${width}px (${orientation})`);
 }
 
-browserTest(root, async ({ browser, base }) => {
+async function testGraphiti({ browser, base }) {
   const url = `${base}/church-history/?example=keep#graph`;
+  const url3D = url.replace('#graph', '&timeline=graphiti-3d#graph');
   for (const [width, height] of [
     [360, 800],
     [830, 824],
@@ -73,7 +84,9 @@ browserTest(root, async ({ browser, base }) => {
     await page.close();
   }
 
-  const desktop = await browser.newPage({ viewport: { width: 1200, height: 800 } });
+  const desktop = await browser.newPage({ viewport: { width: 1200, height: 800 }, reducedMotion: 'reduce' });
+  const requests = [];
+  desktop.on('request', (request) => requests.push(new URL(request.url()).pathname));
   await desktop.goto(url);
   const plot = desktop.getByRole('group', { name: /timeline plot/i });
   await plot.waitFor();
@@ -121,15 +134,95 @@ browserTest(root, async ({ browser, base }) => {
   await desktop.locator('#details h3', { hasText: 'Evidence' }).waitFor();
   assert(near(await view(desktop), zoomed), 'Reading a relationship preserves the visible time domain');
   assert.equal(await desktop.locator('#graph .time-node').count(), 0, 'Graphiti is the default timeline');
-  assert.equal(await desktop.getByText(/standard timeline/i).count(), 0, 'No opt-in or rollback link remains');
+  assert.equal(await desktop.getByRole('link', { name: 'Use the standard timeline' }).count(), 0);
+  assert(!requests.some((asset) => asset.endsWith('/timeline-3d.js')), 'The default 2D view never requests 3D');
+  const actions2D = await catalogueActions(desktop);
+  await selectRenderer(desktop, 'graphiti-3d');
+  const stage = desktop.getByRole('group', { name: /^3D timeline\./ });
+  await stage.waitFor();
+  assert.equal(desktop.url(), url3D);
+  assert.equal(
+    await desktop.locator('.gt3d .gt-catalogue summary').evaluate((label) => getComputedStyle(label).writingMode),
+    'horizontal-tb',
+    'The 3D catalogue text stays upright',
+  );
+  assert(near(await view(desktop), zoomed), 'Entering 3D preserves the time domain');
+  assert.deepEqual(await catalogueActions(desktop), actions2D, '3D uses the same nodes and relationships as 2D');
+  assert.equal(await edge.getAttribute('aria-pressed'), 'true');
+  const canvas = stage.locator('canvas');
+  const pixels = await canvas.screenshot({ path: path.join(output, 'graphiti-church-history-3d.png') });
+  await stage.press('ArrowRight');
+  assert(await stage.evaluate((element) => element === document.activeElement), 'Keyboard orbit retains focus');
+  assert.notDeepEqual(await canvas.screenshot(), pixels, 'Keyboard orbit rotates the scene in reduced-motion mode');
+  assert(near(await view(desktop), zoomed), 'Orbit does not change the recorded time domain');
+
+  const flat = desktop.getByRole('link', { name: 'Use Graphiti 2D' });
+  assert.equal(await flat.getAttribute('href'), url);
+  await flat.click();
+  await plot.waitFor();
+  assert.equal(desktop.url(), url);
+  assert.equal(await canvas.count(), 0, 'One-click 2D rollback removes the WebGL canvas');
+  assert(near(await view(desktop), zoomed));
+  assert.equal(await edge.getAttribute('aria-pressed'), 'true');
+
+  await selectRenderer(desktop, 'graphiti-3d');
+  await stage.waitFor();
+  await stage.focus();
+  await canvas.evaluate((element) => element.getContext('webgl2').getExtension('WEBGL_lose_context').loseContext());
+  await desktop.getByText('3D is unavailable. Showing Graphiti 2D.').waitFor();
+  await plot.waitFor();
+  assert(near(await view(desktop), zoomed), 'Context loss preserves the time domain');
+  assert(await edge.evaluate((control) => control === document.activeElement), 'Context loss restores focus in 2D');
+  assert.equal(await edge.getAttribute('aria-pressed'), 'true');
+
+  const rollback = desktop.getByRole('link', { name: 'Use the standard timeline' });
+  assert.equal(await rollback.getAttribute('href'), url.replace('#graph', '&timeline=legacy#graph'));
+  requests.length = 0;
+  await rollback.click();
+  await desktop.locator('#graph .time-node').first().waitFor();
+  assert.equal(
+    await desktop
+      .locator('#graph .time-node .time-label')
+      .first()
+      .evaluate((label) => getComputedStyle(label).writingMode),
+    'horizontal-tb',
+    'The legacy timeline text stays upright',
+  );
+  assert.equal(await desktop.locator('.graphiti-timeline').count(), 0);
+  assert(!requests.some((asset) => asset.endsWith('/timeline-adapter.js')), 'Legacy opt-out does not request Graphiti');
   await desktop.close();
 
   const fallback = await browser.newPage();
-  await fallback.route('**/shared/graphiti/timeline-adapter.js', (route) => route.abort());
+  await fallback.route(
+    ({ pathname }) => pathname.endsWith('/shared/graphiti/timeline-adapter.js'),
+    (route) => route.abort(),
+  );
   await fallback.goto(url);
   await fallback.getByText('Graphiti is unavailable. Showing the standard timeline.').waitFor();
   await fallback.locator('#graph .time-node').first().waitFor();
   await fallback.close();
+
+  for (const failure of ['webgl2', 'asset']) {
+    const page = await browser.newPage();
+    if (failure === 'webgl2') {
+      await page.addInitScript(() => {
+        const getContext = HTMLCanvasElement.prototype.getContext;
+        HTMLCanvasElement.prototype.getContext = function (type, ...args) {
+          return type === 'webgl2' ? null : getContext.call(this, type, ...args);
+        };
+      });
+    } else
+      await page.route(
+        ({ pathname }) => pathname.endsWith('/shared/graphiti/timeline-3d.js'),
+        (route) => route.abort(),
+      );
+    await page.goto(url3D);
+    await page.getByText('3D is unavailable. Showing Graphiti 2D.').waitFor();
+    await page.getByRole('group', { name: /timeline plot/i }).waitFor();
+    assert.deepEqual(await catalogueActions(page), actions2D);
+    assert.equal(await page.locator('.gt3d canvas').count(), 0);
+    await page.close();
+  }
 
   // Default Graphiti timelines: calendar ticks, a pinned axis and titled tradition/country lanes.
   for (const route of ['church-history', 'china-history', 'cambodia-history', 'thailand-history']) {
@@ -138,7 +231,11 @@ browserTest(root, async ({ browser, base }) => {
       { width: 375, height: 812 },
     ]) {
       // Coarse pointers keep 44px Graphiti targets; the 1440 fit is for a desktop (fine) pointer.
-      const page = await browser.newPage({ viewport: size, isMobile: size.width < 1100, hasTouch: size.width < 1100 });
+      const page = await browser.newPage({
+        viewport: size,
+        isMobile: size.width < 1100,
+        hasTouch: size.width < 1100,
+      });
       const errors = [];
       page.on('pageerror', (error) => errors.push(error.message));
       const fallbackRequests = [];
@@ -244,6 +341,69 @@ browserTest(root, async ({ browser, base }) => {
     await mobile.waitForFunction(() => document.activeElement?.dataset.gtAction === '["node","pca"]');
   }
   await mobile.close();
+
+  const touch3D = await browser.newPage({
+    viewport: { width: 320, height: 640 },
+    isMobile: true,
+    hasTouch: true,
+    reducedMotion: 'reduce',
+  });
+  await touch3D.goto(url3D);
+  const mobileCanvas = touch3D.locator('.gt3d canvas');
+  await mobileCanvas.waitFor();
+  for (const viewport of [
+    { width: 320, height: 640 },
+    { width: 640, height: 360 },
+  ]) {
+    await touch3D.setViewportSize(viewport);
+    const box = await mobileCanvas.boundingBox();
+    assert(
+      Math.min(box.y + box.height, viewport.height) - box.y >= 120,
+      '3D canvas is usable in the first touch viewport',
+    );
+    assert(
+      await touch3D.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+      '3D has no page-wide overflow',
+    );
+  }
+  const catalogue3D = touch3D.locator('.gt3d .gt-catalogue');
+  const summary3D = catalogue3D.locator('summary');
+  const touchNode = catalogue3D.locator('button[data-gt-action=\'["node","pca"]\']');
+  for (const viewport of [
+    { width: 640, height: 360 },
+    { width: 320, height: 640 },
+  ]) {
+    await touch3D.setViewportSize(viewport);
+    await summary3D.tap();
+    await touch3D.locator('.gt3d .gt-catalogue[open]').waitFor({ timeout: 5000 });
+    await touchNode.tap();
+    await touch3D.locator('#mobile-details[open] #ancestry').waitFor();
+    await touch3D.getByRole('button', { name: 'Back to graph' }).tap();
+    await touch3D.waitForFunction(() => document.activeElement?.dataset.gtAction === '["node","pca"]');
+    await summary3D.tap();
+    await touch3D.locator('.gt3d .gt-catalogue:not([open])').waitFor({ timeout: 5000 });
+  }
+  // Chromium suppresses the next synthetic tap immediately after a drag.
+  await touch3D.setViewportSize({ width: 640, height: 360 });
+  const touchSession = await touch3D.context().newCDPSession(touch3D);
+  const frame = await mobileCanvas.screenshot();
+  const start = await mobileCanvas.evaluate((canvas) => {
+    const { left, right, top, bottom } = canvas.getBoundingClientRect();
+    for (let y = Math.max(0, Math.ceil(top)) + 12; y < Math.min(innerHeight, bottom) - 12; y += 14) {
+      for (let x = Math.ceil(left) + 12; x < Math.min(innerWidth, right) - 60; x += 16) {
+        if ([0, 12, 24, 36, 48].every((n) => document.elementFromPoint(x + n, y) === canvas)) return { x, y };
+      }
+    }
+    return null;
+  });
+  assert(start, '3D labels leave exposed canvas area for touch drag');
+  const touch = (type, touchPoints) => touchSession.send('Input.dispatchTouchEvent', { type, touchPoints });
+  await touch('touchStart', [{ id: 1, ...start }]);
+  for (let dx = 12; dx <= 48; dx += 12) await touch('touchMove', [{ id: 1, x: start.x + dx, y: start.y }]);
+  await touch('touchEnd', []);
+  assert.notDeepEqual(await mobileCanvas.screenshot(), frame, 'Touch drag orbits the scene');
+  await touch3D.close();
+
   for (const size of [
     { width: 1440, height: 900 },
     { width: 320, height: 640 },
@@ -413,6 +573,10 @@ browserTest(root, async ({ browser, base }) => {
   console.log(
     'Graphiti affiliation pies: data, evidence, keyboard, history, responsive screenshots and load-failure fallback passed',
   );
+}
+
+browserTest(root, testGraphiti, {
+  args: ['--disable-features=SyntheticPointerActions', '--enable-unsafe-swiftshader'],
 }).catch((error) => {
   console.error(error);
   process.exitCode = 1;

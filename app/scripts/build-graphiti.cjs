@@ -3,34 +3,32 @@ const path = require('node:path');
 const { stripTypeScriptTypes } = require('node:module');
 
 const revision = '23fa4c30c57b5075d2c838f7478bc183dd8517ad';
-// Calendar ticks, pinned axis, lane titles and compact density (Graphiti #27). The shared
-// index, temporal, viewport and gesture modules are unchanged between the two revisions.
-const timelineRevision = 'eba126c13f323bfaa1e2df29d529981a623d3721';
+// Integrated 3D acceptance (Graphiti #31); the existing 2D timeline files are unchanged.
+const timelineRevision = 'dd4944dea6449a5fd5d649c7797ce25f0a84dc80';
 const globeRevision = 'd114158331a6fb164e43bad62176d784e809e6d0';
 const globeDirectory = `shared/graphiti/prayer-globe/${globeRevision}`;
-// Lineage and quantitative bars need a newer Graphiti than the timeline and pie modules.
 const comparisonRevision = '03968a84329ed180de36ada549bd15e91d474c23';
 const comparisonFiles = ['src/lineage.ts', 'src/bars.ts', 'src/bars-browser.ts', 'src/bars-browser.css'];
 const pinned = (pin, files) => files.map((file) => [pin, file]);
 // Pinned, dependency-free browser modules and their redistribution notices.
 const files = [
-  ...pinned(revision, [
+  ...pinned(revision, ['src/pie.ts', 'src/pie-browser.ts', 'src/pie-browser.css', 'LICENSE']),
+  ...pinned(timelineRevision, [
     'src/index.ts',
     'src/temporal.ts',
     'src/timeline-gestures.ts',
     'src/timeline-viewport.ts',
-    'src/pie.ts',
-    'src/pie-browser.ts',
-    'src/pie-browser.css',
-    'LICENSE',
-  ]),
-  ...pinned(timelineRevision, [
     'src/timeline.ts',
     'src/timeline-annotations.ts',
     'src/timeline-browser.ts',
     'src/timeline-calendar.ts',
     'src/timeline-plot.ts',
     'src/timeline-browser.css',
+    'src/timeline-3d.ts',
+    'src/timeline-scene.ts',
+    'src/spatial-camera.ts',
+    'src/spatial-renderer.ts',
+    'src/spatial-view.ts',
     'THIRD_PARTY_NOTICES.md',
   ]),
 ];
