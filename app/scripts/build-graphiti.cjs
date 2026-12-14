@@ -3,7 +3,8 @@ const path = require('node:path');
 const { stripTypeScriptTypes } = require('node:module');
 
 const revision = '23fa4c30c57b5075d2c838f7478bc183dd8517ad';
-const upstream = `https://raw.githubusercontent.com/caltseng/graphiti/${revision}/`;
+const globeRevision = 'd114158331a6fb164e43bad62176d784e809e6d0';
+const globeDirectory = `shared/graphiti/prayer-globe/${globeRevision}`;
 // Pinned, dependency-free browser modules and their redistribution notices.
 const files = [
   'src/index.ts',
@@ -21,8 +22,8 @@ const files = [
   'THIRD_PARTY_NOTICES.md',
 ];
 
-module.exports = async function buildGraphiti(output) {
-  if (!stripTypeScriptTypes) throw new Error('The Graphiti build requires Node.js 24.');
+async function publishRevision(target, revision, files, adapters) {
+  const upstream = `https://raw.githubusercontent.com/caltseng/graphiti/${revision}/`;
   const assets = await Promise.all(
     files.map(async (file) => {
       const response = await fetch(upstream + file, { redirect: 'error', signal: AbortSignal.timeout(30000) });
@@ -33,11 +34,26 @@ module.exports = async function buildGraphiti(output) {
         : [path.basename(file), source];
     }),
   );
-  const target = path.join(output, 'shared', 'graphiti');
   await fs.mkdir(target, { recursive: true });
   await Promise.all([
     ...assets.map(([name, content]) => fs.writeFile(path.join(target, name), content)),
-    fs.copyFile(path.join(__dirname, '../church-history/graphiti-pilot.mjs'), path.join(target, 'pilot.js')),
-    fs.copyFile(path.join(__dirname, '../us-denominations/graphiti-pie.mjs'), path.join(target, 'affiliation-pie.js')),
+    ...adapters.map(([name, source]) => fs.copyFile(path.join(__dirname, source), path.join(target, name))),
+  ]);
+}
+
+module.exports = async function buildGraphiti(output) {
+  if (!stripTypeScriptTypes) throw new Error('The Graphiti build requires Node.js 24.');
+  await Promise.all([
+    publishRevision(path.join(output, 'shared', 'graphiti'), revision, files, [
+      ['pilot.js', '../church-history/graphiti-pilot.mjs'],
+      ['affiliation-pie.js', '../us-denominations/graphiti-pie.mjs'],
+    ]),
+    publishRevision(
+      path.join(output, globeDirectory),
+      globeRevision,
+      ['src/globe.ts', 'LICENSE', 'THIRD_PARTY_NOTICES.md'],
+      [['adapter.js', '../prayer-globe/graphiti-globe.mjs']],
+    ),
   ]);
 };
+module.exports.globeDirectory = globeDirectory;

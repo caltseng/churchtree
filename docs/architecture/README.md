@@ -67,7 +67,8 @@ IDs into the existing detail panel.
 | Church History compact lineage, ancestry and major-branch overview | D3 | Graphiti has no chronological tree or ancestor layout (`2fa12c36`) |
 | U.S. attendance and demographic comparisons | Native HTML/CSS bars | Graphiti has no fixed zero-based quantitative bars (`2fa12c36`) |
 | Global-church chooser and historical size-evidence tables | Native HTML/SVG outlines and tables | Navigation and tabular evidence, not graph renderers |
-| Prayer Globe and the 3D option | Unchanged | Out of scope; separate work items |
+| Prayer Globe | Graphiti projection and hit testing (default), with ChurchTree's canvas and controls | Separately pinned Pages assets and [legacy rollback](../prayer-globe.md#renderer-rollback) |
+| 3D option | Unchanged | Out of scope; separate work item |
 
 Page-specific builders, validators and tests live in their page's source folder
 under `app/`; site-wide tooling lives in `app/scripts/`. Static sources are

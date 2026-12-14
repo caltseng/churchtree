@@ -277,7 +277,12 @@ jobs:
             config="$(grep -oE '\.\./shared/backend-config\.js\?v=[a-f0-9]{64}' "$RUNNER_TEMP/globe.html" | cut -c4-)" &&
             test "$(curl -sS -o "$RUNNER_TEMP/backend-config.js" -w '%{http_code}' "$pages/$config")" = 200 &&
             grep -Fq "release: \"$CONTENT_RELEASE\"" "$RUNNER_TEMP/backend-config.js" &&
-            grep -Fq "https://$TAG---main-branch-production-am5wudfpdq-ue.a.run.app" "$RUNNER_TEMP/backend-config.js"
+            grep -Fq "https://$TAG---main-branch-production-am5wudfpdq-ue.a.run.app" "$RUNNER_TEMP/backend-config.js" &&
+            globe_adapter="$(grep -oE '\.\./shared/graphiti/prayer-globe/[a-f0-9]{40}/adapter\.js\?v=[a-f0-9]{64}' "$RUNNER_TEMP/globe.html" | cut -c4-)" &&
+            curl --fail --silent --show-error "$pages/$globe_adapter" -o "$RUNNER_TEMP/globe-adapter.js" &&
+            grep -Fq 'export function createGlobeGeometry' "$RUNNER_TEMP/globe-adapter.js" &&
+            curl --fail --silent --show-error "$pages/${globe_adapter%/*}/globe.js" -o "$RUNNER_TEMP/graphiti-globe.js" &&
+            grep -Fq 'export function projectGlobePolygon' "$RUNNER_TEMP/graphiti-globe.js"
           }
           verify_graphiti() {
             curl --fail --silent --show-error "$pages/church-history/?timeline=graphiti" -o "$RUNNER_TEMP/church-history.html" &&

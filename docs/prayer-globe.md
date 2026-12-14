@@ -8,8 +8,9 @@ each country's largest city, with sourced briefings in two modes:
 - **Christian prayer**: the same shared material plus spiritual statistics, church
   conditions and editorial prayer focuses. No written prayers or Bible verses.
 
-The globe is a dependency-free orthographic canvas renderer (`app/prayer-globe/globe.js`).
-The Pages front end renders sourced briefings from the Go content API. Each numbered citation links to
+The Pages build pins [Graphiti](https://github.com/caltseng/graphiti/tree/d114158331a6fb164e43bad62176d784e809e6d0) for orthographic
+projection and selection geometry. ChurchTree still owns canvas styling, controls,
+routes and editorial content. Each numbered citation links to
 its exact source entry and takes its accessible name from the source title. Publisher
 credits and external URLs are listed there; full source locators, measure methodology,
 detailed category definitions and supporting notes are grouped at the bottom of each
@@ -41,6 +42,16 @@ and fragments such as `#nigeria` or `#lagos` for direct links in either mode.
 JavaScript is required for the globe, place list and briefings. Without it,
 the page explains the limitation and retains the site navigation and basic
 source credits. A failed data request displays a retry button rather than stale content.
+
+### Renderer rollback
+
+The page uses Graphiti by default. If its module fails to load or times out, only the canvas
+geometry falls back to the legacy renderer; briefings still come from Go. For
+an explicit rollback or comparison, use
+[`/prayer-globe/?renderer=legacy&mode=overview#lagos`](https://main-branch.com/prayer-globe/?renderer=legacy&mode=overview#lagos).
+Before removing the legacy renderer, verify the live Pages build loads the
+pinned renderer and matching tagged Go release, and compare country and city
+selection, deep links, keyboard controls and touch behavior on both renderers.
 
 ## Roster
 

@@ -27,6 +27,7 @@ async function open(context, url, errors) {
   page.on('console', (message) => message.type() === 'error' && errors.push(message.text()));
   await page.goto(url);
   await page.waitForFunction(() => window.prayerGlobeView);
+  assert.equal(await page.locator('html').getAttribute('data-globe-renderer'), 'graphiti');
   return page;
 }
 
@@ -382,6 +383,26 @@ async function dataSource(browser, base) {
   await offline.close();
 }
 
+async function rollback(browser, base) {
+  const context = await browser.newContext({ reducedMotion: 'reduce' });
+  let requests = 0;
+  await context.route(/\/shared\/graphiti\/prayer-globe\/[a-f0-9]{40}\/adapter\.js(?:\?|$)/, (route) => {
+    requests++;
+    return route.abort();
+  });
+  const page = await context.newPage();
+  await page.goto(base + '/prayer-globe/?mode=overview#lagos');
+  await page.locator('html[data-globe-renderer="legacy"][data-globe-data="service"]').waitFor();
+  await page.locator('#lagos.is-selected h2').waitFor();
+  assert.equal(requests, 1, 'The legacy renderer takes over when the Graphiti module cannot load');
+
+  await page.goto(base + '/prayer-globe/?renderer=legacy&mode=overview#lagos');
+  await page.locator('html[data-globe-renderer="legacy"][data-globe-data="service"]').waitFor();
+  await page.locator('#lagos.is-selected h2').waitFor();
+  assert.equal(requests, 1, 'The explicit rollback does not fetch Graphiti');
+  await context.close();
+}
+
 async function home(browser, base) {
   const context = await browser.newContext();
   const page = await context.newPage();
@@ -406,6 +427,7 @@ browserTest(root, async ({ browser, base }) => {
     itemLinks(browser, base),
     delayedMobileLinks(browser, base),
     dataSource(browser, base),
+    rollback(browser, base),
     home(browser, base),
   ]);
   console.log(`Prayer globe browser checks passed in ${((performance.now() - started) / 1000).toFixed(1)}s.`);
