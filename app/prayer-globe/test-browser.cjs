@@ -59,6 +59,12 @@ async function desktop(browser, base) {
   await page.mouse.up();
   assert.notEqual((await viewOf(page)).lambda, paused, 'Drag rotates the globe');
 
+  await page.evaluate(() => window.prayerGlobeView.setView({ lambda: 8, phi: 10, scale: 3 }));
+  const nigeria = await page.evaluate(() => window.prayerGlobeView.screenPoint(8, 10));
+  await page.mouse.click(nigeria.x, nigeria.y);
+  await page.waitForURL(/#nigeria$/);
+  assert(await page.locator('#nigeria-title').evaluate((el) => el === document.activeElement));
+
   // Turn Nigeria toward the viewer, then click its city marker on the canvas.
   await page.evaluate(() => window.prayerGlobeView.setView({ lambda: 3.3, phi: 6.6, scale: 3 }));
   await waitView(page, (v) => v.scale === 3 && Math.abs(v.lambda - 3.3) < 0.01);
@@ -194,6 +200,12 @@ async function keyboardAndList(browser, base) {
   const moved = await viewOf(page);
   assert(moved.lambda > start.lambda && moved.scale > start.scale, 'Arrow and plus keys rotate and zoom');
   assert(await page.locator('#globe-canvas').evaluate((el) => getComputedStyle(el).outlineStyle !== 'none'));
+  await page.evaluate(() => window.prayerGlobeView.setView({ lambda: 3.31, phi: 6.568, scale: 3 }));
+  await page.keyboard.press('Enter');
+  await page.waitForURL(/#lagos$/);
+  assert(await page.locator('#lagos-title').evaluate((el) => el === document.activeElement));
+  await page.getByRole('button', { name: 'Close briefing and show all places' }).press('Enter');
+
   const links = page.locator('#place-list [data-place-link]');
   const listedIds = await links.evaluateAll((elements) => elements.map((el) => el.dataset.placeLink));
   const expectedIds = places.countries.flatMap((country) => [country.id, country.cityId]);
@@ -256,6 +268,26 @@ async function mobile(browser, base, size) {
   assert(stage.height >= 200, 'Globe keeps usable space');
   await page.getByRole('button', { name: 'Zoom in' }).tap();
   await waitView(page, (v) => v.scale > 3);
+  if (portrait) {
+    const canvas = page.locator('#globe-canvas');
+    await canvas.scrollIntoViewIfNeeded();
+    const box = await canvas.boundingBox();
+    const x = box.x + box.width / 2;
+    const y = box.y + box.height / 2;
+    const session = await context.newCDPSession(page);
+    const touch = (type, touchPoints) => session.send('Input.dispatchTouchEvent', { type, touchPoints });
+    const fingers = (offset) => [
+      { x: x - offset, y, id: 1 },
+      { x: x + offset, y, id: 2 },
+    ];
+    await touch('touchStart', fingers(25));
+    await touch('touchMove', fingers(40));
+    await touch('touchMove', fingers(55));
+    await touch('touchEnd', []);
+    await waitView(page, (v) => v.scale === 8);
+    assert.match(page.url(), /#tokyo$/, 'Pinch zooms without opening another place');
+    await session.detach();
+  }
   await page.getByRole('button', { name: 'Christian prayer' }).tap();
   assert.match(await visibleText(page), /Prayer focuses/);
   assert.match(await visibleText(page), /Country context/);
