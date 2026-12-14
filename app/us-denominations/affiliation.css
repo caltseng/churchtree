@@ -48,6 +48,21 @@ button[aria-pressed="true"] { background: var(--ct-accent); color: var(--ct-on-a
 .axis { display: flex; justify-content: space-between; gap: .5rem; color: var(--ct-text-secondary); font-size: .9rem; }
 .chart[data-format="list"] .bar-track, .chart[data-format="list"] .axis { display: none; }
 .pie-figure { margin: .5rem 0 1rem; display: grid; justify-items: center; gap: .75rem; }
+#interactive-view .graphiti-pie {
+  --gp-ink: var(--ct-text);
+  --gp-paper: var(--ct-surface);
+  --gp-muted: var(--ct-text-secondary);
+  --gp-line: var(--ct-border-control);
+  --gp-focus: var(--ct-focus);
+  --gp-highlight: var(--ct-hover);
+  border: 0;
+  padding: 0;
+}
+#interactive-view .gp-controls,
+#interactive-view .gp-title { display: none; }
+/* The host's estimate rows are the full category list, with source links and drill-down. */
+#interactive-view .gp-catalogue { display: none; }
+#interactive-view .graphiti-pie button { min-height: 44px; }
 .pie-plot { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) clamp(6rem, 36vw, 22rem) minmax(0, 1fr); align-items: center; gap: .65rem; width: 100%; }
 .pie-callouts { display: grid; gap: .85rem; min-width: 0; }
 .pie-callouts-left { text-align: right; }

@@ -31,33 +31,40 @@ publication allowlist is in [public-site boundary](../public-site-boundary.md).
 | Generated release artifacts | `app/scripts/build-site.cjs` and page builders create `dist/` (including Westminster readers and the compact Church History graph) and `.tmp/content/` API data. `app/scripts/content-release.cjs` assembles the denomination API release; `app/scripts/backend-context.cjs` stages only the Go build inputs and API data for Cloud Run |
 | Release and hosting | `.github/workflows/site.yml` tests the release, deploys the matching Go service revision and publishes the Pages artifact; `app/scripts/build-site.cjs` is the sole denomination bundle generator |
 
-### Church History timeline pilot
+### Graphiti rendering
 
-The standard renderer remains the default. On a pilot-enabled build, open
-`/church-history/?timeline=graphiti` to opt in and use **Use the standard timeline**
-to roll back without losing other query parameters or the fragment. The existing
-Church History filters, search and historical evidence panel still use the same
-Go API. Compact lineage and country histories do not use Graphiti.
+Every build compiles allowlisted timeline and pie modules from the exact Graphiti
+commit pinned in `app/scripts/build-graphiti.cjs`, which needs Node.js 24. Only
+same-origin browser assets and the upstream MIT license and notices are published
+under `shared/graphiti/`. No upstream demo, test data, runtime service, or
+dependency is shipped. To reproduce, run `npm run build`, `npm run build:server`
+and `node app/scripts/test-graphiti.cjs` with Playwright.
 
-The Pages build sets `CHURCHTREE_GRAPHITI_PILOT=true` with Node.js 24 and compiles
-the allowlisted timeline modules from the exact Graphiti commit pinned in
-`app/scripts/build-graphiti.cjs`. Only same-origin browser assets and the upstream
-MIT license and notices are published under `shared/graphiti/`. No upstream demo,
-test data, runtime service, or dependency is shipped. To reproduce locally, use
-Node.js 24, set that environment variable, and run `npm run build`, then
-`npm run build:server` and `node app/scripts/test-graphiti.cjs` with Playwright.
-For build-level rollback, unset the variable and rebuild. Local builds without
-the flag remain available without downloading Graphiti.
+U.S. affiliation pies use Graphiti by default in both classification lenses
+(`app/us-denominations/graphiti-pie.mjs`). National denominators, rounded
+overflow, hatched unitemized gaps and unsliced threshold or unavailable values
+are preserved, and slice colors match the host's source rows. Drill-down and
+detail actions use the host URL and history. Source locators stay in those rows
+and disclosures. The native pie renders only if the Graphiti assets fail to load,
+and a visible status message says so. Model errors are not disguised as load
+failures.
 
-The pilot maps published year precision to Graphiti's calendar, keeps known,
+Church History timelines keep the standard renderer by default. Open
+`/church-history/?timeline=graphiti` to opt into the Graphiti pilot. Use **Use the
+standard timeline** to roll back without losing other query parameters or the
+fragment. The pilot maps year precision to Graphiti's calendar, keeps known,
 ongoing and unknown endings distinct, and carries actual node and relationship
-IDs into the existing detail panel. Groups and aggregate routes have a local
-inspector and a keyboard-accessible catalogue; they are not historical bodies.
-After the gated Pages deploy, smoke-test the opt-in URL and rollback against the
-live site: inspect a sourced denomination and relationship, switch orientations,
-zoom by keyboard and touch, and verify detail navigation in narrow portrait and
-short landscape. Keep the standard renderer until live adoption and remaining
-real-device and assistive-technology checks are verified.
+IDs into the existing detail panel.
+
+| Surface | Renderer | Tracked gap |
+| --- | --- | --- |
+| U.S. families/traditions affiliation pies | Graphiti pie (default) | None. List and evidence views remain HTML |
+| Church History vertical/horizontal timelines | D3, with opt-in Graphiti pilot | Graphiti `0cf1105d`: calendar ticks with BCE, sticky axis, lane titles and compact density. ChurchTree `c715360b` switches the default after it lands |
+| China, Cambodia, Thailand proportional timelines | D3 | Same as Church History (`0cf1105d`, `c715360b`). Era and text modes remain HTML |
+| Church History compact lineage, ancestry and major-branch overview | D3 | Graphiti has no chronological tree or ancestor layout (`2fa12c36`) |
+| U.S. attendance and demographic comparisons | Native HTML/CSS bars | Graphiti has no fixed zero-based quantitative bars (`2fa12c36`) |
+| Global-church chooser and historical size-evidence tables | Native HTML/SVG outlines and tables | Navigation and tabular evidence, not graph renderers |
+| Prayer Globe and the 3D option | Unchanged | Out of scope; separate work items |
 
 Page-specific builders, validators and tests live in their page's source folder
 under `app/`; site-wide tooling lives in `app/scripts/`. Static sources are

@@ -158,6 +158,8 @@ fs.writeFileSync(path.join(fixtureRuntime, 'index.html'), runtimeHTML);
 fs.writeFileSync(path.join(fixtureRuntime, 'site.css'), '');
 for (const name of ['content-release.cjs', 'validate-data.cjs'])
   fs.copyFileSync(path.join(__dirname, name), path.join(fixtureScripts, name));
+// The fixture build stays offline; test-graphiti covers the pinned Graphiti download.
+fs.writeFileSync(path.join(fixtureScripts, 'build-graphiti.cjs'), 'module.exports = async () => {};');
 fs.mkdirSync(path.join(fixtures, 'app/shared'), { recursive: true });
 fs.copyFileSync(
   path.join(root, 'app/shared/search-normalize.js'),

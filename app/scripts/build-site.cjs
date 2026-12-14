@@ -195,7 +195,7 @@ const productionOrigin = backendTag ? `https://${backendTag}---main-branch-produ
 if (backendTag) fs.writeFileSync(path.join(repo, '.tmp', 'backend-tag'), backendTag + '\n');
 writeBackendConfig(productionOrigin);
 async function finish() {
-  if (process.env.CHURCHTREE_GRAPHITI_PILOT === 'true') await require('./build-graphiti.cjs')(output);
+  await require('./build-graphiti.cjs')(output);
   const pages = files(output).filter((file) => file.endsWith('.html'));
   for (const file of pages) versionHTML(file, path.dirname(file));
   // Standalone runtime files are already in their published form.

@@ -316,7 +316,7 @@
       ${context(data)}${helpText}`,
     )}`;
   }
-  function renderView(data, state) {
+  function renderView(data, state, { graphitiPie = false } = {}) {
     if (state.view === 'demographics') return renderDemographics(data, state);
     if (state.view === 'attendance') return renderAttendance(data, state.format);
     const record = data.records[state.group];
@@ -344,7 +344,7 @@
       ${
         panel
           ? `${coverageLine(panel)}<div class="chart pie-chart" data-format="${state.format}">
-      ${renderPie(data, state, panel, model)}
+      ${graphitiPie ? '<div class="affiliation-graphiti"></div>' : renderPie(data, state, panel, model)}
       <ol class="estimate-list">${panel.children.map((id, index) => `<li style="--i:${index}">${row(data, state, id, model, false)}</li>`).join('')}</ol>
       ${pieNotes(data, state, panel, model)}</div>
       ${precisionNote(data, [state.group, ...panel.children])}
