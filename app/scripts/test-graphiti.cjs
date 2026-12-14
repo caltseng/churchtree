@@ -19,7 +19,7 @@ async function selectRenderer(page, value) {
   if ((await filters.getAttribute('aria-expanded')) === 'true') await filters.click();
 }
 
-async function assertUprightTimelineText(plot, width, orientation) {
+async function assertUprightTimelineText(plot, width, orientation, { singleLine = true } = {}) {
   await plot.locator('.gt-lane-title').first().waitFor({ state: 'attached' });
   await plot.locator('.gt-axis .gt-date').first().waitFor({ state: 'attached' });
   const sideways = await plot.evaluate((root) => {
@@ -47,6 +47,7 @@ async function assertUprightTimelineText(plot, width, orientation) {
     return [...failures];
   });
   assert.deepEqual(sideways, [], `Church History timeline text is upright at ${width}px (${orientation})`);
+  if (!singleLine) return;
   const brokenWords = await plot.locator('.gt-labels .gt-lane-title').evaluateAll((titles) =>
     titles.flatMap((title) => {
       if (/\s/.test(title.textContent.trim())) return [];
@@ -65,10 +66,11 @@ async function testGraphiti({ browser, base }) {
     [360, 800],
     [830, 824],
     [844, 390],
+    [667, 245],
     [1100, 800],
     [1920, 900],
   ]) {
-    const hasTouch = width === 360 || height === 390;
+    const hasTouch = width === 360 || height <= 390;
     const page = await browser.newPage({ viewport: { width, height }, isMobile: hasTouch, hasTouch });
     await page.goto(url);
     const timeline = page.locator('#graph .graphiti-timeline');
@@ -79,12 +81,18 @@ async function testGraphiti({ browser, base }) {
         timeline.and(page.locator(`[data-orientation="${orientation}"]`)),
         width,
         orientation,
+        { singleLine: height >= 390 },
       );
     }
+    await page.evaluate(() => window.scrollTo(0, 0));
     const stage = await page.locator('.graph-stage').boundingBox();
     const controls = await page.locator('.graph-tools').boundingBox();
     const plot = await page.locator('#graph .gt-viewport').boundingBox();
-    assert(Math.abs(stage.y + stage.height - height) <= 1, 'Graph frame reaches the viewport bottom');
+    if (height >= 390) {
+      assert(Math.abs(stage.y + stage.height - height) <= 1, 'Graph frame reaches the viewport bottom');
+    } else {
+      assert(stage.y + stage.height > height, 'Short landscape scrolls instead of overlapping the plot');
+    }
     assert(controls.y + controls.height <= stage.y + stage.height, 'Controls stay inside the graph frame');
     assert(plot.y + plot.height <= controls.y, 'Controls leave the plot unobstructed');
     const zoomOut = page.getByRole('button', { name: 'Zoom out', exact: true });

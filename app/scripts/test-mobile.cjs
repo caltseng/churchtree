@@ -17,6 +17,7 @@ browserTest(
       { width: 768, height: 1024 },
       { width: 1024, height: 768 },
       { width: 844, height: 390 },
+      { width: 667, height: 245 },
     ]) {
       const page = await context.newPage();
       await page.setViewportSize(size);
@@ -46,7 +47,11 @@ browserTest(
         const stage = await page.locator('.graph-stage').boundingBox();
         const controls = await page.locator('.graph-tools').boundingBox();
         const legend = await page.locator('.legend').boundingBox();
-        assert(Math.abs(stage.y + stage.height - size.height) <= 1, 'Graph frame extends to the viewport bottom');
+        if (size.height >= 390) {
+          assert(Math.abs(stage.y + stage.height - size.height) <= 1, 'Graph frame extends to the viewport bottom');
+        } else {
+          assert(stage.y + stage.height > size.height, 'Short landscape scrolls instead of overlapping the controls');
+        }
         assert(controls.y + controls.height <= stage.y + stage.height, 'Controls stay inside the graph frame');
         assert(legend.y >= size.height, 'Timeline legend follows the first viewport');
         const graph = await page.locator('#graph').boundingBox();

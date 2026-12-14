@@ -43,6 +43,7 @@
   const rollback2D = $('timeline-rollback-2d');
   const rollbackLegacy = $('timeline-rollback-legacy');
   const zoomControls = document.querySelector('.graph-tools .zoom');
+  const graphStage = document.querySelector('.graph-stage');
   let mount3D, spatialNote;
   let loading3D = false;
   let rendererRequest = 0;
@@ -602,6 +603,7 @@
     window.CHURCHTREE_GRAPH = null;
     graphViewKey = nextGraphKey;
     document.body.classList.toggle('major-overview', layout === 'lineage' && level === 0);
+    graphStage.classList.toggle('lineage-stage', layout === 'lineage');
     $('mobile-range-toggle').hidden = layout === 'lineage';
     timeNavigation.hidden = layout === 'lineage';
     $('branch').value = family;

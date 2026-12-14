@@ -476,14 +476,15 @@ aside p,aside li {
 .graph-tools .zoom button { font-size: 17px; }
 main.details-collapsed { grid-template-columns: minmax(0,1fr); }
 
-body:has(.graph-stage #mobile-pan:not([hidden])) { height: 100dvh; overflow-y: auto; }
-body:has(.graph-stage #mobile-pan:not([hidden])) main { flex: 1; height: auto; grid-template-rows: minmax(0, 1fr); }
-.graph-stage:has(#mobile-pan:not([hidden])) {
+body:has(.graph-stage:not(.lineage-stage)) { height: 100dvh; overflow-y: auto; }
+body:has(.graph-stage:not(.lineage-stage)) main { flex: 1; height: auto; grid-template-rows: minmax(0, 1fr); }
+.graph-stage:not(.lineage-stage) {
   flex: none;
   height: 100%;
+  min-height: 258px;
 }
-#canvas:has(.graph-stage #mobile-pan:not([hidden])) { padding-bottom: 0; }
-.graph-stage:has(#mobile-pan:not([hidden])) + .legend { padding-bottom: 8px; }
+#canvas:has(.graph-stage:not(.lineage-stage)) { padding-bottom: 0; }
+.graph-stage:not(.lineage-stage) + .legend { padding-bottom: 8px; }
 
 @media (max-width: 1099px) {
   .explorer-header { padding-block: 4px; }
@@ -497,6 +498,7 @@ body:has(.graph-stage #mobile-pan:not([hidden])) main { flex: 1; height: auto; g
   #mobile-pan button { display: inline-flex; justify-content: center; align-items: center; gap: 4px; }
   #time-earlier svg { transform: scaleX(-1); }
 
+  .graph-stage:not(.lineage-stage) { min-height: 218px; }
   .graph-stage:has(#mobile-pan:not([hidden])) { padding-block-end: 56px; }
 }
 @media (max-width: 600px) {
