@@ -87,14 +87,14 @@ async function testGraphiti({ browser, base }) {
     await page.evaluate(() => window.scrollTo(0, 0));
     const stage = await page.locator('.graph-stage').boundingBox();
     const controls = await page.locator('.graph-tools').boundingBox();
-    const plot = await page.locator('#graph .gt-viewport').boundingBox();
+    const graph = await page.locator('#graph').boundingBox();
     if (height >= 390) {
       assert(Math.abs(stage.y + stage.height - height) <= 1, 'Graph frame reaches the viewport bottom');
     } else {
       assert(stage.y + stage.height > height, 'Short landscape scrolls instead of overlapping the plot');
     }
     assert(controls.y + controls.height <= stage.y + stage.height, 'Controls stay inside the graph frame');
-    assert(plot.y + plot.height <= controls.y, 'Controls leave the plot unobstructed');
+    assert(graph.y + graph.height <= controls.y, 'Controls stay clear of the scrollable plot and catalogue');
     const zoomOut = page.getByRole('button', { name: 'Zoom out', exact: true });
     const zoomIn = page.getByRole('button', { name: 'Zoom in', exact: true });
     await zoomOut.focus();
