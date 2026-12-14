@@ -153,6 +153,16 @@ main {
   padding: .35rem;
 }
 .graph-stage:has(.graphiti-host) + .legend { display: none; }
+/* Measure and render upright text in Church History's vertical Graphiti timeline. */
+#canvas #graph .graphiti-timeline[data-orientation="vertical"] :is(.gt-labels, .gt-measure) :is(.gt-label, .gt-lane-title) {
+  writing-mode: horizontal-tb;
+}
+#canvas #graph .graphiti-timeline[data-orientation="vertical"] .gt-lane-title {
+  white-space: normal;
+}
+#canvas #graph .graphiti-timeline[data-orientation="vertical"] .gt-measure .gt-lane-title {
+  inline-size: max-content;
+}
 /* Host toolbars own zoom, pan, fit and orientation, so the page and URL state stay in sync. */
 #graph.graphiti-host .gt-controls { display: none; }
 
