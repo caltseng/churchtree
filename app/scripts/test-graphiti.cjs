@@ -1,0 +1,126 @@
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const browserTest = require('./browser-test.cjs');
+
+const root = path.resolve(__dirname, '../../dist');
+const view = (page) => page.evaluate(() => window.CHURCHTREE_TIMELINE.snapshot().domain);
+const near = (a, b) => a.every((year, i) => Math.abs(year - b[i]) < 0.00001);
+
+browserTest(root, async ({ browser, base }) => {
+  const url = `${base}/church-history/?timeline=graphiti&example=keep#graph`;
+  const desktop = await browser.newPage({ viewport: { width: 1200, height: 800 } });
+  await desktop.goto(url);
+  const plot = desktop.getByRole('group', { name: /timeline plot/i });
+  await plot.waitFor();
+  assert.equal(await plot.getAttribute('data-orientation'), 'vertical');
+  const full = await view(desktop);
+  await plot.press('+');
+  const zoomed = await view(desktop);
+  assert(zoomed[1] - zoomed[0] < full[1] - full[0]);
+  const toggle = desktop.getByRole('button', { name: 'Filters', exact: true });
+  if ((await toggle.getAttribute('aria-expanded')) === 'false') await toggle.click();
+  await desktop.getByRole('button', { name: 'Horizontal', exact: true }).click();
+  assert.equal(await plot.getAttribute('data-orientation'), 'horizontal');
+  assert(near(await view(desktop), zoomed), 'Orientation change preserves the visible time domain');
+
+  const catalogue = desktop.locator('.gt-catalogue');
+  await catalogue.locator('summary').press('Enter');
+  const expected = await desktop.evaluate(() => {
+    const { nodes, edges } = window.CHURCHTREE_DATA;
+    const excluded = ['church-of-jesus-christ-of-latter-day-saints', 'jehovahs-witnesses'];
+    const ids = new Set(nodes.map(({ id }) => id).filter((id) => !excluded.includes(id)));
+    const plotted = edges.filter(({ from_id, to_id }) => {
+      return ids.has(from_id) && ids.has(to_id) && ![from_id, to_id].includes('catholic-church');
+    });
+    return [ids.size, plotted.length];
+  });
+  assert.deepEqual(
+    await Promise.all(
+      ['node', 'edge'].map((kind) => catalogue.locator(`button[data-gt-action^='["${kind}",']`).count()),
+    ),
+    expected,
+    'Grouping and culling keep all scoped records and plotted relationships accessible',
+  );
+  const pca = catalogue.locator('button[data-gt-action=\'["node","pca"]\']');
+  await pca.press('Enter');
+  await desktop
+    .locator('#details')
+    .getByRole('heading', { name: /Presbyterian Church in America/ })
+    .waitFor();
+  await desktop.locator('#details #ancestry').waitFor();
+  assert(near(await view(desktop), zoomed), 'Reading a node preserves the visible time domain');
+  await desktop.locator('.gt-inspector').getByRole('button', { name: 'Close details' }).press('Enter');
+  assert(await pca.evaluate((control) => control === document.activeElement));
+  const edge = catalogue.locator('button[data-gt-action^=\'["edge",\']').first();
+  await edge.press('Enter');
+  await desktop.locator('#details h3', { hasText: 'Evidence' }).waitFor();
+  assert(near(await view(desktop), zoomed), 'Reading a relationship preserves the visible time domain');
+
+  const rollback = desktop.getByRole('link', { name: 'Use the standard timeline' });
+  assert.equal(await rollback.getAttribute('href'), `${base}/church-history/?example=keep#graph`);
+  await rollback.click();
+  await desktop.locator('#graph .time-node').first().waitFor();
+  assert.equal(await desktop.locator('.graphiti-timeline').count(), 0);
+  await desktop.close();
+
+  const fallback = await browser.newPage();
+  await fallback.route('**/shared/graphiti/pilot.js', (route) => route.abort());
+  await fallback.goto(url);
+  await fallback.getByText('Graphiti is unavailable. Showing the standard timeline.').waitFor();
+  await fallback.locator('#graph .time-node').first().waitFor();
+  await fallback.close();
+
+  const mobile = await browser.newPage({
+    viewport: { width: 320, height: 640 },
+    isMobile: true,
+    hasTouch: true,
+  });
+  await mobile.goto(url);
+  const mobilePlot = mobile.getByRole('group', { name: /timeline plot/i });
+  await mobilePlot.waitFor();
+  const session = await mobile.context().newCDPSession(mobile);
+  for (const [orientation, size] of [
+    ['vertical', { width: 320, height: 640 }],
+    ['horizontal', { width: 640, height: 360 }],
+  ]) {
+    await mobile.setViewportSize(size);
+    if (orientation === 'horizontal') {
+      await mobile.getByRole('button', { name: 'Filters', exact: true }).tap();
+      await mobile.getByRole('button', { name: 'Horizontal', exact: true }).tap();
+      await mobile.getByRole('button', { name: 'Filters', exact: true }).tap();
+    }
+    assert.equal(await mobilePlot.getAttribute('data-orientation'), orientation);
+    const box = await mobilePlot.boundingBox();
+    assert(Math.min(box.y + box.height, size.height) - box.y >= 120, 'Usable plot in the first touch viewport');
+    assert(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'No page-wide overflow');
+    const y = Math.round(box.y + (Math.min(box.y + box.height, size.height) - box.y) / 2);
+    const x = Math.round(box.x + box.width / 2);
+    const point = (delta, id) => ({
+      x: x + (orientation === 'horizontal' ? delta : 0),
+      y: y + (orientation === 'vertical' ? delta : 0),
+      id,
+    });
+    const touch = (type, touchPoints) => session.send('Input.dispatchTouchEvent', { type, touchPoints });
+    const before = await view(mobile);
+    await touch('touchStart', [point(-20, 1)]);
+    await touch('touchStart', [point(-20, 1), point(20, 2)]);
+    await touch('touchMove', [point(-44, 1), point(44, 2)]);
+    await touch('touchEnd', []);
+    const after = await view(mobile);
+    assert(after[1] - after[0] < before[1] - before[0], `Touch pinch zooms the ${orientation} timeline`);
+    assert.equal(await mobile.locator('#mobile-details').evaluate((dialog) => dialog.open), false);
+  }
+  await mobile.locator('.gt-catalogue summary').tap();
+  const mobileNode = mobile.locator('.gt-catalogue button[data-gt-action=\'["node","pca"]\']');
+  for (let visit = 0; visit < 2; visit++) {
+    await mobileNode.tap();
+    await mobile.locator('#mobile-details[open] #ancestry').waitFor();
+    await mobile.getByRole('button', { name: 'Back to graph' }).tap();
+    await mobile.locator('#mobile-details').waitFor({ state: 'hidden' });
+    await mobile.waitForFunction(() => document.activeElement?.dataset.gtAction === '["node","pca"]');
+  }
+  await mobile.close();
+}).catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});

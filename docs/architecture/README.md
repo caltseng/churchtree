@@ -31,6 +31,34 @@ publication allowlist is in [public-site boundary](../public-site-boundary.md).
 | Generated release artifacts | `app/scripts/build-site.cjs` and page builders create `dist/` (including Westminster readers and the compact Church History graph) and `.tmp/content/` API data. `app/scripts/content-release.cjs` assembles the denomination API release; `app/scripts/backend-context.cjs` stages only the Go build inputs and API data for Cloud Run |
 | Release and hosting | `.github/workflows/site.yml` tests the release, deploys the matching Go service revision and publishes the Pages artifact; `app/scripts/build-site.cjs` is the sole denomination bundle generator |
 
+### Church History timeline pilot
+
+The standard renderer remains the default. On a pilot-enabled build, open
+`/church-history/?timeline=graphiti` to opt in and use **Use the standard timeline**
+to roll back without losing other query parameters or the fragment. The existing
+Church History filters, search and historical evidence panel still use the same
+Go API. Compact lineage and country histories do not use Graphiti.
+
+The Pages build sets `CHURCHTREE_GRAPHITI_PILOT=true` with Node.js 24 and compiles
+the allowlisted timeline modules from the exact Graphiti commit pinned in
+`app/scripts/build-graphiti.cjs`. Only same-origin browser assets and the upstream
+MIT license and notices are published under `shared/graphiti/`. No upstream demo,
+test data, runtime service, or dependency is shipped. To reproduce locally, use
+Node.js 24, set that environment variable, and run `npm run build`, then
+`npm run build:server` and `node app/scripts/test-graphiti.cjs` with Playwright.
+For build-level rollback, unset the variable and rebuild. Local builds without
+the flag remain available without downloading Graphiti.
+
+The pilot maps published year precision to Graphiti's calendar, keeps known,
+ongoing and unknown endings distinct, and carries actual node and relationship
+IDs into the existing detail panel. Groups and aggregate routes have a local
+inspector and a keyboard-accessible catalogue; they are not historical bodies.
+After the gated Pages deploy, smoke-test the opt-in URL and rollback against the
+live site: inspect a sourced denomination and relationship, switch orientations,
+zoom by keyboard and touch, and verify detail navigation in narrow portrait and
+short landscape. Keep the standard renderer until live adoption and remaining
+real-device and assistive-technology checks are verified.
+
 Page-specific builders, validators and tests live in their page's source folder
 under `app/`; site-wide tooling lives in `app/scripts/`. Static sources are
 under `static/`, history inputs under `history/`, and research under `research/`.
