@@ -81,6 +81,12 @@ editorial list: do not add rough studies, placeholder cloud URLs or
 unapproved media. Each entry adds one secondary Watch control to its song.
 Songs without an entry keep their existing audio-only controls.
 
+The video dialog browses available videos in catalog order, wrapping at either
+end. Previous/next controls show adjacent titles; Left/Right also navigate when
+a dialog button has focus, leaving native video keyboard controls unchanged.
+Browsing replaces and unloads the prior video without changing the audio queue.
+Closing returns focus to the original Watch control and never resumes audio.
+
 All eighteen recordings have 30-second passage/chorus previews with lyric
 captions, original-speed audio and digest-pinned public MP4s and posters.
 Nine previews now use distinct owner-selected filmed fire settings with wide,

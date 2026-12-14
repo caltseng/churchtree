@@ -108,7 +108,7 @@ button, summary { cursor: pointer; }
 .song-controls .watch-video { display: inline-flex; align-items: center; gap: 6px; padding: 6px; border: 0; background: transparent; color: #c7c2bb; font-size: .75rem; }
 .watch-video svg { flex: none; }
 .song-controls .watch-video:hover { background: #211b16; color: #faf7f2; }
-#video-dialog { width: min(760px, calc(100% - 24px)); max-height: calc(100dvh - 24px); padding: 16px; border: 1px solid #63503f; border-radius: 8px; color: var(--ct-text); background: #101010; overflow-y: auto; }
+#video-dialog { width: min(760px, calc(100% - 24px)); max-height: calc(100dvh - 24px); padding: 16px; border: 1px solid #63503f; border-radius: 16px; color: var(--ct-text); background: linear-gradient(145deg, #211b16, #101010 45%); box-shadow: 0 24px 100px #000b; overflow-y: auto; }
 #video-dialog[open] { display: flex; flex-direction: column; height: min(900px, calc(100dvh - 24px)); }
 #video-dialog > :not(#video-stage) { flex: none; }
 #video-dialog::backdrop { background: #000d; }
@@ -116,15 +116,34 @@ button, summary { cursor: pointer; }
 .video-heading > div { min-width: 0; overflow-wrap: anywhere; }
 .video-heading h2 { margin: 0; font-size: 1.15rem; }
 .video-heading p { margin: 4px 0 12px; }
+.video-heading .video-eyebrow { display: flex; align-items: center; gap: 12px; margin: 0 0 6px; color: var(--fire-accent); font-size: .65rem; letter-spacing: .12em; text-transform: uppercase; }
+#video-position { color: #c7c2bb; font-variant-numeric: tabular-nums; letter-spacing: .04em; }
 #video-close { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; padding: 10px; }
 #video-stage { display: flex; flex: 1 1 auto; min-height: 100px; }
-#video-stage video { display: block; width: 100%; height: 100%; min-height: 100px; object-fit: contain; background: #000; }
+#video-stage video { display: block; width: 100%; height: 100%; min-height: 100px; object-fit: contain; background: #000; border-radius: 8px; animation: video-arrive .22s ease-out; }
+@keyframes video-arrive { from { opacity: .35; } to { opacity: 1; } }
+#video-navigation { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin-top: 12px; }
+#video-navigation button { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 54px; padding: 8px 10px; border: 1px solid #63503f; border-radius: 10px; background: #211b1680; text-align: left; transition: background .15s, border-color .15s; }
+#video-navigation button:hover { background: #38291e; border-color: var(--fire-accent); }
+#video-navigation button > span { min-width: 0; }
+#video-navigation svg { flex: none; color: var(--fire-accent); }
+#video-navigation #video-next { justify-content: flex-end; text-align: right; }
+.video-direction { display: block; color: var(--fire-accent); font-size: .65rem; letter-spacing: .1em; text-transform: uppercase; }
+.video-adjacent-title { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .8rem; }
 #video-stage video:focus-visible { outline: 3px solid var(--fire-accent); outline-offset: 3px; }
 #video-status { margin: 12px 0 0; }
+#video-status:empty { margin: 0; }
 #video-credit { margin: 8px 0 0; font-size: .75rem; }
 #video-info { font-size: .8rem; }
 #video-info p { margin: 4px 0; }
 #video-info a { display: inline-flex; align-items: center; min-height: 44px; margin-right: 12px; }
+@media (min-width: 600px) and (max-height: 500px) and (orientation: landscape) {
+  #video-dialog[open] { display: grid; width: min(920px, calc(100% - 24px)); grid-template-columns: minmax(0, 1fr) minmax(260px, .85fr); grid-template-rows: auto auto auto auto minmax(0, 1fr); column-gap: 20px; }
+  #video-dialog > :not(#video-stage) { grid-column: 2; }
+  #video-stage { grid-column: 1; grid-row: 1 / 6; min-height: 0; }
+  #video-stage video { min-height: 0; }
+  #video-navigation { margin-top: 0; }
+}
 .song-controls .open-player { border: 0; border-radius: 50%; background: var(--fire-accent); color: #000; }
 .song-controls button:hover { background: #ffad76; }
 .open-player { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 10px; }
@@ -164,6 +183,8 @@ summary { min-height: 44px; padding-block: 10px; }
 .fire-footer a { display: inline-flex; align-items: center; min-height: 44px; }
 @media (prefers-reduced-motion: reduce) {
   .song-waves i { animation: none; }
+  #video-stage video { animation: none; }
+  #video-navigation button { transition: none; }
 }
 @media (max-width: 600px) {
   :root { --fire-dock-height: 76px; }
