@@ -28,6 +28,11 @@ profile with links back to the claims they support.
 | `app/prayer-globe/build.cjs`, `render.js`           | Build the Pages document and Go JSON payload; render the fetched briefings, directory and source details in the browser              |
 | `app/prayer-globe/test-data.cjs`, `test-browser.cjs` | `npm run test:prayer-globe`                                                                                                          |
 
+The reduced boundaries trim a self-crossing spur in Sudan at its intersection and
+remove a zero-area out-and-back segment in Belgium. The data test checks every ring;
+the renderer sweep caps projected country area and compares hits with legacy away
+from borders, including the affected Atlantic view (65 degrees west, 15 degrees north).
+
 ## Data delivery
 
 Open [the Globe](https://main-branch.com/prayer-globe/) directly from the Main Branch

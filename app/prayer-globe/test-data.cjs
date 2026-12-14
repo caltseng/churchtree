@@ -12,6 +12,36 @@ const clone = (value) => JSON.parse(JSON.stringify(value));
 const data = loadData();
 const firstProfile = (copy, id) => copy.batches.flatMap((b) => b.profiles).find((p) => p.placeId === id);
 
+function segmentsIntersect(a, b, c, d) {
+  const orient = ([x, y], [u, v], [p, q]) => Math.sign((u - x) * (q - y) - (v - y) * (p - x));
+  const overlaps = (axis) =>
+    Math.max(Math.min(a[axis], b[axis]), Math.min(c[axis], d[axis])) <=
+    Math.min(Math.max(a[axis], b[axis]), Math.max(c[axis], d[axis]));
+  return overlaps(0) && overlaps(1) && orient(a, b, c) * orient(a, b, d) <= 0 && orient(c, d, a) * orient(c, d, b) <= 0;
+}
+
+test('world-110m rings do not self-intersect', () => {
+  const intersections = [];
+  for (const { id, polygons } of data.world.features) {
+    for (const [polygonIndex, polygon] of polygons.entries()) {
+      for (const [ringIndex, ring] of polygon.entries()) {
+        const [x, y] = ring[0];
+        const closed = x === ring.at(-1)[0] && y === ring.at(-1)[1];
+        const n = ring.length - Number(closed);
+        for (let i = 0; i < n; i++) {
+          for (let j = i + 2; j < n; j++) {
+            if (i === 0 && j === n - 1) continue;
+            if (segmentsIntersect(ring[i], ring[i + 1], ring[j], ring[(j + 1) % n])) {
+              intersections.push(`${id} polygon ${polygonIndex} ring ${ringIndex}, edges ${i} and ${j}`);
+            }
+          }
+        }
+      }
+    }
+  }
+  assert.deepEqual(intersections, []);
+});
+
 test('published data is complete and valid', () => {
   assert.deepEqual(validate(data), []);
   assert.equal(data.places.countries.length, 40);
