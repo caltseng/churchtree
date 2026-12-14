@@ -86,9 +86,11 @@ background. Profiles more than 180 days past review are marked "review due".
 
 ## Refreshing briefings
 
-1. Give a researcher (human or AI agent with web access) the brief below and a
-   batch of place IDs. Model memory is not research: every cited source must be
-   opened and must support the claim at the stated geography and date.
+1. Give a researcher (human or AI agent with web access) the
+   [Prayer Globe research skill](../.agents/skills/prayer-globe-research/SKILL.md),
+   the brief below and a batch of place IDs. Model memory is not research: every
+   cited source must be opened and must support the claim at the stated geography
+   and date.
 2. Use the [Prayer Globe research audit skill](../.agents/skills/prayer-globe-research-audit/SKILL.md)
    to independently verify every new or changed claim before publication. The
    skill also covers scoped spot audits of existing briefings. Set `reviewedOn`
