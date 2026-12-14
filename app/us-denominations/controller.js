@@ -1,4 +1,4 @@
-(() => {
+(async () => {
   'use strict';
   const data = window.US_AFFILIATION_DATA;
   const view = window.USAffiliationView;
@@ -13,6 +13,17 @@
   const reset = document.getElementById('reset');
   const toggle = document.getElementById('list-toggle');
   const status = document.getElementById('route-status');
+  let graphiti;
+  let pieControl;
+  let rendererNote = '';
+  try {
+    graphiti = await import(new URL('../shared/graphiti/affiliation-pie.js', document.currentScript.src));
+    await graphiti.loadStyles();
+  } catch (error) {
+    graphiti = null;
+    console.error('Graphiti assets unavailable', error);
+    rendererNote = 'Graphiti is unavailable. Showing the fallback chart.';
+  }
   const initial = view.readURL(data, location.search);
   let state = initial.state;
   let affiliationGroup = 'us-adults';
@@ -141,6 +152,21 @@
       sources.forEach((source, index) => (source.open = saved.sources.includes(index)));
       saveChart = () =>
         chartViews.set(key, { ...saved, sources: sources.flatMap((source, index) => (source.open ? [index] : [])) });
+      if (graphiti && state.format === 'chart' && view.panelFor(data, state)) {
+        const host = chart.querySelector('.affiliation-graphiti');
+        pieControl = graphiti.renderAffiliationPie({
+          container: host,
+          data,
+          state,
+          view,
+          onNavigate: (group) => navigate({ ...state, group }),
+        });
+        for (const slice of host.querySelectorAll('.gp-slice')) {
+          const swatch = chart.querySelector(`.estimate-row[data-record="${CSS.escape(slice.dataset.gpId)}"] .swatch`);
+          if (swatch) swatch.style.background = slice.getAttribute('fill');
+        }
+        return;
+      }
       const plot = chart.querySelector('.pie-plot');
       if (plot && state.format === 'chart') {
         const pie = plot.querySelector('.pie'),
@@ -333,7 +359,9 @@
   function render(previous, focus) {
     settle();
     chartResize?.disconnect();
-    container.innerHTML = view.renderView(data, state);
+    pieControl?.destroy();
+    pieControl = null;
+    container.innerHTML = view.renderView(data, state, { graphitiPie: Boolean(graphiti) });
     enhanceChart();
     const fill = pendingFill;
     pendingFill = null;
@@ -389,7 +417,7 @@
     remember();
     state = next;
     history.pushState(null, '', view.query(state));
-    status.textContent = '';
+    status.textContent = rendererNote;
     render(previous, focus);
   }
   function visible(element) {
@@ -498,12 +526,14 @@
     const parsed = view.readURL(data, location.search);
     state = parsed.state;
     history.replaceState(null, '', view.query(state));
-    status.textContent = parsed.corrected ? 'Invalid or incompatible link corrected to a supported view.' : '';
+    status.textContent = parsed.corrected
+      ? 'Invalid or incompatible link corrected to a supported view.'
+      : rendererNote;
     render(previous, true);
   });
   render(null, false);
   history.replaceState(null, '', view.query(state));
-  status.textContent = initial.corrected ? 'Invalid or incompatible link corrected to a supported view.' : '';
+  status.textContent = initial.corrected ? 'Invalid or incompatible link corrected to a supported view.' : rendererNote;
   container.hidden = false;
   controls.hidden = false;
   document.getElementById('static-view').hidden = true;

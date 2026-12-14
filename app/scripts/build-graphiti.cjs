@@ -4,7 +4,7 @@ const { stripTypeScriptTypes } = require('node:module');
 
 const revision = '23fa4c30c57b5075d2c838f7478bc183dd8517ad';
 const upstream = `https://raw.githubusercontent.com/caltseng/graphiti/${revision}/`;
-// Only the timeline's runtime dependency closure and redistribution notices.
+// Pinned, dependency-free browser modules and their redistribution notices.
 const files = [
   'src/index.ts',
   'src/temporal.ts',
@@ -14,12 +14,15 @@ const files = [
   'src/timeline-plot.ts',
   'src/timeline-viewport.ts',
   'src/timeline-browser.css',
+  'src/pie.ts',
+  'src/pie-browser.ts',
+  'src/pie-browser.css',
   'LICENSE',
   'THIRD_PARTY_NOTICES.md',
 ];
 
 module.exports = async function buildGraphiti(output) {
-  if (!stripTypeScriptTypes) throw new Error('The Graphiti pilot build requires Node.js 24.');
+  if (!stripTypeScriptTypes) throw new Error('The Graphiti build requires Node.js 24.');
   const assets = await Promise.all(
     files.map(async (file) => {
       const response = await fetch(upstream + file, { redirect: 'error', signal: AbortSignal.timeout(30000) });
@@ -35,5 +38,6 @@ module.exports = async function buildGraphiti(output) {
   await Promise.all([
     ...assets.map(([name, content]) => fs.writeFile(path.join(target, name), content)),
     fs.copyFile(path.join(__dirname, '../church-history/graphiti-pilot.mjs'), path.join(target, 'pilot.js')),
+    fs.copyFile(path.join(__dirname, '../us-denominations/graphiti-pie.mjs'), path.join(target, 'affiliation-pie.js')),
   ]);
 };

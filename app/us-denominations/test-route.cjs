@@ -179,6 +179,22 @@ test('each panel preserves source ranking, national labels, locators and coverag
   }
 });
 
+test('Graphiti hosts replace native pie markup without losing source rows or coverage', () => {
+  for (const [lens, tree] of Object.entries(data.lenses)) {
+    for (const panel of tree.panels) {
+      const state = { view: lens, group: panel.parentId, format: 'chart' };
+      const html = view.renderView(data, state, { graphitiPie: true });
+      assert.match(html, /class="affiliation-graphiti"/);
+      assert.doesNotMatch(html, /<svg|class="pie-figure"/);
+      for (const id of panel.children) {
+        assert(html.includes(`data-record="${id}"`));
+        assert(html.includes(view.esc(view.sourceFor(data, data.records[id]).row)));
+      }
+      assert.match(html, /No residual is inferred/);
+    }
+  }
+});
+
 test('pie palette text colors meet WCAG 4.5:1 against their fills', () => {
   const luminance = (hex) => {
     const [r, g, b] = [1, 3, 5]
