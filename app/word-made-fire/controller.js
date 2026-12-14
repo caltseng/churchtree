@@ -30,12 +30,15 @@ const queueLabel = document.querySelector('#player-queue');
 const libraryOrder = tracks.map((_, index) => index);
 const videoDialog = document.querySelector('#video-dialog');
 const videoStage = document.querySelector('#video-stage');
+const videoButtons = Array.from(document.querySelectorAll('.watch-video'));
+const videoPrevious = document.querySelector('#video-previous');
+const videoNext = document.querySelector('#video-next');
+let videoIndex = 0;
 let videoOpener;
 function pauseVideo() {
   videoStage.querySelector('video')?.pause();
 }
-document.querySelector('#video-close').addEventListener('click', () => videoDialog.close());
-videoDialog.addEventListener('close', () => {
+function clearVideo() {
   const video = videoStage.querySelector('video');
   if (video) {
     video.pause();
@@ -44,64 +47,103 @@ videoDialog.addEventListener('close', () => {
     video.load();
     video.remove();
   }
+}
+document.querySelector('#video-close').addEventListener('click', () => videoDialog.close());
+videoDialog.addEventListener('close', () => {
+  clearVideo();
   videoOpener?.focus({ preventScroll: true });
 });
-for (const button of document.querySelectorAll('.watch-video')) {
-  button.hidden = false;
-  button.addEventListener('click', () => {
+function showVideo(index) {
+  clearVideo();
+  videoIndex = (index + videoButtons.length) % videoButtons.length;
+  const button = videoButtons[videoIndex];
+  document.querySelector('#video-position').textContent = videoIndex + 1 + ' / ' + videoButtons.length;
+  document.querySelector('#video-navigation').hidden = videoButtons.length < 2;
+  for (const [control, offset] of [
+    [videoPrevious, -1],
+    [videoNext, 1],
+  ]) {
+    const adjacent = videoButtons[(videoIndex + offset + videoButtons.length) % videoButtons.length];
+    const action = offset < 0 ? 'Previous video' : 'Next video';
+    control.querySelector('.video-adjacent-title').textContent = adjacent.dataset.title;
+    control.setAttribute('aria-label', action + ': ' + adjacent.dataset.title);
+    control.title = action + ': ' + adjacent.dataset.title;
+  }
+  resetPlayback(failed);
+  updateControls();
+  document.querySelector('#video-title').textContent = button.dataset.title;
+  document.querySelector('#video-description').textContent = button.dataset.videoLabel;
+  const credit = document.querySelector('#video-credit');
+  credit.textContent = button.dataset.videoCredit;
+  credit.hidden = !credit.textContent;
+  const info = document.querySelector('#video-info');
+  info.open = false;
+  info.hidden = !button.dataset.videoNotes && !button.dataset.videoSource && !button.dataset.videoLicense;
+  document.querySelector('#video-notes').textContent = button.dataset.videoNotes;
+  document.querySelector('#video-offset').textContent =
+    'Source audio offset: ' + button.dataset.videoOffset + ' seconds.';
+  for (const [id, url] of [
+    ['video-source', button.dataset.videoSource],
+    ['video-license', button.dataset.videoLicense],
+  ]) {
+    const link = document.getElementById(id);
+    link.hidden = !url;
+    if (url) link.href = url;
+    else link.removeAttribute('href');
+  }
+  const videoStatus = document.querySelector('#video-status');
+  videoStatus.textContent = 'Press play to watch.';
+  const video = document.createElement('video');
+  video.controls = true;
+  video.playsInline = true;
+  const preview = button.dataset.videoKind === 'preview';
+  video.preload = 'none';
+  video.width = Number(button.dataset.videoWidth);
+  video.height = Number(button.dataset.videoHeight);
+  video.setAttribute('aria-label', button.dataset.title + ' - ' + button.dataset.videoLabel);
+  video.poster = button.dataset.videoPoster;
+  video.src = button.dataset.videoSrc;
+  video.addEventListener('play', () => {
+    if (!video.isConnected) return;
     resetPlayback(failed);
     updateControls();
+    videoStatus.textContent = '';
+  });
+  video.addEventListener('ended', () => {
+    if (video.isConnected) videoStatus.textContent = 'Video ended. Close to continue listening.';
+  });
+  video.addEventListener('error', () => {
+    if (video.isConnected && video.error)
+      videoStatus.textContent = 'Video unavailable. Close to continue listening, or reopen to retry.';
+  });
+  videoStage.append(video);
+  if (preview) {
+    video.play().catch(() => {
+      if (video.isConnected && !video.error) videoStatus.textContent = 'Playback blocked. Press play to watch.';
+    });
+  }
+}
+videoPrevious.addEventListener('click', () => showVideo(videoIndex - 1));
+videoNext.addEventListener('click', () => showVideo(videoIndex + 1));
+videoDialog.addEventListener('keydown', (event) => {
+  if (
+    event.altKey ||
+    event.ctrlKey ||
+    event.metaKey ||
+    event.shiftKey ||
+    ![videoDialog, videoPrevious, videoNext, document.querySelector('#video-close')].includes(event.target)
+  )
+    return;
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  event.preventDefault();
+  showVideo(videoIndex + (event.key === 'ArrowLeft' ? -1 : 1));
+});
+for (const [index, button] of videoButtons.entries()) {
+  button.hidden = false;
+  button.addEventListener('click', () => {
     videoOpener = button;
-    document.querySelector('#video-title').textContent = button.dataset.title;
-    document.querySelector('#video-description').textContent = button.dataset.videoLabel;
-    const credit = document.querySelector('#video-credit');
-    credit.textContent = button.dataset.videoCredit;
-    credit.hidden = !credit.textContent;
-    const info = document.querySelector('#video-info');
-    info.open = false;
-    info.hidden = !button.dataset.videoNotes && !button.dataset.videoSource && !button.dataset.videoLicense;
-    document.querySelector('#video-notes').textContent = button.dataset.videoNotes;
-    document.querySelector('#video-offset').textContent =
-      'Source audio offset: ' + button.dataset.videoOffset + ' seconds.';
-    for (const [id, url] of [
-      ['video-source', button.dataset.videoSource],
-      ['video-license', button.dataset.videoLicense],
-    ]) {
-      const link = document.getElementById(id);
-      link.hidden = !url;
-      if (url) link.href = url;
-      else link.removeAttribute('href');
-    }
-    const videoStatus = document.querySelector('#video-status');
-    videoStatus.textContent = 'Press play to watch. Audio stays paused when you close.';
-    const video = document.createElement('video');
-    video.controls = true;
-    video.playsInline = true;
-    const preview = button.dataset.videoKind === 'preview';
-    video.preload = 'none';
-    video.width = Number(button.dataset.videoWidth);
-    video.height = Number(button.dataset.videoHeight);
-    video.setAttribute('aria-label', button.dataset.title + ' - ' + button.dataset.videoLabel);
-    video.poster = button.dataset.videoPoster;
-    video.src = button.dataset.videoSrc;
-    video.addEventListener('play', () => {
-      resetPlayback(failed);
-      updateControls();
-      videoStatus.textContent = 'Audio stays paused when you close.';
-    });
-    video.addEventListener('ended', () => {
-      videoStatus.textContent = 'Video ended. Close to continue listening.';
-    });
-    video.addEventListener('error', () => {
-      if (video.error) videoStatus.textContent = 'Video unavailable. Close to continue listening, or reopen to retry.';
-    });
-    videoStage.append(video);
+    showVideo(index);
     videoDialog.showModal();
-    if (preview) {
-      video.play().catch(() => {
-        if (!video.error) videoStatus.textContent = 'Playback blocked. Press play to watch.';
-      });
-    }
   });
 }
 let current = -1,

@@ -222,6 +222,7 @@ async function testVideos(browser, base) {
       }
       assert.equal(await page.locator('.song-card:not(:has(.watch-video))').count(), data.songs.length - 2);
       assert.equal(await page.locator('video').count(), 0);
+      assert.equal(await page.locator('#video-status').textContent(), 'Press play to watch.');
       assert.deepEqual(requests, [], 'No video or poster request before Watch');
       assert(
         await page.locator('.song-card:has(.watch-video)').evaluateAll((cards) =>
@@ -246,6 +247,47 @@ async function testVideos(browser, base) {
       assert.equal(await video.getAttribute('preload'), 'none');
       await page.waitForFunction(() => document.querySelector('video').dataset.testPlayRequests === '1');
       assert.equal(await video.getAttribute('data-test-play-requests'), '1');
+      assert.equal(await page.locator('#video-status').textContent(), '');
+      assert(!(await dialog.innerText()).includes('Audio stays paused when you close.'));
+      assert.equal(await page.locator('#video-position').textContent(), '1 / 2');
+      const nextVideo = page.locator('#video-next');
+      const previousVideo = page.locator('#video-previous');
+      const retiredVideo = await video.elementHandle();
+      await nextVideo.click();
+      assert.equal(await page.locator('video').count(), 1);
+      assert.equal(await retiredVideo.evaluate((element) => element.isConnected), false);
+      assert.equal(await retiredVideo.getAttribute('src'), null);
+      assert.equal(await retiredVideo.getAttribute('poster'), null);
+      assert.equal(await retiredVideo.getAttribute('data-test-playing'), 'false');
+      assert.equal(await page.locator('#video-position').textContent(), '2 / 2');
+      assert.equal(await page.locator('#video-title').textContent(), await watches.nth(1).getAttribute('data-title'));
+      assert.equal(await page.locator('#video-status').textContent(), 'Press play to watch.');
+      await retiredVideo.evaluate((element) => element.dispatchEvent(new Event('ended')));
+      assert.equal(await page.locator('#video-status').textContent(), 'Press play to watch.');
+      await retiredVideo.dispose();
+      assert(await nextVideo.evaluate((element) => element === document.activeElement));
+      assert.equal(await video.getAttribute('data-test-play-requests'), null);
+      await nextVideo.click();
+      assert.equal(await page.locator('#video-position').textContent(), '1 / 2', 'Next wraps in catalog order');
+      await previousVideo.click();
+      assert.equal(await page.locator('#video-position').textContent(), '2 / 2', 'Previous wraps in catalog order');
+      await page.keyboard.press('ArrowRight');
+      assert.equal(await page.locator('#video-position').textContent(), '1 / 2');
+      await page.keyboard.press('ArrowLeft');
+      assert.equal(await page.locator('#video-position').textContent(), '2 / 2');
+      await previousVideo.click();
+      assert.equal(await page.locator('#video-position').textContent(), '1 / 2');
+      await video.focus();
+      await page.keyboard.press('ArrowRight');
+      assert.equal(await page.locator('#video-position').textContent(), '1 / 2', 'Native video keys stay native');
+      await close.focus();
+      assert.equal(await video.getAttribute('data-test-play-requests'), '1');
+      for (const control of [nextVideo, previousVideo]) {
+        const bounds = await control.boundingBox();
+        assert(bounds.width >= 44 && bounds.height >= 44);
+        assert(bounds.x >= 0 && bounds.x + bounds.width <= viewport.width);
+        assert(bounds.y >= 0 && bounds.y + bounds.height <= viewport.height);
+      }
       assert.match(await dialog.innerText(), /2-second preview/);
       assert.equal(await page.locator('#video-credit').textContent(), 'Synthetic local playback fixture.');
       assert(await page.locator('#video-credit').isVisible());
