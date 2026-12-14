@@ -43,25 +43,25 @@ browserTest(
         'Time navigation fits on one line',
       );
       async function assertTimelineControlsFit() {
+        const stage = await page.locator('.graph-stage').boundingBox();
         const controls = await page.locator('.graph-tools').boundingBox();
         const legend = await page.locator('.legend').boundingBox();
-        assert(controls.y + controls.height <= size.height, 'Timeline controls fit in the first viewport');
+        assert(Math.abs(stage.y + stage.height - size.height) <= 1, 'Graph frame extends to the viewport bottom');
+        assert(controls.y + controls.height <= stage.y + stage.height, 'Controls stay inside the graph frame');
         assert(legend.y >= size.height, 'Timeline legend follows the first viewport');
         const graph = await page.locator('#graph').boundingBox();
-        if (size.width === 844) {
-          const brand = await page.locator('.main-branch-brand').boundingBox();
-          const headerActions = await page.locator('.explorer-actions').boundingBox();
-          assert(controls.y + controls.height <= graph.y, 'Short landscape controls sit above the graph');
-          assert(brand.x + brand.width <= controls.x, 'Timeline controls leave room for the brand');
-          assert(controls.x + controls.width <= headerActions.x, 'Timeline controls leave room for the header actions');
-        } else {
-          assert(controls.y >= graph.y + graph.height, 'Timeline controls sit below the graph');
-        }
-        const [earlier, later, zoom] = await Promise.all(
-          ['#time-earlier', '#time-later', '#zoom-in'].map((id) => page.locator(id).boundingBox()),
+        assert(controls.y >= graph.y + graph.height, 'Overlay does not cover the scrollable plot');
+        const buttons = await page.locator('.graph-tools button').evaluateAll((buttons) =>
+          buttons.map((button) => {
+            const { x, y, width, height } = button.getBoundingClientRect();
+            return { x, y, width, height };
+          }),
         );
-        assert.equal(earlier.y, later.y, 'Time navigation buttons align');
-        assert.equal(later.y, zoom.y, 'Time navigation and zoom buttons align');
+        for (const { x, y, width, height } of buttons) {
+          assert(width >= 44 && height >= 44, 'Timeline controls have 44px targets');
+          assert(x >= stage.x && x + width <= stage.x + stage.width, 'Timeline controls fit the graph width');
+          assert.equal(y, controls.y, 'Timeline controls align on one row');
+        }
       }
       await assertTimelineControlsFit();
       if (size.width !== 390) {

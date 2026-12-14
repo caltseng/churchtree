@@ -93,12 +93,6 @@ input {
   margin: 3px 0;
 }
 
-.zoom {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-
 main {
   display: grid;
   grid-template-columns: minmax(0,1fr) 7px var(--details-width);
@@ -115,10 +109,26 @@ main {
 }
 
 .graph-stage {
+  position: relative;
   display: flex;
   flex-direction: column;
   flex: 1;
   min-height: 0;
+  isolation: isolate;
+  border: 1px solid var(--ct-border);
+  border-radius: 12px;
+  background: var(--ct-surface);
+  overflow: clip;
+}
+
+.graph-stage:has(.graph-tools .zoom:not([hidden])) {
+  padding-block-end: 56px;
+}
+
+.graph-stage #graph {
+  border: 0;
+  border-radius: 0;
+  outline-offset: -3px;
 }
 
 #graph {
@@ -169,14 +179,15 @@ main {
 #canvas #graph .graphiti-timeline[data-orientation="vertical"] .gt-measure .gt-lane-title {
   inline-size: max-content;
 }
-@media (pointer: coarse) {
-  #graph .gt3d button, #graph .gt3d summary {
-    min-width: 44px;
-    min-height: 44px;
-  }
+.graph-stage #graph .gt3d button, .graph-stage #graph .gt3d summary {
+  min-width: 44px;
+  min-height: 44px;
 }
 /* The host controls the date range; the 3D toolbar controls only the camera. */
 #graph.graphiti-host .graphiti-timeline:not(.gt3d) .gt-controls { display: none; }
+.graph-stage #graph.graphiti-host .graphiti-timeline:not(.gt3d) {
+  --gt-height: max(9rem, calc(100cqh - 2.5rem));
+}
 
 aside {
   overflow: auto;
@@ -459,10 +470,21 @@ aside p,aside li {
 #period-error { flex-basis: 100%; }
 #period-error:empty { display: none; }
 .graph-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.graph-tools { justify-content: flex-end; margin-top: 5px; }
-.graph-tools button { min-height: 40px; padding: 5px 10px; font: 13px system-ui; white-space: nowrap; }
-.zoom button { min-width: 40px; font-size: 17px; }
+.graph-tools { position: absolute; z-index: 1; inset-inline-end: 6px; inset-block-end: 6px; }
+.graph-tools button { min-width: 44px; min-height: 44px; padding: 5px 10px; font: 13px system-ui; white-space: nowrap; }
+.graph-tools .zoom:not([hidden]) { display: flex; gap: 5px; }
+.graph-tools .zoom button { font-size: 17px; }
 main.details-collapsed { grid-template-columns: minmax(0,1fr); }
+
+body:has(.graph-stage #mobile-pan:not([hidden])) { height: 100dvh; overflow-y: auto; }
+body:has(.graph-stage #mobile-pan:not([hidden])) main { flex: 1; height: auto; grid-template-rows: minmax(0, 1fr); }
+.graph-stage:has(#mobile-pan:not([hidden])) {
+  flex: none;
+  height: 100%;
+}
+#canvas:has(.graph-stage #mobile-pan:not([hidden])) { padding-bottom: 0; }
+.graph-stage:has(#mobile-pan:not([hidden])) + .legend { padding-bottom: 8px; }
+
 @media (max-width: 1099px) {
   .explorer-header { padding-block: 4px; }
   .explorer-actions button, .explorer-header .site-menu-trigger {
@@ -470,25 +492,12 @@ main.details-collapsed { grid-template-columns: minmax(0,1fr); }
     min-height: 40px;
   }
   .explorer-actions svg, .explorer-header .site-menu-trigger svg { width: 18px; height: 18px; }
-  .graph-tools { gap: 8px; }
-  .graph-tools button { min-height: 36px; padding: 4px 8px; }
-  .zoom { gap: 5px; }
-  .zoom button { min-width: 36px; }
+  .graph-tools button { padding-inline: 8px; }
   #mobile-pan:not([hidden]) { display: flex; gap: 5px; }
   #mobile-pan button { display: inline-flex; justify-content: center; align-items: center; gap: 4px; }
   #time-earlier svg { transform: scaleX(-1); }
 
-  /* Keep the timeline and its controls in the first viewport. The legend
-     follows in page flow, where a swipe outside the graph can reach it. */
-  body:has(#mobile-pan:not([hidden])) { height: 100dvh; overflow-y: auto; }
-  body:has(#mobile-pan:not([hidden])) main { flex: 1; height: auto; grid-template-rows: minmax(0, 1fr); }
-  body:has(#mobile-pan:not([hidden])) #canvas { padding-bottom: 0; }
-  body:has(#mobile-pan:not([hidden])) #canvas .graph-stage {
-    flex: none;
-    height: 100%;
-    min-height: 201px;
-  }
-  body:has(#mobile-pan:not([hidden])) #canvas .legend { padding-bottom: 8px; }
+  .graph-stage:has(#mobile-pan:not([hidden])) { padding-block-end: 56px; }
 }
 @media (max-width: 600px) {
   .explorer-header h1 .main-branch-brand { font-size: clamp(17px, 5vw, 23px); gap: 4px; }
@@ -502,9 +511,4 @@ main.details-collapsed { grid-template-columns: minmax(0,1fr); }
   .explorer-header .main-branch-symbol { width: 22px; flex-basis: 22px; }
 }
 
-.explorer-header:has(> .graph-tools) { grid-template-columns: minmax(0, 1fr) auto auto auto; }
-.explorer-header:has(> .graph-tools) h1 .main-branch-brand { font-size: clamp(17px, 3.2vw, 23px); gap: 4px; }
-.explorer-header:has(> .graph-tools) .main-branch-symbol { width: 28px; flex-basis: 28px; }
-.explorer-header > .graph-tools { margin: 0 4px 0 0; }
-body:has(.explorer-header > .graph-tools) .graph-stage { min-height: 160px; }
 .lineage-lane { fill: var(--ct-text-secondary); font: 12px system-ui, sans-serif; }
