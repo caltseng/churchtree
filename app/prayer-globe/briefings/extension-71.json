@@ -29,22 +29,6 @@
       "license": "CC-BY-SA IGO 3.0"
     },
     {
-      "id": "netherlands-protestant-church-archive-overview",
-      "title": "Overzicht archieven landelijke en provinciale organen Protestantse Kerk in Nederland tot circa 2004",
-      "publisher": "Protestant Church in the Netherlands",
-      "url": "https://protestantsekerk.nl/download10728/",
-      "published": null,
-      "kind": "church-or-ministry"
-    },
-    {
-      "id": "netherlands-wcc-council-of-churches",
-      "title": "Council of Churches in the Netherlands",
-      "publisher": "World Council of Churches",
-      "url": "https://www.oikoumene.org/organization/council-of-churches-in-the-netherlands",
-      "published": null,
-      "kind": "church-or-ministry"
-    },
-    {
       "id": "amsterdam-os-belief-2024",
       "title": "Geloof in cijfers",
       "publisher": "Onderzoek en Statistiek, Municipality of Amsterdam",
@@ -80,17 +64,31 @@
       "license": "CC-BY-SA IGO 3.0"
     },
     {
-      "id": "amsterdam-wcc-first-assembly",
-      "title": "The First Assembly of the World Council of Churches, Amsterdam Assembly series vol. 5",
-      "publisher": "World Council of Churches (via Internet Archive)",
-      "url": "https://archive.org/stream/wcca5/wcca5_djvu.txt",
-      "published": "1948",
-      "kind": "reference"
+      "id": "netherlands-skin-local-leadership-research",
+      "title": "Wat doet SKIN; Lokaal relaties opbouwen",
+      "publisher": "Stichting SKIN",
+      "url": "https://www.skinkerken.nl/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
+    },
+    {
+      "id": "netherlands-skin-partnership-2026-research",
+      "title": "Artikel partnerschap Maatschappij van Welstand en SKIN-organisaties",
+      "publisher": "Stichting SKIN",
+      "url": "https://www.skinkerken.nl/actueel/artikel-partnerschap-maatschappij-van-welstand-en-skin-organisaties",
+      "published": "2026-07-19",
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
     }
   ],
   "profiles": [
     {
       "placeId": "netherlands",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      },
       "context": {
         "summary": "The UN estimates about 18.35 million residents in the Netherlands in mid-2025. Amsterdam is the largest urban centre, ahead of Rotterdam.",
         "sources": [
@@ -193,30 +191,44 @@
         {
           "id": "netherlands-protestant-merger-2004",
           "category": "church",
-          "title": "Three denominations formed the Protestant Church in the Netherlands in 2004",
-          "summary": "The church's archive inventory records that two Reformed churches and one Lutheran church united on May 1, 2004.",
-          "prayerFocus": "Pray for churches with different traditions to learn to work together.",
+          "title": "Migrant churches describe leadership support on their own terms",
+          "summary": "SKIN describes itself as a platform belonging to international and migrant churches, offering advice, training and representation for their leaders and volunteers. This is a network's self-description, not a census of Dutch Christianity.",
+          "prayerFocus": "SKIN's pastors and volunteers to receive useful training and mutual care, with migrant-led congregations recognised as partners and contributors rather than simply recipients of help.",
           "scope": "place",
-          "referenceYear": 2004,
           "sources": [
             {
-              "sourceId": "netherlands-protestant-church-archive-overview",
-              "locator": "July 2020 version, p. 1, first paragraph under Toelichting"
+              "sourceId": "netherlands-skin-local-leadership-research",
+              "locator": "Opening platform description; Wat doet SKIN; Lokaal relaties opbouwen"
             }
           ]
         },
         {
           "id": "netherlands-council-churches-1968",
           "category": "church",
-          "title": "The Dutch Council of Churches was founded in 1968",
-          "summary": "The World Council of Churches dates the Dutch council to 1968 and its predecessor, the Ecumenical Council of the Netherlands, to 1935.",
-          "prayerFocus": "Pray for church cooperation to serve people across communities.",
+          "title": "A 2026 partnership addresses church space and relationships",
+          "summary": "SKIN reported a partnership beginning in June 2026 between Maatschappij van Welstand and four church umbrella bodies, including SKIN-Amsterdam. Stated priorities include premises and relationships with other Dutch churches.",
+          "prayerFocus": "Partner churches to share buildings fairly, learn across languages and traditions and make practical cooperation an expression of Christian unity.",
           "scope": "place",
-          "referenceYear": 1968,
+          "referenceYear": 2026,
           "sources": [
             {
-              "sourceId": "netherlands-wcc-council-of-churches",
-              "locator": "Opening paragraph, council and predecessor founding years"
+              "sourceId": "netherlands-skin-partnership-2026-research",
+              "locator": "19 July 2026 dateline; opening paragraph on June partnership; paragraph introducing recently formed SKIN-Amsterdam"
+            }
+          ]
+        },
+        {
+          "id": "netherlands-church-priority-2026",
+          "category": "church",
+          "title": "Church support is linked with care for neighbours",
+          "summary": "In the partnership account, Maatschappij van Welstand highlights migrant churches' hospitality to refugees and meals for people short of food. These are attributed examples, not quantified national service outcomes.",
+          "prayerFocus": "Congregations offering meals and welcome to sustain volunteers, respect guests' dignity and form reciprocal friendships across community boundaries.",
+          "scope": "place",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "netherlands-skin-partnership-2026-research",
+              "locator": "René van de Kieft quotation on care for refugees/status holders, shared meals and organisational support"
             }
           ]
         }
@@ -225,6 +237,10 @@
     },
     {
       "placeId": "amsterdam",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      },
       "context": {
         "summary": "The UN puts Amsterdam's mid-2025 urban-centre population at about 1.24 million. The local religion survey describes the municipality, not that urban-centre geography.",
         "sources": [
@@ -314,30 +330,44 @@
         {
           "id": "amsterdam-church-affiliation-census-1971",
           "category": "church",
-          "title": "Amsterdam's 1971 census recorded church affiliation",
-          "summary": "The municipal statistics office reports that 46% said they belonged to a church in 1971. The census asked about church membership; the later survey asks a broader question about affiliation.",
-          "prayerFocus": "Pray for people of different generations and convictions to listen to one another.",
+          "title": "A 2026 partnership addresses church space and relationships",
+          "summary": "SKIN reported a partnership beginning in June 2026 between Maatschappij van Welstand and four church umbrella bodies, including SKIN-Amsterdam. Stated priorities include premises and relationships with other Dutch churches.",
+          "prayerFocus": "Partner churches to share buildings fairly, learn across languages and traditions and make practical cooperation an expression of Christian unity.",
           "scope": "place",
-          "referenceYear": 1971,
+          "referenceYear": 2026,
           "sources": [
             {
-              "sourceId": "amsterdam-os-belief-2024",
-              "locator": "Hoeveel Amsterdammers zijn gelovig?, opening paragraph on the 1971 census and later paragraph on the 2024 survey question"
+              "sourceId": "netherlands-skin-partnership-2026-research",
+              "locator": "19 July 2026 dateline; opening paragraph on June partnership; paragraph introducing recently formed SKIN-Amsterdam"
             }
           ]
         },
         {
           "id": "amsterdam-wcc-assembly-1948",
           "category": "church",
-          "title": "Amsterdam hosted the first World Council of Churches assembly in 1948",
-          "summary": "The assembly record says 147 churches from 44 countries were represented at the 1948 meeting.",
-          "prayerFocus": "Pray for churches working for reconciliation across national and denominational lines.",
+          "title": "Amsterdam's new umbrella is part of a wider church partnership",
+          "summary": "The July 2026 account identifies the recently formed SKIN-Amsterdam as a partner alongside Rotterdam, The Hague and the national body. It presents cooperation and church support, not a count of the city's Christians.",
+          "prayerFocus": "SKIN-Amsterdam to build trusting relationships between international congregations, established churches and civic partners, listening to smaller communities as well as prominent ones.",
           "scope": "place",
-          "referenceYear": 1948,
+          "referenceYear": 2026,
           "sources": [
             {
-              "sourceId": "amsterdam-wcc-first-assembly",
-              "locator": "Title page and §(h), Summary of statistics"
+              "sourceId": "netherlands-skin-partnership-2026-research",
+              "locator": "Opening partnership paragraph and paragraph beginning In Rotterdam en Den Haag; rationale for SKIN-Amsterdam"
+            }
+          ]
+        },
+        {
+          "id": "amsterdam-church-priority-2026",
+          "category": "church",
+          "title": "Migrant churches describe leadership support on their own terms",
+          "summary": "National context; this source does not establish city activity. SKIN describes itself as a platform belonging to international and migrant churches, offering advice, training and representation for their leaders and volunteers. This is a network's self-description, not a census of Dutch Christianity.",
+          "prayerFocus": "SKIN's pastors and volunteers to receive useful training and mutual care, with migrant-led congregations recognised as partners and contributors rather than simply recipients of help.",
+          "scope": "country-context",
+          "sources": [
+            {
+              "sourceId": "netherlands-skin-local-leadership-research",
+              "locator": "Opening platform description; Wat doet SKIN; Lokaal relaties opbouwen"
             }
           ]
         }

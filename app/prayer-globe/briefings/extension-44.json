@@ -68,12 +68,31 @@
       "kind": "church-or-ministry"
     },
     {
-      "id": "kl-st-marys-cathedral-history",
-      "title": "History of the Cathedral Building",
-      "publisher": "St Mary's Cathedral, Kuala Lumpur",
-      "url": "https://stmaryscathedral.org.my/about-us/history/",
+      "id": "r44-malaysia-scripture-catalogue",
+      "title": "Bible Society of Malaysia: publications",
+      "publisher": "Bible Society of Malaysia",
+      "url": "https://biblemalaysia.org/",
       "published": null,
-      "kind": "church-or-ministry"
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
+    },
+    {
+      "id": "r44-kl-multilingual-cathedral",
+      "title": "St Mary's Cathedral: congregations",
+      "publisher": "St Mary's Cathedral, Kuala Lumpur",
+      "url": "https://stmaryscathedral.org.my/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
+    },
+    {
+      "id": "r44-kl-small-group-learning",
+      "title": "Small groups",
+      "publisher": "St Mary's Cathedral, Kuala Lumpur",
+      "url": "https://stmaryscathedral.org.my/small-groups/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
     }
   ],
   "profiles": [
@@ -208,9 +227,27 @@
               "locator": "Introduction, numbered paragraphs 1, 3 and 4"
             }
           ]
+        },
+        {
+          "id": "malaysia-scripture-language-resources",
+          "category": "church",
+          "title": "A Bible catalogue reflects varied language needs",
+          "summary": "The Bible Society of Malaysia's undated catalogue lists children's materials, Chinese–English editions, and Nepali and Myanmar Bibles. These are listed resources, not proof of stock, readership or equal access throughout Malaysia.",
+          "prayerFocus": "Pray for churches choosing Bible resources for children and different language communities to listen to what people understand and need, rather than assume one edition fits everyone.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "r44-malaysia-scripture-catalogue",
+              "locator": "Publications catalogue, children's Bibles, Chinese-English diglot, Nepali Bible and Myanmar Bible entries"
+            }
+          ]
         }
       ],
-      "reviewedOn": "2026-12-15"
+      "reviewedOn": "2026-12-15",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      }
     },
     {
       "placeId": "kuala-lumpur",
@@ -316,20 +353,37 @@
         {
           "id": "kl-anglican-cathedral-history",
           "category": "church",
-          "title": "St Mary's became the Anglican cathedral of West Malaysia",
-          "summary": "St Mary's institutional history records the consecration of its brick church in 1895 and its designation as a cathedral in 1983. The record describes one longstanding Anglican institution in Kuala Lumpur, not the history of all churches in the city.",
-          "prayerFocus": "Pray that longstanding congregations remain open to their neighbours and serve new generations well.",
+          "title": "A cathedral brings several languages into church life",
+          "summary": "St Mary's Cathedral lists English, Mandarin, Iban and Bahasa Malaysia congregations. Its website also lists a Nepali congregation in Shah Alam, outside Kuala Lumpur municipality; that congregation is not treated as city-local evidence.",
+          "prayerFocus": "Pray for people in these language communities to receive understandable teaching and build friendships across congregations, with particular care for newcomers.",
           "scope": "place",
-          "referenceYear": 1983,
           "sources": [
             {
-              "sourceId": "kl-st-marys-cathedral-history",
-              "locator": "1895 and 1983 sections"
+              "sourceId": "r44-kl-multilingual-cathedral",
+              "locator": "Congregation cards, English, Mandarin, Iban and Bahasa Malaysia; Nepali card explicitly says Shah Alam"
+            }
+          ]
+        },
+        {
+          "id": "kl-small-group-discipleship",
+          "category": "church",
+          "title": "Small groups connect Bible learning and community",
+          "summary": "St Mary's describes small groups that study Scripture and support shared Christian growth, with both online and in-person options. This is the cathedral's undated programme description, not a citywide measure of discipleship.",
+          "prayerFocus": "Pray for small-group learning to grow into dependable mutual care, and for people who cannot attend in person to be included meaningfully.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "r44-kl-small-group-learning",
+              "locator": "Opening three paragraphs, community learning and online/in-person groups"
             }
           ]
         }
       ],
-      "reviewedOn": "2026-12-15"
+      "reviewedOn": "2026-12-15",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      }
     }
   ]
 }

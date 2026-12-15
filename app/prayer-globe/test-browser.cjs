@@ -15,6 +15,9 @@ const root = process.env.CHURCHTREE_TEST_ROOT
 const shots = path.join(repo, '.tmp/browser-check');
 fs.mkdirSync(shots, { recursive: true });
 const places = JSON.parse(fs.readFileSync(path.join(__dirname, 'places.json'), 'utf8'));
+const profiles = JSON.parse(fs.readFileSync(path.join(repo, '.tmp/content/prayer-globe.json'), 'utf8')).batches.flatMap(
+  (batch) => batch.profiles,
+);
 
 const viewOf = (page) => page.evaluate(() => window.prayerGlobeView.getView());
 const waitView = (page, predicate, expected) =>
@@ -142,6 +145,7 @@ async function desktop(browser, base) {
   const overviewText = await visibleText(page);
   assert.doesNotMatch(overviewText, DEVOTIONAL, 'World overview has no devotional text');
   assert.doesNotMatch(overviewText, /Christians and church life|Prayer focuses/);
+  assert.equal(await page.locator('#lagos .christian-research:visible').count(), 0);
   assert.match(overviewText, /Place context[\s\S]*Key concerns[\s\S]*Research notes and sources/);
   assert.deepEqual(
     await page
@@ -229,6 +233,31 @@ async function keyboardAndList(browser, base) {
         .evaluate((el) => el === document.activeElement),
     );
   }
+  await page.evaluate((profiles) => {
+    for (const profile of profiles) {
+      const id = profile.placeId;
+      document.querySelector(`#place-list [data-place-link="${id}"]`).click();
+      const article = document.getElementById(id);
+      if (!article.classList.contains('is-selected') || getComputedStyle(article).display === 'none')
+        throw new Error(id + ' did not open its visible briefing');
+      const text = article.innerText;
+      for (const item of profile.items.filter((row) => row.category === 'church')) {
+        for (const field of ['title', 'summary', 'prayerFocus'])
+          if (!text.includes(item[field])) throw new Error(`${id} does not display ${item.id} ${field}`);
+        const element = document.getElementById(item.id);
+        if (item.scope === 'country-context' && !element.querySelector('h4').innerText.includes('Country context'))
+          throw new Error(item.id + ' omits its national scope');
+        if (element.querySelectorAll('.cite a').length !== item.sources.length)
+          throw new Error(item.id + ' omits a source citation');
+      }
+      if (
+        profile.christianResearch &&
+        (!text.includes('Church context checked') || !text.includes(profile.christianResearch.note))
+      )
+        throw new Error(id + ' omits its Christian-only research scope');
+    }
+    document.getElementById('close-briefing').click();
+  }, profiles);
   const details = page.locator('article.profile').first().locator('details').first();
   assert(await details.count());
   assert.deepEqual(errors, []);

@@ -44,30 +44,6 @@
       "license": "CC-BY-SA IGO 3.0"
     },
     {
-      "id": "guatemala-constitution-1993-version",
-      "title": "Constitución Política de la República de Guatemala (1993 version)",
-      "publisher": "Republic of Guatemala, via WIPO Lex",
-      "url": "https://www.wipo.int/wipolex/es/text/493722",
-      "published": null,
-      "kind": "reference"
-    },
-    {
-      "id": "guatemala-unam-verapaz-diocese",
-      "title": "¿Una jurisdicción imposible? La Verapaz y su diócesis (1554–1608)",
-      "publisher": "Estudios de Historia Novohispana, Universidad Nacional Autónoma de México",
-      "url": "https://novohispana.historicas.unam.mx/index.php/ehn/article/view/77860",
-      "published": "2025",
-      "kind": "academic"
-    },
-    {
-      "id": "guatemala-unam-archdiocese-documents",
-      "title": "El arzobispado de Guatemala. Documentos sobre su creación (1742–1747)",
-      "publisher": "Instituto de Investigaciones Filológicas, Universidad Nacional Autónoma de México",
-      "url": "https://www.libros.unam.mx/gd-el-arzobispado-de-guatemala-documentos-sobre-su-creacion-1742-1747-9786073054287-libro.html",
-      "published": "2022",
-      "kind": "academic"
-    },
-    {
       "id": "guatemala-city-relocation-gale",
       "title": "Guatemala City",
       "publisher": "Gale, Encyclopedia of Latin American History and Culture, via Encyclopedia.com",
@@ -76,17 +52,40 @@
       "kind": "reference"
     },
     {
-      "id": "guatemala-stanford-protestant-history",
-      "title": "Protestantism in Guatemala: Living in the New Jerusalem",
-      "publisher": "Virginia Garrard-Burnett, University of Texas Press, via Stanford Libraries",
-      "url": "https://searchworks.stanford.edu/selections/3961864",
-      "published": "1998",
-      "kind": "academic"
+      "id": "guatemala-seteca-students-research",
+      "title": "Vida Estudiantil",
+      "publisher": "Seminario Teológico Centroamericano (SETECA)",
+      "url": "https://seteca.edu/comunidad/vida-estudiantil/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
+    },
+    {
+      "id": "guatemala-seteca-lay-learning-research",
+      "title": "Solo los pastores estudian teología",
+      "publisher": "Seminario Teológico Centroamericano (SETECA)",
+      "url": "https://seteca.edu/blog/solo-los-pastores-estudian-teologia/",
+      "published": "2023-04-17",
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
+    },
+    {
+      "id": "guatemala-seteca-mandate-research",
+      "title": "Seminario Teológico Centroamericano",
+      "publisher": "Seminario Teológico Centroamericano (SETECA)",
+      "url": "https://seteca.edu/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
     }
   ],
   "profiles": [
     {
       "placeId": "guatemala",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      },
       "context": {
         "summary": "The UN estimates about 18.69 million residents in Guatemala in mid-2025. Guatemala City is its largest urban centre, ahead of Quetzaltenango.",
         "sources": [
@@ -198,28 +197,55 @@
         {
           "id": "guatemala-constitutional-religious-freedom",
           "category": "church",
-          "title": "Guatemala's constitutional text protects public and private religious practice",
-          "summary": "Article 36 protects teaching, worship and religious observance, subject to public order and respect for people of other beliefs. The text describes a legal guarantee, not its enforcement.",
-          "prayerFocus": "Pray for mutual respect and freedom of conscience for people of every faith.",
+          "title": "SETECA links study with mentoring and community life",
+          "summary": "SETECA's undated student-life account describes formation through teaching, teacher–student relationships and community life, including virtual participation. This is its educational model, not an assessment of all Guatemalan pastors.",
+          "prayerFocus": "SETECA mentors and students to cultivate integrity and emotional as well as spiritual maturity, with theological study strengthening daily relationships and church service.",
           "scope": "place",
           "sources": [
             {
-              "sourceId": "guatemala-constitution-1993-version",
-              "locator": "Article 36, Libertad de religión"
+              "sourceId": "guatemala-seteca-students-research",
+              "locator": "Formación Estudiantil and Asuntos Estudiantiles; holistic formation, teacher–disciple relationships, virtual/residential community and counselling"
+            },
+            {
+              "sourceId": "guatemala-seteca-mandate-research",
+              "locator": "Homepage footer contact section identifies Guatemala headquarters; institutional formation statement"
             }
           ]
         },
         {
           "id": "guatemala-verapaz-colonial-diocese",
           "category": "church",
-          "title": "A study traces the challenges faced by the colonial Diocese of Verapaz",
-          "summary": "Selvin Jerónimo Chiquín Enriquez uses archival records to examine why the diocese struggled in the 1500s, including opposition from Dominican friars and a lack of resources needed to sustain it.",
-          "prayerFocus": "Pray for churches to engage honestly with their history and serve their neighbours today.",
+          "title": "A local seminary argues that theology is not only for pastors",
+          "summary": "A 2023 SETECA article urges lay Christians to train as teachers, counsellors and small-group leaders so ministry responsibilities can be shared. This is an institutional argument, not a measured nationwide shortage.",
+          "prayerFocus": "Congregations considering this challenge to equip women and men for Bible teaching and pastoral support, sharing responsibility rather than exhausting a single leader.",
+          "scope": "place",
+          "referenceYear": 2023,
+          "sources": [
+            {
+              "sourceId": "guatemala-seteca-lay-learning-research",
+              "locator": "Second through fifth paragraphs; lay preparation, teachers/counsellors, small groups and distributed ministry"
+            },
+            {
+              "sourceId": "guatemala-seteca-mandate-research",
+              "locator": "Homepage footer contact section identifies Guatemala headquarters"
+            }
+          ]
+        },
+        {
+          "id": "guatemala-church-priority-2026",
+          "category": "church",
+          "title": "Practical ministry includes education and social development",
+          "summary": "SETECA describes practical-ministry students serving inside and outside local churches in education, music and social development. Its wider mission statement calls for ministry responsive to society's needs.",
+          "prayerFocus": "Students and congregations in these placements to listen before acting, offer useful service and connect Christian witness with trustworthy care for neighbours.",
           "scope": "place",
           "sources": [
             {
-              "sourceId": "guatemala-unam-verapaz-diocese",
-              "locator": "Resumen, opening description of the diocese and the challenges it faced"
+              "sourceId": "guatemala-seteca-students-research",
+              "locator": "Ministerio Práctico, both paragraphs; educational, musical and social-development service"
+            },
+            {
+              "sourceId": "guatemala-seteca-mandate-research",
+              "locator": "Opening institutional formation statement: contextualised ministry sensitive to society's needs; footer identifies Guatemala headquarters"
             }
           ]
         }
@@ -228,6 +254,10 @@
     },
     {
       "placeId": "guatemala-city",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      },
       "context": {
         "summary": "The UN estimates about 2.84 million residents in Guatemala City's mid-2025 urban centre. The price bulletin's Metropolitan Region is the Guatemala Department, not the UN urban centre.",
         "sources": [
@@ -317,33 +347,55 @@
         {
           "id": "guatemala-protestant-mission-history-context",
           "category": "church",
-          "title": "Early Protestant missions in Guatemala worked in education and health",
-          "summary": "A national history by Virginia Garrard-Burnett discusses the schools, medical clinics and translation work of Protestant missionaries. It does not give a Guatemala City estimate or describe today's service network.",
-          "prayerFocus": "Pray for churches serving their neighbours through education and health care.",
-          "scope": "country-context",
+          "title": "SETECA links study with mentoring and community life",
+          "summary": "SETECA's undated student-life account describes formation through teaching, teacher–student relationships and community life, including virtual participation. This is its educational model, not an assessment of all Guatemalan pastors.",
+          "prayerFocus": "SETECA mentors and students to cultivate integrity and emotional as well as spiritual maturity, with theological study strengthening daily relationships and church service.",
+          "scope": "place",
           "sources": [
             {
-              "sourceId": "guatemala-stanford-protestant-history",
-              "locator": "Publisher's summary, opening sentence on schools, clinics and translations"
+              "sourceId": "guatemala-seteca-students-research",
+              "locator": "Formación Estudiantil and Asuntos Estudiantiles; holistic formation, teacher–disciple relationships, virtual/residential community and counselling"
+            },
+            {
+              "sourceId": "guatemala-seteca-mandate-research",
+              "locator": "Homepage footer contact section identifies Guatemala headquarters; institutional formation statement"
             }
           ]
         },
         {
           "id": "guatemala-city-santiago-archdiocese-context",
           "category": "church",
-          "title": "The decree making Guatemala a Catholic archdiocese predates the capital's move",
-          "summary": "An academic edition of colonial records dates the decree to 1743 and Spanish royal assent to 1744. Both preceded the capital's move to its present site.",
-          "prayerFocus": "Pray for congregations to preserve their histories while serving the people around them today.",
-          "scope": "country-context",
-          "referenceYear": 1743,
+          "title": "A local seminary argues that theology is not only for pastors",
+          "summary": "A 2023 SETECA article urges lay Christians to train as teachers, counsellors and small-group leaders so ministry responsibilities can be shared. This is an institutional argument, not a measured nationwide shortage.",
+          "prayerFocus": "Congregations considering this challenge to equip women and men for Bible teaching and pastoral support, sharing responsibility rather than exhausting a single leader.",
+          "scope": "place",
+          "referenceYear": 2023,
           "sources": [
             {
-              "sourceId": "guatemala-unam-archdiocese-documents",
-              "locator": "Descripción / Resumen, decree and subsequent royal assent"
+              "sourceId": "guatemala-seteca-lay-learning-research",
+              "locator": "Second through fifth paragraphs; lay preparation, teachers/counsellors, small groups and distributed ministry"
             },
             {
-              "sourceId": "guatemala-city-relocation-gale",
-              "locator": "First paragraph of the Gale entry, founding at the new site in 1776"
+              "sourceId": "guatemala-seteca-mandate-research",
+              "locator": "Homepage footer contact section identifies Guatemala headquarters"
+            }
+          ]
+        },
+        {
+          "id": "guatemala-city-church-priority-2026",
+          "category": "church",
+          "title": "Practical ministry includes education and social development",
+          "summary": "SETECA describes practical-ministry students serving inside and outside local churches in education, music and social development. Its wider mission statement calls for ministry responsive to society's needs.",
+          "prayerFocus": "Students and congregations in these placements to listen before acting, offer useful service and connect Christian witness with trustworthy care for neighbours.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "guatemala-seteca-students-research",
+              "locator": "Ministerio Práctico, both paragraphs; educational, musical and social-development service"
+            },
+            {
+              "sourceId": "guatemala-seteca-mandate-research",
+              "locator": "Opening institutional formation statement: contextualised ministry sensitive to society's needs; footer identifies Guatemala headquarters"
             }
           ]
         }

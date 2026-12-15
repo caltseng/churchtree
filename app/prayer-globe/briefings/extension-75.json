@@ -27,22 +27,6 @@
       "kind": "reference"
     },
     {
-      "id": "guinea-bnf-kondano-protestant-history",
-      "title": "Église protestante évangélique de Guinée : aperçu historique",
-      "publisher": "Bibliothèque nationale de France, catalogue général",
-      "url": "https://catalogue.bnf.fr/ark:/12148/cb46675258v",
-      "published": null,
-      "kind": "reference"
-    },
-    {
-      "id": "guinea-spiritain-prefecture-catalogue",
-      "title": "Préfecture apostolique, dossier 6i1.1a5",
-      "publisher": "Archives de la Congrégation du Saint-Esprit",
-      "url": "https://atom.archives-spiritains.org/index.php/prefecture-apostolique",
-      "published": null,
-      "kind": "reference"
-    },
-    {
       "id": "conakry-world-bank-urban-water",
       "title": "Guinea Urban Water Project (P157782): Implementation Completion Report Review",
       "publisher": "World Bank Independent Evaluation Group",
@@ -51,17 +35,31 @@
       "kind": "reference"
     },
     {
-      "id": "guinea-constitution-2010",
-      "title": "Constitution of the Republic of Guinea 2010",
-      "publisher": "Republic of Guinea, archived by WIPO Lex",
-      "url": "https://www.wipo.int/wipolex/en/text/493801",
-      "published": "2010-05-07",
-      "kind": "reference"
+      "id": "guinea-abg-language-2026-research",
+      "title": "La Bible en toma et en kissi, le Nouveau Testament en malinké : la Parole de Dieu se fait entendre dans nos langues locales",
+      "publisher": "Alliance Biblique de Guinée",
+      "url": "https://alliancebiblique-guinee.org/la-bible-en-toma-et-en-kissi-le-nouveau-testament-en-malinke-la-parole-de-dieu-se-fait-entendre-dans-nos-langues-locales/",
+      "published": "2026-12-01",
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
+    },
+    {
+      "id": "guinea-abg-activities-research",
+      "title": "Nos activités",
+      "publisher": "Alliance Biblique de Guinée",
+      "url": "https://alliancebiblique-guinee.org/nos-activites/",
+      "published": "2023-12-14",
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
     }
   ],
   "profiles": [
     {
       "placeId": "guinea",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      },
       "context": {
         "summary": "The UN estimates about 15.10 million people in Guinea in mid-2025. Its largest urban centre is listed as Coyah (Conacry).",
         "sources": [
@@ -169,30 +167,43 @@
         {
           "id": "guinea-evangelical-church-history-2020",
           "category": "church",
-          "title": "A 2020 history documented Guinea's Evangelical Protestant Church",
-          "summary": "The French national library catalogues Samuel Kondano's historical study of this denomination. Its title identifies an institution, not the share of Guineans who identify as evangelical.",
-          "prayerFocus": "Pray for churches to preserve their histories and learn from earlier generations.",
+          "title": "Toma and Kissi Bibles differ from the Malinké New Testament",
+          "summary": "In December 2026 the Alliance Biblique de Guinée listed complete Bibles in Toma and Kissi and a New Testament in Malinké. These are named resources, not interchangeable claims that every local language has a full Bible.",
+          "prayerFocus": "Churches and families using these editions to develop sustained reading and discussion in the languages they understand, with teaching suited to each edition's actual contents.",
           "scope": "place",
-          "referenceYear": 2020,
+          "referenceYear": 2026,
           "sources": [
             {
-              "sourceId": "guinea-bnf-kondano-protestant-history",
-              "locator": "Title, author, publication and subject fields"
+              "sourceId": "guinea-abg-language-2026-research",
+              "locator": "Des Écritures dans les langues des communautés; paragraph on complete Toma/Kissi Bibles and Malinké New Testament; editions listed under Où se procurer"
             }
           ]
         },
         {
           "id": "guinea-constitution-religious-equality-2010",
           "category": "church",
-          "title": "Guinea's 2010 constitution described a secular republic",
-          "summary": "Article 1 also provided for equality before the law without distinction by religion. This describes the historical text, not present-day enforcement.",
-          "prayerFocus": "Pray for people of different faiths to receive equal treatment.",
+          "title": "Audio listening and literacy are complementary aims",
+          "summary": "The Alliance's older activities page proposes local-language group listening and literacy classes. Its 2033 listening ambition and planned classes are not evidence of completed national coverage.",
+          "prayerFocus": "Those developing these programmes to listen to learners, prepare patient facilitators and help people engage Scripture whether or not they read fluently.",
           "scope": "place",
-          "referenceYear": 2010,
           "sources": [
             {
-              "sourceId": "guinea-constitution-2010",
-              "locator": "Article 1, secular republic and equality before the law"
+              "sourceId": "guinea-abg-activities-research",
+              "locator": "3. La Foi vient en écoutant and 4. L’Alphabétisation; page metadata published December 2023, modified June 2025"
+            }
+          ]
+        },
+        {
+          "id": "guinea-church-priority-2026",
+          "category": "church",
+          "title": "Bible ministry involves cooperation across denominations",
+          "summary": "The Alliance's older activities page describes church fundraising during a May Bible month and cooperation with different Christian denominations. This is its account of relationships, not proof that all Guinean churches work together.",
+          "prayerFocus": "Participating leaders to share resources transparently, build trust across church traditions and turn Bible-month attention into sustained congregational learning and respectful witness.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "guinea-abg-activities-research",
+              "locator": "5. Collecte de fond; May Bible month and final paragraphs on interdenominational collaboration; page metadata published December 2023, modified June 2025"
             }
           ]
         }
@@ -201,6 +212,10 @@
     },
     {
       "placeId": "conakry-coyah",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      },
       "context": {
         "summary": "The UN lists about 2.73 million residents for the Coyah (Conacry) urban centre in mid-2025. That figure is not the population of Coyah alone or of the capital's municipality.",
         "sources": [
@@ -282,29 +297,43 @@
         {
           "id": "conakry-guinea-constitution-worship-2010",
           "category": "church",
-          "title": "Guinea's 2010 constitution protected freedom of worship",
-          "summary": "The 2010 text protected the freedom to profess a religion and stated that religious communities could organize independently. It is historical national context, not a report on current practice in Conakry.",
-          "prayerFocus": "Pray that people of all faiths can worship freely and treat one another with respect.",
+          "title": "Toma and Kissi Bibles differ from the Malinké New Testament",
+          "summary": "National context; this source does not establish city activity. In December 2026 the Alliance Biblique de Guinée listed complete Bibles in Toma and Kissi and a New Testament in Malinké. These are named resources, not interchangeable claims that every local language has a full Bible.",
+          "prayerFocus": "Churches and families using these editions to develop sustained reading and discussion in the languages they understand, with teaching suited to each edition's actual contents.",
           "scope": "country-context",
-          "referenceYear": 2010,
+          "referenceYear": 2026,
           "sources": [
             {
-              "sourceId": "guinea-constitution-2010",
-              "locator": "Title II, articles 7 and 14"
+              "sourceId": "guinea-abg-language-2026-research",
+              "locator": "Des Écritures dans les langues des communautés; paragraph on complete Toma/Kissi Bibles and Malinké New Testament; editions listed under Où se procurer"
             }
           ]
         },
         {
           "id": "conakry-guinea-catholic-archive-context",
           "category": "church",
-          "title": "A church archive catalogues early records from Guinea's apostolic prefecture",
-          "summary": "The Spiritan archive lists a file dated 1890–1910 that includes material on catechesis and annual reporting. It describes the national mission's early records, not the location or activity of present-day congregations in Conakry.",
-          "prayerFocus": "Pray for communities caring for historical records and sharing them responsibly.",
+          "title": "Audio listening and literacy are complementary aims",
+          "summary": "National context; this source does not establish city activity. The Alliance's older activities page proposes local-language group listening and literacy classes. Its 2033 listening ambition and planned classes are not evidence of completed national coverage.",
+          "prayerFocus": "Those developing these programmes to listen to learners, prepare patient facilitators and help people engage Scripture whether or not they read fluently.",
           "scope": "country-context",
           "sources": [
             {
-              "sourceId": "guinea-spiritain-prefecture-catalogue",
-              "locator": "Dates and Portée et contenu, prefecture notebook and annual-report forms"
+              "sourceId": "guinea-abg-activities-research",
+              "locator": "3. La Foi vient en écoutant and 4. L’Alphabétisation; page metadata published December 2023, modified June 2025"
+            }
+          ]
+        },
+        {
+          "id": "conakry-coyah-church-priority-2026",
+          "category": "church",
+          "title": "Bible ministry involves cooperation across denominations",
+          "summary": "National context; this source does not establish city activity. The Alliance's older activities page describes church fundraising during a May Bible month and cooperation with different Christian denominations. This is its account of relationships, not proof that all Guinean churches work together.",
+          "prayerFocus": "Participating leaders to share resources transparently, build trust across church traditions and turn Bible-month attention into sustained congregational learning and respectful witness.",
+          "scope": "country-context",
+          "sources": [
+            {
+              "sourceId": "guinea-abg-activities-research",
+              "locator": "5. Collecte de fond; May Bible month and final paragraphs on interdenominational collaboration; page metadata published December 2023, modified June 2025"
             }
           ]
         }

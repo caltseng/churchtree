@@ -44,20 +44,40 @@
       "kind": "news"
     },
     {
-      "id": "burkina-assemblies-history",
-      "title": "Les Assemblées de Dieu du Burkina Faso en contexte",
-      "publisher": "Civilisations, via OpenEdition Journals",
-      "url": "https://journals.openedition.org/civilisations/692",
-      "published": "2009-01-07",
-      "kind": "reference"
+      "id": "r59-burkina-scripture-access",
+      "title": "Notre Travail",
+      "publisher": "Alliance Biblique du Burkina Faso",
+      "url": "https://biblesociety-bf.org/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
     },
     {
-      "id": "burkina-constitution-2015",
-      "title": "Constitution of Burkina Faso, amended up to 2015",
-      "publisher": "National Assembly of Burkina Faso, via WIPO Lex",
-      "url": "https://www.wipo.int/wipolex/en/legislation/details/22714",
+      "id": "r59-burkina-inclusive-literacy",
+      "title": "Alphabétisation",
+      "publisher": "Alliance Biblique du Burkina Faso",
+      "url": "https://biblesociety-bf.org/alphabetisation/",
       "published": null,
-      "kind": "reference"
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
+    },
+    {
+      "id": "r59-burkina-childrens-teachers",
+      "title": "École de dimanche",
+      "publisher": "Alliance Biblique du Burkina Faso",
+      "url": "https://biblesociety-bf.org/ecole-de-dimanche/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
+    },
+    {
+      "id": "r59-ouagadougou-bible-society-presence",
+      "title": "Contact",
+      "publisher": "Alliance Biblique du Burkina Faso",
+      "url": "https://biblesociety-bf.org/contact/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
     }
   ],
   "profiles": [
@@ -172,35 +192,51 @@
         {
           "id": "burkina-assemblies-history-1921",
           "category": "church",
-          "title": "The Assemblies of God began developing in the Mossi region in 1921",
-          "summary": "In a scholarly review, Joël Noret traces the gradual development of the Assemblies of God in the Mossi region from 1921. This describes Pentecostal history, not how many people affiliate with the denomination today.",
-          "prayerFocus": "Pray for good training and support for people who serve local congregations.",
+          "title": "Scripture access uses more than one format",
+          "summary": "The Alliance Biblique du Burkina Faso describes Scripture in print, audio, visual, Braille and electronic formats. Its undated account links publication with Bible engagement; conflicting project-status lists on the site are not treated as a current translation inventory.",
+          "prayerFocus": "Pray for people choosing Scripture formats with their communities to listen carefully to different learning needs and support understanding as well as availability.",
           "scope": "place",
-          "referenceYear": 1921,
           "sources": [
             {
-              "sourceId": "burkina-assemblies-history",
-              "locator": "Joël Noret, Civilisations 51 (2004), paragraph 1; placed online 7 January 2009"
+              "sourceId": "r59-burkina-scripture-access",
+              "locator": "Notre Travail / Publication de la Bible; Engagement biblique, print/audio/visual/Braille/electronic formats and literacy"
             }
           ]
         },
         {
           "id": "burkina-religious-freedom-2015",
           "category": "church",
-          "title": "Burkina Faso's 2015 constitutional text protected freedom of belief",
-          "summary": "The text amended through 2015 protected belief, nonbelief, conscience and worship, subject to the conditions in Article 7. This describes the historical text, not its enforcement.",
-          "prayerFocus": "Pray for freedom of conscience and mutual respect among people of different faiths.",
+          "title": "Literacy work includes people with visual disabilities",
+          "summary": "The Bible Society's undated literacy description includes both sighted learners and Braille users, without distinctions of religion, age or sex. It links education with social and economic inclusion; the account does not establish current participant totals or outcomes.",
+          "prayerFocus": "Pray for learners with and without visual disabilities to receive patient teaching and respectful support, and for churches to value their full participation.",
           "scope": "place",
-          "referenceYear": 2015,
           "sources": [
             {
-              "sourceId": "burkina-constitution-2015",
-              "locator": "Amendment list and Article 7"
+              "sourceId": "r59-burkina-inclusive-literacy",
+              "locator": "Opening paragraph, sighted/Braille literacy without religion, age or sex distinction; II. Objectif"
+            }
+          ]
+        },
+        {
+          "id": "burkina-childrens-teacher-formation",
+          "category": "church",
+          "title": "Children's teachers need biblical and educational preparation",
+          "summary": "The Alliance Biblique's undated Sunday-school account describes teacher formation that includes child psychology and the use of learning materials. Its historic reach figures are not used as evidence of current activity.",
+          "prayerFocus": "Pray for those teaching children to join clear biblical understanding with age-appropriate methods, kindness and safe practice.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "r59-burkina-childrens-teachers",
+              "locator": "Opening three paragraphs and training-module bullet, child psychology and use of teaching materials"
             }
           ]
         }
       ],
-      "reviewedOn": "2026-12-15"
+      "reviewedOn": "2026-12-15",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      }
     },
     {
       "placeId": "ouagadougou",
@@ -290,35 +326,55 @@
         {
           "id": "ouagadougou-assemblies-history-country-context",
           "category": "church",
-          "title": "A historical study traces the Assemblies of God in the Mossi region to 1921",
-          "summary": "Joël Noret's scholarly review describes the development of the tradition in the wider region. It does not measure affiliation within the present-day urban centre.",
-          "prayerFocus": "Pray for congregations in the capital to serve people across their communities.",
-          "scope": "country-context",
-          "referenceYear": 1921,
+          "title": "Ouagadougou hosts a public Bible-society institution",
+          "summary": "The Alliance Biblique du Burkina Faso identifies its headquarters and an agency in Ouagadougou. Its wider mission includes Scripture in accessible formats and Bible engagement; those national aims do not establish citywide provision.",
+          "prayerFocus": "Pray for people connecting Bible resources with churches in Ouagadougou to listen to learners' needs and make understanding central to their service.",
+          "scope": "place",
           "sources": [
             {
-              "sourceId": "burkina-assemblies-history",
-              "locator": "Joël Noret, Civilisations 51 (2004), paragraph 1"
+              "sourceId": "r59-ouagadougou-bible-society-presence",
+              "locator": "Siège de l’Alliance Biblique du Burkina Faso and Agence Cité An III (Ouaga) headings"
+            },
+            {
+              "sourceId": "r59-burkina-scripture-access",
+              "locator": "Notre Travail / Publication de la Bible; Engagement biblique, print/audio/visual/Braille/electronic formats and literacy"
             }
           ]
         },
         {
           "id": "ouagadougou-worship-constitutional-context",
           "category": "church",
-          "title": "Burkina Faso's 2015 constitutional text protected worship",
-          "summary": "Article 7 protected worship subject to conditions including respect for the law and public order. This historical national text neither measures local religious affiliation nor describes enforcement in Ouagadougou.",
-          "prayerFocus": "Pray for churches in the city to cooperate in serving their neighbours.",
+          "title": "Country context: literacy includes Braille learners",
+          "summary": "Burkina Faso's Bible Society describes literacy for sighted people and Braille users, open without religious, age or sex distinctions. The undated national account does not establish the location or current availability of a class in Ouagadougou.",
+          "prayerFocus": "Pray for Ouagadougou churches to welcome learners with visual disabilities and help connect people with appropriate support without making assumptions about their abilities.",
           "scope": "country-context",
-          "referenceYear": 2015,
           "sources": [
             {
-              "sourceId": "burkina-constitution-2015",
-              "locator": "Amendment list and Article 7"
+              "sourceId": "r59-burkina-inclusive-literacy",
+              "locator": "Opening paragraph, sighted/Braille literacy without religion, age or sex distinction; II. Objectif"
+            }
+          ]
+        },
+        {
+          "id": "ouagadougou-country-context-childrens-teachers",
+          "category": "church",
+          "title": "Country context: preparing adults to teach children",
+          "summary": "The national Bible Society's undated Sunday-school account describes child psychology and use of biblical teaching materials in teacher formation. It does not verify a current Ouagadougou course or participant count.",
+          "prayerFocus": "Pray for adults nurturing children's faith to keep learning themselves, explain Scripture clearly and provide responsible, gentle care.",
+          "scope": "country-context",
+          "sources": [
+            {
+              "sourceId": "r59-burkina-childrens-teachers",
+              "locator": "Opening three paragraphs and training-module bullet, child psychology and use of teaching materials"
             }
           ]
         }
       ],
-      "reviewedOn": "2026-12-15"
+      "reviewedOn": "2026-12-15",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      }
     }
   ]
 }

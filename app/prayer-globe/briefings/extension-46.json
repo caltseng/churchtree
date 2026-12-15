@@ -44,22 +44,6 @@
       "kind": "reference"
     },
     {
-      "id": "ghana-ccg-history",
-      "title": "History",
-      "publisher": "Christian Council of Ghana",
-      "url": "https://www.christiancouncilofghana.org/Pages/History.php",
-      "published": null,
-      "kind": "reference"
-    },
-    {
-      "id": "ghana-presbyterian-history",
-      "title": "Presbyterian Church of Ghana",
-      "publisher": "World Council of Churches",
-      "url": "https://www.oikoumene.org/member-churches/presbyterian-church-of-ghana",
-      "published": null,
-      "kind": "reference"
-    },
-    {
       "id": "accra-ussher-museum-2021",
       "title": "Ghana inaugurates the rehabilitated Ussher Fort Slave Museum and Documentary Centre",
       "publisher": "UNESCO World Heritage Centre",
@@ -84,20 +68,22 @@
       "kind": "reference"
     },
     {
-      "id": "accra-confession-history",
-      "title": "About the Accra Confession",
-      "publisher": "World Communion of Reformed Churches",
-      "url": "https://wcrc.eu/about/accra-confession/about/",
+      "id": "r46-accra-trinity-formation",
+      "title": "Raising Leaders & Resourcing the Church",
+      "publisher": "Trinity Theological Seminary, Legon, Accra",
+      "url": "https://trinity.edu.gh/index.php",
       "published": null,
-      "kind": "reference"
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
     },
     {
-      "id": "accra-urm-conference-2004",
-      "title": "Report of the URM Global Mission Conference",
-      "publisher": "World Council of Churches",
-      "url": "https://oikoumene.org/sites/default/files/Document/Preparatory%20Paper%20No%209.pdf",
+      "id": "r46-ghana-accessible-scripture",
+      "title": "Bible Society of Ghana: Scripture access and trauma healing",
+      "publisher": "Bible Society of Ghana",
+      "url": "https://biblesociety-ghana.org/",
       "published": null,
-      "kind": "reference"
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
     }
   ],
   "profiles": [
@@ -210,35 +196,51 @@
         {
           "id": "ghana-ecumenical-council-founded",
           "category": "church",
-          "title": "Five churches formed the Christian Council of Ghana in 1929",
-          "summary": "Anglican, Methodist and Presbyterian churches were among the founders of the council, which set out to help churches work together on social concerns as well as on church unity.",
-          "prayerFocus": "Pray that churches listen to neighbours and follow through on practical commitments to care for their communities.",
+          "title": "Theological training combines study and practical ministry",
+          "summary": "Trinity Theological Seminary in Accra describes an ecumenical formation model that combines biblical studies, counselling, preaching and practical ministry. Its undated purpose statements include continuing growth for church workers, not only preparation for ordination.",
+          "prayerFocus": "Pray for students and serving church workers to integrate careful learning, good counsel and trustworthy conduct in the communities they serve.",
           "scope": "place",
-          "referenceYear": 1929,
           "sources": [
             {
-              "sourceId": "ghana-ccg-history",
-              "locator": "History, first two paragraphs: founders and founding purpose"
+              "sourceId": "r46-accra-trinity-formation",
+              "locator": "Raising Leaders & Resourcing the Church; Welcome to Our Programs; Why Choose Us / Training at TTS"
             }
           ]
         },
         {
           "id": "ghana-presbyterian-history-item",
           "category": "church",
-          "title": "Ghana's Presbyterian history drew on several traditions",
-          "summary": "The World Council of Churches traces the Presbyterian Church of Ghana to Basel Mission work begun in 1828. Christians from the West Indies helped establish the work, and the Church of Scotland provided support after Basel missionaries left in 1917.",
-          "prayerFocus": "Pray for mutual respect and shared leadership in church partnerships.",
+          "title": "Scripture access includes people with visual disabilities",
+          "summary": "The Bible Society of Ghana describes an accessibility project using Braille, audio and large-print materials. Its undated account connects access with participation in church readings, music and leadership; these are project aims, not measured national outcomes.",
+          "prayerFocus": "Pray for Christians with visual disabilities to receive useful formats and genuine opportunities to contribute their gifts, including in church leadership.",
           "scope": "place",
-          "referenceYear": 1828,
           "sources": [
             {
-              "sourceId": "ghana-presbyterian-history",
-              "locator": "Opening paragraph: Basel Mission, West Indian Christians and Scottish partnership"
+              "sourceId": "r46-ghana-accessible-scripture",
+              "locator": "Persons with Visual Disability (PVD), Braille, audio, large-print materials and participation in church leadership"
+            }
+          ]
+        },
+        {
+          "id": "ghana-church-trauma-care",
+          "category": "church",
+          "title": "A Bible society describes support after trauma",
+          "summary": "The Bible Society of Ghana describes a programme combining biblical and mental-health principles, including attention to orphans and children trafficked from fishing communities. The undated description does not establish current numbers served or treatment outcomes.",
+          "prayerFocus": "Pray for children affected by trafficking and bereavement to receive safe, skilled care, and for church-based helpers to work responsibly with appropriate mental-health support.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "r46-ghana-accessible-scripture",
+              "locator": "TRAUMA HEALING PROGRAMME; heading on orphans and trafficked children from fishing communities"
             }
           ]
         }
       ],
-      "reviewedOn": "2026-12-15"
+      "reviewedOn": "2026-12-15",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      }
     },
     {
       "placeId": "accra",
@@ -353,35 +355,55 @@
         {
           "id": "accra-urm-consultation",
           "category": "church",
-          "title": "A church mission consultation met in the Accra area in 2004",
-          "summary": "The Urban Rural Mission network met in Greater Accra as part of a consultation process intended to inform the World Council of Churches' 2005 mission conference.",
-          "prayerFocus": "Pray that churches and agencies cooperate in ways that respect the priorities of the communities they serve.",
+          "title": "An Accra seminary links theology with spiritual formation",
+          "summary": "Trinity Theological Seminary identifies its location in Legon, Accra, and describes academic learning alongside spiritual formation and practical ministry. This is an institutional account, not a measure of how all Accra churches train leaders.",
+          "prayerFocus": "Pray for students and mentors to grow in character as well as knowledge, and for their practical training to nurture compassionate, accountable leadership.",
           "scope": "place",
-          "referenceYear": 2004,
           "sources": [
             {
-              "sourceId": "accra-urm-conference-2004",
-              "locator": "PDF pp. 1–2, meeting location, preparatory process and conference goals"
+              "sourceId": "r46-accra-trinity-formation",
+              "locator": "From TTS President, integration of academic excellence, spiritual formation and practical ministry"
+            },
+            {
+              "sourceId": "r46-accra-trinity-formation",
+              "locator": "Raising Leaders & Resourcing the Church; Welcome to Our Programs; Why Choose Us / Training at TTS"
             }
           ]
         },
         {
           "id": "accra-reformed-confession",
           "category": "church",
-          "title": "Reformed churches adopted the Accra Confession in 2004",
-          "summary": "The World Alliance of Reformed Churches adopted the confession at its general council in Accra. The statement connects Christian faith with how churches respond to economic and environmental injustice.",
-          "prayerFocus": "Pray for churches to act together on the economic and environmental concerns their neighbours raise.",
-          "scope": "place",
-          "referenceYear": 2004,
+          "title": "Country context: accessible formats support participation",
+          "summary": "Ghana's Bible Society describes Braille, audio and large-print Scripture resources and aims to support fuller participation by people with visual disabilities. Its undated national project description does not establish provision across Accra.",
+          "prayerFocus": "Pray for Accra churches to listen to members with visual disabilities and remove obstacles to learning, worship and leadership.",
+          "scope": "country-context",
           "sources": [
             {
-              "sourceId": "accra-confession-history",
-              "locator": "Introduction and Why does the church need the Accra Confession?"
+              "sourceId": "r46-ghana-accessible-scripture",
+              "locator": "Persons with Visual Disability (PVD), Braille, audio, large-print materials and participation in church leadership"
+            }
+          ]
+        },
+        {
+          "id": "accra-country-context-trauma-care",
+          "category": "church",
+          "title": "Country context: churches and trauma-informed care",
+          "summary": "The Bible Society of Ghana's undated trauma-healing description brings biblical and mental-health principles together, including concern for trafficked children. It does not identify this as an Accra-specific service.",
+          "prayerFocus": "Pray for churches in Accra to respond to survivors with safeguarding, patience and appropriate professional support, rather than assume that spiritual encouragement alone meets every need.",
+          "scope": "country-context",
+          "sources": [
+            {
+              "sourceId": "r46-ghana-accessible-scripture",
+              "locator": "TRAUMA HEALING PROGRAMME; heading on orphans and trafficked children from fishing communities"
             }
           ]
         }
       ],
-      "reviewedOn": "2026-12-15"
+      "reviewedOn": "2026-12-15",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      }
     }
   ]
 }

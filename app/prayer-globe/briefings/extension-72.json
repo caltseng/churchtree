@@ -36,25 +36,22 @@
       "license": "CC-BY-SA IGO 3.0"
     },
     {
-      "id": "ecuador-constitution-religion-provisions",
-      "title": "Constitución de la República del Ecuador",
-      "publisher": "Republic of Ecuador, via WIPO Lex",
-      "url": "https://www.wipo.int/wipolex/en/text/443942",
+      "id": "ecuador-sebad-guayaquil-research",
+      "title": "SEBAD Guayaquil: formación ministerial 2026–2027",
+      "publisher": "Seminario Bíblico de las Asambleas de Dios, Guayaquil",
+      "url": "https://sebad-gye.org/",
       "published": null,
-      "kind": "reference"
-    },
-    {
-      "id": "ecuador-guaman-indigenous-evangelical-history",
-      "title": "FEINE, la organización de los indígenas evangélicos en Ecuador",
-      "publisher": "Julián Guamán Gualli, via the REDI research catalogue",
-      "url": "https://redi.cedia.edu.ec/document/241600",
-      "published": null,
-      "kind": "academic"
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
     }
   ],
   "profiles": [
     {
       "placeId": "ecuador",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      },
       "context": {
         "summary": "The UN estimates about 18.29 million residents in Ecuador in mid-2025. Guayaquil is its largest urban centre, ahead of Quito.",
         "sources": [
@@ -174,28 +171,43 @@
         {
           "id": "ecuador-constitutional-religious-freedom",
           "category": "church",
-          "title": "Ecuador's constitutional text protects public and private religious practice",
-          "summary": "Article 66 protects the right to practise, change and share religious beliefs, individually or with others, subject to respect for other rights. Article 1 describes the state as secular.",
-          "prayerFocus": "Pray for freedom of conscience and mutual respect among people of different faiths.",
+          "title": "Guayaquil training connects study and local church ministry",
+          "summary": "SEBAD Guayaquil identifies itself with Ecuador's Assemblies of God and describes preparation for preaching, pastoral care and teaching. This is one Pentecostal institution's account, not a national assessment of evangelical leadership.",
+          "prayerFocus": "SEBAD students to become careful Bible teachers and attentive pastors, applying what they learn in the congregations they actually serve.",
           "scope": "place",
           "sources": [
             {
-              "sourceId": "ecuador-constitution-religion-provisions",
-              "locator": "Articles 1 and 66(8)"
+              "sourceId": "ecuador-sebad-guayaquil-research",
+              "locator": "Institutional description and Nuestros pilares: Desarrollo ministerial; preaching, pastoral work, teaching and local church service"
             }
           ]
         },
         {
           "id": "ecuador-indigenous-evangelical-organizing",
           "category": "church",
-          "title": "Indigenous evangelical congregations in Ecuador organized beyond their local churches",
-          "summary": "Julián Guamán Gualli traces how a network that began among local congregations went on to organize provincially and take part in the wider Indigenous movement.",
-          "prayerFocus": "Pray for Indigenous church communities to be heard when decisions affect them.",
+          "title": "Evening and Saturday routes make ministry study more flexible",
+          "summary": "SEBAD's 2026–2027 programme page advertises a three-year course with evening or Saturday classes, in person or online. It does not report affordability or completion rates.",
+          "prayerFocus": "Working students and church volunteers to find sustainable time for study and service; flexible classes to support depth of learning rather than only easier enrolment.",
+          "scope": "place",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "ecuador-sebad-guayaquil-research",
+              "locator": "Período 2026–2027 opening panel; Formación académica; closing paragraph on three-year, evening/Saturday, in-person/online options"
+            }
+          ]
+        },
+        {
+          "id": "ecuador-church-priority-2026",
+          "category": "church",
+          "title": "The seminary puts character alongside academic preparation",
+          "summary": "Under spiritual growth, SEBAD describes its aim as joining study, character and calling rather than knowledge alone. This is a formation commitment, not evidence that graduates have achieved those aims.",
+          "prayerFocus": "Future leaders shaped by this approach to practise integrity and humility, offer compassionate pastoral care and avoid separating public teaching from everyday conduct.",
           "scope": "place",
           "sources": [
             {
-              "sourceId": "ecuador-guaman-indigenous-evangelical-history",
-              "locator": "Catalogue abstract, development from local churches to provincial and wider organizing"
+              "sourceId": "ecuador-sebad-guayaquil-research",
+              "locator": "Nuestros pilares: Crecimiento espiritual; institutional sentence on biblical foundation, ministry practice and spiritual integrity"
             }
           ]
         }
@@ -204,6 +216,10 @@
     },
     {
       "placeId": "guayaquil",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      },
       "context": {
         "summary": "The UN estimates about 3.16 million residents in Guayaquil's mid-2025 urban centre. The local price bulletin reports Guayaquil separately from its national index.",
         "sources": [
@@ -300,28 +316,43 @@
         {
           "id": "guayaquil-ecuador-indigenous-evangelical-history-context",
           "category": "church",
-          "title": "A study traces Indigenous evangelical organising in Ecuador",
-          "summary": "Julián Guamán Gualli follows a network that grew from local congregations into provincial organising and the wider Indigenous movement. This is Ecuadorian history, not a finding about churches in Guayaquil.",
-          "prayerFocus": "Pray for Indigenous church communities to be heard when decisions affect them.",
-          "scope": "country-context",
+          "title": "Guayaquil training connects study and local church ministry",
+          "summary": "SEBAD Guayaquil identifies itself with Ecuador's Assemblies of God and describes preparation for preaching, pastoral care and teaching. This is one Pentecostal institution's account, not a national assessment of evangelical leadership.",
+          "prayerFocus": "SEBAD students to become careful Bible teachers and attentive pastors, applying what they learn in the congregations they actually serve.",
+          "scope": "place",
           "sources": [
             {
-              "sourceId": "ecuador-guaman-indigenous-evangelical-history",
-              "locator": "Catalogue abstract, development from local churches to provincial and wider organizing"
+              "sourceId": "ecuador-sebad-guayaquil-research",
+              "locator": "Institutional description and Nuestros pilares: Desarrollo ministerial; preaching, pastoral work, teaching and local church service"
             }
           ]
         },
         {
           "id": "guayaquil-ecuador-religious-freedom-context",
           "category": "church",
-          "title": "Ecuador's constitution protects religious practice in public and private",
-          "summary": "Article 66(8) protects exercising and sharing religious beliefs individually or with others, subject to respect for other rights. This national legal text does not establish how the guarantee is applied in Guayaquil.",
-          "prayerFocus": "Pray for mutual respect and freedom of conscience for people of different faiths.",
-          "scope": "country-context",
+          "title": "Evening and Saturday routes make ministry study more flexible",
+          "summary": "SEBAD's 2026–2027 programme page advertises a three-year course with evening or Saturday classes, in person or online. It does not report affordability or completion rates.",
+          "prayerFocus": "Working students and church volunteers to find sustainable time for study and service; flexible classes to support depth of learning rather than only easier enrolment.",
+          "scope": "place",
+          "referenceYear": 2026,
           "sources": [
             {
-              "sourceId": "ecuador-constitution-religion-provisions",
-              "locator": "Article 66(8), public and private religious practice"
+              "sourceId": "ecuador-sebad-guayaquil-research",
+              "locator": "Período 2026–2027 opening panel; Formación académica; closing paragraph on three-year, evening/Saturday, in-person/online options"
+            }
+          ]
+        },
+        {
+          "id": "guayaquil-church-priority-2026",
+          "category": "church",
+          "title": "The seminary puts character alongside academic preparation",
+          "summary": "Under spiritual growth, SEBAD describes its aim as joining study, character and calling rather than knowledge alone. This is a formation commitment, not evidence that graduates have achieved those aims.",
+          "prayerFocus": "Future leaders shaped by this approach to practise integrity and humility, offer compassionate pastoral care and avoid separating public teaching from everyday conduct.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "ecuador-sebad-guayaquil-research",
+              "locator": "Nuestros pilares: Crecimiento espiritual; institutional sentence on biblical foundation, ministry practice and spiritual integrity"
             }
           ]
         }

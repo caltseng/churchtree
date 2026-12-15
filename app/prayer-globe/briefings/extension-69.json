@@ -28,15 +28,6 @@
       "license": "CC-BY-SA IGO 3.0"
     },
     {
-      "id": "romania-orthodox-autocephaly-stefan",
-      "title": "The Autocephaly of the Romanian Orthodox Church Between Canonical Order and Constitutional Framework",
-      "publisher": "Romanian Journal of Public Affairs",
-      "url": "https://rjpa.ro/index.php/rjpa/article/view/87",
-      "published": "2025-06-30",
-      "kind": "reference",
-      "license": "CC BY-NC-ND 4.0"
-    },
-    {
       "id": "bucharest-municipal-medieval-record",
       "title": "Epoca medievală",
       "publisher": "Municipality of Bucharest",
@@ -53,25 +44,40 @@
       "kind": "news"
     },
     {
-      "id": "bucharest-faculty-theology-history",
-      "title": "Istoric",
-      "publisher": "Faculty of Orthodox Theology, University of Bucharest",
-      "url": "https://ftoub.unibuc.ro/despre-ftoub/istoric/",
+      "id": "romania-itbb-mission-research",
+      "title": "Institutul Teologic Baptist din București: mission and programmes",
+      "publisher": "Institutul Teologic Baptist din București",
+      "url": "https://itb.ro/",
       "published": null,
-      "kind": "reference"
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
     },
     {
-      "id": "romania-constitution-republished-2003",
-      "title": "Constitution of Romania (2003 version)",
-      "publisher": "Romania, via WIPO Lex",
-      "url": "https://www.wipo.int/wipolex/en/text/498083",
+      "id": "romania-itbb-practice-research",
+      "title": "Academic Prezentare",
+      "publisher": "Institutul Teologic Baptist din București",
+      "url": "https://itb.ro/admitere/",
       "published": null,
-      "kind": "reference"
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
+    },
+    {
+      "id": "romania-sbir-edcr-2026-research",
+      "title": "Din culisele Proiectului EDCR",
+      "publisher": "Societatea Biblică Interconfesională din România",
+      "url": "https://societateabiblica.org/postare/din-culisele-proiectului-edcr/",
+      "published": "2026-10-28",
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
     }
   ],
   "profiles": [
     {
       "placeId": "romania",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      },
       "context": {
         "summary": "Romania had an estimated 18.91 million residents in the UN's mid-2025 table. Bucharest is the country's largest urban centre, ahead of Timișoara.",
         "sources": [
@@ -174,30 +180,43 @@
         {
           "id": "romania-orthodox-autocephaly-1885",
           "category": "church",
-          "title": "The Romanian Orthodox Church gained autocephaly in 1885",
-          "summary": "Cristian Ștefan's study dates canonical recognition of the church's self-governance to the Ecumenical Patriarchate's April 1885 act.",
-          "prayerFocus": "Pray for church leaders to use their responsibilities to serve their communities.",
+          "title": "Baptist training addresses local churches and the diaspora",
+          "summary": "The Bucharest Baptist institute describes its programmes as meeting needs of Baptist churches in Romania and the European diaspora, such as pastoral ministry, urban mission, church planting and youth work. Its undated programme statement represents the institute, not all Romanian Christians.",
+          "prayerFocus": "Future Baptist leaders to develop biblical depth and humility, listen to young people and serve both Romanian communities and neighbours in diaspora settings.",
           "scope": "place",
-          "referenceYear": 1885,
           "sources": [
             {
-              "sourceId": "romania-orthodox-autocephaly-stefan",
-              "locator": "Abstract and PDF section 9, the act of 25 April 1885"
+              "sourceId": "romania-itbb-mission-research",
+              "locator": "Admitere ITBB, opening paragraph; institutional mission paragraph under Dragi prieteni"
             }
           ]
         },
         {
           "id": "romania-orthodox-patriarchate-1925",
           "category": "church",
-          "title": "The Romanian Orthodox Church became a patriarchate in 1925",
-          "summary": "Ștefan distinguishes the change in the church's leading office, from metropolitan-primate to patriarch, from the self-governance already recognised in 1885.",
-          "prayerFocus": "Pray for understanding and cooperation among churches with different traditions.",
+          "title": "Students practise ministry in Bucharest churches",
+          "summary": "The institute's undated academic account says students work in Bucharest and nearby churches during the school year and undertake placements elsewhere in the country during holidays. This describes its practice model, not an outcome evaluation.",
+          "prayerFocus": "Supervising congregations and student ministers to build honest mentoring relationships, with classroom learning tested in patient care rather than treated as a credential alone.",
           "scope": "place",
-          "referenceYear": 1925,
           "sources": [
             {
-              "sourceId": "romania-orthodox-autocephaly-stefan",
-              "locator": "Linked PDF, paragraph beginning with the distinction between elevation and autocephaly and specifying what changed in 1925"
+              "sourceId": "romania-itbb-practice-research",
+              "locator": "Final substantive paragraph beginning Faţă de urmărirea permanentă; school-year service in Bucharest and holiday placements"
+            }
+          ]
+        },
+        {
+          "id": "romania-church-priority-2026",
+          "category": "church",
+          "title": "A Romanian Bible text project aims to finish in 2027",
+          "summary": "An October 2026 post by the Interconfessional Bible Society said its EDCR project would finish in 2027, with the text online first and in print later. This is a forecast; the post does not say what has already been published.",
+          "prayerFocus": "The EDCR team to complete careful work and publish clear editions; churches to use the finished text thoughtfully while keeping readers' questions and understanding central.",
+          "scope": "place",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "romania-sbir-edcr-2026-research",
+              "locator": "Final paragraph beginning Anul viitor (2027); publication date cross-checked against society homepage post listing"
             }
           ]
         }
@@ -206,6 +225,10 @@
     },
     {
       "placeId": "bucharest",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      },
       "context": {
         "summary": "The UN estimates about 1.91 million residents in Bucharest's mid-2025 urban centre. The 2021 religion figure uses the municipality, an administrative proxy.",
         "sources": [
@@ -292,30 +315,43 @@
         {
           "id": "bucharest-university-theology-1881",
           "category": "church",
-          "title": "Bucharest's Faculty of Theology opened in 1881",
-          "summary": "The faculty's history dates its official opening to November 1881 and recognition by law to 1890.",
-          "prayerFocus": "Pray for theology teachers and students to use their learning in service to others.",
+          "title": "Students practise ministry in Bucharest churches",
+          "summary": "The institute's undated academic account says students work in Bucharest and nearby churches during the school year and undertake placements elsewhere in the country during holidays. This describes its practice model, not an outcome evaluation.",
+          "prayerFocus": "Supervising congregations and student ministers to build honest mentoring relationships, with classroom learning tested in patient care rather than treated as a credential alone.",
           "scope": "place",
-          "referenceYear": 1881,
           "sources": [
             {
-              "sourceId": "bucharest-faculty-theology-history",
-              "locator": "Opening paragraph, inauguration and subsequent recognition in Monitorul Oficial no. 74"
+              "sourceId": "romania-itbb-practice-research",
+              "locator": "Final substantive paragraph beginning Faţă de urmărirea permanentă; school-year service in Bucharest and holiday placements"
             }
           ]
         },
         {
           "id": "bucharest-constitutional-freedom-of-conscience",
           "category": "church",
-          "title": "Romania's constitution protects freedom of conscience",
-          "summary": "The 2003 text bars coercion over religious belief and protects religious denominations' right to organise under their statutes within the law. This is national context, not a finding about local enforcement.",
-          "prayerFocus": "Pray for respect among people of different convictions in the capital.",
-          "scope": "country-context",
-          "referenceYear": 2003,
+          "title": "Baptist training addresses local churches and the diaspora",
+          "summary": "The Bucharest Baptist institute describes its programmes as meeting needs of Baptist churches in Romania and the European diaspora, such as pastoral ministry, urban mission, church planting and youth work. Its undated programme statement represents the institute, not all Romanian Christians.",
+          "prayerFocus": "Future Baptist leaders to develop biblical depth and humility, listen to young people and serve both Romanian communities and neighbours in diaspora settings.",
+          "scope": "place",
           "sources": [
             {
-              "sourceId": "romania-constitution-republished-2003",
-              "locator": "English text, Article 29(1)–(3)"
+              "sourceId": "romania-itbb-mission-research",
+              "locator": "Admitere ITBB, opening paragraph; institutional mission paragraph under Dragi prieteni"
+            }
+          ]
+        },
+        {
+          "id": "bucharest-church-priority-2026",
+          "category": "church",
+          "title": "A Romanian Bible text project aims to finish in 2027",
+          "summary": "National context; this source does not establish city activity. An October 2026 post by the Interconfessional Bible Society said its EDCR project would finish in 2027, with the text online first and in print later. This is a forecast; the post does not say what has already been published.",
+          "prayerFocus": "The EDCR team to complete careful work and publish clear editions; churches to use the finished text thoughtfully while keeping readers' questions and understanding central.",
+          "scope": "country-context",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "romania-sbir-edcr-2026-research",
+              "locator": "Final paragraph beginning Anul viitor (2027); publication date cross-checked against society homepage post listing"
             }
           ]
         }

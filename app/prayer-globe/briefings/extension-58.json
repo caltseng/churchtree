@@ -44,12 +44,22 @@
       "kind": "reference"
     },
     {
-      "id": "mali-constitution-2023",
-      "title": "Décret n°2023-0401/PT-RM du 22 juillet 2023 portant promulgation de la Constitution",
-      "publisher": "Journal officiel de la République du Mali, via WIPO Lex",
-      "url": "https://www.wipo.int/wipolex/en/text/597994",
-      "published": "2023-07-22",
-      "kind": "reference"
+      "id": "r58-mali-bible-society-priorities",
+      "title": "L’Alliance Biblique du Mali : rendre la Parole de Dieu accessible à tous",
+      "publisher": "Alliance Biblique du Mali",
+      "url": "https://alliancebiblique-mali.org/lalliance-biblique-du-mali-rendre-la-parole-de-dieu-accessible-a-tous/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
+    },
+    {
+      "id": "r58-bamako-fatmes-formation",
+      "title": "Bienvenue à la FATMES",
+      "publisher": "Faculté de Théologie et de Missiologie Évangélique au Sahel",
+      "url": "https://fatmes.org/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
     }
   ],
   "profiles": [
@@ -156,35 +166,51 @@
         {
           "id": "mali-secular-republic-2023",
           "category": "church",
-          "title": "Mali's 2023 constitution describes the republic as secular",
-          "summary": "Article 30 states the secular character of the republic. This describes the constitutional framework, not the religious makeup of Mali or how particular institutions operate.",
-          "prayerFocus": "Pray for churches throughout Mali to care for their neighbours.",
+          "title": "A Bible society connects Scripture with Malian languages",
+          "summary": "The Alliance Biblique du Mali describes local-language translation and a free app containing several language versions. Its undated institutional statement emphasizes understandable Scripture; it does not establish current availability everywhere or a national readership rate.",
+          "prayerFocus": "Pray for readers, translators and teachers to work together so that Malian-language Scripture is understood and used thoughtfully, including by people with limited print access.",
           "scope": "place",
-          "referenceYear": 2023,
           "sources": [
             {
-              "sourceId": "mali-constitution-2023",
-              "locator": "Article 30, opening sentence"
+              "sourceId": "r58-mali-bible-society-priorities",
+              "locator": "Trois grands piliers d’action, translation and multilingual free app"
             }
           ]
         },
         {
           "id": "mali-freedom-of-religion-2023",
           "category": "church",
-          "title": "Mali's 2023 constitution set out freedom of conscience and worship",
-          "summary": "Article 14 recognizes freedom of conscience, religion and worship subject to the law. This describes the constitutional text, not its enforcement.",
-          "prayerFocus": "Pray for freedom of conscience and respect among people of different faiths.",
+          "title": "Family learning and literacy form part of church cooperation",
+          "summary": "Mali's Bible Society describes rural literacy and Projet Jérôme, a Catholic youth initiative also open to Protestants that encourages shared Bible reading in families. These are undated programme descriptions, not independently verified coverage or outcomes.",
+          "prayerFocus": "Pray for young people and families learning together to grow in understanding and mutual care, and for cooperation across churches to serve readers rather than compete for them.",
           "scope": "place",
-          "referenceYear": 2023,
           "sources": [
             {
-              "sourceId": "mali-constitution-2023",
-              "locator": "Article 14, freedom of conscience, religion and worship"
+              "sourceId": "r58-mali-bible-society-priorities",
+              "locator": "Des programmes qui vont au-delà du livre, Projet Jérôme and rural literacy"
+            }
+          ]
+        },
+        {
+          "id": "mali-contextual-christian-leader-formation",
+          "category": "church",
+          "title": "A Sahel seminary emphasizes culturally grounded formation",
+          "summary": "Bamako's FATMES describes theology and missiology training for women and men from West African churches, emphasizing flexibility and the region's cultural context. It is one institution's undated educational account, not a census of Malian Christian leadership.",
+          "prayerFocus": "Pray for students preparing to serve Sahelian churches to learn deeply from local communities and unite biblical understanding with humble, responsible witness.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "r58-bamako-fatmes-formation",
+              "locator": "Bienvenue, theology/missiology for West African churches and culturally contextual training; HTML title identifies Bamako"
             }
           ]
         }
       ],
-      "reviewedOn": "2026-12-15"
+      "reviewedOn": "2026-12-15",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      }
     },
     {
       "placeId": "bamako",
@@ -273,35 +299,59 @@
         {
           "id": "bamako-freedom-of-worship-context",
           "category": "church",
-          "title": "Mali's 2023 constitution recognizes freedom of worship",
-          "summary": "Article 14 recognizes freedom of religion and worship subject to the law. This national provision does not measure affiliation or tell us how the right is exercised in Bamako.",
-          "prayerFocus": "Pray for churches in the capital to listen to and serve their communities.",
-          "scope": "country-context",
-          "referenceYear": 2023,
+          "title": "A Bamako seminary prepares people for West African churches",
+          "summary": "FATMES identifies itself as a Bamako theology and missiology institution and describes culturally contextual training for women and men from West African churches. Its undated description does not report present enrolment or the availability of training throughout the city.",
+          "prayerFocus": "Pray for students and teachers to develop careful biblical understanding and the wisdom to serve across Bamako's different cultural and religious relationships.",
+          "scope": "place",
           "sources": [
             {
-              "sourceId": "mali-constitution-2023",
-              "locator": "Article 14, freedom of religion and worship"
+              "sourceId": "r58-bamako-fatmes-formation",
+              "locator": "Bienvenue, theology/missiology for West African churches and culturally contextual training; HTML title identifies Bamako"
             }
           ]
         },
         {
           "id": "bamako-religious-equality-2023",
           "category": "church",
-          "title": "Mali's 2023 constitution prohibited religious discrimination",
-          "summary": "Article 1 of the 2023 text prohibits discrimination on grounds including religion. This applies as national context, not as evidence of how the provision is enforced in Bamako.",
-          "prayerFocus": "Pray for freedom of conscience and mutual respect among neighbours in Bamako.",
-          "scope": "country-context",
-          "referenceYear": 2023,
+          "title": "A local Bible-society institution serves a national mission",
+          "summary": "The Alliance Biblique du Mali identifies Bamako as its headquarters and describes work with churches on understandable Scripture and Bible engagement. This establishes a public institutional presence, not a citywide distribution or participation rate.",
+          "prayerFocus": "Pray for people connecting churches with Bible resources to listen to readers' needs and support learning in familiar languages without overlooking those who cannot read easily.",
+          "scope": "place",
           "sources": [
             {
-              "sourceId": "mali-constitution-2023",
-              "locator": "Promulgation decree heading and Constitution Article 1"
+              "sourceId": "r58-mali-bible-society-priorities",
+              "locator": "Comment s’impliquer ou entrer en contact, Bamako headquarters; Sa vision and programme descriptions"
+            },
+            {
+              "sourceId": "r58-mali-bible-society-priorities",
+              "locator": "Trois grands piliers d’action, translation and multilingual free app"
+            },
+            {
+              "sourceId": "r58-mali-bible-society-priorities",
+              "locator": "Des programmes qui vont au-delà du livre, Projet Jérôme and rural literacy"
+            }
+          ]
+        },
+        {
+          "id": "bamako-country-context-family-discipleship",
+          "category": "church",
+          "title": "Country context: young people encourage family Bible learning",
+          "summary": "Mali's Bible Society describes Projet Jérôme as encouraging Bible reading and sharing in families, with participation open beyond its Catholic youth origins. This undated national description does not establish a particular Bamako group.",
+          "prayerFocus": "Pray for families in Bamako who choose to learn together to have honest, respectful conversations and encouragement across generations and church traditions.",
+          "scope": "country-context",
+          "sources": [
+            {
+              "sourceId": "r58-mali-bible-society-priorities",
+              "locator": "Des programmes qui vont au-delà du livre, Projet Jérôme and rural literacy"
             }
           ]
         }
       ],
-      "reviewedOn": "2026-12-15"
+      "reviewedOn": "2026-12-15",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      }
     }
   ]
 }

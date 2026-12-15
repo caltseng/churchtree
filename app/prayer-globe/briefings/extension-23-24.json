@@ -76,6 +76,84 @@
       "url": "https://www.globalministries.org/building-belonging-global-ministries-uccsa-and-global-partners-gather-in-south-africa-to-explore-identity-justice-and-resistance/",
       "published": "2026-11-11",
       "kind": "church-or-ministry"
+    },
+    {
+      "id": "pg-20261215-r21-40-fr-nogent",
+      "title": "Institut Biblique de Nogent: formation biblique",
+      "publisher": "Institut Biblique de Nogent",
+      "url": "https://www.ibnogent.org/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://www.ibnogent.org/mentions-legales-de-linstitut-biblique/",
+        "basis": "Copyright notice reserves reproduction rights. Only elementary institutional facts are described independently and attributed; no wording, course content, images or site data reproduced. No reproduction licence obtained or assumed."
+      }
+    },
+    {
+      "id": "pg-20261215-r21-40-fr-ipt",
+      "title": "Institut protestant de théologie",
+      "publisher": "Institut protestant de théologie",
+      "url": "https://ipt-edu.fr/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://ipt-edu.fr/",
+        "basis": "Original attributed factual summary only; no text, images, Bible translations, tables or personal stories reproduced. No open licence or permission assumed."
+      }
+    },
+    {
+      "id": "pg-20261215-r21-40-fr-casp",
+      "title": "Paris Urgence",
+      "publisher": "Centre d’Action Sociale Protestant",
+      "url": "https://casp.asso.fr/paris-urgence/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://casp.asso.fr/mentions-legales/",
+        "basis": "Legal notice section 5 reserves editorial copyright. Only original, attributed factual description; no copied editorial text, images or service directory."
+      }
+    },
+    {
+      "id": "pg-20261215-r21-40-za-teec",
+      "title": "About TEE College",
+      "publisher": "Theological Education by Extension College",
+      "url": "https://teec.co.za/about-tee-college/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://teec.co.za/website-terms-and-conditions/",
+        "basis": "Website Terms & Conditions reserve ownership, prohibit copying the website and expressly permit links. No course material or testimonial reproduced; original attributed institutional facts only."
+      }
+    },
+    {
+      "id": "pg-20261215-r21-40-za-mes",
+      "title": "MES: urban services",
+      "publisher": "MES",
+      "url": "https://mes.org.za/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://mes.org.za/",
+        "basis": "Original attributed factual summary only; no text, images, Bible translations, tables or personal stories reproduced. No open licence or permission assumed."
+      }
+    },
+    {
+      "id": "pg-20261215-r21-40-za-mesabout",
+      "title": "About MES",
+      "publisher": "MES",
+      "url": "https://mes.org.za/about-mes/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://mes.org.za/about-mes/",
+        "basis": "Original attributed factual summary only; no text, images, Bible translations, tables or personal stories reproduced. No open licence or permission assumed."
+      }
     }
   ],
   "profiles": [
@@ -183,29 +261,59 @@
         {
           "id": "france-church-1",
           "category": "church",
-          "title": "Other Christian affiliations include regular worshippers",
-          "summary": "The Insee-Ined study found that more than one in five respondents identifying with a Christian religion other than Catholic regularly attended a place of worship, compared with 8% of Catholic respondents. The finding applies to its metropolitan 18-59 survey population, not every Christian in France.",
-          "prayerFocus": "Pray for Christian communities across traditions to form welcoming, sustainable congregations.",
+          "title": "Bible learning for ministry",
+          "summary": "Institut Biblique de Nogent describes Bible, theology and practical ministry training, with full-time and part-time study and shared community life.",
+          "prayerFocus": "Pray for teachers and learners to connect careful biblical interpretation with humble pastoral practice and healthy church relationships.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2019,
-          "sources": [{ "sourceId": "insee-france-religious-diversity-2023", "locator": "Opening summary; regular worship attendance by religious affiliation" }]
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-fr-nogent",
+              "locator": "Undated formation description: biblical, theological, practical and relational dimensions; full-time and part-time options and community learning."
+            }
+          ]
         },
         {
           "id": "france-church-2",
           "category": "church",
-          "title": "Incident counts require consistent definitions",
-          "summary": "OIDAC's report combines government and European monitoring data but cautions that recording approaches differ. The high France total deserves attention while remaining distinct from a complete count of hostility or a direct measure of church attendance.",
-          "prayerFocus": "Pray for churches to care for those affected and for fair reporting that protects every community.",
+          "title": "Theology beyond a single classroom",
+          "summary": "Institut protestant de théologie's site lists its 2026–27 programme, public courses and distance learning alongside its Paris and Montpellier faculties.",
+          "prayerFocus": "Pray for rigorous, accessible theological learning and for students to bring thoughtful Christian understanding into church and public life.",
           "scope": "place",
-          "eventDate": "2026-11-16",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-fr-ipt",
+              "locator": "Homepage Programme 2026–2027; enseignement à distance; cours publics; Paris and Montpellier faculties."
+            }
+          ]
+        },
+        {
+          "id": "france-church-3",
+          "category": "church",
+          "title": "Unconditional welcome in Paris",
+          "summary": "The Centre d'Action Sociale Protestant describes Paris emergency accommodation with social, health and administrative support, including accompaniment for families.",
+          "prayerFocus": "Pray for staff, volunteers and church supporters to offer reliable care without discrimination, and for households to find stable support and housing.",
+          "scope": "place",
+          "eventDate": null,
           "referenceYear": null,
-          "sources": [{ "sourceId": "oidac-report-2026-r23-24", "locator": "Methodology and data limitations; government and civil-society totals" }]
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-fr-casp",
+              "locator": "Undated Paris Urgence opening: unconditional welcome, comprehensive social support, access to healthcare, administrative/legal help and support for parents."
+            }
+          ]
         }
       ],
       "recent": {
         "status": "found",
         "note": "OIDAC published its report on 16 November 2026; its country incident data concern calendar year 2025."
+      },
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
       },
       "reviewedOn": "2026-12-10"
     },
@@ -278,29 +386,59 @@
         {
           "id": "paris-church-1",
           "category": "church",
-          "title": "National survey categories are not local congregation counts",
-          "summary": "Insee-Ined found 9% of metropolitan residents aged 18-59 identified with a Christian religion other than Catholic in 2019-2020. The figure is not a Paris estimate and cannot establish how many evangelical congregations or worshippers are in the city.",
-          "prayerFocus": "Pray for Christian communities in Paris to serve neighbours across the city's varied backgrounds.",
+          "title": "Bible learning for ministry",
+          "summary": "Institut Biblique de Nogent describes Bible, theology and practical ministry training, with full-time and part-time study and shared community life.",
+          "prayerFocus": "Pray for teachers and learners to connect careful biblical interpretation with humble pastoral practice and healthy church relationships.",
           "scope": "country-context",
           "eventDate": null,
-          "referenceYear": 2019,
-          "sources": [{ "sourceId": "insee-france-religious-diversity-2023", "locator": "Opening summary; other-Christian affiliation and survey scope" }]
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-fr-nogent",
+              "locator": "Undated formation description: biblical, theological, practical and relational dimensions; full-time and part-time options and community learning."
+            }
+          ]
         },
         {
           "id": "paris-church-2",
           "category": "church",
-          "title": "Country reporting points to a need for careful protection",
-          "summary": "OIDAC documents attacks and restrictions affecting Christians in France, but its national total is not evidence that every Paris church faces the same conditions. Local incidence and community experience are not quantified by the cited figure.",
-          "prayerFocus": "Pray for those affected by hostility and for equal freedom of worship in Paris.",
+          "title": "Theology beyond a single classroom",
+          "summary": "Institut protestant de théologie's site lists its 2026–27 programme, public courses and distance learning alongside its Paris and Montpellier faculties.",
+          "prayerFocus": "Pray for rigorous, accessible theological learning and for students to bring thoughtful Christian understanding into church and public life.",
           "scope": "country-context",
-          "eventDate": "2026-11-16",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-fr-ipt",
+              "locator": "Homepage Programme 2026–2027; enseignement à distance; cours publics; Paris and Montpellier faculties."
+            }
+          ]
+        },
+        {
+          "id": "paris-church-3",
+          "category": "church",
+          "title": "Unconditional welcome in Paris",
+          "summary": "The Centre d'Action Sociale Protestant describes Paris emergency accommodation with social, health and administrative support, including accompaniment for families.",
+          "prayerFocus": "Pray for staff, volunteers and church supporters to offer reliable care without discrimination, and for households to find stable support and housing.",
+          "scope": "place",
+          "eventDate": null,
           "referenceYear": null,
-          "sources": [{ "sourceId": "oidac-report-2026-r23-24", "locator": "France findings and limitation on national recording systems" }]
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-fr-casp",
+              "locator": "Undated Paris Urgence opening: unconditional welcome, comprehensive social support, access to healthcare, administrative/legal help and support for parents."
+            }
+          ]
         }
       ],
       "recent": {
         "status": "found",
         "note": "The recent OIDAC report's France figures are national, not city-specific."
+      },
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
       },
       "reviewedOn": "2026-12-10"
     },
@@ -390,29 +528,63 @@
         {
           "id": "south-africa-church-1",
           "category": "church",
-          "title": "A national Christian majority spans many traditions",
-          "summary": "The census's broad Christian category includes diverse traditions and congregational forms. It does not separately identify evangelical Christians, so this measure should not be used to infer the size of one church movement.",
-          "prayerFocus": "Pray for churches across traditions to serve communities faithfully and work for the common good.",
+          "title": "Training within local church life",
+          "summary": "TEE College describes contextual theological study designed for adults to remain within their communities and local support networks while preparing for Christian service.",
+          "prayerFocus": "Pray for working students and church mentors to connect theological reflection with the pastoral responsibilities already around them.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2022,
-          "sources": [{ "sourceId": "stats-sa-census2022-r23-24", "locator": "Religion results; Christian affiliation and classification limits" }]
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-za-teec",
+              "locator": "Undated Our Mission and Participating churches: locally designed contextual programmes, self-paced community-based study and participating churches' academic/local support."
+            }
+          ]
         },
         {
           "id": "south-africa-church-2",
           "category": "church",
-          "title": "Johannesburg gathering reflects on justice and belonging",
-          "summary": "The October gathering included worship and visits to the Nelson Mandela Foundation and Hector Pieterson Museum. Participants discussed apartheid's continuing effects, migration, nationalism and the challenges and opportunities facing younger generations.",
-          "prayerFocus": "Pray for local congregations and young people as they pursue justice, reconciliation and genuine belonging.",
+          "title": "Learning across church traditions",
+          "summary": "TEE College's participating churches contribute to academic work and local student support across several Christian traditions in Southern Africa.",
+          "prayerFocus": "Pray for honest cooperation across traditions, wise contextual teaching and leadership marked by accountability rather than rivalry.",
           "scope": "place",
-          "eventDate": "2026-10-12",
+          "eventDate": null,
           "referenceYear": null,
-          "sources": [{ "sourceId": "global-ministries-johannesburg-gathering-2026", "locator": "Paragraphs on local church visits and conversations about apartheid, nationalism and younger generations" }]
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-za-teec",
+              "locator": "Undated Our Mission and Participating churches: locally designed contextual programmes, self-paced community-based study and participating churches' academic/local support."
+            }
+          ]
+        },
+        {
+          "id": "south-africa-church-3",
+          "category": "church",
+          "title": "Church-rooted care in Johannesburg",
+          "summary": "MES identifies itself as a Christian social-development organisation. Its urban services, including Johannesburg, combine practical support with skills and employment preparation.",
+          "prayerFocus": "Pray for MES staff and church partners to accompany people facing homelessness and poverty with dignity, dependable care and realistic pathways forward.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-za-mes",
+              "locator": "Undated service areas: Johannesburg, Cape Town, Gqeberha and Kempton Park; children/youth/adults-at-risk programmes and pathways to work."
+            },
+            {
+              "sourceId": "pg-20261215-r21-40-za-mesabout",
+              "locator": "Institutional identity and history; Christian social-development organisation with Johannesburg church-outreach origins. Page update metadata is not an activity date."
+            }
+          ]
         }
       ],
       "recent": {
         "status": "found",
         "note": "A Johannesburg church-partner gathering concluded on 12 October 2026."
+      },
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
       },
       "reviewedOn": "2026-12-10"
     },
@@ -485,29 +657,63 @@
         {
           "id": "johannesburg-church-1",
           "category": "church",
-          "title": "Local churches hosted visiting partners",
-          "summary": "Global Ministries reports that Johannesburg-area congregations welcomed gathering participants for worship, conversation and a shared meal. The article describes those visits but does not claim to represent all local churches.",
-          "prayerFocus": "Pray for hospitable congregations and meaningful relationships between local and international partners.",
-          "scope": "place",
-          "eventDate": "2026-10-12",
+          "title": "Training within local church life",
+          "summary": "TEE College describes contextual theological study designed for adults to remain within their communities and local support networks while preparing for Christian service.",
+          "prayerFocus": "Pray for working students and church mentors to connect theological reflection with the pastoral responsibilities already around them.",
+          "scope": "country-context",
+          "eventDate": null,
           "referenceYear": null,
-          "sources": [{ "sourceId": "global-ministries-johannesburg-gathering-2026", "locator": "Paragraph on visits to local churches, worship, conversation and shared meal" }]
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-za-teec",
+              "locator": "Undated Our Mission and Participating churches: locally designed contextual programmes, self-paced community-based study and participating churches' academic/local support."
+            }
+          ]
         },
         {
           "id": "johannesburg-church-2",
           "category": "church",
-          "title": "National census affiliation is not a city church count",
-          "summary": "Statistics South Africa's 85.3% figure describes national Christian affiliation. It does not measure Johannesburg's religious composition, the number of congregations, weekly attendance or evangelical identification.",
-          "prayerFocus": "Pray for honest local research and for churches to serve the city's many communities.",
+          "title": "Learning across church traditions",
+          "summary": "TEE College's participating churches contribute to academic work and local student support across several Christian traditions in Southern Africa.",
+          "prayerFocus": "Pray for honest cooperation across traditions, wise contextual teaching and leadership marked by accountability rather than rivalry.",
           "scope": "country-context",
           "eventDate": null,
-          "referenceYear": 2022,
-          "sources": [{ "sourceId": "stats-sa-census2022-r23-24", "locator": "Religion results; national population denominator and Christian category" }]
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-za-teec",
+              "locator": "Undated Our Mission and Participating churches: locally designed contextual programmes, self-paced community-based study and participating churches' academic/local support."
+            }
+          ]
+        },
+        {
+          "id": "johannesburg-church-3",
+          "category": "church",
+          "title": "Church-rooted care in Johannesburg",
+          "summary": "MES identifies itself as a Christian social-development organisation. Its urban services, including Johannesburg, combine practical support with skills and employment preparation.",
+          "prayerFocus": "Pray for MES staff and church partners to accompany people facing homelessness and poverty with dignity, dependable care and realistic pathways forward.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-za-mes",
+              "locator": "Undated service areas: Johannesburg, Cape Town, Gqeberha and Kempton Park; children/youth/adults-at-risk programmes and pathways to work."
+            },
+            {
+              "sourceId": "pg-20261215-r21-40-za-mesabout",
+              "locator": "Institutional identity and history; Christian social-development organisation with Johannesburg church-outreach origins. Page update metadata is not an activity date."
+            }
+          ]
         }
       ],
       "recent": {
         "status": "found",
         "note": "The Johannesburg gathering concluded on 12 October 2026; the census figure is national context only."
+      },
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
       },
       "reviewedOn": "2026-12-10"
     }

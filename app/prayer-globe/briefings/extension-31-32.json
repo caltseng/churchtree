@@ -76,6 +76,71 @@
       "url": "https://whc.unesco.org/en/list/1618/",
       "published": "2021-07-25",
       "kind": "reference"
+    },
+    {
+      "id": "pg-20261215-r21-40-ug-su",
+      "title": "About Scripture Union Uganda",
+      "publisher": "Scripture Union Uganda",
+      "url": "https://suuganda.org/about/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://suuganda.org/about/",
+        "basis": "Original attributed factual summary only; no text, images, Bible translations, tables or personal stories reproduced. No open licence or permission assumed."
+      }
+    },
+    {
+      "id": "pg-20261215-r21-40-ug-bsu",
+      "title": "The Bible Society of Uganda",
+      "publisher": "Bible Society of Uganda",
+      "url": "https://biblesociety-uganda.org/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://biblesociety-uganda.org/terms-and-conditions/",
+        "basis": "Terms inspected: chiefly orders, delivery, returns and privacy; no open publication licence. Original institutional facts only; no Scripture text, book files, price list or customer details."
+      }
+    },
+    {
+      "id": "pg-20261215-r21-40-es-diaconia",
+      "title": "Diaconía España",
+      "publisher": "Diaconía España",
+      "url": "https://diaconia.es/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://diaconia.es/aviso-legal/",
+        "basis": "Legal notice section V reserves rights in site content. Original attributed institutional facts only; no text, service directory, images or other protected material reproduced. No open licence or permission assumed."
+      }
+    },
+    {
+      "id": "pg-20261215-r21-40-es-sign",
+      "title": "Presentación oficial del Nuevo Testamento en Lengua de Signos Catalana",
+      "publisher": "Sociedad Bíblica de España",
+      "url": "https://www.sociedadbiblica.org/actualidad/presentacion-oficial-del-nuevo-testamento-en-lengua-de-signos-catalana/",
+      "published": "2026-12-14",
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://www.sociedadbiblica.org/aviso-legal/",
+        "basis": "Legal notice reserves rights and expressly permits direct source links. Original attributed facts only; no article wording, images, Bible text or signed translation reproduced. No reproduction permission assumed."
+      }
+    },
+    {
+      "id": "pg-20261215-r21-40-es-safeguarding",
+      "title": "El silencio nunca debe ser una opción: un seminario para abordar la violencia contra la mujer desde la iglesia",
+      "publisher": "Sociedad Bíblica de España",
+      "url": "https://www.sociedadbiblica.org/actualidad/el-silencio-nunca-debe-ser-una-opcion/",
+      "published": "2026-11-25",
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://www.sociedadbiblica.org/aviso-legal/",
+        "basis": "Legal notice reserves rights and expressly permits direct source links. Original attributed event facts only; no article wording, images or survivor testimony reproduced. No reproduction permission assumed."
+      }
     }
   ],
   "profiles": [
@@ -84,10 +149,22 @@
       "context": {
         "summary": "Uganda ranks 31st in the UN's 2025 mid-year population ranking and is estimated at 51.38 million people. The 2024 census reports that about 82% identified as Christian; Pew's 2020 all-age model gives 87.7%, a different source and reference period. A 2014 combined Pentecostal/Born Again/Evangelical census category is shown separately as historical.",
         "sources": [
-          { "sourceId": "un-wup-f01-r31-32", "locator": "Sheet \"Total\", Uganda, 2025 column; country rank 31" },
-          { "sourceId": "pew-religion-composition-2020-r31-32", "locator": "Country table, Uganda (2020), Christians column; methodology note" },
-          { "sourceId": "uganda-census-2024-volume1", "locator": "Religious affiliation, national population, 2024 census" },
-          { "sourceId": "uganda-census-religion-2014", "locator": "Religion table; Pentecostal/Born Again/Evangelical category" }
+          {
+            "sourceId": "un-wup-f01-r31-32",
+            "locator": "Sheet \"Total\", Uganda, 2025 column; country rank 31"
+          },
+          {
+            "sourceId": "pew-religion-composition-2020-r31-32",
+            "locator": "Country table, Uganda (2020), Christians column; methodology note"
+          },
+          {
+            "sourceId": "uganda-census-2024-volume1",
+            "locator": "Religious affiliation, national population, 2024 census"
+          },
+          {
+            "sourceId": "uganda-census-religion-2014",
+            "locator": "Religion table; Pentecostal/Born Again/Evangelical category"
+          }
         ]
       },
       "measures": [
@@ -104,7 +181,12 @@
           "geography": "Uganda (national)",
           "scope": "place",
           "year": 2024,
-          "sources": [{ "sourceId": "uganda-census-2024-volume1", "locator": "Religion by affiliation, national row, NPHC 2024" }],
+          "sources": [
+            {
+              "sourceId": "uganda-census-2024-volume1",
+              "locator": "Religion by affiliation, national row, NPHC 2024"
+            }
+          ],
           "uncertainty": "Rounded census share; self-reported affiliation.",
           "note": "The census result differs from Pew's 87.7% modeled Christian estimate for 2020; the methods and years are not directly comparable.",
           "derivation": null
@@ -122,7 +204,12 @@
           "geography": "Uganda (national)",
           "scope": "place",
           "year": 2020,
-          "sources": [{ "sourceId": "pew-religion-composition-2020-r31-32", "locator": "Country table, Uganda (2020), Christians column" }],
+          "sources": [
+            {
+              "sourceId": "pew-religion-composition-2020-r31-32",
+              "locator": "Country table, Uganda (2020), Christians column"
+            }
+          ],
           "uncertainty": "Rounded modeled estimate based on census and survey sources.",
           "note": "Kept separate from the 2024 census count.",
           "derivation": null
@@ -140,7 +227,12 @@
           "geography": "Uganda (national)",
           "scope": "place",
           "year": 2014,
-          "sources": [{ "sourceId": "uganda-census-religion-2014", "locator": "Main report, religion table; Pentecostal/Born Again/Evangelical column, national row" }],
+          "sources": [
+            {
+              "sourceId": "uganda-census-religion-2014",
+              "locator": "Main report, religion table; Pentecostal/Born Again/Evangelical column, national row"
+            }
+          ],
           "uncertainty": "Historical combined category; not a current standalone evangelical estimate.",
           "note": "The 2024 census reports Pentecostal separately; that newer label is not substituted for this combined measure.",
           "derivation": null
@@ -156,7 +248,12 @@
           "scope": "place",
           "eventDate": null,
           "referenceYear": 2025,
-          "sources": [{ "sourceId": "un-wup-f21-r31-32", "locator": "Sheet \"Data\", ISO3 UGA, Kampala and Mbale City rows, 2025 column" }]
+          "sources": [
+            {
+              "sourceId": "un-wup-f21-r31-32",
+              "locator": "Sheet \"Data\", ISO3 UGA, Kampala and Mbale City rows, 2025 column"
+            }
+          ]
         },
         {
           "id": "uganda-society-1",
@@ -168,8 +265,14 @@
           "eventDate": null,
           "referenceYear": 2024,
           "sources": [
-            { "sourceId": "uganda-census-2024-volume1", "locator": "Census methods, reference date and national population" },
-            { "sourceId": "uganda-census-2024-community-module", "locator": "Report publication and community-module scope" }
+            {
+              "sourceId": "uganda-census-2024-volume1",
+              "locator": "Census methods, reference date and national population"
+            },
+            {
+              "sourceId": "uganda-census-2024-community-module",
+              "locator": "Report publication and community-module scope"
+            }
           ]
         },
         {
@@ -181,40 +284,69 @@
           "scope": "place",
           "eventDate": "2026-06-15",
           "referenceYear": null,
-          "sources": [{ "sourceId": "uganda-census-2024-community-module", "locator": "Publication page; national community-module report and June 2026 release" }]
+          "sources": [
+            {
+              "sourceId": "uganda-census-2024-community-module",
+              "locator": "Publication page; national community-module report and June 2026 release"
+            }
+          ]
         },
         {
           "id": "uganda-church-1",
           "category": "church",
-          "title": "Recent census and older church categories differ",
-          "summary": "UBOS's 2024 census reports a broad Christian share and a separate Pentecostal category. The 2014 census had a combined Pentecostal/Born Again/Evangelical category, so its 11.1% result cannot be compared directly with the newer Pentecostal label.",
-          "prayerFocus": "Pray for churches to understand demographic change without flattening distinct traditions.",
+          "title": "Young people learning Scripture",
+          "summary": "Scripture Union Uganda describes church partnerships, school work, holiday camps and systematic Bible reading for children and young people.",
+          "prayerFocus": "Pray for patient youth discipleship, thoughtful Bible teaching and caring relationships that leave room for questions rather than pressure.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2024,
+          "referenceYear": null,
           "sources": [
-            { "sourceId": "uganda-census-2024-volume1", "locator": "Religion affiliation categories in NPHC 2024" },
-            { "sourceId": "uganda-census-religion-2014", "locator": "Religion table; combined Pentecostal/Born Again/Evangelical category" }
+            {
+              "sourceId": "pg-20261215-r21-40-ug-su",
+              "locator": "Undated activities and Working Principles: systematic Bible reading, church partnership, children/family ministries, school work, camps, training, publishing and caring relationships."
+            }
           ]
         },
         {
           "id": "uganda-church-2",
           "category": "church",
-          "title": "Christian affiliation remains distinct from practice",
-          "summary": "The 2024 census describes religious self-identification, not church attendance, congregational membership or evangelical conviction. Pew's separate 2020 model provides a different estimate and should not be averaged with the census.",
-          "prayerFocus": "Pray for Christian communities to nurture discipleship and care across Uganda's generations.",
+          "title": "Many ways to read and listen",
+          "summary": "Bible Society of Uganda describes print, audio, visual and Braille Scripture, Ugandan-language reading resources and a public Bible House in Kampala.",
+          "prayerFocus": "Pray for local-language readers and people with disabilities to be included in church learning, with resources that fit how they communicate and learn.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2024,
+          "referenceYear": null,
           "sources": [
-            { "sourceId": "uganda-census-2024-volume1", "locator": "Religion category definition and census reference period" },
-            { "sourceId": "pew-religion-composition-2020-r31-32", "locator": "Country table and modeled-estimate methodology" }
+            {
+              "sourceId": "pg-20261215-r21-40-ug-bsu",
+              "locator": "Undated What We Do, formats, online reading plans and Kampala Bible House pickup description; exclude undated translation totals and older news counters."
+            }
+          ]
+        },
+        {
+          "id": "uganda-church-3",
+          "category": "church",
+          "title": "Training, publishing and care for children",
+          "summary": "Scripture Union Uganda lists training and Christian publishing alongside children's and family ministries; its working principles connect teaching with caring relationships and service.",
+          "prayerFocus": "Pray for teachers, volunteers and parents to nurture faith responsibly, recognise vulnerability and put children's dignity and wellbeing ahead of programme targets.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-ug-su",
+              "locator": "Undated activities and Working Principles: systematic Bible reading, church partnership, children/family ministries, school work, camps, training, publishing and caring relationships."
+            }
           ]
         }
       ],
       "recent": {
         "status": "none-found",
         "note": "No dated Uganda church or religious-freedom development within the 90-day window was verified in the sources reviewed; the latest detailed official source is the June 2026 census module."
+      },
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
       },
       "reviewedOn": "2026-12-10"
     },
@@ -223,8 +355,14 @@
       "context": {
         "summary": "Kampala is Uganda's largest UN-defined urban centre, estimated at 4.88 million residents in 2025. The Kasubi Tombs in Kampala are a UNESCO-listed spiritual and burial site of the Buganda kings. Uganda's religious measures shown here are national census or model estimates, not city figures.",
         "sources": [
-          { "sourceId": "un-wup-f21-r31-32", "locator": "Sheet \"Data\", ISO3 UGA, Kampala row, 2025 population column" },
-          { "sourceId": "kasubi-tombs-unesco", "locator": "Property description, location and spiritual significance" }
+          {
+            "sourceId": "un-wup-f21-r31-32",
+            "locator": "Sheet \"Data\", ISO3 UGA, Kampala row, 2025 population column"
+          },
+          {
+            "sourceId": "kasubi-tombs-unesco",
+            "locator": "Property description, location and spiritual significance"
+          }
         ]
       },
       "measures": [
@@ -241,7 +379,12 @@
           "geography": "Country context: Uganda (national)",
           "scope": "country-context",
           "year": 2024,
-          "sources": [{ "sourceId": "uganda-census-2024-volume1", "locator": "Religion by affiliation, national row, NPHC 2024" }],
+          "sources": [
+            {
+              "sourceId": "uganda-census-2024-volume1",
+              "locator": "Religion by affiliation, national row, NPHC 2024"
+            }
+          ],
           "uncertainty": "Rounded national census share; no city-level rate inferred.",
           "note": null,
           "derivation": null
@@ -258,8 +401,14 @@
           "eventDate": null,
           "referenceYear": 2025,
           "sources": [
-            { "sourceId": "un-wup-f21-r31-32", "locator": "Sheet \"Data\", ISO3 UGA, Kampala row, 2025 population column" },
-            { "sourceId": "kasubi-tombs-unesco", "locator": "Property description and spiritual/cultural significance" }
+            {
+              "sourceId": "un-wup-f21-r31-32",
+              "locator": "Sheet \"Data\", ISO3 UGA, Kampala row, 2025 population column"
+            },
+            {
+              "sourceId": "kasubi-tombs-unesco",
+              "locator": "Property description and spiritual/cultural significance"
+            }
           ]
         },
         {
@@ -271,7 +420,12 @@
           "scope": "place",
           "eventDate": null,
           "referenceYear": null,
-          "sources": [{ "sourceId": "kasubi-tombs-unesco", "locator": "Brief synthesis; spiritual centre and royal burial grounds" }]
+          "sources": [
+            {
+              "sourceId": "kasubi-tombs-unesco",
+              "locator": "Brief synthesis; spiritual centre and royal burial grounds"
+            }
+          ]
         },
         {
           "id": "kampala-current-1",
@@ -282,34 +436,69 @@
           "scope": "country-context",
           "eventDate": "2026-06-15",
           "referenceYear": null,
-          "sources": [{ "sourceId": "uganda-census-2024-community-module", "locator": "Report publication and scope; population base is the 2024 census" }]
+          "sources": [
+            {
+              "sourceId": "uganda-census-2024-community-module",
+              "locator": "Report publication and scope; population base is the 2024 census"
+            }
+          ]
         },
         {
           "id": "kampala-church-1",
           "category": "church",
-          "title": "National census affiliation is not a Kampala church count",
-          "summary": "The 82% Christian share is a national self-identification result from Uganda's 2024 census. It does not show the current affiliation or worship patterns of residents within the Kampala urban centre.",
-          "prayerFocus": "Pray for churches in Kampala to understand and serve the neighbours around them.",
+          "title": "Young people learning Scripture",
+          "summary": "Scripture Union Uganda describes church partnerships, school work, holiday camps and systematic Bible reading for children and young people.",
+          "prayerFocus": "Pray for patient youth discipleship, thoughtful Bible teaching and caring relationships that leave room for questions rather than pressure.",
           "scope": "country-context",
           "eventDate": null,
-          "referenceYear": 2024,
-          "sources": [{ "sourceId": "uganda-census-2024-volume1", "locator": "Religion by affiliation, national population and census year" }]
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-ug-su",
+              "locator": "Undated activities and Working Principles: systematic Bible reading, church partnership, children/family ministries, school work, camps, training, publishing and caring relationships."
+            }
+          ]
         },
         {
           "id": "kampala-church-2",
           "category": "church",
-          "title": "The older evangelical grouping is not a current city estimate",
-          "summary": "Uganda's 2014 census combined Pentecostal, Born Again and Evangelical responses into one category. Its 11.1% national share is historical and cannot be transferred to Kampala or treated as a current standalone evangelical measure.",
-          "prayerFocus": "Pray for accurate research that respects differences among Christian traditions.",
+          "title": "Many ways to read and listen",
+          "summary": "Bible Society of Uganda describes print, audio, visual and Braille Scripture, Ugandan-language reading resources and a public Bible House in Kampala.",
+          "prayerFocus": "Pray for local-language readers and people with disabilities to be included in church learning, with resources that fit how they communicate and learn.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-ug-bsu",
+              "locator": "Undated What We Do, formats, online reading plans and Kampala Bible House pickup description; exclude undated translation totals and older news counters."
+            }
+          ]
+        },
+        {
+          "id": "kampala-church-3",
+          "category": "church",
+          "title": "Training, publishing and care for children",
+          "summary": "Scripture Union Uganda lists training and Christian publishing alongside children's and family ministries; its working principles connect teaching with caring relationships and service.",
+          "prayerFocus": "Pray for teachers, volunteers and parents to nurture faith responsibly, recognise vulnerability and put children's dignity and wellbeing ahead of programme targets.",
           "scope": "country-context",
           "eventDate": null,
-          "referenceYear": 2014,
-          "sources": [{ "sourceId": "uganda-census-religion-2014", "locator": "Religion table; combined Pentecostal/Born Again/Evangelical category, national row" }]
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-ug-su",
+              "locator": "Undated activities and Working Principles: systematic Bible reading, church partnership, children/family ministries, school work, camps, training, publishing and caring relationships."
+            }
+          ]
         }
       ],
       "recent": {
         "status": "none-found",
         "note": "No dated Kampala-specific church development within 90 days was verified; the 2026 census module and 2014 affiliation category are country context."
+      },
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
       },
       "reviewedOn": "2026-12-10"
     },
@@ -318,9 +507,18 @@
       "context": {
         "summary": "Spain ranks 32nd in the UN's 2025 mid-year population ranking and Madrid is its largest UN-defined urban centre. Pew's 2020 modeled estimate places Christians at 69.5% and the religiously unaffiliated at 26.4%; it does not report a separate evangelical share.",
         "sources": [
-          { "sourceId": "un-wup-f01-r31-32", "locator": "Sheet \"Total\", Spain, 2025 column; country rank 32" },
-          { "sourceId": "un-wup-f21-r31-32", "locator": "Sheet \"Data\", ISO3 ESP, Madrid row, 2025 column" },
-          { "sourceId": "pew-religion-composition-2020-r31-32", "locator": "Country table, Spain (2020), Christians and unaffiliated columns; method note" }
+          {
+            "sourceId": "un-wup-f01-r31-32",
+            "locator": "Sheet \"Total\", Spain, 2025 column; country rank 32"
+          },
+          {
+            "sourceId": "un-wup-f21-r31-32",
+            "locator": "Sheet \"Data\", ISO3 ESP, Madrid row, 2025 column"
+          },
+          {
+            "sourceId": "pew-religion-composition-2020-r31-32",
+            "locator": "Country table, Spain (2020), Christians and unaffiliated columns; method note"
+          }
         ]
       },
       "measures": [
@@ -337,7 +535,12 @@
           "geography": "Spain (national)",
           "scope": "place",
           "year": 2020,
-          "sources": [{ "sourceId": "pew-religion-composition-2020-r31-32", "locator": "Country table, Spain (2020), Christians column" }],
+          "sources": [
+            {
+              "sourceId": "pew-religion-composition-2020-r31-32",
+              "locator": "Country table, Spain (2020), Christians column"
+            }
+          ],
           "uncertainty": "Rounded modeled estimate based on census and survey sources.",
           "note": null,
           "derivation": null
@@ -371,7 +574,12 @@
           "scope": "place",
           "eventDate": null,
           "referenceYear": 2025,
-          "sources": [{ "sourceId": "un-wup-f21-r31-32", "locator": "Sheet \"Data\", ISO3 ESP, Madrid and Barcelona rows, 2025 column" }]
+          "sources": [
+            {
+              "sourceId": "un-wup-f21-r31-32",
+              "locator": "Sheet \"Data\", ISO3 ESP, Madrid and Barcelona rows, 2025 column"
+            }
+          ]
         },
         {
           "id": "spain-society-1",
@@ -382,7 +590,12 @@
           "scope": "place",
           "eventDate": null,
           "referenceYear": 2020,
-          "sources": [{ "sourceId": "pew-religion-composition-2020-r31-32", "locator": "Country table, Spain (2020), Christians and unaffiliated columns; methodology note" }]
+          "sources": [
+            {
+              "sourceId": "pew-religion-composition-2020-r31-32",
+              "locator": "Country table, Spain (2020), Christians and unaffiliated columns; methodology note"
+            }
+          ]
         },
         {
           "id": "spain-current-1",
@@ -393,34 +606,69 @@
           "scope": "place",
           "eventDate": "2026-11-30",
           "referenceYear": null,
-          "sources": [{ "sourceId": "oidac-spain-november-2026", "locator": "November 2026 report; Spain count and Europe-wide total" }]
+          "sources": [
+            {
+              "sourceId": "oidac-spain-november-2026",
+              "locator": "November 2026 report; Spain count and Europe-wide total"
+            }
+          ]
         },
         {
           "id": "spain-church-1",
           "category": "church",
-          "title": "A national estimate is not an evangelical count",
-          "summary": "Pew's 69.5% Christian estimate includes multiple Christian traditions and offers no separate evangelical share. It therefore cannot establish the size of evangelical churches or the number of people attending worship.",
-          "prayerFocus": "Pray for churches to welcome people honestly and serve their communities with humility.",
+          "title": "Protestant service alongside neighbours",
+          "summary": "Diaconía España describes Protestant social programmes supporting asylum seekers, social inclusion, people facing exploitation and households in emergencies.",
+          "prayerFocus": "Pray for church-linked teams to offer dependable, impartial support and protect each person's rights, choices and dignity.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2020,
-          "sources": [{ "sourceId": "pew-religion-composition-2020-r31-32", "locator": "Country table group definitions and Spain (2020) Christian row" }]
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-es-diaconia",
+              "locator": "Undated institutional identity: Protestant social organisation originating with FEREDE; projects for asylum, integration, anti-trafficking and social emergency."
+            }
+          ]
         },
         {
           "id": "spain-church-2",
           "category": "church",
-          "title": "Incident monitoring should not be mistaken for church vitality",
-          "summary": "OIDAC's Spain count records incidents affecting Christians and religious sites; it does not measure congregational growth, attendance or the experience of every church. Its month-by-month coverage is a limited but dated rights indicator.",
-          "prayerFocus": "Pray for people harmed by hostility and for churches to support those affected.",
+          "title": "Scripture in Catalan Sign Language",
+          "summary": "On 14 December 2026, Sociedad Bíblica de España reported the completed Catalan Sign Language New Testament available through a free mobile app after collaboration among Christian organisations.",
+          "prayerFocus": "Pray for Deaf signers to shape how churches use this resource and for accessible discipleship that respects the distinct languages of Deaf communities.",
           "scope": "place",
-          "eventDate": "2026-11-30",
-          "referenceYear": null,
-          "sources": [{ "sourceId": "oidac-spain-november-2026", "locator": "November 2026 incident-count scope and categories" }]
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-es-sign",
+              "locator": "El Nuevo Testamento en una aplicación gratuita and preceding collaboration account: completed LSC New Testament available in free iOS/Android app. Event date itself not stated."
+            }
+          ]
+        },
+        {
+          "id": "spain-church-3",
+          "category": "church",
+          "title": "Pastoral care that confronts abuse",
+          "summary": "A 24 November 2026 seminar at Sociedad Bíblica's Madrid headquarters addressed recognising violence against women, responsible pastoral support and rejecting the misuse of Bible texts to excuse abuse.",
+          "prayerFocus": "Pray for church leaders to act on this training, listen safely to people harmed by abuse and use appropriate professional and safeguarding support.",
+          "scope": "place",
+          "eventDate": "2026-11-24",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-es-safeguarding",
+              "locator": "Opening dates Madrid seminar to 24 November; Detectar, prevenir y acompañar desde la iglesia: recognising abuse, rejecting misuse of Bible texts, responsible pastoral protocols. Survivor testimony excluded."
+            }
+          ]
         }
       ],
       "recent": {
         "status": "found",
         "note": "OIDAC's November 2026 monitoring lists three Spain incidents; this is not a countrywide church-condition survey."
+      },
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
       },
       "reviewedOn": "2026-12-10"
     },
@@ -429,8 +677,14 @@
       "context": {
         "summary": "Madrid is Spain's largest UN-defined urban centre, estimated at 5.58 million residents in 2025. The Paseo del Prado and Buen Retiro cultural landscape occupies the city's urban heart and includes public parks, avenues and monumental fountains. Spain-wide religious estimates shown here are country context.",
         "sources": [
-          { "sourceId": "un-wup-f21-r31-32", "locator": "Sheet \"Data\", ISO3 ESP, Madrid row, 2025 population column" },
-          { "sourceId": "madrid-landscape-light-unesco", "locator": "Property description; location at Madrid's urban heart" }
+          {
+            "sourceId": "un-wup-f21-r31-32",
+            "locator": "Sheet \"Data\", ISO3 ESP, Madrid row, 2025 population column"
+          },
+          {
+            "sourceId": "madrid-landscape-light-unesco",
+            "locator": "Property description; location at Madrid's urban heart"
+          }
         ]
       },
       "measures": [
@@ -447,7 +701,12 @@
           "geography": "Country context: Spain (national)",
           "scope": "country-context",
           "year": 2020,
-          "sources": [{ "sourceId": "pew-religion-composition-2020-r31-32", "locator": "Country table, Spain (2020), Christians column" }],
+          "sources": [
+            {
+              "sourceId": "pew-religion-composition-2020-r31-32",
+              "locator": "Country table, Spain (2020), Christians column"
+            }
+          ],
           "uncertainty": "Rounded national model; no city-level religious share inferred.",
           "note": null,
           "derivation": null
@@ -464,8 +723,14 @@
           "eventDate": null,
           "referenceYear": 2025,
           "sources": [
-            { "sourceId": "un-wup-f21-r31-32", "locator": "Sheet \"Data\", ISO3 ESP, Madrid row, 2025 population column" },
-            { "sourceId": "madrid-landscape-light-unesco", "locator": "Property description and listed cultural landscape" }
+            {
+              "sourceId": "un-wup-f21-r31-32",
+              "locator": "Sheet \"Data\", ISO3 ESP, Madrid row, 2025 population column"
+            },
+            {
+              "sourceId": "madrid-landscape-light-unesco",
+              "locator": "Property description and listed cultural landscape"
+            }
           ]
         },
         {
@@ -477,7 +742,12 @@
           "scope": "place",
           "eventDate": null,
           "referenceYear": null,
-          "sources": [{ "sourceId": "madrid-landscape-light-unesco", "locator": "Property area and description of Paseo del Prado and Buen Retiro" }]
+          "sources": [
+            {
+              "sourceId": "madrid-landscape-light-unesco",
+              "locator": "Property area and description of Paseo del Prado and Buen Retiro"
+            }
+          ]
         },
         {
           "id": "madrid-current-1",
@@ -488,34 +758,69 @@
           "scope": "country-context",
           "eventDate": "2026-11-30",
           "referenceYear": null,
-          "sources": [{ "sourceId": "oidac-spain-november-2026", "locator": "November 2026 report; Spain count and monitoring scope" }]
+          "sources": [
+            {
+              "sourceId": "oidac-spain-november-2026",
+              "locator": "November 2026 report; Spain count and monitoring scope"
+            }
+          ]
         },
         {
           "id": "madrid-church-1",
           "category": "church",
-          "title": "National affiliation estimates do not describe Madrid churches",
-          "summary": "Pew's 2020 estimate of 69.5% Christian covers Spain as a whole. It does not give Madrid-specific membership, attendance or evangelical figures, so the national estimate is shown only as context.",
-          "prayerFocus": "Pray for local churches to serve people across Madrid's varied neighbourhoods.",
+          "title": "Protestant service alongside neighbours",
+          "summary": "Diaconía España describes Protestant social programmes supporting asylum seekers, social inclusion, people facing exploitation and households in emergencies.",
+          "prayerFocus": "Pray for church-linked teams to offer dependable, impartial support and protect each person's rights, choices and dignity.",
           "scope": "country-context",
           "eventDate": null,
-          "referenceYear": 2020,
-          "sources": [{ "sourceId": "pew-religion-composition-2020-r31-32", "locator": "Country table, Spain (2020), Christians column; country scope" }]
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-es-diaconia",
+              "locator": "Undated institutional identity: Protestant social organisation originating with FEREDE; projects for asylum, integration, anti-trafficking and social emergency."
+            }
+          ]
         },
         {
           "id": "madrid-church-2",
           "category": "church",
-          "title": "Incident monitoring is not a measure of local church life",
-          "summary": "The November incident count does not identify Madrid or measure worship attendance, congregation size or the experience of all faith communities. It is retained as a dated country-level rights signal with those limits visible.",
-          "prayerFocus": "Pray for people affected by hostility and for fair protection of peaceful worship.",
+          "title": "Scripture in Catalan Sign Language",
+          "summary": "On 14 December 2026, Sociedad Bíblica de España reported the completed Catalan Sign Language New Testament available through a free mobile app after collaboration among Christian organisations.",
+          "prayerFocus": "Pray for Deaf signers to shape how churches use this resource and for accessible discipleship that respects the distinct languages of Deaf communities.",
           "scope": "country-context",
-          "eventDate": "2026-11-30",
-          "referenceYear": null,
-          "sources": [{ "sourceId": "oidac-spain-november-2026", "locator": "November 2026 Spain count and report scope" }]
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-es-sign",
+              "locator": "El Nuevo Testamento en una aplicación gratuita and preceding collaboration account: completed LSC New Testament available in free iOS/Android app. Event date itself not stated."
+            }
+          ]
+        },
+        {
+          "id": "madrid-church-3",
+          "category": "church",
+          "title": "Pastoral care that confronts abuse",
+          "summary": "A 24 November 2026 seminar at Sociedad Bíblica's Madrid headquarters addressed recognising violence against women, responsible pastoral support and rejecting the misuse of Bible texts to excuse abuse.",
+          "prayerFocus": "Pray for church leaders to act on this training, listen safely to people harmed by abuse and use appropriate professional and safeguarding support.",
+          "scope": "place",
+          "eventDate": "2026-11-24",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-es-safeguarding",
+              "locator": "Opening dates Madrid seminar to 24 November; Detectar, prevenir y acompañar desde la iglesia: recognising abuse, rejecting misuse of Bible texts, responsible pastoral protocols. Survivor testimony excluded."
+            }
+          ]
         }
       ],
       "recent": {
         "status": "found",
         "note": "The recent OIDAC report includes a Spain-wide count only; no Madrid-specific incident total is cited."
+      },
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
       },
       "reviewedOn": "2026-12-10"
     }

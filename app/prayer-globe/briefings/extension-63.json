@@ -36,26 +36,31 @@
       "license": "CC-BY-SA IGO 3.0"
     },
     {
-      "id": "zambia-constitutional-amendment-2016",
-      "title": "Constitution of Zambia (Amendment) Act, 2016, No. 2 of 2016",
-      "publisher": "National Assembly of Zambia",
-      "url": "https://www.parliament.gov.zm/sites/default/files/documents/acts/Constitution%20of%20Zambia%20%20(Amendment),%202016-Act%20No.%202.pdf",
-      "published": null,
-      "kind": "reference"
+      "id": "zambia-bsz-work-research",
+      "title": "What we do",
+      "publisher": "Bible Society of Zambia",
+      "url": "https://biblesociety-zambia.org/whatwedo/",
+      "published": "2020-04-16",
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
     },
     {
-      "id": "zambia-msiska-duncan-church-unity",
-      "title": "Emerging ecumenical church polity, 1965–2010: lessons from efforts at church unity in Zambia",
-      "publisher": "Studia Historiae Ecclesiasticae, via University of Pretoria",
-      "url": "https://repository.up.ac.za/items/8b931be0-acd4-4cf4-9865-0af6c09676a1/full",
-      "published": "2020",
-      "kind": "reference",
-      "license": "CC BY-SA 4.0"
+      "id": "zambia-bsz-care-research",
+      "title": "Where Is The Good Samaritan Today?",
+      "publisher": "Bible Society of Zambia",
+      "url": "https://biblesociety-zambia.org/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
     }
   ],
   "profiles": [
     {
       "placeId": "zambia",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      },
       "context": {
         "summary": "The UN estimates about 21.91 million residents in Zambia in mid-2025. Lusaka is its largest urban centre in the UN revision, followed by Kitwe.",
         "sources": [
@@ -157,30 +162,43 @@
         {
           "id": "zambia-constitution-faith-2016",
           "category": "church",
-          "title": "Zambia's 2016 constitutional amendment recognized religious diversity",
-          "summary": "The preamble names Zambia a Christian nation while affirming freedom of conscience, belief and religion. It also recognizes the country's multi-religious character.",
-          "prayerFocus": "Pray for neighbours of different faiths to enjoy freedom of conscience and treat one another with respect.",
+          "title": "Bible translation involves churches and language communities",
+          "summary": "In a work page first published in 2020, the Bible Society of Zambia describes translation partnerships with local churches, language communities and other Bible agencies. Its project totals are not used as current statistics.",
+          "prayerFocus": "Churches and language communities in these partnerships to listen carefully to one another, review translations responsibly and help congregations understand what they read.",
           "scope": "place",
-          "referenceYear": 2016,
+          "referenceYear": 2020,
           "sources": [
             {
-              "sourceId": "zambia-constitutional-amendment-2016",
-              "locator": "Preamble (as substituted by s. 2), declarations on religion and diversity"
+              "sourceId": "zambia-bsz-work-research",
+              "locator": "Bible Translation, first paragraph: partnership with Zambian local churches and target language communities; page metadata published 16 April 2020, modified 29 October 2021"
             }
           ]
         },
         {
           "id": "zambia-church-unity-study-2020",
           "category": "church",
-          "title": "Researchers compared how three church traditions approached unity in Zambia",
-          "summary": "Godfrey Msiska and Graham Duncan studied church rules and records from the United Church of Zambia, the Anglican Church in Zambia and the Uniting Presbyterian Church in Southern Africa. Their 2020 article examines efforts between 1965 and 2010.",
-          "prayerFocus": "Pray for congregations from different traditions to learn from and support one another.",
+          "title": "Print, audio and Braille address different readers",
+          "summary": "The society's work page, first published in 2020, describes print, audio and Braille Scripture and distribution through churches, bookshops and vendors. This institutional description does not measure how many Zambians have access.",
+          "prayerFocus": "Accessible editions to reach readers and listeners who need them; church teachers to include Braille and audio users in Bible study rather than treating access as print alone.",
           "scope": "place",
-          "referenceYear": 2020,
           "sources": [
             {
-              "sourceId": "zambia-msiska-duncan-church-unity",
-              "locator": "dc.description.abstract and dc.date.issued"
+              "sourceId": "zambia-bsz-work-research",
+              "locator": "Publication and Distribution sections; print, audio, Braille and distribution channels"
+            }
+          ]
+        },
+        {
+          "id": "zambia-church-priority-2026",
+          "category": "church",
+          "title": "A Bible ministry calls for care without exclusion",
+          "summary": "In its undated Good Samaritan message, the Bible Society calls Christians to support people affected by HIV and AIDS and to include disabled people. This states a ministry commitment, not an evaluated national result.",
+          "prayerFocus": "Congregations responding to that call to offer practical companionship, challenge stigma and make disabled neighbours participants in church life and service.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "zambia-bsz-care-research",
+              "locator": "Where Is The Good Samaritan Today?; inclusion and advocacy for people affected by HIV/AIDS and disabled people"
             }
           ]
         }
@@ -189,6 +207,10 @@
     },
     {
       "placeId": "lusaka",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      },
       "context": {
         "summary": "The UN estimates about 3.51 million residents in the Lusaka urban centre in mid-2025. The district and province figures below describe different boundaries.",
         "sources": [
@@ -278,30 +300,43 @@
         {
           "id": "lusaka-freedom-of-conscience-context",
           "category": "church",
-          "title": "Zambia's 2016 constitutional text addressed freedom of conscience",
-          "summary": "Its amended preamble affirms freedom of conscience, belief and religion. This is historical national context for Lusaka, not evidence of local practice or enforcement.",
-          "prayerFocus": "Pray for freedom of conscience and cooperation among congregations and neighbours in Lusaka.",
+          "title": "Bible translation involves churches and language communities",
+          "summary": "National context; this source does not establish city activity. In a work page first published in 2020, the Bible Society of Zambia describes translation partnerships with local churches, language communities and other Bible agencies. Its project totals are not used as current statistics.",
+          "prayerFocus": "Churches and language communities in these partnerships to listen carefully to one another, review translations responsibly and help congregations understand what they read.",
           "scope": "country-context",
-          "referenceYear": 2016,
+          "referenceYear": 2020,
           "sources": [
             {
-              "sourceId": "zambia-constitutional-amendment-2016",
-              "locator": "Preamble (as substituted by s. 2), declaration on freedom of conscience, belief and religion"
+              "sourceId": "zambia-bsz-work-research",
+              "locator": "Bible Translation, first paragraph: partnership with Zambian local churches and target language communities; page metadata published 16 April 2020, modified 29 October 2021"
             }
           ]
         },
         {
           "id": "lusaka-province-denominational-census",
           "category": "church",
-          "title": "The 2022 census distinguished Christian denominations in Lusaka Province",
-          "summary": "The provincial table reports Catholic, Seventh-day Adventist and United Church of Zambia affiliation separately. These are province-wide census categories, not a breakdown for the UN Lusaka urban centre.",
-          "prayerFocus": "Pray for churches from different traditions to serve their neighbours together.",
-          "scope": "place",
-          "referenceYear": 2022,
+          "title": "Print, audio and Braille address different readers",
+          "summary": "National context; this source does not establish city activity. The society's work page, first published in 2020, describes print, audio and Braille Scripture and distribution through churches, bookshops and vendors. This institutional description does not measure how many Zambians have access.",
+          "prayerFocus": "Accessible editions to reach readers and listeners who need them; church teachers to include Braille and audio users in Bible study rather than treating access as print alone.",
+          "scope": "country-context",
           "sources": [
             {
-              "sourceId": "zambia-statistics-census-religion-2022",
-              "locator": "PDF p. 31 (printed p. 26), Table B.6, Lusaka Province column"
+              "sourceId": "zambia-bsz-work-research",
+              "locator": "Publication and Distribution sections; print, audio, Braille and distribution channels"
+            }
+          ]
+        },
+        {
+          "id": "lusaka-church-priority-2026",
+          "category": "church",
+          "title": "A Bible ministry calls for care without exclusion",
+          "summary": "National context; this source does not establish city activity. In its undated Good Samaritan message, the Bible Society calls Christians to support people affected by HIV and AIDS and to include disabled people. This states a ministry commitment, not an evaluated national result.",
+          "prayerFocus": "Congregations responding to that call to offer practical companionship, challenge stigma and make disabled neighbours participants in church life and service.",
+          "scope": "country-context",
+          "sources": [
+            {
+              "sourceId": "zambia-bsz-care-research",
+              "locator": "Where Is The Good Samaritan Today?; inclusion and advocacy for people affected by HIV/AIDS and disabled people"
             }
           ]
         }

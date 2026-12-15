@@ -36,30 +36,6 @@
       "kind": "official-statistics"
     },
     {
-      "id": "rwanda-constitution-2023",
-      "title": "Constitution of the Republic of Rwanda",
-      "publisher": "Republic of Rwanda, Parliament of Rwanda",
-      "url": "https://www.parliament.gov.rw/fileadmin/user_upload/The_Constitution_of_the_Republic_of_Rwanda.pdf",
-      "published": null,
-      "kind": "reference"
-    },
-    {
-      "id": "rwanda-ruor-catholic-mission-history",
-      "title": "L'Église catholique missionnaire et les débuts de la crise ethnique au Rwanda, 1900–1973",
-      "publisher": "Aimable Ruzindana, University of Ottawa repository",
-      "url": "https://ruor.uottawa.ca/items/a6d9dff8-c58f-4e60-aaf2-cb3e3fb29baa/full",
-      "published": "2003",
-      "kind": "academic"
-    },
-    {
-      "id": "rwanda-cantrell-anglican-history",
-      "title": "Revival and Reconciliation: The Anglican Church and the Politics of Rwanda",
-      "publisher": "Phillip A. Cantrell II, University of Wisconsin Press",
-      "url": "https://uwpress.wisc.edu/Books/R/Revival-and-Reconciliation",
-      "published": "2022-01",
-      "kind": "academic"
-    },
-    {
       "id": "kigali-nisr-census-2022",
       "title": "Population size and population characteristics",
       "publisher": "National Institute of Statistics of Rwanda",
@@ -74,11 +50,42 @@
       "url": "https://www.worldbank.org/en/news/feature/2026/01/27/the-wetland-advantage-nature-based-solutions-power-rwanda-s-urban-future",
       "published": "2026-01-27",
       "kind": "reference"
+    },
+    {
+      "id": "rwanda-bsr-youth-kigali-2026-research",
+      "title": "Bible Societies Across Africa Gather in Kigali to Shape the Future of Youth Bible Engagement",
+      "publisher": "Bible Society of Rwanda",
+      "url": "https://biblesociety-rwanda.org/bible-societies-across-africa-gather-in-kigali-to-shape-the-future-of-youth-bible-engagement/",
+      "published": "2026-11-06",
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
+    },
+    {
+      "id": "rwanda-bsr-translators-2026-research",
+      "title": "BSR Equips Bible Translators through Paratext Application Training",
+      "publisher": "Bible Society of Rwanda",
+      "url": "https://biblesociety-rwanda.org/bsr-equips-bible-translators-through-paratext-application-training/",
+      "published": "2026-09-04",
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
+    },
+    {
+      "id": "rwanda-bsr-remembrance-2026-research",
+      "title": "BSR-Kwibuka ku nshuro ya 32 Jenoside yakorewe Abatutsi",
+      "publisher": "Bible Society of Rwanda",
+      "url": "https://biblesociety-rwanda.org/bsr-kwibuka-ku-nshuro-ya-32-jenoside-yakorewe-abatutsi/",
+      "published": "2026-05-02",
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
     }
   ],
   "profiles": [
     {
       "placeId": "rwanda",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      },
       "context": {
         "summary": "The UN estimates about 14.57 million residents in Rwanda in mid-2025. Kigali is its largest urban centre.",
         "sources": [
@@ -185,29 +192,45 @@
         {
           "id": "rwanda-freedom-of-conscience-2023",
           "category": "church",
-          "title": "Rwanda's 2023 constitution guarantees freedom of conscience and religion",
-          "summary": "Article 37 also names freedom of worship, including its public expression, in accordance with the law. This describes the written guarantee, not how it is enforced.",
-          "prayerFocus": "Pray for freedom of conscience and respect among people of different faiths.",
+          "title": "Kigali conference argued young people should help shape youth ministry",
+          "summary": "The Bible Society of Rwanda's November 2026 account of an African Bible Societies gathering in Kigali says delegates stressed that young people should help design programmes, named declining mentorship among challenges and reviewed digital Scripture platforms. This regional meeting was not a survey of Rwandan youth.",
+          "prayerFocus": "Church and Bible-ministry leaders taking up this approach to listen to young people, share responsibility and connect digital resources with trusted relationships and thoughtful Scripture discussion.",
           "scope": "place",
-          "referenceYear": 2023,
+          "referenceYear": 2026,
           "sources": [
             {
-              "sourceId": "rwanda-constitution-2023",
-              "locator": "Article 37(1), English column"
+              "sourceId": "rwanda-bsr-youth-kigali-2026-research",
+              "locator": "Opening description of Kigali gathering; paragraphs on young people as co-creators, mentorship and digital engagement"
             }
           ]
         },
         {
           "id": "rwanda-anglican-church-history",
           "category": "church",
-          "title": "A study traces the Anglican Church's role in Rwanda's history",
-          "summary": "Phillip A. Cantrell II examines the Ruanda Mission during colonial rule and looks at the Anglican Church again in the period after the 1994 genocide.",
-          "prayerFocus": "Pray for churches to face difficult parts of their history and support people working toward reconciliation.",
+          "title": "Several church traditions joined translation-software training",
+          "summary": "The society reports four days of Kigali Paratext training ending at its headquarters on 3 September 2026, involving translators from several churches and institutions. The aim was stronger drafting, review and checking, not a finished new Bible.",
+          "prayerFocus": "Participating translators to combine technical skill with careful interpretation, constructive cross-church review and attention to the people who will read their work.",
           "scope": "place",
+          "referenceYear": 2026,
           "sources": [
             {
-              "sourceId": "rwanda-cantrell-anglican-history",
-              "locator": "Publisher description and table of contents, chapters 2 and 5"
+              "sourceId": "rwanda-bsr-translators-2026-research",
+              "locator": "Opening dates/location: first three days at a Kigali hotel, final day at headquarters; participant list; drafting, editing, reviewing and checking paragraphs"
+            }
+          ]
+        },
+        {
+          "id": "rwanda-church-priority-2026",
+          "category": "church",
+          "title": "Remembrance includes the Bible Society's own losses",
+          "summary": "In a Kinyarwanda report, the society describes its April 2026 remembrance of staff and board members killed in the 1994 genocide against the Tutsi. The account includes bereaved families, church representatives and calls to reject division.",
+          "prayerFocus": "Church communities sharing in remembrance to listen to survivors without exploiting their stories, face truth honestly and practise solidarity that resists renewed hatred.",
+          "scope": "place",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "rwanda-bsr-remembrance-2026-research",
+              "locator": "Opening paragraphs on 30 April remembrance and annual commemoration; paragraph beginning Abahanzi n’amakorari on unity and Ibuka representative's message"
             }
           ]
         }
@@ -216,6 +239,10 @@
     },
     {
       "placeId": "kigali",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      },
       "context": {
         "summary": "The UN estimates about 1.48 million residents in Kigali's mid-2025 urban centre. The City of Kigali is a separate administrative geography with three districts.",
         "sources": [
@@ -318,29 +345,45 @@
         {
           "id": "kigali-freedom-of-worship-context",
           "category": "church",
-          "title": "Rwanda's 2023 constitution addresses public worship",
-          "summary": "The national text includes public expression within freedom of worship, in accordance with the law. This is legal context for Kigali, not evidence about enforcement.",
-          "prayerFocus": "Pray for people in Kigali to exercise freedom of conscience and worship.",
-          "scope": "country-context",
-          "referenceYear": 2023,
+          "title": "Kigali conference argued young people should help shape youth ministry",
+          "summary": "The Bible Society of Rwanda's November 2026 account of an African Bible Societies gathering in Kigali says delegates stressed that young people should help design programmes, named declining mentorship among challenges and reviewed digital Scripture platforms. This regional meeting was not a survey of Rwandan youth.",
+          "prayerFocus": "Church and Bible-ministry leaders taking up this approach to listen to young people, share responsibility and connect digital resources with trusted relationships and thoughtful Scripture discussion.",
+          "scope": "place",
+          "referenceYear": 2026,
           "sources": [
             {
-              "sourceId": "rwanda-constitution-2023",
-              "locator": "Article 37(1), English column, wording on public expression"
+              "sourceId": "rwanda-bsr-youth-kigali-2026-research",
+              "locator": "Opening description of Kigali gathering; paragraphs on young people as co-creators, mentorship and digital engagement"
             }
           ]
         },
         {
           "id": "kigali-rwanda-catholic-mission-history-context",
           "category": "church",
-          "title": "A study traces Rwanda's Catholic missionary church from 1900 to 1973",
-          "summary": "Aimable Ruzindana's historical study follows the missionary institution from its beginnings to the emergence of a Rwandan church hierarchy. It is national history rather than a description of churches in Kigali today.",
-          "prayerFocus": "Pray for churches to learn honestly from their history and support local leadership.",
-          "scope": "country-context",
+          "title": "Several church traditions joined translation-software training",
+          "summary": "The society reports four days of Kigali Paratext training ending at its headquarters on 3 September 2026, involving translators from several churches and institutions. The aim was stronger drafting, review and checking, not a finished new Bible.",
+          "prayerFocus": "Participating translators to combine technical skill with careful interpretation, constructive cross-church review and attention to the people who will read their work.",
+          "scope": "place",
+          "referenceYear": 2026,
           "sources": [
             {
-              "sourceId": "rwanda-ruor-catholic-mission-history",
-              "locator": "Repository field dc.description.abstract, sentence on the study's 1900–1973 scope"
+              "sourceId": "rwanda-bsr-translators-2026-research",
+              "locator": "Opening dates/location: first three days at a Kigali hotel, final day at headquarters; participant list; drafting, editing, reviewing and checking paragraphs"
+            }
+          ]
+        },
+        {
+          "id": "kigali-church-priority-2026",
+          "category": "church",
+          "title": "Remembrance includes the Bible Society's own losses",
+          "summary": "In a Kinyarwanda report, the society describes its April 2026 remembrance of staff and board members killed in the 1994 genocide against the Tutsi. The account includes bereaved families, church representatives and calls to reject division.",
+          "prayerFocus": "Church communities sharing in remembrance to listen to survivors without exploiting their stories, face truth honestly and practise solidarity that resists renewed hatred.",
+          "scope": "place",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "rwanda-bsr-remembrance-2026-research",
+              "locator": "Opening paragraphs on 30 April remembrance and annual commemoration; paragraph beginning Abahanzi n’amakorari on unity and Ibuka representative's message"
             }
           ]
         }

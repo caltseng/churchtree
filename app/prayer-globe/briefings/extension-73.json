@@ -20,22 +20,6 @@
       "kind": "reference"
     },
     {
-      "id": "cambodia-constitution-wipo",
-      "title": "Constitution of the Kingdom of Cambodia",
-      "publisher": "Kingdom of Cambodia, via WIPO Lex",
-      "url": "https://www.wipo.int/wipolex/en/text/491134",
-      "published": null,
-      "kind": "reference"
-    },
-    {
-      "id": "cambodia-nurt-christian-history",
-      "title": "Christianity in the Kingdom of the Khmers: The Church and Theology of Cambodia",
-      "publisher": "Nurt SVD (Verbinum), abstract via CEEOL",
-      "url": "https://www.ceeol.com/search/article-detail?id=1442294",
-      "published": "2026",
-      "kind": "academic"
-    },
-    {
       "id": "phnom-penh-usgs-confluence",
       "title": "Hydrographic survey of Chaktomuk, the confluence of the Mekong, Tonlé Sap, and Bassac Rivers near Phnom Penh, Cambodia, 2012",
       "publisher": "U.S. Geological Survey",
@@ -50,11 +34,33 @@
       "url": "https://www2.jica.go.jp/ja/evaluation/pdf/2016_1660370_1_s.pdf",
       "published": null,
       "kind": "reference"
+    },
+    {
+      "id": "cambodia-ppbs-khmer-research",
+      "title": "Programs at PPBS; Theology in Khmer",
+      "publisher": "Phnom Penh Bible School",
+      "url": "https://ppbs.edu.kh/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
+    },
+    {
+      "id": "cambodia-ppbs-extension-research",
+      "title": "Extension Education Program",
+      "publisher": "Phnom Penh Bible School",
+      "url": "https://ppbs.edu.kh/extension-education-program/",
+      "published": "2026-08-22",
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
     }
   ],
   "profiles": [
     {
       "placeId": "cambodia",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      },
       "context": {
         "summary": "The UN estimates about 17.85 million people in Cambodia in mid-2025. Phnom Penh is the country's largest urban centre.",
         "sources": [
@@ -161,28 +167,42 @@
         {
           "id": "cambodia-constitutional-religious-freedom",
           "category": "church",
-          "title": "Cambodia's constitutional text protects religious belief and practice",
-          "summary": "Article 43 guarantees freedom of belief and religious practice subject to protections for other beliefs, public order and security. It also names Buddhism as the state religion.",
-          "prayerFocus": "Pray for mutual respect and freedom of conscience for people of different faiths.",
+          "title": "A Cambodian school teaches theology in Khmer",
+          "summary": "Phnom Penh Bible School describes Khmer-language theological teaching for the Cambodian context and participation across evangelical denominations. Its undated description concerns its own students and staff, not every Cambodian church.",
+          "prayerFocus": "Khmer-speaking teachers and students at PPBS to explain Scripture clearly, develop humble leadership and engage Cambodian questions without importing ready-made answers.",
           "scope": "place",
           "sources": [
             {
-              "sourceId": "cambodia-constitution-wipo",
-              "locator": "Article 43, religious freedom and state religion"
+              "sourceId": "cambodia-ppbs-khmer-research",
+              "locator": "Why choose PPBS: Interdenominational and Theology in Khmer"
             }
           ]
         },
         {
           "id": "cambodia-khmer-translation-work",
           "category": "church",
-          "title": "A study examines translation in Cambodia's Christian history",
-          "summary": "A study in Nurt SVD describes translation into Khmer as a way Christians developed and expressed theological ideas in Cambodia.",
-          "prayerFocus": "Pray for people translating and teaching in the languages their neighbours use.",
+          "title": "Extension courses can be invited into local churches",
+          "summary": "PPBS describes Bible-study extension courses taught at locations convenient for church members, with individual subjects available without taking a full certificate. The courses are explicitly distinct from its campus programmes.",
+          "prayerFocus": "Participating church members and teachers to sustain learning alongside daily responsibilities, with accessible local courses deepening Scripture understanding and discipleship.",
           "scope": "place",
           "sources": [
             {
-              "sourceId": "cambodia-nurt-christian-history",
-              "locator": "Summary/Abstract, sentence on contextual theology and translation"
+              "sourceId": "cambodia-ppbs-extension-research",
+              "locator": "Opening description; note after certificate list; Course Design; Place of Study"
+            }
+          ]
+        },
+        {
+          "id": "cambodia-church-priority-2026",
+          "category": "church",
+          "title": "Training includes children, worship and evangelism",
+          "summary": "The extension curriculum lists teaching children and youth, leading worship and foundations for evangelism among its ministry subjects. These are offered training areas, not evidence of nationwide programme reach.",
+          "prayerFocus": "Teachers using this training to nurture children safely, welcome honest questions and share Christian faith with patience and respect for families and neighbours.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "cambodia-ppbs-extension-research",
+              "locator": "Ministry Subjects: Teaching the Bible, Foundation for Evangelism, Leading Worship, Teaching Children and Youth"
             }
           ]
         }
@@ -191,6 +211,10 @@
     },
     {
       "placeId": "phnom-penh",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      },
       "context": {
         "summary": "The UN estimates about 2.26 million people in Phnom Penh's mid-2025 urban centre. Chaktomuk, the confluence of three waterways, lies near the city.",
         "sources": [
@@ -275,28 +299,42 @@
         {
           "id": "phnom-penh-catholic-rebuilding-context",
           "category": "church",
-          "title": "Catholic rebuilding in Cambodia continued after years of disruption",
-          "summary": "A church history describes the destruction of much of Cambodia's church infrastructure in 1975–1979 and rebuilding after 1990. The account is national, not a count of congregations in Phnom Penh.",
-          "prayerFocus": "Pray for patience and support for churches rebuilding after disruption.",
-          "scope": "country-context",
+          "title": "A Cambodian school teaches theology in Khmer",
+          "summary": "Phnom Penh Bible School describes Khmer-language theological teaching for the Cambodian context and participation across evangelical denominations. Its undated description concerns its own students and staff, not every Cambodian church.",
+          "prayerFocus": "Khmer-speaking teachers and students at PPBS to explain Scripture clearly, develop humble leadership and engage Cambodian questions without importing ready-made answers.",
+          "scope": "place",
           "sources": [
             {
-              "sourceId": "cambodia-nurt-christian-history",
-              "locator": "Summary/Abstract, sentence on church institutions in 1975–1979 and rebuilding after 1990"
+              "sourceId": "cambodia-ppbs-khmer-research",
+              "locator": "Why choose PPBS: Interdenominational and Theology in Khmer"
             }
           ]
         },
         {
           "id": "phnom-penh-constitutional-religious-freedom-context",
           "category": "church",
-          "title": "Cambodia's constitution protects freedom of belief and worship",
-          "summary": "Article 43 sets out a national guarantee, subject to protections for other beliefs, public order and security. It does not establish how the guarantee is applied in Phnom Penh.",
-          "prayerFocus": "Pray for neighbours to respect one another's freedom of conscience.",
+          "title": "Phnom Penh's Bible school offers full-time and evening study",
+          "summary": "PPBS lists full-time degree programmes and evening study alongside its extension work. Its model offers different routes into theological learning, without establishing how accessible those routes are to every city resident.",
+          "prayerFocus": "Students balancing work, family and evening study at PPBS to find supportive teachers and practical opportunities to serve their churches.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "cambodia-ppbs-khmer-research",
+              "locator": "Programs at PPBS: Full-time Associates and Bachelor programs; Evening Courses; Extension Education"
+            }
+          ]
+        },
+        {
+          "id": "phnom-penh-church-priority-2026",
+          "category": "church",
+          "title": "Training includes children, worship and evangelism",
+          "summary": "National context; this source does not establish city activity. The extension curriculum lists teaching children and youth, leading worship and foundations for evangelism among its ministry subjects. These are offered training areas, not evidence of nationwide programme reach.",
+          "prayerFocus": "Teachers using this training to nurture children safely, welcome honest questions and share Christian faith with patience and respect for families and neighbours.",
           "scope": "country-context",
           "sources": [
             {
-              "sourceId": "cambodia-constitution-wipo",
-              "locator": "Article 43, freedom of belief and religious practice"
+              "sourceId": "cambodia-ppbs-extension-research",
+              "locator": "Ministry Subjects: Teaching the Bible, Foundation for Evangelism, Leading Worship, Teaching Children and Youth"
             }
           ]
         }

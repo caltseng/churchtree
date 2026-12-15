@@ -44,36 +44,31 @@
       "kind": "reference"
     },
     {
-      "id": "sri-lanka-constitutional-religion-provisions",
-      "title": "The Constitution of the Democratic Socialist Republic of Sri Lanka",
-      "publisher": "Sri Lanka, via WIPO Lex",
-      "url": "https://www.wipo.int/wipolex/en/text/186851",
+      "id": "r60-colombo-multilingual-formation",
+      "title": "Welcome to CTS",
+      "publisher": "Colombo Theological Seminary",
+      "url": "https://cts.lk/",
       "published": null,
-      "kind": "reference"
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
     },
     {
-      "id": "ceylon-britannica-1911",
-      "title": "Ceylon, Encyclopædia Britannica (11th edition)",
-      "publisher": "Encyclopædia Britannica, transcribed by Wikisource",
-      "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Ceylon",
+      "id": "r60-ceylon-interchurch-scripture",
+      "title": "About Us",
+      "publisher": "Ceylon Bible Society",
+      "url": "https://shop.ceylonbiblesociety.org/about-us/",
       "published": null,
-      "kind": "reference"
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
     },
     {
-      "id": "colombo-britannica-1911",
-      "title": "Colombo, Encyclopædia Britannica (11th edition)",
-      "publisher": "Encyclopædia Britannica, transcribed by Wikisource",
-      "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Colombo",
+      "id": "r60-colombo-childrens-ministry-formation",
+      "title": "Certificate in Christian Studies: Children’s Ministry",
+      "publisher": "Colombo Theological Seminary",
+      "url": "https://cts.lk/certificate-in-christian-studies-childrens-ministry/",
       "published": null,
-      "kind": "reference"
-    },
-    {
-      "id": "ceylon-harvard-mission-history-1823",
-      "title": "A narrative of the establishment and progress of the missions to Ceylon and India",
-      "publisher": "W. M. Harvard, digitized by the Internet Archive",
-      "url": "https://archive.org/details/anarrativeestab00harvgoog",
-      "published": null,
-      "kind": "reference"
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
     }
   ],
   "profiles": [
@@ -180,34 +175,55 @@
         {
           "id": "sri-lanka-constitutional-religious-freedom",
           "category": "church",
-          "title": "Sri Lanka's constitutional text protects freedom of religion",
-          "summary": "Article 9 gives Buddhism the foremost place while explicitly preserving the religious rights set out in Articles 10 and 14(1)(e). The text describes legal guarantees, not how they are enforced.",
-          "prayerFocus": "Pray for people of every faith to be able to worship freely and treat one another with respect.",
+          "title": "Christian formation works across three teaching languages",
+          "summary": "Colombo Theological Seminary describes Bible education in English, Sinhala and Tamil for people from different church backgrounds, with service in churches and workplaces as an aim. This is one institution's undated account, not evidence of equal training access across Sri Lanka.",
+          "prayerFocus": "Pray for students and teachers working across Sinhala, Tamil and English to learn from one another and connect biblical understanding with trustworthy service.",
           "scope": "place",
           "sources": [
             {
-              "sourceId": "sri-lanka-constitutional-religion-provisions",
-              "locator": "Chapters II–III, Articles 9, 10 and 14(1)(e)"
+              "sourceId": "r60-colombo-multilingual-formation",
+              "locator": "Welcome To CTS, Colombo location, English/Sinhala/Tamil education, all backgrounds and denominations; CTS Programmes"
             }
           ]
         },
         {
           "id": "sri-lanka-wesleyan-mission-account-1823",
           "category": "church",
-          "title": "An 1823 account recorded early Wesleyan missions in Ceylon",
-          "summary": "W. M. Harvard published an account of missions to Ceylon and India organized under the Wesleyan Methodist Conference. It is an account from that tradition, not a survey of Christianity across the island.",
-          "prayerFocus": "Pray for churches to learn from their histories and serve their neighbours well.",
+          "title": "Interchurch Scripture work has a shared-language history",
+          "summary": "The Ceylon Bible Society describes serving Catholic, National Christian Council and other churches. Its institutional history records a common-language Sinhala New Testament in 1973 and Bible in 1982; these dated milestones do not establish current revision or distribution status.",
+          "prayerFocus": "Pray for churches to build on shared Scripture work with careful teaching and respect across traditions, helping people understand rather than merely possess a Bible.",
           "scope": "place",
-          "referenceYear": 1823,
           "sources": [
             {
-              "sourceId": "ceylon-harvard-mission-history-1823",
-              "locator": "Catalogue title, author and publication year"
+              "sourceId": "r60-ceylon-interchurch-scripture",
+              "locator": "Opening institutional description, service to Catholic, National Christian Council and other churches; Our Mission"
+            },
+            {
+              "sourceId": "r60-ceylon-interchurch-scripture",
+              "locator": "TRANSLATIONS, 1973 common-language Sinhala New Testament, 1982 Bible and Catholic authorization"
+            }
+          ]
+        },
+        {
+          "id": "sri-lanka-childrens-ministry-formation",
+          "category": "church",
+          "title": "Children's ministry training includes psychology and relationships",
+          "summary": "Colombo Theological Seminary describes a children's-ministry certificate combining spiritual formation, child psychology and practical relational skills. Its online track is described in Sinhala and Tamil; the undated page does not report enrolment or measured impact.",
+          "prayerFocus": "Pray for adults working with children to develop wise, age-appropriate teaching, healthy boundaries and patient support for families.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "r60-colombo-childrens-ministry-formation",
+              "locator": "Opening programme description and online-track language restriction (Sinhala and Tamil)"
             }
           ]
         }
       ],
-      "reviewedOn": "2026-12-15"
+      "reviewedOn": "2026-12-15",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      }
     },
     {
       "placeId": "colombo-kotte",
@@ -296,35 +312,55 @@
         {
           "id": "colombo-anglican-bishop-1911-record",
           "category": "church",
-          "title": "A 1911 account records an Anglican bishop in Colombo",
-          "summary": "The Encyclopædia Britannica identifies the bishop of Colombo in its account of the former colonial establishment of Anglican and Presbyterian chaplains.",
-          "prayerFocus": "Pray for churches with long histories to serve their neighbours well today.",
+          "title": "A Colombo seminary connects language and Christian formation",
+          "summary": "Colombo Theological Seminary describes Bible education in English, Sinhala and Tamil and welcomes students from different church backgrounds. Its stated purpose includes service in both church and workplace; this is not a citywide measure of training or participation.",
+          "prayerFocus": "Pray for students and mentors to cross language barriers with humility and put biblical learning into honest work and dependable care for neighbours.",
           "scope": "place",
-          "referenceYear": 1911,
           "sources": [
             {
-              "sourceId": "ceylon-britannica-1911",
-              "locator": "Religion, paragraph describing the former ecclesiastical establishment"
+              "sourceId": "r60-colombo-multilingual-formation",
+              "locator": "Welcome To CTS, Colombo location, English/Sinhala/Tamil education, all backgrounds and denominations; CTS Programmes"
             }
           ]
         },
         {
           "id": "colombo-religious-orders-1656-record",
           "category": "church",
-          "title": "Several Catholic religious orders had convents in seventeenth-century Colombo",
-          "summary": "The 1911 Encyclopædia Britannica records convents of five religious orders in the city at the time of the Dutch takeover in 1656. This is historical context, not a list of present-day congregations.",
-          "prayerFocus": "Pray for respectful understanding of the city's different religious histories.",
+          "title": "A local seminary equips children's Christian educators",
+          "summary": "Colombo Theological Seminary's children's-ministry certificate describes spiritual, psychological and practical preparation for working with children. The online track is listed in Sinhala and Tamil, not as an English-language course or a report of city attendance.",
+          "prayerFocus": "Pray for teachers and carers to understand children's development and offer clear, kind Christian teaching with responsible safeguarding.",
           "scope": "place",
-          "referenceYear": 1656,
           "sources": [
             {
-              "sourceId": "colombo-britannica-1911",
-              "locator": "Historical paragraph describing Colombo at the Dutch takeover in 1656"
+              "sourceId": "r60-colombo-childrens-ministry-formation",
+              "locator": "Opening programme description and online-track language restriction (Sinhala and Tamil)"
+            }
+          ]
+        },
+        {
+          "id": "colombo-country-context-interchurch-scripture",
+          "category": "church",
+          "title": "Country context: different churches share Scripture resources",
+          "summary": "The Ceylon Bible Society describes an interchurch resource role and records the 1973/1982 common-language Sinhala translation milestones. This is national institutional history, not a current Colombo–Kotte distribution report.",
+          "prayerFocus": "Pray for congregations in Colombo–Kotte to pair accessible Scripture resources with patient learning and constructive relationships across church traditions.",
+          "scope": "country-context",
+          "sources": [
+            {
+              "sourceId": "r60-ceylon-interchurch-scripture",
+              "locator": "Opening institutional description, service to Catholic, National Christian Council and other churches; Our Mission"
+            },
+            {
+              "sourceId": "r60-ceylon-interchurch-scripture",
+              "locator": "TRANSLATIONS, 1973 common-language Sinhala New Testament, 1982 Bible and Catholic authorization"
             }
           ]
         }
       ],
-      "reviewedOn": "2026-12-15"
+      "reviewedOn": "2026-12-15",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      }
     }
   ]
 }

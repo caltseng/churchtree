@@ -70,8 +70,13 @@
       "title": "上海基督教概况 (Overview of Protestant Christianity in Shanghai)",
       "publisher": "Shanghai Municipal Ethnic and Religious Affairs Bureau",
       "url": "https://mzzj.sh.gov.cn/2021jdj_shjdjgk/20211231/35e3d6a7b9334757b04940952dbdbe0a.html",
-      "published": null,
-      "kind": "official-statistics"
+      "published": "2021-12-31",
+      "kind": "official-statistics",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://mzzj.sh.gov.cn/2021jdj_shjdjgk/20211231/35e3d6a7b9334757b04940952dbdbe0a.html",
+        "basis": "Brief original attributed factual description; no copied expression, translated extracts, Scripture, images or tables reproduced. Copyright remains with publisher; no open licence or endorsement asserted."
+      }
     },
     {
       "id": "shanghai-mzzj-catholic-overview",
@@ -154,14 +159,6 @@
       "kind": "church-or-ministry"
     },
     {
-      "id": "japan-omf-2030-problem",
-      "title": "Facing the 2030 Problem: how the Japanese Church is preparing for the future",
-      "publisher": "OMF International (UK)",
-      "url": "https://omf.org/uk/billions/articles/facing-the-2030-problem-how-the-japanese-church-is-preparing-for-the-future/",
-      "published": "2025-06-19",
-      "kind": "church-or-ministry"
-    },
-    {
       "id": "japan-cbcj-statistics-2024",
       "title": "カトリック教会現勢2024 (Statistics of the Catholic Church in Japan 2024)",
       "publisher": "Catholic Bishops' Conference of Japan",
@@ -208,6 +205,45 @@
       "url": "https://tokyo.catholic.jp/archdiocese/cathedral/",
       "published": null,
       "kind": "church-or-ministry"
+    },
+    {
+      "id": "china-amity-bible-printing",
+      "title": "Amity Printing",
+      "publisher": "Amity Foundation",
+      "url": "https://amityfoundation.org/eng/index.php/what-we-do/project-reports/bible-printing/",
+      "published": "2020-08-04",
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://amityfoundation.org/eng/index.php/what-we-do/project-reports/bible-printing/",
+        "basis": "Brief original attributed factual description; no copied expression, translated extracts, Scripture, images or tables reproduced. Copyright remains with publisher; no open licence or endorsement asserted."
+      }
+    },
+    {
+      "id": "japan-jslbible-deaf-led",
+      "title": "私たちのストーリー",
+      "publisher": "JSL Bible",
+      "url": "https://jslbible.org/jp/our-story/",
+      "published": "2023-04-11",
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://jslbible.org/terms-conditions/",
+        "basis": "Brief original attributed factual description; no copied expression, translated extracts, Scripture, images or tables reproduced. Copyright remains with publisher; no open licence or endorsement asserted."
+      }
+    },
+    {
+      "id": "japan-tuts-education",
+      "title": "Education",
+      "publisher": "Tokyo Union Theological Seminary",
+      "url": "https://www.tuts.ac.jp/english/education/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://www.tuts.ac.jp/english/education/",
+        "basis": "Brief original attributed factual description; no copied expression, translated extracts, Scripture, images or tables reproduced. Copyright remains with publisher; no open licence or endorsement asserted."
+      }
     }
   ],
   "profiles": [
@@ -458,32 +494,48 @@
         {
           "id": "china-church-1",
           "category": "church",
-          "title": "Registered churches steady, clergy thinly spread",
-          "summary": "Official figures cited by Pew put legal Protestant venues at about 60,000 in 2018, little changed from 2009, served by roughly 36,000 registered clergy, while around 6,300 students graduated from official seminaries between 2013 and 2018. Officially registered Catholic venues numbered 6,440 in 2022. Many more Christians gather in unregistered meetings that these statistics do not count.",
-          "prayerFocus": "Pray for pastors and seminary graduates serving very large congregations, and for sound teaching and faithful discipleship in registered and unregistered churches alike.",
+          "title": "Bible printing in Nanjing",
+          "summary": "Amity Foundation's printing profile, last revised in 2021, describes Amity Printing's founding with United Bible Societies in Nanjing in 1986 and its stated mission to serve churches in China and abroad. This is background, not a current measure of production or Bible access.",
+          "prayerFocus": "For those preparing and using Chinese Bibles: accurate production, accessible distribution and congregations that connect reading with patient discipleship.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2018,
+          "referenceYear": null,
           "sources": [
             {
-              "sourceId": "china-pew-2023-christianity",
-              "locator": "Section 'Christian houses of worship' and 'Catholic churches and relations with the Vatican'"
+              "sourceId": "china-amity-bible-printing",
+              "locator": "Amity Printing: first prose paragraph and mission; HTML article:published_time 2020-08-04 and article:modified_time 2021-11-18. Undated annual production totals omitted."
             }
           ]
         },
         {
           "id": "china-church-2",
           "category": "church",
-          "title": "House churches under pressure yet continuing to share faith",
-          "summary": "Open Doors reports a renewed crackdown on house-church activity in late 2025, including coordinated raids on a prominent network, and links it to rules effective September 2025 that restrict religious content online to state-approved channels. It also says rules barring under-18s from church activities hamper youth discipleship, while many Christians continue to share their faith and care for vulnerable members.",
-          "prayerFocus": "Pray for courage, wisdom and protection for house-church leaders, and for creative ways to disciple children and young people under current restrictions.",
+          "title": "Shanghai seminary links regional church leadership",
+          "summary": "Shanghai's religious-affairs bureau describes East China Theological Seminary as jointly established in 1985 by Protestant church councils from Shanghai and four provinces (Shandong, Jiangxi, Zhejiang and Fujian), with Shanghai's councils responsible for its management. This public account concerns registered institutions, not every church.",
+          "prayerFocus": "For East China Seminary's teachers, students and supporting churches: sound biblical formation, mature pastoral character and cooperation across the region.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2025,
+          "referenceYear": null,
           "sources": [
             {
-              "sourceId": "china-opendoors-uk-2026",
-              "locator": "Sections 'How are Christians persecuted in China?' and 'What has changed in China in the past year?'"
+              "sourceId": "shanghai-mzzj-protestant-overview",
+              "locator": "上海基督教概况, third prose paragraph: 1985 establishment by four provinces and Shanghai, and Shanghai councils' management responsibility. Header 2021-12-31; page incorporates 2025 statistics, not republished here."
+            }
+          ]
+        },
+        {
+          "id": "china-church-3",
+          "category": "church",
+          "title": "Church-linked elder care and charitable service",
+          "summary": "The same Shanghai bureau profile identifies an elder-care home and the Tian'ai charitable foundation established by the city's Protestant councils. It documents institutional forms of service, not current beneficiary totals or activity across all Shanghai churches.",
+          "prayerFocus": "For church-linked caregivers and charitable workers in Shanghai: patient care for older neighbors, trustworthy stewardship and service offered with dignity and without coercion.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "shanghai-mzzj-protestant-overview",
+              "locator": "上海基督教概况, final prose paragraph: Protestant councils' 恩光敬老院 and 上海天爱公益基金会; founding dates are background, no current reach inferred."
             }
           ]
         },
@@ -544,7 +596,11 @@
         "status": "found",
         "note": "AP reporting (November 2026) on the 23 October 2026 arrest of a Beijing unregistered-church pastor after a 4 September raid."
       },
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-10",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context uses public institutional examples, not all Chinese churches. Amity's printing account was last revised in 2021; vulnerable church networks are not described."
+      }
     },
     {
       "placeId": "shanghai",
@@ -682,36 +738,48 @@
         {
           "id": "shanghai-church-1",
           "category": "church",
-          "title": "Registered Protestant churches, seminary and elder care",
-          "summary": "Official 2025 statistics list 165 registered Protestant venues, 316 recognized clergy and about 164,000 baptized regular attenders in Shanghai. The city's Protestant councils run East China Theological Seminary, founded in 1985 to train leaders for Shanghai and four neighbouring provinces, as well as an elder-care home opened in 1999 and a charitable foundation set up in 2015.",
-          "prayerFocus": "Pray for seminary students and the 316 registered clergy shepherding large congregations, and for compassionate service to Shanghai's elderly.",
-          "scope": "place",
+          "title": "Bible printing in Nanjing",
+          "summary": "Amity Foundation's printing profile, last revised in 2021, describes Amity Printing's founding with United Bible Societies in Nanjing in 1986 and its stated mission to serve churches in China and abroad. This is background, not a current measure of production or Bible access.",
+          "prayerFocus": "For those preparing and using Chinese Bibles: accurate production, accessible distribution and congregations that connect reading with patient discipleship.",
+          "scope": "country-context",
           "eventDate": null,
-          "referenceYear": 2025,
+          "referenceYear": null,
           "sources": [
             {
-              "sourceId": "shanghai-mzzj-protestant-overview",
-              "locator": "Paragraphs 1-4"
+              "sourceId": "china-amity-bible-printing",
+              "locator": "Amity Printing: first prose paragraph and mission; HTML article:published_time 2020-08-04 and article:modified_time 2021-11-18. Undated annual production totals omitted."
             }
           ]
         },
         {
           "id": "shanghai-church-2",
           "category": "church",
-          "title": "Catholic diocese: 111 venues and a contested bishop transfer",
-          "summary": "Shanghai's registered Catholic Church reported 111 churches and venues, 175 clergy and about 115,800 faithful as of mid-2026. In April 2023 Chinese authorities installed Bishop Joseph Shen Bin in Shanghai without consulting the Vatican, according to the State Department; Pope Francis later recognized the appointment, ending a ten-year vacancy.",
-          "prayerFocus": "Pray for Shanghai's Catholic clergy and faithful, for unity within the diocese, and for wisdom in Church-state relations.",
+          "title": "Shanghai seminary links regional church leadership",
+          "summary": "Shanghai's religious-affairs bureau describes East China Theological Seminary as jointly established in 1985 by Protestant church councils from Shanghai and four provinces (Shandong, Jiangxi, Zhejiang and Fujian), with Shanghai's councils responsible for its management. This public account concerns registered institutions, not every church.",
+          "prayerFocus": "For East China Seminary's teachers, students and supporting churches: sound biblical formation, mature pastoral character and cooperation across the region.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2023,
+          "referenceYear": null,
           "sources": [
             {
-              "sourceId": "shanghai-mzzj-catholic-overview",
-              "locator": "Paragraph 1"
-            },
+              "sourceId": "shanghai-mzzj-protestant-overview",
+              "locator": "上海基督教概况, third prose paragraph: 1985 establishment by four provinces and Shanghai, and Shanghai councils' management responsibility. Header 2021-12-31; page incorporates 2025 statistics, not republished here."
+            }
+          ]
+        },
+        {
+          "id": "shanghai-church-3",
+          "category": "church",
+          "title": "Church-linked elder care and charitable service",
+          "summary": "The same Shanghai bureau profile identifies an elder-care home and the Tian'ai charitable foundation established by the city's Protestant councils. It documents institutional forms of service, not current beneficiary totals or activity across all Shanghai churches.",
+          "prayerFocus": "For church-linked caregivers and charitable workers in Shanghai: patient care for older neighbors, trustworthy stewardship and service offered with dignity and without coercion.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
             {
-              "sourceId": "china-state-irf-2023",
-              "locator": "Section IV / Holy See paragraphs on Bishop Shen Bin's April 4 transfer and July 15 papal appointment"
+              "sourceId": "shanghai-mzzj-protestant-overview",
+              "locator": "上海基督教概况, final prose paragraph: Protestant councils' 恩光敬老院 and 上海天爱公益基金会; founding dates are background, no current reach inferred."
             }
           ]
         },
@@ -776,7 +844,11 @@
         "status": "found",
         "note": "Shanghai Municipal Ethnic and Religious Affairs Bureau reports dated 16 November 2026 on the Protestant councils' forum review and the mainland-Hong Kong seminar held in Shanghai."
       },
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-10",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Shanghai seminary and service evidence is local; Amity's older printing account is labelled country context. Unregistered church networks are not described."
+      }
     },
     {
       "placeId": "japan",
@@ -942,32 +1014,48 @@
         {
           "id": "japan-church-1",
           "category": "church",
-          "title": "Largest Protestant denomination shrinks, but attendance rises",
-          "summary": "The United Church of Christ in Japan reported 1,648 churches and 154,787 members at the end of FY2023, down from 1,660 churches and 158,678 members two years earlier, with serving ministers falling from 1,918 to 1,846. Over the same period average Sunday attendance rose from 35,793 to 38,869, and 874 people were baptized in FY2023.",
-          "prayerFocus": "Give thanks for new baptisms and rising attendance, and pray for small congregations that are losing members and ministers.",
+          "title": "Deaf-led Japanese Sign Language Scripture",
+          "summary": "JSL Bible describes a Deaf-led process combining attention to biblical source texts with natural Japanese Sign Language communication. Its account distinguishes translation, signing and video production; it does not establish that the whole Bible is complete.",
+          "prayerFocus": "For JSL Bible's translators, signers and reviewers: faithful meaning, clear signing and congregations where Deaf people's theological insight shapes shared learning.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2023,
+          "referenceYear": null,
           "sources": [
             {
-              "sourceId": "japan-uccj-statistics",
-              "locator": "Table '2023年度教勢', columns 2021-2023"
+              "sourceId": "japan-jslbible-deaf-led",
+              "locator": "私たちのストーリー: founding vision and translation-process paragraphs, Deaf leadership, source-language meaning, signers and video production."
             }
           ]
         },
         {
           "id": "japan-church-2",
           "category": "church",
-          "title": "Ageing pastors and the '2030 problem'",
-          "summary": "In a 2025 OMF article, Japanese missionary Kenji Kondo estimated that 3,000 to 5,000 churches lack a pastor or have one near retirement, that Protestant Bible colleges supply about 120 new pastors a year, and that more than 100 churches close annually. He and other leaders are urging closer cooperation between churches and fresh outreach in rural areas.",
-          "prayerFocus": "Pray for a new generation of pastors and church leaders in Japan, and for churches to cooperate rather than close.",
+          "title": "Pastoral study with supervised church practice",
+          "summary": "Tokyo Union Theological Seminary's undated education page describes biblical-language study, chapel and supervised field education. Its campus is in Mitaka, outside central Tokyo; the source presents a model of ministerial preparation, not national church outcomes.",
+          "prayerFocus": "For TUTS students and supervising churches: careful interpretation, habits of worship and caring pastoral practice that grows through feedback rather than study alone.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2025,
+          "referenceYear": null,
           "sources": [
             {
-              "sourceId": "japan-omf-2030-problem",
-              "locator": "Sections 'Not enough pastors' and 'God is faithful'"
+              "sourceId": "japan-tuts-education",
+              "locator": "Suburban Location: Mitaka; Liberal Arts Base: biblical languages and supervised field education; Spiritual Training: chapel and local church service."
+            }
+          ]
+        },
+        {
+          "id": "japan-church-3",
+          "category": "church",
+          "title": "Lay learning in the city, continued learning for pastors",
+          "summary": "TUTS describes a lay institute in downtown Tokyo and continuing education for pastors. This connects its academic work with learning beyond residential degree students; the undated page gives no verified current attendance.",
+          "prayerFocus": "For Tokyo lay learners and continuing-education teachers: confidence to ask serious questions, deeper Bible understanding and thoughtful communication with non-Christian neighbors.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "japan-tuts-education",
+              "locator": "Wider Ministry: downtown Tokyo lay institute and continuing education for pastors."
             }
           ]
         },
@@ -1028,7 +1116,11 @@
         "status": "found",
         "note": "Catholic Bishops' Conference of Japan notice (28 October 2026) of Bible Week, 15-22 November 2026."
       },
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-10",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities only; institutional examples are not a national church survey. Undated descriptions do not establish current participation totals."
+      }
     },
     {
       "placeId": "tokyo",
@@ -1131,32 +1223,48 @@
         {
           "id": "tokyo-church-1",
           "category": "church",
-          "title": "UCCJ Tokyo District: 242 churches, about 7,300 in Sunday worship",
-          "summary": "The United Church of Christ in Japan's Tokyo District reported 242 churches and preaching stations, 283 serving ministers and 32,673 members as of March 2024, with average Sunday morning attendance of 7,286. It is the denomination's largest district by membership, though Sunday attendance equals only about one-fifth of enrolled members.",
-          "prayerFocus": "Pray for renewed engagement among Tokyo church members and for ministers serving many small congregations.",
-          "scope": "place",
+          "title": "Deaf-led Japanese Sign Language Scripture",
+          "summary": "JSL Bible describes a Deaf-led process combining attention to biblical source texts with natural Japanese Sign Language communication. Its account distinguishes translation, signing and video production; it does not establish that the whole Bible is complete.",
+          "prayerFocus": "For JSL Bible's translators, signers and reviewers: faithful meaning, clear signing and congregations where Deaf people's theological insight shapes shared learning.",
+          "scope": "country-context",
           "eventDate": null,
-          "referenceYear": 2024,
+          "referenceYear": null,
           "sources": [
             {
-              "sourceId": "japan-uccj-statistics",
-              "locator": "Table '教勢（教区別）一覧 2024年3月31日現在', row 東京"
+              "sourceId": "japan-jslbible-deaf-led",
+              "locator": "私たちのストーリー: founding vision and translation-process paragraphs, Deaf leadership, source-language meaning, signers and video production."
             }
           ]
         },
         {
           "id": "tokyo-church-2",
           "category": "church",
-          "title": "Nearly a quarter of Tokyo's Christian ministers are foreign nationals",
-          "summary": "Government religious statistics for the end of 2024 list 991 Christian-lineage groups in Tokyo Metropolis, including 872 churches, served by 2,893 recognized teachers or ministers, of whom 692 are foreign nationals. Nationally, foreign nationals are about one-tenth of Christian ministers, so Tokyo's churches are markedly international.",
-          "prayerFocus": "Pray for foreign and Japanese ministers serving together in Tokyo, and for congregations reaching both migrants and Japanese neighbours.",
-          "scope": "place",
+          "title": "Pastoral study with supervised church practice",
+          "summary": "Tokyo Union Theological Seminary's undated education page describes biblical-language study, chapel and supervised field education. Its campus is in Mitaka, outside central Tokyo; the source presents a model of ministerial preparation, not national church outcomes.",
+          "prayerFocus": "For TUTS students and supervising churches: careful interpretation, habits of worship and caring pastoral practice that grows through feedback rather than study alone.",
+          "scope": "country-context",
           "eventDate": null,
-          "referenceYear": 2024,
+          "referenceYear": null,
           "sources": [
             {
-              "sourceId": "japan-estat-religion-table2-2025",
-              "locator": "Sheet キリスト教系宗教団体, national total row and row 13 東京 (団体数 and 教師数 incl. 外国人)"
+              "sourceId": "japan-tuts-education",
+              "locator": "Suburban Location: Mitaka; Liberal Arts Base: biblical languages and supervised field education; Spiritual Training: chapel and local church service."
+            }
+          ]
+        },
+        {
+          "id": "tokyo-church-3",
+          "category": "church",
+          "title": "Lay learning in the city, continued learning for pastors",
+          "summary": "TUTS describes a lay institute in downtown Tokyo and continuing education for pastors. This connects its academic work with learning beyond residential degree students; the undated page gives no verified current attendance.",
+          "prayerFocus": "For Tokyo lay learners and continuing-education teachers: confidence to ask serious questions, deeper Bible understanding and thoughtful communication with non-Christian neighbors.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "japan-tuts-education",
+              "locator": "Wider Ministry: downtown Tokyo lay institute and continuing education for pastors."
             }
           ]
         },
@@ -1197,7 +1305,11 @@
         "status": "found",
         "note": "Caritas Tokyo's November 2026 newsletter announcing the 14 November 2026 poverty-support festival; the event itself was announced in advance and its outcome was not independently reported."
       },
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-10",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Tokyo lay education is local evidence; Mitaka's seminary campus and national signed-Scripture work are labelled country context."
+      }
     }
   ],
   "coverage": "China: identity-based survey figures (CGSS 2018, Pew 2020), a belief-based CFPS figure, official Protestant/Catholic counts (via State Dept) and an Open Doors estimate were found; no evangelical or Pentecostal figure exists. Shanghai: only official counts for registered Protestant (2025) and Catholic (2026) believers were found; no city Christian share or evangelical figure. Japan: Pew 2020 estimate, Agency for Cultural Affairs organization-reported adherents and CBCJ Catholic statistics were found; no national Protestant or evangelical totals were accessible. Tokyo: only an organization-location-based government count (not residents) exists; no resident Christian, Protestant or evangelical shares. The China State Council white paper and some China/Japan news pages were unreachable, so figures are attributed via the State Department report or other opened sources."

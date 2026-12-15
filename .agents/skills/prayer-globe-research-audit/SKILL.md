@@ -22,6 +22,27 @@ material; model choice never substitutes for evidence.
 
 ## Scope and evidence
 
+For Christian-content refreshes, also read the
+[research skill](../prayer-globe-research/SKILL.md). Check that discovery read the
+full Operation World country profile and associated calendar **More** themes,
+or recorded an actual access gap, then checked local Christian voices. OW's
+2010/2015 or undated material is not current evidence. Its terms do not authorize
+online republication: verify the independently sourced original synthesis, not
+a copied outline, close paraphrase or imported figures.
+
+Audit substantive church life, discipleship/local leadership, Scripture and
+accessibility, respectful witness and compassionate service, not just field
+presence or institution names. Apply the country-name-swap check. Attribute
+ministry self-reports; one network is not a national sample. On city pages,
+check actual local evidence or visible `country-context` scope. Hold unsafe
+identifying details rather than requiring dangerous local specificity.
+
+Check `christianResearch.researchedOn` and its scope note separately from
+whole-profile dates: reviewing church items must not freshly stamp old statistics,
+news or unrelated records. Verify `accessedOn` against the evidence log and keep
+publication/reference dates distinct. Research registers under
+`app/prayer-globe/research/` are audit inputs, not evidence that a source was read.
+
 1. Record the candidate revision, retrieval date, actual supported as-of dates,
    place IDs, and planned coverage. For publication, verify every new or changed
    claim, statistic, citation, and affected dependent claim in both modes.
