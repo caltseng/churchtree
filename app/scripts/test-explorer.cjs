@@ -554,11 +554,14 @@ browserTest(
     assert(initial.clusters.some((c) => c.title === 'Baptist and Separatist beginnings'));
     const clusterLabels = await page.locator('.time-node.aggregate .time-label').allTextContents();
     assert(clusterLabels.every((title) => /Baptist/.test(title)));
+    const timeline = await page.locator('#graph svg').elementHandle();
     const box = await page.locator('#graph').boundingBox();
     await page.mouse.move(box.x + box.width / 2, box.y + box.height * 0.7);
     await page.mouse.wheel(0, -2000);
     await page.waitForFunction((scale) => CHURCHTREE_TIMELINE.snapshot().scale > scale, initial.scale);
     await timelineIdle(page);
+    assert(await timeline.evaluate((svg) => svg.isConnected), 'Switching views does not redraw during the first zoom');
+    await timeline.dispose();
     const zoomed = await page.evaluate(() => CHURCHTREE_TIMELINE.snapshot());
     assert(zoomed.scale > initial.scale);
     assert(zoomed.clusters.length > initial.clusters.length, 'Zoom must disclose additional nodes');

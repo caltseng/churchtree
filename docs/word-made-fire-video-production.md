@@ -179,7 +179,10 @@ text; these coordinates are not locked requirements.
 - Whisper word attention, independent recognition passes and audio correlation
   help find drift or mismatched recordings. They are not human listening,
   verified translation or exact-karaoke approval; held-note releases remain
-  approximate. Keep those qualifications in public review notes.
+  approximate. Keep methods and findings in the
+  [production notes](../app/word-made-fire/video-production-notes.json) or
+  production receipts. Tell viewers what to expect, for example: "Lyric captions
+  follow phrases; individual words may not line up exactly."
 - Credit licensed filmed backgrounds and retain source/license evidence for
   every contributing shot. The superseded Glory of God production used both
   Misbaa eri and cottonbro studio footage; preserve those historical artifacts

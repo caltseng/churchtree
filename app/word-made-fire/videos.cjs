@@ -15,8 +15,8 @@ function validate(videos, songs) {
       video.width < 1 ||
       !Number.isInteger(video.height) ||
       video.height < 1 ||
-      typeof video.reviewNotes !== 'string' ||
-      !video.reviewNotes.trim() ||
+      typeof video.description !== 'string' ||
+      !video.description.trim() ||
       typeof video.credit !== 'string' ||
       !video.credit.trim() ||
       (video.description !== undefined && (typeof video.description !== 'string' || !video.description.trim())) ||
@@ -68,7 +68,7 @@ function labels(video) {
 function control(song, video) {
   if (!video) return '';
   const { text, name, description } = labels(video);
-  return `<button hidden type="button" class="watch-video" data-video-kind="${video.kind}" data-video-src="${esc(video.src)}" data-video-poster="${esc(video.poster)}" data-video-width="${video.width}" data-video-height="${video.height}" data-video-label="${esc(description)}" data-video-credit="${esc(video.credit || '')}" data-video-description="${esc(video.description || '')}" data-video-source="${esc(video.sourceUrl || '')}" data-video-license="${esc(video.licenseUrl || '')}" data-title="${esc(song.title)}" aria-haspopup="dialog" aria-controls="video-dialog" aria-label="${esc(name + ': Watch ' + song.title)}" title="${esc('Watch ' + description)}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10 9 6 3-6 3z" fill="currentColor"/></svg><span>${esc(text)}</span></button>`;
+  return `<button hidden type="button" class="watch-video" data-video-kind="${video.kind}" data-video-src="${esc(video.src)}" data-video-poster="${esc(video.poster)}" data-video-width="${video.width}" data-video-height="${video.height}" data-video-label="${esc(description)}" data-video-credit="${esc(video.credit || '')}" data-video-description="${esc(video.description)}" data-video-source="${esc(video.sourceUrl || '')}" data-video-license="${esc(video.licenseUrl || '')}" data-title="${esc(song.title)}" aria-haspopup="dialog" aria-controls="video-dialog" aria-label="${esc(name + ': Watch ' + song.title)}" title="${esc('Watch ' + description)}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10 9 6 3-6 3z" fill="currentColor"/></svg><span>${esc(text)}</span></button>`;
 }
 
 module.exports = { validate, control };

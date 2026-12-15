@@ -34,7 +34,7 @@ function metadataTests() {
     durationSeconds: 15,
     width: 1080,
     height: 1920,
-    reviewNotes: 'Synthetic metadata for validator tests only; not published.',
+    reviewNotes: 'Internal production evidence must never reach generated HTML.',
     credit: 'Synthetic local playback fixture.',
     description: 'A quiet lakeside campfire.',
     sourceAudioStartSeconds: 0,
@@ -49,6 +49,7 @@ function metadataTests() {
   );
   assert.equal(control(data.songs[0], null), '');
   assert.match(control({ title: '<script>"' }, video), /&lt;script&gt;&quot;/);
+  assert(!control(data.songs[0], video).includes(video.reviewNotes));
   assert.match(control(data.songs[0], video), /data-video-kind="preview"/);
   assert.match(control(data.songs[0], video), /data-video-description="A quiet lakeside campfire\."/);
   assert(!control(data.songs[0], video).includes('Synthetic metadata for validator tests'));
@@ -61,7 +62,6 @@ function metadataTests() {
     { durationSeconds: NaN },
     { width: 0 },
     { height: 1.5 },
-    { reviewNotes: '' },
     { description: '' },
     { description: 12 },
     { credit: '' },
@@ -397,6 +397,14 @@ async function layoutTests(browser, base) {
 
 async function testVideos(browser, base) {
   metadataTests();
+  const html = fs.readFileSync(path.join(root, 'word-made-fire', 'index.html'), 'utf8');
+  assert.doesNotMatch(html, /data-video-(?:notes|offset)=|id="video-offset"/);
+  const productionNotes = require('./video-production-notes.json');
+  const { esc } = require('../shared/html-escape.js');
+  for (const { songId, description } of require('./videos.json')) {
+    assert(html.includes(`data-video-description="${esc(description)}"`), `Missing public description: ${songId}`);
+    assert(!html.includes(esc(productionNotes[songId])), `Generated page exposes production notes: ${songId}`);
+  }
   for (const viewport of [
     { width: 1280, height: 850 },
     { width: 390, height: 844 },
@@ -611,6 +619,7 @@ async function testVideos(browser, base) {
       requests.length = 0;
       await watches.nth(1).click();
       assert.match(await dialog.innerText(), /Full video/);
+      assert.equal(await page.locator('#video-summary').textContent(), 'The full lyric video.');
       assert(!(await page.locator('#video-source').isVisible()));
       assert.equal(await page.locator('#video-source').getAttribute('href'), null);
       assert.equal(await page.locator('#video-license').getAttribute('href'), null);

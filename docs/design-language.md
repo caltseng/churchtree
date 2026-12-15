@@ -25,3 +25,7 @@ Georgia/Times for historical content and headings; system UI for controls,
 metadata and graph labels. Prefer a 4px spacing rhythm, about 1.6 reading
 line-height and touch targets of at least 44px. These are guidelines, not shared
 tokens. Dark mode is an explicit choice, not an automatic system preference.
+
+Church History keeps zoom and mobile date navigation in the graph frame,
+clear of the scrollable plot and entries catalogue. The 3D view uses its own
+camera zoom instead of duplicating the zoom buttons.

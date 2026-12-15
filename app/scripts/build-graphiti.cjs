@@ -2,7 +2,7 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const { stripTypeScriptTypes } = require('node:module');
 
-const revision = '23fa4c30c57b5075d2c838f7478bc183dd8517ad';
+const pieRevision = 'dba27eb4aa4ec7f560497b5330164cb2cbddeec9';
 // Integrated 3D acceptance (Graphiti #31); the existing 2D timeline files are unchanged.
 const timelineRevision = 'dd4944dea6449a5fd5d649c7797ce25f0a84dc80';
 const globeRevision = 'd114158331a6fb164e43bad62176d784e809e6d0';
@@ -12,7 +12,7 @@ const comparisonFiles = ['src/lineage.ts', 'src/bars.ts', 'src/bars-browser.ts',
 const pinned = (pin, files) => files.map((file) => [pin, file]);
 // Pinned, dependency-free browser modules and their redistribution notices.
 const files = [
-  ...pinned(revision, ['src/pie.ts', 'src/pie-browser.ts', 'src/pie-browser.css', 'LICENSE']),
+  ...pinned(pieRevision, ['src/pie.ts', 'src/pie-browser.ts', 'src/pie-mount.ts', 'src/pie-browser.css', 'LICENSE']),
   ...pinned(timelineRevision, [
     'src/index.ts',
     'src/temporal.ts',
