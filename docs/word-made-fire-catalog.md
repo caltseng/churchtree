@@ -176,15 +176,18 @@ An entry has these fields:
 | `poster` | Actual public HTTPS JPEG or WebP URL under the same directory |
 | `durationSeconds` | Measured positive duration, including fractional seconds |
 | `width`, `height` | Actual encoded pixel dimensions (positive integers) |
-| `reviewNotes` | Public provenance, recording match, and remaining rights or timing qualifications |
+| `description` | Short audience-facing description of the excerpt and imagery, with any meaningful lyric-sync or interpretation caveat |
 | `credit` | Visible creator/publisher credit and any caveat needed to interpret the imagery |
-| `sourceAudioStartSeconds` | Nonnegative recording-relative excerpt offset; `0` for a full video |
+| `sourceAudioStartSeconds` | Internal nonnegative recording-relative excerpt offset; `0` for a full video |
 | `sourceUrl`, `licenseUrl` | Optional direct HTTPS footage source and reuse-terms links |
 
-`reviewNotes` is public supporting detail behind **Video info**, alongside the
-recording offset and source/license links. Do not put private paths or internal
-notes there. Creator credit stays visible next to the video. Preserve meaningful
+`description` appears behind **Video info**, alongside the source and license
+links. Creator credit stays visible next to the video. Preserve meaningful
 qualifications, including symbolic imagery and upscaled source resolution.
+Keep source offsets in the catalog, not in the generated page. Keep model
+comparisons, alignment review, edit settings and other production evidence in
+the [production notes](../app/word-made-fire/video-production-notes.json) or
+the appropriate production receipt, keyed by recording UUID.
 
 Both URLs must use
 `https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/UUID/`,
