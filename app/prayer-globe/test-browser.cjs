@@ -358,6 +358,21 @@ async function mobile(browser, base, size) {
     await touch('touchEnd', []);
     await waitView(page, (v) => v.scale === 4);
     assert.match(page.url(), /#tokyo$/, 'Pinch zooms without opening another place');
+
+    await page.evaluate(() => window.prayerGlobeView.setView({ scale: 3 }));
+    const historyLength = await page.evaluate(() => history.length);
+    await touch('touchStart', [{ x: x - 35, y, id: 1 }]);
+    await page.mouse.move(x + 11, y);
+    await page.mouse.down();
+    await touch('touchMove', [{ x: x - 65, y, id: 1 }]);
+    await page.mouse.up();
+    await touch('touchEnd', []);
+    await waitView(page, (v) => v.scale === 4);
+    assert.equal(
+      await page.evaluate(() => history.length),
+      historyLength,
+      'Touch and mouse together do not open a place',
+    );
     await session.detach();
   }
   await page.getByRole('button', { name: 'Christian prayer' }).tap();

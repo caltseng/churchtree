@@ -48,6 +48,7 @@ export function createGraphitiGlobe(legacyCanvas, options) {
   let spinning = false;
   let selection = null;
   let styledFeatures = features;
+  const pointers = new Set();
   let tap;
   let paddedPick;
 
@@ -86,7 +87,10 @@ export function createGraphitiGlobe(legacyCanvas, options) {
 
   // Enlarge city tap targets without taking over Graphiti's drag, pinch or pick handling.
   canvas.addEventListener('pointerdown', (event) => {
-    tap = event.isPrimary && event.button === 0 ? event : undefined;
+    if (event.button !== 0 || pointers.size >= 2) return;
+    pointers.add(event.pointerId);
+    // Different pointer types can both be primary during the same pinch.
+    tap = pointers.size === 1 && event.isPrimary ? event : undefined;
     // The compatibility mouse event after a touch tap would steal the briefing's focus.
     if (tap && event.pointerType === 'touch') event.preventDefault();
     options.onHover(null);
@@ -94,6 +98,7 @@ export function createGraphitiGlobe(legacyCanvas, options) {
   canvas.addEventListener(
     'pointerup',
     (event) => {
+      pointers.delete(event.pointerId);
       const pick = isTap(event) && hitAt(event);
       if (pick?.kind === 'marker') paddedPick = pick;
       tap = undefined;
@@ -109,6 +114,7 @@ export function createGraphitiGlobe(legacyCanvas, options) {
   });
   for (const type of ['pointercancel', 'lostpointercapture'])
     canvas.addEventListener(type, (event) => {
+      pointers.delete(event.pointerId);
       if (tap?.pointerId === event.pointerId) tap = undefined;
     });
 
