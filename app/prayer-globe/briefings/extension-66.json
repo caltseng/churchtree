@@ -1,0 +1,356 @@
+{
+  "researchedOn": "2026-12-15",
+  "coverage": "Chile and Santiago. The census figures apply to usual residents aged 15 or older; the Santiago Metropolitan Region is a proxy, not the UN urban centre. National laws do not measure their enforcement in Santiago.",
+  "sources": [
+    {
+      "id": "chile-ine-census-2024-religion",
+      "title": "Resultados religión o credo, Censo 2024",
+      "publisher": "Instituto Nacional de Estadísticas de Chile",
+      "url": "https://censo2024.ine.gob.cl/wp-content/uploads/2025/08/Presentacion-resultados-religion-o-credos_CPV2024.pdf",
+      "published": null,
+      "kind": "official-statistics"
+    },
+    {
+      "id": "chile-ine-cpi-nov-2026",
+      "title": "Índice de Precios al Consumidor de noviembre",
+      "publisher": "Instituto Nacional de Estadísticas de Chile",
+      "url": "https://www.ine.gob.cl/sala-de-prensa/prensa/general/noticia/2026/12/07/%C3%ADndice-de-precios-al-consumidor-(ipc)-de-noviembre-present%C3%B3-una-variaci%C3%B3n-mensual-de-0-6",
+      "published": "2026-12-07",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "chile-unesco-chinchorro",
+      "title": "Settlement and Artificial Mummification of the Chinchorro Culture",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/1634/",
+      "published": null,
+      "kind": "reference",
+      "license": "CC-BY-SA IGO 3.0"
+    },
+    {
+      "id": "chile-pentecostal-history-orellana",
+      "title": "La matriz religiosa del pentecostalismo en Chile: la Iglesia Metodista Pentecostal de Chile y la Iglesia Evangélica Pentecostal (1909-1973)",
+      "publisher": "Memoria y Sociedad, Pontificia Universidad Javeriana",
+      "url": "https://revistas.javeriana.edu.co/index.php/memoysociedad/article/view/15904",
+      "published": "2016-06-10",
+      "kind": "reference",
+      "license": "CC BY 4.0"
+    },
+    {
+      "id": "chile-bcn-law-20299",
+      "title": "Historia de la Ley Nº 20.299: Ley publicada en Diario Oficial",
+      "publisher": "Biblioteca del Congreso Nacional de Chile",
+      "url": "https://obtienearchivo.bcn.cl/obtienearchivo?id=recursoslegales/10221.3/629/1/HL20299.pdf",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "santiago-bnc-founding",
+      "title": "Fundación de Santiago",
+      "publisher": "Memoria Chilena, Biblioteca Nacional de Chile",
+      "url": "https://www.memoriachilena.gob.cl/602/w3-article-634.html",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "santiago-red-electric-buses-nov-2026",
+      "title": "Red Movilidad incorpora nueva flota eléctrica en la zona sur de Santiago",
+      "publisher": "Red Movilidad",
+      "url": "https://www.red.cl/red-comunica/red-movilidad-incorpora-nueva-flota-electrica-en-la-zona-sur-de-santiago/",
+      "published": "2026-11-23",
+      "kind": "news"
+    },
+    {
+      "id": "santiago-uchile-cathedral-history",
+      "title": "La Catedral de Santiago de Chile: estudio monográfico",
+      "publisher": "Universidad de Chile digital books collection",
+      "url": "https://libros.uchile.cl/files/presses/1/monographs/1033/submission/proof/35/",
+      "published": null,
+      "kind": "academic"
+    },
+    {
+      "id": "chile-bcn-law-19638",
+      "title": "Ley 19.638: Normas sobre la constitución jurídica de las iglesias y organizaciones religiosas",
+      "publisher": "Biblioteca del Congreso Nacional de Chile",
+      "url": "https://www.bcn.cl/leychile/navegar?i=145268",
+      "published": "1999-10-14",
+      "kind": "reference"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "chile",
+      "context": {
+        "summary": "The UN estimates about 19.86 million residents in Chile in mid-2025. Santiago is its largest urban centre in the current revision, ahead of Valparaíso.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f01-r41",
+            "locator": "Total sheet, ISO3 CHL, 2025 column"
+          },
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 CHL, Santiago (2380) and Valparaíso (1020), 2025 column"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "chile-christian-pew-2020",
+          "category": "christian",
+          "status": "reported",
+          "value": 68.3,
+          "unit": "percent",
+          "definition": "Pew's harmonized affiliation estimate across Christian denominations.",
+          "denominator": "About 19.37 million residents across ages in Pew's 2020 Chile estimate.",
+          "geography": "Chile (national)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "Appendix B, Chile 2020 row"
+            },
+            {
+              "sourceId": "pew-global-composition-method",
+              "locator": "Estimating religious composition and measuring religious identity"
+            }
+          ],
+          "note": "This all-ages estimate is not directly comparable to the later census question for residents aged 15 and older."
+        },
+        {
+          "id": "chile-evangelical-protestant-census-2024",
+          "category": "evangelical",
+          "status": "reported",
+          "value": 16.3,
+          "unit": "percent",
+          "definition": "The census response category Evangélica o protestante; not a separate born-again self-description.",
+          "denominator": "Usual residents aged 15 or older in the census religion tabulation, including those reporting no religion or creed.",
+          "geography": "Chile (national)",
+          "scope": "place",
+          "year": 2024,
+          "sources": [
+            {
+              "sourceId": "chile-ine-census-2024-religion",
+              "locator": "PDF p. 7, question 31 population; pp. 9, 15, 17: 2,466,607 divided by 11,214,961 reporting a religion plus 3,903,308 reporting none"
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "chile-chinchorro-atacama-coast",
+          "category": "fact",
+          "title": "The northern Atacama coast preserves traces of the Chinchorro",
+          "summary": "UNESCO describes sites on Chile's far northern coast that document a society supported by fishing and other marine resources, as well as some of the earliest known deliberate mummification.",
+          "prayerFocus": "Pray for people caring for Chile's coastal heritage and the communities around it.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "chile-unesco-chinchorro",
+              "locator": "Licensed English description, marine resources and archaeological evidence"
+            }
+          ]
+        },
+        {
+          "id": "chile-cpi-nov-2026",
+          "category": "current",
+          "title": "Chile's consumer prices rose 0.6% in November",
+          "summary": "INE reported a 0.6% monthly rise and 4.8% inflation over 12 months. Transport and housing and basic services were among the largest contributors to the November increase.",
+          "prayerFocus": "Pray for people managing the costs of commuting and keeping a home.",
+          "scope": "place",
+          "eventDate": "2026-12-07",
+          "sources": [
+            {
+              "sourceId": "chile-ine-cpi-nov-2026",
+              "locator": "Publication date, opening summary and category contributions"
+            }
+          ]
+        },
+        {
+          "id": "chile-census-religion-question-restored",
+          "category": "society",
+          "title": "Chile's 2024 census again asked about religion after a long gap",
+          "summary": "INE says the 2024 census asked usual residents aged 15 or older about religion or creed. Its previous census to include the topic was in 2002.",
+          "prayerFocus": "Pray for people of different convictions to understand and respect their neighbours.",
+          "scope": "place",
+          "referenceYear": 2024,
+          "sources": [
+            {
+              "sourceId": "chile-ine-census-2024-religion",
+              "locator": "PDF pp. 7–8, question scope and previous census inclusion"
+            }
+          ]
+        },
+        {
+          "id": "chile-methodist-pentecostal-history",
+          "category": "church",
+          "title": "A historical study follows two early Chilean Pentecostal traditions",
+          "summary": "Luis Alberto Orellana Urtubia studies the Pentecostal Methodist Church and the Pentecostal Evangelical Church using periodicals printed by the movement from 1909 onward. He traces their institutional separation to around 1932.",
+          "prayerFocus": "Pray for congregations with different histories to work together in serving their communities.",
+          "scope": "place",
+          "referenceYear": 1932,
+          "sources": [
+            {
+              "sourceId": "chile-pentecostal-history-orellana",
+              "locator": "Abstract, periodicals from 1909 and separation around 1932"
+            }
+          ]
+        },
+        {
+          "id": "chile-evangelical-protestant-holiday-law",
+          "category": "church",
+          "title": "Chile created a public holiday recognizing evangelical and Protestant churches",
+          "summary": "A 2008 law designated 31 October as the National Day of Evangelical and Protestant Churches. It also specified how to move the holiday when that date falls on certain weekdays.",
+          "prayerFocus": "Pray for churches to practise their faith openly and treat neighbours of other convictions with respect.",
+          "scope": "place",
+          "eventDate": "2008-10-11",
+          "sources": [
+            {
+              "sourceId": "chile-bcn-law-20299",
+              "locator": "PDF p. 93, section 4.1: publication on 11 October 2008 and articles 1–2 of the enacted law"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    {
+      "placeId": "santiago",
+      "context": {
+        "summary": "The UN puts Santiago's mid-2025 urban-centre population at about 6.73 million. The Metropolitan Region is an administrative area and serves only as a labeled proxy for the local religion figures.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 CHL, Santiago (2380), 2025 column"
+          },
+          {
+            "sourceId": "chile-ine-census-2024-religion",
+            "locator": "PDF pp. 10, 14, 16 and 17, Metropolitana de Santiago rows"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "santiago-region-christian-minimum-2024",
+          "category": "christian",
+          "status": "reported",
+          "value": 65.6,
+          "unit": "percent",
+          "definition": "Lower bound using only the Catholic and evangelical/Protestant response categories. Other Christian categories are not included.",
+          "denominator": "6,078,026 usual residents aged 15 or older: 4,256,397 reporting a religion or creed and 1,821,629 reporting none.",
+          "geography": "Santiago Metropolitan Region (regional proxy, not the UN urban centre)",
+          "scope": "place",
+          "year": 2024,
+          "sources": [
+            {
+              "sourceId": "chile-ine-census-2024-religion",
+              "locator": "PDF pp. 10, 14, 16 and 17, region rows, (3,179,228 + 810,170) / (4,256,397 + 1,821,629)"
+            }
+          ]
+        },
+        {
+          "id": "santiago-region-evangelical-2024",
+          "category": "evangelical",
+          "status": "reported",
+          "value": 13.3,
+          "unit": "percent",
+          "definition": "Census response Evangélica o protestante, not an independent born-again measure.",
+          "denominator": "6,078,026 usual residents aged 15 or older in the regional religion tabulation.",
+          "geography": "Santiago Metropolitan Region (regional proxy, not the UN urban centre)",
+          "scope": "place",
+          "year": 2024,
+          "sources": [
+            {
+              "sourceId": "chile-ine-census-2024-religion",
+              "locator": "PDF pp. 10, 16 and 17, region rows: 810,170 / 6,078,026"
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "santiago-mapocho-history",
+          "category": "fact",
+          "title": "Colonial Santiago was founded in the Mapocho valley in 1541",
+          "summary": "Chile's National Library describes the Spanish colonial settlement taking shape between branches of the Mapocho River in a valley already inhabited by Indigenous communities.",
+          "prayerFocus": "Pray for people preserving and teaching the city's history, including Indigenous histories.",
+          "scope": "place",
+          "referenceYear": 1541,
+          "sources": [
+            {
+              "sourceId": "santiago-bnc-founding",
+              "locator": "Presentación, opening paragraphs, date, valley and pre-existing population"
+            }
+          ]
+        },
+        {
+          "id": "santiago-red-electric-buses-2026",
+          "category": "current",
+          "title": "Red Movilidad reported new electric buses entering service in southern Santiago",
+          "summary": "On 23 November the transport network said it was gradually putting 41 new buses into service on routes in southern parts of the capital. The announcement described a rollout, not completion across all routes.",
+          "prayerFocus": "Pray for dependable transport for people travelling to work, school and appointments.",
+          "scope": "place",
+          "eventDate": "2026-11-23",
+          "sources": [
+            {
+              "sourceId": "santiago-red-electric-buses-nov-2026",
+              "locator": "Publication date, subheading and first body paragraph, gradual introduction and announced fleet"
+            }
+          ]
+        },
+        {
+          "id": "santiago-region-census-no-creed-2024",
+          "category": "society",
+          "title": "Three in ten Metropolitan Region residents aged 15 or older reported no religion",
+          "summary": "The 2024 census recorded about 1.82 million people aged 15 or older with no religion or creed across the Santiago Metropolitan Region. The share describes the region, not the UN-defined urban centre.",
+          "prayerFocus": "Pray for people across Santiago to listen to neighbours with different beliefs.",
+          "scope": "place",
+          "referenceYear": 2024,
+          "sources": [
+            {
+              "sourceId": "chile-ine-census-2024-religion",
+              "locator": "PDF pp. 7, 10 and 17, question universe and regional counts"
+            }
+          ]
+        },
+        {
+          "id": "santiago-catholic-diocese-1561",
+          "category": "church",
+          "title": "The Catholic Diocese of Santiago was established in 1561",
+          "summary": "A historical study of Santiago's cathedral records that Pius IV established the diocese in consistory on 18 May 1561 and placed it under the metropolitan authority of Lima, which lasted until 1840.",
+          "prayerFocus": "Pray for churches in Santiago to learn from their histories and care for their neighbours.",
+          "scope": "place",
+          "referenceYear": 1561,
+          "sources": [
+            {
+              "sourceId": "santiago-uchile-cathedral-history",
+              "locator": "Digital reader page 35, paragraph beginning with the cabildo's 18 January 1556 letter"
+            }
+          ]
+        },
+        {
+          "id": "santiago-religious-freedom-law-context",
+          "category": "church",
+          "title": "A Chilean law sets out protections for religious freedom",
+          "summary": "Law 19.638 guarantees free worship and bars discrimination based on religious belief. These are national legal provisions, not a finding about their enforcement in the city.",
+          "prayerFocus": "Pray for freedom of conscience and mutual respect among people of all convictions.",
+          "scope": "country-context",
+          "referenceYear": 1999,
+          "sources": [
+            {
+              "sourceId": "chile-bcn-law-19638",
+              "locator": "Chapter I, Articles 1–3"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    }
+  ]
+}

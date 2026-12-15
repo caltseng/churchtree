@@ -1,0 +1,348 @@
+{
+  "researchedOn": "2026-12-15",
+  "coverage": "Netherlands and Amsterdam. The national CBS and municipal surveys differ in year, population and question wording. The Amsterdam report's appendix documents sample, response and weighting. AT5 describes scheduled changes, not confirmation of service. UNESCO and municipal licences apply to cited text, not photographs.",
+  "sources": [
+    {
+      "id": "netherlands-cbs-religion-2025",
+      "title": "Limburg is the only province where most people still identify as religious",
+      "publisher": "Statistics Netherlands (CBS)",
+      "url": "https://www.cbs.nl/en-gb/news/2026/11/limburg-is-the-only-province-where-most-people-still-identify-as-religious",
+      "published": "2026-03-16",
+      "kind": "official-statistics",
+      "license": "CC BY 4.0"
+    },
+    {
+      "id": "netherlands-cbs-cpi-nov-2026",
+      "title": "Inflation down to 3.4 percent in November",
+      "publisher": "Statistics Netherlands",
+      "url": "https://www.cbs.nl/en-gb/news/2026/50/inflation-down-to-3-4-percent-in-november",
+      "published": "2026-12-08",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "netherlands-unesco-wadden-sea",
+      "title": "Wadden Sea",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/1314/",
+      "published": null,
+      "kind": "reference",
+      "license": "CC-BY-SA IGO 3.0"
+    },
+    {
+      "id": "netherlands-protestant-church-archive-overview",
+      "title": "Overzicht archieven landelijke en provinciale organen Protestantse Kerk in Nederland tot circa 2004",
+      "publisher": "Protestant Church in the Netherlands",
+      "url": "https://protestantsekerk.nl/download10728/",
+      "published": null,
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "netherlands-wcc-council-of-churches",
+      "title": "Council of Churches in the Netherlands",
+      "publisher": "World Council of Churches",
+      "url": "https://www.oikoumene.org/organization/council-of-churches-in-the-netherlands",
+      "published": null,
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "amsterdam-os-belief-2024",
+      "title": "Geloof in cijfers",
+      "publisher": "Onderzoek en Statistiek, Municipality of Amsterdam",
+      "url": "https://onderzoek.amsterdam.nl/artikel/geloof-in-cijfers-2026",
+      "published": "2026-06-03",
+      "kind": "survey-research",
+      "license": "CC BY 4.0"
+    },
+    {
+      "id": "amsterdam-os-survey-method-2024",
+      "title": "De Staat van de Stad Amsterdam XIII, 2024–2025",
+      "publisher": "Onderzoek en Statistiek, Municipality of Amsterdam",
+      "url": "https://onderzoek.amsterdam.nl/publicatie/de-staat-van-de-stad-amsterdam-xiii-2024-2025",
+      "published": "2025-09",
+      "kind": "survey-research",
+      "license": "CC BY 4.0"
+    },
+    {
+      "id": "amsterdam-at5-gvb-dec-2026",
+      "title": "Vanaf 13 december nieuwe dienstregeling: bus 65 en bus 218 vervallen",
+      "publisher": "AT5",
+      "url": "https://www.at5.nl/artikelen/241373/vanaf-13-december-nieuwe-dienstregeling-bus-65-en-bus-218-vervallen",
+      "published": "2026-12-01",
+      "kind": "news"
+    },
+    {
+      "id": "amsterdam-unesco-canal-ring",
+      "title": "Seventeenth-Century Canal Ring Area of Amsterdam inside the Singelgracht",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/1349/",
+      "published": null,
+      "kind": "reference",
+      "license": "CC-BY-SA IGO 3.0"
+    },
+    {
+      "id": "amsterdam-wcc-first-assembly",
+      "title": "The First Assembly of the World Council of Churches, Amsterdam Assembly series vol. 5",
+      "publisher": "World Council of Churches (via Internet Archive)",
+      "url": "https://archive.org/stream/wcca5/wcca5_djvu.txt",
+      "published": "1948",
+      "kind": "reference"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "netherlands",
+      "context": {
+        "summary": "The UN estimates about 18.35 million residents in the Netherlands in mid-2025. Amsterdam is the largest urban centre, ahead of Rotterdam.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f01-r41",
+            "locator": "Total sheet, ISO3 NLD, 2025 column"
+          },
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 NLD, Amsterdam (1754) and Rotterdam (387), 2025 column"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "netherlands-cbs-major-christian-categories",
+          "category": "christian",
+          "status": "reported",
+          "value": 28,
+          "unit": "percent",
+          "definition": "Approximate sum of the separately reported Roman Catholic and Protestant shares; excludes Christians who may be in the combined other category.",
+          "denominator": "Residents aged 15 or older, including people who report no religion, in the CBS estimate.",
+          "geography": "Netherlands (national)",
+          "scope": "place",
+          "year": 2025,
+          "sources": [
+            {
+              "sourceId": "netherlands-cbs-religion-2025",
+              "locator": "Opening statistics and rounding note: 16% Roman Catholic plus 12% Protestant"
+            }
+          ],
+          "note": "This sum uses rounded shares and is not an estimate of all Christians."
+        },
+        {
+          "id": "netherlands-evangelical-unavailable",
+          "category": "evangelical",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "A separate evangelical or born-again self-identification measure.",
+          "denominator": "No denominator for a comparable current national measure was verified.",
+          "geography": "Netherlands (national)",
+          "scope": "place",
+          "note": "CBS's broad Protestant category does not distinguish these identities.",
+          "sources": [
+            {
+              "sourceId": "netherlands-cbs-religion-2025",
+              "locator": "National affiliation categories"
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "netherlands-wadden-sea-flats",
+          "category": "fact",
+          "title": "The Dutch coast shares the Wadden Sea's tidal flats with Germany and Denmark",
+          "summary": "UNESCO describes a coastal wetland spanning the three countries, where tides shape sandbars, channels and mudflats.",
+          "prayerFocus": "Pray for people caring for shared coastal habitats.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "netherlands-unesco-wadden-sea",
+              "locator": "English description, participating countries and habitat examples"
+            }
+          ]
+        },
+        {
+          "id": "netherlands-cpi-november-2026",
+          "category": "current",
+          "title": "Dutch consumer prices were up 3.4% over the year to November",
+          "summary": "Statistics Netherlands reported a lower annual rate than October's 3.7%. Prices fell 1.2% from October to November.",
+          "prayerFocus": "Pray for households working to cover essential costs.",
+          "scope": "place",
+          "eventDate": "2026-12-08",
+          "sources": [
+            {
+              "sourceId": "netherlands-cbs-cpi-nov-2026",
+              "locator": "Publication date and first two paragraphs, domestic CPI comparisons"
+            }
+          ]
+        },
+        {
+          "id": "netherlands-cbs-affiliation-ages-2025",
+          "category": "society",
+          "title": "Religion identification varies by age in the Dutch CBS survey",
+          "summary": "In 2025, 30% of respondents aged 18 to 24 and 59% of those aged 75 or older said they identified with a religion. These are survey results for each age group.",
+          "prayerFocus": "Pray for people of different generations to listen to one another.",
+          "scope": "place",
+          "referenceYear": 2025,
+          "sources": [
+            {
+              "sourceId": "netherlands-cbs-religion-2025",
+              "locator": "Women aged 75 and over are the most likely to identify as religious, first paragraph (18–24 and 75+)"
+            }
+          ]
+        },
+        {
+          "id": "netherlands-protestant-merger-2004",
+          "category": "church",
+          "title": "Three denominations formed the Protestant Church in the Netherlands in 2004",
+          "summary": "The church's archive inventory records that two Reformed churches and one Lutheran church united on May 1, 2004.",
+          "prayerFocus": "Pray for churches with different traditions to learn to work together.",
+          "scope": "place",
+          "referenceYear": 2004,
+          "sources": [
+            {
+              "sourceId": "netherlands-protestant-church-archive-overview",
+              "locator": "July 2020 version, p. 1, first paragraph under Toelichting"
+            }
+          ]
+        },
+        {
+          "id": "netherlands-council-churches-1968",
+          "category": "church",
+          "title": "The Dutch Council of Churches was founded in 1968",
+          "summary": "The World Council of Churches dates the Dutch council to 1968 and its predecessor, the Ecumenical Council of the Netherlands, to 1935.",
+          "prayerFocus": "Pray for church cooperation to serve people across communities.",
+          "scope": "place",
+          "referenceYear": 1968,
+          "sources": [
+            {
+              "sourceId": "netherlands-wcc-council-of-churches",
+              "locator": "Opening paragraph, council and predecessor founding years"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    {
+      "placeId": "amsterdam",
+      "context": {
+        "summary": "The UN puts Amsterdam's mid-2025 urban-centre population at about 1.24 million. The local religion survey describes the municipality, not that urban-centre geography.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 NLD, Amsterdam (1754), 2025 column"
+          },
+          {
+            "sourceId": "amsterdam-os-belief-2024",
+            "locator": "Opening description, residents of the municipality"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "amsterdam-municipal-christian-2024",
+          "category": "christian",
+          "status": "reported",
+          "value": 10,
+          "unit": "percent",
+          "definition": "Adults who felt affiliated with Roman Catholic, Protestant or other Christian traditions, according to the municipal survey.",
+          "denominator": "Independently living municipal residents aged 18 or older; 5,511 completed the 2024 survey overall.",
+          "geography": "Municipality of Amsterdam (municipal proxy, not the UN urban centre)",
+          "scope": "place",
+          "year": 2024,
+          "sources": [
+            {
+              "sourceId": "amsterdam-os-belief-2024",
+              "locator": "Hoeveel Amsterdammers zijn gelovig?, paragraph reporting 5% Catholic, 4% Protestant, 1% other Christian and 10% overall"
+            },
+            {
+              "sourceId": "amsterdam-os-survey-method-2024",
+              "locator": "Download PDF, Appendix I, pp. 218–219: eligible residents, sampling, response and weighting"
+            }
+          ],
+          "note": "The overall survey response rate was 14%. Results were weighted for demographic and geographic differences; the stated sample is for the survey as a whole."
+        }
+      ],
+      "items": [
+        {
+          "id": "amsterdam-canal-ring-development",
+          "category": "fact",
+          "title": "Amsterdam expanded around a ring of canals",
+          "summary": "UNESCO describes how canals and land reclamation extended the port city west and south of its old centre in the late sixteenth and early seventeenth centuries.",
+          "prayerFocus": "Pray for people preserving and interpreting Amsterdam's historic landscape.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "amsterdam-unesco-canal-ring",
+              "locator": "English description, opening paragraph on the timing and direction of the city's expansion"
+            }
+          ]
+        },
+        {
+          "id": "amsterdam-gvb-timetable-2026",
+          "category": "current",
+          "title": "AT5 reported planned bus changes across Amsterdam",
+          "summary": "AT5 reported on 1 December that GVB's timetable changes were scheduled for 13 December, mainly affecting Oost, Zuid and Nieuw-West. Most tram routes and the metro timetable were set to stay the same.",
+          "prayerFocus": "Pray for dependable public transport for people travelling to work and appointments.",
+          "scope": "place",
+          "eventDate": "2026-12-01",
+          "sources": [
+            {
+              "sourceId": "amsterdam-at5-gvb-dec-2026",
+              "locator": "Publication date; lead and scheduled route changes; final paragraph on trams and metro"
+            }
+          ]
+        },
+        {
+          "id": "amsterdam-affiliation-across-beliefs-2024",
+          "category": "society",
+          "title": "About a quarter of surveyed Amsterdam adults felt affiliated with a belief tradition",
+          "summary": "The city estimate was 27% in 2024 for any religion, religious movement or philosophical belief tradition. The result is not a measure of how often people attend services.",
+          "prayerFocus": "Pray for people of different beliefs to participate in city life with mutual respect.",
+          "scope": "place",
+          "referenceYear": 2024,
+          "sources": [
+            {
+              "sourceId": "amsterdam-os-belief-2024",
+              "locator": "Opening 2024 affiliation result and separately reported attendance measures"
+            }
+          ]
+        },
+        {
+          "id": "amsterdam-church-affiliation-census-1971",
+          "category": "church",
+          "title": "Amsterdam's 1971 census recorded church affiliation",
+          "summary": "The municipal statistics office reports that 46% said they belonged to a church in 1971. The census asked about church membership; the later survey asks a broader question about affiliation.",
+          "prayerFocus": "Pray for people of different generations and convictions to listen to one another.",
+          "scope": "place",
+          "referenceYear": 1971,
+          "sources": [
+            {
+              "sourceId": "amsterdam-os-belief-2024",
+              "locator": "Hoeveel Amsterdammers zijn gelovig?, opening paragraph on the 1971 census and later paragraph on the 2024 survey question"
+            }
+          ]
+        },
+        {
+          "id": "amsterdam-wcc-assembly-1948",
+          "category": "church",
+          "title": "Amsterdam hosted the first World Council of Churches assembly in 1948",
+          "summary": "The assembly record says 147 churches from 44 countries were represented at the 1948 meeting.",
+          "prayerFocus": "Pray for churches working for reconciliation across national and denominational lines.",
+          "scope": "place",
+          "referenceYear": 1948,
+          "sources": [
+            {
+              "sourceId": "amsterdam-wcc-first-assembly",
+              "locator": "Title page and §(h), Summary of statistics"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    }
+  ]
+}

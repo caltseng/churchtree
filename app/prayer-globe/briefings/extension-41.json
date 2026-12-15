@@ -1,0 +1,366 @@
+{
+  "researchedOn": "2026-12-12",
+  "coverage": "Morocco and Casablanca, rank 41 in the 2025 WUP roster. The UN urban centre and the Greater Casablanca transport area are distinct. No Casablanca-wide affiliation measure is inferred from national data.",
+  "sources": [
+    {
+      "id": "un-wup-f01-r41",
+      "title": "World Urbanization Prospects 2025, File 1: Population by Degree of Urbanization at Mid-Year, 1950–2050",
+      "publisher": "United Nations, Department of Economic and Social Affairs, Population Division",
+      "url": "https://population.un.org/wup/assets/Download/Countries%20and%20Aggregates/WUP2025-F01-Degree-of-Urbanization_Pop_by_category.xlsx",
+      "published": "2025",
+      "license": "CC BY 3.0 IGO",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "un-wup-f21-r41",
+      "title": "World Urbanization Prospects 2025, File 21: Population of Cities (Degree of Urbanization) at Mid-Year, 1975–2050",
+      "publisher": "United Nations, Department of Economic and Social Affairs, Population Division",
+      "url": "https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx",
+      "published": "2025",
+      "license": "CC BY 3.0 IGO",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "morocco-irf-2023",
+      "title": "2023 Report on International Religious Freedom: Morocco",
+      "publisher": "U.S. Department of State, republished by ecoi.net",
+      "url": "https://www.ecoi.net/en/document/2111925.html",
+      "published": "2024",
+      "kind": "religious-freedom-report"
+    },
+    {
+      "id": "pew-global-composition-2020",
+      "title": "How the Global Religious Landscape Changed From 2010 to 2020: Appendix B, religious composition table",
+      "publisher": "Pew Research Center",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/06/PR_2025.06.09_global-religious-change_appendix-b.pdf",
+      "published": "2025-06-09",
+      "kind": "survey-research"
+    },
+    {
+      "id": "pew-global-composition-method",
+      "title": "How the Global Religious Landscape Changed From 2010 to 2020: Methodology",
+      "publisher": "Pew Research Center",
+      "url": "https://www.pewresearch.org/religion/2025/06/09/global-religious-change-methodology/",
+      "published": "2025-06-09",
+      "kind": "survey-research"
+    },
+    {
+      "id": "fez-world-heritage",
+      "title": "Medina of Fez",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/170/",
+      "published": null,
+      "license": "CC-BY-SA IGO 3.0",
+      "kind": "reference"
+    },
+    {
+      "id": "morocco-national-census-report-2026",
+      "title": "2024 Census: Demographic and socioeconomic characteristics, 2026 national report",
+      "publisher": "Haut-Commissariat au Plan, Morocco",
+      "url": "https://www.hcp.ma/Caracteristiques-demographiques-et-socio-economiques-de-la-population-selon-les-resultats-du-recensement-general-de-la_a4380.html",
+      "published": "2026-12-09",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "morocco-theology-academic-year-2026",
+      "title": "Rentrée académique : l’Institut Al Mowafaqa lance sa nouvelle année universitaire",
+      "publisher": "Institut Œcuménique de Théologie Al Mowafaqa",
+      "url": "https://almowafaqa.com/rentree-academique-al-mowafaqa-2026-2027/",
+      "published": "2026-09-15",
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "casablanca-urban-mobility-2024",
+      "title": "Casablanca paves the way for MENA in integrated, accessible, and sustainable urban mobility",
+      "publisher": "World Bank",
+      "url": "https://blogs.worldbank.org/en/arabvoices/casablanca-paves-the-way-for-mena-in-integrated-accessible-and-sustainable-urban-mobility",
+      "published": "2024-05-23",
+      "kind": "reference"
+    },
+    {
+      "id": "casablanca-rail-progress-2026",
+      "title": "Le nouveau visage du rail prend forme dans le Grand Casablanca",
+      "publisher": "Le Nouvelliste Maroc",
+      "url": "https://www.lenouvelliste.ma/le-nouveau-visage-du-rail-prend-forme-dans-le-grand-casablanca/",
+      "published": "2026-09-29",
+      "kind": "news"
+    },
+    {
+      "id": "casablanca-caritas-eid-2026",
+      "title": "Casablanca: Caritas marks Eid al-Fitr with migrants",
+      "publisher": "Roman Catholic Archdiocese of Rabat",
+      "url": "https://dioceserabat.org/accueil-2/casablanca-une-celebration-solidaire-de-laid-el-fitr-avec-les-migrants/",
+      "published": "2026-03-24",
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "casablanca-pentecost-2026",
+      "title": "Casablanca: a parish group visits Marrakech for Pentecost",
+      "publisher": "Roman Catholic Archdiocese of Rabat",
+      "url": "https://dioceserabat.org/accueil-2/casablanca-le-groupe-de-priere-charismatique-notre-dame-de-lourdes-en-pelerinage-a-marrakech/",
+      "published": "2026-05-26",
+      "kind": "church-or-ministry"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "morocco",
+      "context": {
+        "summary": "The UN estimates Morocco’s mid-2025 population at 38.43 million, placing it 41st in this roster. Casablanca is its largest urban centre under the UN’s cross-country definition.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f01-r41",
+            "locator": "Total sheet, ISO3 MAR, total population, 2025 column"
+          },
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 MAR, Casablanca (city code 2076), 2025 column"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "morocco-christian-affiliation",
+          "category": "christian",
+          "status": "reported",
+          "unit": "percent",
+          "high": 0.1,
+          "definition": "Pew's broad Christian religious-identity category, not a measure of church attendance or belief.",
+          "denominator": "All-age population in Pew's 2020 national estimates",
+          "geography": "Morocco (national)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "PDF page 13, Morocco 2020 row, Christians column"
+            },
+            {
+              "sourceId": "pew-global-composition-method",
+              "locator": "How did you measure religious composition? Broad religious-identity classification and rounding"
+            },
+            {
+              "sourceId": "morocco-irf-2023",
+              "locator": "Section I, separately attributed Christian population estimates, by citizenship"
+            }
+          ],
+          "uncertainty": "Pew reports a threshold, not a precise count or zero. Separately attributed population estimates cited in the U.S. State Department's 2023 report suggest a larger Christian share. They come from different sources, categories and reference periods; the figures are not directly comparable and are not combined."
+        },
+        {
+          "id": "morocco-evangelical-affiliation",
+          "category": "evangelical",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "Evangelical affiliation, using a publisher's stated classification.",
+          "denominator": "All residents",
+          "geography": "Morocco (national)",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "morocco-irf-2023",
+              "locator": "Section I, counts cited for Protestant noncitizens; Section II, Evangelical Church of Morocco as a named institution"
+            }
+          ],
+          "note": "The religious-freedom report does not give a national evangelical or born-again share. Neither Protestant noncitizen estimates nor a denomination's name establish that share."
+        }
+      ],
+      "items": [
+        {
+          "id": "morocco-fez-medina",
+          "category": "fact",
+          "title": "Fez preserves a former capital",
+          "summary": "Much of the historic medina’s layout and many of its major buildings date to the Marinid period, when Fez was the kingdom’s capital. Rabat became the political capital in 1912.",
+          "prayerFocus": "Pray for people who care for Morocco’s historic neighbourhoods and keep them livable for residents.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "fez-world-heritage",
+              "locator": "English description, opening paragraph"
+            }
+          ]
+        },
+        {
+          "id": "morocco-census-2026-release",
+          "category": "current",
+          "title": "New national report draws on the 2024 census",
+          "summary": "Morocco’s statistics office posted a national demographic and socioeconomic report on 9 December 2026. It describes the 2024 census as a basis for studying housing and population conditions at administrative levels down to communes and smaller local areas.",
+          "prayerFocus": "Pray for accurate local evidence to inform decisions about housing and public services.",
+          "scope": "place",
+          "eventDate": "2026-12-09",
+          "referenceYear": 2024,
+          "sources": [
+            {
+              "sourceId": "morocco-national-census-report-2026",
+              "locator": "Publication metadata (9 December 2026); Introduction, second paragraph and census objectives"
+            }
+          ]
+        },
+        {
+          "id": "morocco-religious-freedom-law",
+          "category": "freedom",
+          "title": "The law treats conversion and inducement differently",
+          "summary": "The U.S. State Department’s 2023 report says Morocco’s constitution guarantees religious practice and establishes Islam as the state religion, but that the government does not recognize religions other than Islam and Judaism. The report distinguishes voluntary conversion, which it says is not criminalized, from specified acts of inducing a Muslim to change religion, which can be penalized.",
+          "prayerFocus": "Pray for freedom of conscience and fair treatment regardless of a person’s beliefs.",
+          "scope": "place",
+          "referenceYear": 2023,
+          "sources": [
+            {
+              "sourceId": "morocco-irf-2023",
+              "locator": "Section II, Legal Framework, first and third paragraphs"
+            }
+          ]
+        },
+        {
+          "id": "morocco-church-recognition",
+          "category": "church",
+          "title": "Church recognition differs for citizens and foreign residents",
+          "summary": "The U.S. State Department reported that 44 registered foreign-resident churches could operate in 2023. In the same period it reported that Moroccan citizen Christian organizations could not establish new churches or conduct Christian or civil marriage and funeral services.",
+          "prayerFocus": "Pray for Moroccan Christians facing unequal treatment, and for public congregations to support people without exposing them to risk.",
+          "scope": "place",
+          "referenceYear": 2023,
+          "sources": [
+            {
+              "sourceId": "morocco-irf-2023",
+              "locator": "Section II, Government Practices; paragraphs on church services and the 44 registered churches"
+            }
+          ]
+        },
+        {
+          "id": "morocco-rabat-theology",
+          "category": "church",
+          "title": "An ecumenical institute trains theology students",
+          "summary": "Al Mowafaqa described Master’s research placements in 2026 on encounters between Muslims and Christians in Morocco. Its report on the new academic year also notes Arabic instruction and research-methods training in its theology programme.",
+          "prayerFocus": "Pray for theology students and teachers to listen carefully across religious differences.",
+          "scope": "place",
+          "eventDate": "2026-09-14",
+          "sources": [
+            {
+              "sourceId": "morocco-theology-academic-year-2026",
+              "locator": "Article, paragraphs 1–3 on the start of term, placements, and courses"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    {
+      "placeId": "casablanca",
+      "context": {
+        "summary": "Casablanca’s densely settled urban centre had an estimated 4.46 million people at mid-2025 under the UN definition. The World Bank describes the port as a gateway for Moroccan trade between Africa and Europe.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 MAR, Casablanca (city code 2076), 2025 column"
+          },
+          {
+            "sourceId": "casablanca-urban-mobility-2024",
+            "locator": "Opening paragraph on the port and the Greater Casablanca economy"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "casablanca-christian-affiliation",
+          "category": "christian",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "Christian religious affiliation within the UN urban-centre boundary.",
+          "denominator": "All residents of the Casablanca UN urban centre",
+          "geography": "Casablanca (UN Degree of Urbanization urban centre)",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "morocco-irf-2023",
+              "locator": "Section I, named urban areas with foreign-resident Christians; no Casablanca denominator or share"
+            }
+          ],
+          "note": "The national religious-freedom report names Casablanca among several urban areas where foreign-resident Christians live. It neither gives a local share nor uses the UN urban-centre boundary."
+        }
+      ],
+      "items": [
+        {
+          "id": "casablanca-un-urban-centre",
+          "category": "fact",
+          "title": "The largest urban centre is not the capital",
+          "summary": "The UN estimates Casablanca’s urban centre has more than twice the population of Rabat’s. The comparison uses dense settlements, rather than the populations inside city-government boundaries.",
+          "prayerFocus": "Pray for local services to reach households throughout the urban area.",
+          "scope": "place",
+          "referenceYear": 2025,
+          "sources": [
+            {
+              "sourceId": "un-wup-f21-r41",
+              "locator": "Data sheet, ISO3 MAR, Casablanca (2076) and Rabat (2739), 2025 column and capital flag"
+            }
+          ]
+        },
+        {
+          "id": "casablanca-rail-construction-update",
+          "category": "current",
+          "title": "September report described rail works in Greater Casablanca",
+          "summary": "On 29 September 2026, Le Nouvelliste Maroc reported that work had begun at Casablanca-Sud, the airport and a planned stadium station. That is the reporting date, not the construction start date. The projects span the wider metro area; they are not all inside the UN urban centre.",
+          "prayerFocus": "Pray for worker safety during construction and for reliable connections for people who depend on public transport.",
+          "scope": "place",
+          "eventDate": "2026-09-29",
+          "sources": [
+            {
+              "sourceId": "casablanca-rail-progress-2026",
+              "locator": "Dated status report, opening paragraphs and the three major station construction sites"
+            }
+          ]
+        },
+        {
+          "id": "casablanca-bus-access",
+          "category": "society",
+          "title": "Bus rapid transit brought dedicated lanes to the metro area",
+          "summary": "The World Bank described congestion and uneven transport access across Greater Casablanca in 2024. A bus rapid transit service opened that March with dedicated lanes and accessible vehicles and stops; the bank’s anticipated time savings were projections, not observed results.",
+          "prayerFocus": "Pray for safe, affordable journeys to school, appointments and work, including for people with disabilities.",
+          "scope": "place",
+          "referenceYear": 2024,
+          "sources": [
+            {
+              "sourceId": "casablanca-urban-mobility-2024",
+              "locator": "Paragraphs on congestion, the 1 March 2024 BRT launch, expected journey times, and accessible vehicles and stations"
+            }
+          ]
+        },
+        {
+          "id": "casablanca-caritas-hospitality",
+          "category": "church",
+          "title": "Caritas organized a gathering for migrants at Eid",
+          "summary": "The Catholic archdiocese reported that Caritas Casablanca and volunteers hosted a gathering on 21 March 2026 for people who had migrated from several countries in sub-Saharan Africa. It described the event as part of its own interfaith hospitality work.",
+          "prayerFocus": "Pray for migrants far from family and for volunteers to offer practical support with dignity and care.",
+          "scope": "place",
+          "eventDate": "2026-03-21",
+          "sources": [
+            {
+              "sourceId": "casablanca-caritas-eid-2026",
+              "locator": "Opening and final paragraphs on the 21 March event, its participants and its stated purpose"
+            }
+          ]
+        },
+        {
+          "id": "casablanca-catholic-pentecost",
+          "category": "church",
+          "title": "A parish group made a Pentecost visit to Marrakech",
+          "summary": "The Catholic archdiocese described a Casablanca parish group with a regular rhythm of communal prayer. Its 24 May 2026 visit to a Marrakech church included worship, teaching and time together. This is one public congregation’s account, not evidence of participation rates across the city.",
+          "prayerFocus": "Pray for cooperation among congregations and steady support for people growing in faith.",
+          "scope": "place",
+          "eventDate": "2026-05-24",
+          "sources": [
+            {
+              "sourceId": "casablanca-pentecost-2026",
+              "locator": "Opening paragraph and ‘Qui sommes-nous ?’ and ‘Accueil et cheminement’ sections"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    }
+  ]
+}

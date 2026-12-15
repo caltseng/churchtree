@@ -1,0 +1,307 @@
+{
+  "researchedOn": "2026-12-15",
+  "coverage": "Mali and Bamako. The Bamako District census measure is a proxy, not the UN urban centre.",
+  "sources": [
+    {
+      "id": "mali-instat-rgph5-population",
+      "title": "Rapport d’analyse des données du RGPH5 : État et structure de la population",
+      "publisher": "Institut National de la Statistique du Mali",
+      "url": "https://www.instat-mali.org/laravel-filemanager/files/shares/rgph/rapport-etat-structure-population-rgph5-rgph.pdf",
+      "published": "2024-12",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "mali-timbuktu-unesco",
+      "title": "Timbuktu",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/119/",
+      "published": null,
+      "kind": "reference",
+      "license": "CC-BY-SA IGO 3.0"
+    },
+    {
+      "id": "mali-council-budget-advance-2026",
+      "title": "Communiqué du Conseil des Ministres du vendredi 6 novembre 2026",
+      "publisher": "Council of Ministers of Mali via Agence Malienne de Presse et de Publicité",
+      "url": "https://amap.ml/2026/11/07/communique-du-conseil-des-ministres-du-vendredi-6-novembre-2026/",
+      "published": "2026-11-07",
+      "kind": "news"
+    },
+    {
+      "id": "bamako-carcoma-announcement-2026",
+      "title": "Culture : la 1ère édition du Carcoma prévue le 5 décembre prochain",
+      "publisher": "Agence Malienne de Presse et de Publicité",
+      "url": "https://amap.ml/2026/11/22/culture-la-1ere-edition-du-carcoma-prevue-le-5-decembre-prochain/",
+      "published": "2026-11-22",
+      "kind": "news"
+    },
+    {
+      "id": "bamako-resilience-isr",
+      "title": "Bamako Urban Resilience Project: Implementation Status & Results Report",
+      "publisher": "World Bank",
+      "url": "https://documents1.worldbank.org/curated/en/099111323135519529/pdf/P171658078a4970620a2710f5ba6c823901.pdf",
+      "published": "2023-11",
+      "kind": "reference"
+    },
+    {
+      "id": "mali-constitution-2023",
+      "title": "Décret n°2023-0401/PT-RM du 22 juillet 2023 portant promulgation de la Constitution",
+      "publisher": "Journal officiel de la République du Mali, via WIPO Lex",
+      "url": "https://www.wipo.int/wipolex/en/text/597994",
+      "published": "2023-07-22",
+      "kind": "reference"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "mali",
+      "context": {
+        "summary": "The UN estimates about 25.20 million residents in Mali in mid-2025. Bamako ranks first among its urban centres in the same UN revision.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f01-r41",
+            "locator": "Total sheet, ISO3 MLI, 2025 column"
+          },
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 MLI, Bamako (374) and Sikasso (1363), 2025 column"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "mali-christian-rgph5-2022",
+          "category": "christian",
+          "status": "reported",
+          "value": 2.3,
+          "unit": "percent",
+          "definition": "Christian affiliation as classified in Mali’s 2022 census.",
+          "denominator": "21,347,587 residents of ordinary households covered by the religion table.",
+          "geography": "Mali (national)",
+          "scope": "place",
+          "year": 2022,
+          "sources": [
+            {
+              "sourceId": "mali-instat-rgph5-population",
+              "locator": "PDF pp. 131–132 (printed pp. 100–101), §§6.4.1 and 6.4.3, Tables 6.12 and 6.14"
+            }
+          ]
+        },
+        {
+          "id": "mali-evangelical-measure-gap",
+          "category": "evangelical",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "A separately defined evangelical or born-again affiliation or identity measure.",
+          "denominator": "A national population with a stated age base.",
+          "geography": "Mali (national)",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "mali-instat-rgph5-population",
+              "locator": "PDF pp. 131–132, Tables 6.12–6.14, categories"
+            }
+          ],
+          "note": "The census tables distinguish Catholic, Protestant and other Christian affiliation, but do not report an evangelical or born-again category. Protestant affiliation is not used as a substitute."
+        }
+      ],
+      "items": [
+        {
+          "id": "mali-timbuktu-learning",
+          "category": "fact",
+          "title": "Timbuktu was a centre of Islamic learning",
+          "summary": "During the 15th and 16th centuries, Timbuktu’s institutions of Islamic learning helped make the city a scholarly centre. UNESCO identifies the Sankore institution as part of that history.",
+          "prayerFocus": "Pray for people who preserve and teach Mali’s varied cultural and religious histories.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "mali-timbuktu-unesco",
+              "locator": "English description, Sankore and Timbuktu’s role in the 15th and 16th centuries"
+            }
+          ]
+        },
+        {
+          "id": "mali-hospital-budget-proposal",
+          "category": "current",
+          "title": "The Council of Ministers approved a draft budget advance",
+          "summary": "On 6 November 2026, the Council approved a draft decree for an advance of 125 billion CFA francs. Its stated purposes included additional hospital construction needs, other priority projects and personnel costs; it was not a report of money already spent.",
+          "prayerFocus": "Pray for responsible stewardship and for health investment to reach people who struggle to access care.",
+          "scope": "place",
+          "eventDate": "2026-11-06",
+          "sources": [
+            {
+              "sourceId": "mali-council-budget-advance-2026",
+              "locator": "Opening and first legislative and regulatory measure, amount and purposes"
+            }
+          ]
+        },
+        {
+          "id": "mali-household-enumeration",
+          "category": "society",
+          "title": "Mali’s 2022 census counted about 22.4 million people",
+          "summary": "Mali’s statistical institute reported 22,395,489 residents in the 2022 census. The religion table uses a narrower ordinary-household denominator, so its percentages do not use that whole-census count.",
+          "prayerFocus": "Pray for public services to account for people whose circumstances make them harder to count.",
+          "scope": "place",
+          "referenceYear": 2022,
+          "sources": [
+            {
+              "sourceId": "mali-instat-rgph5-population",
+              "locator": "PDF p. 29 executive summary and PDF p. 131 Table 6.12, Effectifs row"
+            }
+          ]
+        },
+        {
+          "id": "mali-secular-republic-2023",
+          "category": "church",
+          "title": "Mali's 2023 constitution describes the republic as secular",
+          "summary": "Article 30 states the secular character of the republic. This describes the constitutional framework, not the religious makeup of Mali or how particular institutions operate.",
+          "prayerFocus": "Pray for churches throughout Mali to care for their neighbours.",
+          "scope": "place",
+          "referenceYear": 2023,
+          "sources": [
+            {
+              "sourceId": "mali-constitution-2023",
+              "locator": "Article 30, opening sentence"
+            }
+          ]
+        },
+        {
+          "id": "mali-freedom-of-religion-2023",
+          "category": "church",
+          "title": "Mali's 2023 constitution set out freedom of conscience and worship",
+          "summary": "Article 14 recognizes freedom of conscience, religion and worship subject to the law. This describes the constitutional text, not its enforcement.",
+          "prayerFocus": "Pray for freedom of conscience and respect among people of different faiths.",
+          "scope": "place",
+          "referenceYear": 2023,
+          "sources": [
+            {
+              "sourceId": "mali-constitution-2023",
+              "locator": "Article 14, freedom of conscience, religion and worship"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    {
+      "placeId": "bamako",
+      "context": {
+        "summary": "The UN estimates about 4.24 million residents in the Bamako urban centre in mid-2025. The census religion table uses the administrative district instead.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 MLI, Bamako (374), 2025 column"
+          },
+          {
+            "sourceId": "mali-instat-rgph5-population",
+            "locator": "PDF pp. 131–132, §6.4.2 and Table 6.13 Bamako row"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "bamako-christian-district-rgph5-2022",
+          "category": "christian",
+          "status": "reported",
+          "value": 2.3,
+          "unit": "percent",
+          "definition": "Sum of Catholic, Protestant and other Christian affiliation in the district census row.",
+          "denominator": "4,211,468 district residents of ordinary households covered by the religion table.",
+          "geography": "District of Bamako (administrative proxy)",
+          "scope": "place",
+          "year": 2022,
+          "sources": [
+            {
+              "sourceId": "mali-instat-rgph5-population",
+              "locator": "PDF p. 132 (printed p. 101), Table 6.13 Bamako row: 1.5% + 0.7% + 0.1%"
+            }
+          ],
+          "note": "Approximate sum of three independently rounded percentages; the administrative district is not the UN urban-centre footprint."
+        }
+      ],
+      "items": [
+        {
+          "id": "bamako-district-census-share",
+          "category": "fact",
+          "title": "The District of Bamako held nearly one fifth of Mali’s census population",
+          "summary": "The statistical institute puts the administrative district’s share at 18.9% in its 2022 census. The figure is for the district, not the UN urban centre.",
+          "prayerFocus": "Pray for services and infrastructure to keep pace with the needs of people living in the capital.",
+          "scope": "place",
+          "referenceYear": 2022,
+          "sources": [
+            {
+              "sourceId": "mali-instat-rgph5-population",
+              "locator": "PDF p. 29, executive summary, district share"
+            }
+          ]
+        },
+        {
+          "id": "bamako-carcoma-programme-announced",
+          "category": "current",
+          "title": "Organisers announced a programme highlighting Malian languages",
+          "summary": "In November 2026, organisers in Bamako presented plans for a December culture event with university competitions and a focus on national languages. The report covers the announcement, not whether the event took place.",
+          "prayerFocus": "Pray for opportunities for young people to learn in and celebrate the languages of their communities.",
+          "scope": "place",
+          "eventDate": "2026-11-19",
+          "sources": [
+            {
+              "sourceId": "bamako-carcoma-announcement-2026",
+              "locator": "22 November dateline, first paragraph (preceding Thursday) and programme paragraph"
+            }
+          ]
+        },
+        {
+          "id": "bamako-flood-and-water-objectives",
+          "category": "society",
+          "title": "A resilience project links flood protection with basic services",
+          "summary": "The World Bank project aims to improve sanitation, water and waste services and reduce flood risk in selected parts of Bamako District and nearby communes. The objectives are not evidence of completed works or citywide impact.",
+          "prayerFocus": "Pray for households affected by floods and for practical improvements to reach people with the fewest options.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "bamako-resilience-isr",
+              "locator": "p. 1, Project Development Objective and Components"
+            }
+          ]
+        },
+        {
+          "id": "bamako-freedom-of-worship-context",
+          "category": "church",
+          "title": "Mali's 2023 constitution recognizes freedom of worship",
+          "summary": "Article 14 recognizes freedom of religion and worship subject to the law. This national provision does not measure affiliation or tell us how the right is exercised in Bamako.",
+          "prayerFocus": "Pray for churches in the capital to listen to and serve their communities.",
+          "scope": "country-context",
+          "referenceYear": 2023,
+          "sources": [
+            {
+              "sourceId": "mali-constitution-2023",
+              "locator": "Article 14, freedom of religion and worship"
+            }
+          ]
+        },
+        {
+          "id": "bamako-religious-equality-2023",
+          "category": "church",
+          "title": "Mali's 2023 constitution prohibited religious discrimination",
+          "summary": "Article 1 of the 2023 text prohibits discrimination on grounds including religion. This applies as national context, not as evidence of how the provision is enforced in Bamako.",
+          "prayerFocus": "Pray for freedom of conscience and mutual respect among neighbours in Bamako.",
+          "scope": "country-context",
+          "referenceYear": 2023,
+          "sources": [
+            {
+              "sourceId": "mali-constitution-2023",
+              "locator": "Promulgation decree heading and Constitution Article 1"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    }
+  ]
+}

@@ -1,0 +1,353 @@
+{
+  "researchedOn": "2026-12-12",
+  "coverage": "Saudi Arabia and Riyadh. National religious restrictions are labelled separately from Riyadh-specific evidence; no private worship sites, participants, or practices that could identify them are included.",
+  "sources": [
+    {
+      "id": "saudi-hegra-world-heritage",
+      "title": "Hegra Archaeological Site (al-Hijr / Madā’in Ṣāliḥ)",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/1293/",
+      "published": null,
+      "license": "English description: CC BY-SA 3.0 IGO",
+      "kind": "reference"
+    },
+    {
+      "id": "saudi-national-water-strategy",
+      "title": "National Water Strategy",
+      "publisher": "Saudi Ministry of Environment, Water and Agriculture",
+      "url": "https://www.mewa.gov.sa/en/Ministry/Agencies/TheWaterAgency/Topics/Pages/Strategy.aspx",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "saudi-water-projects-november-2026",
+      "title": "Saudi Water Authority President Inspects Water Projects North of Riyadh with Contracts Exceeding SAR508 Million",
+      "publisher": "Saudi Press Agency",
+      "url": "https://www.spa.gov.sa/en/N2728079",
+      "published": "2026-11-16",
+      "kind": "reference"
+    },
+    {
+      "id": "saudi-uscirf-2026",
+      "title": "2026 Annual Report: Saudi Arabia",
+      "publisher": "U.S. Commission on International Religious Freedom",
+      "url": "https://www.uscirf.gov/sites/default/files/2026-03/USCIRF%202026%20Annual%20Report%20Saudi%20Arabia.pdf",
+      "published": "2026",
+      "kind": "religious-freedom-report"
+    },
+    {
+      "id": "saudi-uscirf-country-overview",
+      "title": "Religious Freedom Conditions in Saudi Arabia",
+      "publisher": "U.S. Commission on International Religious Freedom",
+      "url": "https://www.uscirf.gov/countries/saudi-arabia",
+      "published": null,
+      "kind": "religious-freedom-report"
+    },
+    {
+      "id": "riyadh-at-turaif-world-heritage",
+      "title": "At-Turaif District in ad-Dir'iyah",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/1329/",
+      "published": null,
+      "license": "English description: CC BY-SA 3.0 IGO",
+      "kind": "reference"
+    },
+    {
+      "id": "riyadh-expo-station-november-2026",
+      "title": "RCRC Begins Construction of Expo Station to Serve Expo 2030 Riyadh",
+      "publisher": "Saudi Press Agency",
+      "url": "https://www.spa.gov.sa/en/w2726972",
+      "published": "2026-11-15",
+      "kind": "reference"
+    },
+    {
+      "id": "riyadh-greening-program",
+      "title": "Green Riyadh Program",
+      "publisher": "Royal Commission for Riyadh City",
+      "url": "https://www.rcrc.gov.sa/en/projects/green-riyadh-project/",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "riyadh-unaoc-2025-interfaith-forum",
+      "title": "KAICIID at the 11th UNAOC Global Forum: Reaffirming the Power of Interreligious Dialogue through Decades of Practice",
+      "publisher": "King Abdullah bin Abdulaziz International Centre for Interreligious and Intercultural Dialogue",
+      "url": "https://www.kaiciid.org/stories/features/kaiciid-11th-unaoc-global-forum-reaffirming-power-interreligious-dialogue-through",
+      "published": "2025-12-18",
+      "kind": "reference"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "saudi-arabia",
+      "context": {
+        "summary": "The UN estimated Saudi Arabia's mid-2025 population at 34.57 million. Riyadh is the country's largest urban centre under its comparable settlement definition.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f01-r41",
+            "locator": "Total sheet, ISO3 SAU, 2025 column"
+          },
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 SAU, Ar-Riyāḑ (Riyadh), code 2961, 2025 column"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "saudi-christian-affiliation-pew",
+          "category": "christian",
+          "status": "reported",
+          "value": 4.4,
+          "unit": "percent",
+          "definition": "Christian affiliation in Pew Research Center's religious composition estimate.",
+          "denominator": "All ages in Pew Research Center's 2020 national resident population estimate, not citizens only.",
+          "geography": "Saudi Arabia (national)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "Appendix B PDF p. 17, Saudi Arabia 2020 row, % Christian"
+            },
+            {
+              "sourceId": "pew-global-composition-method",
+              "locator": "Methodology, estimating religious composition and population counts"
+            }
+          ],
+          "uncertainty": "Rounded as published; a modeled 2020 estimate, not a current census count or a measure of worship participation."
+        },
+        {
+          "id": "saudi-evangelical-measure-gap",
+          "category": "evangelical",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "Separately defined evangelical or born-again affiliation or identity.",
+          "denominator": "National resident population",
+          "geography": "Saudi Arabia (national)",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "Appendix B PDF p. 17, Saudi Arabia row, broad religious groups"
+            },
+            {
+              "sourceId": "saudi-uscirf-2026",
+              "locator": "Printed p. 45, Background, religious population description"
+            }
+          ],
+          "note": "The reviewed sources do not supply a separate evangelical or born-again population share. The multiple faiths listed together in the USCIRF background are not a Christian total."
+        }
+      ],
+      "items": [
+        {
+          "id": "saudi-nabataean-hegra",
+          "category": "fact",
+          "title": "Hegra preserves Nabataean tombs and wells",
+          "summary": "Saudi Arabia's first UNESCO World Heritage site preserves carved tomb facades dating from about the first century BCE to the first century CE. The wells also show how Nabataean builders managed water at the site.",
+          "prayerFocus": "Pray for people who preserve and interpret the country's archaeological heritage.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "saudi-hegra-world-heritage",
+              "locator": "English description, inscription, facades and wells"
+            }
+          ]
+        },
+        {
+          "id": "saudi-water-storage-inspection",
+          "category": "current",
+          "title": "Water authority visited storage and supply projects north of Riyadh",
+          "summary": "The Saudi Press Agency reported a November 2026 inspection of water storage and transmission projects serving governorates north of the capital. The report describes reservoir and pipeline work with completion targeted for 2027, not newly operating capacity.",
+          "prayerFocus": "Pray for dependable water supplies for households and for the people building and operating them.",
+          "scope": "place",
+          "eventDate": "2026-11-16",
+          "sources": [
+            {
+              "sourceId": "saudi-water-projects-november-2026",
+              "locator": "Dateline and first two paragraphs, project scope and target completion"
+            }
+          ]
+        },
+        {
+          "id": "saudi-water-demand",
+          "category": "society",
+          "title": "Scarce renewable water puts pressure on supply",
+          "summary": "The national water strategy identifies scarce renewable water, depletion of limited nonrenewable groundwater and high agricultural demand as linked problems. These are the strategy's planning diagnoses, not current measurements of individual aquifers.",
+          "prayerFocus": "Pray for fair and sustainable decisions about water shared by farms, towns and future generations.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "saudi-national-water-strategy",
+              "locator": "Introduction, paragraph on scarcity, groundwater and agricultural demand"
+            }
+          ]
+        },
+        {
+          "id": "saudi-christian-worship-restrictions",
+          "category": "church",
+          "title": "Public worship and private permission are treated differently",
+          "summary": "USCIRF reported that Saudi Arabia bars public non-Muslim worship. For 2025, the commission also reported that authorities allowed Christians from various denominations to worship privately under strict conditions. That is not permission for public churches.",
+          "prayerFocus": "Pray for Christians to have safe, dependable opportunities to worship and for freedom of conscience for everyone.",
+          "scope": "place",
+          "referenceYear": 2025,
+          "sources": [
+            {
+              "sourceId": "saudi-uscirf-2026",
+              "locator": "Printed p. 44, Key Findings and paragraph on private worship conditions"
+            }
+          ]
+        },
+        {
+          "id": "saudi-christian-discrimination-2025",
+          "category": "church",
+          "title": "The 2025 report documented administrative pressure on Christians",
+          "summary": "USCIRF reported measures affecting Christians including deportation and problems obtaining exit visas. The report presents these as instances of discrimination, not a nationwide rate or a count of people affected.",
+          "prayerFocus": "Pray for people facing uncertainty over their ability to work, travel or reunite with family.",
+          "scope": "place",
+          "referenceYear": 2025,
+          "sources": [
+            {
+              "sourceId": "saudi-uscirf-2026",
+              "locator": "Printed p. 45, Discrimination against Religious Minorities"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    {
+      "placeId": "riyadh",
+      "context": {
+        "summary": "The UN estimated 6.92 million people in the Riyadh urban centre in mid-2025. Projects and heritage locations below use the geographies given by their respective sources.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 SAU, Ar-Riyāḑ (Riyadh), code 2961, 2025 column"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "riyadh-christian-affiliation-gap",
+          "category": "christian",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "Christian affiliation measured for a clearly bounded Riyadh population.",
+          "denominator": "Residents of the UN urban centre or a clearly identified Riyadh proxy",
+          "geography": "Riyadh",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "Appendix B PDF p. 17, national Saudi Arabia row, not Riyadh"
+            },
+            {
+              "sourceId": "saudi-uscirf-2026",
+              "locator": "Printed p. 45, national Background"
+            }
+          ],
+          "note": "Neither reviewed source provides a city-level affiliation estimate. The national percentage cannot be applied to Riyadh."
+        },
+        {
+          "id": "riyadh-evangelical-affiliation-gap",
+          "category": "evangelical",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "Separately defined evangelical or born-again identity.",
+          "denominator": "Residents of the UN urban centre or a clearly identified Riyadh proxy",
+          "geography": "Riyadh",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "saudi-uscirf-2026",
+              "locator": "Printed pp. 44–45, national reporting on worship and religious minorities"
+            }
+          ],
+          "note": "The reviewed report describes religious conditions, not a city population survey or a citywide evangelical measure."
+        }
+      ],
+      "items": [
+        {
+          "id": "riyadh-nearby-at-turaif",
+          "category": "fact",
+          "title": "The first Saudi dynastic capital stood northwest of Riyadh",
+          "summary": "At-Turaif in neighboring Diriyah preserves palace remains and a historic settlement beside an oasis. UNESCO identifies its buildings as examples of the Najdi style of central Arabia.",
+          "prayerFocus": "Pray for local historians and craftspeople responsible for preserving and explaining historic buildings.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "riyadh-at-turaif-world-heritage",
+              "locator": "English description, location, architecture and palace remains"
+            }
+          ]
+        },
+        {
+          "id": "riyadh-expo-metro-start",
+          "category": "current",
+          "title": "Riyadh announced construction of its Expo metro station",
+          "summary": "On 15 November 2026 the Saudi Press Agency reported that the Royal Commission had announced construction of a metro station for Expo 2030. The commission describes the station as a permanent addition after the event, not a service already open to passengers.",
+          "prayerFocus": "Pray for construction workers' safety and for transit that is accessible to residents and visitors.",
+          "scope": "place",
+          "eventDate": "2026-11-15",
+          "sources": [
+            {
+              "sourceId": "riyadh-expo-station-november-2026",
+              "locator": "Dateline and opening paragraphs on construction and the intended permanent role"
+            }
+          ]
+        },
+        {
+          "id": "riyadh-greening-water-and-shade",
+          "category": "society",
+          "title": "Riyadh's greening plans combine shade and treated water",
+          "summary": "The city commission's greening programme aims to expand shade and public green space while using treated water for irrigation. Reducing heat and expanding access to outdoor activity are stated goals, not measured outcomes.",
+          "prayerFocus": "Pray for shade and accessible public spaces for people exposed to extreme heat.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "riyadh-greening-program",
+              "locator": "Vision and Program Projects sections"
+            }
+          ]
+        },
+        {
+          "id": "riyadh-public-interreligious-forum",
+          "category": "church",
+          "title": "A Christian leader took part in a public interfaith forum",
+          "summary": "At a December 2025 UN Alliance of Civilizations forum in Riyadh, an Orthodox metropolitan joined a panel with other religious and public leaders. The report describes a dialogue event, not public Christian worship or a change in worship rules.",
+          "prayerFocus": "Pray for interfaith dialogue to lead to respect and greater freedom of conscience.",
+          "scope": "place",
+          "referenceYear": 2025,
+          "sources": [
+            {
+              "sourceId": "riyadh-unaoc-2025-interfaith-forum",
+              "locator": "Opening paragraph and Elevating the Role of Interfaith Dialogue in Global Peacebuilding, plenary session 2"
+            }
+          ]
+        },
+        {
+          "id": "riyadh-religious-buildings-national-context",
+          "category": "church",
+          "title": "National policy bars non-Muslim worship buildings",
+          "summary": "USCIRF describes a nationwide restriction on non-Muslim houses of worship. This is the policy context for the capital; it is neither a directory of Riyadh congregations nor evidence about any particular gathering.",
+          "prayerFocus": "Pray for Christian residents to be able to worship without fear and for equal protection for religious minorities.",
+          "scope": "country-context",
+          "sources": [
+            {
+              "sourceId": "saudi-uscirf-country-overview",
+              "locator": "Country overview, first paragraph on public worship and houses of worship"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    }
+  ]
+}

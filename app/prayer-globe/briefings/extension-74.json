@@ -1,0 +1,335 @@
+{
+  "researchedOn": "2026-12-15",
+  "coverage": "Zimbabwe and Harare. Zimbabwe's weighted CPI is national. The national ecumenical history gives context for Harare but does not measure city affiliation. Pentecostal denomination is not equivalent to evangelical or born-again identity.",
+  "sources": [
+    {
+      "id": "zimbabwe-unesco-great-zimbabwe",
+      "title": "Great Zimbabwe National Monument",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/364/",
+      "published": null,
+      "kind": "reference",
+      "license": "CC-BY-SA IGO 3.0"
+    },
+    {
+      "id": "zimbabwe-zimstat-weighted-cpi-nov-2026",
+      "title": "Weighted Consumer Price Index, November 2026",
+      "publisher": "Zimbabwe National Statistics Agency",
+      "url": "https://zimstat.co.zw/wp-content/uploads/Macro/Prices/CPI/2026/CPI_Weighted_11_2026.pdf",
+      "published": "2026-11-25",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "zimbabwe-equityaxis-nov-2026-prices",
+      "title": "Food Prices Push US Dollar Inflation to 3.4%, Agricultural Producer Prices Rise 3% in Two Months",
+      "publisher": "Equity Axis",
+      "url": "https://equityaxis.net/post/19736/2026/11/food-prices-push-us-dollar-inflation-to-3-4-agricultural-producer-prices-rise-3-in-two-months",
+      "published": "2026-11-25",
+      "kind": "news"
+    },
+    {
+      "id": "zimbabwe-evangelical-fellowship-history",
+      "title": "Who We Are",
+      "publisher": "Evangelical Fellowship of Zimbabwe",
+      "url": "https://efzimbabwe.org/who-we-are/",
+      "published": null,
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "zimbabwe-constitution-2013-text",
+      "title": "Constitution of Zimbabwe Amendment (No. 20) Act, 2013",
+      "publisher": "Republic of Zimbabwe, via WIPO Lex",
+      "url": "https://www.wipo.int/wipolex/en/text/500640",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "zimbabwe-catholic-commission-report-bibliography-1997",
+      "title": "Breaking the Silence: Building True Peace",
+      "publisher": "Google Books bibliographic catalogue",
+      "url": "https://books.google.com/books/about/Breaking_the_Silence.html?id=nmzWQwAACAAJ",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "harare-ngz-history",
+      "title": "The National Gallery of Zimbabwe",
+      "publisher": "National Gallery of Zimbabwe",
+      "url": "https://nationalgallery.co.zw/p/discover-ngz",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "harare-water-q3-review-2026",
+      "title": "City of Harare Water Department Undergoes Third Quarter Performance Review",
+      "publisher": "City of Harare Public Communications Office",
+      "url": "https://hararecity.co.zw/news/read/city-of-harare-water-department-undergoes-thi",
+      "published": "2026-10-12",
+      "kind": "reference"
+    },
+    {
+      "id": "zimbabwe-springer-council-history",
+      "title": "The Zimbabwe Council of Churches and the Prophetic Mission of the Church",
+      "publisher": "Springer Nature",
+      "url": "https://link.springer.com/chapter/10.1007/978-3-030-41603-4_13",
+      "published": "2020",
+      "kind": "academic"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "zimbabwe",
+      "context": {
+        "summary": "The UN estimates about 16.95 million people in Zimbabwe in mid-2025. Harare is its largest urban centre.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f01-r41",
+            "locator": "Total sheet, ISO3 ZWE, 2025 column"
+          },
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 ZWE, Harare (1398), 2025 column"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "zimbabwe-christian-pew-2020",
+          "category": "christian",
+          "status": "reported",
+          "value": 87.2,
+          "unit": "percent",
+          "definition": "Pew's harmonized affiliation estimate across Christian denominations.",
+          "denominator": "About 15.53 million residents across ages in Pew's 2020 Zimbabwe estimate.",
+          "geography": "Zimbabwe (national)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "Appendix B, Zimbabwe 2020 row"
+            },
+            {
+              "sourceId": "pew-global-composition-method",
+              "locator": "Estimating religious composition and measuring religious identity"
+            }
+          ]
+        },
+        {
+          "id": "zimbabwe-evangelical-unavailable",
+          "category": "evangelical",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "National evangelical or born-again self-identification, measured separately from overall Christian affiliation.",
+          "denominator": "No representative national denominator verified for that separate question.",
+          "geography": "Zimbabwe (national)",
+          "scope": "place",
+          "note": "The Pew table gives overall affiliation. An organizational membership claim is not a survey of the population.",
+          "sources": [
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "Appendix B, Zimbabwe row and religion columns"
+            },
+            {
+              "sourceId": "zimbabwe-evangelical-fellowship-history",
+              "locator": "Background, description of organizational membership"
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "zimbabwe-great-zimbabwe-trade",
+          "category": "fact",
+          "title": "Great Zimbabwe was a medieval trading centre",
+          "summary": "UNESCO describes the site as evidence of Shona civilization from the 11th to the 15th century and identifies trade as part of the city's history.",
+          "prayerFocus": "Pray for people who care for historic places and teach the histories they preserve.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "zimbabwe-unesco-great-zimbabwe",
+              "locator": "English description, chronology and trade"
+            }
+          ]
+        },
+        {
+          "id": "zimbabwe-weighted-cpi-november-2026",
+          "category": "current",
+          "title": "Zimbabwe's weighted consumer prices rose 3.6% over the year to November",
+          "summary": "The national weighted index was also up 0.3% from October. November 25 reporting distinguished the weighted series from the separate US-dollar series.",
+          "prayerFocus": "Pray for households managing rising costs.",
+          "scope": "place",
+          "eventDate": "2026-11-25",
+          "sources": [
+            {
+              "sourceId": "zimbabwe-zimstat-weighted-cpi-nov-2026",
+              "locator": "Page 1, all-items weighted month-on-month and year-on-year rates"
+            },
+            {
+              "sourceId": "zimbabwe-equityaxis-nov-2026-prices",
+              "locator": "Dated article, weighted index paragraph"
+            }
+          ]
+        },
+        {
+          "id": "zimbabwe-national-gallery-expansion",
+          "category": "society",
+          "title": "Zimbabwe's National Gallery has branches beyond Harare",
+          "summary": "The Gallery's institutional history describes its expansion to Bulawayo and Mutare alongside its national exhibition work.",
+          "prayerFocus": "Pray for artists and students to find places to learn and share their work.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "harare-ngz-history",
+              "locator": "History section, branch expansion"
+            }
+          ]
+        },
+        {
+          "id": "zimbabwe-efz-formation-1962",
+          "category": "church",
+          "title": "The Evangelical Fellowship of Zimbabwe traces its beginnings to 1962",
+          "summary": "The fellowship records that a group of church leaders came together to form the predecessor of today's national organization.",
+          "prayerFocus": "Pray for churches to work together in serving their neighbours.",
+          "scope": "place",
+          "referenceYear": 1962,
+          "sources": [
+            {
+              "sourceId": "zimbabwe-evangelical-fellowship-history",
+              "locator": "Background, first paragraph"
+            }
+          ]
+        },
+        {
+          "id": "zimbabwe-religious-freedom-2013-text",
+          "category": "church",
+          "title": "Zimbabwe's 2013 constitutional text protects freedom of conscience",
+          "summary": "Section 60 protects freedom of religion and the freedom to practise it individually or with others. This describes the text enacted in 2013, not the enforcement of those protections.",
+          "prayerFocus": "Pray for freedom of conscience and mutual respect among people of different faiths.",
+          "scope": "place",
+          "referenceYear": 2013,
+          "sources": [
+            {
+              "sourceId": "zimbabwe-constitution-2013-text",
+              "locator": "Schedule, Constitution of Zimbabwe, section 60(1)(a)–(b), Freedom of conscience"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    {
+      "placeId": "harare",
+      "context": {
+        "summary": "The UN estimates about 2.12 million people in Harare's mid-2025 urban centre. Bulawayo is the next-largest Zimbabwean centre in the same list.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 ZWE, Harare (1398) and Bulawayo (109), 2025 column"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "harare-christian-unavailable",
+          "category": "christian",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "Christian affiliation for residents of Harare's UN urban centre.",
+          "denominator": "No matched local affiliation denominator verified.",
+          "geography": "Harare (UN urban centre)",
+          "scope": "place",
+          "note": "The national Pew estimate does not establish a share for Harare.",
+          "sources": [
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "Appendix B, Zimbabwe national row"
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "harare-national-gallery-opened-1957",
+          "category": "fact",
+          "title": "The National Gallery's Harare building opened in 1957",
+          "summary": "The Gallery distinguishes its establishment by an Act in 1953 from the opening of the building four years later.",
+          "prayerFocus": "Pray for people caring for Zimbabwe's public arts collections.",
+          "scope": "place",
+          "referenceYear": 1957,
+          "sources": [
+            {
+              "sourceId": "harare-ngz-history",
+              "locator": "History, paragraphs on the 1953 Act and 1957 opening"
+            }
+          ]
+        },
+        {
+          "id": "harare-water-review-october-2026",
+          "category": "current",
+          "title": "Harare published an update on its water system rehabilitation",
+          "summary": "In its October 12 report, the council said four of six targeted filters had been completed. The report described additional production as expected, not as a delivered increase.",
+          "prayerFocus": "Pray for reliable water and for the teams repairing the system.",
+          "scope": "place",
+          "eventDate": "2026-10-12",
+          "sources": [
+            {
+              "sourceId": "harare-water-q3-review-2026",
+              "locator": "Dated report, water management briefing and filter counts"
+            }
+          ]
+        },
+        {
+          "id": "harare-gallery-visual-arts-school",
+          "category": "society",
+          "title": "The National Gallery's art school grew out of a workshop program",
+          "summary": "The Gallery traces its school to a workshop from the 1960s and describes later coursework developed alongside Harare Polytechnic.",
+          "prayerFocus": "Pray for artists and teachers who make training accessible to new students.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "harare-ngz-history",
+              "locator": "National Gallery School of Visual Arts and Design"
+            }
+          ]
+        },
+        {
+          "id": "harare-zcc-history-context",
+          "category": "church",
+          "title": "A history of the Zimbabwe Council of Churches examines its colonial-era public role",
+          "summary": "The chapter's public abstract describes how the national council challenged the colonial government and took the side of people facing poverty and oppression. It is not a measure of affiliation in Harare.",
+          "prayerFocus": "Pray for cooperation across church traditions and for people who are often overlooked.",
+          "scope": "country-context",
+          "sources": [
+            {
+              "sourceId": "zimbabwe-springer-council-history",
+              "locator": "Public abstract, opening sentences on the council during the colonial period"
+            }
+          ]
+        },
+        {
+          "id": "harare-catholic-commission-report-context",
+          "category": "church",
+          "title": "A Catholic commission helped document Zimbabwe's 1980s disturbances",
+          "summary": "The 1997 catalogue record identifies the Catholic Commission for Justice and Peace in Zimbabwe and the Legal Resources Foundation as contributors to a report about Matabeleland and the Midlands. This is national historical context, not an account of events in Harare.",
+          "prayerFocus": "Pray for people documenting harm and supporting communities seeking justice and reconciliation.",
+          "scope": "country-context",
+          "referenceYear": 1997,
+          "sources": [
+            {
+              "sourceId": "zimbabwe-catholic-commission-report-bibliography-1997",
+              "locator": "Bibliographic information: title, contributors and publication year"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    }
+  ]
+}

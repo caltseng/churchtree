@@ -1,0 +1,352 @@
+{
+  "researchedOn": "2026-12-14",
+  "coverage": "Côte d’Ivoire and Abidjan. The ANStat Abidjan ville census category is a local proxy, not the UN urban-centre footprint.",
+  "sources": [
+    {
+      "id": "civ-foreign-ministry-overview",
+      "title": "Présentation de la Côte d'Ivoire",
+      "publisher": "Ministère des Affaires Étrangères et de la Coopération Internationale",
+      "url": "https://diplomatie.gouv.ci/informations-utiles/presentation-de-la-c%C3%B4te-d-ivoire",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "civ-rgph-religion-2021",
+      "title": "Répartition de la population des ménages par religion selon la nationalité et le milieu de résidence — RGPH 2021",
+      "publisher": "Agence Nationale de la Statistique, via data.gouv.ci",
+      "url": "https://data.gouv.ci/datasets/repartition-de-la-population-des-menages-par-religion-selon-la-nationalite-et-le-milieu-de-residence",
+      "published": "2026-03-11",
+      "kind": "official-statistics",
+      "license": "Licence Ouverte / Open Licence 2.0"
+    },
+    {
+      "id": "civ-grand-bassam-unesco",
+      "title": "Historic Town of Grand-Bassam",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/1322/",
+      "published": null,
+      "kind": "reference",
+      "license": "CC-BY-SA IGO 3.0"
+    },
+    {
+      "id": "civ-cabinet-2026-11-25",
+      "title": "Communiqué du Conseil des ministres du 25 novembre 2026",
+      "publisher": "Secrétariat Général du Gouvernement de Côte d'Ivoire",
+      "url": "https://web.sgg.gouv.ci/publications/conseils-des-ministres/details/3455",
+      "published": "2026-11-25",
+      "kind": "reference"
+    },
+    {
+      "id": "civ-catholic-education-2026",
+      "title": "L’Éducation catholique ouvre l’année scolaire 2026–2027",
+      "publisher": "Agence Ivoirienne de Presse",
+      "url": "https://www.aip.ci/cote-divoire-aip-leducation-catholique-ouvre-lannee-scolaire-2026-2027-sous-le-signe-de-la-lutte-contre-la-drogue-et-la-tricherie/",
+      "published": "2026-10-05",
+      "kind": "news"
+    },
+    {
+      "id": "civ-wcc-methodist-history",
+      "title": "Eglise méthodiste unie de Côte d'Ivoire",
+      "publisher": "World Council of Churches",
+      "url": "https://oikoumene.org/fr/member-churches/united-methodist-church-of-ivory-coast",
+      "published": null,
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "abidjan-banco-park",
+      "title": "Parc national du Banco : 20 000 visiteurs par an",
+      "publisher": "Gouvernement de Côte d'Ivoire",
+      "url": "https://www.gouv.ci/actualite/parc-national-du-banco-208239000-visiteurs-par-an-2483",
+      "published": "2018-11-10",
+      "kind": "reference"
+    },
+    {
+      "id": "abidjan-metro-2026",
+      "title": "Mobilité urbaine : Le métro d'Abidjan et le BRT",
+      "publisher": "Gouvernement de Côte d'Ivoire",
+      "url": "https://www.gouv.ci/index.php/actualite/mobilite-urbaine-le-metro-dabidjan-et-le-brt-deux-projets-majeurs-pour-fluidifier-le-transport-abidjanais-9038",
+      "published": "2026-11-25",
+      "kind": "reference"
+    },
+    {
+      "id": "abidjan-flood-works-2025",
+      "title": "Urban Resilience and Solid Waste Management Project: Implementation Status & Results Report",
+      "publisher": "World Bank",
+      "url": "https://documents1.worldbank.org/curated/en/099122125154551129/txt/P168308-cd2e3852-bc92-4606-8638-4a6ae2623dbb.txt",
+      "published": "2025-12-21",
+      "kind": "reference"
+    },
+    {
+      "id": "abidjan-aacc-assembly-history",
+      "title": "History",
+      "publisher": "All Africa Conference of Churches",
+      "url": "https://aacc-ceta.org/index.php/en/history",
+      "published": null,
+      "kind": "church-or-ministry"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "cote-divoire",
+      "context": {
+        "summary": "The UN estimates about 32.71 million people in Côte d’Ivoire in mid-2025. Abidjan is its largest urban centre under the UN's settlement definition; the Ivorian government lists Yamoussoukro as the capital.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f01-r41",
+            "locator": "Total sheet, ISO3 CIV, 2025 column"
+          },
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 CIV, Abidjan (3439), 2025 column"
+          },
+          {
+            "sourceId": "civ-foreign-ministry-overview",
+            "locator": "Données géographiques, Capitale"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "civ-christian-census-2021",
+          "category": "christian",
+          "status": "reported",
+          "value": 40.3,
+          "unit": "percent",
+          "definition": "People counted under the aggregate census category Ensemble Chrétien.",
+          "denominator": "People in households covered by the national religion table, including the unspecified category.",
+          "geography": "Côte d’Ivoire (national census household population)",
+          "scope": "place",
+          "year": 2021,
+          "sources": [
+            {
+              "sourceId": "civ-rgph-religion-2021",
+              "locator": "Data table, Ensemble Chrétien row, Ensemble column; includes ND"
+            }
+          ],
+          "uncertainty": "The separate Harriste row is included in this table's Christian subtotal, so other publications may use a different classification."
+        },
+        {
+          "id": "civ-evangelical-measure-gap",
+          "category": "evangelical",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "Separately identified evangelical or born-again affiliation or self-identification.",
+          "denominator": "A national census or survey population with a stated base.",
+          "geography": "Côte d’Ivoire (national)",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "civ-rgph-religion-2021",
+              "locator": "Méthodiste/Protestant and Autres religions chrétiennes rows"
+            },
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "Appendix B PDF p. 10, Ivory Coast rows and broad affiliation columns"
+            }
+          ],
+          "note": "The ANStat table groups evangelical churches with other Christian affiliations rather than giving them their own row. The Pew series does not break down Christianity. Neither supports a separate share."
+        }
+      ],
+      "items": [
+        {
+          "id": "civ-grand-bassam-fishing-village",
+          "category": "fact",
+          "title": "Grand-Bassam's historic town includes a fishing village",
+          "summary": "The UNESCO-listed town includes the N’zima fishing village alongside colonial buildings and quarters that were planned for commerce, administration and housing.",
+          "prayerFocus": "Pray for the communities caring for Grand-Bassam's living heritage.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "civ-grand-bassam-unesco",
+              "locator": "English description, the N’zima fishing village and planned colonial quarters"
+            }
+          ]
+        },
+        {
+          "id": "civ-cocoa-agreement-bill",
+          "category": "current",
+          "title": "Cabinet sent a cocoa agreement proposal toward ratification",
+          "summary": "On 25 November 2026 the cabinet approved a bill seeking Parliament's authorization to ratify the 2026 International Cocoa Agreement. That was a step in the ratification process, not ratification itself.",
+          "prayerFocus": "Pray for decisions that support fair and stable livelihoods for cocoa growers and workers.",
+          "scope": "place",
+          "eventDate": "2026-11-25",
+          "sources": [
+            {
+              "sourceId": "civ-cabinet-2026-11-25",
+              "locator": "Section A, Projets de loi, ministry of foreign affairs, first bill"
+            }
+          ]
+        },
+        {
+          "id": "civ-primary-sector-economy",
+          "category": "society",
+          "title": "Agriculture is a major part of the country's primary sector",
+          "summary": "The Foreign Ministry reports that the primary sector, mainly linked to agriculture, contributed 22% of national GDP in 2023. That is a share of output for the whole primary sector, not a share of workers or a figure for cocoa alone.",
+          "prayerFocus": "Pray for farming families and for the services and infrastructure they rely on.",
+          "scope": "place",
+          "referenceYear": 2023,
+          "sources": [
+            {
+              "sourceId": "civ-foreign-ministry-overview",
+              "locator": "Situation économique, sector contributions to GDP in 2023"
+            }
+          ]
+        },
+        {
+          "id": "civ-catholic-schools-opening",
+          "category": "church",
+          "title": "Catholic education leaders set priorities for the school year",
+          "summary": "A meeting in Yamoussoukro on 24 September 2026 brought together Catholic education leaders and representatives from dioceses. Continuing training and teacher welfare were among the priorities presented for the 2026–27 school year.",
+          "prayerFocus": "Pray for teachers to have good support and for pupils to learn in safe, fair classrooms.",
+          "scope": "place",
+          "eventDate": "2026-09-24",
+          "sources": [
+            {
+              "sourceId": "civ-catholic-education-2026",
+              "locator": "Opening four paragraphs, national meeting date, participants and training priorities"
+            }
+          ]
+        },
+        {
+          "id": "civ-methodist-autonomy-1985",
+          "category": "church",
+          "title": "Côte d'Ivoire's Protestant Methodist Church became autonomous in 1985",
+          "summary": "The World Council of Churches distinguishes that separation from the British church from the Ivorian church's later affiliation with the United Methodist Church in 2003.",
+          "prayerFocus": "Pray for church leaders to serve local communities while sustaining partnerships across borders.",
+          "scope": "place",
+          "referenceYear": 1985,
+          "sources": [
+            {
+              "sourceId": "civ-wcc-methodist-history",
+              "locator": "Opening historical paragraph, autonomy and later affiliation"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    {
+      "placeId": "abidjan",
+      "context": {
+        "summary": "The UN estimates about 6.62 million people in the Abidjan urban centre in mid-2025. Census results for Abidjan ville use a separate statistical boundary. Yamoussoukro is the national capital.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 CIV, Abidjan (3439), 2025 column"
+          },
+          {
+            "sourceId": "civ-rgph-religion-2021",
+            "locator": "Data table, Abidjan ville column"
+          },
+          {
+            "sourceId": "civ-foreign-ministry-overview",
+            "locator": "Données géographiques, Capitale"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "abidjan-christian-city-census-2021",
+          "category": "christian",
+          "status": "reported",
+          "value": 48.1,
+          "unit": "percent",
+          "definition": "People counted under Ensemble Chrétien in the 2021 census household table's Abidjan ville column.",
+          "denominator": "Household population covered by the table for Abidjan ville, including the unspecified category.",
+          "geography": "Abidjan ville (2021 census proxy; not the UN urban centre or an asserted district total)",
+          "scope": "place",
+          "year": 2021,
+          "sources": [
+            {
+              "sourceId": "civ-rgph-religion-2021",
+              "locator": "Data table, Ensemble Chrétien row, Abidjan ville column; includes ND"
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "abidjan-banco-forest-park",
+          "category": "fact",
+          "title": "Banco National Park protects a forest within Abidjan",
+          "summary": "The park covers 3,474 hectares according to the government. Its public facilities include walking trails and a visitor centre that explains forest conservation.",
+          "prayerFocus": "Pray for the people who protect the forest and help visitors learn about it.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "abidjan-banco-park",
+              "locator": "Opening section, park location, area and public facilities"
+            }
+          ]
+        },
+        {
+          "id": "abidjan-metro-line-one-progress",
+          "category": "current",
+          "title": "The government reported progress on metro Line 1",
+          "summary": "The government reported that metro Line 1 was about 66% complete at the 11 November 2026 inspection. The planned route connects Anyama and Port-Bouët; at the time of the report the projected 2029 opening was still a target.",
+          "prayerFocus": "Pray for workers' safety and for public transport that improves daily journeys.",
+          "scope": "place",
+          "eventDate": "2026-11-11",
+          "sources": [
+            {
+              "sourceId": "abidjan-metro-2026",
+              "locator": "First two paragraphs on Line 1: overall completion, inspection date, route and provisional opening"
+            }
+          ]
+        },
+        {
+          "id": "abidjan-drainage-yopougon-2025",
+          "category": "society",
+          "title": "Drainage work in Yopougon formed part of a flood-reduction project",
+          "summary": "A 2025 World Bank status report said the main drainage works in Yopougon were complete while work on roads and public spaces continued. This was an update on specific works, not a finding that flood risk across Abidjan was resolved.",
+          "prayerFocus": "Pray for sustained maintenance and for help to reach people during severe rain.",
+          "scope": "place",
+          "referenceYear": 2025,
+          "sources": [
+            {
+              "sourceId": "abidjan-flood-works-2025",
+              "locator": "Section 4.1, p. 2, Yopougon and remaining works"
+            }
+          ]
+        },
+        {
+          "id": "abidjan-aacc-second-assembly-1969",
+          "category": "church",
+          "title": "Abidjan hosted the second All Africa Conference of Churches assembly in 1969",
+          "summary": "The conference's institutional history places the Abidjan assembly after its inaugural assembly in Kampala in 1963.",
+          "prayerFocus": "Pray for churches working together across denominations and borders.",
+          "scope": "place",
+          "referenceYear": 1969,
+          "sources": [
+            {
+              "sourceId": "abidjan-aacc-assembly-history",
+              "locator": "Chronology, first and second General Assemblies"
+            }
+          ]
+        },
+        {
+          "id": "abidjan-methodist-theological-institute-2002",
+          "category": "church",
+          "title": "An Ivorian Methodist theological institute opened in Abidjan in 2002",
+          "summary": "The World Council of Churches identifies pastoral training as the purpose of the institute.",
+          "prayerFocus": "Pray for teachers preparing church leaders to care for their communities.",
+          "scope": "place",
+          "referenceYear": 2002,
+          "sources": [
+            {
+              "sourceId": "civ-wcc-methodist-history",
+              "locator": "Passage on the Abidjan institute, its 2002 opening and pastoral training"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    }
+  ]
+}

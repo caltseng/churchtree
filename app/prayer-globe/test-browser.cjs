@@ -294,6 +294,7 @@ async function mobile(browser, base, size) {
     await session.detach();
   }
   await page.getByRole('button', { name: 'Christian prayer' }).tap();
+  await page.locator('body[data-mode="prayer"]').waitFor();
   assert.match(await visibleText(page), /Prayer focuses/);
   assert.match(await visibleText(page), /Country context/);
   await page.screenshot({ path: path.join(shots, `prayer-globe-${size.width}x${size.height}.png`), fullPage: false });
@@ -304,7 +305,7 @@ async function mobile(browser, base, size) {
 async function noScript(browser, base) {
   const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   const page = await context.newPage();
-  const url = base + '/prayer-globe/?mode=overview#cairo';
+  const url = base + '/prayer-globe/?mode=overview#casablanca';
   await page.goto(url);
   const notice = page.locator('noscript p');
   assert(await notice.isVisible());
@@ -320,6 +321,14 @@ async function noScript(browser, base) {
 async function itemLinks(browser, base) {
   const errors = [];
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const added = await open(context, base + '/prayer-globe/?mode=overview#abidjan', errors);
+  assert.equal(await added.locator('article.profile').count(), 160);
+  assert.match(await added.locator('#abidjan .profile-links').innerText(), /Flagged as a capital in UN city data/);
+  assert.match(
+    await added.locator('#abidjan').innerText(),
+    /lists Yamoussoukro as the capital|Yamoussoukro is the national capital/,
+  );
+  await added.close();
   const page = await open(context, base + '/prayer-globe/#nigeria-society-1', errors);
   assert.match(await visibleText(page), /population rank 6/i, 'An item link opens its briefing');
   assert(await page.locator('#nigeria-society-1').isVisible());

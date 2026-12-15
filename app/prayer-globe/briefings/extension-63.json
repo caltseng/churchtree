@@ -1,0 +1,312 @@
+{
+  "researchedOn": "2026-12-14",
+  "coverage": "Zambia and Lusaka. Religion tables and the general census report use different populations; the affiliation measures use only denominators published in the religion tables. The Lusaka figures describe the province, not the UN urban centre.",
+  "sources": [
+    {
+      "id": "zambia-statistics-census-religion-2022",
+      "title": "Religion Descriptive Tables: 2022 Census of Population and Housing",
+      "publisher": "Zambia Statistics Agency",
+      "url": "https://www.zamstats.gov.zm/wp-content/uploads/2026/04/Religion-Descriptive-Tables-Final.pdf",
+      "published": null,
+      "kind": "official-statistics"
+    },
+    {
+      "id": "zambia-statistics-nov-2026-monthly",
+      "title": "The Monthly, Vol. 284, November 2026",
+      "publisher": "Zambia Statistics Agency",
+      "url": "https://www.zamstats.gov.zm/wp-content/uploads/2026/11/Vol-284-of-2026-The-Monthly-November.pdf",
+      "published": "2026-11-26",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "lusaka-2022-census-analytical-report",
+      "title": "2022 Census Analytical Report: Lusaka Province",
+      "publisher": "Zambia Statistics Agency",
+      "url": "https://www.zamstats.gov.zm/wp-content/uploads/2026/12/Lusaka-Province-2022-Census-Analytical-Report-27-11-2026.pdf",
+      "published": "2026",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "zambia-mosi-oa-tunya-unesco",
+      "title": "Mosi-oa-Tunya / Victoria Falls",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/509/",
+      "published": null,
+      "kind": "reference",
+      "license": "CC-BY-SA IGO 3.0"
+    },
+    {
+      "id": "zambia-constitutional-amendment-2016",
+      "title": "Constitution of Zambia (Amendment) Act, 2016, No. 2 of 2016",
+      "publisher": "National Assembly of Zambia",
+      "url": "https://www.parliament.gov.zm/sites/default/files/documents/acts/Constitution%20of%20Zambia%20%20(Amendment),%202016-Act%20No.%202.pdf",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "zambia-msiska-duncan-church-unity",
+      "title": "Emerging ecumenical church polity, 1965–2010: lessons from efforts at church unity in Zambia",
+      "publisher": "Studia Historiae Ecclesiasticae, via University of Pretoria",
+      "url": "https://repository.up.ac.za/items/8b931be0-acd4-4cf4-9865-0af6c09676a1/full",
+      "published": "2020",
+      "kind": "reference",
+      "license": "CC BY-SA 4.0"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "zambia",
+      "context": {
+        "summary": "The UN estimates about 21.91 million residents in Zambia in mid-2025. Lusaka is its largest urban centre in the UN revision, followed by Kitwe.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f01-r41",
+            "locator": "Total sheet, ISO3 ZMB, 2025 column"
+          },
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 ZMB, Lusaka (1498) and Kitwe (1774), 2025 column"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "zambia-christian-census-2022",
+          "category": "christian",
+          "status": "reported",
+          "value": 98,
+          "unit": "percent",
+          "definition": "Christian affiliation as classified in the census religion tables.",
+          "denominator": "18,340,343 people in the de facto religion table, including ages 0–4; this is the table's population, not the general census total.",
+          "geography": "Zambia (national)",
+          "scope": "place",
+          "year": 2022,
+          "sources": [
+            {
+              "sourceId": "zambia-statistics-census-religion-2022",
+              "locator": "PDF p. 6, Table B.1, 17,966,377 / 18,340,343; PDF p. 36, Table B.11A, age groups"
+            }
+          ]
+        },
+        {
+          "id": "zambia-evangelical-measure-gap",
+          "category": "evangelical",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "A separately measured evangelical or born-again identity, not membership in one named denomination.",
+          "denominator": "A national population with a stated age base.",
+          "geography": "Zambia (national)",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "zambia-statistics-census-religion-2022",
+              "locator": "PDF pp. 31–35, Tables B.6–B.10, Christian denomination classification"
+            }
+          ],
+          "note": "The census lists the Evangelical Church in Zambia as one denomination. That category does not measure evangelical or born-again identity across churches."
+        }
+      ],
+      "items": [
+        {
+          "id": "zambia-zambezi-victoria-falls",
+          "category": "fact",
+          "title": "The Zambezi drops into basalt gorges at Mosi-oa-Tunya",
+          "summary": "At the falls Zambia shares with Zimbabwe, the Zambezi feeds a series of basalt gorges. UNESCO describes a plume of spray visible more than 20 kilometres away.",
+          "prayerFocus": "Pray for people who care for the river and earn their livelihoods around the falls.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "zambia-mosi-oa-tunya-unesco",
+              "locator": "Licensed English description and the listed States Parties"
+            }
+          ]
+        },
+        {
+          "id": "zambia-november-2026-inflation",
+          "category": "current",
+          "title": "Zambia reported 6.4% annual inflation in November",
+          "summary": "ZamStats' November 2026 bulletin reported that the national rate rose from 6.3% in October to 6.4% in November. The bulletin attributed the increase mainly to non-food prices.",
+          "prayerFocus": "Pray for households managing rising transport and other essential costs.",
+          "scope": "place",
+          "eventDate": "2026-11-26",
+          "sources": [
+            {
+              "sourceId": "zambia-statistics-nov-2026-monthly",
+              "locator": "PDF p. 2, dated foreword; p. 3, annual inflation opening paragraph and Figure 1"
+            }
+          ]
+        },
+        {
+          "id": "zambia-first-digital-census",
+          "category": "society",
+          "title": "Zambia used fully digital enumeration in its 2022 census",
+          "summary": "ZamStats describes the 2022 count as the sixth census since independence and the first to use fully digital data collection.",
+          "prayerFocus": "Pray for public statistics to support fair planning and reliable services.",
+          "scope": "place",
+          "referenceYear": 2022,
+          "sources": [
+            {
+              "sourceId": "lusaka-2022-census-analytical-report",
+              "locator": "PDF p. 4, foreword, census history and collection method"
+            }
+          ]
+        },
+        {
+          "id": "zambia-constitution-faith-2016",
+          "category": "church",
+          "title": "Zambia's 2016 constitutional amendment recognized religious diversity",
+          "summary": "The preamble names Zambia a Christian nation while affirming freedom of conscience, belief and religion. It also recognizes the country's multi-religious character.",
+          "prayerFocus": "Pray for neighbours of different faiths to enjoy freedom of conscience and treat one another with respect.",
+          "scope": "place",
+          "referenceYear": 2016,
+          "sources": [
+            {
+              "sourceId": "zambia-constitutional-amendment-2016",
+              "locator": "Preamble (as substituted by s. 2), declarations on religion and diversity"
+            }
+          ]
+        },
+        {
+          "id": "zambia-church-unity-study-2020",
+          "category": "church",
+          "title": "Researchers compared how three church traditions approached unity in Zambia",
+          "summary": "Godfrey Msiska and Graham Duncan studied church rules and records from the United Church of Zambia, the Anglican Church in Zambia and the Uniting Presbyterian Church in Southern Africa. Their 2020 article examines efforts between 1965 and 2010.",
+          "prayerFocus": "Pray for congregations from different traditions to learn from and support one another.",
+          "scope": "place",
+          "referenceYear": 2020,
+          "sources": [
+            {
+              "sourceId": "zambia-msiska-duncan-church-unity",
+              "locator": "dc.description.abstract and dc.date.issued"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    {
+      "placeId": "lusaka",
+      "context": {
+        "summary": "The UN estimates about 3.51 million residents in the Lusaka urban centre in mid-2025. The district and province figures below describe different boundaries.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 ZMB, Lusaka (1498), 2025 column"
+          },
+          {
+            "sourceId": "lusaka-2022-census-analytical-report",
+            "locator": "Chapter 2, district population and urban/rural residence"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "lusaka-christian-district-census-2022",
+          "category": "christian",
+          "status": "reported",
+          "value": 97.2,
+          "unit": "percent",
+          "definition": "Christian affiliation as classified in the census religion tables.",
+          "denominator": "1,960,488 people in the Lusaka District row of the de facto religion table, not the district's general census total.",
+          "geography": "Lusaka District (administrative proxy, not the UN urban centre)",
+          "scope": "place",
+          "year": 2022,
+          "sources": [
+            {
+              "sourceId": "zambia-statistics-census-religion-2022",
+              "locator": "PDF p. 13, Table B.4, District Lusaka: 1,905,985 / 1,960,488"
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "lusaka-district-census-population",
+          "category": "fact",
+          "title": "Lusaka was the province's most populous district in 2022",
+          "summary": "ZamStats reported 2.21 million usual residents in Lusaka District. This de jure count differs from the religion table, which counts people present on census night, and from the later UN urban-centre estimate.",
+          "prayerFocus": "Pray for local planning to keep pace with demand for housing and public services.",
+          "scope": "place",
+          "referenceYear": 2022,
+          "sources": [
+            {
+              "sourceId": "lusaka-2022-census-analytical-report",
+              "locator": "PDF pp. 24–25, Figure 2.4 and accompanying de jure description"
+            },
+            {
+              "sourceId": "zambia-statistics-census-religion-2022",
+              "locator": "PDF p. 13, Table B.4, district de facto denominator"
+            }
+          ]
+        },
+        {
+          "id": "lusaka-province-nov-2026-inflation",
+          "category": "current",
+          "title": "Lusaka Province reported 8.8% annual inflation in November",
+          "summary": "ZamStats reported 8.8% year-on-year inflation for the province in November 2026, up from 8.6% in October. It is a provincial figure, not a city-only price index.",
+          "prayerFocus": "Pray for families facing higher prices and for people who help them meet basic needs.",
+          "scope": "place",
+          "eventDate": "2026-11-26",
+          "sources": [
+            {
+              "sourceId": "zambia-statistics-nov-2026-monthly",
+              "locator": "Provincial annual inflation paragraph and Table 3, Lusaka column"
+            }
+          ]
+        },
+        {
+          "id": "lusaka-district-age-profile",
+          "category": "society",
+          "title": "Lusaka District counted more than 716,000 residents aged 19 to 34 in 2022",
+          "summary": "The provincial census report puts Lusaka District's population aged 19 to 34 at 716,495 in 2022, compared with 565,332 in 2010.",
+          "prayerFocus": "Pray for young people to have access to education, training and meaningful work.",
+          "scope": "place",
+          "referenceYear": 2022,
+          "sources": [
+            {
+              "sourceId": "lusaka-2022-census-analytical-report",
+              "locator": "PDF pp. 36–37, §2.7 definition of youth and Figure 2.29"
+            }
+          ]
+        },
+        {
+          "id": "lusaka-freedom-of-conscience-context",
+          "category": "church",
+          "title": "Zambia's 2016 constitutional text addressed freedom of conscience",
+          "summary": "Its amended preamble affirms freedom of conscience, belief and religion. This is historical national context for Lusaka, not evidence of local practice or enforcement.",
+          "prayerFocus": "Pray for freedom of conscience and cooperation among congregations and neighbours in Lusaka.",
+          "scope": "country-context",
+          "referenceYear": 2016,
+          "sources": [
+            {
+              "sourceId": "zambia-constitutional-amendment-2016",
+              "locator": "Preamble (as substituted by s. 2), declaration on freedom of conscience, belief and religion"
+            }
+          ]
+        },
+        {
+          "id": "lusaka-province-denominational-census",
+          "category": "church",
+          "title": "The 2022 census distinguished Christian denominations in Lusaka Province",
+          "summary": "The provincial table reports Catholic, Seventh-day Adventist and United Church of Zambia affiliation separately. These are province-wide census categories, not a breakdown for the UN Lusaka urban centre.",
+          "prayerFocus": "Pray for churches from different traditions to serve their neighbours together.",
+          "scope": "place",
+          "referenceYear": 2022,
+          "sources": [
+            {
+              "sourceId": "zambia-statistics-census-religion-2022",
+              "locator": "PDF p. 31 (printed p. 26), Table B.6, Lusaka Province column"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    }
+  ]
+}

@@ -1,0 +1,312 @@
+{
+  "researchedOn": "2026-12-15",
+  "coverage": "Senegal and Dakar. UNESCO attribution covers the English description, not its media. The APS item reports a priority, not an outcome. The church history and national constitutional text do not measure affiliation in Dakar.",
+  "sources": [
+    {
+      "id": "senegal-ansd-ihpc-nov-2026",
+      "title": "Indice harmonisé des prix à la consommation, novembre 2026",
+      "publisher": "Agence nationale de la statistique et de la démographie du Sénégal",
+      "url": "https://www.ansd.sn/sites/default/files/2026-12/IHPC_base2023_Novembre_26.pdf",
+      "published": "2026-12-10",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "senegal-ansd-ihpc-release-archive",
+      "title": "Indice Harmonisé des Prix à la Consommation: indicator and release archive",
+      "publisher": "Agence nationale de la statistique et de la démographie du Sénégal",
+      "url": "https://www.ansd.sn/Indicateur/indice-harmonise-des-prix-la-consommation-ihpc-base-100-en-2023",
+      "published": null,
+      "kind": "official-statistics"
+    },
+    {
+      "id": "senegal-constitution-2001",
+      "title": "Constitution of the Republic of Senegal of January 22, 2001",
+      "publisher": "Republic of Senegal, via WIPO Lex",
+      "url": "https://www.wipo.int/wipolex/fr/text/466752",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "senegal-bnf-afrique-nouvelle",
+      "title": "Afrique nouvelle, un hebdomadaire catholique dans l'histoire : 1947–1987",
+      "publisher": "Bibliothèque nationale de France, catalogue général",
+      "url": "https://catalogue.bnf.fr/ark:/12148/cb35850278z",
+      "published": null,
+      "kind": "academic"
+    },
+    {
+      "id": "dakar-unesco-goree",
+      "title": "Island of Gorée",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/26/",
+      "published": null,
+      "kind": "reference",
+      "license": "CC-BY-SA IGO 3.0"
+    },
+    {
+      "id": "dakar-aps-mobility-2026",
+      "title": "JOJ Dakar 2026 : 166 mesures de circulation prévues pour préserver la mobilité dans la capitale",
+      "publisher": "Agence de Presse Sénégalaise",
+      "url": "https://aps.sn/joj-dakar-2026-166-mesures-de-circulation-prevues-pour-preserver-la-mobilite-dans-la-capitale/",
+      "published": "2026-10-06",
+      "kind": "news"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "senegal",
+      "context": {
+        "summary": "The UN estimates about 18.93 million residents in Senegal in mid-2025. Dakar is its largest urban centre in the table, ahead of Touba.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f01-r41",
+            "locator": "Total sheet, ISO3 SEN, 2025 column"
+          },
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 SEN, Dakar (33) and Touba (1829), 2025 column"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "senegal-christian-pew-2020",
+          "category": "christian",
+          "status": "reported",
+          "value": 2.4,
+          "unit": "percent",
+          "definition": "Pew's harmonized affiliation estimate across Christian denominations.",
+          "denominator": "People of all ages living in Senegal in Pew's 2020 estimate.",
+          "geography": "Senegal (national)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "Appendix B, Senegal 2020 row"
+            },
+            {
+              "sourceId": "pew-global-composition-method",
+              "locator": "Estimating religious composition and measuring religious identity"
+            }
+          ]
+        },
+        {
+          "id": "senegal-evangelical-unavailable",
+          "category": "evangelical",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "Evangelical or born-again identity measured separately from overall Christian affiliation.",
+          "denominator": "No suitable national denominator for this measure was verified.",
+          "geography": "Senegal (national)",
+          "scope": "place",
+          "note": "Pew's comparison gives broad Christian affiliation, not a separately defined evangelical or born-again estimate for Senegal.",
+          "sources": [
+            {
+              "sourceId": "pew-global-composition-method",
+              "locator": "Measuring religious identity; broad religious categories"
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "senegal-goree-memory",
+          "category": "fact",
+          "title": "Gorée preserves a record of the Atlantic slave trade",
+          "summary": "UNESCO identifies the island across the water from Dakar as a place where buildings recall the history of enslavement and trade.",
+          "prayerFocus": "Pray for people teaching this history accurately and preserving the memory of those who suffered.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "dakar-unesco-goree",
+              "locator": "English description, island location and surviving architecture"
+            }
+          ]
+        },
+        {
+          "id": "senegal-ihpc-november-2026",
+          "category": "current",
+          "title": "Senegal's November consumer prices were 1.6% above a year earlier",
+          "summary": "The national statistics agency also reported that the index fell 0.2% from October. The annual and monthly comparisons measure different time spans.",
+          "prayerFocus": "Pray for households managing the cost of everyday essentials.",
+          "scope": "place",
+          "eventDate": "2026-12-10",
+          "sources": [
+            {
+              "sourceId": "senegal-ansd-ihpc-nov-2026",
+              "locator": "Main results, annual and monthly change sections"
+            },
+            {
+              "sourceId": "senegal-ansd-ihpc-release-archive",
+              "locator": "November 2026 entry: Date de mise en ligne, 10 December 2026; linked November report"
+            }
+          ]
+        },
+        {
+          "id": "senegal-ihpc-coverage",
+          "category": "society",
+          "title": "Senegal's consumer price survey collects rural and urban prices",
+          "summary": "The statistics agency uses collection areas across the country, including both urban and rural locations. Dakar is one collection area rather than the whole basis of the index.",
+          "prayerFocus": "Pray that the needs of rural and urban households are both heard.",
+          "scope": "place",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "senegal-ansd-ihpc-nov-2026",
+              "locator": "Methodological description, coverage and collection geography"
+            }
+          ]
+        },
+        {
+          "id": "senegal-constitution-religious-equality-2001",
+          "category": "church",
+          "title": "Senegal's 2001 constitution affirmed equal treatment regardless of religion",
+          "summary": "Article 1 describes Senegal as secular, guarantees citizens equality before the law regardless of religion and says the republic respects all beliefs.",
+          "prayerFocus": "Pray for people of different faiths to enjoy equal treatment and live together peacefully.",
+          "scope": "place",
+          "referenceYear": 2001,
+          "sources": [
+            {
+              "sourceId": "senegal-constitution-2001",
+              "locator": "Title I, Article 1, secular republic and equality before the law"
+            }
+          ]
+        },
+        {
+          "id": "senegal-afrique-nouvelle-press-history",
+          "category": "church",
+          "title": "A study of Senegalese press history follows a Catholic weekly from 1947 to 1987",
+          "summary": "The French national library catalogues a study of the Catholic weekly Afrique nouvelle under Senegalese journalism. The years describe the study's subject, not a measure of readership.",
+          "prayerFocus": "Pray for people reporting on their communities with honesty and care.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "senegal-bnf-afrique-nouvelle",
+              "locator": "Title and Dewey subject 079.663, journalism and newspapers in Senegal"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    {
+      "placeId": "dakar",
+      "context": {
+        "summary": "The UN estimates about 3.85 million residents in Dakar's mid-2025 urban centre. That boundary is not interchangeable with the administrative region or the national population.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 SEN, Dakar (33), 2025 column"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "dakar-christian-unavailable",
+          "category": "christian",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "A Christian affiliation estimate comparable with the UN urban-centre geography.",
+          "denominator": "No comparable local affiliation denominator was verified.",
+          "geography": "Dakar (UN urban centre)",
+          "scope": "place",
+          "note": "The Pew estimate describes Senegal nationally. It cannot establish Dakar's share.",
+          "sources": [
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "Appendix B, Senegal national row"
+            },
+            {
+              "sourceId": "un-wup-f21-r41",
+              "locator": "Data sheet, Dakar (33); population estimate, not religious affiliation"
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "dakar-goree-across-water",
+          "category": "fact",
+          "title": "The historic island of Gorée lies across the water from Dakar",
+          "summary": "UNESCO describes Gorée as a small island opposite Dakar whose buildings help record the history of the Atlantic slave trade.",
+          "prayerFocus": "Pray for people safeguarding these records and helping visitors understand that history.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "dakar-unesco-goree",
+              "locator": "English description, opening sentences and statement of significance"
+            }
+          ]
+        },
+        {
+          "id": "dakar-games-transport-plan-2026",
+          "category": "current",
+          "title": "Dakar officials outlined a traffic plan for the 2026 Youth Olympic Games",
+          "summary": "On 6 October, the governor presented plans to give games buses and pedestrians priority on some routes and to keep regular public transport running. The briefing did not establish how the measures performed.",
+          "prayerFocus": "Pray for reliable transport for people who depend on buses and other public services.",
+          "scope": "place",
+          "eventDate": "2026-10-06",
+          "sources": [
+            {
+              "sourceId": "dakar-aps-mobility-2026",
+              "locator": "Dakar dateline and paragraphs on the press briefing and priority routes"
+            }
+          ]
+        },
+        {
+          "id": "dakar-ihpc-national-coverage",
+          "category": "society",
+          "title": "Dakar is a price collection area in Senegal's national index",
+          "summary": "ANSD identifies Dakar as one of the locations used for the national price survey. The November bulletin's headline rates apply to Senegal, not to the Dakar urban centre alone.",
+          "prayerFocus": "Pray for people working to keep essentials affordable in Dakar and across Senegal.",
+          "scope": "place",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "senegal-ansd-ihpc-nov-2026",
+              "locator": "Methodological description, Dakar coverage and national headline results"
+            }
+          ]
+        },
+        {
+          "id": "dakar-religious-community-autonomy-context",
+          "category": "church",
+          "title": "Senegal's 2001 constitution recognized religious communities' autonomy",
+          "summary": "Article 24 says religious communities administer their own affairs independently of the state. This is national legal context, not a report on how a particular community in Dakar operates.",
+          "prayerFocus": "Pray for religious communities to serve their neighbours with care.",
+          "scope": "country-context",
+          "referenceYear": 2001,
+          "sources": [
+            {
+              "sourceId": "senegal-constitution-2001",
+              "locator": "Title II, Religions et communautés religieuses, Article 24, second paragraph"
+            }
+          ]
+        },
+        {
+          "id": "dakar-senegal-religious-freedom-context",
+          "category": "church",
+          "title": "Senegal's 2001 constitution listed religious freedom among protected rights",
+          "summary": "Article 8 lists religious freedoms alongside civil, political and cultural freedoms. This describes the national legal framework, not conditions or religious affiliation in Dakar.",
+          "prayerFocus": "Pray for neighbours to respect one another's freedom to worship.",
+          "scope": "country-context",
+          "referenceYear": 2001,
+          "sources": [
+            {
+              "sourceId": "senegal-constitution-2001",
+              "locator": "Title II, Article 8, paragraph listing les libertés religieuses"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    }
+  ]
+}

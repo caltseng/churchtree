@@ -1,0 +1,341 @@
+{
+  "researchedOn": "2026-12-14",
+  "coverage": "North Korea and Pyongyang. The briefings use national aggregate estimates and public institutional statements only. No congregation identifiers, worship locations, contacts, schedules or identifiable accounts are included.",
+  "sources": [
+    {
+      "id": "dprk-kaesong-unesco",
+      "title": "Historic Monuments and Sites in Kaesong",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/1278/",
+      "published": null,
+      "kind": "reference",
+      "license": "CC-BY-SA IGO 3.0"
+    },
+    {
+      "id": "dprk-water-sdg-review",
+      "title": "Democratic Peoples Republic of Korea: Progress on achieving SDG 6",
+      "publisher": "Democratic People's Republic of Korea, via UN Department of Economic and Social Affairs",
+      "url": "https://sdgs.un.org/basic-page/democratic-peoples-republic-korea-34121",
+      "published": null,
+      "kind": "official-statistics"
+    },
+    {
+      "id": "dprk-kcna-regional-programme-2026",
+      "title": "Grand Inauguration Ceremony of Light Industry Factories and Leisure Complex Held in Kangnam County",
+      "publisher": "Korean Central News Agency, via Korea News Service",
+      "url": "https://koreanewsservice.com/en-news/grand-inauguration-ceremony-of-light-industry-factories-and-leisure-complex-held-in-kangnam-county/",
+      "published": "2026-12-12",
+      "kind": "news"
+    },
+    {
+      "id": "dprk-uscirf-2026",
+      "title": "North Korea, USCIRF 2026 Annual Report",
+      "publisher": "United States Commission on International Religious Freedom",
+      "url": "https://www.uscirf.gov/sites/default/files/2026-03/USCIRF%202026%20Annual%20Report%20North%20Korea.pdf",
+      "published": "2026-03",
+      "kind": "religious-freedom-report"
+    },
+    {
+      "id": "dprk-wipo-constitution-2009",
+      "title": "Socialist Constitution of the Democratic People's Republic of Korea (historical French text)",
+      "publisher": "Democratic People's Republic of Korea, via WIPO Lex",
+      "url": "https://www.wipo.int/wipolex/en/legislation/details/21231",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "dprk-warwick-protestant-history",
+      "title": "Religion and cultural policy in North Korea: the significance of protestantism in politics, culture and international relations from the 1970s to the early 1990s",
+      "publisher": "Seong Lim Noh, University of Warwick research archive",
+      "url": "https://wrap.warwick.ac.uk/id/eprint/86997/",
+      "published": "2016",
+      "kind": "academic"
+    },
+    {
+      "id": "pyongyang-koguryo-tentative-list",
+      "title": "Historic Relics of Koguryo’s Capital City in Pyongyang",
+      "publisher": "Permanent Delegation of the Democratic People's Republic of Korea, via UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/tentativelists/6964/",
+      "published": "2026-02-06",
+      "kind": "reference"
+    },
+    {
+      "id": "pyongyang-kcna-exhibition-2026",
+      "title": "National Photo Exhibition Opens in DPRK",
+      "publisher": "Korean Central News Agency, via Korea News Service",
+      "url": "https://koreanewsservice.com/en-news/national-photo-exhibition-opens-in-dprk-4/",
+      "published": "2026-12-03",
+      "kind": "news"
+    },
+    {
+      "id": "pyongyang-unicef-mics-province",
+      "title": "2017 DPR Korea MICS: Pyongyang province profile",
+      "publisher": "UNICEF and Central Bureau of Statistics of DPR Korea",
+      "url": "https://www.unicef.org/dprk/sites/unicef.org.dprk/files/2019-11/3.10-Pyongyang.pdf",
+      "published": null,
+      "kind": "official-statistics"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "north-korea",
+      "context": {
+        "summary": "The UN estimates about 26.57 million residents in North Korea in mid-2025. Pyongyang is the largest urban centre under the UN's settlement definition.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f01-r41",
+            "locator": "Total sheet, ISO3 PRK, 2025 column"
+          },
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 PRK, Pyongyang (3737) and Chongjin, 2025 column"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "dprk-christian-pew-2020",
+          "category": "christian",
+          "status": "reported",
+          "value": 0.4,
+          "unit": "percent",
+          "definition": "Christian affiliation in Pew Research Center's harmonized estimate for 2020.",
+          "denominator": "About 26.14 million people of all ages in Pew's national estimate.",
+          "geography": "North Korea (national)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "Appendix B PDF p. 14, North Korea 2020 row, % Christian"
+            },
+            {
+              "sourceId": "pew-global-composition-method",
+              "locator": "Estimating religious composition and population counts"
+            }
+          ],
+          "uncertainty": "An estimate, not a congregation count or a measure of active worship. Independent reporting on religion is limited."
+        },
+        {
+          "id": "dprk-evangelical-measure-gap",
+          "category": "evangelical",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "Separately measured evangelical or born-again identity or affiliation.",
+          "denominator": "A national population with a stated age base.",
+          "geography": "North Korea (national)",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "Appendix B PDF p. 14, broad affiliation columns"
+            },
+            {
+              "sourceId": "dprk-uscirf-2026",
+              "locator": "Key Findings and Background, limits on information and religious practice"
+            }
+          ],
+          "note": "Pew groups Christian affiliations. The rights report describes restrictions, not a population survey, and does not establish a separate share."
+        }
+      ],
+      "items": [
+        {
+          "id": "dprk-kaesong-koryo-observatory",
+          "category": "fact",
+          "title": "Kaesong's Koryo-era sites include a historic observatory",
+          "summary": "Kaesong was a Koryo capital. UNESCO's group of historic sites includes an astronomical and meteorological observatory, schools and remnants of the city's walls and gates.",
+          "prayerFocus": "Pray for people who preserve the country's history and share it with younger generations.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "dprk-kaesong-unesco",
+              "locator": "English description, former capital and types of monuments"
+            }
+          ]
+        },
+        {
+          "id": "dprk-regional-factories-ceremony-2026",
+          "category": "current",
+          "title": "State media reported the first opening ceremony in the year's regional factory programme",
+          "summary": "North Korea's state news agency reported that a ceremony on 11 December 2026 marked new light-industry facilities under the regional development programme. The ceremony does not establish that the wider programme is complete or that production has reached planned levels.",
+          "prayerFocus": "Pray for safe work and for investment to meet the everyday needs of people outside major urban centres.",
+          "scope": "place",
+          "eventDate": "2026-12-11",
+          "sources": [
+            {
+              "sourceId": "dprk-kcna-regional-programme-2026",
+              "locator": "December 12 dateline, Friday opening ceremony and discussion of preparations before normal production"
+            }
+          ]
+        },
+        {
+          "id": "dprk-2017-drinking-water",
+          "category": "society",
+          "title": "The country's UN submission reported gaps in safe drinking water",
+          "summary": "A national submission on the UN sustainable development goals reported that about 61% of the population had access to safe drinking water in 2017. This is a historical figure reported by the government, not a current UN estimate.",
+          "prayerFocus": "Pray for reliable drinking water and maintenance of systems that households depend on.",
+          "scope": "place",
+          "referenceYear": 2017,
+          "sources": [
+            {
+              "sourceId": "dprk-water-sdg-review",
+              "locator": "Progress on achieving SDG 6, opening paragraph and authorship disclaimer"
+            }
+          ]
+        },
+        {
+          "id": "dprk-religious-freedom-2026",
+          "category": "church",
+          "title": "A religious freedom report describes severe restrictions on worship",
+          "summary": "In its 2026 report, the United States Commission on International Religious Freedom described severe penalties for religious practice and limited independent information. Official religious institutions do not establish that residents can worship freely.",
+          "prayerFocus": "Pray for people who face pressure because of their beliefs, and for freedom of conscience for everyone.",
+          "scope": "place",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "dprk-uscirf-2026",
+              "locator": "Key Findings and Background; distinctions between independent and official activity"
+            }
+          ]
+        },
+        {
+          "id": "dprk-historical-constitution-religion-2009",
+          "category": "church",
+          "title": "North Korea's 2009 constitutional text stated a right to religious belief with restrictions",
+          "summary": "Article 68 describes a right to religious belief and bars using religion to bring in foreign forces or disrupt state or social order. The archived text describes a legal provision, not how it was enforced.",
+          "prayerFocus": "Pray for freedom of conscience and peace for people on both sides of the peninsula.",
+          "scope": "place",
+          "referenceYear": 2009,
+          "sources": [
+            {
+              "sourceId": "dprk-wipo-constitution-2009",
+              "locator": "Earlier French text (2009), Article 68"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    {
+      "placeId": "pyongyang",
+      "context": {
+        "summary": "The UN estimates about 2.90 million residents in Pyongyang's urban centre in mid-2025. The provincial survey profile covers a separate administrative area.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 PRK, Pyongyang (3737), 2025 column"
+          },
+          {
+            "sourceId": "pyongyang-unicef-mics-province",
+            "locator": "Heading, 2017 DPR Korea MICS Pyongyang province profile"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "pyongyang-christian-measure-gap",
+          "category": "christian",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "Christian affiliation for residents in a stated Pyongyang geography.",
+          "denominator": "Residents in the urban centre or a defined local proxy.",
+          "geography": "Pyongyang",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "Appendix B PDF p. 14, North Korea national rows"
+            },
+            {
+              "sourceId": "dprk-uscirf-2026",
+              "locator": "Key Findings and Background, limited independent information"
+            }
+          ],
+          "note": "The sources checked do not establish a city share. The national estimate cannot be applied to Pyongyang."
+        }
+      ],
+      "items": [
+        {
+          "id": "pyongyang-koguryo-walls",
+          "category": "fact",
+          "title": "Pyongyang preserves remains of a Koguryo capital",
+          "summary": "A North Korean submission to UNESCO describes remnants of city walls and noble tombs in Pyongyang from the Koguryo period. The submission is on the Tentative List; it is not itself a World Heritage inscription.",
+          "prayerFocus": "Pray for people studying and caring for the city's historic remains.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "pyongyang-koguryo-tentative-list",
+              "locator": "Tentative List heading, submission disclaimer and Description summary"
+            }
+          ]
+        },
+        {
+          "id": "pyongyang-rural-photo-exhibition-2026",
+          "category": "current",
+          "title": "State media reported a December photo exhibition in Pyongyang",
+          "summary": "North Korea's state news agency reported a 2 December opening for an exhibition in Pyongyang about rural development. The exhibition presented the authorities' account; it is not independent evidence of rural living conditions.",
+          "prayerFocus": "Pray for people in the capital and the countryside to understand and respond to one another's needs.",
+          "scope": "place",
+          "eventDate": "2026-12-02",
+          "sources": [
+            {
+              "sourceId": "pyongyang-kcna-exhibition-2026",
+              "locator": "Opening paragraphs, location, exhibit theme and ceremony date"
+            }
+          ]
+        },
+        {
+          "id": "pyongyang-water-survey-proxy",
+          "category": "society",
+          "title": "A provincial survey compared access to drinking water",
+          "summary": "The 2017 household survey profile for Pyongyang reported higher use of safely managed drinking water in the administrative area than nationally. The comparison is historical and does not describe the UN-defined urban centre separately.",
+          "prayerFocus": "Pray for reliable water and sanitation for residents, especially where access is less dependable.",
+          "scope": "place",
+          "referenceYear": 2017,
+          "sources": [
+            {
+              "sourceId": "pyongyang-unicef-mics-province",
+              "locator": "PDF p. 2, chart Population using safely managed water and correctly managed sanitation"
+            }
+          ]
+        },
+        {
+          "id": "pyongyang-country-context-worship-restrictions",
+          "category": "church",
+          "title": "Nationwide restrictions limit what can be verified about local worship",
+          "summary": "The 2026 USCIRF report describes government control of official religious institutions and punishment for unsanctioned worship. Its findings are national and do not establish the size or circumstances of Christian communities in Pyongyang.",
+          "prayerFocus": "Pray for safe exercise of conscience and for people who cannot speak openly about their beliefs.",
+          "scope": "country-context",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "dprk-uscirf-2026",
+              "locator": "Background, state-controlled religious activity and penalties"
+            }
+          ]
+        },
+        {
+          "id": "pyongyang-country-context-ecumenical-history",
+          "category": "church",
+          "title": "A historical study examines official Protestant exchanges abroad",
+          "summary": "Seong Lim Noh studies international exchanges from the 1970s into the early 1990s and argues that officials used them as part of inter-Korean diplomacy. The study does not describe the lives or locations of present-day worshippers in Pyongyang.",
+          "prayerFocus": "Pray that international churches pursue contact carefully and put people's safety first.",
+          "scope": "country-context",
+          "sources": [
+            {
+              "sourceId": "dprk-warwick-protestant-history",
+              "locator": "Repository abstract, opening scope and first finding on international exchanges"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    }
+  ]
+}

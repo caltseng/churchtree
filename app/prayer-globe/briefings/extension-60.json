@@ -1,0 +1,330 @@
+{
+  "researchedOn": "2026-12-14",
+  "coverage": "Sri Lanka and Sri Jayawardenepura Kotte–Colombo. Colombo District census and Colombo urban price-index boundaries are distinct from the UN urban centre.",
+  "sources": [
+    {
+      "id": "sri-lanka-dcs-2024-census",
+      "title": "Population Tables: Census of Population and Housing of Sri Lanka, 2024",
+      "publisher": "Department of Census and Statistics, Sri Lanka",
+      "url": "https://www.statistics.gov.lk/Resource/en/Population/CPH_2024/CPH2024_Population_Tables.pdf",
+      "published": null,
+      "kind": "official-statistics"
+    },
+    {
+      "id": "sri-lanka-dcs-ncpi-oct-2026",
+      "title": "The National Consumer Price Index (Base 2021=100): October 2026",
+      "publisher": "Department of Census and Statistics, Sri Lanka",
+      "url": "https://www.statistics.gov.lk/Resource/en/InflationAndPrices/NCPI/NCPI_20261123E.pdf",
+      "published": "2026-11-23",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "colombo-dcs-ccpi-nov-2026",
+      "title": "Colombo Consumer Price Index (Base 2021=100): November 2026",
+      "publisher": "Department of Census and Statistics, Sri Lanka",
+      "url": "https://www.statistics.gov.lk/Resource/en/InflationAndPrices/CCPI/CCPIInfo2026E.pdf",
+      "published": "2026-11-30",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "sri-lanka-sigiriya-unesco",
+      "title": "Ancient City of Sigiriya",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/202/",
+      "published": null,
+      "kind": "reference",
+      "license": "CC-BY-SA IGO 3.0"
+    },
+    {
+      "id": "kotte-parliament-anniversary",
+      "title": "Parliament Building at Diyawanna completes 40 years",
+      "publisher": "Parliament of Sri Lanka",
+      "url": "https://www.parliament.lk/en/home/business-of-the-house/view/2548",
+      "published": "2022-04-29",
+      "kind": "reference"
+    },
+    {
+      "id": "sri-lanka-constitutional-religion-provisions",
+      "title": "The Constitution of the Democratic Socialist Republic of Sri Lanka",
+      "publisher": "Sri Lanka, via WIPO Lex",
+      "url": "https://www.wipo.int/wipolex/en/text/186851",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "ceylon-britannica-1911",
+      "title": "Ceylon, Encyclopædia Britannica (11th edition)",
+      "publisher": "Encyclopædia Britannica, transcribed by Wikisource",
+      "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Ceylon",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "colombo-britannica-1911",
+      "title": "Colombo, Encyclopædia Britannica (11th edition)",
+      "publisher": "Encyclopædia Britannica, transcribed by Wikisource",
+      "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Colombo",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "ceylon-harvard-mission-history-1823",
+      "title": "A narrative of the establishment and progress of the missions to Ceylon and India",
+      "publisher": "W. M. Harvard, digitized by the Internet Archive",
+      "url": "https://archive.org/details/anarrativeestab00harvgoog",
+      "published": null,
+      "kind": "reference"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "sri-lanka",
+      "context": {
+        "summary": "The UN estimates about 23.23 million residents in Sri Lanka in mid-2025. It treats Sri Jayawardenepura Kotte and Colombo as one urban centre, the country’s largest by its definition.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f01-r41",
+            "locator": "Total sheet, ISO3 LKA, 2025 column"
+          },
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 LKA, Sri Jayawardenepura Kotte - Colombo (615) and Kandy (1530), 2025 column"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "sri-lanka-christian-census-2024",
+          "category": "christian",
+          "status": "reported",
+          "value": 6.9,
+          "unit": "percent",
+          "definition": "Roman Catholic plus Other Christian affiliation in the 2024 census.",
+          "denominator": "21,781,800 people in the national all-religions census row.",
+          "geography": "Sri Lanka (national)",
+          "scope": "place",
+          "year": 2024,
+          "sources": [
+            {
+              "sourceId": "sri-lanka-dcs-2024-census",
+              "locator": "PDF p. 16 (printed p. 7), Table A4, Sri Lanka total row: (1,224,348 + 282,185) / 21,781,800"
+            }
+          ]
+        },
+        {
+          "id": "sri-lanka-evangelical-measure-gap",
+          "category": "evangelical",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "A separately defined evangelical or born-again affiliation or identity measure.",
+          "denominator": "A national population with a stated age base.",
+          "geography": "Sri Lanka (national)",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "sri-lanka-dcs-2024-census",
+              "locator": "PDF p. 16, Table A4, religion categories"
+            }
+          ],
+          "note": "The census table groups all non-Roman Catholic Christians under Other Christian. That category does not identify evangelicals or born-again Christians separately."
+        }
+      ],
+      "items": [
+        {
+          "id": "sri-lanka-sigiriya-rock-capital",
+          "category": "fact",
+          "title": "A fifth-century capital was built on and around Sigiriya’s rock",
+          "summary": "UNESCO places the remains of Kassapa I’s capital on the sides and summit of a granite rock about 180 metres high. The entrance once passed through a large constructed lion.",
+          "prayerFocus": "Pray for people who care for historic places and teach the next generation about them.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "sri-lanka-sigiriya-unesco",
+              "locator": "English description, chronology, rock and entrance"
+            }
+          ]
+        },
+        {
+          "id": "sri-lanka-national-prices-oct-2026",
+          "category": "current",
+          "title": "National consumer prices were 8.5% higher than a year earlier in October",
+          "summary": "The statistics department’s 23 November 2026 release put national annual consumer price inflation at 8.5% in October. It reported 8.1% for September.",
+          "prayerFocus": "Pray for households whose budgets are strained by rising prices.",
+          "scope": "place",
+          "eventDate": "2026-11-23",
+          "sources": [
+            {
+              "sourceId": "sri-lanka-dcs-ncpi-oct-2026",
+              "locator": "PDF p. 1, release date and opening paragraph"
+            }
+          ]
+        },
+        {
+          "id": "sri-lanka-census-versus-projection",
+          "category": "society",
+          "title": "The 2024 census counted about 21.78 million people",
+          "summary": "The Department of Census and Statistics reported a national census total of 21,781,800. This count refers to 2024, not the population estimate for mid-2025.",
+          "prayerFocus": "Pray for census findings to help public services reach communities fairly.",
+          "scope": "place",
+          "referenceYear": 2024,
+          "sources": [
+            {
+              "sourceId": "sri-lanka-dcs-2024-census",
+              "locator": "PDF p. 16, Table A4, Sri Lanka total, All Religions column"
+            }
+          ]
+        },
+        {
+          "id": "sri-lanka-constitutional-religious-freedom",
+          "category": "church",
+          "title": "Sri Lanka's constitutional text protects freedom of religion",
+          "summary": "Article 9 gives Buddhism the foremost place while explicitly preserving the religious rights set out in Articles 10 and 14(1)(e). The text describes legal guarantees, not how they are enforced.",
+          "prayerFocus": "Pray for people of every faith to be able to worship freely and treat one another with respect.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "sri-lanka-constitutional-religion-provisions",
+              "locator": "Chapters II–III, Articles 9, 10 and 14(1)(e)"
+            }
+          ]
+        },
+        {
+          "id": "sri-lanka-wesleyan-mission-account-1823",
+          "category": "church",
+          "title": "An 1823 account recorded early Wesleyan missions in Ceylon",
+          "summary": "W. M. Harvard published an account of missions to Ceylon and India organized under the Wesleyan Methodist Conference. It is an account from that tradition, not a survey of Christianity across the island.",
+          "prayerFocus": "Pray for churches to learn from their histories and serve their neighbours well.",
+          "scope": "place",
+          "referenceYear": 1823,
+          "sources": [
+            {
+              "sourceId": "ceylon-harvard-mission-history-1823",
+              "locator": "Catalogue title, author and publication year"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    {
+      "placeId": "colombo-kotte",
+      "context": {
+        "summary": "The UN estimates about 5.22 million residents in the combined Sri Jayawardenepura Kotte–Colombo urban centre in mid-2025. Colombo District census data use a different geographic boundary.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, Sri Jayawardenepura Kotte - Colombo (615), 2025 column"
+          },
+          {
+            "sourceId": "sri-lanka-dcs-2024-census",
+            "locator": "PDF p. 16, Table A4, Colombo district rows"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "colombo-district-christian-census-2024",
+          "category": "christian",
+          "status": "reported",
+          "value": 8.2,
+          "unit": "percent",
+          "definition": "Roman Catholic plus Other Christian affiliation in the 2024 census district total.",
+          "denominator": "2,375,415 people in the Colombo District all-religions census row.",
+          "geography": "Colombo District (administrative proxy, not the combined UN urban centre)",
+          "scope": "place",
+          "year": 2024,
+          "sources": [
+            {
+              "sourceId": "sri-lanka-dcs-2024-census",
+              "locator": "PDF p. 16 (printed p. 7), Table A4, Colombo district total row: (139,882 + 55,624) / 2,375,415"
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "kotte-parliament-relocation-1982",
+          "category": "fact",
+          "title": "Parliament moved from Colombo to Kotte in 1982",
+          "summary": "Sri Lanka’s Parliament says it moved proceedings from its premises at Galle Face to the new building in Sri Jayawardenepura Kotte when that building opened in April 1982.",
+          "prayerFocus": "Pray for public officials to govern justly and serve people across the country.",
+          "scope": "place",
+          "eventDate": "1982-04-29",
+          "sources": [
+            {
+              "sourceId": "kotte-parliament-anniversary",
+              "locator": "Opening and fourth paragraphs, move and opening date"
+            }
+          ]
+        },
+        {
+          "id": "colombo-urban-inflation-nov-2026",
+          "category": "current",
+          "title": "Colombo’s urban price index put annual inflation at 9.4% in November",
+          "summary": "The statistics department’s 30 November 2026 release put Colombo urban annual consumer price inflation at 9.4%. This is the index’s own survey area, not the full UN urban centre.",
+          "prayerFocus": "Pray for people facing higher costs and for neighbours helping one another through financial strain.",
+          "scope": "place",
+          "eventDate": "2026-11-30",
+          "sources": [
+            {
+              "sourceId": "colombo-dcs-ccpi-nov-2026",
+              "locator": "November 2026 headline index and year-on-year inflation rate"
+            }
+          ]
+        },
+        {
+          "id": "colombo-district-census-2024",
+          "category": "society",
+          "title": "Colombo District recorded about 2.38 million people in 2024",
+          "summary": "The census counted 2,375,415 people in Colombo District. The district total describes an administrative boundary and should not be read as the population of the whole built-up area.",
+          "prayerFocus": "Pray for public services to keep pace with needs across local boundaries.",
+          "scope": "place",
+          "referenceYear": 2024,
+          "sources": [
+            {
+              "sourceId": "sri-lanka-dcs-2024-census",
+              "locator": "PDF p. 16 (printed p. 7), Table A4, Colombo total, All Religions column"
+            }
+          ]
+        },
+        {
+          "id": "colombo-anglican-bishop-1911-record",
+          "category": "church",
+          "title": "A 1911 account records an Anglican bishop in Colombo",
+          "summary": "The Encyclopædia Britannica identifies the bishop of Colombo in its account of the former colonial establishment of Anglican and Presbyterian chaplains.",
+          "prayerFocus": "Pray for churches with long histories to serve their neighbours well today.",
+          "scope": "place",
+          "referenceYear": 1911,
+          "sources": [
+            {
+              "sourceId": "ceylon-britannica-1911",
+              "locator": "Religion, paragraph describing the former ecclesiastical establishment"
+            }
+          ]
+        },
+        {
+          "id": "colombo-religious-orders-1656-record",
+          "category": "church",
+          "title": "Several Catholic religious orders had convents in seventeenth-century Colombo",
+          "summary": "The 1911 Encyclopædia Britannica records convents of five religious orders in the city at the time of the Dutch takeover in 1656. This is historical context, not a list of present-day congregations.",
+          "prayerFocus": "Pray for respectful understanding of the city's different religious histories.",
+          "scope": "place",
+          "referenceYear": 1656,
+          "sources": [
+            {
+              "sourceId": "colombo-britannica-1911",
+              "locator": "Historical paragraph describing Colombo at the Dutch takeover in 1656"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    }
+  ]
+}

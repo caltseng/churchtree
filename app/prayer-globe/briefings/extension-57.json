@@ -1,0 +1,328 @@
+{
+  "researchedOn": "2026-12-14",
+  "coverage": "Syria and Damascus. Historical figures describe their stated reference periods, not current population shares.",
+  "sources": [
+    {
+      "id": "syria-aleppo-unesco",
+      "title": "Ancient City of Aleppo",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/21/",
+      "published": null,
+      "kind": "reference",
+      "license": "CC-BY-SA IGO 3.0"
+    },
+    {
+      "id": "syria-energy-cooperation-japan-2026",
+      "title": "Syria, Japan discuss support for electricity and water sectors",
+      "publisher": "Syrian Arab News Agency",
+      "url": "https://sana.sy/en/economic/2368261/",
+      "published": "2026-12-14",
+      "kind": "news"
+    },
+    {
+      "id": "syria-unhcr-internal-displacement-december-2026",
+      "title": "Comprehensive Overview of IDPs and IDP Returns Dashboard",
+      "publisher": "UNHCR and humanitarian coordination partners",
+      "url": "https://data.unhcr.org/ar/documents/download/125135",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "syria-diakonie-reconstruction-2026",
+      "title": "Syrien: Wiederaufbau wird zu wenig unterstützt",
+      "publisher": "Diakonie Katastrophenhilfe",
+      "url": "https://www.diakonie-katastrophenhilfe.de/pressemeldung/syrien-wiederaufbau-wird-zu-wenig-unterstuetzt",
+      "published": "2026-12-07",
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "syria-dbkonferenz-bishop-statement-2026",
+      "title": "Statement at the launch of the German Bishops’ Conference resource on Syria",
+      "publisher": "Deutsche Bischofskonferenz",
+      "url": "https://www.dbk.de/fileadmin/redaktion/diverse_downloads/presse_2026/2026-177b-AH-Syrien-Verfolgte-und-bedraengte-Christen-Statement-Bi.-Nalbandian.pdf",
+      "published": "2026-12-10",
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "damascus-old-city-unesco",
+      "title": "Ancient City of Damascus",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/20/",
+      "published": null,
+      "kind": "reference",
+      "license": "CC-BY-SA IGO 3.0"
+    },
+    {
+      "id": "damascus-unesco-conservation-decision",
+      "title": "Decision 48 COM 7A.15: Ancient City of Damascus",
+      "publisher": "UNESCO World Heritage Committee",
+      "url": "https://whc.unesco.org/en/decisions/9006/",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "damascus-john-of-damascus-biography",
+      "title": "John of Damascus, volume 15",
+      "publisher": "Encyclopaedia Britannica, 11th edition; transcribed by Wikisource",
+      "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/John_of_Damascus",
+      "published": "1911",
+      "kind": "reference"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "syria",
+      "context": {
+        "summary": "The UN estimates about 25.62 million residents in Syria in mid-2025. Damascus is the largest urban centre under the UN's settlement definition.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f01-r41",
+            "locator": "Total sheet, ISO3 SYR, 2025 column"
+          },
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 SYR, Damascus (1404) and Aleppo, 2025 column"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "syria-christian-pew-2020",
+          "category": "christian",
+          "status": "reported",
+          "value": 3.8,
+          "unit": "percent",
+          "definition": "Christian affiliation in Pew Research Center's harmonized estimate for 2020.",
+          "denominator": "About 21.05 million people of all ages in Pew's national estimate.",
+          "geography": "Syria (national)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "Appendix B PDF p. 19, Syria 2020 row, % Christian"
+            },
+            {
+              "sourceId": "pew-global-composition-method",
+              "locator": "How did you measure religious composition?"
+            }
+          ],
+          "uncertainty": "The 2020 estimate predates subsequent displacement and returns. It is not a current share or a church attendance measure."
+        },
+        {
+          "id": "syria-evangelical-measure-gap",
+          "category": "evangelical",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "A separately measured evangelical or born-again identity or affiliation.",
+          "denominator": "A national population with a stated age base.",
+          "geography": "Syria (national)",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "Appendix B PDF p. 19, Syria national rows and broad affiliation columns"
+            },
+            {
+              "sourceId": "pew-global-composition-method",
+              "locator": "How did you measure religious composition?"
+            }
+          ],
+          "note": "The Pew series groups Christian affiliations. It does not establish a separately defined evangelical or born-again share."
+        }
+      ],
+      "items": [
+        {
+          "id": "syria-aleppo-trade-routes",
+          "category": "fact",
+          "title": "Aleppo grew at a crossroads of trade routes",
+          "summary": "Aleppo lay on multiple long-distance routes. Its historic city includes caravan lodging, public bathhouses and a medieval citadel, reflecting different periods of development.",
+          "prayerFocus": "Pray for residents and craftspeople restoring historic buildings while keeping the city a place to live and work.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "syria-aleppo-unesco",
+              "locator": "English description, routes and examples of historic buildings"
+            }
+          ]
+        },
+        {
+          "id": "syria-japan-electricity-grant-2026",
+          "category": "current",
+          "title": "Japan and UNDP signed a grant for power-plant rehabilitation",
+          "summary": "Syria's national news agency reported that Japan and the United Nations Development Programme signed a 701 million yen grant agreement on 9 December 2026 to rehabilitate a thermal power plant. The grant is for planned work, not evidence that electricity supply has already improved.",
+          "prayerFocus": "Pray for reliable electricity for homes, schools and health services.",
+          "scope": "place",
+          "eventDate": "2026-12-09",
+          "sources": [
+            {
+              "sourceId": "syria-energy-cooperation-japan-2026",
+              "locator": "Japanese grant for power plant rehabilitation, signature date and purpose"
+            }
+          ]
+        },
+        {
+          "id": "syria-internally-displaced-august-2025",
+          "category": "society",
+          "title": "OCHA estimated 5.54 million people were displaced within Syria in August 2025",
+          "summary": "UNHCR's 3 December 2026 dashboard reproduces OCHA's August 2025 figure. It describes displacement within Syria at the earlier date and does not count refugees abroad.",
+          "prayerFocus": "Pray for safety and stable housing for people displaced by conflict, and for support for those hosting them.",
+          "scope": "place",
+          "referenceYear": 2025,
+          "sources": [
+            {
+              "sourceId": "syria-unhcr-internal-displacement-december-2026",
+              "locator": "PDF p. 1, national internally displaced total and OCHA August 2025 source note"
+            }
+          ]
+        },
+        {
+          "id": "syria-diakonie-rebuilding-support",
+          "category": "church",
+          "title": "A Protestant relief agency reported support for housing reconstruction",
+          "summary": "Diakonie Katastrophenhilfe said on 7 December 2026 that it and Syrian partners were supporting housing repairs and helping families rebuild livelihoods. Its account describes the programme, not the total number of people reached by all church aid.",
+          "prayerFocus": "Pray for families rebuilding homes and incomes and for the local partners who support them.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "syria-diakonie-reconstruction-2026",
+              "locator": "Opening summary and final paragraph before donation information"
+            }
+          ]
+        },
+        {
+          "id": "syria-dbkonferenz-interchurch-cooperation",
+          "category": "church",
+          "title": "A Syrian church leader urged churches to work together in recovery",
+          "summary": "In a public December briefing, an Armenian Apostolic bishop described cooperation among Orthodox, Catholic and Protestant churches and called for recovery that benefits neighbours across religious lines. This is the speaker's account, not a national survey of church activity.",
+          "prayerFocus": "Pray that churches work across traditions and offer help fairly, regardless of a neighbour's beliefs.",
+          "scope": "place",
+          "eventDate": "2026-12-10",
+          "sources": [
+            {
+              "sourceId": "syria-dbkonferenz-bishop-statement-2026",
+              "locator": "Event header and passage on Ökumene und Dialog im Alltag"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    {
+      "placeId": "damascus",
+      "context": {
+        "summary": "The UN estimates about 4.29 million residents in the Damascus urban centre in mid-2025. UNESCO's conservation decision concerns the historic property, not the whole urban centre.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 SYR, Damascus (1404), 2025 column"
+          },
+          {
+            "sourceId": "damascus-unesco-conservation-decision",
+            "locator": "Property heading and paragraph 8 on the site and buffer zone"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "damascus-christian-measure-gap",
+          "category": "christian",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "Christian affiliation for residents in a stated Damascus geography.",
+          "denominator": "Residents in the urban centre or a defined local proxy.",
+          "geography": "Damascus",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "Appendix B PDF p. 19, Syria national rows"
+            }
+          ],
+          "note": "The national estimate does not establish a city share. No city result is reported here."
+        }
+      ],
+      "items": [
+        {
+          "id": "damascus-medieval-craft-city",
+          "category": "fact",
+          "title": "Medieval Damascus was known for metalwork and textiles",
+          "summary": "UNESCO describes medieval Damascus as a craft centre known for swordmaking and lace. The old city preserves monuments from several periods, including the eighth-century Umayyad Mosque.",
+          "prayerFocus": "Pray for residents and workers who preserve the city's crafts and built heritage.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "damascus-old-city-unesco",
+              "locator": "English description, medieval crafts and monument dating"
+            }
+          ]
+        },
+        {
+          "id": "damascus-syria-japan-energy-meeting",
+          "category": "current",
+          "title": "Damascus hosted talks on Syria's water and electricity systems",
+          "summary": "On 14 December 2026 Syrian energy officials met a Japanese development agency delegation in Damascus. The report describes discussions about national systems and training; it does not announce a city-only project.",
+          "prayerFocus": "Pray for equitable basic services and for practical collaboration that helps residents manage outages.",
+          "scope": "place",
+          "eventDate": "2026-12-14",
+          "sources": [
+            {
+              "sourceId": "syria-energy-cooperation-japan-2026",
+              "locator": "Caption, dateline and Electricity and water infrastructure section"
+            }
+          ]
+        },
+        {
+          "id": "damascus-old-city-conservation-planning",
+          "category": "society",
+          "title": "The World Heritage Committee called for a new plan for the inhabited old city",
+          "summary": "The committee asked Syria to prioritize a new plan for the historic property and called for resident participation in rehabilitation. Its decision treats the area as a living neighbourhood as well as a heritage site.",
+          "prayerFocus": "Pray that residents have a meaningful voice in rebuilding and can continue to live and work in the old city.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "damascus-unesco-conservation-decision",
+              "locator": "Paragraphs 6.4 and 8, lived heritage and participation in building rehabilitation"
+            }
+          ]
+        },
+        {
+          "id": "damascus-john-christian-theology",
+          "category": "church",
+          "title": "John of Damascus wrote about Christian sacred images in the eighth century",
+          "summary": "Theologian John of Damascus was born in the city around the end of the seventh century. He wrote in defence of sacred images around 730.",
+          "prayerFocus": "Pray for people studying the region's Christian history and for respectful dialogue among neighbours of different faiths.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "damascus-john-of-damascus-biography",
+              "locator": "Opening paragraph, approximate birthplace and dates of birth and treatises"
+            }
+          ]
+        },
+        {
+          "id": "damascus-country-context-bishop-civic-coexistence",
+          "category": "church",
+          "title": "A bishop of Damascus linked religious freedom to safety for all Syrians",
+          "summary": "At a public briefing hosted by the German Bishops' Conference, an Armenian Apostolic bishop of Damascus argued that the future of Christians depends on security, justice and opportunity for society as a whole. That is a national appeal, not a count of churches or a report of a city programme.",
+          "prayerFocus": "Pray for Christians and neighbours of other faiths to help build a society where everyone can participate safely.",
+          "scope": "country-context",
+          "eventDate": "2026-12-10",
+          "sources": [
+            {
+              "sourceId": "syria-dbkonferenz-bishop-statement-2026",
+              "locator": "Event header and section beginning Es ist eine weiter gefasste Frage"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    }
+  ]
+}

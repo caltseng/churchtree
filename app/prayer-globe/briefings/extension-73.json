@@ -1,0 +1,307 @@
+{
+  "researchedOn": "2026-12-15",
+  "coverage": "Cambodia and Phnom Penh. The national share refers to piped connections, not population. The on-site sanitation figures use Phnom Penh's administrative area, not the UN urban centre.",
+  "sources": [
+    {
+      "id": "cambodia-unesco-angkor",
+      "title": "Angkor",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/668/",
+      "published": null,
+      "kind": "reference",
+      "license": "CC-BY-SA IGO 3.0"
+    },
+    {
+      "id": "cambodia-world-bank-water-appraisal",
+      "title": "Water Supply and Sanitation Acceleration Project: Project Information Document PIDA35551",
+      "publisher": "World Bank",
+      "url": "https://documents1.worldbank.org/curated/en/099071423043511146/txt/P17841709161170208d8f03cbd45196eed.txt",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "cambodia-constitution-wipo",
+      "title": "Constitution of the Kingdom of Cambodia",
+      "publisher": "Kingdom of Cambodia, via WIPO Lex",
+      "url": "https://www.wipo.int/wipolex/en/text/491134",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "cambodia-nurt-christian-history",
+      "title": "Christianity in the Kingdom of the Khmers: The Church and Theology of Cambodia",
+      "publisher": "Nurt SVD (Verbinum), abstract via CEEOL",
+      "url": "https://www.ceeol.com/search/article-detail?id=1442294",
+      "published": "2026",
+      "kind": "academic"
+    },
+    {
+      "id": "phnom-penh-usgs-confluence",
+      "title": "Hydrographic survey of Chaktomuk, the confluence of the Mekong, Tonlé Sap, and Bassac Rivers near Phnom Penh, Cambodia, 2012",
+      "publisher": "U.S. Geological Survey",
+      "url": "https://pubs.usgs.gov/publication/sir20145227",
+      "published": "2014",
+      "kind": "reference"
+    },
+    {
+      "id": "phnom-penh-jica-bus-appraisal",
+      "title": "Ex-ante evaluation of the Phnom Penh bus improvement grant",
+      "publisher": "Japan International Cooperation Agency",
+      "url": "https://www2.jica.go.jp/ja/evaluation/pdf/2016_1660370_1_s.pdf",
+      "published": null,
+      "kind": "reference"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "cambodia",
+      "context": {
+        "summary": "The UN estimates about 17.85 million people in Cambodia in mid-2025. Phnom Penh is the country's largest urban centre.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f01-r41",
+            "locator": "Total sheet, ISO3 KHM, 2025 column"
+          },
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 KHM, Phnom Penh (1225), 2025 column"
+          }
+        ]
+      },
+      "recent": {
+        "status": "none-found",
+        "note": "Through December 15, 2026, the World Bank water appraisal reviewed here did not establish a dated national development within the 90-day window. It is used as background, not as evidence of completion."
+      },
+      "measures": [
+        {
+          "id": "cambodia-christian-pew-2020",
+          "category": "christian",
+          "status": "reported",
+          "value": 0.3,
+          "unit": "percent",
+          "definition": "Pew's harmonized affiliation estimate across Christian denominations.",
+          "denominator": "About 16.73 million residents across ages in Pew's 2020 Cambodia estimate.",
+          "geography": "Cambodia (national)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "Appendix B, Cambodia 2020 row"
+            },
+            {
+              "sourceId": "pew-global-composition-method",
+              "locator": "Estimating religious composition and measuring religious identity"
+            }
+          ]
+        },
+        {
+          "id": "cambodia-evangelical-unavailable",
+          "category": "evangelical",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "National evangelical or born-again self-identification, measured separately from overall Christian affiliation.",
+          "denominator": "No national sample or population denominator verified for that separate question.",
+          "geography": "Cambodia (national)",
+          "scope": "place",
+          "note": "The Pew composition table does not report evangelical or born-again identity separately.",
+          "sources": [
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "Appendix B, Cambodia row and religion columns"
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "cambodia-angkor-successive-capitals",
+          "category": "fact",
+          "title": "Angkor preserves traces of successive Khmer capitals",
+          "summary": "UNESCO's English description includes the remains of Khmer imperial capitals, among them Angkor Thom and its Bayon temple.",
+          "prayerFocus": "Pray for the people who maintain Cambodia's historic sites and share their history.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "cambodia-unesco-angkor",
+              "locator": "English description, Khmer capitals and Angkor Thom"
+            }
+          ]
+        },
+        {
+          "id": "cambodia-water-service-measures",
+          "category": "society",
+          "title": "Improved water access is not the same as safely managed water",
+          "summary": "A World Bank appraisal distinguishes improved sources from safely managed service, which also accounts for access at home, availability and contamination.",
+          "prayerFocus": "Pray for reliable and safe household water, especially where access is hardest.",
+          "scope": "place",
+          "referenceYear": 2023,
+          "sources": [
+            {
+              "sourceId": "cambodia-world-bank-water-appraisal",
+              "locator": "Printed p. 4, footnote 2 defining safely managed water services"
+            }
+          ]
+        },
+        {
+          "id": "cambodia-piped-water-operators-2022",
+          "category": "society",
+          "title": "Cambodia's piped water service drew on both public and private providers",
+          "summary": "A World Bank appraisal reports that licensed private operators accounted for about 53% of Cambodia's piped connections in 2022. The figure is a share of connections, not a population coverage rate.",
+          "prayerFocus": "Pray for public and private providers to serve households reliably and fairly.",
+          "scope": "place",
+          "referenceYear": 2022,
+          "sources": [
+            {
+              "sourceId": "cambodia-world-bank-water-appraisal",
+              "locator": "Printed p. 4, paragraph beginning 'Both public and private service providers'"
+            }
+          ]
+        },
+        {
+          "id": "cambodia-constitutional-religious-freedom",
+          "category": "church",
+          "title": "Cambodia's constitutional text protects religious belief and practice",
+          "summary": "Article 43 guarantees freedom of belief and religious practice subject to protections for other beliefs, public order and security. It also names Buddhism as the state religion.",
+          "prayerFocus": "Pray for mutual respect and freedom of conscience for people of different faiths.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "cambodia-constitution-wipo",
+              "locator": "Article 43, religious freedom and state religion"
+            }
+          ]
+        },
+        {
+          "id": "cambodia-khmer-translation-work",
+          "category": "church",
+          "title": "A study examines translation in Cambodia's Christian history",
+          "summary": "A study in Nurt SVD describes translation into Khmer as a way Christians developed and expressed theological ideas in Cambodia.",
+          "prayerFocus": "Pray for people translating and teaching in the languages their neighbours use.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "cambodia-nurt-christian-history",
+              "locator": "Summary/Abstract, sentence on contextual theology and translation"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    {
+      "placeId": "phnom-penh",
+      "context": {
+        "summary": "The UN estimates about 2.26 million people in Phnom Penh's mid-2025 urban centre. Chaktomuk, the confluence of three waterways, lies near the city.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 KHM, Phnom Penh (1225), 2025 column"
+          },
+          {
+            "sourceId": "phnom-penh-usgs-confluence",
+            "locator": "Abstract, opening sentence"
+          }
+        ]
+      },
+      "recent": {
+        "status": "none-found",
+        "note": "The sources used here did not establish a date-stable Phnom Penh update within the 90 days through December 15, 2026. Historical sanitation and bus records are not presented as current conditions."
+      },
+      "measures": [
+        {
+          "id": "phnom-penh-christian-unavailable",
+          "category": "christian",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "Christian affiliation for the Phnom Penh urban centre.",
+          "denominator": "No comparable local affiliation denominator verified.",
+          "geography": "Phnom Penh (UN urban centre)",
+          "scope": "place",
+          "note": "The national Pew estimate does not give a city share.",
+          "sources": [
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "Appendix B, Cambodia national row"
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "phnom-penh-three-rivers",
+          "category": "fact",
+          "title": "Three waterways meet near Phnom Penh",
+          "summary": "A USGS survey identifies Chaktomuk as the confluence of the Mekong, Tonlé Sap and Bassac rivers near the city.",
+          "prayerFocus": "Pray for people whose work and homes depend on the rivers.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "phnom-penh-usgs-confluence",
+              "locator": "Abstract, opening sentence naming the rivers at Chaktomuk"
+            }
+          ]
+        },
+        {
+          "id": "phnom-penh-on-site-sanitation",
+          "category": "society",
+          "title": "The 2023 water appraisal examined on-site sanitation in Phnom Penh",
+          "summary": "The World Bank appraisal estimated that roughly three in ten households in Phnom Penh Capital used on-site facilities. Its estimate describes that administrative area, not the UN urban centre or conditions today.",
+          "prayerFocus": "Pray for safe sanitation where homes are not connected to sewers.",
+          "scope": "place",
+          "referenceYear": 2023,
+          "sources": [
+            {
+              "sourceId": "cambodia-world-bank-water-appraisal",
+              "locator": "Printed p. 5, paragraph on fecal sludge management and Phnom Penh Capital, at footnote 6"
+            }
+          ]
+        },
+        {
+          "id": "phnom-penh-public-bus-pilot",
+          "category": "society",
+          "title": "A bus pilot preceded the establishment of a Phnom Penh city bus authority",
+          "summary": "JICA's appraisal describes an experimental bus service during work on the 2014 transport plan. The city subsequently took over the service and formed a bus authority.",
+          "prayerFocus": "Pray for safe and affordable journeys to work, school and care.",
+          "scope": "place",
+          "referenceYear": 2014,
+          "sources": [
+            {
+              "sourceId": "phnom-penh-jica-bus-appraisal",
+              "locator": "Background section, 2014 master plan, one-month pilot and city takeover"
+            }
+          ]
+        },
+        {
+          "id": "phnom-penh-catholic-rebuilding-context",
+          "category": "church",
+          "title": "Catholic rebuilding in Cambodia continued after years of disruption",
+          "summary": "A church history describes the destruction of much of Cambodia's church infrastructure in 1975–1979 and rebuilding after 1990. The account is national, not a count of congregations in Phnom Penh.",
+          "prayerFocus": "Pray for patience and support for churches rebuilding after disruption.",
+          "scope": "country-context",
+          "sources": [
+            {
+              "sourceId": "cambodia-nurt-christian-history",
+              "locator": "Summary/Abstract, sentence on church institutions in 1975–1979 and rebuilding after 1990"
+            }
+          ]
+        },
+        {
+          "id": "phnom-penh-constitutional-religious-freedom-context",
+          "category": "church",
+          "title": "Cambodia's constitution protects freedom of belief and worship",
+          "summary": "Article 43 sets out a national guarantee, subject to protections for other beliefs, public order and security. It does not establish how the guarantee is applied in Phnom Penh.",
+          "prayerFocus": "Pray for neighbours to respect one another's freedom of conscience.",
+          "scope": "country-context",
+          "sources": [
+            {
+              "sourceId": "cambodia-constitution-wipo",
+              "locator": "Article 43, freedom of belief and religious practice"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    }
+  ]
+}

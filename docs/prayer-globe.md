@@ -1,7 +1,7 @@
 # Prayer globe
 
-Route: `/prayer-globe/`. An interactive globe of the 40 most populous countries and
-each country's largest city, with sourced briefings in two modes:
+Route: `/prayer-globe/`. An interactive globe with 160 sourced briefings: the
+80 most populous countries and areas and the largest city in each, in two modes:
 
 - **World overview**: place context, interesting facts, dated developments and key
   concerns. No devotional framing.
@@ -60,13 +60,19 @@ selection, deep links, keyboard controls and touch behavior on both renderers.
 
 ## Roster
 
-Countries are the 40 largest by mid-2025 total population in UN World Urbanization
-Prospects 2025, File 1 (consistent with World Population Prospects 2024). Each city is
-the country's largest mid-2025 "city" in WUP 2025 File 21, which uses the Degree of
-Urbanisation definition (contiguous dense urban area), so cities are compared on one
-definition rather than mixing municipal and metropolitan limits. Capitals are never
-substituted. The next country and each city's runner-up are recorded so the
-validator can check the ranking. To refresh, download both files from
+Rank `LocTypeName = Country/Area` rows by mid-2025 population in UN World
+Urbanization Prospects 2025 File 1 (`Total`, column `CH`) and take the first 80.
+This is the UN statistical classification, not a determination of sovereignty.
+For each selected ISO3 code, take the most populous mid-2025 city in File 21
+(`Data`, column `BJ`). Use the UN Degree of Urbanization boundary (contiguous
+dense urban area), not the municipal or metropolitan boundary, and never substitute
+the capital. Both tables publish populations in thousands; multiply by 1,000 to
+store persons. Display File 21's capital flag as a source classification, not a
+statement of legal capital status. For example, the workbook flags Abidjan,
+while [Côte d’Ivoire lists Yamoussoukro as its capital](https://diplomatie.gouv.ci/informations-utiles/presentation-de-la-c%C3%B4te-d-ivoire).
+File 21 coordinates are population-weighted centroids (columns
+`J` and `K`). Record the 81st country or area and each city's runner-up to make
+the cutoff and city selection checkable. To refresh, download both files from
 <https://population.un.org/wup/downloads>, re-rank, and update `app/prayer-globe/places.json`.
 
 ## Data model

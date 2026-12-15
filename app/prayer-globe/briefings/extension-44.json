@@ -1,0 +1,335 @@
+{
+  "researchedOn": "2026-12-14",
+  "coverage": "Malaysia and Kuala Lumpur. Federal Territory of Kuala Lumpur statistics are not estimates for the UN urban centre.",
+  "sources": [
+    {
+      "id": "malaysia-census-2020-findings",
+      "title": "Key findings of the Population and Housing Census of Malaysia 2020",
+      "publisher": "Department of Statistics Malaysia",
+      "url": "https://www.dosm.gov.my/site/downloadrelease?id=launching-of-report-on-the-key-findings-population-and-housing-census-of-malaysia-2020-&lang=English",
+      "published": "2022-02-14",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "malaysia-cpi-october-2026",
+      "title": "Consumer Price Index, Malaysia, October 2026: Media release",
+      "publisher": "Department of Statistics Malaysia",
+      "url": "https://www.dosm.gov.my/portal-main/release-document-log?release_document_id=21943",
+      "published": "2026-11-19",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "malaysia-melaka-george-town-unesco",
+      "title": "Melaka and George Town, Historic Cities of the Straits of Malacca",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/1223/",
+      "published": null,
+      "kind": "reference",
+      "license": "CC-BY-SA IGO 3.0"
+    },
+    {
+      "id": "malaysia-caritas-national-2026",
+      "title": "One Church, one mission: Bringing Caritas together across Malaysia",
+      "publisher": "Herald Malaysia",
+      "url": "https://www.heraldmalaysia.com/news/one-church-one-mission-bringing-caritas-together-across-malaysia/93574/14",
+      "published": "2026-12-04",
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "malaysia-pastoral-convention-sibu",
+      "title": "Text of Malaysian Minister of National Unity in conjunction with the MPC2026",
+      "publisher": "Herald Malaysia",
+      "url": "https://www.heraldmalaysia.com/news/text-of-malaysian-minister-of-national-unity-in-conjunction-with-the-mpc2026/91646/1",
+      "published": "2026-09-10",
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "kl-komuter-2026-nov-weekend",
+      "title": "KTM Komuter timetable, Tanjung Malim–Pelabuhan Klang, 21–22 November 2026 only",
+      "publisher": "Keretapi Tanah Melayu Berhad",
+      "url": "https://ktmb.com.my/wp-content/uploads/2026/11/Jadual-Komuter-TM-PK-Weekend-21-22-Nov-2026-Only.pdf",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "kl-petronas-design",
+      "title": "PETRONAS Twin Towers: Design and structure",
+      "publisher": "PETRONAS Twin Towers",
+      "url": "https://www.petronastwintowers.com.my/the-towers/design-structure/",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "kl-tamil-catechists-2026",
+      "title": "First Tamil cohort among 109 faith formation graduates",
+      "publisher": "Herald Malaysia",
+      "url": "https://www.heraldmalaysia.com/news/first-tamil-cohort-among-109-faith-formation-graduates/93580/1",
+      "published": "2026-12-04",
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "kl-st-marys-cathedral-history",
+      "title": "History of the Cathedral Building",
+      "publisher": "St Mary's Cathedral, Kuala Lumpur",
+      "url": "https://stmaryscathedral.org.my/about-us/history/",
+      "published": null,
+      "kind": "church-or-ministry"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "malaysia",
+      "context": {
+        "summary": "The UN estimates about 36.0 million people in Malaysia at mid-2025. Its largest urban centre is Kuala Lumpur. The 2020 census cited below uses an earlier reference year and is not the denominator for the UN estimate.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f01-r41",
+            "locator": "Total sheet, ISO3 MYS, 2025 column"
+          },
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 MYS, Kuala Lumpur (1629), 2025 column"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "malaysia-christian-census-count",
+          "category": "christian",
+          "status": "reported",
+          "value": 2900000,
+          "unit": "people",
+          "definition": "People in the Christian religion category of the 2020 Population and Housing Census.",
+          "denominator": "About 32.4 million people enumerated nationally in 2020.",
+          "geography": "Malaysia (national)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [
+            {
+              "sourceId": "malaysia-census-2020-findings",
+              "locator": "Opening headline and Population by Religion section"
+            }
+          ],
+          "uncertainty": "The statistics department gives a rounded count of 2.9 million. It is an affiliation count, not a head count of worship attendees."
+        },
+        {
+          "id": "malaysia-evangelical-census-gap",
+          "category": "evangelical",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "Separately measured evangelical or born-again identity.",
+          "denominator": "National population",
+          "geography": "Malaysia (national)",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "malaysia-census-2020-findings",
+              "locator": "Population by Religion, broad national categories"
+            }
+          ],
+          "note": "The census release reports Christianity as one group and does not give a separately defined evangelical or born-again share."
+        }
+      ],
+      "items": [
+        {
+          "id": "malaysia-straits-port-cities",
+          "category": "fact",
+          "title": "Two historic port cities share a World Heritage listing",
+          "summary": "Melaka and George Town developed as ports on the Straits of Malacca. Their joint UNESCO listing includes buildings from different periods: Melaka's historic centre reflects its sultanate and later Portuguese and Dutch rule, while many of George Town's listed houses and shops date to the British period.",
+          "prayerFocus": "Pray for residents and workers caring for heritage while keeping their neighbourhoods livable.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "malaysia-melaka-george-town-unesco",
+              "locator": "English description, paragraphs on Melaka and George Town"
+            }
+          ]
+        },
+        {
+          "id": "malaysia-october-2026-prices",
+          "category": "current",
+          "title": "October consumer prices rose 1.9% from a year earlier",
+          "summary": "In its 19 November release, Malaysia's statistics department reported annual inflation of 1.9% in October 2026, up from 1.8% in September. Transport prices rose 4.2% from October 2025, compared with a 2.5% annual increase in September.",
+          "prayerFocus": "Pray for people whose work and care responsibilities require travel as costs rise.",
+          "scope": "place",
+          "eventDate": "2026-11-19",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "malaysia-cpi-october-2026",
+              "locator": "Page 1, release date and opening paragraph"
+            }
+          ]
+        },
+        {
+          "id": "malaysia-census-urbanisation",
+          "category": "society",
+          "title": "The 2020 census counted three in four people in urban areas",
+          "summary": "Malaysia's statistics department put the urban share at 75.1% in 2020, compared with 70.9% in 2010. These are national census classifications, not the UN urban-centre boundary used for the globe's largest-city selection.",
+          "prayerFocus": "Pray for services and housing that meet the needs of urban residents and people in rural communities.",
+          "scope": "place",
+          "referenceYear": 2020,
+          "sources": [
+            {
+              "sourceId": "malaysia-census-2020-findings",
+              "locator": "Urbanisation section, first paragraph"
+            }
+          ]
+        },
+        {
+          "id": "malaysia-caritas-national-work",
+          "category": "church",
+          "title": "Caritas coordinates social work across nine dioceses",
+          "summary": "Caritas Malaysia brought together diocesan social ministries from Peninsular Malaysia, Sabah and Sarawak at its November 2026 gathering. The national organization connects work across nine dioceses, rather than representing all churches in Malaysia.",
+          "prayerFocus": "Pray that dioceses share what works and that local communities help decide what support they need.",
+          "scope": "place",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "malaysia-caritas-national-2026",
+              "locator": "National Gathering paragraph and Why Caritas? section"
+            }
+          ]
+        },
+        {
+          "id": "malaysia-sibu-catholic-convention",
+          "category": "church",
+          "title": "Sibu hosted a Catholic pastoral convention spanning three regions",
+          "summary": "In an address published by Herald Malaysia, the national unity minister described delegates from dioceses in Peninsular Malaysia, Sabah and Sarawak gathering in Sibu, with dialogue and cooperation across communities among the topics he addressed.",
+          "prayerFocus": "Pray for relationships that make cooperation across regions and religious communities possible.",
+          "scope": "place",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "malaysia-pastoral-convention-sibu",
+              "locator": "Introduction, numbered paragraphs 1, 3 and 4"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    {
+      "placeId": "kuala-lumpur",
+      "context": {
+        "summary": "The UN estimates about 8.44 million residents in the Kuala Lumpur urban centre in mid-2025. That settlement footprint is different from the federal territory used for local census statistics.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 MYS, Kuala Lumpur (1629), 2025 column"
+          },
+          {
+            "sourceId": "malaysia-census-2020-findings",
+            "locator": "Population Density section, W.P. Kuala Lumpur"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "kl-urban-centre-christian-gap",
+          "category": "christian",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "Christian affiliation for the UN-defined Kuala Lumpur urban centre.",
+          "denominator": "People within the urban-centre footprint",
+          "geography": "Kuala Lumpur urban centre",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "malaysia-census-2020-findings",
+              "locator": "Population by Religion, nationally reported groups and selected state results"
+            },
+            {
+              "sourceId": "un-wup-f21-r41",
+              "locator": "Data sheet, Kuala Lumpur urban-centre population, not religious affiliation"
+            }
+          ],
+          "note": "The reviewed releases use different geographies and do not provide an affiliation estimate for the UN urban centre."
+        }
+      ],
+      "items": [
+        {
+          "id": "kl-petronas-floor-plan",
+          "category": "fact",
+          "title": "Islamic geometry informed the Petronas Twin Towers' floor plans",
+          "summary": "The tower operator describes the basic floor plan as two intersecting squares, forming an eight-pointed star, with curves added to make more usable floor space. Each tower is about 452 metres high.",
+          "prayerFocus": "Pray for the people who design, build and maintain public spaces and tall buildings.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "kl-petronas-design",
+              "locator": "The Design, Islamic Patterns and 452 Meters sections"
+            }
+          ]
+        },
+        {
+          "id": "kl-sentral-weekend-timetable",
+          "category": "current",
+          "title": "A November weekend commuter timetable listed services through KL Sentral",
+          "summary": "KTM published a timetable for 21 and 22 November 2026 for trains in both directions between Tanjung Malim and Pelabuhan Klang via KL Sentral. It covered that weekend only and does not describe the standing schedule or confirm individual trains ran.",
+          "prayerFocus": "Pray for reliable, accessible public transport and clear information for passengers when schedules change.",
+          "scope": "place",
+          "eventDate": "2026-11-21",
+          "sources": [
+            {
+              "sourceId": "kl-komuter-2026-nov-weekend",
+              "locator": "Date headings and KL Sentral rows in both directions"
+            }
+          ]
+        },
+        {
+          "id": "kl-federal-territory-density",
+          "category": "society",
+          "title": "The federal territory had the highest population density in the 2020 census",
+          "summary": "The statistics department put the Federal Territory of Kuala Lumpur at 8,157 people per square kilometre in 2020, the highest figure among the states and federal territories it compared. This applies to the federal territory, not the wider built-up area.",
+          "prayerFocus": "Pray for planners and neighbouring communities working on housing, green spaces and reliable local services.",
+          "scope": "place",
+          "referenceYear": 2020,
+          "sources": [
+            {
+              "sourceId": "malaysia-census-2020-findings",
+              "locator": "Population Density section, first paragraph"
+            }
+          ]
+        },
+        {
+          "id": "kl-tamil-catechist-formation",
+          "category": "church",
+          "title": "Kuala Lumpur's Catholic archdiocese graduated its first Tamil catechetics cohort",
+          "summary": "Herald Malaysia reported that the first group finished the Tamil-language certificate in November 2026. A separate English-language programme graduated a cohort at the same event. These are archdiocesan training programmes, not citywide figures for religious participation.",
+          "prayerFocus": "Pray that churches make teaching available in the languages their congregations use.",
+          "scope": "place",
+          "eventDate": "2026-11-14",
+          "sources": [
+            {
+              "sourceId": "kl-tamil-catechists-2026",
+              "locator": "Opening paragraphs, date and distinction between the two programmes"
+            }
+          ]
+        },
+        {
+          "id": "kl-anglican-cathedral-history",
+          "category": "church",
+          "title": "St Mary's became the Anglican cathedral of West Malaysia",
+          "summary": "St Mary's institutional history records the consecration of its brick church in 1895 and its designation as a cathedral in 1983. The record describes one longstanding Anglican institution in Kuala Lumpur, not the history of all churches in the city.",
+          "prayerFocus": "Pray that longstanding congregations remain open to their neighbours and serve new generations well.",
+          "scope": "place",
+          "referenceYear": 1983,
+          "sources": [
+            {
+              "sourceId": "kl-st-marys-cathedral-history",
+              "locator": "1895 and 1983 sections"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    }
+  ]
+}

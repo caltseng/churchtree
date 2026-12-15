@@ -1,0 +1,326 @@
+{
+  "researchedOn": "2026-12-15",
+  "coverage": "Romania and Bucharest. The December 11 cabinet briefing records cabinet adoption, not individual council decisions or implementation. The census bounds are distinct from estimates among respondents. The Danube Delta credit applies to the English description only.",
+  "sources": [
+    {
+      "id": "romania-rpl-2021-religion",
+      "title": "Populația rezidentă după religie, tabele 2.04.1 și 2.04.2",
+      "publisher": "Institutul Național de Statistică, Romania",
+      "url": "https://www.recensamantromania.ro/wp-content/uploads/2023/06/Tabel-2.04.1-si-Tabel-2.04.2.xlsx",
+      "published": null,
+      "kind": "official-statistics"
+    },
+    {
+      "id": "romania-cabinet-local-tax-2026-12",
+      "title": "Informație de presă privind actele normative adoptate în ședința Guvernului României din 11 decembrie 2026",
+      "publisher": "Government of Romania",
+      "url": "https://gov.ro/ro/print?modul=sedinte&link=informatie-de-presa-privind-actele-normative-adoptate-in-edinta-guvernului-romaniei-din-11-decembrie-2026",
+      "published": "2026-12-11",
+      "kind": "news"
+    },
+    {
+      "id": "romania-unesco-danube-delta",
+      "title": "Danube Delta",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/588/",
+      "published": null,
+      "kind": "reference",
+      "license": "CC-BY-SA IGO 3.0"
+    },
+    {
+      "id": "romania-orthodox-autocephaly-stefan",
+      "title": "The Autocephaly of the Romanian Orthodox Church Between Canonical Order and Constitutional Framework",
+      "publisher": "Romanian Journal of Public Affairs",
+      "url": "https://rjpa.ro/index.php/rjpa/article/view/87",
+      "published": "2025-06-30",
+      "kind": "reference",
+      "license": "CC BY-NC-ND 4.0"
+    },
+    {
+      "id": "bucharest-municipal-medieval-record",
+      "title": "Epoca medievală",
+      "publisher": "Municipality of Bucharest",
+      "url": "https://www2.pmb.ro/orasul/date_istorice/epoca_medievala/emed.php",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "bucharest-stb-electronic-logs-2026",
+      "title": "STB intră în era digitală",
+      "publisher": "Societatea de Transport București",
+      "url": "https://www.stb.ro/info?N=2756",
+      "published": "2026-12-10",
+      "kind": "news"
+    },
+    {
+      "id": "bucharest-faculty-theology-history",
+      "title": "Istoric",
+      "publisher": "Faculty of Orthodox Theology, University of Bucharest",
+      "url": "https://ftoub.unibuc.ro/despre-ftoub/istoric/",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "romania-constitution-republished-2003",
+      "title": "Constitution of Romania (2003 version)",
+      "publisher": "Romania, via WIPO Lex",
+      "url": "https://www.wipo.int/wipolex/en/text/498083",
+      "published": null,
+      "kind": "reference"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "romania",
+      "context": {
+        "summary": "Romania had an estimated 18.91 million residents in the UN's mid-2025 table. Bucharest is the country's largest urban centre, ahead of Timișoara.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f01-r41",
+            "locator": "Total sheet, ISO3 ROU, 2025 column"
+          },
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 ROU, Bucharest (2329) and Timișoara (262), 2025 column"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "romania-christian-census-lower-bound-2021",
+          "category": "christian",
+          "status": "reported",
+          "value": 84.3,
+          "unit": "percent",
+          "definition": "Conservative lower bound from named Orthodox, Catholic, Reformed, Pentecostal, Baptist, Adventist, Gospel Christian, Old Rite, Lutheran, Evangelical and Armenian church categories. Does not assign unclassified or unavailable responses.",
+          "denominator": "19,053,815 usual residents of all ages, including those with no religion information.",
+          "geography": "Romania (national)",
+          "scope": "place",
+          "year": 2021,
+          "sources": [
+            {
+              "sourceId": "romania-rpl-2021-religion",
+              "locator": "Table 2.4.1 national row 7: sum C:I, M:R and T (16,065,163) divided by B7 (19,053,815); Y7 is unavailable"
+            }
+          ],
+          "note": "About 14.0% of residents had no religion information in the table. The lower bound is not an estimate of all Christians."
+        },
+        {
+          "id": "romania-evangelical-unavailable",
+          "category": "evangelical",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "An evangelical or born-again identity measured across denominations.",
+          "denominator": "No national denominator for this separate identity measure was verified.",
+          "geography": "Romania (national)",
+          "scope": "place",
+          "note": "The census uses named churches, including some with Evangelical in the name, not a census-wide evangelical or born-again identity question.",
+          "sources": [
+            {
+              "sourceId": "romania-rpl-2021-religion",
+              "locator": "Table 2.4.1 row 4, denomination labels and specifically columns O, Q and R"
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "romania-danube-delta",
+          "category": "fact",
+          "title": "The Danube forms an extensive wetland where it meets the Black Sea",
+          "summary": "UNESCO's Danube Delta listing describes a network of lakes and marshes that supports a diverse range of bird and fish species.",
+          "prayerFocus": "Pray for people caring for the delta and the livelihoods that depend on its waters.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "romania-unesco-danube-delta",
+              "locator": "English description, opening paragraph"
+            }
+          ]
+        },
+        {
+          "id": "romania-cabinet-local-tax-2026-12",
+          "category": "current",
+          "title": "Romania's cabinet announced 2027 changes to some local taxes",
+          "summary": "The 11 December briefing says the cabinet adopted an ordinance exempting some local taxes, including those on homes owned by individuals, from automatic inflation adjustments for 2027. Local authorities can choose whether to apply an additional charge under the ordinance. The briefing does not report what local councils decided.",
+          "prayerFocus": "Pray for households budgeting for the year ahead and for local officials weighing their needs.",
+          "scope": "place",
+          "eventDate": "2026-12-11",
+          "sources": [
+            {
+              "sourceId": "romania-cabinet-local-tax-2026-12",
+              "locator": "Dateline and section I, emergency ordinance 1, subsection 1 on local taxes from 2027"
+            }
+          ]
+        },
+        {
+          "id": "romania-census-2021-missing-responses",
+          "category": "society",
+          "title": "Religion information was unavailable for about one in seven Romanian residents in the 2021 census",
+          "summary": "The census lists 2.66 million residents without religion information. That category is separate from people who reported no religion, atheism or agnosticism.",
+          "prayerFocus": "Pray for careful use of census evidence when discussing people of different convictions.",
+          "scope": "place",
+          "referenceYear": 2021,
+          "sources": [
+            {
+              "sourceId": "romania-rpl-2021-religion",
+              "locator": "Table 2.4.1 row 7, Y7 divided by B7; compare V–X for distinct categories"
+            }
+          ]
+        },
+        {
+          "id": "romania-orthodox-autocephaly-1885",
+          "category": "church",
+          "title": "The Romanian Orthodox Church gained autocephaly in 1885",
+          "summary": "Cristian Ștefan's study dates canonical recognition of the church's self-governance to the Ecumenical Patriarchate's April 1885 act.",
+          "prayerFocus": "Pray for church leaders to use their responsibilities to serve their communities.",
+          "scope": "place",
+          "referenceYear": 1885,
+          "sources": [
+            {
+              "sourceId": "romania-orthodox-autocephaly-stefan",
+              "locator": "Abstract and PDF section 9, the act of 25 April 1885"
+            }
+          ]
+        },
+        {
+          "id": "romania-orthodox-patriarchate-1925",
+          "category": "church",
+          "title": "The Romanian Orthodox Church became a patriarchate in 1925",
+          "summary": "Ștefan distinguishes the change in the church's leading office, from metropolitan-primate to patriarch, from the self-governance already recognised in 1885.",
+          "prayerFocus": "Pray for understanding and cooperation among churches with different traditions.",
+          "scope": "place",
+          "referenceYear": 1925,
+          "sources": [
+            {
+              "sourceId": "romania-orthodox-autocephaly-stefan",
+              "locator": "Linked PDF, paragraph beginning with the distinction between elevation and autocephaly and specifying what changed in 1925"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    {
+      "placeId": "bucharest",
+      "context": {
+        "summary": "The UN estimates about 1.91 million residents in Bucharest's mid-2025 urban centre. The 2021 religion figure uses the municipality, an administrative proxy.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 ROU, Bucharest (2329), 2025 column"
+          },
+          {
+            "sourceId": "romania-rpl-2021-religion",
+            "locator": "Table 2.4.2 row 3272, Municipality of Bucharest"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "bucharest-christian-census-lower-bound-2021",
+          "category": "christian",
+          "status": "reported",
+          "value": 69.1,
+          "unit": "percent",
+          "definition": "Conservative lower bound from the named Orthodox, Catholic, Reformed, Pentecostal, Baptist, Adventist, Gospel Christian, Old Rite, Lutheran, Evangelical and Armenian church categories. Does not assign unclassified or unavailable responses.",
+          "denominator": "1,716,961 usual residents of all ages, including those with no religion information.",
+          "geography": "Municipality of Bucharest (municipal proxy, not the UN urban centre)",
+          "scope": "place",
+          "year": 2021,
+          "sources": [
+            {
+              "sourceId": "romania-rpl-2021-religion",
+              "locator": "Table 2.4.2 row 3272, sum C:I, M:R and T (1,186,046) divided by B3272 (1,716,961); row 3271 is the matching jurisdiction summary, not additional people"
+            }
+          ],
+          "note": "About 27.5% of municipal residents had no religion information. This is not a share among respondents."
+        }
+      ],
+      "items": [
+        {
+          "id": "bucharest-medieval-written-record-1459",
+          "category": "fact",
+          "title": "The earliest known document naming Bucharest dates to 1459",
+          "summary": "Bucharest's municipal history identifies a charter dated 20 September 1459 as the city's first written attestation. The date describes a surviving record, not necessarily the start of settlement.",
+          "prayerFocus": "Pray for people who preserve and teach the city's history.",
+          "scope": "place",
+          "referenceYear": 1459,
+          "sources": [
+            {
+              "sourceId": "bucharest-municipal-medieval-record",
+              "locator": "Opening paragraphs, first written attestation and date"
+            }
+          ]
+        },
+        {
+          "id": "bucharest-stb-december-2026-electronic-logs",
+          "category": "current",
+          "title": "Bucharest's surface transit operator introduced electronic route logs",
+          "summary": "On 10 December STB said it was replacing handwritten route logs with an electronic record for buses, trams and trolleybuses. The announcement describes the operational change, not a measured improvement for passengers.",
+          "prayerFocus": "Pray for transit workers and for people who rely on dependable city service.",
+          "scope": "place",
+          "eventDate": "2026-12-10",
+          "sources": [
+            {
+              "sourceId": "bucharest-stb-electronic-logs-2026",
+              "locator": "STB intră în era digitală, first two paragraphs and 10 December date"
+            }
+          ]
+        },
+        {
+          "id": "bucharest-census-unavailable-2021",
+          "category": "society",
+          "title": "Bucharest's municipal census has a sizable gap in religion information",
+          "summary": "Just over a quarter of municipal residents had no religion information in the 2021 table. They cannot be treated as residents who reported having no religion.",
+          "prayerFocus": "Pray for public conversations to respect people whose convictions are not reflected in the available data.",
+          "scope": "place",
+          "referenceYear": 2021,
+          "sources": [
+            {
+              "sourceId": "romania-rpl-2021-religion",
+              "locator": "Table 2.4.2 row 3272, Y3272 divided by B3272; compare column V"
+            }
+          ]
+        },
+        {
+          "id": "bucharest-university-theology-1881",
+          "category": "church",
+          "title": "Bucharest's Faculty of Theology opened in 1881",
+          "summary": "The faculty's history dates its official opening to November 1881 and recognition by law to 1890.",
+          "prayerFocus": "Pray for theology teachers and students to use their learning in service to others.",
+          "scope": "place",
+          "referenceYear": 1881,
+          "sources": [
+            {
+              "sourceId": "bucharest-faculty-theology-history",
+              "locator": "Opening paragraph, inauguration and subsequent recognition in Monitorul Oficial no. 74"
+            }
+          ]
+        },
+        {
+          "id": "bucharest-constitutional-freedom-of-conscience",
+          "category": "church",
+          "title": "Romania's constitution protects freedom of conscience",
+          "summary": "The 2003 text bars coercion over religious belief and protects religious denominations' right to organise under their statutes within the law. This is national context, not a finding about local enforcement.",
+          "prayerFocus": "Pray for respect among people of different convictions in the capital.",
+          "scope": "country-context",
+          "referenceYear": 2003,
+          "sources": [
+            {
+              "sourceId": "romania-constitution-republished-2003",
+              "locator": "English text, Article 29(1)–(3)"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    }
+  ]
+}

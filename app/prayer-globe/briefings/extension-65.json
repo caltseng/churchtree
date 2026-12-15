@@ -1,0 +1,315 @@
+{
+  "researchedOn": "2026-12-15",
+  "coverage": "Kazakhstan and Almaty. The city CPI is from the separate City of Almaty row, not Almaty Region. National law and institutional listings do not measure local religious affiliation.",
+  "sources": [
+    {
+      "id": "kazakhstan-census-2021-religion",
+      "title": "National composition, religion and language proficiency in the Republic of Kazakhstan",
+      "publisher": "Bureau of National Statistics of Kazakhstan",
+      "url": "https://stat.gov.kz/upload/medialibrary/cee/3rsfg8ps3xo19orb284esg4rx27ihqf7/%D0%9D%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D1%81%D0%BE%D1%81%D1%82%D0%B0%D0%B2.pdf",
+      "published": null,
+      "kind": "official-statistics"
+    },
+    {
+      "id": "kazakhstan-bns-nov-cpi-2026",
+      "title": "Inflation in the Republic of Kazakhstan, November 2026",
+      "publisher": "Bureau of National Statistics of Kazakhstan",
+      "url": "https://stat.gov.kz/ru/industries/economy/prices/publications/358651/",
+      "published": "2026-12-01",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "kazakhstan-unesco-saryarka",
+      "title": "Saryarka – Steppe and Lakes of Northern Kazakhstan",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/1102/",
+      "published": null,
+      "kind": "reference",
+      "license": "CC-BY-SA IGO 3.0"
+    },
+    {
+      "id": "kazakhstan-wea-member",
+      "title": "Evangelical Alliance of Kazakhstan",
+      "publisher": "World Evangelical Alliance",
+      "url": "https://worldea.org/member/evangelical-alliance-of-kazakhstan/",
+      "published": null,
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "kazakhstan-constitution-2026-english",
+      "title": "Constitution of the Republic of Kazakhstan",
+      "publisher": "Kazakhstan's Adilet Legal Information System",
+      "url": "https://adilet.zan.kz/eng/docs/K2600000000",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "almaty-city-government-profile",
+      "title": "Almaty City",
+      "publisher": "Government of Kazakhstan, City of Almaty",
+      "url": "https://www.gov.kz/org/almaty/activities/27965?lang=en",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "almaty-bns-city-statistics",
+      "title": "Almaty City: Regional Statistics",
+      "publisher": "Bureau of National Statistics of Kazakhstan",
+      "url": "https://stat.gov.kz/ru/region/almaty/",
+      "published": null,
+      "kind": "official-statistics"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "kazakhstan",
+      "context": {
+        "summary": "The UN estimates about 20.84 million residents in Kazakhstan in mid-2025. Almaty is its largest urban centre in the revision, ahead of Shymkent.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f01-r41",
+            "locator": "Total sheet, ISO3 KAZ, 2025 column"
+          },
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 KAZ, Almaty (2965) and Shymkent (2354), 2025 column"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "kazakhstan-christian-census-2021",
+          "category": "christian",
+          "status": "reported",
+          "value": 17.2,
+          "unit": "percent",
+          "definition": "People recorded in the census Christian category, across listed denominations.",
+          "denominator": "19,186,015 people in the entire-population row, including those who did not specify religion.",
+          "geography": "Kazakhstan (national)",
+          "scope": "place",
+          "year": 2021,
+          "sources": [
+            {
+              "sourceId": "kazakhstan-census-2021-religion",
+              "locator": "PDF p. 392, English Table 12, 3,297,550 / 19,186,015"
+            }
+          ]
+        },
+        {
+          "id": "kazakhstan-evangelical-measure-gap",
+          "category": "evangelical",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "An evangelical or born-again identity measure distinguishable from Protestant affiliation.",
+          "denominator": "A national survey or census population with a stated age base.",
+          "geography": "Kazakhstan (national)",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "kazakhstan-census-2021-religion",
+              "locator": "PDF p. 392, English Table 12, religion columns"
+            }
+          ],
+          "note": "The census distinguishes several Christian traditions, including Protestant affiliation. It does not publish a separate evangelical or born-again identity measure in this table."
+        }
+      ],
+      "items": [
+        {
+          "id": "kazakhstan-saryarka-reserves",
+          "category": "fact",
+          "title": "Northern Kazakhstan's Saryarka wetlands are a stopover for migratory birds",
+          "summary": "The World Heritage property combines two nature reserves. UNESCO describes their lakes as important resting places for waterbirds migrating between breeding and wintering areas.",
+          "prayerFocus": "Pray for people who protect these wetlands and the livelihoods that rely on them.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "kazakhstan-unesco-saryarka",
+              "locator": "Licensed English description, two reserves and Central Asian flyway"
+            }
+          ]
+        },
+        {
+          "id": "kazakhstan-annual-inflation-nov-2026",
+          "category": "current",
+          "title": "Kazakhstan's annual inflation stayed at 9.2% in November",
+          "summary": "The national statistics bureau reported the same annual rate in October and November 2026. November prices rose 0.8% from the previous month.",
+          "prayerFocus": "Pray for households facing rising costs and for people who help them meet basic needs.",
+          "scope": "place",
+          "eventDate": "2026-12-01",
+          "sources": [
+            {
+              "sourceId": "kazakhstan-bns-nov-cpi-2026",
+              "locator": "Key points, national annual and monthly rates, November 2026"
+            }
+          ]
+        },
+        {
+          "id": "kazakhstan-census-population-baseline",
+          "category": "society",
+          "title": "Kazakhstan counted about 19.19 million people in its 2021 census",
+          "summary": "The national census figure is a historical count. The UN population estimate above uses a later reference year and should not be read as a second census count.",
+          "prayerFocus": "Pray for communities and planners as they adapt services to population change.",
+          "scope": "place",
+          "referenceYear": 2021,
+          "sources": [
+            {
+              "sourceId": "kazakhstan-census-2021-religion",
+              "locator": "PDF p. 392, English Table 12, entire population total"
+            }
+          ]
+        },
+        {
+          "id": "kazakhstan-wea-affiliation",
+          "category": "church",
+          "title": "Kazakhstan's Evangelical Alliance is listed in the World Evangelical Alliance",
+          "summary": "The World Evangelical Alliance identifies a Kazakhstan member body. The listing documents an institutional connection, not the size or beliefs of the country's Christian population.",
+          "prayerFocus": "Pray for churches to share support and serve their neighbours well.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "kazakhstan-wea-member",
+              "locator": "Member name and country on the institutional listing"
+            }
+          ]
+        },
+        {
+          "id": "kazakhstan-constitution-religious-organisations-2026",
+          "category": "church",
+          "title": "Kazakhstan's 2026 constitutional text separates religion from the state",
+          "summary": "Article 7 places the activities of religious organisations under law and lists grounds for restrictions. It describes the national legal framework, not the circumstances of individual churches.",
+          "prayerFocus": "Pray for churches and neighbours of all faiths to enjoy fair treatment.",
+          "scope": "place",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "kazakhstan-constitution-2026-english",
+              "locator": "Section I, Article 7, clauses 1–2"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    {
+      "placeId": "almaty",
+      "context": {
+        "summary": "The UN puts Almaty's mid-2025 urban-centre population at about 2.37 million. Official city statistics use the administrative city, a different geography from the UN urban centre.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 KAZ, Almaty (2965), 2025 column"
+          },
+          {
+            "sourceId": "almaty-bns-city-statistics",
+            "locator": "Population and migration, City of Almaty series"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "almaty-local-christian-measure-gap",
+          "category": "christian",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "A Christian affiliation measure matching Almaty or a labeled city administrative proxy.",
+          "denominator": "Residents in a verified city-wide or comparable local population.",
+          "geography": "Almaty urban centre",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "kazakhstan-census-2021-religion",
+              "locator": "English Table 12, national affiliation rows; no verified Almaty city denominator for religion"
+            },
+            {
+              "sourceId": "almaty-city-government-profile",
+              "locator": "General information, city demographic profile; nationality is not religion"
+            }
+          ],
+          "note": "No city affiliation measure was verified in the reviewed sources. The national share and the city's ethnic composition are not substitutes."
+        }
+      ],
+      "items": [
+        {
+          "id": "almaty-tien-shan-foothills",
+          "category": "fact",
+          "title": "Almaty lies in the northern foothills of the Trans-Ili Alatau",
+          "summary": "The city administration places Almaty by the Trans-Ili Alatau foothills and the northern Tien Shan ridge.",
+          "prayerFocus": "Pray for people caring for the mountain environment and the communities around it.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "almaty-city-government-profile",
+              "locator": "General Information and Natural and Climatic Conditions"
+            }
+          ]
+        },
+        {
+          "id": "almaty-city-inflation-nov-2026",
+          "category": "current",
+          "title": "The city of Almaty recorded 10.0% annual inflation in November",
+          "summary": "The national statistics bureau's November 2026 table reports 10.0% for Almaty city. Its separate Almaty Region row also reads 10.0%, but covers a different area.",
+          "prayerFocus": "Pray for residents managing the cost of everyday goods and services.",
+          "scope": "place",
+          "eventDate": "2026-12-01",
+          "sources": [
+            {
+              "sourceId": "kazakhstan-bns-nov-cpi-2026",
+              "locator": "Regional annual inflation table, 2026 column, separate row г. Алматы"
+            }
+          ]
+        },
+        {
+          "id": "almaty-capital-transition-1997",
+          "category": "society",
+          "title": "Almaty remained Kazakhstan's capital until 1997",
+          "summary": "The city administration dates Almaty's role as the capital of independent Kazakhstan from 1991 to 1997, when the capital moved to Astana.",
+          "prayerFocus": "Pray for people who serve the city through its civic and cultural institutions.",
+          "scope": "place",
+          "referenceYear": 1997,
+          "sources": [
+            {
+              "sourceId": "almaty-city-government-profile",
+              "locator": "History of the City, final two paragraphs"
+            }
+          ]
+        },
+        {
+          "id": "almaty-kazakhstan-freedom-of-conscience-context",
+          "category": "church",
+          "title": "Kazakhstan's 2026 constitutional text recognizes freedom of conscience",
+          "summary": "Article 25 protects freedom of conscience while preserving general rights and duties. The provision is national context, not evidence about its application in Almaty.",
+          "prayerFocus": "Pray for freedom of conscience and respect among neighbours in Almaty.",
+          "scope": "country-context",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "kazakhstan-constitution-2026-english",
+              "locator": "Section II, Article 25, clauses 1–2"
+            }
+          ]
+        },
+        {
+          "id": "almaty-kazakhstan-evangelical-alliance-context",
+          "category": "church",
+          "title": "The World Evangelical Alliance lists a member body in Kazakhstan",
+          "summary": "The alliance lists the Evangelical Alliance of Kazakhstan. This national listing does not establish which Almaty congregations participate or how many people they serve.",
+          "prayerFocus": "Pray for churches from different traditions to serve their neighbours well.",
+          "scope": "country-context",
+          "sources": [
+            {
+              "sourceId": "kazakhstan-wea-member",
+              "locator": "Member name and country on the institutional listing"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    }
+  ]
+}

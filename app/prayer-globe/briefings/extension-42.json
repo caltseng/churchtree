@@ -1,0 +1,339 @@
+{
+  "researchedOn": "2026-12-12",
+  "coverage": "Poland and Warsaw. Warsaw census affiliation uses the municipality, not the UN urban-centre footprint. Census self-reports and church attendance have different denominators.",
+  "sources": [
+    {
+      "id": "poland-2021-census-religion",
+      "title": "Religious affiliation: 2021 census data for Poland and territorial units",
+      "publisher": "Statistics Poland",
+      "url": "https://stat.gov.pl/spisy-powszechne/nsp-2021/nsp-2021-wyniki-ostateczne/tablice-z-ostatecznymi-danymi-w-zakresie-przynaleznosci-narodowo-etnicznej-jezyka-uzywanego-w-domu-oraz-przynaleznosci-do-wyznania-religijnego,10,1.html",
+      "published": "2024-04-29",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "poland-2026-economic-bulletin-october",
+      "title": "Socio-economic situation of the country: Basic data, 23 October 2026",
+      "publisher": "Statistics Poland",
+      "url": "https://ssgk.stat.gov.pl/10.2026/index_en.html",
+      "published": "2026-10-23",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "poland-unesco-salt-mines",
+      "title": "Wieliczka and Bochnia Royal Salt Mines",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/32/",
+      "published": null,
+      "license": "CC-BY-SA IGO 3.0",
+      "kind": "reference"
+    },
+    {
+      "id": "warsaw-unesco-historic-centre",
+      "title": "Historic Centre of Warsaw",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/30/",
+      "published": null,
+      "license": "CC-BY-SA IGO 3.0",
+      "kind": "reference"
+    },
+    {
+      "id": "poland-catholic-yearbook-2025",
+      "title": "Opublikowaliśmy nowy Rocznik Kościoła katolickiego w Polsce",
+      "publisher": "Institute for Statistics of the Catholic Church, Poland",
+      "url": "https://iskk.pl/opublikowalismy-nowy-rocznik-kosciola-katolickiego-w-polsce/",
+      "published": "2026-12-03",
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "poland-ecumenical-christmas-2026",
+      "title": "Caritas zaprasza na konferencję Wigilijne Dzieło Pomocy Dzieciom",
+      "publisher": "Catholic Information Agency (eKAI)",
+      "url": "https://www.ekai.pl/caritas-zaprasza-na-konferencje-wigilijne-dzielo-pomocy-dzieciom-zapal-swiece-z-nami/",
+      "published": "2026-11-24",
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "warsaw-caritas-winter-2026",
+      "title": "A little warmth for people experiencing homelessness: 12th winter campaign",
+      "publisher": "Caritas Polska",
+      "url": "https://caritas.pl/blog/2026/11/19/goraca-zupa-koce-i-pomocna-dlon-w-najciezszych-zimnych-miesiacach-roku-rusza-12-edycja-akcji-troche-ciepla-dla-bezdomnego/",
+      "published": "2026-11-19",
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "warsaw-lutheran-parish-report-2025",
+      "title": "Informator 1 (129) 2026: Holy Trinity parish activity reports",
+      "publisher": "Evangelical Lutheran Parish of the Holy Trinity, Warsaw",
+      "url": "https://www.trojca.waw.pl/wp-content/uploads/2026/02/Informator_Warszawa_1-2026.pdf",
+      "published": "2026",
+      "kind": "church-or-ministry"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "poland",
+      "context": {
+        "summary": "Warsaw is Poland’s largest urban centre under the UN’s common settlement definition. The population shown here is the UN’s internationally comparable estimate, not a Statistics Poland estimate.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f01-r41",
+            "locator": "Total sheet, ISO3 POL, 2025 column"
+          },
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 POL, Warszawa (Warsaw), city code 3660; 2025 column"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "poland-christian-census",
+          "category": "christian",
+          "status": "reported",
+          "value": 72.5,
+          "unit": "percent",
+          "definition": "The census’s broad Christianity group, based on declared affiliation at the 31 March 2021 reference date.",
+          "denominator": "All 38,036,118 people in the national census table, including people who did not answer the voluntary religion question.",
+          "geography": "Poland (national)",
+          "scope": "place",
+          "year": 2021,
+          "sources": [
+            {
+              "sourceId": "poland-2021-census-religion",
+              "locator": "Territorial affiliation workbook attached under 29 April 2024: TABL.1 I5 (population), J6 (response), J8 (Christianity)"
+            }
+          ],
+          "uncertainty": "Rounded to one decimal. About 20.6% did not supply an answer; the result is the share declaring Christian affiliation, not an imputation or attendance estimate."
+        },
+        {
+          "id": "poland-evangelical-census-gap",
+          "category": "evangelical",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "Evangelical identity or a separately defined born-again measure.",
+          "denominator": "National population",
+          "geography": "Poland (national)",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "poland-2021-census-religion",
+              "locator": "Territorial affiliation workbook, TABL.1, list of denominations and classified responses"
+            }
+          ],
+          "note": "The census identifies a range of named churches and religious responses but does not establish an overall evangelical or born-again share. The names of Lutheran or other Protestant churches are not substitutes."
+        }
+      ],
+      "items": [
+        {
+          "id": "poland-historic-salt-mines",
+          "category": "fact",
+          "title": "Royal salt mines contain underground chapels",
+          "summary": "Rock salt has been mined at Wieliczka and Bochnia since the thirteenth century. The UNESCO-listed property includes both mines and the castle from which they were administered; the underground galleries include chapels and salt sculptures.",
+          "prayerFocus": "Pray for people who preserve the mines and for the safety of those who maintain and visit them.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "poland-unesco-salt-mines",
+              "locator": "English description, opening paragraph"
+            }
+          ]
+        },
+        {
+          "id": "poland-october-economic-release",
+          "category": "current",
+          "title": "October bulletin reported weaker enterprise employment",
+          "summary": "Statistics Poland’s 23 October 2026 release showed average paid employment in its enterprise series falling 1.0% over the first nine months compared with the same period a year earlier. This series counts full-time equivalents in enterprises with more than nine workers, not everyone in employment.",
+          "prayerFocus": "Pray for households navigating employment uncertainty and for people helping job seekers retrain.",
+          "scope": "place",
+          "eventDate": "2026-10-23",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "poland-2026-economic-bulletin-october",
+              "locator": "Release date, Labour market section, January–September 2026 and footnote 1"
+            }
+          ]
+        },
+        {
+          "id": "poland-household-costs",
+          "category": "society",
+          "title": "Household prices rose unevenly in 2026",
+          "summary": "The October 2026 bulletin reported that average consumer prices over January through September were 2.9% above the same period a year earlier. It noted that the year-on-year rise in transport-related prices accelerated in September, while food prices were lower than a year earlier.",
+          "prayerFocus": "Pray for households trying to manage transport and living costs on tight budgets.",
+          "scope": "place",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "poland-2026-economic-bulletin-october",
+              "locator": "Consumer prices section, January–September 2026 and commentary on September"
+            }
+          ]
+        },
+        {
+          "id": "poland-catholic-mass-attendance",
+          "category": "church",
+          "title": "Catholic institute recorded a small increase in Mass attendance",
+          "summary": "Poland’s Catholic statistics institute reported a 2025 Mass attendance rate of 30.2% among Catholics obliged to attend, up from 29.6% in 2024. Nearly 94% of parishes returned forms. This is not the share of all Polish residents; the institute cautioned that the rise did not establish a reversal of the long-term trend.",
+          "prayerFocus": "Pray for parishes to welcome people returning to worship and to serve people who are isolated.",
+          "scope": "place",
+          "referenceYear": 2025,
+          "sources": [
+            {
+              "sourceId": "poland-catholic-yearbook-2025",
+              "locator": "Attendance change table, definition of dominicantes, director’s interpretation and parish response section"
+            }
+          ]
+        },
+        {
+          "id": "poland-ecumenical-childrens-campaign",
+          "category": "church",
+          "title": "Three church charities cooperate on a Christmas campaign",
+          "summary": "Caritas, the Lutheran Diakonia and the Orthodox charity ELEOS work together on a Christmas candle campaign that raises money for children’s support. The 2026 announcement described it as a partnership of more than three decades.",
+          "prayerFocus": "Pray for Christian charities to cooperate well and for the assistance to reach families in need.",
+          "scope": "place",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "poland-ecumenical-christmas-2026",
+              "locator": "Wspólne dzieło section, organizations and intended beneficiaries"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    {
+      "placeId": "warsaw",
+      "context": {
+        "summary": "The UN put the Warsaw urban centre at 1.88 million residents in mid-2025, larger than Katowice under the same definition. The municipal figures below use a different boundary.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 POL, Warszawa (Warsaw) and Katowice, 2025 column"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "warsaw-latin-catholic-census",
+          "category": "catholic",
+          "status": "reported",
+          "value": 50.8,
+          "unit": "percent",
+          "definition": "Declared affiliation with the Latin-rite Roman Catholic Church at the 31 March 2021 census reference date; excludes separately listed rites.",
+          "denominator": "All 1,860,281 residents in the 2021 census table, including nonrespondents.",
+          "geography": "Warsaw municipality, TERYT 1465011; not the UN urban centre",
+          "scope": "place",
+          "year": 2021,
+          "sources": [
+            {
+              "sourceId": "poland-2021-census-religion",
+              "locator": "Territorial affiliation workbook attached under 29 April 2024: TABL.7 I10967, J10968 and I10970:J10970"
+            }
+          ],
+          "uncertainty": "Rounded to one decimal. Only 71.1% answered the voluntary affiliation question; the share is of all enumerated residents, not just respondents."
+        },
+        {
+          "id": "warsaw-evangelical-boundary-gap",
+          "category": "evangelical",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "Evangelical or born-again identity using a stated classification.",
+          "denominator": "Residents of the UN urban centre or an explicitly identified Warsaw proxy",
+          "geography": "Warsaw",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "poland-2021-census-religion",
+              "locator": "Territorial affiliation workbook, TABL.7, TERYT 1465011; named denominations, not a citywide evangelical category"
+            }
+          ],
+          "note": "The municipality table distinguishes individual churches. It does not establish a single evangelical or born-again share or cover the UN urban-centre population."
+        }
+      ],
+      "items": [
+        {
+          "id": "warsaw-old-town-reconstruction",
+          "category": "fact",
+          "title": "Residents reconstructed the historic centre after the war",
+          "summary": "UNESCO says more than 85% of the historic centre was destroyed during the 1944 Warsaw Uprising. After the war, residents rebuilt much of the Old Town, including its market square, churches and palaces.",
+          "prayerFocus": "Pray for people preserving public memory of wartime losses and civilian recovery.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "warsaw-unesco-historic-centre",
+              "locator": "English description, first paragraph"
+            }
+          ]
+        },
+        {
+          "id": "warsaw-winter-outreach-announcement",
+          "category": "current",
+          "title": "Warsaw announced winter outreach outside shelters",
+          "summary": "On 19 November 2026, Caritas announced another winter campaign with Warsaw’s municipal guard to take hot meals and cold-weather supplies to people staying outside shelters. The announcement describes the planned service, rather than a count of people it reached this winter.",
+          "prayerFocus": "Pray for people sleeping outside in cold weather and for crews making contact respectfully.",
+          "scope": "place",
+          "eventDate": "2026-11-19",
+          "sources": [
+            {
+              "sourceId": "warsaw-caritas-winter-2026",
+              "locator": "Announcement date, introduction and first paragraphs on Warsaw’s winter partnership"
+            }
+          ]
+        },
+        {
+          "id": "warsaw-voluntary-census-response",
+          "category": "society",
+          "title": "Warsaw’s affiliation data leave substantial nonresponse",
+          "summary": "About 71.1% of people in Warsaw municipality answered the voluntary 2021 census question on religion. Nonresponse is not a declaration of no religion, which the census records separately.",
+          "prayerFocus": "Pray for public institutions and faith groups to understand the city’s varied communities without making assumptions about individuals.",
+          "scope": "place",
+          "referenceYear": 2021,
+          "sources": [
+            {
+              "sourceId": "poland-2021-census-religion",
+              "locator": "Territorial affiliation workbook, TABL.7, rows 10967–10968 and 11080–11082"
+            }
+          ]
+        },
+        {
+          "id": "warsaw-lutheran-teaching",
+          "category": "church",
+          "title": "A Lutheran parish reported teaching and worship work",
+          "summary": "Holy Trinity’s account of 2025 describes services in and around Warsaw, religious classes for primary-school pupils and recorded reflections for a parish podcast. The reporting includes a chapel outside Warsaw municipality and is not a citywide measure of Protestant participation.",
+          "prayerFocus": "Pray for teachers, families and volunteers helping children learn, and for people who connect with congregations remotely.",
+          "scope": "place",
+          "referenceYear": 2025,
+          "sources": [
+            {
+              "sourceId": "warsaw-lutheran-parish-report-2025",
+              "locator": "Printed pages 29–30, vicar’s report on 2025 worship, primary education and the parish podcast"
+            }
+          ]
+        },
+        {
+          "id": "warsaw-caritas-city-partnership",
+          "category": "church",
+          "title": "Catholic charity and city crews divide the work of winter aid",
+          "summary": "In the winter campaign announcement, Caritas describes providing meals and other supplies with its partners, while municipal crews distribute them to people outside shelters. The partnership combines church-based practical support and the city’s existing outreach work.",
+          "prayerFocus": "Pray for this partnership to be dependable through the winter and to preserve each person’s dignity.",
+          "scope": "place",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "warsaw-caritas-winter-2026",
+              "locator": "Współpraca w służbie człowiekowi section, organizational roles and food preparation"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    }
+  ]
+}
