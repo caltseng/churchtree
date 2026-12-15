@@ -57,6 +57,7 @@ function sizeVideoLayout() {
     ['.video-adjacent-title', titles],
     ['.video-adjacent-style', styles],
     ['#video-credit', videoButtons.map((button) => button.dataset.videoCredit)],
+    ['#video-notes', videoButtons.map((button) => button.dataset.videoDescription)],
     [
       '#video-status',
       [
@@ -78,7 +79,11 @@ function sizeVideoLayout() {
       const style = getComputedStyle(element);
       for (const property of ['font', 'letter-spacing', 'text-wrap', 'overflow-wrap', 'word-break'])
         probe.style.setProperty(property, style.getPropertyValue(property));
-      probe.style.width = element.getBoundingClientRect().width + 'px';
+      const width =
+        selector === '#video-notes'
+          ? videoDialog.querySelector('.video-footer').getBoundingClientRect().width
+          : element.getBoundingClientRect().width;
+      probe.style.width = width + 'px';
       let height = 0;
       for (const text of texts) {
         probe.textContent = text;
@@ -203,7 +208,6 @@ function showVideo(index, autoplay = videoDialog.dataset.playing === 'true') {
   credit.textContent = button.dataset.videoCredit;
   credit.hidden = !credit.textContent;
   const info = document.querySelector('#video-info');
-  info.open = false;
   info.hidden = !button.dataset.videoDescription && !button.dataset.videoSource && !button.dataset.videoLicense;
   document.querySelector('#video-notes').textContent = button.dataset.videoDescription;
   for (const [id, url] of [
@@ -278,6 +282,7 @@ for (const [index, button] of videoButtons.entries()) {
   button.hidden = false;
   button.addEventListener('click', () => {
     videoOpener = button;
+    document.querySelector('#video-info').open = false;
     showVideo(index, true);
     videoDialog.showModal();
     sizeVideoLayout();

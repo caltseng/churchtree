@@ -227,8 +227,13 @@ async function layoutTests(browser, base) {
       const page = await context.newPage();
       const errors = [];
       let failVideo = false;
+      let releaseInitialLoad;
+      const initialLoad = new Promise((resolve) => {
+        releaseInitialLoad = resolve;
+      });
       page.on('pageerror', (error) => errors.push(error.message));
       await page.route('https://storage.googleapis.com/**', async (route) => {
+        await initialLoad;
         await new Promise((resolve) => setTimeout(resolve, 200));
         if (route.request().resourceType() === 'image')
           return route.fulfill({ contentType: 'image/svg+xml', body: poster });
@@ -277,6 +282,12 @@ async function layoutTests(browser, base) {
         };
         window.startVideoFrames();
       }, selectors);
+      assert(
+        await page.locator('video').evaluate((video) => video.readyState === 0),
+        'Sample unloaded geometry before allowing poster or metadata responses',
+      );
+      await page.evaluate(() => new Promise(requestAnimationFrame));
+      releaseInitialLoad();
       const assertStable = async (label) => {
         const frames = await page.evaluate(() => {
           window.recordVideo = false;
@@ -386,6 +397,18 @@ async function layoutTests(browser, base) {
         }),
         'Short viewports can scroll to the final license link by keyboard',
       );
+      failVideo = false;
+      await page.locator('#video-next').evaluate((button) => button.focus({ preventScroll: true }));
+      await page.keyboard.press('ArrowRight');
+      await page.locator('video').evaluate((video) => video.play());
+      await page.waitForFunction(() => document.querySelector('video').readyState >= 2);
+      await page.mouse.move(0, 0);
+      await page.waitForTimeout(350);
+      await page.evaluate(() => window.startVideoFrames());
+      await page.keyboard.press('ArrowRight');
+      await page.waitForFunction(() => document.querySelector('video').readyState >= 2);
+      assert(await page.locator('#video-info').evaluate((info) => info.open), 'Browsing keeps Video info open');
+      await assertStable('browsing with Video info open');
       await page.keyboard.press('Escape');
       assert(await watches.first().evaluate((element) => element === document.activeElement));
       assert.deepEqual(errors, []);

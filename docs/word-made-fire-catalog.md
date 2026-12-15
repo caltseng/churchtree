@@ -122,6 +122,9 @@ short-viewport scrolling from resizing or recentering the stage and controls.
 `npm run test:fire-layout` measures rendered frames through delayed poster/media loads,
 catalog navigation and wraparound, including browsing after dialog scrolling.
 Scrolling itself does not change the selected recording.
+Video info stays open while browsing, with reserved description space, so
+selection does not collapse the disclosure or move the stage. Reopening Watch
+starts with Video info closed.
 
 Each video may have a concise public `description` of its song/passage or
 illustrative scenery. All currently published videos have one. Video info shows

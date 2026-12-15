@@ -156,6 +156,7 @@ button, summary { cursor: pointer; }
 #video-info { font-size: .65rem; }
 #video-info summary { min-height: 44px; padding-block: 10px; }
 #video-info p { margin: 4px 0; }
+#video-info > p:last-child { min-height: 44px; }
 #video-info .fire-note { font-size: inherit; }
 #video-info a { display: inline-flex; align-items: center; min-height: 44px; margin-right: 12px; }
 @media (max-width: 700px) {
