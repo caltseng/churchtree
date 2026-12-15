@@ -61,6 +61,7 @@ export function renderGraphiti({
   edgeGroupTitle,
   presentationData,
   maxPlotHeight,
+  rotateLabels = false,
   initialPresentation,
   onPresentationChange,
   onRange,
@@ -124,7 +125,7 @@ export function renderGraphiti({
       get maxPlotHeight() {
         return maxPlotHeight?.();
       },
-      rotateLabels: false,
+      rotateLabels,
       theme: theme(),
       initialView: view,
       initialPresentation: presentation,

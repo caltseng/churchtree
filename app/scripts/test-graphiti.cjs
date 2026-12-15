@@ -505,6 +505,14 @@ async function testGraphiti({ browser, base }) {
             { canScroll: route === 'church-history', vertical: orientation === 'vertical' },
           );
           assert.deepEqual(outside, [], `${route} can show every lane at 1440 in ${orientation} orientation`);
+          if (route !== 'church-history') {
+            const title = host.locator('.gt-labels .gt-lane-title').last();
+            assert.equal(
+              await title.evaluate((heading) => getComputedStyle(heading).writingMode),
+              'vertical-rl',
+              `${route} preserves its compact vertical lane titles`,
+            );
+          }
           if (orientation === 'horizontal')
             await page.evaluate(() => document.getElementById('orientation-vertical').click());
         }

@@ -271,6 +271,7 @@
             ...options,
             name: graph.getAttribute('aria-label'),
             orientation,
+            rotateLabels: true,
             lanes: data.lanes.map(({ id, label }) => ({ id, title: label })),
             laneOf: (n) => n.lane_id,
             placementOf,
