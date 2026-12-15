@@ -115,6 +115,26 @@ The viewer includes labeled play/pause, seek, mute and fullscreen controls.
 Browsing replaces and unloads the prior video without changing the audio queue.
 Closing returns focus to the original Watch control and never resumes audio.
 
+The viewer reserves text space for the whole available-video catalog at the
+current viewport width, recalculating on resize. Poster frames have their own
+geometry before images load. Keep navigation, loading/status messages and
+short-viewport scrolling from resizing or recentering the stage and controls.
+`npm run test:fire-layout` measures rendered frames through delayed poster/media loads,
+catalog navigation and wraparound, including browsing after dialog scrolling.
+Scrolling itself does not change the selected recording.
+Video info stays open while browsing, with reserved description space, so
+selection does not collapse the disclosure or move the stage. Reopening Watch
+starts with Video info closed.
+
+Each video has a concise public `description` of its song/passage or
+illustrative scenery. Video info shows
+this listener-facing text, the AI-music disclosure, and footage source/license
+links; creator credit remains visible. Keep alignment, model comparisons,
+encoding, audio offsets and review caveats in the UUID-keyed
+`video-production-notes.json` and production evidence records, not in generated
+public data attributes or listener copy. Those internal notes are not listening
+or timing approval and must not be used as fallback public descriptions.
+
 The previously published recordings have 30-second passage/chorus previews with lyric
 captions, original-speed audio and digest-pinned public MP4s and posters.
 The 2026-12-13 revision changed nine previews to distinct owner-selected filmed
