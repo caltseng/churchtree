@@ -13,59 +13,25 @@
   const reset = document.getElementById('reset');
   const toggle = document.getElementById('list-toggle');
   const status = document.getElementById('route-status');
-  const graphitiURL = new URL('../shared/graphiti/affiliation-pie.js', document.currentScript.src);
-  const graphitiBarsURL = new URL('../shared/graphiti/affiliation-bars.js', document.currentScript.src);
-  const GRAPHITI_TIMEOUT_MS = 4000;
-  // undefined until the first pie needs it; null once Graphiti failed or timed out (native pie fallback).
-  let graphiti;
-  let graphitiLoad;
+  const scriptURL = document.currentScript.src;
+  const pieRenderer = { adapter: 'affiliation-pie', stylesheet: 'pie-browser.css' };
+  const barsRenderer = { adapter: 'affiliation-bars', stylesheet: 'bars-browser.css' };
   let pieControl;
-  let graphitiBars;
-  let barsLoad;
   let barsControl;
   let rendererNote = '';
-  // Only affiliation charts use Graphiti, and other routes never wait for it.
-  function loadGraphiti() {
-    graphitiLoad ||= Promise.race([
-      import(graphitiURL).then(async (module) => {
-        await module.loadStyles();
-        return module;
-      }),
-      new Promise((resolve, reject) =>
-        setTimeout(() => reject(new Error('Graphiti assets timed out')), GRAPHITI_TIMEOUT_MS),
-      ),
-    ]).then(
-      (module) => {
-        graphiti = module;
-      },
-      (error) => {
-        graphiti = null;
-        console.error('Graphiti assets unavailable', error);
-        rendererNote = 'Graphiti is unavailable. Showing the fallback chart.';
-      },
-    );
-    return graphitiLoad;
-  }
-  function loadBars() {
-    barsLoad ||= Promise.race([
-      import(graphitiBarsURL).then(async (module) => {
-        await module.loadStyles();
-        return module;
-      }),
-      new Promise((resolve, reject) =>
-        setTimeout(() => reject(new Error('Graphiti bar assets timed out')), GRAPHITI_TIMEOUT_MS),
-      ),
-    ]).then(
-      (module) => {
-        graphitiBars = module;
-      },
-      (error) => {
-        graphitiBars = null;
-        console.error('Graphiti bar assets unavailable', error);
-        rendererNote = 'Graphiti is unavailable. Showing the fallback chart.';
-      },
-    );
-    return barsLoad;
+  // A null module marks failed or timed-out assets; each chart falls back independently.
+  function loadGraphiti(renderer) {
+    renderer.loading ||= window
+      .loadGraphitiModule(new URL(`../shared/graphiti/${renderer.adapter}.js`, scriptURL), renderer.stylesheet)
+      .then(
+        (module) => (renderer.module = module),
+        (error) => {
+          renderer.module = null;
+          console.error(`Graphiti ${renderer.adapter} assets unavailable`, error);
+          rendererNote = 'Graphiti is unavailable. Showing the fallback chart.';
+        },
+      );
+    return renderer.loading;
   }
   const initial = view.readURL(data, location.search);
   let state = initial.state;
@@ -184,7 +150,7 @@
 
   function mountGraphiti(chart, host) {
     host.removeAttribute('aria-busy');
-    pieControl = graphiti.renderAffiliationPie({
+    pieControl = pieRenderer.module.renderAffiliationPie({
       container: host,
       data,
       state,
@@ -201,7 +167,7 @@
   function mountComparison(chart) {
     chart.removeAttribute('aria-busy');
     try {
-      barsControl = graphitiBars.renderComparisonBars({ container: chart, data, state });
+      barsControl = barsRenderer.module.renderComparisonBars({ container: chart, data, state });
     } catch (error) {
       console.error('Graphiti comparison rendering failed', error);
       const note = document.createElement('p');
@@ -226,14 +192,14 @@
       sources.forEach((source, index) => (source.open = saved.sources.includes(index)));
       saveChart = () =>
         chartViews.set(key, { ...saved, sources: sources.flatMap((source, index) => (source.open ? [index] : [])) });
-      if (graphiti !== null && state.format === 'chart' && view.panelFor(data, state)) {
+      if (pieRenderer.module !== null && state.format === 'chart' && view.panelFor(data, state)) {
         const host = chart.querySelector('.affiliation-graphiti');
-        if (graphiti) return mountGraphiti(chart, host);
+        if (pieRenderer.module) return mountGraphiti(chart, host);
         host.setAttribute('aria-busy', 'true');
         const pending = renders;
-        loadGraphiti().then(() => {
+        loadGraphiti(pieRenderer).then(() => {
           if (pending !== renders) return;
-          if (graphiti) mountGraphiti(chart, host);
+          if (pieRenderer.module) mountGraphiti(chart, host);
           else {
             const row = container.contains(document.activeElement) && document.activeElement.closest('.estimate-row');
             saveChart();
@@ -286,15 +252,15 @@
       }
       return;
     }
-    if (state.format === 'chart' && graphitiBars !== null) {
-      if (graphitiBars) mountComparison(chart);
+    if (state.format === 'chart' && barsRenderer.module !== null) {
+      if (barsRenderer.module) mountComparison(chart);
       else {
         const pending = renders;
         chart.setAttribute('aria-busy', 'true');
-        loadBars().then(() => {
+        loadGraphiti(barsRenderer).then(() => {
           if (pending !== renders) return;
           chart.removeAttribute('aria-busy');
-          if (graphitiBars) mountComparison(chart);
+          if (barsRenderer.module) mountComparison(chart);
           else {
             // Add the native bars in place so focus and open sources survive the fallback.
             const attendance = state.view === 'attendance';
@@ -473,8 +439,8 @@
     barsControl?.destroy();
     barsControl = null;
     container.innerHTML = view.renderView(data, state, {
-      graphitiPie: graphiti !== null,
-      graphitiBars: graphitiBars !== null,
+      graphitiPie: pieRenderer.module !== null,
+      graphitiBars: barsRenderer.module !== null,
     });
     enhanceChart();
     const fill = pendingFill;

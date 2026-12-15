@@ -1,6 +1,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const { setTimeout: delay } = require('node:timers/promises');
 const { pathToFileURL } = require('node:url');
 const browserTest = require('../scripts/browser-test.cjs');
 const { globeDirectory } = require('../scripts/build-graphiti.cjs');
@@ -478,6 +479,10 @@ async function delayedMobileLinks(browser, base) {
 async function dataSource(browser, base) {
   const errors = [];
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  await context.route(`**/${globeDirectory}/globe-browser.js`, async (route) => {
+    await delay(6000);
+    await route.continue();
+  });
   const page = await open(context, base + '/prayer-globe/#lagos', errors);
   assert.equal(await page.evaluate(() => document.documentElement.dataset.globeData), 'service');
   assert.deepEqual(errors, []);

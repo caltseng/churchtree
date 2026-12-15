@@ -55,8 +55,9 @@ source credits. A failed data request displays a retry button rather than stale 
 
 ### When the globe is unavailable
 
-Graphiti is the only globe renderer. If it cannot load or mount, the page
-announces that the globe is unavailable and hides the globe controls. Search,
+Graphiti is the only globe renderer, so loading its module has no application
+timeout. If it cannot load or mount, the page announces that the globe is
+unavailable and hides the globe controls. Search,
 the place directory, both briefing modes and direct links still work with the
 Go data when it is available.
 

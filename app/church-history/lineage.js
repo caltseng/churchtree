@@ -473,10 +473,7 @@
   let loading;
   let loadedLayout;
   function loadLayout() {
-    loading ||= Promise.race([
-      import(new URL('./graphiti/lineage.js', scriptURL)),
-      new Promise((resolve, reject) => setTimeout(() => reject(new Error('Graphiti lineage assets timed out')), 4000)),
-    ]).then(
+    loading ||= window.loadGraphitiModule(new URL('./graphiti/lineage.js', scriptURL)).then(
       (module) => (loadedLayout = module.layoutLineage),
       (error) => {
         console.error('Graphiti lineage assets unavailable', error);

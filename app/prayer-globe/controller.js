@@ -5,24 +5,8 @@
   const retry = document.getElementById('globe-retry');
   const script = document.currentScript;
   const controlModuleURL = new URL(script.dataset.src, script.src);
-  const GRAPHITI_TIMEOUT_MS = 4000;
   retry.addEventListener('click', loadData);
   loadData();
-
-  async function loadControl() {
-    let timer;
-    try {
-      const { createGraphitiGlobe } = await Promise.race([
-        import(controlModuleURL),
-        new Promise((_, reject) => {
-          timer = setTimeout(() => reject(new Error('Graphiti Globe assets timed out')), GRAPHITI_TIMEOUT_MS);
-        }),
-      ]);
-      return createGraphitiGlobe;
-    } finally {
-      clearTimeout(timer);
-    }
-  }
 
   async function loadData() {
     retry.disabled = true;
@@ -133,7 +117,7 @@
     };
     let view;
     try {
-      const createGraphitiGlobe = await loadControl();
+      const { createGraphitiGlobe } = await import(controlModuleURL);
       view = createGraphitiGlobe(document.getElementById('globe-mount'), options);
       stage.hidden = false;
       body.classList.add('has-globe');
