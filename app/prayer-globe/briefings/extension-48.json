@@ -75,6 +75,24 @@
       "url": "https://www.kaiciid.org/stories/features/kaiciid-11th-unaoc-global-forum-reaffirming-power-interreligious-dialogue-through",
       "published": "2025-12-18",
       "kind": "reference"
+    },
+    {
+      "id": "r48-northern-arabia-migrant-context",
+      "title": "About the Apostolic Vicariate of Northern Arabia",
+      "publisher": "Apostolic Vicariate of Northern Arabia",
+      "url": "https://www.avona.org/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
+    },
+    {
+      "id": "r48-northern-arabia-public-bible-readings",
+      "title": "Daily Bible",
+      "publisher": "Apostolic Vicariate of Northern Arabia",
+      "url": "https://www.avona.org/daily_bible/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
     }
   ],
   "profiles": [
@@ -204,20 +222,41 @@
         {
           "id": "saudi-christian-discrimination-2025",
           "category": "church",
-          "title": "The 2025 report documented administrative pressure on Christians",
-          "summary": "USCIRF reported measures affecting Christians including deportation and problems obtaining exit visas. The report presents these as instances of discrimination, not a nationwide rate or a count of people affected.",
-          "prayerFocus": "Pray for people facing uncertainty over their ability to work, travel or reunite with family.",
+          "title": "Regional Catholic pastoral context includes migrant workers",
+          "summary": "The Apostolic Vicariate of Northern Arabia includes Saudi Arabia within a four-country jurisdiction and describes its regional Catholic community as predominantly migrant workers. That regional description does not supply a Saudi count or establish any local gathering or service.",
+          "prayerFocus": "Pray for Christians living away from home to find patient pastoral care and steady faith amid language and cultural differences, without exposing anyone to harm.",
           "scope": "place",
-          "referenceYear": 2025,
           "sources": [
             {
-              "sourceId": "saudi-uscirf-2026",
-              "locator": "Printed p. 45, Discrimination against Religious Minorities"
+              "sourceId": "r48-northern-arabia-migrant-context",
+              "locator": "About The Apostolic Vicariate of Northern Arabia, territorial jurisdiction and migrant-worker composition"
+            }
+          ]
+        },
+        {
+          "id": "saudi-public-scripture-reading-resources",
+          "category": "church",
+          "title": "A regional church body publishes Bible-reading resources",
+          "summary": "The Northern Arabia vicariate's public Daily Bible index lists dated weekly reading resources, including December 2026 entries. Their publication is not evidence of access or readership in Saudi Arabia, nor of permission for public worship.",
+          "prayerFocus": "Pray for safe opportunities for Christians to understand and reflect on Scripture, and for wise pastoral support that respects the risks people face.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "r48-northern-arabia-public-bible-readings",
+              "locator": "MOST RECENT DAILY BIBLE, dated weekly circulation links"
+            },
+            {
+              "sourceId": "r48-northern-arabia-migrant-context",
+              "locator": "About The Apostolic Vicariate of Northern Arabia, territorial jurisdiction and migrant-worker composition"
             }
           ]
         }
       ],
-      "reviewedOn": "2026-12-15"
+      "reviewedOn": "2026-12-15",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      }
     },
     {
       "placeId": "riyadh",
@@ -345,9 +384,27 @@
               "locator": "Country overview, first paragraph on public worship and houses of worship"
             }
           ]
+        },
+        {
+          "id": "riyadh-country-context-migrant-pastoral-care",
+          "category": "church",
+          "title": "Country context: migrant pastoral needs in a wider region",
+          "summary": "The Catholic vicariate responsible for Saudi Arabia also covers Bahrain, Kuwait and Qatar, and describes a predominantly migrant-worker community across that region. This is not a Riyadh congregation report, city percentage or evidence of local public Christian services.",
+          "prayerFocus": "Pray for Christians far from family to receive compassionate support and continue growing in faith, with discretion that protects vulnerable people.",
+          "scope": "country-context",
+          "sources": [
+            {
+              "sourceId": "r48-northern-arabia-migrant-context",
+              "locator": "About The Apostolic Vicariate of Northern Arabia, territorial jurisdiction and migrant-worker composition"
+            }
+          ]
         }
       ],
-      "reviewedOn": "2026-12-15"
+      "reviewedOn": "2026-12-15",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      }
     }
   ]
 }

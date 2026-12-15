@@ -36,22 +36,6 @@
       "kind": "religious-freedom-report"
     },
     {
-      "id": "dprk-wipo-constitution-2009",
-      "title": "Socialist Constitution of the Democratic People's Republic of Korea (historical French text)",
-      "publisher": "Democratic People's Republic of Korea, via WIPO Lex",
-      "url": "https://www.wipo.int/wipolex/en/legislation/details/21231",
-      "published": null,
-      "kind": "reference"
-    },
-    {
-      "id": "dprk-warwick-protestant-history",
-      "title": "Religion and cultural policy in North Korea: the significance of protestantism in politics, culture and international relations from the 1970s to the early 1990s",
-      "publisher": "Seong Lim Noh, University of Warwick research archive",
-      "url": "https://wrap.warwick.ac.uk/id/eprint/86997/",
-      "published": "2016",
-      "kind": "academic"
-    },
-    {
       "id": "pyongyang-koguryo-tentative-list",
       "title": "Historic Relics of Koguryo’s Capital City in Pyongyang",
       "publisher": "Permanent Delegation of the Democratic People's Republic of Korea, via UNESCO World Heritage Centre",
@@ -74,6 +58,19 @@
       "url": "https://www.unicef.org/dprk/sites/unicef.org.dprk/files/2019-11/3.10-Pyongyang.pdf",
       "published": null,
       "kind": "official-statistics"
+    },
+    {
+      "id": "r56-korean-peninsula-church-peace-statement",
+      "title": "Statement on Peace for the People of the Korean Peninsula",
+      "publisher": "World Council of Churches",
+      "url": "https://www.oikoumene.org/resources/documents/wcc-executive-committee-statement-on-peace-for-the-people-of-the-korean-peninsula",
+      "published": "2026-06-12",
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://www.oikoumene.org/conditions-for-use",
+        "basis": "Only original, brief, attributed factual reporting about institutional activities or stated aims. No protected Scripture text, publisher prayer wording, beneficiary quotations, tables, photographs, logos or source-page outlines reproduced; no endorsement or open licence implied."
+      }
     }
   ],
   "profiles": [
@@ -204,20 +201,24 @@
         {
           "id": "dprk-historical-constitution-religion-2009",
           "category": "church",
-          "title": "North Korea's 2009 constitutional text stated a right to religious belief with restrictions",
-          "summary": "Article 68 describes a right to religious belief and bars using religion to bring in foreign forces or disrupt state or social order. The archived text describes a legal provision, not how it was enforced.",
-          "prayerFocus": "Pray for freedom of conscience and peace for people on both sides of the peninsula.",
+          "title": "An international Christian appeal seeks peaceful coexistence",
+          "summary": "In June 2026 the World Council of Churches urged churches to continue work for peace, mutual understanding and human rights on the Korean Peninsula. This is a public ecumenical appeal, not evidence of freedom to worship or of local ministry programmes inside North Korea.",
+          "prayerFocus": "Pray for patient peacemaking that protects ordinary people's lives and dignity, and for Christians concerned for the peninsula to sustain hope without exposing vulnerable people.",
           "scope": "place",
-          "referenceYear": 2009,
+          "referenceYear": 2026,
           "sources": [
             {
-              "sourceId": "dprk-wipo-constitution-2009",
-              "locator": "Earlier French text (2009), Article 68"
+              "sourceId": "r56-korean-peninsula-church-peace-statement",
+              "locator": "Concluding resolutions, peaceful coexistence, human rights and cooperation with South Korean churches"
             }
           ]
         }
       ],
-      "reviewedOn": "2026-12-15"
+      "reviewedOn": "2026-12-15",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      }
     },
     {
       "placeId": "pyongyang",
@@ -323,19 +324,24 @@
         {
           "id": "pyongyang-country-context-ecumenical-history",
           "category": "church",
-          "title": "A historical study examines official Protestant exchanges abroad",
-          "summary": "Seong Lim Noh studies international exchanges from the 1970s into the early 1990s and argues that officials used them as part of inter-Korean diplomacy. The study does not describe the lives or locations of present-day worshippers in Pyongyang.",
-          "prayerFocus": "Pray that international churches pursue contact carefully and put people's safety first.",
+          "title": "Country context: Christian peacemaking concerns the peninsula",
+          "summary": "The World Council of Churches' June 2026 statement calls for peaceful coexistence and human rights on the Korean Peninsula. It is international church advocacy, not a report of congregational life, training or Scripture access in Pyongyang.",
+          "prayerFocus": "Pray for peace and human dignity for people in Pyongyang, and for those offering Christian solidarity to act with patience and discretion rather than seek publicity that could put others at risk.",
           "scope": "country-context",
+          "referenceYear": 2026,
           "sources": [
             {
-              "sourceId": "dprk-warwick-protestant-history",
-              "locator": "Repository abstract, opening scope and first finding on international exchanges"
+              "sourceId": "r56-korean-peninsula-church-peace-statement",
+              "locator": "Concluding resolutions, peaceful coexistence, human rights and cooperation with South Korean churches"
             }
           ]
         }
       ],
-      "reviewedOn": "2026-12-15"
+      "reviewedOn": "2026-12-15",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      }
     }
   ]
 }

@@ -67,6 +67,24 @@
       "url": "https://www.trojca.waw.pl/wp-content/uploads/2026/02/Informator_Warszawa_1-2026.pdf",
       "published": "2026",
       "kind": "church-or-ministry"
+    },
+    {
+      "id": "r42-polish-ecumenical-bible",
+      "title": "Biblia Ekumeniczna",
+      "publisher": "Towarzystwo Biblijne w Polsce",
+      "url": "https://biblia.tb.org.pl/biblia-ekumeniczna/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
+    },
+    {
+      "id": "r42-warsaw-chat-formation",
+      "title": "About us",
+      "publisher": "Christian Theological Academy in Warsaw",
+      "url": "https://chat.edu.pl/en/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
     }
   ],
   "profiles": [
@@ -201,9 +219,28 @@
               "locator": "Wspólne dzieło section, organizations and intended beneficiaries"
             }
           ]
+        },
+        {
+          "id": "poland-ecumenical-scripture-learning",
+          "category": "church",
+          "title": "A shared Bible translation connects different churches",
+          "summary": "The Bible Society in Poland says its Ecumenical Bible was published in one volume in 2017 after consultation with eleven churches. Its account describes contemporary Polish rather than deliberately archaic language; it does not establish approval for every church's liturgy.",
+          "prayerFocus": "Pray for readers across these traditions to understand Scripture in familiar Polish, and for shared study to deepen faith without ignoring genuine differences.",
+          "scope": "place",
+          "referenceYear": 2017,
+          "sources": [
+            {
+              "sourceId": "r42-polish-ecumenical-bible",
+              "locator": "Opening chronology, 2017 single-volume edition; Charakterystyka przekładu, consultation with eleven churches and contemporary Polish"
+            }
+          ]
         }
       ],
-      "reviewedOn": "2026-12-15"
+      "reviewedOn": "2026-12-15",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      }
     },
     {
       "placeId": "warsaw",
@@ -331,9 +368,42 @@
               "locator": "Współpraca w służbie człowiekowi section, organizational roles and food preparation"
             }
           ]
+        },
+        {
+          "id": "warsaw-theological-academy-formation",
+          "category": "church",
+          "title": "An ecumenical academy prepares theological students",
+          "summary": "The Christian Theological Academy in Warsaw describes itself as a public institution with theology and social-science faculties. Its undated institutional account emphasizes learning among people of different traditions, cultures and religions.",
+          "prayerFocus": "Pray for Warsaw's theological students to develop sound judgment, humility and the ability to serve people across differences, alongside their academic learning.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "r42-warsaw-chat-formation",
+              "locator": "About us / Welcome to our website, paragraphs on public status, faculties and ecumenism"
+            }
+          ]
+        },
+        {
+          "id": "warsaw-country-context-ecumenical-bible",
+          "category": "church",
+          "title": "Country context: Scripture in contemporary Polish",
+          "summary": "Poland's Bible Society describes a translation developed with eleven churches and issued as a complete single-volume Ecumenical Bible in 2017. This national publishing achievement is not a measure of Bible reading in Warsaw.",
+          "prayerFocus": "Pray for congregations in Warsaw to help new and longstanding readers engage thoughtfully with Scripture, using understandable language and space for questions.",
+          "scope": "country-context",
+          "referenceYear": 2017,
+          "sources": [
+            {
+              "sourceId": "r42-polish-ecumenical-bible",
+              "locator": "Opening chronology, 2017 single-volume edition; Charakterystyka przekładu, consultation with eleven churches and contemporary Polish"
+            }
+          ]
         }
       ],
-      "reviewedOn": "2026-12-15"
+      "reviewedOn": "2026-12-15",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      }
     }
   ]
 }

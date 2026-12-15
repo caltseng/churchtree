@@ -28,23 +28,6 @@
       "license": "CC-BY-SA IGO 3.0"
     },
     {
-      "id": "chile-pentecostal-history-orellana",
-      "title": "La matriz religiosa del pentecostalismo en Chile: la Iglesia Metodista Pentecostal de Chile y la Iglesia Evangélica Pentecostal (1909-1973)",
-      "publisher": "Memoria y Sociedad, Pontificia Universidad Javeriana",
-      "url": "https://revistas.javeriana.edu.co/index.php/memoysociedad/article/view/15904",
-      "published": "2016-06-10",
-      "kind": "reference",
-      "license": "CC BY 4.0"
-    },
-    {
-      "id": "chile-bcn-law-20299",
-      "title": "Historia de la Ley Nº 20.299: Ley publicada en Diario Oficial",
-      "publisher": "Biblioteca del Congreso Nacional de Chile",
-      "url": "https://obtienearchivo.bcn.cl/obtienearchivo?id=recursoslegales/10221.3/629/1/HL20299.pdf",
-      "published": null,
-      "kind": "reference"
-    },
-    {
       "id": "santiago-bnc-founding",
       "title": "Fundación de Santiago",
       "publisher": "Memoria Chilena, Biblioteca Nacional de Chile",
@@ -61,25 +44,31 @@
       "kind": "news"
     },
     {
-      "id": "santiago-uchile-cathedral-history",
-      "title": "La Catedral de Santiago de Chile: estudio monográfico",
-      "publisher": "Universidad de Chile digital books collection",
-      "url": "https://libros.uchile.cl/files/presses/1/monographs/1033/submission/proof/35/",
+      "id": "chile-stb-ministry-degree-research",
+      "title": "Licenciatura en Ministerio",
+      "publisher": "Seminario Teológico Bautista de Santiago de Chile",
+      "url": "https://seminariobautista.cl/licenciatura-ministerio/",
       "published": null,
-      "kind": "academic"
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
     },
     {
-      "id": "chile-bcn-law-19638",
-      "title": "Ley 19.638: Normas sobre la constitución jurídica de las iglesias y organizaciones religiosas",
-      "publisher": "Biblioteca del Congreso Nacional de Chile",
-      "url": "https://www.bcn.cl/leychile/navegar?i=145268",
-      "published": "1999-10-14",
-      "kind": "reference"
+      "id": "chile-stb-home-research",
+      "title": "Seminario Teológico Bautista",
+      "publisher": "Seminario Teológico Bautista de Santiago de Chile",
+      "url": "https://seminariobautista.cl/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
     }
   ],
   "profiles": [
     {
       "placeId": "chile",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      },
       "context": {
         "summary": "The UN estimates about 19.86 million residents in Chile in mid-2025. Santiago is its largest urban centre in the current revision, ahead of Valparaíso.",
         "sources": [
@@ -187,30 +176,43 @@
         {
           "id": "chile-methodist-pentecostal-history",
           "category": "church",
-          "title": "A historical study follows two early Chilean Pentecostal traditions",
-          "summary": "Luis Alberto Orellana Urtubia studies the Pentecostal Methodist Church and the Pentecostal Evangelical Church using periodicals printed by the movement from 1909 onward. He traces their institutional separation to around 1932.",
-          "prayerFocus": "Pray for congregations with different histories to work together in serving their communities.",
+          "title": "A Santiago seminary combines theology and ministry practice",
+          "summary": "The Baptist seminary in Santiago describes a ministry degree integrating biblical study, spiritual formation and practical ministry with Latin American context and Baptist identity. This is one institution's curriculum, not a survey of Chilean churches.",
+          "prayerFocus": "Students in this curriculum to develop sound interpretation, honest character and pastoral judgement suited to the communities they serve.",
           "scope": "place",
-          "referenceYear": 1932,
           "sources": [
             {
-              "sourceId": "chile-pentecostal-history-orellana",
-              "locator": "Abstract, periodicals from 1909 and separation around 1932"
+              "sourceId": "chile-stb-ministry-degree-research",
+              "locator": "Opening degree description and paragraph beginning El plan de estudios; Bible/theology, spiritual formation, ministry practice and Latin American context"
             }
           ]
         },
         {
           "id": "chile-evangelical-protestant-holiday-law",
           "category": "church",
-          "title": "Chile created a public holiday recognizing evangelical and Protestant churches",
-          "summary": "A 2008 law designated 31 October as the National Day of Evangelical and Protestant Churches. It also specified how to move the holiday when that date falls on certain weekdays.",
-          "prayerFocus": "Pray for churches to practise their faith openly and treat neighbours of other convictions with respect.",
+          "title": "Evening online study offers a different training route",
+          "summary": "The seminary's undated degree page lists live online evening classes and the option to take individual subjects without enrolling in the whole programme. It does not report who can afford or complete these options.",
+          "prayerFocus": "People combining study with work and church service to find supportive mentors and sustainable study time; individual courses to deepen congregational Bible teaching.",
           "scope": "place",
-          "eventDate": "2008-10-11",
           "sources": [
             {
-              "sourceId": "chile-bcn-law-20299",
-              "locator": "PDF p. 93, section 4.1: publication on 11 October 2008 and articles 1–2 of the enacted law"
+              "sourceId": "chile-stb-ministry-degree-research",
+              "locator": "Paragraph beginning Asimismo, en todos los semestres; Metodología and Horario"
+            }
+          ]
+        },
+        {
+          "id": "chile-church-priority-2026",
+          "category": "church",
+          "title": "Ministry research is intended to address local church questions",
+          "summary": "The seminary advertises a 2026 ministry doctorate focused on research applied to the challenges of faith communities. Its stated aim is more faithful and contextually relevant ministry, not proof of achieved renewal.",
+          "prayerFocus": "Pastors undertaking this research to listen to their congregations and neighbours, test assumptions and translate academic work into humble, useful service.",
+          "scope": "place",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "chile-stb-home-research",
+              "locator": "Nuevo Programa 2026: Doctorado en Ministerio; both programme-description paragraphs"
             }
           ]
         }
@@ -219,6 +221,10 @@
     },
     {
       "placeId": "santiago",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      },
       "context": {
         "summary": "The UN puts Santiago's mid-2025 urban-centre population at about 6.73 million. The Metropolitan Region is an administrative area and serves only as a labeled proxy for the local religion figures.",
         "sources": [
@@ -322,30 +328,43 @@
         {
           "id": "santiago-catholic-diocese-1561",
           "category": "church",
-          "title": "The Catholic Diocese of Santiago was established in 1561",
-          "summary": "A historical study of Santiago's cathedral records that Pius IV established the diocese in consistory on 18 May 1561 and placed it under the metropolitan authority of Lima, which lasted until 1840.",
-          "prayerFocus": "Pray for churches in Santiago to learn from their histories and care for their neighbours.",
+          "title": "A Santiago seminary combines theology and ministry practice",
+          "summary": "The Baptist seminary in Santiago describes a ministry degree integrating biblical study, spiritual formation and practical ministry with Latin American context and Baptist identity. This is one institution's curriculum, not a survey of Chilean churches.",
+          "prayerFocus": "Students in this curriculum to develop sound interpretation, honest character and pastoral judgement suited to the communities they serve.",
           "scope": "place",
-          "referenceYear": 1561,
           "sources": [
             {
-              "sourceId": "santiago-uchile-cathedral-history",
-              "locator": "Digital reader page 35, paragraph beginning with the cabildo's 18 January 1556 letter"
+              "sourceId": "chile-stb-ministry-degree-research",
+              "locator": "Opening degree description and paragraph beginning El plan de estudios; Bible/theology, spiritual formation, ministry practice and Latin American context"
             }
           ]
         },
         {
           "id": "santiago-religious-freedom-law-context",
           "category": "church",
-          "title": "A Chilean law sets out protections for religious freedom",
-          "summary": "Law 19.638 guarantees free worship and bars discrimination based on religious belief. These are national legal provisions, not a finding about their enforcement in the city.",
-          "prayerFocus": "Pray for freedom of conscience and mutual respect among people of all convictions.",
-          "scope": "country-context",
-          "referenceYear": 1999,
+          "title": "Evening online study offers a different training route",
+          "summary": "The seminary's undated degree page lists live online evening classes and the option to take individual subjects without enrolling in the whole programme. It does not report who can afford or complete these options.",
+          "prayerFocus": "People combining study with work and church service to find supportive mentors and sustainable study time; individual courses to deepen congregational Bible teaching.",
+          "scope": "place",
           "sources": [
             {
-              "sourceId": "chile-bcn-law-19638",
-              "locator": "Chapter I, Articles 1–3"
+              "sourceId": "chile-stb-ministry-degree-research",
+              "locator": "Paragraph beginning Asimismo, en todos los semestres; Metodología and Horario"
+            }
+          ]
+        },
+        {
+          "id": "santiago-church-priority-2026",
+          "category": "church",
+          "title": "Ministry research is intended to address local church questions",
+          "summary": "The seminary advertises a 2026 ministry doctorate focused on research applied to the challenges of faith communities. Its stated aim is more faithful and contextually relevant ministry, not proof of achieved renewal.",
+          "prayerFocus": "Pastors undertaking this research to listen to their congregations and neighbours, test assumptions and translate academic work into humble, useful service.",
+          "scope": "place",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "chile-stb-home-research",
+              "locator": "Nuevo Programa 2026: Doctorado en Ministerio; both programme-description paragraphs"
             }
           ]
         }

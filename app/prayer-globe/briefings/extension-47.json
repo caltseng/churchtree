@@ -75,6 +75,15 @@
       "url": "https://www.gob.pe/institucion/irtp/noticias/1446972-papa-leon-xiv-en-peru-conoce-el-programa-oficial-de-actividades-del-santo-padre-durante-su-visita-a-nuestro-pais",
       "published": "2026-09-21",
       "kind": "reference"
+    },
+    {
+      "id": "r47-peru-scripture-mission",
+      "title": "Quiénes Somos",
+      "publisher": "Sociedad Bíblica Peruana / Casa de la Biblia",
+      "url": "https://casadelabiblia.com.pe/quienessomos/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
     }
   ],
   "profiles": [
@@ -212,9 +221,27 @@
               "locator": "Quienes somos and Misión"
             }
           ]
+        },
+        {
+          "id": "peru-scripture-cultural-diversity",
+          "category": "church",
+          "title": "Scripture work takes language and culture into account",
+          "summary": "The Sociedad Bíblica Peruana's undated mission statement describes serving different churches through translation, publication and Bible engagement, taking Peru's linguistic and cultural diversity into account. It is an institutional aim, not a current count of languages with complete Bibles.",
+          "prayerFocus": "Pray for local readers, translators and teachers to shape resources people can understand, and for congregations to respect the different languages and cultures of those they serve.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "r47-peru-scripture-mission",
+              "locator": "MISIÓN and ¿QUÉ TAREAS REALIZAMOS?, cultural/linguistic diversity, suitable formats, service to different churches"
+            }
+          ]
         }
       ],
-      "reviewedOn": "2026-12-15"
+      "reviewedOn": "2026-12-15",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      }
     },
     {
       "placeId": "lima",
@@ -333,9 +360,27 @@
               "locator": "Programa oficial, Jueves 12 de noviembre: Lima, entry for the youth vigil"
             }
           ]
+        },
+        {
+          "id": "lima-country-context-scripture-resources",
+          "category": "church",
+          "title": "Country context: Bible resources for diverse readers",
+          "summary": "Peru's Bible Society describes Bible engagement and suitable formats as part of its service to churches of different traditions. This undated national mission statement does not establish distribution or Bible-reading levels in Lima.",
+          "prayerFocus": "Pray for churches in Lima to pair access to Bible materials with patient explanation, listening to the cultural and language backgrounds people bring.",
+          "scope": "country-context",
+          "sources": [
+            {
+              "sourceId": "r47-peru-scripture-mission",
+              "locator": "MISIÓN and ¿QUÉ TAREAS REALIZAMOS?, cultural/linguistic diversity, suitable formats, service to different churches"
+            }
+          ]
         }
       ],
-      "reviewedOn": "2026-12-15"
+      "reviewedOn": "2026-12-15",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      }
     }
   ]
 }

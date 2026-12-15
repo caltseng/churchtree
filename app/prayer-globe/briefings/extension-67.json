@@ -27,33 +27,39 @@
       "kind": "official-statistics"
     },
     {
-      "id": "somalia-provisional-constitution-2012",
-      "title": "The Provisional Constitution of the Federal Republic of Somalia, 2012 (unofficial translation)",
-      "publisher": "Federal Republic of Somalia via WIPO Lex",
-      "url": "https://www.wipo.int/wipolex/en/text/498470",
-      "published": null,
-      "kind": "reference"
-    },
-    {
-      "id": "somalia-wcc-minutes-2011",
-      "title": "Minutes of the Meeting of the Executive Committee, Addis Ababa, 13–16 September 2011",
-      "publisher": "World Council of Churches via Internet Archive",
-      "url": "https://archive.org/download/worldcouncilofch00unse_1/worldcouncilofch00unse_1.pdf",
-      "published": null,
-      "kind": "church-or-ministry"
-    },
-    {
       "id": "mogadishu-bank-drainage-appraisal",
       "title": "Somalia Infrastructure Development For Access And Jobs Program, Phase 1: Appraisal Environmental and Social Review Summary",
       "publisher": "World Bank",
       "url": "https://documents1.worldbank.org/curated/en/099040126025032550/txt/P513127-ac1e64ec-9046-4890-b31a-b94d99275386.txt",
       "published": "2026-04-01",
       "kind": "reference"
+    },
+    {
+      "id": "somalia-caritas-2025-projects-research",
+      "title": "2025: Project Overview",
+      "publisher": "Caritas Somalia",
+      "url": "https://caritassomalia.org/2025-2/",
+      "published": "2026-01-26",
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
+    },
+    {
+      "id": "somalia-caritas-mandate-research",
+      "title": "About Us",
+      "publisher": "Caritas Somalia",
+      "url": "https://caritassomalia.org/about-us/",
+      "published": "2026-01-26",
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
     }
   ],
   "profiles": [
     {
       "placeId": "somalia",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      },
       "context": {
         "summary": "The UN estimates about 19.65 million residents in Somalia in mid-2025. Mogadishu is the largest urban centre in the UN table for this entry.",
         "sources": [
@@ -164,30 +170,44 @@
         {
           "id": "somalia-wcc-peace-statement-2011",
           "category": "church",
-          "title": "The World Council of Churches called for a negotiated peace in 2011",
-          "summary": "Meeting in Addis Ababa in September 2011, its Executive Committee approved a statement on Somalia that called for dialogue and a negotiated political settlement.",
-          "prayerFocus": "Pray for people working towards peace and for families who have had to leave their homes.",
+          "title": "Catholic service works through partners across Somalia",
+          "summary": "Caritas Somalia describes a national Catholic humanitarian mandate and temporary headquarters in Djibouti. Its public account concerns charitable work; it does not locate Somali Christian fellowships or establish their size.",
+          "prayerFocus": "Caritas and local partners to serve with integrity, protect people's confidentiality and offer compassionate support without making assistance depend on religious response.",
           "scope": "place",
-          "referenceYear": 2011,
           "sources": [
             {
-              "sourceId": "somalia-wcc-minutes-2011",
-              "locator": "Printed pp. 10–11, section 6.3.1, approval and paragraph 4"
+              "sourceId": "somalia-caritas-mandate-research",
+              "locator": "About Us, opening description of Catholic charitable service; paragraph on Djibouti headquarters, autonomous operation and Somalia-wide jurisdiction"
             }
           ]
         },
         {
           "id": "somalia-religious-practice-2012",
           "category": "church",
-          "title": "The 2012 provisional constitution distinguished religious practice from propagation",
-          "summary": "The text recognized freedom to practise one's religion, but barred propagation of religions other than Islam. This describes the 2012 text, not how the provisions are enforced today.",
-          "prayerFocus": "Pray for people of every faith to be treated with dignity and to live without fear.",
+          "title": "A 2025 education project addressed barriers facing displaced children",
+          "summary": "Caritas Somalia's 2025 programme account describes school transport, materials, meals and fees for selected displaced and minority-community children in Hargeisa. This was a particular project, not a nationwide education outcome.",
+          "prayerFocus": "Children reached through this work to learn safely, with girls and boys treated with equal dignity; Christian service partners to listen to families rather than define them only by displacement.",
           "scope": "place",
-          "referenceYear": 2012,
+          "referenceYear": 2025,
           "sources": [
             {
-              "sourceId": "somalia-provisional-constitution-2012",
-              "locator": "Article 17(1)–(2) in the unofficial English translation"
+              "sourceId": "somalia-caritas-2025-projects-research",
+              "locator": "Educational Project for Selected Children from IDP Camps and Minority Settlements in Hargeisa; activity description and objective"
+            }
+          ]
+        },
+        {
+          "id": "somalia-church-priority-2026",
+          "category": "church",
+          "title": "Humanitarian ministry also requires accountable leadership",
+          "summary": "Caritas Somalia lists staff training, stronger financial systems and strategic planning among its 2025 organisational-development activities. These are institutional capacity goals, not evidence about the health of Somali congregations.",
+          "prayerFocus": "Those responsible for church-linked relief to steward resources transparently, care for staff and build reliable partnerships that sustain practical service.",
+          "scope": "place",
+          "referenceYear": 2025,
+          "sources": [
+            {
+              "sourceId": "somalia-caritas-2025-projects-research",
+              "locator": "S.O.L.E. – Organizational Sustainability and Effective Leadership for Caritas Somalia; activities and objective"
             }
           ]
         }
@@ -196,6 +216,10 @@
     },
     {
       "placeId": "mogadishu",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      },
       "context": {
         "summary": "The UN estimates about 4.40 million residents in Mogadishu's mid-2025 urban centre. The price bulletin reports Banaadir separately; that geography is not the UN urban-centre boundary.",
         "sources": [
@@ -291,30 +315,44 @@
         {
           "id": "mogadishu-religious-practice-country-context",
           "category": "church",
-          "title": "Somalia's 2012 provisional constitution set limits on religious propagation",
-          "summary": "The national text distinguished freedom to practise a religion from the propagation of religions other than Islam, which it prohibited. It does not describe day-to-day conditions in Mogadishu.",
-          "prayerFocus": "Pray for people in Mogadishu to be treated with dignity regardless of what they believe.",
+          "title": "Catholic service works through partners across Somalia",
+          "summary": "National context; this source does not establish city activity. Caritas Somalia describes a national Catholic humanitarian mandate and temporary headquarters in Djibouti. Its public account concerns charitable work; it does not locate Somali Christian fellowships or establish their size.",
+          "prayerFocus": "Caritas and local partners to serve with integrity, protect people's confidentiality and offer compassionate support without making assistance depend on religious response.",
           "scope": "country-context",
-          "referenceYear": 2012,
           "sources": [
             {
-              "sourceId": "somalia-provisional-constitution-2012",
-              "locator": "Article 17(1)–(2) in the unofficial English translation"
+              "sourceId": "somalia-caritas-mandate-research",
+              "locator": "About Us, opening description of Catholic charitable service; paragraph on Djibouti headquarters, autonomous operation and Somalia-wide jurisdiction"
             }
           ]
         },
         {
           "id": "mogadishu-wcc-country-context",
           "category": "church",
-          "title": "A 2011 church council statement addressed peace across Somalia",
-          "summary": "The World Council of Churches called for dialogue and a negotiated settlement. The statement concerns the country as a whole; it does not describe individual congregations in Mogadishu.",
-          "prayerFocus": "Pray for people seeking peace and safety for their neighbours.",
+          "title": "A 2025 education project addressed barriers facing displaced children",
+          "summary": "National context; this source does not establish city activity. Caritas Somalia's 2025 programme account describes school transport, materials, meals and fees for selected displaced and minority-community children in Hargeisa. This was a particular project, not a nationwide education outcome.",
+          "prayerFocus": "Children reached through this work to learn safely, with girls and boys treated with equal dignity; Christian service partners to listen to families rather than define them only by displacement.",
           "scope": "country-context",
-          "referenceYear": 2011,
+          "referenceYear": 2025,
           "sources": [
             {
-              "sourceId": "somalia-wcc-minutes-2011",
-              "locator": "Printed pp. 10–11, section 6.3.1, approval and paragraph 4"
+              "sourceId": "somalia-caritas-2025-projects-research",
+              "locator": "Educational Project for Selected Children from IDP Camps and Minority Settlements in Hargeisa; activity description and objective"
+            }
+          ]
+        },
+        {
+          "id": "mogadishu-church-priority-2026",
+          "category": "church",
+          "title": "Humanitarian ministry also requires accountable leadership",
+          "summary": "National context; this source does not establish city activity. Caritas Somalia lists staff training, stronger financial systems and strategic planning among its 2025 organisational-development activities. These are institutional capacity goals, not evidence about the health of Somali congregations.",
+          "prayerFocus": "Those responsible for church-linked relief to steward resources transparently, care for staff and build reliable partnerships that sustain practical service.",
+          "scope": "country-context",
+          "referenceYear": 2025,
+          "sources": [
+            {
+              "sourceId": "somalia-caritas-2025-projects-research",
+              "locator": "S.O.L.E. – Organizational Sustainability and Effective Leadership for Caritas Somalia; activities and objective"
             }
           ]
         }

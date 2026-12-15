@@ -106,11 +106,22 @@ Rebuilding never changes them. In the browser, a `current` item is labelled rece
 only while it is within 90 days of the viewer's date, then it becomes dated
 background. Profiles more than 180 days past review are marked "review due".
 
+A Christian-only refresh uses optional `christianResearch.researchedOn` and a
+short `note` on each affected profile. Its date appears inside the Christian
+section and covers church context and prayer priorities, not unchanged census
+measures, shared news or the whole profile. Source `accessedOn` records retrieval;
+`published` and reference periods retain their actual dates. Optional source
+`reuse` records `termsUrl` and the factual-summary/permission `basis` in the
+linked supporting notes.
+
 ## Refreshing briefings
 
-1. Give a researcher (human or AI agent with web access) the brief below and a
-   batch of place IDs. Model memory is not research: every cited source must be
-   opened and must support the claim at the stated geography and date.
+1. Use the [Prayer Globe research skill](../.agents/skills/prayer-globe-research/SKILL.md)
+   and a manifest of country/city pairs from the current roster. Begin with the
+   full Operation World profile, its calendar days and deeper **More** themes,
+   then verify original synthesis against local church bodies, locally led
+   ministries, seminaries, Bible societies and local-language sources where
+   feasible. Model memory and search snippets are not research.
 2. Use the [Prayer Globe research audit skill](../.agents/skills/prayer-globe-research-audit/SKILL.md)
    to independently verify every new or changed claim before publication. The
    skill also covers scoped spot audits of existing briefings. Set `reviewedOn`
@@ -120,14 +131,26 @@ background. Profiles more than 180 days past review are marked "review due".
 4. Validation failures are build failures. Never patch around them with placeholder
    or invented content.
 
-Do not use Operation World or Joshua Project content (reuse terms), Wikipedia as final
-evidence, or search snippets. There is no scheduled refresh and no visitor-triggered
-AI call.
+Operation World is for discovery, **not an imported dataset or public briefing
+source**: its [terms](https://operationworld.org/terms/) restrict online
+republication and its [FAQ](https://operationworld.org/what-we-do/faq/) explains
+the update limits. Treat 2010/2015 and undated figures or project descriptions
+as leads: verify, explicitly date, or omit. Do not copy or closely paraphrase its
+prose/outline, import unlabeled statistics or assume that attribution grants
+permission. Public claims cite independently checked evidence. The validator
+continues to exclude OW and Joshua Project as public sources and Wikipedia as
+final evidence. There is no scheduled refresh or visitor-triggered AI call.
+
+Keep safe claim-level evidence, source access/rights decisions, OW discovery
+URLs, safety exclusions and exact refresh coverage in
+`app/prayer-globe/research/`. These registers are not included in the Go briefing
+payload. Do not advance whole-profile review dates during a church-only refresh
+or claim that access failures establish an absence of evidence.
 
 ### Research brief
 
-The v1 briefings (researched 10 December 2026) used this brief, with a 90-day recent
-window ending on the research date:
+The initial briefings used a 90-day recent window ending on their research date.
+Retain the following shared-data and measurement safeguards during refreshes:
 
 > Research factual, cited briefings for each assigned place. Write original summaries;
 > do not write prayers or quote Bible verses. For each profile provide: a neutral
@@ -148,6 +171,51 @@ window ending on the research date:
 > (attributed), academic work, credible news and accountable church bodies for their
 > own work. Never identify converts, house churches or vulnerable believers. Record a
 > precise locator for every citation.
+
+For Christian content, give substantive space to several distinct locally
+grounded priorities: church renewal and discipleship, local leadership and
+formation, Scripture/language/accessibility, meaningful witness and compassionate
+service alongside community needs and strengths. Select from verified evidence,
+not a fixed quota; three or four church items can fit the existing 4–9 item
+schema. Do not fill the church section with ancient history, census definitions
+or legal caveats in place of church life. Keep useful measure definitions and
+religious-freedom qualifications in their proper sections.
+
+Apply the **country-name-swap check**: most Christian content should not remain
+interchangeable if another country's name is substituted. Explain actual local
+work, not decorative institution names. Attribute institutional reports without
+generalizing nationally; use `country-context` for national material on city
+pages. Distinguish affiliation, evangelical share and gospel-access classifications.
+Respect local agency, dignity and religious freedom. Do not publish identifying
+underground-church details to make a profile more specific. Public copy stays
+concise and free of internal AI/model/retrieval notes.
+
+### December 2026 Christian-content refresh
+
+The 15 December refresh covers the Christian sections of all 80 country/area
+and 80 city profiles. It adapts the research/content approach from
+[life-skills' country prayer sheet framework](https://github.com/caltseng/life-skills/blob/e8efa5c51c342676cd4f1cc41a4b0b4698594b22/.agents/skills/country-prayer-sheet/SKILL.md),
+not its print layout. Church items and their prayer priorities were revisited;
+shared context, news, statistical measures, original batch dates and whole-profile
+review dates were preserved.
+
+| UN country ranks and paired cities | Research register | Independent claim audit |
+| --- | --- | --- |
+| 1–20 | [Evidence and gaps](../app/prayer-globe/research/2026-12-15-ranks-01-20.json) | [Audit and repairs](../app/prayer-globe/research/2026-12-15-audit-ranks-01-20.json) |
+| 21–40 | [Evidence and gaps](../app/prayer-globe/research/2026-12-15-ranks-21-40.json) | [Audit and repairs](../app/prayer-globe/research/2026-12-15-audit-ranks-21-40.json) |
+| 41–60 | [Evidence and gaps](../app/prayer-globe/research/2026-12-15-ranks-41-60.json) | [Audit and repairs](../app/prayer-globe/research/2026-12-15-audit-ranks-41-60.json) |
+| 61–80 | [Evidence and gaps](../app/prayer-globe/research/2026-12-15-ranks-61-80.json) | [Audit and repairs](../app/prayer-globe/research/2026-12-15-audit-ranks-61-80.json) |
+
+City profiles retain explicit national context where local evidence was
+insufficient or unsafe to publish: 19 have national-only church items, 50 mix
+local and national items, and 11 have local-only items. These are church-item
+scopes, not claims that city-level religious statistics became available.
+Many sources are undated institutional
+self-reports, not independent measurements of present national conditions.
+Inaccessible sources and intentionally withheld details are documented, not
+silently treated as current evidence or zero Christian activity. The registers
+and audits describe the changed-claim scope; they do not certify every inherited
+claim or a new census/news pull.
 
 ## Attribution
 

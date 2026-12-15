@@ -74,6 +74,24 @@
       "url": "https://catholics-in-tashkent.org/en/announcements/2026-12-06",
       "published": "2026-12-06",
       "kind": "church-or-ministry"
+    },
+    {
+      "id": "r43-uzbek-bible-presentation-2017",
+      "title": "First complete Bible published in Uzbek language",
+      "publisher": "OrthoChristian, reporting the Institute for Bible Translation",
+      "url": "https://orthochristian.com/104284.html",
+      "published": "2017-06-13",
+      "kind": "news",
+      "accessedOn": "2026-12-15"
+    },
+    {
+      "id": "r43-tashkent-public-parish",
+      "title": "Parish of the Sacred Heart of Jesus in Tashkent",
+      "publisher": "Sacred Heart of Jesus Parish, Tashkent",
+      "url": "https://catholics-in-tashkent.org/en/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
     }
   ],
   "profiles": [
@@ -189,15 +207,15 @@
         {
           "id": "uzbekistan-congregational-registration",
           "category": "church",
-          "title": "Formal registration affects how churches can operate",
-          "summary": "The U.S. State Department's 2023 report described a registration requirement, restrictions on unregistered religious activity, and official approval requirements for religious publications under the 2021 law. Registration totals do not measure the number of Christians.",
-          "prayerFocus": "Pray for people seeking to worship and for public officials to uphold freedom of conscience fairly.",
+          "title": "A complete Uzbek Bible was presented in 2017",
+          "summary": "Reporting the Institute for Bible Translation, OrthoChristian described the presentation of a complete Uzbek Bible in Tashkent on 1 June 2017. The translation involved the Bible Society of Uzbekistan and international partners. This historical milestone does not establish present availability or distribution permissions.",
+          "prayerFocus": "Give thanks for the work behind the Uzbek translation, and pray for careful teaching and safe, lawful opportunities for people who wish to understand Scripture.",
           "scope": "place",
-          "referenceYear": 2023,
+          "referenceYear": 2017,
           "sources": [
             {
-              "sourceId": "uzbekistan-irf-2023",
-              "locator": "Section II, Legal Framework, paragraphs on the 2021 religion law and registration"
+              "sourceId": "r43-uzbek-bible-presentation-2017",
+              "locator": "Opening two paragraphs and final paragraph; first complete Uzbek Bible presentation, translation partners and completion"
             }
           ]
         },
@@ -215,9 +233,27 @@
               "locator": "Section II, Legal Framework, paragraphs on religious schools and authorized personnel training"
             }
           ]
+        },
+        {
+          "id": "uzbekistan-public-multilingual-church-life",
+          "category": "church",
+          "title": "One public cathedral serves several language communities",
+          "summary": "Tashkent's Sacred Heart parish lists English, Russian and Korean worship on its public website. This is an example of one Catholic institution's multilingual life, not a description of all Christians or a national participation rate.",
+          "prayerFocus": "Pray for Christian communities navigating different languages and backgrounds to build mutual care and welcome without assuming that one congregation represents everyone.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "r43-tashkent-public-parish",
+              "locator": "About us and Mass Schedule, English, Russian and Korean headings"
+            }
+          ]
         }
       ],
-      "reviewedOn": "2026-12-15"
+      "reviewedOn": "2026-12-15",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      }
     },
     {
       "placeId": "tashkent",
@@ -348,9 +384,28 @@
               "locator": "December 6 notice, Advent Charity Collection section"
             }
           ]
+        },
+        {
+          "id": "tashkent-uzbek-bible-milestone",
+          "category": "church",
+          "title": "The city hosted a complete Uzbek Bible presentation",
+          "summary": "OrthoChristian, citing the Institute for Bible Translation, reported a Tashkent presentation of the complete Uzbek Bible on 1 June 2017. The account describes translation and checking, not current local print supply or how widely residents read it.",
+          "prayerFocus": "Pray for people teaching and learning from Uzbek Scripture to understand its meaning well, and for language differences to become bridges rather than barriers.",
+          "scope": "place",
+          "referenceYear": 2017,
+          "sources": [
+            {
+              "sourceId": "r43-uzbek-bible-presentation-2017",
+              "locator": "Opening two paragraphs and final paragraph; first complete Uzbek Bible presentation, translation partners and completion"
+            }
+          ]
         }
       ],
-      "reviewedOn": "2026-12-15"
+      "reviewedOn": "2026-12-15",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      }
     }
   ]
 }

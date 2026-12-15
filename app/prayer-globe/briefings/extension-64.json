@@ -36,22 +36,6 @@
       "kind": "survey-research"
     },
     {
-      "id": "chad-wea-directory-entry",
-      "title": "Entente des Églises et Missions Évangéliques au Tchad",
-      "publisher": "World Evangelical Alliance",
-      "url": "https://worldea.org/member/entente-des-eglises-et-missions-evangeliques-au-tchad/",
-      "published": null,
-      "kind": "church-or-ministry"
-    },
-    {
-      "id": "chad-constitution-2023",
-      "title": "Constitution de la République du Tchad",
-      "publisher": "Republic of Chad, via WHO",
-      "url": "https://extranet.who.int/cpcd/sites/default/files/public_file_repository/TCD_Chad_Constitution_2023.pdf",
-      "published": null,
-      "kind": "reference"
-    },
-    {
       "id": "ndjamena-world-bank-p177044-appraisal",
       "title": "N'Djamena Urban Resilience Project: Project Information Document, Appraisal Stage",
       "publisher": "World Bank",
@@ -66,11 +50,24 @@
       "url": "https://documents1.worldbank.org/curated/en/099062123224519701/pdf/P17704408745c60e70a33a02ede0073dfcb.pdf",
       "published": "2023-06-21",
       "kind": "reference"
+    },
+    {
+      "id": "chad-abt-ministry-research",
+      "title": "Alliance Biblique du Tchad : une Bible pour chaque chrétien",
+      "publisher": "Alliance Biblique du Tchad",
+      "url": "https://alliancebiblique-tchad.org/alliance-biblique-du-tchad-une-bible-pour-chaque-chretien/",
+      "published": "2026-08-31",
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
     }
   ],
   "profiles": [
     {
       "placeId": "chad",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      },
       "context": {
         "summary": "The UN estimates about 21.00 million people in Chad in mid-2025. N'Djaména is the largest urban centre in the revision, ahead of Abéché.",
         "sources": [
@@ -178,29 +175,44 @@
         {
           "id": "chad-religious-freedom-2023-text",
           "category": "church",
-          "title": "Chad's 2023 constitution protected freedom of religion",
-          "summary": "The 2023 text states that the state and religions are separate and protects freedom of conscience and religion. This describes the text as approved in 2023, not how its provisions are applied.",
-          "prayerFocus": "Pray for freedom of conscience and for neighbours of different faiths to treat one another with respect.",
+          "title": "Church cooperation supports Chadian-language Scripture",
+          "summary": "In an August 2026 account, the Alliance Biblique du Tchad describes itself as a church-created partner and lists Scripture editions in Chadian languages, including Chadian Arabic in two scripts. This is not a translation census.",
+          "prayerFocus": "Churches and Scripture workers to support understandable editions in local languages and scripts, with teaching that respects the people and cultures using them.",
           "scope": "place",
-          "referenceYear": 2023,
+          "referenceYear": 2026,
           "sources": [
             {
-              "sourceId": "chad-constitution-2023",
-              "locator": "Cover date and Articles 1 and 28"
+              "sourceId": "chad-abt-ministry-research",
+              "locator": "Qui est l’Alliance Biblique du Tchad? and Traduire dans les langues du Tchad; Chadian Arabic in Arabic and Latin alphabets"
             }
           ]
         },
         {
           "id": "chad-evangelical-alliance-directory",
           "category": "church",
-          "title": "The World Evangelical Alliance directory includes a Chad listing",
-          "summary": "Its entry for Chad names the Entente des Églises et Missions Évangéliques au Tchad. The page does not describe the history or nature of the relationship.",
-          "prayerFocus": "Pray for churches to share support and work together across traditions.",
+          "title": "A Bible ministry describes trauma support in N'Djamena",
+          "summary": "The Alliance's August 2026 account says it relaunched a Bible-based trauma-support programme in N'Djamena, without dating the relaunch. It describes intended support, not clinically measured recovery or coverage of all affected people.",
+          "prayerFocus": "Trauma-support facilitators to listen sensitively, protect confidentiality and know when participants need qualified psychological or medical care alongside spiritual support.",
+          "scope": "place",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "chad-abt-ministry-research",
+              "locator": "Un programme de guérison des traumatismes"
+            }
+          ]
+        },
+        {
+          "id": "chad-church-priority-2026",
+          "category": "church",
+          "title": "Bible teaching extends beyond supplying books",
+          "summary": "The Alliance describes reading plans, quizzes and teaching on family life, humility, addictions and relationships, alongside Bible Week participation by churches. These are its reported activities, not a nationwide discipleship assessment.",
+          "prayerFocus": "Church teachers using these resources to develop patient discipleship, responsible family care and respectful conversations, with local congregations sharing the work rather than depending on occasional events.",
           "scope": "place",
           "sources": [
             {
-              "sourceId": "chad-wea-directory-entry",
-              "locator": "Browser tab title gives organisation name; page body gives country"
+              "sourceId": "chad-abt-ministry-research",
+              "locator": "Des temps forts pour mobiliser toute la nation; Bible Week and digital teaching themes"
             }
           ]
         }
@@ -209,6 +221,10 @@
     },
     {
       "placeId": "ndjamena",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      },
       "context": {
         "summary": "The UN puts N'Djaména's mid-2025 urban-centre population at about 1.93 million. Its location where two rivers meet shapes flood planning in the capital.",
         "sources": [
@@ -297,29 +313,44 @@
         {
           "id": "ndjamena-religious-freedom-context",
           "category": "church",
-          "title": "Chad's 2023 constitution stated a right to religious freedom",
-          "summary": "The constitutional text protects freedom of conscience and religion. This is national context for N'Djaména, not evidence about enforcement or worship in the city.",
-          "prayerFocus": "Pray that neighbours in the capital can exercise freedom of conscience and religion.",
-          "scope": "country-context",
-          "referenceYear": 2023,
+          "title": "A Bible ministry describes trauma support in N'Djamena",
+          "summary": "The Alliance's August 2026 account says it relaunched a Bible-based trauma-support programme in N'Djamena, without dating the relaunch. It describes intended support, not clinically measured recovery or coverage of all affected people.",
+          "prayerFocus": "Trauma-support facilitators to listen sensitively, protect confidentiality and know when participants need qualified psychological or medical care alongside spiritual support.",
+          "scope": "place",
+          "referenceYear": 2026,
           "sources": [
             {
-              "sourceId": "chad-constitution-2023",
-              "locator": "Article 28"
+              "sourceId": "chad-abt-ministry-research",
+              "locator": "Un programme de guérison des traumatismes"
             }
           ]
         },
         {
           "id": "ndjamena-chad-evangelical-alliance-context",
           "category": "church",
-          "title": "A global evangelical directory lists a national umbrella body from Chad",
-          "summary": "The World Evangelical Alliance names an association of evangelical churches and missions under Chad. The listing gives national institutional context, not a city-level count or a list of congregations.",
-          "prayerFocus": "Pray for churches to support one another in serving their neighbours.",
+          "title": "Church cooperation supports Chadian-language Scripture",
+          "summary": "National context; this source does not establish city activity. In an August 2026 account, the Alliance Biblique du Tchad describes itself as a church-created partner and lists Scripture editions in Chadian languages, including Chadian Arabic in two scripts. This is not a translation census.",
+          "prayerFocus": "Churches and Scripture workers to support understandable editions in local languages and scripts, with teaching that respects the people and cultures using them.",
+          "scope": "country-context",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "chad-abt-ministry-research",
+              "locator": "Qui est l’Alliance Biblique du Tchad? and Traduire dans les langues du Tchad; Chadian Arabic in Arabic and Latin alphabets"
+            }
+          ]
+        },
+        {
+          "id": "ndjamena-church-priority-2026",
+          "category": "church",
+          "title": "Bible teaching extends beyond supplying books",
+          "summary": "National context; this source does not establish city activity. The Alliance describes reading plans, quizzes and teaching on family life, humility, addictions and relationships, alongside Bible Week participation by churches. These are its reported activities, not a nationwide discipleship assessment.",
+          "prayerFocus": "Church teachers using these resources to develop patient discipleship, responsible family care and respectful conversations, with local congregations sharing the work rather than depending on occasional events.",
           "scope": "country-context",
           "sources": [
             {
-              "sourceId": "chad-wea-directory-entry",
-              "locator": "Browser tab title gives organisation name; page body gives country"
+              "sourceId": "chad-abt-ministry-research",
+              "locator": "Des temps forts pour mobiliser toute la nation; Bible Week and digital teaching themes"
             }
           ]
         }

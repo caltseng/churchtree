@@ -27,30 +27,6 @@
       "kind": "official-statistics"
     },
     {
-      "id": "burundi-mvuyekure-catholic-history",
-      "title": "Catholicisme au Burundi, 1922–1962 : approche historique des conversions",
-      "publisher": "Augustin Mvuyekure, Karthala, catalogued by the Bibliothèque nationale de France",
-      "url": "https://catalogue.bnf.fr/ark:/12148/cb38981153s",
-      "published": "2003",
-      "kind": "academic"
-    },
-    {
-      "id": "burundi-constitution-2018",
-      "title": "Burundi 2018 Constitution",
-      "publisher": "Republic of Burundi, translated by the Comparative Constitutions Project",
-      "url": "https://www.constituteproject.org/constitution/Burundi_2018",
-      "published": null,
-      "kind": "reference"
-    },
-    {
-      "id": "burundi-vecchi-bujumbura-agreement",
-      "title": "Il Concordato del 2012 tra la Santa Sede e la Repubblica del Burundi alla prova di un’inculturazione che precede il diritto alla libertà religiosa",
-      "publisher": "Ius Ecclesiae",
-      "url": "https://www.iusecclesiae.it/article/view/2564",
-      "published": "2018-12-15",
-      "kind": "academic"
-    },
-    {
       "id": "bujumbura-world-bank-flood-isr-2026",
       "title": "Implementation Status and Results Report: Burundi Urban Resilience Emergency Project (P177146)",
       "publisher": "World Bank",
@@ -65,11 +41,33 @@
       "url": "https://www.afdb.org/fr/news-and-events/press-releases/burundi-des-responsables-de-la-banque-africaine-de-developpement-de-lunion-europeenne-et-du-gouvernement-inspectent-les-travaux-de-rehabilitation-du-port-de-bujumbura-81832",
       "published": "2025-03-17",
       "kind": "reference"
+    },
+    {
+      "id": "burundi-hi-local-mission-research",
+      "title": "About Us; Our Programmes",
+      "publisher": "Harvest Initiatives",
+      "url": "https://www.harvestinitiatives.bi/about",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
+    },
+    {
+      "id": "burundi-hi-community-research",
+      "title": "Harvest Initiatives",
+      "publisher": "Great Lakes Outreach",
+      "url": "https://www.greatlakesoutreach.org/burundi-and-beyond/our-partners-in-burundi/harvest-initiatives/",
+      "published": "2021-01-26",
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
     }
   ],
   "profiles": [
     {
       "placeId": "burundi",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      },
       "context": {
         "summary": "The UN estimates about 14.39 million people in Burundi in mid-2025. Bujumbura is the largest urban centre and the economic capital; Gitega is the political capital.",
         "sources": [
@@ -180,29 +178,42 @@
         {
           "id": "burundi-catholic-history-1922-1962",
           "category": "church",
-          "title": "A historical study examines conversion to Catholicism in Burundi from 1922 to 1962",
-          "summary": "The Bibliothèque nationale de France catalogues Augustin Mvuyekure's book on this period as a revision of his doctoral work in contemporary history. It does not measure affiliation today.",
-          "prayerFocus": "Pray for churches to learn from their history and respect freedom of conscience today.",
+          "title": "A Burundian ministry connects renewal with servant leadership",
+          "summary": "Harvest Initiatives describes itself as a local Christian organisation seeking renewal through leaders from different denominations. Its undated mission statement names church unity and professional ethics as aims, not measured national outcomes.",
+          "prayerFocus": "Harvest Initiatives staff, volunteers and church partners to model servant leadership, nurture accountable disciples and turn interchurch goodwill into patient cooperation.",
           "scope": "place",
           "sources": [
             {
-              "sourceId": "burundi-mvuyekure-catholic-history",
-              "locator": "Title and Note(s), scope and thesis history"
+              "sourceId": "burundi-hi-local-mission-research",
+              "locator": "About Us: Our mission; The objectives of Harvest Initiatives (unity and servant leaders); Operational approach (staff, volunteers and professional ethics)"
             }
           ]
         },
         {
           "id": "burundi-religious-freedom-2018",
           "category": "church",
-          "title": "Burundi's 2018 constitutional text protects freedom of conscience and religion",
-          "summary": "Article 31 states that the state respects freedom of religion, thought, conscience and opinion. The text is a legal commitment, not evidence about enforcement.",
-          "prayerFocus": "Pray for freedom of conscience and respect among people of different faiths.",
+          "title": "Community work includes education, health and mutual support",
+          "summary": "A Great Lakes Outreach partner profile, first published in 2021, describes Harvest Initiatives' Batwa-community work in education, health, nutrition, life skills and savings. It does not establish present nationwide reach.",
+          "prayerFocus": "Church partners to respect Batwa neighbours' agency, support families' own priorities and sustain practical care without defining a community only by its needs.",
           "scope": "place",
-          "referenceYear": 2018,
           "sources": [
             {
-              "sourceId": "burundi-constitution-2018",
-              "locator": "Article 31, English translation"
+              "sourceId": "burundi-hi-community-research",
+              "locator": "Partner description of Batwa-community work and Nduza Nkuduze savings association; page metadata published January 2021, modified February 2023"
+            }
+          ]
+        },
+        {
+          "id": "burundi-church-priority-2026",
+          "category": "church",
+          "title": "Whole-person service is paired with professional ethics",
+          "summary": "Harvest Initiatives' own account describes a whole-person approach to community development, with staff and volunteers expected to combine Christian conviction and professional ethics. This is a commitment, not an outcome evaluation.",
+          "prayerFocus": "Teams following this approach to connect Bible learning with honest work, compassionate service and respectful witness, staying alongside communities beyond a single event.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "burundi-hi-local-mission-research",
+              "locator": "About Us: Operational approach, introduction and points on whole-person development, staff and volunteers, and professional ethics"
             }
           ]
         }
@@ -211,6 +222,10 @@
     },
     {
       "placeId": "bujumbura",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      },
       "context": {
         "summary": "The UN estimates about 1.25 million residents in Bujumbura's mid-2025 urban centre. Its designation as economic capital is separate from the UN population ranking.",
         "sources": [
@@ -295,30 +310,42 @@
         {
           "id": "bujumbura-catholic-framework-agreement-context",
           "category": "church",
-          "title": "A legal study examines the 2012 agreement known as the Bujumbura Concordat",
-          "summary": "F. Vecchi describes the agreement between Burundi and the Holy See as a national framework and examines provisions touching on marriage and religious education. It is not a study of worship in the city.",
-          "prayerFocus": "Pray for churches and civic leaders to support families and education fairly.",
+          "title": "A Burundian ministry connects renewal with servant leadership",
+          "summary": "National context; this source does not establish city activity. Harvest Initiatives describes itself as a local Christian organisation seeking renewal through leaders from different denominations. Its undated mission statement names church unity and professional ethics as aims, not measured national outcomes.",
+          "prayerFocus": "Harvest Initiatives staff, volunteers and church partners to model servant leadership, nurture accountable disciples and turn interchurch goodwill into patient cooperation.",
           "scope": "country-context",
-          "referenceYear": 2012,
           "sources": [
             {
-              "sourceId": "burundi-vecchi-bujumbura-agreement",
-              "locator": "Italian abstract, description of the framework agreement and topics it covers"
+              "sourceId": "burundi-hi-local-mission-research",
+              "locator": "About Us: Our mission; The objectives of Harvest Initiatives (unity and servant leaders); Operational approach (staff, volunteers and professional ethics)"
             }
           ]
         },
         {
           "id": "bujumbura-burundi-freedom-of-conscience-context",
           "category": "church",
-          "title": "Burundi's 2018 constitution addresses freedom of conscience",
-          "summary": "Article 31 sets out national protections for religion, thought, conscience and opinion. It does not show how they are enforced in Bujumbura.",
-          "prayerFocus": "Pray for freedom of conscience and good relations among neighbours in the city.",
+          "title": "Community work includes education, health and mutual support",
+          "summary": "National context; this source does not establish city activity. A Great Lakes Outreach partner profile, first published in 2021, describes Harvest Initiatives' Batwa-community work in education, health, nutrition, life skills and savings. It does not establish present nationwide reach.",
+          "prayerFocus": "Church partners to respect Batwa neighbours' agency, support families' own priorities and sustain practical care without defining a community only by its needs.",
           "scope": "country-context",
-          "referenceYear": 2018,
           "sources": [
             {
-              "sourceId": "burundi-constitution-2018",
-              "locator": "Article 31, English translation"
+              "sourceId": "burundi-hi-community-research",
+              "locator": "Partner description of Batwa-community work and Nduza Nkuduze savings association; page metadata published January 2021, modified February 2023"
+            }
+          ]
+        },
+        {
+          "id": "bujumbura-church-priority-2026",
+          "category": "church",
+          "title": "Whole-person service is paired with professional ethics",
+          "summary": "National context; this source does not establish city activity. Harvest Initiatives' own account describes a whole-person approach to community development, with staff and volunteers expected to combine Christian conviction and professional ethics. This is a commitment, not an outcome evaluation.",
+          "prayerFocus": "Teams following this approach to connect Bible learning with honest work, compassionate service and respectful witness, staying alongside communities beyond a single event.",
+          "scope": "country-context",
+          "sources": [
+            {
+              "sourceId": "burundi-hi-local-mission-research",
+              "locator": "About Us: Operational approach, introduction and points on whole-person development, staff and volunteers, and professional ethics"
             }
           ]
         }

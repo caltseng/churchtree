@@ -1,0 +1,2067 @@
+{
+  "auditedOn": "2026-12-15",
+  "baseSha": "bbf6c6047c575e82eb1ba8a10a106e0d176a8a3a",
+  "postRenderingCopyReview": {
+    "accessedOn": "2026-12-15",
+    "itemId": "bangkok-church-3",
+    "source": "https://www.nightlightinternational.com/nightlight-bangkok",
+    "locator": "Our Services, Reaching Out / Outreach Center, Restoring Holistically / Employment/Training",
+    "disposition": "corrected and rechecked",
+    "change": "Parent reopened the source after mobile rendering and shortened the summary to its already-supported outreach, practical care, training and holistic-care premises. Removed the unnecessary verification-process disclaimer and granular service list; retained undated institutional attribution. Register summary synchronized."
+  },
+  "scope": "Independent audit of new/changed Christian church items only (title, summary, prayerFocus factual premise, scope, source locators) in the ten ranks 1-20 briefings. Inherited context, measures, news, stats and non-church items are not audited here. Author register is input, not evidence; every cited source was opened and read by the auditor.",
+  "manifest": {
+    "pairs": 20,
+    "profiles": 40,
+    "changedChurchItems": 120,
+    "claimGroups": 62,
+    "newSources": 50,
+    "files": [
+      "app/prayer-globe/briefings/ind-pak.json",
+      "app/prayer-globe/briefings/chn-jpn.json",
+      "app/prayer-globe/briefings/usa-mex.json",
+      "app/prayer-globe/briefings/idn-phl.json",
+      "app/prayer-globe/briefings/nga-eth.json",
+      "app/prayer-globe/briefings/bra-cod.json",
+      "app/prayer-globe/briefings/bgd-tha.json",
+      "app/prayer-globe/briefings/rus-deu.json",
+      "app/prayer-globe/briefings/egy-tur.json",
+      "app/prayer-globe/briefings/vnm-irn.json"
+    ],
+    "method": "Fetched each source (HTTP 200 treated as non-evidence), read the relevant passage, compared dates with HTML datePublished where present, compared to title, summary and prayer premise; repaired briefing JSON; reopened repaired evidence. Scratch work in ignored .tmp."
+  },
+  "dispositionCounts": {
+    "verified": 42,
+    "corrected and rechecked": 20,
+    "unverified": 0,
+    "unavailable": 0,
+    "note": "Counts are claim groups. Unverified/unavailable author-register gaps (e.g., blocked sites) were not used as evidence and are retained in the register."
+  },
+  "corrections": [
+    {
+      "itemId": "india-church-3",
+      "change": "Reworded to relief, rehabilitation, development, adult literacy and training; hospital Scripture selections are for sick people and caregivers."
+    },
+    {
+      "itemId": "pakistan-church-1",
+      "change": "Removed internal website-counter process text from public summary."
+    },
+    {
+      "itemId": "karachi-church-2",
+      "change": "Replaced national-context text with place-scope item stating only that PBCS lists Karachi among its regional centres; no Karachi activity claimed."
+    },
+    {
+      "itemId": "china-church-1",
+      "change": "Retitled to Bible printing in Nanjing (founded 1986 with UBS)."
+    },
+    {
+      "itemId": "china-church-2",
+      "change": "Corrected \"four neighboring provinces\" to four named provinces, jointly established 1985."
+    },
+    {
+      "itemId": "mexico-church-1",
+      "change": "Catholic/Protestant cooperation scoped to one Tzotzil Bible; audio-books are of Luke."
+    },
+    {
+      "itemId": "mexico-church-3",
+      "change": "Diploma on contemporary Bible reading, open regardless of prior academic level, ecumenical; admissions page says degree programs are being restructured; process wording removed."
+    },
+    {
+      "itemId": "russia-church-3",
+      "change": "Partner named as Yakut Diocese of the Russian Orthodox Church; community testing of Luke excerpts with Even reindeer herders."
+    },
+    {
+      "itemId": "germany-church-2",
+      "change": "Aktionsraum Bibel described as storytelling/creative project; Evangelischer Blindendienst run with the Berlin-Brandenburg church."
+    },
+    {
+      "itemId": "egypt-church-1",
+      "change": "Evangelical Presbyterian Church in Egypt and other Arab-world churches; Diploma of Arabic Christian Heritage."
+    },
+    {
+      "itemId": "egypt-church-2",
+      "change": "Unsupported \"lay and ordained\" replaced with pastors, preachers, musicians and worship leaders; hymn revival."
+    },
+    {
+      "itemId": "turkiye-church-1",
+      "change": "Mission stated as translating Scripture and offering it at an affordable price."
+    },
+    {
+      "itemId": "turkiye-church-2",
+      "change": "\"Updated August 2026\" corrected to first published 2016; \"live Bible teaching\" to live broadcasts and teaching programs."
+    },
+    {
+      "itemId": "turkiye-church-3",
+      "change": "Retitled to a Christian voice in Turkish-language media; unsupported \"welcomes serious questions\" removed."
+    },
+    {
+      "itemId": "thailand-church-1",
+      "change": "MVT Bible Institute established 2024; barriers attributed to rural and emerging churches."
+    },
+    {
+      "itemId": "thailand-church-2",
+      "change": "TBS: some Deaf people read Thai but not as first language; sign languages differ by country (overstatement removed)."
+    },
+    {
+      "itemId": "bangkok-church-3",
+      "change": "Replaced country-context item with place-scope NightLight Bangkok undated self-account of relationship-based care for women affected by sexual exploitation; no counts, case details, shelter claims or current-project assumptions."
+    },
+    {
+      "itemId": "iran-church-1",
+      "change": "\"Intergenerational\" claim not found on source; replaced with Prelacy self-description and support-page wording."
+    },
+    {
+      "itemId": "iran-church-2",
+      "change": "Unsupported Iran/Afghanistan/Tajikistan intended-audience claim removed (that geography belongs to a different program, Our Alley); Story House tied to SAT-7 PARS."
+    },
+    {
+      "itemId": "philippines-church-3",
+      "change": "\"Last updated 2024\" could not be confirmed on the page; now described as undated; locator trimmed."
+    }
+  ],
+  "bangkokDirective": {
+    "source": "https://www.nightlightinternational.com/nightlight-bangkok",
+    "result": "Bangkok now has one place-scope service item; MVT and Thai Bible Society items stay country-context. Self-account, undated, no counts or identities."
+  },
+  "remainingBlockers": [
+    "ATS (Philippines) page: no publication or modification date could be independently confirmed (re-fetch returned an error page), so the source record has published: null and the item is undated. Resolved as a metadata limitation; minor.",
+    "Operation World full-profile/calendar discovery read is not independently re-audited here beyond register wording.",
+    "Country-context-only cities (Delhi, Dhaka, Mexico City, Manila, Lagos, Addis Ababa, Cairo and others) remain labelled country-context where seminar/organisation location was not stated; not a blocker.",
+    "Iran/China items limited to public registered institutions or broadcaster programming; no local specificity possible safely.",
+    "Parent must run browser/build; auditor ran validator only."
+  ],
+  "rows": [
+    {
+      "priority": "minor",
+      "claimRef": "/refreshes/0/items/0",
+      "placeId": [
+        "india",
+        "delhi"
+      ],
+      "items": [
+        "india-church-1",
+        "delhi-church-1"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "india-bsi-accessible-scripture",
+          "url": "https://www.bsind.org/a-bible-for-all/",
+          "publisher": "Bible Society of India",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "A Bible for All: 'Braille Bibles – Making the Bible Accessible', sentences on Indian-language Braille and digital audio.",
+          "termsUrl": "https://www.bsind.org/a-bible-for-all/"
+        }
+      ],
+      "geography": "india: place; delhi: country-context",
+      "reason": "Independently opened source; cited passage supports the attributed, dated institutional account as written. Self-reports are not national samples.",
+      "action": "None.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "minor",
+      "claimRef": "/refreshes/0/items/1",
+      "placeId": [
+        "india",
+        "delhi"
+      ],
+      "items": [
+        "india-church-2",
+        "delhi-church-2"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "india-efi-theological-commission",
+          "url": "https://efionline.org/what-we-do/commissions/theological-commission/",
+          "publisher": "Evangelical Fellowship of India",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "What We Do > EFI Theological Commission: sole descriptive paragraph on consultations and theological issues.",
+          "termsUrl": "https://efionline.org/what-we-do/commissions/theological-commission/"
+        }
+      ],
+      "geography": "india: place; delhi: country-context",
+      "reason": "Independently opened source; cited passage supports the attributed, dated institutional account as written. Self-reports are not national samples.",
+      "action": "None.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "major",
+      "claimRef": "/refreshes/0/items/2",
+      "placeId": [
+        "india",
+        "delhi"
+      ],
+      "items": [
+        "india-church-3",
+        "delhi-church-3"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "corrected and rechecked",
+      "source": [
+        {
+          "sourceId": "india-efi-relief-ministry",
+          "url": "https://efionline.org/what-we-do/relief/",
+          "publisher": "Evangelical Fellowship of India",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "What We Do > EFICOR, first paragraph: relief, rehabilitation, development, adult literacy and training.",
+          "termsUrl": "https://efionline.org/what-we-do/relief/"
+        },
+        {
+          "sourceId": "india-bsi-accessible-scripture",
+          "url": "https://www.bsind.org/a-bible-for-all/",
+          "publisher": "Bible Society of India",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Braille Bibles – Making the Bible Accessible: final sentence on Scripture selections for sick people and caregivers in Christian hospitals.",
+          "termsUrl": "https://www.bsind.org/a-bible-for-all/"
+        }
+      ],
+      "geography": "india: place; delhi: country-context",
+      "reason": "india-church-3: Reworded to relief, rehabilitation, development, adult literacy and training; hospital Scripture selections are for sick people and caregivers.",
+      "action": "Briefing edited and evidence reopened after repair; author register synced.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "major",
+      "claimRef": "/refreshes/1/items/0",
+      "placeId": [
+        "china",
+        "shanghai"
+      ],
+      "items": [
+        "china-church-1",
+        "shanghai-church-1"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "corrected and rechecked",
+      "source": [
+        {
+          "sourceId": "china-amity-bible-printing",
+          "url": "https://amityfoundation.org/eng/index.php/what-we-do/project-reports/bible-printing/",
+          "publisher": "Amity Foundation",
+          "published": "2020-08-04",
+          "accessedOn": "2026-12-15",
+          "locator": "Amity Printing: first prose paragraph and mission; HTML article:published_time 2020-08-04 and article:modified_time 2021-11-18. Undated annual production totals omitted.",
+          "termsUrl": "https://amityfoundation.org/eng/index.php/what-we-do/project-reports/bible-printing/"
+        }
+      ],
+      "geography": "china: place; shanghai: country-context",
+      "reason": "china-church-1: Retitled to Bible printing in Nanjing (founded 1986 with UBS).",
+      "action": "Briefing edited and evidence reopened after repair; author register synced.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "major",
+      "claimRef": "/refreshes/1/items/1",
+      "placeId": [
+        "china",
+        "shanghai"
+      ],
+      "items": [
+        "china-church-2",
+        "shanghai-church-2"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "corrected and rechecked",
+      "source": [
+        {
+          "sourceId": "shanghai-mzzj-protestant-overview",
+          "url": "https://mzzj.sh.gov.cn/2021jdj_shjdjgk/20211231/35e3d6a7b9334757b04940952dbdbe0a.html",
+          "publisher": "Shanghai Municipal Ethnic and Religious Affairs Bureau",
+          "published": "2021-12-31",
+          "accessedOn": "2026-12-15",
+          "locator": "上海基督教概况, third prose paragraph: 1985 establishment by four provinces and Shanghai, and Shanghai councils' management responsibility. Header 2021-12-31; page incorporates 2025 statistics, not republished here.",
+          "termsUrl": "https://mzzj.sh.gov.cn/2021jdj_shjdjgk/20211231/35e3d6a7b9334757b04940952dbdbe0a.html"
+        }
+      ],
+      "geography": "china: place; shanghai: place",
+      "reason": "china-church-2: Corrected \"four neighboring provinces\" to four named provinces, jointly established 1985.",
+      "action": "Briefing edited and evidence reopened after repair; author register synced.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "minor",
+      "claimRef": "/refreshes/1/items/2",
+      "placeId": [
+        "china",
+        "shanghai"
+      ],
+      "items": [
+        "china-church-3",
+        "shanghai-church-3"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "shanghai-mzzj-protestant-overview",
+          "url": "https://mzzj.sh.gov.cn/2021jdj_shjdjgk/20211231/35e3d6a7b9334757b04940952dbdbe0a.html",
+          "publisher": "Shanghai Municipal Ethnic and Religious Affairs Bureau",
+          "published": "2021-12-31",
+          "accessedOn": "2026-12-15",
+          "locator": "上海基督教概况, final prose paragraph: Protestant councils' 恩光敬老院 and 上海天爱公益基金会; founding dates are background, no current reach inferred.",
+          "termsUrl": "https://mzzj.sh.gov.cn/2021jdj_shjdjgk/20211231/35e3d6a7b9334757b04940952dbdbe0a.html"
+        }
+      ],
+      "geography": "china: place; shanghai: place",
+      "reason": "Independently opened source; cited passage supports the attributed, dated institutional account as written. Self-reports are not national samples.",
+      "action": "None.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "minor",
+      "claimRef": "/refreshes/2/items/0",
+      "placeId": [
+        "united-states",
+        "new-york"
+      ],
+      "items": [
+        "us-church-1",
+        "nyc-church-1"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "usa-abs-bible-access",
+          "url": "https://www.americanbible.org/engage/find-your-bible/",
+          "publisher": "American Bible Society",
+          "published": "2024-07-31",
+          "accessedOn": "2026-12-15",
+          "locator": "Find Your Bible: 'The Bible in over 1,000 languages', 'Shop Bibles' and 'Purchase Bibles for Your Church'; no language total republished. HTML dateModified 2025-10-07.",
+          "termsUrl": "https://www.americanbible.org/privacy-notice/"
+        }
+      ],
+      "geography": "united-states: place; new-york: country-context",
+      "reason": "Independently opened source; cited passage supports the attributed, dated institutional account as written. Self-reports are not national samples.",
+      "action": "None.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "minor",
+      "claimRef": "/refreshes/2/items/1",
+      "placeId": [
+        "united-states",
+        "new-york"
+      ],
+      "items": [
+        "us-church-2",
+        "nyc-church-2"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "nyc-city-ministry-2026",
+          "url": "https://www.citytocity.nyc/city-ministry-program-2026",
+          "publisher": "City to City NYC",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Who is the City Ministry Program For?; Classes > 2026–27 offerings; Leadership, Communicating Scripture and Apologetics descriptions.",
+          "termsUrl": "https://www.citytocity.nyc/privacy-policy"
+        }
+      ],
+      "geography": "united-states: place; new-york: place",
+      "reason": "Independently opened source; cited passage supports the attributed, dated institutional account as written. Self-reports are not national samples.",
+      "action": "None.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "minor",
+      "claimRef": "/refreshes/2/items/2",
+      "placeId": [
+        "united-states",
+        "new-york"
+      ],
+      "items": [
+        "united-states-church-3",
+        "new-york-church-3"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "nyc-hope-coalition",
+          "url": "https://hfny.org/",
+          "publisher": "Hope for New York",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Opening coalition description; 'Our Nonprofit Partners' introduction on churches, donors, volunteers and workplaces.",
+          "termsUrl": "https://hfny.org/"
+        }
+      ],
+      "geography": "united-states: place; new-york: place",
+      "reason": "Independently opened source; cited passage supports the attributed, dated institutional account as written. Self-reports are not national samples.",
+      "action": "None.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "minor",
+      "claimRef": "/refreshes/3/items/0",
+      "placeId": [
+        "indonesia",
+        "jakarta"
+      ],
+      "items": [
+        "indonesia-church-1",
+        "jakarta-church-1"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "indonesia-kartidaya-translation-2026",
+          "url": "https://kartidaya.org/kisah/perubahan_hidup/tuhan-menyimpan-dendam/",
+          "publisher": "Kartidaya Sahabat Indonesia",
+          "published": "2026-11-13",
+          "accessedOn": "2026-12-15",
+          "locator": "Opening paragraph and concluding translation-principle paragraph; published 13 November 2026. Language-community identifiers, verse quotations and translated expressions omitted.",
+          "termsUrl": "https://kartidaya.org/kisah/perubahan_hidup/tuhan-menyimpan-dendam/"
+        }
+      ],
+      "geography": "indonesia: place; jakarta: country-context",
+      "reason": "Independently opened source; cited passage supports the attributed, dated institutional account as written. Self-reports are not national samples.",
+      "action": "None.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "minor",
+      "claimRef": "/refreshes/3/items/1",
+      "placeId": [
+        "indonesia",
+        "jakarta"
+      ],
+      "items": [
+        "indonesia-church-2",
+        "jakarta-church-2"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "jakarta-stti-theology",
+          "url": "https://indonesiastt.ac.id/?page_id=347",
+          "publisher": "Sekolah Tinggi Teologi Indonesia Jakarta",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Misi items 1–3; Struktur Kurikulum, field ministry practice; Profil Lulusan, Christian leadership and community service.",
+          "termsUrl": "https://indonesiastt.ac.id/?page_id=347"
+        }
+      ],
+      "geography": "indonesia: place; jakarta: place",
+      "reason": "Independently opened source; cited passage supports the attributed, dated institutional account as written. Self-reports are not national samples.",
+      "action": "None.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "minor",
+      "claimRef": "/refreshes/3/items/2",
+      "placeId": [
+        "indonesia",
+        "jakarta"
+      ],
+      "items": [
+        "indonesia-church-3",
+        "jakarta-church-3"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "indonesia-kartidaya-engagement-2026",
+          "url": "https://kartidaya.org/kisah/kesinambungan/menjaga-ruang-bagi-firman-di-tengah-komunitas/",
+          "publisher": "Kartidaya Sahabat Indonesia",
+          "published": "2026-11-13",
+          "accessedOn": "2026-12-15",
+          "locator": "Paragraphs 1–4: October Scripture Engagement meetings, using translated Scripture and sustained interaction. Specific regions and small-group identifiers omitted.",
+          "termsUrl": "https://kartidaya.org/kisah/kesinambungan/menjaga-ruang-bagi-firman-di-tengah-komunitas/"
+        }
+      ],
+      "geography": "indonesia: place; jakarta: country-context",
+      "reason": "Independently opened source; cited passage supports the attributed, dated institutional account as written. Self-reports are not national samples.",
+      "action": "None.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "major",
+      "claimRef": "/refreshes/4/items/0",
+      "placeId": [
+        "pakistan",
+        "karachi"
+      ],
+      "items": [
+        "pakistan-church-1",
+        "karachi-church-1"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "corrected and rechecked",
+      "source": [
+        {
+          "sourceId": "pakistan-pbs-mission",
+          "url": "https://pbs.org.pk/",
+          "publisher": "Pakistan Bible Society",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Whats we are offering; PEOPLE; PROGRAMME; Our Services for the church. Zero-valued website counters excluded.",
+          "termsUrl": "https://pbs.org.pk/"
+        }
+      ],
+      "geography": "pakistan: place; karachi: country-context",
+      "reason": "pakistan-church-1: Removed internal website-counter process text from public summary.",
+      "action": "Briefing edited and evidence reopened after repair; author register synced.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "minor",
+      "claimRef": "/refreshes/4/items/1",
+      "placeId": [
+        "pakistan"
+      ],
+      "items": [
+        "pakistan-church-2"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pakistan-pbcs-formation",
+          "url": "https://pbcspk.org/",
+          "publisher": "Pakistan Bible Correspondence School",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "PBCS Objectives; Thematic Areas > Bible Correspondence Courses, Pastor Seminars and Youth Discipleship Project.",
+          "termsUrl": "https://pbcspk.org/"
+        }
+      ],
+      "geography": "pakistan: place",
+      "reason": "Independently opened source; cited passage supports the attributed, dated institutional account as written. Self-reports are not national samples.",
+      "action": "None.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "minor",
+      "claimRef": "/refreshes/4/items/2",
+      "placeId": [
+        "pakistan",
+        "karachi"
+      ],
+      "items": [
+        "pakistan-church-3",
+        "karachi-church-3"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pakistan-pbcs-formation",
+          "url": "https://pbcspk.org/",
+          "publisher": "Pakistan Bible Correspondence School",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Thematic Areas > Community Development and Emergency Relief; Vision and Mission on correspondence courses and holistic projects.",
+          "termsUrl": "https://pbcspk.org/"
+        }
+      ],
+      "geography": "pakistan: place; karachi: country-context",
+      "reason": "Independently opened source; cited passage supports the attributed, dated institutional account as written. Self-reports are not national samples.",
+      "action": "None.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "minor",
+      "claimRef": "/refreshes/5/items/0",
+      "placeId": [
+        "nigeria",
+        "lagos"
+      ],
+      "items": [
+        "nigeria-church-1",
+        "lagos-church-1"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "nigeria-bsn-deaf-scripture",
+          "url": "https://www.biblesociety-nigeria.org/bsn-helping-the-deaf-to-hear/",
+          "publisher": "Bible Society of Nigeria",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "The Journey So Far: Deaf translator training, chronological Bible stories, and subsequent full-Bible translation phase; A Call to Partnership: multi-year undertaking.",
+          "termsUrl": "https://www.biblesociety-nigeria.org/bsn-helping-the-deaf-to-hear/"
+        }
+      ],
+      "geography": "nigeria: place; lagos: country-context",
+      "reason": "Independently opened source; cited passage supports the attributed, dated institutional account as written. Self-reports are not national samples.",
+      "action": "None.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "minor",
+      "claimRef": "/refreshes/5/items/1",
+      "placeId": [
+        "nigeria",
+        "lagos"
+      ],
+      "items": [
+        "nigeria-church-2",
+        "lagos-church-2"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "lagos-wats-formation",
+          "url": "https://wats.edu.ng/about-us/",
+          "publisher": "West Africa Theological Seminary",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "About, relocation to Lagos; Mission; Core Values > Community, Diversity and Spiritual Formation. Undated institutional account; headcounts and superlatives omitted.",
+          "termsUrl": "https://wats.edu.ng/about-us/"
+        }
+      ],
+      "geography": "nigeria: place; lagos: place",
+      "reason": "Independently opened source; cited passage supports the attributed, dated institutional account as written. Self-reports are not national samples.",
+      "action": "None.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "minor",
+      "claimRef": "/refreshes/5/items/2",
+      "placeId": [
+        "nigeria",
+        "lagos"
+      ],
+      "items": [
+        "nigeria-church-3",
+        "lagos-church-3"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "nigeria-bsn-relief-2026",
+          "url": "https://www.biblesociety-nigeria.org/bsn-donates-bibles-food-items-worth-over-%e2%82%a650-3m-to-idps-others/",
+          "publisher": "Bible Society of Nigeria",
+          "published": "2026-10-23",
+          "accessedOn": "2026-12-15",
+          "locator": "Opening paragraphs, Lagos paragraph, distribution arrangement, and paragraph stating beneficiaries come from different religious and ethnic backgrounds.",
+          "termsUrl": "https://www.biblesociety-nigeria.org/bsn-donates-bibles-food-items-worth-over-%e2%82%a650-3m-to-idps-others/"
+        }
+      ],
+      "geography": "nigeria: place; lagos: place",
+      "reason": "Independently opened source; cited passage supports the attributed, dated institutional account as written. Self-reports are not national samples.",
+      "action": "None.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "minor",
+      "claimRef": "/refreshes/6/items/0",
+      "placeId": [
+        "brazil",
+        "sao-paulo"
+      ],
+      "items": [
+        "brazil-church-1",
+        "saopaulo-church-1"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "brazil-jmc-ministry-schools",
+          "url": "https://www.seminariojmc.br/",
+          "publisher": "Seminário Teológico Presbiteriano Rev. José Manoel da Conceição",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Nossos Cursos: Escola de Professores, Escola de Conselheiros, Escola de Oficiais, Escola de Música and Escola de Pregadores Expositivos.",
+          "termsUrl": "https://www.seminariojmc.br/"
+        }
+      ],
+      "geography": "brazil: place; sao-paulo: place",
+      "reason": "Independently opened source; cited passage supports the attributed, dated institutional account as written. Self-reports are not national samples.",
+      "action": "None.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "minor",
+      "claimRef": "/refreshes/6/items/1",
+      "placeId": [
+        "brazil",
+        "sao-paulo"
+      ],
+      "items": [
+        "brazil-church-2",
+        "saopaulo-church-2"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "brazil-jmc-pastoral-emphasis",
+          "url": "https://www.seminariojmc.br/home/",
+          "publisher": "Seminário Teológico Presbiteriano Rev. José Manoel da Conceição",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Ênfase Missionária e Pastoral: paragraph on Evangelismo JMC and students going into the field. Frequency and staff statistics omitted.",
+          "termsUrl": "https://www.seminariojmc.br/home/"
+        }
+      ],
+      "geography": "brazil: place; sao-paulo: place",
+      "reason": "Independently opened source; cited passage supports the attributed, dated institutional account as written. Self-reports are not national samples.",
+      "action": "None.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "minor",
+      "claimRef": "/refreshes/6/items/2",
+      "placeId": [
+        "brazil",
+        "sao-paulo"
+      ],
+      "items": [
+        "brazil-church-3",
+        "sao-paulo-church-3"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "sao-paulo-caritas-service",
+          "url": "https://caritassp.org.br/",
+          "publisher": "Caritas Arquidiocesana de São Paulo",
+          "published": "2025-07-21",
+          "accessedOn": "2026-12-15",
+          "locator": "Quem somos: CASP identity and finalidade essencial paragraphs on human development, rights, dignity and Catholic social teaching.",
+          "termsUrl": "https://caritassp.org.br/"
+        }
+      ],
+      "geography": "brazil: place; sao-paulo: place",
+      "reason": "Independently opened source; cited passage supports the attributed, dated institutional account as written. Self-reports are not national samples.",
+      "action": "None.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "minor",
+      "claimRef": "/refreshes/7/items/0",
+      "placeId": [
+        "bangladesh",
+        "dhaka"
+      ],
+      "items": [
+        "bangladesh-church-1",
+        "dhaka-church-1"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "bangladesh-cctb-extension",
+          "url": "https://www.cctb.info/faq/",
+          "publisher": "College of Christian Theology Bangladesh",
+          "published": "2023-07-24",
+          "accessedOn": "2026-12-15",
+          "locator": "General Questions > distance learning; Programs > B.Th, MA and M Div language of instruction; TEE Program > course design and tutors. HTML dateModified 2024-11-05.",
+          "termsUrl": "https://www.cctb.info/faq/"
+        }
+      ],
+      "geography": "bangladesh: place; dhaka: country-context",
+      "reason": "Independently opened source; cited passage supports the attributed, dated institutional account as written. Self-reports are not national samples.",
+      "action": "None.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "minor",
+      "claimRef": "/refreshes/7/items/1",
+      "placeId": [
+        "bangladesh",
+        "dhaka"
+      ],
+      "items": [
+        "bangladesh-church-2",
+        "dhaka-church-2"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "bangladesh-bbs-ministry",
+          "url": "https://biblesociety.org.bd/",
+          "publisher": "Bangladesh Bible Society",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "THE BANGLADESH BIBLE SOCIETY: introductory paragraph, Bangla/ethnic-language production and audio technology for non-literate and blind people.",
+          "termsUrl": "https://biblesociety.org.bd/"
+        }
+      ],
+      "geography": "bangladesh: place; dhaka: country-context",
+      "reason": "Independently opened source; cited passage supports the attributed, dated institutional account as written. Self-reports are not national samples.",
+      "action": "None.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "minor",
+      "claimRef": "/refreshes/7/items/2",
+      "placeId": [
+        "bangladesh",
+        "dhaka"
+      ],
+      "items": [
+        "bangladesh-church-3",
+        "dhaka-church-3"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "bangladesh-bbs-ministry",
+          "url": "https://biblesociety.org.bd/",
+          "publisher": "Bangladesh Bible Society",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "THE BANGLADESH BIBLE SOCIETY: introductory paragraph, programs with churches, hostels and professions; adults, young people, children and future leaders.",
+          "termsUrl": "https://biblesociety.org.bd/"
+        }
+      ],
+      "geography": "bangladesh: place; dhaka: country-context",
+      "reason": "Independently opened source; cited passage supports the attributed, dated institutional account as written. Self-reports are not national samples.",
+      "action": "None.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "minor",
+      "claimRef": "/refreshes/8/items/0",
+      "placeId": [
+        "russia",
+        "moscow"
+      ],
+      "items": [
+        "russia-church-1",
+        "moscow-church-1"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "russia-mbs-virtual-classroom",
+          "url": "https://class.mbs.ru/",
+          "publisher": "Moscow Theological Seminary",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "ОНЛАЙН-КУРСЫ and ПОВЫШЕНИЕ КВАЛИФИКАЦИИ sections on online access and local-church needs.",
+          "termsUrl": "https://class.mbs.ru/"
+        }
+      ],
+      "geography": "russia: place; moscow: place",
+      "reason": "Independently opened source; cited passage supports the attributed, dated institutional account as written. Self-reports are not national samples.",
+      "action": "None.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "minor",
+      "claimRef": "/refreshes/8/items/1",
+      "placeId": [
+        "russia",
+        "moscow"
+      ],
+      "items": [
+        "russia-church-2",
+        "moscow-church-2"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "russia-mbs-virtual-classroom",
+          "url": "https://class.mbs.ru/",
+          "publisher": "Moscow Theological Seminary",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "МАГИСТРАТУРА: paragraph on local/regional church ministers, conflict situations and relationships with other confessions.",
+          "termsUrl": "https://class.mbs.ru/"
+        }
+      ],
+      "geography": "russia: place; moscow: place",
+      "reason": "Independently opened source; cited passage supports the attributed, dated institutional account as written. Self-reports are not national samples.",
+      "action": "None.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "major",
+      "claimRef": "/refreshes/8/items/2",
+      "placeId": [
+        "russia",
+        "moscow"
+      ],
+      "items": [
+        "russia-church-3",
+        "moscow-church-3"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "corrected and rechecked",
+      "source": [
+        {
+          "sourceId": "russia-ibt-even-edition-2026",
+          "url": "https://ibtrussia.org/christmas-edition-even-people?language_content_entity=en",
+          "publisher": "Institute for Bible Translation Russia/CIS",
+          "published": "2026-12-04",
+          "accessedOn": "2026-12-15",
+          "locator": "Opening paragraph: trilingual Stories of the Birth of Jesus Christ and partnership with the Yakut Diocese; publication date 12/04/2026.",
+          "termsUrl": "https://ibtrussia.org/rules?language_content_entity=en"
+        }
+      ],
+      "geography": "russia: place; moscow: country-context",
+      "reason": "russia-church-3: Partner named as Yakut Diocese of the Russian Orthodox Church; community testing of Luke excerpts with Even reindeer herders.",
+      "action": "Briefing edited and evidence reopened after repair; author register synced.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "minor",
+      "claimRef": "/refreshes/9/items/0",
+      "placeId": [
+        "ethiopia",
+        "addis-ababa"
+      ],
+      "items": [
+        "ethiopia-church-1",
+        "addis-church-1"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "ethiopia-egst-programmes",
+          "url": "https://egst.edu.et/",
+          "publisher": "Ethiopian Graduate School of Theology",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Programmes: PGD, MABTS, MADevS, MAPSD, MALM and MTh; Studying at EGST and location in institutional footer.",
+          "termsUrl": "https://egst.edu.et/"
+        }
+      ],
+      "geography": "ethiopia: place; addis-ababa: place",
+      "reason": "Independently opened source; cited passage supports the attributed, dated institutional account as written. Self-reports are not national samples.",
+      "action": "None.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "minor",
+      "claimRef": "/refreshes/9/items/1",
+      "placeId": [
+        "ethiopia",
+        "addis-ababa"
+      ],
+      "items": [
+        "ethiopia-church-2",
+        "addis-church-2"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "ethiopia-egst-reconciliation-2026",
+          "url": "https://egst.edu.et/egst-hosted-peace-and-reconciliation-seminar/",
+          "publisher": "Ethiopian Graduate School of Theology",
+          "published": "2026-06-30",
+          "accessedOn": "2026-12-15",
+          "locator": "Core Values > Authority of the Bible, Contextual Education, Cooperation and Partnership, Unity in Diversity and Ecumenical relationships. Core-values text is undated.",
+          "termsUrl": "https://egst.edu.et/egst-hosted-peace-and-reconciliation-seminar/"
+        }
+      ],
+      "geography": "ethiopia: place; addis-ababa: place",
+      "reason": "Independently opened source; cited passage supports the attributed, dated institutional account as written. Self-reports are not national samples.",
+      "action": "None.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "minor",
+      "claimRef": "/refreshes/9/items/2",
+      "placeId": [
+        "ethiopia",
+        "addis-ababa"
+      ],
+      "items": [
+        "ethiopia-church-3",
+        "addis-ababa-church-3"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "ethiopia-egst-reconciliation-2026",
+          "url": "https://egst.edu.et/egst-hosted-peace-and-reconciliation-seminar/",
+          "publisher": "Ethiopian Graduate School of Theology",
+          "published": "2026-06-30",
+          "accessedOn": "2026-12-15",
+          "locator": "Article paragraphs 1–3: event date, participant sectors, trauma/social trust and recommendations; no participant total republished.",
+          "termsUrl": "https://egst.edu.et/egst-hosted-peace-and-reconciliation-seminar/"
+        }
+      ],
+      "geography": "ethiopia: place; addis-ababa: country-context",
+      "reason": "Independently opened source; cited passage supports the attributed, dated institutional account as written. Self-reports are not national samples.",
+      "action": "None.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "major",
+      "claimRef": "/refreshes/10/items/0",
+      "placeId": [
+        "mexico",
+        "mexico-city"
+      ],
+      "items": [
+        "mexico-church-1",
+        "cdmx-church-1"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "corrected and rechecked",
+      "source": [
+        {
+          "sourceId": "mexico-sbm-translation-access",
+          "url": "https://sbm.org.mx/traduccion/",
+          "publisher": "Sociedad Bíblica de México",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Translation history, Tzotzil Chenalhó partnership; Distribución de las traducciones > Alfabetización. Planned September 2026 releases are not treated as completed.",
+          "termsUrl": "https://sbm.org.mx/traduccion/"
+        }
+      ],
+      "geography": "mexico: place; mexico-city: country-context",
+      "reason": "mexico-church-1: Catholic/Protestant cooperation scoped to one Tzotzil Bible; audio-books are of Luke.",
+      "action": "Briefing edited and evidence reopened after repair; author register synced.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "minor",
+      "claimRef": "/refreshes/10/items/1",
+      "placeId": [
+        "mexico",
+        "mexico-city"
+      ],
+      "items": [
+        "mexico-church-2",
+        "cdmx-church-2"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "mexico-sbm-translation-access",
+          "url": "https://sbm.org.mx/traduccion/",
+          "publisher": "Sociedad Bíblica de México",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Distribución de las traducciones > Audio Escrituras and Para la comunidad sorda; LSM video Bible-book examples.",
+          "termsUrl": "https://sbm.org.mx/traduccion/"
+        }
+      ],
+      "geography": "mexico: place; mexico-city: country-context",
+      "reason": "Independently opened source; cited passage supports the attributed, dated institutional account as written. Self-reports are not national samples.",
+      "action": "None.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "major",
+      "claimRef": "/refreshes/10/items/2",
+      "placeId": [
+        "mexico",
+        "mexico-city"
+      ],
+      "items": [
+        "mexico-church-3",
+        "mexico-city-church-3"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "corrected and rechecked",
+      "source": [
+        {
+          "sourceId": "mexico-ctm-continuing-education",
+          "url": "https://comunidadteologica.org.mx/admisiones",
+          "publisher": "Comunidad Teológica de México",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Educación Continua; Modalidades; Requisitos de ingreso; Educación Formal restructuring notice.",
+          "termsUrl": "https://comunidadteologica.org.mx/admisiones"
+        }
+      ],
+      "geography": "mexico: place; mexico-city: country-context",
+      "reason": "mexico-church-3: Diploma on contemporary Bible reading, open regardless of prior academic level, ecumenical; admissions page says degree programs are being restructured; process wording removed.",
+      "action": "Briefing edited and evidence reopened after repair; author register synced.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "minor",
+      "claimRef": "/refreshes/11/items/0",
+      "placeId": [
+        "japan",
+        "tokyo"
+      ],
+      "items": [
+        "japan-church-1",
+        "tokyo-church-1"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "japan-jslbible-deaf-led",
+          "url": "https://jslbible.org/jp/our-story/",
+          "publisher": "JSL Bible",
+          "published": "2023-04-11",
+          "accessedOn": "2026-12-15",
+          "locator": "私たちのストーリー: founding vision and translation-process paragraphs, Deaf leadership, source-language meaning, signers and video production.",
+          "termsUrl": "https://jslbible.org/terms-conditions/"
+        }
+      ],
+      "geography": "japan: place; tokyo: country-context",
+      "reason": "Independently opened source; cited passage supports the attributed, dated institutional account as written. Self-reports are not national samples.",
+      "action": "None.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "minor",
+      "claimRef": "/refreshes/11/items/1",
+      "placeId": [
+        "japan",
+        "tokyo"
+      ],
+      "items": [
+        "japan-church-2",
+        "tokyo-church-2"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "japan-tuts-education",
+          "url": "https://www.tuts.ac.jp/english/education/",
+          "publisher": "Tokyo Union Theological Seminary",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Suburban Location: Mitaka; Liberal Arts Base: biblical languages and supervised field education; Spiritual Training: chapel and local church service.",
+          "termsUrl": "https://www.tuts.ac.jp/english/education/"
+        }
+      ],
+      "geography": "japan: place; tokyo: country-context",
+      "reason": "Independently opened source; cited passage supports the attributed, dated institutional account as written. Self-reports are not national samples.",
+      "action": "None.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "minor",
+      "claimRef": "/refreshes/11/items/2",
+      "placeId": [
+        "japan",
+        "tokyo"
+      ],
+      "items": [
+        "japan-church-3",
+        "tokyo-church-3"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "japan-tuts-education",
+          "url": "https://www.tuts.ac.jp/english/education/",
+          "publisher": "Tokyo Union Theological Seminary",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Wider Ministry: downtown Tokyo lay institute and continuing education for pastors.",
+          "termsUrl": "https://www.tuts.ac.jp/english/education/"
+        }
+      ],
+      "geography": "japan: place; tokyo: place",
+      "reason": "Independently opened source; cited passage supports the attributed, dated institutional account as written. Self-reports are not national samples.",
+      "action": "None.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "major",
+      "claimRef": "/refreshes/12/items/0",
+      "placeId": [
+        "egypt",
+        "cairo"
+      ],
+      "items": [
+        "egypt-church-1",
+        "cairo-church-1"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "corrected and rechecked",
+      "source": [
+        {
+          "sourceId": "egypt-etsc-formation",
+          "url": "https://etsc.org/",
+          "publisher": "Evangelical Theological Seminary in Cairo",
+          "published": "2018-06-11",
+          "accessedOn": "2026-12-15",
+          "locator": "Our Mission Statement: Egyptian Presbyterian and other Arab-world churches; Degree Programs and Non-Degree Programs > theological studies and Diploma of Arabic Christian Heritage.",
+          "termsUrl": "https://etsc.org/"
+        }
+      ],
+      "geography": "egypt: place; cairo: place",
+      "reason": "egypt-church-1: Evangelical Presbyterian Church in Egypt and other Arab-world churches; Diploma of Arabic Christian Heritage.",
+      "action": "Briefing edited and evidence reopened after repair; author register synced.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "major",
+      "claimRef": "/refreshes/12/items/1",
+      "placeId": [
+        "egypt",
+        "cairo"
+      ],
+      "items": [
+        "egypt-church-2",
+        "cairo-church-2"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "corrected and rechecked",
+      "source": [
+        {
+          "sourceId": "egypt-etsc-worship-center",
+          "url": "https://etsc.org/mrcw/",
+          "publisher": "Evangelical Theological Seminary in Cairo",
+          "published": "2022-06-30",
+          "accessedOn": "2026-12-15",
+          "locator": "Martha Roy Center for Worship: mission, library/resources, Arabic and English hymn materials and preaching/worship workshops. HTML datePublished 2022-06-30; dateModified 2022-07-05.",
+          "termsUrl": "https://etsc.org/mrcw/"
+        }
+      ],
+      "geography": "egypt: place; cairo: place",
+      "reason": "egypt-church-2: Unsupported \"lay and ordained\" replaced with pastors, preachers, musicians and worship leaders; hymn revival.",
+      "action": "Briefing edited and evidence reopened after repair; author register synced.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "minor",
+      "claimRef": "/refreshes/12/items/2",
+      "placeId": [
+        "egypt",
+        "cairo"
+      ],
+      "items": [
+        "egypt-church-3",
+        "cairo-church-3"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "egypt-etsc-community-programs",
+          "url": "https://etsc.org/csc-programs/",
+          "publisher": "Evangelical Theological Seminary in Cairo",
+          "published": "2024-06-11",
+          "accessedOn": "2026-12-15",
+          "locator": "Public Seminars; Local Churches Conferences, five training topics; Youth Training School; Christian social services Diploma. Dated seminar examples: June and September 2023. HTML datePublished 2024-06-11.",
+          "termsUrl": "https://etsc.org/csc-programs/"
+        }
+      ],
+      "geography": "egypt: place; cairo: country-context",
+      "reason": "Independently opened source; cited passage supports the attributed, dated institutional account as written. Self-reports are not national samples.",
+      "action": "None.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "minor",
+      "claimRef": "/refreshes/13/items/0",
+      "placeId": [
+        "philippines",
+        "manila"
+      ],
+      "items": [
+        "philippines-church-1",
+        "manila-church-1"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "philippines-pbs-fsl-release",
+          "url": "https://bible.org.ph/the-fsl-bible-a-translation-from-the-heart-for-the-filipino-deaf/",
+          "publisher": "Philippine Bible Society",
+          "published": "2025-12-23",
+          "accessedOn": "2026-12-15",
+          "locator": "Article paragraphs on dedication/release, 28 November 2025; initial Gospel-video content; whole-Scripture translation goal. Video count and hearing-disability estimate omitted.",
+          "termsUrl": "https://bible.org.ph/the-fsl-bible-a-translation-from-the-heart-for-the-filipino-deaf/"
+        }
+      ],
+      "geography": "philippines: place; manila: country-context",
+      "reason": "Independently opened source; cited passage supports the attributed, dated institutional account as written. Self-reports are not national samples.",
+      "action": "None.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "minor",
+      "claimRef": "/refreshes/13/items/1",
+      "placeId": [
+        "philippines",
+        "manila"
+      ],
+      "items": [
+        "philippines-church-2",
+        "manila-church-2"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "philippines-pbs-fsl-checking",
+          "url": "https://bible.org.ph/fsl-community-check/",
+          "publisher": "Philippine Bible Society",
+          "published": "2025-07-16",
+          "accessedOn": "2026-12-15",
+          "locator": "Paragraphs describing May community checks, comprehension questions, suggested signs and redrafting. HTML datePublished 2025-07-16; unconfirmed event year and future release target not republished.",
+          "termsUrl": "https://bible.org.ph/fsl-community-check/"
+        }
+      ],
+      "geography": "philippines: place; manila: country-context",
+      "reason": "Independently opened source; cited passage supports the attributed, dated institutional account as written. Self-reports are not national samples.",
+      "action": "None.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "major",
+      "claimRef": "/refreshes/13/items/2",
+      "placeId": [
+        "philippines",
+        "manila"
+      ],
+      "items": [
+        "philippines-church-3",
+        "manila-church-3"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "corrected and rechecked",
+      "source": [
+        {
+          "sourceId": "philippines-ats-urban-leadership",
+          "url": "https://ats.ph/academics/residential-programs/transformational-urban-leadership/",
+          "publisher": "Asian Theological Seminary",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Transformational Urban Leadership program description: urban poor ministry, church-based community development, Bible-study leading and program development skills. Page has no visible date.",
+          "termsUrl": "https://ats.ph/academics/residential-programs/transformational-urban-leadership/"
+        }
+      ],
+      "geography": "philippines: place; manila: country-context",
+      "reason": "philippines-church-3: \"Last updated 2024\" could not be confirmed on the page; now described as undated; locator trimmed.",
+      "action": "Briefing edited and evidence reopened after repair; author register synced.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "minor",
+      "claimRef": "/refreshes/14/items/0",
+      "placeId": [
+        "dr-congo",
+        "kinshasa"
+      ],
+      "items": [
+        "drc-church-1",
+        "kinshasa-church-1"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "drc-uckin-formation-service",
+          "url": "https://uckin.com/about.php",
+          "publisher": "Université Chrétienne de Kinshasa",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Historique: six ECC founding communities; Faculté de Théologie Evangélique: academic and spiritual formation.",
+          "termsUrl": "https://uckin.com/about.php"
+        }
+      ],
+      "geography": "dr-congo: place; kinshasa: place",
+      "reason": "Independently opened source; cited passage supports the attributed, dated institutional account as written. Self-reports are not national samples.",
+      "action": "None.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "minor",
+      "claimRef": "/refreshes/14/items/1",
+      "placeId": [
+        "dr-congo",
+        "kinshasa"
+      ],
+      "items": [
+        "drc-church-2",
+        "kinshasa-church-2"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "drc-actb-translation-ministry",
+          "url": "https://actbrdc.org/en",
+          "publisher": "Association Congolaise de Traductions de la Bible",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Welcome to the website: first prose paragraph, Democratic Republic of Congo; Our activities menu description, written/oral translations, literacy and healing of trauma.",
+          "termsUrl": "https://actbrdc.org/en/impressum"
+        }
+      ],
+      "geography": "dr-congo: place; kinshasa: country-context",
+      "reason": "Independently opened source; cited passage supports the attributed, dated institutional account as written. Self-reports are not national samples.",
+      "action": "None.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "minor",
+      "claimRef": "/refreshes/14/items/2",
+      "placeId": [
+        "dr-congo",
+        "kinshasa"
+      ],
+      "items": [
+        "dr-congo-church-3",
+        "kinshasa-church-3"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "drc-uckin-formation-service",
+          "url": "https://uckin.com/about.php",
+          "publisher": "Université Chrétienne de Kinshasa",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Nos différents services > Clinique Universitaire; Découvrez nos différentes facultés > Faculté de Medecine Humaine, stated purpose of preparing qualified doctors for community health.",
+          "termsUrl": "https://uckin.com/about.php"
+        }
+      ],
+      "geography": "dr-congo: place; kinshasa: place",
+      "reason": "Independently opened source; cited passage supports the attributed, dated institutional account as written. Self-reports are not national samples.",
+      "action": "None.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "minor",
+      "claimRef": "/refreshes/15/items/0",
+      "placeId": [
+        "vietnam",
+        "ho-chi-minh-city"
+      ],
+      "items": [
+        "vietnam-church-1",
+        "hcmc-church-1"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "vietnam-ecv-theological-graduation-2026",
+          "url": "https://httlvn.org/vien-thanh-kinh-than-hoc-be-giang-nien-hoc-2026.html",
+          "publisher": "Evangelical Church of Vietnam (South)",
+          "published": "2026-11-30",
+          "accessedOn": "2026-12-15",
+          "locator": "Opening event paragraph and summary distinguishing bachelor's cohorts in years 2 and 3 from intermediate-level graduates; event 26 November, publication 30 November 2026. Identities, counts and precise venue omitted.",
+          "termsUrl": "https://httlvn.org/vien-thanh-kinh-than-hoc-be-giang-nien-hoc-2026.html"
+        }
+      ],
+      "geography": "vietnam: place; ho-chi-minh-city: place",
+      "reason": "Independently opened source; cited passage supports the attributed, dated institutional account as written. Self-reports are not national samples.",
+      "action": "None.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "minor",
+      "claimRef": "/refreshes/15/items/1",
+      "placeId": [
+        "vietnam",
+        "ho-chi-minh-city"
+      ],
+      "items": [
+        "vietnam-church-2",
+        "hcmc-church-2"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "vietnam-ecv-mnong-lessons-2026",
+          "url": "https://httlvn.org/gioi-thieu-chuong-trinh-bai-hoc-kinh-thanh-hang-ngay-tieng-mnong.html",
+          "publisher": "Evangelical Church of Vietnam (South)",
+          "published": "2026-11-30",
+          "accessedOn": "2026-12-15",
+          "locator": "Main announcement: trial during December 2026 and official daily release planned from 1 January 2027; M’Nong-language purpose.",
+          "termsUrl": "https://httlvn.org/gioi-thieu-chuong-trinh-bai-hoc-kinh-thanh-hang-ngay-tieng-mnong.html"
+        }
+      ],
+      "geography": "vietnam: place; ho-chi-minh-city: country-context",
+      "reason": "Independently opened source; cited passage supports the attributed, dated institutional account as written. Self-reports are not national samples.",
+      "action": "None.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "minor",
+      "claimRef": "/refreshes/15/items/2",
+      "placeId": [
+        "vietnam",
+        "ho-chi-minh-city"
+      ],
+      "items": [
+        "vietnam-church-3",
+        "hcmc-current-1"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "hcmc-httlvn-pastors-prayer-2026-11",
+          "url": "https://httlvn.org/tp-hcm-boi-linh-va-hiep-nguyen-giao-pham-khu-vuc-1-4.html",
+          "publisher": "Evangelical Church of Vietnam (South)",
+          "published": "2026-11-03",
+          "accessedOn": "2026-12-15",
+          "locator": "Opening 3 November 2026 event paragraph and teaching/application section on pastoral health and spiritual renewal; identifiers omitted.",
+          "termsUrl": "https://httlvn.org/tp-hcm-boi-linh-va-hiep-nguyen-giao-pham-khu-vuc-1-4.html"
+        }
+      ],
+      "geography": "vietnam: place; ho-chi-minh-city: place",
+      "reason": "Independently opened source; cited passage supports the attributed, dated institutional account as written. Self-reports are not national samples.",
+      "action": "None.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "major",
+      "claimRef": "/refreshes/16/items/0",
+      "placeId": [
+        "iran",
+        "tehran"
+      ],
+      "items": [
+        "iran-church-1",
+        "tehran-church-1"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "corrected and rechecked",
+      "source": [
+        {
+          "sourceId": "iran-tehran-prelacy-public",
+          "url": "https://tehranprelacy.com/",
+          "publisher": "Armenian Prelacy of Tehran",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Footer > Մեր մասին: religious, cultural and community responsibilities; support section: schools, churches and community services. Institutional description only; uncorroborated dated homepage news excluded.",
+          "termsUrl": "https://tehranprelacy.com/terms-3/"
+        }
+      ],
+      "geography": "iran: place; tehran: place",
+      "reason": "iran-church-1: \"Intergenerational\" claim not found on source; replaced with Prelacy self-description and support-page wording.",
+      "action": "Briefing edited and evidence reopened after repair; author register synced.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "major",
+      "claimRef": "/refreshes/16/items/1",
+      "placeId": [
+        "iran",
+        "tehran"
+      ],
+      "items": [
+        "iran-church-2",
+        "tehran-church-2"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "corrected and rechecked",
+      "source": [
+        {
+          "sourceId": "iran-sat7-persian-young-people-2026",
+          "url": "https://www.sat7usa.org/stories/new-children-and-youth-programs-for-persian-viewers/",
+          "publisher": "SAT-7 USA",
+          "published": "2026-10-08",
+          "accessedOn": "2026-12-15",
+          "locator": "8 October 2026 article: opening audience statement; Next Generation > Story House paragraph. Filming locations, viewer quotations and identifying details omitted.",
+          "termsUrl": "https://www.sat7usa.org/privacy-policy/"
+        }
+      ],
+      "geography": "iran: place; tehran: country-context",
+      "reason": "iran-church-2: Unsupported Iran/Afghanistan/Tajikistan intended-audience claim removed (that geography belongs to a different program, Our Alley); Story House tied to SAT-7 PARS.",
+      "action": "Briefing edited and evidence reopened after repair; author register synced.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "minor",
+      "claimRef": "/refreshes/16/items/2",
+      "placeId": [
+        "iran",
+        "tehran"
+      ],
+      "items": [
+        "iran-church-3",
+        "tehran-church-3"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "iran-sat7-persian-young-people-2026",
+          "url": "https://www.sat7usa.org/stories/new-children-and-youth-programs-for-persian-viewers/",
+          "publisher": "SAT-7 USA",
+          "published": "2026-10-08",
+          "accessedOn": "2026-12-15",
+          "locator": "Room 7 introduction; Safe Space paragraphs on questions, emotional health and everyday experience. No viewer identities, correspondence methods or presenter details republished.",
+          "termsUrl": "https://www.sat7usa.org/privacy-policy/"
+        }
+      ],
+      "geography": "iran: place; tehran: country-context",
+      "reason": "Independently opened source; cited passage supports the attributed, dated institutional account as written. Self-reports are not national samples.",
+      "action": "None.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "major",
+      "claimRef": "/refreshes/17/items/0",
+      "placeId": [
+        "turkiye",
+        "istanbul"
+      ],
+      "items": [
+        "turkiye-church-1",
+        "istanbul-church-1"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "corrected and rechecked",
+      "source": [
+        {
+          "sourceId": "turkiye-bible-society-mission",
+          "url": "https://kitabimukaddes.com/tr/hakkimizda",
+          "publisher": "Kitab-ı Mukaddes Şirketi",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Hakkımızda: mission and Istanbul office; global 2016 language totals omitted.",
+          "termsUrl": "https://kitabimukaddes.com/tr/hakkimizda"
+        },
+        {
+          "sourceId": "turkiye-bible-society-catalogue",
+          "url": "https://kitabimukaddes.com/",
+          "publisher": "Kitab-ı Mukaddes Şirketi",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Catalogue listings: Turkish theology and New Testament Greek grammar, Kurdish children's Gospel, Armenian titles and Dari New Testament. No inventory quantity or nationwide availability inferred.",
+          "termsUrl": "https://kitabimukaddes.com/"
+        }
+      ],
+      "geography": "turkiye: place; istanbul: place",
+      "reason": "turkiye-church-1: Mission stated as translating Scripture and offering it at an affordable price.",
+      "action": "Briefing edited and evidence reopened after repair; author register synced.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "major",
+      "claimRef": "/refreshes/17/items/1",
+      "placeId": [
+        "turkiye",
+        "istanbul"
+      ],
+      "items": [
+        "turkiye-church-2",
+        "istanbul-church-2"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "corrected and rechecked",
+      "source": [
+        {
+          "sourceId": "turkiye-sat7-turk-programming",
+          "url": "https://sat7.org/our-channels/channel-overview/sat-7-turk/",
+          "publisher": "SAT-7",
+          "published": "2016-06-21",
+          "accessedOn": "2026-12-15",
+          "locator": "SAT-7 TÜRK: Istanbul studios; children, youth and women programming; live Bible teaching. HTML dateModified 2026-08-28. Exclusivity claims, hours and audience estimates omitted.",
+          "termsUrl": "https://sat7.org/our-channels/channel-overview/sat-7-turk/"
+        }
+      ],
+      "geography": "turkiye: place; istanbul: place",
+      "reason": "turkiye-church-2: \"Updated August 2026\" corrected to first published 2016; \"live Bible teaching\" to live broadcasts and teaching programs.",
+      "action": "Briefing edited and evidence reopened after repair; author register synced.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "major",
+      "claimRef": "/refreshes/17/items/2",
+      "placeId": [
+        "turkiye",
+        "istanbul"
+      ],
+      "items": [
+        "turkiye-church-3",
+        "istanbul-church-3"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "corrected and rechecked",
+      "source": [
+        {
+          "sourceId": "turkiye-sat7-turk-programming",
+          "url": "https://sat7.org/our-channels/channel-overview/sat-7-turk/",
+          "publisher": "SAT-7",
+          "published": "2016-06-21",
+          "accessedOn": "2026-12-15",
+          "locator": "SAT-7 TÜRK: opening paragraphs on communicating Christian faith and teaching programs supporting local Christians; viewer testimony and contact details excluded.",
+          "termsUrl": "https://sat7.org/our-channels/channel-overview/sat-7-turk/"
+        }
+      ],
+      "geography": "turkiye: place; istanbul: place",
+      "reason": "turkiye-church-3: Retitled to a Christian voice in Turkish-language media; unsupported \"welcomes serious questions\" removed.",
+      "action": "Briefing edited and evidence reopened after repair; author register synced.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "minor",
+      "claimRef": "/refreshes/18/items/0",
+      "placeId": [
+        "germany",
+        "berlin"
+      ],
+      "items": [
+        "germany-church-1",
+        "berlin-church-1"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "germany-ekd-faith-courses",
+          "url": "https://www.ekd.de/glaubenskurse-71418.htm",
+          "publisher": "Evangelische Kirche in Deutschland",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Den Glauben (neu) entdecken: opening paragraphs; Glaubenskurse – digital oder vor Ort > Christlicher Glaube im Gespräch. No participation totals inferred.",
+          "termsUrl": "https://www.ekd.de/Impressum-10905.htm"
+        }
+      ],
+      "geography": "germany: place; berlin: country-context",
+      "reason": "Independently opened source; cited passage supports the attributed, dated institutional account as written. Self-reports are not national samples.",
+      "action": "None.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "major",
+      "claimRef": "/refreshes/18/items/1",
+      "placeId": [
+        "germany",
+        "berlin"
+      ],
+      "items": [
+        "germany-church-2",
+        "berlin-church-2"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "corrected and rechecked",
+      "source": [
+        {
+          "sourceId": "berlin-stadtmission-faith-access",
+          "url": "https://www.berliner-stadtmission.de/angebote/gemeinde-und-glaube",
+          "publisher": "Berliner Stadtmission",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Aktionsraum Bibel and Evangelischer Blindendienst entries; cooperation with EKBO, group activities and audio formats.",
+          "termsUrl": "https://www.berliner-stadtmission.de/impressum"
+        }
+      ],
+      "geography": "germany: place; berlin: place",
+      "reason": "germany-church-2: Aktionsraum Bibel described as storytelling/creative project; Evangelischer Blindendienst run with the Berlin-Brandenburg church.",
+      "action": "Briefing edited and evidence reopened after repair; author register synced.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "minor",
+      "claimRef": "/refreshes/18/items/2",
+      "placeId": [
+        "germany",
+        "berlin"
+      ],
+      "items": [
+        "germany-church-3",
+        "berlin-church-3"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "berlin-stadtmission-service",
+          "url": "https://www.berliner-stadtmission.de/",
+          "publisher": "Berliner Stadtmission",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Homepage service categories and local faith-community introduction; no service totals, beneficiary stories or undated annual statistics republished.",
+          "termsUrl": "https://www.berliner-stadtmission.de/impressum"
+        }
+      ],
+      "geography": "germany: place; berlin: place",
+      "reason": "Independently opened source; cited passage supports the attributed, dated institutional account as written. Self-reports are not national samples.",
+      "action": "None.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "major",
+      "claimRef": "/refreshes/19/items/0",
+      "placeId": [
+        "thailand",
+        "bangkok"
+      ],
+      "items": [
+        "thailand-church-1",
+        "bangkok-church-1"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "corrected and rechecked",
+      "source": [
+        {
+          "sourceId": "thailand-mvt-church-training",
+          "url": "https://mvthailand.org/bible-institute/",
+          "publisher": "Mission Ventures Thailand / MVT Church Association",
+          "published": "2026-03-23",
+          "accessedOn": "2026-12-15",
+          "locator": "About the Institute; The Challenge; Our Approach: church-embedded learning, supervised ministry, spiritual formation and geographic, financial and vocational barriers described by this network.",
+          "termsUrl": "https://mvthailand.org/bible-institute/"
+        }
+      ],
+      "geography": "thailand: place; bangkok: country-context",
+      "reason": "thailand-church-1: MVT Bible Institute established 2024; barriers attributed to rural and emerging churches.",
+      "action": "Briefing edited and evidence reopened after repair; author register synced.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "major",
+      "claimRef": "/refreshes/19/items/1",
+      "placeId": [
+        "thailand",
+        "bangkok"
+      ],
+      "items": [
+        "thailand-church-2",
+        "bangkok-church-2"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "corrected and rechecked",
+      "source": [
+        {
+          "sourceId": "thailand-tbs-sign-language",
+          "url": "https://thai.bible/การแปลพระคัมภีร์-n/การแปลพระคัมภีร์ภาษามื/",
+          "publisher": "Thai Bible Society",
+          "published": "2020-08-10",
+          "accessedOn": "2026-12-15",
+          "locator": "Opening translation account; ทำไมต้องมีพระคัมภีร์ภาษามือไทย ?; questions comparing written Thai and foreign sign languages. Undated progress stages and book totals omitted.",
+          "termsUrl": "https://thai.bible/การแปลพระคัมภีร์-n/การแปลพระคัมภีร์ภาษามื/"
+        }
+      ],
+      "geography": "thailand: place; bangkok: country-context",
+      "reason": "thailand-church-2: TBS: some Deaf people read Thai but not as first language; sign languages differ by country (overstatement removed).",
+      "action": "Briefing edited and evidence reopened after repair; author register synced.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "minor",
+      "claimRef": "/refreshes/19/items/2",
+      "placeId": [
+        "thailand"
+      ],
+      "items": [
+        "thailand-church-3"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "thailand-tbs-sign-language",
+          "url": "https://thai.bible/การแปลพระคัมภีร์-n/การแปลพระคัมภีร์ภาษามื/",
+          "publisher": "Thai Bible Society",
+          "published": "2020-08-10",
+          "accessedOn": "2026-12-15",
+          "locator": "ร่วมกันปันรักที่ไร้เสียง > แบ่งปันรักให้คนหูหนวก ในคริสตจักร/ชุมชนของคุณ: relationships and physical, emotional and social support.",
+          "termsUrl": "https://thai.bible/การแปลพระคัมภีร์-n/การแปลพระคัมภีร์ภาษามื/"
+        }
+      ],
+      "geography": "thailand: place",
+      "reason": "Independently opened source; cited passage supports the attributed, dated institutional account as written. Self-reports are not national samples.",
+      "action": "None.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "major",
+      "claimRef": "/refreshes/4/cityOverrides/0",
+      "placeId": [
+        "karachi"
+      ],
+      "items": [
+        "karachi-church-2"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "corrected and rechecked",
+      "source": [
+        {
+          "sourceId": "pakistan-pbcs-formation",
+          "url": "https://pbcspk.org/",
+          "publisher": "Pakistan Bible Correspondence School",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Ministry Structure: five regional centres (Peshawar, Rawalpindi, Faisalabad, Hyderabad, Karachi); Objectives: free Bible courses to anyone who asks. No Karachi-specific activity is described; learner locations and contacts withheld.",
+          "termsUrl": "https://pbcspk.org/"
+        }
+      ],
+      "geography": "karachi: place",
+      "reason": "karachi-church-2: Replaced national-context text with place-scope item stating only that PBCS lists Karachi among its regional centres; no Karachi activity claimed.",
+      "action": "Briefing edited and evidence reopened after repair; author register synced.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    },
+    {
+      "priority": "major",
+      "claimRef": "/refreshes/19/cityOverrides/0",
+      "placeId": [
+        "bangkok"
+      ],
+      "items": [
+        "bangkok-church-3"
+      ],
+      "field": "title, summary, prayerFocus (factual premise), scope, sources",
+      "mode": "Christian prayer",
+      "disposition": "corrected and rechecked",
+      "source": [
+        {
+          "sourceId": "bangkok-nightlight-service",
+          "url": "https://www.nightlightinternational.com/nightlight-bangkok",
+          "publisher": "NightLight International",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "NightLight Bangkok > Our Services (Reach Out, Rescue, Restore); Reaching Out (Outreach Center: beauty salon, medical clinics, food distribution, special events); Rescue (support for women identified by local authorities); Restoring Holistically (employment/training, holistic care). Undated; shelter claims, supporter statements, survivor quotations and any numbers omitted.",
+          "termsUrl": "https://www.nightlightinternational.com/terms-of-use"
+        }
+      ],
+      "geography": "bangkok: place",
+      "reason": "bangkok-church-3: Replaced country-context item with place-scope NightLight Bangkok undated self-account of relationship-based care for women affected by sexual exploitation; no counts, case details, shelter claims or current-project assumptions.",
+      "action": "Briefing edited and evidence reopened after repair; author register synced.",
+      "safety": "No convert, underground, house-church, survivor or personal identities, precise meeting locations or links. Public pages are not clearance.",
+      "reuse": "Original attributed brief summaries only; no copied text, images or translations; LAI and Operation World excluded."
+    }
+  ]
+}

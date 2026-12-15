@@ -1,0 +1,265 @@
+{
+  "auditedOn": "2026-12-15",
+  "baseSha": "bbf6c6047c575e82eb1ba8a10a106e0d176a8a3a",
+  "scope": "Independent passage-based audit of new/changed Christian church items and sources in Prayer Globe ranks 41-60 (extension-41..60.json). Register is treated as a claim, not evidence. Not an approval of unchanged shared news, statistics or measures.",
+  "manifest": {
+    "pairs": [
+      "morocco/casablanca",
+      "poland/warsaw",
+      "uzbekistan/tashkent",
+      "malaysia/kuala-lumpur",
+      "mozambique/maputo",
+      "ghana/accra",
+      "peru/lima",
+      "saudi-arabia/riyadh",
+      "madagascar/antananarivo",
+      "cote-divoire/abidjan",
+      "cameroon/yaounde",
+      "nepal/kathmandu",
+      "venezuela/caracas",
+      "niger/niamey",
+      "australia/sydney",
+      "north-korea/pyongyang",
+      "syria/damascus",
+      "mali/bamako",
+      "burkina-faso/ouagadougou",
+      "sri-lanka/colombo-kotte"
+    ],
+    "profiles": 40,
+    "changedChurchItems": 81,
+    "newSources": 40,
+    "method": "git diff against base; every changed church item summary and factual prayer premise matched to a passage in the independently opened source (fetched 2026-12-15)."
+  },
+  "dispositionCounts": {
+    "note": "Rows are per place pair / coherent claim set; all 81 changed items were checked. Items corrected: casablanca-country-context-theological-listening, nepal-wcc-flood-recovery-appeal, nepal-bi-vocational-leader-formation, kathmandu-valley-early-umn-clinics (rescoped), madagascar-scripture-use-and-formation, sydney-theological-and-character-formation, damascus-country-context-childrens-recovery (wording); plus source date r53-venezuela-family-bible-learning. Remaining changed items verified as written. No item left unverified/unavailable; Nepal sign-language link target not opened."
+  },
+  "rows": [
+    {
+      "placeId": "morocco / casablanca",
+      "items": "morocco-biblical-formation, casablanca-country-context-theological-listening, related",
+      "field": "church summary + prayerFocus",
+      "mode": "Christian prayer",
+      "disposition": "corrected and rechecked",
+      "source": "r41-almowafaqa-curriculum https://almowafaqa.com/l-d-licence-en-theologie-duet/ ; home page",
+      "locator": "Sciences bibliques semester table (hebreu, grec, exegese); Catholic/Protestant teaching; home page 'au coeur de Rabat'",
+      "dates": "undated page; accessed 2026-12-15",
+      "geography": "Institution is in Rabat, not Casablanca",
+      "reason": "Curriculum claims supported. Casablanca country-context item did not say the institute is Rabat-based.",
+      "action": "Summary now names Rabat and says no Casablanca course is established.",
+      "priority": "Major"
+    },
+    {
+      "placeId": "poland / warsaw",
+      "field": "church items",
+      "disposition": "verified",
+      "source": "Polish Bible Society Ecumenical Bible page; ChAT Warsaw",
+      "locator": "eleven churches, 2017 single volume, contemporary Polish; ChAT Warsaw ecumenical theology",
+      "dates": "undated institutional pages; 2017 is milestone",
+      "geography": "Poland national; Warsaw institution",
+      "reason": "Passages found; city items scoped to named Warsaw institution or country-context."
+    },
+    {
+      "placeId": "uzbekistan / tashkent",
+      "field": "church items",
+      "disposition": "verified",
+      "source": "OrthoChristian report (IBT, 13 June 2017; presentation 1 June 2017); Sacred Heart cathedral site",
+      "locator": "report body; cathedral Mass-languages page",
+      "dates": "2017 dated milestone kept historical; cathedral undated",
+      "geography": "Uzbekistan national; Tashkent cathedral",
+      "reason": "Secondary reprint of IBT report; ibt.org.ru primary was unreachable (author register records DNS failure). 2017 treated as history, not current.",
+      "action": "Minor: primary source unavailable; acceptable as attributed dated report."
+    },
+    {
+      "placeId": "malaysia / kuala-lumpur",
+      "field": "church items",
+      "disposition": "verified",
+      "source": "Bible Society of Malaysia store catalogue; St Mary's KL congregation list and small-groups page",
+      "locator": "Diglot/Nepali/Myanmar/Children's Bible listings; congregation list incl. Nepali at Shah Alam",
+      "dates": "undated",
+      "geography": "KL cathedral; Shah Alam is outside KL proper and is labelled as congregation list only",
+      "reason": "Passages found."
+    },
+    {
+      "placeId": "mozambique / maputo",
+      "field": "church items",
+      "disposition": "verified",
+      "source": "WCC Presbyterian Church of Mozambique profile; Mozambique Bible Society",
+      "locator": "lay training/youth education; address Av. Emilia Dausse Maputo; mandate to translate, produce, distribute and encourage use",
+      "dates": "undated",
+      "geography": "national / Maputo address",
+      "reason": "Passages found; items attribute to institutions.",
+      "action": "Minor: legacy IDs (e.g. maputo-aacc-ninth-assembly-2008) no longer match content; kept for ID stability."
+    },
+    {
+      "placeId": "ghana / accra",
+      "field": "church items",
+      "disposition": "verified",
+      "source": "Trinity Theological Seminary; Bible Society of Ghana",
+      "locator": "PVD Braille/audio/large-print project; trauma healing for orphans and trafficked children from fishing communities",
+      "dates": "undated",
+      "geography": "national / institutional",
+      "reason": "Passages found.",
+      "action": "Minor: legacy ID ghana-ecumenical-council-founded kept."
+    },
+    {
+      "placeId": "peru / lima",
+      "field": "church items",
+      "disposition": "verified",
+      "source": "Sociedad Biblica Peruana (Casa de la Biblia pages)",
+      "locator": "mission text",
+      "dates": "undated; page mentions pandemic so is not current",
+      "geography": "national / Lima",
+      "reason": "Mission text supported; summaries say undated.",
+      "action": "Minor: stale pandemic reference, not used as current."
+    },
+    {
+      "placeId": "saudi-arabia / riyadh",
+      "field": "church items",
+      "disposition": "verified",
+      "source": "avona.org (Vicariate Northern Arabia)",
+      "locator": "jurisdiction Bahrain, Kuwait, Qatar, Saudi Arabia; mostly migrant workers; weekly Daily Bible circulation 13-19 Dec 2026",
+      "dates": "accessed 2026-12-15",
+      "geography": "multi-country vicariate; not Riyadh-specific",
+      "reason": "Passages found; no identities or local congregation locations disclosed; regional scope labelled.",
+      "safety": "Discretion language preserved."
+    },
+    {
+      "placeId": "madagascar / antananarivo",
+      "field": "church items",
+      "disposition": "corrected and rechecked",
+      "source": "r49-malagasy-scripture-programmes",
+      "locator": "Mission heading 'encourage and support Bible advocacy and Bible engagement'",
+      "reason": "Summary said 'Scripture study and use'; source says advocacy and engagement.",
+      "action": "Summary and locator reworded; reopened."
+    },
+    {
+      "placeId": "cote-divoire / abidjan",
+      "field": "church items",
+      "disposition": "verified",
+      "source": "UACA (Universite)",
+      "locator": "mission; Nancy Pierce institute; research master's in Bible translation, translation consultants, mainly online",
+      "dates": "undated",
+      "geography": "Abidjan institution",
+      "reason": "Passages found."
+    },
+    {
+      "placeId": "cameroon / yaounde",
+      "field": "church items",
+      "disposition": "verified",
+      "source": "Cameroon Bible Society",
+      "locator": "mission/programmes",
+      "geography": "national; Yaounde items labelled country-context",
+      "reason": "Passages found; local seminary sites unreachable per register, not claimed."
+    },
+    {
+      "placeId": "nepal / kathmandu",
+      "field": "Crown Nepal items; Nepal Bible Society items",
+      "disposition": "corrected and rechecked",
+      "source": "r52-nepal-crown-formation; r52-nepal-accessible-scripture",
+      "locator": "Crown: KJV English 'as well as Nepali' Bibles, English/Greek/Hebrew language training, 'Kathmandu School of the Bible' programme, trade training, learn-to-study wording; NBS: About Us, Digital Scripture, link label 'Bible For the Deaf / Nepali Sign Language Bible'",
+      "reason": "Page does not say teaching is in English and Nepali, does not state campus location, and said 'Christian workers' where it says students. The sign-language link target was not opened.",
+      "action": "Reworded all three Crown items; Kathmandu Crown item rescoped to country-context with no invented city presence. Follow-up: the sign-language link was opened and is a YouTube channel titled \"Nepali Sign Language Bible (NSLCBT)\" whose video list did not render; public copy now says only that the society links such a channel and that its extent is not established, with no process notes.",
+      "priority": "Major"
+    },
+    {
+      "placeId": "venezuela / caracas",
+      "field": "church items + source date",
+      "disposition": "corrected and rechecked",
+      "source": "SBU Venezuela projects, Nosotros (Caracas address), family Bible reading article",
+      "locator": "article:published_time 2025-10-23; Caracas address; mission wording",
+      "reason": "Items supported; source record had published null though page gives 2025-10-23.",
+      "action": "published set to 2025-10-23 (publication date only; no profile date changed).",
+      "priority": "Minor"
+    },
+    {
+      "placeId": "niger / niamey",
+      "field": "church items",
+      "disposition": "verified",
+      "source": "Niger Bible Society",
+      "locator": "programme/priorities",
+      "geography": "national; Niamey items country-context",
+      "reason": "Passages found; no unverified Niamey presence.",
+      "safety": "No identities or links."
+    },
+    {
+      "placeId": "australia / sydney",
+      "field": "church items",
+      "disposition": "corrected and rechecked",
+      "source": "Bible Society Australia 2025 impact/2026 goals; Moore Theological College",
+      "locator": "Moore: 'BE SHAPED IN COMMUNITY'; 'Cross-Cultural Mission' pathway; graduates serve in over 100 locations",
+      "reason": "'cross-cultural placements' not on the page. Sydney location implied only by ministry names on the page.",
+      "action": "Reworded to the pathway and self-reported over-100-locations; kept as undated self-report.",
+      "priority": "Major"
+    },
+    {
+      "placeId": "north-korea / pyongyang",
+      "field": "church items",
+      "disposition": "verified (documented gap)",
+      "source": "WCC Korea statement 12 June 2026",
+      "locator": "peaceful co-existence, human rights, NCCK solidarity",
+      "reason": "Advocacy statement only; items say it is not evidence of congregational life.",
+      "safety": "No local congregational detail or contacts added; two items retained as a documented safety/evidence limit."
+    },
+    {
+      "placeId": "syria / damascus",
+      "field": "syria-reading-support-after-war; damascus-country-context-childrens-recovery",
+      "disposition": "verified (corrected wording)",
+      "source": "r57-syria-childrens-reading-support https://biblesocietysyria.org/programmes/journey-with-salim/",
+      "locator": "Journey with Salim: reading club, 16 hours of activities, children affected by wars and disasters, Hope series, trained facilitators, 8 books per child",
+      "dates": "page images dated 2026-05; no publication date; accessed 2026-12-15",
+      "reason": "Initially 503 on three attempts; later reopened successfully and passages found. 'fictional' replaced by 'child character' as not stated in the source.",
+      "action": "Minor wording fix; Damascus item remains country-context."
+    },
+    {
+      "placeId": "syria / damascus",
+      "field": "Timothy's Academy item",
+      "disposition": "verified",
+      "source": "Timothy's Academy page",
+      "reason": "Passages found."
+    },
+    {
+      "placeId": "mali / bamako",
+      "field": "church items",
+      "disposition": "verified",
+      "source": "Alliance Biblique du Mali priorities; FATMES home https://fatmes.org/",
+      "locator": "pillars, free app, Projet Jerome, rural literacy; FATMES: theology and missiology for hommes et femmes des Eglises de l'Afrique de l'Ouest, flexibility, cultural context; address Niamakoro Bamako",
+      "dates": "undated",
+      "geography": "Bamako institution / national",
+      "reason": "Passages found; Projet Jerome described as Catholic youth initiative open to Protestants as stated.",
+      "safety": "No identities."
+    },
+    {
+      "placeId": "burkina-faso / ouagadougou",
+      "field": "church items",
+      "disposition": "verified",
+      "source": "biblesociety-bf.org home, /alphabetisation/, /ecole-de-dimanche/, /contact/",
+      "locator": "formats print/audio/visual/braille/electronic; literacy incl. braille without distinction of religion, age or sex; 18 associations; teacher training on child psychology and materials (historic figures not used as current); headquarters 01 BP 2958 Ouagadougou",
+      "dates": "undated; contact page metadata 2023-08-22",
+      "geography": "national; Ouagadougou headquarters",
+      "reason": "Passages found; items avoid current counts."
+    },
+    {
+      "placeId": "sri-lanka / colombo-kotte",
+      "field": "church items",
+      "disposition": "verified",
+      "source": "cts.lk home; cts.lk children's ministry certificate; shop.ceylonbiblesociety.org/about-us/",
+      "locator": "Bible Education in English, Sinhala and Tamil, all denominations, church and marketplace; certificate: psychological knowledge, online track Sinhala and Tamil only; CBS: Catholic and NCC churches, 1973 NT, 1982 Bible",
+      "dates": "undated; 1973/1982 historical milestones",
+      "geography": "Colombo seminary 'in the heart of Colombo'; CBS national",
+      "reason": "Passages found."
+    }
+  ],
+  "checks": {
+    "dateScope": "Diff vs base: only church items, new sources and christianResearch changed. coverage, batch researchedOn, profile reviewedOn, context, recent and measures are unchanged in all 40 profiles; no non-church item changed; all 40 new sources have accessedOn 2026-12-15.",
+    "operationWorld": "Terms page opened: no reproduction without written permission. No Operation World text, figures or outline were found in the 20 briefings; register's OW discovery section is used only as a discovery record, I did not independently re-read the OW country/calendar pages.",
+    "rights": "Items are original attributed paraphrase; register records null termsUrl and claims no permission. No permission/licence claim found.",
+    "mechanical": "JSON parse of 20 briefings and register ok; node app/prayer-globe/validate.cjs passed (80 countries, 80 cities). These do not confirm claim accuracy."
+  },
+  "remainingBlockers": [
+    "None of Blocker severity found.",
+    "OW pages not independently re-read; register OW discovery is unaudited.",
+    "Minor: stale legacy item IDs on repurposed records; undated institutional self-reports only (no independent corroboration); Uzbekistan 2017 report via secondary reprint.",
+    "Nepal sign-language channel content/completeness unverified (channel page rendered title only); public copy limited to the link and an extent-not-established caveat."
+  ],
+  "registerReconciliation": "Author register synchronised on 2026-12-15 to audited wording, dates, scopes and source locators; authored values retained under auditReconciliation; snapshot sha256 recomputed over raw file bytes (author values kept as authoredSha256 and did not reproduce even for unchanged files)."
+}

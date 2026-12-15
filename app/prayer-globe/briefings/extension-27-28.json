@@ -45,14 +45,6 @@
       "kind": "religious-freedom-report"
     },
     {
-      "id": "myanmar-parliament-religious-minorities-2026",
-      "title": "Religious minority persecution in Myanmar",
-      "publisher": "House of Commons Library",
-      "url": "https://commonslibrary.parliament.uk/research-briefings/cdp-2026-0001/",
-      "published": "2026-01-05",
-      "kind": "religious-freedom-report"
-    },
-    {
       "id": "yangon-heritage-trust",
       "title": "Yangon Heritage Trust",
       "publisher": "Yangon Heritage Trust",
@@ -91,6 +83,84 @@
       "url": "https://interamerica.org/2026/11/adventist-leaders-call-for-religious-freedom-for-all-at-landmark-summit-in-colombia/",
       "published": "2026-11-24",
       "kind": "religious-freedom-report"
+    },
+    {
+      "id": "pg-20261215-r21-40-mm-mit",
+      "title": "Theology Program",
+      "publisher": "Myanmar Institute of Theology",
+      "url": "https://www.mit.edu.mm/theology-program/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://www.mit.edu.mm/theology-program/",
+        "basis": "Original attributed factual summary only; no text, images, Bible translations, tables or personal stories reproduced. No open licence or permission assumed."
+      }
+    },
+    {
+      "id": "pg-20261215-r21-40-mm-bible",
+      "title": "Bible Society of Myanmar",
+      "publisher": "Bible Society of Myanmar",
+      "url": "https://bsmyanmar.org/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://bsmyanmar.org/",
+        "basis": "Original attributed factual summary only; no text, images, Bible translations, tables or personal stories reproduced. No open licence or permission assumed."
+      }
+    },
+    {
+      "id": "pg-20261215-r21-40-mm-peace",
+      "title": "Master of Arts in Peace Studies",
+      "publisher": "Myanmar Institute of Theology",
+      "url": "https://www.mit.edu.mm/master-of-arts-in-peace-studies-2/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://www.mit.edu.mm/master-of-arts-in-peace-studies-2/",
+        "basis": "Original attributed factual summary only; no text, images, Bible translations, tables or personal stories reproduced. No open licence or permission assumed."
+      }
+    },
+    {
+      "id": "pg-20261215-r21-40-co-fusbc",
+      "title": "Fundación Universitaria Seminario Bíblico de Colombia",
+      "publisher": "Fundación Universitaria Seminario Bíblico de Colombia",
+      "url": "https://www.unisbc.edu.co/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://www.unisbc.edu.co/",
+        "basis": "Original attributed factual summary only; no text, images, Bible translations, tables or personal stories reproduced. No open licence or permission assumed."
+      }
+    },
+    {
+      "id": "pg-20261215-r21-40-co-sbc",
+      "title": "Sociedad Bíblica Colombiana",
+      "publisher": "Sociedad Bíblica Colombiana",
+      "url": "https://sociedadbiblicacolombiana.org/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://sociedadbiblicacolombiana.org/",
+        "basis": "Original attributed factual summary only; no text, images, Bible translations, tables or personal stories reproduced. No open licence or permission assumed."
+      }
+    },
+    {
+      "id": "pg-20261215-r21-40-co-justapaz",
+      "title": "Justapaz: justicia, paz y acción noviolenta",
+      "publisher": "Asociación Cristiana Menonita para la Justicia, Paz y Acción Noviolenta",
+      "url": "https://justapaz.org/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://justapaz.org/",
+        "basis": "Original attributed factual summary only; no text, images, Bible translations, tables or personal stories reproduced. No open licence or permission assumed."
+      }
     }
   ],
   "profiles": [
@@ -180,29 +250,59 @@
         {
           "id": "myanmar-church-1",
           "category": "church",
-          "title": "Historic churches and newer congregations face conflict",
-          "summary": "The House of Commons Library's 2026 briefing describes attacks on places of worship and clergy, and displacement affecting Christian-majority Chin State and other conflict areas. It cites USCIRF and Open Doors and distinguishes nationwide conditions from the experience of individual communities.",
-          "prayerFocus": "Pray for displaced Christians, clergy and neighbours of all faiths who have lost safety and shelter.",
+          "title": "Sustaining theological learning",
+          "summary": "Myanmar Institute of Theology in Yangon lists divinity, ministry and theological research programmes. Its undated catalogue establishes the educational offering, not current participation.",
+          "prayerFocus": "Pray for teachers and learners to sustain careful study, wise pastoral judgement and mutual care without placing anyone at unnecessary risk.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2025,
-          "sources": [{ "sourceId": "myanmar-parliament-religious-minorities-2026", "locator": "Sections on attacks on places of worship, clergy and displacement in Chin State" }]
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-mm-mit",
+              "locator": "Undated theology programme list and public institutional Yangon footer; ministry, divinity and theological research programmes."
+            }
+          ]
         },
         {
           "id": "myanmar-church-2",
           "category": "church",
-          "title": "Church-damage estimates are not a complete census",
-          "summary": "The Burma Research Institute reports that Christian sites have been attacked in multiple states and regions; its 343-building estimate compiles other datasets. The report does not establish current occupancy or identify precise congregations, which is important for protecting vulnerable people.",
-          "prayerFocus": "Pray for wise, confidential support for congregations and communities rebuilding after violence.",
+          "title": "Scripture in usable forms",
+          "summary": "Bible Society of Myanmar describes translation into community languages, affordable Scripture formats and Bible-engagement resources for churches.",
+          "prayerFocus": "Pray for local-language work and accessible learning resources to serve readers well, with care for the safety and choices of everyone involved.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2025,
-          "sources": [{ "sourceId": "myanmar-bri-church-attacks-2026", "locator": "Report summary; timeframe through December 2025 and estimate methodology" }]
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-mm-bible",
+              "locator": "Undated Our Mission: translation, accessible and affordable formats, digital tools and Bible-engagement training/resources for churches."
+            }
+          ]
+        },
+        {
+          "id": "myanmar-church-3",
+          "category": "church",
+          "title": "Learning the work of peace",
+          "summary": "Myanmar Institute of Theology's peace-studies programme includes conflict transformation, human dignity, nonviolence and restorative justice.",
+          "prayerFocus": "Pray for this learning to shape patient reconciliation, truthful listening and compassionate pastoral responses to communities affected by conflict.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-mm-peace",
+              "locator": "Undated objectives and curriculum: peacebuilding, conflict transformation, human dignity, nonviolence and restorative justice. Fees, admissions and personal contacts excluded."
+            }
+          ]
         }
       ],
       "recent": {
         "status": "none-found",
         "note": "The latest dated church-condition sources verified here were published in January and February 2026; no country-specific report dated within the 90-day window was established."
+      },
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
       },
       "reviewedOn": "2026-12-10"
     },
@@ -275,32 +375,59 @@
         {
           "id": "yangon-church-1",
           "category": "church",
-          "title": "Christian conditions vary sharply by region",
-          "summary": "The House of Commons Library describes attacks and displacement in Christian-majority Chin State and other conflict areas. The evidence is country context and should not be transferred to Yangon without local reporting.",
-          "prayerFocus": "Pray for those displaced by conflict and for local churches to support neighbours safely.",
-          "scope": "country-context",
+          "title": "Sustaining theological learning",
+          "summary": "Myanmar Institute of Theology in Yangon lists divinity, ministry and theological research programmes. Its undated catalogue establishes the educational offering, not current participation.",
+          "prayerFocus": "Pray for teachers and learners to sustain careful study, wise pastoral judgement and mutual care without placing anyone at unnecessary risk.",
+          "scope": "place",
           "eventDate": null,
-          "referenceYear": 2025,
-          "sources": [{ "sourceId": "myanmar-parliament-religious-minorities-2026", "locator": "Sections on Chin State, church attacks and displacement" }]
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-mm-mit",
+              "locator": "Undated theology programme list and public institutional Yangon footer; ministry, divinity and theological research programmes."
+            }
+          ]
         },
         {
           "id": "yangon-church-2",
           "category": "church",
-          "title": "No city evangelical share is inferred from national data",
-          "summary": "Pew's national Christian estimate and the older census do not identify Yangon's evangelical share. Current city-level denominational data were not verified, so the national figure is presented only as context.",
-          "prayerFocus": "Pray for the well-being of Christian communities in Yangon without exposing vulnerable congregations.",
+          "title": "Scripture in usable forms",
+          "summary": "Bible Society of Myanmar describes translation into community languages, affordable Scripture formats and Bible-engagement resources for churches.",
+          "prayerFocus": "Pray for local-language work and accessible learning resources to serve readers well, with care for the safety and choices of everyone involved.",
           "scope": "country-context",
           "eventDate": null,
-          "referenceYear": 2020,
+          "referenceYear": null,
           "sources": [
-            { "sourceId": "pew-religion-composition-2020-r27-28", "locator": "Country table, Myanmar (2020), Christians column and method note" },
-            { "sourceId": "myanmar-census-religion-2014", "locator": "Religious composition and non-enumerated population limitations" }
+            {
+              "sourceId": "pg-20261215-r21-40-mm-bible",
+              "locator": "Undated Our Mission: translation, accessible and affordable formats, digital tools and Bible-engagement training/resources for churches."
+            }
+          ]
+        },
+        {
+          "id": "yangon-church-3",
+          "category": "church",
+          "title": "Learning the work of peace",
+          "summary": "Myanmar Institute of Theology's peace-studies programme includes conflict transformation, human dignity, nonviolence and restorative justice.",
+          "prayerFocus": "Pray for this learning to shape patient reconciliation, truthful listening and compassionate pastoral responses to communities affected by conflict.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-mm-peace",
+              "locator": "Undated objectives and curriculum: peacebuilding, conflict transformation, human dignity, nonviolence and restorative justice. Fees, admissions and personal contacts excluded."
+            }
           ]
         }
       ],
       "recent": {
         "status": "none-found",
         "note": "The reports reviewed describe national conflict and 2025 incidents; no dated Yangon-specific development within 90 days was verified."
+      },
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
       },
       "reviewedOn": "2026-12-10"
     },
@@ -396,29 +523,59 @@
         {
           "id": "colombia-church-1",
           "category": "church",
-          "title": "A city gathering calls for religious freedom for all",
-          "summary": "More than 10,000 participants gathered in Bogotá on 31 October 2026 for an Adventist-organized religious-liberty summit. Church leaders and other participants discussed freedom of conscience, interfaith cooperation, and the practical gap between legal guarantees and everyday accommodations.",
-          "prayerFocus": "Pray for freedom of conscience to be protected equally for every person and community.",
+          "title": "Continuing formation for ministry",
+          "summary": "Colombia's Biblical Seminary university in Medellín describes campus and online theology alongside programmes in biblical interpretation and Christian ministry.",
+          "prayerFocus": "Pray for church leaders to keep learning, teach Scripture responsibly and connect theological study with the needs of the communities they serve.",
           "scope": "place",
-          "eventDate": "2026-10-31",
+          "eventDate": null,
           "referenceYear": null,
-          "sources": [{ "sourceId": "colombia-religious-liberty-summit-2026", "locator": "Lead and sections on constitutional guarantees, workplace and education discussions" }]
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-co-fusbc",
+              "locator": "Undated academic programmes: presencial and virtual theology, biblical interpretation, Christian ministry and continuing education; Medellín institutional location."
+            }
+          ]
         },
         {
           "id": "colombia-church-2",
           "category": "church",
-          "title": "Baptism totals describe one denomination's activity",
-          "summary": "The Seventh-day Adventist report attributes 8,830 baptisms to its South Colombia Union and describes more than 700 in Bogotá after city meetings. It is a ministry report, not a cross-denominational census or a direct measure of evangelical identity.",
-          "prayerFocus": "Pray for local congregations to accompany people entering Christian community with care and accountability.",
+          "title": "Reading Scripture with support",
+          "summary": "Sociedad Bíblica Colombiana lists online Scripture, reading plans and biblical-ministry learning resources, alongside its Casa de la Biblia in Bogotá.",
+          "prayerFocus": "Pray for new and experienced Bible readers to find clear guidance and for church teachers to foster understanding rather than merely distribute material.",
           "scope": "place",
-          "eventDate": "2026-10-31",
+          "eventDate": null,
           "referenceYear": null,
-          "sources": [{ "sourceId": "colombia-adventist-baptisms-2026", "locator": "South Colombia Union and Bogotá baptism figures" }]
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-co-sbc",
+              "locator": "Undated daily readings, online Bible, reading plans and Formación Bíblica y Ministerial; Casa de la Biblia Bogotá in footer."
+            }
+          ]
+        },
+        {
+          "id": "colombia-church-3",
+          "category": "church",
+          "title": "Churches practising nonviolence",
+          "summary": "The Colombian Mennonite organisation Justapaz describes working with churches and communities on nonviolent peacebuilding, reconciliation and the rights of people affected by conflict.",
+          "prayerFocus": "Pray for truthful listening, sustained accompaniment and church leadership that protects the dignity and agency of people harmed by violence.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-co-justapaz",
+              "locator": "Undated organisational identity and strategic work with people/churches: peacebuilding, reconciliation, rights and accompaniment. Exclude beneficiary cases and conflict locations."
+            }
+          ]
         }
       ],
       "recent": {
         "status": "found",
         "note": "Bogotá events on 31 October 2026 were reported in November 2026."
+      },
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
       },
       "reviewedOn": "2026-12-10"
     },
@@ -510,32 +667,59 @@
         {
           "id": "bogota-church-1",
           "category": "church",
-          "title": "Leaders urged protections for every religious community",
-          "summary": "At the Bogotá summit, Adventist leaders argued that religious freedom should protect all people, not only their own denomination. Panels considered workplace and education accommodations and recognition of faith-based organizations.",
-          "prayerFocus": "Pray for public dialogue that defends the rights of neighbours with different beliefs.",
-          "scope": "place",
-          "eventDate": "2026-10-31",
+          "title": "Continuing formation for ministry",
+          "summary": "Colombia's Biblical Seminary university in Medellín describes campus and online theology alongside programmes in biblical interpretation and Christian ministry.",
+          "prayerFocus": "Pray for church leaders to keep learning, teach Scripture responsibly and connect theological study with the needs of the communities they serve.",
+          "scope": "country-context",
+          "eventDate": null,
           "referenceYear": null,
-          "sources": [{ "sourceId": "colombia-religious-liberty-summit-2026", "locator": "Leaders' calls for universal freedom and panel on workplace/education" }]
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-co-fusbc",
+              "locator": "Undated academic programmes: presencial and virtual theology, biblical interpretation, Christian ministry and continuing education; Medellín institutional location."
+            }
+          ]
         },
         {
           "id": "bogota-church-2",
           "category": "church",
-          "title": "National evangelical survey results do not describe Bogotá",
-          "summary": "The 15.7% Latinobarómetro estimate is a national survey result. The public source files and its secondary summary do not provide a verified Bogotá-specific evangelical share, so none is inferred from the city's baptism reports.",
-          "prayerFocus": "Pray for local church leaders to know their communities without reducing people to national estimates.",
+          "title": "Reading Scripture with support",
+          "summary": "Sociedad Bíblica Colombiana lists online Scripture, reading plans and biblical-ministry learning resources, alongside its Casa de la Biblia in Bogotá.",
+          "prayerFocus": "Pray for new and experienced Bible readers to find clear guidance and for church teachers to foster understanding rather than merely distribute material.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-co-sbc",
+              "locator": "Undated daily readings, online Bible, reading plans and Formación Bíblica y Ministerial; Casa de la Biblia Bogotá in footer."
+            }
+          ]
+        },
+        {
+          "id": "bogota-church-3",
+          "category": "church",
+          "title": "Churches practising nonviolence",
+          "summary": "The Colombian Mennonite organisation Justapaz describes working with churches and communities on nonviolent peacebuilding, reconciliation and the rights of people affected by conflict.",
+          "prayerFocus": "Pray for truthful listening, sustained accompaniment and church leadership that protects the dignity and agency of people harmed by violence.",
           "scope": "country-context",
           "eventDate": null,
-          "referenceYear": 2020,
+          "referenceYear": null,
           "sources": [
-            { "sourceId": "colombia-latinobarometro-2020", "locator": "National survey scope and country data files" },
-            { "sourceId": "colombia-evangelical-survey-summary-2021", "locator": "National 2020 survey estimate; no city-level breakdown" }
+            {
+              "sourceId": "pg-20261215-r21-40-co-justapaz",
+              "locator": "Undated organisational identity and strategic work with people/churches: peacebuilding, reconciliation, rights and accompaniment. Exclude beneficiary cases and conflict locations."
+            }
           ]
         }
       ],
       "recent": {
         "status": "found",
         "note": "Evangelistic meetings and the religious-liberty summit took place in Bogotá on 28-31 October 2026."
+      },
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
       },
       "reviewedOn": "2026-12-10"
     }

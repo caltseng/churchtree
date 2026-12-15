@@ -28,22 +28,6 @@
       "license": "CC-BY-SA IGO 3.0"
     },
     {
-      "id": "kazakhstan-wea-member",
-      "title": "Evangelical Alliance of Kazakhstan",
-      "publisher": "World Evangelical Alliance",
-      "url": "https://worldea.org/member/evangelical-alliance-of-kazakhstan/",
-      "published": null,
-      "kind": "church-or-ministry"
-    },
-    {
-      "id": "kazakhstan-constitution-2026-english",
-      "title": "Constitution of the Republic of Kazakhstan",
-      "publisher": "Kazakhstan's Adilet Legal Information System",
-      "url": "https://adilet.zan.kz/eng/docs/K2600000000",
-      "published": null,
-      "kind": "reference"
-    },
-    {
       "id": "almaty-city-government-profile",
       "title": "Almaty City",
       "publisher": "Government of Kazakhstan, City of Almaty",
@@ -58,11 +42,33 @@
       "url": "https://stat.gov.kz/ru/region/almaty/",
       "published": null,
       "kind": "official-statistics"
+    },
+    {
+      "id": "kazakhstan-bsk-ministry-research",
+      "title": "Библия для всех!",
+      "publisher": "Bible Society of Kazakhstan",
+      "url": "https://kzbible.com/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
+    },
+    {
+      "id": "kazakhstan-bsk-access-2026-research",
+      "title": "Когда мелкий шрифт становится преградой",
+      "publisher": "Bible Society of Kazakhstan",
+      "url": "https://kzbible.com/kogda-melkij-shrift-stanovitsya-pregradoj/",
+      "published": "2026-11-23",
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
     }
   ],
   "profiles": [
     {
       "placeId": "kazakhstan",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      },
       "context": {
         "summary": "The UN estimates about 20.84 million residents in Kazakhstan in mid-2025. Almaty is its largest urban centre in the revision, ahead of Shymkent.",
         "sources": [
@@ -164,29 +170,43 @@
         {
           "id": "kazakhstan-wea-affiliation",
           "category": "church",
-          "title": "Kazakhstan's Evangelical Alliance is listed in the World Evangelical Alliance",
-          "summary": "The World Evangelical Alliance identifies a Kazakhstan member body. The listing documents an institutional connection, not the size or beliefs of the country's Christian population.",
-          "prayerFocus": "Pray for churches to share support and serve their neighbours well.",
+          "title": "A Bible society connects publishing with church access",
+          "summary": "The Bible Society of Kazakhstan's undated ministry description links translation with publishing for children and adults and helping churches obtain Scripture. This describes its remit, not a measure of national availability.",
+          "prayerFocus": "Scripture workers and church teachers to connect understandable language and suitable formats with patient explanation, including resources children and families can use together.",
           "scope": "place",
           "sources": [
             {
-              "sourceId": "kazakhstan-wea-member",
-              "locator": "Member name and country on the institutional listing"
+              "sourceId": "kazakhstan-bsk-ministry-research",
+              "locator": "Переводим, Издаём and Распространяем; language accessibility, children/adults and service to churches"
             }
           ]
         },
         {
           "id": "kazakhstan-constitution-religious-organisations-2026",
           "category": "church",
-          "title": "Kazakhstan's 2026 constitutional text separates religion from the state",
-          "summary": "Article 7 places the activities of religious organisations under law and lists grounds for restrictions. It describes the national legal framework, not the circumstances of individual churches.",
-          "prayerFocus": "Pray for churches and neighbours of all faiths to enjoy fair treatment.",
+          "title": "Small print can exclude willing Bible readers",
+          "summary": "In November 2026 the Bible Society encouraged practical help with large print, audio Bibles and enlarged digital text for people struggling to use ordinary editions. It offered advice, not a disability prevalence estimate.",
+          "prayerFocus": "Congregations and relatives to ask what readers actually need and patiently help with audio, larger text or manageable editions without diminishing anyone's dignity.",
           "scope": "place",
           "referenceYear": 2026,
           "sources": [
             {
-              "sourceId": "kazakhstan-constitution-2026-english",
-              "locator": "Section I, Article 7, clauses 1–2"
+              "sourceId": "kazakhstan-bsk-access-2026-research",
+              "locator": "Opening paragraphs on small print/heavy books; paragraph listing large print, audio and screen magnification; final practical invitation"
+            }
+          ]
+        },
+        {
+          "id": "kazakhstan-church-priority-2026",
+          "category": "church",
+          "title": "Bible stories provide material for patient teaching",
+          "summary": "The society's Russian-language website offers a dedicated Bible-story collection, including stories about Samuel and Ruth. The presence of these materials does not establish their audience size or availability in every language. Their intended audience is not stated.",
+          "prayerFocus": "Parents, teachers and others sharing these stories to welcome honest questions, explain them faithfully and connect learning with kindness and trustworthy relationships.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "kazakhstan-bsk-ministry-research",
+              "locator": "Истории из Библии collection on the homepage; Samuel and Ruth story links"
             }
           ]
         }
@@ -195,6 +215,10 @@
     },
     {
       "placeId": "almaty",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      },
       "context": {
         "summary": "The UN puts Almaty's mid-2025 urban-centre population at about 2.37 million. Official city statistics use the administrative city, a different geography from the UN urban centre.",
         "sources": [
@@ -282,29 +306,43 @@
         {
           "id": "almaty-kazakhstan-freedom-of-conscience-context",
           "category": "church",
-          "title": "Kazakhstan's 2026 constitutional text recognizes freedom of conscience",
-          "summary": "Article 25 protects freedom of conscience while preserving general rights and duties. The provision is national context, not evidence about its application in Almaty.",
-          "prayerFocus": "Pray for freedom of conscience and respect among neighbours in Almaty.",
+          "title": "A Bible society connects publishing with church access",
+          "summary": "National context; this source does not establish city activity. The Bible Society of Kazakhstan's undated ministry description links translation with publishing for children and adults and helping churches obtain Scripture. This describes its remit, not a measure of national availability.",
+          "prayerFocus": "Scripture workers and church teachers to connect understandable language and suitable formats with patient explanation, including resources children and families can use together.",
           "scope": "country-context",
-          "referenceYear": 2026,
           "sources": [
             {
-              "sourceId": "kazakhstan-constitution-2026-english",
-              "locator": "Section II, Article 25, clauses 1–2"
+              "sourceId": "kazakhstan-bsk-ministry-research",
+              "locator": "Переводим, Издаём and Распространяем; language accessibility, children/adults and service to churches"
             }
           ]
         },
         {
           "id": "almaty-kazakhstan-evangelical-alliance-context",
           "category": "church",
-          "title": "The World Evangelical Alliance lists a member body in Kazakhstan",
-          "summary": "The alliance lists the Evangelical Alliance of Kazakhstan. This national listing does not establish which Almaty congregations participate or how many people they serve.",
-          "prayerFocus": "Pray for churches from different traditions to serve their neighbours well.",
+          "title": "Small print can exclude willing Bible readers",
+          "summary": "National context; this source does not establish city activity. In November 2026 the Bible Society encouraged practical help with large print, audio Bibles and enlarged digital text for people struggling to use ordinary editions. It offered advice, not a disability prevalence estimate.",
+          "prayerFocus": "Congregations and relatives to ask what readers actually need and patiently help with audio, larger text or manageable editions without diminishing anyone's dignity.",
+          "scope": "country-context",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "kazakhstan-bsk-access-2026-research",
+              "locator": "Opening paragraphs on small print/heavy books; paragraph listing large print, audio and screen magnification; final practical invitation"
+            }
+          ]
+        },
+        {
+          "id": "almaty-church-priority-2026",
+          "category": "church",
+          "title": "Bible stories provide material for patient teaching",
+          "summary": "National context; this source does not establish city activity. The society's Russian-language website offers a dedicated Bible-story collection, including stories about Samuel and Ruth. The presence of these materials does not establish their audience size or availability in every language. Their intended audience is not stated.",
+          "prayerFocus": "Parents, teachers and others sharing these stories to welcome honest questions, explain them faithfully and connect learning with kindness and trustworthy relationships.",
           "scope": "country-context",
           "sources": [
             {
-              "sourceId": "kazakhstan-wea-member",
-              "locator": "Member name and country on the institutional listing"
+              "sourceId": "kazakhstan-bsk-ministry-research",
+              "locator": "Истории из Библии collection on the homepage; Samuel and Ruth story links"
             }
           ]
         }

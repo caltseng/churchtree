@@ -67,8 +67,72 @@
       "url": "https://whc.unesco.org/en/list/385/",
       "published": null,
       "license": "CC-BY-SA IGO 3.0",
-      "kind": "reference",
-      "license": "CC-BY-SA IGO 3.0"
+      "kind": "reference"
+    },
+    {
+      "id": "pg-20261215-r21-40-ye-od",
+      "title": "Yemen: church conditions and support",
+      "publisher": "Open Doors International",
+      "url": "https://www.opendoors.org/wwl/yemen",
+      "published": null,
+      "kind": "religious-freedom-report",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://www.opendoors.org/wwl/yemen",
+        "basis": "Original attributed factual summary only; no text, images, Bible translations, tables or personal stories reproduced. No open licence or permission assumed."
+      }
+    },
+    {
+      "id": "pg-20261215-r21-40-ye-adra",
+      "title": "تخيل عمل منظمة أدرا في اليمن",
+      "publisher": "ADRA Middle East and North Africa",
+      "url": "https://adramena.org/ar/yemen/imagine-the-work-of-adra-in-yemen/",
+      "published": "2025-03-06",
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://adramena.org/ar/yemen/imagine-the-work-of-adra-in-yemen/",
+        "basis": "Original attributed factual summary only; no text, images, Bible translations, tables or personal stories reproduced. No open licence or permission assumed."
+      }
+    },
+    {
+      "id": "pg-20261215-r21-40-ca-tyndale",
+      "title": "Tyndale Seminary",
+      "publisher": "Tyndale University",
+      "url": "https://www.tyndale.ca/seminary",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://www.tyndale.ca/seminary",
+        "basis": "Original attributed factual summary only; no text, images, Bible translations, tables or personal stories reproduced. No open licence or permission assumed."
+      }
+    },
+    {
+      "id": "pg-20261215-r21-40-ca-course",
+      "title": "The Bible Course: New Edition",
+      "publisher": "Canadian Bible Society",
+      "url": "https://biblesociety.ca/thebiblecourse/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://biblesociety.ca/thebiblecourse/",
+        "basis": "Original attributed factual summary only; no text, images, Bible translations, tables or personal stories reproduced. No open licence or permission assumed."
+      }
+    },
+    {
+      "id": "pg-20261215-r21-40-ca-scott",
+      "title": "Scott Mission: how we help",
+      "publisher": "Scott Mission",
+      "url": "https://scottmission.com/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://scottmission.com/",
+        "basis": "Original attributed factual summary only; no text, images, Bible translations, tables or personal stories reproduced. No open licence or permission assumed."
+      }
     }
   ],
   "profiles": [
@@ -77,10 +141,22 @@
       "context": {
         "summary": "Yemen ranks 37th in the UN's 2025 mid-year population ranking, with Sana'a its largest UN-defined urban centre. Pew's 2020 model reports Christians at less than 0.1%; Open Doors describes a small, largely underground church but does not publish an exact population count.",
         "sources": [
-          { "sourceId": "un-wup-f01-r37-38", "locator": "Sheet \"Total\", Yemen, 2025 column; country rank 37" },
-          { "sourceId": "un-wup-f21-r37-38", "locator": "Sheet \"Data\", ISO3 YEM, Sana'a row, 2025 column" },
-          { "sourceId": "pew-religion-composition-2020-r37-38", "locator": "Country table, Yemen (2020), Christians column (<0.1%); methodology note" },
-          { "sourceId": "yemen-opendoors-wwl-2026", "locator": "Profile header and discussion of the small indigenous church" }
+          {
+            "sourceId": "un-wup-f01-r37-38",
+            "locator": "Sheet \"Total\", Yemen, 2025 column; country rank 37"
+          },
+          {
+            "sourceId": "un-wup-f21-r37-38",
+            "locator": "Sheet \"Data\", ISO3 YEM, Sana'a row, 2025 column"
+          },
+          {
+            "sourceId": "pew-religion-composition-2020-r37-38",
+            "locator": "Country table, Yemen (2020), Christians column (<0.1%); methodology note"
+          },
+          {
+            "sourceId": "yemen-opendoors-wwl-2026",
+            "locator": "Profile header and discussion of the small indigenous church"
+          }
         ]
       },
       "measures": [
@@ -97,7 +173,12 @@
           "geography": "Yemen (national)",
           "scope": "place",
           "year": 2020,
-          "sources": [{ "sourceId": "pew-religion-composition-2020-r37-38", "locator": "Country table, Yemen (2020), Christians column (<0.1%)" }],
+          "sources": [
+            {
+              "sourceId": "pew-religion-composition-2020-r37-38",
+              "locator": "Country table, Yemen (2020), Christians column (<0.1%)"
+            }
+          ],
           "uncertainty": "Rounded threshold; no precise count is available.",
           "note": "Open Doors describes the Christian community as small but does not quantify it.",
           "derivation": null
@@ -131,7 +212,12 @@
           "scope": "place",
           "eventDate": null,
           "referenceYear": 2025,
-          "sources": [{ "sourceId": "un-wup-f21-r37-38", "locator": "Sheet \"Data\", ISO3 YEM, Sana'a and Ta'izz rows, 2025 population column" }]
+          "sources": [
+            {
+              "sourceId": "un-wup-f21-r37-38",
+              "locator": "Sheet \"Data\", ISO3 YEM, Sana'a and Ta'izz rows, 2025 population column"
+            }
+          ]
         },
         {
           "id": "yemen-society-1",
@@ -142,7 +228,12 @@
           "scope": "place",
           "eventDate": null,
           "referenceYear": 2026,
-          "sources": [{ "sourceId": "yemen-opendoors-wwl-2026", "locator": "Persecution description; humanitarian crisis and aid-distribution concerns" }]
+          "sources": [
+            {
+              "sourceId": "yemen-opendoors-wwl-2026",
+              "locator": "Persecution description; humanitarian crisis and aid-distribution concerns"
+            }
+          ]
         },
         {
           "id": "yemen-freedom-1",
@@ -153,34 +244,69 @@
           "scope": "place",
           "eventDate": null,
           "referenceYear": 2026,
-          "sources": [{ "sourceId": "yemen-opendoors-wwl-2026", "locator": "Persecution description; legal environment and non-Muslim registration" }]
+          "sources": [
+            {
+              "sourceId": "yemen-opendoors-wwl-2026",
+              "locator": "Persecution description; legal environment and non-Muslim registration"
+            }
+          ]
         },
         {
           "id": "yemen-church-1",
           "category": "church",
-          "title": "The indigenous church meets in secrecy",
-          "summary": "Open Doors says Yemen's indigenous Christians are mainly converts from Islam who practise in secret; it reports that discovery can carry serious personal risks. The publisher does not give a precise count, and this profile avoids naming vulnerable groups or meeting places.",
-          "prayerFocus": "Pray for safety and confidential support for believers and their families.",
+          "title": "Pastoral support without exposure",
+          "summary": "Open Doors describes supporting training for pastors and believers in Yemen. This is a national, attributed account, not a description of any Sana'a congregation.",
+          "prayerFocus": "Pray for sound teaching, patient mentoring and pastoral care that protects people's privacy and freedom rather than exposing them to unwanted attention.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2026,
-          "sources": [{ "sourceId": "yemen-opendoors-wwl-2026", "locator": "Christian community description; secrecy and risks for converts" }]
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-ye-od",
+              "locator": "Undated page linked to 2026 dossier: What has changed this year? and What does Open Doors do to help Christians in Yemen? Only broad attributed support/gathering constraints retained; no testimony, hidden groups, counts, regional clues or copied prayer."
+            }
+          ]
         },
         {
           "id": "yemen-church-2",
           "category": "church",
-          "title": "Informal fellowships face pressure to stop meeting",
-          "summary": "Open Doors reports that worsening security and anti-Christian rhetoric have led dozens of informal fellowships to cease meeting. This is the organization's 2026 account; it is not a public registry or a city-by-city count.",
-          "prayerFocus": "Pray for courage and wise care for people who seek Christian fellowship.",
+          "title": "Fellowship under severe constraints",
+          "summary": "Open Doors reports serious constraints on Christian gathering in Yemen. This is an attributed national account, not a verified description of any Sana'a congregation.",
+          "prayerFocus": "Pray for Christians who experience isolation to receive safe encouragement and wise support, and for freedom of conscience and peace for every community.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2026,
-          "sources": [{ "sourceId": "yemen-opendoors-wwl-2026", "locator": "What has changed this year; informal fellowships and security pressures" }]
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-ye-od",
+              "locator": "Undated page linked to 2026 dossier: What has changed this year? and What does Open Doors do to help Christians in Yemen? Only broad attributed support/gathering constraints retained; no testimony, hidden groups, counts, regional clues or copied prayer."
+            }
+          ]
+        },
+        {
+          "id": "yemen-church-3",
+          "category": "church",
+          "title": "Health care as neighbourly service",
+          "summary": "ADRA's 2025 regional account describes health work in Yemen including community health education, child nutrition and maternal care. ADRA is the Seventh-day Adventist Church's humanitarian agency.",
+          "prayerFocus": "Pray for Yemeni health workers and aid partners to provide skilled, impartial care, with assistance never made conditional on religious participation.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-ye-adra",
+              "locator": "Arabic article published 6 March 2025 (article:published_time): community health education, child nutrition and maternal care; About ADRA identifies the Seventh-day Adventist humanitarian connection. This is dated programme background, not verified 2026 coverage."
+            }
+          ]
         }
       ],
       "recent": {
         "status": "none-found",
         "note": "The sources reviewed provide 2026 annual church-condition reporting but no dated country-specific event within the 90-day window."
+      },
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
       },
       "reviewedOn": "2026-12-10"
     },
@@ -189,8 +315,14 @@
       "context": {
         "summary": "Sana'a is Yemen's largest UN-defined urban centre, estimated at 4.02 million residents in 2025. UNESCO describes its Old City as a historic settlement with distinctive architecture. National religious measures shown here are country context and no vulnerable congregation locations are disclosed.",
         "sources": [
-          { "sourceId": "un-wup-f21-r37-38", "locator": "Sheet \"Data\", ISO3 YEM, Sana'a row, 2025 population column" },
-          { "sourceId": "yemen-unesco-old-city-sanaa", "locator": "Property overview; Old City architecture and urban form" }
+          {
+            "sourceId": "un-wup-f21-r37-38",
+            "locator": "Sheet \"Data\", ISO3 YEM, Sana'a row, 2025 population column"
+          },
+          {
+            "sourceId": "yemen-unesco-old-city-sanaa",
+            "locator": "Property overview; Old City architecture and urban form"
+          }
         ]
       },
       "measures": [
@@ -207,7 +339,12 @@
           "geography": "Country context: Yemen (national)",
           "scope": "country-context",
           "year": 2020,
-          "sources": [{ "sourceId": "pew-religion-composition-2020-r37-38", "locator": "Country table, Yemen (2020), Christians column (<0.1%)" }],
+          "sources": [
+            {
+              "sourceId": "pew-religion-composition-2020-r37-38",
+              "locator": "Country table, Yemen (2020), Christians column (<0.1%)"
+            }
+          ],
           "uncertainty": "Rounded national threshold; no city-level count inferred.",
           "note": null,
           "derivation": null
@@ -224,8 +361,14 @@
           "eventDate": null,
           "referenceYear": 2025,
           "sources": [
-            { "sourceId": "un-wup-f21-r37-38", "locator": "Sheet \"Data\", ISO3 YEM, Sana'a row, 2025 population column" },
-            { "sourceId": "yemen-unesco-old-city-sanaa", "locator": "Property overview and listed historic area" }
+            {
+              "sourceId": "un-wup-f21-r37-38",
+              "locator": "Sheet \"Data\", ISO3 YEM, Sana'a row, 2025 population column"
+            },
+            {
+              "sourceId": "yemen-unesco-old-city-sanaa",
+              "locator": "Property overview and listed historic area"
+            }
           ]
         },
         {
@@ -237,7 +380,12 @@
           "scope": "place",
           "eventDate": null,
           "referenceYear": null,
-          "sources": [{ "sourceId": "yemen-unesco-old-city-sanaa", "locator": "Property description and architectural significance" }]
+          "sources": [
+            {
+              "sourceId": "yemen-unesco-old-city-sanaa",
+              "locator": "Property description and architectural significance"
+            }
+          ]
         },
         {
           "id": "sanaa-freedom-1",
@@ -248,37 +396,69 @@
           "scope": "country-context",
           "eventDate": null,
           "referenceYear": 2026,
-          "sources": [{ "sourceId": "yemen-opendoors-wwl-2026", "locator": "Persecution description; conversion, proselytizing and registration" }]
+          "sources": [
+            {
+              "sourceId": "yemen-opendoors-wwl-2026",
+              "locator": "Persecution description; conversion, proselytizing and registration"
+            }
+          ]
         },
         {
           "id": "sanaa-church-1",
           "category": "church",
-          "title": "The national church is small and not publicly counted",
-          "summary": "Pew's national model reports less than 0.1% Christian, while Open Doors describes a small, secretive indigenous church without a precise public count. Neither source identifies a Sana'a city percentage.",
-          "prayerFocus": "Pray for safety and dignity for people of every faith in Sana'a.",
+          "title": "Pastoral support without exposure",
+          "summary": "Open Doors describes supporting training for pastors and believers in Yemen. This is a national, attributed account, not a description of any Sana'a congregation.",
+          "prayerFocus": "Pray for sound teaching, patient mentoring and pastoral care that protects people's privacy and freedom rather than exposing them to unwanted attention.",
           "scope": "country-context",
           "eventDate": null,
-          "referenceYear": 2020,
+          "referenceYear": null,
           "sources": [
-            { "sourceId": "pew-religion-composition-2020-r37-38", "locator": "Country table, Yemen (2020), Christians column (<0.1%)" },
-            { "sourceId": "yemen-opendoors-wwl-2026", "locator": "Christian population and underground-church description" }
+            {
+              "sourceId": "pg-20261215-r21-40-ye-od",
+              "locator": "Undated page linked to 2026 dossier: What has changed this year? and What does Open Doors do to help Christians in Yemen? Only broad attributed support/gathering constraints retained; no testimony, hidden groups, counts, regional clues or copied prayer."
+            }
           ]
         },
         {
           "id": "sanaa-church-2",
           "category": "church",
-          "title": "No local congregation details are published",
-          "summary": "The reviewed sources describe national restrictions and risks but do not publish safe, verifiable details about Christian congregations in Sana'a. No exact church locations or city-level evangelical estimate is inferred.",
-          "prayerFocus": "Pray for confidential, safe support for vulnerable people without exposing them.",
+          "title": "Fellowship under severe constraints",
+          "summary": "Open Doors reports serious constraints on Christian gathering in Yemen. This is an attributed national account, not a verified description of any Sana'a congregation.",
+          "prayerFocus": "Pray for Christians who experience isolation to receive safe encouragement and wise support, and for freedom of conscience and peace for every community.",
           "scope": "country-context",
           "eventDate": null,
-          "referenceYear": 2026,
-          "sources": [{ "sourceId": "yemen-opendoors-wwl-2026", "locator": "National profile; security limits and absence of public church information" }]
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-ye-od",
+              "locator": "Undated page linked to 2026 dossier: What has changed this year? and What does Open Doors do to help Christians in Yemen? Only broad attributed support/gathering constraints retained; no testimony, hidden groups, counts, regional clues or copied prayer."
+            }
+          ]
+        },
+        {
+          "id": "sanaa-church-3",
+          "category": "church",
+          "title": "Health care as neighbourly service",
+          "summary": "ADRA's 2025 regional account describes health work in Yemen including community health education, child nutrition and maternal care. ADRA is the Seventh-day Adventist Church's humanitarian agency.",
+          "prayerFocus": "Pray for Yemeni health workers and aid partners to provide skilled, impartial care, with assistance never made conditional on religious participation.",
+          "scope": "country-context",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-ye-adra",
+              "locator": "Arabic article published 6 March 2025 (article:published_time): community health education, child nutrition and maternal care; About ADRA identifies the Seventh-day Adventist humanitarian connection. This is dated programme background, not verified 2026 coverage."
+            }
+          ]
         }
       ],
       "recent": {
         "status": "none-found",
         "note": "No dated Sana'a-specific church or religious-freedom report within 90 days was verified; national conditions are shown without vulnerable-location details."
+      },
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates. No current Sana'a congregation, ministry location or local programme reach is established."
       },
       "reviewedOn": "2026-12-10"
     },
@@ -287,9 +467,18 @@
       "context": {
         "summary": "Canada ranks 38th in the UN's 2025 mid-year population ranking, with Toronto its largest UN-defined urban centre. Statistics Canada's 2021 census found 53.3% Christian and 34.6% with no religion; the census reports affiliations, not worship frequency or a dedicated evangelical category.",
         "sources": [
-          { "sourceId": "un-wup-f01-r37-38", "locator": "Sheet \"Total\", Canada, 2025 column; country rank 38" },
-          { "sourceId": "un-wup-f21-r37-38", "locator": "Sheet \"Data\", ISO3 CAN, Toronto row, 2025 column" },
-          { "sourceId": "canada-statcan-religion-2021", "locator": "2021 Census national results; Christian and no-religion shares" }
+          {
+            "sourceId": "un-wup-f01-r37-38",
+            "locator": "Sheet \"Total\", Canada, 2025 column; country rank 38"
+          },
+          {
+            "sourceId": "un-wup-f21-r37-38",
+            "locator": "Sheet \"Data\", ISO3 CAN, Toronto row, 2025 column"
+          },
+          {
+            "sourceId": "canada-statcan-religion-2021",
+            "locator": "2021 Census national results; Christian and no-religion shares"
+          }
         ]
       },
       "measures": [
@@ -306,7 +495,12 @@
           "geography": "Canada (national)",
           "scope": "place",
           "year": 2021,
-          "sources": [{ "sourceId": "canada-statcan-religion-2021", "locator": "2021 Census religious diversity results; Canada total, Christian share" }],
+          "sources": [
+            {
+              "sourceId": "canada-statcan-religion-2021",
+              "locator": "2021 Census religious diversity results; Canada total, Christian share"
+            }
+          ],
           "uncertainty": "Census self-identification; not a measure of practice or personal belief intensity.",
           "note": null,
           "derivation": null
@@ -340,7 +534,12 @@
           "scope": "place",
           "eventDate": null,
           "referenceYear": 2025,
-          "sources": [{ "sourceId": "un-wup-f21-r37-38", "locator": "Sheet \"Data\", ISO3 CAN, Toronto and Montreal rows, 2025 population column" }]
+          "sources": [
+            {
+              "sourceId": "un-wup-f21-r37-38",
+              "locator": "Sheet \"Data\", ISO3 CAN, Toronto and Montreal rows, 2025 population column"
+            }
+          ]
         },
         {
           "id": "canada-society-1",
@@ -351,7 +550,12 @@
           "scope": "place",
           "eventDate": null,
           "referenceYear": 2021,
-          "sources": [{ "sourceId": "canada-statcan-religion-2021", "locator": "2021 Census national results; religion distribution and category list" }]
+          "sources": [
+            {
+              "sourceId": "canada-statcan-religion-2021",
+              "locator": "2021 Census national results; religion distribution and category list"
+            }
+          ]
         },
         {
           "id": "canada-freedom-1",
@@ -362,34 +566,69 @@
           "scope": "place",
           "eventDate": null,
           "referenceYear": null,
-          "sources": [{ "sourceId": "canada-charter-freedom-religion", "locator": "Canadian Charter of Rights and Freedoms, section 2(a)" }]
+          "sources": [
+            {
+              "sourceId": "canada-charter-freedom-religion",
+              "locator": "Canadian Charter of Rights and Freedoms, section 2(a)"
+            }
+          ]
         },
         {
           "id": "canada-church-1",
           "category": "church",
-          "title": "Christian affiliation remains the largest census category",
-          "summary": "The 2021 census reports Christian affiliation for 53.3% of Canada's population, with Catholics, Anglicans, Baptists, Orthodox, Pentecostal and other categories listed separately. It does not measure attendance or congregational vitality.",
-          "prayerFocus": "Pray for churches to care for their neighbours and to welcome people across generations.",
+          "title": "Theology for varied callings",
+          "summary": "Toronto's Tyndale Seminary describes theological and ministry preparation with full-time, part-time, online and intensive options connecting study with life in faith communities.",
+          "prayerFocus": "Pray for students with varied work, family and accessibility needs, and for mentors who connect serious theology with compassionate pastoral practice.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2021,
-          "sources": [{ "sourceId": "canada-statcan-religion-2021", "locator": "2021 Census, Christian denominations and national affiliation share" }]
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-ca-tyndale",
+              "locator": "Undated seminary description: theological foundations, practice within faith communities, full/part-time, online and intensive options; Toronto identity and accessibility support."
+            }
+          ]
         },
         {
           "id": "canada-church-2",
           "category": "church",
-          "title": "No evangelical total is inferred from denominations",
-          "summary": "Statistics Canada's census categories include Baptist and Pentecostal affiliations, but the census does not label these groups collectively as evangelical. Combining selected denominations would impose an external definition and risk double counting.",
-          "prayerFocus": "Pray for churches and researchers to describe different traditions accurately.",
+          "title": "Reading the Bible together",
+          "summary": "Canadian Bible Society's Bible Course offers small groups guided sessions, daily reading and practical application, with support materials for hosts and newer Bible readers.",
+          "prayerFocus": "Pray for churches to welcome questions, support thoughtful group leaders and connect shared reading with patient, everyday discipleship.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2021,
-          "sources": [{ "sourceId": "canada-statcan-religion-2021", "locator": "2021 Census religion categories; denominational distinctions" }]
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-ca-course",
+              "locator": "Undated eight-session small-group description, daily reading and application resources, host notes and FAQs. Guidebook/account required for full digital hub; not described as wholly free."
+            }
+          ]
+        },
+        {
+          "id": "canada-church-3",
+          "category": "church",
+          "title": "Care alongside hunger and homelessness",
+          "summary": "Scott Mission describes practical, emotional and spiritual support in Toronto and the GTA, including food, shelter, counselling and children-and-youth programmes.",
+          "prayerFocus": "Pray for donors, church partners and frontline workers to offer sustained, non-coercive care and relationships that honour each neighbour's dignity.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-ca-scott",
+              "locator": "Undated home opening and service panels: Toronto/GTA practical, emotional and spiritual support; food, clothing, shelter, counselling and children/youth services. Service totals and personal stories excluded."
+            }
+          ]
         }
       ],
       "recent": {
         "status": "none-found",
         "note": "No Canada-specific church or religious-freedom development dated within 90 days was verified in the sources reviewed."
+      },
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
       },
       "reviewedOn": "2026-12-10"
     },
@@ -398,8 +637,14 @@
       "context": {
         "summary": "Toronto is Canada's largest UN-defined urban centre, estimated at 5.49 million residents in 2025, on the northwestern shore of Lake Ontario. Canada's census religion figures shown here are national context, not a Toronto estimate.",
         "sources": [
-          { "sourceId": "un-wup-f21-r37-38", "locator": "Sheet \"Data\", ISO3 CAN, Toronto row, 2025 population column" },
-          { "sourceId": "toronto-britannica", "locator": "Overview; location on Lake Ontario" }
+          {
+            "sourceId": "un-wup-f21-r37-38",
+            "locator": "Sheet \"Data\", ISO3 CAN, Toronto row, 2025 population column"
+          },
+          {
+            "sourceId": "toronto-britannica",
+            "locator": "Overview; location on Lake Ontario"
+          }
         ]
       },
       "measures": [
@@ -416,7 +661,12 @@
           "geography": "Country context: Canada (national)",
           "scope": "country-context",
           "year": 2021,
-          "sources": [{ "sourceId": "canada-statcan-religion-2021", "locator": "2021 Census national results; Christian share and denominator" }],
+          "sources": [
+            {
+              "sourceId": "canada-statcan-religion-2021",
+              "locator": "2021 Census national results; Christian share and denominator"
+            }
+          ],
           "uncertainty": "National census affiliation; no city-level share inferred.",
           "note": null,
           "derivation": null
@@ -433,8 +683,14 @@
           "eventDate": null,
           "referenceYear": 2025,
           "sources": [
-            { "sourceId": "un-wup-f21-r37-38", "locator": "Sheet \"Data\", ISO3 CAN, Toronto row, 2025 population column" },
-            { "sourceId": "toronto-britannica", "locator": "Overview; location on the northwestern shore of Lake Ontario" }
+            {
+              "sourceId": "un-wup-f21-r37-38",
+              "locator": "Sheet \"Data\", ISO3 CAN, Toronto row, 2025 population column"
+            },
+            {
+              "sourceId": "toronto-britannica",
+              "locator": "Overview; location on the northwestern shore of Lake Ontario"
+            }
           ]
         },
         {
@@ -446,7 +702,12 @@
           "scope": "place",
           "eventDate": null,
           "referenceYear": 2021,
-          "sources": [{ "sourceId": "canada-statcan-religion-2021", "locator": "Ethnocultural and religious diversity tables; geographic coverage options" }]
+          "sources": [
+            {
+              "sourceId": "canada-statcan-religion-2021",
+              "locator": "Ethnocultural and religious diversity tables; geographic coverage options"
+            }
+          ]
         },
         {
           "id": "toronto-freedom-1",
@@ -457,34 +718,69 @@
           "scope": "country-context",
           "eventDate": null,
           "referenceYear": null,
-          "sources": [{ "sourceId": "canada-charter-freedom-religion", "locator": "Canadian Charter of Rights and Freedoms, section 2(a)" }]
+          "sources": [
+            {
+              "sourceId": "canada-charter-freedom-religion",
+              "locator": "Canadian Charter of Rights and Freedoms, section 2(a)"
+            }
+          ]
         },
         {
           "id": "toronto-church-1",
           "category": "church",
-          "title": "National Christian figures are not Toronto figures",
-          "summary": "The 2021 census found 53.3% Christian nationally, but Toronto has a distinct population and is separately tabulated. No Toronto-level religious share is inferred from the Canada total.",
-          "prayerFocus": "Pray for local congregations to listen to their own communities and serve well.",
-          "scope": "country-context",
+          "title": "Theology for varied callings",
+          "summary": "Toronto's Tyndale Seminary describes theological and ministry preparation with full-time, part-time, online and intensive options connecting study with life in faith communities.",
+          "prayerFocus": "Pray for students with varied work, family and accessibility needs, and for mentors who connect serious theology with compassionate pastoral practice.",
+          "scope": "place",
           "eventDate": null,
-          "referenceYear": 2021,
-          "sources": [{ "sourceId": "canada-statcan-religion-2021", "locator": "National Christian share and census geographic coverage" }]
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-ca-tyndale",
+              "locator": "Undated seminary description: theological foundations, practice within faith communities, full/part-time, online and intensive options; Toronto identity and accessibility support."
+            }
+          ]
         },
         {
           "id": "toronto-church-2",
           "category": "church",
-          "title": "Census categories do not provide an evangelical city count",
-          "summary": "The Canadian census lists multiple Christian traditions but does not define an evangelical category. No city-level evangelical share for Toronto is derived from Baptist, Pentecostal or other denominational rows.",
-          "prayerFocus": "Pray for accurate local research and for churches to welcome people without assumptions.",
+          "title": "Reading the Bible together",
+          "summary": "Canadian Bible Society's Bible Course offers small groups guided sessions, daily reading and practical application, with support materials for hosts and newer Bible readers.",
+          "prayerFocus": "Pray for churches to welcome questions, support thoughtful group leaders and connect shared reading with patient, everyday discipleship.",
           "scope": "country-context",
           "eventDate": null,
-          "referenceYear": 2021,
-          "sources": [{ "sourceId": "canada-statcan-religion-2021", "locator": "2021 Census denomination categories; no evangelical total" }]
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-ca-course",
+              "locator": "Undated eight-session small-group description, daily reading and application resources, host notes and FAQs. Guidebook/account required for full digital hub; not described as wholly free."
+            }
+          ]
+        },
+        {
+          "id": "toronto-church-3",
+          "category": "church",
+          "title": "Care alongside hunger and homelessness",
+          "summary": "Scott Mission describes practical, emotional and spiritual support in Toronto and the GTA, including food, shelter, counselling and children-and-youth programmes.",
+          "prayerFocus": "Pray for donors, church partners and frontline workers to offer sustained, non-coercive care and relationships that honour each neighbour's dignity.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-ca-scott",
+              "locator": "Undated home opening and service panels: Toronto/GTA practical, emotional and spiritual support; food, clothing, shelter, counselling and children/youth services. Service totals and personal stories excluded."
+            }
+          ]
         }
       ],
       "recent": {
         "status": "none-found",
         "note": "No Toronto-specific church or religious-freedom development dated within 90 days was verified in the sources reviewed."
+      },
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
       },
       "reviewedOn": "2026-12-10"
     }

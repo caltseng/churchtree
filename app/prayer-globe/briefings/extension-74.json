@@ -36,22 +36,6 @@
       "kind": "church-or-ministry"
     },
     {
-      "id": "zimbabwe-constitution-2013-text",
-      "title": "Constitution of Zimbabwe Amendment (No. 20) Act, 2013",
-      "publisher": "Republic of Zimbabwe, via WIPO Lex",
-      "url": "https://www.wipo.int/wipolex/en/text/500640",
-      "published": null,
-      "kind": "reference"
-    },
-    {
-      "id": "zimbabwe-catholic-commission-report-bibliography-1997",
-      "title": "Breaking the Silence: Building True Peace",
-      "publisher": "Google Books bibliographic catalogue",
-      "url": "https://books.google.com/books/about/Breaking_the_Silence.html?id=nmzWQwAACAAJ",
-      "published": null,
-      "kind": "reference"
-    },
-    {
       "id": "harare-ngz-history",
       "title": "The National Gallery of Zimbabwe",
       "publisher": "National Gallery of Zimbabwe",
@@ -68,17 +52,40 @@
       "kind": "reference"
     },
     {
-      "id": "zimbabwe-springer-council-history",
-      "title": "The Zimbabwe Council of Churches and the Prophetic Mission of the Church",
-      "publisher": "Springer Nature",
-      "url": "https://link.springer.com/chapter/10.1007/978-3-030-41603-4_13",
-      "published": "2020",
-      "kind": "academic"
+      "id": "zimbabwe-efz-ministry-research",
+      "title": "Who We Are",
+      "publisher": "Evangelical Fellowship of Zimbabwe",
+      "url": "https://efzimbabwe.org/who-we-are/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
+    },
+    {
+      "id": "zimbabwe-deaf-led-fellowship-2024-research",
+      "title": "Deaf Church, Zimbabwe Deaf Fellowship, Launched by Bible Society and Partners",
+      "publisher": "United Bible Societies; contribution by the Bible Society of Zimbabwe",
+      "url": "https://unitedbiblesocieties.org/deaf-church-zimbabwe-deaf-fellowship-launched-by-bible-society-and-partners/",
+      "published": "2024-08-26",
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
+    },
+    {
+      "id": "zimbabwe-harare-sign-review-2025-research",
+      "title": "Bible society of Zimbabwe holds sign language community review workshop",
+      "publisher": "The Blast",
+      "url": "https://theblast.co.zw/2025/03/29/bible-society-of-zimbabwe-holds-sign-language-community-review-workshop/",
+      "published": "2025-03-29",
+      "kind": "news",
+      "accessedOn": "2026-12-15"
     }
   ],
   "profiles": [
     {
       "placeId": "zimbabwe",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      },
       "context": {
         "summary": "The UN estimates about 16.95 million people in Zimbabwe in mid-2025. Harare is its largest urban centre.",
         "sources": [
@@ -191,30 +198,44 @@
         {
           "id": "zimbabwe-efz-formation-1962",
           "category": "church",
-          "title": "The Evangelical Fellowship of Zimbabwe traces its beginnings to 1962",
-          "summary": "The fellowship records that a group of church leaders came together to form the predecessor of today's national organization.",
-          "prayerFocus": "Pray for churches to work together in serving their neighbours.",
+          "title": "An evangelical fellowship links leadership and service",
+          "summary": "EFZ's undated account describes equipping church leaders, joint ministry and care for vulnerable communities, with integrity and nonpartisanship among its stated approaches. Its membership claims are not treated as population statistics.",
+          "prayerFocus": "EFZ member churches to put integrity and cooperation into practice, share leadership learning and sustain compassionate service without party-political favouritism.",
           "scope": "place",
-          "referenceYear": 1962,
           "sources": [
             {
-              "sourceId": "zimbabwe-evangelical-fellowship-history",
-              "locator": "Background, first paragraph"
+              "sourceId": "zimbabwe-efz-ministry-research",
+              "locator": "Background, second paragraph; Values; Strategic Approaches including Integrity in stewardship and Non-partisan in politics"
             }
           ]
         },
         {
           "id": "zimbabwe-religious-freedom-2013-text",
           "category": "church",
-          "title": "Zimbabwe's 2013 constitutional text protects freedom of conscience",
-          "summary": "Section 60 protects freedom of religion and the freedom to practise it individually or with others. This describes the text enacted in 2013, not the enforcement of those protections.",
-          "prayerFocus": "Pray for freedom of conscience and mutual respect among people of different faiths.",
+          "title": "Deaf-led fellowship was launched in 2024",
+          "summary": "A Bible Society of Zimbabwe contribution published by UBS reports the May 2024 launch of Zimbabwe Deaf Fellowship, with Deaf leadership and signed Bible stories. This is a dated ministry account, not a current national inventory.",
+          "prayerFocus": "Deaf Christians to have meaningful leadership opportunities and Scripture teaching in their own language, with hearing churches learning from their gifts rather than speaking for them.",
           "scope": "place",
-          "referenceYear": 2013,
+          "referenceYear": 2024,
           "sources": [
             {
-              "sourceId": "zimbabwe-constitution-2013-text",
-              "locator": "Schedule, Constitution of Zimbabwe, section 60(1)(a)–(b), Freedom of conscience"
+              "sourceId": "zimbabwe-deaf-led-fellowship-2024-research",
+              "locator": "Opening launch paragraph; Deaf translators' presentation; paragraph on equipping and empowering Deaf leaders"
+            }
+          ]
+        },
+        {
+          "id": "zimbabwe-church-priority-2026",
+          "category": "church",
+          "title": "Harare review invited Deaf communities to test translation drafts",
+          "summary": "The Blast reported a March 2025 Harare workshop where Deaf representatives reviewed Bible-story translation drafts and suggested clearer signs. The report did not announce a completed sign-language Bible.",
+          "prayerFocus": "Translation teams and Deaf reviewers to keep clarity, natural signing and community feedback central, with churches making room for the resulting teaching resources.",
+          "scope": "place",
+          "referenceYear": 2025,
+          "sources": [
+            {
+              "sourceId": "zimbabwe-harare-sign-review-2025-research",
+              "locator": "Opening paragraphs on 27 March Harare workshop; quoted explanation of community review and Bible-story stage"
             }
           ]
         }
@@ -223,6 +244,10 @@
     },
     {
       "placeId": "harare",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      },
       "context": {
         "summary": "The UN estimates about 2.12 million people in Harare's mid-2025 urban centre. Bulawayo is the next-largest Zimbabwean centre in the same list.",
         "sources": [
@@ -302,29 +327,44 @@
         {
           "id": "harare-zcc-history-context",
           "category": "church",
-          "title": "A history of the Zimbabwe Council of Churches examines its colonial-era public role",
-          "summary": "The chapter's public abstract describes how the national council challenged the colonial government and took the side of people facing poverty and oppression. It is not a measure of affiliation in Harare.",
-          "prayerFocus": "Pray for cooperation across church traditions and for people who are often overlooked.",
-          "scope": "country-context",
+          "title": "Harare review invited Deaf communities to test translation drafts",
+          "summary": "The Blast reported a March 2025 Harare workshop where Deaf representatives reviewed Bible-story translation drafts and suggested clearer signs. The report did not announce a completed sign-language Bible.",
+          "prayerFocus": "Translation teams and Deaf reviewers to keep clarity, natural signing and community feedback central, with churches making room for the resulting teaching resources.",
+          "scope": "place",
+          "referenceYear": 2025,
           "sources": [
             {
-              "sourceId": "zimbabwe-springer-council-history",
-              "locator": "Public abstract, opening sentences on the council during the colonial period"
+              "sourceId": "zimbabwe-harare-sign-review-2025-research",
+              "locator": "Opening paragraphs on 27 March Harare workshop; quoted explanation of community review and Bible-story stage"
             }
           ]
         },
         {
           "id": "harare-catholic-commission-report-context",
           "category": "church",
-          "title": "A Catholic commission helped document Zimbabwe's 1980s disturbances",
-          "summary": "The 1997 catalogue record identifies the Catholic Commission for Justice and Peace in Zimbabwe and the Legal Resources Foundation as contributors to a report about Matabeleland and the Midlands. This is national historical context, not an account of events in Harare.",
-          "prayerFocus": "Pray for people documenting harm and supporting communities seeking justice and reconciliation.",
+          "title": "Deaf-led fellowship was launched in 2024",
+          "summary": "National context; this source does not establish city activity. A Bible Society of Zimbabwe contribution published by UBS reports the May 2024 launch of Zimbabwe Deaf Fellowship, with Deaf leadership and signed Bible stories. This is a dated ministry account, not a current national inventory.",
+          "prayerFocus": "Deaf Christians to have meaningful leadership opportunities and Scripture teaching in their own language, with hearing churches learning from their gifts rather than speaking for them.",
           "scope": "country-context",
-          "referenceYear": 1997,
+          "referenceYear": 2024,
           "sources": [
             {
-              "sourceId": "zimbabwe-catholic-commission-report-bibliography-1997",
-              "locator": "Bibliographic information: title, contributors and publication year"
+              "sourceId": "zimbabwe-deaf-led-fellowship-2024-research",
+              "locator": "Opening launch paragraph; Deaf translators' presentation; paragraph on equipping and empowering Deaf leaders"
+            }
+          ]
+        },
+        {
+          "id": "harare-church-priority-2026",
+          "category": "church",
+          "title": "An evangelical fellowship links leadership and service",
+          "summary": "National context; this source does not establish city activity. EFZ's undated account describes equipping church leaders, joint ministry and care for vulnerable communities, with integrity and nonpartisanship among its stated approaches. Its membership claims are not treated as population statistics.",
+          "prayerFocus": "EFZ member churches to put integrity and cooperation into practice, share leadership learning and sustain compassionate service without party-political favouritism.",
+          "scope": "country-context",
+          "sources": [
+            {
+              "sourceId": "zimbabwe-efz-ministry-research",
+              "locator": "Background, second paragraph; Values; Strategic Approaches including Integrity in stewardship and Non-partisan in politics"
             }
           ]
         }

@@ -35,14 +35,6 @@
       "kind": "news"
     },
     {
-      "id": "taiwan-moj-constitution",
-      "title": "Constitution of the Republic of China",
-      "publisher": "Ministry of Justice, Laws & Regulations Database",
-      "url": "https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=A0000001",
-      "published": null,
-      "kind": "reference"
-    },
-    {
       "id": "taipei-city-government-overview",
       "title": "About Taipei City",
       "publisher": "Taipei City Government",
@@ -59,25 +51,35 @@
       "kind": "official-statistics"
     },
     {
-      "id": "taipei-mackay-ministry-of-education-history",
-      "title": "馬偕牧師的醫療傳教",
-      "publisher": "Taiwan Ministry of Education, Reading in Taiwanese and Hakka, issue 36",
-      "url": "https://language.moe.gov.tw/readminke/%E9%9B%BB%E5%AD%90%E5%A0%B1_%E9%96%B1%E8%AE%80%E9%96%A9%E5%AE%A2036%E6%9C%9F(%E9%96%A9).pdf",
+      "id": "taiwan-ces-formation-research",
+      "title": "學識：精深學習，認識神; 靈命與事奉，破碎與陶塑",
+      "publisher": "China Evangelical Graduate School of Theology",
+      "url": "https://www.ces.edu.tw/",
       "published": null,
-      "kind": "reference"
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
     },
     {
-      "id": "taiwan-presbyterian-archives-ncl-2020",
-      "title": "Introduction to the Archives of the Presbyterian Church in Taiwan",
-      "publisher": "Center for Chinese Studies, National Central Library",
-      "url": "https://ccsndb.ncl.edu.tw/nclccs/pdf/02_039_004_03_01.pdf",
-      "published": "2020",
-      "kind": "reference"
+      "id": "taiwan-tsl-translation-2026-research",
+      "title": "Bible Society in Taiwan Launches Full Sign Language Translation Project",
+      "publisher": "The Gospel Herald",
+      "url": "https://english.gospelherald.com/news/bible-society-in-taiwan-launches-full-sign-language-translation-project",
+      "published": "2026-07-28",
+      "kind": "news",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://english.gospelherald.com/term-of-use",
+        "basis": "Original attributed factual synthesis with a direct source link; no publisher prose, translated passages, resources or images reproduced. Copyright remains with the publisher; no open licence or republication permission is asserted."
+      }
     }
   ],
   "profiles": [
     {
       "placeId": "taiwan",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      },
       "context": {
         "summary": "The UN estimates about 23.11 million residents in its mid-2025 Taiwan entry and lists Taipei as the largest urban centre for that entry. This profile follows that statistical grouping.",
         "sources": [
@@ -182,29 +184,44 @@
         {
           "id": "taiwan-presbyterian-assembly-1951",
           "category": "church",
-          "title": "The Presbyterian Church in Taiwan established its General Assembly in 1951",
-          "summary": "A 2020 article by the denomination's archivist dates the founding of its General Assembly to 1951. That date is about one church's governance, not all Christians in Taiwan.",
-          "prayerFocus": "Pray for churches across different regions to share what they learn and support one another.",
+          "title": "A seminary links biblical interpretation with pastoral practice",
+          "summary": "China Evangelical Graduate School of Theology's undated programme description connects biblical interpretation with church placements and spiritual formation. This is one institution's training model, not a national assessment of pastors.",
+          "prayerFocus": "Patient mentors and teachable students in this training model; biblical learning that becomes careful preaching, humble leadership and attentive pastoral care.",
           "scope": "place",
-          "referenceYear": 1951,
           "sources": [
             {
-              "sourceId": "taiwan-presbyterian-archives-ncl-2020",
-              "locator": "Printed p. 27 (PDF p. 1), §1, 1951 General Assembly"
+              "sourceId": "taiwan-ces-formation-research",
+              "locator": "Homepage sections 學識：精深學習，認識神 and 靈命與事奉，破碎與陶塑; church placements and balanced spiritual, academic and ministry formation"
             }
           ]
         },
         {
           "id": "taiwan-constitutional-religious-freedom",
           "category": "church",
-          "title": "Taiwan's published constitutional text protects religious belief",
-          "summary": "Articles 7 and 13 provide for equality before the law regardless of religion and protect freedom of religious belief. These are legal principles, not measures of affiliation or current practice.",
-          "prayerFocus": "Pray for respect and equal treatment for neighbours of every faith.",
+          "title": "Taiwan Sign Language Scripture work moved beyond story videos",
+          "summary": "The Gospel Herald reported in July 2026 that the Bible Society in Taiwan had begun chapter-by-chapter Taiwan Sign Language translation after producing Bible-story videos. The report does not establish a completed sign-language Bible.",
+          "prayerFocus": "Deaf participants to shape understandable translations; patient theological review and church teaching that treats Taiwan Sign Language as a language, not a word-for-word substitute for Chinese.",
           "scope": "place",
+          "referenceYear": 2026,
           "sources": [
             {
-              "sourceId": "taiwan-moj-constitution",
-              "locator": "Chapter II, Articles 7 and 13"
+              "sourceId": "taiwan-tsl-translation-2026-research",
+              "locator": "Opening six paragraphs; story videos, chapter-by-chapter project and Taiwan Sign Language grammar and cultural idioms"
+            }
+          ]
+        },
+        {
+          "id": "taiwan-church-priority-2026",
+          "category": "church",
+          "title": "Scripture videos offer online and offline access",
+          "summary": "The same July 2026 report describes the society's story videos on USB drives and YouTube for churches and families. It also notes the society's work in Hokkien, Hakka and Indigenous languages.",
+          "prayerFocus": "Churches and families to make thoughtful use of signed and mother-tongue resources, with patient discussion rather than assuming that distributing a video produces understanding.",
+          "scope": "place",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "taiwan-tsl-translation-2026-research",
+              "locator": "Paragraph on the team established in 2024 and distribution on USB/YouTube; paragraph beginning Building on the momentum, listing mother-tongue translations"
             }
           ]
         }
@@ -213,6 +230,10 @@
     },
     {
       "placeId": "taipei",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      },
       "context": {
         "summary": "The UN estimates about 9.14 million residents in the Taipei urban centre in mid-2025. The Taipei City government describes a municipality with different boundaries from that urban centre.",
         "sources": [
@@ -295,30 +316,44 @@
         {
           "id": "taipei-mackay-hospital-funding-1911",
           "category": "church",
-          "title": "A medical mission's Taipei hospital received funding in 1911",
-          "summary": "An Education Ministry reading text traces Mackay Memorial Hospital to earlier medical work in Tamsui. It records that the Canadian church allocated funds in 1911 for a hospital in Taipei.",
-          "prayerFocus": "Pray for healthcare workers and for patients to receive compassionate care.",
-          "scope": "place",
-          "referenceYear": 1911,
+          "title": "A seminary links biblical interpretation with pastoral practice",
+          "summary": "National context; this source does not establish city activity. China Evangelical Graduate School of Theology's undated programme description connects biblical interpretation with church placements and spiritual formation. This is one institution's training model, not a national assessment of pastors.",
+          "prayerFocus": "Patient mentors and teachable students in this training model; biblical learning that becomes careful preaching, humble leadership and attentive pastoral care.",
+          "scope": "country-context",
           "sources": [
             {
-              "sourceId": "taipei-mackay-ministry-of-education-history",
-              "locator": "PDF p. 1, final historical paragraph before the vocabulary section"
+              "sourceId": "taiwan-ces-formation-research",
+              "locator": "Homepage sections 學識：精深學習，認識神 and 靈命與事奉，破碎與陶塑; church placements and balanced spiritual, academic and ministry formation"
             }
           ]
         },
         {
           "id": "taipei-presbyterian-minutes-archive",
           "category": "church",
-          "title": "A Presbyterian archive preserves meeting records from Taipei",
-          "summary": "An overview of the church archive lists Taipei among the regional bodies whose meeting minutes it preserves. This describes historical records, not the size or present-day membership of the church in Taipei.",
-          "prayerFocus": "Pray for people caring for archives and sharing the history of local churches.",
-          "scope": "place",
-          "referenceYear": 2020,
+          "title": "Taiwan Sign Language Scripture work moved beyond story videos",
+          "summary": "National context; this source does not establish city activity. The Gospel Herald reported in July 2026 that the Bible Society in Taiwan had begun chapter-by-chapter Taiwan Sign Language translation after producing Bible-story videos. The report does not establish a completed sign-language Bible.",
+          "prayerFocus": "Deaf participants to shape understandable translations; patient theological review and church teaching that treats Taiwan Sign Language as a language, not a word-for-word substitute for Chinese.",
+          "scope": "country-context",
+          "referenceYear": 2026,
           "sources": [
             {
-              "sourceId": "taiwan-presbyterian-archives-ncl-2020",
-              "locator": "Printed p. 30 (PDF p. 4), §6, entry 5 on regional meeting minutes"
+              "sourceId": "taiwan-tsl-translation-2026-research",
+              "locator": "Opening six paragraphs; story videos, chapter-by-chapter project and Taiwan Sign Language grammar and cultural idioms"
+            }
+          ]
+        },
+        {
+          "id": "taipei-church-priority-2026",
+          "category": "church",
+          "title": "Scripture videos offer online and offline access",
+          "summary": "National context; this source does not establish city activity. The same July 2026 report describes the society's story videos on USB drives and YouTube for churches and families. It also notes the society's work in Hokkien, Hakka and Indigenous languages.",
+          "prayerFocus": "Churches and families to make thoughtful use of signed and mother-tongue resources, with patient discussion rather than assuming that distributing a video produces understanding.",
+          "scope": "country-context",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "taiwan-tsl-translation-2026-research",
+              "locator": "Paragraph on the team established in 2024 and distribution on USB/YouTube; paragraph beginning Building on the momentum, listing mother-tongue translations"
             }
           ]
         }

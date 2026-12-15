@@ -61,12 +61,22 @@
       "kind": "reference"
     },
     {
-      "id": "damascus-john-of-damascus-biography",
-      "title": "John of Damascus, volume 15",
-      "publisher": "Encyclopaedia Britannica, 11th edition; transcribed by Wikisource",
-      "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/John_of_Damascus",
-      "published": "1911",
-      "kind": "reference"
+      "id": "r57-syria-teacher-formation",
+      "title": "Timothy’s Academy",
+      "publisher": "Bible Society in Syria",
+      "url": "https://biblesocietysyria.org/programmes/timothys-academy/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
+    },
+    {
+      "id": "r57-syria-childrens-reading-support",
+      "title": "A Journey with Salim",
+      "publisher": "Bible Society in Syria",
+      "url": "https://biblesocietysyria.org/programmes/journey-with-salim/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
     }
   ],
   "profiles": [
@@ -207,9 +217,41 @@
               "locator": "Event header and passage on Ökumene und Dialog im Alltag"
             }
           ]
+        },
+        {
+          "id": "syria-childrens-teacher-formation",
+          "category": "church",
+          "title": "Teacher formation connects faith and children's development",
+          "summary": "The Bible Society in Syria describes Timothy's Academy as formation for Sunday-school teachers and catechists, combining educational skills, relationships with children and spiritual leadership. Its undated programme page does not establish current cohorts, teaching sites or measured outcomes.",
+          "prayerFocus": "Pray for adults teaching children to combine careful biblical learning with patient relationships, good judgment and safeguarding.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "r57-syria-teacher-formation",
+              "locator": "Opening programme description and Child Raising, Education and Empowerment track descriptions"
+            }
+          ]
+        },
+        {
+          "id": "syria-reading-support-after-war",
+          "category": "church",
+          "title": "A reading-club design supports children affected by conflict",
+          "summary": "The Bible Society in Syria describes A Journey with Salim as a facilitated reading programme for children affected by war and disasters. Its story-based design addresses emotional and social resilience; the undated account is not clinical evidence of recovery or a current attendance report.",
+          "prayerFocus": "Pray for children carrying fear and loss to find steady, trustworthy care, and for facilitators to recognize both the value and the limits of story-based support.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "r57-syria-childrens-reading-support",
+              "locator": "Opening paragraphs, reading club for children affected by war/disaster; Hope story series and trained facilitators"
+            }
+          ]
         }
       ],
-      "reviewedOn": "2026-12-15"
+      "reviewedOn": "2026-12-15",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      }
     },
     {
       "placeId": "damascus",
@@ -295,14 +337,14 @@
         {
           "id": "damascus-john-christian-theology",
           "category": "church",
-          "title": "John of Damascus wrote about Christian sacred images in the eighth century",
-          "summary": "Theologian John of Damascus was born in the city around the end of the seventh century. He wrote in defence of sacred images around 730.",
-          "prayerFocus": "Pray for people studying the region's Christian history and for respectful dialogue among neighbours of different faiths.",
-          "scope": "place",
+          "title": "Country context: preparing children's Christian educators",
+          "summary": "The Bible Society in Syria describes training for Sunday-school teachers and catechists that joins educational, relational and spiritual formation. This undated national account does not verify a Damascus cohort or identify any participant or teaching site.",
+          "prayerFocus": "Pray for people helping children explore Christian faith to teach thoughtfully and create safe, caring relationships, without exposing children or helpers to harm.",
+          "scope": "country-context",
           "sources": [
             {
-              "sourceId": "damascus-john-of-damascus-biography",
-              "locator": "Opening paragraph, approximate birthplace and dates of birth and treatises"
+              "sourceId": "r57-syria-teacher-formation",
+              "locator": "Opening programme description and Child Raising, Education and Empowerment track descriptions"
             }
           ]
         },
@@ -320,9 +362,27 @@
               "locator": "Event header and section beginning Es ist eine weiter gefasste Frage"
             }
           ]
+        },
+        {
+          "id": "damascus-country-context-childrens-recovery",
+          "category": "church",
+          "title": "Country context: stories can support children after conflict",
+          "summary": "Syria's Bible Society describes a facilitated reading club built around a child character's story to support children affected by war or disaster. It does not establish a Damascus programme, current provision or measured mental-health benefits.",
+          "prayerFocus": "Pray for children in Damascus to receive dependable care after painful experiences, and for Christian helpers to work within their skills and seek specialist support when needed.",
+          "scope": "country-context",
+          "sources": [
+            {
+              "sourceId": "r57-syria-childrens-reading-support",
+              "locator": "Opening paragraphs, reading club for children affected by war/disaster; Hope story series and trained facilitators"
+            }
+          ]
         }
       ],
-      "reviewedOn": "2026-12-15"
+      "reviewedOn": "2026-12-15",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      }
     }
   ]
 }

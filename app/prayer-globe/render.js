@@ -185,7 +185,11 @@
           : '';
         const id = esc(sourceDetailId(place.id, source.id));
         const url = esc(source.url);
-        const date = source.published ? esc(model.formatDate(source.published)) : '';
+        const date = source.published
+          ? esc(model.formatDate(source.published))
+          : source.accessedOn
+            ? 'publication date not stated'
+            : '';
         if (/^Pew Research Center(?:$| \()/.test(source.publisher)) {
           return `<li${visibility}>&ldquo;${esc(source.title)}.&rdquo; Pew Research Center, Washington, D.C.${date ? ` (${date})` : ''} <a id="${id}" href="${url}">${url}</a>${license}</li>`;
         }
@@ -202,10 +206,18 @@
           )
           .join('');
         const visibility = sourceReferences.some((ref) => !ref.prayerOnly) ? '' : ' class="prayer-only"';
-        return `<li${visibility}><strong>${esc(source.title)}</strong><ul class="source-locators">${locators}</ul></li>`;
+        const access = source.accessedOn ? `<p>Accessed ${esc(model.formatDate(source.accessedOn))}.</p>` : '';
+        const reuse = source.reuse
+          ? `<p><a href="${esc(source.reuse.termsUrl)}">Reuse terms</a>: ${esc(source.reuse.basis)}</p>`
+          : '';
+        return `<li${visibility}><strong>${esc(source.title)}</strong>${access}${reuse}<ul class="source-locators">${locators}</ul></li>`;
       })
       .join('');
+    const christianResearch = profile.christianResearch
+      ? `<p class="profile-dates christian-research">Church context checked ${esc(model.formatDate(profile.christianResearch.researchedOn))}. ${esc(profile.christianResearch.note)}</p>`
+      : '';
     const church =
+      christianResearch +
       '<p class="caveat">Statistics use publisher-defined categories.</p>' +
       (profile.measures.length ? renderMeasures(profile.measures, sourceNumbers, place.id) : '') +
       (countryMeasures.length

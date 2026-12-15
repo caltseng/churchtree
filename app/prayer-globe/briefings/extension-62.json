@@ -44,22 +44,6 @@
       "license": "CC-BY-SA IGO 3.0"
     },
     {
-      "id": "malawi-wcc-council-history",
-      "title": "Malawi Council of Churches",
-      "publisher": "World Council of Churches",
-      "url": "https://www.oikoumene.org/organization/malawi-council-of-churches",
-      "published": null,
-      "kind": "church-or-ministry"
-    },
-    {
-      "id": "malawi-cham-background",
-      "title": "Who We Are",
-      "publisher": "Christian Health Association of Malawi",
-      "url": "https://cham.org.mw/whoWeAre",
-      "published": null,
-      "kind": "church-or-ministry"
-    },
-    {
       "id": "lilongwe-water-oversight-2026",
       "title": "Parliamentary Committee Visits Project Sites",
       "publisher": "Salima-Lilongwe Water Supply Company",
@@ -68,26 +52,40 @@
       "kind": "news"
     },
     {
-      "id": "malawi-cham-service-agreements-study",
-      "title": "The impact and cost-effectiveness of user fee exemption by contracting out essential health package services in Malawi",
-      "publisher": "BMJ Global Health, via PubMed Central",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6509600/",
-      "published": "2019-04-20",
-      "kind": "reference"
+      "id": "malawi-scom-ministry-research",
+      "title": "Student Christian Organisation of Malawi: our work",
+      "publisher": "Student Christian Organisation of Malawi",
+      "url": "https://scommalawi.org/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
     },
     {
-      "id": "malawi-catholic-pastoral-letter-study",
-      "title": "Dislocation and continuity: Marking the 30th anniversary of the Catholic Bishops’ pastoral letter Living Our Faith",
-      "publisher": "HTS Teologiese Studies / Theological Studies",
-      "url": "https://hts.org.za/index.php/hts/article/view/7058",
-      "published": "2022-05-10",
-      "kind": "academic",
-      "license": "CC BY 4.0"
+      "id": "malawi-bible-langa-2026-research",
+      "title": "60 Days in God’s Word: Bible Langa Campaign Closes with a Call to Keep Listening, Reading and Living the Scriptures",
+      "publisher": "Bible Society of Malawi",
+      "url": "https://biblesociety-malawi.org/60-days-in-gods-word-bible-langa-campaign-closes-with-a-call-to-keep-listening-reading-and-living-the-scriptures/",
+      "published": "2026-11-10",
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
+    },
+    {
+      "id": "malawi-chichewa-study-2026-research",
+      "title": "A Historic First: Chichewa Study Bible Project Reaches Major Milestone",
+      "publisher": "Bible Society of Malawi",
+      "url": "https://biblesociety-malawi.org/a-historic-first-chichewa-study-bible-project-reaches-major-milestone/",
+      "published": "2026-11-05",
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
     }
   ],
   "profiles": [
     {
       "placeId": "malawi",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      },
       "context": {
         "summary": "The UN estimates about 22.22 million residents in Malawi in mid-2025. Lilongwe narrowly ranks ahead of Blantyre among its urban centres in this revision.",
         "sources": [
@@ -189,30 +187,44 @@
         {
           "id": "malawi-council-of-churches-1942",
           "category": "church",
-          "title": "The Malawi Council of Churches traces its history to 1942",
-          "summary": "The World Council of Churches records that the council began as the Christian Council of Nyasaland in 1942 and took its present name in 1998.",
-          "prayerFocus": "Pray for churches to work together in ways that help communities today.",
+          "title": "Student ministry joins Bible study, witness and service",
+          "summary": "SCOM describes itself as a Malawian interdenominational student movement, linking discipleship and leadership training with fellowship and service. Its undated membership totals are not used here.",
+          "prayerFocus": "SCOM student leaders to grow in Scripture, model generous service to classmates and sustain Christian fellowship through the transition from school to work or further study.",
           "scope": "place",
-          "referenceYear": 1942,
           "sources": [
             {
-              "sourceId": "malawi-wcc-council-history",
-              "locator": "First paragraph, foundation and name changes"
+              "sourceId": "malawi-scom-ministry-research",
+              "locator": "SCOM introduction, five purpose statements and Our Work; evangelism, discipleship, training, leadership and counselling"
             }
           ]
         },
         {
           "id": "malawi-cham-founded-1966",
           "category": "church",
-          "title": "Churches formed a health and training association in 1966",
-          "summary": "The Christian Health Association of Malawi says it formed in 1966 to coordinate church-owned health facilities and training institutions. It is jointly owned by the national Catholic bishops’ conference and the Malawi Council of Churches.",
-          "prayerFocus": "Pray for health workers, trainees and patients, especially where access to care is limited.",
+          "title": "Chichewa study notes are still being developed",
+          "summary": "In November 2026 the Bible Society of Malawi reported draft notes for part of its Chichewa Old Testament Study Bible and continuing editorial and software training. This was progress toward publication, not a finished Study Bible.",
+          "prayerFocus": "Chichewa editors to work accurately and persevere through technical difficulties; pastors and families eventually to gain useful explanations without needing English study resources.",
           "scope": "place",
-          "referenceYear": 1966,
+          "referenceYear": 2026,
           "sources": [
             {
-              "sourceId": "malawi-cham-background",
-              "locator": "Background, establishment, remit and co-ownership"
+              "sourceId": "malawi-chichewa-study-2026-research",
+              "locator": "A Major Milestone Reached; Helping People Go Deeper into God’s Word; Overcoming Challenges Together; The Journey Continues"
+            }
+          ]
+        },
+        {
+          "id": "malawi-church-priority-2026",
+          "category": "church",
+          "title": "Bible Langa combined an app, audio, video and church discussion",
+          "summary": "The Bible Society of Malawi reported that its 60-day Bible Langa urban Scripture campaign ended with a finale in Lilongwe on 8 November 2026. It combined an app and audio and audio-visual devices with church-based discussion. The report does not list participating congregations or cities and leaves long-term effects as an open question.",
+          "prayerFocus": "Participating churches to retain daily Scripture discussion after the campaign, with Chichewa, Chitumbuka, Ellomwe, Tonga and Yao resources reaching people in formats they can use.",
+          "scope": "place",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "malawi-bible-langa-2026-research",
+              "locator": "Opening dateline and paragraphs; 60 Days, Three Ways of Experiencing Scripture; The Church at the Centre; A Celebration, But Not the End"
             }
           ]
         }
@@ -221,6 +233,10 @@
     },
     {
       "placeId": "lilongwe",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      },
       "context": {
         "summary": "The UN estimates about 961,000 residents in the Lilongwe urban centre in mid-2025. Malawi’s census uses a municipal boundary; the two figures should not be used to infer growth or decline.",
         "sources": [
@@ -306,29 +322,45 @@
         {
           "id": "lilongwe-cham-service-agreements-context",
           "category": "church",
-          "title": "Malawi used agreements with church health facilities to expand access",
-          "summary": "A 2019 study describes agreements that reimbursed participating Christian Health Association of Malawi facilities for selected services so patients would not pay fees for those services. The study is national context, not a measure of access in Lilongwe.",
-          "prayerFocus": "Pray for health workers, patients and people working to make care affordable.",
-          "scope": "country-context",
+          "title": "Bible Langa's urban campaign ended with a Lilongwe finale",
+          "summary": "The Bible Society of Malawi reported that its 60-day Bible Langa urban Scripture campaign ended with a finale in Lilongwe on 8 November 2026. It combined an app and audio and audio-visual devices with church-based discussion. The report does not list participating congregations or cities and leaves long-term effects as an open question.",
+          "prayerFocus": "Participating churches to retain daily Scripture discussion after the campaign, with Chichewa, Chitumbuka, Ellomwe, Tonga and Yao resources reaching people in formats they can use.",
+          "scope": "place",
+          "referenceYear": 2026,
           "sources": [
             {
-              "sourceId": "malawi-cham-service-agreements-study",
-              "locator": "Introduction, paragraphs on the start of service-level agreements and reimbursement for essential services"
+              "sourceId": "malawi-bible-langa-2026-research",
+              "locator": "Opening dateline and paragraphs; 60 Days, Three Ways of Experiencing Scripture; The Church at the Centre; A Celebration, But Not the End"
             }
           ]
         },
         {
           "id": "lilongwe-malawi-pastoral-letter",
           "category": "church",
-          "title": "Malawi's Catholic bishops addressed economic inequality in 1992",
-          "summary": "Buhle Mpofu and Mark Mapaketi examine a national pastoral letter that called for a fairer distribution of wealth. This is historical national context for Lilongwe.",
-          "prayerFocus": "Pray for churches and civic leaders to listen to people experiencing poverty.",
-          "scope": "country-context",
-          "referenceYear": 1992,
+          "title": "Bible Langa relied on church leaders and facilitators",
+          "summary": "The Bible Society's November 2026 account of the campaign that ended in Lilongwe describes church-leader orientation, facilitator training and a church-centred model, not simply distribution of audio devices. It gives no facilitator numbers or congregation list.",
+          "prayerFocus": "Bible Langa facilitators to listen well, help groups ask honest questions and connect local-language Scripture with everyday decisions after the closing celebration.",
+          "scope": "place",
+          "referenceYear": 2026,
           "sources": [
             {
-              "sourceId": "malawi-catholic-pastoral-letter-study",
-              "locator": "Abstract, opening sentences on the letter and the bishops' call"
+              "sourceId": "malawi-bible-langa-2026-research",
+              "locator": "From an Idea to a Movement; The Church at the Centre; A Celebration, But Not the End"
+            }
+          ]
+        },
+        {
+          "id": "lilongwe-church-priority-2026",
+          "category": "church",
+          "title": "Chichewa study notes are still being developed",
+          "summary": "National context; this source does not establish city activity. In November 2026 the Bible Society of Malawi reported draft notes for part of its Chichewa Old Testament Study Bible and continuing editorial and software training. This was progress toward publication, not a finished Study Bible.",
+          "prayerFocus": "Chichewa editors to work accurately and persevere through technical difficulties; pastors and families eventually to gain useful explanations without needing English study resources.",
+          "scope": "country-context",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "malawi-chichewa-study-2026-research",
+              "locator": "A Major Milestone Reached; Helping People Go Deeper into God’s Word; Overcoming Challenges Together; The Journey Continues"
             }
           ]
         }

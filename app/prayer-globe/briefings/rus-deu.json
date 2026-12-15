@@ -50,14 +50,6 @@
       "kind": "official-statistics"
     },
     {
-      "id": "russia-forum18-undesirable-2026-08",
-      "title": "RUSSIA: Prosecutions for cooperation with \"undesirable organisations\"",
-      "publisher": "Forum 18 News Service",
-      "url": "https://forum18.org/archive.php?article_id=3067",
-      "published": "2026-08-31",
-      "kind": "religious-freedom-report"
-    },
-    {
       "id": "moscow-forum18-sipko-2026-11",
       "title": "RUSSIA: Second known in absentia jailing for religious opposition to war on Ukraine",
       "publisher": "Forum 18 News Service",
@@ -146,14 +138,6 @@
       "kind": "news"
     },
     {
-      "id": "germany-christiantoday-feg-2026",
-      "title": "2,700 conversions recorded as Germany's Free Evangelical Churches report renewed growth",
-      "publisher": "Christian Today",
-      "url": "https://www.christiantoday.com/news/2-700-conversions-recorded-as-germanys-free-evangelical-churches-report-renewed-growth",
-      "published": "2026-10-07",
-      "kind": "news"
-    },
-    {
       "id": "germany-ekd-synod-2026",
       "title": "EKD-Synode stellt Weichen für die Zukunft: Beschlüsse zu Demokratie, Klimaschutz und kirchlichen Reformen",
       "publisher": "Evangelische Kirche in Deutschland (EKD)",
@@ -186,14 +170,6 @@
       "kind": "news"
     },
     {
-      "id": "berlin-erzbistum-gremienwahlen-2026",
-      "title": "Pfarreirat, Gemeinderat, Kirchenvorstand: Ergebnisse der Gremienwahlen liegen vor",
-      "publisher": "Erzbistum Berlin (Archdiocese of Berlin)",
-      "url": "https://www.erzbistumberlin.de/medien/pressestelle/aktuelle-pressemeldungen/pressemeldung/news-title/pfarreirat-gemeinderat-kirchenvorstand-ergebnisse-der-gremienwahlen-liegen-vor/",
-      "published": "2026-11-20",
-      "kind": "church-or-ministry"
-    },
-    {
       "id": "berlin-erzbistum-advent-lighting-2026",
       "title": "Symbolisches Einschalten der Weihnachtsbeleuchtung am Montag, 23. November 2026",
       "publisher": "Erzbistum Berlin (Archdiocese of Berlin)",
@@ -216,6 +192,71 @@
       "url": "https://whc.unesco.org/en/list/896/",
       "published": null,
       "kind": "reference"
+    },
+    {
+      "id": "russia-mbs-virtual-classroom",
+      "title": "Добро пожаловать в виртуальный класс Московской богословской семинарии",
+      "publisher": "Moscow Theological Seminary",
+      "url": "https://class.mbs.ru/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://class.mbs.ru/",
+        "basis": "Brief original attributed factual description; no copied expression, translated extracts, Scripture, images or tables reproduced. Copyright remains with publisher; no open licence or endorsement asserted."
+      }
+    },
+    {
+      "id": "russia-ibt-even-edition-2026",
+      "title": "Trilingual Christmas edition for the Even people",
+      "publisher": "Institute for Bible Translation Russia/CIS",
+      "url": "https://ibtrussia.org/christmas-edition-even-people?language_content_entity=en",
+      "published": "2026-12-04",
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://ibtrussia.org/rules?language_content_entity=en",
+        "basis": "Brief original attributed factual description; no copied expression, translated extracts, Scripture, images or tables reproduced. Copyright remains with publisher; no open licence or endorsement asserted."
+      }
+    },
+    {
+      "id": "germany-ekd-faith-courses",
+      "title": "Glaubenskurse: Den Glauben (neu) entdecken",
+      "publisher": "Evangelische Kirche in Deutschland",
+      "url": "https://www.ekd.de/glaubenskurse-71418.htm",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://www.ekd.de/Impressum-10905.htm",
+        "basis": "Brief original attributed factual description; no copied expression, translated extracts, Scripture, images or tables reproduced. Copyright remains with publisher; no open licence or endorsement asserted."
+      }
+    },
+    {
+      "id": "berlin-stadtmission-faith-access",
+      "title": "Gemeinde und Glaube",
+      "publisher": "Berliner Stadtmission",
+      "url": "https://www.berliner-stadtmission.de/angebote/gemeinde-und-glaube",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://www.berliner-stadtmission.de/impressum",
+        "basis": "Brief original attributed factual description; no copied expression, translated extracts, Scripture, images or tables reproduced. Copyright remains with publisher; no open licence or endorsement asserted."
+      }
+    },
+    {
+      "id": "berlin-stadtmission-service",
+      "title": "Berliner Stadtmission",
+      "publisher": "Berliner Stadtmission",
+      "url": "https://www.berliner-stadtmission.de/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://www.berliner-stadtmission.de/impressum",
+        "basis": "Brief original attributed factual description; no copied expression, translated extracts, Scripture, images or tables reproduced. Copyright remains with publisher; no open licence or endorsement asserted."
+      }
     }
   ],
   "profiles": [
@@ -429,32 +470,48 @@
         {
           "id": "russia-church-1",
           "category": "church",
-          "title": "Baptist Union reports steady baptisms and church building",
-          "summary": "At its four-yearly congress in Moscow in May 2026, the Russian Union of Evangelical Christians-Baptists said it has about 1,200 churches with 60,000-65,000 members and baptises up to 1,500 people a year. Leaders named street evangelism, Sunday schools, seminary training and rebuilding damaged or flooded prayer houses among current priorities.",
-          "prayerFocus": "Pray for Baptist and other Protestant congregations to grow in faith, train sound leaders and keep sharing the gospel despite pressure.",
+          "title": "Theological education beyond a residential campus",
+          "summary": "Moscow Theological Seminary's undated virtual-classroom page offers online study and professional retraining designed around local churches' needs. It presents distance learning as an addition to campus and branch-based education.",
+          "prayerFocus": "For Moscow seminary teachers and distance learners: disciplined study, honest mentoring and pastoral practice that keeps academic work connected with congregational life.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2026,
+          "referenceYear": null,
           "sources": [
             {
-              "sourceId": "russia-tbv-baptist-congress-2026",
-              "locator": "Chairman's opening address (sections on evangelism, teaching, baptism; church and member numbers)"
+              "sourceId": "russia-mbs-virtual-classroom",
+              "locator": "ОНЛАЙН-КУРСЫ and ПОВЫШЕНИЕ КВАЛИФИКАЦИИ sections on online access and local-church needs."
             }
           ]
         },
         {
           "id": "russia-church-2",
           "category": "church",
-          "title": "New Testaments ordered destroyed after publisher declared 'undesirable'",
-          "summary": "After the US-based Protestant mission Mission Eurasia was added to Russia's 'undesirable organisations' register in May 2026, courts fined a Moscow Region Baptist pastor and two Protestant higher-education institutions for holding its books, Forum 18 reports. A court ordered 178 New Testaments and 74 Gospel of John booklets seized from the church to be destroyed.",
-          "prayerFocus": "Pray that Christians in Russia keep free access to the Scriptures and teaching materials, and for wisdom for pastors and seminaries facing these cases.",
+          "title": "Preparing leaders for difficult relationships",
+          "summary": "The same seminary describes its master's program as preparing local and regional church ministers, including practical skills in conflict resolution and relationships with other Christian confessions. These are stated educational aims, not measured outcomes.",
+          "prayerFocus": "For ministers learning these skills: humility in disagreement, truthful speech and congregations able to care for people without making hostility a mark of faithfulness.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "russia-mbs-virtual-classroom",
+              "locator": "МАГИСТРАТУРА: paragraph on local/regional church ministers, conflict situations and relationships with other confessions."
+            }
+          ]
+        },
+        {
+          "id": "russia-church-3",
+          "category": "church",
+          "title": "Regional-language Scripture through collaboration",
+          "summary": "On 4 December 2026, the Institute for Bible Translation reported a Christmas-story edition in Even, Yakut and Russian, prepared jointly with the Yakut Diocese of the Russian Orthodox Church after community testing of draft Luke excerpts with Even reindeer herders. This is one publication, not evidence of complete Bible availability in those languages.",
+          "prayerFocus": "For regional-language Scripture work: accurate, natural communication, careful collaboration with local readers and family learning that values linguistic heritage.",
           "scope": "place",
           "eventDate": null,
           "referenceYear": 2026,
           "sources": [
             {
-              "sourceId": "russia-forum18-undesirable-2026-08",
-              "locator": "Summary paragraph; paragraphs on Krasnogorsk City Court (23 June) and St Petersburg Christian University (20 August)"
+              "sourceId": "russia-ibt-even-edition-2026",
+              "locator": "Opening paragraph: trilingual Stories of the Birth of Jesus Christ and partnership with the Yakut Diocese; publication date 12/04/2026."
             }
           ]
         },
@@ -511,7 +568,11 @@
         "status": "found",
         "note": "In-window items: Supreme Court Judicial Department statistics published 24 Nov 2026 (current item); USCIRF country brief published Nov 2026."
       },
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-10",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities only. Public educational institutions are examples, not a survey of Russian churches; vulnerable communities and project workers are not identified."
+      }
     },
     {
       "placeId": "moscow",
@@ -650,36 +711,48 @@
         {
           "id": "moscow-church-1",
           "category": "church",
-          "title": "Moscow Baptist seminary trains leaders under legal pressure",
-          "summary": "Moscow Theological Seminary of the Evangelical Christians-Baptists was named at the Baptist Union's 2026 congress among schools sending graduates into ministry. In 2026 a court fined the seminary after prosecutors found books from the newly 'undesirable' Mission Eurasia in its library, Forum 18 reports.",
-          "prayerFocus": "Pray for students and teachers at Moscow's theological schools to be well equipped, and for freedom to keep their libraries and teaching.",
+          "title": "Theological education beyond a residential campus",
+          "summary": "Moscow Theological Seminary's undated virtual-classroom page offers online study and professional retraining designed around local churches' needs. It presents distance learning as an addition to campus and branch-based education.",
+          "prayerFocus": "For Moscow seminary teachers and distance learners: disciplined study, honest mentoring and pastoral practice that keeps academic work connected with congregational life.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2026,
+          "referenceYear": null,
           "sources": [
             {
-              "sourceId": "russia-tbv-baptist-congress-2026",
-              "locator": "Opening address (list of schools training ministers)"
-            },
-            {
-              "sourceId": "russia-forum18-undesirable-2026-08",
-              "locator": "Summary paragraph and paragraph on Moscow Theological Seminary"
+              "sourceId": "russia-mbs-virtual-classroom",
+              "locator": "ОНЛАЙН-КУРСЫ and ПОВЫШЕНИЕ КВАЛИФИКАЦИИ sections on online access and local-church needs."
             }
           ]
         },
         {
           "id": "moscow-church-2",
           "category": "church",
-          "title": "Close ties between Patriarch Kirill and state leaders highlighted",
-          "summary": "On 19 November 2026 Patriarch Kirill received the director of the FSB security service at his Moscow residence and presented him with a church order, while Foreign Minister Sergey Lavrov said in an interview that he coordinates foreign-policy approaches with the Patriarch, according to reports compiled by Human Rights Without Frontiers.",
-          "prayerFocus": "Pray for the Orthodox Church in Moscow to be a faithful witness to Christ, and for clergy and laypeople seeking peace.",
+          "title": "Preparing leaders for difficult relationships",
+          "summary": "The same seminary describes its master's program as preparing local and regional church ministers, including practical skills in conflict resolution and relationships with other Christian confessions. These are stated educational aims, not measured outcomes.",
+          "prayerFocus": "For ministers learning these skills: humility in disagreement, truthful speech and congregations able to care for people without making hostility a mark of faithfulness.",
           "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "russia-mbs-virtual-classroom",
+              "locator": "МАГИСТРАТУРА: paragraph on local/regional church ministers, conflict situations and relationships with other confessions."
+            }
+          ]
+        },
+        {
+          "id": "moscow-church-3",
+          "category": "church",
+          "title": "Regional-language Scripture through collaboration",
+          "summary": "On 4 December 2026, the Institute for Bible Translation reported a Christmas-story edition in Even, Yakut and Russian, prepared jointly with the Yakut Diocese of the Russian Orthodox Church after community testing of draft Luke excerpts with Even reindeer herders. This is one publication, not evidence of complete Bible availability in those languages.",
+          "prayerFocus": "For regional-language Scripture work: accurate, natural communication, careful collaboration with local readers and family learning that values linguistic heritage.",
+          "scope": "country-context",
           "eventDate": null,
           "referenceYear": 2026,
           "sources": [
             {
-              "sourceId": "russia-hrwf-digest-2026-11",
-              "locator": "Two items dated 19.11.2026 (Orthodox Times reports)"
+              "sourceId": "russia-ibt-even-edition-2026",
+              "locator": "Opening paragraph: trilingual Stories of the Birth of Jesus Christ and partnership with the Yakut Diocese; publication date 12/04/2026."
             }
           ]
         },
@@ -720,7 +793,11 @@
         "status": "found",
         "note": "Sipko verdict (28 Oct 2026, reported 24 Nov 2026) and the 19 Nov 2026 church-state meetings fall in the window."
       },
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-10",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Moscow seminary evidence is local. Regional-language Scripture publication is labelled country context, not a Moscow population claim."
+      }
     },
     {
       "placeId": "germany",
@@ -936,36 +1013,48 @@
         {
           "id": "germany-church-1",
           "category": "church",
-          "title": "Large churches lose over a million members a year",
-          "summary": "The Catholic Church lost about 550,000 members and the EKD Protestant churches about 580,000 in 2025, according to fowid's compilation of church statistics. Together they now include 43.8% of the population, and fowid estimates that only around 5% of people in Germany actively practise their faith through worship attendance.",
-          "prayerFocus": "Pray for spiritual renewal in Germany's parishes, for people leaving the church to encounter Christ, and for faithful pastors in shrinking congregations.",
+          "title": "Adult faith formation with room for questions",
+          "summary": "EKD's undated faith-course guide describes options for people exploring Christianity and baptized adults wanting to learn more. It also highlights a multilingual, intercultural course, rather than assuming one language or church background.",
+          "prayerFocus": "For congregations using EKD-listed faith courses: capable facilitators, patient Bible teaching and honest conversations in which questions are welcome and decisions remain free.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2025,
+          "referenceYear": null,
           "sources": [
             {
-              "sourceId": "germany-fowid-religionszugehoerigkeiten-2025",
-              "locator": "Opening paragraphs; data sheet Tabelle 2 (changes 2025) and Tabelle 3 (worship attendance)"
+              "sourceId": "germany-ekd-faith-courses",
+              "locator": "Den Glauben (neu) entdecken: opening paragraphs; Glaubenskurse – digital oder vor Ort > Christlicher Glaube im Gespräch. No participation totals inferred."
             }
           ]
         },
         {
           "id": "germany-church-2",
           "category": "church",
-          "title": "Free churches report rising baptisms and church plants",
-          "summary": "The Federation of Free Pentecostal Churches (BFP) grew by more than 22% in two years to 82,717 members in 1,119 congregations, nearly half of them international churches, and recorded 6,389 baptisms in 2025. The Free Evangelical Churches (FeG) reported baptisms up about 76% over four years and attendance back to 92% of members.",
-          "prayerFocus": "Give thanks for growth in free and migrant churches, and pray for deep discipleship and unity with long-established congregations.",
+          "title": "Berlin Bible learning and visual-access inclusion",
+          "summary": "Berliner Stadtmission describes Aktionsraum Bibel, a storytelling and creative project built on biblical stories for groups of all ages, and an Evangelischer Blindendienst, run with the Berlin-Brandenburg church, offering group meetings, trips and audio media for people with visual impairments. These are named local offerings, not a claim that every Berlin church is accessible.",
+          "prayerFocus": "For Stadtmission's Bible educators and Blindendienst partners: meaningful participation, accessible learning and congregations that welcome people's gifts rather than reducing them to support needs.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2025,
+          "referenceYear": null,
           "sources": [
             {
-              "sourceId": "germany-christiandaily-bfp-2026",
-              "locator": "Paragraphs 1-3 and paragraph on international churches"
-            },
+              "sourceId": "berlin-stadtmission-faith-access",
+              "locator": "Aktionsraum Bibel and Evangelischer Blindendienst entries; cooperation with EKBO, group activities and audio formats."
+            }
+          ]
+        },
+        {
+          "id": "germany-church-3",
+          "category": "church",
+          "title": "Congregational life alongside practical help",
+          "summary": "Berliner Stadtmission's public account brings faith communities together with work among homeless people, families and young people. This institutional example connects Christian witness with practical care; it does not measure city-wide church service.",
+          "prayerFocus": "For Berlin Stadtmission workers and church partners: dependable care, good coordination and respectful relationships with neighbors facing housing or family difficulties.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
             {
-              "sourceId": "germany-christiantoday-feg-2026",
-              "locator": "Paragraphs 1-3 and attendance paragraph"
+              "sourceId": "berlin-stadtmission-service",
+              "locator": "Homepage service categories and local faith-community introduction; no service totals, beneficiary stories or undated annual statistics republished."
             }
           ]
         },
@@ -1006,7 +1095,11 @@
         "status": "found",
         "note": "EKD synod (closed 11 Nov 2026) and the OIDAC Europe report (16 Nov 2026) fall in the window."
       },
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-10",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities only; EKD and Berlin ministry examples are not a survey of all German churches. Program descriptions are undated."
+      }
     },
     {
       "placeId": "berlin",
@@ -1133,32 +1226,48 @@
         {
           "id": "berlin-church-1",
           "category": "church",
-          "title": "Study finds 771 congregations and many international churches",
-          "summary": "A study by the network 'Gemeinsam für Berlin' and the International University Liebenzell, presented in May 2026, counted 771 Christian congregations in Berlin; 252 Berlin congregations have an international orientation. It estimates that about 84,000 Berliners attend a church service each Sunday.",
-          "prayerFocus": "Give thanks for Berlin's many congregations and pray for them to work together in reaching a largely unchurched city.",
-          "scope": "place",
+          "title": "Adult faith formation with room for questions",
+          "summary": "EKD's undated faith-course guide describes options for people exploring Christianity and baptized adults wanting to learn more. It also highlights a multilingual, intercultural course, rather than assuming one language or church background.",
+          "prayerFocus": "For congregations using EKD-listed faith courses: capable facilitators, patient Bible teaching and honest conversations in which questions are welcome and decisions remain free.",
+          "scope": "country-context",
           "eventDate": null,
-          "referenceYear": 2026,
+          "referenceYear": null,
           "sources": [
             {
-              "sourceId": "berlin-idea-church-study-2026",
-              "locator": "Paragraphs on congregation numbers, international congregations and Sunday attendance"
+              "sourceId": "germany-ekd-faith-courses",
+              "locator": "Den Glauben (neu) entdecken: opening paragraphs; Glaubenskurse – digital oder vor Ort > Christlicher Glaube im Gespräch. No participation totals inferred."
             }
           ]
         },
         {
           "id": "berlin-church-2",
           "category": "church",
-          "title": "Catholic parish elections: higher turnout through online voting",
-          "summary": "In November 2026 the Archdiocese of Berlin (which also covers Brandenburg and Western Pomerania) reported that 19,454 of 294,328 eligible Catholics aged 14 and over voted in parish council elections across 33 parishes. The 6.61% turnout was higher than in earlier elections because 98% voted online; more than 1,000 people stood as candidates.",
-          "prayerFocus": "Pray for the newly elected lay leaders and for renewed participation and faith in Berlin's Catholic parishes.",
+          "title": "Berlin Bible learning and visual-access inclusion",
+          "summary": "Berliner Stadtmission describes Aktionsraum Bibel, a storytelling and creative project built on biblical stories for groups of all ages, and an Evangelischer Blindendienst, run with the Berlin-Brandenburg church, offering group meetings, trips and audio media for people with visual impairments. These are named local offerings, not a claim that every Berlin church is accessible.",
+          "prayerFocus": "For Stadtmission's Bible educators and Blindendienst partners: meaningful participation, accessible learning and congregations that welcome people's gifts rather than reducing them to support needs.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2026,
+          "referenceYear": null,
           "sources": [
             {
-              "sourceId": "berlin-erzbistum-gremienwahlen-2026",
-              "locator": "Press release of 20.11.2026, paragraphs 1-2"
+              "sourceId": "berlin-stadtmission-faith-access",
+              "locator": "Aktionsraum Bibel and Evangelischer Blindendienst entries; cooperation with EKBO, group activities and audio formats."
+            }
+          ]
+        },
+        {
+          "id": "berlin-church-3",
+          "category": "church",
+          "title": "Congregational life alongside practical help",
+          "summary": "Berliner Stadtmission's public account brings faith communities together with work among homeless people, families and young people. This institutional example connects Christian witness with practical care; it does not measure city-wide church service.",
+          "prayerFocus": "For Berlin Stadtmission workers and church partners: dependable care, good coordination and respectful relationships with neighbors facing housing or family difficulties.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "berlin-stadtmission-service",
+              "locator": "Homepage service categories and local faith-community introduction; no service totals, beneficiary stories or undated annual statistics republished."
             }
           ]
         },
@@ -1199,7 +1308,11 @@
         "status": "found",
         "note": "Archdiocese parish election results (20 Nov 2026) and the ecumenical Advent opening (23 Nov 2026) fall in the window."
       },
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-10",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Berlin Stadtmission evidence is local; EKD faith-course examples are labelled country context, not verified Berlin offerings."
+      }
     }
   ],
   "coverage": "Russia: Orthodox identification from Levada (2025, 73%) and Pew (2015, 71%); Christian total derived as a 73-75% range; Protestant, Pentecostal and Catholic shares only as '<0.5%' from the 2012 Sreda ARENA survey; no evangelical figure exists. Moscow: only the 2012 ARENA city sub-sample (ROC 53%, Christian ~59-60%, Protestant <1%). Germany: church-register data (EKD Protestant 20.8%, Catholic 23.0%, all Christians 49.5% per EKD), free-church and Pentecostal denominational counts, Orthodox as a wide range; evangelical unavailable (EKD 'evangelisch' means Protestant). Berlin: EKD/Catholic register shares for 2025 (11.6% and 7.0%); evangelical figures unavailable. The Bishops' Conference statistics page could not be opened directly, so Catholic figures are cited via EKD tables and fowid; Russian persecution reporting relies on USCIRF, Forum 18 and HRWF compilations."

@@ -50,14 +50,6 @@
       "kind": "religious-freedom-report"
     },
     {
-      "id": "brazil-sbb-distribuicao-2025",
-      "title": "Brasil lidera distribuição mundial de Bíblias",
-      "publisher": "Sociedade Bíblica do Brasil (SBB)",
-      "url": "https://www.sbb.org.br/artigos/brasil-lidera-distribuicao-mundial-de-biblias",
-      "published": "2026-08-03",
-      "kind": "church-or-ministry"
-    },
-    {
       "id": "brazil-aljazeera-election-2026",
       "title": "Brazil election results 2026: Key takeaways from Lula's historic win",
       "publisher": "Al Jazeera (with Reuters)",
@@ -178,20 +170,77 @@
       "kind": "news"
     },
     {
-      "id": "kinshasa-radiookapi-nuisances-2026",
-      "title": "Les églises et commerces pointés du doigt pour les nuisances sonores",
-      "publisher": "Radio Okapi",
-      "url": "https://www.radiookapi.net/2026/04/21/actualite/societe/les-eglises-et-commerces-pointes-du-doigt-pour-les-naissances-sonores",
-      "published": "2026-04-21",
-      "kind": "news"
-    },
-    {
       "id": "kinshasa-nepad-bridge",
       "title": "Brazzaville-Kinshasa Road/Rail Bridge (PIDA T.19.01) – African Infrastructure Database",
       "publisher": "AUDA-NEPAD",
       "url": "https://aid.nepad.org/aid/public/project-details.php?id=2014",
       "published": null,
       "kind": "reference"
+    },
+    {
+      "id": "brazil-jmc-ministry-schools",
+      "title": "Seminário JMC: Nossos Cursos",
+      "publisher": "Seminário Teológico Presbiteriano Rev. José Manoel da Conceição",
+      "url": "https://www.seminariojmc.br/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://www.seminariojmc.br/",
+        "basis": "Brief original attributed factual description; no copied expression, translated extracts, Scripture, images or tables reproduced. Copyright remains with publisher; no open licence or endorsement asserted."
+      }
+    },
+    {
+      "id": "brazil-jmc-pastoral-emphasis",
+      "title": "Home: Ênfase Missionária e Pastoral",
+      "publisher": "Seminário Teológico Presbiteriano Rev. José Manoel da Conceição",
+      "url": "https://www.seminariojmc.br/home/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://www.seminariojmc.br/home/",
+        "basis": "Brief original attributed factual description; no copied expression, translated extracts, Scripture, images or tables reproduced. Copyright remains with publisher; no open licence or endorsement asserted."
+      }
+    },
+    {
+      "id": "sao-paulo-caritas-service",
+      "title": "Caritas Arquidiocesana de São Paulo: Quem somos",
+      "publisher": "Caritas Arquidiocesana de São Paulo",
+      "url": "https://caritassp.org.br/",
+      "published": "2025-07-21",
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://caritassp.org.br/",
+        "basis": "Brief original attributed factual description; no copied expression, translated extracts, Scripture, images or tables reproduced. Copyright remains with publisher; no open licence or endorsement asserted."
+      }
+    },
+    {
+      "id": "drc-uckin-formation-service",
+      "title": "Université Chrétienne de Kinshasa: A propos",
+      "publisher": "Université Chrétienne de Kinshasa",
+      "url": "https://uckin.com/about.php",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://uckin.com/about.php",
+        "basis": "Brief original attributed factual description; no copied expression, translated extracts, Scripture, images or tables reproduced. Copyright remains with publisher; no open licence or endorsement asserted."
+      }
+    },
+    {
+      "id": "drc-actb-translation-ministry",
+      "title": "ACTB-RDC: Home",
+      "publisher": "Association Congolaise de Traductions de la Bible",
+      "url": "https://actbrdc.org/en",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://actbrdc.org/en/impressum",
+        "basis": "Brief original attributed factual description; no copied expression, translated extracts, Scripture, images or tables reproduced. Copyright remains with publisher; no open licence or endorsement asserted."
+      }
     }
   ],
   "profiles": [
@@ -396,36 +445,48 @@
         {
           "id": "brazil-church-1",
           "category": "church",
-          "title": "Evangelicals reach a record 26.9% and skew young",
-          "summary": "IBGE's 2022 census counted 47.4 million evangelicals (26.9% of people aged 10+), up from 21.6% in 2010, while the Catholic share fell to 56.7%. Evangelicals are proportionally strongest among the youngest group surveyed (31.6% of 10–14-year-olds) and in the North (36.8%), while 9.3% now report no religion. Pew's 2024 survey finds about two-thirds of Brazilian Protestants are Pentecostal.",
-          "prayerFocus": "Pray for healthy discipleship and sound teaching in fast-growing evangelical and Pentecostal congregations, especially among young people.",
+          "title": "Formation for preaching, teaching and care",
+          "summary": "São Paulo's JMC seminary lists schools for expository preachers, teachers, counselors, church officers and musicians. Its undated program directory illustrates several kinds of congregational service, not just preparation for ordained ministry.",
+          "prayerFocus": "For JMC learners and the churches they serve: faithful Bible exposition, patient teaching, wise counseling and worship that forms mature disciples.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2022,
+          "referenceYear": null,
           "sources": [
             {
-              "sourceId": "brazil-ibge-censo2022-religiao-agenciagov",
-              "locator": "First two paragraphs; section 'Evangélicos têm perfil mais jovem'"
-            },
-            {
-              "sourceId": "brazil-pew-latam-2026-affiliation",
-              "locator": "Section 'Pentecostalism'"
+              "sourceId": "brazil-jmc-ministry-schools",
+              "locator": "Nossos Cursos: Escola de Professores, Escola de Conselheiros, Escola de Oficiais, Escola de Música and Escola de Pregadores Expositivos."
             }
           ]
         },
         {
           "id": "brazil-church-2",
           "category": "church",
-          "title": "Brazil led the world in printed Bible distribution in 2025",
-          "summary": "According to the United Bible Societies' 2025 distribution statistics, as reported by the Bible Society of Brazil, 3.37 million complete printed Bibles were distributed in Brazil in 2025, more than in any other country. Portuguese was also the leading language for digital Scripture downloads among Bible Societies' platforms.",
-          "prayerFocus": "Pray that the Bibles distributed across Brazil would be read, understood and lived out in homes and churches.",
+          "title": "Theological study connected with witness",
+          "summary": "JMC's undated pastoral-emphasis page describes students undertaking evangelistic field activity together. This is the seminary's description of its model, not verification of current participation or wider Brazilian mission trends.",
+          "prayerFocus": "For São Paulo seminarians learning to communicate their faith: humility, careful listening and consistent conduct so that field ministry is respectful rather than merely an assignment.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2025,
+          "referenceYear": null,
           "sources": [
             {
-              "sourceId": "brazil-sbb-distribuicao-2025",
-              "locator": "Opening paragraphs and section 'Brasil em destaque no movimento bíblico global'"
+              "sourceId": "brazil-jmc-pastoral-emphasis",
+              "locator": "Ênfase Missionária e Pastoral: paragraph on Evangelismo JMC and students going into the field. Frequency and staff statistics omitted."
+            }
+          ]
+        },
+        {
+          "id": "brazil-church-3",
+          "category": "church",
+          "title": "Catholic service rooted in human dignity",
+          "summary": "Caritas Arquidiocesana de São Paulo identifies itself as an archdiocesan body committed to human development, rights and the agency of socially vulnerable people. Its institutional statement locates this service within Catholic social teaching.",
+          "prayerFocus": "For Caritas workers, volunteers and local church partners: practical solidarity, respectful accompaniment and the resources to help neighbors shape their own futures.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "sao-paulo-caritas-service",
+              "locator": "Quem somos: CASP identity and finalidade essencial paragraphs on human development, rights, dignity and Catholic social teaching."
             }
           ]
         },
@@ -486,7 +547,11 @@
         "status": "found",
         "note": "October 2026 presidential runoff and Datafolha religious breakdown; IBGE social indicators released 4 Dec 2026."
       },
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-10",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities use named São Paulo institutions, not a survey of Brazilian churches. Bible Society pages were inaccessible during this review."
+      }
     },
     {
       "placeId": "sao-paulo",
@@ -598,32 +663,48 @@
         {
           "id": "saopaulo-church-1",
           "category": "church",
-          "title": "A plural religious landscape in Brazil's largest city",
-          "summary": "In the 2022 census about half (50.7%) of São Paulo municipality residents aged 10+ identified as Catholic and 23.2% as evangelical, both below national shares. About 13.5% reported no religion, 6.3% other religions and 3.8% Spiritism, figures above national levels, making the city a setting where churches minister among a large non-religious and religiously diverse population.",
-          "prayerFocus": "Pray for Catholic and evangelical congregations in São Paulo to reach the city's many residents who report no religion with clear and gracious witness.",
+          "title": "Formation for preaching, teaching and care",
+          "summary": "São Paulo's JMC seminary lists schools for expository preachers, teachers, counselors, church officers and musicians. Its undated program directory illustrates several kinds of congregational service, not just preparation for ordained ministry.",
+          "prayerFocus": "For JMC learners and the churches they serve: faithful Bible exposition, patient teaching, wise counseling and worship that forms mature disciples.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2022,
+          "referenceYear": null,
           "sources": [
             {
-              "sourceId": "brazil-ibge-sidra-9537",
-              "locator": "Variable 140, São Paulo (SP): Sem religião 1,371,590; Outras religiosidades 641,113; Espírita 383,816; Total 10,165,251"
+              "sourceId": "brazil-jmc-ministry-schools",
+              "locator": "Nossos Cursos: Escola de Professores, Escola de Conselheiros, Escola de Oficiais, Escola de Música and Escola de Pregadores Expositivos."
             }
           ]
         },
         {
           "id": "saopaulo-church-2",
           "category": "church",
-          "title": "Brazil led the world in printed Bible distribution in 2025",
-          "summary": "The Bible Society of Brazil reports, citing United Bible Societies statistics, that 3.37 million complete printed Bibles were distributed in Brazil in 2025, the highest of any country, and that Portuguese led digital Scripture downloads.",
-          "prayerFocus": "Pray that Scripture reaches São Paulo's diverse neighbourhoods and is read and applied in churches and homes.",
-          "scope": "country-context",
+          "title": "Theological study connected with witness",
+          "summary": "JMC's undated pastoral-emphasis page describes students undertaking evangelistic field activity together. This is the seminary's description of its model, not verification of current participation or wider Brazilian mission trends.",
+          "prayerFocus": "For São Paulo seminarians learning to communicate their faith: humility, careful listening and consistent conduct so that field ministry is respectful rather than merely an assignment.",
+          "scope": "place",
           "eventDate": null,
-          "referenceYear": 2025,
+          "referenceYear": null,
           "sources": [
             {
-              "sourceId": "brazil-sbb-distribuicao-2025",
-              "locator": "Opening paragraphs"
+              "sourceId": "brazil-jmc-pastoral-emphasis",
+              "locator": "Ênfase Missionária e Pastoral: paragraph on Evangelismo JMC and students going into the field. Frequency and staff statistics omitted."
+            }
+          ]
+        },
+        {
+          "id": "sao-paulo-church-3",
+          "category": "church",
+          "title": "Catholic service rooted in human dignity",
+          "summary": "Caritas Arquidiocesana de São Paulo identifies itself as an archdiocesan body committed to human development, rights and the agency of socially vulnerable people. Its institutional statement locates this service within Catholic social teaching.",
+          "prayerFocus": "For Caritas workers, volunteers and local church partners: practical solidarity, respectful accompaniment and the resources to help neighbors shape their own futures.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "sao-paulo-caritas-service",
+              "locator": "Quem somos: CASP identity and finalidade essencial paragraphs on human development, rights, dignity and Catholic social teaching."
             }
           ]
         },
@@ -664,7 +745,11 @@
         "status": "found",
         "note": "Archdiocesan announcement (25 Nov 2026) of December ordinations. Searches for other city-specific church or civic events in the window found no further qualifying reporting that I could open."
       },
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-10",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church priorities draw on São Paulo institutions. Undated descriptions do not establish current enrollment or service totals."
+      }
     },
     {
       "placeId": "dr-congo",
@@ -849,36 +934,48 @@
         {
           "id": "drc-church-1",
           "category": "church",
-          "title": "Catholic and Protestant bodies push a 'Social Pact for Peace'",
-          "summary": "The Catholic bishops' conference (CENCO) and the Church of Christ in Congo (ECC) jointly promote a 'Social Pact for Peace and Living Together in the DRC and the Great Lakes'. In October 2026 the president's chief of staff held consultations with both bodies, including a meeting with ECC president André Bokundoa on 8 October, about the presidency's separate national dialogue initiative, toward which the churches had expressed reservations.",
-          "prayerFocus": "Pray for wisdom, courage and unity for Catholic and Protestant leaders as they work for peace and reconciliation.",
+          "title": "Shared theological formation in Kinshasa",
+          "summary": "Université Chrétienne de Kinshasa's undated history describes six Church of Christ in Congo communities founding a joint training institution. Its evangelical-theology faculty combines academic preparation with spiritual formation.",
+          "prayerFocus": "For UCKIN theology students and supporting churches: sound biblical teaching, accountable leadership and cooperation that continues after graduates return to ministry.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2026,
+          "referenceYear": null,
           "sources": [
             {
-              "sourceId": "drc-actualite-dialogue-ecc-2026",
-              "locator": "Paragraphs 1-4"
+              "sourceId": "drc-uckin-formation-service",
+              "locator": "Historique: six ECC founding communities; Faculté de Théologie Evangélique: academic and spiritual formation."
             }
           ]
         },
         {
           "id": "drc-church-2",
           "category": "church",
-          "title": "Churches hold a formal role in public life",
-          "summary": "By law, eight major religious groups choose the head of the national electoral commission (CENI), and Catholic, Protestant and Kimbanguist chaplains serve in the police and armed forces, according to the State Department. The latest DHS survey shows a fragmented Christian landscape: among adults 15–49, roughly a quarter are Catholic, a quarter Protestant and over a third belong to non-denominational churches.",
-          "prayerFocus": "Pray for integrity and faithfulness among church leaders entrusted with public responsibilities, and for sound teaching across the many independent churches.",
+          "title": "Scripture work connects translation, listening and literacy",
+          "summary": "The Congolese Association for Bible Translations describes written and oral translation, literacy and trauma-healing activities in DR Congo. Its undated introduction outlines areas of work, not the number of languages reached or current project outcomes.",
+          "prayerFocus": "For ACTB language teams and church partners: understandable Scripture, careful listening to local speakers and patient support for literacy and healing after distress.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2024,
+          "referenceYear": null,
           "sources": [
             {
-              "sourceId": "drc-state-irf-2023",
-              "locator": "Executive Summary paragraph 1; Section II paragraph on Muslim community and chaplains"
-            },
+              "sourceId": "drc-actb-translation-ministry",
+              "locator": "Welcome to the website: first prose paragraph, Democratic Republic of Congo; Our activities menu description, written/oral translations, literacy and healing of trauma."
+            }
+          ]
+        },
+        {
+          "id": "dr-congo-church-3",
+          "category": "church",
+          "title": "Christian education with health-service training",
+          "summary": "UCKIN lists a university clinic and a medical faculty whose stated purpose includes preparing doctors to care for communities. This Kinshasa example connects Christian higher education with health care; its undated account supplies no verified current service totals.",
+          "prayerFocus": "For UCKIN's health educators, trainees and patients: competent care, ethical practice and resources used transparently for the good of neighbors.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
             {
-              "sourceId": "drc-eds-iii-2023-2024",
-              "locator": "Tableau 3.1, Religion rows, p. 32"
+              "sourceId": "drc-uckin-formation-service",
+              "locator": "Nos différents services > Clinique Universitaire; Découvrez nos différentes facultés > Faculté de Medecine Humaine, stated purpose of preparing qualified doctors for community health."
             }
           ]
         },
@@ -939,7 +1036,11 @@
         "status": "found",
         "note": "ADF attack near Beni (6 Nov 2026); presidential consultations with ECC/CENCO (Oct 2026). Displacement figures for late 2026 exist on ReliefWeb/UNHCR but could not be opened for verification, so none are cited."
       },
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-10",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities only; institutional self-reports do not establish national training, health-service or translation coverage."
+      }
     },
     {
       "placeId": "kinshasa",
@@ -1032,36 +1133,48 @@
         {
           "id": "kinshasa-church-1",
           "category": "church",
-          "title": "Thousands of Catholic youth gather despite stadium closure",
-          "summary": "For the archdiocesan Youth Day on 22 November 2026, priests and thousands of young people from Kinshasa parishes gathered for Mass; when the planned stadium was closed, the celebration moved to the grounds of a Catholic school, which RFI described as packed. Cardinal Fridolin Ambongo urged the young people to keep a steadfast faith and to reject violence, hatred and corruption.",
-          "prayerFocus": "Pray for Kinshasa's young Christians to stand firm in faith, reject violence and corruption, and find hope and purpose.",
+          "title": "Shared theological formation in Kinshasa",
+          "summary": "Université Chrétienne de Kinshasa's undated history describes six Church of Christ in Congo communities founding a joint training institution. Its evangelical-theology faculty combines academic preparation with spiritual formation.",
+          "prayerFocus": "For UCKIN theology students and supporting churches: sound biblical teaching, accountable leadership and cooperation that continues after graduates return to ministry.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2026,
+          "referenceYear": null,
           "sources": [
             {
-              "sourceId": "kinshasa-rfi-ambongo-jeunesse-2026",
-              "locator": "Paragraphs 2-4 (relocation to terrain Saint-Raphaël, homily quote)"
+              "sourceId": "drc-uckin-formation-service",
+              "locator": "Historique: six ECC founding communities; Faculté de Théologie Evangélique: academic and spiritual formation."
             }
           ]
         },
         {
           "id": "kinshasa-church-2",
           "category": "church",
-          "title": "Lively worship, and neighbours' complaints about noise",
-          "summary": "Kinshasa's many churches hold frequent, amplified services. In April 2026 Radio Okapi reported residents of several neighbourhoods complaining about loudspeaker noise from some churches, bars and businesses and asking authorities to enforce existing rules. Kinshasa is also the seat of the Church of Christ in Congo (ECC), whose president received a presidential delegation there in October 2026.",
-          "prayerFocus": "Pray that Kinshasa's congregations would combine fervent worship with good neighbourliness and a witness that commends the gospel.",
-          "scope": "place",
+          "title": "Scripture work connects translation, listening and literacy",
+          "summary": "The Congolese Association for Bible Translations describes written and oral translation, literacy and trauma-healing activities in DR Congo. Its undated introduction outlines areas of work, not the number of languages reached or current project outcomes.",
+          "prayerFocus": "For ACTB language teams and church partners: understandable Scripture, careful listening to local speakers and patient support for literacy and healing after distress.",
+          "scope": "country-context",
           "eventDate": null,
-          "referenceYear": 2026,
+          "referenceYear": null,
           "sources": [
             {
-              "sourceId": "kinshasa-radiookapi-nuisances-2026",
-              "locator": "Paragraphs 1-3"
-            },
+              "sourceId": "drc-actb-translation-ministry",
+              "locator": "Welcome to the website: first prose paragraph, Democratic Republic of Congo; Our activities menu description, written/oral translations, literacy and healing of trauma."
+            }
+          ]
+        },
+        {
+          "id": "kinshasa-church-3",
+          "category": "church",
+          "title": "Christian education with health-service training",
+          "summary": "UCKIN lists a university clinic and a medical faculty whose stated purpose includes preparing doctors to care for communities. This Kinshasa example connects Christian higher education with health care; its undated account supplies no verified current service totals.",
+          "prayerFocus": "For UCKIN's health educators, trainees and patients: competent care, ethical practice and resources used transparently for the good of neighbors.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
             {
-              "sourceId": "drc-actualite-dialogue-ecc-2026",
-              "locator": "Paragraph 1"
+              "sourceId": "drc-uckin-formation-service",
+              "locator": "Nos différents services > Clinique Universitaire; Découvrez nos différentes facultés > Faculté de Medecine Humaine, stated purpose of preparing qualified doctors for community health."
             }
           ]
         },
@@ -1122,7 +1235,11 @@
         "status": "found",
         "note": "Stadium ban on the archdiocesan Youth Day Mass (22 Nov 2026) and Kinshasa floods (11 Nov 2026)."
       },
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-10",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Kinshasa university evidence is local; national translation activities are labelled country context rather than a city language-access estimate."
+      }
     }
   ],
   "coverage": "Brazil: IBGE Census 2022 gives Catholic (56.7%) and 'Evangélicas' (26.9%) shares for people 10+, nationally and for the Município de São Paulo (50.7% / 23.2%, computed from SIDRA counts); Pew 2024 adds Protestant (29%) and Pentecostal Protestant (19%) shares of adults. No 2022 denominational breakdown has been published, and no São Paulo metro/UN-agglomeration figure was found. DR Congo: the 2023–24 DHS gives respondents' religion (ages 15–49), but its large 'non-denominational church' category has an unclear mapping to revival churches, and no evangelical measure exists. No city-level religious data exist for Kinshasa. Recent UN displacement figures (ReliefWeb/UNHCR) could not be opened and were omitted."

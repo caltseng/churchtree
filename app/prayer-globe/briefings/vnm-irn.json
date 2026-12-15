@@ -67,11 +67,16 @@
     },
     {
       "id": "hcmc-httlvn-pastors-prayer-2026-11",
-      "title": "TP. HCM: Bồi linh và Hiệp nguyện Giáo phẩm khu vực 1-4",
-      "publisher": "Hội Thánh Tin Lành Việt Nam (miền Nam) – httlvn.org",
+      "title": "TP. HCM: Bồi Linh và Hiệp Nguyện Giáo Phẩm Khu Vực 1",
+      "publisher": "Evangelical Church of Vietnam (South)",
       "url": "https://httlvn.org/tp-hcm-boi-linh-va-hiep-nguyen-giao-pham-khu-vuc-1-4.html",
       "published": "2026-11-03",
-      "kind": "church-or-ministry"
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://httlvn.org/tp-hcm-boi-linh-va-hiep-nguyen-giao-pham-khu-vuc-1-4.html",
+        "basis": "Brief original attributed factual description; no copied expression, translated extracts, Scripture, images or tables reproduced. Copyright remains with publisher; no open licence or endorsement asserted."
+      }
     },
     {
       "id": "hcmc-tuoitre-flood-control-2026-11-28",
@@ -200,6 +205,58 @@
       "url": "https://vnanet.vn/vi/anh/anh-thoi-su-trong-nuoc-1014/bui-min-tang-cao-tai-tp-ho-chi-minh-9026273.html",
       "published": "2026-09-15",
       "kind": "news"
+    },
+    {
+      "id": "vietnam-ecv-theological-graduation-2026",
+      "title": "Viện Thánh Kinh Thần Học: Bế Giảng Niên Học 2026",
+      "publisher": "Evangelical Church of Vietnam (South)",
+      "url": "https://httlvn.org/vien-thanh-kinh-than-hoc-be-giang-nien-hoc-2026.html",
+      "published": "2026-11-30",
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://httlvn.org/vien-thanh-kinh-than-hoc-be-giang-nien-hoc-2026.html",
+        "basis": "Brief original attributed factual description; no copied expression, translated extracts, Scripture, images or tables reproduced. Copyright remains with publisher; no open licence or endorsement asserted."
+      }
+    },
+    {
+      "id": "vietnam-ecv-mnong-lessons-2026",
+      "title": "Giới Thiệu Chương Trình Bài Học Kinh Thánh Hằng Ngày Tiếng M’Nông",
+      "publisher": "Evangelical Church of Vietnam (South)",
+      "url": "https://httlvn.org/gioi-thieu-chuong-trinh-bai-hoc-kinh-thanh-hang-ngay-tieng-mnong.html",
+      "published": "2026-11-30",
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://httlvn.org/gioi-thieu-chuong-trinh-bai-hoc-kinh-thanh-hang-ngay-tieng-mnong.html",
+        "basis": "Brief original attributed factual description; no copied expression, translated extracts, Scripture, images or tables reproduced. Copyright remains with publisher; no open licence or endorsement asserted."
+      }
+    },
+    {
+      "id": "iran-tehran-prelacy-public",
+      "title": "Թեհրանի Հայոց Թեմ",
+      "publisher": "Armenian Prelacy of Tehran",
+      "url": "https://tehranprelacy.com/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://tehranprelacy.com/terms-3/",
+        "basis": "Brief original attributed factual description; no copied expression, translated extracts, Scripture, images or tables reproduced. Copyright remains with publisher; no open licence or endorsement asserted."
+      }
+    },
+    {
+      "id": "iran-sat7-persian-young-people-2026",
+      "title": "New Children and Youth Programs for Persian Viewers",
+      "publisher": "SAT-7 USA",
+      "url": "https://www.sat7usa.org/stories/new-children-and-youth-programs-for-persian-viewers/",
+      "published": "2026-10-08",
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://www.sat7usa.org/privacy-policy/",
+        "basis": "Brief original attributed factual description; no copied expression, translated extracts, Scripture, images or tables reproduced. Copyright remains with publisher; no open licence or endorsement asserted."
+      }
     }
   ],
   "profiles": [
@@ -405,32 +462,48 @@
         {
           "id": "vietnam-church-1",
           "category": "church",
-          "title": "Catholic Church reports strong vocations and wide social service",
-          "summary": "Church statistics for the end of 2025 count about 7.57 million Catholics in 27 dioceses, served by 8,307 priests, with 4,636 major seminarians in training and nearly 28,500 men and women religious. The Church reported 146,378 baptisms in 2025 and runs 1,272 kindergartens, 135 clinics and hospitals and 229 charitable homes for people with disabilities, orphans and others.",
-          "prayerFocus": "Pray for Viet Nam's priests, seminarians, catechists and religious sisters as they teach, care for the poor and share their faith.",
+          "title": "Theological study and new graduates in Ho Chi Minh City",
+          "summary": "The Evangelical Church of Vietnam (South) reports a 26 November 2026 year-end ceremony for bachelor's cohorts and graduation for intermediate-level students at its Ho Chi Minh City institute. The degree students were continuing their courses, not all graduating.",
+          "prayerFocus": "For intermediate-level graduates, continuing students and their mentors: faithful Scripture teaching, patient discipleship and wise support as learning becomes sustained ministry.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2025,
+          "referenceYear": 2026,
           "sources": [
             {
-              "sourceId": "vietnam-vaticannews-catholic-stats-2025",
-              "locator": "Sections '8.307 linh mục, 4.636 đại chủng sinh, 28.493 tu sĩ', '146.378 người lớn và trẻ em được rửa tội', 'Các hoạt động bác ái xã hội'"
+              "sourceId": "vietnam-ecv-theological-graduation-2026",
+              "locator": "Opening event paragraph and summary distinguishing bachelor's cohorts in years 2 and 3 from intermediate-level graduates; event 26 November, publication 30 November 2026. Identities, counts and precise venue omitted."
             }
           ]
         },
         {
           "id": "vietnam-church-2",
           "category": "church",
-          "title": "Protestant growth concentrated among highland ethnic minorities",
-          "summary": "According to adherents' estimates cited by the U.S. State Department, about two-thirds of Viet Nam's Protestants belong to ethnic minorities such as the H'mong and Dzao in the north and the Ede, Jarai and others in the Central Highlands. In late 2023 the government recognised the Vietnam Full Gospel Church and approved a Baptist seminary in Ho Chi Minh City, the first new recognitions of their kind in years.",
-          "prayerFocus": "Pray for ethnic-minority congregations and their pastors to be well taught, united and able to worship without fear, and for new seminaries to train faithful leaders.",
+          "title": "M’Nong-language Bible teaching planned",
+          "summary": "On 30 November 2026, the church announced a December trial of daily Bible lessons in M’Nong, with regular release planned for January 2027. This is an announced schedule, not verification that either stage has been completed.",
+          "prayerFocus": "For the people preparing these lessons: clear mother-tongue teaching, careful review and resources that help listeners grow in understanding and everyday discipleship.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2023,
+          "referenceYear": 2026,
           "sources": [
             {
-              "sourceId": "vietnam-state-irf-2023",
-              "locator": "Section I, para. on ethnic minorities; Section II, para. 'In August and December, authorities recognized ... Vietnam Full Gospel Church ... Baptist seminary in Ho Chi Minh City'"
+              "sourceId": "vietnam-ecv-mnong-lessons-2026",
+              "locator": "Main announcement: trial during December 2026 and official daily release planned from 1 January 2027; M’Nong-language purpose."
+            }
+          ]
+        },
+        {
+          "id": "vietnam-church-3",
+          "category": "church",
+          "title": "Pastoral renewal and mutual support",
+          "summary": "A November 2026 church-body report describes Ho Chi Minh City pastors gathering for spiritual renewal and shared prayer, including attention to pastoral well-being. No participant identities or meeting locations are reproduced here.",
+          "prayerFocus": "For HCMC pastors and their families: honest mutual support, physical and spiritual well-being and renewed capacity to care patiently for their congregations.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "hcmc-httlvn-pastors-prayer-2026-11",
+              "locator": "Opening 3 November 2026 event paragraph and teaching/application section on pastoral health and spiritual renewal; identifiers omitted."
             }
           ]
         },
@@ -495,7 +568,11 @@
         "status": "found",
         "note": "Government religious-affairs reporting of the Evangelical Church of Vietnam (South) General Council (1 December 2026). Central Viet Nam flooding in November 2026 was also reported, but the primary ReliefWeb page could not be opened, so it is not included."
       },
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-10",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities only. Public church-body reports are examples; identifying details of learners, minority communities and pastoral meetings are withheld."
+      }
     },
     {
       "placeId": "ho-chi-minh-city",
@@ -603,48 +680,48 @@
         {
           "id": "hcmc-church-1",
           "category": "church",
-          "title": "Archdiocese of Saigon among Viet Nam's largest Catholic dioceses",
-          "summary": "The Archdiocese of Saigon counted 716,927 Catholics at the end of 2025, the second largest diocese in Viet Nam after Xuan Loc. It is one of the country's three ecclesiastical provinces.",
-          "prayerFocus": "Pray for Saigon's parishes, priests and lay catechists as they serve a fast-changing city.",
+          "title": "Theological study and new graduates in Ho Chi Minh City",
+          "summary": "The Evangelical Church of Vietnam (South) reports a 26 November 2026 year-end ceremony for bachelor's cohorts and graduation for intermediate-level students at its Ho Chi Minh City institute. The degree students were continuing their courses, not all graduating.",
+          "prayerFocus": "For intermediate-level graduates, continuing students and their mentors: faithful Scripture teaching, patient discipleship and wise support as learning becomes sustained ministry.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2025,
+          "referenceYear": 2026,
           "sources": [
             {
-              "sourceId": "vietnam-vaticannews-catholic-stats-2025",
-              "locator": "Section '27 giáo phận thuộc 3 giáo tỉnh'"
+              "sourceId": "vietnam-ecv-theological-graduation-2026",
+              "locator": "Opening event paragraph and summary distinguishing bachelor's cohorts in years 2 and 3 from intermediate-level graduates; event 26 November, publication 30 November 2026. Identities, counts and precise venue omitted."
             }
           ]
         },
         {
           "id": "hcmc-church-2",
           "category": "church",
-          "title": "City hosts a newly approved Baptist seminary",
-          "summary": "In December 2023 authorities approved a Baptist seminary in Ho Chi Minh City, which the State Department described as the first Baptist and third evangelical seminary approved since 1975, expanding formal theological training in the south.",
-          "prayerFocus": "Pray for teachers and students at the city's theological schools to be grounded in Scripture and equipped to serve churches across Viet Nam.",
-          "scope": "place",
+          "title": "M’Nong-language Bible teaching planned",
+          "summary": "On 30 November 2026, the church announced a December trial of daily Bible lessons in M’Nong, with regular release planned for January 2027. This is an announced schedule, not verification that either stage has been completed.",
+          "prayerFocus": "For the people preparing these lessons: clear mother-tongue teaching, careful review and resources that help listeners grow in understanding and everyday discipleship.",
+          "scope": "country-context",
           "eventDate": null,
-          "referenceYear": 2023,
+          "referenceYear": 2026,
           "sources": [
             {
-              "sourceId": "vietnam-state-irf-2023",
-              "locator": "Section II, para. 'In August and December, authorities recognized ... Also in December, authorities approved the establishment of a Baptist seminary in Ho Chi Minh City'"
+              "sourceId": "vietnam-ecv-mnong-lessons-2026",
+              "locator": "Main announcement: trial during December 2026 and official daily release planned from 1 January 2027; M’Nong-language purpose."
             }
           ]
         },
         {
           "id": "hcmc-current-1",
           "category": "church",
-          "title": "Protestant clergy in Ho Chi Minh City hold a quarterly prayer retreat",
-          "summary": "On 3 November 2026 the Ho Chi Minh City representative board of the Evangelical Church of Vietnam (South) gathered more than 80 pastors and church workers from districts 1–4 for a morning of teaching, ministry updates and group prayer, led by the chair of the church's clergy council.",
-          "prayerFocus": "Pray for the pastors of Ho Chi Minh City to be spiritually renewed, physically well and supported by one another in their ministry.",
+          "title": "Pastoral renewal and mutual support",
+          "summary": "A November 2026 church-body report describes Ho Chi Minh City pastors gathering for spiritual renewal and shared prayer, including attention to pastoral well-being. No participant identities or meeting locations are reproduced here.",
+          "prayerFocus": "For HCMC pastors and their families: honest mutual support, physical and spiritual well-being and renewed capacity to care patiently for their congregations.",
           "scope": "place",
-          "eventDate": "2026-11-03",
+          "eventDate": null,
           "referenceYear": 2026,
           "sources": [
             {
               "sourceId": "hcmc-httlvn-pastors-prayer-2026-11",
-              "locator": "Opening paragraph (date, organisers, over 80 participants); closing paragraphs (group prayer)"
+              "locator": "Opening 3 November 2026 event paragraph and teaching/application section on pastoral health and spiritual renewal; identifiers omitted."
             }
           ]
         },
@@ -701,7 +778,11 @@
         "status": "found",
         "note": "Church-published report of a city clergy prayer gathering (3 November 2026) and Tuoi Tre reporting on flood control (28 November 2026)."
       },
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-10",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Public HCMC institute and pastoral-renewal evidence is local; M’Nong-language resources are labelled country context."
+      }
     },
     {
       "placeId": "iran",
@@ -867,44 +948,48 @@
         {
           "id": "iran-church-1",
           "category": "church",
-          "title": "A small recognised church and a larger hidden convert community",
-          "summary": "The 2016 census recorded about 130,000 Christians, mostly Armenians and Assyrians, while advocacy groups estimate 500,000–800,000 or more including converts from Islam who meet privately. In GAMAAN's 2020 online survey of literate adults, 1.5% identified as Christian, and GAMAAN noted that a significant number of Christians had converted from another orientation.",
-          "prayerFocus": "Pray for both the historic Armenian and Assyrian churches and the many Persian-speaking believers to grow in faith, fellowship and maturity.",
+          "title": "Public Armenian church life and education",
+          "summary": "The Armenian Prelacy of Tehran's public website describes the Prelacy as the official religious body for the spiritual, cultural and community affairs of the Armenian community of Tehran and Northern Iran, and invites support for its schools, churches and community services. This is one public church tradition's institutional account, not a description of all Iranian Christians.",
+          "prayerFocus": "For Tehran's public Armenian church community: faithful worship, thoughtful teaching in its schools and wise stewardship of its educational and cultural responsibilities.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2020,
+          "referenceYear": null,
           "sources": [
             {
-              "sourceId": "iran-undata-census-2016-religion",
-              "locator": "Iran 2016 Total, 'Christian' row"
-            },
-            {
-              "sourceId": "iran-state-irf-2023",
-              "locator": "Section I, Christian estimates paragraph"
-            },
-            {
-              "sourceId": "iran-gamaan-religion-2020-report",
-              "locator": "Section 2.3 'Changes in religiosity', last paragraph (converts to Christianity)"
+              "sourceId": "iran-tehran-prelacy-public",
+              "locator": "Footer > Մեր մասին: religious, cultural and community responsibilities; support section: schools, churches and community services. Institutional description only; uncorroborated dated homepage news excluded."
             }
           ]
         },
         {
           "id": "iran-church-2",
           "category": "church",
-          "title": "Scripture access and Persian-language worship heavily restricted",
-          "summary": "UN special rapporteurs noted in 2026 that Iran once had around 50 Protestant churches offering Persian-language services but now effectively has none, and that the Bible Society has remained closed since 1990. The 2026 joint annual report by Article18, Open Doors, CSW and Middle East Concern says people involved in Bible distribution were among those targeted in 2025.",
-          "prayerFocus": "Pray that Iranians can obtain Scripture in their own language and that Persian-speaking Christians can find safe ways to worship and be discipled.",
+          "title": "Persian Bible stories for children's learning",
+          "summary": "In October 2026, SAT-7 announced Story House on its Persian-language channel, SAT-7 PARS: a pre-recorded children's program for children without a church or Sunday school to attend, exploring Bible stories and God's love. The announcement does not say how many children watch inside Iran.",
+          "prayerFocus": "For Persian-language children's educators: accurate Bible teaching, age-appropriate learning and useful resources that do not expose viewers or their families.",
           "scope": "place",
           "eventDate": null,
           "referenceYear": 2026,
           "sources": [
             {
-              "sourceId": "iran-article18-un-st-peters-2026",
-              "locator": "Paragraph quoting rapporteurs ('There were once around 50 Protestant churches...'); bullet on the Bible Society"
-            },
+              "sourceId": "iran-sat7-persian-young-people-2026",
+              "locator": "8 October 2026 article: opening audience statement; Next Generation > Story House paragraph. Filming locations, viewer quotations and identifying details omitted."
+            }
+          ]
+        },
+        {
+          "id": "iran-church-3",
+          "category": "church",
+          "title": "Teenagers' questions and everyday faith",
+          "summary": "The same announcement describes Room 7 for teenagers, connecting Christian faith with identity, relationships and emotional health. SAT-7 says the new format responds to older children's changing questions; this is its editorial rationale, not a survey of Iranian youth.",
+          "prayerFocus": "For Persian-language youth teachers and producers: patient listening, thoughtful discipleship and compassionate responses to young people's questions without pressure or unsafe disclosure.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
             {
-              "sourceId": "iran-article18-annual-report-2026",
-              "locator": "'Trends' section (targeting of those involved in Bible distribution); 'Recommendations' (Bible Society reopening)"
+              "sourceId": "iran-sat7-persian-young-people-2026",
+              "locator": "Room 7 introduction; Safe Space paragraphs on questions, emotional health and everyday experience. No viewer identities, correspondence methods or presenter details republished."
             }
           ]
         },
@@ -981,7 +1066,11 @@
         "status": "found",
         "note": "Article18 reports dated 17 November and 26 November 2026 (event 5 November 2026) and IOM DTM report covering 3–16 November 2026."
       },
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-10",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context uses public Armenian institutional material and regional Persian-language media. Underground church conditions and current national church totals are not independently established."
+      }
     },
     {
       "placeId": "tehran",
@@ -1074,36 +1163,48 @@
         {
           "id": "tehran-church-1",
           "category": "church",
-          "title": "Historic Armenian and Assyrian congregations centred in Tehran",
-          "summary": "According to the Assyrian Policy Institute, cited by the U.S. State Department, most of Iran's Assyrian Christians live in Tehran. These recognised communities may hold services in their own languages and have reserved parliamentary seats, but face restrictions on reaching Persian speakers.",
-          "prayerFocus": "Pray for Tehran's Armenian and Assyrian churches to remain strong, pass on their faith to the next generation and be encouraged despite pressure.",
+          "title": "Public Armenian church life and education",
+          "summary": "The Armenian Prelacy of Tehran's public website describes the Prelacy as the official religious body for the spiritual, cultural and community affairs of the Armenian community of Tehran and Northern Iran, and invites support for its schools, churches and community services. This is one public church tradition's institutional account, not a description of all Iranian Christians.",
+          "prayerFocus": "For Tehran's public Armenian church community: faithful worship, thoughtful teaching in its schools and wise stewardship of its educational and cultural responsibilities.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2023,
+          "referenceYear": null,
           "sources": [
             {
-              "sourceId": "iran-state-irf-2023",
-              "locator": "Section I, Assyrian paragraph; Section II, Legal Framework (reserved seats, recognised minorities' rites)"
+              "sourceId": "iran-tehran-prelacy-public",
+              "locator": "Footer > Մեր մասին: religious, cultural and community responsibilities; support section: schools, churches and community services. Institutional description only; uncorroborated dated homepage news excluded."
             }
           ]
         },
         {
           "id": "tehran-church-2",
           "category": "church",
-          "title": "No open Persian-language church services in the capital",
-          "summary": "UN special rapporteurs noted that the Anglican church in Tehran, one of three permitted to preach in Persian, has not been allowed to reopen since the COVID-19 pandemic, leaving effectively no Persian-language Protestant services in the country. Persian-speaking Christians therefore meet privately, and the State Department cited Article18 reports of converts being held in Tehran's Evin Prison.",
-          "prayerFocus": "Pray for Persian-speaking believers in Tehran who gather in homes, for faithful leaders among them and for their protection.",
-          "scope": "place",
+          "title": "Persian Bible stories for children's learning",
+          "summary": "In October 2026, SAT-7 announced Story House on its Persian-language channel, SAT-7 PARS: a pre-recorded children's program for children without a church or Sunday school to attend, exploring Bible stories and God's love. The announcement does not say how many children watch inside Iran.",
+          "prayerFocus": "For Persian-language children's educators: accurate Bible teaching, age-appropriate learning and useful resources that do not expose viewers or their families.",
+          "scope": "country-context",
           "eventDate": null,
           "referenceYear": 2026,
           "sources": [
             {
-              "sourceId": "iran-article18-un-st-peters-2026",
-              "locator": "Paragraph quoting rapporteurs on Anglican churches in Tehran, Isfahan and Shiraz"
-            },
+              "sourceId": "iran-sat7-persian-young-people-2026",
+              "locator": "8 October 2026 article: opening audience statement; Next Generation > Story House paragraph. Filming locations, viewer quotations and identifying details omitted."
+            }
+          ]
+        },
+        {
+          "id": "tehran-church-3",
+          "category": "church",
+          "title": "Teenagers' questions and everyday faith",
+          "summary": "The same announcement describes Room 7 for teenagers, connecting Christian faith with identity, relationships and emotional health. SAT-7 says the new format responds to older children's changing questions; this is its editorial rationale, not a survey of Iranian youth.",
+          "prayerFocus": "For Persian-language youth teachers and producers: patient listening, thoughtful discipleship and compassionate responses to young people's questions without pressure or unsafe disclosure.",
+          "scope": "country-context",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
             {
-              "sourceId": "iran-state-irf-2023",
-              "locator": "Section II, para. on converts held incommunicado in Evin Prison"
+              "sourceId": "iran-sat7-persian-young-people-2026",
+              "locator": "Room 7 introduction; Safe Space paragraphs on questions, emotional health and everyday experience. No viewer identities, correspondence methods or presenter details republished."
             }
           ]
         },
@@ -1144,7 +1245,11 @@
         "status": "found",
         "note": "Article18 report (11 September 2026) on the UN communication about St Peter's Church, and Iranian media reporting (30 November 2026) on Tehran's water reserves."
       },
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-10",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Public Armenian institutional context is local; Persian-language broadcasting is labelled country context, not evidence of Tehran audiences or underground networks."
+      }
     }
   ],
   "coverage": "Viet Nam: census-based Catholic, Protestant and derived Christian shares (2019) plus Church (2025) and government (2021) figures were found; evangelical and Pentecostal figures are unavailable because no source separates them from Protestant. Ho Chi Minh City has no city-level census religion breakdown; only a Catholic archdiocesan count (2025) whose boundary differs from the enlarged city. Iran: the 2016 census counts only recognised Christians (130,158), while GAMAAN's online survey (1.5% of literate adults) and NGO estimates (500,000–800,000) are much higher; Protestant/evangelical and Orthodox figures are unavailable. Tehran city figures are unavailable; the Statistical Centre of Iran site was unreachable and province data would not equal the city. U.S. State Department IRF reports for 2024 and 2025 could not be retrieved, so the 2023 edition is cited."

@@ -229,6 +229,50 @@ test('validator keeps devotional framing and verses out of shared World overview
   assert(validate(verse).some((e) => e.includes('Bible verse')));
 });
 
+test('Christian-only research dates and source access metadata require explicit scope and safe links', () => {
+  const copy = clone(data);
+  const profile = firstProfile(copy, 'india');
+  profile.christianResearch = { researchedOn: '2026-12-15', note: 'Church items and their prayer priorities only.' };
+  const source = copy.batches[0].sources[0];
+  source.accessedOn = '2026-12-15';
+  source.reuse = { termsUrl: 'https://example.org/terms', basis: 'Original attributed factual summary.' };
+  assert.deepEqual(validate(copy), []);
+  profile.christianResearch.researchedOn = '2026-02-30';
+  assert(validate(copy).some((error) => error.includes('needs a Christian research date')));
+  profile.christianResearch.researchedOn = '2020-01-01';
+  assert(validate(copy).some((error) => error.includes('Christian research predates')));
+  profile.christianResearch.note = '';
+  assert(validate(copy).some((error) => error.includes('Christian research scope note')));
+  source.accessedOn = 'yesterday';
+  assert(validate(copy).some((error) => error.includes('invalid access date')));
+  source.reuse.termsUrl = 'javascript:alert(1)';
+  assert(validate(copy).some((error) => error.includes('reuse terms URL and basis')));
+});
+
+test('Christian refresh scope and source access render without advancing whole-profile dates', () => {
+  const copy = clone(data);
+  const profile = firstProfile(copy, 'india');
+  const reviewedOn = profile.reviewedOn;
+  const researchedOn = copy.batches.find((batch) => batch.profiles.includes(profile)).researchedOn;
+  profile.christianResearch = { researchedOn: '2026-12-15', note: 'Church items only; not a new census <estimate>.' };
+  const ref = profile.items.find((item) => item.category === 'church').sources[0];
+  const source = copy.batches.flatMap((batch) => batch.sources).find((row) => row.id === ref.sourceId);
+  source.published = null;
+  source.accessedOn = '2026-12-15';
+  source.reuse = { termsUrl: 'https://example.org/terms', basis: 'Original summary, not reproduced text.' };
+  const { profiles } = renderContent(copy);
+  const article = profiles.match(/<article class="profile" id="india"[\s\S]*?<\/article>/)[0];
+  const church = article.match(/<section class="profile-section prayer-only"[\s\S]*?<\/section>/)[0];
+  assert.match(church, /Church context checked 15 Dec 2026/);
+  assert.match(church, /not a new census &lt;estimate&gt;/);
+  assert(article.includes(`data-reviewed="${reviewedOn}"`));
+  assert(article.includes(`Researched ${model.formatDate(researchedOn)}`));
+  assert.match(article, /class="profile-research"[\s\S]*Accessed 15 Dec 2026/);
+  assert.match(article, /publication date not stated/);
+  assert.match(article, /href="https:\/\/example.org\/terms">Reuse terms<\/a>: Original summary/);
+  assert.equal(profile.reviewedOn, reviewedOn);
+});
+
 test('recent-reporting status must match the dated items', () => {
   const copy = clone(data);
   const profile = firstProfile(copy, 'india');

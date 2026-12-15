@@ -45,14 +45,6 @@
       "kind": "news"
     },
     {
-      "id": "civ-wcc-methodist-history",
-      "title": "Eglise méthodiste unie de Côte d'Ivoire",
-      "publisher": "World Council of Churches",
-      "url": "https://oikoumene.org/fr/member-churches/united-methodist-church-of-ivory-coast",
-      "published": null,
-      "kind": "church-or-ministry"
-    },
-    {
       "id": "abidjan-banco-park",
       "title": "Parc national du Banco : 20 000 visiteurs par an",
       "publisher": "Gouvernement de Côte d'Ivoire",
@@ -77,12 +69,22 @@
       "kind": "reference"
     },
     {
-      "id": "abidjan-aacc-assembly-history",
-      "title": "History",
-      "publisher": "All Africa Conference of Churches",
-      "url": "https://aacc-ceta.org/index.php/en/history",
+      "id": "r50-abidjan-uaca-formation",
+      "title": "À propos",
+      "publisher": "Université de l'Alliance Chrétienne d'Abidjan",
+      "url": "https://uaca-fateac.org/a-propos/",
       "published": null,
-      "kind": "church-or-ministry"
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
+    },
+    {
+      "id": "r50-abidjan-bible-translation-training",
+      "title": "Master de recherche en traduction biblique",
+      "publisher": "Université de l'Alliance Chrétienne d'Abidjan",
+      "url": "https://uaca-fateac.org/traduction-biblique/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
     }
   ],
   "profiles": [
@@ -213,20 +215,37 @@
         {
           "id": "civ-methodist-autonomy-1985",
           "category": "church",
-          "title": "Côte d'Ivoire's Protestant Methodist Church became autonomous in 1985",
-          "summary": "The World Council of Churches distinguishes that separation from the British church from the Ivorian church's later affiliation with the United Methodist Church in 2003.",
-          "prayerFocus": "Pray for church leaders to serve local communities while sustaining partnerships across borders.",
+          "title": "An Ivorian university connects theology with leadership",
+          "summary": "The Université de l'Alliance Chrétienne d'Abidjan describes theological education and the formation of competent, ethical leaders for church and society. Its undated account identifies an evangelical foundation while stating a wider community-service aim.",
+          "prayerFocus": "Pray for theological students and teachers to cultivate integrity and practical service, and for churches to value accountable leadership rather than qualifications alone.",
           "scope": "place",
-          "referenceYear": 1985,
           "sources": [
             {
-              "sourceId": "civ-wcc-methodist-history",
-              "locator": "Opening historical paragraph, autonomy and later affiliation"
+              "sourceId": "r50-abidjan-uaca-formation",
+              "locator": "Notre Mission and Mot du Président, theological studies and community service"
+            }
+          ]
+        },
+        {
+          "id": "civ-bible-translation-consultant-formation",
+          "category": "church",
+          "title": "Translation consultants need more than language skills",
+          "summary": "UACA describes a mainly online research master's in Bible translation intended to prepare translation consultants. Its curriculum combines biblical languages, interpretation and linguistics with leadership and people management; the page does not report current enrolment or completed translations.",
+          "prayerFocus": "Pray for people preparing to advise translation teams to combine accurate language work with patient collaboration and respect for the communities whose languages they serve.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "r50-abidjan-bible-translation-training",
+              "locator": "Présentation, training translation consultants; curriculum in biblical languages, exegesis, linguistics, leadership; mainly online format"
             }
           ]
         }
       ],
-      "reviewedOn": "2026-12-15"
+      "reviewedOn": "2026-12-15",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      }
     },
     {
       "placeId": "abidjan",
@@ -318,35 +337,55 @@
         {
           "id": "abidjan-aacc-second-assembly-1969",
           "category": "church",
-          "title": "Abidjan hosted the second All Africa Conference of Churches assembly in 1969",
-          "summary": "The conference's institutional history places the Abidjan assembly after its inaugural assembly in Kampala in 1963.",
-          "prayerFocus": "Pray for churches working together across denominations and borders.",
+          "title": "An Abidjan institution trains Bible-translation specialists",
+          "summary": "UACA describes a research master's designed to prepare Bible-translation consultants, with a mainly online format and study in biblical languages, interpretation and linguistics. This is one institution's course description, not a measure of Abidjan's translation capacity.",
+          "prayerFocus": "Pray for translation students and mentors to learn from local language communities and support careful, understandable Scripture translation.",
           "scope": "place",
-          "referenceYear": 1969,
           "sources": [
             {
-              "sourceId": "abidjan-aacc-assembly-history",
-              "locator": "Chronology, first and second General Assemblies"
+              "sourceId": "r50-abidjan-bible-translation-training",
+              "locator": "Présentation, training translation consultants; curriculum in biblical languages, exegesis, linguistics, leadership; mainly online format"
             }
           ]
         },
         {
           "id": "abidjan-methodist-theological-institute-2002",
           "category": "church",
-          "title": "An Ivorian Methodist theological institute opened in Abidjan in 2002",
-          "summary": "The World Council of Churches identifies pastoral training as the purpose of the institute.",
-          "prayerFocus": "Pray for teachers preparing church leaders to care for their communities.",
+          "title": "Practical formation for women is part of a Christian campus",
+          "summary": "UACA's undated campus description includes the Institut Nancy Pierce, which offers multidisciplinary, practical formation for women. The university situates its work within service to church and society; it does not report how many women participate or their outcomes.",
+          "prayerFocus": "Pray for women pursuing formation to develop their gifts with good support, and for churches and communities to make room for their contributions.",
           "scope": "place",
-          "referenceYear": 2002,
           "sources": [
             {
-              "sourceId": "civ-wcc-methodist-history",
-              "locator": "Passage on the Abidjan institute, its 2002 opening and pastoral training"
+              "sourceId": "r50-abidjan-uaca-formation",
+              "locator": "Notre Campus, Institut Nancy Pierce, multidisciplinary practical formation for women"
+            },
+            {
+              "sourceId": "r50-abidjan-uaca-formation",
+              "locator": "Notre Mission and Mot du Président, theological studies and community service"
+            }
+          ]
+        },
+        {
+          "id": "abidjan-theological-character-formation",
+          "category": "church",
+          "title": "Theological learning is linked with public responsibility",
+          "summary": "UACA states that its mission includes forming ethical, competent leaders for Francophone African churches and society. This is an educational aim, not independent evidence that its graduates or all local congregations achieve it.",
+          "prayerFocus": "Pray for students and church leaders to connect their theological convictions with honest decisions, justice and dependable service in Abidjan.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "r50-abidjan-uaca-formation",
+              "locator": "Notre Mission and Mot du Président, theological studies and community service"
             }
           ]
         }
       ],
-      "reviewedOn": "2026-12-15"
+      "reviewedOn": "2026-12-15",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      }
     }
   ]
 }

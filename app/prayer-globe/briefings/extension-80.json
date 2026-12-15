@@ -29,41 +29,31 @@
       "license": "CC-BY-SA IGO 3.0"
     },
     {
-      "id": "tunisia-carthage-council-minutes",
-      "title": "The Seventh Council of Carthage under Cyprian",
-      "publisher": "Christian Classics Ethereal Library, Ante-Nicene Fathers, vol. 5",
-      "url": "https://www.ccel.org/ccel/schaff/anf05.iv.vi.i.html",
+      "id": "tunisia-ert-shared-ministry-research",
+      "title": "L’église",
+      "publisher": "Église Réformée de Tunisie",
+      "url": "https://www.ertunis.com/leglise/",
+      "published": "2024-02-09",
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
+    },
+    {
+      "id": "tunisia-caritas-dignity-research",
+      "title": "Qui sommes-nous ? Notre mission; Nos actions",
+      "publisher": "Caritas Tunisie",
+      "url": "https://caritas.tn/",
       "published": null,
-      "kind": "reference"
-    },
-    {
-      "id": "tunisia-constitution-2022",
-      "title": "Tunisia 2022 Constitution",
-      "publisher": "Republic of Tunisia, translated by the Comparative Constitutions Project",
-      "url": "https://www.constituteproject.org/constitution/Tunisia_2022",
-      "published": null,
-      "kind": "reference"
-    },
-    {
-      "id": "tunis-carthage-christian-archaeology",
-      "title": "La basilique de Carthagenna et le 'locus' des sept moines de Gafsa : nouveaux édifices chrétiens",
-      "publisher": "Liliane Ennabli, CNRS Éditions, catalogued by the Bibliothèque nationale de France",
-      "url": "https://catalogue.bnf.fr/ark:/12148/cb376829093",
-      "published": "2000",
-      "kind": "academic"
-    },
-    {
-      "id": "tunisia-carthage-ennabli-metropolis",
-      "title": "Carthage, une métropole chrétienne du IVe à la fin du VIIe siècle",
-      "publisher": "Liliane Ennabli, CNRS Éditions, via Persée",
-      "url": "https://www.persee.fr/issue/etaf_0768-2352_1997_mon_1_1",
-      "published": "1997",
-      "kind": "academic"
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
     }
   ],
   "profiles": [
     {
       "placeId": "tunisia",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      },
       "context": {
         "summary": "The UN estimates about 12.35 million people in Tunisia in mid-2025. Tunis is its largest urban centre.",
         "sources": [
@@ -169,28 +159,44 @@
         {
           "id": "tunisia-carthage-council-third-century",
           "category": "church",
-          "title": "A third-century church council met at Carthage",
-          "summary": "The surviving record preserves bishops' statements about how churches should handle baptism administered outside their communion.",
-          "prayerFocus": "Pray for people studying the history of Christianity in North Africa.",
+          "title": "A public Reformed church describes shared responsibility",
+          "summary": "A page published in 2024 by the Église Réformée de Tunisie describes Bible-centred preaching and shared parish and pastoral teams. This institutional account does not represent every Christian community in Tunisia.",
+          "prayerFocus": "Its public ministry teams to share responsibility wisely, nurture accountable leaders and offer patient pastoral care while protecting the confidentiality of those they serve.",
           "scope": "place",
+          "referenceYear": 2024,
           "sources": [
             {
-              "sourceId": "tunisia-carthage-council-minutes",
-              "locator": "Vol. 5, p. 565 and following, heading and recorded statements; exact year not used"
+              "sourceId": "tunisia-ert-shared-ministry-research",
+              "locator": "Numbered sections: Une prédication qui est textuelle; Gouvernance des paroisses, Un conseil paroissial and Une équipe pastorale"
             }
           ]
         },
         {
           "id": "tunisia-carthage-christian-history",
           "category": "church",
-          "title": "A historical study traces Christian Carthage from the fourth to the late seventh century",
-          "summary": "Liliane Ennabli's study examines a period of early Christian history in what is now Tunisia, as distinct from the earlier third-century council.",
-          "prayerFocus": "Pray for people who research and teach the religious history of Tunisia.",
+          "title": "Student formation looks beyond a temporary stay",
+          "summary": "The same church's 2024 page describes forming students and other members for service in Tunisia and in their home countries after departure. This is a stated discipleship aim, not a membership estimate.",
+          "prayerFocus": "Students and others learning within these congregations to grow in understanding, character and service, with mentoring that respects personal safety and freedom of conscience.",
+          "scope": "place",
+          "referenceYear": 2024,
+          "sources": [
+            {
+              "sourceId": "tunisia-ert-shared-ministry-research",
+              "locator": "Le discipolat et la formation: paragraph beginning Un accent particulier, on students and other members"
+            }
+          ]
+        },
+        {
+          "id": "tunisia-church-priority-2026",
+          "category": "church",
+          "title": "Caritas describes Christian–Muslim cooperation in practical care",
+          "summary": "Caritas Tunisie presents education, health and vocational support as service offered without religious distinction, with Christian and Muslim collaboration. Its undated public account also lists listening and referral services in Tunis and Sfax.",
+          "prayerFocus": "Caritas teams and their partners to listen respectfully, make reliable referrals and support people's dignity without making practical help conditional on religious response.",
           "scope": "place",
           "sources": [
             {
-              "sourceId": "tunisia-carthage-ennabli-metropolis",
-              "locator": "Title and publication record, scope and centuries covered"
+              "sourceId": "tunisia-caritas-dignity-research",
+              "locator": "Qui sommes-nous; Notre mission; Nos actions, education/health/vocational support and centres d’écoute"
             }
           ]
         }
@@ -199,6 +205,10 @@
     },
     {
       "placeId": "tunis",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      },
       "context": {
         "summary": "The UN estimates about 2.47 million residents in the Tunis urban centre in mid-2025. The estimate is for the urban centre, not the municipality or the historic medina.",
         "sources": [
@@ -278,29 +288,44 @@
         {
           "id": "tunis-carthage-christian-archaeology",
           "category": "church",
-          "title": "Archaeological research in the Tunis area documents ancient Christian buildings",
-          "summary": "A study of ancient Carthage examines the Basilica of Carthagenna and monastic remains. These are archaeological sites, not current places of worship.",
-          "prayerFocus": "Pray for people who preserve and interpret the city's archaeological heritage.",
-          "scope": "place",
+          "title": "A public Reformed church describes shared responsibility",
+          "summary": "National context; this source does not establish city activity. A page published in 2024 by the Église Réformée de Tunisie describes Bible-centred preaching and shared parish and pastoral teams. This institutional account does not represent every Christian community in Tunisia.",
+          "prayerFocus": "Its public ministry teams to share responsibility wisely, nurture accountable leaders and offer patient pastoral care while protecting the confidentiality of those they serve.",
+          "scope": "country-context",
+          "referenceYear": 2024,
           "sources": [
             {
-              "sourceId": "tunis-carthage-christian-archaeology",
-              "locator": "BnF catalogue title and subject headings for the basilica and monastery at ancient Carthage"
+              "sourceId": "tunisia-ert-shared-ministry-research",
+              "locator": "Numbered sections: Une prédication qui est textuelle; Gouvernance des paroisses, Un conseil paroissial and Une équipe pastorale"
             }
           ]
         },
         {
           "id": "tunis-tunisia-freedom-of-worship-context",
           "category": "church",
-          "title": "Tunisia's 2022 constitution addresses freedom of belief and worship",
-          "summary": "The national text protects freedom of belief and conscience and provides for worship subject to public security. This is national legal context, not evidence of how the provisions are enforced in Tunis.",
-          "prayerFocus": "Pray for freedom of conscience and mutual respect among people of different faiths in Tunis.",
+          "title": "Student formation looks beyond a temporary stay",
+          "summary": "National context; this source does not establish city activity. The same church's 2024 page describes forming students and other members for service in Tunisia and in their home countries after departure. This is a stated discipleship aim, not a membership estimate.",
+          "prayerFocus": "Students and others learning within these congregations to grow in understanding, character and service, with mentoring that respects personal safety and freedom of conscience.",
           "scope": "country-context",
-          "referenceYear": 2022,
+          "referenceYear": 2024,
           "sources": [
             {
-              "sourceId": "tunisia-constitution-2022",
-              "locator": "Chapter II, Articles 27 and 28, English translation"
+              "sourceId": "tunisia-ert-shared-ministry-research",
+              "locator": "Le discipolat et la formation: paragraph beginning Un accent particulier, on students and other members"
+            }
+          ]
+        },
+        {
+          "id": "tunis-church-priority-2026",
+          "category": "church",
+          "title": "Tunis has a publicly described listening and referral service",
+          "summary": "Caritas Tunisie lists a Tunis listening and referral centre within its wider humanitarian work. Its national education, health and vocational activities are not all assigned to the city.",
+          "prayerFocus": "Those listening and making referrals in Tunis to protect confidentiality, respect the choices of people seeking help and build trustworthy cooperation across beliefs.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "tunisia-caritas-dignity-research",
+              "locator": "Nos actions: Centres d’écoute et d’orientation, listing Tunis and Sfax"
             }
           ]
         }

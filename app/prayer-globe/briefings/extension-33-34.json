@@ -51,8 +51,7 @@
       "url": "https://whc.unesco.org/en/list/565/",
       "published": "1992",
       "license": "CC-BY-SA IGO 3.0",
-      "kind": "reference",
-      "license": "CC-BY-SA IGO 3.0"
+      "kind": "reference"
     },
     {
       "id": "iraq-opendoors-wwl-2026",
@@ -85,6 +84,71 @@
       "url": "https://www.britannica.com/place/Baghdad",
       "published": null,
       "kind": "reference"
+    },
+    {
+      "id": "pg-20261215-r21-40-dz-church",
+      "title": "Église d’Algérie",
+      "publisher": "Église catholique d’Algérie",
+      "url": "https://eglise-catholique-algerie.org/eglise-algerie/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://eglise-catholique-algerie.org/eglise-algerie/",
+        "basis": "Original attributed factual summary only; no text, images, Bible translations, tables or personal stories reproduced. No open licence or permission assumed."
+      }
+    },
+    {
+      "id": "pg-20261215-r21-40-dz-ada",
+      "title": "Algeria: Association Diocésaine d’Algérie",
+      "publisher": "Caritas Middle East and North Africa",
+      "url": "https://caritasmona.org/ada/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://caritasmona.org/ada/",
+        "basis": "Original attributed factual summary only; no text, images, Bible translations, tables or personal stories reproduced. No open licence or permission assumed."
+      }
+    },
+    {
+      "id": "pg-20261215-r21-40-dz-ccu",
+      "title": "Au Centre Culturel Universitaire d’Alger les activités culturelles prennent de l’ampleur",
+      "publisher": "Église catholique d’Algérie",
+      "url": "https://eglise-catholique-algerie.org/au-centre-culturelle-universitaire-dalger-les-activites-culturelles-prennent-de-lampleur/",
+      "published": "2026-11-12",
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://eglise-catholique-algerie.org/au-centre-culturelle-universitaire-dalger-les-activites-culturelles-prennent-de-lampleur/",
+        "basis": "Original attributed factual summary only; no text, images, Bible translations, tables or personal stories reproduced. No open licence or permission assumed."
+      }
+    },
+    {
+      "id": "pg-20261215-r21-40-iq-synod",
+      "title": "Final Communiqué of the 2025 Chaldean Church Synod",
+      "publisher": "Chaldean Patriarchate",
+      "url": "https://chaldeanpatriarchate.com/2025/11/21/final-communique-of-the-2025-chaldean-church-synod/",
+      "published": "2025-11-21",
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://chaldeanpatriarchate.com/2025/11/21/final-communique-of-the-2025-chaldean-church-synod/",
+        "basis": "Original attributed factual summary only; no text, images, Bible translations, tables or personal stories reproduced. No open licence or permission assumed."
+      }
+    },
+    {
+      "id": "pg-20261215-r21-40-iq-caritas",
+      "title": "Iraq: Caritas programmes",
+      "publisher": "Caritas Middle East and North Africa",
+      "url": "https://caritasmona.org/iraq/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://caritasmona.org/iraq/",
+        "basis": "Original attributed factual summary only; no text, images, Bible translations, tables or personal stories reproduced. No open licence or permission assumed."
+      }
     }
   ],
   "profiles": [
@@ -192,29 +256,59 @@
         {
           "id": "algeria-church-1",
           "category": "church",
-          "title": "Believers and congregations face isolation",
-          "summary": "Open Doors describes converts from Islam as particularly vulnerable and says church closures have increased isolation among Christian communities. Its reported national Christian population is an estimate, while the closures are a distinct measure of institutional conditions.",
-          "prayerFocus": "Pray for isolated believers to find safe, supportive community and pastoral care.",
+          "title": "A church of learning and encounter",
+          "summary": "Algeria's Catholic Church describes shared Bible reading, worship and formation, and presents dialogue and neighbourly service as part of its public vocation.",
+          "prayerFocus": "Pray for this community's spiritual depth, respectful friendship with Muslim neighbours and patient witness without pressure; this source does not represent every Christian tradition.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2026,
-          "sources": [{ "sourceId": "algeria-opendoors-wwl-2026", "locator": "Who is most vulnerable; isolation and church-closure descriptions" }]
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-dz-church",
+              "locator": "Undated Une Eglise vivante et universelle; Une Église de la rencontre; Une Eglise engagée dans la société. Exclude undated population count and location lists."
+            }
+          ]
         },
         {
           "id": "algeria-church-2",
           "category": "church",
-          "title": "A worship raid is reported outside the capital",
-          "summary": "The September and October 2026 incidents described by ECLJ occurred in the Oran region. They document specific enforcement actions and should not be portrayed as events in Algiers or as representative of every Christian's experience.",
-          "prayerFocus": "Pray for communities in Oran and elsewhere to worship without intimidation.",
+          "title": "Accompanying older people and families",
+          "summary": "Caritas MONA describes Association Diocésaine d'Algérie services in Algiers including Alzheimer's day care, support for older people and schooling support for migrant children.",
+          "prayerFocus": "Pray for patient carers, support for families and practical welcome that respects people of every background without making assistance conditional on belief.",
           "scope": "place",
-          "eventDate": "2026-10-04",
+          "eventDate": null,
           "referenceYear": null,
-          "sources": [{ "sourceId": "algeria-eclj-raids-2026", "locator": "Locations and dates of both reported police interventions" }]
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-dz-ada",
+              "locator": "Undated Health and Humanitarian Aid: Alzheimer's day centre and elderly support in Algiers; migrant children's schooling and early-childhood educator training. No addresses or beneficiary details."
+            }
+          ]
+        },
+        {
+          "id": "algeria-church-3",
+          "category": "church",
+          "title": "Students serving other students",
+          "summary": "An official church account describes Algiers' Centre Culturel Universitaire offering library, study and language-conversation activities, with students and former students volunteering.",
+          "prayerFocus": "Pray for generous educational service, reciprocal friendships and spaces where people can learn, disagree respectfully and contribute their skills.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-dz-ccu",
+              "locator": "Article published 12 November 2026 (article:published_time): CCU libraries, thesis support, French/English conversation and cultural activities, with students/former students volunteering."
+            }
+          ]
         }
       ],
       "recent": {
         "status": "found",
         "note": "The latest incident cited occurred on 4 October 2026 and was reported on 16 October; both incidents were in Oran Province."
+      },
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
       },
       "reviewedOn": "2026-12-10"
     },
@@ -287,32 +381,59 @@
         {
           "id": "algiers-church-1",
           "category": "church",
-          "title": "National church closures do not identify local congregations",
-          "summary": "Open Doors reports the closure or suspension of all 47 Evangelical Protestant Church of Algeria congregations but does not publish a location-by-location list. No congregation address or city-specific closure claim is inferred here.",
-          "prayerFocus": "Pray for safe, confidential fellowship and for leaders serving isolated believers.",
+          "title": "A church of learning and encounter",
+          "summary": "Algeria's Catholic Church describes shared Bible reading, worship and formation, and presents dialogue and neighbourly service as part of its public vocation.",
+          "prayerFocus": "Pray for this community's spiritual depth, respectful friendship with Muslim neighbours and patient witness without pressure; this source does not represent every Christian tradition.",
           "scope": "country-context",
           "eventDate": null,
-          "referenceYear": 2026,
-          "sources": [{ "sourceId": "algeria-opendoors-wwl-2026", "locator": "National profile; 47 EPA churches and independent-church activities" }]
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-dz-church",
+              "locator": "Undated Une Eglise vivante et universelle; Une Église de la rencontre; Une Eglise engagée dans la société. Exclude undated population count and location lists."
+            }
+          ]
         },
         {
           "id": "algiers-church-2",
           "category": "church",
-          "title": "Population estimates do not show the city's Christian share",
-          "summary": "Open Doors' 156,000 Christian estimate is for Algeria as a whole; Pew's under-1% estimate is also national. Neither source publishes an Algiers religious-affiliation breakdown.",
-          "prayerFocus": "Pray for local communities to be treated with dignity and for sound, confidential research.",
-          "scope": "country-context",
+          "title": "Accompanying older people and families",
+          "summary": "Caritas MONA describes Association Diocésaine d'Algérie services in Algiers including Alzheimer's day care, support for older people and schooling support for migrant children.",
+          "prayerFocus": "Pray for patient carers, support for families and practical welcome that respects people of every background without making assistance conditional on belief.",
+          "scope": "place",
           "eventDate": null,
-          "referenceYear": 2026,
+          "referenceYear": null,
           "sources": [
-            { "sourceId": "algeria-opendoors-wwl-2026", "locator": "Profile header and national population scope" },
-            { "sourceId": "pew-religion-composition-2020-r33-34", "locator": "Country table, Algeria (2020), Christians column" }
+            {
+              "sourceId": "pg-20261215-r21-40-dz-ada",
+              "locator": "Undated Health and Humanitarian Aid: Alzheimer's day centre and elderly support in Algiers; migrant children's schooling and early-childhood educator training. No addresses or beneficiary details."
+            }
+          ]
+        },
+        {
+          "id": "algiers-church-3",
+          "category": "church",
+          "title": "Students serving other students",
+          "summary": "An official church account describes Algiers' Centre Culturel Universitaire offering library, study and language-conversation activities, with students and former students volunteering.",
+          "prayerFocus": "Pray for generous educational service, reciprocal friendships and spaces where people can learn, disagree respectfully and contribute their skills.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-dz-ccu",
+              "locator": "Article published 12 November 2026 (article:published_time): CCU libraries, thesis support, French/English conversation and cultural activities, with students/former students volunteering."
+            }
           ]
         }
       ],
       "recent": {
         "status": "found",
         "note": "The recent worship-raid reporting concerns Oran Province; no Algiers-specific incident is claimed."
+      },
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
       },
       "reviewedOn": "2026-12-10"
     },
@@ -423,32 +544,59 @@
         {
           "id": "iraq-church-1",
           "category": "church",
-          "title": "Converts and historic churches face different pressures",
-          "summary": "Open Doors describes threats and discrimination affecting historical and Evangelical churches, with converts from Islam facing family and social pressure. It notes that about 2,000 Evangelicals are registered in the Kurdistan Region, a regional count rather than a national share.",
-          "prayerFocus": "Pray for safety, freedom of conscience and support for Christians who face pressure from family or institutions.",
+          "title": "Formation within a living heritage",
+          "summary": "The Chaldean Patriarchate's November 2025 synod communiqué calls for liturgical renewal that preserves its heritage, alongside support for seminary and theological-college formation.",
+          "prayerFocus": "Pray for teachers, seminarians and congregations to connect inherited worship with understandable teaching, pastoral wisdom and responsible care.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2026,
-          "sources": [{ "sourceId": "iraq-opendoors-wwl-2026", "locator": "Persecution description; Evangelical groups and Kurdistan Region population distribution" }]
+          "referenceYear": 2025,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-iq-synod",
+              "locator": "Communiqué sections on liturgical renewal, ecumenical relations, seminary/Babel College formation, safeguarding, dialogue and reconciliation. The reported meeting end and publication date differ; do not infer a final-day event date."
+            }
+          ]
         },
         {
           "id": "iraq-church-2",
           "category": "church",
-          "title": "The new cathedral is a local sign of community life",
-          "summary": "The Coptic Orthodox cathedral opened in New Baghdad on 12 November 2026, distinct from Iraq's older Chaldean, Assyrian and Syriac churches. The report describes one community and should not be generalized to all Christians or to national safety conditions.",
-          "prayerFocus": "Pray for the Coptic community and for cooperation among Iraq's Christian traditions.",
+          "title": "Cooperation and responsible leadership",
+          "summary": "The same communiqué identifies ecumenical cooperation, safeguarding and dialogue as church priorities. These are stated commitments, not verified outcomes.",
+          "prayerFocus": "Pray for Chaldean leaders to put these commitments into practice, protect children and vulnerable adults, and sustain respectful relationships with other churches and Muslim neighbours.",
           "scope": "place",
-          "eventDate": "2026-11-12",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-iq-synod",
+              "locator": "Communiqué sections on liturgical renewal, ecumenical relations, seminary/Babel College formation, safeguarding, dialogue and reconciliation. The reported meeting end and publication date differ; do not infer a final-day event date."
+            }
+          ]
+        },
+        {
+          "id": "iraq-church-3",
+          "category": "church",
+          "title": "Children and disability inclusion",
+          "summary": "Caritas MONA describes Baghdad programmes for children's learning and protection, together with rehabilitation and family support for children with disabilities.",
+          "prayerFocus": "Pray for accessible learning, trustworthy carers and churches willing to include disabled children and support their families without discrimination.",
+          "scope": "place",
+          "eventDate": null,
           "referenceYear": null,
           "sources": [
-            { "sourceId": "iraq-cathedral-baghdad-2026-insight", "locator": "Coptic Orthodox community and cathedral opening in New Baghdad" },
-            { "sourceId": "iraq-cathedral-baghdad-2026-ibtimes", "locator": "The Coptic cathedral's distinction from other Iraqi Christian traditions" }
+            {
+              "sourceId": "pg-20261215-r21-40-iq-caritas",
+              "locator": "Undated Education and Protection and Inclusion of People with Disabilities: Baghdad/Fallujah learning, child protection and Baghdad rehabilitation/family support."
+            }
           ]
         }
       ],
       "recent": {
         "status": "found",
         "note": "The New Baghdad Coptic Orthodox cathedral was inaugurated on 12 November 2026."
+      },
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
       },
       "reviewedOn": "2026-12-10"
     },
@@ -528,35 +676,59 @@
         {
           "id": "baghdad-church-1",
           "category": "church",
-          "title": "National estimates do not describe the city's churches",
-          "summary": "Pew and Open Doors estimate Iraq's Christian population nationally, while Open Doors locates most remaining Christian communities in northern provinces. Neither source provides a current Christian percentage for Baghdad.",
-          "prayerFocus": "Pray for Baghdad's Christian communities and for families who have been displaced from their homes.",
+          "title": "Formation within a living heritage",
+          "summary": "The Chaldean Patriarchate's November 2025 synod communiqué calls for liturgical renewal that preserves its heritage, alongside support for seminary and theological-college formation.",
+          "prayerFocus": "Pray for teachers, seminarians and congregations to connect inherited worship with understandable teaching, pastoral wisdom and responsible care.",
           "scope": "country-context",
           "eventDate": null,
-          "referenceYear": 2026,
+          "referenceYear": 2025,
           "sources": [
-            { "sourceId": "pew-religion-composition-2020-r33-34", "locator": "Country table, Iraq (2020), Christians column" },
-            { "sourceId": "iraq-opendoors-wwl-2026", "locator": "National Christian distribution; northern provinces and Baghdad" }
+            {
+              "sourceId": "pg-20261215-r21-40-iq-synod",
+              "locator": "Communiqué sections on liturgical renewal, ecumenical relations, seminary/Babel College formation, safeguarding, dialogue and reconciliation. The reported meeting end and publication date differ; do not infer a final-day event date."
+            }
           ]
         },
         {
           "id": "baghdad-church-2",
           "category": "church",
-          "title": "The Coptic congregation is one part of Iraq's church landscape",
-          "summary": "The new Coptic Orthodox cathedral adds a worship site in New Baghdad, while most Iraqi Christians are Chaldean Catholic or Assyrian according to Open Doors. The opening does not establish a change in national Christian numbers.",
-          "prayerFocus": "Pray for cooperation among Christian traditions and for the safety of all worshippers.",
+          "title": "Cooperation and responsible leadership",
+          "summary": "The same communiqué identifies ecumenical cooperation, safeguarding and dialogue as church priorities. These are stated commitments, not verified outcomes.",
+          "prayerFocus": "Pray for Chaldean leaders to put these commitments into practice, protect children and vulnerable adults, and sustain respectful relationships with other churches and Muslim neighbours.",
           "scope": "country-context",
-          "eventDate": "2026-11-12",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-iq-synod",
+              "locator": "Communiqué sections on liturgical renewal, ecumenical relations, seminary/Babel College formation, safeguarding, dialogue and reconciliation. The reported meeting end and publication date differ; do not infer a final-day event date."
+            }
+          ]
+        },
+        {
+          "id": "baghdad-church-3",
+          "category": "church",
+          "title": "Children and disability inclusion",
+          "summary": "Caritas MONA describes Baghdad programmes for children's learning and protection, together with rehabilitation and family support for children with disabilities.",
+          "prayerFocus": "Pray for accessible learning, trustworthy carers and churches willing to include disabled children and support their families without discrimination.",
+          "scope": "place",
+          "eventDate": null,
           "referenceYear": null,
           "sources": [
-            { "sourceId": "iraq-cathedral-baghdad-2026-insight", "locator": "Coptic congregation and cathedral opening" },
-            { "sourceId": "iraq-opendoors-wwl-2026", "locator": "Main Christian traditions in Iraq" }
+            {
+              "sourceId": "pg-20261215-r21-40-iq-caritas",
+              "locator": "Undated Education and Protection and Inclusion of People with Disabilities: Baghdad/Fallujah learning, child protection and Baghdad rehabilitation/family support."
+            }
           ]
         }
       ],
       "recent": {
         "status": "found",
         "note": "The Coptic Orthodox cathedral opening took place in New Baghdad on 12 November 2026."
+      },
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
       },
       "reviewedOn": "2026-12-10"
     }

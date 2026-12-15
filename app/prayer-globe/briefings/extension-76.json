@@ -28,41 +28,30 @@
       "kind": "reference"
     },
     {
-      "id": "benin-historical-constitution-1990",
-      "title": "Constitution du 11 décembre 1990",
-      "publisher": "Republic of Benin, via WIPO Lex",
-      "url": "https://www.wipo.int/wipolex/fr/text/490646",
-      "published": null,
-      "kind": "reference"
-    },
-    {
-      "id": "benin-bnf-methodist-history-1993",
-      "title": "Histoire de l'Église protestante méthodiste du Bénin, 1843–1993",
-      "publisher": "Bibliothèque nationale de France",
-      "url": "https://catalogue.bnf.fr/ark:/12148/cb35690907v",
-      "published": null,
-      "kind": "reference"
-    },
-    {
-      "id": "cotonou-inha-reconnaissance-africaine",
-      "title": "La Reconnaissance africaine",
-      "publisher": "Institut national d’histoire de l’art, AGORHA catalogue",
-      "url": "https://agorha.inha.fr/ark:/54721/2e7220fc-8dce-4851-be8d-4e7b9ab8a988",
-      "published": null,
-      "kind": "reference"
-    },
-    {
       "id": "cotonou-world-bank-drainage-isr-2024",
       "title": "Benin Stormwater Management and Urban Resilience Project (P167359): Implementation Status & Results Report",
       "publisher": "World Bank",
       "url": "https://documents1.worldbank.org/curated/en/099112724172531434/txt/P1673591e8318c0a21a56d1f05636197ff7.txt",
       "published": "2024-11-27",
       "kind": "reference"
+    },
+    {
+      "id": "benin-ibb-local-formation-research",
+      "title": "Benin Bible Institute (IBB)",
+      "publisher": "Mennonite Mission Network",
+      "url": "https://www.mennonitemission.net/partners/benin-bible-institute/",
+      "published": "2024-02-09",
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
     }
   ],
   "profiles": [
     {
       "placeId": "benin",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      },
       "context": {
         "summary": "The UN estimates about 14.81 million people in Benin in mid-2025. Cotonou is its largest urban centre; Porto-Novo is the constitutional capital.",
         "sources": [
@@ -175,30 +164,43 @@
         {
           "id": "benin-methodist-historical-study-1993",
           "category": "church",
-          "title": "A history of Benin's Methodist church was published in Porto-Novo in 1993",
-          "summary": "The French national library catalogue lists a study by Marguerite and Matthieu Fassinou and Joseph Adrien Djivo covering Methodist history in Benin from 1843 to 1993.",
-          "prayerFocus": "Pray for churches to serve their communities while learning from their history.",
+          "title": "Cotonou's Bible institute trains across church traditions",
+          "summary": "A 2024 Mennonite Mission Network profile describes Benin Bible Institute as an independent interdenominational institution in Cotonou, serving pastors, lay leaders and other Christians. This is a partner's account, not a national assessment.",
+          "prayerFocus": "IBB teachers and students to build trust across church traditions, handle Scripture carefully and connect theological learning with the congregations that send them.",
           "scope": "place",
-          "referenceYear": 1993,
+          "referenceYear": 2024,
           "sources": [
             {
-              "sourceId": "benin-bnf-methodist-history-1993",
-              "locator": "Notice FRBNF35690907, author, title and publication fields"
+              "sourceId": "benin-ibb-local-formation-research",
+              "locator": "Opening two paragraphs; interdenominational identity, Cotonou location and audiences; published date in page metadata"
             }
           ]
         },
         {
           "id": "benin-religious-freedom-1990-constitution",
           "category": "church",
-          "title": "Benin's 1990 constitution set out freedom of conscience and religion",
-          "summary": "Article 23 protected freedom of religion and worship and recognized religious communities' right to administer their own affairs. This describes the historical text, not a finding about present-day enforcement.",
-          "prayerFocus": "Pray for freedom of conscience and respect among people of different faiths.",
+          "title": "Monthly seminars provide a part-time learning route",
+          "summary": "The 2024 partner account describes a part-time programme of monthly seminars over three years, alongside a full-time programme, and a vision for a residential programme training bivocational pastors. It does not establish present enrolment or a completed residential facility.",
+          "prayerFocus": "Part-time IBB learners to balance work, family and church service, with time to apply what they learn in their churches rather than simply collect credentials.",
           "scope": "place",
-          "referenceYear": 1990,
           "sources": [
             {
-              "sourceId": "benin-historical-constitution-1990",
-              "locator": "Article 23, freedom of conscience and autonomy of religious communities"
+              "sourceId": "benin-ibb-local-formation-research",
+              "locator": "Paragraph on the three-year program of part-time monthly seminars; paragraph on vision for bivocational church leadership"
+            }
+          ]
+        },
+        {
+          "id": "benin-church-priority-2026",
+          "category": "church",
+          "title": "Formation is connected with African-Initiated Churches",
+          "summary": "The 2024 profile says the Bible school was meant to provide leadership training for several denominations and in particular for African-Initiated Churches. This is a partner's account of the institute's origins, not a judgement on those churches' faith.",
+          "prayerFocus": "Teachers and leaders in these relationships to listen across theological and cultural differences and nurture accountable discipleship.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "benin-ibb-local-formation-research",
+              "locator": "Historical paragraphs on requests for training among African-Initiated Churches and network of local denominations"
             }
           ]
         }
@@ -207,6 +209,10 @@
     },
     {
       "placeId": "cotonou",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      },
       "context": {
         "summary": "The UN estimates about 2.51 million residents in the Cotonou urban centre in mid-2025. This is not a municipal population figure.",
         "sources": [
@@ -290,30 +296,43 @@
         {
           "id": "cotonou-reconnaissance-africaine",
           "category": "church",
-          "title": "Cotonou was home to a monthly journal on religion and history in the 1920s",
-          "summary": "France's national art history institute records that La Reconnaissance africaine was produced in Cotonou from 1925 to 1927. The catalogue lists religious education and historical studies in its subtitle.",
-          "prayerFocus": "Pray for writers and educators to help communities understand their histories.",
+          "title": "Cotonou's Bible institute trains across church traditions",
+          "summary": "A 2024 Mennonite Mission Network profile describes Benin Bible Institute as an independent interdenominational institution in Cotonou, serving pastors, lay leaders and other Christians. This is a partner's account, not a national assessment.",
+          "prayerFocus": "IBB teachers and students to build trust across church traditions, handle Scripture carefully and connect theological learning with the congregations that send them.",
           "scope": "place",
-          "referenceYear": 1925,
+          "referenceYear": 2024,
           "sources": [
             {
-              "sourceId": "cotonou-inha-reconnaissance-africaine",
-              "locator": "Titres, Lieu de création and Date de création"
+              "sourceId": "benin-ibb-local-formation-research",
+              "locator": "Opening two paragraphs; interdenominational identity, Cotonou location and audiences; published date in page metadata"
             }
           ]
         },
         {
           "id": "cotonou-methodist-historical-study-context",
           "category": "church",
-          "title": "A published history covers 150 years of Methodism in Benin",
-          "summary": "The French national library catalogues a study that follows Methodism in Benin from 1843 to 1993. It is country context, not a local count or a description of today's churches in Cotonou.",
-          "prayerFocus": "Pray for churches to preserve their histories and serve their neighbours.",
-          "scope": "country-context",
-          "referenceYear": 1993,
+          "title": "Monthly seminars provide a part-time learning route",
+          "summary": "The 2024 partner account describes a part-time programme of monthly seminars over three years, alongside a full-time programme, and a vision for a residential programme training bivocational pastors. It does not establish present enrolment or a completed residential facility.",
+          "prayerFocus": "Part-time IBB learners to balance work, family and church service, with time to apply what they learn in their churches rather than simply collect credentials.",
+          "scope": "place",
           "sources": [
             {
-              "sourceId": "benin-bnf-methodist-history-1993",
-              "locator": "Notice FRBNF35690907, title and publication fields"
+              "sourceId": "benin-ibb-local-formation-research",
+              "locator": "Paragraph on the three-year program of part-time monthly seminars; paragraph on vision for bivocational church leadership"
+            }
+          ]
+        },
+        {
+          "id": "cotonou-church-priority-2026",
+          "category": "church",
+          "title": "Formation is connected with African-Initiated Churches",
+          "summary": "The 2024 profile says the Bible school was meant to provide leadership training for several denominations and in particular for African-Initiated Churches. This is a partner's account of the institute's origins, not a judgement on those churches' faith.",
+          "prayerFocus": "Teachers and leaders in these relationships to listen across theological and cultural differences and nurture accountable discipleship.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "benin-ibb-local-formation-research",
+              "locator": "Historical paragraphs on requests for training among African-Initiated Churches and network of local denominations"
             }
           ]
         }

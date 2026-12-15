@@ -28,14 +28,6 @@
       "kind": "reference"
     },
     {
-      "id": "mozambique-wcc-presbyterian-history",
-      "title": "Presbyterian Church of Mozambique",
-      "publisher": "World Council of Churches",
-      "url": "https://www.oikoumene.org/member-churches/presbyterian-church-of-mozambique",
-      "published": null,
-      "kind": "church-or-ministry"
-    },
-    {
       "id": "mozambique-caia-peace-day-2026",
       "title": "Comboni Bishop in Mozambique Calls for Rejection of Violence and Corruption to Build Peace",
       "publisher": "ACI Africa",
@@ -68,12 +60,26 @@
       "kind": "reference"
     },
     {
-      "id": "aacc-general-assembly-history",
-      "title": "History",
-      "publisher": "All Africa Conference of Churches",
-      "url": "https://aacc-ceta.org/index.php/en/history",
+      "id": "r45-presbyterian-formation-profile",
+      "title": "Presbyterian Church of Mozambique",
+      "publisher": "World Council of Churches",
+      "url": "https://www.oikoumene.org/member-churches/presbyterian-church-of-mozambique",
       "published": null,
-      "kind": "church-or-ministry"
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://www.oikoumene.org/conditions-for-use",
+        "basis": "Only original, brief, attributed factual reporting about institutional activities or stated aims. No protected Scripture text, publisher prayer wording, beneficiary quotations, tables, photographs, logos or source-page outlines reproduced; no endorsement or open licence implied."
+      }
+    },
+    {
+      "id": "r45-mozambique-bible-society",
+      "title": "Sociedade Bíblica de Moçambique: relationship with churches and mandate",
+      "publisher": "Sociedade Bíblica de Moçambique",
+      "url": "https://biblesociety-mozambique.org/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
     }
   ],
   "profiles": [
@@ -186,15 +192,14 @@
         {
           "id": "mozambique-presbyterian-autonomy",
           "category": "church",
-          "title": "Mozambique's Presbyterian church received formal recognition of its autonomy in 1962",
-          "summary": "The World Council of Churches distinguishes recognition at a meeting in 1962 from the later transfer of mission stations to the church in 1970.",
-          "prayerFocus": "Pray for local churches to lead and serve their communities responsibly.",
+          "title": "Lay formation and youth education are church priorities",
+          "summary": "An undated World Council of Churches profile identifies mature biblical faith, lay training and youth education as priorities of the Presbyterian Church of Mozambique. The profile includes older historical material and is not evidence of present programme reach or growth.",
+          "prayerFocus": "Pray for lay leaders and young Christians to have patient teachers who help them connect biblical learning with responsible life in their communities.",
           "scope": "place",
-          "referenceYear": 1962,
           "sources": [
             {
-              "sourceId": "mozambique-wcc-presbyterian-history",
-              "locator": "Historical account of autonomy and transfer of mission stations"
+              "sourceId": "r45-presbyterian-formation-profile",
+              "locator": "Final paragraph, mature biblical faith, lay training and youth education"
             }
           ]
         },
@@ -212,9 +217,27 @@
               "locator": "Opening paragraphs and homily summary on Peace Day"
             }
           ]
+        },
+        {
+          "id": "mozambique-interchurch-scripture-work",
+          "category": "church",
+          "title": "A Bible society connects translation and church use",
+          "summary": "The Sociedade Bíblica de Moçambique describes recruiting translators across churches and involving volunteers in review. Its undated mandate links translation and distribution with encouraging Scripture use; it does not provide a verified current project inventory.",
+          "prayerFocus": "Pray for translators, volunteer reviewers and church teachers to work well together so that understandable Scripture is also used thoughtfully in congregational life.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "r45-mozambique-bible-society",
+              "locator": "RELACIONAMENTO COM AS IGREJAS, recruitment of translators and volunteer reviewers; MANDATO"
+            }
+          ]
         }
       ],
-      "reviewedOn": "2026-12-15"
+      "reviewedOn": "2026-12-15",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      }
     },
     {
       "placeId": "maputo",
@@ -305,35 +328,51 @@
         {
           "id": "maputo-presbyterian-synod-1963",
           "category": "church",
-          "title": "A Presbyterian synod in Maputo adopted a new church constitution in 1963",
-          "summary": "The World Council of Churches records that the meeting took place when the city was known as Lourenço Marques.",
-          "prayerFocus": "Pray for people entrusted with guiding and supporting local churches.",
+          "title": "Maputo hosts a public Bible-society resource institution",
+          "summary": "The Sociedade Bíblica de Moçambique identifies its office in Maputo and describes a mandate of translating, producing and distributing Scripture and encouraging its use. This institutional presence does not establish how many Maputo residents receive materials.",
+          "prayerFocus": "Pray for the people connecting Bible resources with churches to listen well to readers' languages and learning needs, and to support understanding as well as distribution.",
           "scope": "place",
-          "referenceYear": 1963,
           "sources": [
             {
-              "sourceId": "mozambique-wcc-presbyterian-history",
-              "locator": "Opening historical paragraph, synod and constitution"
+              "sourceId": "r45-mozambique-bible-society",
+              "locator": "COMO NOS ENCONTRAR, Maputo; MANDATO, translation, production, distribution and Scripture use"
             }
           ]
         },
         {
           "id": "maputo-aacc-ninth-assembly-2008",
           "category": "church",
-          "title": "Maputo hosted the ninth All Africa Conference of Churches assembly in 2008",
-          "summary": "The conference's institutional chronology places the Maputo assembly between its meetings in Yaoundé and Kampala.",
-          "prayerFocus": "Pray for continued cooperation among churches across Africa.",
-          "scope": "place",
-          "referenceYear": 2008,
+          "title": "Country context: biblical formation beyond clergy",
+          "summary": "The World Council of Churches' undated Presbyterian profile emphasizes lay training and youth education in Mozambique. This is a denomination's stated national priority, not a verified training programme in Maputo.",
+          "prayerFocus": "Pray for Maputo congregations to encourage young people and non-ordained members as learners and responsible servants, rather than leave Christian formation to clergy alone.",
+          "scope": "country-context",
           "sources": [
             {
-              "sourceId": "aacc-general-assembly-history",
-              "locator": "Chronology, eighth through tenth General Assemblies"
+              "sourceId": "r45-presbyterian-formation-profile",
+              "locator": "Final paragraph, mature biblical faith, lay training and youth education"
+            }
+          ]
+        },
+        {
+          "id": "maputo-country-context-scripture-review",
+          "category": "church",
+          "title": "Country context: churches help review translations",
+          "summary": "Mozambique's Bible Society describes interchurch translator recruitment and volunteer review in its undated institutional statement. No particular translation team or current project location in Maputo is established here.",
+          "prayerFocus": "Pray for readers, translators and teachers to hear one another clearly, and for churches to value the languages people use in daily life.",
+          "scope": "country-context",
+          "sources": [
+            {
+              "sourceId": "r45-mozambique-bible-society",
+              "locator": "RELACIONAMENTO COM AS IGREJAS, recruitment of translators and volunteer reviewers; MANDATO"
             }
           ]
         }
       ],
-      "reviewedOn": "2026-12-15"
+      "reviewedOn": "2026-12-15",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      }
     }
   ]
 }
