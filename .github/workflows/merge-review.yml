@@ -1,0 +1,18 @@
+name: Receive merge review
+
+on:
+  pull_request_review:
+    types: [submitted]
+
+permissions: {}
+
+jobs:
+  receive:
+    # Wake the default-branch workflow; it reads the review from GitHub itself.
+    if: >-
+      github.event.review.state == 'commented' &&
+      github.event.review.body == '/merge' &&
+      github.event.review.user.id == github.event.pull_request.user.id
+    runs-on: ubuntu-24.04
+    steps:
+      - run: echo "Merge review submitted."
