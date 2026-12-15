@@ -1,0 +1,351 @@
+{
+  "researchedOn": "2026-12-15",
+  "coverage": "Rwanda and Kigali. The November CPI is a twelve-urban-centre measure. The administrative City of Kigali and the UN urban centre use different boundaries.",
+  "sources": [
+    {
+      "id": "rwanda-nisr-cpi-nov-2026",
+      "title": "Consumer Price Index (CPI) – November 2026",
+      "publisher": "National Institute of Statistics of Rwanda",
+      "url": "https://statistics.gov.rw/sites/default/files/documents/2026-12/NOVEMBER%202026%20CPI%20Report%20English.pdf",
+      "published": "2026-12-10",
+      "kind": "official-statistics",
+      "license": "CC BY 4.0"
+    },
+    {
+      "id": "kigali-ozone-mop38",
+      "title": "Summary of the Thirty-Eighth Meeting of the Parties to the Montreal Protocol",
+      "publisher": "UNEP Ozone Secretariat",
+      "url": "https://ozone.unep.org/mop38-summary",
+      "published": "2026-11-11",
+      "kind": "reference"
+    },
+    {
+      "id": "rwanda-nisr-census-2022",
+      "title": "Rwanda Population and Housing Census 2022",
+      "publisher": "National Institute of Statistics of Rwanda",
+      "url": "https://microdata.statistics.gov.rw/index.php/catalog/109/study-description",
+      "published": null,
+      "kind": "official-statistics"
+    },
+    {
+      "id": "rwanda-nisr-social-cultural",
+      "title": "Fifth Rwanda Population and Housing Census: Social and Cultural Characteristics",
+      "publisher": "National Institute of Statistics of Rwanda",
+      "url": "https://statistics.gov.rw/sites/default/files/documents/2025-02/Social-cultural%20characteristics.pdf",
+      "published": null,
+      "kind": "official-statistics"
+    },
+    {
+      "id": "rwanda-constitution-2023",
+      "title": "Constitution of the Republic of Rwanda",
+      "publisher": "Republic of Rwanda, Parliament of Rwanda",
+      "url": "https://www.parliament.gov.rw/fileadmin/user_upload/The_Constitution_of_the_Republic_of_Rwanda.pdf",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "rwanda-ruor-catholic-mission-history",
+      "title": "L'Église catholique missionnaire et les débuts de la crise ethnique au Rwanda, 1900–1973",
+      "publisher": "Aimable Ruzindana, University of Ottawa repository",
+      "url": "https://ruor.uottawa.ca/items/a6d9dff8-c58f-4e60-aaf2-cb3e3fb29baa/full",
+      "published": "2003",
+      "kind": "academic"
+    },
+    {
+      "id": "rwanda-cantrell-anglican-history",
+      "title": "Revival and Reconciliation: The Anglican Church and the Politics of Rwanda",
+      "publisher": "Phillip A. Cantrell II, University of Wisconsin Press",
+      "url": "https://uwpress.wisc.edu/Books/R/Revival-and-Reconciliation",
+      "published": "2022-01",
+      "kind": "academic"
+    },
+    {
+      "id": "kigali-nisr-census-2022",
+      "title": "Population size and population characteristics",
+      "publisher": "National Institute of Statistics of Rwanda",
+      "url": "https://statistics.gov.rw/print/pdf/node/87",
+      "published": null,
+      "kind": "official-statistics"
+    },
+    {
+      "id": "kigali-world-bank-wetlands",
+      "title": "The Wetland Advantage: Nature-Based Solutions Power Rwanda’s Urban Future",
+      "publisher": "World Bank",
+      "url": "https://www.worldbank.org/en/news/feature/2026/01/27/the-wetland-advantage-nature-based-solutions-power-rwanda-s-urban-future",
+      "published": "2026-01-27",
+      "kind": "reference"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "rwanda",
+      "context": {
+        "summary": "The UN estimates about 14.57 million residents in Rwanda in mid-2025. Kigali is its largest urban centre.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f01-r41",
+            "locator": "Total sheet, ISO3 RWA, 2025 column"
+          },
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 RWA, Kigali (580), 2025 column"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "rwanda-christian-pew-2020",
+          "category": "christian",
+          "status": "reported",
+          "value": 97,
+          "unit": "percent",
+          "definition": "Pew's harmonized affiliation estimate across Christian denominations.",
+          "denominator": "About 13.07 million residents across ages in Pew's 2020 Rwanda estimate.",
+          "geography": "Rwanda (national)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "Appendix B, Rwanda 2020 row"
+            },
+            {
+              "sourceId": "pew-global-composition-method",
+              "locator": "Estimating religious composition and measuring religious identity"
+            }
+          ]
+        },
+        {
+          "id": "rwanda-evangelical-unavailable",
+          "category": "evangelical",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "National evangelical or born-again self-identification, separate from church affiliation.",
+          "denominator": "No national sample or population denominator verified for that separate question.",
+          "geography": "Rwanda (national)",
+          "scope": "place",
+          "note": "The census names Protestant and other affiliation categories. They are not equivalent to a separate identity question.",
+          "sources": [
+            {
+              "sourceId": "rwanda-nisr-social-cultural",
+              "locator": "Religion chapter, definitions and Table 3.5"
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "rwanda-census-first-1978",
+          "category": "fact",
+          "title": "Rwanda's first population census took place in 1978",
+          "summary": "The statistics institute lists later censuses in 1991, 2002, 2012 and 2022.",
+          "prayerFocus": "Pray that public statistics help communities plan services fairly.",
+          "scope": "place",
+          "referenceYear": 1978,
+          "sources": [
+            {
+              "sourceId": "rwanda-nisr-census-2022",
+              "locator": "Study Description, Overview, Abstract (census chronology)"
+            }
+          ]
+        },
+        {
+          "id": "rwanda-cpi-november-2026",
+          "category": "current",
+          "title": "Consumer prices across 12 urban centres rose 21.5% year over year in November",
+          "summary": "The National Institute of Statistics of Rwanda reported that its urban CPI rose 21.5% from November 2025 to November 2026. This is neither a rate for all of Rwanda nor a figure for Kigali alone.",
+          "prayerFocus": "Pray for households coping with rising costs.",
+          "scope": "place",
+          "eventDate": "2026-12-10",
+          "sources": [
+            {
+              "sourceId": "rwanda-nisr-cpi-nov-2026",
+              "locator": "Cover date; §1.1 annual change and §2 coverage of 12 urban centres"
+            }
+          ]
+        },
+        {
+          "id": "rwanda-census-religious-affiliation",
+          "category": "society",
+          "title": "Rwanda's census report separates some affiliations and groups them in other tables",
+          "summary": "The religion summary reports ADEPR, a Pentecostal affiliation, separately from the other Protestant response. Table 3.5 groups them together. Neither is a response to a separate evangelical or born-again identity question.",
+          "prayerFocus": "Pray for understanding across different religious traditions.",
+          "scope": "place",
+          "referenceYear": 2022,
+          "sources": [
+            {
+              "sourceId": "rwanda-nisr-social-cultural",
+              "locator": "Executive summary, definitions and Table 3.5, which groups Protestant affiliations"
+            }
+          ]
+        },
+        {
+          "id": "rwanda-freedom-of-conscience-2023",
+          "category": "church",
+          "title": "Rwanda's 2023 constitution guarantees freedom of conscience and religion",
+          "summary": "Article 37 also names freedom of worship, including its public expression, in accordance with the law. This describes the written guarantee, not how it is enforced.",
+          "prayerFocus": "Pray for freedom of conscience and respect among people of different faiths.",
+          "scope": "place",
+          "referenceYear": 2023,
+          "sources": [
+            {
+              "sourceId": "rwanda-constitution-2023",
+              "locator": "Article 37(1), English column"
+            }
+          ]
+        },
+        {
+          "id": "rwanda-anglican-church-history",
+          "category": "church",
+          "title": "A study traces the Anglican Church's role in Rwanda's history",
+          "summary": "Phillip A. Cantrell II examines the Ruanda Mission during colonial rule and looks at the Anglican Church again in the period after the 1994 genocide.",
+          "prayerFocus": "Pray for churches to face difficult parts of their history and support people working toward reconciliation.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "rwanda-cantrell-anglican-history",
+              "locator": "Publisher description and table of contents, chapters 2 and 5"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    {
+      "placeId": "kigali",
+      "context": {
+        "summary": "The UN estimates about 1.48 million residents in Kigali's mid-2025 urban centre. The City of Kigali is a separate administrative geography with three districts.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 RWA, Kigali (580), 2025 column"
+          },
+          {
+            "sourceId": "kigali-nisr-census-2022",
+            "locator": "Resident population by residence, province and district table, City of Kigali block"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "kigali-christian-unavailable",
+          "category": "christian",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "Christian affiliation for residents of Kigali's UN urban centre.",
+          "denominator": "No matched urban-centre affiliation denominator verified.",
+          "geography": "Kigali (UN urban centre)",
+          "scope": "place",
+          "note": "Administrative-city census geography differs from the UN urban centre. The national Pew figure is not a city estimate.",
+          "sources": [
+            {
+              "sourceId": "kigali-nisr-census-2022",
+              "locator": "Resident population table, City of Kigali administrative population"
+            },
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "Appendix B, Rwanda national row"
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "kigali-city-three-districts",
+          "category": "fact",
+          "title": "The City of Kigali administration covers three districts",
+          "summary": "Rwanda's statistics institute groups Gasabo, Kicukiro and Nyarugenge under the City of Kigali. These districts define the local government area, not the population boundary used for the globe.",
+          "prayerFocus": "Pray for people serving residents across all three districts.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "kigali-nisr-census-2022",
+              "locator": "Resident population table, three district rows grouped under City of Kigali"
+            }
+          ]
+        },
+        {
+          "id": "kigali-ozone-meeting-2026",
+          "category": "current",
+          "title": "Kigali hosted the Montreal Protocol's 2026 meeting",
+          "summary": "At the November meeting in Kigali, participating governments agreed on funding for countries carrying out the treaty's commitments from 2027 to 2029. It was an international funding decision, not a city spending announcement.",
+          "prayerFocus": "Pray for cooperation that makes efficient cooling more accessible.",
+          "scope": "place",
+          "eventDate": "2026-11-07",
+          "sources": [
+            {
+              "sourceId": "kigali-ozone-mop38",
+              "locator": "Opening paragraphs, host city, closing date and replenishment decision"
+            }
+          ]
+        },
+        {
+          "id": "kigali-wetland-rehabilitation",
+          "category": "society",
+          "title": "Kigali's wetland work is intended to reduce flood risks",
+          "summary": "The World Bank describes rehabilitation of five urban wetlands alongside work on the stormwater plan. Its longer-term figures are projections, not observed outcomes.",
+          "prayerFocus": "Pray for people living with flood risks and crews restoring wetlands.",
+          "scope": "place",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "kigali-world-bank-wetlands",
+              "locator": "Project description, wetland sites and stormwater planning"
+            }
+          ]
+        },
+        {
+          "id": "kigali-census-city-administrative",
+          "category": "society",
+          "title": "The 2022 census counted about 1.75 million in the City of Kigali",
+          "summary": "Rwanda's statistics institute counted 1,745,555 residents within the administrative city. It is not directly comparable with the UN's 2025 urban-centre estimate.",
+          "prayerFocus": "Pray for urban planning that reaches people across city boundaries.",
+          "scope": "place",
+          "referenceYear": 2022,
+          "sources": [
+            {
+              "sourceId": "kigali-nisr-census-2022",
+              "locator": "Resident population table, City of Kigali total of 1,745,555"
+            }
+          ]
+        },
+        {
+          "id": "kigali-freedom-of-worship-context",
+          "category": "church",
+          "title": "Rwanda's 2023 constitution addresses public worship",
+          "summary": "The national text includes public expression within freedom of worship, in accordance with the law. This is legal context for Kigali, not evidence about enforcement.",
+          "prayerFocus": "Pray for people in Kigali to exercise freedom of conscience and worship.",
+          "scope": "country-context",
+          "referenceYear": 2023,
+          "sources": [
+            {
+              "sourceId": "rwanda-constitution-2023",
+              "locator": "Article 37(1), English column, wording on public expression"
+            }
+          ]
+        },
+        {
+          "id": "kigali-rwanda-catholic-mission-history-context",
+          "category": "church",
+          "title": "A study traces Rwanda's Catholic missionary church from 1900 to 1973",
+          "summary": "Aimable Ruzindana's historical study follows the missionary institution from its beginnings to the emergence of a Rwandan church hierarchy. It is national history rather than a description of churches in Kigali today.",
+          "prayerFocus": "Pray for churches to learn honestly from their history and support local leadership.",
+          "scope": "country-context",
+          "sources": [
+            {
+              "sourceId": "rwanda-ruor-catholic-mission-history",
+              "locator": "Repository field dc.description.abstract, sentence on the study's 1900–1973 scope"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    }
+  ]
+}

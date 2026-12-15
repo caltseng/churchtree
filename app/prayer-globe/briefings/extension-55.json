@@ -1,0 +1,373 @@
+{
+  "researchedOn": "2026-12-14",
+  "coverage": "Australia and Sydney. The Greater Sydney statistical area, the City of Sydney local government area and the UN urban centre have separate boundaries.",
+  "sources": [
+    {
+      "id": "australia-abs-religion-2021",
+      "title": "Religious affiliation in Australia",
+      "publisher": "Australian Bureau of Statistics",
+      "url": "https://www.abs.gov.au/articles/religious-affiliation-australia",
+      "published": "2022-07-04",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "australia-abs-relp-2021",
+      "title": "Religious affiliation (RELP), 2021 Census dictionary",
+      "publisher": "Australian Bureau of Statistics",
+      "url": "https://www.abs.gov.au/census/guide-census-data/census-dictionary/2021/variables-topic/cultural-diversity/religious-affiliation-relp",
+      "published": "2021-10-15",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "australia-abs-gdp-september-2026",
+      "title": "Australian economy grew 0.3% in the September quarter",
+      "publisher": "Australian Bureau of Statistics",
+      "url": "https://www.abs.gov.au/media-centre/media-releases/australian-economy-grew-03-september-quarter",
+      "published": "2026-12-02",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "australia-abs-overseas-migration-2024-25",
+      "title": "Overseas Migration, 2024–25 financial year",
+      "publisher": "Australian Bureau of Statistics",
+      "url": "https://www.abs.gov.au/statistics/people/population/overseas-migration/2024-25",
+      "published": "2025-12-19",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "australia-budj-bim-unesco",
+      "title": "Budj Bim Cultural Landscape",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/1577/",
+      "published": null,
+      "kind": "reference",
+      "license": "CC-BY-SA IGO 3.0"
+    },
+    {
+      "id": "australia-uniting-committee-2026",
+      "title": "Assembly Standing Committee continues reform work and looks to the future",
+      "publisher": "Uniting Church in Australia",
+      "url": "https://uniting.church/assembly-standing-committee-continues-reform-work-and-looks-to-the-future/",
+      "published": "2026-11-16",
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "australia-ncca-christmas-bowl",
+      "title": "The generosity of Australia’s longest-standing Christmas campaign",
+      "publisher": "National Council of Churches in Australia",
+      "url": "https://www.ncca.org.au/peace-matters-the-generosity-of-australias-longest-standing-christmas-campaign/",
+      "published": null,
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "sydney-abs-community-profile-2021",
+      "title": "2021 Greater Sydney, Census Community Profiles",
+      "publisher": "Australian Bureau of Statistics",
+      "url": "https://www.abs.gov.au/census/find-census-data/community-profiles/2021/1GSYD",
+      "published": null,
+      "kind": "official-statistics"
+    },
+    {
+      "id": "sydney-opera-house-unesco",
+      "title": "Sydney Opera House",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/166/",
+      "published": null,
+      "kind": "reference",
+      "license": "CC-BY-SA IGO 3.0"
+    },
+    {
+      "id": "sydney-transport-inner-west-changes-2026",
+      "title": "Inner West bus changes",
+      "publisher": "Transport for NSW",
+      "url": "https://transportnsw.info/document/9059/Nov%20Dec%202026%20bus%20changes_R6%20Inner%20West%20fact%20sheet_FINAL.pdf",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "sydney-local-urban-forest-strategy",
+      "title": "Urban forest strategy",
+      "publisher": "City of Sydney",
+      "url": "https://www.cityofsydney.nsw.gov.au/strategies-action-plans/urban-forest-strategy",
+      "published": "2023-07-26",
+      "kind": "reference"
+    },
+    {
+      "id": "sydney-anglican-synod-september-2026",
+      "title": "Synod Summary September 2026",
+      "publisher": "Anglican Diocese of Sydney",
+      "url": "https://docs.sydneyanglicans.net/s/sfsites/c/sfc/servlet.shepherd/document/download/069RF00000wISFxYAO",
+      "published": "2026-10-02",
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "sydney-catholic-synod-address-2026",
+      "title": "Closing Address to the Synod of Sydney",
+      "publisher": "Catholic Archdiocese of Sydney",
+      "url": "https://www.sydneycatholic.org/addresses-and-statements/2026/closing-address-to-the-synod-of-sydney/",
+      "published": "2026-05-03",
+      "kind": "church-or-ministry"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "australia",
+      "context": {
+        "summary": "The UN estimates about 26.97 million people in Australia in mid-2025. Sydney is its largest urban centre under the UN's settlement definition.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f01-r41",
+            "locator": "Total sheet, ISO3 AUS, 2025 column"
+          },
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 AUS, Sydney (2139) and Melbourne, 2025 column"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "australia-christian-abs-2021",
+          "category": "christian",
+          "status": "reported",
+          "value": 43.9,
+          "unit": "percent",
+          "definition": "Affiliation coded to the broad census category Christianity, not attendance or practice.",
+          "denominator": "Australia's 2021 Census population, including those who did not answer the optional religion question.",
+          "geography": "Australia (national)",
+          "scope": "place",
+          "year": 2021,
+          "sources": [
+            {
+              "sourceId": "australia-abs-religion-2021",
+              "locator": "Religious affiliation in 2021 and Christianity sections"
+            },
+            {
+              "sourceId": "australia-abs-relp-2021",
+              "locator": "Definition, Scope, and Non-response rate"
+            }
+          ],
+          "uncertainty": "The ABS reports that 93.1% answered the question."
+        },
+        {
+          "id": "australia-evangelical-measure-gap",
+          "category": "evangelical",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "A separately measured national evangelical or born-again identity, not an aggregation of selected denominations.",
+          "denominator": "A national population with a stated age base.",
+          "geography": "Australia (national)",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "australia-abs-relp-2021",
+              "locator": "Question from the Census form and How this variable is created"
+            },
+            {
+              "sourceId": "australia-abs-religion-2021",
+              "locator": "Understanding religious affiliation"
+            }
+          ],
+          "note": "The 2021 Census asks for religious affiliation, not a separate evangelical or born-again identity. A denominational code is not an estimate of people across traditions who identify as evangelical."
+        }
+      ],
+      "items": [
+        {
+          "id": "australia-budj-bim-aquaculture",
+          "category": "fact",
+          "title": "At Budj Bim, Gunditjmara aquaculture made use of volcanic rock",
+          "summary": "In south-eastern Australia, the Gunditjmara built channels and barriers around the Budj Bim lava flows to manage water and harvest kooyang, or short-finned eel. UNESCO describes a tradition sustained through knowledge passed down across generations.",
+          "prayerFocus": "Pray that Gunditjmara communities can continue caring for Country and passing on their knowledge.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "australia-budj-bim-unesco",
+              "locator": "English description, lava flows, eel harvesting and continuing knowledge systems"
+            }
+          ]
+        },
+        {
+          "id": "australia-gdp-september-quarter-2026",
+          "category": "current",
+          "title": "December release showed Australian output grew 0.3% in the September quarter",
+          "summary": "On 2 December 2026 the Australian Bureau of Statistics reported that inflation-adjusted, seasonally adjusted GDP rose 0.3% from the previous quarter. This is total output, not the change per person.",
+          "prayerFocus": "Pray for people whose household budgets and hours of work do not reflect the national growth figure.",
+          "scope": "place",
+          "eventDate": "2026-12-02",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "australia-abs-gdp-september-2026",
+              "locator": "Release date and first paragraph, September quarter chain volume measure"
+            }
+          ]
+        },
+        {
+          "id": "australia-overseas-migration-2024-25",
+          "category": "society",
+          "title": "Net overseas migration added about 306,000 people in 2024–25",
+          "summary": "The Australian Bureau of Statistics estimated a net gain of 306,000 people from overseas migration in the year to June 2025, compared with about 429,000 the year before. Net migration subtracts departures from arrivals; it is not the number of people who arrived.",
+          "prayerFocus": "Pray for people settling in new communities and for residents helping them find connections and services.",
+          "scope": "place",
+          "referenceYear": 2025,
+          "sources": [
+            {
+              "sourceId": "australia-abs-overseas-migration-2024-25",
+              "locator": "Key statistics and Net overseas migration definition"
+            }
+          ]
+        },
+        {
+          "id": "australia-uniting-covenant-november-2026",
+          "category": "church",
+          "title": "The Uniting Church's national committee reaffirmed its Covenant commitments",
+          "summary": "At a meeting from 13 to 15 November 2026, the Uniting Church in Australia's Assembly Standing Committee reaffirmed its commitment to strengthening relationships with the Uniting Aboriginal and Islander Christian Congress.",
+          "prayerFocus": "Pray for truthfulness, justice and lasting relationships between Indigenous and non-Indigenous Christians.",
+          "scope": "place",
+          "eventDate": "2026-11-13",
+          "sources": [
+            {
+              "sourceId": "australia-uniting-committee-2026",
+              "locator": "Meeting dates and paragraph on the Covenant"
+            }
+          ]
+        },
+        {
+          "id": "australia-ncca-christmas-bowl-cooperation",
+          "category": "church",
+          "title": "Churches cooperate in the Christmas Bowl appeal",
+          "summary": "The National Council of Churches in Australia traces the appeal to the years after World War II, when churches and other Australians pooled contributions for people needing food, shelter and safety abroad.",
+          "prayerFocus": "Pray for congregations and aid partners to help people facing hardship with generosity and care.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "australia-ncca-christmas-bowl",
+              "locator": "Opening section, post-war origins and shared purpose"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    {
+      "placeId": "sydney",
+      "context": {
+        "summary": "The UN estimates about 4.15 million residents in Sydney's urban centre in mid-2025. The religion measure below comes from the Greater Sydney census area, a broader geographical proxy.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 AUS, Sydney (2139), 2025 column"
+          },
+          {
+            "sourceId": "sydney-abs-community-profile-2021",
+            "locator": "Greater Sydney (1GSYD), General Community Profile, tables G01 and G14"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "sydney-christian-abs-gccsa-2021",
+          "category": "christian",
+          "status": "reported",
+          "value": 45.8,
+          "unit": "percent",
+          "definition": "2021 Census Christianity affiliation, calculated from the published Greater Sydney Christianity subtotal and total persons.",
+          "denominator": "5,231,147 people in the 2021 Greater Sydney census count, including people with no religion and those who did not state a religion.",
+          "geography": "Greater Sydney statistical area (metro proxy, not the UN urban centre or City of Sydney)",
+          "scope": "place",
+          "year": 2021,
+          "uncertainty": "The ABS applies small random adjustments for confidentiality, so components may not sum to the published totals.",
+          "sources": [
+            {
+              "sourceId": "sydney-abs-community-profile-2021",
+              "locator": "General Community Profile, G14 D30 Christianity subtotal 2,394,480 and D46 Total 5,231,147; G01 D17 population"
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "sydney-opera-house-shells",
+          "category": "fact",
+          "title": "The Opera House uses shell roofs for its harbour-side halls",
+          "summary": "The Sydney Opera House opened in 1973. Its three groups of vaulted shells cover two main performance halls and a restaurant, according to UNESCO.",
+          "prayerFocus": "Pray for the people who make music and the arts accessible to communities around Sydney.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "sydney-opera-house-unesco",
+              "locator": "English description, opening year and use of the three shell groups"
+            }
+          ]
+        },
+        {
+          "id": "sydney-inner-west-bus-changes-2026",
+          "category": "current",
+          "title": "November's Inner West bus plans included a new link to ferries",
+          "summary": "Transport for NSW scheduled its Inner West bus changes from 15 November 2026. The fact sheet lists a new Leichhardt–Balmain East Wharf route to connect passengers to ferries. It covers the Inner West, not Sydney as a whole, and the date marks the package rather than a verified first trip.",
+          "prayerFocus": "Pray for reliable connections for people who depend on buses and ferries for their everyday journeys.",
+          "scope": "place",
+          "eventDate": "2026-11-15",
+          "sources": [
+            {
+              "sourceId": "sydney-transport-inner-west-changes-2026",
+              "locator": "PDF pp. 1–2, start of the package and new route 444"
+            }
+          ]
+        },
+        {
+          "id": "sydney-city-tree-cover-targets",
+          "category": "society",
+          "title": "The City of Sydney has set targets for more tree cover",
+          "summary": "The council's 2023 strategy sets a canopy target of 23% by 2030 and calls for more equitable distribution of tree cover. That target applies to the City of Sydney local area, not Greater Sydney, and is not the current canopy share.",
+          "prayerFocus": "Pray for cooler and more shaded streets, especially in areas that have fewer trees.",
+          "scope": "place",
+          "referenceYear": 2023,
+          "sources": [
+            {
+              "sourceId": "sydney-local-urban-forest-strategy",
+              "locator": "Takeaways, 2030 target and equitable canopy distribution"
+            }
+          ]
+        },
+        {
+          "id": "sydney-anglican-synod-accessibility",
+          "category": "church",
+          "title": "Sydney's Anglican synod called for fewer barriers to participation",
+          "summary": "At its September 2026 synod, the Anglican Diocese of Sydney called on its parishes, schools and agencies to remove barriers for neurodivergent people. The resolution identifies worship, ministry and leadership as areas for action.",
+          "prayerFocus": "Pray that church communities listen well and make it easier for neurodivergent people to take part.",
+          "scope": "place",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "sydney-anglican-synod-september-2026",
+              "locator": "Awareness and inclusion of those with neurodivergence and invisible disabilities, resolution 46/26"
+            }
+          ]
+        },
+        {
+          "id": "sydney-catholic-synod-may-2026",
+          "category": "church",
+          "title": "Sydney's Catholic archdiocese held a synod in May 2026",
+          "summary": "The archbishop closed the synod in Sydney on 3 May. His address reflected on how early Christians listened to opposing views and sought agreement, drawing a comparison with the work of a synod.",
+          "prayerFocus": "Pray that churches listen carefully when members disagree and make decisions that serve their communities.",
+          "scope": "place",
+          "eventDate": "2026-05-03",
+          "sources": [
+            {
+              "sourceId": "sydney-catholic-synod-address-2026",
+              "locator": "Date and place heading, opening discussion of the Council of Jerusalem"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    }
+  ]
+}

@@ -1,0 +1,342 @@
+{
+  "researchedOn": "2026-12-14",
+  "coverage": "Madagascar and Antananarivo. Greater Antananarivo project geography and the UN urban centre are not assumed to be the same.",
+  "sources": [
+    {
+      "id": "madagascar-ambohimanga-unesco",
+      "title": "Royal Hill of Ambohimanga",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/950/",
+      "published": null,
+      "kind": "reference",
+      "license": "CC-BY-SA IGO 3.0"
+    },
+    {
+      "id": "madagascar-finance-bill-2027",
+      "title": "Loi de finances : Les députés adoptent le budget 2027",
+      "publisher": "L'Express de Madagascar",
+      "url": "https://www.lexpress.mg/2026/12/loi-de-finances-les-deputes-adoptent-le.html",
+      "published": "2026-12-11",
+      "kind": "news"
+    },
+    {
+      "id": "madagascar-produire2-2026",
+      "title": "Madagascar to Boost Urban Resilience and Jobs in Antananarivo and Toamasina",
+      "publisher": "World Bank Group",
+      "url": "https://www.worldbank.org/en/news/press-release/2026/07/06/madagascar-to-boost-urban-resilience-and-jobs-in-antananarivo-and-toamasina",
+      "published": "2026-07-06",
+      "kind": "reference"
+    },
+    {
+      "id": "madagascar-instat-rgph3",
+      "title": "Troisième Recensement Général de la Population et de l'Habitation (RGPH-3)",
+      "publisher": "Institut National de la Statistique, Madagascar",
+      "url": "https://www.instat.mg/index.php/autres/rgph-3",
+      "published": null,
+      "kind": "official-statistics"
+    },
+    {
+      "id": "madagascar-toamasina-consecration-2026",
+      "title": "Consécration épiscopale de Mgr Marius Kasperski à Tamatave",
+      "publisher": "Diocèse d'Albi",
+      "url": "https://albi.catholique.fr/servir-ses-freres/dans-le-monde-entier/madagascar/387119-consecration-episcopale-de-mgr-marius-kasperski-a-tamatave/",
+      "published": "2026-11-14",
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "antananarivo-upper-town-tentative",
+      "title": "La Haute Ville d'Antananarivo",
+      "publisher": "Madagascar, published by the UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/fr/listesindicatives/6078/",
+      "published": "2016-02-02",
+      "kind": "reference"
+    },
+    {
+      "id": "antananarivo-bus-redirects-2026",
+      "title": "Transport urbain : Les nouveaux arrêts allongent les trajets des usagers",
+      "publisher": "L'Express de Madagascar",
+      "url": "https://www.lexpress.mg/2026/12/transport-urbain-les-nouveaux-arrets.html",
+      "published": "2026-12-04",
+      "kind": "news"
+    },
+    {
+      "id": "antananarivo-residence-renovation-2025",
+      "title": "Antananarivo - Rénovation de l'évêché et de la résidence des prêtres",
+      "publisher": "Catholic Bishops' Conference of Madagascar",
+      "url": "https://eglisecatholique.mg/index.php?action=VoirBlogDetails&id=2706&slug=renovation-de-l-eveche-et-de-la-residence-des-pretres",
+      "published": null,
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "antananarivo-fjkm-education-2026",
+      "title": "Tetikasa MAHAY",
+      "publisher": "Fiangonan'i Jesoa Kristy eto Madagasikara",
+      "url": "https://www.fjkm.mg/uncategorized/tetikasa-mahay-2/",
+      "published": "2026-12-03",
+      "kind": "church-or-ministry"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "madagascar",
+      "context": {
+        "summary": "The UN estimates about 32.74 million residents in Madagascar in mid-2025. Antananarivo is its largest urban centre under the UN's settlement definition.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f01-r41",
+            "locator": "Total sheet, ISO3 MDG, 2025 column"
+          },
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 MDG, Antananarivo (1961), 2025 column"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "madagascar-christian-pew-2020",
+          "category": "christian",
+          "status": "reported",
+          "value": 74.2,
+          "unit": "percent",
+          "definition": "Christian affiliation in Pew Research Center's harmonized estimate for 2020.",
+          "denominator": "About 28.95 million people of all ages in Pew's national estimate.",
+          "geography": "Madagascar (national)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "Appendix B PDF p. 12, Madagascar 2020 row, % Christian"
+            },
+            {
+              "sourceId": "pew-global-composition-method",
+              "locator": "Estimating religious composition and population counts"
+            }
+          ]
+        },
+        {
+          "id": "madagascar-evangelical-measure-gap",
+          "category": "evangelical",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "A separately defined evangelical or born-again affiliation or identity measure.",
+          "denominator": "National population or a nationally representative population with a stated age base.",
+          "geography": "Madagascar (national)",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "madagascar-instat-rgph3",
+              "locator": "Published census thematic index and atlas listing"
+            },
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "Appendix B PDF p. 12, Madagascar rows and broad affiliation columns"
+            }
+          ],
+          "note": "The census thematic index does not list a religion table and the Pew estimate does not break down Christianity. Neither establishes a separate measure; a census table or representative survey with an explicit category or question would be needed."
+        }
+      ],
+      "items": [
+        {
+          "id": "madagascar-ambohimanga-royal-hill",
+          "category": "fact",
+          "title": "Ambohimanga preserves part of Madagascar's royal history",
+          "summary": "UNESCO describes Ambohimanga as a royal city with a royal burial site and sacred places.",
+          "prayerFocus": "Pray for residents and caretakers as they conserve the site and welcome visitors.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "madagascar-ambohimanga-unesco",
+              "locator": "English description, royal city, burial site and sacred places"
+            }
+          ]
+        },
+        {
+          "id": "madagascar-assembly-budget-2027",
+          "category": "current",
+          "title": "National Assembly passed its amended 2027 budget bill",
+          "summary": "On 11 December 2026, L'Express de Madagascar reported that the National Assembly had approved the bill after adopting 22 amendments to areas including spending and taxation. The report establishes the Assembly vote, not that every provision was already in force.",
+          "prayerFocus": "Pray for wise, transparent decisions about public money and for services to reach people who need them.",
+          "scope": "place",
+          "eventDate": "2026-12-11",
+          "referenceYear": 2027,
+          "sources": [
+            {
+              "sourceId": "madagascar-finance-bill-2027",
+              "locator": "Lead and opening paragraphs, overnight Assembly vote and changes"
+            }
+          ]
+        },
+        {
+          "id": "madagascar-cyclone-economic-damage",
+          "category": "society",
+          "title": "Two cyclones caused major damage in early 2026",
+          "summary": "The World Bank Group estimated the damage from cyclones Fytia and Gezani at the equivalent of 3.4% of Madagascar's GDP. That compares the estimated damage with the size of the economy; it is not a forecast of the decline in GDP.",
+          "prayerFocus": "Pray for families rebuilding and for recovery projects to prepare homes and public facilities for future storms.",
+          "scope": "place",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "madagascar-produire2-2026",
+              "locator": "Second substantive paragraph, early-2026 cyclones and estimated damage relative to national GDP"
+            }
+          ]
+        },
+        {
+          "id": "madagascar-catholic-toamasina-consecration",
+          "category": "church",
+          "title": "A public consecration in Toamasina brought together several dioceses",
+          "summary": "At a public Catholic service in Toamasina on 8 November 2026, bishops and worshippers from several dioceses gathered for the consecration of an auxiliary bishop.",
+          "prayerFocus": "Pray for the churches in Toamasina and those taking up new responsibilities to serve with humility.",
+          "scope": "place",
+          "eventDate": "2026-11-08",
+          "sources": [
+            {
+              "sourceId": "madagascar-toamasina-consecration-2026",
+              "locator": "Opening paragraphs, ceremony date, participating dioceses and cathedral square"
+            }
+          ]
+        },
+        {
+          "id": "madagascar-fjkm-education-cooperation",
+          "category": "church",
+          "title": "A Protestant church project worked with education officials on accessibility",
+          "summary": "The FJKM church's MAHAY project reported meeting with Ministry of Education representatives in December 2026 to review how a digital learning platform could be made easier to use, including for learners with disabilities. This describes the project's goals, not a result for all schools.",
+          "prayerFocus": "Pray that churches and education workers make learning easier to access for students with disabilities.",
+          "scope": "place",
+          "eventDate": "2026-12-03",
+          "sources": [
+            {
+              "sourceId": "antananarivo-fjkm-education-2026",
+              "locator": "Opening paragraphs on Tetikasa MAHAY and the E-Mianatra evaluation; paragraph on MEN participation"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    {
+      "placeId": "antananarivo",
+      "context": {
+        "summary": "The UN estimates about 3.92 million residents in the Antananarivo urban centre in mid-2025. The World Bank's Greater Antananarivo project is described under its own geography.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 MDG, Antananarivo (1961), 2025 column"
+          },
+          {
+            "sourceId": "madagascar-produire2-2026",
+            "locator": "Opening paragraphs, project geographies"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "antananarivo-christian-measure-gap",
+          "category": "christian",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "Christian affiliation for residents in a stated Antananarivo geography.",
+          "denominator": "Residents in the urban centre or a defined local proxy.",
+          "geography": "Antananarivo",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "madagascar-instat-rgph3",
+              "locator": "Published census thematic index and atlas listing"
+            },
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "Appendix B PDF p. 12, Madagascar national rows"
+            }
+          ],
+          "note": "The census thematic index does not list local religion counts, and the Pew figure is national. The national figure is shown separately."
+        }
+      ],
+      "items": [
+        {
+          "id": "antananarivo-rova-upper-town",
+          "category": "fact",
+          "title": "Antananarivo grew around a hilltop royal compound",
+          "summary": "Madagascar's submission to UNESCO's Tentative List describes the first Rova, a royal compound, as a starting point for the growth of Antananarivo's Upper Town. The Upper Town is on the Tentative List, not inscribed as a World Heritage Site.",
+          "prayerFocus": "Pray for people caring for the Upper Town's buildings and public spaces.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "antananarivo-upper-town-tentative",
+              "locator": "Tentative List heading and first paragraph of Description"
+            }
+          ]
+        },
+        {
+          "id": "antananarivo-relocated-transit-stops",
+          "category": "current",
+          "title": "Canal works temporarily moved some city bus stops",
+          "summary": "L'Express de Madagascar reported that a road closure beginning 25 November 2026 shifted stops for several shared-minibus routes serving central Antananarivo. These changes affected some routes, not the whole city network.",
+          "prayerFocus": "Pray for clear information and safe journeys while passengers and drivers adjust to the changes.",
+          "scope": "place",
+          "eventDate": "2026-11-25",
+          "sources": [
+            {
+              "sourceId": "antananarivo-bus-redirects-2026",
+              "locator": "Opening paragraphs, PIAA2 road closure and moved taxis-be stops"
+            }
+          ]
+        },
+        {
+          "id": "antananarivo-greater-area-drainage-plan",
+          "category": "society",
+          "title": "A Greater Antananarivo project includes drainage and waste management",
+          "summary": "In July 2026 the World Bank Group announced financing for planned improvements including drainage, flood protection and solid waste management in Greater Antananarivo. The announcement lists intended investments, not completed work.",
+          "prayerFocus": "Pray that drainage and waste services improve in places that flood repeatedly.",
+          "scope": "place",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "madagascar-produire2-2026",
+              "locator": "Paragraphs on planned work in Greater Antananarivo, including flood protection and drainage"
+            }
+          ]
+        },
+        {
+          "id": "antananarivo-catholic-pastoral-gathering",
+          "category": "church",
+          "title": "A thanksgiving service closed a Catholic pastoral council meeting",
+          "summary": "Madagascar's Catholic bishops' conference website reported a service of thanksgiving on 13 July 2025 after renovation of the archbishop's house and priests' residence. Its account also describes training during the council meeting.",
+          "prayerFocus": "Pray for the archdiocese's pastoral workers and for congregations supporting neighbours in need.",
+          "scope": "place",
+          "eventDate": "2025-07-13",
+          "sources": [
+            {
+              "sourceId": "antananarivo-residence-renovation-2025",
+              "locator": "First two paragraphs, renovated buildings and pastoral council meeting"
+            }
+          ]
+        },
+        {
+          "id": "antananarivo-fjkm-learning-workshop",
+          "category": "church",
+          "title": "A church team held an education workshop in Antananarivo",
+          "summary": "On 3 December 2026 FJKM's MAHAY project reported that its team met in Antaninarenina to review the E-Mianatra learning platform and discuss changes that could improve access. The meeting took place in the city; the report does not give a citywide usage figure.",
+          "prayerFocus": "Pray for educators and church partners working to make learning tools usable by more students.",
+          "scope": "place",
+          "eventDate": "2026-12-03",
+          "sources": [
+            {
+              "sourceId": "antananarivo-fjkm-education-2026",
+              "locator": "Publication date, opening paragraphs and review meeting location"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    }
+  ]
+}

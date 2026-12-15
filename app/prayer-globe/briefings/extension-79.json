@@ -1,0 +1,310 @@
+{
+  "researchedOn": "2026-12-15",
+  "coverage": "Bolivia and La Paz. La Paz is the largest UN urban centre by a narrow margin, while Sucre is Bolivia's constitutional capital. The INE price observation is for the La Paz conurbation, which need not match the UN boundary.",
+  "sources": [
+    {
+      "id": "bolivia-constitution-2009",
+      "title": "Constitución Política del Estado (2009)",
+      "publisher": "Plurinational State of Bolivia, via WIPO Lex",
+      "url": "https://www.wipo.int/wipolex/en/text/189098",
+      "published": "2009-02-07",
+      "kind": "reference"
+    },
+    {
+      "id": "bolivia-unesco-tiwanaku",
+      "title": "Tiwanaku: Spiritual and Political Centre of the Tiwanaku Culture",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/567/",
+      "published": null,
+      "kind": "reference",
+      "license": "CC-BY-SA IGO 3.0"
+    },
+    {
+      "id": "bolivia-ine-cpi-nov-2026",
+      "title": "Bolivia registró una variación positiva de 1,10% en el IPC de noviembre de 2026",
+      "publisher": "Instituto Nacional de Estadística, Bolivia",
+      "url": "https://www.ine.gob.bo/index.php/bolivia-registro-una-variacion-positiva-de-110-en-el-ipc-de-noviembre-de-2026/",
+      "published": "2026-12-03",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "bolivia-methodist-partner-history",
+      "title": "Bolivia: Iglesia Evangélica Metodista en Bolivia",
+      "publisher": "The Methodist Church in Britain",
+      "url": "https://www.methodist.org.uk/for-churches/global-relationships/partner-churches-and-organisations/caribbean-the-americas/bolivia/",
+      "published": null,
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "la-paz-idb-cable-car-study",
+      "title": "Getting a Lift: The Impact of Aerial Cable Cars in La Paz, Bolivia",
+      "publisher": "Inter-American Development Bank working paper, indexed by EconPapers",
+      "url": "https://econpapers.repec.org/paper/idbbrikps/36.htm",
+      "published": "2018-12",
+      "kind": "academic"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "bolivia",
+      "context": {
+        "summary": "The UN estimates about 12.58 million people in Bolivia in mid-2025. By the UN's urban-centre definition, La Paz narrowly ranks ahead of Santa Cruz de la Sierra.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f01-r41",
+            "locator": "Total sheet, ISO3 BOL, 2025 column"
+          },
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 BOL, La Paz (197) and Santa Cruz de la Sierra (1354), 2025 column"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "bolivia-christian-pew-2020",
+          "category": "christian",
+          "status": "reported",
+          "value": 88.9,
+          "unit": "percent",
+          "definition": "Pew's harmonized affiliation estimate across Christian denominations.",
+          "denominator": "About 11.82 million residents across ages in Pew's 2020 Bolivia estimate.",
+          "geography": "Bolivia (national)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "Appendix B, Bolivia 2020 row"
+            },
+            {
+              "sourceId": "pew-global-composition-method",
+              "locator": "Estimating religious composition and measuring religious identity"
+            }
+          ]
+        },
+        {
+          "id": "bolivia-evangelical-latinobarometro-2024",
+          "category": "evangelical",
+          "status": "reported",
+          "value": 20,
+          "unit": "percent",
+          "definition": "Respondents grouped as Evangélica in Latinobarómetro's affiliation question, not a separate born-again identity question.",
+          "denominator": "Bolivia's adult survey sample (1,200 interviews), not the all-ages population.",
+          "geography": "Bolivia (national survey)",
+          "scope": "place",
+          "year": 2024,
+          "note": "Bolivian fieldwork ran from 27 August to 22 September 2024. The technical sheet reports a margin of about 2.8 percentage points; the chart share is rounded.",
+          "sources": [
+            {
+              "sourceId": "latinobarometro-informe-2024",
+              "locator": "Printed p. 114, Religión evangélica country chart, Bolivia bar"
+            },
+            {
+              "sourceId": "latinobarometro-fichas-tecnicas-2024",
+              "locator": "Bolivia row, 1,200 interviews, fieldwork and design"
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "bolivia-tiwanaku-apogee",
+          "category": "fact",
+          "title": "Tiwanaku was a major centre in the southern Andes",
+          "summary": "UNESCO dates the pre-Hispanic city's height to the period from about 500 to 900 CE. Its remaining monuments document an earlier political and cultural centre.",
+          "prayerFocus": "Pray for people who care for historic places and keep their histories accessible.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "bolivia-unesco-tiwanaku",
+              "locator": "English description, chronology and setting"
+            }
+          ]
+        },
+        {
+          "id": "bolivia-ine-cpi-november-2026",
+          "category": "current",
+          "title": "Bolivia's November consumer price index rose 1.10% from October",
+          "summary": "The December 3 INE release separately reports a 7.83% rise over twelve months. The two rates describe different reference periods.",
+          "prayerFocus": "Pray for households dealing with changes in everyday prices.",
+          "scope": "place",
+          "eventDate": "2026-12-03",
+          "sources": [
+            {
+              "sourceId": "bolivia-ine-cpi-nov-2026",
+              "locator": "Dated release, opening paragraph"
+            }
+          ]
+        },
+        {
+          "id": "bolivia-sucre-constitutional-capital",
+          "category": "society",
+          "title": "Bolivia's constitution names Sucre as capital",
+          "summary": "Sucre's constitutional designation is separate from the population-based ranking that makes La Paz the largest UN urban centre.",
+          "prayerFocus": "Pray for public institutions to serve people across Bolivia equitably.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "bolivia-constitution-2009",
+              "locator": "Article 6(I), Spanish legal text"
+            },
+            {
+              "sourceId": "un-wup-f21-r41",
+              "locator": "Data sheet, ISO3 BOL, 2025 urban-centre populations"
+            }
+          ]
+        },
+        {
+          "id": "bolivia-methodist-formal-mission-1906",
+          "category": "church",
+          "title": "Formal Methodist mission work in Bolivia began in 1906",
+          "summary": "The Methodist partner account traces Bolivian Methodism to earlier local work and makes a separate distinction for the formal mission.",
+          "prayerFocus": "Pray for people teaching and serving in local churches.",
+          "scope": "place",
+          "referenceYear": 1906,
+          "sources": [
+            {
+              "sourceId": "bolivia-methodist-partner-history",
+              "locator": "Historical account after Bolivia Factfile, roots and formal mission"
+            }
+          ]
+        },
+        {
+          "id": "bolivia-methodist-autonomous-1969",
+          "category": "church",
+          "title": "Bolivia's Methodist church became autonomous in 1969",
+          "summary": "The partner account associates that milestone with the election of the church's first national bishop.",
+          "prayerFocus": "Pray for local leaders helping churches respond to their communities' needs.",
+          "scope": "place",
+          "referenceYear": 1969,
+          "sources": [
+            {
+              "sourceId": "bolivia-methodist-partner-history",
+              "locator": "Historical account, autonomy and first national bishop"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    {
+      "placeId": "la-paz",
+      "context": {
+        "summary": "The UN estimates about 2.02 million residents in the La Paz urban centre at mid-2025, compared with about 1.98 million for Santa Cruz de la Sierra.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 BOL, La Paz (197) and Santa Cruz de la Sierra (1354), 2025 column"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "la-paz-christian-unavailable",
+          "category": "christian",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "Christian affiliation for residents of the La Paz urban centre.",
+          "denominator": "No matching local affiliation denominator verified.",
+          "geography": "La Paz (UN urban centre)",
+          "scope": "place",
+          "note": "Pew and Latinobarómetro estimates here describe Bolivia nationally, not the city's share.",
+          "sources": [
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "Appendix B, Bolivia national row"
+            },
+            {
+              "sourceId": "latinobarometro-informe-2024",
+              "locator": "Printed p. 114, national survey chart"
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "la-paz-cable-car-commute-study",
+          "category": "fact",
+          "title": "A study found shorter commutes for cable-car users in metropolitan La Paz",
+          "summary": "An Inter-American Development Bank working paper found shorter commutes among people who used the cable-car system because they lived near a station. The estimated benefits came mainly from El Alto, not uniformly across the metropolitan area.",
+          "prayerFocus": "Pray for people who depend on safe, reliable public transport.",
+          "scope": "place",
+          "referenceYear": 2018,
+          "sources": [
+            {
+              "sourceId": "la-paz-idb-cable-car-study",
+              "locator": "Abstract, study population, commute times and results for El Alto"
+            }
+          ]
+        },
+        {
+          "id": "la-paz-conurbation-cpi-november-2026",
+          "category": "current",
+          "title": "INE recorded a 1.15% monthly price rise in the La Paz conurbation",
+          "summary": "The December 3 release gives the increase from October to November for INE's conurbation series. It is not necessarily the same geography as the UN urban centre.",
+          "prayerFocus": "Pray for people in the area balancing the cost of essentials.",
+          "scope": "place",
+          "eventDate": "2026-12-03",
+          "sources": [
+            {
+              "sourceId": "bolivia-ine-cpi-nov-2026",
+              "locator": "Comportamiento de Precios al Consumidor, según regiones; Conurbación La Paz"
+            }
+          ]
+        },
+        {
+          "id": "la-paz-urban-ranking-close-runner-up",
+          "category": "society",
+          "title": "The UN's La Paz and Santa Cruz urban counts are close",
+          "summary": "In this dataset La Paz leads Santa Cruz de la Sierra by about 44,000 residents. That comparison is for the UN's urban centres, not the two municipalities.",
+          "prayerFocus": "Pray for planning that serves communities as metropolitan areas grow.",
+          "scope": "place",
+          "referenceYear": 2025,
+          "sources": [
+            {
+              "sourceId": "un-wup-f21-r41",
+              "locator": "Subtract Santa Cruz de la Sierra (1354), 1,980,432, from La Paz (197), 2,024,413"
+            }
+          ]
+        },
+        {
+          "id": "la-paz-bolivia-aymara-methodist-context",
+          "category": "church",
+          "title": "Aymara members led a 1975 movement within Bolivia's Methodist church",
+          "summary": "The Methodist partner account describes changes in national church priorities, including education and rural health. This is national context, not a local count.",
+          "prayerFocus": "Pray for Indigenous church leaders and the communities they serve.",
+          "scope": "country-context",
+          "referenceYear": 1975,
+          "sources": [
+            {
+              "sourceId": "bolivia-methodist-partner-history",
+              "locator": "Historical account, 1975 movement"
+            }
+          ]
+        },
+        {
+          "id": "la-paz-bolivia-methodist-education-context",
+          "category": "church",
+          "title": "Bolivia's Methodist church connects its ministry with education and care",
+          "summary": "The partner profile describes work through schools, clinics and other institutions nationally. It does not give a La Paz religious affiliation measure.",
+          "prayerFocus": "Pray for people providing education and medical care.",
+          "scope": "country-context",
+          "sources": [
+            {
+              "sourceId": "bolivia-methodist-partner-history",
+              "locator": "IEMB profile, national education and healthcare work"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    }
+  ]
+}

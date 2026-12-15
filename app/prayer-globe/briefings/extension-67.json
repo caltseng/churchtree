@@ -1,0 +1,325 @@
+{
+  "researchedOn": "2026-12-15",
+  "coverage": "Somalia and Mogadishu. Church items cover national legal and institutional history. The October CPI figures come from the bulletin; the release metadata supplies only the publication date.",
+  "sources": [
+    {
+      "id": "somalia-snbs-cpi-oct-2026",
+      "title": "Consumer Price Index: October 2026",
+      "publisher": "Somalia National Bureau of Statistics",
+      "url": "https://nbs.gov.so/wp-content/uploads/2026/12/CPI-October-2026.pdf",
+      "published": "2026-12-01",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "somalia-snbs-cpi-oct-2026-release",
+      "title": "Consumer Price Index (CPI) Oct 2026: release metadata",
+      "publisher": "Somalia National Bureau of Statistics",
+      "url": "https://nbs.gov.so/wp-json/wp/v2/posts/5559?_fields=id,date,slug",
+      "published": "2026-12-01",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "somalia-undata-profile",
+      "title": "Somalia country profile",
+      "publisher": "UNdata, United Nations Statistics Division",
+      "url": "https://data.un.org/legacy/en/iso/so.html",
+      "published": null,
+      "kind": "official-statistics"
+    },
+    {
+      "id": "somalia-provisional-constitution-2012",
+      "title": "The Provisional Constitution of the Federal Republic of Somalia, 2012 (unofficial translation)",
+      "publisher": "Federal Republic of Somalia via WIPO Lex",
+      "url": "https://www.wipo.int/wipolex/en/text/498470",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "somalia-wcc-minutes-2011",
+      "title": "Minutes of the Meeting of the Executive Committee, Addis Ababa, 13–16 September 2011",
+      "publisher": "World Council of Churches via Internet Archive",
+      "url": "https://archive.org/download/worldcouncilofch00unse_1/worldcouncilofch00unse_1.pdf",
+      "published": null,
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "mogadishu-bank-drainage-appraisal",
+      "title": "Somalia Infrastructure Development For Access And Jobs Program, Phase 1: Appraisal Environmental and Social Review Summary",
+      "publisher": "World Bank",
+      "url": "https://documents1.worldbank.org/curated/en/099040126025032550/txt/P513127-ac1e64ec-9046-4890-b31a-b94d99275386.txt",
+      "published": "2026-04-01",
+      "kind": "reference"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "somalia",
+      "context": {
+        "summary": "The UN estimates about 19.65 million residents in Somalia in mid-2025. Mogadishu is the largest urban centre in the UN table for this entry.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f01-r41",
+            "locator": "Total sheet, ISO3 SOM, 2025 column"
+          },
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 SOM, Mogadishu (3197), 2025 column; compare other entries under ISO3 SOM"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "somalia-christian-pew-2020",
+          "category": "christian",
+          "status": "reported",
+          "high": 0.1,
+          "unit": "percent",
+          "definition": "Pew's harmonized affiliation estimate across Christian denominations.",
+          "denominator": "About 16.65 million residents of all ages in Pew's 2020 Somalia estimate.",
+          "geography": "Somalia (national)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "Appendix B, Somalia 2020 row; reported threshold, not a headcount"
+            },
+            {
+              "sourceId": "pew-global-composition-method",
+              "locator": "Estimating religious composition and measuring religious identity"
+            }
+          ]
+        },
+        {
+          "id": "somalia-evangelical-unavailable",
+          "category": "evangelical",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "A separately measured evangelical or born-again identity, not overall Christian affiliation.",
+          "denominator": "No national survey denominator for this measure was verified.",
+          "geography": "Somalia (national)",
+          "scope": "place",
+          "note": "Pew's national comparison does not break down Christian affiliation by these identities.",
+          "sources": [
+            {
+              "sourceId": "pew-global-composition-method",
+              "locator": "Measuring religious identity; seven broad categories"
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "somalia-un-membership",
+          "category": "fact",
+          "title": "Somalia joined the United Nations in 1960",
+          "summary": "UNdata records Somalia's membership date as 20 September 1960.",
+          "prayerFocus": "Pray for international cooperation that responds to the needs of people in Somalia.",
+          "scope": "place",
+          "referenceYear": 1960,
+          "sources": [
+            {
+              "sourceId": "somalia-undata-profile",
+              "locator": "General Information, UN membership date"
+            }
+          ]
+        },
+        {
+          "id": "somalia-snbs-october-prices",
+          "category": "current",
+          "title": "Somalia's October consumer price index rose 6.5% over a year",
+          "summary": "The statistics bureau reported a 0.4% increase from September. Its October bulletin places annual food and nonalcoholic beverage inflation at 5.8%.",
+          "prayerFocus": "Pray for households facing rising costs for everyday essentials.",
+          "scope": "place",
+          "eventDate": "2026-12-01",
+          "sources": [
+            {
+              "sourceId": "somalia-snbs-cpi-oct-2026",
+              "locator": "Key findings and national annual rate table, CPI total and food and non-alcoholic beverages rows"
+            },
+            {
+              "sourceId": "somalia-snbs-cpi-oct-2026-release",
+              "locator": "Release record 5559, date field (1 December 2026); the figures come from the PDF"
+            }
+          ]
+        },
+        {
+          "id": "somalia-cpi-basket-coverage",
+          "category": "society",
+          "title": "Somalia's consumer price index uses a national household survey basket",
+          "summary": "The statistics bureau says its October bulletin covers the capital and the federal member states. It uses 537 items selected using the 2022 Somalia Integrated Household Budget Survey.",
+          "prayerFocus": "Pray that decision-makers pay attention to household needs across the regions covered.",
+          "scope": "place",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "somalia-snbs-cpi-oct-2026",
+              "locator": "Introduction, geographic coverage and commodity coverage bullets"
+            }
+          ]
+        },
+        {
+          "id": "somalia-wcc-peace-statement-2011",
+          "category": "church",
+          "title": "The World Council of Churches called for a negotiated peace in 2011",
+          "summary": "Meeting in Addis Ababa in September 2011, its Executive Committee approved a statement on Somalia that called for dialogue and a negotiated political settlement.",
+          "prayerFocus": "Pray for people working towards peace and for families who have had to leave their homes.",
+          "scope": "place",
+          "referenceYear": 2011,
+          "sources": [
+            {
+              "sourceId": "somalia-wcc-minutes-2011",
+              "locator": "Printed pp. 10–11, section 6.3.1, approval and paragraph 4"
+            }
+          ]
+        },
+        {
+          "id": "somalia-religious-practice-2012",
+          "category": "church",
+          "title": "The 2012 provisional constitution distinguished religious practice from propagation",
+          "summary": "The text recognized freedom to practise one's religion, but barred propagation of religions other than Islam. This describes the 2012 text, not how the provisions are enforced today.",
+          "prayerFocus": "Pray for people of every faith to be treated with dignity and to live without fear.",
+          "scope": "place",
+          "referenceYear": 2012,
+          "sources": [
+            {
+              "sourceId": "somalia-provisional-constitution-2012",
+              "locator": "Article 17(1)–(2) in the unofficial English translation"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    {
+      "placeId": "mogadishu",
+      "context": {
+        "summary": "The UN estimates about 4.40 million residents in Mogadishu's mid-2025 urban centre. The price bulletin reports Banaadir separately; that geography is not the UN urban-centre boundary.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 SOM, Mogadishu (3197), 2025 column"
+          },
+          {
+            "sourceId": "somalia-snbs-cpi-oct-2026",
+            "locator": "Overview and state-level figures, Banaadir row"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "mogadishu-christian-unavailable",
+          "category": "christian",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "A comparable estimate of Christian affiliation among residents of the urban centre.",
+          "denominator": "No local affiliation denominator was verified.",
+          "geography": "Mogadishu (UN urban centre)",
+          "scope": "place",
+          "note": "The Pew estimate describes the country. No comparable urban-centre estimate was verified; national data cannot establish the local share.",
+          "sources": [
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "Appendix B, Somalia national row"
+            },
+            {
+              "sourceId": "un-wup-f21-r41",
+              "locator": "Data sheet, Mogadishu (3197); population estimate, not religious affiliation"
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "mogadishu-capital",
+          "category": "fact",
+          "title": "Mogadishu is Somalia's capital",
+          "summary": "UNdata lists Mogadishu as the capital. The urban-centre population used here comes from the separate World Urbanization Prospects series.",
+          "prayerFocus": "Pray for public servants in the capital to listen to the people they serve.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "somalia-undata-profile",
+              "locator": "General Information, capital city"
+            },
+            {
+              "sourceId": "un-wup-f21-r41",
+              "locator": "Data sheet, Mogadishu (3197), 2025 urban-centre population"
+            }
+          ]
+        },
+        {
+          "id": "mogadishu-banaadir-october-prices",
+          "category": "current",
+          "title": "Banaadir consumer prices rose 8.8% over the year to October",
+          "summary": "The statistics bureau also reported a 0.4% monthly increase for Banaadir. These are figures for the bureau's Banaadir reporting area, not separate estimates for the UN urban centre.",
+          "prayerFocus": "Pray for households working to cover food, education and other daily costs.",
+          "scope": "place",
+          "eventDate": "2026-12-01",
+          "sources": [
+            {
+              "sourceId": "somalia-snbs-cpi-oct-2026",
+              "locator": "State annual and monthly change sections and Banaadir rows"
+            },
+            {
+              "sourceId": "somalia-snbs-cpi-oct-2026-release",
+              "locator": "Release record 5559, date field (1 December 2026); the figures come from the PDF"
+            }
+          ]
+        },
+        {
+          "id": "mogadishu-drainage-design-2026",
+          "category": "society",
+          "title": "A 2026 appraisal outlined new drainage works in Mogadishu",
+          "summary": "The World Bank's first-phase appraisal identifies drainage in Mogadishu as a planned investment. The appraisal does not establish that the works have been completed.",
+          "prayerFocus": "Pray for safe, dependable drainage and for people who face flooding.",
+          "scope": "place",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "mogadishu-bank-drainage-appraisal",
+              "locator": "Section D.1, Phase 1 activities describing proposed drainage works"
+            }
+          ]
+        },
+        {
+          "id": "mogadishu-religious-practice-country-context",
+          "category": "church",
+          "title": "Somalia's 2012 provisional constitution set limits on religious propagation",
+          "summary": "The national text distinguished freedom to practise a religion from the propagation of religions other than Islam, which it prohibited. It does not describe day-to-day conditions in Mogadishu.",
+          "prayerFocus": "Pray for people in Mogadishu to be treated with dignity regardless of what they believe.",
+          "scope": "country-context",
+          "referenceYear": 2012,
+          "sources": [
+            {
+              "sourceId": "somalia-provisional-constitution-2012",
+              "locator": "Article 17(1)–(2) in the unofficial English translation"
+            }
+          ]
+        },
+        {
+          "id": "mogadishu-wcc-country-context",
+          "category": "church",
+          "title": "A 2011 church council statement addressed peace across Somalia",
+          "summary": "The World Council of Churches called for dialogue and a negotiated settlement. The statement concerns the country as a whole; it does not describe individual congregations in Mogadishu.",
+          "prayerFocus": "Pray for people seeking peace and safety for their neighbours.",
+          "scope": "country-context",
+          "referenceYear": 2011,
+          "sources": [
+            {
+              "sourceId": "somalia-wcc-minutes-2011",
+              "locator": "Printed pp. 10–11, section 6.3.1, approval and paragraph 4"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    }
+  ]
+}

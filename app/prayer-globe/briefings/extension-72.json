@@ -1,0 +1,332 @@
+{
+  "researchedOn": "2026-12-15",
+  "coverage": "Ecuador and Guayaquil. The INEC city price survey does not use UN urban-centre boundaries. Guayaquil's church items describe national history and law, not current religious affiliation in the city.",
+  "sources": [
+    {
+      "id": "ecuador-inec-cpi-oct-2026",
+      "title": "Boletín técnico del Índice de Precios al Consumidor, octubre 2026",
+      "publisher": "Instituto Nacional de Estadística y Censos, Ecuador",
+      "url": "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Inflacion/2026/octubre/BOLETIN_TECNICO_IPC_2026_10.pdf",
+      "published": null,
+      "kind": "official-statistics"
+    },
+    {
+      "id": "ecuador-inec-cpi-oct-2026-announcement",
+      "title": "INEC publica las cifras de inflación de octubre 2026",
+      "publisher": "Instituto Nacional de Estadística y Censos, Ecuador",
+      "url": "https://www.ecuadorencifras.gob.ec/institucional/inec-publica-las-cifras-de-inflacion-de-octubre-2026/",
+      "published": null,
+      "kind": "official-statistics"
+    },
+    {
+      "id": "ecuador-inec-calendar-2026",
+      "title": "Calendario de Operaciones Estadísticas 2026 (workbook)",
+      "publisher": "Instituto Nacional de Estadística y Censos, Ecuador",
+      "url": "https://www.ecuadorencifras.gob.ec/documentos/web-inec/Calendario_Estadistico/Calendario_estadistico_2026/files/operaciones.xlsx",
+      "published": null,
+      "kind": "official-statistics"
+    },
+    {
+      "id": "ecuador-unesco-galapagos",
+      "title": "Galápagos Islands",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/1/",
+      "published": null,
+      "kind": "reference",
+      "license": "CC-BY-SA IGO 3.0"
+    },
+    {
+      "id": "ecuador-constitution-religion-provisions",
+      "title": "Constitución de la República del Ecuador",
+      "publisher": "Republic of Ecuador, via WIPO Lex",
+      "url": "https://www.wipo.int/wipolex/en/text/443942",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "ecuador-guaman-indigenous-evangelical-history",
+      "title": "FEINE, la organización de los indígenas evangélicos en Ecuador",
+      "publisher": "Julián Guamán Gualli, via the REDI research catalogue",
+      "url": "https://redi.cedia.edu.ec/document/241600",
+      "published": null,
+      "kind": "academic"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "ecuador",
+      "context": {
+        "summary": "The UN estimates about 18.29 million residents in Ecuador in mid-2025. Guayaquil is its largest urban centre, ahead of Quito.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f01-r41",
+            "locator": "Total sheet, ISO3 ECU, 2025 column"
+          },
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 ECU, Guayaquil (772) and Quito (2524), 2025 column"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "ecuador-christian-pew-2020",
+          "category": "christian",
+          "status": "reported",
+          "value": 88.5,
+          "unit": "percent",
+          "definition": "Pew's harmonized affiliation estimate across Christian denominations.",
+          "denominator": "About 17.55 million residents across ages in Pew's 2020 Ecuador estimate.",
+          "geography": "Ecuador (national)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "Appendix B, Ecuador 2020 row"
+            },
+            {
+              "sourceId": "pew-global-composition-method",
+              "locator": "Estimating religious composition and measuring religious identity"
+            }
+          ]
+        },
+        {
+          "id": "ecuador-evangelical-latinobarometro-2024",
+          "category": "evangelical",
+          "status": "reported",
+          "value": 19,
+          "unit": "percent",
+          "definition": "Respondents grouped as Evangélica in Latinobarómetro's religious affiliation question, not a separate born-again identity question.",
+          "denominator": "Ecuador's adult survey sample (1,200 interviews), not the all-ages population.",
+          "geography": "Ecuador (national survey)",
+          "scope": "place",
+          "year": 2024,
+          "sources": [
+            {
+              "sourceId": "latinobarometro-informe-2024",
+              "locator": "Printed p. 114, Religión evangélica country chart, Ecuador row"
+            },
+            {
+              "sourceId": "latinobarometro-fichas-tecnicas-2024",
+              "locator": "Ecuador row, sample size and design; study population description"
+            }
+          ],
+          "note": "The Ecuador technical row reports a survey margin of about 2.8 percentage points; the share is a rounded sample estimate."
+        }
+      ],
+      "items": [
+        {
+          "id": "ecuador-galapagos-ocean-currents",
+          "category": "fact",
+          "title": "Three ocean currents meet around the Galápagos",
+          "summary": "UNESCO describes the meeting of currents and the diversity of marine life in the surrounding waters.",
+          "prayerFocus": "Pray for people protecting the islands and waters that sustain local livelihoods.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "ecuador-unesco-galapagos",
+              "locator": "English description, ocean currents and marine species"
+            }
+          ]
+        },
+        {
+          "id": "ecuador-cpi-october-2026",
+          "category": "current",
+          "title": "Ecuador's October consumer prices rose 1.39% over the year",
+          "summary": "In its November release, INEC also reported a monthly increase of 0.33% from September. October is the measurement period, not the release month.",
+          "prayerFocus": "Pray for households managing everyday expenses.",
+          "scope": "place",
+          "eventDate": "2026-11-17",
+          "sources": [
+            {
+              "sourceId": "ecuador-inec-cpi-oct-2026",
+              "locator": "Resumen, October annual and monthly rates"
+            },
+            {
+              "sourceId": "ecuador-inec-cpi-oct-2026-announcement",
+              "locator": "Opening paragraph, publication according to the statistical calendar"
+            },
+            {
+              "sourceId": "ecuador-inec-calendar-2026",
+              "locator": "November 17, Índice de Precios al Consumidor - IPC (calendar workbook row 697)"
+            }
+          ]
+        },
+        {
+          "id": "ecuador-cpi-city-series-transition",
+          "category": "society",
+          "title": "Ecuador introduced a new consumer price index base in 2026",
+          "summary": "INEC began releasing the index on its new base in July. The October bulletin says annual changes for individual cities will first be published in July 2027.",
+          "prayerFocus": "Pray that people can find and understand reliable information about the cost of living.",
+          "scope": "place",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "ecuador-inec-cpi-oct-2026",
+              "locator": "Resumen and Notas para el lector, PDF p. 7, timing of annual figures for nine cities"
+            }
+          ]
+        },
+        {
+          "id": "ecuador-constitutional-religious-freedom",
+          "category": "church",
+          "title": "Ecuador's constitutional text protects public and private religious practice",
+          "summary": "Article 66 protects the right to practise, change and share religious beliefs, individually or with others, subject to respect for other rights. Article 1 describes the state as secular.",
+          "prayerFocus": "Pray for freedom of conscience and mutual respect among people of different faiths.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "ecuador-constitution-religion-provisions",
+              "locator": "Articles 1 and 66(8)"
+            }
+          ]
+        },
+        {
+          "id": "ecuador-indigenous-evangelical-organizing",
+          "category": "church",
+          "title": "Indigenous evangelical congregations in Ecuador organized beyond their local churches",
+          "summary": "Julián Guamán Gualli traces how a network that began among local congregations went on to organize provincially and take part in the wider Indigenous movement.",
+          "prayerFocus": "Pray for Indigenous church communities to be heard when decisions affect them.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "ecuador-guaman-indigenous-evangelical-history",
+              "locator": "Catalogue abstract, development from local churches to provincial and wider organizing"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    {
+      "placeId": "guayaquil",
+      "context": {
+        "summary": "The UN estimates about 3.16 million residents in Guayaquil's mid-2025 urban centre. The local price bulletin reports Guayaquil separately from its national index.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 ECU, Guayaquil (772), 2025 column"
+          },
+          {
+            "sourceId": "ecuador-inec-cpi-oct-2026",
+            "locator": "Table 5, Guayaquil and national rows"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "guayaquil-christian-affiliation-unavailable",
+          "category": "christian",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "A Christian affiliation estimate comparable with the UN urban-centre geography.",
+          "denominator": "No comparable local affiliation denominator was verified.",
+          "geography": "Guayaquil (UN urban centre)",
+          "scope": "place",
+          "note": "Pew and the cited Latinobarómetro estimate describe Ecuador nationally. Neither establishes the share in Guayaquil.",
+          "sources": [
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "Appendix B, Ecuador national row"
+            },
+            {
+              "sourceId": "latinobarometro-informe-2024",
+              "locator": "Printed p. 114, country-level evangelical chart"
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "guayaquil-separate-price-survey-area",
+          "category": "fact",
+          "title": "Guayaquil is one of nine city reporting areas in Ecuador's price survey",
+          "summary": "INEC lists Guayaquil separately in the October bulletin's city table. The price survey covers urban areas of the nine cities, not the UN urban-centre boundaries.",
+          "prayerFocus": "Pray for public information that reflects local costs and household needs.",
+          "scope": "place",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "ecuador-inec-cpi-oct-2026",
+              "locator": "Notas para el lector, PDF p. 7, nine cities; Table 5, city rows"
+            }
+          ]
+        },
+        {
+          "id": "guayaquil-cpi-october-2026",
+          "category": "current",
+          "title": "INEC recorded a 0.58% monthly price rise in Guayaquil in October",
+          "summary": "The November release gives Guayaquil's October monthly result separately. Its national annual rate is not a Guayaquil figure.",
+          "prayerFocus": "Pray for people in Guayaquil balancing the cost of essentials.",
+          "scope": "place",
+          "eventDate": "2026-11-17",
+          "sources": [
+            {
+              "sourceId": "ecuador-inec-cpi-oct-2026",
+              "locator": "PDF p. 11, Table 5, Guayaquil row, Variación mensual"
+            },
+            {
+              "sourceId": "ecuador-inec-cpi-oct-2026-announcement",
+              "locator": "Opening paragraph, publication according to the statistical calendar"
+            },
+            {
+              "sourceId": "ecuador-inec-calendar-2026",
+              "locator": "November 17, Índice de Precios al Consumidor - IPC (calendar workbook row 697)"
+            }
+          ]
+        },
+        {
+          "id": "guayaquil-cpi-jul-2027-schedule",
+          "category": "society",
+          "title": "Ecuador's new price index does not yet show annual changes for Guayaquil",
+          "summary": "INEC's October bulletin says annual changes for the nine cities will first be published in July 2027. That is the announced schedule, not an available annual comparison.",
+          "prayerFocus": "Pray for clear public reporting people can use to understand the cost of living.",
+          "scope": "place",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "ecuador-inec-cpi-oct-2026",
+              "locator": "Notas para el lector, PDF p. 7, timing of annual figures for the nine cities"
+            }
+          ]
+        },
+        {
+          "id": "guayaquil-ecuador-indigenous-evangelical-history-context",
+          "category": "church",
+          "title": "A study traces Indigenous evangelical organising in Ecuador",
+          "summary": "Julián Guamán Gualli follows a network that grew from local congregations into provincial organising and the wider Indigenous movement. This is Ecuadorian history, not a finding about churches in Guayaquil.",
+          "prayerFocus": "Pray for Indigenous church communities to be heard when decisions affect them.",
+          "scope": "country-context",
+          "sources": [
+            {
+              "sourceId": "ecuador-guaman-indigenous-evangelical-history",
+              "locator": "Catalogue abstract, development from local churches to provincial and wider organizing"
+            }
+          ]
+        },
+        {
+          "id": "guayaquil-ecuador-religious-freedom-context",
+          "category": "church",
+          "title": "Ecuador's constitution protects religious practice in public and private",
+          "summary": "Article 66(8) protects exercising and sharing religious beliefs individually or with others, subject to respect for other rights. This national legal text does not establish how the guarantee is applied in Guayaquil.",
+          "prayerFocus": "Pray for mutual respect and freedom of conscience for people of different faiths.",
+          "scope": "country-context",
+          "sources": [
+            {
+              "sourceId": "ecuador-constitution-religion-provisions",
+              "locator": "Article 66(8), public and private religious practice"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    }
+  ]
+}

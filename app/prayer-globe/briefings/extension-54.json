@@ -1,0 +1,354 @@
+{
+  "researchedOn": "2026-12-14",
+  "coverage": "Niger and Niamey. The 2025 charter and 2010 constitution are cited as separate legal texts, not as evidence of enforcement in Niamey. No local congregational locations or small population counts are used.",
+  "sources": [
+    {
+      "id": "niger-air-tenere-unesco",
+      "title": "Air and Ténéré Natural Reserves",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/573/",
+      "published": null,
+      "kind": "reference",
+      "license": "CC-BY-SA IGO 3.0"
+    },
+    {
+      "id": "niger-finance-decree-2027",
+      "title": "Niger : Le budget général 2027 de l’État arrêté en recettes et en dépensés à 3 429,21 milliards de CFA",
+      "publisher": "Agence Nigérienne de Presse",
+      "url": "https://anp.ne/niger-le-budget-general-2027-de-letat-arrete-en-recettes-et-en-depenses-a-3-429-21-milliards-de-cfa-contre-2-98054-milliards-en-2026/",
+      "published": "2026-12-01",
+      "kind": "news"
+    },
+    {
+      "id": "niger-world-bank-overview",
+      "title": "Niger",
+      "publisher": "World Bank Group",
+      "url": "https://www.worldbank.org/ext/en/country/niger",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "niger-ins-rgph-index",
+      "title": "RGPH 2012",
+      "publisher": "Institut National de la Statistique du Niger",
+      "url": "https://www.stat-niger.org/?page_id=409",
+      "published": "2020-05-21",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "niger-ins-2012-population",
+      "title": "État et structure de la population du Niger en 2012",
+      "publisher": "Institut National de la Statistique du Niger",
+      "url": "https://www.stat-niger.org/wp-content/uploads/2020/05/ETAT_STRUCTURE_POPULATION.pdf",
+      "published": "2015-11",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "niger-christian-history-africabib",
+      "title": "Le christianisme dans la colonie du Niger",
+      "publisher": "African Studies Centre Leiden, AfricaBib",
+      "url": "https://www.africabib.org/rec.php?RID=327478470",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "niger-charter-refondation-2025",
+      "title": "Charte de la Refondation du 26 mars 2025",
+      "publisher": "Journal officiel de la République du Niger, via the Presidency of Niger",
+      "url": "https://www.presidence.ne/uploads/20260716_072647_charte-de-la-refondation-2025.pdf",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "niger-constitution-2010",
+      "title": "Constitution de la VIIème République",
+      "publisher": "Republic of Niger, via WIPO Lex",
+      "url": "https://www.wipo.int/wipolex/en/text/598017",
+      "published": "2010-11-29",
+      "kind": "reference"
+    },
+    {
+      "id": "niamey-boubou-hama-museum",
+      "title": "Niamey : Le Ministre de la jeunesse visite le Musée National Boubou Hama de Niamey",
+      "publisher": "Agence Nigérienne de Presse",
+      "url": "https://anp.ne/niamey-le-ministre-de-la-jeunesse-visite-le-musee-national-boubou-hama-de-niamey/",
+      "published": "2026-04-21",
+      "kind": "news"
+    },
+    {
+      "id": "niamey-ccr-session-2026",
+      "title": "Ouverture à Niamey de la 2e session ordinaire du CCR au titre de l’année 2026",
+      "publisher": "Agence Nigérienne de Presse",
+      "url": "https://anp.ne/ouverture-a-niamey-de-la-2e-session-ordinaire-du-ccr-au-titre-de-lannee-2026/",
+      "published": "2026-12-01",
+      "kind": "news"
+    },
+    {
+      "id": "niamey-pidurem-drainage-plan",
+      "title": "Niamey drainage works impact assessment, Integrated Urban Development and Multisectoral Resilience Project",
+      "publisher": "Government of Niger, via World Bank Documents and Reports",
+      "url": "https://documents1.worldbank.org/curated/en/099080525153026486/pdf/P175857-1e9b975b-80c1-4535-8f9a-9468af55e711.pdf",
+      "published": null,
+      "kind": "reference"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "niger",
+      "context": {
+        "summary": "The UN estimates about 27.92 million residents in Niger in mid-2025. Niamey is the country's largest urban centre under the UN settlement definition.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f01-r41",
+            "locator": "Total sheet, ISO3 NER, 2025 column"
+          },
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 NER, Niamey (530) and Zinder, 2025 column"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "niger-christian-pew-2020",
+          "category": "christian",
+          "status": "reported",
+          "value": 0.6,
+          "unit": "percent",
+          "definition": "Christian affiliation in Pew Research Center's harmonized estimate for 2020.",
+          "denominator": "About 23.72 million people of all ages in Pew's national estimate.",
+          "geography": "Niger (national)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "Appendix B PDF p. 14, Niger 2020 row, % Christian"
+            },
+            {
+              "sourceId": "pew-global-composition-method",
+              "locator": "Estimating religious composition and population counts"
+            }
+          ]
+        },
+        {
+          "id": "niger-evangelical-measure-gap",
+          "category": "evangelical",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "A separately defined evangelical or born-again affiliation or identity measure.",
+          "denominator": "A national population with a stated age base.",
+          "geography": "Niger (national)",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "niger-ins-rgph-index",
+              "locator": "2012 census thematic report index"
+            },
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "Appendix B PDF p. 14, Niger rows and broad affiliation columns"
+            }
+          ],
+          "note": "The Pew estimate groups Christian affiliations, and the census index does not identify a report on this measure. That does not rule out an appropriately defined survey elsewhere."
+        }
+      ],
+      "items": [
+        {
+          "id": "niger-air-massif-tenere",
+          "category": "fact",
+          "title": "The Aïr massif sits within the Ténéré's desert landscapes",
+          "summary": "The Aïr and Ténéré reserves include a volcanic massif in the Sahara. UNESCO describes a pocket of Sahelian climate, plants and animals within the Ténéré desert.",
+          "prayerFocus": "Pray for people who care for the reserves and for communities adapting to life in dry landscapes.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "niger-air-tenere-unesco",
+              "locator": "English description, volcanic massif, Sahelian climate and Ténéré desert"
+            }
+          ]
+        },
+        {
+          "id": "niger-adoption-2027-finance-decree",
+          "category": "current",
+          "title": "The Council of Ministers adopted the 2027 finance decree",
+          "summary": "On 1 December 2026 the national news agency reported that the Council of Ministers approved the finance decree, which set planned state revenue and spending at about 3.43 trillion CFA francs for 2027. That is a budget figure, not completed spending.",
+          "prayerFocus": "Pray for wise stewardship and for public spending to serve people facing hardship.",
+          "scope": "place",
+          "eventDate": "2026-12-01",
+          "referenceYear": 2027,
+          "sources": [
+            {
+              "sourceId": "niger-finance-decree-2027",
+              "locator": "Opening two paragraphs, Council adoption and totals"
+            }
+          ]
+        },
+        {
+          "id": "niger-displacement-2026-estimate",
+          "category": "society",
+          "title": "Niger hosted more than a million forcibly displaced people as of August 2026",
+          "summary": "The World Bank's country overview reports more than one million forcibly displaced people in Niger as of 31 August 2026. Its total includes refugees and internally displaced people; it is not a count for Niamey.",
+          "prayerFocus": "Pray for safety and stable housing for people forced to leave home and for the communities receiving them.",
+          "scope": "place",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "niger-world-bank-overview",
+              "locator": "Overview, About, first paragraph and 31 August observation date"
+            }
+          ]
+        },
+        {
+          "id": "niger-christian-mission-history",
+          "category": "church",
+          "title": "Protestant and Catholic missions arrived in separate decades",
+          "summary": "AfricaBib's summary of Maikoréma Zakari's historical study dates the first Protestant mission to 1924 and the first Catholic mission to 1931. These are dates in the history of organised missions, not estimates of Christian affiliation.",
+          "prayerFocus": "Pray for churches of different traditions to work together and serve their neighbours.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "niger-christian-history-africabib",
+              "locator": "Abstract of Maikoréma Zakari's 2009 article, first four sentences"
+            }
+          ]
+        },
+        {
+          "id": "niger-charter-freedom-of-worship",
+          "category": "church",
+          "title": "Niger's 2025 charter addressed religious freedom and worship",
+          "summary": "The charter recognises Islam as the majority religion, sets conditions on public worship, and states a right to freedom of conscience and religion. This describes the text, not its enforcement.",
+          "prayerFocus": "Pray for freedom of conscience and for communities of different faiths to treat one another with respect.",
+          "scope": "place",
+          "referenceYear": 2025,
+          "sources": [
+            {
+              "sourceId": "niger-charter-refondation-2025",
+              "locator": "Decree No. 2025-160/P/CNSP and Charter Articles 3 and 34"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    {
+      "placeId": "niamey",
+      "context": {
+        "summary": "The UN estimates about 1.40 million residents in the Niamey urban centre in mid-2025. The drainage project uses the city's municipal districts, not the UN settlement boundary.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 NER, Niamey (530), 2025 column"
+          },
+          {
+            "sourceId": "niamey-pidurem-drainage-plan",
+            "locator": "Executive summary, project area and five municipal districts"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "niamey-christian-region-rgph-2012",
+          "category": "christian",
+          "status": "reported",
+          "value": 1.4,
+          "unit": "percent",
+          "definition": "Christian affiliation in the Niamey regional row of Niger's 2012 census.",
+          "denominator": "1,026,848 residents of all ages, including residents with no stated affiliation.",
+          "geography": "Niamey region (administrative proxy, not the UN urban centre)",
+          "scope": "place",
+          "year": 2012,
+          "sources": [
+            {
+              "sourceId": "niger-ins-2012-population",
+              "locator": "PDF p. 88, Table A11, Niamey row: 14,353 Christian residents divided by 1,026,848 total residents"
+            }
+          ],
+          "note": "Historical census share, not an estimate of current affiliation."
+        }
+      ],
+      "items": [
+        {
+          "id": "niamey-boubou-hama-collections",
+          "category": "fact",
+          "title": "Niamey's national museum combines exhibits and an education centre",
+          "summary": "The National Museum Boubou Hama includes exhibitions on clothing, musical instruments and crafts. The national news agency also describes an education centre at the museum.",
+          "prayerFocus": "Pray for people passing on local histories and skills to younger generations.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "niamey-boubou-hama-museum",
+              "locator": "Opening paragraphs, education centre and pavilions"
+            }
+          ]
+        },
+        {
+          "id": "niamey-consultative-council-session",
+          "category": "current",
+          "title": "The national consultative council opened its December session in Niamey",
+          "summary": "The council met in Niamey on 1 December 2026. The published agenda included social protection and ways to improve access to public administration. These were topics for discussion, not new policies already in effect.",
+          "prayerFocus": "Pray for people who rely on public services and for leaders to hear their needs.",
+          "scope": "place",
+          "eventDate": "2026-12-01",
+          "sources": [
+            {
+              "sourceId": "niamey-ccr-session-2026",
+              "locator": "Opening paragraphs and discussions of social security and administrative governance"
+            }
+          ]
+        },
+        {
+          "id": "niamey-municipal-drainage-plan",
+          "category": "society",
+          "title": "A flood-resilience project plans drainage work across Niamey's municipal districts",
+          "summary": "The project assessment describes planned drainage channels and roads designed to handle runoff in five municipal districts. The assessment describes the planned works, not their current completion or impact.",
+          "prayerFocus": "Pray for protection during floods and for improvements to reach residents most at risk.",
+          "scope": "place",
+          "referenceYear": 2025,
+          "sources": [
+            {
+              "sourceId": "niamey-pidurem-drainage-plan",
+              "locator": "Executive summary, flood resilience component and planned drainage works in five districts"
+            }
+          ]
+        },
+        {
+          "id": "niamey-colonial-mission-history-context",
+          "category": "church",
+          "title": "A study of colonial Niger examines relations between Christian missions and their neighbours",
+          "summary": "Historian Maikoréma Zakari examines the missions' relationships both with colonial authorities and with Muslims in Niger. The study is historical national context for Niamey, not a description of today's congregations.",
+          "prayerFocus": "Pray for churches in Niamey to listen to neighbours and work with them across differences.",
+          "scope": "country-context",
+          "sources": [
+            {
+              "sourceId": "niger-christian-history-africabib",
+              "locator": "Abstract of Maikoréma Zakari's 2009 article, final sentence on the study's scope"
+            }
+          ]
+        },
+        {
+          "id": "niamey-religious-equality-2010",
+          "category": "church",
+          "title": "Niger's 2010 constitution protected religious equality",
+          "summary": "The 2010 text prohibited religious discrimination and said the state would protect all beliefs. This is historical national context for Niamey, not a claim about law or practice today.",
+          "prayerFocus": "Pray for freedom of conscience and cooperation among neighbours of different faiths.",
+          "scope": "country-context",
+          "referenceYear": 2010,
+          "sources": [
+            {
+              "sourceId": "niger-constitution-2010",
+              "locator": "Promulgation and official journal dates in heading; Articles 3 and 8"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    }
+  ]
+}

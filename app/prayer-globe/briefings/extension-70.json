@@ -1,0 +1,354 @@
+{
+  "researchedOn": "2026-12-15",
+  "coverage": "Guatemala and Guatemala City. The Latinobarómetro share is from the national survey report, not crosstab percentages. The price bulletin's Metropolitan Region is Guatemala Department, not the city or the UN urban centre.",
+  "sources": [
+    {
+      "id": "latinobarometro-informe-2024",
+      "title": "Informe Latinobarómetro 2024",
+      "publisher": "Corporación Latinobarómetro",
+      "url": "https://www.latinobarometro.org/documents/LAT-2024/latinobarometro-informe-2024.pdf",
+      "published": null,
+      "kind": "survey-research"
+    },
+    {
+      "id": "latinobarometro-fichas-tecnicas-2024",
+      "title": "Latinobarómetro 2024: Fichas técnicas",
+      "publisher": "Corporación Latinobarómetro",
+      "url": "https://www.latinobarometro.org/documents/LAT-2024/latinobarometro-2024-fichas-tecnicas.pdf",
+      "published": null,
+      "kind": "survey-research"
+    },
+    {
+      "id": "guatemala-ine-cpi-oct-2026",
+      "title": "Índice de precios al consumidor, octubre 2026",
+      "publisher": "Instituto Nacional de Estadística, Guatemala",
+      "url": "https://www.ine.gob.gt/sistema/uploads/2026/11/09/20261109957368tfkKVXGAor5ekr97rjj8klUAafrDe2V.pdf",
+      "published": null,
+      "kind": "official-statistics"
+    },
+    {
+      "id": "guatemala-banguat-nov25-2026",
+      "title": "Comunicado de prensa de la Junta Monetaria, 25 de noviembre de 2026",
+      "publisher": "Banco de Guatemala",
+      "url": "https://banguat.gob.gt/sites/default/files/banguat/Publica/prensa/boletin_tasa_int251126.pdf",
+      "published": "2026-11-25",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "guatemala-unesco-tikal",
+      "title": "Tikal National Park",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/64/",
+      "published": null,
+      "kind": "reference",
+      "license": "CC-BY-SA IGO 3.0"
+    },
+    {
+      "id": "guatemala-constitution-1993-version",
+      "title": "Constitución Política de la República de Guatemala (1993 version)",
+      "publisher": "Republic of Guatemala, via WIPO Lex",
+      "url": "https://www.wipo.int/wipolex/es/text/493722",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "guatemala-unam-verapaz-diocese",
+      "title": "¿Una jurisdicción imposible? La Verapaz y su diócesis (1554–1608)",
+      "publisher": "Estudios de Historia Novohispana, Universidad Nacional Autónoma de México",
+      "url": "https://novohispana.historicas.unam.mx/index.php/ehn/article/view/77860",
+      "published": "2025",
+      "kind": "academic"
+    },
+    {
+      "id": "guatemala-unam-archdiocese-documents",
+      "title": "El arzobispado de Guatemala. Documentos sobre su creación (1742–1747)",
+      "publisher": "Instituto de Investigaciones Filológicas, Universidad Nacional Autónoma de México",
+      "url": "https://www.libros.unam.mx/gd-el-arzobispado-de-guatemala-documentos-sobre-su-creacion-1742-1747-9786073054287-libro.html",
+      "published": "2022",
+      "kind": "academic"
+    },
+    {
+      "id": "guatemala-city-relocation-gale",
+      "title": "Guatemala City",
+      "publisher": "Gale, Encyclopedia of Latin American History and Culture, via Encyclopedia.com",
+      "url": "https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/guatemala-city",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "guatemala-stanford-protestant-history",
+      "title": "Protestantism in Guatemala: Living in the New Jerusalem",
+      "publisher": "Virginia Garrard-Burnett, University of Texas Press, via Stanford Libraries",
+      "url": "https://searchworks.stanford.edu/selections/3961864",
+      "published": "1998",
+      "kind": "academic"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "guatemala",
+      "context": {
+        "summary": "The UN estimates about 18.69 million residents in Guatemala in mid-2025. Guatemala City is its largest urban centre, ahead of Quetzaltenango.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f01-r41",
+            "locator": "Total sheet, ISO3 GTM, 2025 column"
+          },
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 GTM, Guatemala City (2063) and Quetzaltenango (633), 2025 column"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "guatemala-christian-pew-2020",
+          "category": "christian",
+          "status": "reported",
+          "value": 92,
+          "unit": "percent",
+          "definition": "Pew's harmonized affiliation estimate across Christian denominations.",
+          "denominator": "About 17.4 million people of all ages living in Guatemala in Pew's 2020 estimate.",
+          "geography": "Guatemala (national)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "Appendix B, Guatemala 2020 row"
+            },
+            {
+              "sourceId": "pew-global-composition-method",
+              "locator": "Estimating religious composition and measuring religious identity"
+            }
+          ]
+        },
+        {
+          "id": "guatemala-evangelical-latinobarometro-2024",
+          "category": "evangelical",
+          "status": "reported",
+          "value": 40,
+          "unit": "percent",
+          "definition": "Respondents grouped as Evangélica in Latinobarómetro's answer to its religious affiliation question, not a separate born-again identity question.",
+          "denominator": "Guatemala's adult survey sample (1,000 face-to-face interviews), not the all-ages population.",
+          "geography": "Guatemala (national survey; reported coverage 100%)",
+          "scope": "place",
+          "year": 2024,
+          "sources": [
+            {
+              "sourceId": "latinobarometro-informe-2024",
+              "locator": "Printed p. 114, Religión evangélica, country chart and text"
+            },
+            {
+              "sourceId": "latinobarometro-fichas-tecnicas-2024",
+              "locator": "Guatemala (CID-GALLUP) row in the fieldwork table, coverage, sample design and size; study population description"
+            }
+          ],
+          "note": "The Guatemala technical row gives a sampling margin of about 3.1 percentage points. The report's rounded share should not be read as a census estimate."
+        }
+      ],
+      "items": [
+        {
+          "id": "guatemala-tikal-cultural-landscape",
+          "category": "fact",
+          "title": "Tikal preserves the remains of a Maya city in northern Guatemala",
+          "summary": "UNESCO describes Tikal's central temples, palaces and plazas alongside remains of residences spread through the surrounding area.",
+          "prayerFocus": "Pray for people caring for Maya heritage and teaching its history.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "guatemala-unesco-tikal",
+              "locator": "English description, ceremonial centre and surrounding dwellings"
+            }
+          ]
+        },
+        {
+          "id": "guatemala-ine-october-prices-2026",
+          "category": "current",
+          "title": "Guatemala's October consumer prices were 4.38% above a year earlier",
+          "summary": "At its November 25 meeting, the Monetary Board cited the October inflation rate, down from 4.69% in September. November 25 is the date of the Board's statement, not the measurement period or the first release of the index.",
+          "prayerFocus": "Pray for families deciding how to meet essential costs.",
+          "scope": "place",
+          "eventDate": "2026-11-25",
+          "sources": [
+            {
+              "sourceId": "guatemala-banguat-nov25-2026",
+              "locator": "Monetary Board session date and paragraph on total inflation in October"
+            }
+          ]
+        },
+        {
+          "id": "guatemala-cpi-regional-coverage",
+          "category": "society",
+          "title": "Guatemala's statistics bureau compares prices across eight regions",
+          "summary": "The price bulletin identifies which departments each of the eight regions covers. These regional statistics are separate from the national headline measure.",
+          "prayerFocus": "Pray for people making decisions about affordability to hear from different regions.",
+          "scope": "place",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "guatemala-ine-cpi-oct-2026",
+              "locator": "Printed pp. 5–6, geography footnote and regional coverage"
+            }
+          ]
+        },
+        {
+          "id": "guatemala-constitutional-religious-freedom",
+          "category": "church",
+          "title": "Guatemala's constitutional text protects public and private religious practice",
+          "summary": "Article 36 protects teaching, worship and religious observance, subject to public order and respect for people of other beliefs. The text describes a legal guarantee, not its enforcement.",
+          "prayerFocus": "Pray for mutual respect and freedom of conscience for people of every faith.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "guatemala-constitution-1993-version",
+              "locator": "Article 36, Libertad de religión"
+            }
+          ]
+        },
+        {
+          "id": "guatemala-verapaz-colonial-diocese",
+          "category": "church",
+          "title": "A study traces the challenges faced by the colonial Diocese of Verapaz",
+          "summary": "Selvin Jerónimo Chiquín Enriquez uses archival records to examine why the diocese struggled in the 1500s, including opposition from Dominican friars and a lack of resources needed to sustain it.",
+          "prayerFocus": "Pray for churches to engage honestly with their history and serve their neighbours today.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "guatemala-unam-verapaz-diocese",
+              "locator": "Resumen, opening description of the diocese and the challenges it faced"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    {
+      "placeId": "guatemala-city",
+      "context": {
+        "summary": "The UN estimates about 2.84 million residents in Guatemala City's mid-2025 urban centre. The price bulletin's Metropolitan Region is the Guatemala Department, not the UN urban centre.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 GTM, Guatemala City (2063), 2025 column"
+          },
+          {
+            "sourceId": "guatemala-ine-cpi-oct-2026",
+            "locator": "Printed pp. 5–6, Region I geographic footnote"
+          }
+        ]
+      },
+      "recent": {
+        "status": "none-found",
+        "note": "No recent city-specific item with a verified full date and suitable accessible source was confirmed. The October price figures below apply to the department, not the city."
+      },
+      "measures": [
+        {
+          "id": "guatemala-city-christian-unavailable",
+          "category": "christian",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "An affiliation estimate matching the Guatemala City urban-centre boundary.",
+          "denominator": "No comparable local affiliation denominator was verified.",
+          "geography": "Guatemala City (UN urban centre)",
+          "scope": "place",
+          "note": "Pew and the cited Latinobarómetro finding describe Guatemala nationally; they do not establish the city's share.",
+          "sources": [
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "Appendix B, Guatemala national row"
+            },
+            {
+              "sourceId": "latinobarometro-informe-2024",
+              "locator": "Printed p. 114, national survey estimates"
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "guatemala-city-relocation-1776",
+          "category": "fact",
+          "title": "Earthquakes prompted the move to the site of today's Guatemala City",
+          "summary": "After earthquakes struck the former capital in 1773, the new capital was formally established in the Ermita Valley in 1776.",
+          "prayerFocus": "Pray for people caring for the city's public records and historical places.",
+          "scope": "place",
+          "referenceYear": 1776,
+          "sources": [
+            {
+              "sourceId": "guatemala-city-relocation-gale",
+              "locator": "First paragraph of the Gale entry, founding in the Ermita Valley and the 1773 earthquakes"
+            }
+          ]
+        },
+        {
+          "id": "guatemala-city-department-prices-october-2026",
+          "category": "society",
+          "title": "Guatemala Department prices fell 0.30% in October but rose over the year",
+          "summary": "The statistics agency reported 3.54% annual inflation for its Metropolitan Region, which consists of Guatemala Department. This is a departmental proxy rather than a city-only rate.",
+          "prayerFocus": "Pray for people around the capital managing the costs of food, housing and travel.",
+          "scope": "place",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "guatemala-ine-cpi-oct-2026",
+              "locator": "Printed pp. 5–6 geography; §§4.2 and 4.4 annual and monthly rates, pp. 29–30"
+            }
+          ]
+        },
+        {
+          "id": "guatemala-city-metropolitan-reporting-area",
+          "category": "society",
+          "title": "The price survey's Metropolitan Region covers the whole department",
+          "summary": "The October bulletin calls Guatemala Department Region I. Its collection geography does not isolate the municipality of Guatemala City.",
+          "prayerFocus": "Pray that public reporting reflects the needs of people across the capital and its surrounding communities.",
+          "scope": "place",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "guatemala-ine-cpi-oct-2026",
+              "locator": "Printed pp. 5–6, description of Region I"
+            }
+          ]
+        },
+        {
+          "id": "guatemala-protestant-mission-history-context",
+          "category": "church",
+          "title": "Early Protestant missions in Guatemala worked in education and health",
+          "summary": "A national history by Virginia Garrard-Burnett discusses the schools, medical clinics and translation work of Protestant missionaries. It does not give a Guatemala City estimate or describe today's service network.",
+          "prayerFocus": "Pray for churches serving their neighbours through education and health care.",
+          "scope": "country-context",
+          "sources": [
+            {
+              "sourceId": "guatemala-stanford-protestant-history",
+              "locator": "Publisher's summary, opening sentence on schools, clinics and translations"
+            }
+          ]
+        },
+        {
+          "id": "guatemala-city-santiago-archdiocese-context",
+          "category": "church",
+          "title": "The decree making Guatemala a Catholic archdiocese predates the capital's move",
+          "summary": "An academic edition of colonial records dates the decree to 1743 and Spanish royal assent to 1744. Both preceded the capital's move to its present site.",
+          "prayerFocus": "Pray for congregations to preserve their histories while serving the people around them today.",
+          "scope": "country-context",
+          "referenceYear": 1743,
+          "sources": [
+            {
+              "sourceId": "guatemala-unam-archdiocese-documents",
+              "locator": "Descripción / Resumen, decree and subsequent royal assent"
+            },
+            {
+              "sourceId": "guatemala-city-relocation-gale",
+              "locator": "First paragraph of the Gale entry, founding at the new site in 1776"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    }
+  ]
+}

@@ -1,0 +1,311 @@
+{
+  "researchedOn": "2026-12-15",
+  "coverage": "Tunisia and Tunis. Carthage's archaeology concerns the ancient city in the Tunis area, not today's congregations. Constitutional protections are national context, not evidence of local enforcement.",
+  "sources": [
+    {
+      "id": "tunisia-ins-cpi-nov-2026",
+      "title": "Indice des prix à la consommation, novembre 2026",
+      "publisher": "Institut National de la Statistique, Tunisie",
+      "url": "https://www.ins.tn/publication/indice-des-prix-la-consommation-novembre-2026",
+      "published": "2026-12-05",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "tunisia-unesco-carthage",
+      "title": "Archaeological Site of Carthage",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/37/",
+      "published": null,
+      "kind": "reference",
+      "license": "CC-BY-SA IGO 3.0"
+    },
+    {
+      "id": "tunis-unesco-medina",
+      "title": "Medina of Tunis",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/36/",
+      "published": null,
+      "kind": "reference",
+      "license": "CC-BY-SA IGO 3.0"
+    },
+    {
+      "id": "tunisia-carthage-council-minutes",
+      "title": "The Seventh Council of Carthage under Cyprian",
+      "publisher": "Christian Classics Ethereal Library, Ante-Nicene Fathers, vol. 5",
+      "url": "https://www.ccel.org/ccel/schaff/anf05.iv.vi.i.html",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "tunisia-constitution-2022",
+      "title": "Tunisia 2022 Constitution",
+      "publisher": "Republic of Tunisia, translated by the Comparative Constitutions Project",
+      "url": "https://www.constituteproject.org/constitution/Tunisia_2022",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "tunis-carthage-christian-archaeology",
+      "title": "La basilique de Carthagenna et le 'locus' des sept moines de Gafsa : nouveaux édifices chrétiens",
+      "publisher": "Liliane Ennabli, CNRS Éditions, catalogued by the Bibliothèque nationale de France",
+      "url": "https://catalogue.bnf.fr/ark:/12148/cb376829093",
+      "published": "2000",
+      "kind": "academic"
+    },
+    {
+      "id": "tunisia-carthage-ennabli-metropolis",
+      "title": "Carthage, une métropole chrétienne du IVe à la fin du VIIe siècle",
+      "publisher": "Liliane Ennabli, CNRS Éditions, via Persée",
+      "url": "https://www.persee.fr/issue/etaf_0768-2352_1997_mon_1_1",
+      "published": "1997",
+      "kind": "academic"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "tunisia",
+      "context": {
+        "summary": "The UN estimates about 12.35 million people in Tunisia in mid-2025. Tunis is its largest urban centre.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f01-r41",
+            "locator": "Total sheet, ISO3 TUN, 2025 column"
+          },
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 TUN, Tunis (1378), 2025 column"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "tunisia-christian-pew-2020",
+          "category": "christian",
+          "status": "reported",
+          "value": 0.2,
+          "unit": "percent",
+          "definition": "Pew's harmonized affiliation estimate across Christian denominations.",
+          "denominator": "About 11.97 million residents across ages in Pew's 2020 Tunisia estimate.",
+          "geography": "Tunisia (national)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "Appendix B, Tunisia 2020 row"
+            },
+            {
+              "sourceId": "pew-global-composition-method",
+              "locator": "Estimating religious composition and measuring religious identity"
+            }
+          ]
+        },
+        {
+          "id": "tunisia-evangelical-unavailable",
+          "category": "evangelical",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "National evangelical or born-again self-identification separate from general Christian affiliation.",
+          "denominator": "No national sample or population denominator verified for that separate question.",
+          "geography": "Tunisia (national)",
+          "scope": "place",
+          "note": "Pew's national composition table does not give that share; it cannot be inferred from total Christian affiliation.",
+          "sources": [
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "Appendix B, Tunisia row and religion columns"
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "tunisia-carthage-trading-city",
+          "category": "fact",
+          "title": "Ancient Carthage was a Mediterranean trading power",
+          "summary": "The UNESCO account describes commercial networks centred on Carthage and notes the later rebuilding of the city under Roman rule.",
+          "prayerFocus": "Pray for people who preserve and teach the histories of Mediterranean communities.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "tunisia-unesco-carthage",
+              "locator": "English description, Carthaginian trade and Roman rebuilding"
+            }
+          ]
+        },
+        {
+          "id": "tunisia-november-cpi-2026",
+          "category": "current",
+          "title": "Tunisia's November inflation rate was 5.6% over the year",
+          "summary": "The national statistics institute also reported a 0.1% rise in consumer prices from October. The national figures do not give a separate rate for Tunis.",
+          "prayerFocus": "Pray for people facing higher costs and for those helping households under pressure.",
+          "scope": "place",
+          "eventDate": "2026-12-05",
+          "sources": [
+            {
+              "sourceId": "tunisia-ins-cpi-nov-2026",
+              "locator": "Date edition, annual headline and monthly consumer prices section"
+            }
+          ]
+        },
+        {
+          "id": "tunisia-cpi-regulated-and-unregulated",
+          "category": "society",
+          "title": "Tunisia reports separate price series for regulated and unregulated products",
+          "summary": "The November bulletin reports annual rises of 1.2% for regulated products and 6.8% for unregulated products. These are national category figures, not local measures.",
+          "prayerFocus": "Pray for public decisions that balance affordability and reliable supply.",
+          "scope": "place",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "tunisia-ins-cpi-nov-2026",
+              "locator": "Inflation sous-jacente et inflation des produits encadrés"
+            }
+          ]
+        },
+        {
+          "id": "tunisia-carthage-council-third-century",
+          "category": "church",
+          "title": "A third-century church council met at Carthage",
+          "summary": "The surviving record preserves bishops' statements about how churches should handle baptism administered outside their communion.",
+          "prayerFocus": "Pray for people studying the history of Christianity in North Africa.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "tunisia-carthage-council-minutes",
+              "locator": "Vol. 5, p. 565 and following, heading and recorded statements; exact year not used"
+            }
+          ]
+        },
+        {
+          "id": "tunisia-carthage-christian-history",
+          "category": "church",
+          "title": "A historical study traces Christian Carthage from the fourth to the late seventh century",
+          "summary": "Liliane Ennabli's study examines a period of early Christian history in what is now Tunisia, as distinct from the earlier third-century council.",
+          "prayerFocus": "Pray for people who research and teach the religious history of Tunisia.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "tunisia-carthage-ennabli-metropolis",
+              "locator": "Title and publication record, scope and centuries covered"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    {
+      "placeId": "tunis",
+      "context": {
+        "summary": "The UN estimates about 2.47 million residents in the Tunis urban centre in mid-2025. The estimate is for the urban centre, not the municipality or the historic medina.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 TUN, Tunis (1378), 2025 column"
+          }
+        ]
+      },
+      "recent": {
+        "status": "none-found",
+        "note": "No Tunis-specific update from the last 90 days met this review's source and privacy requirements. The national price bulletin does not report a separate rate for Tunis."
+      },
+      "measures": [
+        {
+          "id": "tunis-christian-unavailable",
+          "category": "christian",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "Christian affiliation for residents of the Tunis urban centre.",
+          "denominator": "No comparable local affiliation denominator verified.",
+          "geography": "Tunis (UN urban centre)",
+          "scope": "place",
+          "note": "The cited Pew estimate describes Tunisia nationally. It cannot be used to calculate the city's share.",
+          "sources": [
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "Appendix B, Tunisia national row"
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "tunis-medina-dynasties",
+          "category": "fact",
+          "title": "The Medina of Tunis preserves buildings from successive dynasties",
+          "summary": "UNESCO describes Tunis as an important city under the Almohads and Hafsids. The remaining palaces, schools and other public buildings mark that history.",
+          "prayerFocus": "Pray for residents and craftspeople caring for the medina and its history.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "tunis-unesco-medina",
+              "locator": "English description, Almohad and Hafsid periods and surviving buildings"
+            }
+          ]
+        },
+        {
+          "id": "tunis-medina-world-heritage-inscription",
+          "category": "society",
+          "title": "The Medina of Tunis entered the World Heritage List in 1979",
+          "summary": "The designation is for the historic medina, not all of metropolitan Tunis.",
+          "prayerFocus": "Pray for conservation that respects the people who live and work in historic areas.",
+          "scope": "place",
+          "referenceYear": 1979,
+          "sources": [
+            {
+              "sourceId": "tunis-unesco-medina",
+              "locator": "Country and Date of Inscription metadata"
+            }
+          ]
+        },
+        {
+          "id": "tunis-medina-heritage-footprint",
+          "category": "society",
+          "title": "The Tunis heritage site includes the old centre and two historic suburbs",
+          "summary": "UNESCO describes a protected area of about 280 hectares comprising the central medina and the historic suburbs to its north and south.",
+          "prayerFocus": "Pray for planning that serves residents of the centre and the surrounding neighbourhoods.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "tunis-unesco-medina",
+              "locator": "Outstanding Universal Value, Brief synthesis, second paragraph"
+            }
+          ]
+        },
+        {
+          "id": "tunis-carthage-christian-archaeology",
+          "category": "church",
+          "title": "Archaeological research in the Tunis area documents ancient Christian buildings",
+          "summary": "A study of ancient Carthage examines the Basilica of Carthagenna and monastic remains. These are archaeological sites, not current places of worship.",
+          "prayerFocus": "Pray for people who preserve and interpret the city's archaeological heritage.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "tunis-carthage-christian-archaeology",
+              "locator": "BnF catalogue title and subject headings for the basilica and monastery at ancient Carthage"
+            }
+          ]
+        },
+        {
+          "id": "tunis-tunisia-freedom-of-worship-context",
+          "category": "church",
+          "title": "Tunisia's 2022 constitution addresses freedom of belief and worship",
+          "summary": "The national text protects freedom of belief and conscience and provides for worship subject to public security. This is national legal context, not evidence of how the provisions are enforced in Tunis.",
+          "prayerFocus": "Pray for freedom of conscience and mutual respect among people of different faiths in Tunis.",
+          "scope": "country-context",
+          "referenceYear": 2022,
+          "sources": [
+            {
+              "sourceId": "tunisia-constitution-2022",
+              "locator": "Chapter II, Articles 27 and 28, English translation"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    }
+  ]
+}

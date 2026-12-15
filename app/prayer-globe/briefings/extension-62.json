@@ -1,0 +1,339 @@
+{
+  "researchedOn": "2026-12-14",
+  "coverage": "Malawi and Lilongwe. Malawi NSO 2018 Table E5 provides separate national and municipal denominators. The church health agreements and pastoral letter are national context.",
+  "sources": [
+    {
+      "id": "malawi-nso-census-2018-series-e",
+      "title": "2018 Population and Housing Census: Series E Social Tables",
+      "publisher": "National Statistical Office of Malawi",
+      "url": "https://nsomalawi.mw/download/5240/5921/",
+      "published": null,
+      "kind": "official-statistics"
+    },
+    {
+      "id": "malawi-nso-census-overview-2018",
+      "title": "Population 2018",
+      "publisher": "National Statistical Office of Malawi",
+      "url": "https://nsomalawi.mw/statistical-report/population-and-housing-census-2018/",
+      "published": null,
+      "kind": "official-statistics"
+    },
+    {
+      "id": "lilongwe-city-census-2018-report",
+      "title": "Lilongwe City Report",
+      "publisher": "National Statistical Office of Malawi",
+      "url": "https://nsomalawi.mw/download/7813/5862/",
+      "published": "2021-02",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "malawi-nso-cpi-oct-2026",
+      "title": "Consumer Price Indices (CPI) – October 2026",
+      "publisher": "National Statistical Office of Malawi",
+      "url": "https://nsomalawi.mw/statistical-report/consumer-price-indices-cpi-october-2026/",
+      "published": "2026-11-22",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "malawi-lake-national-park-unesco",
+      "title": "Lake Malawi National Park",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/289/",
+      "published": null,
+      "kind": "reference",
+      "license": "CC-BY-SA IGO 3.0"
+    },
+    {
+      "id": "malawi-wcc-council-history",
+      "title": "Malawi Council of Churches",
+      "publisher": "World Council of Churches",
+      "url": "https://www.oikoumene.org/organization/malawi-council-of-churches",
+      "published": null,
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "malawi-cham-background",
+      "title": "Who We Are",
+      "publisher": "Christian Health Association of Malawi",
+      "url": "https://cham.org.mw/whoWeAre",
+      "published": null,
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "lilongwe-water-oversight-2026",
+      "title": "Parliamentary Committee Visits Project Sites",
+      "publisher": "Salima-Lilongwe Water Supply Company",
+      "url": "https://slwsc.mw/news/show/?parliamentary-committee-visits-project-sites-fceaffc920ec4f132b258dcfe47e83b5",
+      "published": "2026-12-01",
+      "kind": "news"
+    },
+    {
+      "id": "malawi-cham-service-agreements-study",
+      "title": "The impact and cost-effectiveness of user fee exemption by contracting out essential health package services in Malawi",
+      "publisher": "BMJ Global Health, via PubMed Central",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6509600/",
+      "published": "2019-04-20",
+      "kind": "reference"
+    },
+    {
+      "id": "malawi-catholic-pastoral-letter-study",
+      "title": "Dislocation and continuity: Marking the 30th anniversary of the Catholic Bishops’ pastoral letter Living Our Faith",
+      "publisher": "HTS Teologiese Studies / Theological Studies",
+      "url": "https://hts.org.za/index.php/hts/article/view/7058",
+      "published": "2022-05-10",
+      "kind": "academic",
+      "license": "CC BY 4.0"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "malawi",
+      "context": {
+        "summary": "The UN estimates about 22.22 million residents in Malawi in mid-2025. Lilongwe narrowly ranks ahead of Blantyre among its urban centres in this revision.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f01-r41",
+            "locator": "Total sheet, ISO3 MWI, 2025 column"
+          },
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 MWI, Lilongwe (444) and Blantyre (851), 2025 column"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "malawi-christian-census-2018",
+          "category": "christian",
+          "status": "reported",
+          "value": 77.3,
+          "unit": "percent",
+          "definition": "Sum of Catholic, CCAP, Seventh Day Adventist/Baptist/Apostolic, Anglican, Pentecostal and Other Christian Denominations in the 2018 census table.",
+          "denominator": "17,563,749 usual residents in the Malawi census row.",
+          "geography": "Malawi (national)",
+          "scope": "place",
+          "year": 2018,
+          "sources": [
+            {
+              "sourceId": "malawi-nso-census-2018-series-e",
+              "locator": "Sheet E5, Malawi total row, C4:H4 = 13,581,623, divided by B4"
+            }
+          ]
+        },
+        {
+          "id": "malawi-evangelical-measure-gap",
+          "category": "evangelical",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "A separately defined evangelical or born-again affiliation or identity measure.",
+          "denominator": "A national population with a stated age base.",
+          "geography": "Malawi (national)",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "malawi-nso-census-2018-series-e",
+              "locator": "Sheet E5, denomination headings and Malawi row"
+            }
+          ],
+          "note": "The census publishes denomination groups, including Pentecostal affiliation, but does not publish an evangelical or born-again category. The Pentecostal category is not used as a substitute."
+        }
+      ],
+      "items": [
+        {
+          "id": "malawi-lake-park-fish-diversity",
+          "category": "fact",
+          "title": "Lake Malawi National Park protects exceptional fish diversity",
+          "summary": "UNESCO describes the park at the lake’s southern end as home to hundreds of fish species, most found only in this lake system. The diversity makes the park important for studying evolution.",
+          "prayerFocus": "Pray for people who protect the lake and for communities that depend on its waters.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "malawi-lake-national-park-unesco",
+              "locator": "English description, southern end of lake and endemic fish diversity"
+            }
+          ]
+        },
+        {
+          "id": "malawi-oct-2026-inflation",
+          "category": "current",
+          "title": "Annual inflation slowed to 18.6% in October 2026",
+          "summary": "The statistics office’s November web report put October annual inflation at 18.6%, down from 19.4% in September. Food prices rose faster year over year than in September, even as the overall rate slowed.",
+          "prayerFocus": "Pray for households struggling to afford food and other essentials.",
+          "scope": "place",
+          "eventDate": "2026-11-22",
+          "sources": [
+            {
+              "sourceId": "malawi-nso-cpi-oct-2026",
+              "locator": "Web report headline and annual prices summary; article publication metadata is Nov. 22, distinct from the report’s Nov. 15 structured date"
+            }
+          ]
+        },
+        {
+          "id": "malawi-census-children-share",
+          "category": "society",
+          "title": "Children made up just over half of residents in the 2018 census",
+          "summary": "The National Statistical Office counted about 8.89 million residents aged 0–17 in 2018, or 51% of the census population. This is a historical age profile, not a current estimate.",
+          "prayerFocus": "Pray for children and for the people working to provide reliable education and services.",
+          "scope": "place",
+          "referenceYear": 2018,
+          "sources": [
+            {
+              "sourceId": "malawi-nso-census-overview-2018",
+              "locator": "Children, households and literacy, ages 0–17 and census share"
+            }
+          ]
+        },
+        {
+          "id": "malawi-council-of-churches-1942",
+          "category": "church",
+          "title": "The Malawi Council of Churches traces its history to 1942",
+          "summary": "The World Council of Churches records that the council began as the Christian Council of Nyasaland in 1942 and took its present name in 1998.",
+          "prayerFocus": "Pray for churches to work together in ways that help communities today.",
+          "scope": "place",
+          "referenceYear": 1942,
+          "sources": [
+            {
+              "sourceId": "malawi-wcc-council-history",
+              "locator": "First paragraph, foundation and name changes"
+            }
+          ]
+        },
+        {
+          "id": "malawi-cham-founded-1966",
+          "category": "church",
+          "title": "Churches formed a health and training association in 1966",
+          "summary": "The Christian Health Association of Malawi says it formed in 1966 to coordinate church-owned health facilities and training institutions. It is jointly owned by the national Catholic bishops’ conference and the Malawi Council of Churches.",
+          "prayerFocus": "Pray for health workers, trainees and patients, especially where access to care is limited.",
+          "scope": "place",
+          "referenceYear": 1966,
+          "sources": [
+            {
+              "sourceId": "malawi-cham-background",
+              "locator": "Background, establishment, remit and co-ownership"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    {
+      "placeId": "lilongwe",
+      "context": {
+        "summary": "The UN estimates about 961,000 residents in the Lilongwe urban centre in mid-2025. Malawi’s census uses a municipal boundary; the two figures should not be used to infer growth or decline.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 MWI, Lilongwe (444), 2025 column"
+          },
+          {
+            "sourceId": "lilongwe-city-census-2018-report",
+            "locator": "Chapter 1, population and area of Lilongwe City"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "lilongwe-city-christian-census-2018",
+          "category": "christian",
+          "status": "reported",
+          "value": 83.4,
+          "unit": "percent",
+          "definition": "Sum of the six Christian denomination groups in the Lilongwe City census row.",
+          "denominator": "989,318 usual residents in the Lilongwe City census row.",
+          "geography": "Lilongwe City (municipal proxy, not the UN urban centre)",
+          "scope": "place",
+          "year": 2018,
+          "sources": [
+            {
+              "sourceId": "malawi-nso-census-2018-series-e",
+              "locator": "Sheet E5, Lilongwe City total row, C25:H25 = 824,718, divided by B25"
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "lilongwe-city-census-2018",
+          "category": "fact",
+          "title": "The 2018 census counted 989,318 residents in Lilongwe City",
+          "summary": "Malawi’s statistics office reported that the municipal population accounted for about 5.6% of Malawi’s usual residents in 2018. It did not use the UN’s urban-centre boundary.",
+          "prayerFocus": "Pray for local services to reach residents across the city.",
+          "scope": "place",
+          "referenceYear": 2018,
+          "sources": [
+            {
+              "sourceId": "lilongwe-city-census-2018-report",
+              "locator": "Summary and Chapter 1, municipal count and national share"
+            }
+          ]
+        },
+        {
+          "id": "lilongwe-water-project-visit-2026",
+          "category": "current",
+          "title": "A parliamentary committee inspected a water project serving Lilongwe",
+          "summary": "The project operator reported a 30 November 2026 oversight visit. The scheme is designed to bring Lake Malawi water to Lilongwe and nearby areas, but the visit did not establish that the project was complete.",
+          "prayerFocus": "Pray for dependable water service and effective oversight of the work.",
+          "scope": "place",
+          "eventDate": "2026-11-30",
+          "sources": [
+            {
+              "sourceId": "lilongwe-water-oversight-2026",
+              "locator": "Opening paragraph, date and oversight purpose; final paragraph, intended service area"
+            }
+          ]
+        },
+        {
+          "id": "lilongwe-city-intercensal-growth",
+          "category": "society",
+          "title": "Lilongwe City grew substantially between the 2008 and 2018 censuses",
+          "summary": "The municipal census report gives counts of about 674,000 in 2008 and 989,000 in 2018. It reports average annual growth of about 3.8% over that period, not a current rate.",
+          "prayerFocus": "Pray for planning that keeps up with the need for housing, transport and schools.",
+          "scope": "place",
+          "referenceYear": 2018,
+          "sources": [
+            {
+              "sourceId": "lilongwe-city-census-2018-report",
+              "locator": "Chapter 1, Population Size and Growth, Figure 1.1"
+            }
+          ]
+        },
+        {
+          "id": "lilongwe-cham-service-agreements-context",
+          "category": "church",
+          "title": "Malawi used agreements with church health facilities to expand access",
+          "summary": "A 2019 study describes agreements that reimbursed participating Christian Health Association of Malawi facilities for selected services so patients would not pay fees for those services. The study is national context, not a measure of access in Lilongwe.",
+          "prayerFocus": "Pray for health workers, patients and people working to make care affordable.",
+          "scope": "country-context",
+          "sources": [
+            {
+              "sourceId": "malawi-cham-service-agreements-study",
+              "locator": "Introduction, paragraphs on the start of service-level agreements and reimbursement for essential services"
+            }
+          ]
+        },
+        {
+          "id": "lilongwe-malawi-pastoral-letter",
+          "category": "church",
+          "title": "Malawi's Catholic bishops addressed economic inequality in 1992",
+          "summary": "Buhle Mpofu and Mark Mapaketi examine a national pastoral letter that called for a fairer distribution of wealth. This is historical national context for Lilongwe.",
+          "prayerFocus": "Pray for churches and civic leaders to listen to people experiencing poverty.",
+          "scope": "country-context",
+          "referenceYear": 1992,
+          "sources": [
+            {
+              "sourceId": "malawi-catholic-pastoral-letter-study",
+              "locator": "Abstract, opening sentences on the letter and the bishops' call"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    }
+  ]
+}

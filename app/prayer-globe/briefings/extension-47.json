@@ -1,0 +1,341 @@
+{
+  "researchedOn": "2026-12-14",
+  "coverage": "Peru and Lima. The 2017 Province of Lima proxy, the INEI price area, and the 2025 UN urban centre are not interchangeable.",
+  "sources": [
+    {
+      "id": "peru-inei-census-2017",
+      "title": "Perú: Perfil Sociodemográfico, Informe Nacional, Censos Nacionales 2017",
+      "publisher": "Instituto Nacional de Estadística e Informática",
+      "url": "https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1539/libro.pdf",
+      "published": "2018",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "peru-inei-cpi-november-2026",
+      "title": "Informe de Precios Nº 12 - Diciembre 2026",
+      "publisher": "Instituto Nacional de Estadística e Informática",
+      "url": "https://www.gob.pe/institucion/inei/informes-publicaciones/8883430-informe-de-precios-n-12-diciembre-2026-variacion-de-los-indicadores-de-precios-de-la-economia",
+      "published": "2026-12-01",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "peru-cuzco-unesco",
+      "title": "City of Cuzco",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/273/",
+      "published": null,
+      "kind": "reference",
+      "license": "CC-BY-SA IGO 3.0"
+    },
+    {
+      "id": "peru-caritas-emergency-2026",
+      "title": "Mira con el Corazón: El Perú se une para ayudar a las familias ante la emergencia",
+      "publisher": "Cáritas del Perú",
+      "url": "https://www.caritas.org.pe/blog/mira-con-el-corazon-el-peru-se-une-para-ayudar-a-las-familias-ante-la-emergencia/",
+      "published": "2026-11-05",
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "peru-conep-mission",
+      "title": "Nosotros",
+      "publisher": "Concilio Nacional Evangélico del Perú",
+      "url": "https://www.conep.org.pe/quienes-somos/",
+      "published": null,
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "lima-historic-centre-unesco",
+      "title": "Historic Centre of Lima",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/500/",
+      "published": null,
+      "kind": "reference",
+      "license": "CC-BY-SA IGO 3.0"
+    },
+    {
+      "id": "lima-callao-water-2025",
+      "title": "Informe Defensorial n.° 239: Sedapal S. A. y los riesgos en el abastecimiento de agua",
+      "publisher": "Defensoría del Pueblo",
+      "url": "https://www.defensoria.gob.pe/informes/informe-defensorial-n-239/",
+      "published": "2025-03-19",
+      "kind": "reference"
+    },
+    {
+      "id": "lima-archdiocese-plan-2026",
+      "title": "Plan Pastoral Arquidiocesano 2026",
+      "publisher": "Arzobispado de Lima",
+      "url": "https://www.arzobispadodelima.org/wp-content/uploads/2025/11/Plan-Pastoral-2026-Arquidiocesis-Lima.pdf",
+      "published": null,
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "lima-vigil-program-2026",
+      "title": "Papa León XIV en Perú: programa oficial de actividades",
+      "publisher": "Instituto Nacional de Radio y Televisión del Perú",
+      "url": "https://www.gob.pe/institucion/irtp/noticias/1446972-papa-leon-xiv-en-peru-conoce-el-programa-oficial-de-actividades-del-santo-padre-durante-su-visita-a-nuestro-pais",
+      "published": "2026-09-21",
+      "kind": "reference"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "peru",
+      "context": {
+        "summary": "The UN estimates about 34.58 million people in Peru in mid-2025. Lima is the country's largest urban centre under the UN's settlement definition.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f01-r41",
+            "locator": "Total sheet, ISO3 PER, 2025 column"
+          },
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 PER, Lima (1987), 2025 column"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "peru-christian-pew-2020",
+          "category": "christian",
+          "status": "reported",
+          "value": 94.5,
+          "unit": "percent",
+          "definition": "Christian affiliation in Pew Research Center's harmonized estimate for 2020.",
+          "denominator": "About 32.84 million people of all ages in Pew's national estimate.",
+          "geography": "Peru (national)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "Appendix B PDF p. 15, Peru 2020 row, % Christian"
+            },
+            {
+              "sourceId": "pew-global-composition-method",
+              "locator": "Estimating religious composition and population counts"
+            }
+          ],
+          "uncertainty": "The estimate is not an attendance measure or directly comparable with the 2017 census share for people aged 12 and older."
+        },
+        {
+          "id": "peru-evangelical-census-2017",
+          "category": "evangelical",
+          "status": "reported",
+          "value": 14.1,
+          "unit": "percent",
+          "definition": "People counted under the census affiliation Evangélica; it is not a survey of born-again identity.",
+          "denominator": "23,196,391 enumerated people aged 12 and older (INEI census category: Evangélica).",
+          "geography": "Peru (national)",
+          "scope": "place",
+          "year": 2017,
+          "sources": [
+            {
+              "sourceId": "peru-inei-census-2017",
+              "locator": "PDF p. 252, Cuadro 2.82, Total row and Evangélica column"
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "peru-cuzco-building-layers",
+          "category": "fact",
+          "title": "Cuzco preserves parts of an Inca city beneath later buildings",
+          "summary": "Cuzco was an Inca centre in the Andes. After the Spanish conquest, parts of its street layout remained and some colonial buildings rose over Inca stonework.",
+          "prayerFocus": "Pray for residents and craftspeople caring for a city shaped by different periods of Peruvian history.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "peru-cuzco-unesco",
+              "locator": "English description, Inca urban structure and construction after the conquest"
+            }
+          ]
+        },
+        {
+          "id": "peru-national-prices-november-2026",
+          "category": "current",
+          "title": "December release shows higher November consumer prices",
+          "summary": "Peru's statistics institute reported on 1 December 2026 that national consumer prices rose 0.99% from October. The index was up 5.64% from the start of the year through November, which is not the year-over-year rate.",
+          "prayerFocus": "Pray for households managing higher prices and for those helping neighbours meet basic needs.",
+          "scope": "place",
+          "eventDate": "2026-12-01",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "peru-inei-cpi-november-2026",
+              "locator": "Report release date and introduction, national CPI and cumulative January–November change"
+            }
+          ]
+        },
+        {
+          "id": "peru-census-urban-2017",
+          "category": "society",
+          "title": "The 2017 census counted four in five residents in urban areas",
+          "summary": "The 2017 census recorded 79.3% of enumerated residents in urban areas. This figure uses the census's urban and rural definitions, not the UN's separate classification of urban centres.",
+          "prayerFocus": "Pray for people to have access to public services in both urban and rural communities.",
+          "scope": "place",
+          "referenceYear": 2017,
+          "sources": [
+            {
+              "sourceId": "peru-inei-census-2017",
+              "locator": "PDF p. 17, section 1.1.3, Población urbana y rural, 2017 shares and notes 1–2"
+            }
+          ]
+        },
+        {
+          "id": "peru-caritas-disaster-preparedness",
+          "category": "church",
+          "title": "Cáritas announced a national disaster-preparedness campaign",
+          "summary": "Cáritas del Perú announced a campaign with its diocesan network to raise awareness of El Niño-related rains and drought and collect resources for emergencies. The announcement describes plans, not assistance already delivered.",
+          "prayerFocus": "Pray for early warnings, careful preparation and help to reach communities affected by emergencies.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "peru-caritas-emergency-2026",
+              "locator": "Opening three paragraphs, goals and diocesan network"
+            }
+          ]
+        },
+        {
+          "id": "peru-conep-cooperation",
+          "category": "church",
+          "title": "A national evangelical council brings churches and service groups together",
+          "summary": "The Concilio Nacional Evangélico del Perú says its members include denominations, missions and service organizations. It describes cooperation among those groups and representation before public institutions as part of its role.",
+          "prayerFocus": "Pray that evangelical churches and service groups work well together and serve their neighbours faithfully.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "peru-conep-mission",
+              "locator": "Quienes somos and Misión"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    {
+      "placeId": "lima",
+      "context": {
+        "summary": "The UN estimates about 10.58 million residents in Lima's urban centre in mid-2025. Price statistics for Lima Metropolitana and census statistics for the Province of Lima use their own boundaries.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 PER, Lima (1987), 2025 column"
+          },
+          {
+            "sourceId": "peru-inei-cpi-november-2026",
+            "locator": "Report introduction, Lima Metropolitana index"
+          },
+          {
+            "sourceId": "peru-inei-census-2017",
+            "locator": "PDF p. 242, Cuadro 2.79, footnote 1"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "lima-evangelical-province-2017",
+          "category": "evangelical",
+          "status": "reported",
+          "value": 10.7,
+          "unit": "percent",
+          "definition": "People counted under the census affiliation Evangélica in the Province of Lima.",
+          "denominator": "7,060,760 enumerated people aged 12 and older (INEI census category: Evangélica).",
+          "geography": "Province of Lima, 43 districts, excluding Callao (provincial proxy, not the UN urban centre)",
+          "scope": "place",
+          "year": 2017,
+          "sources": [
+            {
+              "sourceId": "peru-inei-census-2017",
+              "locator": "PDF p. 242, Cuadro 2.79, Provincia de Lima row, 2017 columns, and footnote 1"
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "lima-historic-convent",
+          "category": "fact",
+          "title": "Lima's historic centre preserves the Convent of San Francisco",
+          "summary": "The convent is among the buildings UNESCO highlights in Lima's historic centre. The listing credits work by local and overseas craftspeople in the historic centre's architecture and notes damage from earthquakes over time.",
+          "prayerFocus": "Pray for residents, craftspeople and conservators who care for Lima's historic centre.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "lima-historic-centre-unesco",
+              "locator": "English description, earthquake damage, Convent of San Francisco and craftspeople"
+            }
+          ]
+        },
+        {
+          "id": "lima-metropolitan-prices-november-2026",
+          "category": "current",
+          "title": "December release shows metropolitan Lima prices rose in November",
+          "summary": "Peru's statistics institute reported on 1 December 2026 that the Lima Metropolitana price index rose 1.08% from October, bringing the January–November increase to 6.01%. This is the metropolitan index, not the national one.",
+          "prayerFocus": "Pray for families deciding how to cover food, transport and household expenses.",
+          "scope": "place",
+          "eventDate": "2026-12-01",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "peru-inei-cpi-november-2026",
+              "locator": "Report release date and introduction, Lima Metropolitana monthly and January–November CPI changes"
+            }
+          ]
+        },
+        {
+          "id": "lima-callao-water-access",
+          "category": "society",
+          "title": "A 2025 report identified water access and supply risks in Lima and Callao",
+          "summary": "A 2025 ombudsman report found unequal access to water and recommended investment and better coordination to protect the supply for Lima and Callao. Its findings cover both areas, not Lima alone.",
+          "prayerFocus": "Pray for reliable water access and careful long-term decisions about the systems people depend on.",
+          "scope": "place",
+          "referenceYear": 2025,
+          "sources": [
+            {
+              "sourceId": "lima-callao-water-2025",
+              "locator": "Problemática, Principales conclusiones and Principales recomendaciones"
+            }
+          ]
+        },
+        {
+          "id": "lima-diocesan-training-plan",
+          "category": "church",
+          "title": "The archdiocese's 2026 plan prioritizes training and listening",
+          "summary": "The Catholic Archdiocese of Lima set objectives for training pastoral workers and congregants and for creating opportunities to listen, reflect and build fellowship. These were stated priorities, not a measure of how widely the plan was implemented.",
+          "prayerFocus": "Pray for church leaders to listen well and for people who train and support parish volunteers.",
+          "scope": "place",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "lima-archdiocese-plan-2026",
+              "locator": "PDF p. 7, Objetivos específicos para el 2026, items 1 and 2"
+            }
+          ]
+        },
+        {
+          "id": "lima-youth-vigil-november",
+          "category": "church",
+          "title": "The papal visit program listed a youth vigil in Lima",
+          "summary": "The Peruvian Episcopal Conference's program, published by IRTP, listed a 12 November 2026 prayer vigil for young people and university students at Lima's Estadio Nacional.",
+          "prayerFocus": "Pray for young people in Lima to find trustworthy friends and mentors and ways to serve their neighbours.",
+          "scope": "place",
+          "eventDate": "2026-11-12",
+          "sources": [
+            {
+              "sourceId": "lima-vigil-program-2026",
+              "locator": "Programa oficial, Jueves 12 de noviembre: Lima, entry for the youth vigil"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    }
+  ]
+}

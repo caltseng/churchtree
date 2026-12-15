@@ -3,7 +3,7 @@ module.exports = [
     short: 'A world to notice',
     kind: 'Spin & discover',
     route: 'prayer-globe/',
-    desc: 'Spin to the 20 most populous countries and their largest cities. Browse sourced world briefings, or add church context and prayer focuses.',
+    desc: 'Explore the 80 most populous countries and areas and their largest cities, with optional church context and prayer focuses.',
     meta: '40 briefings / world overview + prayer',
     action: 'Go for a spin',
     color: '#d9e6aa',

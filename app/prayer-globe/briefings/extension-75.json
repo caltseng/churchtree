@@ -1,0 +1,315 @@
+{
+  "researchedOn": "2026-12-15",
+  "coverage": "Guinea and Coyah (Conacry). The UN urban-centre boundary is not the legal capital definition or the boundary used in the Conakry price series. The September inflation figures are measurement-period context, not dated release announcements.",
+  "sources": [
+    {
+      "id": "guinea-iucn-nimba-assessment",
+      "title": "Mount Nimba Strict Nature Reserve: 2025 Conservation Outlook Assessment",
+      "publisher": "International Union for Conservation of Nature",
+      "url": "https://worldheritageoutlook.iucn.org/node/977/pdf",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "guinea-ins-cpi-september-2026",
+      "title": "Indice national harmonisé des prix à la consommation, septembre 2026",
+      "publisher": "Institut National de la Statistique, Guinée",
+      "url": "https://stat-guinee.org/images/Documents/Publications/INS/infra_annuelles/IHPC/INHPC_2026/Note_INHPC_Sept_2026_Guinee_V1.pdf",
+      "published": null,
+      "kind": "official-statistics"
+    },
+    {
+      "id": "guinea-world-bank-local-governance-isr-2022",
+      "title": "Guinea Support to Local Governance Project (P167884): Implementation Status & Results Report",
+      "publisher": "World Bank",
+      "url": "https://documents1.worldbank.org/curated/en/099945112162240462/txt/P1678840aaa9f70ab08ea60de21dfe2b292.txt",
+      "published": "2022-12-16",
+      "kind": "reference"
+    },
+    {
+      "id": "guinea-bnf-kondano-protestant-history",
+      "title": "Église protestante évangélique de Guinée : aperçu historique",
+      "publisher": "Bibliothèque nationale de France, catalogue général",
+      "url": "https://catalogue.bnf.fr/ark:/12148/cb46675258v",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "guinea-spiritain-prefecture-catalogue",
+      "title": "Préfecture apostolique, dossier 6i1.1a5",
+      "publisher": "Archives de la Congrégation du Saint-Esprit",
+      "url": "https://atom.archives-spiritains.org/index.php/prefecture-apostolique",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "conakry-world-bank-urban-water",
+      "title": "Guinea Urban Water Project (P157782): Implementation Completion Report Review",
+      "publisher": "World Bank Independent Evaluation Group",
+      "url": "https://documents1.worldbank.org/curated/en/099040825192010574/txt/P157782-2fd61dfe-cd79-44d3-ba92-0a0bc81cebbb.txt",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "guinea-constitution-2010",
+      "title": "Constitution of the Republic of Guinea 2010",
+      "publisher": "Republic of Guinea, archived by WIPO Lex",
+      "url": "https://www.wipo.int/wipolex/en/text/493801",
+      "published": "2010-05-07",
+      "kind": "reference"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "guinea",
+      "context": {
+        "summary": "The UN estimates about 15.10 million people in Guinea in mid-2025. Its largest urban centre is listed as Coyah (Conacry).",
+        "sources": [
+          {
+            "sourceId": "un-wup-f01-r41",
+            "locator": "Total sheet, ISO3 GIN, 2025 column"
+          },
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 GIN, Coyah (Conacry) (655), 2025 column"
+          }
+        ]
+      },
+      "recent": {
+        "status": "none-found",
+        "note": "No recent national item with a verified full date and suitable accessible source was confirmed. The national price bulletin gives a measurement month, not a verified full release date."
+      },
+      "measures": [
+        {
+          "id": "guinea-christian-pew-2020",
+          "category": "christian",
+          "status": "reported",
+          "value": 11.7,
+          "unit": "percent",
+          "definition": "Pew's harmonized affiliation estimate across Christian denominations.",
+          "denominator": "About 13.37 million residents across ages in Pew's 2020 Guinea estimate.",
+          "geography": "Guinea (national)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "Appendix B, Guinea 2020 row"
+            },
+            {
+              "sourceId": "pew-global-composition-method",
+              "locator": "Estimating religious composition and measuring religious identity"
+            }
+          ]
+        },
+        {
+          "id": "guinea-evangelical-unavailable",
+          "category": "evangelical",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "Evangelical or born-again self-identification separate from overall Christian affiliation.",
+          "denominator": "No national sample or population denominator verified for that separate question.",
+          "geography": "Guinea (national)",
+          "scope": "place",
+          "note": "Pew's national composition table does not report that self-identification separately.",
+          "sources": [
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "Appendix B, Guinea row and religion columns"
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "guinea-nimba-forest-and-grassland",
+          "category": "fact",
+          "title": "The Mount Nimba reserve contains both mountain forest and savannah",
+          "summary": "The 2025 conservation assessment describes these contrasting habitats and notes that pressures on land around them can leave them more isolated.",
+          "prayerFocus": "Pray for people caring for mountain habitats and the livelihoods connected to them.",
+          "scope": "place",
+          "referenceYear": 2025,
+          "sources": [
+            {
+              "sourceId": "guinea-iucn-nimba-assessment",
+              "locator": "Résumé, 2025 Conservation Outlook, mountain forests, savannah and habitat isolation"
+            }
+          ]
+        },
+        {
+          "id": "guinea-local-governance-report-2022",
+          "category": "society",
+          "title": "A local-governance project supported community involvement in public investment",
+          "summary": "The World Bank's 2022 report describes residents helping plan and monitor local investments. It also notes delays after commune accounts were frozen for review.",
+          "prayerFocus": "Pray for residents to be heard when their communities set priorities.",
+          "scope": "place",
+          "referenceYear": 2022,
+          "sources": [
+            {
+              "sourceId": "guinea-world-bank-local-governance-isr-2022",
+              "locator": "Implementation Status and Key Decisions, pp. 1–2"
+            }
+          ]
+        },
+        {
+          "id": "guinea-september-2026-price-context",
+          "category": "society",
+          "title": "Guinea's September 2026 price index was 5.9% higher than a year earlier",
+          "summary": "The statistics institute's September bulletin reports the national year-on-year change. It is not the monthly rate or the rate for Conakry.",
+          "prayerFocus": "Pray for households facing price changes and for reliable public information.",
+          "scope": "place",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "guinea-ins-cpi-september-2026",
+              "locator": "Printed p. 1 (PDF p. 3), Information préliminaire, national year-on-year paragraph"
+            }
+          ]
+        },
+        {
+          "id": "guinea-evangelical-church-history-2020",
+          "category": "church",
+          "title": "A 2020 history documented Guinea's Evangelical Protestant Church",
+          "summary": "The French national library catalogues Samuel Kondano's historical study of this denomination. Its title identifies an institution, not the share of Guineans who identify as evangelical.",
+          "prayerFocus": "Pray for churches to preserve their histories and learn from earlier generations.",
+          "scope": "place",
+          "referenceYear": 2020,
+          "sources": [
+            {
+              "sourceId": "guinea-bnf-kondano-protestant-history",
+              "locator": "Title, author, publication and subject fields"
+            }
+          ]
+        },
+        {
+          "id": "guinea-constitution-religious-equality-2010",
+          "category": "church",
+          "title": "Guinea's 2010 constitution described a secular republic",
+          "summary": "Article 1 also provided for equality before the law without distinction by religion. This describes the historical text, not present-day enforcement.",
+          "prayerFocus": "Pray for people of different faiths to receive equal treatment.",
+          "scope": "place",
+          "referenceYear": 2010,
+          "sources": [
+            {
+              "sourceId": "guinea-constitution-2010",
+              "locator": "Article 1, secular republic and equality before the law"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    {
+      "placeId": "conakry-coyah",
+      "context": {
+        "summary": "The UN lists about 2.73 million residents for the Coyah (Conacry) urban centre in mid-2025. That figure is not the population of Coyah alone or of the capital's municipality.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 GIN, Coyah (Conacry) (655), 2025 column and urban-centre geography"
+          }
+        ]
+      },
+      "recent": {
+        "status": "none-found",
+        "note": "No recent urban-centre item with a verified full date and suitable accessible source was confirmed. The statistics institute reports a separate Conakry price series."
+      },
+      "measures": [
+        {
+          "id": "conakry-coyah-christian-unavailable",
+          "category": "christian",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "Christian affiliation for residents of the UN's Coyah (Conacry) urban centre.",
+          "denominator": "No comparable local affiliation denominator verified.",
+          "geography": "Coyah (Conacry), UN urban centre",
+          "scope": "place",
+          "note": "The Pew estimate describes Guinea nationally, not the urban centre.",
+          "sources": [
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "Appendix B, Guinea national row"
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "conakry-water-appraisal-2013-gap",
+          "category": "fact",
+          "title": "A 2013 assessment found Conakry's water demand exceeded production",
+          "summary": "A World Bank review reports the earlier assessment: about 308,000 cubic metres of demand a day against 167,000 produced. These historical figures do not describe the current water supply.",
+          "prayerFocus": "Pray for people working to ensure reliable water service.",
+          "scope": "place",
+          "referenceYear": 2013,
+          "sources": [
+            {
+              "sourceId": "conakry-world-bank-urban-water",
+              "locator": "Section 3, Context at Appraisal, 2013 demand and production"
+            }
+          ]
+        },
+        {
+          "id": "conakry-september-2026-price-context",
+          "category": "society",
+          "title": "Conakry's September 2026 price index was 6.3% higher than a year earlier",
+          "summary": "The statistics institute also reported no change from August. This separate Conakry series does not measure the UN's Coyah (Conacry) urban footprint.",
+          "prayerFocus": "Pray for families managing essential expenses.",
+          "scope": "place",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "guinea-ins-cpi-september-2026",
+              "locator": "Printed p. 1 (PDF p. 3), Information préliminaire, Conakry monthly and annual rates"
+            }
+          ]
+        },
+        {
+          "id": "conakry-urban-water-project-objectives",
+          "category": "society",
+          "title": "An urban water project focused on Greater Conakry",
+          "summary": "The project sought to improve access to water services and how the water utility operated. These were its goals, not a measure of how many households gained service.",
+          "prayerFocus": "Pray for reliable water and fair access across the urban area.",
+          "scope": "place",
+          "referenceYear": 2017,
+          "sources": [
+            {
+              "sourceId": "conakry-world-bank-urban-water",
+              "locator": "Page 1, project approval date and section 2(a), objectives"
+            }
+          ]
+        },
+        {
+          "id": "conakry-guinea-constitution-worship-2010",
+          "category": "church",
+          "title": "Guinea's 2010 constitution protected freedom of worship",
+          "summary": "The 2010 text protected the freedom to profess a religion and stated that religious communities could organize independently. It is historical national context, not a report on current practice in Conakry.",
+          "prayerFocus": "Pray that people of all faiths can worship freely and treat one another with respect.",
+          "scope": "country-context",
+          "referenceYear": 2010,
+          "sources": [
+            {
+              "sourceId": "guinea-constitution-2010",
+              "locator": "Title II, articles 7 and 14"
+            }
+          ]
+        },
+        {
+          "id": "conakry-guinea-catholic-archive-context",
+          "category": "church",
+          "title": "A church archive catalogues early records from Guinea's apostolic prefecture",
+          "summary": "The Spiritan archive lists a file dated 1890–1910 that includes material on catechesis and annual reporting. It describes the national mission's early records, not the location or activity of present-day congregations in Conakry.",
+          "prayerFocus": "Pray for communities caring for historical records and sharing them responsibly.",
+          "scope": "country-context",
+          "sources": [
+            {
+              "sourceId": "guinea-spiritain-prefecture-catalogue",
+              "locator": "Dates and Portée et contenu, prefecture notebook and annual-report forms"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    }
+  ]
+}

@@ -1,13 +1,13 @@
 {
   "selection": {
     "referenceYear": 2025,
-    "countryRule": "The 40 sovereign countries with the largest total mid-year 2025 population in World Urbanization Prospects 2025, File 1, sheet \"Total\" (LocTypeName \"Country/Area\"). WUP 2025 totals are consistent with World Population Prospects 2024. The first release covers ranks 1-20; this extension adds ranks 21-40.",
+    "countryRule": "The 80 most populous countries and areas by mid-year 2025 population in World Urbanization Prospects 2025, File 1, sheet \"Total\" (LocTypeName \"Country/Area\"). WUP 2025 totals are consistent with World Population Prospects 2024.",
     "cityRule": "For each selected country, the city with the largest mid-2025 population in World Urbanization Prospects 2025, File 21 (cities as defined by the Degree of Urbanization: contiguous grid cells of at least 1,500 inhabitants per km2 and at least 50,000 inhabitants). The capital is not substituted.",
     "next": {
-      "rank": 41,
-      "unName": "Morocco",
-      "iso3": "MAR",
-      "population2025": 38430770
+      "rank": 81,
+      "unName": "South Sudan",
+      "iso3": "SSD",
+      "population2025": 12188788
     },
     "exceptions": [],
     "sources": [
@@ -33,7 +33,11 @@
     "notes": [
       "China excludes Hong Kong SAR, Macao SAR and Taiwan Province of China (WUP footnote 5).",
       "United States of America excludes American Samoa, Guam, Northern Mariana Islands, Puerto Rico and the U.S. Virgin Islands (WUP footnote 32).",
-      "City coordinates are UN population-weighted centroids, not city-hall or ministry locations."
+      "City coordinates are UN population-weighted centroids, not city-hall or ministry locations.",
+      "The roster uses the UN statistical areas, not a determination of sovereignty. The UN reports Taiwan separately from China's total (WUP footnotes 5 and 8).",
+      "Malaysia includes Sabah and Sarawak (WUP footnote 9).",
+      "The Netherlands excludes Aruba, Bonaire, Sint Eustatius and Saba, Curaçao, and Sint Maarten (Dutch part) (WUP footnote 27).",
+      "Australia includes Christmas Island, Cocos (Keeling) Islands and Norfolk Island (WUP footnote 33)."
     ]
   },
   "countries": [
@@ -566,6 +570,503 @@
       "rank": 40,
       "population2025": 38980376,
       "cityId": "kyiv",
+      "aliases": []
+    },
+    {
+      "id": "morocco",
+      "name": "Morocco",
+      "unName": "Morocco",
+      "iso3": "MAR",
+      "m49": 504,
+      "naturalEarthId": "MAR",
+      "rank": 41,
+      "population2025": 38430770,
+      "cityId": "casablanca",
+      "aliases": []
+    },
+    {
+      "id": "poland",
+      "name": "Poland",
+      "unName": "Poland",
+      "iso3": "POL",
+      "m49": 616,
+      "naturalEarthId": "POL",
+      "rank": 42,
+      "population2025": 38140910,
+      "cityId": "warsaw",
+      "aliases": []
+    },
+    {
+      "id": "uzbekistan",
+      "name": "Uzbekistan",
+      "unName": "Uzbekistan",
+      "iso3": "UZB",
+      "m49": 860,
+      "naturalEarthId": "UZB",
+      "rank": 43,
+      "population2025": 37053428,
+      "cityId": "tashkent",
+      "aliases": []
+    },
+    {
+      "id": "malaysia",
+      "name": "Malaysia",
+      "unName": "Malaysia",
+      "iso3": "MYS",
+      "m49": 458,
+      "naturalEarthId": "MYS",
+      "rank": 44,
+      "population2025": 35977838,
+      "cityId": "kuala-lumpur",
+      "aliases": []
+    },
+    {
+      "id": "mozambique",
+      "name": "Mozambique",
+      "unName": "Mozambique",
+      "iso3": "MOZ",
+      "m49": 508,
+      "naturalEarthId": "MOZ",
+      "rank": 45,
+      "population2025": 35631653,
+      "cityId": "maputo",
+      "aliases": []
+    },
+    {
+      "id": "ghana",
+      "name": "Ghana",
+      "unName": "Ghana",
+      "iso3": "GHA",
+      "m49": 288,
+      "naturalEarthId": "GHA",
+      "rank": 46,
+      "population2025": 35064272,
+      "cityId": "accra",
+      "aliases": []
+    },
+    {
+      "id": "peru",
+      "name": "Peru",
+      "unName": "Peru",
+      "iso3": "PER",
+      "m49": 604,
+      "naturalEarthId": "PER",
+      "rank": 47,
+      "population2025": 34576665,
+      "cityId": "lima",
+      "aliases": []
+    },
+    {
+      "id": "saudi-arabia",
+      "name": "Saudi Arabia",
+      "unName": "Saudi Arabia",
+      "iso3": "SAU",
+      "m49": 682,
+      "naturalEarthId": "SAU",
+      "rank": 48,
+      "population2025": 34566328,
+      "cityId": "riyadh",
+      "aliases": []
+    },
+    {
+      "id": "madagascar",
+      "name": "Madagascar",
+      "unName": "Madagascar",
+      "iso3": "MDG",
+      "m49": 450,
+      "naturalEarthId": "MDG",
+      "rank": 49,
+      "population2025": 32740678,
+      "cityId": "antananarivo",
+      "aliases": []
+    },
+    {
+      "id": "cote-divoire",
+      "name": "Côte d’Ivoire",
+      "unName": "Côte d'Ivoire",
+      "iso3": "CIV",
+      "m49": 384,
+      "naturalEarthId": "CIV",
+      "rank": 50,
+      "population2025": 32711547,
+      "cityId": "abidjan",
+      "aliases": [
+        "Côte d'Ivoire",
+        "Ivory Coast",
+        "Cote d Ivoire"
+      ]
+    },
+    {
+      "id": "cameroon",
+      "name": "Cameroon",
+      "unName": "Cameroon",
+      "iso3": "CMR",
+      "m49": 120,
+      "naturalEarthId": "CMR",
+      "rank": 51,
+      "population2025": 29879337,
+      "cityId": "yaounde",
+      "aliases": []
+    },
+    {
+      "id": "nepal",
+      "name": "Nepal",
+      "unName": "Nepal",
+      "iso3": "NPL",
+      "m49": 524,
+      "naturalEarthId": "NPL",
+      "rank": 52,
+      "population2025": 29618118,
+      "cityId": "kathmandu",
+      "aliases": []
+    },
+    {
+      "id": "venezuela",
+      "name": "Venezuela",
+      "unName": "Venezuela (Bolivarian Republic of)",
+      "iso3": "VEN",
+      "m49": 862,
+      "naturalEarthId": "VEN",
+      "rank": 53,
+      "population2025": 28516896,
+      "cityId": "caracas",
+      "aliases": [
+        "Venezuela (Bolivarian Republic of)"
+      ]
+    },
+    {
+      "id": "niger",
+      "name": "Niger",
+      "unName": "Niger",
+      "iso3": "NER",
+      "m49": 562,
+      "naturalEarthId": "NER",
+      "rank": 54,
+      "population2025": 27917831,
+      "cityId": "niamey",
+      "aliases": []
+    },
+    {
+      "id": "australia",
+      "name": "Australia",
+      "unName": "Australia",
+      "iso3": "AUS",
+      "m49": 36,
+      "naturalEarthId": "AUS",
+      "rank": 55,
+      "population2025": 26974026,
+      "cityId": "sydney",
+      "aliases": []
+    },
+    {
+      "id": "north-korea",
+      "name": "North Korea",
+      "unName": "Dem. People's Republic of Korea",
+      "iso3": "PRK",
+      "m49": 408,
+      "naturalEarthId": "PRK",
+      "rank": 56,
+      "population2025": 26571036,
+      "cityId": "pyongyang",
+      "aliases": [
+        "Dem. People's Republic of Korea",
+        "DPRK"
+      ]
+    },
+    {
+      "id": "syria",
+      "name": "Syria",
+      "unName": "Syrian Arab Republic",
+      "iso3": "SYR",
+      "m49": 760,
+      "naturalEarthId": "SYR",
+      "rank": 57,
+      "population2025": 25620427,
+      "cityId": "damascus",
+      "aliases": [
+        "Syrian Arab Republic"
+      ]
+    },
+    {
+      "id": "mali",
+      "name": "Mali",
+      "unName": "Mali",
+      "iso3": "MLI",
+      "m49": 466,
+      "naturalEarthId": "MLI",
+      "rank": 58,
+      "population2025": 25198821,
+      "cityId": "bamako",
+      "aliases": []
+    },
+    {
+      "id": "burkina-faso",
+      "name": "Burkina Faso",
+      "unName": "Burkina Faso",
+      "iso3": "BFA",
+      "m49": 854,
+      "naturalEarthId": "BFA",
+      "rank": 59,
+      "population2025": 24074580,
+      "cityId": "ouagadougou",
+      "aliases": []
+    },
+    {
+      "id": "sri-lanka",
+      "name": "Sri Lanka",
+      "unName": "Sri Lanka",
+      "iso3": "LKA",
+      "m49": 144,
+      "naturalEarthId": "LKA",
+      "rank": 60,
+      "population2025": 23229470,
+      "cityId": "colombo-kotte",
+      "aliases": []
+    },
+    {
+      "id": "taiwan",
+      "name": "Taiwan",
+      "unName": "China, Taiwan Province of China",
+      "iso3": "TWN",
+      "m49": 158,
+      "naturalEarthId": "TWN",
+      "rank": 61,
+      "population2025": 23112793,
+      "cityId": "taipei",
+      "aliases": [
+        "China, Taiwan Province of China"
+      ]
+    },
+    {
+      "id": "malawi",
+      "name": "Malawi",
+      "unName": "Malawi",
+      "iso3": "MWI",
+      "m49": 454,
+      "naturalEarthId": "MWI",
+      "rank": 62,
+      "population2025": 22216120,
+      "cityId": "lilongwe",
+      "aliases": []
+    },
+    {
+      "id": "zambia",
+      "name": "Zambia",
+      "unName": "Zambia",
+      "iso3": "ZMB",
+      "m49": 894,
+      "naturalEarthId": "ZMB",
+      "rank": 63,
+      "population2025": 21913874,
+      "cityId": "lusaka",
+      "aliases": []
+    },
+    {
+      "id": "chad",
+      "name": "Chad",
+      "unName": "Chad",
+      "iso3": "TCD",
+      "m49": 148,
+      "naturalEarthId": "TCD",
+      "rank": 64,
+      "population2025": 21003705,
+      "cityId": "ndjamena",
+      "aliases": []
+    },
+    {
+      "id": "kazakhstan",
+      "name": "Kazakhstan",
+      "unName": "Kazakhstan",
+      "iso3": "KAZ",
+      "m49": 398,
+      "naturalEarthId": "KAZ",
+      "rank": 65,
+      "population2025": 20843754,
+      "cityId": "almaty",
+      "aliases": []
+    },
+    {
+      "id": "chile",
+      "name": "Chile",
+      "unName": "Chile",
+      "iso3": "CHL",
+      "m49": 152,
+      "naturalEarthId": "CHL",
+      "rank": 66,
+      "population2025": 19859921,
+      "cityId": "santiago",
+      "aliases": []
+    },
+    {
+      "id": "somalia",
+      "name": "Somalia",
+      "unName": "Somalia",
+      "iso3": "SOM",
+      "m49": 706,
+      "naturalEarthId": "SOM",
+      "rank": 67,
+      "population2025": 19654739,
+      "cityId": "mogadishu",
+      "aliases": []
+    },
+    {
+      "id": "senegal",
+      "name": "Senegal",
+      "unName": "Senegal",
+      "iso3": "SEN",
+      "m49": 686,
+      "naturalEarthId": "SEN",
+      "rank": 68,
+      "population2025": 18931966,
+      "cityId": "dakar",
+      "aliases": []
+    },
+    {
+      "id": "romania",
+      "name": "Romania",
+      "unName": "Romania",
+      "iso3": "ROU",
+      "m49": 642,
+      "naturalEarthId": "ROU",
+      "rank": 69,
+      "population2025": 18908650,
+      "cityId": "bucharest",
+      "aliases": []
+    },
+    {
+      "id": "guatemala",
+      "name": "Guatemala",
+      "unName": "Guatemala",
+      "iso3": "GTM",
+      "m49": 320,
+      "naturalEarthId": "GTM",
+      "rank": 70,
+      "population2025": 18687881,
+      "cityId": "guatemala-city",
+      "aliases": []
+    },
+    {
+      "id": "netherlands",
+      "name": "Netherlands",
+      "unName": "Netherlands",
+      "iso3": "NLD",
+      "m49": 528,
+      "naturalEarthId": "NLD",
+      "rank": 71,
+      "population2025": 18346819,
+      "cityId": "amsterdam",
+      "aliases": [
+        "The Netherlands"
+      ]
+    },
+    {
+      "id": "ecuador",
+      "name": "Ecuador",
+      "unName": "Ecuador",
+      "iso3": "ECU",
+      "m49": 218,
+      "naturalEarthId": "ECU",
+      "rank": 72,
+      "population2025": 18289896,
+      "cityId": "guayaquil",
+      "aliases": []
+    },
+    {
+      "id": "cambodia",
+      "name": "Cambodia",
+      "unName": "Cambodia",
+      "iso3": "KHM",
+      "m49": 116,
+      "naturalEarthId": "KHM",
+      "rank": 73,
+      "population2025": 17847982,
+      "cityId": "phnom-penh",
+      "aliases": []
+    },
+    {
+      "id": "zimbabwe",
+      "name": "Zimbabwe",
+      "unName": "Zimbabwe",
+      "iso3": "ZWE",
+      "m49": 716,
+      "naturalEarthId": "ZWE",
+      "rank": 74,
+      "population2025": 16950795,
+      "cityId": "harare",
+      "aliases": []
+    },
+    {
+      "id": "guinea",
+      "name": "Guinea",
+      "unName": "Guinea",
+      "iso3": "GIN",
+      "m49": 324,
+      "naturalEarthId": "GIN",
+      "rank": 75,
+      "population2025": 15099727,
+      "cityId": "conakry-coyah",
+      "aliases": []
+    },
+    {
+      "id": "benin",
+      "name": "Benin",
+      "unName": "Benin",
+      "iso3": "BEN",
+      "m49": 204,
+      "naturalEarthId": "BEN",
+      "rank": 76,
+      "population2025": 14814460,
+      "cityId": "cotonou",
+      "aliases": []
+    },
+    {
+      "id": "rwanda",
+      "name": "Rwanda",
+      "unName": "Rwanda",
+      "iso3": "RWA",
+      "m49": 646,
+      "naturalEarthId": "RWA",
+      "rank": 77,
+      "population2025": 14569340,
+      "cityId": "kigali",
+      "aliases": []
+    },
+    {
+      "id": "burundi",
+      "name": "Burundi",
+      "unName": "Burundi",
+      "iso3": "BDI",
+      "m49": 108,
+      "naturalEarthId": "BDI",
+      "rank": 78,
+      "population2025": 14390002,
+      "cityId": "bujumbura",
+      "aliases": []
+    },
+    {
+      "id": "bolivia",
+      "name": "Bolivia",
+      "unName": "Bolivia (Plurinational State of)",
+      "iso3": "BOL",
+      "m49": 68,
+      "naturalEarthId": "BOL",
+      "rank": 79,
+      "population2025": 12581842,
+      "cityId": "la-paz",
+      "aliases": [
+        "Bolivia (Plurinational State of)"
+      ]
+    },
+    {
+      "id": "tunisia",
+      "name": "Tunisia",
+      "unName": "Tunisia",
+      "iso3": "TUN",
+      "m49": 788,
+      "naturalEarthId": "TUN",
+      "rank": 80,
+      "population2025": 12348573,
+      "cityId": "tunis",
       "aliases": []
     }
   ],
@@ -1307,6 +1808,724 @@
       "aliases": [
         "Kiev"
       ]
+    },
+    {
+      "id": "casablanca",
+      "name": "Casablanca",
+      "unName": "Casablanca",
+      "countryId": "morocco",
+      "unCityCode": 2076,
+      "capital": false,
+      "longitude": -7.543,
+      "latitude": 33.582,
+      "population2025": 4457471,
+      "runnerUp": {
+        "unName": "Rabat",
+        "unCityCode": 2739,
+        "population2025": 2069287
+      },
+      "aliases": []
+    },
+    {
+      "id": "warsaw",
+      "name": "Warsaw",
+      "unName": "Warszawa (Warsaw)",
+      "countryId": "poland",
+      "unCityCode": 3660,
+      "capital": true,
+      "longitude": 21.0,
+      "latitude": 52.224,
+      "population2025": 1882756,
+      "runnerUp": {
+        "unName": "Katowice",
+        "unCityCode": 2942,
+        "population2025": 865777
+      },
+      "aliases": [
+        "Warszawa (Warsaw)",
+        "Warszawa"
+      ]
+    },
+    {
+      "id": "tashkent",
+      "name": "Tashkent",
+      "unName": "Toshkent (Tashkent)",
+      "countryId": "uzbekistan",
+      "unCityCode": 3082,
+      "capital": true,
+      "longitude": 69.259,
+      "latitude": 41.239,
+      "population2025": 3935793,
+      "runnerUp": {
+        "unName": "Namangan",
+        "unCityCode": 4368,
+        "population2025": 947465
+      },
+      "aliases": [
+        "Toshkent (Tashkent)",
+        "Toshkent"
+      ]
+    },
+    {
+      "id": "kuala-lumpur",
+      "name": "Kuala Lumpur",
+      "unName": "Kuala Lumpur",
+      "countryId": "malaysia",
+      "unCityCode": 1629,
+      "capital": true,
+      "longitude": 101.633,
+      "latitude": 3.1,
+      "population2025": 8443731,
+      "runnerUp": {
+        "unName": "Johor Bahru",
+        "unCityCode": 2974,
+        "population2025": 1695838
+      },
+      "aliases": []
+    },
+    {
+      "id": "maputo",
+      "name": "Maputo",
+      "unName": "Maputo",
+      "countryId": "mozambique",
+      "unCityCode": 116,
+      "capital": true,
+      "longitude": 32.555,
+      "latitude": -25.891,
+      "population2025": 3166328,
+      "runnerUp": {
+        "unName": "Nampula",
+        "unCityCode": 3460,
+        "population2025": 885780
+      },
+      "aliases": []
+    },
+    {
+      "id": "accra",
+      "name": "Accra",
+      "unName": "Accra",
+      "countryId": "ghana",
+      "unCityCode": 3336,
+      "capital": true,
+      "longitude": -0.211,
+      "latitude": 5.604,
+      "population2025": 5592780,
+      "runnerUp": {
+        "unName": "Kumasi",
+        "unCityCode": 1468,
+        "population2025": 4297984
+      },
+      "aliases": []
+    },
+    {
+      "id": "lima",
+      "name": "Lima",
+      "unName": "Lima",
+      "countryId": "peru",
+      "unCityCode": 1987,
+      "capital": true,
+      "longitude": -77.011,
+      "latitude": -12.045,
+      "population2025": 10580241,
+      "runnerUp": {
+        "unName": "Arequipa",
+        "unCityCode": 3272,
+        "population2025": 977496
+      },
+      "aliases": []
+    },
+    {
+      "id": "riyadh",
+      "name": "Riyadh",
+      "unName": "Ar-Riyāḑ (Riyadh)",
+      "countryId": "saudi-arabia",
+      "unCityCode": 2961,
+      "capital": true,
+      "longitude": 46.721,
+      "latitude": 24.689,
+      "population2025": 6916417,
+      "runnerUp": {
+        "unName": "Jeddah",
+        "unCityCode": 1086,
+        "population2025": 4284080
+      },
+      "aliases": [
+        "Ar-Riyāḑ (Riyadh)",
+        "Ar-Riyad"
+      ]
+    },
+    {
+      "id": "antananarivo",
+      "name": "Antananarivo",
+      "unName": "Antananarivo",
+      "countryId": "madagascar",
+      "unCityCode": 1961,
+      "capital": true,
+      "longitude": 47.538,
+      "latitude": -18.865,
+      "population2025": 3916219,
+      "runnerUp": {
+        "unName": "Antsiramandroso",
+        "unCityCode": 2198,
+        "population2025": 312434
+      },
+      "aliases": []
+    },
+    {
+      "id": "abidjan",
+      "name": "Abidjan",
+      "unName": "Abidjan",
+      "countryId": "cote-divoire",
+      "unCityCode": 3439,
+      "capital": true,
+      "longitude": -4.02,
+      "latitude": 5.356,
+      "population2025": 6621711,
+      "runnerUp": {
+        "unName": "Bouaké",
+        "unCityCode": 2990,
+        "population2025": 724691
+      },
+      "aliases": []
+    },
+    {
+      "id": "yaounde",
+      "name": "Yaoundé",
+      "unName": "Yaoundé",
+      "countryId": "cameroon",
+      "unCityCode": 2324,
+      "capital": true,
+      "longitude": 11.518,
+      "latitude": 3.85,
+      "population2025": 5106087,
+      "runnerUp": {
+        "unName": "Douala",
+        "unCityCode": 813,
+        "population2025": 4104516
+      },
+      "aliases": []
+    },
+    {
+      "id": "kathmandu",
+      "name": "Kathmandu",
+      "unName": "Kathmandu",
+      "countryId": "nepal",
+      "unCityCode": 1712,
+      "capital": true,
+      "longitude": 85.334,
+      "latitude": 27.7,
+      "population2025": 3231516,
+      "runnerUp": {
+        "unName": "Biratnagar",
+        "unCityCode": 2049,
+        "population2025": 398453
+      },
+      "aliases": []
+    },
+    {
+      "id": "caracas",
+      "name": "Caracas",
+      "unName": "Caracas",
+      "countryId": "venezuela",
+      "unCityCode": 3791,
+      "capital": true,
+      "longitude": -66.889,
+      "latitude": 10.48,
+      "population2025": 2576666,
+      "runnerUp": {
+        "unName": "Maracaibo",
+        "unCityCode": 1132,
+        "population2025": 2030633
+      },
+      "aliases": []
+    },
+    {
+      "id": "niamey",
+      "name": "Niamey",
+      "unName": "Niamey",
+      "countryId": "niger",
+      "unCityCode": 530,
+      "capital": true,
+      "longitude": 2.115,
+      "latitude": 13.526,
+      "population2025": 1401149,
+      "runnerUp": {
+        "unName": "Zinder",
+        "unCityCode": 2940,
+        "population2025": 740218
+      },
+      "aliases": []
+    },
+    {
+      "id": "sydney",
+      "name": "Sydney",
+      "unName": "Sydney",
+      "countryId": "australia",
+      "unCityCode": 2139,
+      "capital": false,
+      "longitude": 151.079,
+      "latitude": -33.859,
+      "population2025": 4150917,
+      "runnerUp": {
+        "unName": "Melbourne",
+        "unCityCode": 1634,
+        "population2025": 3639893
+      },
+      "aliases": []
+    },
+    {
+      "id": "pyongyang",
+      "name": "Pyongyang",
+      "unName": "P'yŏngyang (Pyongyang)",
+      "countryId": "north-korea",
+      "unCityCode": 3737,
+      "capital": true,
+      "longitude": 125.744,
+      "latitude": 39.026,
+      "population2025": 2901588,
+      "runnerUp": {
+        "unName": "Chŏngjin",
+        "unCityCode": 4711,
+        "population2025": 690409
+      },
+      "aliases": [
+        "P'yŏngyang (Pyongyang)",
+        "Pyong Yang"
+      ]
+    },
+    {
+      "id": "damascus",
+      "name": "Damascus",
+      "unName": "Dimashq (Damascus)",
+      "countryId": "syria",
+      "unCityCode": 1404,
+      "capital": true,
+      "longitude": 36.306,
+      "latitude": 33.503,
+      "population2025": 4287746,
+      "runnerUp": {
+        "unName": "Aleppo",
+        "unCityCode": 1601,
+        "population2025": 2922277
+      },
+      "aliases": [
+        "Dimashq (Damascus)",
+        "Dimashq"
+      ]
+    },
+    {
+      "id": "bamako",
+      "name": "Bamako",
+      "unName": "Bamako",
+      "countryId": "mali",
+      "unCityCode": 374,
+      "capital": true,
+      "longitude": -7.988,
+      "latitude": 12.631,
+      "population2025": 4244881,
+      "runnerUp": {
+        "unName": "Sikasso",
+        "unCityCode": 1363,
+        "population2025": 389804
+      },
+      "aliases": []
+    },
+    {
+      "id": "ouagadougou",
+      "name": "Ouagadougou",
+      "unName": "Ouagadougou",
+      "countryId": "burkina-faso",
+      "unCityCode": 1748,
+      "capital": true,
+      "longitude": -1.527,
+      "latitude": 12.362,
+      "population2025": 3206222,
+      "runnerUp": {
+        "unName": "Bobo-Dioulasso",
+        "unCityCode": 378,
+        "population2025": 1125023
+      },
+      "aliases": []
+    },
+    {
+      "id": "colombo-kotte",
+      "name": "Colombo–Sri Jayawardenepura Kotte",
+      "unName": "Sri Jayawardenepura Kotte - Colombo",
+      "countryId": "sri-lanka",
+      "unCityCode": 615,
+      "capital": true,
+      "longitude": 79.921,
+      "latitude": 6.919,
+      "population2025": 5223838,
+      "runnerUp": {
+        "unName": "Kandy",
+        "unCityCode": 1530,
+        "population2025": 785519
+      },
+      "aliases": [
+        "Sri Jayawardenepura Kotte - Colombo",
+        "Colombo",
+        "Sri Jayawardenepura Kotte",
+        "Kotte"
+      ]
+    },
+    {
+      "id": "taipei",
+      "name": "Taipei",
+      "unName": "Taipei",
+      "countryId": "taiwan",
+      "unCityCode": 12128,
+      "capital": true,
+      "longitude": 121.479,
+      "latitude": 25.027,
+      "population2025": 9136792,
+      "runnerUp": {
+        "unName": "Taichung",
+        "unCityCode": 12126,
+        "population2025": 2268685
+      },
+      "aliases": [
+        "Taipei City"
+      ]
+    },
+    {
+      "id": "lilongwe",
+      "name": "Lilongwe",
+      "unName": "Lilongwe",
+      "countryId": "malawi",
+      "unCityCode": 444,
+      "capital": true,
+      "longitude": 33.776,
+      "latitude": -13.953,
+      "population2025": 961399,
+      "runnerUp": {
+        "unName": "Blantyre",
+        "unCityCode": 851,
+        "population2025": 909289
+      },
+      "aliases": []
+    },
+    {
+      "id": "lusaka",
+      "name": "Lusaka",
+      "unName": "Lusaka",
+      "countryId": "zambia",
+      "unCityCode": 1498,
+      "capital": true,
+      "longitude": 28.292,
+      "latitude": -15.397,
+      "population2025": 3510723,
+      "runnerUp": {
+        "unName": "Kitwe",
+        "unCityCode": 1774,
+        "population2025": 678749
+      },
+      "aliases": []
+    },
+    {
+      "id": "ndjamena",
+      "name": "N'Djaména",
+      "unName": "N'Djaména",
+      "countryId": "chad",
+      "unCityCode": 407,
+      "capital": true,
+      "longitude": 15.072,
+      "latitude": 12.127,
+      "population2025": 1934909,
+      "runnerUp": {
+        "unName": "Abéché",
+        "unCityCode": 2945,
+        "population2025": 443793
+      },
+      "aliases": []
+    },
+    {
+      "id": "almaty",
+      "name": "Almaty",
+      "unName": "Almaty",
+      "countryId": "kazakhstan",
+      "unCityCode": 2965,
+      "capital": false,
+      "longitude": 76.913,
+      "latitude": 43.265,
+      "population2025": 2367611,
+      "runnerUp": {
+        "unName": "Shymkent",
+        "unCityCode": 2354,
+        "population2025": 1184337
+      },
+      "aliases": []
+    },
+    {
+      "id": "santiago",
+      "name": "Santiago",
+      "unName": "Santiago",
+      "countryId": "chile",
+      "unCityCode": 2380,
+      "capital": true,
+      "longitude": -70.653,
+      "latitude": -33.492,
+      "population2025": 6726045,
+      "runnerUp": {
+        "unName": "Valparaíso",
+        "unCityCode": 1020,
+        "population2025": 861145
+      },
+      "aliases": []
+    },
+    {
+      "id": "mogadishu",
+      "name": "Mogadishu",
+      "unName": "Muqdisho (Mogadishu)",
+      "countryId": "somalia",
+      "unCityCode": 3197,
+      "capital": true,
+      "longitude": 45.331,
+      "latitude": 2.054,
+      "population2025": 4399430,
+      "runnerUp": {
+        "unName": "Hargeisa",
+        "unCityCode": 1960,
+        "population2025": 1593542
+      },
+      "aliases": [
+        "Muqdisho (Mogadishu)",
+        "Muqdisho"
+      ]
+    },
+    {
+      "id": "dakar",
+      "name": "Dakar",
+      "unName": "Dakar",
+      "countryId": "senegal",
+      "unCityCode": 33,
+      "capital": true,
+      "longitude": -17.389,
+      "latitude": 14.744,
+      "population2025": 3852475,
+      "runnerUp": {
+        "unName": "Touba",
+        "unCityCode": 1829,
+        "population2025": 1151552
+      },
+      "aliases": []
+    },
+    {
+      "id": "bucharest",
+      "name": "Bucharest",
+      "unName": "București (Bucharest)",
+      "countryId": "romania",
+      "unCityCode": 2329,
+      "capital": true,
+      "longitude": 26.099,
+      "latitude": 44.429,
+      "population2025": 1909536,
+      "runnerUp": {
+        "unName": "Timișoara",
+        "unCityCode": 262,
+        "population2025": 319240
+      },
+      "aliases": [
+        "București (Bucharest)",
+        "Bucuresti"
+      ]
+    },
+    {
+      "id": "guatemala-city",
+      "name": "Guatemala City",
+      "unName": "Ciudad de Guatemala (Guatemala City)",
+      "countryId": "guatemala",
+      "unCityCode": 2063,
+      "capital": true,
+      "longitude": -90.545,
+      "latitude": 14.598,
+      "population2025": 2837708,
+      "runnerUp": {
+        "unName": "Quetzaltenango",
+        "unCityCode": 633,
+        "population2025": 291105
+      },
+      "aliases": [
+        "Ciudad de Guatemala (Guatemala City)",
+        "Ciudad de Guatemala"
+      ]
+    },
+    {
+      "id": "amsterdam",
+      "name": "Amsterdam",
+      "unName": "Amsterdam",
+      "countryId": "netherlands",
+      "unCityCode": 1754,
+      "capital": true,
+      "longitude": 4.868,
+      "latitude": 52.368,
+      "population2025": 1235985,
+      "runnerUp": {
+        "unName": "Rotterdam",
+        "unCityCode": 387,
+        "population2025": 1023590
+      },
+      "aliases": []
+    },
+    {
+      "id": "guayaquil",
+      "name": "Guayaquil",
+      "unName": "Guayaquil",
+      "countryId": "ecuador",
+      "unCityCode": 772,
+      "capital": false,
+      "longitude": -79.91,
+      "latitude": -2.166,
+      "population2025": 3157825,
+      "runnerUp": {
+        "unName": "Quito",
+        "unCityCode": 2524,
+        "population2025": 2534914
+      },
+      "aliases": []
+    },
+    {
+      "id": "phnom-penh",
+      "name": "Phnom Penh",
+      "unName": "Phnum Pénh (Phnom Penh)",
+      "countryId": "cambodia",
+      "unCityCode": 1225,
+      "capital": true,
+      "longitude": 104.909,
+      "latitude": 11.55,
+      "population2025": 2261055,
+      "runnerUp": {
+        "unName": "Siem Reap",
+        "unCityCode": 756,
+        "population2025": 352948
+      },
+      "aliases": [
+        "Phnum Pénh (Phnom Penh)",
+        "Phnum Penh"
+      ]
+    },
+    {
+      "id": "harare",
+      "name": "Harare",
+      "unName": "Harare",
+      "countryId": "zimbabwe",
+      "unCityCode": 1398,
+      "capital": true,
+      "longitude": 31.023,
+      "latitude": -17.865,
+      "population2025": 2117195,
+      "runnerUp": {
+        "unName": "Bulawayo",
+        "unCityCode": 109,
+        "population2025": 492771
+      },
+      "aliases": []
+    },
+    {
+      "id": "conakry-coyah",
+      "name": "Conakry–Coyah",
+      "unName": "Coyah (Conacry)",
+      "countryId": "guinea",
+      "unCityCode": 655,
+      "capital": false,
+      "longitude": -13.565,
+      "latitude": 9.648,
+      "population2025": 2727684,
+      "runnerUp": {
+        "unName": "Siguiri",
+        "unCityCode": 2154,
+        "population2025": 297453
+      },
+      "aliases": [
+        "Coyah (Conacry)",
+        "Conakry",
+        "Coyah"
+      ]
+    },
+    {
+      "id": "cotonou",
+      "name": "Cotonou",
+      "unName": "Cotonou",
+      "countryId": "benin",
+      "unCityCode": 1752,
+      "capital": true,
+      "longitude": 2.39,
+      "latitude": 6.386,
+      "population2025": 2506489,
+      "runnerUp": {
+        "unName": "Porto-Novo",
+        "unCityCode": 2241,
+        "population2025": 818617
+      },
+      "aliases": []
+    },
+    {
+      "id": "kigali",
+      "name": "Kigali",
+      "unName": "Kigali",
+      "countryId": "rwanda",
+      "unCityCode": 580,
+      "capital": true,
+      "longitude": 30.085,
+      "latitude": -1.952,
+      "population2025": 1483711,
+      "runnerUp": {
+        "unName": "Rubavu",
+        "unCityCode": 112,
+        "population2025": 337963
+      },
+      "aliases": []
+    },
+    {
+      "id": "bujumbura",
+      "name": "Bujumbura",
+      "unName": "Bujumbura",
+      "countryId": "burundi",
+      "unCityCode": 279,
+      "capital": true,
+      "longitude": 29.378,
+      "latitude": -3.374,
+      "population2025": 1246960,
+      "runnerUp": {
+        "unName": "Gitega",
+        "unCityCode": 1186,
+        "population2025": 198363
+      },
+      "aliases": []
+    },
+    {
+      "id": "la-paz",
+      "name": "La Paz",
+      "unName": "La Paz",
+      "countryId": "bolivia",
+      "unCityCode": 197,
+      "capital": true,
+      "longitude": -68.155,
+      "latitude": -16.516,
+      "population2025": 2024413,
+      "runnerUp": {
+        "unName": "Santa Cruz de la Sierra",
+        "unCityCode": 1354,
+        "population2025": 1980432
+      },
+      "aliases": []
+    },
+    {
+      "id": "tunis",
+      "name": "Tunis",
+      "unName": "Tunis",
+      "countryId": "tunisia",
+      "unCityCode": 1378,
+      "capital": true,
+      "longitude": 10.18,
+      "latitude": 36.814,
+      "population2025": 2473428,
+      "runnerUp": {
+        "unName": "Sfax",
+        "unCityCode": 2170,
+        "population2025": 608293
+      },
+      "aliases": []
     }
   ]
 }

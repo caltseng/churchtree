@@ -1,0 +1,358 @@
+{
+  "researchedOn": "2026-12-14",
+  "coverage": "Cameroon and Yaoundé. The DHS survey and Pew national estimate use different populations. Neither is a measure of affiliation for the UN urban centre.",
+  "sources": [
+    {
+      "id": "cameroon-dja-unesco",
+      "title": "Dja Faunal Reserve",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/407/",
+      "published": null,
+      "kind": "reference",
+      "license": "CC-BY-SA IGO 3.0"
+    },
+    {
+      "id": "cameroon-fiscal-programme-2027",
+      "title": "Priorities Will Focus On Reducing Social Inequalities, Accelerating Major Projects",
+      "publisher": "Cameroon Tribune",
+      "url": "https://www.cameroon-tribune.cm/article.html/83289/fr.html/details_2",
+      "published": "2026-12-07",
+      "kind": "news"
+    },
+    {
+      "id": "cameroon-water-security-2025",
+      "title": "World Bank Approves First Phase in a Holistic Approach to Addressing Water Security in Cameroon",
+      "publisher": "World Bank",
+      "url": "https://www.worldbank.org/en/news/press-release/2025/05/08/world-bank-approves-first-phase-in-a-holistic-approach-to-addressing-water-security-in-cameroon",
+      "published": "2025-05-07",
+      "kind": "reference"
+    },
+    {
+      "id": "cameroon-dhs-2018",
+      "title": "Enquête Démographique et de Santé du Cameroun 2018",
+      "publisher": "Institut National de la Statistique and ICF",
+      "url": "https://dhsprogram.com/pubs/pdf/FR360/FR360.pdf",
+      "published": "2020-02",
+      "kind": "survey-research"
+    },
+    {
+      "id": "cameroon-cepca-protestant-week-2026",
+      "title": "Closing ceremony of the 30th Week of Protestantism in Cameroon",
+      "publisher": "Council of Protestant Churches of Cameroon",
+      "url": "https://cepcacameroun.com/en/events/closing-ceremony-of-the-30th-week-of-protestantism-in-cameroon",
+      "published": null,
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "cameroon-mbalmayo-catechists-2026",
+      "title": "Catholic Bishops in Cameroon’s Yaoundé Province Call for Stronger Formation of Catechists",
+      "publisher": "ACI Africa",
+      "url": "https://www.aciafrica.org/index.php/news/25335/catholic-bishops-in-cameroons-yaounde-province-call-for-stronger-formation-of-catechists",
+      "published": "2026-11-14",
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "yaounde-national-museum-decree",
+      "title": "Décret du 30 avril 2014 portant organisation et fonctionnement du Musée National",
+      "publisher": "Ministry of Arts and Culture, Cameroon",
+      "url": "https://minac.gov.cm/index.php/fr/le-ministere/services-rattaches/musee-national",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "yaounde-mobility-week-2026",
+      "title": "Mobilité durable: Yaoundé à la page",
+      "publisher": "Cameroon Tribune",
+      "url": "https://www.cameroon-tribune.cm/article.html/82992/fr.html/mobilite-durable-yaounde-la",
+      "published": "2026-11-27",
+      "kind": "news"
+    },
+    {
+      "id": "yaounde-mobility-launch-2026",
+      "title": "Yaoundé : la première semaine de la mobilité durable s’ouvre sous de très bons auspices",
+      "publisher": "Cameroun Actuel",
+      "url": "https://camerounactuel.com/yaounde-la-premiere-semaine-de-la-mobilite-durable-souvre-sous-de-tres-bons-auspices/",
+      "published": "2026-11-26",
+      "kind": "news"
+    },
+    {
+      "id": "cameroon-afrobarometer-round-10-questionnaire",
+      "title": "Cameroon Round 10 questionnaire",
+      "publisher": "Afrobarometer",
+      "url": "https://www.afrobarometer.org/survey-resource/cameroon-round-10-questionnaire-2025/",
+      "published": null,
+      "kind": "survey-research"
+    },
+    {
+      "id": "yaounde-diocesan-synod-2026",
+      "title": "Cameroon’s Yaoundé Archdiocese Prioritizes Digital Evangelization, Youth Employment as Third Synod Closes",
+      "publisher": "ACI Africa",
+      "url": "https://www.aciafrica.org/news/24853/cameroons-yaounde-archdiocese-prioritizes-digital-evangelization-youth-employment-as-third-synod-closes",
+      "published": "2026-10-22",
+      "kind": "church-or-ministry"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "cameroon",
+      "context": {
+        "summary": "The UN estimates about 29.88 million residents in Cameroon in mid-2025. Yaoundé is its largest urban centre under the UN settlement definition.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f01-r41",
+            "locator": "Total sheet, ISO3 CMR, 2025 column"
+          },
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 CMR, Yaoundé (2324) and Douala, 2025 column"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "cameroon-christian-pew-2020",
+          "category": "christian",
+          "status": "reported",
+          "value": 69.8,
+          "unit": "percent",
+          "definition": "Christian affiliation in Pew Research Center's harmonized estimate for 2020.",
+          "denominator": "About 26.21 million people of all ages in Pew's national estimate.",
+          "geography": "Cameroon (national)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "Appendix B PDF p. 4, Cameroon 2020 row, % Christian"
+            },
+            {
+              "sourceId": "pew-global-composition-method",
+              "locator": "How did you measure religious composition? and Using surveys of people of reproductive age to make general population estimates"
+            }
+          ]
+        },
+        {
+          "id": "cameroon-evangelical-measure-gap",
+          "category": "evangelical",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "A separately defined national evangelical or born-again affiliation or identity measure.",
+          "denominator": "A national population with a stated age base.",
+          "geography": "Cameroon (national)",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "cameroon-dhs-2018",
+              "locator": "Table 3.1, Religion, and Appendix E, individual questionnaires, question 122"
+            },
+            {
+              "sourceId": "cameroon-afrobarometer-round-10-questionnaire",
+              "locator": "PDF pp. 37–38, Q97, codes 12 and 13"
+            }
+          ],
+          "note": "The DHS does not break out this category. Afrobarometer records Évangéliste as a spontaneous affiliation response and combines Pentecostal and born-again wording in a separate code. Neither code is used here as an all-ages estimate or a standalone born-again measure."
+        }
+      ],
+      "items": [
+        {
+          "id": "cameroon-dja-river-boundary",
+          "category": "fact",
+          "title": "The Dja River curves around much of a rainforest reserve",
+          "summary": "In Cameroon the Dja River encloses much of the Dja Faunal Reserve. The UNESCO description notes the range of primates found in the protected forest.",
+          "prayerFocus": "Pray for people caring for the forest and for neighbouring communities whose lives are tied to the river.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "cameroon-dja-unesco",
+              "locator": "English description, natural boundary and primate diversity"
+            }
+          ]
+        },
+        {
+          "id": "cameroon-government-2026-growth-forecast",
+          "category": "current",
+          "title": "The government's December programme projected 3.5% growth for 2026",
+          "summary": "Cameroon's prime minister presented the 2027 programme to the National Assembly on 3 December 2026. It projected 3.5% national economic growth for 2026; this was a government forecast, not a final result.",
+          "prayerFocus": "Pray for wise economic decisions and for people who are struggling to find reliable work.",
+          "scope": "place",
+          "eventDate": "2026-12-03",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "cameroon-fiscal-programme-2027",
+              "locator": "Introduction giving speech date and opening economic-growth paragraph"
+            }
+          ]
+        },
+        {
+          "id": "cameroon-water-investment-regions",
+          "category": "society",
+          "title": "A water programme prioritizes several northern regions",
+          "summary": "In May 2025 the World Bank approved an initial phase of a water and sanitation programme. It includes planned investments in rural and semi-urban areas in Adamawa, North and Far North, among other places.",
+          "prayerFocus": "Pray for reliable water and sanitation and for local communities to have a voice in new projects.",
+          "scope": "place",
+          "eventDate": "2025-05-07",
+          "sources": [
+            {
+              "sourceId": "cameroon-water-security-2025",
+              "locator": "Dateline and second substantive paragraph, first-phase locations"
+            }
+          ]
+        },
+        {
+          "id": "cameroon-protestant-week-national",
+          "category": "church",
+          "title": "Protestant churches called for justice and peace at a national gathering",
+          "summary": "The Council of Protestant Churches of Cameroon reported that its national Week of Protestantism closed on 1 November 2026 with a call for churches to work for justice and peaceful coexistence.",
+          "prayerFocus": "Pray for Protestant congregations to cooperate and serve their neighbours in ways that help build peace.",
+          "scope": "place",
+          "eventDate": "2026-11-01",
+          "sources": [
+            {
+              "sourceId": "cameroon-cepca-protestant-week-2026",
+              "locator": "About This Event, closing date and account of the theme"
+            }
+          ]
+        },
+        {
+          "id": "cameroon-mbalmayo-catechists-session",
+          "category": "church",
+          "title": "Catechists from several dioceses discussed training in Mbalmayo",
+          "summary": "ACI Africa reports that Catholic catechist delegates from the ecclesiastical province of Yaoundé discussed training and shared teaching experiences at a meeting in Mbalmayo from 9 to 12 November 2026. The gathering was outside Yaoundé city.",
+          "prayerFocus": "Pray for catechists to have good training and support from the communities they serve.",
+          "scope": "place",
+          "eventDate": "2026-11-09",
+          "sources": [
+            {
+              "sourceId": "cameroon-mbalmayo-catechists-2026",
+              "locator": "Opening paragraphs, dates and participants, and paragraph on group discussions"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    {
+      "placeId": "yaounde",
+      "context": {
+        "summary": "The UN estimates about 5.11 million residents in the Yaoundé urban centre in mid-2025. The city, water utility service area and Catholic ecclesiastical province are different geographies.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 CMR, Yaoundé (2324), 2025 column"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "yaounde-christian-measure-gap",
+          "category": "christian",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "Christian affiliation for residents in a stated Yaoundé geography.",
+          "denominator": "Residents in the urban centre or a defined local proxy.",
+          "geography": "Yaoundé",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "cameroon-dhs-2018",
+              "locator": "Table 3.1, Religion and geographic categories are separate marginal breakdowns"
+            },
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "Appendix B PDF p. 4, Cameroon national rows"
+            }
+          ],
+          "note": "The DHS table shows religious affiliation separately from place of residence. Neither it nor the Pew national estimate establishes a city share."
+        }
+      ],
+      "items": [
+        {
+          "id": "yaounde-national-museum-purpose",
+          "category": "fact",
+          "title": "The National Museum is based in Yaoundé",
+          "summary": "The decree governing Cameroon's National Museum places it in Yaoundé and charges it with preserving and exhibiting collections spanning history, science and art.",
+          "prayerFocus": "Pray for museum workers and for students learning about their country's history.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "yaounde-national-museum-decree",
+              "locator": "Articles 2 and 3, seat and institutional responsibilities"
+            }
+          ]
+        },
+        {
+          "id": "yaounde-mobility-week",
+          "category": "current",
+          "title": "Yaoundé officially launched its first sustainable mobility week",
+          "summary": "The official launch took place on 25 November 2026. The opening focused on making journeys safer, easier and less costly; it did not report a measured improvement.",
+          "prayerFocus": "Pray for residents with long or difficult commutes and for safer and more affordable transport.",
+          "scope": "place",
+          "eventDate": "2026-11-25",
+          "sources": [
+            {
+              "sourceId": "yaounde-mobility-launch-2026",
+              "locator": "Lead, official launch on 25 November"
+            },
+            {
+              "sourceId": "yaounde-mobility-week-2026",
+              "locator": "Lead and opening remarks on transport priorities"
+            }
+          ]
+        },
+        {
+          "id": "yaounde-water-programme-scope",
+          "category": "society",
+          "title": "Yaoundé and Douala are named in the first phase of a water programme",
+          "summary": "The World Bank's 2025 approval includes planned water investments in Yaoundé and Douala and support for the public utility CAMWATER. The announcement does not say that the works have been completed.",
+          "prayerFocus": "Pray for affordable water service and for work to reach households that still lack dependable access.",
+          "scope": "place",
+          "eventDate": "2025-05-07",
+          "sources": [
+            {
+              "sourceId": "cameroon-water-security-2025",
+              "locator": "Second substantive paragraph, named cities and support for CAMWATER"
+            }
+          ]
+        },
+        {
+          "id": "yaounde-diocesan-synod-cathedral",
+          "category": "church",
+          "title": "Yaoundé's Catholic archbishop outlined priorities at a synod service",
+          "summary": "At a synod closing service on 21 October 2026, the archbishop's stated priorities for the Catholic Archdiocese of Yaoundé included renewing Catholic education and helping young people enter working life.",
+          "prayerFocus": "Pray for churches to listen to young people and support them through the transition from education to work.",
+          "scope": "place",
+          "eventDate": "2026-10-21",
+          "sources": [
+            {
+              "sourceId": "yaounde-diocesan-synod-2026",
+              "locator": "First two paragraphs under byline, service date and pastoral priorities"
+            }
+          ]
+        },
+        {
+          "id": "yaounde-cepca-hosted-ceremony",
+          "category": "church",
+          "title": "A Baptist union hosted the Protestant Week closing ceremony",
+          "summary": "The Council of Protestant Churches of Cameroon reported that a Baptist union hosted its closing ceremony in Yaoundé on 1 November 2026. This is a documented event in the city, not a count of local churches or participants.",
+          "prayerFocus": "Pray for congregations in Yaoundé to build relationships across denominations and serve together.",
+          "scope": "place",
+          "eventDate": "2026-11-01",
+          "sources": [
+            {
+              "sourceId": "cameroon-cepca-protestant-week-2026",
+              "locator": "Location and first paragraph of About This Event, naming the host union"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    }
+  ]
+}

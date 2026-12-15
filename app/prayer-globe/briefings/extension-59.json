@@ -1,0 +1,324 @@
+{
+  "researchedOn": "2026-12-14",
+  "coverage": "Burkina Faso and Ouagadougou. The 2019 commune measure does not use the UN urban-centre footprint.",
+  "sources": [
+    {
+      "id": "burkina-insd-2019-final",
+      "title": "Cinquième Recensement Général de la Population et de l’Habitation : Synthèse des résultats définitifs",
+      "publisher": "Institut national de la statistique et de la démographie",
+      "url": "https://web2.insd.bf/index.php/fr/file-download/download/public/2073",
+      "published": "2022-06",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "ouagadougou-insd-2019-monograph",
+      "title": "Monographie de la commune de Ouagadougou, cinquième recensement général de la population et de l’habitation",
+      "publisher": "Institut national de la statistique et de la démographie",
+      "url": "https://www.insd.bf/sites/default/files/2023-02/MONOGRAPHIE%20DE%20OUAGADOUGOU_5E%20RGPH.pdf",
+      "published": "2022-12",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "burkina-loropeni-unesco",
+      "title": "Ruins of Loropéni",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/1225/",
+      "published": null,
+      "kind": "reference",
+      "license": "CC-BY-SA IGO 3.0"
+    },
+    {
+      "id": "burkina-water-resilience-pid-2026",
+      "title": "Water and Sanitation Resilience Operation: Initial Program Information Document",
+      "publisher": "World Bank",
+      "url": "https://documents1.worldbank.org/curated/en/099092326074016555/pdf/P519407-50aff7d8-c651-4346-b00b-dff680ecfa23.pdf",
+      "published": "2026-09-23",
+      "kind": "reference"
+    },
+    {
+      "id": "ouagadougou-craft-fair-opening-2026",
+      "title": "18e édition du Salon international de l’artisanat de Ouagadougou",
+      "publisher": "Service d’Information du Gouvernement du Burkina Faso",
+      "url": "https://gouvernement.gov.bf/actualites/18e-edition-du-salon-international-de-lartisanat-de-ouagadougou-siao-le-capitaine-ibrahim-traore-appelle-a-une-revolution-creative-de-lartisanat/",
+      "published": "2026-10-30",
+      "kind": "news"
+    },
+    {
+      "id": "burkina-assemblies-history",
+      "title": "Les Assemblées de Dieu du Burkina Faso en contexte",
+      "publisher": "Civilisations, via OpenEdition Journals",
+      "url": "https://journals.openedition.org/civilisations/692",
+      "published": "2009-01-07",
+      "kind": "reference"
+    },
+    {
+      "id": "burkina-constitution-2015",
+      "title": "Constitution of Burkina Faso, amended up to 2015",
+      "publisher": "National Assembly of Burkina Faso, via WIPO Lex",
+      "url": "https://www.wipo.int/wipolex/en/legislation/details/22714",
+      "published": null,
+      "kind": "reference"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "burkina-faso",
+      "context": {
+        "summary": "The UN estimates about 24.07 million residents in Burkina Faso in mid-2025. Ouagadougou is its largest urban centre under the UN settlement definition.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f01-r41",
+            "locator": "Total sheet, ISO3 BFA, 2025 column"
+          },
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 BFA, Ouagadougou (1748) and Bobo-Dioulasso (378), 2025 column"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "burkina-christian-pew-2020",
+          "category": "christian",
+          "status": "reported",
+          "value": 28,
+          "unit": "percent",
+          "definition": "Christian affiliation in Pew Research Center’s harmonized estimate for 2020.",
+          "denominator": "About 21.48 million people of all ages in Pew’s national estimate.",
+          "geography": "Burkina Faso (national)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "Appendix B PDF p. 4, Burkina Faso 2020 row, % Christian"
+            },
+            {
+              "sourceId": "pew-global-composition-method",
+              "locator": "How did you measure religious composition?"
+            }
+          ]
+        },
+        {
+          "id": "burkina-evangelical-measure-gap",
+          "category": "evangelical",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "A separately defined evangelical or born-again affiliation or identity measure.",
+          "denominator": "A national population with a stated age base.",
+          "geography": "Burkina Faso (national)",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "burkina-insd-2019-final",
+              "locator": "PDF p. 47, Appartenance religieuse and Table 10"
+            },
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "Appendix B PDF p. 4, Burkina Faso rows and broad affiliation columns"
+            }
+          ],
+          "note": "The census identifies Protestant and Catholic affiliation but does not publish an evangelical or born-again category in this table. The Pew estimate groups Christian affiliations."
+        }
+      ],
+      "items": [
+        {
+          "id": "burkina-loropeni-gold-trade",
+          "category": "fact",
+          "title": "Loropéni’s stone walls preserve traces of the gold trade",
+          "summary": "UNESCO describes Loropéni as part of a group of historic stone enclosures in the Lobi area associated with the trans-Saharan gold trade. Research has dated the ruins to at least a thousand years ago.",
+          "prayerFocus": "Pray for people caring for the site and for communities passing on its history.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "burkina-loropeni-unesco",
+              "locator": "English description, Lobi enclosures, gold trade and age"
+            }
+          ]
+        },
+        {
+          "id": "burkina-water-programme-proposal",
+          "category": "current",
+          "title": "A September proposal outlined water and sanitation improvements",
+          "summary": "A World Bank document dated 23 September 2026 describes a proposed programme to expand access to safely managed water and sanitation and improve water resource management. It sets out objectives, not completed services.",
+          "prayerFocus": "Pray for households without dependable access to water and for the people working to extend services.",
+          "scope": "place",
+          "eventDate": "2026-09-23",
+          "sources": [
+            {
+              "sourceId": "burkina-water-resilience-pid-2026",
+              "locator": "Cover date and operation description, objectives and expected results"
+            }
+          ]
+        },
+        {
+          "id": "burkina-census-2019-total",
+          "category": "society",
+          "title": "The 2019 census counted about 20.5 million residents",
+          "summary": "The national statistics institute counted 20,505,155 residents in 2019. This was the census resident population, not the UN’s mid-2025 estimate.",
+          "prayerFocus": "Pray for decisions about schools, clinics and other services to reflect communities’ needs.",
+          "scope": "place",
+          "referenceYear": 2019,
+          "sources": [
+            {
+              "sourceId": "burkina-insd-2019-final",
+              "locator": "Key census figures and section on size and growth of the population"
+            }
+          ]
+        },
+        {
+          "id": "burkina-assemblies-history-1921",
+          "category": "church",
+          "title": "The Assemblies of God began developing in the Mossi region in 1921",
+          "summary": "In a scholarly review, Joël Noret traces the gradual development of the Assemblies of God in the Mossi region from 1921. This describes Pentecostal history, not how many people affiliate with the denomination today.",
+          "prayerFocus": "Pray for good training and support for people who serve local congregations.",
+          "scope": "place",
+          "referenceYear": 1921,
+          "sources": [
+            {
+              "sourceId": "burkina-assemblies-history",
+              "locator": "Joël Noret, Civilisations 51 (2004), paragraph 1; placed online 7 January 2009"
+            }
+          ]
+        },
+        {
+          "id": "burkina-religious-freedom-2015",
+          "category": "church",
+          "title": "Burkina Faso's 2015 constitutional text protected freedom of belief",
+          "summary": "The text amended through 2015 protected belief, nonbelief, conscience and worship, subject to the conditions in Article 7. This describes the historical text, not its enforcement.",
+          "prayerFocus": "Pray for freedom of conscience and mutual respect among people of different faiths.",
+          "scope": "place",
+          "referenceYear": 2015,
+          "sources": [
+            {
+              "sourceId": "burkina-constitution-2015",
+              "locator": "Amendment list and Article 7"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    {
+      "placeId": "ouagadougou",
+      "context": {
+        "summary": "The UN estimates about 3.21 million residents in the Ouagadougou urban centre in mid-2025. The census monograph uses an administrative commune, not that footprint.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 BFA, Ouagadougou (1748), 2025 column"
+          },
+          {
+            "sourceId": "ouagadougou-insd-2019-monograph",
+            "locator": "Population overview and Table 3.1, commune"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "ouagadougou-christian-commune-2019",
+          "category": "christian",
+          "status": "reported",
+          "value": 37.3,
+          "unit": "percent",
+          "definition": "Sum of Catholic and Protestant affiliation, the two separately published Christian categories in the commune census table.",
+          "denominator": "Resident population of Ouagadougou commune in the 2019 census. For children under six, the census assigned the affiliation of the mother or caregiver.",
+          "geography": "Commune of Ouagadougou (administrative proxy, not the UN urban centre)",
+          "scope": "place",
+          "year": 2019,
+          "sources": [
+            {
+              "sourceId": "ouagadougou-insd-2019-monograph",
+              "locator": "PDF p. 29 (affiliation definition) and p. 31, Table 3.1, Ensemble: 30.4% Catholic and 6.9% Protestant"
+            }
+          ],
+          "note": "Sum of two rounded shares; excludes the undifferentiated other-religion category."
+        }
+      ],
+      "items": [
+        {
+          "id": "ouagadougou-census-commune-population",
+          "category": "fact",
+          "title": "The census counted about 2.42 million people in Ouagadougou commune",
+          "summary": "The 2019 census counted 2,415,266 residents of the administrative commune. That footprint is different from the one used by the UN settlement estimate.",
+          "prayerFocus": "Pray for people providing municipal services as the city grows.",
+          "scope": "place",
+          "referenceYear": 2019,
+          "sources": [
+            {
+              "sourceId": "ouagadougou-insd-2019-monograph",
+              "locator": "PDF p. 19, summary of commune population"
+            }
+          ]
+        },
+        {
+          "id": "ouagadougou-craft-fair-2026",
+          "category": "current",
+          "title": "Ouagadougou opened the 18th edition of its international crafts fair",
+          "summary": "The government reported that the fair opened in Ouagadougou on 30 October 2026. Its organisers put the relationship between craft production and industry on the agenda.",
+          "prayerFocus": "Pray for artisans to find fair markets and pass on their skills.",
+          "scope": "place",
+          "eventDate": "2026-10-30",
+          "sources": [
+            {
+              "sourceId": "ouagadougou-craft-fair-opening-2026",
+              "locator": "Opening paragraph, date, city and fair theme"
+            }
+          ]
+        },
+        {
+          "id": "ouagadougou-commune-multilingual",
+          "category": "society",
+          "title": "The commune census records several commonly spoken languages",
+          "summary": "The census monograph reports Mooré as the most commonly spoken language in the commune and also records French and Dioula. The figures describe the census question on language commonly spoken, not the number of languages each person knows.",
+          "prayerFocus": "Pray for residents to get clear information and public services in languages they understand.",
+          "scope": "place",
+          "referenceYear": 2019,
+          "sources": [
+            {
+              "sourceId": "ouagadougou-insd-2019-monograph",
+              "locator": "Section 3.2, opening paragraph and Table 3.2, population aged three and over"
+            }
+          ]
+        },
+        {
+          "id": "ouagadougou-assemblies-history-country-context",
+          "category": "church",
+          "title": "A historical study traces the Assemblies of God in the Mossi region to 1921",
+          "summary": "Joël Noret's scholarly review describes the development of the tradition in the wider region. It does not measure affiliation within the present-day urban centre.",
+          "prayerFocus": "Pray for congregations in the capital to serve people across their communities.",
+          "scope": "country-context",
+          "referenceYear": 1921,
+          "sources": [
+            {
+              "sourceId": "burkina-assemblies-history",
+              "locator": "Joël Noret, Civilisations 51 (2004), paragraph 1"
+            }
+          ]
+        },
+        {
+          "id": "ouagadougou-worship-constitutional-context",
+          "category": "church",
+          "title": "Burkina Faso's 2015 constitutional text protected worship",
+          "summary": "Article 7 protected worship subject to conditions including respect for the law and public order. This historical national text neither measures local religious affiliation nor describes enforcement in Ouagadougou.",
+          "prayerFocus": "Pray for churches in the city to cooperate in serving their neighbours.",
+          "scope": "country-context",
+          "referenceYear": 2015,
+          "sources": [
+            {
+              "sourceId": "burkina-constitution-2015",
+              "locator": "Amendment list and Article 7"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    }
+  ]
+}

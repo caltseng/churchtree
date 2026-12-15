@@ -1,0 +1,330 @@
+{
+  "researchedOn": "2026-12-14",
+  "coverage": "Chad and N'Djaména. The church items in N'Djaména describe national law and a national listing, not the city's churches or religious affiliation. The AfDB notice describes procurement, not construction.",
+  "sources": [
+    {
+      "id": "chad-ennedi-unesco",
+      "title": "Ennedi Massif: Natural and Cultural Landscape",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/1475/",
+      "published": null,
+      "kind": "reference",
+      "license": "CC-BY-SA IGO 3.0"
+    },
+    {
+      "id": "chad-wfp-nov-2026-brief",
+      "title": "WFP Chad Country Brief, November 2026",
+      "publisher": "World Food Programme (via ReliefWeb)",
+      "url": "https://reliefweb.int/attachments/bd59cc36-1ac8-4a8d-9bac-18d86d23fd7d/WFP_Chad_CountryBrief_Nov2026.pdf",
+      "published": null,
+      "kind": "news"
+    },
+    {
+      "id": "chad-afdb-water-procurement-2026",
+      "title": "Invitation for bids: water production units in Chad",
+      "publisher": "African Development Bank",
+      "url": "https://www.afdb.org/en/documents/aoi-tchad-realisation-travaux-construction-cent-99015",
+      "published": "2026-11-30",
+      "kind": "reference"
+    },
+    {
+      "id": "chad-pew-tolerance-and-tension-2010",
+      "title": "Tolerance and Tension: Islam and Christianity in Sub-Saharan Africa",
+      "publisher": "Pew Research Center",
+      "url": "https://www.pewresearch.org/religion/wp-content/uploads/sites/7/2010/04/sub-saharan-africa-full-report.pdf",
+      "published": "2010-04-15",
+      "kind": "survey-research"
+    },
+    {
+      "id": "chad-wea-directory-entry",
+      "title": "Entente des Églises et Missions Évangéliques au Tchad",
+      "publisher": "World Evangelical Alliance",
+      "url": "https://worldea.org/member/entente-des-eglises-et-missions-evangeliques-au-tchad/",
+      "published": null,
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "chad-constitution-2023",
+      "title": "Constitution de la République du Tchad",
+      "publisher": "Republic of Chad, via WHO",
+      "url": "https://extranet.who.int/cpcd/sites/default/files/public_file_repository/TCD_Chad_Constitution_2023.pdf",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "ndjamena-world-bank-p177044-appraisal",
+      "title": "N'Djamena Urban Resilience Project: Project Information Document, Appraisal Stage",
+      "publisher": "World Bank",
+      "url": "https://documents1.worldbank.org/curated/en/099150003022332777/txt/P177044029ae1e070abe80f78fb968d275.txt",
+      "published": "2023-02-06",
+      "kind": "reference"
+    },
+    {
+      "id": "ndjamena-world-bank-urban-resilience-p177044",
+      "title": "Implementation Status & Results Report: N'Djamena Urban Resilience Project (Sequence 1)",
+      "publisher": "World Bank",
+      "url": "https://documents1.worldbank.org/curated/en/099062123224519701/pdf/P17704408745c60e70a33a02ede0073dfcb.pdf",
+      "published": "2023-06-21",
+      "kind": "reference"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "chad",
+      "context": {
+        "summary": "The UN estimates about 21.00 million people in Chad in mid-2025. N'Djaména is the largest urban centre in the revision, ahead of Abéché.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f01-r41",
+            "locator": "Total sheet, ISO3 TCD, 2025 column"
+          },
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 TCD, N'Djaména (407) and Abéché (2945), 2025 column"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "chad-christian-pew-2020",
+          "category": "christian",
+          "status": "reported",
+          "value": 38.9,
+          "unit": "percent",
+          "definition": "Pew's harmonized estimate of people identified as Christian, across denominations.",
+          "denominator": "About 17.22 million residents in Pew's 2020 estimate for Chad, across ages.",
+          "geography": "Chad (national)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "Appendix B, Chad 2020 row"
+            },
+            {
+              "sourceId": "pew-global-composition-method",
+              "locator": "Estimating religious composition and measuring religious identity"
+            }
+          ]
+        },
+        {
+          "id": "chad-evangelical-pew-survey-2009",
+          "category": "evangelical",
+          "status": "reported",
+          "value": 46,
+          "unit": "percent",
+          "definition": "Share of surveyed Christian adults who described themselves as evangelical. Pew asked about being born-again in a separate question.",
+          "denominator": "619 Christian respondents in a survey of 1,000 adults, fielded 29 December 2008 to 9 January 2009.",
+          "geography": "Accessible areas of Chad, representing approximately 70% of adults; the sample was disproportionately urban.",
+          "scope": "place",
+          "year": 2009,
+          "sources": [
+            {
+              "sourceId": "chad-pew-tolerance-and-tension-2010",
+              "locator": "PDF pp. 72–74, method, sample table and Chad coverage; p. 162, Q36b, evangelical self-description among Christians"
+            }
+          ],
+          "note": "Pew reports a margin of about 5 percentage points for the Christian sample. The historical estimate does not represent all Chadian adults or measure the current national share."
+        }
+      ],
+      "items": [
+        {
+          "id": "chad-ennedi-sandstone-art",
+          "category": "fact",
+          "title": "The Ennedi Massif preserves rock art in a sandstone landscape",
+          "summary": "In northeastern Chad, water and wind shaped the sandstone into canyons, cliffs and arches. UNESCO records thousands of painted and carved images in shelters and on rock surfaces.",
+          "prayerFocus": "Pray for people caring for the region's cultural heritage and water sources.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "chad-ennedi-unesco",
+              "locator": "Licensed English description, sandstone landforms and rock art"
+            }
+          ]
+        },
+        {
+          "id": "chad-wfp-refugee-update-2026",
+          "category": "society",
+          "title": "WFP reported nearly 1.58 million refugees in Chad as of October 2026",
+          "summary": "The World Food Programme's November country brief uses October figures for this estimate. It describes arrivals from Sudan alongside other pressures on food access in Chad.",
+          "prayerFocus": "Pray for refugees and host communities to have reliable access to food and services.",
+          "scope": "place",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "chad-wfp-nov-2026-brief",
+              "locator": "First page, Situation Overview and October reference month; exact publication day not verified"
+            }
+          ]
+        },
+        {
+          "id": "chad-water-units-procurement-2026",
+          "category": "current",
+          "title": "A November notice sought bids for 106 water production units in Chad",
+          "summary": "The African Development Bank posted a procurement notice for the second phase of a water and sanitation program serving semi-urban and rural areas. The notice did not announce a contract award or completed work.",
+          "prayerFocus": "Pray for reliable water access and fair procurement for communities that need it.",
+          "scope": "place",
+          "eventDate": "2026-11-30",
+          "sources": [
+            {
+              "sourceId": "chad-afdb-water-procurement-2026",
+              "locator": "30 November notice, opening paragraph: phase II, programme scope and 106 units"
+            }
+          ]
+        },
+        {
+          "id": "chad-religious-freedom-2023-text",
+          "category": "church",
+          "title": "Chad's 2023 constitution protected freedom of religion",
+          "summary": "The 2023 text states that the state and religions are separate and protects freedom of conscience and religion. This describes the text as approved in 2023, not how its provisions are applied.",
+          "prayerFocus": "Pray for freedom of conscience and for neighbours of different faiths to treat one another with respect.",
+          "scope": "place",
+          "referenceYear": 2023,
+          "sources": [
+            {
+              "sourceId": "chad-constitution-2023",
+              "locator": "Cover date and Articles 1 and 28"
+            }
+          ]
+        },
+        {
+          "id": "chad-evangelical-alliance-directory",
+          "category": "church",
+          "title": "The World Evangelical Alliance directory includes a Chad listing",
+          "summary": "Its entry for Chad names the Entente des Églises et Missions Évangéliques au Tchad. The page does not describe the history or nature of the relationship.",
+          "prayerFocus": "Pray for churches to share support and work together across traditions.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "chad-wea-directory-entry",
+              "locator": "Browser tab title gives organisation name; page body gives country"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    {
+      "placeId": "ndjamena",
+      "context": {
+        "summary": "The UN puts N'Djaména's mid-2025 urban-centre population at about 1.93 million. Its location where two rivers meet shapes flood planning in the capital.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 TCD, N'Djaména (407), 2025 column"
+          },
+          {
+            "sourceId": "ndjamena-world-bank-p177044-appraisal",
+            "locator": "Printed p. 4, Sectoral and Institutional Context, Chari and Logone confluence"
+          }
+        ]
+      },
+      "recent": {
+        "status": "none-found",
+        "note": "Reviewed World Bank urban-resilience materials, INSEED releases and UN humanitarian reporting through 14 December 2026. A dated city-specific result was not verified inside the preceding 90 days; national humanitarian figures are not used as city figures."
+      },
+      "measures": [
+        {
+          "id": "ndjamena-christian-local-measure-gap",
+          "category": "christian",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "A Christian affiliation measure for the city or a clearly bounded administrative proxy.",
+          "denominator": "Residents in a verified city-wide or comparable local population.",
+          "geography": "N'Djaména urban centre",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "Appendix B, Chad national row; no N'Djaména row"
+            },
+            {
+              "sourceId": "chad-pew-tolerance-and-tension-2010",
+              "locator": "Chad survey methods, national sampling coverage and limitations, not a city tabulation"
+            }
+          ],
+          "note": "No affiliation figure with a verified city denominator was found in the sources reviewed. The national estimates are not proxies for the capital."
+        }
+      ],
+      "items": [
+        {
+          "id": "ndjamena-river-confluence",
+          "category": "fact",
+          "title": "N'Djaména sits at the meeting of the Chari and Logone rivers",
+          "summary": "A World Bank appraisal identifies two overlapping flood risks: rainwater can build up when river levels are also high.",
+          "prayerFocus": "Pray for people preparing for high water and helping neighbours stay safe.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "ndjamena-world-bank-p177044-appraisal",
+              "locator": "Printed p. 4, first paragraph under Sectoral and Institutional Context"
+            }
+          ]
+        },
+        {
+          "id": "ndjamena-2012-drainage-plan",
+          "category": "society",
+          "title": "The city-centre drainage plan was updated in 2012",
+          "summary": "The 2023 appraisal says the plan was updated through an earlier urban development project. It also notes that the plan did not cover newer neighbourhoods or focus on rivers overflowing.",
+          "prayerFocus": "Pray for lasting maintenance and practical support for flood-prone communities.",
+          "scope": "place",
+          "referenceYear": 2012,
+          "sources": [
+            {
+              "sourceId": "ndjamena-world-bank-p177044-appraisal",
+              "locator": "Printed p. 5, paragraph beginning Despite several recent initiatives"
+            }
+          ]
+        },
+        {
+          "id": "ndjamena-urban-resilience-planning",
+          "category": "society",
+          "title": "N'Djaména's 2023 resilience plan paired flood work with urban planning",
+          "summary": "The World Bank's original 2023 project objective included reducing flood risk, improving selected flood-related services and strengthening urban planning. Those objectives do not indicate work completed or summarize later changes to the project.",
+          "prayerFocus": "Pray for city planners and residents to shape services that hold up during floods.",
+          "scope": "place",
+          "referenceYear": 2023,
+          "sources": [
+            {
+              "sourceId": "ndjamena-world-bank-urban-resilience-p177044",
+              "locator": "Sequence 1, p. 1, original Project Development Objectives and archive date"
+            }
+          ]
+        },
+        {
+          "id": "ndjamena-religious-freedom-context",
+          "category": "church",
+          "title": "Chad's 2023 constitution stated a right to religious freedom",
+          "summary": "The constitutional text protects freedom of conscience and religion. This is national context for N'Djaména, not evidence about enforcement or worship in the city.",
+          "prayerFocus": "Pray that neighbours in the capital can exercise freedom of conscience and religion.",
+          "scope": "country-context",
+          "referenceYear": 2023,
+          "sources": [
+            {
+              "sourceId": "chad-constitution-2023",
+              "locator": "Article 28"
+            }
+          ]
+        },
+        {
+          "id": "ndjamena-chad-evangelical-alliance-context",
+          "category": "church",
+          "title": "A global evangelical directory lists a national umbrella body from Chad",
+          "summary": "The World Evangelical Alliance names an association of evangelical churches and missions under Chad. The listing gives national institutional context, not a city-level count or a list of congregations.",
+          "prayerFocus": "Pray for churches to support one another in serving their neighbours.",
+          "scope": "country-context",
+          "sources": [
+            {
+              "sourceId": "chad-wea-directory-entry",
+              "locator": "Browser tab title gives organisation name; page body gives country"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    }
+  ]
+}

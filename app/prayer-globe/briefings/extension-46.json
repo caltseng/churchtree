@@ -1,0 +1,387 @@
+{
+  "researchedOn": "2026-12-14",
+  "coverage": "Ghana and Accra. Census results for Greater Accra Region are a regional proxy, not a result for the UN urban centre.",
+  "sources": [
+    {
+      "id": "ghana-2021-census-3c",
+      "title": "2021 Population and Housing Census, General Report Volume 3C: Background Characteristics",
+      "publisher": "Ghana Statistical Service",
+      "url": "https://census2021.statsghana.gov.gh/gssmain/fileUpload/reportthemesub/2021%20PHC%20General%20Report%20Vol%203C_Background%20Characteristics_181121.pdf",
+      "published": "2021",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "ghana-pew-affiliation-2010",
+      "title": "Tolerance and Tension: Chapter 1, Religious Affiliation",
+      "publisher": "Pew Research Center",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/06/sub-saharan-africa-chapter-1.pdf",
+      "published": "2010-04-15",
+      "kind": "survey-research"
+    },
+    {
+      "id": "ghana-asante-heritage",
+      "title": "Asante Traditional Buildings",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/35/",
+      "published": null,
+      "kind": "reference",
+      "license": "CC-BY-SA IGO 3.0"
+    },
+    {
+      "id": "ghana-november-2026-cpi",
+      "title": "Ghana inflation rate eases to 5.4% in November 2026",
+      "publisher": "StatsGH",
+      "url": "https://www.statsgh.com/macroeconomy/ghana-inflation-rate-eases-mx6by4qd",
+      "published": "2026-12-02",
+      "kind": "news"
+    },
+    {
+      "id": "ghana-climate-development-2022",
+      "title": "Ghana Country Climate and Development Report",
+      "publisher": "World Bank Group",
+      "url": "https://documents1.worldbank.org/curated/en/099945110272227913/txt/P1772610ec78640c40be7e027e5c6ea517f.txt",
+      "published": "2022-10",
+      "kind": "reference"
+    },
+    {
+      "id": "ghana-ccg-history",
+      "title": "History",
+      "publisher": "Christian Council of Ghana",
+      "url": "https://www.christiancouncilofghana.org/Pages/History.php",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "ghana-presbyterian-history",
+      "title": "Presbyterian Church of Ghana",
+      "publisher": "World Council of Churches",
+      "url": "https://www.oikoumene.org/member-churches/presbyterian-church-of-ghana",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "accra-ussher-museum-2021",
+      "title": "Ghana inaugurates the rehabilitated Ussher Fort Slave Museum and Documentary Centre",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/news/2300/",
+      "published": "2021-06-23",
+      "kind": "reference"
+    },
+    {
+      "id": "accra-alajo-bids-2026",
+      "title": "Specific Procurement Notice for Improvement Works at Alajo Drains",
+      "publisher": "Ministry of Works, Housing and Water Resources",
+      "url": "https://garid-accra.com/procurement-notices/specific-procurement-notice-for-improvement-works-at-alajo-drains/",
+      "published": "2026-09-22",
+      "kind": "reference"
+    },
+    {
+      "id": "accra-odaw-project-2026",
+      "title": "Greater Accra Resilient and Integrated Development Project: Implementation Status and Results Report",
+      "publisher": "World Bank",
+      "url": "https://documents1.worldbank.org/curated/en/099012826042065272/txt/P164330-c2966ff0-9346-4751-8d06-ca36c419c6bb.txt",
+      "published": "2026-01-28",
+      "kind": "reference"
+    },
+    {
+      "id": "accra-confession-history",
+      "title": "About the Accra Confession",
+      "publisher": "World Communion of Reformed Churches",
+      "url": "https://wcrc.eu/about/accra-confession/about/",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "accra-urm-conference-2004",
+      "title": "Report of the URM Global Mission Conference",
+      "publisher": "World Council of Churches",
+      "url": "https://oikoumene.org/sites/default/files/Document/Preparatory%20Paper%20No%209.pdf",
+      "published": null,
+      "kind": "reference"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "ghana",
+      "context": {
+        "summary": "In the UN's mid-2025 estimates, Ghana has about 35.1 million people and Accra is its largest urban centre. The census figures below use an earlier reference year.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f01-r41",
+            "locator": "Total sheet, ISO3 GHA, 2025 column"
+          },
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 GHA, Accra (3336), 2025 column"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "ghana-christian-census",
+          "category": "christian",
+          "status": "reported",
+          "value": 71.3,
+          "unit": "percent",
+          "definition": "People counted in the census's broad Christian affiliation category, including Catholic, Protestant, Pentecostal/Charismatic and Other Christian.",
+          "denominator": "30,753,327 people covered by the religious-affiliation table, not everyone enumerated in the census.",
+          "geography": "Ghana (national)",
+          "scope": "place",
+          "year": 2021,
+          "sources": [
+            {
+              "sourceId": "ghana-2021-census-3c",
+              "locator": "Printed p. 58, Table 5.7, All locality types, Both Sexes, All regions, Total and Christian"
+            }
+          ],
+          "uncertainty": "The table counted 21,932,708 people in this category; 71.3% is its rounded affiliation result, not a measure of worship or attendance."
+        },
+        {
+          "id": "ghana-evangelical-census-gap",
+          "category": "evangelical",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "A national share based on a separately defined evangelical or born-again identity.",
+          "denominator": "No denominator was verified for this identity measure.",
+          "geography": "Ghana (national)",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "ghana-2021-census-3c",
+              "locator": "Printed p. 58, Table 5.7, Christian affiliation subcategories"
+            },
+            {
+              "sourceId": "ghana-pew-affiliation-2010",
+              "locator": "Diversity Within Christianity, denominational categories and Ghana row"
+            }
+          ],
+          "note": "The 2021 census table and Pew's older affiliation chapter report denominations or broad affiliations, not this separate identity measure."
+        }
+      ],
+      "items": [
+        {
+          "id": "ghana-asante-building-materials",
+          "category": "fact",
+          "title": "Asante buildings near Kumasi preserve a historic building tradition",
+          "summary": "Most of the UNESCO-listed Asante Traditional Buildings lie northeast of Kumasi. Earth and timber were among the materials used, and the original roofs were thatched. These buildings are vulnerable to weather.",
+          "prayerFocus": "Pray for the communities and craftspeople who care for these buildings.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "ghana-asante-heritage",
+              "locator": "English description and Outstanding Universal Value, Brief synthesis"
+            }
+          ]
+        },
+        {
+          "id": "ghana-november-inflation",
+          "category": "current",
+          "title": "November inflation slowed while prices rose from October",
+          "summary": "On 2 December 2026, StatsGH reported that national consumer prices in November were 5.4% higher than a year earlier, compared with a 5.5% annual rate in October. Prices rose 0.8% between the two months.",
+          "prayerFocus": "Pray for households managing rent, food and transport, and for those helping families facing rising costs.",
+          "scope": "place",
+          "eventDate": "2026-12-02",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "ghana-november-2026-cpi",
+              "locator": "Publication date and opening paragraphs, annual and monthly CPI changes"
+            }
+          ]
+        },
+        {
+          "id": "ghana-water-quality",
+          "category": "society",
+          "title": "Pollution adds to pressures on freshwater",
+          "summary": "A 2022 World Bank assessment identified limited wastewater treatment and pollution associated with illegal mining as pressures on Ghana's usable freshwater. It is a national assessment, not a current reading for an individual river.",
+          "prayerFocus": "Pray for safe drinking water and for people who restore and monitor rivers.",
+          "scope": "place",
+          "referenceYear": 2022,
+          "sources": [
+            {
+              "sourceId": "ghana-climate-development-2022",
+              "locator": "Section 1.1, p. 2, paragraph on renewable water, wastewater treatment and illegal mining"
+            }
+          ]
+        },
+        {
+          "id": "ghana-ecumenical-council-founded",
+          "category": "church",
+          "title": "Five churches formed the Christian Council of Ghana in 1929",
+          "summary": "Anglican, Methodist and Presbyterian churches were among the founders of the council, which set out to help churches work together on social concerns as well as on church unity.",
+          "prayerFocus": "Pray that churches listen to neighbours and follow through on practical commitments to care for their communities.",
+          "scope": "place",
+          "referenceYear": 1929,
+          "sources": [
+            {
+              "sourceId": "ghana-ccg-history",
+              "locator": "History, first two paragraphs: founders and founding purpose"
+            }
+          ]
+        },
+        {
+          "id": "ghana-presbyterian-history-item",
+          "category": "church",
+          "title": "Ghana's Presbyterian history drew on several traditions",
+          "summary": "The World Council of Churches traces the Presbyterian Church of Ghana to Basel Mission work begun in 1828. Christians from the West Indies helped establish the work, and the Church of Scotland provided support after Basel missionaries left in 1917.",
+          "prayerFocus": "Pray for mutual respect and shared leadership in church partnerships.",
+          "scope": "place",
+          "referenceYear": 1828,
+          "sources": [
+            {
+              "sourceId": "ghana-presbyterian-history",
+              "locator": "Opening paragraph: Basel Mission, West Indian Christians and Scottish partnership"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    {
+      "placeId": "accra",
+      "context": {
+        "summary": "The UN estimates about 5.59 million people in the Accra urban centre at mid-2025. Greater Accra Region is a separate administrative geography; its census results cannot be divided by the UN urban-centre population.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 GHA, Accra (3336), 2025 column"
+          },
+          {
+            "sourceId": "ghana-2021-census-3c",
+            "locator": "Printed p. 58, Table 5.7, Greater Accra Region heading"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "accra-christian-regional-census",
+          "category": "christian",
+          "status": "derived",
+          "value": 84.4,
+          "unit": "percent",
+          "definition": "People assigned Christian affiliation in the regional census table, regardless of denomination.",
+          "denominator": "5,437,084 people covered by the Greater Accra Region religious-affiliation table.",
+          "geography": "Greater Accra Region (regional proxy; not the UN urban centre)",
+          "scope": "place",
+          "year": 2021,
+          "sources": [
+            {
+              "sourceId": "ghana-2021-census-3c",
+              "locator": "Printed p. 58, Table 5.7, Both Sexes, Greater Accra column, Total and Christian"
+            },
+            {
+              "sourceId": "un-wup-f21-r41",
+              "locator": "Data sheet, Accra (3336), UN urban-centre entry for geographic comparison"
+            }
+          ],
+          "derivation": "100 × 4,587,515 ÷ 5,437,084, rounded to one decimal.",
+          "uncertainty": "The census region and urban-centre boundaries differ; the cited sources do not report Christian affiliation for the UN footprint."
+        },
+        {
+          "id": "accra-evangelical-unavailable",
+          "category": "evangelical",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "A separate evangelical or born-again identity measure for the Accra urban centre.",
+          "denominator": "No matching survey or population denominator was verified.",
+          "geography": "Accra (UN urban centre)",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "ghana-2021-census-3c",
+              "locator": "Printed p. 58, Table 5.7, Greater Accra Region affiliation categories"
+            },
+            {
+              "sourceId": "ghana-pew-affiliation-2010",
+              "locator": "Diversity Within Christianity, Ghana national denomination data"
+            }
+          ],
+          "note": "The census proxy uses different boundaries and categories, and Pew's historical survey reports denominations for Ghana as a whole."
+        }
+      ],
+      "items": [
+        {
+          "id": "accra-ussher-fort-museum",
+          "category": "fact",
+          "title": "Ussher Fort houses a museum and documentary centre on slavery",
+          "summary": "The fortified trading post in Accra was used to imprison enslaved people. The restored museum and documentary centre were inaugurated in June 2021.",
+          "prayerFocus": "Pray for those who preserve this history and help visitors reckon with the harm of slavery.",
+          "scope": "place",
+          "eventDate": "2021-06-08",
+          "sources": [
+            {
+              "sourceId": "accra-ussher-museum-2021",
+              "locator": "Opening three paragraphs, inauguration date and past uses"
+            }
+          ]
+        },
+        {
+          "id": "accra-alajo-drainage-bids",
+          "category": "current",
+          "title": "Ghana invited bids for drainage works in Alajo",
+          "summary": "On 22 September 2026 the works ministry issued a tender for a new covered drain and repairs to the Alajo drainage network. The notice describes proposed works, not a contract award or completed construction.",
+          "prayerFocus": "Pray for accountable decisions and timely protection for people in flood-prone neighbourhoods.",
+          "scope": "place",
+          "eventDate": "2026-09-22",
+          "sources": [
+            {
+              "sourceId": "accra-alajo-bids-2026",
+              "locator": "Issue date and §2(a)–(b), proposed scope"
+            }
+          ]
+        },
+        {
+          "id": "accra-odaw-basin-flood-risk",
+          "category": "society",
+          "title": "Odaw basin flood planning also addresses solid waste",
+          "summary": "The Greater Accra Resilient and Integrated Development Project pairs work on flood drainage with improvements to solid-waste management and basic infrastructure in parts of the Odaw basin.",
+          "prayerFocus": "Pray for durable drainage and waste services, and for residents to have a voice in their design.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "accra-odaw-project-2026",
+              "locator": "Page 1, sections 1.1 and 2, development objective and project components"
+            }
+          ]
+        },
+        {
+          "id": "accra-urm-consultation",
+          "category": "church",
+          "title": "A church mission consultation met in the Accra area in 2004",
+          "summary": "The Urban Rural Mission network met in Greater Accra as part of a consultation process intended to inform the World Council of Churches' 2005 mission conference.",
+          "prayerFocus": "Pray that churches and agencies cooperate in ways that respect the priorities of the communities they serve.",
+          "scope": "place",
+          "referenceYear": 2004,
+          "sources": [
+            {
+              "sourceId": "accra-urm-conference-2004",
+              "locator": "PDF pp. 1–2, meeting location, preparatory process and conference goals"
+            }
+          ]
+        },
+        {
+          "id": "accra-reformed-confession",
+          "category": "church",
+          "title": "Reformed churches adopted the Accra Confession in 2004",
+          "summary": "The World Alliance of Reformed Churches adopted the confession at its general council in Accra. The statement connects Christian faith with how churches respond to economic and environmental injustice.",
+          "prayerFocus": "Pray for churches to act together on the economic and environmental concerns their neighbours raise.",
+          "scope": "place",
+          "referenceYear": 2004,
+          "sources": [
+            {
+              "sourceId": "accra-confession-history",
+              "locator": "Introduction and Why does the church need the Accra Confession?"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    }
+  ]
+}

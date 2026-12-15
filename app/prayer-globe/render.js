@@ -83,7 +83,7 @@
     const links =
       type === 'country'
         ? `<p class="profile-links">Largest city: <a href="#${esc(city.id)}" data-place-link="${esc(city.id)}">${esc(city.name)}</a></p>`
-        : `<p class="profile-links">City in <a href="#${esc(country.id)}" data-place-link="${esc(country.id)}">${esc(country.name)}</a>${place.capital ? ' · Capital' : ''}</p>`;
+        : `<p class="profile-links">City in <a href="#${esc(country.id)}" data-place-link="${esc(country.id)}">${esc(country.name)}</a>${place.capital ? ' · Flagged as a capital in UN city data' : ''}</p>`;
     const id = esc(place.id);
     const section = (key, body, extraClass = '') =>
       `<section class="profile-section ${extraClass}" aria-labelledby="${id}-${key}"><h3 id="${id}-${key}">${esc(SECTION_TITLES[key])}</h3>${body}</section>`;
@@ -176,13 +176,20 @@
         const visibility = sharedSources.has(source.id) ? '' : ' class="prayer-only"';
         const licenseUrls = {
           'CC BY 3.0 IGO': 'https://creativecommons.org/licenses/by/3.0/igo/',
+          'CC BY 4.0': 'https://creativecommons.org/licenses/by/4.0/',
           'CC-BY-SA IGO 3.0': 'https://creativecommons.org/licenses/by-sa/3.0/igo/',
+          'Licence Ouverte / Open Licence 2.0': 'https://www.data.gouv.fr/pages/legal/licences/etalab-2-0',
         };
         const license = source.license
           ? ` License: <a href="${licenseUrls[source.license] || esc(source.url)}">${esc(source.license)}</a>.`
           : '';
         const id = esc(sourceDetailId(place.id, source.id));
-        return `<li${visibility}><a id="${id}" href="${esc(source.url)}">${esc(source.title)}</a>. ${esc(source.publisher)}${source.published ? ', ' + esc(model.formatDate(source.published)) : ''}.${license}</li>`;
+        const url = esc(source.url);
+        const date = source.published ? esc(model.formatDate(source.published)) : '';
+        if (source.publisher === 'Pew Research Center') {
+          return `<li${visibility}>&ldquo;${esc(source.title)}.&rdquo; Pew Research Center, Washington, D.C.${date ? ` (${date})` : ''} <a id="${id}" href="${url}">${url}</a>${license}</li>`;
+        }
+        return `<li${visibility}><a id="${id}" href="${url}">${esc(source.title)}</a>. ${esc(source.publisher)}${date ? ', ' + date : ''}.${license}</li>`;
       })
       .join('');
     const sourceLocators = usedSources
@@ -313,7 +320,7 @@ ${section(
       })
       .join('');
     const coverageNotes = data.batches.map((batch) => `<li>${esc(batch.coverage)}</li>`).join('');
-    const methods = `<p>Briefings were researched on ${esc(model.formatDate(data.batches[0].researchedOn))} from the sources cited beside each claim. Summaries are original; they are not copied reporting.</p>
+    const methods = `<p>Each briefing shows its own research and review dates and cites the sources beside each claim. Summaries are original; they are not copied reporting.</p>
 <details><summary>How places were chosen</summary><p>${esc(selection.countryRule)}</p><p>${esc(selection.cityRule)} The next country, ${esc(selection.next.unName)}, had ${esc(model.formatPeople(selection.next.population2025))} people. Exceptions: ${selection.exceptions.length ? selection.exceptions.map(esc).join('; ') : 'none'}.</p><ul>${selection.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>
 <div class="table-scroll"><table><caption>Roster (UN names, mid-2025)</caption><thead><tr><th scope="col">Rank</th><th scope="col">Country</th><th scope="col">Population</th><th scope="col">Largest city</th><th scope="col">Next-largest city</th></tr></thead><tbody>${roster}</tbody></table></div>
 <p>${selection.sources.map((s) => `<a href="${esc(s.url)}">${esc(s.title)}</a>`).join(' · ')}</p></details>
@@ -326,7 +333,7 @@ ${section(
 <html lang="en"><head>${shell.head({
       title: 'Prayer globe · Main Branch',
       description:
-        'Spin a globe of the most populous countries and their largest cities. Read sourced briefings in World overview or Christian prayer mode.',
+        'Explore the 80 most populous countries and areas and their largest cities in World overview or Christian prayer mode.',
       canonical: `https://${shell.domain}/prayer-globe/`,
     })}
 <meta name="referrer" content="no-referrer">
@@ -341,7 +348,7 @@ ${section(
     })}
 <main id="main" tabindex="-1">
 <div class="globe-heading"><h1><span class="prayer-only">Prayer globe</span><span class="overview-only">World globe</span></h1>
-<p class="intro"><span class="overview-only">Interesting facts, recent developments and key concerns for the most populous countries and their largest cities.</span><span class="prayer-only">Sourced briefings on the most populous countries and their largest cities, with church context and prayer focuses.</span></p></div>
+<p class="intro">Sourced briefings on the 80 most populous countries and areas and their largest cities.<span class="prayer-only"> Includes church context and prayer focuses.</span></p></div>
 <div class="globe-toolbar" id="globe-toolbar" hidden>
 <div class="mode-toggle" role="group" aria-label="Briefing mode"><button type="button" data-mode-choice="overview" aria-pressed="false">World overview</button><button type="button" data-mode-choice="prayer" aria-pressed="true">Christian prayer</button></div>
 <div class="search-box"><label for="place-search" class="visually-hidden">Search countries and cities</label><input id="place-search" type="search" placeholder="Search countries and cities" autocomplete="off" aria-describedby="search-status"></div>
@@ -373,7 +380,7 @@ ${section(
 <p>Places: United Nations, <a href="https://population.un.org/wup/">World Urbanization Prospects 2025</a> (CC BY 3.0 IGO), consistent with World Population Prospects 2024. Boundaries: <a href="https://www.naturalearthdata.com/">Natural Earth</a> 1:110m Admin 0 v5.1.2, public domain. Boundaries are for navigation, not a statement on disputed borders.</p>
 <div id="globe-methods"></div>
 <details><summary>Freshness and review</summary><p>Each development shows its event or report date. It is labelled recent only within ${model.RECENT_WINDOW_DAYS} days of today and then becomes dated background. Research dates never change when the site is rebuilt. A briefing older than ${model.REVIEW_DUE_DAYS} days since review is marked as due for review.</p></details>
-<details><summary>Reuse and limits</summary><p>No Operation World or Joshua Project content is used. Sources are cited for verification; citation does not imply their endorsement. World overview hides the Christian layer of church statistics and suggested focuses. The mode is part of the address so you can link directly to it.</p></details>
+<details><summary>Reuse and limits</summary><p>No Operation World or Joshua Project content is used. Sources are cited for verification; citation does not imply their endorsement. World overview hides the Christian layer of church statistics and suggested focuses. The mode is part of the address so you can link directly to it.</p><p>Pew Research Center bears no responsibility for the analyses or interpretations of the data presented here. The opinions expressed herein, including any implications for policy, are those of the author and not of Pew Research Center.</p></details>
 <p><a href="#main">Return to globe</a> · <a href="../#explore">All Main Branch explorations</a></p>
 </section>
 </main></body></html>

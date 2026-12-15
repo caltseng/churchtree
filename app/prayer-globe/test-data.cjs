@@ -5,7 +5,7 @@ const path = require('node:path');
 const model = require('./model.js');
 const globe = require('./globe.js');
 const { loadData, validate, DEVOTIONAL } = require('./data.cjs');
-const { index, renderContent } = require('./render.js');
+const { index, renderContent, renderPage } = require('./render.js');
 const { esc } = require('../shared/html-escape.js');
 
 const clone = (value) => JSON.parse(JSON.stringify(value));
@@ -44,8 +44,8 @@ test('world-110m rings do not self-intersect', () => {
 
 test('published data is complete and valid', () => {
   assert.deepEqual(validate(data), []);
-  assert.equal(data.places.countries.length, 40);
-  assert.equal(data.places.cities.length, 40);
+  assert.equal(data.places.countries.length, 80);
+  assert.equal(data.places.cities.length, 80);
   const ids = data.batches.flatMap((b) => b.profiles.map((p) => p.placeId)).sort();
   assert.deepEqual(ids, [...data.places.countries, ...data.places.cities].map((p) => p.id).sort());
 });
@@ -100,6 +100,46 @@ test('roster follows the UN ranking and links each country to its largest city',
       'CAN',
       'AGO',
       'UKR',
+      'MAR',
+      'POL',
+      'UZB',
+      'MYS',
+      'MOZ',
+      'GHA',
+      'PER',
+      'SAU',
+      'MDG',
+      'CIV',
+      'CMR',
+      'NPL',
+      'VEN',
+      'NER',
+      'AUS',
+      'PRK',
+      'SYR',
+      'MLI',
+      'BFA',
+      'LKA',
+      'TWN',
+      'MWI',
+      'ZMB',
+      'TCD',
+      'KAZ',
+      'CHL',
+      'SOM',
+      'SEN',
+      'ROU',
+      'GTM',
+      'NLD',
+      'ECU',
+      'KHM',
+      'ZWE',
+      'GIN',
+      'BEN',
+      'RWA',
+      'BDI',
+      'BOL',
+      'TUN',
     ],
   );
   // The capital is not substituted for a larger city.
@@ -109,6 +149,20 @@ test('roster follows the UN ranking and links each country to its largest city',
   assert.equal(countries[39].id, 'ukraine');
   assert.equal(cities.find((c) => c.countryId === 'italy').id, 'naples');
   assert.equal(cities.find((c) => c.countryId === 'south-africa').id, 'johannesburg');
+  const casablanca = cities.find((c) => c.countryId === 'morocco');
+  assert.equal(casablanca.id, 'casablanca');
+  assert.equal(casablanca.capital, false);
+  const laPaz = cities.find((c) => c.countryId === 'bolivia');
+  assert.equal(laPaz.id, 'la-paz');
+  assert.equal(laPaz.population2025, 2024413);
+  assert.equal(laPaz.runnerUp.population2025, 1980432);
+  assert.equal(countries.at(-1).population2025, 12348573);
+  assert.deepEqual(data.places.selection.next, {
+    rank: 81,
+    unName: 'South Sudan',
+    iso3: 'SSD',
+    population2025: 12188788,
+  });
 });
 
 test('validator rejects broken roster links, citations and measures', () => {
@@ -238,8 +292,10 @@ test('search covers countries, cities and accent-insensitive aliases', () => {
   assert.equal(model.search(places, 'Kiev')[0], 'kyiv');
   assert.equal(model.search(places, 'Napoli')[0], 'naples');
   assert.equal(model.search(places, 'Jozi')[0], 'johannesburg');
+  assert.equal(model.search(places, 'cote divoire')[0], 'cote-divoire');
+  assert.equal(model.search(places, 'Toshkent')[0], 'tashkent');
   assert.deepEqual(model.search(places, 'zzzz'), []);
-  assert.equal(model.search(places, '').length, 80);
+  assert.equal(model.search(places, '').length, 160);
 });
 
 test('URL state keeps mode and place for direct links and history', () => {
@@ -284,8 +340,8 @@ test('orthographic projection round-trips and hit-tests countries', () => {
 test('rendered release briefings keep prayer content in the prayer-only layer', () => {
   const bundle = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../.tmp/content/prayer-globe.json'), 'utf8'));
   const { profiles: html } = renderContent(bundle);
-  assert.equal((html.match(/<article class="profile"/g) || []).length, data.places.countries.length * 2);
-  const { sources } = index(data);
+  assert.equal((html.match(/<article class="profile"/g) || []).length, 160);
+  const { sources } = index(bundle);
   // Remove the prayer-only layer and check the World overview text for devotional words.
   const overview = html
     .replace(/<section class="profile-section prayer-only"[\s\S]*?<\/section>/g, '')
@@ -322,7 +378,8 @@ test('rendered release briefings keep prayer content in the prayer-only layer', 
       for (const [, target, number] of markers) {
         const source = sources.get(target.slice(`source_detail_${id}_`.length));
         assert(source, target + ' names a known source');
-        assert.deepEqual(entries[Number(number) - 1]?.slice(1), [target, esc(source.url), esc(source.title)]);
+        const linkText = source.publisher === 'Pew Research Center' ? source.url : source.title;
+        assert.deepEqual(entries[Number(number) - 1]?.slice(1), [target, esc(source.url), esc(linkText)]);
       }
       assert.match(
         profile,
@@ -339,4 +396,19 @@ test('rendered release briefings keep prayer content in the prayer-only layer', 
   }
   assert.match(html, /CC-BY-SA IGO 3\.0/, 'UNESCO reuse terms remain available in source details');
   assert.match(html, /https:\/\/creativecommons\.org\/licenses\/by-sa\/3\.0\/igo\//);
+  assert.match(html, /https:\/\/creativecommons\.org\/licenses\/by\/4\.0\/">CC BY 4\.0<\/a>/);
+  assert.match(html, /https:\/\/www\.data\.gouv\.fr\/pages\/legal\/licences\/etalab-2-0">Licence Ouverte/);
+  assert.match(
+    html,
+    /&ldquo;[^<]+\.&rdquo; Pew Research Center, Washington, D\.C\. \([^)]+\) <a id="[^"]+" href="(https:\/\/www\.pewresearch\.org\/[^"]+)">\1<\/a>/,
+  );
+});
+
+test('the initial page includes the Pew data-use disclaimer before briefings load', () => {
+  const shell = { domain: 'example.test', head: () => '', header: () => '' };
+  const html = renderPage(shell, 'graphiti');
+  assert.match(
+    html,
+    /<summary>Reuse and limits<\/summary>[^]*?<p>Pew Research Center bears no responsibility for the analyses or interpretations of the data presented here\. The opinions expressed herein, including any implications for policy, are those of the author and not of Pew Research Center\.<\/p><\/details>/,
+  );
 });

@@ -89,8 +89,8 @@ function validate(data) {
   const features = new Map(world.features.map((feature) => [feature.id, feature]));
 
   if (places.selection?.referenceYear !== 2025) fail('Roster must declare reference year 2025');
-  if (countries.length !== 40) fail(`Expected 40 countries, found ${countries.length}`);
-  if (cities.length !== 40) fail(`Expected 40 cities, found ${cities.length}`);
+  if (countries.length !== 80) fail(`Expected 80 countries and areas, found ${countries.length}`);
+  if (cities.length !== 80) fail(`Expected 80 cities, found ${cities.length}`);
   const placeIds = new Set();
   for (const place of [...countries, ...cities]) {
     if (!ID.test(place.id) || RESERVED_IDS.has(place.id)) fail('Invalid place id: ' + place.id);

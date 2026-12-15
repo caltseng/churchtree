@@ -1,0 +1,339 @@
+{
+  "researchedOn": "2026-12-14",
+  "coverage": "Mozambique and Maputo. Maputo city, Matola and releases that cover broader regions or institutions are distinguished.",
+  "sources": [
+    {
+      "id": "mozambique-island-unesco",
+      "title": "Island of Mozambique",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/599/",
+      "published": null,
+      "kind": "reference",
+      "license": "CC-BY-SA IGO 3.0"
+    },
+    {
+      "id": "mozambique-contingency-2026-27",
+      "title": "Aprovado Plano de Contingência de 39,8 mil milhões de meticais com défice de 16,4 mil milhões",
+      "publisher": "O País",
+      "url": "https://opais.co.mz/plano-de-contingencia-2026-2027-com-defice-de-164-mil-milhoes-de-meticais/",
+      "published": "2026-11-03",
+      "kind": "news"
+    },
+    {
+      "id": "mozambique-climate-development-2023",
+      "title": "Relatório Sobre Clima e Desenvolvimento de Moçambique",
+      "publisher": "World Bank",
+      "url": "https://www.worldbank.org/pt/country/mozambique/publication/mozambique-afe-country-climate-and-development-report-ccdr",
+      "published": "2023-12-01",
+      "kind": "reference"
+    },
+    {
+      "id": "mozambique-wcc-presbyterian-history",
+      "title": "Presbyterian Church of Mozambique",
+      "publisher": "World Council of Churches",
+      "url": "https://www.oikoumene.org/member-churches/presbyterian-church-of-mozambique",
+      "published": null,
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "mozambique-caia-peace-day-2026",
+      "title": "Comboni Bishop in Mozambique Calls for Rejection of Violence and Corruption to Build Peace",
+      "publisher": "ACI Africa",
+      "url": "https://www.aciafrica.org/index.php/news/24521/comboni-bishop-in-mozambique-calls-for-rejection-of-violence-and-corruption-to-build-peace",
+      "published": "2026-10-06",
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "maputo-estuary-port",
+      "title": "Port of Maputo: Mozambique's Economic Gateway",
+      "publisher": "Mozambique Expert",
+      "url": "https://www.mozambiqueexpert.com/en/mozambique-port-of-maputo/",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "maputo-matola-fuel-2026",
+      "title": "Petromoc explica escassez de combustível em Maputo com avaria de grua",
+      "publisher": "O País",
+      "url": "https://opais.co.mz/petromoc-explica-escassez-de-combustivel-em-maputo-com-avaria-de-grua/",
+      "published": "2026-12-08",
+      "kind": "news"
+    },
+    {
+      "id": "maputo-urban-project-2025",
+      "title": "Maputo Urban Transformation Project: Implementation Status and Results Report",
+      "publisher": "World Bank",
+      "url": "https://documents1.worldbank.org/curated/en/099062725152566732/txt/P171449-f864ba3f-1dcf-4f89-a9d9-0b5bc3aeb6da.txt",
+      "published": "2025-06-27",
+      "kind": "reference"
+    },
+    {
+      "id": "aacc-general-assembly-history",
+      "title": "History",
+      "publisher": "All Africa Conference of Churches",
+      "url": "https://aacc-ceta.org/index.php/en/history",
+      "published": null,
+      "kind": "church-or-ministry"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "mozambique",
+      "context": {
+        "summary": "The UN estimates about 35.6 million people in Mozambique in mid-2025. Maputo is the country's largest urban centre under the UN's settlement definition.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f01-r41",
+            "locator": "Total sheet, ISO3 MOZ, 2025 column"
+          },
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 MOZ, Maputo (116), 2025 column"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "mozambique-christian-pew-2020",
+          "category": "christian",
+          "status": "reported",
+          "value": 61.3,
+          "unit": "percent",
+          "definition": "Christian affiliation in Pew Research Center's harmonized estimate for 2020.",
+          "denominator": "About 30.78 million people of all ages in Pew's national estimate.",
+          "geography": "Mozambique (national)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "Appendix B PDF p. 13, Mozambique 2020 row, % Christian"
+            },
+            {
+              "sourceId": "pew-global-composition-method",
+              "locator": "Estimating religious composition and population counts"
+            }
+          ],
+          "uncertainty": "Rounded as published. An affiliation estimate is not an estimate of people attending worship."
+        },
+        {
+          "id": "mozambique-evangelical-comparability-gap",
+          "category": "evangelical",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "National evangelical or born-again identity using a separately stated classification.",
+          "denominator": "National population",
+          "geography": "Mozambique (national)",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "Appendix B PDF p. 13, broad religious categories in the Mozambique rows"
+            }
+          ],
+          "note": "The Pew estimate used here does not break down Christianity. This draft has not confirmed a census measure that meets the definition; it does not estimate an evangelical share from other affiliations."
+        }
+      ],
+      "items": [
+        {
+          "id": "mozambique-island-port-heritage",
+          "category": "fact",
+          "title": "The Island of Mozambique preserves a fortified trading town",
+          "summary": "The UNESCO-listed island once served as a Portuguese trading stop on the route to India. UNESCO describes historic buildings made of stone or macuti.",
+          "prayerFocus": "Pray for residents and workers caring for the island's buildings and living heritage.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "mozambique-island-unesco",
+              "locator": "English description, fortified town, former trade route and building materials"
+            }
+          ]
+        },
+        {
+          "id": "mozambique-rainy-season-plan",
+          "category": "current",
+          "title": "Government approved a rainy-season contingency plan",
+          "summary": "On 3 November 2026 O País reported that the cabinet had approved a plan for the 2026–27 rainy season. It provided for possible assistance to about 2.2 million people and had a reported funding gap when announced. The figure is for planning, not the number of people already affected or assisted.",
+          "prayerFocus": "Pray for early warnings, timely funding and help that reaches people at risk.",
+          "scope": "place",
+          "eventDate": "2026-11-03",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "mozambique-contingency-2026-27",
+              "locator": "Opening paragraphs, scope and funding; paragraph on risks and planned actions"
+            }
+          ]
+        },
+        {
+          "id": "mozambique-climate-infrastructure",
+          "category": "society",
+          "title": "Climate planning links protection of households and infrastructure",
+          "summary": "A 2023 World Bank assessment recommended investing in critical infrastructure and protecting people most exposed to weather-related losses. Its maps explain where drought may reduce agricultural incomes and where residents face flood risk; these are risk estimates, not disaster counts.",
+          "prayerFocus": "Pray for rural families facing crop loss, and for investments that protect people most exposed to droughts and floods.",
+          "scope": "place",
+          "referenceYear": 2023,
+          "sources": [
+            {
+              "sourceId": "mozambique-climate-development-2023",
+              "locator": "Figures 1 and 2, and the four priorities immediately below the figures"
+            }
+          ]
+        },
+        {
+          "id": "mozambique-presbyterian-autonomy",
+          "category": "church",
+          "title": "Mozambique's Presbyterian church received formal recognition of its autonomy in 1962",
+          "summary": "The World Council of Churches distinguishes recognition at a meeting in 1962 from the later transfer of mission stations to the church in 1970.",
+          "prayerFocus": "Pray for local churches to lead and serve their communities responsibly.",
+          "scope": "place",
+          "referenceYear": 1962,
+          "sources": [
+            {
+              "sourceId": "mozambique-wcc-presbyterian-history",
+              "locator": "Historical account of autonomy and transfer of mission stations"
+            }
+          ]
+        },
+        {
+          "id": "mozambique-caia-peace-day",
+          "category": "church",
+          "title": "A bishop used Peace Day to call for everyday reconciliation",
+          "summary": "At a public Mass on 4 October 2026, the Catholic bishop of Caia called on Christians to oppose corruption and violence and to practise reconciliation in daily life. ACI Africa reported these as the bishop's remarks, not a statement by all churches.",
+          "prayerFocus": "Pray for people who work to reconcile neighbours and uphold honesty in public life.",
+          "scope": "place",
+          "eventDate": "2026-10-04",
+          "sources": [
+            {
+              "sourceId": "mozambique-caia-peace-day-2026",
+              "locator": "Opening paragraphs and homily summary on Peace Day"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    {
+      "placeId": "maputo",
+      "context": {
+        "summary": "The UN estimates about 3.17 million residents in Maputo's urban centre in mid-2025. City projects and reports that distinguish neighbouring Matola use more specific boundaries.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 MOZ, Maputo (116), 2025 column"
+          },
+          {
+            "sourceId": "maputo-matola-fuel-2026",
+            "locator": "Opening paragraphs distinguish Maputo and Matola"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "maputo-christian-measure-gap",
+          "category": "christian",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "Christian affiliation for residents of the UN urban centre or a stated local proxy.",
+          "denominator": "Residents of a clearly identified Maputo geography",
+          "geography": "Maputo",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "Appendix B PDF p. 13, Mozambique national estimate only"
+            },
+            {
+              "sourceId": "un-wup-f21-r41",
+              "locator": "Data sheet, Maputo population for the UN footprint; no religion data"
+            }
+          ],
+          "note": "The national Pew series cannot answer the city question. The reviewed sources do not establish an affiliation count for the urban-centre footprint."
+        }
+      ],
+      "items": [
+        {
+          "id": "maputo-port-estuary",
+          "category": "fact",
+          "title": "Maputo shares a harbour with neighbouring Matola",
+          "summary": "The port complex lies on the Espírito Santo estuary in Maputo Bay. The complex includes cargo terminals in Maputo and bulk terminals in Matola, with road and rail links to inland markets.",
+          "prayerFocus": "Pray for dock and transport workers and for neighbouring communities affected by port operations.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "maputo-estuary-port",
+              "locator": "Location and Infrastructure and Capacity sections"
+            }
+          ]
+        },
+        {
+          "id": "maputo-december-fuel-queues",
+          "category": "current",
+          "title": "Fuel queues returned in Maputo and Matola in December",
+          "summary": "O País reported shortages and queues at some stations in Maputo and neighbouring Matola. Petromoc attributed reduced dispatches on 7 December 2026 to equipment problems at its Matola terminal; the port director said cargo was still arriving. Neither account establishes that normal sales had resumed everywhere.",
+          "prayerFocus": "Pray for households and drivers affected by disruptions and for reliable information while supplies recover.",
+          "scope": "place",
+          "eventDate": "2026-12-07",
+          "sources": [
+            {
+              "sourceId": "maputo-matola-fuel-2026",
+              "locator": "Opening paragraphs, Petromoc's statement and Matola port director's account"
+            }
+          ]
+        },
+        {
+          "id": "maputo-drainage-and-sanitation",
+          "category": "society",
+          "title": "Urban infrastructure work includes drainage in central Maputo",
+          "summary": "A 2025 World Bank status report described drainage maintenance, sanitation and road rehabilitation under the Maputo Urban Transformation Project. At that report date it listed major drainage construction in the Baixa district as under way, not complete.",
+          "prayerFocus": "Pray for safe works and long-term maintenance that improves conditions for the people who live nearby.",
+          "scope": "place",
+          "referenceYear": 2025,
+          "sources": [
+            {
+              "sourceId": "maputo-urban-project-2025",
+              "locator": "Pages 1–2, components and section 4.1 on Baixa drainage works"
+            }
+          ]
+        },
+        {
+          "id": "maputo-presbyterian-synod-1963",
+          "category": "church",
+          "title": "A Presbyterian synod in Maputo adopted a new church constitution in 1963",
+          "summary": "The World Council of Churches records that the meeting took place when the city was known as Lourenço Marques.",
+          "prayerFocus": "Pray for people entrusted with guiding and supporting local churches.",
+          "scope": "place",
+          "referenceYear": 1963,
+          "sources": [
+            {
+              "sourceId": "mozambique-wcc-presbyterian-history",
+              "locator": "Opening historical paragraph, synod and constitution"
+            }
+          ]
+        },
+        {
+          "id": "maputo-aacc-ninth-assembly-2008",
+          "category": "church",
+          "title": "Maputo hosted the ninth All Africa Conference of Churches assembly in 2008",
+          "summary": "The conference's institutional chronology places the Maputo assembly between its meetings in Yaoundé and Kampala.",
+          "prayerFocus": "Pray for continued cooperation among churches across Africa.",
+          "scope": "place",
+          "referenceYear": 2008,
+          "sources": [
+            {
+              "sourceId": "aacc-general-assembly-history",
+              "locator": "Chronology, eighth through tenth General Assemblies"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    }
+  ]
+}

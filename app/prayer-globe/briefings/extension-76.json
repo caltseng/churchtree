@@ -1,0 +1,324 @@
+{
+  "researchedOn": "2026-12-15",
+  "coverage": "Benin and Cotonou. The signed 2025 constitutional text establishes Porto-Novo as capital; the older version is used only for historical religious-freedom context. Council decisions are announcements, not outcomes. Church jurisdictions do not match city population boundaries.",
+  "sources": [
+    {
+      "id": "benin-unesco-abomey",
+      "title": "Royal Palaces of Abomey",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/323/",
+      "published": null,
+      "kind": "reference",
+      "license": "CC-BY-SA IGO 3.0"
+    },
+    {
+      "id": "benin-constitution-revised-2025",
+      "title": "Texte de la Constitution révisée du 17 décembre 2025 – Version finale signée",
+      "publisher": "Cour constitutionnelle du Bénin",
+      "url": "https://courconstitutionnelle.bj/en/docs-view/104",
+      "published": "2026-04-15",
+      "kind": "reference"
+    },
+    {
+      "id": "benin-council-2026-10-07",
+      "title": "Compte rendu du Conseil des Ministres du 7 octobre 2026",
+      "publisher": "Secrétariat général du Gouvernement, Bénin",
+      "url": "https://sgg.gouv.bj/cm/2026-10-07/",
+      "published": "2026-10-07",
+      "kind": "reference"
+    },
+    {
+      "id": "benin-historical-constitution-1990",
+      "title": "Constitution du 11 décembre 1990",
+      "publisher": "Republic of Benin, via WIPO Lex",
+      "url": "https://www.wipo.int/wipolex/fr/text/490646",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "benin-bnf-methodist-history-1993",
+      "title": "Histoire de l'Église protestante méthodiste du Bénin, 1843–1993",
+      "publisher": "Bibliothèque nationale de France",
+      "url": "https://catalogue.bnf.fr/ark:/12148/cb35690907v",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "cotonou-inha-reconnaissance-africaine",
+      "title": "La Reconnaissance africaine",
+      "publisher": "Institut national d’histoire de l’art, AGORHA catalogue",
+      "url": "https://agorha.inha.fr/ark:/54721/2e7220fc-8dce-4851-be8d-4e7b9ab8a988",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "cotonou-world-bank-drainage-isr-2024",
+      "title": "Benin Stormwater Management and Urban Resilience Project (P167359): Implementation Status & Results Report",
+      "publisher": "World Bank",
+      "url": "https://documents1.worldbank.org/curated/en/099112724172531434/txt/P1673591e8318c0a21a56d1f05636197ff7.txt",
+      "published": "2024-11-27",
+      "kind": "reference"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "benin",
+      "context": {
+        "summary": "The UN estimates about 14.81 million people in Benin in mid-2025. Cotonou is its largest urban centre; Porto-Novo is the constitutional capital.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f01-r41",
+            "locator": "Total sheet, ISO3 BEN, 2025 column"
+          },
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 BEN, Cotonou (1752) and Porto-Novo (2241), 2025 column"
+          },
+          {
+            "sourceId": "benin-constitution-revised-2025",
+            "locator": "Signed PDF, p. 3, Article 1"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "benin-christian-pew-2020",
+          "category": "christian",
+          "status": "reported",
+          "value": 53.2,
+          "unit": "percent",
+          "definition": "Pew's harmonized affiliation estimate across Christian denominations.",
+          "denominator": "About 13.07 million residents across ages in Pew's 2020 Benin estimate.",
+          "geography": "Benin (national)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "Appendix B, Benin 2020 row"
+            },
+            {
+              "sourceId": "pew-global-composition-method",
+              "locator": "Estimating religious composition and measuring religious identity"
+            }
+          ]
+        },
+        {
+          "id": "benin-evangelical-unavailable",
+          "category": "evangelical",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "Evangelical or born-again self-identification separate from overall Christian affiliation.",
+          "denominator": "No national sample or population denominator verified for that separate question.",
+          "geography": "Benin (national)",
+          "scope": "place",
+          "note": "Denominational descriptions do not establish national evangelical or born-again identity shares.",
+          "sources": [
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "Appendix B, Benin row and religion columns"
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "benin-royal-palaces-abomey",
+          "category": "fact",
+          "title": "At Abomey, successive kings built their own palaces",
+          "summary": "UNESCO records that all but one of the twelve kings described built within a shared enclosure, maintaining elements of the earlier buildings' layout and materials.",
+          "prayerFocus": "Pray for the people preserving Abomey's history for future generations.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "benin-unesco-abomey",
+              "locator": "English description of the royal enclosure and its exception"
+            }
+          ]
+        },
+        {
+          "id": "benin-development-zones-2026",
+          "category": "current",
+          "title": "Benin's Council of Ministers agreed to organize six development areas",
+          "summary": "The October 7 decision groups communes into six areas and sets out a phased plan for governance, project selection and deployment. The measures described were planned, not complete.",
+          "prayerFocus": "Pray that local needs are heard as regional plans are made.",
+          "scope": "place",
+          "eventDate": "2026-10-07",
+          "sources": [
+            {
+              "sourceId": "benin-council-2026-10-07",
+              "locator": "Part I-1, six areas and rollout schedule"
+            }
+          ]
+        },
+        {
+          "id": "benin-porto-novo-capital",
+          "category": "society",
+          "title": "Benin's constitution names Porto-Novo as capital",
+          "summary": "That legal designation is separate from the UN ranking that puts Cotonou first by urban-centre population.",
+          "prayerFocus": "Pray for fair public services in the capital and across the country.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "benin-constitution-revised-2025",
+              "locator": "Signed PDF, p. 3, Article 1"
+            },
+            {
+              "sourceId": "un-wup-f21-r41",
+              "locator": "Data sheet, ISO3 BEN, Cotonou and Porto-Novo, 2025 population"
+            }
+          ]
+        },
+        {
+          "id": "benin-methodist-historical-study-1993",
+          "category": "church",
+          "title": "A history of Benin's Methodist church was published in Porto-Novo in 1993",
+          "summary": "The French national library catalogue lists a study by Marguerite and Matthieu Fassinou and Joseph Adrien Djivo covering Methodist history in Benin from 1843 to 1993.",
+          "prayerFocus": "Pray for churches to serve their communities while learning from their history.",
+          "scope": "place",
+          "referenceYear": 1993,
+          "sources": [
+            {
+              "sourceId": "benin-bnf-methodist-history-1993",
+              "locator": "Notice FRBNF35690907, author, title and publication fields"
+            }
+          ]
+        },
+        {
+          "id": "benin-religious-freedom-1990-constitution",
+          "category": "church",
+          "title": "Benin's 1990 constitution set out freedom of conscience and religion",
+          "summary": "Article 23 protected freedom of religion and worship and recognized religious communities' right to administer their own affairs. This describes the historical text, not a finding about present-day enforcement.",
+          "prayerFocus": "Pray for freedom of conscience and respect among people of different faiths.",
+          "scope": "place",
+          "referenceYear": 1990,
+          "sources": [
+            {
+              "sourceId": "benin-historical-constitution-1990",
+              "locator": "Article 23, freedom of conscience and autonomy of religious communities"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    {
+      "placeId": "cotonou",
+      "context": {
+        "summary": "The UN estimates about 2.51 million residents in the Cotonou urban centre in mid-2025. This is not a municipal population figure.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 BEN, Cotonou (1752), 2025 column"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "cotonou-christian-unavailable",
+          "category": "christian",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "Christian affiliation for residents of the Cotonou urban centre.",
+          "denominator": "No matched local affiliation denominator verified.",
+          "geography": "Cotonou (UN urban centre)",
+          "scope": "place",
+          "note": "Pew's national estimate does not establish a Cotonou share.",
+          "sources": [
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "Appendix B, Benin national row"
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "cotonou-urban-ranking",
+          "category": "fact",
+          "title": "Cotonou ranks ahead of Porto-Novo by UN urban-centre population",
+          "summary": "The UN compares urban centres rather than city governments. Benin's constitutional designation of Porto-Novo is separate from that ranking.",
+          "prayerFocus": "Pray for people whose livelihoods depend on the city's markets and services.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "un-wup-f21-r41",
+              "locator": "Data sheet, ISO3 BEN, Cotonou and Porto-Novo, 2025 population"
+            },
+            {
+              "sourceId": "benin-constitution-revised-2025",
+              "locator": "Signed PDF, p. 3, Article 1"
+            }
+          ]
+        },
+        {
+          "id": "cotonou-grand-nokoue-pol-2026",
+          "category": "current",
+          "title": "The Council of Ministers approved a development area that includes Cotonou",
+          "summary": "Grand-Nokoué groups Cotonou with four other communes. The October 7 decision scheduled governance setup for October through December 2026 and left project launches for a later phase.",
+          "prayerFocus": "Pray for neighbouring communities to work together on shared needs.",
+          "scope": "place",
+          "eventDate": "2026-10-07",
+          "sources": [
+            {
+              "sourceId": "benin-council-2026-10-07",
+              "locator": "Part I-1, Council approval, Grand-Nokoué membership and phases one and four"
+            }
+          ]
+        },
+        {
+          "id": "cotonou-drainage-retention-basins",
+          "category": "society",
+          "title": "A 2024 report tracked stormwater works in selected areas of Cotonou",
+          "summary": "The World Bank reported that civil works in two project basins were complete and work in the third was underway at the time. The report did not claim citywide flood protection.",
+          "prayerFocus": "Pray for residents who face repeated flooding and for crews maintaining drains.",
+          "scope": "place",
+          "referenceYear": 2024,
+          "sources": [
+            {
+              "sourceId": "cotonou-world-bank-drainage-isr-2024",
+              "locator": "Development objective and sec. 4.1, pp. 1–2"
+            }
+          ]
+        },
+        {
+          "id": "cotonou-reconnaissance-africaine",
+          "category": "church",
+          "title": "Cotonou was home to a monthly journal on religion and history in the 1920s",
+          "summary": "France's national art history institute records that La Reconnaissance africaine was produced in Cotonou from 1925 to 1927. The catalogue lists religious education and historical studies in its subtitle.",
+          "prayerFocus": "Pray for writers and educators to help communities understand their histories.",
+          "scope": "place",
+          "referenceYear": 1925,
+          "sources": [
+            {
+              "sourceId": "cotonou-inha-reconnaissance-africaine",
+              "locator": "Titres, Lieu de création and Date de création"
+            }
+          ]
+        },
+        {
+          "id": "cotonou-methodist-historical-study-context",
+          "category": "church",
+          "title": "A published history covers 150 years of Methodism in Benin",
+          "summary": "The French national library catalogues a study that follows Methodism in Benin from 1843 to 1993. It is country context, not a local count or a description of today's churches in Cotonou.",
+          "prayerFocus": "Pray for churches to preserve their histories and serve their neighbours.",
+          "scope": "country-context",
+          "referenceYear": 1993,
+          "sources": [
+            {
+              "sourceId": "benin-bnf-methodist-history-1993",
+              "locator": "Notice FRBNF35690907, title and publication fields"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    }
+  ]
+}

@@ -1,0 +1,329 @@
+{
+  "researchedOn": "2026-12-14",
+  "coverage": "Taiwan and Taipei. The UN Country/Area entry and UN Taipei urban centre are statistical footprints. Taipei City administrative follower counts do not give a resident survey denominator.",
+  "sources": [
+    {
+      "id": "taiwan-pew-religious-diversity",
+      "title": "4 facts about religion and diversity in Taiwan",
+      "publisher": "Pew Research Center",
+      "url": "https://www.pewresearch.org/short-reads/2024/07/29/4-facts-about-religion-and-diversity-in-taiwan/",
+      "published": "2024-07-29",
+      "kind": "survey-research"
+    },
+    {
+      "id": "taiwan-pew-east-asia-topline",
+      "title": "Religion and Spirituality in East Asian Societies: Topline Questionnaire",
+      "publisher": "Pew Research Center",
+      "url": "https://www.pewresearch.org/wp-content/uploads/sites/20/2024/06/PR_2024.06.17_religion-in-east-asia_topline.pdf",
+      "published": "2024-06-17",
+      "kind": "survey-research"
+    },
+    {
+      "id": "taiwan-yushan-elevation-survey",
+      "title": "Yushan elevation survey results",
+      "publisher": "National Land Surveying and Mapping Center",
+      "url": "https://www.nlsc.gov.tw/NLSC_Content.aspx?n=1742&s=275416&sms=9680",
+      "published": "2023-01-09",
+      "kind": "reference"
+    },
+    {
+      "id": "taiwan-cna-cpi-nov-2026",
+      "title": "CPI inflation stays above 2% alert threshold for 7th straight month",
+      "publisher": "Central News Agency / Focus Taiwan",
+      "url": "https://focustaiwan.tw/business/202612080026",
+      "published": "2026-12-08",
+      "kind": "news"
+    },
+    {
+      "id": "taiwan-moj-constitution",
+      "title": "Constitution of the Republic of China",
+      "publisher": "Ministry of Justice, Laws & Regulations Database",
+      "url": "https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=A0000001",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "taipei-city-government-overview",
+      "title": "About Taipei City",
+      "publisher": "Taipei City Government",
+      "url": "https://english.gov.taipei/OpenData.aspx?SN=7CF1905D468967A3",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "taipei-city-cpi-oct-2026",
+      "title": "115 年 10 月臺北市物價變動概況",
+      "publisher": "Taipei City Government Department of Budget, Accounting and Statistics",
+      "url": "https://www-ws.gov.taipei/001/Upload/367/relfile/50480/9536883/f483c9ce-c855-4574-bf91-d4c8e465b86b.pdf",
+      "published": "2026-11-05",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "taipei-mackay-ministry-of-education-history",
+      "title": "馬偕牧師的醫療傳教",
+      "publisher": "Taiwan Ministry of Education, Reading in Taiwanese and Hakka, issue 36",
+      "url": "https://language.moe.gov.tw/readminke/%E9%9B%BB%E5%AD%90%E5%A0%B1_%E9%96%B1%E8%AE%80%E9%96%A9%E5%AE%A2036%E6%9C%9F(%E9%96%A9).pdf",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "taiwan-presbyterian-archives-ncl-2020",
+      "title": "Introduction to the Archives of the Presbyterian Church in Taiwan",
+      "publisher": "Center for Chinese Studies, National Central Library",
+      "url": "https://ccsndb.ncl.edu.tw/nclccs/pdf/02_039_004_03_01.pdf",
+      "published": "2020",
+      "kind": "reference"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "taiwan",
+      "context": {
+        "summary": "The UN estimates about 23.11 million residents in its mid-2025 Taiwan entry and lists Taipei as the largest urban centre for that entry. This profile follows that statistical grouping.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f01-r41",
+            "locator": "Total sheet, ISO3 TWN, 2025 column and entry footnote 8"
+          },
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 TWN, Taipei (12128) and Taichung (12126), 2025 column"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "taiwan-christian-pew-2023",
+          "category": "christian",
+          "status": "reported",
+          "value": 7,
+          "unit": "percent",
+          "definition": "Share identifying as Christian in the Taiwan topline for a Pew Research Center telephone survey conducted in 2023.",
+          "denominator": "Adults in the Taiwan survey topline, based on a sample of 2,277 adults; not the population of all ages.",
+          "geography": "Taiwan (survey-wide)",
+          "scope": "place",
+          "year": 2023,
+          "sources": [
+            {
+              "sourceId": "taiwan-pew-east-asia-topline",
+              "locator": "PDF p. 6, QCURREL, Taiwan total row, Christian column"
+            }
+          ]
+        },
+        {
+          "id": "taiwan-born-again-or-evangelical-pew-2023",
+          "category": "evangelical",
+          "status": "reported",
+          "value": 8,
+          "unit": "percent",
+          "definition": "Share answering yes to a combined question on describing oneself as a born-again or evangelical Christian.",
+          "denominator": "Adults identifying as Christian in the Taiwan survey; the published Taiwan Christian subgroup had 162 respondents.",
+          "geography": "Taiwan (adult Christian survey subgroup)",
+          "scope": "place",
+          "year": 2023,
+          "sources": [
+            {
+              "sourceId": "taiwan-pew-east-asia-topline",
+              "locator": "PDF p. 9, QBORN, Taiwan Christian row, Yes column"
+            }
+          ],
+          "note": "Small survey subgroup; not a share of all adults. The question combines born-again and evangelical self-description rather than measuring them separately."
+        }
+      ],
+      "items": [
+        {
+          "id": "taiwan-yushan-main-peak",
+          "category": "fact",
+          "title": "Yushan rises to about 3,952 metres",
+          "summary": "Taiwan's land surveying agency measured the elevation of Yushan, also known as Jade Mountain, at 3,952.433 metres in October 2022 and reported the result the following January.",
+          "prayerFocus": "Pray for people who look after mountain habitats and for visitors to travel safely.",
+          "scope": "place",
+          "referenceYear": 2022,
+          "sources": [
+            {
+              "sourceId": "taiwan-yushan-elevation-survey",
+              "locator": "Publication date and first paragraph, 2022 fieldwork and measured elevation"
+            }
+          ]
+        },
+        {
+          "id": "taiwan-nov-2026-inflation",
+          "category": "current",
+          "title": "Consumer prices were 2.53% higher than a year earlier in November",
+          "summary": "On 8 December 2026, Central News Agency reported the statistics agency’s November consumer price reading of 2.53% annual inflation, compared with 2.35% in October.",
+          "prayerFocus": "Pray for people managing the cost of everyday essentials.",
+          "scope": "place",
+          "eventDate": "2026-12-08",
+          "sources": [
+            {
+              "sourceId": "taiwan-cna-cpi-nov-2026",
+              "locator": "Dateline and second paragraph, annual consumer price index change"
+            }
+          ]
+        },
+        {
+          "id": "taiwan-adult-religious-identities",
+          "category": "society",
+          "title": "A survey found several similarly sized religious identities",
+          "summary": "In Pew’s 2023 survey, roughly a quarter of Taiwan’s adults each identified as Buddhist, Daoist or religiously unaffiliated. The figures describe how respondents identified, not which practices they took part in.",
+          "prayerFocus": "Pray for neighbours of different beliefs to listen to each other and live together peacefully.",
+          "scope": "place",
+          "referenceYear": 2023,
+          "sources": [
+            {
+              "sourceId": "taiwan-pew-religious-diversity",
+              "locator": "First finding and methods box, leading identification categories"
+            }
+          ]
+        },
+        {
+          "id": "taiwan-presbyterian-assembly-1951",
+          "category": "church",
+          "title": "The Presbyterian Church in Taiwan established its General Assembly in 1951",
+          "summary": "A 2020 article by the denomination's archivist dates the founding of its General Assembly to 1951. That date is about one church's governance, not all Christians in Taiwan.",
+          "prayerFocus": "Pray for churches across different regions to share what they learn and support one another.",
+          "scope": "place",
+          "referenceYear": 1951,
+          "sources": [
+            {
+              "sourceId": "taiwan-presbyterian-archives-ncl-2020",
+              "locator": "Printed p. 27 (PDF p. 1), §1, 1951 General Assembly"
+            }
+          ]
+        },
+        {
+          "id": "taiwan-constitutional-religious-freedom",
+          "category": "church",
+          "title": "Taiwan's published constitutional text protects religious belief",
+          "summary": "Articles 7 and 13 provide for equality before the law regardless of religion and protect freedom of religious belief. These are legal principles, not measures of affiliation or current practice.",
+          "prayerFocus": "Pray for respect and equal treatment for neighbours of every faith.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "taiwan-moj-constitution",
+              "locator": "Chapter II, Articles 7 and 13"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    {
+      "placeId": "taipei",
+      "context": {
+        "summary": "The UN estimates about 9.14 million residents in the Taipei urban centre in mid-2025. The Taipei City government describes a municipality with different boundaries from that urban centre.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 TWN, Taipei (12128), 2025 column"
+          },
+          {
+            "sourceId": "taipei-city-government-overview",
+            "locator": "RSS item About Taipei City, municipal district coverage"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "taipei-christian-measure-gap",
+          "category": "christian",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "Christian affiliation measured for the Taipei urban centre or a clearly bounded local proxy.",
+          "denominator": "Residents in a local census or adults represented by a local survey with a stated age base.",
+          "geography": "Taipei urban centre",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "taiwan-pew-religious-diversity",
+              "locator": "Survey methods box and Taiwan-wide results"
+            }
+          ],
+          "note": "The cited Pew results are for Taiwan as a whole; they do not supply a Taipei urban-centre estimate."
+        }
+      ],
+      "items": [
+        {
+          "id": "taipei-basin-and-river",
+          "category": "fact",
+          "title": "Taipei City sits in a basin beside the Tamsui River",
+          "summary": "Taipei’s municipal government describes hills and mountains to the north, east and south of Taipei City, with the Tamsui River along its western side.",
+          "prayerFocus": "Pray for people who care for the city’s rivers, wetlands and hillside areas.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "taipei-city-government-overview",
+              "locator": "RSS item Visitors_Top, first paragraph on terrain"
+            }
+          ]
+        },
+        {
+          "id": "taipei-city-oct-2026-inflation",
+          "category": "current",
+          "title": "Taipei City’s October consumer prices rose 2.23% year over year",
+          "summary": "The municipal statistics office released its October 2026 figures on 5 November. Its Taipei City consumer price index was 2.23% higher than a year earlier; it does not cover the full UN urban centre.",
+          "prayerFocus": "Pray for neighbours to support people facing higher living costs.",
+          "scope": "place",
+          "eventDate": "2026-11-05",
+          "sources": [
+            {
+              "sourceId": "taipei-city-cpi-oct-2026",
+              "locator": "PDF p. 1, release date and headline annual change"
+            }
+          ]
+        },
+        {
+          "id": "taipei-twelve-municipal-districts",
+          "category": "society",
+          "title": "Taipei City has 12 municipal districts",
+          "summary": "Taipei’s city government divides the municipality into 12 administrative districts. This is a municipal structure, not a division of the full UN urban footprint.",
+          "prayerFocus": "Pray for public services to respond to residents’ needs in every district.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "taipei-city-government-overview",
+              "locator": "RSS item About Taipei City, first paragraph on municipal districts"
+            }
+          ]
+        },
+        {
+          "id": "taipei-mackay-hospital-funding-1911",
+          "category": "church",
+          "title": "A medical mission's Taipei hospital received funding in 1911",
+          "summary": "An Education Ministry reading text traces Mackay Memorial Hospital to earlier medical work in Tamsui. It records that the Canadian church allocated funds in 1911 for a hospital in Taipei.",
+          "prayerFocus": "Pray for healthcare workers and for patients to receive compassionate care.",
+          "scope": "place",
+          "referenceYear": 1911,
+          "sources": [
+            {
+              "sourceId": "taipei-mackay-ministry-of-education-history",
+              "locator": "PDF p. 1, final historical paragraph before the vocabulary section"
+            }
+          ]
+        },
+        {
+          "id": "taipei-presbyterian-minutes-archive",
+          "category": "church",
+          "title": "A Presbyterian archive preserves meeting records from Taipei",
+          "summary": "An overview of the church archive lists Taipei among the regional bodies whose meeting minutes it preserves. This describes historical records, not the size or present-day membership of the church in Taipei.",
+          "prayerFocus": "Pray for people caring for archives and sharing the history of local churches.",
+          "scope": "place",
+          "referenceYear": 2020,
+          "sources": [
+            {
+              "sourceId": "taiwan-presbyterian-archives-ncl-2020",
+              "locator": "Printed p. 30 (PDF p. 4), §6, entry 5 on regional meeting minutes"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    }
+  ]
+}

@@ -1,0 +1,355 @@
+{
+  "researchedOn": "2026-12-14",
+  "coverage": "Venezuela and Caracas. National prices, the regional migration response and the city’s local evidence have separate scopes.",
+  "sources": [
+    {
+      "id": "venezuela-canaima-unesco",
+      "title": "Canaima National Park",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/701/",
+      "published": null,
+      "kind": "reference",
+      "license": "CC-BY-SA IGO 3.0"
+    },
+    {
+      "id": "venezuela-bcv-cpi-2026-11",
+      "title": "La inflación en noviembre alcanza su mínimo en los últimos 26 meses",
+      "publisher": "Banco Central de Venezuela",
+      "url": "https://www.bcv.org.ve/notas-de-prensa/la-inflacion-en-noviembre-alcanza-su-minimo-en-los-ultimos-26-meses",
+      "published": "2026-12-01",
+      "kind": "official-statistics"
+    },
+    {
+      "id": "venezuela-r4v-plan-2026",
+      "title": "Regional Refugee and Migrant Response Plan 2026",
+      "publisher": "Regional Inter-Agency Coordination Platform for Refugees and Migrants from Venezuela",
+      "url": "https://rmrp.r4v.info/",
+      "published": null,
+      "kind": "reference"
+    },
+    {
+      "id": "venezuela-pew-latam-affiliation-2014",
+      "title": "Religion in Latin America",
+      "publisher": "Pew Research Center",
+      "url": "https://www.pewresearch.org/religion/2014/11/13/religion-in-latin-america/",
+      "published": "2014-11-13",
+      "kind": "survey-research"
+    },
+    {
+      "id": "venezuela-cev-pastoral-exhortation-2026",
+      "title": "Episcopado Venezolano presenta Exhortación Pastoral",
+      "publisher": "Conferencia Episcopal Venezolana",
+      "url": "https://conferenciaepiscopalvenezolana.com/episcopado-venezolano-presenta-exhortacion-pastoral-senor-en-tu-luz-vemos-la-luz-sal-36-10/",
+      "published": "2026-10-23",
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "caracas-ucab-anniversary-2026",
+      "title": "Rector Arturo Peraza y el 73 aniversario de la universidad",
+      "publisher": "Comunicaciones UCAB / El Ucabista",
+      "url": "https://elucabista.com/2026/10/23/rector-arturo-peraza-y-el-73-aniversario-de-la-universidad-la-ucab-no-tiene-sentido-si-no-responde-a-la-gente/",
+      "published": "2026-10-23",
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "venezuela-evangelical-council-history",
+      "title": "Nosotros: Nuestra Historia",
+      "publisher": "Consejo Evangélico de Venezuela",
+      "url": "https://consejoevangelicove.org/nosotros/",
+      "published": null,
+      "kind": "church-or-ministry"
+    },
+    {
+      "id": "caracas-university-city-unesco",
+      "title": "Ciudad Universitaria de Caracas",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/986/",
+      "published": null,
+      "kind": "reference",
+      "license": "CC-BY-SA IGO 3.0"
+    },
+    {
+      "id": "caracas-avn-metro-protocols-2026",
+      "title": "Metro de Caracas activa protocolos de seguridad ante incidencias eléctricas",
+      "publisher": "Agencia Venezolana de Noticias",
+      "url": "https://avn.info.ve/metro-de-caracas-activa-protocolos-de-seguridad-ante-incidencias-electricas/",
+      "published": "2026-12-06",
+      "kind": "news"
+    },
+    {
+      "id": "caracas-free-cultural-agenda-2026",
+      "title": "Caracas se llena de cultura y Navidad con 19 eventos gratuitos",
+      "publisher": "Cuatro F",
+      "url": "https://cuatrof.net/actualidad/eventos-gratis-caracas-conciertos-cine/",
+      "published": "2026-12-10",
+      "kind": "news"
+    },
+    {
+      "id": "caracas-libertador-christmas-masses-2026",
+      "title": "Misas de Aguinaldo 2026 en Caracas: cronograma completo",
+      "publisher": "Diario 2001",
+      "url": "https://2001online.com/comunidad/misas-de-aguinaldo-2026-en-caracas-cronograma-completo-horarios-e-iglesias-del-16-al-24-de-diciembre-20261210151000",
+      "published": "2026-12-10",
+      "kind": "news"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "venezuela",
+      "context": {
+        "summary": "The UN estimates about 28.52 million residents in Venezuela in mid-2025. Caracas ranks above Maracaibo under the UN's urban-centre definition.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f01-r41",
+            "locator": "Total sheet, ISO3 VEN, 2025 column"
+          },
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 VEN, Caracas (3791) and Maracaibo, 2025 column"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "venezuela-christian-pew-2020",
+          "category": "christian",
+          "status": "reported",
+          "value": 88.1,
+          "unit": "percent",
+          "definition": "Christian affiliation in Pew Research Center's harmonized estimate for 2020.",
+          "denominator": "About 28.44 million people of all ages in Pew's national estimate.",
+          "geography": "Venezuela (national)",
+          "scope": "place",
+          "year": 2020,
+          "sources": [
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "Appendix B PDF p. 21, Venezuela 2020 row, % Christian"
+            },
+            {
+              "sourceId": "pew-global-composition-method",
+              "locator": "Estimating religious composition and population counts"
+            }
+          ]
+        },
+        {
+          "id": "venezuela-evangelical-measure-gap",
+          "category": "evangelical",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "A separately defined evangelical or born-again affiliation or identity measure.",
+          "denominator": "A national population with a stated age base.",
+          "geography": "Venezuela (national)",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "Appendix B PDF p. 21, Venezuela and broad affiliation columns"
+            },
+            {
+              "sourceId": "venezuela-pew-latam-affiliation-2014",
+              "locator": "Religious Affiliations and About the Survey"
+            }
+          ],
+          "note": "The Pew estimate groups Christian affiliations, and the 2014 regional survey's headline affiliation category is Protestant. Neither headline measure is a separately defined evangelical or born-again share."
+        }
+      ],
+      "items": [
+        {
+          "id": "venezuela-canaima-table-mountains",
+          "category": "fact",
+          "title": "Table mountains dominate Canaima National Park",
+          "summary": "UNESCO estimates that flat-topped mountains known as tepuis cover about 65% of Canaima National Park. Waterfalls drop from the cliffs of this southeastern Venezuelan landscape.",
+          "prayerFocus": "Pray for people caring for the park and for the communities connected to it.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "venezuela-canaima-unesco",
+              "locator": "English description, tepui coverage and waterfalls"
+            }
+          ]
+        },
+        {
+          "id": "venezuela-november-consumer-prices",
+          "category": "current",
+          "title": "National consumer prices rose 3.7% in November",
+          "summary": "On 1 December 2026 the central bank reported a 3.7% rise from October in the national consumer price index. The figure is the change for one month, not annual inflation.",
+          "prayerFocus": "Pray for households under financial pressure and for honest decisions that help preserve access to essentials.",
+          "scope": "place",
+          "eventDate": "2026-12-01",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "venezuela-bcv-cpi-2026-11",
+              "locator": "Dateline and opening paragraph, national index and monthly change"
+            }
+          ]
+        },
+        {
+          "id": "venezuela-regional-migration-plan-2026",
+          "category": "society",
+          "title": "A regional plan aims to support people displaced across borders",
+          "summary": "The 2026 R4V plan covers 17 countries in Latin America and the Caribbean. It addresses needs among Venezuelan refugees and migrants, people in transit from other countries and host communities. Its planned reach is not a count of people already helped.",
+          "prayerFocus": "Pray for safety and stability for people rebuilding lives away from home, and for communities welcoming them.",
+          "scope": "place",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "venezuela-r4v-plan-2026",
+              "locator": "Opening three paragraphs and What's the RMRP?"
+            }
+          ]
+        },
+        {
+          "id": "venezuela-bishops-education-appeal",
+          "category": "church",
+          "title": "The bishops' conference drew attention to problems in education and health",
+          "summary": "At the close of its October 2026 plenary, the Catholic bishops' conference presented a statement on national concerns. It drew attention to problems in education and health and called for stronger charitable support through Cáritas.",
+          "prayerFocus": "Pray for teachers, health workers and people who depend on the services they provide.",
+          "scope": "place",
+          "eventDate": "2026-10-23",
+          "sources": [
+            {
+              "sourceId": "venezuela-cev-pastoral-exhortation-2026",
+              "locator": "Opening, Emergencia educativa y de salud, and Propuestas y líneas de acción pastoral"
+            }
+          ]
+        },
+        {
+          "id": "venezuela-evangelical-council-formation",
+          "category": "church",
+          "title": "Venezuela's Evangelical Council held its founding assembly in 1972",
+          "summary": "The council's history says delegates from several churches and organisations met in March 1972 to adopt its statutes. The council was legally established the following year. This is an institutional milestone, not an estimate of evangelical affiliation.",
+          "prayerFocus": "Pray for churches to work together in serving their neighbours.",
+          "scope": "place",
+          "eventDate": "1972-03-18",
+          "sources": [
+            {
+              "sourceId": "venezuela-evangelical-council-history",
+              "locator": "Nuestra Historia, second and third paragraphs: founding assembly and legal establishment"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    },
+    {
+      "placeId": "caracas",
+      "context": {
+        "summary": "The UN estimates about 2.58 million residents in the Caracas urban centre in mid-2025. The UN footprint is not the same as a municipality or transit service area.",
+        "sources": [
+          {
+            "sourceId": "un-wup-f21-r41",
+            "locator": "Data sheet, ISO3 VEN, Caracas (3791), 2025 column"
+          }
+        ]
+      },
+      "recent": {
+        "status": "found"
+      },
+      "measures": [
+        {
+          "id": "caracas-christian-measure-gap",
+          "category": "christian",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "Christian affiliation for residents in a stated Caracas geography.",
+          "denominator": "Residents in the urban centre or a defined local proxy.",
+          "geography": "Caracas",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "pew-global-composition-2020",
+              "locator": "Appendix B PDF p. 21, Venezuela national rows"
+            },
+            {
+              "sourceId": "venezuela-pew-latam-affiliation-2014",
+              "locator": "About the Survey, national reporting"
+            }
+          ],
+          "note": "These sources report national figures, not a share for the UN urban centre or a stated Caracas proxy."
+        }
+      ],
+      "items": [
+        {
+          "id": "caracas-villanueva-university-campus",
+          "category": "fact",
+          "title": "Caracas's university campus combines modern architecture and art",
+          "summary": "The UNESCO-listed Ciudad Universitaria was designed by Carlos Raúl Villanueva. It includes an auditorium with works by Alexander Calder as well as an Olympic stadium.",
+          "prayerFocus": "Pray for students and for the people who care for the city's public buildings and artworks.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "caracas-university-city-unesco",
+              "locator": "English description, campus design and examples including the Aula Magna and stadium"
+            }
+          ]
+        },
+        {
+          "id": "caracas-metro-december-safety-response",
+          "category": "current",
+          "title": "Caracas Metro reported disruptions affecting trains at two stations",
+          "summary": "On 6 December 2026 the metro operator said electrical disturbances had affected trains at two stations on successive days. It reported evacuating those trains as a precaution and taking them for inspection.",
+          "prayerFocus": "Pray for safe, dependable journeys and for the workers who keep the metro running.",
+          "scope": "place",
+          "eventDate": "2026-12-06",
+          "sources": [
+            {
+              "sourceId": "caracas-avn-metro-protocols-2026",
+              "locator": "Operator communiqué reproduced by AVN, dated 6 December, affected trains and inspection"
+            }
+          ]
+        },
+        {
+          "id": "caracas-december-culture-programme",
+          "category": "society",
+          "title": "December listings advertised film and music in Caracas",
+          "summary": "A December 2026 cultural listing advertised an outdoor screening and a free museum concert. The listing does not establish that either event took place.",
+          "prayerFocus": "Pray for safe, accessible places where residents can gather and take part in the arts.",
+          "scope": "place",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "caracas-free-cultural-agenda-2026",
+              "locator": "10 and 11 December schedules, outdoor film screening and Museum of Fine Arts concert"
+            }
+          ]
+        },
+        {
+          "id": "caracas-catholic-university-anniversary",
+          "category": "church",
+          "title": "A Catholic university marked 73 years since its founding",
+          "summary": "Ahead of its October 2026 anniversary, Universidad Católica Andrés Bello recalled that Jesuits opened its first campus in Caracas in 1953. Its rector spoke about how the university could serve the public.",
+          "prayerFocus": "Pray for students and educators who want their work to serve their neighbours.",
+          "scope": "place",
+          "eventDate": "2026-10-21",
+          "sources": [
+            {
+              "sourceId": "caracas-ucab-anniversary-2026",
+              "locator": "Opening and UCAB: 73 años de historia y varias etapas"
+            }
+          ]
+        },
+        {
+          "id": "caracas-libertador-christmas-programme",
+          "category": "church",
+          "title": "Libertador announced a series of Christmas services",
+          "summary": "On 10 December 2026, Diario 2001 reported an upcoming series of Christmas services in Libertador municipality. The announcement concerned one municipality and was not a report of services already held.",
+          "prayerFocus": "Pray for congregations welcoming neighbours during Christmas and for people who find the season lonely.",
+          "scope": "place",
+          "eventDate": "2026-12-10",
+          "sources": [
+            {
+              "sourceId": "caracas-libertador-christmas-masses-2026",
+              "locator": "Lead, announcement and municipal scope"
+            }
+          ]
+        }
+      ],
+      "reviewedOn": "2026-12-15"
+    }
+  ]
+}
