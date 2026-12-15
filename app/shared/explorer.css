@@ -188,6 +188,12 @@ main {
 .graph-stage #graph.graphiti-host .graphiti-timeline:not(.gt3d) {
   --gt-height: max(9rem, calc(100cqh - 2.5rem));
 }
+#graph.graphiti-host .graphiti-timeline > button:first-child {
+  min-height: 44px;
+}
+.graph-stage #graph.graphiti-host .graphiti-timeline:has(.gt-calendar) {
+  --gt-height: max(9rem, calc(100cqh - 5.5rem));
+}
 
 aside {
   overflow: auto;
