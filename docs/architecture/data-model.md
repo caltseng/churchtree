@@ -37,7 +37,7 @@ record is not proof of complete history.
 
 The [presentation layer](../../history/denominations/presentation.json) supplies
 editorial display copy to the Church History calendar without changing
-historical records. It follows the [Graphiti timeline design contract](https://github.com/caltseng/graphiti/blob/89e060e8626548d40bd47c8e8f70024fcf284da8/docs/design/timeline-zoom-design.md#presentation-data-the-data-gaps).
+historical records. It follows the [Graphiti timeline design contract](https://github.com/caltseng/graphiti/blob/38acf6fac32c69d0837dfb1aa0ac2b8621262052/docs/design/timeline-zoom-design.md#presentation-data-the-data-gaps).
 The site build publishes it with the compact graph. Original records and
 citations still come from the matching content service when opened.
 
@@ -48,6 +48,7 @@ citations still come from the matching content service when opened.
 | Curated group `{ title, members }` | Map each existing [curated cluster](../../app/church-history/graph-groups.js)'s `name` to `title` and reuse its member IDs exactly. These editorial groupings do not imply shared ancestry or create new bodies. |
 | Headline relationship `{ name }` | Optional `relationships[edge.id].name` selects an overview landmark from the cited relationship. When several edges represent one union, only one is named at overview; the detailed view should still show every original participant. |
 | Context period `{ label, start, end }` | The period's `sourceNodeId` identifies the cited node whose start and end years bound it. These are editorial selections of recorded spans, not dates for broader movements; omit spans with an unknown endpoint. |
+| Event `{ id, label, placement, source }` | The build publishes every curated [`events.json`](../../history/denominations/sets/methodist-us/events.json) record with its original year. `eventLabels[event.id]` replaces an insider-initial name with everyday names; otherwise the record's `name` is used. `source` credits each cited source's title and URL. Related edges' endpoints and `related_node_ids` scope an event to a filtered view; events without either appear only when no tradition or ancestry filter is active. |
 
 Do not interpret the year suffix of an edge ID as a date. Separatist dissent,
 Scandinavian Lutheran influence, and the later Pentecostal influence on the

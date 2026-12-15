@@ -250,7 +250,7 @@ const fixtureRelease = JSON.parse(fs.readFileSync(path.join(fixtures, '.tmp', 'c
 assertCompactBundle(path.join(fixtures, 'dist/data/data.js'), 'CHURCHTREE_DATA', {
   ...fixtureRelease.graph,
   release: fixtureRelease.release,
-  presentation: fixturePresentation,
+  presentation: { ...fixturePresentation, events: [] },
   events: [],
   sources: [],
   citations: [],

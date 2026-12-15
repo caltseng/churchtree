@@ -3,8 +3,9 @@ const path = require('node:path');
 const { stripTypeScriptTypes } = require('node:module');
 
 const pieRevision = 'dba27eb4aa4ec7f560497b5330164cb2cbddeec9';
-// Integrated timeline levels, named overview, cards, groups, routes and previews.
-const timelineRevision = '89e060e8626548d40bd47c8e8f70024fcf284da8';
+// Integrated timeline levels: overview, phone overview, cards, groups, routes, previews, months and events,
+// vertical columns, selected story and level transitions.
+const timelineRevision = '38acf6fac32c69d0837dfb1aa0ac2b8621262052';
 const globeRevision = 'b5a6d0db01ef2724174ed31f39199b9ba2c8732f';
 const globeDirectory = `shared/graphiti/prayer-globe/${globeRevision}`;
 const comparisonRevision = '03968a84329ed180de36ada549bd15e91d474c23';
@@ -28,6 +29,7 @@ const files = [
     'src/timeline-key.ts',
     'src/timeline-level.ts',
     'src/timeline-months.ts',
+    'src/timeline-motion.ts',
     'src/timeline-overview.ts',
     'src/timeline-phone-overview.ts',
     'src/timeline-plot.ts',

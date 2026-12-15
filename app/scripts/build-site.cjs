@@ -61,6 +61,41 @@ const presentation = readJSON(path.join(repo, 'history/denominations/presentatio
 for (const { id, confidence } of data.edges) {
   if (confidence === 'low') presentation.relationships[id].unverified = true;
 }
+// Curated, cited events feed the months-level event lane; labels use everyday names.
+{
+  const sources = new Map(data.sources.map((source) => [source.id, source]));
+  const citations = new Map(data.citations.map((citation) => [citation.id, citation]));
+  const edgeEnds = new Map(data.edges.map((edge) => [edge.id, [edge.from_id, edge.to_id]]));
+  const eventLabels = presentation.eventLabels || {};
+  delete presentation.eventLabels;
+  presentation.events = data.events
+    .filter((event) => Number.isInteger(event.year))
+    .map((event) => {
+      const credits = [
+        ...new Set(
+          (event.citations || []).map((id) => {
+            const source = sources.get(citations.get(id)?.source_id);
+            if (!source) throw new Error(`Event ${event.id} cites missing evidence ${id}`);
+            return source.url ? `${source.title} (${source.url})` : source.title;
+          }),
+        ),
+      ];
+      if (!credits.length) throw new Error(`Event ${event.id} has no source`);
+      return {
+        id: event.id,
+        label: eventLabels[event.id] || event.name,
+        year: event.year,
+        source: credits.join('; '),
+        nodeIds: [
+          ...new Set([
+            ...(event.related_node_ids || []),
+            ...(event.related_edge_ids || []).flatMap((id) => edgeEnds.get(id) || []),
+          ]),
+        ],
+      };
+    })
+    .sort((a, b) => a.year - b.year || a.id.localeCompare(b.id));
+}
 const bundle =
   '// Generated from local JSON sources. Do not edit by hand.\nwindow.CHURCHTREE_DATA = ' +
   JSON.stringify({ ...release.graph, release: release.release, presentation, events: [], sources: [], citations: [] }) +

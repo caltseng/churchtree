@@ -70,9 +70,12 @@ async function assertNamedCalendar(host, touch) {
     mark && viewport && mark.x >= viewport.x && mark.x + mark.width <= viewport.x + viewport.width,
     'The first schism marker fits inside the calendar viewport',
   );
-  for (const name of ['Baptist and Separatist beginnings', 'American Baptist churches']) {
-    const group = labels.locator('.gt-group-label').filter({ hasText: name }).first();
-    assert.match(await group.textContent(), /\b\d{4}\b/, `${name} shows the date extent`);
+  // Which sets group at fit depends on font metrics, so check the naming contract rather than specific sets.
+  const curated = await host.evaluate(() => window.CHURCHTREE_GROUPS.map(({ name, members }) => ({ name, members })));
+  const groups = labels.locator('.gt-group-label');
+  assert((await groups.count()) >= 2, 'The fitted calendar names its groups');
+  for (const group of await groups.all()) {
+    assert.match(await group.textContent(), /\d{4}/, 'Each group shows its date extent');
     assert.match(await group.getAttribute('aria-label'), /\b\d+ entries\b.*\b\d{4}\b/);
   }
 
@@ -96,21 +99,28 @@ async function assertNamedCalendar(host, touch) {
   assert.deepEqual(clipped, [], 'Calendar labels fit inside their controls');
   assert.deepEqual(overlaps, [], 'Calendar labels leave each other visible');
 
-  const era = labels.getByRole('button', { name: /^Group: Baptist and Separatist beginnings\./ }).first();
+  const eraNames = await labels
+    .getByRole('button', { name: /^Group: / })
+    .evaluateAll((buttons) => buttons.map((button) => button.getAttribute('aria-label')));
+  const eraName = eraNames.find((name) => curated.some((group) => name.startsWith(`Group: ${group.name}.`)));
+  assert(eraName, 'At least one fitted group uses a curated title');
+  const { name: title, members } = curated.find((group) => eraName.startsWith(`Group: ${group.name}.`));
+  const count = Number(eraName.match(/\b(\d+) entries\b/)[1]);
+  const era = labels.getByRole('button', { name: eraName, exact: true }).first();
   await era.scrollIntoViewIfNeeded();
   if (touch) await era.tap();
   else await era.focus();
-  const preview = host.getByRole('region', { name: 'Timeline preview: Baptist and Separatist beginnings' });
+  const preview = host.getByRole('region', { name: `Timeline preview: ${title}` });
   await preview.waitFor();
-  assert.deepEqual(
-    (
-      await preview.locator('li button').evaluateAll((buttons) => buttons.map((b) => JSON.parse(b.dataset.gtAction)[1]))
-    ).sort(),
-    ['baptist-movement', 'early-baptist-amsterdam', 'english-separatists'],
-    'The preview lists precisely the source group members',
+  const previewed = await preview
+    .locator('li button')
+    .evaluateAll((buttons) => buttons.map((b) => JSON.parse(b.dataset.gtAction)[1]));
+  assert.equal(previewed.length, count, 'The preview lists exactly the counted group members');
+  assert(
+    previewed.every((id) => members.includes(id)),
+    `The preview lists only members of ${title}`,
   );
-  assert.match(await preview.locator('header').textContent(), /3 entries.*1606.*1609/);
-  for (const date of await preview.locator('li small').allTextContents()) assert.match(date, /\b160[69]\b/);
+  assert.match(await preview.locator('header').textContent(), new RegExp(`${count} entries`));
   if (touch) await preview.getByRole('button', { name: 'Close preview' }).tap();
   else {
     await era.press('Tab');
@@ -194,6 +204,11 @@ async function testGraphiti({ browser, base }) {
     await page.keyboard.press('Tab');
     assert(await zoomIn.evaluate((button) => button === document.activeElement), 'Zoom controls retain tab order');
     if (width === 360) {
+      // An explicit Horizontal choice survives zooming into phone detail levels, which otherwise read vertically.
+      for (let step = 0; step < 12 && (await timeline.getAttribute('data-level')) === 'overview'; step++)
+        await page.locator('#zoom-in').click();
+      assert.notEqual(await timeline.getAttribute('data-level'), 'overview');
+      assert.equal(await timeline.getAttribute('data-orientation'), 'horizontal');
       await page.keyboard.press('Tab');
       assert(await page.locator('#time-earlier').evaluate((button) => button === document.activeElement));
       await page.keyboard.press('Tab');
@@ -266,6 +281,34 @@ async function testGraphiti({ browser, base }) {
   await related.waitFor();
   assert.match(await related.locator('li small').first().textContent(), /split over slavery, leading to.*1845/);
   await card.press('Escape');
+  // Months level: curated, cited events form their own lane with everyday names and source credit.
+  if ((await filters.getAttribute('aria-expanded')) === 'false') await filters.click();
+  const startYear = desktop.getByRole('spinbutton', { name: 'Timeline start year' });
+  if (!(await startYear.isVisible())) await desktop.getByRole('button', { name: 'Date range', exact: true }).click();
+  await startYear.fill('1844');
+  await desktop.getByRole('spinbutton', { name: 'Timeline end year' }).fill('1846');
+  await desktop.getByRole('button', { name: 'Apply', exact: true }).click();
+  if ((await filters.getAttribute('aria-expanded')) === 'true') await filters.click();
+  assert.equal(await desktop.locator('#graph .graphiti-timeline').getAttribute('data-level'), 'months');
+  const event = plot.locator('.gt-event-label[data-gt-action=\'["event","event-mecs-1845"]\']');
+  await event.waitFor();
+  assert.match(await event.getAttribute('aria-label'), /^Southern Methodist Episcopal Church formed\. .*1845/);
+  assert.equal(await plot.locator('.gt-event-label', { hasText: /\bMECS\b/ }).count(), 0, 'Events use everyday names');
+  assert.equal(
+    await plot.locator('.gt-event-label[data-gt-action*="event-sbc-1845"]').count(),
+    0,
+    'Events from other traditions stay out of a filtered branch',
+  );
+  await event.press('Enter');
+  const eventDetail = desktop.locator('.gt-inspector');
+  await eventDetail.getByText(/^Source: .*https:\/\//).waitFor();
+  await eventDetail.getByRole('button', { name: 'Close details' }).press('Enter');
+  assert(await event.evaluate((control) => control === document.activeElement), 'Closing an event restores focus');
+  await desktop.evaluate(() => (document.documentElement.dataset.theme = 'ink'));
+  await desktop.locator('#graph .graphiti-timeline[data-theme="dark"]').waitFor();
+  await desktop.screenshot({ path: path.join(output, 'graphiti-church-history-months-dark.png') });
+  await desktop.evaluate(() => (document.documentElement.dataset.theme = 'parchment'));
+  await desktop.locator('#graph .graphiti-timeline[data-theme="light"]').waitFor();
   await filters.click();
   await branch.selectOption('');
   await filters.click();

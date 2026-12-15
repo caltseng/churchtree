@@ -41,6 +41,7 @@ export function renderGraphiti({
   presentationData,
   maxPlotHeight,
   rotateLabels = false,
+  lanePickerLabel,
   initialPresentation,
   onPresentationChange,
   onRange,
@@ -105,10 +106,13 @@ export function renderGraphiti({
         return maxPlotHeight?.();
       },
       rotateLabels,
+      lanePickerLabel,
       theme: theme(),
       initialView: view,
       initialPresentation: presentation,
     });
+    // The host's orientation control is the reader's choice; keep narrow detail levels from reverting it.
+    if (view.orientation === 'horizontal') mounted.setOrientation('horizontal');
     if (presentation && onPresentationChange) {
       // The pinned browser exposes its active panel in the DOM, not on the timeline handle.
       const panel = container.querySelector('.gt-relationships');

@@ -95,16 +95,25 @@ leading with Catholic so the 1054 schism marker is visible on narrow screens.
 The early Catholic and Eastern Orthodox markers identify the schism, not
 founding dates. At overview, named groups summarize eras without promoting
 year-precision records or the schism points to exact-day lifespan bands. Group
-previews list the actual members and their dates. At decades and years the
-horizontal view draws dated cards and lifespan tracks; the vertical view keeps
-upright dated labels. Relationship sentences use the original records and
+previews list the actual members and their dates. At decades, years and months
+the horizontal view draws dated cards and lifespan tracks; vertical detail
+levels use thin per-tradition tracks with one shared card column, and narrow
+plots show the traditions chosen under **Traditions**. Phones read detail levels
+vertically by default; choosing **Horizontal** keeps that choice and scrolls a
+proportional time axis inside the plot. Below a four-year span the months level
+adds an **Events** lane of the curated, cited events in scope, with their
+original years and source credit in each event's details. Selecting a body
+outlines its structural story (ancestors, descendants and contributors) as
+dated sentences. Level changes animate without moving dates or focus, and
+reduced motion crossfades instead. The **Ink** theme uses the dark palette.
+Relationship sentences use the original records and
 qualifications, and selecting one opens its endpoints and Evidence without
 moving the timeline.
 **Reset** fits the date range without changing the calendar orientation.
 Choose **Explore relationships** for named, dated relationship cards.
 Choose **Graphiti 3D** under **Filters → Timeline renderer**,
 or open `?timeline=graphiti-3d`. The 3D assets load on opt-in from the
-[pinned Graphiti revision](https://github.com/caltseng/graphiti/tree/89e060e8626548d40bd47c8e8f70024fcf284da8).
+[pinned Graphiti revision](https://github.com/caltseng/graphiti/tree/38acf6fac32c69d0837dfb1aa0ac2b8621262052).
 These views use the same timeline model and details. Camera movement changes
 the view, not dates or relationships. A blocked 3D asset, unavailable WebGL2
 or a lost context returns to the previous 2D presentation. **Use Graphiti 2D**
