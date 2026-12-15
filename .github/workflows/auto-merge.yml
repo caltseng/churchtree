@@ -1,17 +1,19 @@
 name: Merge trusted PRs on author request
 on:
-  issue_comment:
-    types: [created]
+  workflow_run:
+    workflows: [Site checks and deployment, Receive merge review]
+    types: [completed]
 permissions:
   actions: write
   contents: write
   pull-requests: write
-concurrency:
-  group: automatic-pr-merge
-  cancel-in-progress: false
 jobs:
   merge:
-    if: github.event.issue.pull_request && github.event.comment.body == '/merge' && vars.MAIN_BRANCH_AUTOMERGE != 'false'
+    if: >-
+      vars.MAIN_BRANCH_AUTOMERGE != 'false' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      (github.event.workflow_run.event == 'pull_request' ||
+       github.event.workflow_run.event == 'pull_request_review')
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -19,59 +21,43 @@ jobs:
       - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |
-            const issue = context.payload.issue;
-            const comment = context.payload.comment;
-            if (!issue.pull_request || comment.body.trim() !== '/merge') return;
+            const {workflow_run: run, repository} = context.payload;
+            if (run.head_repository?.id !== repository.id || !run.head_branch) return;
 
-            const {data: pr} = await github.rest.pulls.get({
-              ...context.repo, pull_number: issue.number
+            // GitHub can omit PR linkage from workflow_run; look up the same-repo head branch.
+            const {data: pulls} = await github.rest.pulls.list({
+              ...context.repo, state: 'open', base: 'main', head: `${context.repo.owner}:${run.head_branch}`
             });
-            const repository = `${context.repo.owner}/${context.repo.repo}`;
-            const trusted = ['OWNER', 'MEMBER', 'COLLABORATOR'].includes(pr.author_association) ||
-              pr.user.login === 'dependabot[bot]';
-            if (!trusted || pr.user.id !== comment.user.id || pr.state !== 'open' || pr.draft ||
-                pr.base.ref !== 'main' || pr.base.repo?.full_name !== repository ||
-                pr.head.repo?.full_name !== repository || !pr.head.sha) return;
+            const pr = pulls.find(pr => !pr.draft && pr.head.repo?.id === repository.id &&
+              pr.head.sha && (run.event !== 'pull_request' || pr.head.sha === run.head_sha) &&
+              ['OWNER', 'MEMBER', 'COLLABORATOR'].includes(pr.author_association));
+            if (!pr) return;
 
-            const {data: runs} = await github.rest.actions.listWorkflowRuns({
-              ...context.repo, workflow_id: 'site.yml', head_sha: pr.head.sha,
-              event: 'pull_request', per_page: 100
+            const reviews = github.paginate.iterator(github.rest.pulls.listReviews, {
+              ...context.repo, pull_number: pr.number, per_page: 100
             });
-            // GitHub can omit PR linkage; site.yml only runs on PRs targeting main.
-            const matchingRuns = runs.workflow_runs
-              .filter(run => run.head_sha === pr.head.sha &&
-                run.head_branch === pr.head.ref &&
-                run.head_repository?.id === pr.head.repo.id &&
-                Array.isArray(run.pull_requests) &&
-                (run.pull_requests.length === 0 ||
-                  run.pull_requests.some(candidate => candidate.number === pr.number)))
-              .sort((a, b) => b.run_number - a.run_number || b.run_attempt - a.run_attempt);
-            const latestRun = matchingRuns[0];
-            const requestedAt = Date.parse(comment.created_at);
-            // The runs API exposes updated_at, not completed_at. Reject updates after the request.
-            const updatedAt = Date.parse(latestRun?.updated_at ?? '');
-            if (!latestRun || latestRun.status !== 'completed' ||
-                latestRun.conclusion !== 'success' ||
-                !Number.isFinite(requestedAt) || !Number.isFinite(updatedAt) ||
-                updatedAt > requestedAt) {
-              core.notice(`PR #${pr.number} needs a successful current-head check before the author requests a merge.`);
+            let requested = false;
+            for await (const {data} of reviews) {
+              requested = data.some(review => review.user?.id === pr.user.id &&
+                review.state === 'COMMENTED' && review.commit_id === pr.head.sha &&
+                review.body?.trim() === '/merge');
+              if (requested) break;
+            }
+            if (!requested) return;
+
+            let merged;
+            try {
+              ({data: merged} = await github.rest.pulls.merge({
+                ...context.repo, pull_number: pr.number, sha: pr.head.sha, merge_method: 'squash'
+              }));
+            } catch (error) {
+              if (![405, 409].includes(error.status)) throw error;
+              core.notice(`PR #${pr.number} is not currently mergeable; branch rules remain enforced.`);
               return;
             }
-
-            try {
-              const {data: merged} = await github.rest.pulls.merge({
-                ...context.repo, pull_number: pr.number, sha: pr.head.sha, merge_method: 'squash'
-              });
-              if (!merged.merged) return;
-              // GITHUB_TOKEN merges do not emit another push workflow run.
-              await github.rest.actions.createWorkflowDispatch({
-                ...context.repo, workflow_id: 'site.yml', ref: 'main'
-              });
-              core.info(`Merged PR #${pr.number}; dispatched main validation and deployment.`);
-            } catch (error) {
-              if ([405, 409].includes(error.status)) {
-                core.notice(`PR #${pr.number} is not currently mergeable; branch rules remain enforced.`);
-              } else {
-                throw error;
-              }
-            }
+            if (!merged.merged) return;
+            // GITHUB_TOKEN merges do not emit another push workflow run.
+            await github.rest.actions.createWorkflowDispatch({
+              ...context.repo, workflow_id: 'site.yml', ref: 'main'
+            });
+            core.info(`Merged PR #${pr.number}; dispatched main validation and deployment.`);
