@@ -329,19 +329,12 @@ async function mobile(browser, base, size) {
   assert.equal(await page.getByRole('button', { name: 'World overview' }).getAttribute('aria-pressed'), 'true');
   const stage = await page.locator('#globe').boundingBox();
   assert(stage.height >= 200, 'Globe keeps usable space');
-  const canvas = page.locator('#globe-canvas');
-  if (portrait) {
-    await canvas.scrollIntoViewIfNeeded();
-    const { x, y, width, height } = await canvas.boundingBox();
-    await page.touchscreen.tap(x + width / 2 + 11, y + height / 2);
-    assert.match(page.url(), /#tokyo$/, 'Tapping just off the marker still picks the city');
-    assert(await page.locator('#tokyo-title').evaluate((el) => el === document.activeElement));
-  }
   await page.getByRole('button', { name: 'Zoom in' }).tap();
   await waitView(page, (v) => v.scale > 3);
   if (portrait) {
     await page.getByRole('button', { name: 'Zoom out' }).tap();
     await waitView(page, (v) => v.scale < 4);
+    const canvas = page.locator('#globe-canvas');
     await canvas.scrollIntoViewIfNeeded();
     const box = await canvas.boundingBox();
     const x = box.x + box.width / 2;
@@ -358,21 +351,6 @@ async function mobile(browser, base, size) {
     await touch('touchEnd', []);
     await waitView(page, (v) => v.scale === 4);
     assert.match(page.url(), /#tokyo$/, 'Pinch zooms without opening another place');
-
-    await page.evaluate(() => window.prayerGlobeView.setView({ scale: 3 }));
-    const historyLength = await page.evaluate(() => history.length);
-    await touch('touchStart', [{ x: x - 35, y, id: 1 }]);
-    await page.mouse.move(x + 11, y);
-    await page.mouse.down();
-    await touch('touchMove', [{ x: x - 65, y, id: 1 }]);
-    await page.mouse.up();
-    await touch('touchEnd', []);
-    await waitView(page, (v) => v.scale === 4);
-    assert.equal(
-      await page.evaluate(() => history.length),
-      historyLength,
-      'Touch and mouse together do not open a place',
-    );
     await session.detach();
   }
   await page.getByRole('button', { name: 'Christian prayer' }).tap();
@@ -381,6 +359,47 @@ async function mobile(browser, base, size) {
   assert.match(await visibleText(page), /Country context/);
   await page.screenshot({ path: path.join(shots, `prayer-globe-${size.width}x${size.height}.png`), fullPage: false });
   assert.deepEqual(errors, []);
+  await context.close();
+}
+
+async function mobilePointerPicking(browser, base) {
+  const errors = [];
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
+    reducedMotion: 'reduce',
+  });
+  const page = await open(context, `${base}/prayer-globe/?mode=overview#tokyo`, errors);
+  const canvas = page.locator('#globe-canvas');
+  const target = async () => {
+    await canvas.scrollIntoViewIfNeeded();
+    const { x, y, width, height } = await canvas.boundingBox();
+    return { x: x + width / 2, y: y + height / 2 };
+  };
+  const { x: tapX, y: tapY } = await target();
+  await page.touchscreen.tap(tapX + 11, tapY);
+  assert.match(page.url(), /#tokyo$/, 'Tapping just off the marker still picks the city');
+  await page.locator('#tokyo-title:focus').waitFor();
+
+  const { x, y } = await target();
+  const historyLength = await page.evaluate(() => history.length);
+  const session = await context.newCDPSession(page);
+  const touch = (type, touchPoints) => session.send('Input.dispatchTouchEvent', { type, touchPoints });
+  await touch('touchStart', [{ x: x - 35, y, id: 1 }]);
+  await page.mouse.move(x + 11, y);
+  await page.mouse.down();
+  await touch('touchMove', [{ x: x - 65, y, id: 1 }]);
+  await page.mouse.up();
+  await touch('touchEnd', []);
+  await waitView(page, (v) => v.scale === 4);
+  assert.equal(
+    await page.evaluate(() => history.length),
+    historyLength,
+    'Touch and mouse together do not open a place',
+  );
+  assert.deepEqual(errors, []);
+  await session.detach();
   await context.close();
 }
 
@@ -608,6 +627,7 @@ browserTest(root, async ({ browser, base }) => {
     rollback(browser, base),
     home(browser, base),
   ]);
+  await mobilePointerPicking(browser, base);
   await geometrySweep();
   console.log(`Prayer globe browser checks passed in ${((performance.now() - started) / 1000).toFixed(1)}s.`);
 }).catch((error) => {
