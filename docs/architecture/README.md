@@ -89,14 +89,18 @@ Church History defaults to Graphiti's proportional calendar, including at the
 existing `?timeline=graphiti` URL. Its lane order follows the standard timeline,
 leading with Catholic so the 1054 schism marker is visible on narrow screens.
 The early Catholic and Eastern Orthodox markers identify the schism, not
-founding dates. Nearby records use curated group names where available, with
-counts and date ranges. Calendar connections use sourced names and recorded
-types, and selecting one opens its endpoints and evidence.
+founding dates. At overview, named groups summarize eras without promoting
+year-precision records or the schism points to exact-day lifespan bands. Group
+previews list the actual members and their dates. At decades and years the
+horizontal view draws dated cards and lifespan tracks; the vertical view keeps
+upright dated labels. Relationship sentences use the original records and
+qualifications, and selecting one opens its endpoints and Evidence without
+moving the timeline.
 **Reset** fits the date range without changing the calendar orientation.
 Choose **Explore relationships** for named, dated relationship cards.
 Choose **Graphiti 3D** under **Filters → Timeline renderer**,
 or open `?timeline=graphiti-3d`. The 3D assets load on opt-in from the
-[pinned Graphiti revision](https://github.com/caltseng/graphiti/tree/38137202eac9b661a91b55100353577cee13bfb8).
+[pinned Graphiti revision](https://github.com/caltseng/graphiti/tree/89e060e8626548d40bd47c8e8f70024fcf284da8).
 These views use the same timeline model and details. Camera movement changes
 the view, not dates or relationships. A blocked 3D asset, unavailable WebGL2
 or a lost context returns to the previous 2D presentation. **Use Graphiti 2D**

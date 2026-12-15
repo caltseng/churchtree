@@ -3,8 +3,8 @@ const path = require('node:path');
 const { stripTypeScriptTypes } = require('node:module');
 
 const pieRevision = 'dba27eb4aa4ec7f560497b5330164cb2cbddeec9';
-// Calendar label and route improvements (Graphiti #39); retains opt-in cards and 3D.
-const timelineRevision = '38137202eac9b661a91b55100353577cee13bfb8';
+// Integrated timeline levels, named overview, cards, groups, routes and previews.
+const timelineRevision = '89e060e8626548d40bd47c8e8f70024fcf284da8';
 const globeRevision = 'b5a6d0db01ef2724174ed31f39199b9ba2c8732f';
 const globeDirectory = `shared/graphiti/prayer-globe/${globeRevision}`;
 const comparisonRevision = '03968a84329ed180de36ada549bd15e91d474c23';
@@ -22,8 +22,19 @@ const files = [
     'src/timeline-annotations.ts',
     'src/timeline-browser.ts',
     'src/timeline-calendar.ts',
+    'src/timeline-detail-cards.ts',
+    'src/timeline-detail-routes.ts',
+    'src/timeline-groups.ts',
+    'src/timeline-key.ts',
+    'src/timeline-level.ts',
+    'src/timeline-months.ts',
+    'src/timeline-overview.ts',
+    'src/timeline-phone-overview.ts',
     'src/timeline-plot.ts',
+    'src/timeline-preview.ts',
     'src/timeline-route-plot.ts',
+    'src/timeline-story.ts',
+    'src/timeline-vertical.ts',
     'src/timeline-browser.css',
     'src/timeline-3d.ts',
     'src/timeline-scene.ts',

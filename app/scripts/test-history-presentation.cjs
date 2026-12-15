@@ -51,8 +51,12 @@ test('every body has a readable full and compact label; roles reference cited bo
 test('every relationship has a sourced phrase and an explicit year or unknown date', () => {
   assert.deepEqual(Object.keys(relationships).sort(), [...edges.keys()].sort());
   for (const [id, edge] of edges) {
-    const { phrase, name } = relationships[id];
-    assert.ok(Object.keys(relationships[id]).every((key) => ['phrase', 'name'].includes(key)));
+    const { phrase, name, approximate, endYear, dateBasis } = relationships[id];
+    assert.ok(
+      Object.keys(relationships[id]).every((key) =>
+        ['phrase', 'name', 'approximate', 'endYear', 'dateBasis'].includes(key),
+      ),
+    );
     assert.ok(text(phrase) && !unexplainedInitialism.test(phrase), `Unclear relationship phrase: ${id}`);
     assert.ok(edge.year === null || Number.isInteger(edge.year), `Invalid relationship year: ${id}`);
     assertSourced(edge);
@@ -63,6 +67,12 @@ test('every relationship has a sourced phrase and an explicit year or unknown da
       assert.ok(text(name) && !unexplainedInitialism.test(name), `Unclear landmark name: ${id}`);
       assert.ok(Number.isInteger(edge.year) && edge.confidence !== 'low', `Unverified landmark: ${id}`);
     }
+    if ('approximate' in relationships[id]) assert.ok(approximate === true && Number.isInteger(edge.year));
+    if ('endYear' in relationships[id]) assert.ok(Number.isInteger(endYear) && endYear > edge.year);
+    if ('dateBasis' in relationships[id])
+      assert.ok(
+        dateBasis === 'target-start' && edge.confidence === 'low' && edge.year === nodes.get(edge.to_id).start_year,
+      );
   }
   const landmarkFamilies = new Set(
     [...edges.values()]
@@ -82,6 +92,34 @@ test('every relationship has a sourced phrase and an explicit year or unknown da
     'Restorationist',
   ]) {
     assert.ok(landmarkFamilies.has(family), `Missing landmark for ${family}`);
+  }
+});
+
+test('the published timeline overlay qualifies original records without changing the evidence release', () => {
+  const published = { window: {} };
+  vm.runInNewContext(read('dist/data/data.js'), published);
+  const graph = published.window.CHURCHTREE_DATA;
+  const released = JSON.parse(read('.tmp/content/release.json'));
+  assert.equal(graph.release, released.release);
+  const liveEdges = index(graph.edges);
+  for (const [id, qualifier] of [
+    ['methodist-movement-to-holiness-movement-1850', { approximate: true }],
+    ['holiness-movement-to-pentecostalism-1900', { approximate: true }],
+    ['disciples-to-independent-1926', { endYear: 1971 }],
+    ['ag-to-foursquare-1923', { dateBasis: 'target-start', unverified: true }],
+    ['nbcusa-to-cogic-1896', { unverified: true }],
+    ['alc-to-elca-1987', { year: 1988 }],
+    ['pentecostalism-to-cogic-1897', { year: 1907 }],
+  ]) {
+    const edge = liveEdges.get(id);
+    assert.equal(edge.year, edges.get(id).year, id);
+    assert.equal(edge.from_id, edges.get(id).from_id, id);
+    assert.equal(edge.to_id, edges.get(id).to_id, id);
+    for (const [key, value] of Object.entries(qualifier))
+      assert.equal(key === 'year' ? edge[key] : graph.presentation.relationships[id][key], value, `${id}: ${key}`);
+    assert.equal(graph.presentation.relationships[id].phrase, relationships[id].phrase);
+    assert.ok(released.edges[id].record.citations.length);
+    assert.ok(!Object.hasOwn(edge, 'citations'));
   }
 });
 

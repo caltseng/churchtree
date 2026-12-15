@@ -50,13 +50,17 @@ export function renderGraphiti({
   lanes,
   laneOf,
   placementOf,
-  edgeYear = (record) => record.year,
+  edgePlacementOf = (record) => yearPoint(record.year),
+  isStructural = (record) => record.type !== 'influence',
   period,
   orientation,
   label,
   groupTitle,
   edgeLabel,
   edgeTypeLabel,
+  edgeGroupTitle,
+  presentationData,
+  maxPlotHeight,
   initialPresentation,
   onPresentationChange,
   onRange,
@@ -75,8 +79,8 @@ export function renderGraphiti({
     { nodes, edges: links },
     {
       placementOf: ({ record }) => placementOf(record),
-      edgePlacementOf: ({ record }) => yearPoint(edgeYear(record)),
-      isStructural: (edge) => edge.kind !== 'influence',
+      edgePlacementOf: ({ record }) => edgePlacementOf(record),
+      isStructural: ({ record }) => isStructural(record),
       lanes: { order: lanes.map(({ id }) => id).filter((id) => nodes.some((node) => lane(node) === id)), of: lane },
     },
   );
@@ -104,11 +108,24 @@ export function renderGraphiti({
   };
   let presentation = initialPresentation;
   let presentationObserver;
+  const theme = () => (document.documentElement.dataset.theme === 'ink' ? 'dark' : 'light');
   function mountFlat(view) {
     const mounted = mountTimeline(container, model, {
       ...options,
       groupTitle: groupTitle && ((members) => groupTitle(members.map((member) => member.record.record))),
       edgeTypeLabel: edgeTypeLabel && (({ record }) => edgeTypeLabel(record)),
+      edgeGroupTitle: edgeGroupTitle && ((edges) => edgeGroupTitle(edges.map(({ record }) => record))),
+      presentationData: presentationData && {
+        ...presentationData,
+        shortLabel: ({ record }) => presentationData.shortLabel(record),
+        role: ({ record }) => presentationData.role(record),
+        relationshipPhrase: ({ record }) => presentationData.relationshipPhrase(record),
+      },
+      get maxPlotHeight() {
+        return maxPlotHeight?.();
+      },
+      rotateLabels: false,
+      theme: theme(),
       initialView: view,
       initialPresentation: presentation,
     });
@@ -183,7 +200,13 @@ export function renderGraphiti({
   return {
     snapshot,
     setSpatial,
-    refreshTheme: () => browser.refreshTheme?.(),
+    resize() {
+      if (!spatial) browser.resize();
+    },
+    refreshTheme() {
+      if (spatial) browser.refreshTheme?.();
+      else container.querySelector('.graphiti-timeline').dataset.theme = theme();
+    },
     reset() {
       if (spatial) browser.reset();
       else browser.fit();

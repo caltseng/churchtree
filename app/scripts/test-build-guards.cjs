@@ -192,6 +192,8 @@ for (const country of config.countryHistories) build(country, {root: require('pa
 );
 fs.mkdirSync(path.join(fixtures, 'history/denominations/common'), { recursive: true });
 fs.mkdirSync(path.join(fixtures, 'history/denominations/sets'));
+const fixturePresentation = { bodies: {}, relationships: {}, periods: [] };
+fs.writeFileSync(path.join(fixtures, 'history/denominations/presentation.json'), JSON.stringify(fixturePresentation));
 for (const type of ['sources', 'citations'])
   fs.writeFileSync(path.join(fixtures, 'history/denominations/common', type + '.json'), '[]');
 const fixtureSet = path.join(fixtures, 'history/denominations/sets/fixture');
@@ -248,6 +250,7 @@ const fixtureRelease = JSON.parse(fs.readFileSync(path.join(fixtures, '.tmp', 'c
 assertCompactBundle(path.join(fixtures, 'dist/data/data.js'), 'CHURCHTREE_DATA', {
   ...fixtureRelease.graph,
   release: fixtureRelease.release,
+  presentation: fixturePresentation,
   events: [],
   sources: [],
   citations: [],

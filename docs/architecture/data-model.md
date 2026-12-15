@@ -35,15 +35,16 @@ record is not proof of complete history.
 
 ## Timeline presentation data
 
-The [presentation layer](../../history/denominations/presentation.json) adds
-editorial display copy without changing historical records or the existing
-explorer. It follows the [Graphiti timeline design contract](https://github.com/caltseng/graphiti/blob/4b14e8042a6066fed85975f783c62070cb6b5157/docs/design/timeline-zoom-design.md#presentation-data-the-data-gaps).
-Consumer adoption is separate; the overlay is not in the live payload yet.
+The [presentation layer](../../history/denominations/presentation.json) supplies
+editorial display copy to the Church History calendar without changing
+historical records. It follows the [Graphiti timeline design contract](https://github.com/caltseng/graphiti/blob/89e060e8626548d40bd47c8e8f70024fcf284da8/docs/design/timeline-zoom-design.md#presentation-data-the-data-gaps).
+The site build publishes it with the compact graph. Original records and
+citations still come from the matching content service when opened.
 
 | Contract | Church History data and provenance |
 | --- | --- |
 | Body `label`, `shortLabel`, `role` | Use the node's `name` for the full label and `bodies[node.id].shortLabel` over the existing `short_label` (or `name` if neither is supplied). Optional `role` describes selected parallel bodies using their cited profiles. Roles are display annotations, not a judgment about legitimacy or ancestry. Keep `USA` as a familiar geographic designation; do not use insider initials such as `MEC` or `MECS`. |
-| Relationship `phrase` and date | Join `relationships[edge.id].phrase` with the original endpoints and `edge.year`. Read the full label as “source *phrase* target”; the copy paraphrases the edge's cited name and description. Keep source date qualifications visible wherever the date is shown; `null` means undated. |
+| Relationship `phrase` and date | Join `relationships[edge.id].phrase` with the original endpoints and `edge.year`. Read the full label as “source *phrase* target”; the copy paraphrases the edge's cited name and description. The overlay marks approximate years and the documented end of gradual separation. `null` means undated; a `target-start` year remains in Evidence, not as the date of the relationship. Low-confidence routes are references, not institutional lineage. |
 | Curated group `{ title, members }` | Map each existing [curated cluster](../../app/church-history/graph-groups.js)'s `name` to `title` and reuse its member IDs exactly. These editorial groupings do not imply shared ancestry or create new bodies. |
 | Headline relationship `{ name }` | Optional `relationships[edge.id].name` selects an overview landmark from the cited relationship. When several edges represent one union, only one is named at overview; the detailed view should still show every original participant. |
 | Context period `{ label, start, end }` | The period's `sourceNodeId` identifies the cited node whose start and end years bound it. These are editorial selections of recorded spans, not dates for broader movements; omit spans with an unknown endpoint. |
