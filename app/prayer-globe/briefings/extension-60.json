@@ -75,7 +75,7 @@
     {
       "placeId": "sri-lanka",
       "context": {
-        "summary": "The UN estimates about 23.23 million residents in Sri Lanka in mid-2025. It treats Sri Jayawardenepura Kotte and Colombo as one urban centre, the country’s largest by its definition.",
+        "summary": "Sri Lanka had an estimated 23.23 million residents in mid-2025. Sri Jayawardenepura Kotte and Colombo form one urban centre under the UN definition, the country’s largest.",
         "sources": [
           {
             "sourceId": "un-wup-f01-r41",
@@ -132,7 +132,7 @@
           "id": "sri-lanka-sigiriya-rock-capital",
           "category": "fact",
           "title": "A fifth-century capital was built on and around Sigiriya’s rock",
-          "summary": "UNESCO places the remains of Kassapa I’s capital on the sides and summit of a granite rock about 180 metres high. The entrance once passed through a large constructed lion.",
+          "summary": "The remains of Kassapa I’s capital lie on the sides and summit of a granite rock about 180 metres high. The entrance once passed through a large constructed lion.",
           "prayerFocus": "Pray for people who care for historic places and teach the next generation about them.",
           "scope": "place",
           "sources": [
@@ -146,7 +146,7 @@
           "id": "sri-lanka-national-prices-oct-2026",
           "category": "current",
           "title": "National consumer prices were 8.5% higher than a year earlier in October",
-          "summary": "The statistics department’s 23 November 2026 release put national annual consumer price inflation at 8.5% in October. It reported 8.1% for September.",
+          "summary": "National annual consumer price inflation reached 8.5% in October 2026, up from 8.1% in September, in the statistics department’s 23 November release.",
           "prayerFocus": "Pray for households whose budgets are strained by rising prices.",
           "scope": "place",
           "eventDate": "2026-11-23",
@@ -160,8 +160,8 @@
         {
           "id": "sri-lanka-census-versus-projection",
           "category": "society",
-          "title": "The 2024 census counted about 21.78 million people",
-          "summary": "The Department of Census and Statistics reported a national census total of 21,781,800. This count refers to 2024, not the population estimate for mid-2025.",
+          "title": "Sri Lanka had about 21.78 million residents in the 2024 census",
+          "summary": "Sri Lanka's national census total was 21,781,800. This count refers to 2024, not the population estimate for mid-2025.",
           "prayerFocus": "Pray for census findings to help public services reach communities fairly.",
           "scope": "place",
           "referenceYear": 2024,
@@ -176,7 +176,7 @@
           "id": "sri-lanka-constitutional-religious-freedom",
           "category": "church",
           "title": "Christian formation works across three teaching languages",
-          "summary": "Colombo Theological Seminary describes Bible education in English, Sinhala and Tamil for people from different church backgrounds, with service in churches and workplaces as an aim. This is one institution's undated account, not evidence of equal training access across Sri Lanka.",
+          "summary": "Bible education in English, Sinhala and Tamil prepares people from different church backgrounds for service in churches and workplaces, in Colombo Theological Seminary's stated model. This is one institution's undated account, not evidence of equal training access across Sri Lanka.",
           "prayerFocus": "Pray for students and teachers working across Sinhala, Tamil and English to learn from one another and connect biblical understanding with trustworthy service.",
           "scope": "place",
           "sources": [
@@ -190,7 +190,7 @@
           "id": "sri-lanka-wesleyan-mission-account-1823",
           "category": "church",
           "title": "Interchurch Scripture work has a shared-language history",
-          "summary": "The Ceylon Bible Society describes serving Catholic, National Christian Council and other churches. Its institutional history records a common-language Sinhala New Testament in 1973 and Bible in 1982; these dated milestones do not establish current revision or distribution status.",
+          "summary": "Catholic, National Christian Council and other churches share in the Ceylon Bible Society's stated service. A common-language Sinhala New Testament appeared in 1973 and Bible in 1982 in its institutional history; these dated milestones do not establish current revision or distribution status.",
           "prayerFocus": "Pray for churches to build on shared Scripture work with careful teaching and respect across traditions, helping people understand rather than merely possess a Bible.",
           "scope": "place",
           "sources": [
@@ -208,7 +208,7 @@
           "id": "sri-lanka-childrens-ministry-formation",
           "category": "church",
           "title": "Children's ministry training includes psychology and relationships",
-          "summary": "Colombo Theological Seminary describes a children's-ministry certificate combining spiritual formation, child psychology and practical relational skills. Its online track is described in Sinhala and Tamil; the undated page does not report enrolment or measured impact.",
+          "summary": "Spiritual formation, child psychology and practical relational skills are combined in Colombo Theological Seminary's children's-ministry certificate description. An online track is listed in Sinhala and Tamil; this undated institutional account does not establish enrolment or measured impact.",
           "prayerFocus": "Pray for adults working with children to develop wise, age-appropriate teaching, healthy boundaries and patient support for families.",
           "scope": "place",
           "sources": [
@@ -228,7 +228,7 @@
     {
       "placeId": "colombo-kotte",
       "context": {
-        "summary": "The UN estimates about 5.22 million residents in the combined Sri Jayawardenepura Kotte–Colombo urban centre in mid-2025. Colombo District census data use a different geographic boundary.",
+        "summary": "The combined Sri Jayawardenepura Kotte–Colombo urban centre had an estimated 5.22 million residents in mid-2025 under the UN definition. Colombo District census data use a different geographic boundary.",
         "sources": [
           {
             "sourceId": "un-wup-f21-r41",
@@ -268,7 +268,7 @@
           "id": "kotte-parliament-relocation-1982",
           "category": "fact",
           "title": "Parliament moved from Colombo to Kotte in 1982",
-          "summary": "Sri Lanka’s Parliament says it moved proceedings from its premises at Galle Face to the new building in Sri Jayawardenepura Kotte when that building opened in April 1982.",
+          "summary": "Parliamentary proceedings moved from Galle Face to the new building in Sri Jayawardenepura Kotte when it opened in April 1982, in Parliament's own account.",
           "prayerFocus": "Pray for public officials to govern justly and serve people across the country.",
           "scope": "place",
           "eventDate": "1982-04-29",
@@ -283,7 +283,7 @@
           "id": "colombo-urban-inflation-nov-2026",
           "category": "current",
           "title": "Colombo’s urban price index put annual inflation at 9.4% in November",
-          "summary": "The statistics department’s 30 November 2026 release put Colombo urban annual consumer price inflation at 9.4%. This is the index’s own survey area, not the full UN urban centre.",
+          "summary": "Colombo urban annual consumer price inflation reached 9.4% in November 2026, in the statistics department’s 30 November release. This is the index’s own survey area, not the full UN urban centre.",
           "prayerFocus": "Pray for people facing higher costs and for neighbours helping one another through financial strain.",
           "scope": "place",
           "eventDate": "2026-11-30",
@@ -298,7 +298,7 @@
           "id": "colombo-district-census-2024",
           "category": "society",
           "title": "Colombo District recorded about 2.38 million people in 2024",
-          "summary": "The census counted 2,375,415 people in Colombo District. The district total describes an administrative boundary and should not be read as the population of the whole built-up area.",
+          "summary": "Colombo District had 2,375,415 residents in the 2024 census. The district total describes an administrative boundary and should not be read as the population of the whole built-up area.",
           "prayerFocus": "Pray for public services to keep pace with needs across local boundaries.",
           "scope": "place",
           "referenceYear": 2024,
@@ -313,7 +313,7 @@
           "id": "colombo-anglican-bishop-1911-record",
           "category": "church",
           "title": "A Colombo seminary connects language and Christian formation",
-          "summary": "Colombo Theological Seminary describes Bible education in English, Sinhala and Tamil and welcomes students from different church backgrounds. Its stated purpose includes service in both church and workplace; this is not a citywide measure of training or participation.",
+          "summary": "Bible education in English, Sinhala and Tamil welcomes students from different church backgrounds at Colombo Theological Seminary, in its own account. Service in both church and workplace is a stated purpose; this is not a citywide measure of training or participation.",
           "prayerFocus": "Pray for students and mentors to cross language barriers with humility and put biblical learning into honest work and dependable care for neighbours.",
           "scope": "place",
           "sources": [
@@ -327,7 +327,7 @@
           "id": "colombo-religious-orders-1656-record",
           "category": "church",
           "title": "A local seminary equips children's Christian educators",
-          "summary": "Colombo Theological Seminary's children's-ministry certificate describes spiritual, psychological and practical preparation for working with children. The online track is listed in Sinhala and Tamil, not as an English-language course or a report of city attendance.",
+          "summary": "Spiritual, psychological and practical preparation for working with children form part of Colombo Theological Seminary's children's-ministry certificate description. The online track is listed in Sinhala and Tamil, not as an English-language course or a report of city attendance.",
           "prayerFocus": "Pray for teachers and carers to understand children's development and offer clear, kind Christian teaching with responsible safeguarding.",
           "scope": "place",
           "sources": [
@@ -341,7 +341,7 @@
           "id": "colombo-country-context-interchurch-scripture",
           "category": "church",
           "title": "Country context: different churches share Scripture resources",
-          "summary": "The Ceylon Bible Society describes an interchurch resource role and records the 1973/1982 common-language Sinhala translation milestones. This is national institutional history, not a current Colombo–Kotte distribution report.",
+          "summary": "Shared Scripture resources and the 1973/1982 common-language Sinhala translation milestones form part of the Ceylon Bible Society's account of its interchurch role. This is national institutional history, not a current Colombo–Kotte distribution report.",
           "prayerFocus": "Pray for congregations in Colombo–Kotte to pair accessible Scripture resources with patient learning and constructive relationships across church traditions.",
           "scope": "country-context",
           "sources": [

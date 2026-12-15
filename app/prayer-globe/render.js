@@ -36,13 +36,16 @@
     return `country_context_${profileId}_${measureId}`;
   }
 
-  function citations(refs, sourceNumbers, profileId) {
+  function citations(refs, sourceNumbers, profileId, context) {
     if (!refs || !refs.length) return '';
     const links = refs.map(({ sourceId }) => {
       const id = esc(sourceDetailId(profileId, sourceId));
       return `<a class="source-note-link" href="#${id}" aria-labelledby="${id}">[${sourceNumbers.get(sourceId)}]</a>`;
     });
-    return `<p class="cite">${refs.length > 1 ? 'Sources' : 'Source'}: ${links.join('; ')}</p>`;
+    const contextLink = context
+      ? `<a href="#${esc(context.id)}" aria-label="Context: ${esc(context.title)}" title="${esc(context.title)}">Context</a> · `
+      : '';
+    return `<p class="cite">${contextLink}${refs.length > 1 ? 'Sources' : 'Source'}: ${links.join('; ')}</p>`;
   }
 
   function scopeTag(scope) {
@@ -232,7 +235,7 @@
         .map((item) => renderItem(item, sourceNumbers, place.id))
         .join('');
     const focuses = items
-      .map((item) => `<li><a href="#${esc(item.id)}">${esc(item.title)}</a>: ${esc(item.prayerFocus)}</li>`)
+      .map((item) => `<li>${esc(item.prayerFocus)}${citations(item.sources, sourceNumbers, place.id, item)}</li>`)
       .join('');
     const label = type === 'country' ? `Country · population rank ${place.rank}` : `Largest city of ${country.name}`;
     return `<article class="profile" id="${id}" data-place="${id}" data-type="${type}" aria-labelledby="${id}-title">

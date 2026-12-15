@@ -87,7 +87,7 @@
         "note": "Church context and prayer priorities; population and news retain their stated dates."
       },
       "context": {
-        "summary": "The UN estimates about 18.69 million residents in Guatemala in mid-2025. Guatemala City is its largest urban centre, ahead of Quetzaltenango.",
+        "summary": "Guatemala had an estimated 18.69 million residents in mid-2025. Guatemala City is its largest urban centre under the UN definition, ahead of Quetzaltenango.",
         "sources": [
           {
             "sourceId": "un-wup-f01-r41",
@@ -154,7 +154,7 @@
           "id": "guatemala-tikal-cultural-landscape",
           "category": "fact",
           "title": "Tikal preserves the remains of a Maya city in northern Guatemala",
-          "summary": "UNESCO describes Tikal's central temples, palaces and plazas alongside remains of residences spread through the surrounding area.",
+          "summary": "Tikal preserves central temples, palaces and plazas alongside remains of residences spread through the surrounding area.",
           "prayerFocus": "Pray for people caring for Maya heritage and teaching its history.",
           "scope": "place",
           "sources": [
@@ -183,7 +183,7 @@
           "id": "guatemala-cpi-regional-coverage",
           "category": "society",
           "title": "Guatemala's statistics bureau compares prices across eight regions",
-          "summary": "The price bulletin identifies which departments each of the eight regions covers. These regional statistics are separate from the national headline measure.",
+          "summary": "Eight regions group departments for the price comparisons, with their coverage specified in the price bulletin. These regional statistics are separate from the national headline measure.",
           "prayerFocus": "Pray for people making decisions about affordability to hear from different regions.",
           "scope": "place",
           "referenceYear": 2026,
@@ -198,7 +198,7 @@
           "id": "guatemala-constitutional-religious-freedom",
           "category": "church",
           "title": "SETECA links study with mentoring and community life",
-          "summary": "SETECA's undated student-life account describes formation through teaching, teacher–student relationships and community life, including virtual participation. This is its educational model, not an assessment of all Guatemalan pastors.",
+          "summary": "Teaching, teacher–student relationships and community life, including virtual participation, shape formation in SETECA's own undated student-life account. This is its educational model, not an assessment of all Guatemalan pastors.",
           "prayerFocus": "SETECA mentors and students to cultivate integrity and emotional as well as spiritual maturity, with theological study strengthening daily relationships and church service.",
           "scope": "place",
           "sources": [
@@ -215,8 +215,8 @@
         {
           "id": "guatemala-verapaz-colonial-diocese",
           "category": "church",
-          "title": "A local seminary argues that theology is not only for pastors",
-          "summary": "A 2023 SETECA article urges lay Christians to train as teachers, counsellors and small-group leaders so ministry responsibilities can be shared. This is an institutional argument, not a measured nationwide shortage.",
+          "title": "Theological training can equip lay teachers and group leaders",
+          "summary": "Lay training for teachers, counsellors and small-group leaders can help share ministry responsibilities, in SETECA's 2023 argument for wider theological education. This is an institutional argument, not a measured nationwide shortage.",
           "prayerFocus": "Congregations considering this challenge to equip women and men for Bible teaching and pastoral support, sharing responsibility rather than exhausting a single leader.",
           "scope": "place",
           "referenceYear": 2023,
@@ -235,7 +235,7 @@
           "id": "guatemala-church-priority-2026",
           "category": "church",
           "title": "Practical ministry includes education and social development",
-          "summary": "SETECA describes practical-ministry students serving inside and outside local churches in education, music and social development. Its wider mission statement calls for ministry responsive to society's needs.",
+          "summary": "Practical-ministry students serve inside and outside local churches in education, music and social development, in SETECA's own account. Ministry responsive to society's needs is part of its wider stated mission.",
           "prayerFocus": "Students and congregations in these placements to listen before acting, offer useful service and connect Christian witness with trustworthy care for neighbours.",
           "scope": "place",
           "sources": [
@@ -259,7 +259,7 @@
         "note": "Church context and prayer priorities; population and news retain their stated dates."
       },
       "context": {
-        "summary": "The UN estimates about 2.84 million residents in Guatemala City's mid-2025 urban centre. The price bulletin's Metropolitan Region is the Guatemala Department, not the UN urban centre.",
+        "summary": "Guatemala City's urban centre had an estimated 2.84 million residents at mid-2025 under the UN definition. The price bulletin's Metropolitan Region is the Guatemala Department, not the UN urban centre.",
         "sources": [
           {
             "sourceId": "un-wup-f21-r41",
@@ -318,7 +318,7 @@
           "id": "guatemala-city-department-prices-october-2026",
           "category": "society",
           "title": "Guatemala Department prices fell 0.30% in October but rose over the year",
-          "summary": "The statistics agency reported 3.54% annual inflation for its Metropolitan Region, which consists of Guatemala Department. This is a departmental proxy rather than a city-only rate.",
+          "summary": "Annual inflation was 3.54% in October 2026 in the statistics agency's Metropolitan Region, which consists of Guatemala Department. This is a departmental proxy rather than a city-only rate.",
           "prayerFocus": "Pray for people around the capital managing the costs of food, housing and travel.",
           "scope": "place",
           "referenceYear": 2026,
@@ -333,7 +333,7 @@
           "id": "guatemala-city-metropolitan-reporting-area",
           "category": "society",
           "title": "The price survey's Metropolitan Region covers the whole department",
-          "summary": "The October bulletin calls Guatemala Department Region I. Its collection geography does not isolate the municipality of Guatemala City.",
+          "summary": "Guatemala Department forms Region I in the October price bulletin. Its collection geography does not isolate the municipality of Guatemala City.",
           "prayerFocus": "Pray that public reporting reflects the needs of people across the capital and its surrounding communities.",
           "scope": "place",
           "referenceYear": 2026,
@@ -348,7 +348,7 @@
           "id": "guatemala-protestant-mission-history-context",
           "category": "church",
           "title": "SETECA links study with mentoring and community life",
-          "summary": "SETECA's undated student-life account describes formation through teaching, teacher–student relationships and community life, including virtual participation. This is its educational model, not an assessment of all Guatemalan pastors.",
+          "summary": "Teaching, teacher–student relationships and community life, including virtual participation, shape formation in SETECA's own undated student-life account. This is its educational model, not an assessment of all Guatemalan pastors.",
           "prayerFocus": "SETECA mentors and students to cultivate integrity and emotional as well as spiritual maturity, with theological study strengthening daily relationships and church service.",
           "scope": "place",
           "sources": [
@@ -365,8 +365,8 @@
         {
           "id": "guatemala-city-santiago-archdiocese-context",
           "category": "church",
-          "title": "A local seminary argues that theology is not only for pastors",
-          "summary": "A 2023 SETECA article urges lay Christians to train as teachers, counsellors and small-group leaders so ministry responsibilities can be shared. This is an institutional argument, not a measured nationwide shortage.",
+          "title": "Theological training can equip lay teachers and group leaders",
+          "summary": "Lay training for teachers, counsellors and small-group leaders can help share ministry responsibilities, in SETECA's 2023 argument for wider theological education. This is an institutional argument, not a measured nationwide shortage.",
           "prayerFocus": "Congregations considering this challenge to equip women and men for Bible teaching and pastoral support, sharing responsibility rather than exhausting a single leader.",
           "scope": "place",
           "referenceYear": 2023,
@@ -385,7 +385,7 @@
           "id": "guatemala-city-church-priority-2026",
           "category": "church",
           "title": "Practical ministry includes education and social development",
-          "summary": "SETECA describes practical-ministry students serving inside and outside local churches in education, music and social development. Its wider mission statement calls for ministry responsive to society's needs.",
+          "summary": "Practical-ministry students serve inside and outside local churches in education, music and social development, in SETECA's own account. Ministry responsive to society's needs is part of its wider stated mission.",
           "prayerFocus": "Students and congregations in these placements to listen before acting, offer useful service and connect Christian witness with trustworthy care for neighbours.",
           "scope": "place",
           "sources": [

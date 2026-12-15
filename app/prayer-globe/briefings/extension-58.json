@@ -66,7 +66,7 @@
     {
       "placeId": "mali",
       "context": {
-        "summary": "The UN estimates about 25.20 million residents in Mali in mid-2025. Bamako ranks first among its urban centres in the same UN revision.",
+        "summary": "Mali had an estimated 25.20 million residents in mid-2025. Bamako ranks first among its urban centres in the same UN revision.",
         "sources": [
           {
             "sourceId": "un-wup-f01-r41",
@@ -123,7 +123,7 @@
           "id": "mali-timbuktu-learning",
           "category": "fact",
           "title": "Timbuktu was a centre of Islamic learning",
-          "summary": "During the 15th and 16th centuries, Timbuktu’s institutions of Islamic learning helped make the city a scholarly centre. UNESCO identifies the Sankore institution as part of that history.",
+          "summary": "During the 15th and 16th centuries, Timbuktu’s institutions of Islamic learning, including Sankore, helped make the city a scholarly centre.",
           "prayerFocus": "Pray for people who preserve and teach Mali’s varied cultural and religious histories.",
           "scope": "place",
           "sources": [
@@ -151,8 +151,8 @@
         {
           "id": "mali-household-enumeration",
           "category": "society",
-          "title": "Mali’s 2022 census counted about 22.4 million people",
-          "summary": "Mali’s statistical institute reported 22,395,489 residents in the 2022 census. The religion table uses a narrower ordinary-household denominator, so its percentages do not use that whole-census count.",
+          "title": "Mali had about 22.4 million residents in the 2022 census",
+          "summary": "Mali had 22,395,489 residents in the 2022 census. The religion table uses a narrower ordinary-household denominator, so its percentages do not use that whole-census count.",
           "prayerFocus": "Pray for public services to account for people whose circumstances make them harder to count.",
           "scope": "place",
           "referenceYear": 2022,
@@ -167,7 +167,7 @@
           "id": "mali-secular-republic-2023",
           "category": "church",
           "title": "A Bible society connects Scripture with Malian languages",
-          "summary": "The Alliance Biblique du Mali describes local-language translation and a free app containing several language versions. Its undated institutional statement emphasizes understandable Scripture; it does not establish current availability everywhere or a national readership rate.",
+          "summary": "Local-language translation and a free app containing several language versions support understandable Scripture in the Alliance Biblique du Mali's own undated institutional statement. This does not establish current availability everywhere or a national readership rate.",
           "prayerFocus": "Pray for readers, translators and teachers to work together so that Malian-language Scripture is understood and used thoughtfully, including by people with limited print access.",
           "scope": "place",
           "sources": [
@@ -181,7 +181,7 @@
           "id": "mali-freedom-of-religion-2023",
           "category": "church",
           "title": "Family learning and literacy form part of church cooperation",
-          "summary": "Mali's Bible Society describes rural literacy and Projet Jérôme, a Catholic youth initiative also open to Protestants that encourages shared Bible reading in families. These are undated programme descriptions, not independently verified coverage or outcomes.",
+          "summary": "Rural literacy and shared family Bible reading feature in Mali's Bible Society's own undated programme descriptions. Projet Jérôme is a Catholic youth initiative also open to Protestants; these descriptions are not independently verified coverage or outcomes.",
           "prayerFocus": "Pray for young people and families learning together to grow in understanding and mutual care, and for cooperation across churches to serve readers rather than compete for them.",
           "scope": "place",
           "sources": [
@@ -195,7 +195,7 @@
           "id": "mali-contextual-christian-leader-formation",
           "category": "church",
           "title": "A Sahel seminary emphasizes culturally grounded formation",
-          "summary": "Bamako's FATMES describes theology and missiology training for women and men from West African churches, emphasizing flexibility and the region's cultural context. It is one institution's undated educational account, not a census of Malian Christian leadership.",
+          "summary": "Theology and missiology training for women and men from West African churches emphasizes flexibility and the region's cultural context at Bamako's FATMES. This is one institution's own undated educational account, not a census of Malian Christian leadership.",
           "prayerFocus": "Pray for students preparing to serve Sahelian churches to learn deeply from local communities and unite biblical understanding with humble, responsible witness.",
           "scope": "place",
           "sources": [
@@ -215,7 +215,7 @@
     {
       "placeId": "bamako",
       "context": {
-        "summary": "The UN estimates about 4.24 million residents in the Bamako urban centre in mid-2025. The census religion table uses the administrative district instead.",
+        "summary": "Bamako's urban centre had an estimated 4.24 million residents in mid-2025 under the UN definition. The census religion table uses the administrative district instead.",
         "sources": [
           {
             "sourceId": "un-wup-f21-r41",
@@ -256,7 +256,7 @@
           "id": "bamako-district-census-share",
           "category": "fact",
           "title": "The District of Bamako held nearly one fifth of Mali’s census population",
-          "summary": "The statistical institute puts the administrative district’s share at 18.9% in its 2022 census. The figure is for the district, not the UN urban centre.",
+          "summary": "The administrative district held 18.9% of Mali's population in the 2022 census. The figure is for the district, not the UN urban centre.",
           "prayerFocus": "Pray for services and infrastructure to keep pace with the needs of people living in the capital.",
           "scope": "place",
           "referenceYear": 2022,
@@ -271,7 +271,7 @@
           "id": "bamako-carcoma-programme-announced",
           "category": "current",
           "title": "Organisers announced a programme highlighting Malian languages",
-          "summary": "In November 2026, organisers in Bamako presented plans for a December culture event with university competitions and a focus on national languages. The report covers the announcement, not whether the event took place.",
+          "summary": "In November 2026, organisers in Bamako presented plans for a December culture event with university competitions and a focus on national languages. This was an announcement, not confirmation that the event took place.",
           "prayerFocus": "Pray for opportunities for young people to learn in and celebrate the languages of their communities.",
           "scope": "place",
           "eventDate": "2026-11-19",
@@ -300,7 +300,7 @@
           "id": "bamako-freedom-of-worship-context",
           "category": "church",
           "title": "A Bamako seminary prepares people for West African churches",
-          "summary": "FATMES identifies itself as a Bamako theology and missiology institution and describes culturally contextual training for women and men from West African churches. Its undated description does not report present enrolment or the availability of training throughout the city.",
+          "summary": "Culturally contextual theology and missiology training for women and men from West African churches is offered at FATMES in Bamako, in its own undated account. This does not establish present enrolment or the availability of training throughout the city.",
           "prayerFocus": "Pray for students and teachers to develop careful biblical understanding and the wisdom to serve across Bamako's different cultural and religious relationships.",
           "scope": "place",
           "sources": [
@@ -314,7 +314,7 @@
           "id": "bamako-religious-equality-2023",
           "category": "church",
           "title": "A local Bible-society institution serves a national mission",
-          "summary": "The Alliance Biblique du Mali identifies Bamako as its headquarters and describes work with churches on understandable Scripture and Bible engagement. This establishes a public institutional presence, not a citywide distribution or participation rate.",
+          "summary": "A Bamako headquarters supports work with churches on understandable Scripture and Bible engagement, in the Alliance Biblique du Mali's own account. This establishes a public institutional presence, not a citywide distribution or participation rate.",
           "prayerFocus": "Pray for people connecting churches with Bible resources to listen to readers' needs and support learning in familiar languages without overlooking those who cannot read easily.",
           "scope": "place",
           "sources": [
@@ -336,7 +336,7 @@
           "id": "bamako-country-context-family-discipleship",
           "category": "church",
           "title": "Country context: young people encourage family Bible learning",
-          "summary": "Mali's Bible Society describes Projet Jérôme as encouraging Bible reading and sharing in families, with participation open beyond its Catholic youth origins. This undated national description does not establish a particular Bamako group.",
+          "summary": "Family Bible reading and sharing are aims of Projet Jérôme, with participation open beyond its Catholic youth origins, in Mali's Bible Society's own undated national description. This does not establish a particular Bamako group.",
           "prayerFocus": "Pray for families in Bamako who choose to learn together to have honest, respectful conversations and encouragement across generations and church traditions.",
           "scope": "country-context",
           "sources": [

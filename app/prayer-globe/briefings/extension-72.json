@@ -53,7 +53,7 @@
         "note": "Church context and prayer priorities; population and news retain their stated dates."
       },
       "context": {
-        "summary": "The UN estimates about 18.29 million residents in Ecuador in mid-2025. Guayaquil is its largest urban centre, ahead of Quito.",
+        "summary": "Ecuador had an estimated 18.29 million residents in mid-2025. Guayaquil is its largest urban centre under the UN definition, ahead of Quito.",
         "sources": [
           {
             "sourceId": "un-wup-f01-r41",
@@ -120,7 +120,7 @@
           "id": "ecuador-galapagos-ocean-currents",
           "category": "fact",
           "title": "Three ocean currents meet around the Galápagos",
-          "summary": "UNESCO describes the meeting of currents and the diversity of marine life in the surrounding waters.",
+          "summary": "Three ocean currents meet around the Galápagos, whose surrounding waters support diverse marine life.",
           "prayerFocus": "Pray for people protecting the islands and waters that sustain local livelihoods.",
           "scope": "place",
           "sources": [
@@ -134,7 +134,7 @@
           "id": "ecuador-cpi-october-2026",
           "category": "current",
           "title": "Ecuador's October consumer prices rose 1.39% over the year",
-          "summary": "In its November release, INEC also reported a monthly increase of 0.33% from September. October is the measurement period, not the release month.",
+          "summary": "Consumer prices also rose 0.33% from September to October 2026, in INEC's November release. October is the measurement period, not the release month.",
           "prayerFocus": "Pray for households managing everyday expenses.",
           "scope": "place",
           "eventDate": "2026-11-17",
@@ -157,7 +157,7 @@
           "id": "ecuador-cpi-city-series-transition",
           "category": "society",
           "title": "Ecuador introduced a new consumer price index base in 2026",
-          "summary": "INEC began releasing the index on its new base in July. The October bulletin says annual changes for individual cities will first be published in July 2027.",
+          "summary": "The consumer price index began appearing on its new base in July 2026. Annual changes for individual cities are scheduled for first publication in July 2027 under INEC's October bulletin.",
           "prayerFocus": "Pray that people can find and understand reliable information about the cost of living.",
           "scope": "place",
           "referenceYear": 2026,
@@ -172,7 +172,7 @@
           "id": "ecuador-constitutional-religious-freedom",
           "category": "church",
           "title": "Guayaquil training connects study and local church ministry",
-          "summary": "SEBAD Guayaquil identifies itself with Ecuador's Assemblies of God and describes preparation for preaching, pastoral care and teaching. This is one Pentecostal institution's account, not a national assessment of evangelical leadership.",
+          "summary": "Preparation for preaching, pastoral care and teaching is central to SEBAD Guayaquil's stated work within Ecuador's Assemblies of God. This is one Pentecostal institution's account, not a national assessment of evangelical leadership.",
           "prayerFocus": "SEBAD students to become careful Bible teachers and attentive pastors, applying what they learn in the congregations they actually serve.",
           "scope": "place",
           "sources": [
@@ -186,7 +186,7 @@
           "id": "ecuador-indigenous-evangelical-organizing",
           "category": "church",
           "title": "Evening and Saturday routes make ministry study more flexible",
-          "summary": "SEBAD's 2026–2027 programme page advertises a three-year course with evening or Saturday classes, in person or online. It does not report affordability or completion rates.",
+          "summary": "A three-year course with evening or Saturday classes, in person or online, is advertised in SEBAD's 2026–2027 programme. Affordability and completion rates are not established.",
           "prayerFocus": "Working students and church volunteers to find sustainable time for study and service; flexible classes to support depth of learning rather than only easier enrolment.",
           "scope": "place",
           "referenceYear": 2026,
@@ -201,7 +201,7 @@
           "id": "ecuador-church-priority-2026",
           "category": "church",
           "title": "The seminary puts character alongside academic preparation",
-          "summary": "Under spiritual growth, SEBAD describes its aim as joining study, character and calling rather than knowledge alone. This is a formation commitment, not evidence that graduates have achieved those aims.",
+          "summary": "Study, character and calling belong together rather than knowledge alone in SEBAD's stated spiritual-growth aim. This is a formation commitment, not evidence that graduates have achieved those aims.",
           "prayerFocus": "Future leaders shaped by this approach to practise integrity and humility, offer compassionate pastoral care and avoid separating public teaching from everyday conduct.",
           "scope": "place",
           "sources": [
@@ -221,7 +221,7 @@
         "note": "Church context and prayer priorities; population and news retain their stated dates."
       },
       "context": {
-        "summary": "The UN estimates about 3.16 million residents in Guayaquil's mid-2025 urban centre. The local price bulletin reports Guayaquil separately from its national index.",
+        "summary": "Guayaquil's urban centre had an estimated 3.16 million residents at mid-2025 under the UN definition. Local price figures for Guayaquil are separate from the national index.",
         "sources": [
           {
             "sourceId": "un-wup-f21-r41",
@@ -264,7 +264,7 @@
           "id": "guayaquil-separate-price-survey-area",
           "category": "fact",
           "title": "Guayaquil is one of nine city reporting areas in Ecuador's price survey",
-          "summary": "INEC lists Guayaquil separately in the October bulletin's city table. The price survey covers urban areas of the nine cities, not the UN urban-centre boundaries.",
+          "summary": "Guayaquil is a separate reporting area in INEC's October city price table. The price survey covers urban areas of the nine cities, not the UN urban-centre boundaries.",
           "prayerFocus": "Pray for public information that reflects local costs and household needs.",
           "scope": "place",
           "referenceYear": 2026,
@@ -278,8 +278,8 @@
         {
           "id": "guayaquil-cpi-october-2026",
           "category": "current",
-          "title": "INEC recorded a 0.58% monthly price rise in Guayaquil in October",
-          "summary": "The November release gives Guayaquil's October monthly result separately. Its national annual rate is not a Guayaquil figure.",
+          "title": "Guayaquil prices rose 0.58% in October",
+          "summary": "Consumer prices in Guayaquil rose 0.58% in October 2026 from the previous month, in INEC's November release. The national annual rate is not a Guayaquil figure.",
           "prayerFocus": "Pray for people in Guayaquil balancing the cost of essentials.",
           "scope": "place",
           "eventDate": "2026-11-17",
@@ -302,7 +302,7 @@
           "id": "guayaquil-cpi-jul-2027-schedule",
           "category": "society",
           "title": "Ecuador's new price index does not yet show annual changes for Guayaquil",
-          "summary": "INEC's October bulletin says annual changes for the nine cities will first be published in July 2027. That is the announced schedule, not an available annual comparison.",
+          "summary": "Annual price changes for the nine cities are scheduled for first publication in July 2027 under INEC's October bulletin. That is the announced schedule, not an available annual comparison.",
           "prayerFocus": "Pray for clear public reporting people can use to understand the cost of living.",
           "scope": "place",
           "referenceYear": 2026,
@@ -317,7 +317,7 @@
           "id": "guayaquil-ecuador-indigenous-evangelical-history-context",
           "category": "church",
           "title": "Guayaquil training connects study and local church ministry",
-          "summary": "SEBAD Guayaquil identifies itself with Ecuador's Assemblies of God and describes preparation for preaching, pastoral care and teaching. This is one Pentecostal institution's account, not a national assessment of evangelical leadership.",
+          "summary": "Preparation for preaching, pastoral care and teaching is central to SEBAD Guayaquil's stated work within Ecuador's Assemblies of God. This is one Pentecostal institution's account, not a national assessment of evangelical leadership.",
           "prayerFocus": "SEBAD students to become careful Bible teachers and attentive pastors, applying what they learn in the congregations they actually serve.",
           "scope": "place",
           "sources": [
@@ -331,7 +331,7 @@
           "id": "guayaquil-ecuador-religious-freedom-context",
           "category": "church",
           "title": "Evening and Saturday routes make ministry study more flexible",
-          "summary": "SEBAD's 2026–2027 programme page advertises a three-year course with evening or Saturday classes, in person or online. It does not report affordability or completion rates.",
+          "summary": "A three-year course with evening or Saturday classes, in person or online, is advertised in SEBAD's 2026–2027 programme. Affordability and completion rates are not established.",
           "prayerFocus": "Working students and church volunteers to find sustainable time for study and service; flexible classes to support depth of learning rather than only easier enrolment.",
           "scope": "place",
           "referenceYear": 2026,
@@ -346,7 +346,7 @@
           "id": "guayaquil-church-priority-2026",
           "category": "church",
           "title": "The seminary puts character alongside academic preparation",
-          "summary": "Under spiritual growth, SEBAD describes its aim as joining study, character and calling rather than knowledge alone. This is a formation commitment, not evidence that graduates have achieved those aims.",
+          "summary": "Study, character and calling belong together rather than knowledge alone in SEBAD's stated spiritual-growth aim. This is a formation commitment, not evidence that graduates have achieved those aims.",
           "prayerFocus": "Future leaders shaped by this approach to practise integrity and humility, offer compassionate pastoral care and avoid separating public teaching from everyday conduct.",
           "scope": "place",
           "sources": [

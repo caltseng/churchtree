@@ -83,7 +83,7 @@
     {
       "placeId": "syria",
       "context": {
-        "summary": "The UN estimates about 25.62 million residents in Syria in mid-2025. Damascus is the largest urban centre under the UN's settlement definition.",
+        "summary": "Syria had an estimated 25.62 million residents in mid-2025. Damascus is the largest urban centre under the UN's settlement definition.",
         "sources": [
           {
             "sourceId": "un-wup-f01-r41",
@@ -163,7 +163,7 @@
           "id": "syria-japan-electricity-grant-2026",
           "category": "current",
           "title": "Japan and UNDP signed a grant for power-plant rehabilitation",
-          "summary": "Syria's national news agency reported that Japan and the United Nations Development Programme signed a 701 million yen grant agreement on 9 December 2026 to rehabilitate a thermal power plant. The grant is for planned work, not evidence that electricity supply has already improved.",
+          "summary": "Japan and the United Nations Development Programme signed a 701 million yen grant agreement on 9 December 2026 to rehabilitate a thermal power plant, according to Syria's national news agency. The grant is for planned work, not evidence that electricity supply has already improved.",
           "prayerFocus": "Pray for reliable electricity for homes, schools and health services.",
           "scope": "place",
           "eventDate": "2026-12-09",
@@ -177,8 +177,8 @@
         {
           "id": "syria-internally-displaced-august-2025",
           "category": "society",
-          "title": "OCHA estimated 5.54 million people were displaced within Syria in August 2025",
-          "summary": "UNHCR's 3 December 2026 dashboard reproduces OCHA's August 2025 figure. It describes displacement within Syria at the earlier date and does not count refugees abroad.",
+          "title": "An estimated 5.54 million people were displaced within Syria in August 2025",
+          "summary": "Displacement within Syria affected an estimated 5.54 million people in August 2025, in OCHA's figure reproduced in UNHCR's 3 December 2026 dashboard. This is the earlier reference date and does not count refugees abroad.",
           "prayerFocus": "Pray for safety and stable housing for people displaced by conflict, and for support for those hosting them.",
           "scope": "place",
           "referenceYear": 2025,
@@ -192,8 +192,8 @@
         {
           "id": "syria-diakonie-rebuilding-support",
           "category": "church",
-          "title": "A Protestant relief agency reported support for housing reconstruction",
-          "summary": "Diakonie Katastrophenhilfe said on 7 December 2026 that it and Syrian partners were supporting housing repairs and helping families rebuild livelihoods. Its account describes the programme, not the total number of people reached by all church aid.",
+          "title": "Syrian partners and a Protestant relief agency support rebuilding",
+          "summary": "Housing repairs and help rebuilding family livelihoods were part of Diakonie Katastrophenhilfe and Syrian partners' work in the agency's own 7 December 2026 account. This describes the programme, not the total number of people reached by all church aid.",
           "prayerFocus": "Pray for families rebuilding homes and incomes and for the local partners who support them.",
           "scope": "place",
           "sources": [
@@ -207,7 +207,7 @@
           "id": "syria-dbkonferenz-interchurch-cooperation",
           "category": "church",
           "title": "A Syrian church leader urged churches to work together in recovery",
-          "summary": "In a public December briefing, an Armenian Apostolic bishop described cooperation among Orthodox, Catholic and Protestant churches and called for recovery that benefits neighbours across religious lines. This is the speaker's account, not a national survey of church activity.",
+          "summary": "Cooperation among Orthodox, Catholic and Protestant churches and recovery benefiting neighbours across religious lines were themes of an Armenian Apostolic bishop's public December briefing. This is the speaker's account and appeal, not a national survey of church activity.",
           "prayerFocus": "Pray that churches work across traditions and offer help fairly, regardless of a neighbour's beliefs.",
           "scope": "place",
           "eventDate": "2026-12-10",
@@ -222,7 +222,7 @@
           "id": "syria-childrens-teacher-formation",
           "category": "church",
           "title": "Teacher formation connects faith and children's development",
-          "summary": "The Bible Society in Syria describes Timothy's Academy as formation for Sunday-school teachers and catechists, combining educational skills, relationships with children and spiritual leadership. Its undated programme page does not establish current cohorts, teaching sites or measured outcomes.",
+          "summary": "Educational skills, relationships with children and spiritual leadership come together in Timothy's Academy's formation for Sunday-school teachers and catechists. This is the Bible Society in Syria's own undated programme description, not evidence of current cohorts, teaching sites or measured outcomes.",
           "prayerFocus": "Pray for adults teaching children to combine careful biblical learning with patient relationships, good judgment and safeguarding.",
           "scope": "place",
           "sources": [
@@ -236,7 +236,7 @@
           "id": "syria-reading-support-after-war",
           "category": "church",
           "title": "A reading-club design supports children affected by conflict",
-          "summary": "The Bible Society in Syria describes A Journey with Salim as a facilitated reading programme for children affected by war and disasters. Its story-based design addresses emotional and social resilience; the undated account is not clinical evidence of recovery or a current attendance report.",
+          "summary": "Facilitated reading for children affected by war and disasters uses stories to address emotional and social resilience in A Journey with Salim. This is the Bible Society in Syria's own undated programme account, not clinical evidence of recovery or a current attendance report.",
           "prayerFocus": "Pray for children carrying fear and loss to find steady, trustworthy care, and for facilitators to recognize both the value and the limits of story-based support.",
           "scope": "place",
           "sources": [
@@ -256,7 +256,7 @@
     {
       "placeId": "damascus",
       "context": {
-        "summary": "The UN estimates about 4.29 million residents in the Damascus urban centre in mid-2025. UNESCO's conservation decision concerns the historic property, not the whole urban centre.",
+        "summary": "Damascus's urban centre had an estimated 4.29 million residents in mid-2025 under the UN definition. UNESCO's conservation decision concerns the historic property, not the whole urban centre.",
         "sources": [
           {
             "sourceId": "un-wup-f21-r41",
@@ -295,7 +295,7 @@
           "id": "damascus-medieval-craft-city",
           "category": "fact",
           "title": "Medieval Damascus was known for metalwork and textiles",
-          "summary": "UNESCO describes medieval Damascus as a craft centre known for swordmaking and lace. The old city preserves monuments from several periods, including the eighth-century Umayyad Mosque.",
+          "summary": "Medieval Damascus was a craft centre known for swordmaking and lace. The old city preserves monuments from several periods, including the eighth-century Umayyad Mosque.",
           "prayerFocus": "Pray for residents and workers who preserve the city's crafts and built heritage.",
           "scope": "place",
           "sources": [
@@ -309,7 +309,7 @@
           "id": "damascus-syria-japan-energy-meeting",
           "category": "current",
           "title": "Damascus hosted talks on Syria's water and electricity systems",
-          "summary": "On 14 December 2026 Syrian energy officials met a Japanese development agency delegation in Damascus. The report describes discussions about national systems and training; it does not announce a city-only project.",
+          "summary": "On 14 December 2026 Syrian energy officials met a Japanese development agency delegation in Damascus to discuss national water and electricity systems and training. A city-only project was not announced.",
           "prayerFocus": "Pray for equitable basic services and for practical collaboration that helps residents manage outages.",
           "scope": "place",
           "eventDate": "2026-12-14",
@@ -324,7 +324,7 @@
           "id": "damascus-old-city-conservation-planning",
           "category": "society",
           "title": "The World Heritage Committee called for a new plan for the inhabited old city",
-          "summary": "The committee asked Syria to prioritize a new plan for the historic property and called for resident participation in rehabilitation. Its decision treats the area as a living neighbourhood as well as a heritage site.",
+          "summary": "A new plan for the historic property and resident participation in rehabilitation were priorities in the World Heritage Committee's request to Syria. The area is treated as a living neighbourhood as well as a heritage site in that decision.",
           "prayerFocus": "Pray that residents have a meaningful voice in rebuilding and can continue to live and work in the old city.",
           "scope": "place",
           "sources": [
@@ -338,7 +338,7 @@
           "id": "damascus-john-christian-theology",
           "category": "church",
           "title": "Country context: preparing children's Christian educators",
-          "summary": "The Bible Society in Syria describes training for Sunday-school teachers and catechists that joins educational, relational and spiritual formation. This undated national account does not verify a Damascus cohort or identify any participant or teaching site.",
+          "summary": "Educational, relational and spiritual formation are combined in training for Sunday-school teachers and catechists, in the Bible Society in Syria's own undated national account. This does not verify a Damascus cohort or identify any participant or teaching site.",
           "prayerFocus": "Pray for people helping children explore Christian faith to teach thoughtfully and create safe, caring relationships, without exposing children or helpers to harm.",
           "scope": "country-context",
           "sources": [
@@ -367,7 +367,7 @@
           "id": "damascus-country-context-childrens-recovery",
           "category": "church",
           "title": "Country context: stories can support children after conflict",
-          "summary": "Syria's Bible Society describes a facilitated reading club built around a child character's story to support children affected by war or disaster. It does not establish a Damascus programme, current provision or measured mental-health benefits.",
+          "summary": "A facilitated reading club built around a child character's story aims to support children affected by war or disaster, in Syria's Bible Society's own account. This does not establish a Damascus programme, current provision or measured mental-health benefits.",
           "prayerFocus": "Pray for children in Damascus to receive dependable care after painful experiences, and for Christian helpers to work within their skills and seek specialist support when needed.",
           "scope": "country-context",
           "sources": [

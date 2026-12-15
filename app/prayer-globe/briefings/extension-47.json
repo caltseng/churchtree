@@ -90,7 +90,7 @@
     {
       "placeId": "peru",
       "context": {
-        "summary": "The UN estimates about 34.58 million people in Peru in mid-2025. Lima is the country's largest urban centre under the UN's settlement definition.",
+        "summary": "Peru had an estimated 34.58 million people in mid-2025. Lima is the country's largest urban centre under the UN's settlement definition.",
         "sources": [
           {
             "sourceId": "un-wup-f01-r41",
@@ -167,7 +167,7 @@
           "id": "peru-national-prices-november-2026",
           "category": "current",
           "title": "December release shows higher November consumer prices",
-          "summary": "Peru's statistics institute reported on 1 December 2026 that national consumer prices rose 0.99% from October. The index was up 5.64% from the start of the year through November, which is not the year-over-year rate.",
+          "summary": "National consumer prices rose 0.99% from October to November 2026, in Peru's statistics institute's 1 December release. The index was up 5.64% from the start of the year through November, which is not the year-over-year rate.",
           "prayerFocus": "Pray for households managing higher prices and for those helping neighbours meet basic needs.",
           "scope": "place",
           "eventDate": "2026-12-01",
@@ -182,7 +182,7 @@
         {
           "id": "peru-census-urban-2017",
           "category": "society",
-          "title": "The 2017 census counted four in five residents in urban areas",
+          "title": "Four in five residents lived in urban areas in the 2017 census",
           "summary": "The 2017 census recorded 79.3% of enumerated residents in urban areas. This figure uses the census's urban and rural definitions, not the UN's separate classification of urban centres.",
           "prayerFocus": "Pray for people to have access to public services in both urban and rural communities.",
           "scope": "place",
@@ -212,7 +212,7 @@
           "id": "peru-conep-cooperation",
           "category": "church",
           "title": "A national evangelical council brings churches and service groups together",
-          "summary": "The Concilio Nacional Evangélico del Perú says its members include denominations, missions and service organizations. It describes cooperation among those groups and representation before public institutions as part of its role.",
+          "summary": "Denominations, missions and service organizations cooperate through the Concilio Nacional Evangélico del Perú, in its own account of its membership and role. Representation before public institutions is also part of that stated role.",
           "prayerFocus": "Pray that evangelical churches and service groups work well together and serve their neighbours faithfully.",
           "scope": "place",
           "sources": [
@@ -226,7 +226,7 @@
           "id": "peru-scripture-cultural-diversity",
           "category": "church",
           "title": "Scripture work takes language and culture into account",
-          "summary": "The Sociedad Bíblica Peruana's undated mission statement describes serving different churches through translation, publication and Bible engagement, taking Peru's linguistic and cultural diversity into account. It is an institutional aim, not a current count of languages with complete Bibles.",
+          "summary": "Translation, publication and Bible engagement that take Peru's linguistic and cultural diversity into account are part of the Sociedad Bíblica Peruana's stated service to different churches. This is an undated institutional aim, not a current count of languages with complete Bibles.",
           "prayerFocus": "Pray for local readers, translators and teachers to shape resources people can understand, and for congregations to respect the different languages and cultures of those they serve.",
           "scope": "place",
           "sources": [
@@ -246,7 +246,7 @@
     {
       "placeId": "lima",
       "context": {
-        "summary": "The UN estimates about 10.58 million residents in Lima's urban centre in mid-2025. Price statistics for Lima Metropolitana and census statistics for the Province of Lima use their own boundaries.",
+        "summary": "Lima's urban centre had an estimated 10.58 million residents in mid-2025 under the UN definition. Price statistics for Lima Metropolitana and census statistics for the Province of Lima use their own boundaries.",
         "sources": [
           {
             "sourceId": "un-wup-f21-r41",
@@ -290,7 +290,7 @@
           "id": "lima-historic-convent",
           "category": "fact",
           "title": "Lima's historic centre preserves the Convent of San Francisco",
-          "summary": "The convent is among the buildings UNESCO highlights in Lima's historic centre. The listing credits work by local and overseas craftspeople in the historic centre's architecture and notes damage from earthquakes over time.",
+          "summary": "The Convent of San Francisco is part of Lima's UNESCO-listed historic centre. Local and overseas craftspeople contributed to the centre's architecture, which has suffered earthquake damage over time.",
           "prayerFocus": "Pray for residents, craftspeople and conservators who care for Lima's historic centre.",
           "scope": "place",
           "sources": [
@@ -304,7 +304,7 @@
           "id": "lima-metropolitan-prices-november-2026",
           "category": "current",
           "title": "December release shows metropolitan Lima prices rose in November",
-          "summary": "Peru's statistics institute reported on 1 December 2026 that the Lima Metropolitana price index rose 1.08% from October, bringing the January–November increase to 6.01%. This is the metropolitan index, not the national one.",
+          "summary": "Lima Metropolitana's price index rose 1.08% from October to November 2026, bringing the January–November increase to 6.01%, in Peru's statistics institute's 1 December release. This is the metropolitan index, not the national one.",
           "prayerFocus": "Pray for families deciding how to cover food, transport and household expenses.",
           "scope": "place",
           "eventDate": "2026-12-01",
@@ -319,8 +319,8 @@
         {
           "id": "lima-callao-water-access",
           "category": "society",
-          "title": "A 2025 report identified water access and supply risks in Lima and Callao",
-          "summary": "A 2025 ombudsman report found unequal access to water and recommended investment and better coordination to protect the supply for Lima and Callao. Its findings cover both areas, not Lima alone.",
+          "title": "Water access and supply risks affect Lima and Callao",
+          "summary": "Unequal access to water and risks to supply in Lima and Callao prompted recommendations for investment and better coordination in a 2025 ombudsman report. These findings cover both areas, not Lima alone.",
           "prayerFocus": "Pray for reliable water access and careful long-term decisions about the systems people depend on.",
           "scope": "place",
           "referenceYear": 2025,
@@ -334,8 +334,8 @@
         {
           "id": "lima-diocesan-training-plan",
           "category": "church",
-          "title": "The archdiocese's 2026 plan prioritizes training and listening",
-          "summary": "The Catholic Archdiocese of Lima set objectives for training pastoral workers and congregants and for creating opportunities to listen, reflect and build fellowship. These were stated priorities, not a measure of how widely the plan was implemented.",
+          "title": "Training and listening are goals in Lima's 2026 pastoral plan",
+          "summary": "Training pastoral workers and congregants, alongside opportunities to listen, reflect and build fellowship, were objectives in the Catholic Archdiocese of Lima's 2026 plan. These were stated priorities, not a measure of how widely the plan was implemented.",
           "prayerFocus": "Pray for church leaders to listen well and for people who train and support parish volunteers.",
           "scope": "place",
           "referenceYear": 2026,
@@ -349,8 +349,8 @@
         {
           "id": "lima-youth-vigil-november",
           "category": "church",
-          "title": "The papal visit program listed a youth vigil in Lima",
-          "summary": "The Peruvian Episcopal Conference's program, published by IRTP, listed a 12 November 2026 prayer vigil for young people and university students at Lima's Estadio Nacional.",
+          "title": "A Lima youth vigil was on the papal visit schedule",
+          "summary": "A prayer vigil for young people and university students at Lima's Estadio Nacional was scheduled for 12 November 2026 in the Peruvian Episcopal Conference's papal visit program, published by IRTP.",
           "prayerFocus": "Pray for young people in Lima to find trustworthy friends and mentors and ways to serve their neighbours.",
           "scope": "place",
           "eventDate": "2026-11-12",
@@ -365,7 +365,7 @@
           "id": "lima-country-context-scripture-resources",
           "category": "church",
           "title": "Country context: Bible resources for diverse readers",
-          "summary": "Peru's Bible Society describes Bible engagement and suitable formats as part of its service to churches of different traditions. This undated national mission statement does not establish distribution or Bible-reading levels in Lima.",
+          "summary": "Bible engagement and suitable formats are part of Peru's Bible Society's stated service to churches of different traditions. This undated national mission statement does not establish distribution or Bible-reading levels in Lima.",
           "prayerFocus": "Pray for churches in Lima to pair access to Bible materials with patient explanation, listening to the cultural and language backgrounds people bring.",
           "scope": "country-context",
           "sources": [

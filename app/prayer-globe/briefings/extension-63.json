@@ -62,7 +62,7 @@
         "note": "Church context and prayer priorities; population and news retain their stated dates."
       },
       "context": {
-        "summary": "The UN estimates about 21.91 million residents in Zambia in mid-2025. Lusaka is its largest urban centre in the UN revision, followed by Kitwe.",
+        "summary": "Zambia had an estimated 21.91 million residents in mid-2025. Lusaka is its largest urban centre in the UN revision, followed by Kitwe.",
         "sources": [
           {
             "sourceId": "un-wup-f01-r41",
@@ -119,7 +119,7 @@
           "id": "zambia-zambezi-victoria-falls",
           "category": "fact",
           "title": "The Zambezi drops into basalt gorges at Mosi-oa-Tunya",
-          "summary": "At the falls Zambia shares with Zimbabwe, the Zambezi feeds a series of basalt gorges. UNESCO describes a plume of spray visible more than 20 kilometres away.",
+          "summary": "At the falls Zambia shares with Zimbabwe, the Zambezi feeds a series of basalt gorges, throwing up a plume of spray visible more than 20 kilometres away.",
           "prayerFocus": "Pray for people who care for the river and earn their livelihoods around the falls.",
           "scope": "place",
           "sources": [
@@ -132,8 +132,8 @@
         {
           "id": "zambia-november-2026-inflation",
           "category": "current",
-          "title": "Zambia reported 6.4% annual inflation in November",
-          "summary": "ZamStats' November 2026 bulletin reported that the national rate rose from 6.3% in October to 6.4% in November. The bulletin attributed the increase mainly to non-food prices.",
+          "title": "Annual inflation reached 6.4% in November",
+          "summary": "National annual inflation rose from 6.3% in October to 6.4% in November 2026, mainly driven by non-food prices in ZamStats' bulletin.",
           "prayerFocus": "Pray for households managing rising transport and other essential costs.",
           "scope": "place",
           "eventDate": "2026-11-26",
@@ -148,7 +148,7 @@
           "id": "zambia-first-digital-census",
           "category": "society",
           "title": "Zambia used fully digital enumeration in its 2022 census",
-          "summary": "ZamStats describes the 2022 count as the sixth census since independence and the first to use fully digital data collection.",
+          "summary": "The 2022 count was Zambia's sixth census since independence and its first to use fully digital data collection.",
           "prayerFocus": "Pray for public statistics to support fair planning and reliable services.",
           "scope": "place",
           "referenceYear": 2022,
@@ -163,7 +163,7 @@
           "id": "zambia-constitution-faith-2016",
           "category": "church",
           "title": "Bible translation involves churches and language communities",
-          "summary": "In a work page first published in 2020, the Bible Society of Zambia describes translation partnerships with local churches, language communities and other Bible agencies. Its project totals are not used as current statistics.",
+          "summary": "Translation partnerships bring together local churches, language communities and other Bible agencies in the Bible Society of Zambia's own work description, first published in 2020. Its project totals are not used as current statistics.",
           "prayerFocus": "Churches and language communities in these partnerships to listen carefully to one another, review translations responsibly and help congregations understand what they read.",
           "scope": "place",
           "referenceYear": 2020,
@@ -178,7 +178,7 @@
           "id": "zambia-church-unity-study-2020",
           "category": "church",
           "title": "Print, audio and Braille address different readers",
-          "summary": "The society's work page, first published in 2020, describes print, audio and Braille Scripture and distribution through churches, bookshops and vendors. This institutional description does not measure how many Zambians have access.",
+          "summary": "Print, audio and Braille Scripture and distribution through churches, bookshops and vendors form part of the Bible Society's own work description, first published in 2020. This does not measure how many Zambians have access.",
           "prayerFocus": "Accessible editions to reach readers and listeners who need them; church teachers to include Braille and audio users in Bible study rather than treating access as print alone.",
           "scope": "place",
           "sources": [
@@ -192,7 +192,7 @@
           "id": "zambia-church-priority-2026",
           "category": "church",
           "title": "A Bible ministry calls for care without exclusion",
-          "summary": "In its undated Good Samaritan message, the Bible Society calls Christians to support people affected by HIV and AIDS and to include disabled people. This states a ministry commitment, not an evaluated national result.",
+          "summary": "Support for people affected by HIV and AIDS and inclusion of disabled people are priorities in the Bible Society's undated Good Samaritan message to Christians. This states a ministry commitment, not an evaluated national result.",
           "prayerFocus": "Congregations responding to that call to offer practical companionship, challenge stigma and make disabled neighbours participants in church life and service.",
           "scope": "place",
           "sources": [
@@ -212,7 +212,7 @@
         "note": "Church context and prayer priorities; population and news retain their stated dates."
       },
       "context": {
-        "summary": "The UN estimates about 3.51 million residents in the Lusaka urban centre in mid-2025. The district and province figures below describe different boundaries.",
+        "summary": "Lusaka's urban centre had an estimated 3.51 million residents in mid-2025 under the UN definition. The district and province figures below describe different boundaries.",
         "sources": [
           {
             "sourceId": "un-wup-f21-r41",
@@ -252,7 +252,7 @@
           "id": "lusaka-district-census-population",
           "category": "fact",
           "title": "Lusaka was the province's most populous district in 2022",
-          "summary": "ZamStats reported 2.21 million usual residents in Lusaka District. This de jure count differs from the religion table, which counts people present on census night, and from the later UN urban-centre estimate.",
+          "summary": "Lusaka District had 2.21 million usual residents in the 2022 census. This de jure count differs from the religion table, which counts people present on census night, and from the later UN urban-centre estimate.",
           "prayerFocus": "Pray for local planning to keep pace with demand for housing and public services.",
           "scope": "place",
           "referenceYear": 2022,
@@ -270,8 +270,8 @@
         {
           "id": "lusaka-province-nov-2026-inflation",
           "category": "current",
-          "title": "Lusaka Province reported 8.8% annual inflation in November",
-          "summary": "ZamStats reported 8.8% year-on-year inflation for the province in November 2026, up from 8.6% in October. It is a provincial figure, not a city-only price index.",
+          "title": "Annual inflation reached 8.8% in Lusaka Province in November",
+          "summary": "Year-on-year inflation reached 8.8% in Lusaka Province in November 2026, up from 8.6% in October, in ZamStats' figures. It is a provincial figure, not a city-only price index.",
           "prayerFocus": "Pray for families facing higher prices and for people who help them meet basic needs.",
           "scope": "place",
           "eventDate": "2026-11-26",
@@ -286,7 +286,7 @@
           "id": "lusaka-district-age-profile",
           "category": "society",
           "title": "Lusaka District counted more than 716,000 residents aged 19 to 34 in 2022",
-          "summary": "The provincial census report puts Lusaka District's population aged 19 to 34 at 716,495 in 2022, compared with 565,332 in 2010.",
+          "summary": "Lusaka District had 716,495 residents aged 19 to 34 in the 2022 census, compared with 565,332 in 2010.",
           "prayerFocus": "Pray for young people to have access to education, training and meaningful work.",
           "scope": "place",
           "referenceYear": 2022,
@@ -301,7 +301,7 @@
           "id": "lusaka-freedom-of-conscience-context",
           "category": "church",
           "title": "Bible translation involves churches and language communities",
-          "summary": "National context; this source does not establish city activity. In a work page first published in 2020, the Bible Society of Zambia describes translation partnerships with local churches, language communities and other Bible agencies. Its project totals are not used as current statistics.",
+          "summary": "Translation partnerships bring together local churches, language communities and other Bible agencies in the Bible Society of Zambia's own work description, first published in 2020. This is national context, not verified Lusaka activity; its project totals are not used as current statistics.",
           "prayerFocus": "Churches and language communities in these partnerships to listen carefully to one another, review translations responsibly and help congregations understand what they read.",
           "scope": "country-context",
           "referenceYear": 2020,
@@ -316,7 +316,7 @@
           "id": "lusaka-province-denominational-census",
           "category": "church",
           "title": "Print, audio and Braille address different readers",
-          "summary": "National context; this source does not establish city activity. The society's work page, first published in 2020, describes print, audio and Braille Scripture and distribution through churches, bookshops and vendors. This institutional description does not measure how many Zambians have access.",
+          "summary": "Print, audio and Braille Scripture and distribution through churches, bookshops and vendors form part of the Bible Society's own work description, first published in 2020. This is national context, not verified Lusaka activity or a measure of how many Zambians have access.",
           "prayerFocus": "Accessible editions to reach readers and listeners who need them; church teachers to include Braille and audio users in Bible study rather than treating access as print alone.",
           "scope": "country-context",
           "sources": [
@@ -330,7 +330,7 @@
           "id": "lusaka-church-priority-2026",
           "category": "church",
           "title": "A Bible ministry calls for care without exclusion",
-          "summary": "National context; this source does not establish city activity. In its undated Good Samaritan message, the Bible Society calls Christians to support people affected by HIV and AIDS and to include disabled people. This states a ministry commitment, not an evaluated national result.",
+          "summary": "Support for people affected by HIV and AIDS and inclusion of disabled people are priorities in the Bible Society's undated Good Samaritan message to Christians. This is national context, not verified Lusaka activity, and a ministry commitment, not an evaluated national result.",
           "prayerFocus": "Congregations responding to that call to offer practical companionship, challenge stigma and make disabled neighbours participants in church life and service.",
           "scope": "country-context",
           "sources": [

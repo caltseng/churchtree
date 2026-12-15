@@ -385,7 +385,7 @@ test('rendered release briefings keep prayer content in the prayer-only layer', 
   const bundle = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../.tmp/content/prayer-globe.json'), 'utf8'));
   const { profiles: html } = renderContent(bundle);
   assert.equal((html.match(/<article class="profile"/g) || []).length, 160);
-  const { sources } = index(bundle);
+  const { sources, profiles } = index(bundle);
   // Remove the prayer-only layer and check the World overview text for devotional words.
   const overview = html
     .replace(/<section class="profile-section prayer-only"[\s\S]*?<\/section>/g, '')
@@ -410,12 +410,32 @@ test('rendered release briefings keep prayer content in the prayer-only layer', 
       [article, country.id],
       [city, country.cityId],
     ]) {
+      const focuses = profile.match(/<ul class="focus-list">([\s\S]*?)<\/ul>/)[1];
+      const focusItems = Array.from(focuses.matchAll(/<li>([\s\S]*?)<\/li>/g), (match) => match[1]);
+      const items = profiles.get(id).items;
+      assert.equal(focusItems.length, items.length, id + ' renders every prayer priority');
+      for (const [index, item] of items.entries()) {
+        const focus = focusItems[index];
+        assert(
+          focus.startsWith(`${esc(item.prayerFocus)}<p class="cite">`),
+          item.id + ' puts the request before context and reference links',
+        );
+        assert(
+          focus.includes(`href="#${esc(item.id)}" aria-label="Context: ${esc(item.title)}"`),
+          item.id + ' retains an accessible link to its supporting context',
+        );
+        for (const { sourceId } of item.sources)
+          assert(
+            focus.includes(`href="#source_detail_${id}_${sourceId}"`),
+            item.id + ' cites its source after the request',
+          );
+      }
       const entries = Array.from(profile.matchAll(/<a id="(source_detail_[^"]+)" href="([^"]+)">([^<]+)<\/a>/g));
       const markers = Array.from(
         profile.matchAll(/<a class="source-note-link" href="#([^"]+)" aria-labelledby="\1">\[(\d+)\]<\/a>/g),
       );
       const citationCount = [...profile.matchAll(/<p class="cite">([\s\S]*?)<\/p>/g)].reduce(
-        (count, [, citation]) => count + (citation.match(/<a /g) || []).length,
+        (count, [, citation]) => count + (citation.match(/<a class="source-note-link"/g) || []).length,
         0,
       );
       assert.equal(markers.length, citationCount, id + ' labels every citation with its exact fragment target');

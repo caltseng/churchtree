@@ -90,7 +90,7 @@
     {
       "placeId": "ghana",
       "context": {
-        "summary": "In the UN's mid-2025 estimates, Ghana has about 35.1 million people and Accra is its largest urban centre. The census figures below use an earlier reference year.",
+        "summary": "Ghana had an estimated 35.1 million people at mid-2025, with Accra its largest urban centre under the UN definition. The census figures below use an earlier reference year.",
         "sources": [
           {
             "sourceId": "un-wup-f01-r41",
@@ -166,7 +166,7 @@
           "id": "ghana-november-inflation",
           "category": "current",
           "title": "November inflation slowed while prices rose from October",
-          "summary": "On 2 December 2026, StatsGH reported that national consumer prices in November were 5.4% higher than a year earlier, compared with a 5.5% annual rate in October. Prices rose 0.8% between the two months.",
+          "summary": "National consumer prices in November 2026 were 5.4% higher than a year earlier, compared with a 5.5% annual rate in October, according to StatsGH's 2 December release. Prices rose 0.8% between the two months.",
           "prayerFocus": "Pray for households managing rent, food and transport, and for those helping families facing rising costs.",
           "scope": "place",
           "eventDate": "2026-12-02",
@@ -182,7 +182,7 @@
           "id": "ghana-water-quality",
           "category": "society",
           "title": "Pollution adds to pressures on freshwater",
-          "summary": "A 2022 World Bank assessment identified limited wastewater treatment and pollution associated with illegal mining as pressures on Ghana's usable freshwater. It is a national assessment, not a current reading for an individual river.",
+          "summary": "Limited wastewater treatment and pollution associated with illegal mining put pressure on Ghana's usable freshwater in a 2022 World Bank assessment. This is a national assessment, not a current reading for an individual river.",
           "prayerFocus": "Pray for safe drinking water and for people who restore and monitor rivers.",
           "scope": "place",
           "referenceYear": 2022,
@@ -197,7 +197,7 @@
           "id": "ghana-ecumenical-council-founded",
           "category": "church",
           "title": "Theological training combines study and practical ministry",
-          "summary": "Trinity Theological Seminary in Accra describes an ecumenical formation model that combines biblical studies, counselling, preaching and practical ministry. Its undated purpose statements include continuing growth for church workers, not only preparation for ordination.",
+          "summary": "Biblical studies, counselling, preaching and practical ministry come together in Trinity Theological Seminary in Accra's stated ecumenical formation model. Continuing growth for church workers, not only preparation for ordination, is part of its own undated purpose statements.",
           "prayerFocus": "Pray for students and serving church workers to integrate careful learning, good counsel and trustworthy conduct in the communities they serve.",
           "scope": "place",
           "sources": [
@@ -211,7 +211,7 @@
           "id": "ghana-presbyterian-history-item",
           "category": "church",
           "title": "Scripture access includes people with visual disabilities",
-          "summary": "The Bible Society of Ghana describes an accessibility project using Braille, audio and large-print materials. Its undated account connects access with participation in church readings, music and leadership; these are project aims, not measured national outcomes.",
+          "summary": "Braille, audio and large-print materials are intended to support participation in church readings, music and leadership through the Bible Society of Ghana's accessibility project. These are project aims in its own undated account, not measured national outcomes.",
           "prayerFocus": "Pray for Christians with visual disabilities to receive useful formats and genuine opportunities to contribute their gifts, including in church leadership.",
           "scope": "place",
           "sources": [
@@ -224,8 +224,8 @@
         {
           "id": "ghana-church-trauma-care",
           "category": "church",
-          "title": "A Bible society describes support after trauma",
-          "summary": "The Bible Society of Ghana describes a programme combining biblical and mental-health principles, including attention to orphans and children trafficked from fishing communities. The undated description does not establish current numbers served or treatment outcomes.",
+          "title": "Trauma support connects biblical and mental-health principles",
+          "summary": "Care for orphans and children trafficked from fishing communities is part of a programme combining biblical and mental-health principles, in the Bible Society of Ghana's own undated description. This does not establish current numbers served or treatment outcomes.",
           "prayerFocus": "Pray for children affected by trafficking and bereavement to receive safe, skilled care, and for church-based helpers to work responsibly with appropriate mental-health support.",
           "scope": "place",
           "sources": [
@@ -245,7 +245,7 @@
     {
       "placeId": "accra",
       "context": {
-        "summary": "The UN estimates about 5.59 million people in the Accra urban centre at mid-2025. Greater Accra Region is a separate administrative geography; its census results cannot be divided by the UN urban-centre population.",
+        "summary": "Accra's urban centre had an estimated 5.59 million people at mid-2025 under the UN definition. Greater Accra Region is a separate administrative geography; its census results cannot be divided by the UN urban-centre population.",
         "sources": [
           {
             "sourceId": "un-wup-f21-r41",
@@ -356,7 +356,7 @@
           "id": "accra-urm-consultation",
           "category": "church",
           "title": "An Accra seminary links theology with spiritual formation",
-          "summary": "Trinity Theological Seminary identifies its location in Legon, Accra, and describes academic learning alongside spiritual formation and practical ministry. This is an institutional account, not a measure of how all Accra churches train leaders.",
+          "summary": "Academic learning, spiritual formation and practical ministry are combined at Trinity Theological Seminary in Legon, Accra, in its own institutional account. This is not a measure of how all Accra churches train leaders.",
           "prayerFocus": "Pray for students and mentors to grow in character as well as knowledge, and for their practical training to nurture compassionate, accountable leadership.",
           "scope": "place",
           "sources": [
@@ -374,7 +374,7 @@
           "id": "accra-reformed-confession",
           "category": "church",
           "title": "Country context: accessible formats support participation",
-          "summary": "Ghana's Bible Society describes Braille, audio and large-print Scripture resources and aims to support fuller participation by people with visual disabilities. Its undated national project description does not establish provision across Accra.",
+          "summary": "Braille, audio and large-print Scripture resources are intended to support fuller participation by people with visual disabilities in Ghana's Bible Society's accessibility project. This undated national project description does not establish provision across Accra.",
           "prayerFocus": "Pray for Accra churches to listen to members with visual disabilities and remove obstacles to learning, worship and leadership.",
           "scope": "country-context",
           "sources": [
@@ -388,7 +388,7 @@
           "id": "accra-country-context-trauma-care",
           "category": "church",
           "title": "Country context: churches and trauma-informed care",
-          "summary": "The Bible Society of Ghana's undated trauma-healing description brings biblical and mental-health principles together, including concern for trafficked children. It does not identify this as an Accra-specific service.",
+          "summary": "Biblical and mental-health principles come together in trauma care, including concern for trafficked children, in the Bible Society of Ghana's own undated programme description. This is not identified as an Accra-specific service.",
           "prayerFocus": "Pray for churches in Accra to respond to survivors with safeguarding, patience and appropriate professional support, rather than assume that spiritual encouragement alone meets every need.",
           "scope": "country-context",
           "sources": [

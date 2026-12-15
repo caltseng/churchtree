@@ -115,7 +115,7 @@
     {
       "placeId": "morocco",
       "context": {
-        "summary": "The UN estimates Morocco’s mid-2025 population at 38.43 million, placing it 41st in this roster. Casablanca is its largest urban centre under the UN’s cross-country definition.",
+        "summary": "Morocco’s estimated mid-2025 population of 38.43 million places it 41st in this roster. Casablanca is its largest urban centre under the UN’s cross-country definition.",
         "sources": [
           {
             "sourceId": "un-wup-f01-r41",
@@ -195,7 +195,7 @@
           "id": "morocco-census-2026-release",
           "category": "current",
           "title": "New national report draws on the 2024 census",
-          "summary": "Morocco’s statistics office posted a national demographic and socioeconomic report on 9 December 2026. It describes the 2024 census as a basis for studying housing and population conditions at administrative levels down to communes and smaller local areas.",
+          "summary": "The 2024 census provides a basis for studying housing and population conditions down to communes and smaller local administrative areas, in a national demographic and socioeconomic report posted by Morocco’s statistics office on 9 December 2026.",
           "prayerFocus": "Pray for accurate local evidence to inform decisions about housing and public services.",
           "scope": "place",
           "eventDate": "2026-12-09",
@@ -211,7 +211,7 @@
           "id": "morocco-religious-freedom-law",
           "category": "freedom",
           "title": "The law treats conversion and inducement differently",
-          "summary": "The U.S. State Department’s 2023 report says Morocco’s constitution guarantees religious practice and establishes Islam as the state religion, but that the government does not recognize religions other than Islam and Judaism. The report distinguishes voluntary conversion, which it says is not criminalized, from specified acts of inducing a Muslim to change religion, which can be penalized.",
+          "summary": "Morocco’s constitution guarantees religious practice and establishes Islam as the state religion, but the government does not recognize religions other than Islam and Judaism, according to the U.S. State Department’s 2023 report. Voluntary conversion is not criminalized in that account, unlike specified acts of inducing a Muslim to change religion, which can be penalized.",
           "prayerFocus": "Pray for freedom of conscience and fair treatment regardless of a person’s beliefs.",
           "scope": "place",
           "referenceYear": 2023,
@@ -226,7 +226,7 @@
           "id": "morocco-church-recognition",
           "category": "church",
           "title": "Church recognition differs for citizens and foreign residents",
-          "summary": "The U.S. State Department reported that 44 registered foreign-resident churches could operate in 2023. In the same period it reported that Moroccan citizen Christian organizations could not establish new churches or conduct Christian or civil marriage and funeral services.",
+          "summary": "In 2023, 44 registered foreign-resident churches could operate, while Moroccan citizen Christian organizations could not establish new churches or conduct Christian or civil marriage and funeral services, according to the U.S. State Department.",
           "prayerFocus": "Pray for Moroccan Christians facing unequal treatment, and for public congregations to support people without exposing them to risk.",
           "scope": "place",
           "referenceYear": 2023,
@@ -241,7 +241,7 @@
           "id": "morocco-rabat-theology",
           "category": "church",
           "title": "An ecumenical institute trains theology students",
-          "summary": "Al Mowafaqa described Master’s research placements in 2026 on encounters between Muslims and Christians in Morocco. Its report on the new academic year also notes Arabic instruction and research-methods training in its theology programme.",
+          "summary": "Master’s research placements at Al Mowafaqa in 2026 explored encounters between Muslims and Christians in Morocco. Arabic instruction and research-methods training also formed part of its theology programme, in the institute’s accounts of the placements and new academic year.",
           "prayerFocus": "Pray for theology students and teachers to listen carefully across religious differences.",
           "scope": "place",
           "eventDate": "2026-09-14",
@@ -256,7 +256,7 @@
           "id": "morocco-biblical-formation",
           "category": "church",
           "title": "Theology training includes Hebrew, Greek and interpretation",
-          "summary": "Al Mowafaqa's undated curriculum places biblical languages and interpretation alongside practical theology. The institute describes Catholic and Protestant teachers sharing much of the teaching; this is one training institution, not a national measure of theological education.",
+          "summary": "Biblical languages and interpretation sit alongside practical theology in Al Mowafaqa's undated curriculum, with Catholic and Protestant teachers sharing much of the teaching in the institute's own account. This is one training institution, not a national measure of theological education.",
           "prayerFocus": "Pray for students learning Hebrew, Greek and interpretation to handle Scripture carefully and connect their study with patient service in their churches.",
           "scope": "place",
           "sources": [
@@ -280,7 +280,7 @@
     {
       "placeId": "casablanca",
       "context": {
-        "summary": "Casablanca’s densely settled urban centre had an estimated 4.46 million people at mid-2025 under the UN definition. The World Bank describes the port as a gateway for Moroccan trade between Africa and Europe.",
+        "summary": "Casablanca’s densely settled urban centre had an estimated 4.46 million people at mid-2025 under the UN definition. Its port is a gateway for Moroccan trade between Africa and Europe.",
         "sources": [
           {
             "sourceId": "un-wup-f21-r41",
@@ -319,7 +319,7 @@
           "id": "casablanca-un-urban-centre",
           "category": "fact",
           "title": "The largest urban centre is not the capital",
-          "summary": "The UN estimates Casablanca’s urban centre has more than twice the population of Rabat’s. The comparison uses dense settlements, rather than the populations inside city-government boundaries.",
+          "summary": "Casablanca’s urban centre has more than twice the estimated population of Rabat’s under the UN definition. The comparison uses dense settlements, rather than the populations inside city-government boundaries.",
           "prayerFocus": "Pray for local services to reach households throughout the urban area.",
           "scope": "place",
           "referenceYear": 2025,
@@ -333,8 +333,8 @@
         {
           "id": "casablanca-rail-construction-update",
           "category": "current",
-          "title": "September report described rail works in Greater Casablanca",
-          "summary": "On 29 September 2026, Le Nouvelliste Maroc reported that work had begun at Casablanca-Sud, the airport and a planned stadium station. That is the reporting date, not the construction start date. The projects span the wider metro area; they are not all inside the UN urban centre.",
+          "title": "Rail works were under way in Greater Casablanca by September",
+          "summary": "Rail works had begun at Casablanca-Sud, the airport and a planned stadium station by a 29 September 2026 report in Le Nouvelliste Maroc. That is the reporting date, not the construction start date. The projects span the wider metro area; they are not all inside the UN urban centre.",
           "prayerFocus": "Pray for worker safety during construction and for reliable connections for people who depend on public transport.",
           "scope": "place",
           "eventDate": "2026-09-29",
@@ -349,7 +349,7 @@
           "id": "casablanca-bus-access",
           "category": "society",
           "title": "Bus rapid transit brought dedicated lanes to the metro area",
-          "summary": "The World Bank described congestion and uneven transport access across Greater Casablanca in 2024. A bus rapid transit service opened that March with dedicated lanes and accessible vehicles and stops; the bank’s anticipated time savings were projections, not observed results.",
+          "summary": "Congestion and uneven transport access affected Greater Casablanca in the World Bank’s 2024 account. A bus rapid transit service opened that March with dedicated lanes and accessible vehicles and stops; the bank’s anticipated time savings were projections, not observed results.",
           "prayerFocus": "Pray for safe, affordable journeys to school, appointments and work, including for people with disabilities.",
           "scope": "place",
           "referenceYear": 2024,
@@ -364,7 +364,7 @@
           "id": "casablanca-caritas-hospitality",
           "category": "church",
           "title": "Caritas organized a gathering for migrants at Eid",
-          "summary": "The Catholic archdiocese reported that Caritas Casablanca and volunteers hosted a gathering on 21 March 2026 for people who had migrated from several countries in sub-Saharan Africa. It described the event as part of its own interfaith hospitality work.",
+          "summary": "Caritas Casablanca and volunteers hosted a gathering on 21 March 2026 for people who had migrated from several countries in sub-Saharan Africa, in the Catholic archdiocese’s account of its own interfaith hospitality work.",
           "prayerFocus": "Pray for migrants far from family and for volunteers to offer practical support with dignity and care.",
           "scope": "place",
           "eventDate": "2026-03-21",
@@ -379,7 +379,7 @@
           "id": "casablanca-catholic-pentecost",
           "category": "church",
           "title": "A parish group made a Pentecost visit to Marrakech",
-          "summary": "The Catholic archdiocese described a Casablanca parish group with a regular rhythm of communal prayer. Its 24 May 2026 visit to a Marrakech church included worship, teaching and time together. This is one public congregation’s account, not evidence of participation rates across the city.",
+          "summary": "A Casablanca parish group maintained a regular rhythm of communal prayer and visited a Marrakech church on 24 May 2026 for worship, teaching and time together, in the Catholic archdiocese’s account. This is one public congregation’s account, not evidence of participation rates across the city.",
           "prayerFocus": "Pray for cooperation among congregations and steady support for people growing in faith.",
           "scope": "place",
           "eventDate": "2026-05-24",
@@ -394,7 +394,7 @@
           "id": "casablanca-country-context-theological-listening",
           "category": "church",
           "title": "Country context: learning across Christian traditions",
-          "summary": "Al Mowafaqa, which describes itself as based in Rabat, lists shared Catholic–Protestant theology classes, Arabic study and interreligious pedagogy in its undated curriculum. This is a Moroccan training example, not a verified Casablanca course or a description of every congregation.",
+          "summary": "Shared Catholic–Protestant theology classes, Arabic study and interreligious pedagogy form part of Al Mowafaqa's undated curriculum. The institute is based in Rabat in its own account: this is a Moroccan training example, not a verified Casablanca course or a description of every congregation.",
           "prayerFocus": "Pray for churches in Casablanca to value careful Bible teaching and informed, respectful relationships with Muslim neighbours, drawing encouragement from this national training example.",
           "scope": "country-context",
           "sources": [

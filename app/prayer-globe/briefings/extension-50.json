@@ -91,7 +91,7 @@
     {
       "placeId": "cote-divoire",
       "context": {
-        "summary": "The UN estimates about 32.71 million people in Côte d’Ivoire in mid-2025. Abidjan is its largest urban centre under the UN's settlement definition; the Ivorian government lists Yamoussoukro as the capital.",
+        "summary": "Côte d’Ivoire had an estimated 32.71 million people in mid-2025. Abidjan is its largest urban centre under the UN's settlement definition; Yamoussoukro is the capital.",
         "sources": [
           {
             "sourceId": "un-wup-f01-r41",
@@ -186,7 +186,7 @@
           "id": "civ-primary-sector-economy",
           "category": "society",
           "title": "Agriculture is a major part of the country's primary sector",
-          "summary": "The Foreign Ministry reports that the primary sector, mainly linked to agriculture, contributed 22% of national GDP in 2023. That is a share of output for the whole primary sector, not a share of workers or a figure for cocoa alone.",
+          "summary": "The primary sector, mainly linked to agriculture, contributed 22% of national GDP in 2023, according to the Foreign Ministry. That is a share of output for the whole primary sector, not a share of workers or a figure for cocoa alone.",
           "prayerFocus": "Pray for farming families and for the services and infrastructure they rely on.",
           "scope": "place",
           "referenceYear": 2023,
@@ -216,7 +216,7 @@
           "id": "civ-methodist-autonomy-1985",
           "category": "church",
           "title": "An Ivorian university connects theology with leadership",
-          "summary": "The Université de l'Alliance Chrétienne d'Abidjan describes theological education and the formation of competent, ethical leaders for church and society. Its undated account identifies an evangelical foundation while stating a wider community-service aim.",
+          "summary": "Theological education and the formation of competent, ethical leaders for church and society are aims of the Université de l'Alliance Chrétienne d'Abidjan. These are stated aims in its own undated account, rooted in an evangelical foundation with a wider community-service purpose.",
           "prayerFocus": "Pray for theological students and teachers to cultivate integrity and practical service, and for churches to value accountable leadership rather than qualifications alone.",
           "scope": "place",
           "sources": [
@@ -230,7 +230,7 @@
           "id": "civ-bible-translation-consultant-formation",
           "category": "church",
           "title": "Translation consultants need more than language skills",
-          "summary": "UACA describes a mainly online research master's in Bible translation intended to prepare translation consultants. Its curriculum combines biblical languages, interpretation and linguistics with leadership and people management; the page does not report current enrolment or completed translations.",
+          "summary": "A mainly online research master's in Bible translation is intended to prepare translation consultants at UACA. Biblical languages, interpretation and linguistics sit alongside leadership and people management in its course description; current enrolment or completed translations are not established.",
           "prayerFocus": "Pray for people preparing to advise translation teams to combine accurate language work with patient collaboration and respect for the communities whose languages they serve.",
           "scope": "place",
           "sources": [
@@ -250,7 +250,7 @@
     {
       "placeId": "abidjan",
       "context": {
-        "summary": "The UN estimates about 6.62 million people in the Abidjan urban centre in mid-2025. Census results for Abidjan ville use a separate statistical boundary. Yamoussoukro is the national capital.",
+        "summary": "Abidjan's urban centre had an estimated 6.62 million people in mid-2025 under the UN definition. Census results for Abidjan ville use a separate statistical boundary. Yamoussoukro is the national capital.",
         "sources": [
           {
             "sourceId": "un-wup-f21-r41",
@@ -307,8 +307,8 @@
         {
           "id": "abidjan-metro-line-one-progress",
           "category": "current",
-          "title": "The government reported progress on metro Line 1",
-          "summary": "The government reported that metro Line 1 was about 66% complete at the 11 November 2026 inspection. The planned route connects Anyama and Port-Bouët; at the time of the report the projected 2029 opening was still a target.",
+          "title": "Metro Line 1 was about two-thirds complete at November inspection",
+          "summary": "Metro Line 1 was about 66% complete at the 11 November 2026 inspection, according to the government. The planned route connects Anyama and Port-Bouët; at the time of the report the projected 2029 opening was still a target.",
           "prayerFocus": "Pray for workers' safety and for public transport that improves daily journeys.",
           "scope": "place",
           "eventDate": "2026-11-11",
@@ -323,7 +323,7 @@
           "id": "abidjan-drainage-yopougon-2025",
           "category": "society",
           "title": "Drainage work in Yopougon formed part of a flood-reduction project",
-          "summary": "A 2025 World Bank status report said the main drainage works in Yopougon were complete while work on roads and public spaces continued. This was an update on specific works, not a finding that flood risk across Abidjan was resolved.",
+          "summary": "Main drainage works in Yopougon were complete while work on roads and public spaces continued, in a 2025 World Bank status report. This was an update on specific works, not a finding that flood risk across Abidjan was resolved.",
           "prayerFocus": "Pray for sustained maintenance and for help to reach people during severe rain.",
           "scope": "place",
           "referenceYear": 2025,
@@ -338,7 +338,7 @@
           "id": "abidjan-aacc-second-assembly-1969",
           "category": "church",
           "title": "An Abidjan institution trains Bible-translation specialists",
-          "summary": "UACA describes a research master's designed to prepare Bible-translation consultants, with a mainly online format and study in biblical languages, interpretation and linguistics. This is one institution's course description, not a measure of Abidjan's translation capacity.",
+          "summary": "A mainly online research master's at UACA is designed to prepare Bible-translation consultants through biblical languages, interpretation and linguistics. This is one institution's course description, not a measure of Abidjan's translation capacity.",
           "prayerFocus": "Pray for translation students and mentors to learn from local language communities and support careful, understandable Scripture translation.",
           "scope": "place",
           "sources": [
@@ -352,7 +352,7 @@
           "id": "abidjan-methodist-theological-institute-2002",
           "category": "church",
           "title": "Practical formation for women is part of a Christian campus",
-          "summary": "UACA's undated campus description includes the Institut Nancy Pierce, which offers multidisciplinary, practical formation for women. The university situates its work within service to church and society; it does not report how many women participate or their outcomes.",
+          "summary": "Multidisciplinary, practical formation for women is offered by the Institut Nancy Pierce in UACA's own undated campus description. Service to church and society is the university's stated purpose; participation numbers and outcomes are not established.",
           "prayerFocus": "Pray for women pursuing formation to develop their gifts with good support, and for churches and communities to make room for their contributions.",
           "scope": "place",
           "sources": [
@@ -370,7 +370,7 @@
           "id": "abidjan-theological-character-formation",
           "category": "church",
           "title": "Theological learning is linked with public responsibility",
-          "summary": "UACA states that its mission includes forming ethical, competent leaders for Francophone African churches and society. This is an educational aim, not independent evidence that its graduates or all local congregations achieve it.",
+          "summary": "Forming ethical, competent leaders for Francophone African churches and society is part of UACA's stated mission. This is an educational aim, not independent evidence that its graduates or all local congregations achieve it.",
           "prayerFocus": "Pray for students and church leaders to connect their theological convictions with honest decisions, justice and dependable service in Abidjan.",
           "scope": "place",
           "sources": [

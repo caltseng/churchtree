@@ -61,7 +61,7 @@
         "note": "Church context and prayer priorities; population and news retain their stated dates."
       },
       "context": {
-        "summary": "The UN estimates about 19.65 million residents in Somalia in mid-2025. Mogadishu is the largest urban centre in the UN table for this entry.",
+        "summary": "Somalia had an estimated 19.65 million residents in mid-2025. Mogadishu is the largest urban centre in the UN table for this entry.",
         "sources": [
           {
             "sourceId": "un-wup-f01-r41",
@@ -122,7 +122,7 @@
           "id": "somalia-un-membership",
           "category": "fact",
           "title": "Somalia joined the United Nations in 1960",
-          "summary": "UNdata records Somalia's membership date as 20 September 1960.",
+          "summary": "Somalia became a United Nations member on 20 September 1960.",
           "prayerFocus": "Pray for international cooperation that responds to the needs of people in Somalia.",
           "scope": "place",
           "referenceYear": 1960,
@@ -137,7 +137,7 @@
           "id": "somalia-snbs-october-prices",
           "category": "current",
           "title": "Somalia's October consumer price index rose 6.5% over a year",
-          "summary": "The statistics bureau reported a 0.4% increase from September. Its October bulletin places annual food and nonalcoholic beverage inflation at 5.8%.",
+          "summary": "Consumer prices rose 0.4% from September to October 2026, with annual food and nonalcoholic beverage inflation at 5.8%, in the statistics bureau's October bulletin.",
           "prayerFocus": "Pray for households facing rising costs for everyday essentials.",
           "scope": "place",
           "eventDate": "2026-12-01",
@@ -156,7 +156,7 @@
           "id": "somalia-cpi-basket-coverage",
           "category": "society",
           "title": "Somalia's consumer price index uses a national household survey basket",
-          "summary": "The statistics bureau says its October bulletin covers the capital and the federal member states. It uses 537 items selected using the 2022 Somalia Integrated Household Budget Survey.",
+          "summary": "The consumer price index covers the capital and the federal member states in the statistics bureau's October bulletin. Its basket contains 537 items selected using the 2022 Somalia Integrated Household Budget Survey.",
           "prayerFocus": "Pray that decision-makers pay attention to household needs across the regions covered.",
           "scope": "place",
           "referenceYear": 2026,
@@ -171,7 +171,7 @@
           "id": "somalia-wcc-peace-statement-2011",
           "category": "church",
           "title": "Catholic service works through partners across Somalia",
-          "summary": "Caritas Somalia describes a national Catholic humanitarian mandate and temporary headquarters in Djibouti. Its public account concerns charitable work; it does not locate Somali Christian fellowships or establish their size.",
+          "summary": "Catholic humanitarian service across Somalia is Caritas Somalia's stated mandate, with temporary headquarters in Djibouti. This public account concerns charitable work; it does not locate Somali Christian fellowships or establish their size.",
           "prayerFocus": "Caritas and local partners to serve with integrity, protect people's confidentiality and offer compassionate support without making assistance depend on religious response.",
           "scope": "place",
           "sources": [
@@ -185,7 +185,7 @@
           "id": "somalia-religious-practice-2012",
           "category": "church",
           "title": "A 2025 education project addressed barriers facing displaced children",
-          "summary": "Caritas Somalia's 2025 programme account describes school transport, materials, meals and fees for selected displaced and minority-community children in Hargeisa. This was a particular project, not a nationwide education outcome.",
+          "summary": "School transport, materials, meals and fees supported selected displaced and minority-community children in Hargeisa, in Caritas Somalia's own 2025 programme account. This was a particular project, not a nationwide education outcome.",
           "prayerFocus": "Children reached through this work to learn safely, with girls and boys treated with equal dignity; Christian service partners to listen to families rather than define them only by displacement.",
           "scope": "place",
           "referenceYear": 2025,
@@ -200,7 +200,7 @@
           "id": "somalia-church-priority-2026",
           "category": "church",
           "title": "Humanitarian ministry also requires accountable leadership",
-          "summary": "Caritas Somalia lists staff training, stronger financial systems and strategic planning among its 2025 organisational-development activities. These are institutional capacity goals, not evidence about the health of Somali congregations.",
+          "summary": "Staff training, stronger financial systems and strategic planning were part of Caritas Somalia's own account of its 2025 organisational-development activities. These are institutional capacity goals, not evidence about the health of Somali congregations.",
           "prayerFocus": "Those responsible for church-linked relief to steward resources transparently, care for staff and build reliable partnerships that sustain practical service.",
           "scope": "place",
           "referenceYear": 2025,
@@ -221,7 +221,7 @@
         "note": "Church context and prayer priorities; population and news retain their stated dates."
       },
       "context": {
-        "summary": "The UN estimates about 4.40 million residents in Mogadishu's mid-2025 urban centre. The price bulletin reports Banaadir separately; that geography is not the UN urban-centre boundary.",
+        "summary": "Mogadishu's urban centre had an estimated 4.40 million residents at mid-2025 under the UN definition. Banaadir is a separate price-reporting area; that geography is not the UN urban-centre boundary.",
         "sources": [
           {
             "sourceId": "un-wup-f21-r41",
@@ -264,7 +264,7 @@
           "id": "mogadishu-capital",
           "category": "fact",
           "title": "Mogadishu is Somalia's capital",
-          "summary": "UNdata lists Mogadishu as the capital. The urban-centre population used here comes from the separate World Urbanization Prospects series.",
+          "summary": "Mogadishu is Somalia's capital. Its urban-centre population here uses World Urbanization Prospects, a separate series from the UNdata capital listing.",
           "prayerFocus": "Pray for public servants in the capital to listen to the people they serve.",
           "scope": "place",
           "sources": [
@@ -282,7 +282,7 @@
           "id": "mogadishu-banaadir-october-prices",
           "category": "current",
           "title": "Banaadir consumer prices rose 8.8% over the year to October",
-          "summary": "The statistics bureau also reported a 0.4% monthly increase for Banaadir. These are figures for the bureau's Banaadir reporting area, not separate estimates for the UN urban centre.",
+          "summary": "Banaadir consumer prices also rose 0.4% from September to October 2026. These are figures for the statistics bureau's Banaadir reporting area, not separate estimates for the UN urban centre.",
           "prayerFocus": "Pray for households working to cover food, education and other daily costs.",
           "scope": "place",
           "eventDate": "2026-12-01",
@@ -301,7 +301,7 @@
           "id": "mogadishu-drainage-design-2026",
           "category": "society",
           "title": "A 2026 appraisal outlined new drainage works in Mogadishu",
-          "summary": "The World Bank's first-phase appraisal identifies drainage in Mogadishu as a planned investment. The appraisal does not establish that the works have been completed.",
+          "summary": "Drainage in Mogadishu is a planned investment in the World Bank's 2026 first-phase appraisal. This does not establish that the works have been completed.",
           "prayerFocus": "Pray for safe, dependable drainage and for people who face flooding.",
           "scope": "place",
           "referenceYear": 2026,
@@ -316,7 +316,7 @@
           "id": "mogadishu-religious-practice-country-context",
           "category": "church",
           "title": "Catholic service works through partners across Somalia",
-          "summary": "National context; this source does not establish city activity. Caritas Somalia describes a national Catholic humanitarian mandate and temporary headquarters in Djibouti. Its public account concerns charitable work; it does not locate Somali Christian fellowships or establish their size.",
+          "summary": "Catholic humanitarian service across Somalia is Caritas Somalia's stated mandate, with temporary headquarters in Djibouti. This is national context, not verified Mogadishu activity; the public account concerns charitable work, not the location or size of Somali Christian fellowships.",
           "prayerFocus": "Caritas and local partners to serve with integrity, protect people's confidentiality and offer compassionate support without making assistance depend on religious response.",
           "scope": "country-context",
           "sources": [
@@ -330,7 +330,7 @@
           "id": "mogadishu-wcc-country-context",
           "category": "church",
           "title": "A 2025 education project addressed barriers facing displaced children",
-          "summary": "National context; this source does not establish city activity. Caritas Somalia's 2025 programme account describes school transport, materials, meals and fees for selected displaced and minority-community children in Hargeisa. This was a particular project, not a nationwide education outcome.",
+          "summary": "School transport, materials, meals and fees supported selected displaced and minority-community children in Hargeisa, in Caritas Somalia's own 2025 programme account. This is country context, not Mogadishu activity, and a particular project, not a nationwide education outcome.",
           "prayerFocus": "Children reached through this work to learn safely, with girls and boys treated with equal dignity; Christian service partners to listen to families rather than define them only by displacement.",
           "scope": "country-context",
           "referenceYear": 2025,
@@ -345,7 +345,7 @@
           "id": "mogadishu-church-priority-2026",
           "category": "church",
           "title": "Humanitarian ministry also requires accountable leadership",
-          "summary": "National context; this source does not establish city activity. Caritas Somalia lists staff training, stronger financial systems and strategic planning among its 2025 organisational-development activities. These are institutional capacity goals, not evidence about the health of Somali congregations.",
+          "summary": "Staff training, stronger financial systems and strategic planning were part of Caritas Somalia's own account of its 2025 organisational-development activities. This is national context, not verified Mogadishu activity; these are institutional capacity goals, not evidence about the health of Somali congregations.",
           "prayerFocus": "Those responsible for church-linked relief to steward resources transparently, care for staff and build reliable partnerships that sustain practical service.",
           "scope": "country-context",
           "referenceYear": 2025,

@@ -108,6 +108,32 @@ religion or ethnicity as an enemy or repeat derogatory generalizations.
   Record `accessedOn` separately. Treat undated institutional pages as undated,
   not proof that every programme or headcount is current.
 
+## Write the point first, references afterward
+
+Lead factual context with the meaningful fact, and each `prayerFocus` with the
+actual request, thanksgiving or concrete need. Do not narrate the research with
+openings such as "The Bible Society describes...", "According to..." or
+"The source reports/prioritizes..."; check later sentences too. Sources support
+the point, not the other way round. Local organizations can be genuine subjects:
+"Pray for MVT students and supervisors..." names the people being prayed for,
+not merely the provenance.
+
+Keep compact reference links after the supported point. Put publisher names,
+full source details, dates, locators and nonessential research narration in the
+linked reference area. Preserve required attribution and material qualifications
+beside the claim: historical/undated status, allegations, uncertainty, geographic
+scope and the limits of an institution's own account must not disappear or turn
+into independently established national facts. A short trailing attribution can
+preserve that distinction without a source-first opening.
+
+For an editorial-only rewrite, compare with the existing supported meaning and
+evidence; do not redo the completed research unnecessarily or advance any
+research, review, access or reference date. Preserve the roster, stable IDs,
+source records and locators, measurements and `country-context` scope. Historical
+research/audit registers remain snapshots of the wording they checked. Record
+the editorial coverage, preservation checks and any necessary attribution-led
+exceptions separately, without calling the rewrite a new repull.
+
 ## Rights, safety and evidence handoff
 
 Inspect the applicable reuse terms and record their URL, permission basis and

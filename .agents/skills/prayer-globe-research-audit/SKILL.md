@@ -43,6 +43,24 @@ news or unrelated records. Verify `accessedOn` against the evidence log and keep
 publication/reference dates distinct. Research registers under
 `app/prayer-globe/research/` are audit inputs, not evidence that a source was read.
 
+For an editorial-only point-first pass, compare every changed passage with its
+previous supported meaning and the existing evidence/locators. Reopen evidence
+where meaning is ambiguous or a factual premise changes; do not repeat the
+completed full research or label the edit a new repull. Preserve research,
+review, source access/publication and event/reference dates, source records,
+IDs, measures and geographic labels. Leave historical audit snapshots intact
+and report editorial coverage and exceptions separately.
+
+Read all public context and item titles, summaries and prayer priorities for
+source-led narration, including later sentences. Factual passages should lead
+with the meaningful fact; prayer priorities with the actual request, thanksgiving
+or need. "The Bible Society describes..." and "According to..." are not the point.
+An organization may still be a genuine ministry or prayer subject. Verify that
+reference links follow the point in the actual rendered country and city views.
+Keep full provenance in references/notes and essential historical, geographic,
+uncertainty, allegation and institutional self-report qualifications beside the
+claim. Never fix source-first style by silently upgrading a report into fact.
+
 1. Record the candidate revision, retrieval date, actual supported as-of dates,
    place IDs, and planned coverage. For publication, verify every new or changed
    claim, statistic, citation, and affected dependent claim in both modes.

@@ -105,7 +105,7 @@
     {
       "placeId": "cameroon",
       "context": {
-        "summary": "The UN estimates about 29.88 million residents in Cameroon in mid-2025. Yaoundé is its largest urban centre under the UN settlement definition.",
+        "summary": "Cameroon had an estimated 29.88 million residents in mid-2025. Yaoundé is its largest urban centre under the UN settlement definition.",
         "sources": [
           {
             "sourceId": "un-wup-f01-r41",
@@ -170,7 +170,7 @@
           "id": "cameroon-dja-river-boundary",
           "category": "fact",
           "title": "The Dja River curves around much of a rainforest reserve",
-          "summary": "In Cameroon the Dja River encloses much of the Dja Faunal Reserve. The UNESCO description notes the range of primates found in the protected forest.",
+          "summary": "In Cameroon the Dja River encloses much of the Dja Faunal Reserve, whose protected forest supports a range of primates.",
           "prayerFocus": "Pray for people caring for the forest and for neighbouring communities whose lives are tied to the river.",
           "scope": "place",
           "sources": [
@@ -215,7 +215,7 @@
           "id": "cameroon-protestant-week-national",
           "category": "church",
           "title": "Protestant churches called for justice and peace at a national gathering",
-          "summary": "The Council of Protestant Churches of Cameroon reported that its national Week of Protestantism closed on 1 November 2026 with a call for churches to work for justice and peaceful coexistence.",
+          "summary": "A call for churches to work for justice and peaceful coexistence closed the national Week of Protestantism on 1 November 2026, in the Council of Protestant Churches of Cameroon's own account.",
           "prayerFocus": "Pray for Protestant congregations to cooperate and serve their neighbours in ways that help build peace.",
           "scope": "place",
           "eventDate": "2026-11-01",
@@ -230,7 +230,7 @@
           "id": "cameroon-mbalmayo-catechists-session",
           "category": "church",
           "title": "Catechists from several dioceses discussed training in Mbalmayo",
-          "summary": "ACI Africa reports that Catholic catechist delegates from the ecclesiastical province of Yaoundé discussed training and shared teaching experiences at a meeting in Mbalmayo from 9 to 12 November 2026. The gathering was outside Yaoundé city.",
+          "summary": "Catholic catechist delegates from the ecclesiastical province of Yaoundé discussed training and shared teaching experiences in Mbalmayo from 9 to 12 November 2026, according to ACI Africa. The gathering was outside Yaoundé city.",
           "prayerFocus": "Pray for catechists to have good training and support from the communities they serve.",
           "scope": "place",
           "eventDate": "2026-11-09",
@@ -245,7 +245,7 @@
           "id": "cameroon-scripture-and-literacy",
           "category": "church",
           "title": "Bible translation is paired with adult literacy",
-          "summary": "The Alliance Biblique du Cameroun describes translating and revising Scripture in local languages alongside literacy work for adults. These are undated institutional programme descriptions, not evidence that all language communities have a complete Bible or accessible classes.",
+          "summary": "Scripture translation and revision in local languages sit alongside adult literacy work in the Alliance Biblique du Cameroun's own undated programme descriptions. These are not evidence that all language communities have a complete Bible or accessible classes.",
           "prayerFocus": "Pray for translators and literacy teachers to work with readers patiently, so that access to Scripture includes understanding rather than publication alone.",
           "scope": "place",
           "sources": [
@@ -265,7 +265,7 @@
     {
       "placeId": "yaounde",
       "context": {
-        "summary": "The UN estimates about 5.11 million residents in the Yaoundé urban centre in mid-2025. The city, water utility service area and Catholic ecclesiastical province are different geographies.",
+        "summary": "Yaoundé's urban centre had an estimated 5.11 million residents in mid-2025 under the UN definition. The city, water utility service area and Catholic ecclesiastical province are different geographies.",
         "sources": [
           {
             "sourceId": "un-wup-f21-r41",
@@ -304,7 +304,7 @@
           "id": "yaounde-national-museum-purpose",
           "category": "fact",
           "title": "The National Museum is based in Yaoundé",
-          "summary": "The decree governing Cameroon's National Museum places it in Yaoundé and charges it with preserving and exhibiting collections spanning history, science and art.",
+          "summary": "Cameroon's National Museum in Yaoundé has a mandate to preserve and exhibit collections spanning history, science and art under its governing decree.",
           "prayerFocus": "Pray for museum workers and for students learning about their country's history.",
           "scope": "place",
           "sources": [
@@ -337,7 +337,7 @@
           "id": "yaounde-water-programme-scope",
           "category": "society",
           "title": "Yaoundé and Douala are named in the first phase of a water programme",
-          "summary": "The World Bank's 2025 approval includes planned water investments in Yaoundé and Douala and support for the public utility CAMWATER. The announcement does not say that the works have been completed.",
+          "summary": "Planned water investments in Yaoundé and Douala and support for the public utility CAMWATER received World Bank approval in 2025. This announcement does not establish completed works.",
           "prayerFocus": "Pray for affordable water service and for work to reach households that still lack dependable access.",
           "scope": "place",
           "eventDate": "2025-05-07",
@@ -367,7 +367,7 @@
           "id": "yaounde-cepca-hosted-ceremony",
           "category": "church",
           "title": "A Baptist union hosted the Protestant Week closing ceremony",
-          "summary": "The Council of Protestant Churches of Cameroon reported that a Baptist union hosted its closing ceremony in Yaoundé on 1 November 2026. This is a documented event in the city, not a count of local churches or participants.",
+          "summary": "A Baptist union hosted the Protestant Week closing ceremony in Yaoundé on 1 November 2026, in the Council of Protestant Churches of Cameroon's own account. This is a documented event in the city, not a count of local churches or participants.",
           "prayerFocus": "Pray for congregations in Yaoundé to build relationships across denominations and serve together.",
           "scope": "place",
           "eventDate": "2026-11-01",
@@ -382,7 +382,7 @@
           "id": "yaounde-country-context-women-mentoring",
           "category": "church",
           "title": "Country context: Christian mentoring for women and girls",
-          "summary": "Cameroon's Bible Society describes its Esther Project as supporting women's development and mentoring young girls. This undated national description does not establish a Yaoundé project site, participant count or measured outcome.",
+          "summary": "Women's development and mentoring for young girls are aims of Cameroon's Bible Society's Esther Project, in its own undated national description. This does not establish a Yaoundé project site, participant count or measured outcome.",
           "prayerFocus": "Pray for churches in Yaoundé to value the gifts of women and girls and provide wise, safe mentoring that encourages their growth and participation.",
           "scope": "country-context",
           "sources": [
