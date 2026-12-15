@@ -98,9 +98,12 @@ async function checkSkipLink(page, size, route) {
   );
   const bounds = await skip.boundingBox();
   assert(bounds.y >= 0 && bounds.y + bounds.height <= size.height, route + ' skip link is visible above the header');
+  const hash = await skip.getAttribute('href');
+  assert(hash?.startsWith('#') && hash.length > 1, route + ' skip link targets a fragment');
   await page.keyboard.press('Enter');
-  await page.waitForFunction(() => document.activeElement.id === location.hash.slice(1));
-  assert(await page.locator(new URL(page.url()).hash).isVisible(), route + ' skip link reveals its content');
+  await page.waitForURL((url) => url.pathname === route && url.hash === hash, { timeout: 5000 });
+  await page.waitForFunction((id) => document.activeElement.id === id, hash.slice(1), { timeout: 5000 });
+  assert(await page.locator(hash).isVisible(), route + ' skip link reveals its content');
   return skip;
 }
 function luminance(rgb) {
@@ -367,9 +370,7 @@ browserTest(root, async ({ browser, server }) => {
     for (const id of ['wsc', 'wlc'])
       assert.match(await page.locator('.card-preview.' + id).innerText(), /Questions and answers/);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-    await page.keyboard.press('Tab');
-    assert(await page.locator('.skip-link').evaluate((el) => el === document.activeElement));
-    await page.keyboard.press('Enter');
+    await checkSkipLink(page, size, '/westminster-standards/');
     assert.equal(new URL(page.url()).hash, '#explore');
     for (const [id, selector] of [
       ['wcf', '.passage'],

@@ -8,16 +8,20 @@ const output = path.resolve(__dirname, '../../.tmp/browser-check');
 fs.mkdirSync(output, { recursive: true });
 
 const settleLayout = (page) =>
-  page.evaluate(async () => {
-    await document.fonts.ready;
-    for (let frame = 0; frame < 3; frame++) await new Promise(requestAnimationFrame);
-    await Promise.all(
-      document
-        .getAnimations()
-        .filter((animation) => animation instanceof CSSTransition)
-        .map((animation) => animation.finished),
-    );
-  });
+  page.waitForFunction(
+    (state) => {
+      const busy =
+        document.fonts.status === 'loading' ||
+        document
+          .getAnimations()
+          .some((animation) => animation instanceof CSSTransition && animation.playState !== 'finished');
+      // Check consecutive frames so font and resize callbacks can schedule a replacement layout.
+      state.idleFrames = busy ? 0 : state.idleFrames + 1;
+      return state.idleFrames >= 3;
+    },
+    { idleFrames: 0 },
+    { timeout: 5000 },
+  );
 
 async function checkMobileSizing(page) {
   const undersized = await page.evaluate(() => {
