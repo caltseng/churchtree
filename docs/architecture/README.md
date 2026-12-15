@@ -77,20 +77,26 @@ default through the shared adapter `app/shared/graphiti-timeline.mjs`, loaded by
 `app/shared/timeline-renderer.js`. They show calendar ticks on a pinned axis,
 titled lanes (tradition families or country lanes) and compact density; the host
 toolbars own zoom, pan, fit and orientation. Church History keeps text upright
-in both orientations, including the labels Graphiti measures before layout.
-The vertical plot scrolls across lanes when upright labels need more room.
+in both orientations. Vertical lane headings wrap only between words, and
+Graphiti measures their full longest word before laying out the scrollable lanes.
 The adapter maps year precision to Graphiti's calendar, keeps known, ongoing and
 unknown endings distinct, and carries actual node and relationship IDs into the
 existing detail panels. An asset failure or a four-second loading timeout lazily
 loads the former D3 timeline with a visible status message. Model errors are
 reported, not disguised as load failures.
 
-Church History defaults to Graphiti's 2D relationship view, including at the
-existing `?timeline=graphiti` URL. Follow named, dated cards and their recorded
-relationships, or choose **Show calendar timeline** for proportional spacing
-and date controls. Choose **Graphiti 3D** under **Filters → Timeline renderer**,
+Church History defaults to Graphiti's proportional calendar, including at the
+existing `?timeline=graphiti` URL. Its lane order follows the standard timeline,
+leading with Catholic so the 1054 schism marker is visible on narrow screens.
+The early Catholic and Eastern Orthodox markers identify the schism, not
+founding dates. Nearby records use curated group names where available, with
+counts and date ranges. Calendar connections use sourced names and recorded
+types, and selecting one opens its endpoints and evidence.
+**Reset** fits the date range without changing the calendar orientation.
+Choose **Explore relationships** for named, dated relationship cards.
+Choose **Graphiti 3D** under **Filters → Timeline renderer**,
 or open `?timeline=graphiti-3d`. The 3D assets load on opt-in from the
-[pinned Graphiti revision](https://github.com/caltseng/graphiti/tree/11aa679be9be7419de3097a85e939a6d4cf1d238).
+[pinned Graphiti revision](https://github.com/caltseng/graphiti/tree/38137202eac9b661a91b55100353577cee13bfb8).
 These views use the same timeline model and details. Camera movement changes
 the view, not dates or relationships. A blocked 3D asset, unavailable WebGL2
 or a lost context returns to the previous 2D presentation. **Use Graphiti 2D**
@@ -101,7 +107,7 @@ parameters and the fragment.
 | Surface | Renderer | Tracked gap |
 | --- | --- | --- |
 | U.S. families/traditions affiliation pies | Graphiti pie (default) | None. List and evidence views remain HTML |
-| Church History relationships and timelines | Graphiti 2D relationships (default), proportional calendar, Graphiti 3D (opt-in), D3 fallback/opt-out | 3D time axis runs left to right |
+| Church History relationships and timelines | Graphiti proportional calendar (default), 2D relationship cards and 3D (opt-in), D3 fallback/opt-out | 3D time axis runs left to right |
 | China, Cambodia, Thailand proportional timelines | Graphiti timeline (default), D3 only on load failure | None. Era and text modes remain HTML |
 | Church History compact lineage, ancestry and major-branch overview | Graphiti lineage layout (default), host SVG interactions | None; prior D3 geometry is a load-failure fallback |
 | U.S. attendance and demographic comparisons | Graphiti bars (default) | None; native bars are a load-failure fallback |

@@ -175,9 +175,11 @@ main {
 }
 #canvas #graph .graphiti-timeline[data-orientation="vertical"] .gt-lane-title {
   white-space: normal;
+  overflow-wrap: normal;
 }
 #canvas #graph .graphiti-timeline[data-orientation="vertical"] .gt-measure .gt-lane-title {
   inline-size: max-content;
+  min-inline-size: min-content;
 }
 .graph-stage #graph .gt3d button, .graph-stage #graph .gt3d summary {
   min-width: 44px;

@@ -35,6 +35,9 @@
   const { lifespan } = window.ChurchDetailsHtml({ sources: [], citations: [], esc });
   const label = (n) => n.short_label || n.name;
   const fullName = (n) => n.name;
+  const catholicId = 'catholic-church';
+  const schismMarkers = new Set([catholicId, 'eastern-orthodox-tradition']);
+  const timelineLabel = (n) => (schismMarkers.has(n.id) ? `${n.name} (${n.start_year} schism)` : n.name);
   const relationshipTypes = new Map([
     ['origin', 'Formation'],
     ['split', 'Split'],
@@ -43,8 +46,13 @@
     ['influence', 'Influence (not institutional succession)'],
   ]);
   const relationshipType = (edge) => relationshipTypes.get(edge.type) || 'Historical relationship';
+  const calendarEdgeType = (edge) => {
+    if (edge.type === 'continuation') return 'Continuation';
+    if (edge.type === 'influence') return 'Influence';
+    return relationshipType(edge);
+  };
   const isActive = (n) => !n.aggregate && n.current_status === 'active';
-  let presentation = 'relationships';
+  let presentation = 'calendar';
   const spatialMode = 'graphiti-3d';
   const initialMode = new URL(location.href).searchParams.get('timeline');
   const legacy = initialMode === 'legacy';
@@ -175,7 +183,9 @@
     if (hadFocus) $('mobile-settings-toggle').focus({ preventScroll: true });
   };
   const placementOf = (record) => {
-    if (!Number.isInteger(record.start_year)) return renderer.yearPoint(record.start_year);
+    if (schismMarkers.has(record.id) || !Number.isInteger(record.start_year)) {
+      return renderer.yearPoint(record.start_year);
+    }
     const start = renderer.yearDate(record.start_year);
     if (Number.isInteger(record.end_year))
       return { kind: 'interval', start, end: { kind: 'known', date: renderer.yearDate(record.end_year) } };
@@ -500,7 +510,6 @@
     $('zoom-in').disabled = false;
     $('period').hidden = false;
     const scoped = scopeNodes();
-    const catholicId = 'catholic-church';
     const edges = d.edges.filter((e) => e.from_id !== catholicId && e.to_id !== catholicId);
     const years = scoped.map((n) => n.start_year).filter(Number.isFinite);
     if (years.length) {
@@ -552,11 +561,13 @@
           ...options,
           name: 'Church History timeline',
           orientation: layout === 'horizontal' ? 'horizontal' : 'vertical',
-          lanes: families.map((f) => ({ id: f, title: f })),
+          lanes: window.ChurchTimelineModel.orderTimelineFamilies(families).map((f) => ({ id: f, title: f })),
           laneOf: (n) => n.tradition_family || 'Other',
           placementOf,
-          label: fullName,
-          edgeLabel: relationshipType,
+          label: timelineLabel,
+          groupTitle: (members) => window.churchClusterTitle({ members }),
+          edgeLabel: (edge) => edge.name || relationshipType(edge),
+          edgeTypeLabel: calendarEdgeType,
           initialPresentation: presentation,
           onPresentationChange(next) {
             presentation = next;

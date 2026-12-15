@@ -9,6 +9,7 @@ fs.mkdirSync(output, { recursive: true });
 const view = (page) => page.evaluate(() => window.CHURCHTREE_TIMELINE.snapshot().domain);
 const near = (a, b) => a.every((year, i) => Math.abs(year - b[i]) < 0.00001);
 const showCalendar = (page) => page.getByRole('button', { name: 'Show calendar timeline' }).click();
+const showRelationships = (page) => page.getByRole('button', { name: 'Explore relationships' }).click();
 const catalogueActions = (page) =>
   page
     .locator('.gt-catalogue button[data-gt-action]')
@@ -49,15 +50,58 @@ async function assertUprightTimelineText(plot, width, orientation, { singleLine 
   });
   assert.deepEqual(sideways, [], `Church History timeline text is upright at ${width}px (${orientation})`);
   if (!singleLine) return;
-  const brokenWords = await plot.locator('.gt-labels .gt-lane-title').evaluateAll((titles) =>
+  const unfittedWords = await plot.locator('.gt-labels .gt-lane-title').evaluateAll((titles) =>
     titles.flatMap((title) => {
       if (/\s/.test(title.textContent.trim())) return [];
       const range = document.createRange();
       range.selectNodeContents(title);
-      return range.getClientRects().length > 1 ? [title.textContent] : [];
+      return range.getClientRects().length > 1 || title.scrollWidth > title.clientWidth + 1 ? [title.textContent] : [];
     }),
   );
-  assert.deepEqual(brokenWords, [], `Single-word lane titles stay on one line at ${width}px (${orientation})`);
+  assert.deepEqual(unfittedWords, [], `Single-word lane titles fit on one line at ${width}px (${orientation})`);
+}
+
+async function assertNamedCalendar(host) {
+  const labels = host.locator('.gt-labels');
+  const schism = labels.locator('.gt-node-label').filter({ hasText: 'Roman Catholic Church (1054 schism)' });
+  const mark = await schism.boundingBox();
+  const viewport = await host.locator('.gt-viewport').boundingBox();
+  assert(
+    mark && viewport && mark.x >= viewport.x && mark.x + mark.width <= viewport.x + viewport.width,
+    'The first schism marker fits inside the calendar viewport',
+  );
+  for (const name of ['Baptist and Separatist beginnings', 'American Baptist churches']) {
+    const group = labels.locator('.gt-group-label').filter({ hasText: name }).first();
+    assert.match(
+      await group.locator('.gt-group-context').textContent(),
+      /^\d+ entries\b.*\b\d{4}\b/,
+      `${name} shows the number of records and the date extent`,
+    );
+  }
+
+  const edges = await labels.locator('.gt-edge-label').allTextContents();
+  assert(edges.length > 0, 'Calendar connections have visible controls');
+  assert(!edges.some((label) => /^(?:link|\d+ links?|↗|\d+)$/i.test(label.trim())), 'No anonymous controls');
+
+  const { clipped, overlaps } = await labels
+    .locator('.gt-label, .gt-edge-label, .gt-lane-title')
+    .evaluateAll((controls) => {
+      const bounds = controls.map((el) => el.getBoundingClientRect());
+      const clipped = controls
+        .filter((el) => el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1)
+        .map((el) => el.textContent.trim());
+      const overlaps = controls.flatMap((el, i) => {
+        const a = bounds[i];
+        return bounds.slice(i + 1).flatMap((b, j) => {
+          const width = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+          const height = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+          return width > 1 && height > 1 ? [[el.textContent.trim(), controls[i + 1 + j].textContent.trim()]] : [];
+        });
+      });
+      return { clipped, overlaps };
+    });
+  assert.deepEqual(clipped, [], 'Calendar labels fit inside their controls');
+  assert.deepEqual(overlaps, [], 'Calendar labels leave each other visible');
 }
 
 async function testGraphiti({ browser, base }) {
@@ -73,12 +117,26 @@ async function testGraphiti({ browser, base }) {
   ]) {
     const hasTouch = width === 360 || height <= 390;
     const page = await browser.newPage({ viewport: { width, height }, isMobile: hasTouch, hasTouch });
+    if (width === 360) {
+      // Exercise wider fallback fonts in both measured and rendered lane titles.
+      await page.route(
+        ({ pathname }) => pathname.endsWith('/shared/explorer.css'),
+        async (route) => {
+          const response = await route.fetch();
+          await route.fulfill({
+            response,
+            body: `${await response.text()}
+#canvas #graph .graphiti-timeline[data-orientation="vertical"] .gt-lane-title { letter-spacing: .14em; }`,
+          });
+        },
+      );
+    }
     await page.goto(url);
     const timeline = page.locator('#graph .graphiti-timeline');
-    await page.getByLabel('Find an entry').waitFor();
-    assert.equal(await page.locator('#zoom-in').isVisible(), false, 'Date zoom only applies to the calendar');
+    await page.getByRole('group', { name: /timeline plot/i }).waitFor();
+    assert(await page.locator('#zoom-in').isVisible(), 'The calendar and its zoom controls are visible on load');
+    assert(await page.getByRole('button', { name: 'Explore relationships' }).isVisible(), 'Relationships are optional');
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-    await showCalendar(page);
     const relationships = page.getByRole('button', { name: 'Explore relationships' });
     const button = await relationships.boundingBox();
     const range = await timeline.locator('.gt-range').boundingBox();
@@ -130,6 +188,60 @@ async function testGraphiti({ browser, base }) {
   await desktop.goto(url);
   const picker = desktop.getByLabel('Find an entry');
   const neighborhood = desktop.locator('.gt-relationship-graph');
+  const plot = desktop.getByRole('group', { name: /timeline plot/i });
+  await plot.waitFor();
+  assert.equal(await plot.getAttribute('data-orientation'), 'vertical');
+  const initialRange = await view(desktop);
+  const filters = desktop.getByRole('button', { name: 'Filters', exact: true });
+  await filters.click();
+  await desktop.getByRole('button', { name: 'Horizontal', exact: true }).click();
+  await filters.click();
+  await desktop.locator('#zoom-in').click();
+  assert(!near(await view(desktop), initialRange));
+  await filters.click();
+  await desktop.getByRole('button', { name: 'Reset', exact: true }).click();
+  assert(near(await view(desktop), initialRange), 'Reset restores the full date range');
+  assert(await plot.isVisible(), 'Reset keeps the proportional calendar');
+  assert.equal(await plot.getAttribute('data-orientation'), 'horizontal', 'Reset preserves the chosen orientation');
+  await desktop.getByRole('button', { name: 'Vertical', exact: true }).click();
+  if ((await filters.getAttribute('aria-expanded')) === 'true') await filters.click();
+
+  const branch = desktop.locator('#branch');
+  await filters.click();
+  await branch.selectOption('Methodist');
+  await desktop.getByRole('button', { name: 'Date range', exact: true }).click();
+  await desktop.getByRole('spinbutton', { name: 'Timeline start year' }).fill('1835');
+  await desktop.getByRole('spinbutton', { name: 'Timeline end year' }).fill('1855');
+  await desktop.getByRole('button', { name: 'Apply', exact: true }).click();
+  if ((await filters.getAttribute('aria-expanded')) === 'true') await filters.click();
+  const scopedRange = await view(desktop);
+  assert(near(scopedRange, [1835, 1855]), 'The selected window excludes the earlier Methodist origin');
+  const splitRoute = desktop.locator('.gt-labels button[data-gt-action=\'["edge","mec-to-mecs-1845"]\']');
+  await splitRoute.waitFor();
+  assert.match(await splitRoute.textContent(), /split/i, 'The plotted relationship has a meaningful visible label');
+  const routeName = await splitRoute.getAttribute('aria-label');
+  assert.match(
+    routeName,
+    /Methodist Episcopal Church.*Methodist Episcopal Church, South/,
+    'A clipped origin does not hide either endpoint name',
+  );
+  assert.match(routeName, /Split over slavery.*1845/);
+  assert.match(routeName, /source before this date range/i);
+  await splitRoute.press('Enter');
+  await desktop.locator('#details').getByRole('heading', { name: 'Split over slavery' }).waitFor();
+  await desktop.locator('#details h3', { hasText: 'Evidence' }).waitFor();
+  assert(near(await view(desktop), scopedRange), 'Opening a calendar relationship keeps the date range');
+  await filters.click();
+  await branch.selectOption('');
+  await filters.click();
+
+  await showRelationships(desktop);
+  assert(!(await desktop.locator('#zoom-in').isVisible()), 'Date zoom only applies to the calendar');
+  await filters.click();
+  await branch.selectOption('Methodist');
+  assert(await picker.isVisible(), 'Filtering preserves the chosen relationship view');
+  await branch.selectOption('');
+  await filters.click();
   const mec = 'methodist-episcopal-church';
   const mecs = 'methodist-episcopal-church-south';
   const split = desktop.locator('.gt-relationship-graph button[data-gt-action=\'["edge","mec-to-mecs-1845"]\']');
@@ -138,6 +250,7 @@ async function testGraphiti({ browser, base }) {
   await neighborhood.getByRole('heading', { name: 'Methodist Episcopal Church', exact: true }).waitFor();
   await neighborhood.getByRole('button', { name: /Explore Methodist Episcopal Church, South.*1845/ }).waitFor();
   assert.equal(await split.textContent(), 'Split');
+  assert(await neighborhood.getByText('Split over slavery', { exact: true }).isVisible());
   assert.match(await split.getAttribute('aria-label'), /Methodist Episcopal Church.*Methodist Episcopal Church, South/);
   await desktop.screenshot({ path: path.join(output, 'graphiti-church-history-relationships.png') });
   await split.click();
@@ -149,9 +262,6 @@ async function testGraphiti({ browser, base }) {
   assert.equal(await picker.inputValue(), mecs);
   assert(near(await view(desktop), fullRelationships), 'Following endpoints does not change the date window');
   await showCalendar(desktop);
-  const plot = desktop.getByRole('group', { name: /timeline plot/i });
-  await plot.waitFor();
-  assert.equal(await plot.getAttribute('data-orientation'), 'vertical');
   const full = await view(desktop);
   await plot.press('+');
   const zoomed = await view(desktop);
@@ -287,7 +397,7 @@ async function testGraphiti({ browser, base }) {
       );
     await page.goto(url3D);
     await page.getByText('3D is unavailable. Showing Graphiti 2D.').waitFor();
-    await page.getByLabel('Find an entry').waitFor();
+    await page.getByRole('group', { name: /timeline plot/i }).waitFor();
     assert.deepEqual(await catalogueActions(page), actions2D);
     assert.equal(await page.locator('.gt3d canvas').count(), 0);
     await page.close();
@@ -316,39 +426,51 @@ async function testGraphiti({ browser, base }) {
       await page.goto(`${base}/${route}/${route === 'church-history' ? '' : '?view=timeline'}`);
       const host = page.locator('#graph .graphiti-timeline, #timeline .graphiti-timeline').first();
       await host.waitFor();
-      if (route === 'church-history') await showCalendar(page);
       await host.locator('.gt-axis .gt-date').first().waitFor();
+      if (route === 'church-history') {
+        assert(await host.locator('.gt-viewport').isVisible(), 'The calendar is visible without toggling views');
+        assert.equal(await host.locator('.gt-lane-title').first().textContent(), 'Catholic');
+        await assertNamedCalendar(host);
+      }
       assert(await host.locator('.gt-lane-title').count(), `${route} titles its lanes`);
       if (size.width === 1440)
         for (const orientation of route === 'church-history' ? ['vertical', 'horizontal'] : ['vertical']) {
           if (orientation === 'horizontal')
             await page.evaluate(() => document.getElementById('orientation-horizontal').click());
           await page.locator(`#graph [data-orientation="${orientation}"]`).first().waitFor();
-          const canScroll = route === 'church-history' && orientation === 'vertical';
-          const outside = await host.evaluate((timeline, canScroll) => {
-            const viewport = timeline.querySelector('.gt-viewport');
-            const plot = viewport.getBoundingClientRect();
-            const start = viewport.scrollLeft;
-            const left = canScroll ? timeline.querySelector('.gt-axis').getBoundingClientRect().right : plot.left;
-            const right = canScroll ? plot.left + viewport.clientLeft + viewport.clientWidth : plot.right;
-            const titles = [...timeline.querySelectorAll('.gt-labels .gt-lane-title')];
-            const outside = titles.filter((title) => {
-              if (canScroll) {
-                viewport.scrollLeft = start;
-                viewport.scrollLeft = Math.max(start, start + title.getBoundingClientRect().right - right + 1);
-              }
-              const box = title.getBoundingClientRect();
-              return (
-                box.left < left - 1 ||
-                box.right > right + 1 ||
-                box.top < plot.top - 1 ||
-                box.bottom > plot.bottom + 1 ||
-                (canScroll && title.scrollHeight > title.clientHeight + 1)
-              );
-            });
-            viewport.scrollLeft = start;
-            return outside.map((title) => title.textContent);
-          }, canScroll);
+          const outside = await host.evaluate(
+            (timeline, { canScroll, vertical }) => {
+              const viewport = timeline.querySelector('.gt-viewport');
+              const plot = viewport.getBoundingClientRect();
+              const axis = timeline.querySelector('.gt-axis').getBoundingClientRect();
+              const scroll = vertical ? 'scrollLeft' : 'scrollTop';
+              const start = viewport[scroll];
+              const left = vertical && canScroll ? axis.right : plot.left;
+              const top = !vertical && canScroll ? axis.bottom : plot.top;
+              const right = plot.left + viewport.clientLeft + viewport.clientWidth;
+              const bottom = plot.top + viewport.clientTop + viewport.clientHeight;
+              const titles = [...timeline.querySelectorAll('.gt-labels .gt-lane-title')];
+              const outside = titles.filter((title) => {
+                if (canScroll) {
+                  viewport[scroll] = start;
+                  const box = title.getBoundingClientRect();
+                  const delta = vertical ? box.right - right : box.bottom - bottom;
+                  viewport[scroll] = Math.max(start, start + delta + 1);
+                }
+                const box = title.getBoundingClientRect();
+                return (
+                  box.left < left - 1 ||
+                  box.right > right + 1 ||
+                  box.top < top - 1 ||
+                  box.bottom > bottom + 1 ||
+                  title.scrollHeight > title.clientHeight + 1
+                );
+              });
+              viewport[scroll] = start;
+              return outside.map((title) => title.textContent);
+            },
+            { canScroll: route === 'church-history', vertical: orientation === 'vertical' },
+          );
           assert.deepEqual(outside, [], `${route} can show every lane at 1440 in ${orientation} orientation`);
           if (orientation === 'horizontal')
             await page.evaluate(() => document.getElementById('orientation-vertical').click());
@@ -367,6 +489,7 @@ async function testGraphiti({ browser, base }) {
     hasTouch: true,
   });
   await mobile.goto(url);
+  await showRelationships(mobile);
   await mobile.getByLabel('Find an entry').selectOption(mec);
   await mobile.getByRole('button', { name: 'Back to graph' }).tap();
   await mobile.locator('.gt-relationship-focus').getByText('Methodist Episcopal Church', { exact: true }).waitFor();
