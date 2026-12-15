@@ -53,6 +53,8 @@ JavaScript is required for the globe, place list and briefings. Without it,
 the page explains the limitation and retains the site navigation and basic
 source credits. A failed data request displays a retry button rather than stale content.
 
+### When the globe is unavailable
+
 Graphiti is the only globe renderer. If it cannot load or mount, the page
 announces that the globe is unavailable and hides the globe controls. Search,
 the place directory, both briefing modes and direct links still work with the
