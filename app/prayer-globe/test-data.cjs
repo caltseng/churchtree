@@ -378,8 +378,17 @@ test('rendered release briefings keep prayer content in the prayer-only layer', 
       for (const [, target, number] of markers) {
         const source = sources.get(target.slice(`source_detail_${id}_`.length));
         assert(source, target + ' names a known source');
-        const linkText = source.publisher === 'Pew Research Center' ? source.url : source.title;
-        assert.deepEqual(entries[Number(number) - 1]?.slice(1), [target, esc(source.url), esc(linkText)]);
+        const isPew = /^(?:www\.)?pewresearch\.org$/.test(new URL(source.url).hostname);
+        const entry = entries[Number(number) - 1];
+        assert.deepEqual(entry?.slice(1), [target, esc(source.url), esc(isPew ? source.url : source.title)]);
+        if (isPew) {
+          const prefix = profile.slice(profile.lastIndexOf('<li', entry.index), entry.index);
+          assert(
+            prefix.includes(`&ldquo;${esc(source.title)}.&rdquo; Pew Research Center, Washington, D.C.`),
+            target + ' uses the full Pew citation format',
+          );
+          assert.match(prefix, /\([^)]+\) $/, target + ' includes the Pew publication date');
+        }
       }
       assert.match(
         profile,
@@ -398,10 +407,6 @@ test('rendered release briefings keep prayer content in the prayer-only layer', 
   assert.match(html, /https:\/\/creativecommons\.org\/licenses\/by-sa\/3\.0\/igo\//);
   assert.match(html, /https:\/\/creativecommons\.org\/licenses\/by\/4\.0\/">CC BY 4\.0<\/a>/);
   assert.match(html, /https:\/\/www\.data\.gouv\.fr\/pages\/legal\/licences\/etalab-2-0">Licence Ouverte/);
-  assert.match(
-    html,
-    /&ldquo;[^<]+\.&rdquo; Pew Research Center, Washington, D\.C\. \([^)]+\) <a id="[^"]+" href="(https:\/\/www\.pewresearch\.org\/[^"]+)">\1<\/a>/,
-  );
 });
 
 test('the initial page includes the Pew data-use disclaimer before briefings load', () => {

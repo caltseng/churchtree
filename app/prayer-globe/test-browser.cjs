@@ -294,6 +294,7 @@ async function mobile(browser, base, size) {
     await session.detach();
   }
   await page.getByRole('button', { name: 'Christian prayer' }).tap();
+  await page.locator('body[data-mode="prayer"]').waitFor();
   assert.match(await visibleText(page), /Prayer focuses/);
   assert.match(await visibleText(page), /Country context/);
   await page.screenshot({ path: path.join(shots, `prayer-globe-${size.width}x${size.height}.png`), fullPage: false });

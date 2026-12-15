@@ -186,7 +186,7 @@
         const id = esc(sourceDetailId(place.id, source.id));
         const url = esc(source.url);
         const date = source.published ? esc(model.formatDate(source.published)) : '';
-        if (source.publisher === 'Pew Research Center') {
+        if (/^Pew Research Center(?:$| \()/.test(source.publisher)) {
           return `<li${visibility}>&ldquo;${esc(source.title)}.&rdquo; Pew Research Center, Washington, D.C.${date ? ` (${date})` : ''} <a id="${id}" href="${url}">${url}</a>${license}</li>`;
         }
         return `<li${visibility}><a id="${id}" href="${url}">${esc(source.title)}</a>. ${esc(source.publisher)}${date ? ', ' + date : ''}.${license}</li>`;

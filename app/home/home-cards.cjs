@@ -4,7 +4,7 @@ module.exports = [
     kind: 'Spin & discover',
     route: 'prayer-globe/',
     desc: 'Explore the 80 most populous countries and areas and their largest cities, with optional church context and prayer focuses.',
-    meta: '40 briefings / world overview + prayer',
+    meta: '160 briefings / world overview + prayer',
     action: 'Go for a spin',
     color: '#d9e6aa',
     art: 'globe',
