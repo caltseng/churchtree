@@ -1,5 +1,7 @@
 import { mountGlobe } from './globe-browser.js';
 
+const PICK_TOLERANCE = 14;
+
 function geoRing(ring) {
   const first = ring[0];
   const last = ring.at(-1);
@@ -46,6 +48,8 @@ export function createGraphitiGlobe(legacyCanvas, options) {
   let spinning = false;
   let selection = null;
   let styledFeatures = features;
+  let tap;
+  let paddedPick;
 
   function reportSpin(value) {
     if (spinning === value) return;
@@ -57,7 +61,11 @@ export function createGraphitiGlobe(legacyCanvas, options) {
     features,
     view: { longitude: options.lambda, latitude: options.phi, zoom: options.scale },
     labelMinZoom: 2.2,
-    onPick: (pick) => options.onSelect(place(pick)),
+    onPick(pick) {
+      const target = place(paddedPick ?? pick);
+      paddedPick = undefined;
+      options.onSelect(target);
+    },
     onAutoRotateChange: (value) => {
       if (visible) reportSpin(value);
     },
@@ -68,22 +76,58 @@ export function createGraphitiGlobe(legacyCanvas, options) {
     canvas.setAttribute(attr, legacyCanvas.getAttribute(attr));
   legacyCanvas.replaceWith(root);
 
+  function hitAt(event) {
+    const { left, top } = canvas.getBoundingClientRect();
+    return handle.hitTest({ x: event.clientX - left, y: event.clientY - top }, PICK_TOLERANCE);
+  }
+
+  const isTap = (event) =>
+    tap?.pointerId === event.pointerId && Math.hypot(event.clientX - tap.clientX, event.clientY - tap.clientY) < 5;
+
+  // Enlarge city tap targets without taking over Graphiti's drag, pinch or pick handling.
+  canvas.addEventListener('pointerdown', (event) => {
+    tap = event.isPrimary && event.button === 0 ? event : undefined;
+    // The compatibility mouse event after a touch tap would steal the briefing's focus.
+    if (tap && event.pointerType === 'touch') event.preventDefault();
+    options.onHover(null);
+  });
+  canvas.addEventListener(
+    'pointerup',
+    (event) => {
+      const pick = isTap(event) && hitAt(event);
+      if (pick?.kind === 'marker') paddedPick = pick;
+      tap = undefined;
+    },
+    true,
+  );
+  canvas.addEventListener('pointerup', () => {
+    // On water Graphiti may not emit a pick at its smaller native radius.
+    if (!paddedPick) return;
+    const target = place(paddedPick);
+    paddedPick = undefined;
+    options.onSelect(target);
+  });
+  for (const type of ['pointercancel', 'lostpointercapture'])
+    canvas.addEventListener(type, (event) => {
+      if (tap?.pointerId === event.pointerId) tap = undefined;
+    });
+
   canvas.addEventListener('keydown', (event) => {
     if (event.key !== 'Enter' || event.altKey || event.ctrlKey || event.metaKey) return;
-    const target = place(handle.hitTest({ x: canvas.clientWidth / 2, y: canvas.clientHeight / 2 }, 14));
+    const target = place(handle.hitTest({ x: canvas.clientWidth / 2, y: canvas.clientHeight / 2 }, PICK_TOLERANCE));
     if (target) {
       event.preventDefault();
       options.onSelect(target);
     }
   });
   canvas.addEventListener('pointermove', (event) => {
+    if (tap?.pointerId === event.pointerId && !isTap(event)) tap = undefined;
     if (event.pointerType === 'touch' || event.buttons) return;
-    const { left, top } = canvas.getBoundingClientRect();
-    const target = place(handle.hitTest({ x: event.clientX - left, y: event.clientY - top }, 14));
+    const target = place(hitAt(event));
     canvas.style.cursor = target ? 'pointer' : '';
     options.onHover(target, event);
   });
-  for (const type of ['pointerleave', 'pointerdown']) canvas.addEventListener(type, () => options.onHover(null));
+  canvas.addEventListener('pointerleave', () => options.onHover(null));
 
   // Preserve the toolbar's rotation preference while pausing actual work offscreen.
   new IntersectionObserver(([entry]) => {

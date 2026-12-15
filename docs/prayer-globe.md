@@ -11,7 +11,8 @@ Route: `/prayer-globe/`. An interactive globe with 160 sourced briefings: the
 The Pages build pins [Graphiti](https://github.com/caltseng/graphiti/tree/b5a6d0db01ef2724174ed31f39199b9ba2c8732f)
 for the orthographic canvas, gestures, picking and camera movement. ChurchTree
 still owns the toolbar, color palette, search, URLs and briefings. Graphiti caps
-zoom at 4×. Each numbered citation links to
+zoom at 4× and disables automatic rotation when the device requests reduced
+motion. Each numbered citation links to
 its exact source entry and takes its accessible name from the source title. Publisher
 credits and external URLs are listed there; full source locators, measure methodology,
 detailed category definitions and supporting notes are grouped at the bottom of each

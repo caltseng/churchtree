@@ -85,6 +85,7 @@
     const DEFAULT_VIEW = { lambda: 40, phi: 20, scale: 1 };
     let selected = null;
     let mode = 'prayer';
+    let graphiti = false;
 
     body.classList.add('globe-enhanced');
     stage.hidden = false;
@@ -128,19 +129,28 @@
         tooltip.hidden = false;
       },
       onSpinChange(spinning) {
+        const disabled = graphiti && motion.matches;
         spinButton.setAttribute('aria-pressed', String(spinning));
-        spinButton.title = spinning ? 'Pause rotation' : 'Start rotation';
+        spinButton.disabled = disabled;
+        if (disabled) {
+          spinButton.title = 'Automatic rotation is disabled by the reduced motion setting';
+          spinButton.setAttribute('aria-description', spinButton.title);
+        } else {
+          spinButton.title = spinning ? 'Pause rotation' : 'Start rotation';
+          spinButton.removeAttribute('aria-description');
+        }
       },
     };
     let view;
     if (createGraphitiGlobe) {
       try {
         view = createGraphitiGlobe(canvas, options);
+        graphiti = true;
       } catch (error) {
         console.warn('Graphiti Globe could not start; using the legacy renderer:', error);
       }
     }
-    document.documentElement.dataset.globeRenderer = view ? 'graphiti' : 'legacy';
+    document.documentElement.dataset.globeRenderer = graphiti ? 'graphiti' : 'legacy';
     view ??= window.PrayerGlobe.create(canvas, options);
     window.prayerGlobeView = view;
 
@@ -297,7 +307,9 @@
     });
     motion.addEventListener?.('change', () => {
       if (motion.matches) view.setSpinning(false);
+      options.onSpinChange(view.isSpinning());
     });
+    options.onSpinChange(view.isSpinning());
 
     applySearch();
     const initial = model.parseState(location.search, location.hash);

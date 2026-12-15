@@ -83,7 +83,9 @@ async function desktop(browser, base) {
   // Turn Nigeria toward the viewer, then click its city marker on the canvas.
   await page.evaluate(() => window.prayerGlobeView.setView({ lambda: 3.31, phi: 6.568, scale: 3 }));
   const lagos = await centre();
-  await page.mouse.click(lagos.x, lagos.y);
+  await page.mouse.move(lagos.x, lagos.y - 11);
+  assert.equal(await page.locator('#globe-tooltip').textContent(), 'Lagos');
+  await page.mouse.click(lagos.x, lagos.y - 11);
   await page.waitForURL(/#lagos$/);
   assert.match(await visibleText(page), /Largest city of Nigeria/i);
   const kept = await viewOf(page);
@@ -207,11 +209,14 @@ async function keyboardAndList(browser, base) {
   const errors = [];
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
   const page = await open(context, base + '/prayer-globe/', errors);
-  assert.equal(
-    await page.getByRole('button', { name: 'Automatic rotation' }).getAttribute('aria-pressed'),
-    'false',
-    'Reduced motion does not spin',
-  );
+  const spin = page.getByRole('button', { name: 'Automatic rotation' });
+  assert.equal(await spin.getAttribute('aria-pressed'), 'false', 'Reduced motion does not spin');
+  assert(await spin.isDisabled(), 'The auto-rotation control reflects the reduced motion setting');
+  assert.match(await spin.getAttribute('aria-description'), /reduced motion/);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.waitForFunction(() => !document.getElementById('spin-toggle').disabled);
+  assert.equal(await spin.getAttribute('aria-pressed'), 'false', 'Relaxing reduced motion does not auto-resume');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   const start = await viewOf(page);
   await page.waitForTimeout(300);
   assert.deepEqual(await viewOf(page), start);
@@ -324,12 +329,19 @@ async function mobile(browser, base, size) {
   assert.equal(await page.getByRole('button', { name: 'World overview' }).getAttribute('aria-pressed'), 'true');
   const stage = await page.locator('#globe').boundingBox();
   assert(stage.height >= 200, 'Globe keeps usable space');
+  const canvas = page.locator('#globe-canvas');
+  if (portrait) {
+    await canvas.scrollIntoViewIfNeeded();
+    const { x, y, width, height } = await canvas.boundingBox();
+    await page.touchscreen.tap(x + width / 2 + 11, y + height / 2);
+    assert.match(page.url(), /#tokyo$/, 'Tapping just off the marker still picks the city');
+    assert(await page.locator('#tokyo-title').evaluate((el) => el === document.activeElement));
+  }
   await page.getByRole('button', { name: 'Zoom in' }).tap();
   await waitView(page, (v) => v.scale > 3);
   if (portrait) {
     await page.getByRole('button', { name: 'Zoom out' }).tap();
     await waitView(page, (v) => v.scale < 4);
-    const canvas = page.locator('#globe-canvas');
     await canvas.scrollIntoViewIfNeeded();
     const box = await canvas.boundingBox();
     const x = box.x + box.width / 2;

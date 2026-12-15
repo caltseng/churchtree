@@ -50,6 +50,7 @@ button svg { width: 22px; height: 22px; fill: currentColor; display: block; }
 }
 .globe-controls { position: absolute; top: .6rem; right: .6rem; display: flex; flex-direction: column; gap: .4rem; }
 .globe-controls button { width: 44px; height: 44px; padding: 0; display: grid; place-items: center; box-shadow: 0 1px 3px var(--ct-shadow); }
+.globe-controls button:disabled { cursor: not-allowed; opacity: .6; }
 #spin-toggle .icon-pause, #spin-toggle[aria-pressed="true"] .icon-play { display: none; }
 #spin-toggle[aria-pressed="true"] .icon-pause { display: inline; }
 .globe-tooltip { position: absolute; pointer-events: none; padding: .2rem .5rem; border-radius: .3rem; background: var(--ct-text); color: var(--ct-page); font-size: .85rem; white-space: nowrap; }
