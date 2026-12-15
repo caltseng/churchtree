@@ -140,5 +140,23 @@
     {"label": "Triennial Convention's foreign missions era", "start": 1814, "end": 1846, "sourceNodeId": "triennial-convention"},
     {"label": "Separate Southern Methodist Episcopal Church", "start": 1845, "end": 1939, "sourceNodeId": "methodist-episcopal-church-south"},
     {"label": "Separate Southern Presbyterian Church", "start": 1861, "end": 1983, "sourceNodeId": "pcus"}
-  ]
+  ],
+  "eventLabels": {
+    "event-sda-1863": "Seventh-day Adventists organized",
+    "event-cog7-1858": "Church of God (Seventh Day) line separates",
+    "event-acna-2009": "Anglican Church in North America formed",
+    "event-nbcusa-1895": "National Baptist Convention, USA formed",
+    "event-nbca-1915": "National Baptist Convention of America separates",
+    "event-pnbc-1961": "Progressive National Baptists separate",
+    "event-aelc-1976": "Association of Evangelical Lutherans formed",
+    "event-elca-1987": "Evangelical Lutheran Church in America begins",
+    "event-mecs-1845": "Southern Methodist Episcopal Church formed",
+    "event-mpc-1828": "Methodist Protestant Church separates",
+    "event-cogic-1897": "Church of God in Christ founded",
+    "event-pcus-split-1861": "Southern Presbyterian Church formed",
+    "event-opc-split-1936": "Orthodox Presbyterian Church separates",
+    "event-pca-split-1973": "Presbyterian Church in America separates",
+    "event-upcusa-merge-1958": "United Presbyterian Church (1958) formed by merger",
+    "event-pcusa-merge-1983": "Presbyterian Church (USA) formed by merger"
+  }
 }

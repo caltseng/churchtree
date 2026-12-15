@@ -139,3 +139,22 @@ test('curated titles resolve to their exact members and periods use cited source
     assertSourced(node);
   }
 });
+
+test('published events keep their recorded years, use everyday names and credit their sources', () => {
+  const { eventLabels } = JSON.parse(read('history/denominations/presentation.json'));
+  const recorded = index(data.events);
+  for (const id of Object.keys(eventLabels)) assert.ok(recorded.has(id), `Unknown event label override: ${id}`);
+  const published = { window: {} };
+  vm.runInNewContext(read('dist/data/data.js'), published);
+  const { events } = published.window.CHURCHTREE_DATA.presentation;
+  assert.equal(events.length, data.events.length, 'Every curated event is published');
+  for (const { id, label, year, source, nodeIds } of events) {
+    const event = recorded.get(id);
+    assert.equal(year, event.year, id);
+    assert.ok(text(label) && !unexplainedInitialism.test(label), `Unclear event label: ${id}: ${label}`);
+    assertSourced(event);
+    for (const citation of event.citations)
+      assert.ok(source.includes(sources.get(citations.get(citation).source_id).title), `Missing credit: ${id}`);
+    for (const node of nodeIds) assert.ok(nodes.has(node), `Unknown event scope ${node} for ${id}`);
+  }
+});

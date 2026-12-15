@@ -46,7 +46,7 @@
     ['influence', 'Influence (not institutional succession)'],
   ]);
   const relationshipType = (edge) => relationshipTypes.get(edge.type) || 'Historical relationship';
-  const { bodies, relationships, periods } = data.presentation;
+  const { bodies, relationships, periods, events = [] } = data.presentation;
   const relationshipPhrase = (edge) => relationships[edge.id]?.phrase;
   const shortName = (node) => bodies[node.id]?.shortLabel || label(node);
   const nameOf = (id) => shortName(nodes.get(id));
@@ -629,7 +629,12 @@
                 end: renderer.yearDate(end),
                 source: sourceNodeId,
               })),
+            // Unlinked events appear only in the unfiltered view rather than under an unrelated tradition.
+            events: events
+              .filter(({ nodeIds }) => (nodeIds.length ? nodeIds.some((id) => scopedIDs.has(id)) : !family && !focus))
+              .map(({ id, label, year, source }) => ({ id, label, placement: renderer.yearPoint(year), source })),
           },
+          lanePickerLabel: 'Traditions',
           initialPresentation: presentation,
           onPresentationChange(next) {
             presentation = next;

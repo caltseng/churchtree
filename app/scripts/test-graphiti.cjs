@@ -194,6 +194,11 @@ async function testGraphiti({ browser, base }) {
     await page.keyboard.press('Tab');
     assert(await zoomIn.evaluate((button) => button === document.activeElement), 'Zoom controls retain tab order');
     if (width === 360) {
+      // An explicit Horizontal choice survives zooming into phone detail levels, which otherwise read vertically.
+      for (let step = 0; step < 12 && (await timeline.getAttribute('data-level')) === 'overview'; step++)
+        await page.locator('#zoom-in').click();
+      assert.notEqual(await timeline.getAttribute('data-level'), 'overview');
+      assert.equal(await timeline.getAttribute('data-orientation'), 'horizontal');
       await page.keyboard.press('Tab');
       assert(await page.locator('#time-earlier').evaluate((button) => button === document.activeElement));
       await page.keyboard.press('Tab');
@@ -266,6 +271,34 @@ async function testGraphiti({ browser, base }) {
   await related.waitFor();
   assert.match(await related.locator('li small').first().textContent(), /split over slavery, leading to.*1845/);
   await card.press('Escape');
+  // Months level: curated, cited events form their own lane with everyday names and source credit.
+  if ((await filters.getAttribute('aria-expanded')) === 'false') await filters.click();
+  const startYear = desktop.getByRole('spinbutton', { name: 'Timeline start year' });
+  if (!(await startYear.isVisible())) await desktop.getByRole('button', { name: 'Date range', exact: true }).click();
+  await startYear.fill('1844');
+  await desktop.getByRole('spinbutton', { name: 'Timeline end year' }).fill('1846');
+  await desktop.getByRole('button', { name: 'Apply', exact: true }).click();
+  if ((await filters.getAttribute('aria-expanded')) === 'true') await filters.click();
+  assert.equal(await desktop.locator('#graph .graphiti-timeline').getAttribute('data-level'), 'months');
+  const event = plot.locator('.gt-event-label[data-gt-action=\'["event","event-mecs-1845"]\']');
+  await event.waitFor();
+  assert.match(await event.getAttribute('aria-label'), /^Southern Methodist Episcopal Church formed\. .*1845/);
+  assert.equal(await plot.locator('.gt-event-label', { hasText: /\bMECS\b/ }).count(), 0, 'Events use everyday names');
+  assert.equal(
+    await plot.locator('.gt-event-label[data-gt-action*="event-sbc-1845"]').count(),
+    0,
+    'Events from other traditions stay out of a filtered branch',
+  );
+  await event.press('Enter');
+  const eventDetail = desktop.locator('.gt-inspector');
+  await eventDetail.getByText(/^Source: .*https:\/\//).waitFor();
+  await eventDetail.getByRole('button', { name: 'Close details' }).press('Enter');
+  assert(await event.evaluate((control) => control === document.activeElement), 'Closing an event restores focus');
+  await desktop.evaluate(() => (document.documentElement.dataset.theme = 'ink'));
+  await desktop.locator('#graph .graphiti-timeline[data-theme="dark"]').waitFor();
+  await desktop.screenshot({ path: path.join(output, 'graphiti-church-history-months-dark.png') });
+  await desktop.evaluate(() => (document.documentElement.dataset.theme = 'parchment'));
+  await desktop.locator('#graph .graphiti-timeline[data-theme="light"]').waitFor();
   await filters.click();
   await branch.selectOption('');
   await filters.click();
