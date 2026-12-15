@@ -3,8 +3,8 @@ const path = require('node:path');
 const { stripTypeScriptTypes } = require('node:module');
 
 const pieRevision = 'dba27eb4aa4ec7f560497b5330164cb2cbddeec9';
-// Relationship-first 2D presentation (Graphiti #37); retains the 3D timeline.
-const timelineRevision = '11aa679be9be7419de3097a85e939a6d4cf1d238';
+// Calendar label and route improvements (Graphiti #39); retains opt-in cards and 3D.
+const timelineRevision = '38137202eac9b661a91b55100353577cee13bfb8';
 const globeRevision = 'd114158331a6fb164e43bad62176d784e809e6d0';
 const globeDirectory = `shared/graphiti/prayer-globe/${globeRevision}`;
 const comparisonRevision = '03968a84329ed180de36ada549bd15e91d474c23';
@@ -23,6 +23,7 @@ const files = [
     'src/timeline-browser.ts',
     'src/timeline-calendar.ts',
     'src/timeline-plot.ts',
+    'src/timeline-route-plot.ts',
     'src/timeline-browser.css',
     'src/timeline-3d.ts',
     'src/timeline-scene.ts',

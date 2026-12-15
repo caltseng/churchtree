@@ -54,7 +54,9 @@ export function renderGraphiti({
   period,
   orientation,
   label,
+  groupTitle,
   edgeLabel,
+  edgeTypeLabel,
   initialPresentation,
   onPresentationChange,
   onRange,
@@ -105,6 +107,8 @@ export function renderGraphiti({
   function mountFlat(view) {
     const mounted = mountTimeline(container, model, {
       ...options,
+      groupTitle: groupTitle && ((members) => groupTitle(members.map((member) => member.record.record))),
+      edgeTypeLabel: edgeTypeLabel && (({ record }) => edgeTypeLabel(record)),
       initialView: view,
       initialPresentation: presentation,
     });

@@ -1,6 +1,9 @@
 /* Pure temporal clustering shared by both timeline orientations. Geometry is
  * supplied by the renderer; this module never changes historical dates. */
 window.ChurchTimelineModel = {
+  orderTimelineFamilies(families) {
+    return [...families].sort((a, b) => Number(b === 'Catholic') - Number(a === 'Catholic') || a.localeCompare(b));
+  },
   cluster(entries, scale, gap, partition = (entry) => entry.tradition_family || 'Other') {
     const families = new Map();
     for (const entry of entries) {
@@ -234,9 +237,7 @@ window.ChurchTimelineModel.graphGestures = function (container, svg, scene, widt
 window.ChurchTimelineModel.timelineLanes = function (dated, edges) {
   const family = (n) => n.tradition_family || 'Other';
   const isCatholic = (n) => n.id === 'catholic-church';
-  const families = [...new Set(dated.map(family))].sort(
-    (a, b) => Number(b === 'Catholic') - Number(a === 'Catholic') || a.localeCompare(b),
-  );
+  const families = this.orderTimelineFamilies(new Set(dated.map(family)));
   const scopedBranch = families.length === 1;
   const branchLayout = scopedBranch ? this.branchLanes(dated, edges) : null;
   const laneOf = (n) => (scopedBranch ? branchLayout.positions.get(n.id) : families.indexOf(family(n)));
