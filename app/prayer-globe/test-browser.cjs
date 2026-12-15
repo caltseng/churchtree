@@ -479,12 +479,32 @@ async function delayedMobileLinks(browser, base) {
 async function dataSource(browser, base) {
   const errors = [];
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  let releaseModule;
+  const ready = new Promise((resolve) => (releaseModule = resolve));
   await context.route(`**/${globeDirectory}/globe-browser.js`, async (route) => {
-    await delay(6000);
+    await Promise.all([delay(6000), ready]);
     await route.continue();
   });
-  const page = await open(context, base + '/prayer-globe/#lagos', errors);
-  assert.equal(await page.evaluate(() => document.documentElement.dataset.globeData), 'service');
+  const page = await context.newPage();
+  page.on('pageerror', (error) => errors.push(error.message));
+  page.on('console', (message) => message.type() === 'error' && errors.push(message.text()));
+  try {
+    await page.goto(base + '/prayer-globe/#lagos', { waitUntil: 'domcontentloaded' });
+    await page.locator('html[data-globe-data="service"]').waitFor();
+    await page.locator('#lagos.is-selected h2').waitFor();
+    const search = page.getByRole('searchbox', { name: 'Search countries and cities' });
+    await search.fill('saigon');
+    await page.locator('#place-list [data-place-link="ho-chi-minh-city"]').click();
+    await page.locator('#ho-chi-minh-city-title:focus').waitFor();
+    assert(await page.locator('#globe').isHidden());
+  } finally {
+    releaseModule();
+  }
+  await page.locator('html[data-globe-renderer="graphiti"]').waitFor();
+  assert(await page.locator('.graphiti-globe > #globe-canvas').isVisible());
+  assert(await page.locator('#ho-chi-minh-city-title:focus').count());
+  const city = places.cities.find(({ id }) => id === 'ho-chi-minh-city');
+  await waitView(page, (v, city) => Math.abs(v.lambda - city.longitude) < 0.001 && v.phi === city.latitude, city);
   assert.deepEqual(errors, []);
   await context.close();
 
@@ -525,7 +545,10 @@ async function rendererFailure(browser, base, mobile) {
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto(base + '/prayer-globe/?mode=overview#lagos');
   await page.locator('html[data-globe-data="service"]').waitFor();
-  assert.match(await page.getByRole('alert').innerText(), /interactive globe is unavailable.+search or the place list/);
+  await page
+    .getByRole('alert')
+    .filter({ hasText: /interactive globe is unavailable.+search or the place list/ })
+    .waitFor();
   assert(await page.locator('#globe').isHidden());
   assert.equal(await page.locator('canvas').count(), 0);
   assert.equal(await page.locator('html').getAttribute('data-globe-renderer'), null);
