@@ -7414,7 +7414,7 @@
       { "rank": 79, "authored": "9659e9988eb8cc5c8593e7917940199f3bd768d1218bba2c82c6a6c6b0c00b5a", "audited": "290ecab9fff377ed0cad50716654909e2723ee7c377c49313f39d68bb5efb685" }
     ],
     "repairedItemCount": 23,
-    "authoredItemHashes": "Replaced for the 23 repaired items; the pre-audit values are recoverable from the version-control history of this file."
+    "authoredItemHashes": "Replaced for the 23 repaired items. Pre-audit item hashes were not retained: the author draft was uncommitted. The current item/file hashes bind the audited snapshot; original claim titles and file hashes retained above document the available pre-audit provenance."
   },
   "outcome": {
     "countryProfilesRefreshed": 20,
