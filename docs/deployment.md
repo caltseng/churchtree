@@ -82,7 +82,8 @@ Pages publishing metadata such as `CNAME` and `.nojekyll` is not served by Go.
 The active ruleset is [Protect main with passing site checks](https://github.com/caltseng/churchtree/rules/27265401).
 Its checked-in template is `.github/rulesets/main.json`:
 
-- Require a PR to main and the `Build and test` status check.
+- Require a PR to main and the `Build and test` status check, which passes only
+  after the site test suite and both clean builds pass.
 - Require the branch to be up to date and review conversations resolved.
 - Block force pushes and branch deletion; no bypass actors.
 - Zero mandatory approving reviewers for the current solo workflow. Passing CI
