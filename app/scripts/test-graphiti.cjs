@@ -19,7 +19,7 @@ async function selectRenderer(page, value) {
   if ((await filters.getAttribute('aria-expanded')) === 'true') await filters.click();
 }
 
-async function assertUprightTimelineText(plot, width, orientation) {
+async function assertUprightTimelineText(plot, width, orientation, { singleLine = true } = {}) {
   await plot.locator('.gt-lane-title').first().waitFor({ state: 'attached' });
   await plot.locator('.gt-axis .gt-date').first().waitFor({ state: 'attached' });
   const sideways = await plot.evaluate((root) => {
@@ -47,6 +47,7 @@ async function assertUprightTimelineText(plot, width, orientation) {
     return [...failures];
   });
   assert.deepEqual(sideways, [], `Church History timeline text is upright at ${width}px (${orientation})`);
+  if (!singleLine) return;
   const brokenWords = await plot.locator('.gt-labels .gt-lane-title').evaluateAll((titles) =>
     titles.flatMap((title) => {
       if (/\s/.test(title.textContent.trim())) return [];
@@ -65,10 +66,11 @@ async function testGraphiti({ browser, base }) {
     [360, 800],
     [830, 824],
     [844, 390],
+    [667, 245],
     [1100, 800],
     [1920, 900],
   ]) {
-    const hasTouch = width === 360 || height === 390;
+    const hasTouch = width === 360 || height <= 390;
     const page = await browser.newPage({ viewport: { width, height }, isMobile: hasTouch, hasTouch });
     await page.goto(url);
     const timeline = page.locator('#graph .graphiti-timeline');
@@ -79,7 +81,32 @@ async function testGraphiti({ browser, base }) {
         timeline.and(page.locator(`[data-orientation="${orientation}"]`)),
         width,
         orientation,
+        { singleLine: height >= 390 },
       );
+    }
+    await page.evaluate(() => window.scrollTo(0, 0));
+    const stage = await page.locator('.graph-stage').boundingBox();
+    const controls = await page.locator('.graph-tools').boundingBox();
+    const graph = await page.locator('#graph').boundingBox();
+    if (height >= 390) {
+      assert(Math.abs(stage.y + stage.height - height) <= 1, 'Graph frame reaches the viewport bottom');
+    } else {
+      assert(stage.y + stage.height > height, 'Short landscape scrolls instead of overlapping the plot');
+    }
+    assert(controls.y + controls.height <= stage.y + stage.height, 'Controls stay inside the graph frame');
+    assert(graph.y + graph.height <= controls.y, 'Controls stay clear of the scrollable plot and catalogue');
+    const zoomOut = page.getByRole('button', { name: 'Zoom out', exact: true });
+    const zoomIn = page.getByRole('button', { name: 'Zoom in', exact: true });
+    await zoomOut.focus();
+    await page.keyboard.press('Tab');
+    assert(await zoomIn.evaluate((button) => button === document.activeElement), 'Zoom controls retain tab order');
+    if (width === 360) {
+      await page.keyboard.press('Tab');
+      assert(await page.locator('#time-earlier').evaluate((button) => button === document.activeElement));
+      await page.keyboard.press('Tab');
+      assert(await page.locator('#time-later').evaluate((button) => button === document.activeElement));
+      await page.getByText('All entries and relationships', { exact: true }).click();
+      await page.locator('.gt-catalogue[open] [data-gt-action]').last().scrollIntoViewIfNeeded();
     }
     await page.close();
   }
@@ -138,6 +165,7 @@ async function testGraphiti({ browser, base }) {
   assert(!requests.some((asset) => asset.endsWith('/timeline-3d.js')), 'The default 2D view never requests 3D');
   const actions2D = await catalogueActions(desktop);
   await selectRenderer(desktop, 'graphiti-3d');
+  assert.equal(await desktop.locator('.graph-tools .zoom').isVisible(), false, '3D uses its native camera zoom only');
   const stage = desktop.getByRole('group', { name: /^3D timeline\./ });
   await stage.waitFor();
   assert.equal(desktop.url(), url3D);
@@ -357,6 +385,16 @@ async function testGraphiti({ browser, base }) {
   ]) {
     await touch3D.setViewportSize(viewport);
     const box = await mobileCanvas.boundingBox();
+    const stage = await touch3D.locator('.graph-stage').boundingBox();
+    const timeControls = await touch3D.locator('#mobile-pan').boundingBox();
+    assert(Math.abs(stage.y + stage.height - viewport.height) <= 1, '3D graph frame reaches the viewport bottom');
+    assert(timeControls.y + timeControls.height <= stage.y + stage.height, '3D date navigation is in the graph frame');
+    for (const name of ['Zoom in', 'Zoom out']) {
+      const zoom = touch3D.getByRole('button', { name, exact: true });
+      assert.equal(await zoom.count(), 1, '3D does not duplicate its native camera controls');
+      const { width, height } = await zoom.boundingBox();
+      assert(width >= 44 && height >= 44, '3D camera zoom has 44px targets');
+    }
     assert(
       Math.min(box.y + box.height, viewport.height) - box.y >= 120,
       '3D canvas is usable in the first touch viewport',

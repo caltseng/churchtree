@@ -42,6 +42,16 @@
   const rendererSelect = $('timeline-renderer');
   const rollback2D = $('timeline-rollback-2d');
   const rollbackLegacy = $('timeline-rollback-legacy');
+  const zoomControls = document.querySelector('.graph-tools .zoom');
+  const graphStage = document.querySelector('.graph-stage');
+  const graph = $('graph');
+  const graphSize = () => graph.clientWidth + 'x' + graph.clientHeight;
+  let resizeTimer, previousSize;
+  function rememberRenderedSize() {
+    // View changes already draw at the new size; a queued resize would discard that drawing.
+    clearTimeout(resizeTimer);
+    previousSize = graphSize();
+  }
   let mount3D, spatialNote;
   let loading3D = false;
   let rendererRequest = 0;
@@ -61,6 +71,9 @@
   }
   function syncTimelineMode() {
     const lineage = layout === 'lineage';
+    const hideZoom = !lineage && Boolean(mount3D);
+    if (hideZoom && zoomControls.contains(document.activeElement)) $('graph').focus({ preventScroll: true });
+    zoomControls.hidden = hideZoom;
     const spatialStatus = $('timeline-spatial-status');
     $('timeline-renderers').hidden = lineage;
     $('orientation').hidden = lineage || Boolean(mount3D);
@@ -447,21 +460,7 @@
     const expanded = filtersPanel.classList.toggle('dates-open');
     rangeButton.setAttribute('aria-expanded', String(expanded));
   };
-  const shortLandscape = matchMedia(
-    '(min-width: 568px) and (max-width: 1099px) and (max-height: 450px) and (orientation: landscape)',
-  );
-  const graphTools = document.querySelector('.graph-tools');
-  const graphStage = graphTools.parentElement;
-  const headerActions = explorerHeader.querySelector('.explorer-actions');
   const timeNavigation = $('mobile-pan');
-  function placeGraphTools() {
-    const parent = shortLandscape.matches && !timeNavigation.hidden ? explorerHeader : graphStage;
-    if (graphTools.parentElement === parent) return;
-    const focusedControl = graphTools.contains(document.activeElement) ? document.activeElement : null;
-    parent.insertBefore(graphTools, parent === explorerHeader ? headerActions : null);
-    focusedControl?.focus({ preventScroll: true });
-  }
-  shortLandscape.addEventListener('change', placeGraphTools);
   $('time-earlier').onclick = () => timelineControl?.pan?.(-0.65);
   $('time-later').onclick = () => timelineControl?.pan?.(0.65);
   syncDetailLayout();
@@ -556,7 +555,6 @@
       $('count').textContent = scoped.length + ' entries in scope';
     }
     timeNavigation.hidden = !timelineControl;
-    placeGraphTools();
     if (!graph.classList.contains('graphiti-host') && mobile.matches)
       $('scope-note').textContent =
         layout === 'horizontal' ? 'Drag through time; pinch to zoom.' : 'Drag to pan; pinch or +/− to zoom.';
@@ -613,9 +611,9 @@
     window.CHURCHTREE_GRAPH = null;
     graphViewKey = nextGraphKey;
     document.body.classList.toggle('major-overview', layout === 'lineage' && level === 0);
+    graphStage.classList.toggle('lineage-stage', layout === 'lineage');
     $('mobile-range-toggle').hidden = layout === 'lineage';
     timeNavigation.hidden = layout === 'lineage';
-    placeGraphTools();
     $('branch').value = family;
     $('layout').value = layout === 'lineage' ? 'lineage' : 'timeline';
     $('orientation-vertical').setAttribute('aria-pressed', String(layout === 'timeline'));
@@ -625,13 +623,14 @@
     $('zoom-out').disabled = level === 0;
     $('zoom-in').disabled = level === 2;
     $('clear-focus').hidden = !focus;
-    const graph = $('graph');
     timelineControl?.destroy?.();
     graph.classList.remove('graphiti-host');
     graph.replaceChildren();
     timelineControl = null;
     if (layout === 'timeline' || layout === 'horizontal') {
       renderTimeline(graph);
+      rememberRenderedSize();
+      graph.removeAttribute('aria-busy');
       return;
     }
     syncTimelineMode();
@@ -676,6 +675,7 @@
       },
     });
     window.CHURCHTREE_GRAPH = graphControl;
+    rememberRenderedSize();
   }
   $('zoom-in').onclick = () => {
     if (timelineControl) {
@@ -804,10 +804,6 @@
   splitter.setAttribute('aria-valuemin', '300');
   splitter.setAttribute('aria-valuemax', Math.round(innerWidth * 0.55));
   render();
-  const graph = $('graph');
-  const graphSize = () => graph.clientWidth + 'x' + graph.clientHeight;
-  let resizeTimer,
-    previousSize = graphSize();
   new ResizeObserver(() => {
     const size = graphSize();
     if (size === previousSize) return;
