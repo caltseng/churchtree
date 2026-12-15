@@ -42,14 +42,6 @@
       "kind": "religious-freedom-report"
     },
     {
-      "id": "indonesia-lai-bible-society",
-      "title": "Lembaga Alkitab Indonesia (Indonesian Bible Society) – news and about page",
-      "publisher": "Lembaga Alkitab Indonesia",
-      "url": "https://www.alkitab.or.id/en/berita",
-      "published": null,
-      "kind": "church-or-ministry"
-    },
-    {
       "id": "jakarta-databoks-dki-religion-2024",
       "title": "8.6% of Jakarta's Population is Protestant",
       "publisher": "Databoks / Katadata",
@@ -122,14 +114,6 @@
       "kind": "news"
     },
     {
-      "id": "philippines-ewtn-cbcp-discipleship-2026",
-      "title": "CBCP Head Urges Clergy to Lead Popular Devotions Toward Discipleship and Charity",
-      "publisher": "EWTN Asia Pacific",
-      "url": "https://ewtnasiapacific.com/cbcp-head-leading-to-discipleship-and-charity/",
-      "published": "2026-11-26",
-      "kind": "news"
-    },
-    {
       "id": "philippines-gma-ocd-storms-2026",
       "title": "Death toll from Luis, Maymay, Neneng, Habagat now at 39 — OCD",
       "publisher": "GMA News Online",
@@ -152,6 +136,84 @@
       "url": "https://www.gmanetwork.com/news/topstories/metro/1012291/our-lady-of-guadalupe-nationwide-pilgrimage-ends-in-2-day-celebration-in-manila/story/",
       "published": "2026-12-11",
       "kind": "news"
+    },
+    {
+      "id": "jakarta-stti-theology",
+      "title": "Program Studi Teologi (S-1/S.Th.)",
+      "publisher": "Sekolah Tinggi Teologi Indonesia Jakarta",
+      "url": "https://indonesiastt.ac.id/?page_id=347",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://indonesiastt.ac.id/?page_id=347",
+        "basis": "Brief original attributed factual description; no copied expression, translated extracts, Scripture, images or tables reproduced. Copyright remains with publisher; no open licence or endorsement asserted."
+      }
+    },
+    {
+      "id": "philippines-pbs-fsl-release",
+      "title": "The FSL Bible: A Translation from the Heart for the Filipino Deaf",
+      "publisher": "Philippine Bible Society",
+      "url": "https://bible.org.ph/the-fsl-bible-a-translation-from-the-heart-for-the-filipino-deaf/",
+      "published": "2025-12-23",
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://bible.org.ph/the-fsl-bible-a-translation-from-the-heart-for-the-filipino-deaf/",
+        "basis": "Brief original attributed factual description; no copied expression, translated extracts, Scripture, images or tables reproduced. Copyright remains with publisher; no open licence or endorsement asserted."
+      }
+    },
+    {
+      "id": "philippines-pbs-fsl-checking",
+      "title": "Glimmers of Hope: Ongoing Progress on the FSL Bible Translation",
+      "publisher": "Philippine Bible Society",
+      "url": "https://bible.org.ph/fsl-community-check/",
+      "published": "2025-07-16",
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://bible.org.ph/fsl-community-check/",
+        "basis": "Brief original attributed factual description; no copied expression, translated extracts, Scripture, images or tables reproduced. Copyright remains with publisher; no open licence or endorsement asserted."
+      }
+    },
+    {
+      "id": "philippines-ats-urban-leadership",
+      "title": "Transformational Urban Leadership",
+      "publisher": "Asian Theological Seminary",
+      "url": "https://ats.ph/academics/residential-programs/transformational-urban-leadership/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://ats.ph/academics/residential-programs/transformational-urban-leadership/",
+        "basis": "Brief original attributed factual description; no copied expression, translated extracts, Scripture, images or tables reproduced. Copyright remains with publisher; no open licence or endorsement asserted."
+      }
+    },
+    {
+      "id": "indonesia-kartidaya-translation-2026",
+      "title": "Tuhan Menyimpan Dendam?",
+      "publisher": "Kartidaya Sahabat Indonesia",
+      "url": "https://kartidaya.org/kisah/perubahan_hidup/tuhan-menyimpan-dendam/",
+      "published": "2026-11-13",
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://kartidaya.org/kisah/perubahan_hidup/tuhan-menyimpan-dendam/",
+        "basis": "Brief original attributed factual description; no copied expression, translated extracts, Scripture, images or tables reproduced. Copyright remains with publisher; no open licence or endorsement asserted."
+      }
+    },
+    {
+      "id": "indonesia-kartidaya-engagement-2026",
+      "title": "Menjaga Ruang bagi Firman di Tengah Komunitas",
+      "publisher": "Kartidaya Sahabat Indonesia",
+      "url": "https://kartidaya.org/kisah/kesinambungan/menjaga-ruang-bagi-firman-di-tengah-komunitas/",
+      "published": "2026-11-13",
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://kartidaya.org/kisah/kesinambungan/menjaga-ruang-bagi-firman-di-tengah-komunitas/",
+        "basis": "Brief original attributed factual description; no copied expression, translated extracts, Scripture, images or tables reproduced. Copyright remains with publisher; no open licence or endorsement asserted."
+      }
     }
   ],
   "profiles": [
@@ -293,32 +355,48 @@
         {
           "id": "indonesia-church-1",
           "category": "church",
-          "title": "Bible Society translates Scripture into regional languages",
-          "summary": "The Indonesian Bible Society (Lembaga Alkitab Indonesia), based in Jakarta, translates the Bible from the original languages into Indonesian and into regional languages across the archipelago, and also prints and publishes Bibles for distribution across Indonesia.",
-          "prayerFocus": "Pray for translation teams and for Scripture to reach remote language communities in usable form.",
+          "title": "Local-language translation requires more than matching words",
+          "summary": "In November 2026, Kartidaya described facilitators helping local translators check whether an apparently literal rendering conveyed the intended meaning. Its example illustrates the need to test natural expression, not a national assessment of translation quality.",
+          "prayerFocus": "For Kartidaya facilitators and local language teams: accurate meaning, careful community feedback and Scripture that people can understand without misleading expressions.",
           "scope": "place",
           "eventDate": null,
           "referenceYear": 2026,
           "sources": [
             {
-              "sourceId": "indonesia-lai-bible-society",
-              "locator": "organization description and head-office details in page footer/about block"
+              "sourceId": "indonesia-kartidaya-translation-2026",
+              "locator": "Opening paragraph and concluding translation-principle paragraph; published 13 November 2026. Language-community identifiers, verse quotations and translated expressions omitted."
             }
           ]
         },
         {
           "id": "indonesia-church-2",
           "category": "church",
-          "title": "Churches coordinate aid for people displaced in Papua",
-          "summary": "On 2 November 2026 the Communion of Churches in Indonesia (PGI), with HONAI, a humanitarian initiative formed by churches in Papua with Catholic bishops' support, convened a roundtable in Jakarta on displacement caused by armed conflict in Papua. The churches aim to compile data on displaced congregants and push for non-military, dialogue-based approaches, according to the KBB coalition's monthly report.",
-          "prayerFocus": "Pray for displaced families in Papua and for church leaders seeking peace and accurate care for their members.",
+          "title": "Jakarta training includes service beyond the classroom",
+          "summary": "Sekolah Tinggi Teologi Indonesia Jakarta's undated undergraduate page links contextual theology with community service and field ministry practice. It describes one school's educational aims, not outcomes across Indonesia.",
+          "prayerFocus": "For Jakarta's theology students and mentors: Scripture-shaped character, wise field practice and respectful service among people whose experiences differ from their own.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "jakarta-stti-theology",
+              "locator": "Misi items 1–3; Struktur Kurikulum, field ministry practice; Profil Lulusan, Christian leadership and community service."
+            }
+          ]
+        },
+        {
+          "id": "indonesia-church-3",
+          "category": "church",
+          "title": "Learning to use translated Scripture together",
+          "summary": "Kartidaya's November 2026 account describes continuing small-group Scripture engagement during October. The ministry connects translation with repeated shared learning and everyday application; it reports examples, not nationwide participation or measured spiritual outcomes.",
+          "prayerFocus": "For Kartidaya's church partners and learning groups: perseverance in shared Bible study, patient mentoring and discipleship that shapes family life, work and care for neighbors.",
           "scope": "place",
           "eventDate": null,
           "referenceYear": 2026,
           "sources": [
             {
-              "sourceId": "indonesia-kbb-monthly-nov-2026",
-              "locator": "Section 3.1.1 (Diskusi meja bundar 'Strengthening Humanitarian Solidarity and Collaborative Action for Papua', 2 November 2026)"
+              "sourceId": "indonesia-kartidaya-engagement-2026",
+              "locator": "Paragraphs 1–4: October Scripture Engagement meetings, using translated Scripture and sustained interaction. Specific regions and small-group identifiers omitted."
             }
           ]
         },
@@ -383,7 +461,11 @@
         "status": "found",
         "note": "Recent window reporting includes the November 2026 police church-visit controversy (BBC News Indonesia, 11 Nov 2026) and the KBB coalition's November 2026 monitoring report."
       },
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-10",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities only; population and news retain their stated dates. Named translation and training examples do not establish national coverage."
+      }
     },
     {
       "placeId": "jakarta",
@@ -513,32 +595,48 @@
         {
           "id": "jakarta-church-1",
           "category": "church",
-          "title": "Jakarta hosts national church efforts on Papua",
-          "summary": "Jakarta is home to the Communion of Churches in Indonesia (PGI), whose Grha Oikoumene hosted a 2 November 2026 roundtable with HONAI, a church-formed humanitarian initiative, on people displaced by conflict in Papua. PGI's chair outlined principles of siding with victims, non-violence, dialogue and data-based advocacy, according to the KBB coalition.",
-          "prayerFocus": "Pray for Jakarta-based church leaders to serve churches across the nation with integrity and wise advocacy.",
-          "scope": "place",
+          "title": "Local-language translation requires more than matching words",
+          "summary": "In November 2026, Kartidaya described facilitators helping local translators check whether an apparently literal rendering conveyed the intended meaning. Its example illustrates the need to test natural expression, not a national assessment of translation quality.",
+          "prayerFocus": "For Kartidaya facilitators and local language teams: accurate meaning, careful community feedback and Scripture that people can understand without misleading expressions.",
+          "scope": "country-context",
           "eventDate": null,
           "referenceYear": 2026,
           "sources": [
             {
-              "sourceId": "indonesia-kbb-monthly-nov-2026",
-              "locator": "Section 3.1.1 (roundtable at Grha Oikoumene PGI, Jakarta, 2 November 2026)"
+              "sourceId": "indonesia-kartidaya-translation-2026",
+              "locator": "Opening paragraph and concluding translation-principle paragraph; published 13 November 2026. Language-community identifiers, verse quotations and translated expressions omitted."
             }
           ]
         },
         {
           "id": "jakarta-church-2",
           "category": "church",
-          "title": "Bogor congregation opened church after 15-year dispute",
-          "summary": "In Bogor, within the Jabodetabek urban area, a GKI congregation opened its church in 2023 after a 15-year dispute over its building permit. Church officials credited the mayor with ending the deadlock by granting the congregation a plot about one kilometre from the original site, the U.S. State Department reported.",
-          "prayerFocus": "Pray for congregations across greater Jakarta still awaiting permits, and for local leaders who broker fair solutions.",
+          "title": "Jakarta training includes service beyond the classroom",
+          "summary": "Sekolah Tinggi Teologi Indonesia Jakarta's undated undergraduate page links contextual theology with community service and field ministry practice. It describes one school's educational aims, not outcomes across Indonesia.",
+          "prayerFocus": "For Jakarta's theology students and mentors: Scripture-shaped character, wise field practice and respectful service among people whose experiences differ from their own.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2023,
+          "referenceYear": null,
           "sources": [
             {
-              "sourceId": "indonesia-irf-2023",
-              "locator": "Section IV, U.S. Government Policy and Engagement (embassy meeting with GKI Pengadilan Church, Bogor)"
+              "sourceId": "jakarta-stti-theology",
+              "locator": "Misi items 1–3; Struktur Kurikulum, field ministry practice; Profil Lulusan, Christian leadership and community service."
+            }
+          ]
+        },
+        {
+          "id": "jakarta-church-3",
+          "category": "church",
+          "title": "Learning to use translated Scripture together",
+          "summary": "Kartidaya's November 2026 account describes continuing small-group Scripture engagement during October. The ministry connects translation with repeated shared learning and everyday application; it reports examples, not nationwide participation or measured spiritual outcomes.",
+          "prayerFocus": "For Kartidaya's church partners and learning groups: perseverance in shared Bible study, patient mentoring and discipleship that shapes family life, work and care for neighbors.",
+          "scope": "country-context",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "indonesia-kartidaya-engagement-2026",
+              "locator": "Paragraphs 1–4: October Scripture Engagement meetings, using translated Scripture and sustained interaction. Specific regions and small-group identifiers omitted."
             }
           ]
         },
@@ -599,7 +697,11 @@
         "status": "found",
         "note": "Window events found: disruption and mediation of worship in Tangerang Regency (20 Sept 2026, Kompas) and the police-KWI meeting in Jakarta (3 Nov 2026, BBC News Indonesia / KBB report)."
       },
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-10",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Jakarta theological education is local evidence; archipelago-wide Bible work is labelled country context."
+      }
     },
     {
       "placeId": "philippines",
@@ -803,32 +905,48 @@
         {
           "id": "philippines-church-1",
           "category": "church",
-          "title": "Evangelical council urges churches to strengthen families",
-          "summary": "The Philippine Council of Evangelical Churches asked member churches to mark September 2026 as National Family Month, citing PSA figures on falling fertility, births outside marriage and some 15 million solo parents. It encouraged congregations to train volunteers in counselling, parenting and mental-health support and to engage schools and local officials.",
-          "prayerFocus": "Pray for evangelical churches equipping volunteers to support struggling parents, children and solo-parent households.",
+          "title": "Filipino Sign Language Scripture begins with Gospel videos",
+          "summary": "Philippine Bible Society's account of its 28 November 2025 release describes initial Gospel videos in Filipino Sign Language and participation across church traditions. The full Bible remains a longer-term translation goal, not an accomplished release.",
+          "prayerFocus": "For Filipino Deaf translators and church partners: faithful signed Scripture, useful teaching resources and shared worship where Deaf people can lead.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2026,
+          "referenceYear": 2025,
           "sources": [
             {
-              "sourceId": "philippines-christiandaily-pcec-family-2026",
-              "locator": "paragraphs 1-4 and 6-8"
+              "sourceId": "philippines-pbs-fsl-release",
+              "locator": "Article paragraphs on dedication/release, 28 November 2025; initial Gospel-video content; whole-Scripture translation goal. Video count and hearing-disability estimate omitted."
             }
           ]
         },
         {
           "id": "philippines-church-2",
           "category": "church",
-          "title": "Catholic bishops call devotion to lead to discipleship",
-          "summary": "Speaking to bishops and clergy from northern and western Mindanao on 11 November 2026, the president of the Catholic Bishops' Conference of the Philippines urged priests to accompany popular devotions such as novenas and processions toward deeper discipleship, charity and mission, and highlighted the family's role in passing on faith.",
-          "prayerFocus": "Pray for Filipino Catholics to grow from inherited devotion into a living, active faith.",
+          "title": "Community checking is part of translation",
+          "summary": "PBS's July 2025 account explains how Filipino Deaf participants reviewed draft Gospel videos for clarity and suggested signs. It describes revision after community feedback rather than treating a first recording as a finished translation.",
+          "prayerFocus": "For FSL reviewers and editors: patience in revision, good understanding across Deaf communities and space for readers' questions to improve the translation.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2026,
+          "referenceYear": null,
           "sources": [
             {
-              "sourceId": "philippines-ewtn-cbcp-discipleship-2026",
-              "locator": "paragraphs 1-2 and sections 'Popular Devotions Must Lead to Christ' and 'From Personal Prayer to Charity and Mission'"
+              "sourceId": "philippines-pbs-fsl-checking",
+              "locator": "Paragraphs describing May community checks, comprehension questions, suggested signs and redrafting. HTML datePublished 2025-07-16; unconfirmed event year and future release target not republished."
+            }
+          ]
+        },
+        {
+          "id": "philippines-church-3",
+          "category": "church",
+          "title": "Theological reflection alongside urban-poor ministry",
+          "summary": "Asian Theological Seminary's undated program page says its Transformational Urban Leadership program combines community-development skills with biblical and theological reflection for leaders in urban poor ministry, aiming at church-based development work. It describes one seminary's program, not outcomes across the Philippines.",
+          "prayerFocus": "For ATS urban-ministry learners and church partners: deep discipleship, attentive relationships with poorer neighbors and community work shaped with people rather than imposed on them.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "philippines-ats-urban-leadership",
+              "locator": "Transformational Urban Leadership program description: urban poor ministry, church-based community development, Bible-study leading and program development skills. Page has no visible date."
             }
           ]
         },
@@ -885,7 +1003,11 @@
         "status": "found",
         "note": "Window reporting found on the CBCP president's 11 Nov 2026 address (EWTN Asia Pacific, 26 Nov 2026) and the PCEC family directive (Christian Daily International, 1 Oct 2026)."
       },
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-10",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities only. The 2025 FSL release is separately dated; older training descriptions do not establish current participation."
+      }
     },
     {
       "placeId": "manila",
@@ -1038,32 +1160,48 @@
         {
           "id": "manila-church-1",
           "category": "church",
-          "title": "Catholic majority with a growing mix of other churches",
-          "summary": "In the 2020 census about 88 percent of NCR and City of Manila residents reported Roman Catholic affiliation. NCR also counted about 442,000 Iglesia ni Cristo members and tens of thousands each in churches such as Jesus Is Lord Church, Christian Missions in the Philippines, Seventh-day Adventists and Christ's Commission Fellowship.",
-          "prayerFocus": "Pray for unity, healthy teaching and outreach among Metro Manila's many Catholic parishes and other congregations.",
-          "scope": "place",
+          "title": "Filipino Sign Language Scripture begins with Gospel videos",
+          "summary": "Philippine Bible Society's account of its 28 November 2025 release describes initial Gospel videos in Filipino Sign Language and participation across church traditions. The full Bible remains a longer-term translation goal, not an accomplished release.",
+          "prayerFocus": "For Filipino Deaf translators and church partners: faithful signed Scripture, useful teaching resources and shared worship where Deaf people can lead.",
+          "scope": "country-context",
           "eventDate": null,
-          "referenceYear": 2020,
+          "referenceYear": 2025,
           "sources": [
             {
-              "sourceId": "philippines-psa-2020-religion-table-a",
-              "locator": "Table A, rows 'National Capital Region' and 'City of Manila' (columns RC excl. Charismatics, Iglesia ni Cristo, Jesus is Lord Church, Christian Missions in the Philippines, Seventh Day Adventist, Christ's Commission Fellowship)"
+              "sourceId": "philippines-pbs-fsl-release",
+              "locator": "Article paragraphs on dedication/release, 28 November 2025; initial Gospel-video content; whole-Scripture translation goal. Video count and hearing-disability estimate omitted."
             }
           ]
         },
         {
           "id": "manila-church-2",
           "category": "church",
-          "title": "Manila hosts close of national Guadalupe pilgrimage",
-          "summary": "The Archdiocese of Manila scheduled the culmination of a nationwide pilgrimage of an image of Our Lady of Guadalupe for 11-12 December 2026 at the Quirino Grandstand, with an overnight vigil and a Mass led by Cardinal Luis Antonio Tagle. The CBCP president described it as a chance to strengthen unity in the Church and attention to Jesus Christ.",
-          "prayerFocus": "Pray that large public gatherings in Manila lead participants into lasting discipleship.",
-          "scope": "place",
+          "title": "Community checking is part of translation",
+          "summary": "PBS's July 2025 account explains how Filipino Deaf participants reviewed draft Gospel videos for clarity and suggested signs. It describes revision after community feedback rather than treating a first recording as a finished translation.",
+          "prayerFocus": "For FSL reviewers and editors: patience in revision, good understanding across Deaf communities and space for readers' questions to improve the translation.",
+          "scope": "country-context",
           "eventDate": null,
-          "referenceYear": 2026,
+          "referenceYear": null,
           "sources": [
             {
-              "sourceId": "manila-gma-guadalupe-2026",
-              "locator": "paragraphs 1-4"
+              "sourceId": "philippines-pbs-fsl-checking",
+              "locator": "Paragraphs describing May community checks, comprehension questions, suggested signs and redrafting. HTML datePublished 2025-07-16; unconfirmed event year and future release target not republished."
+            }
+          ]
+        },
+        {
+          "id": "manila-church-3",
+          "category": "church",
+          "title": "Theological reflection alongside urban-poor ministry",
+          "summary": "Asian Theological Seminary's undated program page says its Transformational Urban Leadership program combines community-development skills with biblical and theological reflection for leaders in urban poor ministry, aiming at church-based development work. It describes one seminary's program, not outcomes across the Philippines.",
+          "prayerFocus": "For ATS urban-ministry learners and church partners: deep discipleship, attentive relationships with poorer neighbors and community work shaped with people rather than imposed on them.",
+          "scope": "country-context",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "philippines-ats-urban-leadership",
+              "locator": "Transformational Urban Leadership program description: urban poor ministry, church-based community development, Bible-study leading and program development skills. Page has no visible date."
             }
           ]
         },
@@ -1120,7 +1258,11 @@
         "status": "found",
         "note": "Window reporting found: Guadalupe pilgrimage events in Manila (GMA News, published 11 Dec 2026, describing 10-12 Dec). GMA item dated 11 Dec local Manila time."
       },
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-10",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Quezon City seminary and national signed-Scripture material are labelled country context, not activity across Manila's urban footprint."
+      }
     }
   ],
   "coverage": "Indonesia has official registry shares for Protestant ('Kristen') and Catholic adherents (national 2024; DKI Jakarta province 2024 via Databoks), from which Christian totals are derived; no evangelical or Pentecostal figures exist in official data and none were found in surveys. Philippine figures come from the PSA 2020 census (Catholic, Iglesia ni Cristo and a derived Christian total for the nation, NCR and City of Manila); the only evangelical aggregate is PSA's 2015 'Evangelicals (PCEC)' category (2.42%), which was not repeated in 2020, and PSA publishes no Protestant or Pentecostal totals. City figures cover DKI Jakarta province and NCR/City of Manila, not the full WUP contiguous urban areas. Open Doors' WWL 2026 50+ point table lists Indonesia (rank 59) but not the Philippines; the BPS Jakarta, PSA main site and State Department pages required workarounds (archived copies or curl)."

@@ -83,6 +83,84 @@
       "url": "https://www.britannica.com/place/Kabul",
       "published": null,
       "kind": "reference"
+    },
+    {
+      "id": "pg-20261215-r21-40-ar-centred",
+      "title": "Centrados en Su Palabra",
+      "publisher": "Sociedad Bíblica Argentina",
+      "url": "https://sba.org.ar/centrados/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://sba.org.ar/centrados/",
+        "basis": "Original attributed factual summary only; no text, images, Bible translations, tables or personal stories reproduced. No open licence or permission assumed."
+      }
+    },
+    {
+      "id": "pg-20261215-r21-40-ar-disability",
+      "title": "Proyecto Biblia, Iglesia y discapacidad",
+      "publisher": "Sociedad Bíblica Argentina",
+      "url": "https://sba.org.ar/bibliaiglesiaydiscapacidad/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://sba.org.ar/bibliaiglesiaydiscapacidad/",
+        "basis": "Original attributed factual summary only; no text, images, Bible translations, tables or personal stories reproduced. No open licence or permission assumed."
+      }
+    },
+    {
+      "id": "pg-20261215-r21-40-ar-languages",
+      "title": "Proyecto Pueblos Originarios",
+      "publisher": "Sociedad Bíblica Argentina",
+      "url": "https://sba.org.ar/proyectospueblosoriginarios/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://sba.org.ar/proyectospueblosoriginarios/",
+        "basis": "Original attributed factual summary only; no text, images, Bible translations, tables or personal stories reproduced. No open licence or permission assumed."
+      }
+    },
+    {
+      "id": "pg-20261215-r21-40-af-bible",
+      "title": "Bible Society of Afghanistan",
+      "publisher": "Bible Society of Afghanistan",
+      "url": "https://biblesocietyafghanistan.org/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://biblesocietyafghanistan.org/",
+        "basis": "Original attributed factual summary only; no text, images, Bible translations, tables or personal stories reproduced. No open licence or permission assumed."
+      }
+    },
+    {
+      "id": "pg-20261215-r21-40-af-iam",
+      "title": "International Assistance Mission",
+      "publisher": "International Assistance Mission",
+      "url": "https://iam-afghanistan.org/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://iam-afghanistan.org/",
+        "basis": "Original attributed factual summary only; no text, images, Bible translations, tables or personal stories reproduced. No open licence or permission assumed."
+      }
+    },
+    {
+      "id": "pg-20261215-r21-40-af-values",
+      "title": "Our Values",
+      "publisher": "International Assistance Mission",
+      "url": "https://iam-afghanistan.org/who-we-are/our-values/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://iam-afghanistan.org/who-we-are/our-values/",
+        "basis": "Original attributed factual summary only; no text, images, Bible translations, tables or personal stories reproduced. No open licence or permission assumed."
+      }
     }
   ],
   "profiles": [
@@ -91,10 +169,22 @@
       "context": {
         "summary": "Argentina ranks 35th in the UN's 2025 mid-year population ranking, with Buenos Aires its largest UN-defined urban centre. Pew's 2020 modeled estimate places Christians at 88.5%; a separate 2019 CONICET/CEIL survey of adults in urban localities found 15.3% evangelical, a different population and method.",
         "sources": [
-          { "sourceId": "un-wup-f01-r35-36", "locator": "Sheet \"Total\", Argentina, 2025 column; country rank 35" },
-          { "sourceId": "un-wup-f21-r35-36", "locator": "Sheet \"Data\", ISO3 ARG, Buenos Aires row, 2025 column" },
-          { "sourceId": "pew-religion-composition-2020-r35-36", "locator": "Country table, Argentina (2020), Christians column; methodology note" },
-          { "sourceId": "argentina-evangelical-survey-summary", "locator": "CONICET/CEIL 2019 survey description and evangelical estimate" }
+          {
+            "sourceId": "un-wup-f01-r35-36",
+            "locator": "Sheet \"Total\", Argentina, 2025 column; country rank 35"
+          },
+          {
+            "sourceId": "un-wup-f21-r35-36",
+            "locator": "Sheet \"Data\", ISO3 ARG, Buenos Aires row, 2025 column"
+          },
+          {
+            "sourceId": "pew-religion-composition-2020-r35-36",
+            "locator": "Country table, Argentina (2020), Christians column; methodology note"
+          },
+          {
+            "sourceId": "argentina-evangelical-survey-summary",
+            "locator": "CONICET/CEIL 2019 survey description and evangelical estimate"
+          }
         ]
       },
       "measures": [
@@ -111,7 +201,12 @@
           "geography": "Argentina (national)",
           "scope": "place",
           "year": 2020,
-          "sources": [{ "sourceId": "pew-religion-composition-2020-r35-36", "locator": "Country table, Argentina (2020), Christians column" }],
+          "sources": [
+            {
+              "sourceId": "pew-religion-composition-2020-r35-36",
+              "locator": "Country table, Argentina (2020), Christians column"
+            }
+          ],
           "uncertainty": "Rounded modeled estimate based on census and survey sources.",
           "note": "The separate CONICET/CEIL survey covers adults in urban localities with at least 5,000 residents.",
           "derivation": null
@@ -130,8 +225,14 @@
           "scope": "place",
           "year": 2019,
           "sources": [
-            { "sourceId": "argentina-conicet-survey-2019", "locator": "Study universe, survey questionnaire and codebook; 2019 second survey dataset" },
-            { "sourceId": "argentina-evangelical-survey-summary", "locator": "2019 survey results; Evangelical 15.3%, compared with 9.0% in 2008" }
+            {
+              "sourceId": "argentina-conicet-survey-2019",
+              "locator": "Study universe, survey questionnaire and codebook; 2019 second survey dataset"
+            },
+            {
+              "sourceId": "argentina-evangelical-survey-summary",
+              "locator": "2019 survey results; Evangelical 15.3%, compared with 9.0% in 2008"
+            }
           ],
           "uncertainty": "Survey estimate for adults in urban localities, not a census share of the total population; exact margin not reproduced here.",
           "note": "Not directly comparable with Pew's all-age Christian model.",
@@ -148,7 +249,12 @@
           "scope": "place",
           "eventDate": null,
           "referenceYear": 2025,
-          "sources": [{ "sourceId": "un-wup-f21-r35-36", "locator": "Sheet \"Data\", ISO3 ARG, Buenos Aires and Cordoba rows, 2025 population column" }]
+          "sources": [
+            {
+              "sourceId": "un-wup-f21-r35-36",
+              "locator": "Sheet \"Data\", ISO3 ARG, Buenos Aires and Cordoba rows, 2025 population column"
+            }
+          ]
         },
         {
           "id": "argentina-society-1",
@@ -160,8 +266,14 @@
           "eventDate": null,
           "referenceYear": 2019,
           "sources": [
-            { "sourceId": "argentina-conicet-survey-2019", "locator": "Second National Survey dataset and population universe" },
-            { "sourceId": "argentina-evangelical-survey-summary", "locator": "2019 estimates for Catholic, Evangelical and no-religion responses" }
+            {
+              "sourceId": "argentina-conicet-survey-2019",
+              "locator": "Second National Survey dataset and population universe"
+            },
+            {
+              "sourceId": "argentina-evangelical-survey-summary",
+              "locator": "2019 estimates for Catholic, Evangelical and no-religion responses"
+            }
           ]
         },
         {
@@ -173,37 +285,69 @@
           "scope": "place",
           "eventDate": null,
           "referenceYear": 1994,
-          "sources": [{ "sourceId": "argentina-constitution-religion", "locator": "Constitution, Part I, Chapter One, Article 14" }]
+          "sources": [
+            {
+              "sourceId": "argentina-constitution-religion",
+              "locator": "Constitution, Part I, Chapter One, Article 14"
+            }
+          ]
         },
         {
           "id": "argentina-church-1",
           "category": "church",
-          "title": "Evangelical affiliation rose in the 2019 survey",
-          "summary": "The CONICET/CEIL summary reports Evangelicals at 15.3% in 2019, up from 9.0% in its 2008 survey. Both figures describe survey responses in the specified adult urban universe, not a count of congregations.",
-          "prayerFocus": "Pray for churches to form communities that deepen faith and serve their neighbours.",
+          "title": "Bible formation across church life",
+          "summary": "Sociedad Bíblica Argentina's Centrados en Su Palabra initiative encourages pastors and churches to connect public Scripture reading, careful teaching, home reading and younger generations' learning.",
+          "prayerFocus": "Pray for pastors and families to build durable habits of understanding and living Scripture, with patient mentoring rather than a programme alone.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2019,
-          "sources": [{ "sourceId": "argentina-evangelical-survey-summary", "locator": "2019 results and comparison with the 2008 survey" }]
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-ar-centred",
+              "locator": "Undated proposals for church leaders: public Scripture reading, expository teaching, biblical education, home reading and support for younger generations."
+            }
+          ]
         },
         {
           "id": "argentina-church-2",
           "category": "church",
-          "title": "Survey and model estimates answer different questions",
-          "summary": "Pew's 88.5% Christian estimate is an all-age modeled figure for 2020; CONICET's 15.3% Evangelical result comes from a 2019 adult survey limited to urban localities. The measures should be presented separately rather than added or treated as contradictory census totals.",
-          "prayerFocus": "Pray for researchers and churches to describe demographic evidence accurately.",
+          "title": "Inclusion is more than a format",
+          "summary": "Sociedad Bíblica Argentina describes Braille, Argentine Sign Language and audio projects alongside work to make churches more inclusive of people with disabilities.",
+          "prayerFocus": "Pray for disabled people to help shape church learning and participation, and for accessibility work to lead to genuine belonging rather than material provision alone.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2020,
+          "referenceYear": null,
           "sources": [
-            { "sourceId": "pew-religion-composition-2020-r35-36", "locator": "Country table, Argentina (2020), Christians column and method note" },
-            { "sourceId": "argentina-conicet-survey-2019", "locator": "Survey universe and 2019 fieldwork" }
+            {
+              "sourceId": "pg-20261215-r21-40-ar-disability",
+              "locator": "Undated programme menu: Braille, Argentine Sign Language translation, inclusive churches/publications and audio Bibles; introductory purpose links Scripture and church inclusion."
+            }
+          ]
+        },
+        {
+          "id": "argentina-church-3",
+          "category": "church",
+          "title": "Scripture in Indigenous languages",
+          "summary": "The society's Indigenous-peoples programme lists Scripture projects involving Wichí del Bermejo and Toba del Oeste. Its undated overview does not establish their present completion stage.",
+          "prayerFocus": "Pray for community-language speakers to guide this work, for careful translation and for church teaching that honours Indigenous people's languages and agency.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-ar-languages",
+              "locator": "Undated language projects: Wichí del Bermejo New Testament and Toba del Oeste Bible; programme descriptions do not establish their current completion status."
+            }
           ]
         }
       ],
       "recent": {
         "status": "none-found",
         "note": "The latest verified national evangelical survey is from 2019; no qualifying country-specific church or religious-freedom development within 90 days was established in the sources reviewed."
+      },
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
       },
       "reviewedOn": "2026-12-10"
     },
@@ -212,8 +356,14 @@
       "context": {
         "summary": "Buenos Aires is Argentina's largest UN-defined urban centre, estimated at 14.02 million residents in 2025. Tango, recognized by UNESCO as shared intangible heritage of Argentina and Uruguay, is strongly associated with the city's cultural history. Argentina religious statistics shown here are country context.",
         "sources": [
-          { "sourceId": "un-wup-f21-r35-36", "locator": "Sheet \"Data\", ISO3 ARG, Buenos Aires row, 2025 population column" },
-          { "sourceId": "buenos-aires-tango-unesco", "locator": "Tango inscription; Argentina and Uruguay participation" }
+          {
+            "sourceId": "un-wup-f21-r35-36",
+            "locator": "Sheet \"Data\", ISO3 ARG, Buenos Aires row, 2025 population column"
+          },
+          {
+            "sourceId": "buenos-aires-tango-unesco",
+            "locator": "Tango inscription; Argentina and Uruguay participation"
+          }
         ]
       },
       "measures": [
@@ -231,8 +381,14 @@
           "scope": "country-context",
           "year": 2019,
           "sources": [
-            { "sourceId": "argentina-conicet-survey-2019", "locator": "Survey universe, country dataset and denomination response coding" },
-            { "sourceId": "argentina-evangelical-survey-summary", "locator": "2019 Evangelical survey estimate" }
+            {
+              "sourceId": "argentina-conicet-survey-2019",
+              "locator": "Survey universe, country dataset and denomination response coding"
+            },
+            {
+              "sourceId": "argentina-evangelical-survey-summary",
+              "locator": "2019 Evangelical survey estimate"
+            }
           ],
           "uncertainty": "Urban adult survey; no Buenos Aires-specific share inferred.",
           "note": null,
@@ -249,7 +405,12 @@
           "scope": "place",
           "eventDate": null,
           "referenceYear": 2025,
-          "sources": [{ "sourceId": "un-wup-f21-r35-36", "locator": "Sheet \"Data\", ISO3 ARG, Buenos Aires row, 2025 population column" }]
+          "sources": [
+            {
+              "sourceId": "un-wup-f21-r35-36",
+              "locator": "Sheet \"Data\", ISO3 ARG, Buenos Aires row, 2025 population column"
+            }
+          ]
         },
         {
           "id": "buenos-aires-society-1",
@@ -260,7 +421,12 @@
           "scope": "place",
           "eventDate": null,
           "referenceYear": 2009,
-          "sources": [{ "sourceId": "buenos-aires-tango-unesco", "locator": "Inscription description; Argentina and Uruguay nomination" }]
+          "sources": [
+            {
+              "sourceId": "buenos-aires-tango-unesco",
+              "locator": "Inscription description; Argentina and Uruguay nomination"
+            }
+          ]
         },
         {
           "id": "buenos-aires-freedom-1",
@@ -271,40 +437,69 @@
           "scope": "country-context",
           "eventDate": null,
           "referenceYear": 1994,
-          "sources": [{ "sourceId": "argentina-constitution-religion", "locator": "Constitution, Part I, Chapter One, Article 14" }]
+          "sources": [
+            {
+              "sourceId": "argentina-constitution-religion",
+              "locator": "Constitution, Part I, Chapter One, Article 14"
+            }
+          ]
         },
         {
           "id": "buenos-aires-church-1",
           "category": "church",
-          "title": "The evangelical survey covers urban adults, not this city alone",
-          "summary": "CONICET's 2019 survey found 15.3% Evangelical among adults in urban localities of at least 5,000 residents. It does not publish a Buenos Aires-only share in the cited summary.",
-          "prayerFocus": "Pray for local congregations to know and serve their own neighbourhoods.",
+          "title": "Bible formation across church life",
+          "summary": "Sociedad Bíblica Argentina's Centrados en Su Palabra initiative encourages pastors and churches to connect public Scripture reading, careful teaching, home reading and younger generations' learning.",
+          "prayerFocus": "Pray for pastors and families to build durable habits of understanding and living Scripture, with patient mentoring rather than a programme alone.",
           "scope": "country-context",
           "eventDate": null,
-          "referenceYear": 2019,
+          "referenceYear": null,
           "sources": [
-            { "sourceId": "argentina-conicet-survey-2019", "locator": "Adult urban survey universe and country dataset" },
-            { "sourceId": "argentina-evangelical-survey-summary", "locator": "Evangelical 15.3% estimate; survey reference year 2019" }
+            {
+              "sourceId": "pg-20261215-r21-40-ar-centred",
+              "locator": "Undated proposals for church leaders: public Scripture reading, expository teaching, biblical education, home reading and support for younger generations."
+            }
           ]
         },
         {
           "id": "buenos-aires-church-2",
           "category": "church",
-          "title": "No current city evangelical count is inferred",
-          "summary": "The available 2019 national survey and 2020 Pew model do not provide a current Buenos Aires-specific evangelical measure. National percentages are retained as country context rather than applied to the city's population.",
-          "prayerFocus": "Pray for accurate local research and for churches to serve the whole city.",
+          "title": "Inclusion is more than a format",
+          "summary": "Sociedad Bíblica Argentina describes Braille, Argentine Sign Language and audio projects alongside work to make churches more inclusive of people with disabilities.",
+          "prayerFocus": "Pray for disabled people to help shape church learning and participation, and for accessibility work to lead to genuine belonging rather than material provision alone.",
           "scope": "country-context",
           "eventDate": null,
-          "referenceYear": 2020,
+          "referenceYear": null,
           "sources": [
-            { "sourceId": "argentina-conicet-survey-2019", "locator": "Survey's national adult-urban universe" },
-            { "sourceId": "pew-religion-composition-2020-r35-36", "locator": "Country table, Argentina (2020), Christians column" }
+            {
+              "sourceId": "pg-20261215-r21-40-ar-disability",
+              "locator": "Undated programme menu: Braille, Argentine Sign Language translation, inclusive churches/publications and audio Bibles; introductory purpose links Scripture and church inclusion."
+            }
+          ]
+        },
+        {
+          "id": "buenos-aires-church-3",
+          "category": "church",
+          "title": "Scripture in Indigenous languages",
+          "summary": "The society's Indigenous-peoples programme lists Scripture projects involving Wichí del Bermejo and Toba del Oeste. Its undated overview does not establish their present completion stage.",
+          "prayerFocus": "Pray for community-language speakers to guide this work, for careful translation and for church teaching that honours Indigenous people's languages and agency.",
+          "scope": "country-context",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-ar-languages",
+              "locator": "Undated language projects: Wichí del Bermejo New Testament and Toba del Oeste Bible; programme descriptions do not establish their current completion status."
+            }
           ]
         }
       ],
       "recent": {
         "status": "none-found",
         "note": "No current Buenos Aires-specific church or religious-freedom report within 90 days was verified; national religious survey evidence is from 2019-2020."
+      },
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates. These are national ministry resources; no Buenos Aires-specific programme reach is established."
       },
       "reviewedOn": "2026-12-10"
     },
@@ -313,10 +508,22 @@
       "context": {
         "summary": "Afghanistan ranks 36th in the UN's 2025 mid-year population ranking, and Kabul is its largest UN-defined urban centre. Pew's 2020 model places Christians below 1% of the population; Open Doors describes the community as numbering in the thousands but says accurate assessment is extremely difficult.",
         "sources": [
-          { "sourceId": "un-wup-f01-r35-36", "locator": "Sheet \"Total\", Afghanistan, 2025 column; country rank 36" },
-          { "sourceId": "un-wup-f21-r35-36", "locator": "Sheet \"Data\", ISO3 AFG, Kabul row, 2025 column" },
-          { "sourceId": "pew-religion-composition-2020-r35-36", "locator": "Country table, Afghanistan (2020), Christians column (<1%); methodology note" },
-          { "sourceId": "afghanistan-opendoors-wwl-2026", "locator": "Profile header and discussion of difficulty assessing Christian population" }
+          {
+            "sourceId": "un-wup-f01-r35-36",
+            "locator": "Sheet \"Total\", Afghanistan, 2025 column; country rank 36"
+          },
+          {
+            "sourceId": "un-wup-f21-r35-36",
+            "locator": "Sheet \"Data\", ISO3 AFG, Kabul row, 2025 column"
+          },
+          {
+            "sourceId": "pew-religion-composition-2020-r35-36",
+            "locator": "Country table, Afghanistan (2020), Christians column (<1%); methodology note"
+          },
+          {
+            "sourceId": "afghanistan-opendoors-wwl-2026",
+            "locator": "Profile header and discussion of difficulty assessing Christian population"
+          }
         ]
       },
       "measures": [
@@ -333,7 +540,12 @@
           "geography": "Afghanistan (national)",
           "scope": "place",
           "year": 2020,
-          "sources": [{ "sourceId": "pew-religion-composition-2020-r35-36", "locator": "Country table, Afghanistan (2020), Christians column (<1%)" }],
+          "sources": [
+            {
+              "sourceId": "pew-religion-composition-2020-r35-36",
+              "locator": "Country table, Afghanistan (2020), Christians column (<1%)"
+            }
+          ],
           "uncertainty": "Rounded threshold; no defensible precise count.",
           "note": "Open Doors describes the number as thousands but also says accurate assessment is difficult.",
           "derivation": null
@@ -367,7 +579,12 @@
           "scope": "place",
           "eventDate": null,
           "referenceYear": 2025,
-          "sources": [{ "sourceId": "un-wup-f21-r35-36", "locator": "Sheet \"Data\", ISO3 AFG, Kabul and Herat rows, 2025 population column" }]
+          "sources": [
+            {
+              "sourceId": "un-wup-f21-r35-36",
+              "locator": "Sheet \"Data\", ISO3 AFG, Kabul and Herat rows, 2025 population column"
+            }
+          ]
         },
         {
           "id": "afghanistan-society-1",
@@ -378,7 +595,12 @@
           "scope": "place",
           "eventDate": null,
           "referenceYear": 2026,
-          "sources": [{ "sourceId": "afghanistan-opendoors-wwl-2026", "locator": "What has changed this year; returns, phone inspections and digital restrictions" }]
+          "sources": [
+            {
+              "sourceId": "afghanistan-opendoors-wwl-2026",
+              "locator": "What has changed this year; returns, phone inspections and digital restrictions"
+            }
+          ]
         },
         {
           "id": "afghanistan-freedom-1",
@@ -390,36 +612,76 @@
           "eventDate": null,
           "referenceYear": 2026,
           "sources": [
-            { "sourceId": "afghanistan-uscirf-2026", "locator": "2026 Annual Report, Afghanistan chapter; CPC recommendation" },
-            { "sourceId": "afghanistan-opendoors-wwl-2026", "locator": "Persecution description; secret gatherings and limits on estimating the Christian community" }
+            {
+              "sourceId": "afghanistan-uscirf-2026",
+              "locator": "2026 Annual Report, Afghanistan chapter; CPC recommendation"
+            },
+            {
+              "sourceId": "afghanistan-opendoors-wwl-2026",
+              "locator": "Persecution description; secret gatherings and limits on estimating the Christian community"
+            }
           ]
         },
         {
           "id": "afghanistan-church-1",
           "category": "church",
-          "title": "Christians often meet in secret and fragmented groups",
-          "summary": "Open Doors says nearly all Afghan believers are converts from Islam and describes the church as increasingly fragmented and secretive because meeting can be dangerous. The source withholds operational details, which also limits responsible public statistics.",
-          "prayerFocus": "Pray for believers to find safe, wise support without exposing people or meeting places.",
+          "title": "Scripture in Afghan languages",
+          "summary": "Bible Society of Afghanistan describes itself as Afghan-founded and working on Scripture translation and publishing in Dari, Pashto and other languages. This does not establish a Kabul ministry or audience.",
+          "prayerFocus": "Pray for accurate language work with Afghan speakers, respectful treatment of cultural differences and the safety of anyone freely seeking Christian resources.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2026,
-          "sources": [{ "sourceId": "afghanistan-opendoors-wwl-2026", "locator": "Persecution description; underground gatherings and source limitations" }]
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-af-bible",
+              "locator": "Undated institutional identity and mission: Afghan-founded translation, publishing and Scripture engagement in Dari, Pashto and other languages; print, digital and audio formats. Timeline and religious/literacy percentages excluded."
+            }
+          ]
         },
         {
           "id": "afghanistan-church-2",
           "category": "church",
-          "title": "Kabul is not outside the national surveillance environment",
-          "summary": "Open Doors specifically notes heightened control and CCTV surveillance in cities including Kabul. The report does not disclose congregation locations or a city-level Christian count, and no identifying details are added here.",
-          "prayerFocus": "Pray for Christian residents of Kabul to have protection and access to trusted support.",
+          "title": "Learning without exposing readers",
+          "summary": "The society describes Scripture engagement through print, digital and audio formats, including audio-synced Scripture for people who are less literate.",
+          "prayerFocus": "Pray for understandable teaching and careful stewardship of privacy; no one should be pressured to disclose belief or accept unwanted religious contact.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2026,
-          "sources": [{ "sourceId": "afghanistan-opendoors-wwl-2026", "locator": "Who is most vulnerable; urban surveillance and Kabul" }]
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-af-bible",
+              "locator": "Undated institutional identity and mission: Afghan-founded translation, publishing and Scripture engagement in Dari, Pashto and other languages; print, digital and audio formats. Timeline and religious/literacy percentages excluded."
+            }
+          ]
+        },
+        {
+          "id": "afghanistan-church-3",
+          "category": "church",
+          "title": "Faith-motivated, impartial service",
+          "summary": "International Assistance Mission describes health, eye-care and community-development work. Its values explicitly reject using aid to advance a religious standpoint and affirm help regardless of creed.",
+          "prayerFocus": "Pray for skilled Afghan health workers, accountable partnerships and compassionate service that honours every person's dignity and freedom.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-af-iam",
+              "locator": "Undated opening mission and What We Do: capacity building in eye care, health, mental health and community development."
+            },
+            {
+              "sourceId": "pg-20261215-r21-40-af-values",
+              "locator": "Undated opening conduct commitments and Core Values: aid regardless of creed, no advancement of religious/political standpoint through aid; dignity, participation, learning and accountability."
+            }
+          ]
         }
       ],
       "recent": {
         "status": "none-found",
         "note": "The latest specific report reviewed is USCIRF's 2026 annual report on 2025 conditions; no dated Afghanistan-specific Christian development within 90 days was verified."
+      },
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
       },
       "reviewedOn": "2026-12-10"
     },
@@ -428,9 +690,18 @@
       "context": {
         "summary": "Kabul is Afghanistan's largest UN-defined urban centre, estimated at 5.64 million residents in 2025, and lies in a high valley in the country's east. Open Doors specifically notes surveillance and control in the capital, while Christian population measures remain national and highly uncertain.",
         "sources": [
-          { "sourceId": "un-wup-f21-r35-36", "locator": "Sheet \"Data\", ISO3 AFG, Kabul row, 2025 population column" },
-          { "sourceId": "kabul-britannica", "locator": "Overview; location and elevation in eastern Afghanistan" },
-          { "sourceId": "afghanistan-opendoors-wwl-2026", "locator": "Vulnerability section; Kabul and urban surveillance" }
+          {
+            "sourceId": "un-wup-f21-r35-36",
+            "locator": "Sheet \"Data\", ISO3 AFG, Kabul row, 2025 population column"
+          },
+          {
+            "sourceId": "kabul-britannica",
+            "locator": "Overview; location and elevation in eastern Afghanistan"
+          },
+          {
+            "sourceId": "afghanistan-opendoors-wwl-2026",
+            "locator": "Vulnerability section; Kabul and urban surveillance"
+          }
         ]
       },
       "measures": [
@@ -447,7 +718,12 @@
           "geography": "Country context: Afghanistan (national)",
           "scope": "country-context",
           "year": 2020,
-          "sources": [{ "sourceId": "pew-religion-composition-2020-r35-36", "locator": "Country table, Afghanistan (2020), Christians column (<1%)" }],
+          "sources": [
+            {
+              "sourceId": "pew-religion-composition-2020-r35-36",
+              "locator": "Country table, Afghanistan (2020), Christians column (<1%)"
+            }
+          ],
           "uncertainty": "Rounded threshold and highly limited local evidence; no city-level count inferred.",
           "note": null,
           "derivation": null
@@ -463,7 +739,12 @@
           "scope": "place",
           "eventDate": null,
           "referenceYear": 2025,
-          "sources": [{ "sourceId": "un-wup-f21-r35-36", "locator": "Sheet \"Data\", ISO3 AFG, Kabul and Herat rows, 2025 population column" }]
+          "sources": [
+            {
+              "sourceId": "un-wup-f21-r35-36",
+              "locator": "Sheet \"Data\", ISO3 AFG, Kabul and Herat rows, 2025 population column"
+            }
+          ]
         },
         {
           "id": "kabul-society-1",
@@ -474,7 +755,12 @@
           "scope": "place",
           "eventDate": null,
           "referenceYear": 2026,
-          "sources": [{ "sourceId": "afghanistan-opendoors-wwl-2026", "locator": "Vulnerability section; control and surveillance in Kabul" }]
+          "sources": [
+            {
+              "sourceId": "afghanistan-opendoors-wwl-2026",
+              "locator": "Vulnerability section; control and surveillance in Kabul"
+            }
+          ]
         },
         {
           "id": "kabul-freedom-1",
@@ -486,39 +772,76 @@
           "eventDate": null,
           "referenceYear": 2020,
           "sources": [
-            { "sourceId": "pew-religion-composition-2020-r35-36", "locator": "Country table, Afghanistan (2020), Christians column (<1%)" },
-            { "sourceId": "afghanistan-opendoors-wwl-2026", "locator": "Christian population estimate and limits on assessment" }
+            {
+              "sourceId": "pew-religion-composition-2020-r35-36",
+              "locator": "Country table, Afghanistan (2020), Christians column (<1%)"
+            },
+            {
+              "sourceId": "afghanistan-opendoors-wwl-2026",
+              "locator": "Christian population estimate and limits on assessment"
+            }
           ]
         },
         {
           "id": "kabul-church-1",
           "category": "church",
-          "title": "Believers in the capital face risks of exposure",
-          "summary": "Open Doors says Christians in Kabul face surveillance and that nearly all Afghan Christians are converts from Islam. The source avoids identifying meeting places; no congregation addresses or precise locations are published here.",
-          "prayerFocus": "Pray for protection and confidential pastoral support for people practising Christianity in Kabul.",
-          "scope": "place",
+          "title": "Scripture in Afghan languages",
+          "summary": "Bible Society of Afghanistan describes itself as Afghan-founded and working on Scripture translation and publishing in Dari, Pashto and other languages. This does not establish a Kabul ministry or audience.",
+          "prayerFocus": "Pray for accurate language work with Afghan speakers, respectful treatment of cultural differences and the safety of anyone freely seeking Christian resources.",
+          "scope": "country-context",
           "eventDate": null,
-          "referenceYear": 2026,
-          "sources": [{ "sourceId": "afghanistan-opendoors-wwl-2026", "locator": "Kabul surveillance and Christian community description" }]
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-af-bible",
+              "locator": "Undated institutional identity and mission: Afghan-founded translation, publishing and Scripture engagement in Dari, Pashto and other languages; print, digital and audio formats. Timeline and religious/literacy percentages excluded."
+            }
+          ]
         },
         {
           "id": "kabul-church-2",
           "category": "church",
-          "title": "Estimates remain qualitative rather than precise",
-          "summary": "Open Doors describes Afghanistan's Christian population only as thousands and cautions that accurate assessment is difficult. Pew's under-1% estimate is a national model, not an enumerated count or an evangelical figure.",
-          "prayerFocus": "Pray for accurate, ethical reporting that does not put hidden believers at greater risk.",
+          "title": "Learning without exposing readers",
+          "summary": "The society describes Scripture engagement through print, digital and audio formats, including audio-synced Scripture for people who are less literate.",
+          "prayerFocus": "Pray for understandable teaching and careful stewardship of privacy; no one should be pressured to disclose belief or accept unwanted religious contact.",
           "scope": "country-context",
           "eventDate": null,
-          "referenceYear": 2026,
+          "referenceYear": null,
           "sources": [
-            { "sourceId": "afghanistan-opendoors-wwl-2026", "locator": "Profile population of Christians and limits on assessment" },
-            { "sourceId": "pew-religion-composition-2020-r35-36", "locator": "Country table, Afghanistan (2020), Christians column and methodology note" }
+            {
+              "sourceId": "pg-20261215-r21-40-af-bible",
+              "locator": "Undated institutional identity and mission: Afghan-founded translation, publishing and Scripture engagement in Dari, Pashto and other languages; print, digital and audio formats. Timeline and religious/literacy percentages excluded."
+            }
+          ]
+        },
+        {
+          "id": "kabul-church-3",
+          "category": "church",
+          "title": "Faith-motivated, impartial service",
+          "summary": "International Assistance Mission describes health, eye-care and community-development work. Its values explicitly reject using aid to advance a religious standpoint and affirm help regardless of creed.",
+          "prayerFocus": "Pray for skilled Afghan health workers, accountable partnerships and compassionate service that honours every person's dignity and freedom.",
+          "scope": "country-context",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-af-iam",
+              "locator": "Undated opening mission and What We Do: capacity building in eye care, health, mental health and community development."
+            },
+            {
+              "sourceId": "pg-20261215-r21-40-af-values",
+              "locator": "Undated opening conduct commitments and Core Values: aid regardless of creed, no advancement of religious/political standpoint through aid; dignity, participation, learning and accountability."
+            }
           ]
         }
       ],
       "recent": {
         "status": "none-found",
         "note": "No dated Kabul-specific Christian report within 90 days was verified; national sources describe security conditions without identifying local groups."
+      },
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates. No Kabul congregation, readership or current local Christian activity is identified."
       },
       "reviewedOn": "2026-12-10"
     }

@@ -107,6 +107,28 @@
       "url": "https://www.sydneycatholic.org/addresses-and-statements/2026/closing-address-to-the-synod-of-sydney/",
       "published": "2026-05-03",
       "kind": "church-or-ministry"
+    },
+    {
+      "id": "r55-australia-indigenous-translation",
+      "title": "Australia: Indigenous Translation",
+      "publisher": "Bible Society Australia",
+      "url": "https://www.biblesociety.org.au/projects/australia-bible-translation/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://www.biblesociety.org.au/terms-and-conditions/",
+        "basis": "Only original, brief, attributed factual reporting about institutional activities or stated aims. No protected Scripture text, publisher prayer wording, beneficiary quotations, tables, photographs, logos or source-page outlines reproduced; no endorsement or open licence implied."
+      }
+    },
+    {
+      "id": "r55-sydney-moore-formation",
+      "title": "Moore Theological College: lifelong ministry and mission",
+      "publisher": "Moore Theological College",
+      "url": "https://moore.edu.au/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
     }
   ],
   "profiles": [
@@ -248,9 +270,27 @@
               "locator": "Opening section, post-war origins and shared purpose"
             }
           ]
+        },
+        {
+          "id": "australia-community-led-scripture-translation",
+          "category": "church",
+          "title": "Indigenous translation connects language and local formation",
+          "summary": "Bible Society Australia's project page reports 2025 work and describes 2026 goals for Pitjantjatjara and Noongar Scripture and translator training through Nungalinya College. The intended 2026 milestones are plans, not confirmed completions; the approach includes community collaboration and oral translation.",
+          "prayerFocus": "Pray for Aboriginal and Torres Strait Islander translators and their communities to guide Scripture work in their languages, with patient checking and resources suited to local ways of learning.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "r55-australia-indigenous-translation",
+              "locator": "Overview; Project Goals, Pitjantjatjara and Noongar work, Nungalinya College translator training; Impact, 2025"
+            }
+          ]
         }
       ],
-      "reviewedOn": "2026-12-15"
+      "reviewedOn": "2026-12-15",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      }
     },
     {
       "placeId": "sydney",
@@ -365,9 +405,27 @@
               "locator": "Date and place heading, opening discussion of the Council of Jerusalem"
             }
           ]
+        },
+        {
+          "id": "sydney-theological-and-character-formation",
+          "category": "church",
+          "title": "A Sydney college links Bible study, character and practice",
+          "summary": "Moore Theological College describes biblical study in the original languages, practical ministry and formation in community. Its undated institutional account also lists a Cross-Cultural Mission pathway and says graduates serve in over 100 locations (self-reported); these are educational approaches, not independently measured graduate outcomes.",
+          "prayerFocus": "Pray for students and mentors to combine rigorous study with humility, healthy relationships and the ability to serve people across cultural differences.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "r55-sydney-moore-formation",
+              "locator": "BE PREPARED FOR LIFELONG MINISTRY; BE SHAPED IN COMMUNITY; BE PART OF GOD’S GLOBAL MISSION"
+            }
+          ]
         }
       ],
-      "reviewedOn": "2026-12-15"
+      "reviewedOn": "2026-12-15",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      }
     }
   ]
 }

@@ -90,6 +90,15 @@
       "url": "https://www.aciafrica.org/news/24853/cameroons-yaounde-archdiocese-prioritizes-digital-evangelization-youth-employment-as-third-synod-closes",
       "published": "2026-10-22",
       "kind": "church-or-ministry"
+    },
+    {
+      "id": "r51-cameroon-bible-society-programmes",
+      "title": "Translation, literacy and Esther Project",
+      "publisher": "Alliance Biblique du Cameroun",
+      "url": "https://biblesociety-cameroon.org/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
     }
   ],
   "profiles": [
@@ -231,9 +240,27 @@
               "locator": "Opening paragraphs, dates and participants, and paragraph on group discussions"
             }
           ]
+        },
+        {
+          "id": "cameroon-scripture-and-literacy",
+          "category": "church",
+          "title": "Bible translation is paired with adult literacy",
+          "summary": "The Alliance Biblique du Cameroun describes translating and revising Scripture in local languages alongside literacy work for adults. These are undated institutional programme descriptions, not evidence that all language communities have a complete Bible or accessible classes.",
+          "prayerFocus": "Pray for translators and literacy teachers to work with readers patiently, so that access to Scripture includes understanding rather than publication alone.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "r51-cameroon-bible-society-programmes",
+              "locator": "Traduction and Alphabétisation headings"
+            }
+          ]
         }
       ],
-      "reviewedOn": "2026-12-15"
+      "reviewedOn": "2026-12-15",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      }
     },
     {
       "placeId": "yaounde",
@@ -350,9 +377,27 @@
               "locator": "Location and first paragraph of About This Event, naming the host union"
             }
           ]
+        },
+        {
+          "id": "yaounde-country-context-women-mentoring",
+          "category": "church",
+          "title": "Country context: Christian mentoring for women and girls",
+          "summary": "Cameroon's Bible Society describes its Esther Project as supporting women's development and mentoring young girls. This undated national description does not establish a Yaoundé project site, participant count or measured outcome.",
+          "prayerFocus": "Pray for churches in Yaoundé to value the gifts of women and girls and provide wise, safe mentoring that encourages their growth and participation.",
+          "scope": "country-context",
+          "sources": [
+            {
+              "sourceId": "r51-cameroon-bible-society-programmes",
+              "locator": "Esther Project heading, women's development and mentoring young girls"
+            }
+          ]
         }
       ],
-      "reviewedOn": "2026-12-15"
+      "reviewedOn": "2026-12-15",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      }
     }
   ]
 }

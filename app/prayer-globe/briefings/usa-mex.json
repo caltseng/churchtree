@@ -42,14 +42,6 @@
       "kind": "survey-research"
     },
     {
-      "id": "us-baptistpaper-acp-2025",
-      "title": "Annual Church Profile: Amid falling membership in SBC, baptisms increase for 5th consecutive year",
-      "publisher": "The Baptist Paper (Lifeway Christian Resources)",
-      "url": "https://thebaptistpaper.org/annual-church-profile-amid-falling-membership-in-sbc-baptisms-increase-for-5th-consecutive-year/",
-      "published": "2026-05-05",
-      "kind": "church-or-ministry"
-    },
-    {
       "id": "us-cdc-overdose-2026",
       "title": "CDC Launches New Overdose Prevention Data Channel",
       "publisher": "Centers for Disease Control and Prevention",
@@ -88,22 +80,6 @@
       "url": "https://www.catholicworldreport.com/2026/11/23/new-york-archdiocese-mortgages-church-properties-to-fund-800-million-sex-abuse-settlement/",
       "published": "2026-11-23",
       "kind": "news"
-    },
-    {
-      "id": "nyc-goodnewsroom-simbang-gabi-2026",
-      "title": "St. Patrick's Cathedral to Highlight a Filipino Advent Tradition This December, Marian Feast Day Masses to Follow",
-      "publisher": "The Good Newsroom (Archdiocese of New York)",
-      "url": "https://thegoodnewsroom.org/st-patricks-cathedral-to-highlight-a-filipino-advent-tradition-this-december-marian-feast-day-masses-to-follow/",
-      "published": "2026-11-19",
-      "kind": "church-or-ministry"
-    },
-    {
-      "id": "nyc-sbts-coe-church-planting",
-      "title": "Church Planting in New York City: A Case for a Global Cities Church Planting Strategy (thesis abstract)",
-      "publisher": "The Southern Baptist Theological Seminary repository (Aaron Coe)",
-      "url": "https://repository.sbts.edu/entities/publication/883f9d88-8e0d-4416-8929-8328470d828f",
-      "published": "2012-12-14",
-      "kind": "academic"
     },
     {
       "id": "nyc-cfth-basic-facts",
@@ -184,6 +160,71 @@
       "url": "https://www.nasa.gov/missions/nisar/us-indian-space-mission-maps-extreme-subsidence-in-mexico-city/",
       "published": "2026-04-29",
       "kind": "reference"
+    },
+    {
+      "id": "usa-abs-bible-access",
+      "title": "Find Your Bible",
+      "publisher": "American Bible Society",
+      "url": "https://www.americanbible.org/engage/find-your-bible/",
+      "published": "2024-07-31",
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://www.americanbible.org/privacy-notice/",
+        "basis": "Brief original attributed factual description; no copied expression, translated extracts, Scripture, images or tables reproduced. Copyright remains with publisher; no open licence or endorsement asserted."
+      }
+    },
+    {
+      "id": "nyc-city-ministry-2026",
+      "title": "City Ministry Program: 2026–27",
+      "publisher": "City to City NYC",
+      "url": "https://www.citytocity.nyc/city-ministry-program-2026",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://www.citytocity.nyc/privacy-policy",
+        "basis": "Brief original attributed factual description; no copied expression, translated extracts, Scripture, images or tables reproduced. Copyright remains with publisher; no open licence or endorsement asserted."
+      }
+    },
+    {
+      "id": "nyc-hope-coalition",
+      "title": "Hope for New York",
+      "publisher": "Hope for New York",
+      "url": "https://hfny.org/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://hfny.org/",
+        "basis": "Brief original attributed factual description; no copied expression, translated extracts, Scripture, images or tables reproduced. Copyright remains with publisher; no open licence or endorsement asserted."
+      }
+    },
+    {
+      "id": "mexico-sbm-translation-access",
+      "title": "Traducción",
+      "publisher": "Sociedad Bíblica de México",
+      "url": "https://sbm.org.mx/traduccion/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://sbm.org.mx/traduccion/",
+        "basis": "Brief original attributed factual description; no copied expression, translated extracts, Scripture, images or tables reproduced. Copyright remains with publisher; no open licence or endorsement asserted."
+      }
+    },
+    {
+      "id": "mexico-ctm-continuing-education",
+      "title": "Admisiones: Comunidad Teológica de México",
+      "publisher": "Comunidad Teológica de México",
+      "url": "https://comunidadteologica.org.mx/admisiones",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://comunidadteologica.org.mx/admisiones",
+        "basis": "Brief original attributed factual description; no copied expression, translated extracts, Scripture, images or tables reproduced. Copyright remains with publisher; no open licence or endorsement asserted."
+      }
     }
   ],
   "profiles": [
@@ -404,32 +445,48 @@
         {
           "id": "us-church-1",
           "category": "church",
-          "title": "Christian share steady after decades of decline",
-          "summary": "Pew's 2023-24 Religious Landscape Study found that 62% of U.S. adults identify as Christian and 23% are classified as evangelical Protestant. The study and other Pew polling suggest that the Christian share has held fairly steady since 2019 after years of decline. A growing share identifies with nondenominational Protestantism, while many denominational families have declined as a share of adults. Pew also found that young adults are less religious than older adults and less likely than older adults to still be highly religious if raised that way.",
-          "prayerFocus": "Pray for churches to disciple young adults so that faith received in childhood takes deep root and continues into adult life.",
+          "title": "From Scripture access to shared learning",
+          "summary": "American Bible Society's resource page, updated in 2025, directs readers to Bible translations and formats for personal reading and church use. It offers resources, not evidence that access alone produces mature discipleship.",
+          "prayerFocus": "For churches using these resources: sustained Scripture learning, honest questions and intergenerational mentoring that shapes daily conduct.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2024,
+          "referenceYear": null,
           "sources": [
             {
-              "sourceId": "us-pew-rls-exec",
-              "locator": "Opening paragraph and bullets on young adults, switching and nondenominational growth"
+              "sourceId": "usa-abs-bible-access",
+              "locator": "Find Your Bible: 'The Bible in over 1,000 languages', 'Shop Bibles' and 'Purchase Bibles for Your Church'; no language total republished. HTML dateModified 2025-10-07."
             }
           ]
         },
         {
           "id": "us-church-2",
           "category": "church",
-          "title": "Southern Baptist baptisms up five years running as membership falls",
-          "summary": "Lifeway Research's Annual Church Profile reported 263,075 baptisms in Southern Baptist churches in 2025, the fifth consecutive annual increase. Average weekly attendance (nearly 4.5 million) and small-group participation also rose, while total membership fell more than 3% to about 12.33 million, a 19th straight year of decline.",
-          "prayerFocus": "Give thanks for new believers being baptised and pray for congregations to grow in real participation and discipleship, not only in membership rolls.",
+          "title": "New York training connects theology and ministry",
+          "summary": "City to City NYC advertises Leadership and Communicating Scripture classes for 2026–27, with worship and apologetics masterclasses. Its program serves pastors, lay leaders and nonprofit workers in the New York area.",
+          "prayerFocus": "For New York-area trainees: character alongside competence, faithful Bible teaching and humble responses to neighbors' doubts rather than a sales pitch.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2025,
+          "referenceYear": 2026,
           "sources": [
             {
-              "sourceId": "us-baptistpaper-acp-2025",
-              "locator": "Opening paragraphs; sections 'Five years and counting' and 'Membership continues to shrink'"
+              "sourceId": "nyc-city-ministry-2026",
+              "locator": "Who is the City Ministry Program For?; Classes > 2026–27 offerings; Leadership, Communicating Scripture and Apologetics descriptions."
+            }
+          ]
+        },
+        {
+          "id": "united-states-church-3",
+          "category": "church",
+          "title": "Churches cooperate in neighborhood care",
+          "summary": "Hope for New York describes a city coalition connecting churches, nonprofits, volunteers and workplaces in practical help for neighbors. This is the organization's own account; its participation totals are not measures of all New York churches.",
+          "prayerFocus": "For New York churches and nonprofit partners: dependable volunteers, listening relationships and practical care that honors the choices of people receiving help.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "nyc-hope-coalition",
+              "locator": "Opening coalition description; 'Our Nonprofit Partners' introduction on churches, donors, volunteers and workplaces."
             }
           ]
         },
@@ -486,7 +543,11 @@
         "status": "found",
         "note": "USCCB fall assembly coverage dated 19 Nov 2026."
       },
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-10",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities only; population and news retain their stated dates. Named ministries are examples, not national church coverage."
+      }
     },
     {
       "placeId": "new-york",
@@ -647,36 +708,48 @@
         {
           "id": "nyc-church-1",
           "category": "church",
-          "title": "Catholics are the largest Christian group in the metro area",
-          "summary": "In Pew's 2023-24 data for the New York metro area, 57% of adults are Christian, including 32% Catholic and 8% evangelical Protestant (versus 23% evangelical nationally), and 26% are religiously unaffiliated. A 2012 Southern Baptist seminary thesis argued that Manhattan's evangelical population grew from under 1% to over 3% between 1990 and 2010, linking this to church-planting work associated with Redeemer Presbyterian Church, the Brooklyn Tabernacle and others.",
-          "prayerFocus": "Pray for church planters and congregations across the boroughs to reach their neighbours and form lasting communities of disciples.",
-          "scope": "place",
+          "title": "From Scripture access to shared learning",
+          "summary": "American Bible Society's resource page, updated in 2025, directs readers to Bible translations and formats for personal reading and church use. It offers resources, not evidence that access alone produces mature discipleship.",
+          "prayerFocus": "For churches using these resources: sustained Scripture learning, honest questions and intergenerational mentoring that shapes daily conduct.",
+          "scope": "country-context",
           "eventDate": null,
-          "referenceYear": 2024,
+          "referenceYear": null,
           "sources": [
             {
-              "sourceId": "nyc-pew-rls-metro",
-              "locator": "Religious composition 2023-24"
-            },
-            {
-              "sourceId": "nyc-sbts-coe-church-planting",
-              "locator": "Abstract: chapter 1 and chapter 3 summaries"
+              "sourceId": "usa-abs-bible-access",
+              "locator": "Find Your Bible: 'The Bible in over 1,000 languages', 'Shop Bibles' and 'Purchase Bibles for Your Church'; no language total republished. HTML dateModified 2025-10-07."
             }
           ]
         },
         {
           "id": "nyc-church-2",
           "category": "church",
-          "title": "Immigrant communities shape Catholic worship at the cathedral",
-          "summary": "The Archdiocese of New York's Cultural Diversity Apostolate scheduled heritage liturgies at St. Patrick's Cathedral for December 2026, including a Filipino Simbang Gabi Mass on 5 December and feasts of Paraguay's Our Lady of Caacupé and Mexico's Our Lady of Guadalupe. Lay groups such as the Filipino Catholic Apostolate organise the music, including a youth choir.",
-          "prayerFocus": "Pray for immigrant congregations to be strengthened in faith and fully welcomed into the life of the city's churches.",
+          "title": "New York training connects theology and ministry",
+          "summary": "City to City NYC advertises Leadership and Communicating Scripture classes for 2026–27, with worship and apologetics masterclasses. Its program serves pastors, lay leaders and nonprofit workers in the New York area.",
+          "prayerFocus": "For New York-area trainees: character alongside competence, faithful Bible teaching and humble responses to neighbors' doubts rather than a sales pitch.",
           "scope": "place",
           "eventDate": null,
           "referenceYear": 2026,
           "sources": [
             {
-              "sourceId": "nyc-goodnewsroom-simbang-gabi-2026",
-              "locator": "Opening paragraphs; 'Words from the laity'; list of other December liturgies"
+              "sourceId": "nyc-city-ministry-2026",
+              "locator": "Who is the City Ministry Program For?; Classes > 2026–27 offerings; Leadership, Communicating Scripture and Apologetics descriptions."
+            }
+          ]
+        },
+        {
+          "id": "new-york-church-3",
+          "category": "church",
+          "title": "Churches cooperate in neighborhood care",
+          "summary": "Hope for New York describes a city coalition connecting churches, nonprofits, volunteers and workplaces in practical help for neighbors. This is the organization's own account; its participation totals are not measures of all New York churches.",
+          "prayerFocus": "For New York churches and nonprofit partners: dependable volunteers, listening relationships and practical care that honors the choices of people receiving help.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "nyc-hope-coalition",
+              "locator": "Opening coalition description; 'Our Nonprofit Partners' introduction on churches, donors, volunteers and workplaces."
             }
           ]
         },
@@ -733,7 +806,11 @@
         "status": "found",
         "note": "Archdiocese of New York settlement finalised 5 Nov 2026 (reported 23 Nov 2026)."
       },
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-10",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "City to City and Hope for New York describe local work; American Bible Society material is labelled national context."
+      }
     },
     {
       "placeId": "mexico",
@@ -870,36 +947,48 @@
         {
           "id": "mexico-church-1",
           "category": "church",
-          "title": "Protestant and evangelical share grew by half in a decade",
-          "summary": "Mexico's 2020 census found 11.2% of the population declaring themselves Protestant or Christian evangelical, up from 7.5% in 2010, while the Catholic share fell from 82.7% to 77.7% and the share with no religion rose to 8.1%. The figures point to a more plural religious landscape in a historically Catholic country.",
-          "prayerFocus": "Pray for evangelical churches to grow in sound teaching and trained leadership, and for unity among Christians of all traditions.",
+          "title": "Indigenous-language Scripture and shared ownership",
+          "summary": "The Mexican Bible Society's undated translation account describes translations made with mother-tongue speakers, including one Tzotzil Bible produced with Catholic and evangelical translators, and bilingual audio-books of Luke's Gospel for Indigenous children's literacy.",
+          "prayerFocus": "For Indigenous-language translators and church teachers: accurate, natural texts, respectful collaboration and children's learning that values their own languages.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2020,
+          "referenceYear": null,
           "sources": [
             {
-              "sourceId": "mexico-inegi-censo2020-nal",
-              "locator": "Section 'Religión', p. 3"
-            },
-            {
-              "sourceId": "mexico-ewtn-censo2020",
-              "locator": "Paragraphs 2-4"
+              "sourceId": "mexico-sbm-translation-access",
+              "locator": "Translation history, Tzotzil Chenalhó partnership; Distribución de las traducciones > Alfabetización. Planned September 2026 releases are not treated as completed."
             }
           ]
         },
         {
           "id": "mexico-church-2",
           "category": "church",
-          "title": "Clergy and pastors face extortion and violence from criminal groups",
-          "summary": "CSW's May 2026 report says organised criminal groups extort churches and target religious leaders who resist them or speak out against violence, and that threats against Protestant leaders often go unreported. Citing the Catholic Multimedia Centre, CSW notes that a cardinal, 62 priests, a deacon and dozens of lay workers were killed between 1990 and 2025.",
-          "prayerFocus": "Pray for protection, courage and wisdom for pastors and priests serving in violent regions, and for their congregations.",
+          "title": "Listening and signed Scripture are distinct forms of access",
+          "summary": "SBM describes Audio Escrituras listening groups in Spanish and Indigenous languages, and biblical videos in Mexican Sign Language. These are different access approaches; neither implies a complete signed Bible or nationwide participation.",
+          "prayerFocus": "For listening groups and Deaf-led Scripture engagement: careful understanding, accessible teaching and church communities where participants can contribute their own insight.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2025,
+          "referenceYear": null,
           "sources": [
             {
-              "sourceId": "mexico-csw-forb-2026",
-              "locator": "Section 'Religious Leaders' and paragraph citing Catholic Multimedia Centre (CCM) statistics"
+              "sourceId": "mexico-sbm-translation-access",
+              "locator": "Distribución de las traducciones > Audio Escrituras and Para la comunidad sorda; LSM video Bible-book examples."
+            }
+          ]
+        },
+        {
+          "id": "mexico-church-3",
+          "category": "church",
+          "title": "Continuing theological learning without an academic entry barrier",
+          "summary": "Comunidad Teológica de México advertises continuing education open to anyone regardless of prior academic level, including a diploma on contemporary Bible reading, short courses and workshops. It describes itself as ecumenical; its admissions page says formal degree programs are being restructured.",
+          "prayerFocus": "For CTdeM continuing-education teachers and learners: thoughtful Scripture reading, useful pastoral skills and constructive dialogue across church traditions.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "mexico-ctm-continuing-education",
+              "locator": "Educación Continua; Modalidades; Requisitos de ingreso; Educación Formal restructuring notice."
             }
           ]
         },
@@ -972,7 +1061,11 @@
         "status": "found",
         "note": "Mexican Episcopal Conference plenary message, 11 Nov 2026 (Vatican News, 13 Nov 2026)."
       },
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-10",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities only; undated institutional descriptions do not establish current translation milestones or national church participation."
+      }
     },
     {
       "placeId": "mexico-city",
@@ -1091,36 +1184,48 @@
         {
           "id": "cdmx-church-1",
           "category": "church",
-          "title": "Protestant and evangelical share growing in the capital",
-          "summary": "In Mexico City, the share of residents aged five and over declaring a Protestant or evangelical faith rose from 5.4% in 2010 to 7.3% in 2020, according to INEGI. That remains below the national figure of 11.2%.",
-          "prayerFocus": "Pray for the city's evangelical congregations to grow in maturity, train leaders and serve their neighbourhoods.",
-          "scope": "place",
+          "title": "Indigenous-language Scripture and shared ownership",
+          "summary": "The Mexican Bible Society's undated translation account describes translations made with mother-tongue speakers, including one Tzotzil Bible produced with Catholic and evangelical translators, and bilingual audio-books of Luke's Gospel for Indigenous children's literacy.",
+          "prayerFocus": "For Indigenous-language translators and church teachers: accurate, natural texts, respectful collaboration and children's learning that values their own languages.",
+          "scope": "country-context",
           "eventDate": null,
-          "referenceYear": 2020,
+          "referenceYear": null,
           "sources": [
             {
-              "sourceId": "cdmx-inegi-censo2020-cdmx",
-              "locator": "Section 'Religión'"
-            },
-            {
-              "sourceId": "mexico-inegi-censo2020-nal",
-              "locator": "Section 'Religión' (national comparison)"
+              "sourceId": "mexico-sbm-translation-access",
+              "locator": "Translation history, Tzotzil Chenalhó partnership; Distribución de las traducciones > Alfabetización. Planned September 2026 releases are not treated as completed."
             }
           ]
         },
         {
           "id": "cdmx-church-2",
           "category": "church",
-          "title": "Catholic majority shrinking as the nonreligious share doubles",
-          "summary": "INEGI's 2020 census found 75.9% of Mexico City residents aged five and over were Catholic, down from 82.5% in 2010, while those reporting no religion rose from 5.5% to 11% over the same decade.",
-          "prayerFocus": "Pray for parishes and churches to reach residents drifting from faith, especially younger generations.",
-          "scope": "place",
+          "title": "Listening and signed Scripture are distinct forms of access",
+          "summary": "SBM describes Audio Escrituras listening groups in Spanish and Indigenous languages, and biblical videos in Mexican Sign Language. These are different access approaches; neither implies a complete signed Bible or nationwide participation.",
+          "prayerFocus": "For listening groups and Deaf-led Scripture engagement: careful understanding, accessible teaching and church communities where participants can contribute their own insight.",
+          "scope": "country-context",
           "eventDate": null,
-          "referenceYear": 2020,
+          "referenceYear": null,
           "sources": [
             {
-              "sourceId": "cdmx-inegi-censo2020-cdmx",
-              "locator": "Section 'Religión'"
+              "sourceId": "mexico-sbm-translation-access",
+              "locator": "Distribución de las traducciones > Audio Escrituras and Para la comunidad sorda; LSM video Bible-book examples."
+            }
+          ]
+        },
+        {
+          "id": "mexico-city-church-3",
+          "category": "church",
+          "title": "Continuing theological learning without an academic entry barrier",
+          "summary": "Comunidad Teológica de México advertises continuing education open to anyone regardless of prior academic level, including a diploma on contemporary Bible reading, short courses and workshops. It describes itself as ecumenical; its admissions page says formal degree programs are being restructured.",
+          "prayerFocus": "For CTdeM continuing-education teachers and learners: thoughtful Scripture reading, useful pastoral skills and constructive dialogue across church traditions.",
+          "scope": "country-context",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "mexico-ctm-continuing-education",
+              "locator": "Educación Continua; Modalidades; Requisitos de ingreso; Educación Formal restructuring notice."
             }
           ]
         },
@@ -1177,7 +1282,11 @@
         "status": "found",
         "note": "Guadalupe pilgrimage preparations reported 21 Nov 2026."
       },
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-10",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "National translation and continuing-education material is labelled country context; no Mexico City language shares or ministry coverage are inferred."
+      }
     }
   ],
   "coverage": "United States: Pew's 2023-24 RLS supplies Christian, Protestant, evangelical-tradition, Catholic, Pentecostal-family and Orthodox shares of adults; born-again figures come from Gallup (27% 'born again' asked alone, April 2023; 32% 'born-again or evangelical', 2022). New York: Pew metro-area estimates (adults, ±3 points) cover the broader metro, not the city proper or WUP urban area, and give no total Protestant share. Mexico and Mexico City: INEGI Census 2020 gives Catholic and combined 'Protestant/evangelical' shares (CDMX for the federal entity only, population 5+); evangelical-only and Pentecostal figures were unavailable because detailed INEGI tables could not be accessed. The U.S. State Department IRF report (HTTP 403) and Open Doors (JavaScript-only) could not be opened, so CSW's May 2026 report was used for Mexico religious-freedom data."

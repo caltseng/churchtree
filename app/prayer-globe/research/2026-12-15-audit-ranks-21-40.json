@@ -1,0 +1,3535 @@
+{
+  "auditedOn": "2026-12-15",
+  "baseSha": "bbf6c6047c575e82eb1ba8a10a106e0d176a8a3a",
+  "scope": "Independent audit of new Christian claims in app/prayer-globe/briefings/extension-21-22.json through extension-39-40.json (ranks 21-40). Author register and counts were treated as assertions; each of the 54 new sources was fetched and its passage read on 2026-12-15 (non-English passages read in Swahili, French, Italian, Spanish, Korean, Arabic, Portuguese, Ukrainian-language pages where relevant). Shared context, measures, news and statistics inherited from the base revision were not audited and are not approved.",
+  "manifest": {
+    "pairs": 20,
+    "profiles": 40,
+    "changedChurchItems": 122,
+    "newSources": 54,
+    "method": "Diff against base SHA to identify changed church items; open each cited source; verify title, summary and every factual premise in prayerFocus plus scope, dates and geography; apply country-name-swap check; repair and reopen."
+  },
+  "dispositionCounts": {
+    "verified": 104,
+    "corrected and rechecked": 18,
+    "note": "Count is of claim records (country and city copies counted separately). Verified means passage supports the attributed institutional description; it does not establish national coverage, outcomes or local city presence."
+  },
+  "dateNotes": [
+    "Spain Catalan Sign Language item: source article dated 14 Dec 2026; eventDate null, referenceYear 2026.",
+    "Korea donation item: ceremony 27 Nov 2026 in Paju; article dated 30 Nov 2026.",
+    "Algeria CCU volunteer workshops: article dated 12 Nov 2026.",
+    "Iraq Chaldean synod: meeting 17-22 Nov 2025; communique dated 21 Nov 2025.",
+    "Yemen ADRA: article published 6 Mar 2025; dated background only.",
+    "Canada/Angola/Ukraine Bible Society pieces: word@work Issue 2 2026; Ukraine totals have unclear reference periods and are not used as figures."
+  ],
+  "repairs": {
+    "italy-church-1": "Title and prayer premise \"while students balance work and ministry\" were unsupported; source supports only church-hosted weekend branch schools plus residential/online/distance study. Reworded and rechecked.",
+    "naples-church-1": "Title and prayer premise \"while students balance work and ministry\" were unsupported; source supports only church-hosted weekend branch schools plus residential/online/distance study. Reworded and rechecked.",
+    "south-korea-church-3": "Recipients of the 27,930 Bibles are unspecified, so \"receiving Bible societies as equal partners\" was unsupported; premise neutralised and rechecked.",
+    "seoul-church-3": "Recipients of the 27,930 Bibles are unspecified, so \"receiving Bible societies as equal partners\" was unsupported; premise neutralised and rechecked.",
+    "sudan-church-1": "Evidence is one US-based partner's support for the Diocese of Kadugli (Nuba Mountains region), not Sudan-wide; rescoped, process text removed, rechecked against the 2025 updates.",
+    "sudan-church-2": "Source describes distributing the Jesus Film, audio Bibles and other materials for evangelistic outreach, not audio Scripture alongside church learning; corrected and rechecked.",
+    "sudan-church-3": "Rescoped to the diocese's Grace School (555 students, Ugandan teachers mentoring Sudanese teachers, 2025); wider goals not outcomes. Corrected and rechecked.",
+    "khartoum-church-1": "Evidence is one US-based partner's support for the Diocese of Kadugli (Nuba Mountains region), not Sudan-wide; rescoped, process text removed, rechecked against the 2025 updates.",
+    "khartoum-church-2": "Source describes distributing the Jesus Film, audio Bibles and other materials for evangelistic outreach, not audio Scripture alongside church learning; corrected and rechecked.",
+    "khartoum-church-3": "Rescoped to the diocese's Grace School (555 students, Ugandan teachers mentoring Sudanese teachers, 2025); wider goals not outcomes. Corrected and rechecked.",
+    "uganda-church-3": "Title \"Training adults who nurture children\" overstated a general \"training activities\" listing; retitled and rechecked.",
+    "kampala-church-3": "Title \"Training adults who nurture children\" overstated a general \"training activities\" listing; retitled and rechecked.",
+    "afghanistan-church-1": "Title \"Afghan-led\" exceeded \"established by Afghans for Afghans\"; retitled and rechecked.",
+    "afghanistan-church-2": "Public summary carried a process-style note about identifying readers; replaced by the sourced audio-synced Scripture description and rechecked.",
+    "kabul-church-1": "Title \"Afghan-led\" exceeded \"established by Afghans for Afghans\"; retitled and rechecked.",
+    "kabul-church-2": "Public summary carried a process-style note about identifying readers; replaced by the sourced audio-synced Scripture description and rechecked.",
+    "yemen-church-1": "Public summary carried process-style note; replaced by short national-scope caveat. Rechecked against Open Doors page (training of pastors and believers); no hidden groups, counts or places carried.",
+    "sanaa-church-1": "Public summary carried process-style note; replaced by short national-scope caveat. Rechecked against Open Doors page (training of pastors and believers); no hidden groups, counts or places carried."
+  },
+  "safetyAndRights": [
+    "No converts, underground groups, small-team counts, meeting places or identifying combinations are published; Yemen and Afghanistan items carry only attributed national/institutional descriptions. Sudan Tobo County evangelism material was deliberately excluded.",
+    "Original attributed summaries only; no scraped source text is committed. Scratch copies were kept only in an ignored local directory.",
+    "Operation World was not cited as evidence; its discovery notes in the author register were not independently verified by this audit."
+  ],
+  "remainingReleaseBlockers": [
+    "None found in the audited Christian items after repairs. Reservations: (1) the parent must run the browser/build checks; (2) the author register OW inspection claims are unverified by this audit; (3) undated institutional pages (ITCA, TEE College, All Nations, TAFES, etc.) support attributed offerings only, not present-day participation; (4) inherited shared content and the unsampled source-reuse terms were not re-audited."
+  ],
+  "rows": [
+    {
+      "placeId": "tanzania",
+      "items": [
+        "tanzania-church-1"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-tz-tafes",
+          "url": "https://www.tafes.or.tz/",
+          "publisher": "Tanzania Fellowship of Evangelical Students",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated: The soul of TAFES; Discipleship Training Seminar, Bible Exposition and Leadership Training Seminar programme descriptions."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "tanzania",
+      "items": [
+        "tanzania-church-2"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-tz-hehe",
+          "url": "https://biblesociety-tanzania.org/uzinduzi-biblia-ya-kihehe/",
+          "publisher": "Bible Society Tanzania",
+          "published": "2025-07-03",
+          "accessedOn": "2026-12-15",
+          "locator": "Swahili article opening and launch account: completed Hehe Bible launched in Iringa on 29 June 2025."
+        }
+      ],
+      "dates": {
+        "eventDate": "2025-06-29",
+        "referenceYear": 2025,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "tanzania",
+      "items": [
+        "tanzania-church-3"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-tz-scripture",
+          "url": "https://biblesociety-tanzania.org/",
+          "publisher": "Bible Society Tanzania",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated mission, God’s word open for all, and Swahili account beneath We Have the Power to Impact Our Future with the Bible describing Bible gifts in Dar es Salaam prisons."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "dar-es-salaam",
+      "items": [
+        "dar-es-salaam-church-1"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-tz-tafes",
+          "url": "https://www.tafes.or.tz/",
+          "publisher": "Tanzania Fellowship of Evangelical Students",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated: The soul of TAFES; Discipleship Training Seminar, Bible Exposition and Leadership Training Seminar programme descriptions."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Country-context scope; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "dar-es-salaam",
+      "items": [
+        "dar-es-salaam-church-2"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-tz-hehe",
+          "url": "https://biblesociety-tanzania.org/uzinduzi-biblia-ya-kihehe/",
+          "publisher": "Bible Society Tanzania",
+          "published": "2025-07-03",
+          "accessedOn": "2026-12-15",
+          "locator": "Swahili article opening and launch account: completed Hehe Bible launched in Iringa on 29 June 2025."
+        }
+      ],
+      "dates": {
+        "eventDate": "2025-06-29",
+        "referenceYear": 2025,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Country-context scope; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "dar-es-salaam",
+      "items": [
+        "dar-es-salaam-church-3"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-tz-scripture",
+          "url": "https://biblesociety-tanzania.org/",
+          "publisher": "Bible Society Tanzania",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated mission, God’s word open for all, and Swahili account beneath We Have the Power to Impact Our Future with the Bible describing Bible gifts in Dar es Salaam prisons."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "united-kingdom",
+      "items": [
+        "united-kingdom-church-1"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-uk-allnations",
+          "url": "https://www.allnations.ac.uk/",
+          "publisher": "All Nations Christian College",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated homepage: Equipping Disciples; biblical and theological foundations; campus, online and flexible mission-training options."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "united-kingdom",
+      "items": [
+        "united-kingdom-church-2"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-uk-lcmcare",
+          "url": "https://www.lcm.org.uk/be-inspired/homeless-and-marginalised/",
+          "publisher": "London City Mission",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated Examples of our work: Webber Street Day Centre; Prisons Ministry; Vulnerable Women. Exclude individual testimony."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "united-kingdom",
+      "items": [
+        "united-kingdom-church-3"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-uk-lcmcare",
+          "url": "https://www.lcm.org.uk/be-inspired/homeless-and-marginalised/",
+          "publisher": "London City Mission",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated Examples of our work: Webber Street Day Centre; Prisons Ministry; Vulnerable Women. Exclude individual testimony."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "united-kingdom",
+      "items": [
+        "united-kingdom-church-4"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-uk-lcm",
+          "url": "https://www.lcm.org.uk/",
+          "publisher": "London City Mission",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated institutional mission and footer: partnership with London's local churches and equipping everyday Christians."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "london",
+      "items": [
+        "london-church-1"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-uk-allnations",
+          "url": "https://www.allnations.ac.uk/",
+          "publisher": "All Nations Christian College",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated homepage: Equipping Disciples; biblical and theological foundations; campus, online and flexible mission-training options."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Country-context scope; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "london",
+      "items": [
+        "london-church-2"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-uk-lcmcare",
+          "url": "https://www.lcm.org.uk/be-inspired/homeless-and-marginalised/",
+          "publisher": "London City Mission",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated Examples of our work: Webber Street Day Centre; Prisons Ministry; Vulnerable Women. Exclude individual testimony."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "london",
+      "items": [
+        "london-church-3"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-uk-lcmcare",
+          "url": "https://www.lcm.org.uk/be-inspired/homeless-and-marginalised/",
+          "publisher": "London City Mission",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated Examples of our work: Webber Street Day Centre; Prisons Ministry; Vulnerable Women. Exclude individual testimony."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "london",
+      "items": [
+        "london-church-4"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-uk-lcm",
+          "url": "https://www.lcm.org.uk/",
+          "publisher": "London City Mission",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated institutional mission and footer: partnership with London's local churches and equipping everyday Christians."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "france",
+      "items": [
+        "france-church-1"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-fr-nogent",
+          "url": "https://www.ibnogent.org/",
+          "publisher": "Institut Biblique de Nogent",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated formation description: biblical, theological, practical and relational dimensions; full-time and part-time options and community learning."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "france",
+      "items": [
+        "france-church-2"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-fr-ipt",
+          "url": "https://ipt-edu.fr/",
+          "publisher": "Institut protestant de théologie",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Homepage Programme 2026–2027; enseignement à distance; cours publics; Paris and Montpellier faculties."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": 2026,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "france",
+      "items": [
+        "france-church-3"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-fr-casp",
+          "url": "https://casp.asso.fr/paris-urgence/",
+          "publisher": "Centre d’Action Sociale Protestant",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated Paris Urgence opening: unconditional welcome, comprehensive social support, access to healthcare, administrative/legal help and support for parents."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "paris",
+      "items": [
+        "paris-church-1"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-fr-nogent",
+          "url": "https://www.ibnogent.org/",
+          "publisher": "Institut Biblique de Nogent",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated formation description: biblical, theological, practical and relational dimensions; full-time and part-time options and community learning."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Country-context scope; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "paris",
+      "items": [
+        "paris-church-2"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-fr-ipt",
+          "url": "https://ipt-edu.fr/",
+          "publisher": "Institut protestant de théologie",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Homepage Programme 2026–2027; enseignement à distance; cours publics; Paris and Montpellier faculties."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": 2026,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Country-context scope; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "paris",
+      "items": [
+        "paris-church-3"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-fr-casp",
+          "url": "https://casp.asso.fr/paris-urgence/",
+          "publisher": "Centre d’Action Sociale Protestant",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated Paris Urgence opening: unconditional welcome, comprehensive social support, access to healthcare, administrative/legal help and support for parents."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "south-africa",
+      "items": [
+        "south-africa-church-1"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-za-teec",
+          "url": "https://teec.co.za/about-tee-college/",
+          "publisher": "Theological Education by Extension College",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated Our Mission and Participating churches: locally designed contextual programmes, self-paced community-based study and participating churches' academic/local support."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "south-africa",
+      "items": [
+        "south-africa-church-2"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-za-teec",
+          "url": "https://teec.co.za/about-tee-college/",
+          "publisher": "Theological Education by Extension College",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated Our Mission and Participating churches: locally designed contextual programmes, self-paced community-based study and participating churches' academic/local support."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "south-africa",
+      "items": [
+        "south-africa-church-3"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-za-mes",
+          "url": "https://mes.org.za/",
+          "publisher": "MES",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated service areas: Johannesburg, Cape Town, Gqeberha and Kempton Park; children/youth/adults-at-risk programmes and pathways to work."
+        },
+        {
+          "sourceId": "pg-20261215-r21-40-za-mesabout",
+          "url": "https://mes.org.za/about-mes/",
+          "publisher": "MES",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Institutional identity and history; Christian social-development organisation with Johannesburg church-outreach origins. Page update metadata is not an activity date."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "johannesburg",
+      "items": [
+        "johannesburg-church-1"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-za-teec",
+          "url": "https://teec.co.za/about-tee-college/",
+          "publisher": "Theological Education by Extension College",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated Our Mission and Participating churches: locally designed contextual programmes, self-paced community-based study and participating churches' academic/local support."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Country-context scope; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "johannesburg",
+      "items": [
+        "johannesburg-church-2"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-za-teec",
+          "url": "https://teec.co.za/about-tee-college/",
+          "publisher": "Theological Education by Extension College",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated Our Mission and Participating churches: locally designed contextual programmes, self-paced community-based study and participating churches' academic/local support."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Country-context scope; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "johannesburg",
+      "items": [
+        "johannesburg-church-3"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-za-mes",
+          "url": "https://mes.org.za/",
+          "publisher": "MES",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated service areas: Johannesburg, Cape Town, Gqeberha and Kempton Park; children/youth/adults-at-risk programmes and pathways to work."
+        },
+        {
+          "sourceId": "pg-20261215-r21-40-za-mesabout",
+          "url": "https://mes.org.za/about-mes/",
+          "publisher": "MES",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Institutional identity and history; Christian social-development organisation with Johannesburg church-outreach origins. Page update metadata is not an activity date."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "italy",
+      "items": [
+        "italy-church-1"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "corrected and rechecked",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-it-ibei",
+          "url": "https://www.ibei.it/",
+          "publisher": "Istituto Biblico Evangelico Italiano",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated home: residential, telematic, distance and branch-school study; Corsi Emmaus introducing Scripture and Christian faith."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Title and prayer premise \"while students balance work and ministry\" were unsupported; source supports only church-hosted weekend branch schools plus residential/online/distance study. Reworded and rechecked.",
+      "action": "Repaired in the briefing and author register; reopened evidence.",
+      "priority": "major"
+    },
+    {
+      "placeId": "italy",
+      "items": [
+        "italy-church-2"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-it-ibei",
+          "url": "https://www.ibei.it/",
+          "publisher": "Istituto Biblico Evangelico Italiano",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated home: residential, telematic, distance and branch-school study; Corsi Emmaus introducing Scripture and Christian faith."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "italy",
+      "items": [
+        "italy-church-3"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-it-caritas",
+          "url": "https://www.caritasnapoli.it/ascolto/",
+          "publisher": "Caritas Diocesana Napoli",
+          "published": "2025-01-15",
+          "accessedOn": "2026-12-15",
+          "locator": "Ascolto opening: Christian-community listening centres, unconditional welcome, volunteer listening, individual guidance and accompaniment. Page also shows update 18 July 2025."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "naples",
+      "items": [
+        "naples-church-1"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "corrected and rechecked",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-it-ibei",
+          "url": "https://www.ibei.it/",
+          "publisher": "Istituto Biblico Evangelico Italiano",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated home: residential, telematic, distance and branch-school study; Corsi Emmaus introducing Scripture and Christian faith."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Country-context scope; ",
+      "reason": "Title and prayer premise \"while students balance work and ministry\" were unsupported; source supports only church-hosted weekend branch schools plus residential/online/distance study. Reworded and rechecked.",
+      "action": "Repaired in the briefing and author register; reopened evidence.",
+      "priority": "major"
+    },
+    {
+      "placeId": "naples",
+      "items": [
+        "naples-church-2"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-it-ibei",
+          "url": "https://www.ibei.it/",
+          "publisher": "Istituto Biblico Evangelico Italiano",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated home: residential, telematic, distance and branch-school study; Corsi Emmaus introducing Scripture and Christian faith."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Country-context scope; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "naples",
+      "items": [
+        "naples-church-3"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-it-caritas",
+          "url": "https://www.caritasnapoli.it/ascolto/",
+          "publisher": "Caritas Diocesana Napoli",
+          "published": "2025-01-15",
+          "accessedOn": "2026-12-15",
+          "locator": "Ascolto opening: Christian-community listening centres, unconditional welcome, volunteer listening, individual guidance and accompaniment. Page also shows update 18 July 2025."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "kenya",
+      "items": [
+        "kenya-church-1"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-ke-spu",
+          "url": "https://www.spu.ac.ke/academics/schools/school-of-theology",
+          "publisher": "St. Paul's University",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated programme descriptions: Masters in Theology; Bachelor of Divinity; Diploma in Theology; Master of Arts in Islam and Christian-Muslim Relations."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "kenya",
+      "items": [
+        "kenya-church-2"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-ke-btl",
+          "url": "https://www.btlkenya.org/",
+          "publisher": "Bible Translation and Literacy, Kenya",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated mission and translation/literacy/language-development descriptions; Nairobi institutional office in footer. Undated aggregate language counts excluded."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "kenya",
+      "items": [
+        "kenya-church-3"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-ke-spu",
+          "url": "https://www.spu.ac.ke/academics/schools/school-of-theology",
+          "publisher": "St. Paul's University",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated programme descriptions: Masters in Theology; Bachelor of Divinity; Diploma in Theology; Master of Arts in Islam and Christian-Muslim Relations."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "nairobi",
+      "items": [
+        "nairobi-church-1"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-ke-spu",
+          "url": "https://www.spu.ac.ke/academics/schools/school-of-theology",
+          "publisher": "St. Paul's University",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated programme descriptions: Masters in Theology; Bachelor of Divinity; Diploma in Theology; Master of Arts in Islam and Christian-Muslim Relations."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Country-context scope; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "nairobi",
+      "items": [
+        "nairobi-church-2"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-ke-btl",
+          "url": "https://www.btlkenya.org/",
+          "publisher": "Bible Translation and Literacy, Kenya",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated mission and translation/literacy/language-development descriptions; Nairobi institutional office in footer. Undated aggregate language counts excluded."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "nairobi",
+      "items": [
+        "nairobi-church-3"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-ke-spu",
+          "url": "https://www.spu.ac.ke/academics/schools/school-of-theology",
+          "publisher": "St. Paul's University",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated programme descriptions: Masters in Theology; Bachelor of Divinity; Diploma in Theology; Master of Arts in Islam and Christian-Muslim Relations."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Country-context scope; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "myanmar",
+      "items": [
+        "myanmar-church-1"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-mm-mit",
+          "url": "https://www.mit.edu.mm/theology-program/",
+          "publisher": "Myanmar Institute of Theology",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated theology programme list and public institutional Yangon footer; ministry, divinity and theological research programmes."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "myanmar",
+      "items": [
+        "myanmar-church-2"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-mm-bible",
+          "url": "https://bsmyanmar.org/",
+          "publisher": "Bible Society of Myanmar",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated Our Mission: translation, accessible and affordable formats, digital tools and Bible-engagement training/resources for churches."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "myanmar",
+      "items": [
+        "myanmar-church-3"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-mm-peace",
+          "url": "https://www.mit.edu.mm/master-of-arts-in-peace-studies-2/",
+          "publisher": "Myanmar Institute of Theology",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated objectives and curriculum: peacebuilding, conflict transformation, human dignity, nonviolence and restorative justice. Fees, admissions and personal contacts excluded."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "yangon",
+      "items": [
+        "yangon-church-1"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-mm-mit",
+          "url": "https://www.mit.edu.mm/theology-program/",
+          "publisher": "Myanmar Institute of Theology",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated theology programme list and public institutional Yangon footer; ministry, divinity and theological research programmes."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "yangon",
+      "items": [
+        "yangon-church-2"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-mm-bible",
+          "url": "https://bsmyanmar.org/",
+          "publisher": "Bible Society of Myanmar",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated Our Mission: translation, accessible and affordable formats, digital tools and Bible-engagement training/resources for churches."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Country-context scope; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "yangon",
+      "items": [
+        "yangon-church-3"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-mm-peace",
+          "url": "https://www.mit.edu.mm/master-of-arts-in-peace-studies-2/",
+          "publisher": "Myanmar Institute of Theology",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated objectives and curriculum: peacebuilding, conflict transformation, human dignity, nonviolence and restorative justice. Fees, admissions and personal contacts excluded."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "colombia",
+      "items": [
+        "colombia-church-1"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-co-fusbc",
+          "url": "https://www.unisbc.edu.co/",
+          "publisher": "Fundación Universitaria Seminario Bíblico de Colombia",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated academic programmes: presencial and virtual theology, biblical interpretation, Christian ministry and continuing education; Medellín institutional location."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "colombia",
+      "items": [
+        "colombia-church-2"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-co-sbc",
+          "url": "https://sociedadbiblicacolombiana.org/",
+          "publisher": "Sociedad Bíblica Colombiana",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated daily readings, online Bible, reading plans and Formación Bíblica y Ministerial; Casa de la Biblia Bogotá in footer."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "colombia",
+      "items": [
+        "colombia-church-3"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-co-justapaz",
+          "url": "https://justapaz.org/",
+          "publisher": "Asociación Cristiana Menonita para la Justicia, Paz y Acción Noviolenta",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated organisational identity and strategic work with people/churches: peacebuilding, reconciliation, rights and accompaniment. Exclude beneficiary cases and conflict locations."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "bogota",
+      "items": [
+        "bogota-church-1"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-co-fusbc",
+          "url": "https://www.unisbc.edu.co/",
+          "publisher": "Fundación Universitaria Seminario Bíblico de Colombia",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated academic programmes: presencial and virtual theology, biblical interpretation, Christian ministry and continuing education; Medellín institutional location."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Country-context scope; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "bogota",
+      "items": [
+        "bogota-church-2"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-co-sbc",
+          "url": "https://sociedadbiblicacolombiana.org/",
+          "publisher": "Sociedad Bíblica Colombiana",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated daily readings, online Bible, reading plans and Formación Bíblica y Ministerial; Casa de la Biblia Bogotá in footer."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "bogota",
+      "items": [
+        "bogota-church-3"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-co-justapaz",
+          "url": "https://justapaz.org/",
+          "publisher": "Asociación Cristiana Menonita para la Justicia, Paz y Acción Noviolenta",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated organisational identity and strategic work with people/churches: peacebuilding, reconciliation, rights and accompaniment. Exclude beneficiary cases and conflict locations."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Country-context scope; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "south-korea",
+      "items": [
+        "south-korea-church-1"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-kr-puts",
+          "url": "https://www.puts.ac.kr/www/main/eng/_main/",
+          "publisher": "Presbyterian University and Theological Seminary",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated English institutional page: College, Seminary and Graduate Schools; Seoul institutional footer."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "south-korea",
+      "items": [
+        "south-korea-church-2"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-kr-bsk",
+          "url": "https://www.bskorea.or.kr/",
+          "publisher": "Korean Bible Society",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated quick links: 성경읽기, 매일성경묵상, 성경탐구자료 and 성경시청각자료; specialised Bible library for pastors and theology students."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "south-korea",
+      "items": [
+        "south-korea-church-3"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "corrected and rechecked",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-kr-overseas",
+          "url": "https://www.bskorea.or.kr/bbs/board.php?bo_table=missionary_news&wr_id=1072",
+          "publisher": "Korean Bible Society",
+          "published": "2026-11-30",
+          "accessedOn": "2026-12-15",
+          "locator": "Article dated 30 November 2026, opening: 27 November overseas Bible-donation ceremony in Paju supported by Seoul Gwangyeom Church. Publication and ceremony dates are distinct."
+        }
+      ],
+      "dates": {
+        "eventDate": "2026-11-27",
+        "referenceYear": 2026,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Recipients of the 27,930 Bibles are unspecified, so \"receiving Bible societies as equal partners\" was unsupported; premise neutralised and rechecked.",
+      "action": "Repaired in the briefing and author register; reopened evidence.",
+      "priority": "major"
+    },
+    {
+      "placeId": "seoul",
+      "items": [
+        "seoul-church-1"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-kr-puts",
+          "url": "https://www.puts.ac.kr/www/main/eng/_main/",
+          "publisher": "Presbyterian University and Theological Seminary",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated English institutional page: College, Seminary and Graduate Schools; Seoul institutional footer."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "seoul",
+      "items": [
+        "seoul-church-2"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-kr-bsk",
+          "url": "https://www.bskorea.or.kr/",
+          "publisher": "Korean Bible Society",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated quick links: 성경읽기, 매일성경묵상, 성경탐구자료 and 성경시청각자료; specialised Bible library for pastors and theology students."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Country-context scope; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "seoul",
+      "items": [
+        "seoul-church-3"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "corrected and rechecked",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-kr-overseas",
+          "url": "https://www.bskorea.or.kr/bbs/board.php?bo_table=missionary_news&wr_id=1072",
+          "publisher": "Korean Bible Society",
+          "published": "2026-11-30",
+          "accessedOn": "2026-12-15",
+          "locator": "Article dated 30 November 2026, opening: 27 November overseas Bible-donation ceremony in Paju supported by Seoul Gwangyeom Church. Publication and ceremony dates are distinct."
+        }
+      ],
+      "dates": {
+        "eventDate": "2026-11-27",
+        "referenceYear": 2026,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Country-context scope; ",
+      "reason": "Recipients of the 27,930 Bibles are unspecified, so \"receiving Bible societies as equal partners\" was unsupported; premise neutralised and rechecked.",
+      "action": "Repaired in the briefing and author register; reopened evidence.",
+      "priority": "major"
+    },
+    {
+      "placeId": "sudan",
+      "items": [
+        "sudan-church-1"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "corrected and rechecked",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-sd-training",
+          "url": "https://sudanchurchpartners.org/evangelism/",
+          "publisher": "Sudan Church Partners",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Updates 2025: partner-reported Diocese of Kadugli (Nuba Mountains region) evangelist support, Bible-study conference, leader training, and Jesus Film/audio Bible distribution."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": 2025,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Evidence is one US-based partner's support for the Diocese of Kadugli (Nuba Mountains region), not Sudan-wide; rescoped, process text removed, rechecked against the 2025 updates.",
+      "action": "Repaired in the briefing and author register; reopened evidence.",
+      "priority": "major"
+    },
+    {
+      "placeId": "sudan",
+      "items": [
+        "sudan-church-2"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "corrected and rechecked",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-sd-training",
+          "url": "https://sudanchurchpartners.org/evangelism/",
+          "publisher": "Sudan Church Partners",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Updates 2025: partner-reported Diocese of Kadugli (Nuba Mountains region) evangelist support, Bible-study conference, leader training, and Jesus Film/audio Bible distribution."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": 2025,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Source describes distributing the Jesus Film, audio Bibles and other materials for evangelistic outreach, not audio Scripture alongside church learning; corrected and rechecked.",
+      "action": "Repaired in the briefing and author register; reopened evidence.",
+      "priority": "major"
+    },
+    {
+      "placeId": "sudan",
+      "items": [
+        "sudan-church-3"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "corrected and rechecked",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-sd-partners",
+          "url": "https://sudanchurchpartners.org/",
+          "publisher": "Sudan Church Partners",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated mission and focus areas: Sudanese church-leader formation, education, peacebuilding, economic empowerment and relief; no denomination inferred from this page."
+        },
+        {
+          "sourceId": "pg-20261215-r21-40-sd-education",
+          "url": "https://sudanchurchpartners.org/education/",
+          "publisher": "Sudan Church Partners",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Education, Updates 2025: teachers supporting and mentoring Sudanese teachers. Wider training goals are not reported as completed 2025 outcomes."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": 2025,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Rescoped to the diocese's Grace School (555 students, Ugandan teachers mentoring Sudanese teachers, 2025); wider goals not outcomes. Corrected and rechecked.",
+      "action": "Repaired in the briefing and author register; reopened evidence.",
+      "priority": "major"
+    },
+    {
+      "placeId": "khartoum",
+      "items": [
+        "khartoum-church-1"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "corrected and rechecked",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-sd-training",
+          "url": "https://sudanchurchpartners.org/evangelism/",
+          "publisher": "Sudan Church Partners",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Updates 2025: partner-reported Diocese of Kadugli (Nuba Mountains region) evangelist support, Bible-study conference, leader training, and Jesus Film/audio Bible distribution."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": 2025,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Country-context scope; No current Khartoum church presence established; country-context only.",
+      "reason": "Evidence is one US-based partner's support for the Diocese of Kadugli (Nuba Mountains region), not Sudan-wide; rescoped, process text removed, rechecked against the 2025 updates.",
+      "action": "Repaired in the briefing and author register; reopened evidence.",
+      "priority": "major"
+    },
+    {
+      "placeId": "khartoum",
+      "items": [
+        "khartoum-church-2"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "corrected and rechecked",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-sd-training",
+          "url": "https://sudanchurchpartners.org/evangelism/",
+          "publisher": "Sudan Church Partners",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Updates 2025: partner-reported Diocese of Kadugli (Nuba Mountains region) evangelist support, Bible-study conference, leader training, and Jesus Film/audio Bible distribution."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": 2025,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Country-context scope; No current Khartoum church presence established; country-context only.",
+      "reason": "Source describes distributing the Jesus Film, audio Bibles and other materials for evangelistic outreach, not audio Scripture alongside church learning; corrected and rechecked.",
+      "action": "Repaired in the briefing and author register; reopened evidence.",
+      "priority": "major"
+    },
+    {
+      "placeId": "khartoum",
+      "items": [
+        "khartoum-church-3"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "corrected and rechecked",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-sd-partners",
+          "url": "https://sudanchurchpartners.org/",
+          "publisher": "Sudan Church Partners",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated mission and focus areas: Sudanese church-leader formation, education, peacebuilding, economic empowerment and relief; no denomination inferred from this page."
+        },
+        {
+          "sourceId": "pg-20261215-r21-40-sd-education",
+          "url": "https://sudanchurchpartners.org/education/",
+          "publisher": "Sudan Church Partners",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Education, Updates 2025: teachers supporting and mentoring Sudanese teachers. Wider training goals are not reported as completed 2025 outcomes."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": 2025,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Country-context scope; No current Khartoum church presence established; country-context only.",
+      "reason": "Rescoped to the diocese's Grace School (555 students, Ugandan teachers mentoring Sudanese teachers, 2025); wider goals not outcomes. Corrected and rechecked.",
+      "action": "Repaired in the briefing and author register; reopened evidence.",
+      "priority": "major"
+    },
+    {
+      "placeId": "uganda",
+      "items": [
+        "uganda-church-1"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-ug-su",
+          "url": "https://suuganda.org/about/",
+          "publisher": "Scripture Union Uganda",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated activities and Working Principles: systematic Bible reading, church partnership, children/family ministries, school work, camps, training, publishing and caring relationships."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "uganda",
+      "items": [
+        "uganda-church-2"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-ug-bsu",
+          "url": "https://biblesociety-uganda.org/",
+          "publisher": "Bible Society of Uganda",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated What We Do, formats, online reading plans and Kampala Bible House pickup description; exclude undated translation totals and older news counters."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "uganda",
+      "items": [
+        "uganda-church-3"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "corrected and rechecked",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-ug-su",
+          "url": "https://suuganda.org/about/",
+          "publisher": "Scripture Union Uganda",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated activities and Working Principles: systematic Bible reading, church partnership, children/family ministries, school work, camps, training, publishing and caring relationships."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Title \"Training adults who nurture children\" overstated a general \"training activities\" listing; retitled and rechecked.",
+      "action": "Repaired in the briefing and author register; reopened evidence.",
+      "priority": "major"
+    },
+    {
+      "placeId": "kampala",
+      "items": [
+        "kampala-church-1"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-ug-su",
+          "url": "https://suuganda.org/about/",
+          "publisher": "Scripture Union Uganda",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated activities and Working Principles: systematic Bible reading, church partnership, children/family ministries, school work, camps, training, publishing and caring relationships."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Country-context scope; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "kampala",
+      "items": [
+        "kampala-church-2"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-ug-bsu",
+          "url": "https://biblesociety-uganda.org/",
+          "publisher": "Bible Society of Uganda",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated What We Do, formats, online reading plans and Kampala Bible House pickup description; exclude undated translation totals and older news counters."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "kampala",
+      "items": [
+        "kampala-church-3"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "corrected and rechecked",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-ug-su",
+          "url": "https://suuganda.org/about/",
+          "publisher": "Scripture Union Uganda",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated activities and Working Principles: systematic Bible reading, church partnership, children/family ministries, school work, camps, training, publishing and caring relationships."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Country-context scope; ",
+      "reason": "Title \"Training adults who nurture children\" overstated a general \"training activities\" listing; retitled and rechecked.",
+      "action": "Repaired in the briefing and author register; reopened evidence.",
+      "priority": "major"
+    },
+    {
+      "placeId": "spain",
+      "items": [
+        "spain-church-1"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-es-diaconia",
+          "url": "https://diaconia.es/",
+          "publisher": "Diaconía España",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated institutional identity: Protestant social organisation originating with FEREDE; projects for asylum, integration, anti-trafficking and social emergency."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "spain",
+      "items": [
+        "spain-church-2"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-es-sign",
+          "url": "https://www.sociedadbiblica.org/actualidad/presentacion-oficial-del-nuevo-testamento-en-lengua-de-signos-catalana/",
+          "publisher": "Sociedad Bíblica de España",
+          "published": "2026-12-14",
+          "accessedOn": "2026-12-15",
+          "locator": "El Nuevo Testamento en una aplicación gratuita and preceding collaboration account: completed LSC New Testament available in free iOS/Android app. Event date itself not stated."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": 2026,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "spain",
+      "items": [
+        "spain-church-3"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-es-safeguarding",
+          "url": "https://www.sociedadbiblica.org/actualidad/el-silencio-nunca-debe-ser-una-opcion/",
+          "publisher": "Sociedad Bíblica de España",
+          "published": "2026-11-25",
+          "accessedOn": "2026-12-15",
+          "locator": "Opening dates Madrid seminar to 24 November; Detectar, prevenir y acompañar desde la iglesia: recognising abuse, rejecting misuse of Bible texts, responsible pastoral protocols. Survivor testimony excluded."
+        }
+      ],
+      "dates": {
+        "eventDate": "2026-11-24",
+        "referenceYear": 2026,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "madrid",
+      "items": [
+        "madrid-church-1"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-es-diaconia",
+          "url": "https://diaconia.es/",
+          "publisher": "Diaconía España",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated institutional identity: Protestant social organisation originating with FEREDE; projects for asylum, integration, anti-trafficking and social emergency."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Country-context scope; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "madrid",
+      "items": [
+        "madrid-church-2"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-es-sign",
+          "url": "https://www.sociedadbiblica.org/actualidad/presentacion-oficial-del-nuevo-testamento-en-lengua-de-signos-catalana/",
+          "publisher": "Sociedad Bíblica de España",
+          "published": "2026-12-14",
+          "accessedOn": "2026-12-15",
+          "locator": "El Nuevo Testamento en una aplicación gratuita and preceding collaboration account: completed LSC New Testament available in free iOS/Android app. Event date itself not stated."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": 2026,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Country-context scope; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "madrid",
+      "items": [
+        "madrid-church-3"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-es-safeguarding",
+          "url": "https://www.sociedadbiblica.org/actualidad/el-silencio-nunca-debe-ser-una-opcion/",
+          "publisher": "Sociedad Bíblica de España",
+          "published": "2026-11-25",
+          "accessedOn": "2026-12-15",
+          "locator": "Opening dates Madrid seminar to 24 November; Detectar, prevenir y acompañar desde la iglesia: recognising abuse, rejecting misuse of Bible texts, responsible pastoral protocols. Survivor testimony excluded."
+        }
+      ],
+      "dates": {
+        "eventDate": "2026-11-24",
+        "referenceYear": 2026,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "algeria",
+      "items": [
+        "algeria-church-1"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-dz-church",
+          "url": "https://eglise-catholique-algerie.org/eglise-algerie/",
+          "publisher": "Église catholique d’Algérie",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated Une Eglise vivante et universelle; Une Église de la rencontre; Une Eglise engagée dans la société. Exclude undated population count and location lists."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "algeria",
+      "items": [
+        "algeria-church-2"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-dz-ada",
+          "url": "https://caritasmona.org/ada/",
+          "publisher": "Caritas Middle East and North Africa",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated Health and Humanitarian Aid: Alzheimer's day centre and elderly support in Algiers; migrant children's schooling and early-childhood educator training. No addresses or beneficiary details."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "algeria",
+      "items": [
+        "algeria-church-3"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-dz-ccu",
+          "url": "https://eglise-catholique-algerie.org/au-centre-culturelle-universitaire-dalger-les-activites-culturelles-prennent-de-lampleur/",
+          "publisher": "Église catholique d’Algérie",
+          "published": "2026-11-12",
+          "accessedOn": "2026-12-15",
+          "locator": "Article published 12 November 2026 (article:published_time): CCU libraries, thesis support, French/English conversation and cultural activities, with students/former students volunteering."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "algiers",
+      "items": [
+        "algiers-church-1"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-dz-church",
+          "url": "https://eglise-catholique-algerie.org/eglise-algerie/",
+          "publisher": "Église catholique d’Algérie",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated Une Eglise vivante et universelle; Une Église de la rencontre; Une Eglise engagée dans la société. Exclude undated population count and location lists."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Country-context scope; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "algiers",
+      "items": [
+        "algiers-church-2"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-dz-ada",
+          "url": "https://caritasmona.org/ada/",
+          "publisher": "Caritas Middle East and North Africa",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated Health and Humanitarian Aid: Alzheimer's day centre and elderly support in Algiers; migrant children's schooling and early-childhood educator training. No addresses or beneficiary details."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "algiers",
+      "items": [
+        "algiers-church-3"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-dz-ccu",
+          "url": "https://eglise-catholique-algerie.org/au-centre-culturelle-universitaire-dalger-les-activites-culturelles-prennent-de-lampleur/",
+          "publisher": "Église catholique d’Algérie",
+          "published": "2026-11-12",
+          "accessedOn": "2026-12-15",
+          "locator": "Article published 12 November 2026 (article:published_time): CCU libraries, thesis support, French/English conversation and cultural activities, with students/former students volunteering."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "iraq",
+      "items": [
+        "iraq-church-1"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-iq-synod",
+          "url": "https://chaldeanpatriarchate.com/2025/11/21/final-communique-of-the-2025-chaldean-church-synod/",
+          "publisher": "Chaldean Patriarchate",
+          "published": "2025-11-21",
+          "accessedOn": "2026-12-15",
+          "locator": "Communiqué sections on liturgical renewal, ecumenical relations, seminary/Babel College formation, safeguarding, dialogue and reconciliation. The reported meeting end and publication date differ; do not infer a final-day event date."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": 2025,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "iraq",
+      "items": [
+        "iraq-church-2"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-iq-synod",
+          "url": "https://chaldeanpatriarchate.com/2025/11/21/final-communique-of-the-2025-chaldean-church-synod/",
+          "publisher": "Chaldean Patriarchate",
+          "published": "2025-11-21",
+          "accessedOn": "2026-12-15",
+          "locator": "Communiqué sections on liturgical renewal, ecumenical relations, seminary/Babel College formation, safeguarding, dialogue and reconciliation. The reported meeting end and publication date differ; do not infer a final-day event date."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": 2025,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "iraq",
+      "items": [
+        "iraq-church-3"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-iq-caritas",
+          "url": "https://caritasmona.org/iraq/",
+          "publisher": "Caritas Middle East and North Africa",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated Education and Protection and Inclusion of People with Disabilities: Baghdad/Fallujah learning, child protection and Baghdad rehabilitation/family support."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "baghdad",
+      "items": [
+        "baghdad-church-1"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-iq-synod",
+          "url": "https://chaldeanpatriarchate.com/2025/11/21/final-communique-of-the-2025-chaldean-church-synod/",
+          "publisher": "Chaldean Patriarchate",
+          "published": "2025-11-21",
+          "accessedOn": "2026-12-15",
+          "locator": "Communiqué sections on liturgical renewal, ecumenical relations, seminary/Babel College formation, safeguarding, dialogue and reconciliation. The reported meeting end and publication date differ; do not infer a final-day event date."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": 2025,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Country-context scope; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "baghdad",
+      "items": [
+        "baghdad-church-2"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-iq-synod",
+          "url": "https://chaldeanpatriarchate.com/2025/11/21/final-communique-of-the-2025-chaldean-church-synod/",
+          "publisher": "Chaldean Patriarchate",
+          "published": "2025-11-21",
+          "accessedOn": "2026-12-15",
+          "locator": "Communiqué sections on liturgical renewal, ecumenical relations, seminary/Babel College formation, safeguarding, dialogue and reconciliation. The reported meeting end and publication date differ; do not infer a final-day event date."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": 2025,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Country-context scope; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "baghdad",
+      "items": [
+        "baghdad-church-3"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-iq-caritas",
+          "url": "https://caritasmona.org/iraq/",
+          "publisher": "Caritas Middle East and North Africa",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated Education and Protection and Inclusion of People with Disabilities: Baghdad/Fallujah learning, child protection and Baghdad rehabilitation/family support."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "argentina",
+      "items": [
+        "argentina-church-1"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-ar-centred",
+          "url": "https://sba.org.ar/centrados/",
+          "publisher": "Sociedad Bíblica Argentina",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated proposals for church leaders: public Scripture reading, expository teaching, biblical education, home reading and support for younger generations."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "argentina",
+      "items": [
+        "argentina-church-2"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-ar-disability",
+          "url": "https://sba.org.ar/bibliaiglesiaydiscapacidad/",
+          "publisher": "Sociedad Bíblica Argentina",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated programme menu: Braille, Argentine Sign Language translation, inclusive churches/publications and audio Bibles; introductory purpose links Scripture and church inclusion."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "argentina",
+      "items": [
+        "argentina-church-3"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-ar-languages",
+          "url": "https://sba.org.ar/proyectospueblosoriginarios/",
+          "publisher": "Sociedad Bíblica Argentina",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated language projects: Wichí del Bermejo New Testament and Toba del Oeste Bible; programme descriptions do not establish their current completion status."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "buenos-aires",
+      "items": [
+        "buenos-aires-church-1"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-ar-centred",
+          "url": "https://sba.org.ar/centrados/",
+          "publisher": "Sociedad Bíblica Argentina",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated proposals for church leaders: public Scripture reading, expository teaching, biblical education, home reading and support for younger generations."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Country-context scope; No Buenos Aires presence inferred beyond what a source states; country-context where marked.",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "buenos-aires",
+      "items": [
+        "buenos-aires-church-2"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-ar-disability",
+          "url": "https://sba.org.ar/bibliaiglesiaydiscapacidad/",
+          "publisher": "Sociedad Bíblica Argentina",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated programme menu: Braille, Argentine Sign Language translation, inclusive churches/publications and audio Bibles; introductory purpose links Scripture and church inclusion."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Country-context scope; No Buenos Aires presence inferred beyond what a source states; country-context where marked.",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "buenos-aires",
+      "items": [
+        "buenos-aires-church-3"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-ar-languages",
+          "url": "https://sba.org.ar/proyectospueblosoriginarios/",
+          "publisher": "Sociedad Bíblica Argentina",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated language projects: Wichí del Bermejo New Testament and Toba del Oeste Bible; programme descriptions do not establish their current completion status."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Country-context scope; No Buenos Aires presence inferred beyond what a source states; country-context where marked.",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "afghanistan",
+      "items": [
+        "afghanistan-church-1"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "corrected and rechecked",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-af-bible",
+          "url": "https://biblesocietyafghanistan.org/",
+          "publisher": "Bible Society of Afghanistan",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated institutional identity and mission: Afghan-founded translation, publishing and Scripture engagement in Dari, Pashto and other languages; print, digital and audio formats. Timeline and religious/literacy percentages excluded."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Title \"Afghan-led\" exceeded \"established by Afghans for Afghans\"; retitled and rechecked.",
+      "action": "Repaired in the briefing and author register; reopened evidence.",
+      "priority": "major"
+    },
+    {
+      "placeId": "afghanistan",
+      "items": [
+        "afghanistan-church-2"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "corrected and rechecked",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-af-bible",
+          "url": "https://biblesocietyafghanistan.org/",
+          "publisher": "Bible Society of Afghanistan",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated institutional identity and mission: Afghan-founded translation, publishing and Scripture engagement in Dari, Pashto and other languages; print, digital and audio formats. Timeline and religious/literacy percentages excluded."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Public summary carried a process-style note about identifying readers; replaced by the sourced audio-synced Scripture description and rechecked.",
+      "action": "Repaired in the briefing and author register; reopened evidence.",
+      "priority": "major"
+    },
+    {
+      "placeId": "afghanistan",
+      "items": [
+        "afghanistan-church-3"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-af-iam",
+          "url": "https://iam-afghanistan.org/",
+          "publisher": "International Assistance Mission",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated opening mission and What We Do: capacity building in eye care, health, mental health and community development."
+        },
+        {
+          "sourceId": "pg-20261215-r21-40-af-values",
+          "url": "https://iam-afghanistan.org/who-we-are/our-values/",
+          "publisher": "International Assistance Mission",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated opening conduct commitments and Core Values: aid regardless of creed, no advancement of religious/political standpoint through aid; dignity, participation, learning and accountability."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "kabul",
+      "items": [
+        "kabul-church-1"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "corrected and rechecked",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-af-bible",
+          "url": "https://biblesocietyafghanistan.org/",
+          "publisher": "Bible Society of Afghanistan",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated institutional identity and mission: Afghan-founded translation, publishing and Scripture engagement in Dari, Pashto and other languages; print, digital and audio formats. Timeline and religious/literacy percentages excluded."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Country-context scope; No Kabul readers, groups or ministry inferred; country-context only.",
+      "reason": "Title \"Afghan-led\" exceeded \"established by Afghans for Afghans\"; retitled and rechecked.",
+      "action": "Repaired in the briefing and author register; reopened evidence.",
+      "priority": "major"
+    },
+    {
+      "placeId": "kabul",
+      "items": [
+        "kabul-church-2"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "corrected and rechecked",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-af-bible",
+          "url": "https://biblesocietyafghanistan.org/",
+          "publisher": "Bible Society of Afghanistan",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated institutional identity and mission: Afghan-founded translation, publishing and Scripture engagement in Dari, Pashto and other languages; print, digital and audio formats. Timeline and religious/literacy percentages excluded."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Country-context scope; No Kabul readers, groups or ministry inferred; country-context only.",
+      "reason": "Public summary carried a process-style note about identifying readers; replaced by the sourced audio-synced Scripture description and rechecked.",
+      "action": "Repaired in the briefing and author register; reopened evidence.",
+      "priority": "major"
+    },
+    {
+      "placeId": "kabul",
+      "items": [
+        "kabul-church-3"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-af-iam",
+          "url": "https://iam-afghanistan.org/",
+          "publisher": "International Assistance Mission",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated opening mission and What We Do: capacity building in eye care, health, mental health and community development."
+        },
+        {
+          "sourceId": "pg-20261215-r21-40-af-values",
+          "url": "https://iam-afghanistan.org/who-we-are/our-values/",
+          "publisher": "International Assistance Mission",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated opening conduct commitments and Core Values: aid regardless of creed, no advancement of religious/political standpoint through aid; dignity, participation, learning and accountability."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Country-context scope; No Kabul readers, groups or ministry inferred; country-context only.",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "yemen",
+      "items": [
+        "yemen-church-1"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "corrected and rechecked",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-ye-od",
+          "url": "https://www.opendoors.org/wwl/yemen",
+          "publisher": "Open Doors International",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated page linked to 2026 dossier: What has changed this year? and What does Open Doors do to help Christians in Yemen? Only broad attributed support/gathering constraints retained; no testimony, hidden groups, counts, regional clues or copied prayer."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Public summary carried process-style note; replaced by short national-scope caveat. Rechecked against Open Doors page (training of pastors and believers); no hidden groups, counts or places carried.",
+      "action": "Repaired in the briefing and author register; reopened evidence.",
+      "priority": "major"
+    },
+    {
+      "placeId": "yemen",
+      "items": [
+        "yemen-church-2"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-ye-od",
+          "url": "https://www.opendoors.org/wwl/yemen",
+          "publisher": "Open Doors International",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated page linked to 2026 dossier: What has changed this year? and What does Open Doors do to help Christians in Yemen? Only broad attributed support/gathering constraints retained; no testimony, hidden groups, counts, regional clues or copied prayer."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "yemen",
+      "items": [
+        "yemen-church-3"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-ye-adra",
+          "url": "https://adramena.org/ar/yemen/imagine-the-work-of-adra-in-yemen/",
+          "publisher": "ADRA Middle East and North Africa",
+          "published": "2025-03-06",
+          "accessedOn": "2026-12-15",
+          "locator": "Arabic article published 6 March 2025 (article:published_time): community health education, child nutrition and maternal care; About ADRA identifies the Seventh-day Adventist humanitarian connection. This is dated programme background, not verified 2026 coverage."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "sanaa",
+      "items": [
+        "sanaa-church-1"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "corrected and rechecked",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-ye-od",
+          "url": "https://www.opendoors.org/wwl/yemen",
+          "publisher": "Open Doors International",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated page linked to 2026 dossier: What has changed this year? and What does Open Doors do to help Christians in Yemen? Only broad attributed support/gathering constraints retained; no testimony, hidden groups, counts, regional clues or copied prayer."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Country-context scope; No Sana'a congregation or location inferred; country-context only.",
+      "reason": "Public summary carried process-style note; replaced by short national-scope caveat. Rechecked against Open Doors page (training of pastors and believers); no hidden groups, counts or places carried.",
+      "action": "Repaired in the briefing and author register; reopened evidence.",
+      "priority": "major"
+    },
+    {
+      "placeId": "sanaa",
+      "items": [
+        "sanaa-church-2"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-ye-od",
+          "url": "https://www.opendoors.org/wwl/yemen",
+          "publisher": "Open Doors International",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated page linked to 2026 dossier: What has changed this year? and What does Open Doors do to help Christians in Yemen? Only broad attributed support/gathering constraints retained; no testimony, hidden groups, counts, regional clues or copied prayer."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Country-context scope; No Sana'a congregation or location inferred; country-context only.",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "sanaa",
+      "items": [
+        "sanaa-church-3"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-ye-adra",
+          "url": "https://adramena.org/ar/yemen/imagine-the-work-of-adra-in-yemen/",
+          "publisher": "ADRA Middle East and North Africa",
+          "published": "2025-03-06",
+          "accessedOn": "2026-12-15",
+          "locator": "Arabic article published 6 March 2025 (article:published_time): community health education, child nutrition and maternal care; About ADRA identifies the Seventh-day Adventist humanitarian connection. This is dated programme background, not verified 2026 coverage."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Country-context scope; No Sana'a congregation or location inferred; country-context only.",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "canada",
+      "items": [
+        "canada-church-1"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-ca-tyndale",
+          "url": "https://www.tyndale.ca/seminary",
+          "publisher": "Tyndale University",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated seminary description: theological foundations, practice within faith communities, full/part-time, online and intensive options; Toronto identity and accessibility support."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "canada",
+      "items": [
+        "canada-church-2"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-ca-course",
+          "url": "https://biblesociety.ca/thebiblecourse/",
+          "publisher": "Canadian Bible Society",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated eight-session small-group description, daily reading and application resources, host notes and FAQs. Guidebook/account required for full digital hub; not described as wholly free."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "canada",
+      "items": [
+        "canada-church-3"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-ca-scott",
+          "url": "https://scottmission.com/",
+          "publisher": "Scott Mission",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated home opening and service panels: Toronto/GTA practical, emotional and spiritual support; food, clothing, shelter, counselling and children/youth services. Service totals and personal stories excluded."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "toronto",
+      "items": [
+        "toronto-church-1"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-ca-tyndale",
+          "url": "https://www.tyndale.ca/seminary",
+          "publisher": "Tyndale University",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated seminary description: theological foundations, practice within faith communities, full/part-time, online and intensive options; Toronto identity and accessibility support."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "toronto",
+      "items": [
+        "toronto-church-2"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-ca-course",
+          "url": "https://biblesociety.ca/thebiblecourse/",
+          "publisher": "Canadian Bible Society",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated eight-session small-group description, daily reading and application resources, host notes and FAQs. Guidebook/account required for full digital hub; not described as wholly free."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Country-context scope; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "toronto",
+      "items": [
+        "toronto-church-3"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-ca-scott",
+          "url": "https://scottmission.com/",
+          "publisher": "Scott Mission",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated home opening and service panels: Toronto/GTA practical, emotional and spiritual support; food, clothing, shelter, counselling and children/youth services. Service totals and personal stories excluded."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "angola",
+      "items": [
+        "angola-church-1"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-ao-itcahome",
+          "url": "https://itcangola.org/",
+          "publisher": "Instituto Teológico Cristão de Angola",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated Sobre o ITCA / About ITCA: theological institution in Huambo, Angola; mission to prepare leaders for church and society."
+        },
+        {
+          "sourceId": "pg-20261215-r21-40-ao-itca",
+          "url": "https://itcangola.org/curriculo/",
+          "publisher": "Instituto Teológico Cristão de Angola",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated bilingual curriculum: biblical interpretation, church history including Angola, homiletics, discipleship, Christian ethics, leadership, counselling and children/youth ministry. Institutional homepage establishes Huambo, not Luanda."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "angola",
+      "items": [
+        "angola-church-2"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-ao-braille",
+          "url": "https://biblesociety.ca/wordwork-issue-2-2026-gods-word-is-transforming-lives-in-liberia-and-angola/",
+          "publisher": "Canadian Bible Society",
+          "published": "2026-07-29",
+          "accessedOn": "2026-12-15",
+          "locator": "Angola-specific paragraph describes an Angolan reader using Braille Scripture. Opening and Liberia paragraphs combine different countries; do not transfer their programme details to Angola."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "angola",
+      "items": [
+        "angola-church-3"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-ao-itca",
+          "url": "https://itcangola.org/curriculo/",
+          "publisher": "Instituto Teológico Cristão de Angola",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated bilingual curriculum: biblical interpretation, church history including Angola, homiletics, discipleship, Christian ethics, leadership, counselling and children/youth ministry. Institutional homepage establishes Huambo, not Luanda."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "luanda",
+      "items": [
+        "luanda-church-1"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-ao-itcahome",
+          "url": "https://itcangola.org/",
+          "publisher": "Instituto Teológico Cristão de Angola",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated Sobre o ITCA / About ITCA: theological institution in Huambo, Angola; mission to prepare leaders for church and society."
+        },
+        {
+          "sourceId": "pg-20261215-r21-40-ao-itca",
+          "url": "https://itcangola.org/curriculo/",
+          "publisher": "Instituto Teológico Cristão de Angola",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated bilingual curriculum: biblical interpretation, church history including Angola, homiletics, discipleship, Christian ethics, leadership, counselling and children/youth ministry. Institutional homepage establishes Huambo, not Luanda."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Country-context scope; ITCA is in Huambo; no Luanda presence inferred; country-context only.",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "luanda",
+      "items": [
+        "luanda-church-2"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-ao-braille",
+          "url": "https://biblesociety.ca/wordwork-issue-2-2026-gods-word-is-transforming-lives-in-liberia-and-angola/",
+          "publisher": "Canadian Bible Society",
+          "published": "2026-07-29",
+          "accessedOn": "2026-12-15",
+          "locator": "Angola-specific paragraph describes an Angolan reader using Braille Scripture. Opening and Liberia paragraphs combine different countries; do not transfer their programme details to Angola."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Country-context scope; ITCA is in Huambo; no Luanda presence inferred; country-context only.",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "luanda",
+      "items": [
+        "luanda-church-3"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-ao-itca",
+          "url": "https://itcangola.org/curriculo/",
+          "publisher": "Instituto Teológico Cristão de Angola",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated bilingual curriculum: biblical interpretation, church history including Angola, homiletics, discipleship, Christian ethics, leadership, counselling and children/youth ministry. Institutional homepage establishes Huambo, not Luanda."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Country-context scope; ITCA is in Huambo; no Luanda presence inferred; country-context only.",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "ukraine",
+      "items": [
+        "ukraine-church-1"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-ua-kts",
+          "url": "https://ktsonline.org/en/",
+          "publisher": "Kyiv Theological Seminary",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated institutional mission and rector's statement about ministry/theological education during war; resources/library and training support. Dynamic detailed programme page supplies no readable specialisation list."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "ukraine",
+      "items": [
+        "ukraine-church-2"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-ua-cbs",
+          "url": "https://biblesociety.ca/wordwork-issue-2-2026-update-from-ukraine/",
+          "publisher": "Canadian Bible Society",
+          "published": "2026-07-29",
+          "accessedOn": "2026-12-15",
+          "locator": "2026 issue account: children's/youth Scripture provision, church family care and trauma-healing seminars. Mixed/unclear reference periods for totals and Kharkiv 2022 beneficiary story excluded."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "ukraine",
+      "items": [
+        "ukraine-church-3"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-ua-cbs",
+          "url": "https://biblesociety.ca/wordwork-issue-2-2026-update-from-ukraine/",
+          "publisher": "Canadian Bible Society",
+          "published": "2026-07-29",
+          "accessedOn": "2026-12-15",
+          "locator": "2026 issue account: children's/youth Scripture provision, church family care and trauma-healing seminars. Mixed/unclear reference periods for totals and Kharkiv 2022 beneficiary story excluded."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "kyiv",
+      "items": [
+        "kyiv-church-1"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-ua-kts",
+          "url": "https://ktsonline.org/en/",
+          "publisher": "Kyiv Theological Seminary",
+          "published": null,
+          "accessedOn": "2026-12-15",
+          "locator": "Undated institutional mission and rector's statement about ministry/theological education during war; resources/library and training support. Dynamic detailed programme page supplies no readable specialisation list."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Place scope tied to a source that states the place; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "kyiv",
+      "items": [
+        "kyiv-church-2"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-ua-cbs",
+          "url": "https://biblesociety.ca/wordwork-issue-2-2026-update-from-ukraine/",
+          "publisher": "Canadian Bible Society",
+          "published": "2026-07-29",
+          "accessedOn": "2026-12-15",
+          "locator": "2026 issue account: children's/youth Scripture provision, church family care and trauma-healing seminars. Mixed/unclear reference periods for totals and Kharkiv 2022 beneficiary story excluded."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Country-context scope; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    },
+    {
+      "placeId": "kyiv",
+      "items": [
+        "kyiv-church-3"
+      ],
+      "field": "title, summary, prayerFocus, scope, dates, sources",
+      "mode": "christian-prayer",
+      "disposition": "verified",
+      "source": [
+        {
+          "sourceId": "pg-20261215-r21-40-ua-cbs",
+          "url": "https://biblesociety.ca/wordwork-issue-2-2026-update-from-ukraine/",
+          "publisher": "Canadian Bible Society",
+          "published": "2026-07-29",
+          "accessedOn": "2026-12-15",
+          "locator": "2026 issue account: children's/youth Scripture provision, church family care and trauma-healing seminars. Mixed/unclear reference periods for totals and Kharkiv 2022 beneficiary story excluded."
+        }
+      ],
+      "dates": {
+        "eventDate": null,
+        "referenceYear": null,
+        "accessedOn": "2026-12-15"
+      },
+      "geography": "Country-context scope; ",
+      "reason": "Independently opened source; passage located supporting the summary and the factual premise of the prayerFocus. The summary is an attributed institutional self-report, not a national or city measure.",
+      "action": "None.",
+      "priority": "minor-none"
+    }
+  ]
+}

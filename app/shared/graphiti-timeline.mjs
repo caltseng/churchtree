@@ -115,7 +115,13 @@ export function renderGraphiti({
     if (presentation && onPresentationChange) {
       // The pinned browser exposes its active panel in the DOM, not on the timeline handle.
       const panel = container.querySelector('.gt-relationships');
+      const toggle = panel.previousElementSibling;
+      const updateTooltip = () => {
+        toggle.title = toggle.textContent;
+      };
+      updateTooltip();
       presentationObserver = new MutationObserver(() => {
+        updateTooltip();
         presentation = panel.hidden ? 'calendar' : 'relationships';
         onPresentationChange(presentation);
       });

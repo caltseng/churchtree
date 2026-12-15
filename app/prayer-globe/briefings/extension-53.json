@@ -44,22 +44,6 @@
       "kind": "church-or-ministry"
     },
     {
-      "id": "caracas-ucab-anniversary-2026",
-      "title": "Rector Arturo Peraza y el 73 aniversario de la universidad",
-      "publisher": "Comunicaciones UCAB / El Ucabista",
-      "url": "https://elucabista.com/2026/10/23/rector-arturo-peraza-y-el-73-aniversario-de-la-universidad-la-ucab-no-tiene-sentido-si-no-responde-a-la-gente/",
-      "published": "2026-10-23",
-      "kind": "church-or-ministry"
-    },
-    {
-      "id": "venezuela-evangelical-council-history",
-      "title": "Nosotros: Nuestra Historia",
-      "publisher": "Consejo Evangélico de Venezuela",
-      "url": "https://consejoevangelicove.org/nosotros/",
-      "published": null,
-      "kind": "church-or-ministry"
-    },
-    {
       "id": "caracas-university-city-unesco",
       "title": "Ciudad Universitaria de Caracas",
       "publisher": "UNESCO World Heritage Centre",
@@ -85,12 +69,31 @@
       "kind": "news"
     },
     {
-      "id": "caracas-libertador-christmas-masses-2026",
-      "title": "Misas de Aguinaldo 2026 en Caracas: cronograma completo",
-      "publisher": "Diario 2001",
-      "url": "https://2001online.com/comunidad/misas-de-aguinaldo-2026-en-caracas-cronograma-completo-horarios-e-iglesias-del-16-al-24-de-diciembre-20261210151000",
-      "published": "2026-12-10",
-      "kind": "news"
+      "id": "r53-venezuela-scripture-languages",
+      "title": "Nuestros proyectos",
+      "publisher": "Sociedades Bíblicas Unidas en Venezuela",
+      "url": "https://sbuven.com/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
+    },
+    {
+      "id": "r53-venezuela-family-bible-learning",
+      "title": "Leer la Biblia en familia: una guía práctica para fortalecer la fe en el hogar",
+      "publisher": "Sociedades Bíblicas Unidas en Venezuela",
+      "url": "https://sbuven.com/leer-la-biblia-en-familia-una-guia-practica-para-fortalecer-la-fe-en-el-hogar/",
+      "published": "2025-10-23",
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
+    },
+    {
+      "id": "r53-venezuela-scripture-service",
+      "title": "Nosotros",
+      "publisher": "Sociedades Bíblicas Unidas en Venezuela",
+      "url": "https://sbuven.com/nosotros/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
     }
   ],
   "profiles": [
@@ -221,20 +224,37 @@
         {
           "id": "venezuela-evangelical-council-formation",
           "category": "church",
-          "title": "Venezuela's Evangelical Council held its founding assembly in 1972",
-          "summary": "The council's history says delegates from several churches and organisations met in March 1972 to adopt its statutes. The council was legally established the following year. This is an institutional milestone, not an estimate of evangelical affiliation.",
-          "prayerFocus": "Pray for churches to work together in serving their neighbours.",
+          "title": "Bible projects include indigenous languages and signing",
+          "summary": "Sociedades Bíblicas Unidas en Venezuela lists translation projects in Huottöją, Curripaco, Taurepan and Venezuelan Sign Language. The undated list does not state completion dates or establish how many people have received the resulting resources.",
+          "prayerFocus": "Pray for language communities and Deaf Christians to have a strong voice in translation, and for those teaching Scripture to use forms people understand.",
           "scope": "place",
-          "eventDate": "1972-03-18",
           "sources": [
             {
-              "sourceId": "venezuela-evangelical-council-history",
-              "locator": "Nuestra Historia, second and third paragraphs: founding assembly and legal establishment"
+              "sourceId": "r53-venezuela-scripture-languages",
+              "locator": "Nuestros proyectos, Huottöją, Curripaco, Taurepan and Lengua de Señas Venezolana"
+            }
+          ]
+        },
+        {
+          "id": "venezuela-family-scripture-learning",
+          "category": "church",
+          "title": "A local Bible society encourages learning across generations",
+          "summary": "Venezuela's Bible Society publishes family Bible-reading guidance that recommends age-appropriate resources and participation by different family members. This is guidance, not a survey showing how Venezuelan households practise their faith.",
+          "prayerFocus": "Pray for families choosing to read together to have patient conversations, room for children's questions and opportunities to practise kindness in daily life.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "r53-venezuela-family-bible-learning",
+              "locator": "Cómo empezar a leer la Biblia con los hijos, suitable resources and participation by different ages"
             }
           ]
         }
       ],
-      "reviewedOn": "2026-12-15"
+      "reviewedOn": "2026-12-15",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      }
     },
     {
       "placeId": "caracas",
@@ -321,35 +341,51 @@
         {
           "id": "caracas-catholic-university-anniversary",
           "category": "church",
-          "title": "A Catholic university marked 73 years since its founding",
-          "summary": "Ahead of its October 2026 anniversary, Universidad Católica Andrés Bello recalled that Jesuits opened its first campus in Caracas in 1953. Its rector spoke about how the university could serve the public.",
-          "prayerFocus": "Pray for students and educators who want their work to serve their neighbours.",
+          "title": "A Caracas-based Bible society serves a national network",
+          "summary": "Sociedades Bíblicas Unidas en Venezuela identifies a Caracas office and describes serving churches with Scripture in suitable languages, formats and prices. These are institutional aims, not proof of distribution levels or affordability throughout the city.",
+          "prayerFocus": "Pray for people connecting churches and Bible resources to listen carefully to readers' needs and support understanding, not simply circulation.",
           "scope": "place",
-          "eventDate": "2026-10-21",
           "sources": [
             {
-              "sourceId": "caracas-ucab-anniversary-2026",
-              "locator": "Opening and UCAB: 73 años de historia y varias etapas"
+              "sourceId": "r53-venezuela-scripture-service",
+              "locator": "Nuestra Misión, service to all churches, suitable languages/formats/prices; footer, Caracas"
             }
           ]
         },
         {
           "id": "caracas-libertador-christmas-programme",
           "category": "church",
-          "title": "Libertador announced a series of Christmas services",
-          "summary": "On 10 December 2026, Diario 2001 reported an upcoming series of Christmas services in Libertador municipality. The announcement concerned one municipality and was not a report of services already held.",
-          "prayerFocus": "Pray for congregations welcoming neighbours during Christmas and for people who find the season lonely.",
-          "scope": "place",
-          "eventDate": "2026-12-10",
+          "title": "Country context: family learning has an intergenerational focus",
+          "summary": "The Venezuelan Bible Society's family-reading guide encourages suitable resources and participation by children and adults. It is national guidance, not evidence of a particular Caracas family programme or its results.",
+          "prayerFocus": "Pray for families in Caracas who choose to learn together to find an unhurried rhythm, honest conversation and encouragement across generations.",
+          "scope": "country-context",
           "sources": [
             {
-              "sourceId": "caracas-libertador-christmas-masses-2026",
-              "locator": "Lead, announcement and municipal scope"
+              "sourceId": "r53-venezuela-family-bible-learning",
+              "locator": "Cómo empezar a leer la Biblia con los hijos, suitable resources and participation by different ages"
+            }
+          ]
+        },
+        {
+          "id": "caracas-country-context-scripture-language-projects",
+          "category": "church",
+          "title": "Country context: translation includes indigenous and Deaf readers",
+          "summary": "Venezuela's Bible Society lists Huottöją, Curripaco, Taurepan and Venezuelan Sign Language translation projects. The list is undated; it neither reports completion nor locates the indigenous-language projects in Caracas.",
+          "prayerFocus": "Pray for Caracas congregations to respect the different languages and ways of communicating people bring, and for national translation work to strengthen inclusive Christian learning.",
+          "scope": "country-context",
+          "sources": [
+            {
+              "sourceId": "r53-venezuela-scripture-languages",
+              "locator": "Nuestros proyectos, Huottöją, Curripaco, Taurepan and Lengua de Señas Venezolana"
             }
           ]
         }
       ],
-      "reviewedOn": "2026-12-15"
+      "reviewedOn": "2026-12-15",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      }
     }
   ]
 }

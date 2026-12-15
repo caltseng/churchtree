@@ -37,14 +37,6 @@
       "kind": "news"
     },
     {
-      "id": "tanzania-church-water-project-2026",
-      "title": "Church Partners with Water for Good to Support Clean Water Project in Tanzania",
-      "publisher": "The Church of Jesus Christ of Latter-day Saints, Africa Newsroom",
-      "url": "https://news-africa.churchofjesuschrist.org/article/church-partners-with-water-for-good-to-support-clean-water-project-in-tanzania",
-      "published": "2026-09-11",
-      "kind": "church-or-ministry"
-    },
-    {
       "id": "dar-es-salaam-britannica",
       "title": "Dar es Salaam",
       "publisher": "Encyclopaedia Britannica",
@@ -76,6 +68,84 @@
       "published": null,
       "license": "CC-BY-SA IGO 3.0",
       "kind": "reference"
+    },
+    {
+      "id": "pg-20261215-r21-40-tz-tafes",
+      "title": "TAFES: student fellowship and training programmes",
+      "publisher": "Tanzania Fellowship of Evangelical Students",
+      "url": "https://www.tafes.or.tz/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://www.tafes.or.tz/",
+        "basis": "Original attributed factual summary only; no text, images, Bible translations, tables or personal stories reproduced. No open licence or permission assumed."
+      }
+    },
+    {
+      "id": "pg-20261215-r21-40-tz-hehe",
+      "title": "Uzinduzi wa Biblia ya Kihehe",
+      "publisher": "Bible Society Tanzania",
+      "url": "https://biblesociety-tanzania.org/uzinduzi-biblia-ya-kihehe/",
+      "published": "2025-07-03",
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://biblesociety-tanzania.org/uzinduzi-biblia-ya-kihehe/",
+        "basis": "Original attributed factual summary only; no text, images, Bible translations, tables or personal stories reproduced. No open licence or permission assumed."
+      }
+    },
+    {
+      "id": "pg-20261215-r21-40-tz-scripture",
+      "title": "Bible Society Tanzania: Scripture access and prison account",
+      "publisher": "Bible Society Tanzania",
+      "url": "https://biblesociety-tanzania.org/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://biblesociety-tanzania.org/",
+        "basis": "Original attributed factual summary only; no text, images, Bible translations, tables or personal stories reproduced. No open licence or permission assumed."
+      }
+    },
+    {
+      "id": "pg-20261215-r21-40-uk-allnations",
+      "title": "All Nations Christian College: intercultural mission training",
+      "publisher": "All Nations Christian College",
+      "url": "https://www.allnations.ac.uk/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://www.allnations.ac.uk/",
+        "basis": "Original attributed factual summary only; no text, images, Bible translations, tables or personal stories reproduced. No open licence or permission assumed."
+      }
+    },
+    {
+      "id": "pg-20261215-r21-40-uk-lcm",
+      "title": "London City Mission",
+      "publisher": "London City Mission",
+      "url": "https://www.lcm.org.uk/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://www.lcm.org.uk/",
+        "basis": "Original attributed factual summary only; no text, images, Bible translations, tables or personal stories reproduced. No open licence or permission assumed."
+      }
+    },
+    {
+      "id": "pg-20261215-r21-40-uk-lcmcare",
+      "title": "Homeless and marginalised",
+      "publisher": "London City Mission",
+      "url": "https://www.lcm.org.uk/be-inspired/homeless-and-marginalised/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://www.lcm.org.uk/be-inspired/homeless-and-marginalised/",
+        "basis": "Original attributed factual summary only; no text, images, Bible translations, tables or personal stories reproduced. No open licence or permission assumed."
+      }
     }
   ],
   "profiles": [
@@ -172,33 +242,59 @@
         {
           "id": "tanzania-church-1",
           "category": "church",
-          "title": "The ELCT links congregational life with disaster readiness",
-          "summary": "The Evangelical Lutheran Church in Tanzania asked congregations to prepare for possible flooding and to support community response. This is a church-issued preparedness appeal, not evidence that the forecast impacts occurred.",
-          "prayerFocus": "Pray for church leaders to equip congregations for practical, compassionate service before and during emergencies.",
+          "title": "Students learning to lead",
+          "summary": "TAFES describes an interdenominational student fellowship combining Bible exposition, discipleship and leadership training in Tanzania's universities and colleges.",
+          "prayerFocus": "Pray for TAFES student leaders to handle Scripture carefully, mentor younger students and practise integrity in campus life.",
           "scope": "place",
-          "eventDate": "2026-09-20",
+          "eventDate": null,
           "referenceYear": null,
           "sources": [
-            { "sourceId": "tanzania-dailynews-elct-rains-2026", "locator": "ELCT presiding bishop's statement and preparedness recommendations" }
+            {
+              "sourceId": "pg-20261215-r21-40-tz-tafes",
+              "locator": "Undated: The soul of TAFES; Discipleship Training Seminar, Bible Exposition and Leadership Training Seminar programme descriptions."
+            }
           ]
         },
         {
           "id": "tanzania-church-2",
           "category": "church",
-          "title": "A church-water partnership supports rural households",
-          "summary": "A church and Water for Good partnership helped fund eight water points in villages around Bukene and Masekelo. The newsroom reported an estimated 2,686 residents served; the account concerns specific rural communities, not Dar es Salaam.",
-          "prayerFocus": "Pray for reliable water access and for partnerships that remain accountable to the communities they serve.",
+          "title": "Using the completed Hehe Bible",
+          "summary": "Bible Society Tanzania reports that the completed Hehe Bible was launched in Iringa on 29 June 2025, with churches and community representatives participating.",
+          "prayerFocus": "Pray for Hehe-speaking readers and church teachers to use the completed translation thoughtfully in worship, learning and family life.",
           "scope": "place",
-          "eventDate": "2026-08-20",
+          "eventDate": "2025-06-29",
+          "referenceYear": 2025,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-tz-hehe",
+              "locator": "Swahili article opening and launch account: completed Hehe Bible launched in Iringa on 29 June 2025."
+            }
+          ]
+        },
+        {
+          "id": "tanzania-church-3",
+          "category": "church",
+          "title": "Scripture and dignity in prison",
+          "summary": "In an undated account, Bible Society Tanzania describes giving Bibles to prisoners and people awaiting trial in Dar es Salaam. The account does not establish present-day coverage.",
+          "prayerFocus": "Pray for voluntary Scripture engagement, patient pastoral care and dignified treatment of people in detention and their families.",
+          "scope": "place",
+          "eventDate": null,
           "referenceYear": null,
           "sources": [
-            { "sourceId": "tanzania-church-water-project-2026", "locator": "Project description; eight water points and estimated population served; event dated 20 August 2026" }
+            {
+              "sourceId": "pg-20261215-r21-40-tz-scripture",
+              "locator": "Undated mission, God’s word open for all, and Swahili account beneath We Have the Power to Impact Our Future with the Bible describing Bible gifts in Dar es Salaam prisons."
+            }
           ]
         }
       ],
       "recent": {
         "status": "found",
         "note": "ELCT preparedness guidance was published 20 September 2026, within the 90-day reporting window."
+      },
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
       },
       "reviewedOn": "2026-12-10"
     },
@@ -271,29 +367,59 @@
         {
           "id": "dar-es-salaam-church-1",
           "category": "church",
-          "title": "The Lutheran church issued a national readiness appeal",
-          "summary": "The ELCT's September statement linked congregational preparation with community disaster response. The article does not provide Dar es Salaam-specific forecasts or church membership statistics.",
-          "prayerFocus": "Pray for churches in the city to prepare wisely and serve neighbours without spreading alarm.",
+          "title": "Students learning to lead",
+          "summary": "TAFES describes an interdenominational student fellowship combining Bible exposition, discipleship and leadership training in Tanzania's universities and colleges.",
+          "prayerFocus": "Pray for TAFES student leaders to handle Scripture carefully, mentor younger students and practise integrity in campus life.",
           "scope": "country-context",
-          "eventDate": "2026-09-20",
+          "eventDate": null,
           "referenceYear": null,
-          "sources": [{ "sourceId": "tanzania-dailynews-elct-rains-2026", "locator": "ELCT statement and recommendations; national scope" }]
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-tz-tafes",
+              "locator": "Undated: The soul of TAFES; Discipleship Training Seminar, Bible Exposition and Leadership Training Seminar programme descriptions."
+            }
+          ]
         },
         {
           "id": "dar-es-salaam-church-2",
           "category": "church",
-          "title": "Rural water-project reporting is not city-level evidence",
-          "summary": "A church-supported water project reported eight new water points for villages in Tanzania's Tabora region. The report illustrates one form of church-linked service but gives no basis for estimating urban water access or religious affiliation in Dar es Salaam.",
-          "prayerFocus": "Pray for transparent, locally led service projects in both rural and urban communities.",
+          "title": "Using the completed Hehe Bible",
+          "summary": "Bible Society Tanzania reports that the completed Hehe Bible was launched in Iringa on 29 June 2025, with churches and community representatives participating.",
+          "prayerFocus": "Pray for Hehe-speaking readers and church teachers to use the completed translation thoughtfully in worship, learning and family life.",
           "scope": "country-context",
-          "eventDate": "2026-08-20",
+          "eventDate": "2025-06-29",
+          "referenceYear": 2025,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-tz-hehe",
+              "locator": "Swahili article opening and launch account: completed Hehe Bible launched in Iringa on 29 June 2025."
+            }
+          ]
+        },
+        {
+          "id": "dar-es-salaam-church-3",
+          "category": "church",
+          "title": "Scripture and dignity in prison",
+          "summary": "In an undated account, Bible Society Tanzania describes giving Bibles to prisoners and people awaiting trial in Dar es Salaam. The account does not establish present-day coverage.",
+          "prayerFocus": "Pray for voluntary Scripture engagement, patient pastoral care and dignified treatment of people in detention and their families.",
+          "scope": "place",
+          "eventDate": null,
           "referenceYear": null,
-          "sources": [{ "sourceId": "tanzania-church-water-project-2026", "locator": "Project location, eight water points and population estimate" }]
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-tz-scripture",
+              "locator": "Undated mission, God’s word open for all, and Swahili account beneath We Have the Power to Impact Our Future with the Bible describing Bible gifts in Dar es Salaam prisons."
+            }
+          ]
         }
       ],
       "recent": {
         "status": "found",
         "note": "The recent ELCT report is national in scope, not a city-specific forecast."
+      },
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
       },
       "reviewedOn": "2026-12-10"
     },
@@ -382,29 +508,75 @@
         {
           "id": "united-kingdom-church-1",
           "category": "church",
-          "title": "Affiliation counts do not measure church participation",
-          "summary": "The ONS census records a voluntary religion answer, not worship frequency, church membership or an evangelical identity. Its England-and-Wales result therefore describes self-identification, not the vitality or size of local congregations across the UK.",
-          "prayerFocus": "Pray for congregations to welcome people honestly and serve their neighbours well.",
+          "title": "Formation across cultures",
+          "summary": "All Nations Christian College describes mission training that combines biblical and theological study with intercultural preparation, including online and flexible options.",
+          "prayerFocus": "Pray for trainees to learn with humility, listen across cultures and serve alongside local churches rather than imposing outside assumptions.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2021,
-          "sources": [{ "sourceId": "uk-ons-census-religion-2021", "locator": "Religion question, response options and interpretation of census results" }]
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-uk-allnations",
+              "locator": "Undated homepage: Equipping Disciples; biblical and theological foundations; campus, online and flexible mission-training options."
+            }
+          ]
         },
         {
           "id": "united-kingdom-church-2",
           "category": "church",
-          "title": "Reported incidents require careful interpretation",
-          "summary": "OIDAC combines national government figures with European monitoring and notes that police recording frameworks differ. Its England-and-Wales figure signals a rights concern, but should not be generalized to every UK nation or treated as a direct estimate of risk to each congregation.",
-          "prayerFocus": "Pray for churches and public institutions to protect peaceful religious expression and the rights of people of every belief.",
+          "title": "Bible study and life after prison",
+          "summary": "London City Mission describes church partnerships for prison Bible reading and discipleship, together with support as people return to life outside prison.",
+          "prayerFocus": "Pray for trustworthy mentors, voluntary faith conversations and churches ready to offer patient friendship after release.",
           "scope": "place",
-          "eventDate": "2026-11-16",
+          "eventDate": null,
           "referenceYear": null,
-          "sources": [{ "sourceId": "oidac-report-2026-r21-22", "locator": "Method note on differing government and civil-society recording systems" }]
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-uk-lcmcare",
+              "locator": "Undated Examples of our work: Webber Street Day Centre; Prisons Ministry; Vulnerable Women. Exclude individual testimony."
+            }
+          ]
+        },
+        {
+          "id": "united-kingdom-church-3",
+          "category": "church",
+          "title": "Practical welcome in London",
+          "summary": "London City Mission's Webber Street day centre describes offering breakfast, showers and practical support to people experiencing homelessness.",
+          "prayerFocus": "Pray for sustained, non-coercive care, wise referrals and lasting relationships that honour each guest's dignity.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-uk-lcmcare",
+              "locator": "Undated Examples of our work: Webber Street Day Centre; Prisons Ministry; Vulnerable Women. Exclude individual testimony."
+            }
+          ]
+        },
+        {
+          "id": "united-kingdom-church-4",
+          "category": "church",
+          "title": "Everyday Christians, local neighbours",
+          "summary": "London City Mission describes working alongside the city's churches to equip ordinary Christians for relationships and conversations about faith.",
+          "prayerFocus": "Pray for congregations to listen well to London's varied communities and explain Christian faith with clarity, respect and freedom of choice.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-uk-lcm",
+              "locator": "Undated institutional mission and footer: partnership with London's local churches and equipping everyday Christians."
+            }
+          ]
         }
       ],
       "recent": {
         "status": "found",
         "note": "OIDAC published the report on 16 November 2026; its underlying England-and-Wales data end in March 2026."
+      },
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
       },
       "reviewedOn": "2026-12-10"
     },
@@ -477,32 +649,75 @@
         {
           "id": "london-church-1",
           "category": "church",
-          "title": "National affiliation data cannot describe London's churches",
-          "summary": "The Pew estimate and England-and-Wales census summarize different geographies and dates. Neither establishes the number, attendance or denomination of London's congregations, so no city-level evangelical share is inferred.",
-          "prayerFocus": "Pray for London's congregations to serve a city whose residents hold many beliefs and none.",
+          "title": "Formation across cultures",
+          "summary": "All Nations Christian College describes mission training that combines biblical and theological study with intercultural preparation, including online and flexible options.",
+          "prayerFocus": "Pray for trainees to learn with humility, listen across cultures and serve alongside local churches rather than imposing outside assumptions.",
           "scope": "country-context",
           "eventDate": null,
-          "referenceYear": 2021,
+          "referenceYear": null,
           "sources": [
-            { "sourceId": "pew-religion-composition-2020-r21-22", "locator": "Country table, United Kingdom (2020), Christians column and method note" },
-            { "sourceId": "uk-ons-census-religion-2021", "locator": "England and Wales census scope and religion-response definitions" }
+            {
+              "sourceId": "pg-20261215-r21-40-uk-allnations",
+              "locator": "Undated homepage: Equipping Disciples; biblical and theological foundations; campus, online and flexible mission-training options."
+            }
           ]
         },
         {
           "id": "london-church-2",
           "category": "church",
-          "title": "Incident totals need local and methodological context",
-          "summary": "OIDAC's cited police figure covers England and Wales, not London alone, and differs from civil-society case totals. The report calls for consistent recording and prevention rather than treating one count as a complete picture of church conditions.",
-          "prayerFocus": "Pray for those harmed by religiously motivated hostility and for accurate, even-handed public reporting.",
-          "scope": "country-context",
-          "eventDate": "2026-11-16",
+          "title": "Bible study and life after prison",
+          "summary": "London City Mission describes church partnerships for prison Bible reading and discipleship, together with support as people return to life outside prison.",
+          "prayerFocus": "Pray for trustworthy mentors, voluntary faith conversations and churches ready to offer patient friendship after release.",
+          "scope": "place",
+          "eventDate": null,
           "referenceYear": null,
-          "sources": [{ "sourceId": "oidac-report-2026-r21-22", "locator": "Methodology note; government-recorded totals compared with OIDAC/ODIHR data" }]
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-uk-lcmcare",
+              "locator": "Undated Examples of our work: Webber Street Day Centre; Prisons Ministry; Vulnerable Women. Exclude individual testimony."
+            }
+          ]
+        },
+        {
+          "id": "london-church-3",
+          "category": "church",
+          "title": "Practical welcome in London",
+          "summary": "London City Mission's Webber Street day centre describes offering breakfast, showers and practical support to people experiencing homelessness.",
+          "prayerFocus": "Pray for sustained, non-coercive care, wise referrals and lasting relationships that honour each guest's dignity.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-uk-lcmcare",
+              "locator": "Undated Examples of our work: Webber Street Day Centre; Prisons Ministry; Vulnerable Women. Exclude individual testimony."
+            }
+          ]
+        },
+        {
+          "id": "london-church-4",
+          "category": "church",
+          "title": "Everyday Christians, local neighbours",
+          "summary": "London City Mission describes working alongside the city's churches to equip ordinary Christians for relationships and conversations about faith.",
+          "prayerFocus": "Pray for congregations to listen well to London's varied communities and explain Christian faith with clarity, respect and freedom of choice.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-uk-lcm",
+              "locator": "Undated institutional mission and footer: partnership with London's local churches and equipping everyday Christians."
+            }
+          ]
         }
       ],
       "recent": {
         "status": "found",
         "note": "The November report is recent but its figures are for England and Wales, not London alone."
+      },
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
       },
       "reviewedOn": "2026-12-10"
     }

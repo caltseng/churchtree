@@ -76,6 +76,84 @@
       "url": "https://www.britannica.com/place/Khartoum-Sudan",
       "published": null,
       "kind": "reference"
+    },
+    {
+      "id": "pg-20261215-r21-40-kr-puts",
+      "title": "Presbyterian University and Theological Seminary",
+      "publisher": "Presbyterian University and Theological Seminary",
+      "url": "https://www.puts.ac.kr/www/main/eng/_main/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://www.puts.ac.kr/www/main/eng/_main/",
+        "basis": "Original attributed factual summary only; no text, images, Bible translations, tables or personal stories reproduced. No open licence or permission assumed."
+      }
+    },
+    {
+      "id": "pg-20261215-r21-40-kr-bsk",
+      "title": "대한성서공회: 성경읽기와 자료",
+      "publisher": "Korean Bible Society",
+      "url": "https://www.bskorea.or.kr/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://www.bskorea.or.kr/bbs/board.php?bo_table=copyright_faq",
+        "basis": "Copyright FAQ inspected; it concerns protected Bible editions and permissions, not an open website licence. No biblical text, edition or audiovisual material reproduced; original institutional summary only."
+      }
+    },
+    {
+      "id": "pg-20261215-r21-40-kr-overseas",
+      "title": "땅끝까지 복음을 전하는 통로, 성경",
+      "publisher": "Korean Bible Society",
+      "url": "https://www.bskorea.or.kr/bbs/board.php?bo_table=missionary_news&wr_id=1072",
+      "published": "2026-11-30",
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://www.bskorea.or.kr/bbs/board.php?bo_table=copyright_faq",
+        "basis": "Original attributed factual summary only; no text, images, Bible translations, tables or personal stories reproduced. No open licence or permission assumed."
+      }
+    },
+    {
+      "id": "pg-20261215-r21-40-sd-partners",
+      "title": "Sudan Church Partners",
+      "publisher": "Sudan Church Partners",
+      "url": "https://sudanchurchpartners.org/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://sudanchurchpartners.org/",
+        "basis": "Original attributed factual summary only; no text, images, Bible translations, tables or personal stories reproduced. No open licence or permission assumed."
+      }
+    },
+    {
+      "id": "pg-20261215-r21-40-sd-training",
+      "title": "Evangelism: programme and updates",
+      "publisher": "Sudan Church Partners",
+      "url": "https://sudanchurchpartners.org/evangelism/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://sudanchurchpartners.org/evangelism/",
+        "basis": "Original attributed factual summary only; no text, images, Bible translations, tables or personal stories reproduced. No open licence or permission assumed."
+      }
+    },
+    {
+      "id": "pg-20261215-r21-40-sd-education",
+      "title": "Education",
+      "publisher": "Sudan Church Partners",
+      "url": "https://sudanchurchpartners.org/education/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://sudanchurchpartners.org/education/",
+        "basis": "Original attributed factual summary only; no text, images, Bible translations, tables or personal stories reproduced. No open licence or permission assumed."
+      }
     }
   ],
   "profiles": [
@@ -84,10 +162,22 @@
       "context": {
         "summary": "The Republic of Korea ranks 29th in the UN's 2025 mid-year population ranking, with Seoul its largest urban centre. Pew's 2020 model estimates Christians at 32.0% of all ages; a separate 2025 Gallup Korea adult survey produced a lower derived combined Protestant-and-Catholic share, reflecting different years and methods.",
         "sources": [
-          { "sourceId": "un-wup-f01-r29-30", "locator": "Sheet \"Total\", Republic of Korea, 2025 column; country rank 29" },
-          { "sourceId": "un-wup-f21-r29-30", "locator": "Sheet \"Data\", ISO3 KOR, Seoul row, 2025 column" },
-          { "sourceId": "pew-religion-composition-2020-r29-30", "locator": "Country table, South Korea (2020), Christians column; methodology note" },
-          { "sourceId": "gallup-korea-religion-2025", "locator": "2025 religion-status survey; national adult sample and affiliation shares" }
+          {
+            "sourceId": "un-wup-f01-r29-30",
+            "locator": "Sheet \"Total\", Republic of Korea, 2025 column; country rank 29"
+          },
+          {
+            "sourceId": "un-wup-f21-r29-30",
+            "locator": "Sheet \"Data\", ISO3 KOR, Seoul row, 2025 column"
+          },
+          {
+            "sourceId": "pew-religion-composition-2020-r29-30",
+            "locator": "Country table, South Korea (2020), Christians column; methodology note"
+          },
+          {
+            "sourceId": "gallup-korea-religion-2025",
+            "locator": "2025 religion-status survey; national adult sample and affiliation shares"
+          }
         ]
       },
       "measures": [
@@ -104,7 +194,12 @@
           "geography": "Republic of Korea (national)",
           "scope": "place",
           "year": 2020,
-          "sources": [{ "sourceId": "pew-religion-composition-2020-r29-30", "locator": "Country table, South Korea (2020), Christians column" }],
+          "sources": [
+            {
+              "sourceId": "pew-religion-composition-2020-r29-30",
+              "locator": "Country table, South Korea (2020), Christians column"
+            }
+          ],
           "uncertainty": "Rounded modeled estimate based on census and survey sources.",
           "note": "The separate 2025 Gallup Korea adult survey uses a different year and respondent universe.",
           "derivation": null
@@ -122,7 +217,12 @@
           "geography": "Republic of Korea, excluding Jeju Island",
           "scope": "place",
           "year": 2025,
-          "sources": [{ "sourceId": "gallup-korea-religion-2025", "locator": "Religion-status survey; 2025 adult sample and Protestant/Catholic percentages" }],
+          "sources": [
+            {
+              "sourceId": "gallup-korea-religion-2025",
+              "locator": "Religion-status survey; 2025 adult sample and Protestant/Catholic percentages"
+            }
+          ],
           "uncertainty": "Derived from two rounded, mutually exclusive survey categories; not a census estimate.",
           "note": "Kept separate from Pew's 2020 all-age modeled estimate (32.0%); do not read as a direct change over time.",
           "derivation": "17.1% Protestant + 6.7% Catholic in Gallup Korea's 2025 survey."
@@ -156,7 +256,12 @@
           "scope": "place",
           "eventDate": null,
           "referenceYear": 2025,
-          "sources": [{ "sourceId": "un-wup-f21-r29-30", "locator": "Sheet \"Data\", ISO3 KOR, Seoul and Busan rows, 2025 column" }]
+          "sources": [
+            {
+              "sourceId": "un-wup-f21-r29-30",
+              "locator": "Sheet \"Data\", ISO3 KOR, Seoul and Busan rows, 2025 column"
+            }
+          ]
         },
         {
           "id": "south-korea-society-1",
@@ -167,7 +272,12 @@
           "scope": "place",
           "eventDate": null,
           "referenceYear": 2025,
-          "sources": [{ "sourceId": "gallup-korea-religion-2025", "locator": "2025 religion-status survey; no-religion share, adult sample and geographic coverage" }]
+          "sources": [
+            {
+              "sourceId": "gallup-korea-religion-2025",
+              "locator": "2025 religion-status survey; no-religion share, adult sample and geographic coverage"
+            }
+          ]
         },
         {
           "id": "south-korea-current-1",
@@ -178,34 +288,69 @@
           "scope": "place",
           "eventDate": "2026-10-31",
           "referenceYear": null,
-          "sources": [{ "sourceId": "korea-times-seoul-cgi-2026", "locator": "Opening paragraphs; conference dates, expected participation and themes" }]
+          "sources": [
+            {
+              "sourceId": "korea-times-seoul-cgi-2026",
+              "locator": "Opening paragraphs; conference dates, expected participation and themes"
+            }
+          ]
         },
         {
           "id": "south-korea-church-1",
           "category": "church",
-          "title": "Survey affiliation differs from Christian practice",
-          "summary": "Gallup Korea's survey asks respondents about current religious affiliation, not church membership, attendance or evangelical identity. Its 17.1% Protestant and 6.7% Catholic shares describe adult self-identification in the 2025 sample.",
-          "prayerFocus": "Pray for churches to listen well to people who are religious, uncertain or unaffiliated.",
+          "title": "Local preparation for ministry",
+          "summary": "Presbyterian University and Theological Seminary in Seoul describes college, seminary and graduate study for theological and ministerial learning.",
+          "prayerFocus": "Pray for students and mentors to pair serious study with humility, pastoral wisdom and accountable church leadership.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2025,
-          "sources": [{ "sourceId": "gallup-korea-religion-2025", "locator": "2025 religion-status survey; affiliation question, Protestant and Catholic shares" }]
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-kr-puts",
+              "locator": "Undated English institutional page: College, Seminary and Graduate Schools; Seoul institutional footer."
+            }
+          ]
         },
         {
           "id": "south-korea-church-2",
           "category": "church",
-          "title": "A global gathering focused on generations and mission",
-          "summary": "The announced Seoul conference brought church leaders from Korea and abroad together around passing faith and ministry experience to a younger generation. The cited article reports the planned event and expected attendance, not its final outcomes.",
-          "prayerFocus": "Pray for churches to nurture younger leaders while remaining accountable to local communities.",
+          "title": "Scripture beyond a printed page",
+          "summary": "Korean Bible Society provides daily Bible-reading and meditation links, study resources and audiovisual materials, with a specialist library for pastors and theology students.",
+          "prayerFocus": "Pray for readers and teachers to use these varied resources for thoughtful understanding and for people who learn in different ways to be included.",
           "scope": "place",
-          "eventDate": "2026-10-31",
+          "eventDate": null,
           "referenceYear": null,
-          "sources": [{ "sourceId": "korea-times-seoul-cgi-2026", "locator": "Conference theme, expected participant count and intergenerational focus" }]
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-kr-bsk",
+              "locator": "Undated quick links: 성경읽기, 매일성경묵상, 성경탐구자료 and 성경시청각자료; specialised Bible library for pastors and theology students."
+            }
+          ]
+        },
+        {
+          "id": "south-korea-church-3",
+          "category": "church",
+          "title": "Church-supported Scripture partnership",
+          "summary": "Korean Bible Society reports a 27 November 2026 overseas Bible-donation ceremony supported by Seoul Gwangyeom Church. The ceremony took place in Paju.",
+          "prayerFocus": "Pray for Scriptures sent abroad to fit readers' languages and formats, and for donors and recipients to cooperate with mutual respect.",
+          "scope": "place",
+          "eventDate": "2026-11-27",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-kr-overseas",
+              "locator": "Article dated 30 November 2026, opening: 27 November overseas Bible-donation ceremony in Paju supported by Seoul Gwangyeom Church. Publication and ceremony dates are distinct."
+            }
+          ]
         }
       ],
       "recent": {
         "status": "found",
         "note": "The Seoul conference was scheduled for 28-31 October 2026; the cited article is a pre-event report."
+      },
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
       },
       "reviewedOn": "2026-12-10"
     },
@@ -214,8 +359,14 @@
       "context": {
         "summary": "Seoul is the Republic of Korea's largest UN-defined urban centre, estimated at 22.49 million residents in 2025. Jongmyo Shrine, in Seoul, is a UNESCO-listed Confucian royal ancestral shrine where ritual ceremonies continue. National religious measures shown here are country context.",
         "sources": [
-          { "sourceId": "un-wup-f21-r29-30", "locator": "Sheet \"Data\", ISO3 KOR, Seoul row, 2025 population column" },
-          { "sourceId": "seoul-jongmyo-unesco", "locator": "Property description, location and continuing ritual ceremonies" }
+          {
+            "sourceId": "un-wup-f21-r29-30",
+            "locator": "Sheet \"Data\", ISO3 KOR, Seoul row, 2025 population column"
+          },
+          {
+            "sourceId": "seoul-jongmyo-unesco",
+            "locator": "Property description, location and continuing ritual ceremonies"
+          }
         ]
       },
       "measures": [
@@ -232,7 +383,12 @@
           "geography": "Country context: Republic of Korea, excluding Jeju Island",
           "scope": "country-context",
           "year": 2025,
-          "sources": [{ "sourceId": "gallup-korea-religion-2025", "locator": "2025 religion-status survey; Protestant and Catholic shares" }],
+          "sources": [
+            {
+              "sourceId": "gallup-korea-religion-2025",
+              "locator": "2025 religion-status survey; Protestant and Catholic shares"
+            }
+          ],
           "uncertainty": "Derived from rounded survey categories; no city-level share inferred.",
           "note": null,
           "derivation": "17.1% Protestant + 6.7% Catholic in Gallup Korea's 2025 survey."
@@ -249,8 +405,14 @@
           "eventDate": null,
           "referenceYear": 2025,
           "sources": [
-            { "sourceId": "un-wup-f21-r29-30", "locator": "Sheet \"Data\", ISO3 KOR, Seoul row, 2025 population column" },
-            { "sourceId": "seoul-jongmyo-unesco", "locator": "Description of Jongmyo Shrine and Joseon ancestral tablets" }
+            {
+              "sourceId": "un-wup-f21-r29-30",
+              "locator": "Sheet \"Data\", ISO3 KOR, Seoul row, 2025 population column"
+            },
+            {
+              "sourceId": "seoul-jongmyo-unesco",
+              "locator": "Description of Jongmyo Shrine and Joseon ancestral tablets"
+            }
           ]
         },
         {
@@ -262,7 +424,12 @@
           "scope": "place",
           "eventDate": null,
           "referenceYear": null,
-          "sources": [{ "sourceId": "seoul-jongmyo-unesco", "locator": "Brief synthesis; shrine history and continuing ritual practices" }]
+          "sources": [
+            {
+              "sourceId": "seoul-jongmyo-unesco",
+              "locator": "Brief synthesis; shrine history and continuing ritual practices"
+            }
+          ]
         },
         {
           "id": "seoul-current-1",
@@ -273,34 +440,69 @@
           "scope": "place",
           "eventDate": "2026-10-31",
           "referenceYear": null,
-          "sources": [{ "sourceId": "korea-times-seoul-cgi-2026", "locator": "Conference dates, planned attendance and program themes" }]
+          "sources": [
+            {
+              "sourceId": "korea-times-seoul-cgi-2026",
+              "locator": "Conference dates, planned attendance and program themes"
+            }
+          ]
         },
         {
           "id": "seoul-church-1",
           "category": "church",
-          "title": "National survey results are not Seoul congregation counts",
-          "summary": "Gallup Korea's 2025 survey sampled adults across the country excluding Jeju and did not publish the same affiliation split for Seoul in the cited report. Its national percentage should not be treated as a city-level estimate.",
-          "prayerFocus": "Pray for Seoul congregations to understand the neighbourhoods and people they serve.",
-          "scope": "country-context",
+          "title": "Local preparation for ministry",
+          "summary": "Presbyterian University and Theological Seminary in Seoul describes college, seminary and graduate study for theological and ministerial learning.",
+          "prayerFocus": "Pray for students and mentors to pair serious study with humility, pastoral wisdom and accountable church leadership.",
+          "scope": "place",
           "eventDate": null,
-          "referenceYear": 2025,
-          "sources": [{ "sourceId": "gallup-korea-religion-2025", "locator": "Survey method and national sample coverage" }]
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-kr-puts",
+              "locator": "Undated English institutional page: College, Seminary and Graduate Schools; Seoul institutional footer."
+            }
+          ]
         },
         {
           "id": "seoul-church-2",
           "category": "church",
-          "title": "The congress emphasized intergenerational ministry",
-          "summary": "The Korea Times account says organizers wanted to pass church-growth experience to younger generations and invite international participants. It previews a planned gathering and does not establish whether the hoped-for revival or attendance targets followed.",
-          "prayerFocus": "Pray for churches to encourage young people without putting undue pressure on them.",
-          "scope": "place",
-          "eventDate": "2026-10-31",
+          "title": "Scripture beyond a printed page",
+          "summary": "Korean Bible Society provides daily Bible-reading and meditation links, study resources and audiovisual materials, with a specialist library for pastors and theology students.",
+          "prayerFocus": "Pray for readers and teachers to use these varied resources for thoughtful understanding and for people who learn in different ways to be included.",
+          "scope": "country-context",
+          "eventDate": null,
           "referenceYear": null,
-          "sources": [{ "sourceId": "korea-times-seoul-cgi-2026", "locator": "Interview remarks on intergenerational ministry and conference purpose" }]
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-kr-bsk",
+              "locator": "Undated quick links: 성경읽기, 매일성경묵상, 성경탐구자료 and 성경시청각자료; specialised Bible library for pastors and theology students."
+            }
+          ]
+        },
+        {
+          "id": "seoul-church-3",
+          "category": "church",
+          "title": "Church-supported Scripture partnership",
+          "summary": "Korean Bible Society reports a 27 November 2026 overseas Bible-donation ceremony supported by Seoul Gwangyeom Church. The ceremony took place in Paju.",
+          "prayerFocus": "Pray for Scriptures sent abroad to fit readers' languages and formats, and for donors and recipients to cooperate with mutual respect.",
+          "scope": "country-context",
+          "eventDate": "2026-11-27",
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-kr-overseas",
+              "locator": "Article dated 30 November 2026, opening: 27 November overseas Bible-donation ceremony in Paju supported by Seoul Gwangyeom Church. Publication and ceremony dates are distinct."
+            }
+          ]
         }
       ],
       "recent": {
         "status": "found",
         "note": "A Seoul church conference was scheduled for late October 2026; the cited source is a preview."
+      },
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
       },
       "reviewedOn": "2026-12-10"
     },
@@ -309,10 +511,22 @@
       "context": {
         "summary": "Sudan ranks 30th in the UN's 2025 mid-year population ranking, with Khartoum its largest UN-defined urban centre. Christian population estimates differ substantially: Pew's 2020 model reports 0.5%, while Open Doors' 2026 World Watch List estimates 2.201 million (4.3%). These are separate sources and are not combined.",
         "sources": [
-          { "sourceId": "un-wup-f01-r29-30", "locator": "Sheet \"Total\", Sudan, 2025 column; country rank 30" },
-          { "sourceId": "un-wup-f21-r29-30", "locator": "Sheet \"Data\", ISO3 SDN, Khartoum row, 2025 column" },
-          { "sourceId": "pew-religion-composition-2020-r29-30", "locator": "Country table, Sudan (2020), Christians column; methodology note" },
-          { "sourceId": "sudan-opendoors-wwl-2026", "locator": "Profile header, Christian population estimate 2,201,000 (4.3%)" }
+          {
+            "sourceId": "un-wup-f01-r29-30",
+            "locator": "Sheet \"Total\", Sudan, 2025 column; country rank 30"
+          },
+          {
+            "sourceId": "un-wup-f21-r29-30",
+            "locator": "Sheet \"Data\", ISO3 SDN, Khartoum row, 2025 column"
+          },
+          {
+            "sourceId": "pew-religion-composition-2020-r29-30",
+            "locator": "Country table, Sudan (2020), Christians column; methodology note"
+          },
+          {
+            "sourceId": "sudan-opendoors-wwl-2026",
+            "locator": "Profile header, Christian population estimate 2,201,000 (4.3%)"
+          }
         ]
       },
       "measures": [
@@ -329,7 +543,12 @@
           "geography": "Sudan (national)",
           "scope": "place",
           "year": 2020,
-          "sources": [{ "sourceId": "pew-religion-composition-2020-r29-30", "locator": "Country table, Sudan (2020), Christians column" }],
+          "sources": [
+            {
+              "sourceId": "pew-religion-composition-2020-r29-30",
+              "locator": "Country table, Sudan (2020), Christians column"
+            }
+          ],
           "uncertainty": "Rounded modeled estimate based on census and survey sources.",
           "note": "A substantially different 2026 Open Doors estimate is shown separately.",
           "derivation": null
@@ -347,7 +566,12 @@
           "geography": "Sudan (national)",
           "scope": "place",
           "year": 2026,
-          "sources": [{ "sourceId": "sudan-opendoors-wwl-2026", "locator": "Profile header; 2,201,000 Christians (4.3%)" }],
+          "sources": [
+            {
+              "sourceId": "sudan-opendoors-wwl-2026",
+              "locator": "Profile header; 2,201,000 Christians (4.3%)"
+            }
+          ],
           "uncertainty": "Advocacy-organization estimate; not directly comparable to Pew's 2020 model.",
           "note": "Shown separately from Pew's 0.5% 2020 estimate rather than reconciled or averaged.",
           "derivation": null
@@ -381,7 +605,12 @@
           "scope": "place",
           "eventDate": null,
           "referenceYear": 2025,
-          "sources": [{ "sourceId": "un-wup-f21-r29-30", "locator": "Sheet \"Data\", ISO3 SDN, Khartoum and Nyala rows, 2025 population column" }]
+          "sources": [
+            {
+              "sourceId": "un-wup-f21-r29-30",
+              "locator": "Sheet \"Data\", ISO3 SDN, Khartoum and Nyala rows, 2025 population column"
+            }
+          ]
         },
         {
           "id": "sudan-society-1",
@@ -392,7 +621,12 @@
           "scope": "place",
           "eventDate": "2026-10-31",
           "referenceYear": null,
-          "sources": [{ "sourceId": "sudan-unhcr-october-2026", "locator": "Opening summary; internally displaced people, returns and continuing needs as of 31 October 2026" }]
+          "sources": [
+            {
+              "sourceId": "sudan-unhcr-october-2026",
+              "locator": "Opening summary; internally displaced people, returns and continuing needs as of 31 October 2026"
+            }
+          ]
         },
         {
           "id": "sudan-current-1",
@@ -403,37 +637,73 @@
           "scope": "place",
           "eventDate": "2026-10-31",
           "referenceYear": null,
-          "sources": [{ "sourceId": "sudan-unhcr-october-2026", "locator": "Returns and ongoing shelter, health, water and food needs" }]
+          "sources": [
+            {
+              "sourceId": "sudan-unhcr-october-2026",
+              "locator": "Returns and ongoing shelter, health, water and food needs"
+            }
+          ]
         },
         {
           "id": "sudan-church-1",
           "category": "church",
-          "title": "Christian population estimates remain far apart",
-          "summary": "Pew's 2020 country model estimates 0.5% Christian, while Open Doors reports 2.201 million (4.3%) for 2026. The sources use different dates and methods; the difference is preserved rather than treated as growth or as a count of evangelical Christians.",
-          "prayerFocus": "Pray for Christian communities and their neighbours amid displacement and uncertainty.",
+          "title": "Pastoral learning with safety",
+          "summary": "Sudan Church Partners' 2025 updates describe its support for the Diocese of Kadugli in the Nuba Mountains region, including evangelists, a diocese-wide Bible-study conference and training for youth and adult leaders in evangelism and discipleship. This is one partner's account, not a Sudan-wide or Khartoum survey.",
+          "prayerFocus": "Pray for patient local mentoring, trustworthy teaching and the safety of everyone seeking pastoral support.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2026,
+          "referenceYear": 2025,
           "sources": [
-            { "sourceId": "pew-religion-composition-2020-r29-30", "locator": "Country table, Sudan (2020), Christians column" },
-            { "sourceId": "sudan-opendoors-wwl-2026", "locator": "Profile header; Christian estimate and methodology context" }
+            {
+              "sourceId": "pg-20261215-r21-40-sd-training",
+              "locator": "Updates 2025: partner-reported Diocese of Kadugli (Nuba Mountains region) evangelist support, Bible-study conference, leader training, and Jesus Film/audio Bible distribution."
+            }
           ]
         },
         {
           "id": "sudan-church-2",
           "category": "church",
-          "title": "War sharply constrains Christian community life",
-          "summary": "Open Doors' 2026 profile describes Christians facing displacement, pressure on access to community resources and attacks or occupation of church buildings amid the civil war. This is an advocacy organization's account of church conditions, not a complete incident registry.",
-          "prayerFocus": "Pray for protection, pastoral care and access to food, water and healthcare for affected communities.",
+          "title": "Film and audio resources",
+          "summary": "The same partner's 2025 update describes distributing the Jesus Film, audio Bibles and other materials for evangelistic outreach in the Diocese of Kadugli. No city distribution or readership is established.",
+          "prayerFocus": "Pray for understandable, freely chosen Scripture engagement and for listeners and teachers to be cared for without exposing their identities.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2026,
-          "sources": [{ "sourceId": "sudan-opendoors-wwl-2026", "locator": "Persecution description; displacement, church buildings and access to basic resources" }]
+          "referenceYear": 2025,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-sd-training",
+              "locator": "Updates 2025: partner-reported Diocese of Kadugli (Nuba Mountains region) evangelist support, Bible-study conference, leader training, and Jesus Film/audio Bible distribution."
+            }
+          ]
+        },
+        {
+          "id": "sudan-church-3",
+          "category": "church",
+          "title": "Church-linked education and care",
+          "summary": "Sudan Church Partners describes support for the Diocese of Kadugli's Grace School; its 2025 education update reports 555 students and teachers from Uganda mentoring Sudanese teachers. Wider training goals are not reported outcomes.",
+          "prayerFocus": "Pray for educators and church partners to sustain children's learning, serve neighbours impartially and make decisions that protect families and staff.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-sd-partners",
+              "locator": "Undated mission and focus areas: Sudanese church-leader formation, education, peacebuilding, economic empowerment and relief; no denomination inferred from this page."
+            },
+            {
+              "sourceId": "pg-20261215-r21-40-sd-education",
+              "locator": "Education, Updates 2025: teachers supporting and mentoring Sudanese teachers. Wider training goals are not reported as completed 2025 outcomes."
+            }
+          ]
         }
       ],
       "recent": {
         "status": "found",
         "note": "UNHCR's October 2026 update was published 27 November and covers conditions through 31 October."
+      },
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
       },
       "reviewedOn": "2026-12-10"
     },
@@ -442,8 +712,14 @@
       "context": {
         "summary": "Khartoum is Sudan's largest UN-defined urban centre, estimated at 6.81 million residents in 2025. It lies near the confluence of the Blue and White Nile. Because war and displacement continued through 2026, the UN figure is not a count of current occupancy; national Christian estimates are shown only as country context.",
         "sources": [
-          { "sourceId": "un-wup-f21-r29-30", "locator": "Sheet \"Data\", ISO3 SDN, Khartoum row, 2025 population column" },
-          { "sourceId": "sudan-khartoum-britannica", "locator": "Overview; location at the confluence of the Blue and White Nile" }
+          {
+            "sourceId": "un-wup-f21-r29-30",
+            "locator": "Sheet \"Data\", ISO3 SDN, Khartoum row, 2025 population column"
+          },
+          {
+            "sourceId": "sudan-khartoum-britannica",
+            "locator": "Overview; location at the confluence of the Blue and White Nile"
+          }
         ]
       },
       "measures": [
@@ -460,7 +736,12 @@
           "geography": "Country context: Sudan (national)",
           "scope": "country-context",
           "year": 2020,
-          "sources": [{ "sourceId": "pew-religion-composition-2020-r29-30", "locator": "Country table, Sudan (2020), Christians column" }],
+          "sources": [
+            {
+              "sourceId": "pew-religion-composition-2020-r29-30",
+              "locator": "Country table, Sudan (2020), Christians column"
+            }
+          ],
           "uncertainty": "Rounded 2020 model; no city-level share inferred.",
           "note": "Open Doors' different 2026 estimate is reported separately for Sudan.",
           "derivation": null
@@ -478,7 +759,12 @@
           "geography": "Country context: Sudan (national)",
           "scope": "country-context",
           "year": 2026,
-          "sources": [{ "sourceId": "sudan-opendoors-wwl-2026", "locator": "Profile header; 2,201,000 Christians (4.3%)" }],
+          "sources": [
+            {
+              "sourceId": "sudan-opendoors-wwl-2026",
+              "locator": "Profile header; 2,201,000 Christians (4.3%)"
+            }
+          ],
           "uncertainty": "Advocacy-organization estimate; no city-level share inferred.",
           "note": "Not directly comparable to Pew's 2020 model.",
           "derivation": null
@@ -495,8 +781,14 @@
           "eventDate": null,
           "referenceYear": 2025,
           "sources": [
-            { "sourceId": "sudan-khartoum-britannica", "locator": "Location at the Blue Nile and White Nile confluence" },
-            { "sourceId": "un-wup-f21-r29-30", "locator": "Sheet \"Data\", ISO3 SDN, Khartoum row, 2025 population column" }
+            {
+              "sourceId": "sudan-khartoum-britannica",
+              "locator": "Location at the Blue Nile and White Nile confluence"
+            },
+            {
+              "sourceId": "un-wup-f21-r29-30",
+              "locator": "Sheet \"Data\", ISO3 SDN, Khartoum row, 2025 population column"
+            }
           ]
         },
         {
@@ -508,7 +800,12 @@
           "scope": "country-context",
           "eventDate": "2026-10-31",
           "referenceYear": null,
-          "sources": [{ "sourceId": "sudan-unhcr-october-2026", "locator": "Returns mainly to Khartoum and Aj Jazirah; damaged infrastructure and remaining needs" }]
+          "sources": [
+            {
+              "sourceId": "sudan-unhcr-october-2026",
+              "locator": "Returns mainly to Khartoum and Aj Jazirah; damaged infrastructure and remaining needs"
+            }
+          ]
         },
         {
           "id": "khartoum-current-1",
@@ -519,37 +816,73 @@
           "scope": "country-context",
           "eventDate": "2026-10-31",
           "referenceYear": null,
-          "sources": [{ "sourceId": "sudan-unhcr-october-2026", "locator": "Update summary; displacement and return totals as of 31 October 2026" }]
+          "sources": [
+            {
+              "sourceId": "sudan-unhcr-october-2026",
+              "locator": "Update summary; displacement and return totals as of 31 October 2026"
+            }
+          ]
         },
         {
           "id": "khartoum-church-1",
           "category": "church",
-          "title": "Christian estimates are national and methodologically distinct",
-          "summary": "Pew's 0.5% estimate for Sudan in 2020 and Open Doors' 4.3% estimate for 2026 cannot be applied to Khartoum. Conflict, displacement and different source methods also make a city-level affiliation estimate especially uncertain.",
-          "prayerFocus": "Pray for local Christian communities and neighbours of all faiths affected by displacement.",
+          "title": "Pastoral learning with safety",
+          "summary": "Sudan Church Partners' 2025 updates describe its support for the Diocese of Kadugli in the Nuba Mountains region, including evangelists, a diocese-wide Bible-study conference and training for youth and adult leaders in evangelism and discipleship. This is one partner's account, not a Sudan-wide or Khartoum survey.",
+          "prayerFocus": "Pray for patient local mentoring, trustworthy teaching and the safety of everyone seeking pastoral support.",
           "scope": "country-context",
           "eventDate": null,
-          "referenceYear": 2026,
+          "referenceYear": 2025,
           "sources": [
-            { "sourceId": "pew-religion-composition-2020-r29-30", "locator": "Country table, Sudan (2020), Christians column" },
-            { "sourceId": "sudan-opendoors-wwl-2026", "locator": "Profile header and Christian-population estimate" }
+            {
+              "sourceId": "pg-20261215-r21-40-sd-training",
+              "locator": "Updates 2025: partner-reported Diocese of Kadugli (Nuba Mountains region) evangelist support, Bible-study conference, leader training, and Jesus Film/audio Bible distribution."
+            }
           ]
         },
         {
           "id": "khartoum-church-2",
           "category": "church",
-          "title": "Conflict reporting describes nationwide church pressures",
-          "summary": "Open Doors reports that Sudanese Christians face displacement, difficulty accessing basic resources and threats to church buildings amid the civil war. Its 2026 profile does not locate vulnerable congregations in Khartoum, so no sensitive site detail is repeated.",
-          "prayerFocus": "Pray for protection and practical support for congregations and displaced families.",
+          "title": "Film and audio resources",
+          "summary": "The same partner's 2025 update describes distributing the Jesus Film, audio Bibles and other materials for evangelistic outreach in the Diocese of Kadugli. No city distribution or readership is established.",
+          "prayerFocus": "Pray for understandable, freely chosen Scripture engagement and for listeners and teachers to be cared for without exposing their identities.",
           "scope": "country-context",
           "eventDate": null,
-          "referenceYear": 2026,
-          "sources": [{ "sourceId": "sudan-opendoors-wwl-2026", "locator": "Profile description of conflict, displacement and church conditions" }]
+          "referenceYear": 2025,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-sd-training",
+              "locator": "Updates 2025: partner-reported Diocese of Kadugli (Nuba Mountains region) evangelist support, Bible-study conference, leader training, and Jesus Film/audio Bible distribution."
+            }
+          ]
+        },
+        {
+          "id": "khartoum-church-3",
+          "category": "church",
+          "title": "Church-linked education and care",
+          "summary": "Sudan Church Partners describes support for the Diocese of Kadugli's Grace School; its 2025 education update reports 555 students and teachers from Uganda mentoring Sudanese teachers. Wider training goals are not reported outcomes.",
+          "prayerFocus": "Pray for educators and church partners to sustain children's learning, serve neighbours impartially and make decisions that protect families and staff.",
+          "scope": "country-context",
+          "eventDate": null,
+          "referenceYear": 2025,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-sd-partners",
+              "locator": "Undated mission and focus areas: Sudanese church-leader formation, education, peacebuilding, economic empowerment and relief; no denomination inferred from this page."
+            },
+            {
+              "sourceId": "pg-20261215-r21-40-sd-education",
+              "locator": "Education, Updates 2025: teachers supporting and mentoring Sudanese teachers. Wider training goals are not reported as completed 2025 outcomes."
+            }
+          ]
         }
       ],
       "recent": {
         "status": "found",
         "note": "UNHCR's November-published update covers October 2026; city-level occupancy and church conditions are not quantified."
+      },
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates. No current Khartoum congregation or ministry activity is established by these national-context sources."
       },
       "reviewedOn": "2026-12-10"
     }

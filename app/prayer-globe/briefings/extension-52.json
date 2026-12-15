@@ -28,30 +28,6 @@
       "kind": "official-statistics"
     },
     {
-      "id": "nepal-yale-umn-records",
-      "title": "Guide to the United Mission to Nepal Records",
-      "publisher": "Yale Divinity Library",
-      "url": "https://ead-pdfs-new.library.yale.edu/176.pdf",
-      "published": null,
-      "kind": "reference"
-    },
-    {
-      "id": "nepal-constitution-religion",
-      "title": "Constitution of Nepal, English version through the second amendment",
-      "publisher": "Nepal Law Commission",
-      "url": "https://giwmscdnone.gov.np/media/files/Constitution%20of%20Nepal%20%282nd%20amd.%20English%29_xf33zb3.pdf",
-      "published": null,
-      "kind": "reference"
-    },
-    {
-      "id": "nepal-wcc-pastoral-letter-2026",
-      "title": "WCC Pastoral Letter to the People, Communities, and Churches of Nepal",
-      "publisher": "World Council of Churches",
-      "url": "https://www.oikoumene.org/resources/documents/wcc-pastoral-letter-to-the-people-communities-and-churches-of-nepal",
-      "published": "2026-08-28",
-      "kind": "church-or-ministry"
-    },
-    {
       "id": "kathmandu-valley-unesco",
       "title": "Kathmandu Valley",
       "publisher": "UNESCO World Heritage Centre",
@@ -75,6 +51,24 @@
       "url": "https://lokaantar.com/story/334530/2026/12/2/current-affairs/melamchi-water-outer-ringroad",
       "published": "2026-12-02",
       "kind": "news"
+    },
+    {
+      "id": "r52-nepal-accessible-scripture",
+      "title": "Nepal Bible Society: translation and accessible Scripture",
+      "publisher": "Nepal Bible Society",
+      "url": "https://www.nepalbiblesociety.org/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
+    },
+    {
+      "id": "r52-nepal-crown-formation",
+      "title": "Academics",
+      "publisher": "Crown Nepal Bible College & Seminary",
+      "url": "https://crownnepal.com/academics/?lang=en",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
     }
   ],
   "profiles": [
@@ -185,34 +179,51 @@
         {
           "id": "nepal-religious-freedom-constitution",
           "category": "church",
-          "title": "Nepal’s constitution protects religious practice and restricts conversion",
-          "summary": "Article 26 protects the practice of religion and forbids converting another person from one religion to another. The article applies nationally; it does not establish how the law is enforced in any particular case.",
-          "prayerFocus": "Pray that neighbours of different faiths can practise their beliefs peacefully and treat one another with respect.",
+          "title": "Scripture resources include audio and sign language",
+          "summary": "Nepal Bible Society describes interconfessional translation, publishing and distribution work, and its website links a Nepali Bible, audio Bible and a Nepali Sign Language Bible video channel. The extent of the sign-language material, and access across Nepal, are not established.",
+          "prayerFocus": "Pray for Deaf people, audio learners and readers of different languages to find understandable Scripture resources and teaching that includes them fully.",
           "scope": "place",
           "sources": [
             {
-              "sourceId": "nepal-constitution-religion",
-              "locator": "Article 26(1)–(3), rights and restrictions"
+              "sourceId": "r52-nepal-accessible-scripture",
+              "locator": "About Us; Digital Scripture; Bible For the Deaf / Nepali Sign Language Bible (YouTube channel link); Listen to audio Bible"
             }
           ]
         },
         {
           "id": "nepal-wcc-flood-recovery-appeal",
           "category": "church",
-          "title": "The World Council of Churches called for long-term flood recovery",
-          "summary": "In an August 2026 letter, the World Council of Churches expressed solidarity after severe floods and called on churches and others to support recovery. The letter records an appeal, not the aid delivered.",
-          "prayerFocus": "Pray for people rebuilding homes and livelihoods and for sustained support after the emergency phase.",
+          "title": "A local training example joins Bible study and practical ministry",
+          "summary": "Crown Nepal describes theology and biblical-language courses, with English-language Bible study alongside Nepali Bibles and Greek and Hebrew language training, and a Kathmandu School of the Bible programme. The undated page describes one institution’s approach, not training available to every Nepali congregation.",
+          "prayerFocus": "Pray for students and mentors to develop the ability to study Scripture carefully and explain it clearly in the languages of the people they serve.",
           "scope": "place",
-          "eventDate": "2026-08-28",
           "sources": [
             {
-              "sourceId": "nepal-wcc-pastoral-letter-2026",
-              "locator": "Dated letter, paragraphs on solidarity, long-term recovery and the call to act together"
+              "sourceId": "r52-nepal-crown-formation",
+              "locator": "Our Excellence for the Most High; Choose your program; Kathmandu School of the Bible"
+            }
+          ]
+        },
+        {
+          "id": "nepal-bi-vocational-leader-formation",
+          "category": "church",
+          "title": "Student training includes livelihood skills",
+          "summary": "Crown Nepal describes trade training intended to help students support themselves while serving. This is the institution’s stated vocational model, not evidence of graduates’ employment or the financial condition of church leaders nationally.",
+          "prayerFocus": "Pray for people combining employment and Christian service to find sustainable work, wise mentors and a healthy balance between responsibilities.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "r52-nepal-crown-formation",
+              "locator": "Why Study at Crown Nepal?, trade training for bi-vocational Christian workers"
             }
           ]
         }
       ],
-      "reviewedOn": "2026-12-15"
+      "reviewedOn": "2026-12-15",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      }
     },
     {
       "placeId": "kathmandu",
@@ -299,35 +310,51 @@
         {
           "id": "kathmandu-valley-early-umn-clinics",
           "category": "church",
-          "title": "Early Christian social work in the valley included plans for welfare clinics",
-          "summary": "Yale's guide to United Mission to Nepal records says its 1954 founding followed an invitation that included setting up clinics for women and children in the Kathmandu Valley. This is institutional history, not a list of present-day services.",
-          "prayerFocus": "Pray for health workers and for families who face barriers to care.",
-          "scope": "place",
-          "referenceYear": 1954,
+          "title": "Country context: a Bible school connects study with practical preparation",
+          "summary": "Crown Nepal’s undated academic page describes a Kathmandu School of the Bible programme and theology courses using English and Nepali Bibles. The page does not state a campus location, so this is national institutional context, not a verified Kathmandu course or citywide training census.",
+          "prayerFocus": "Pray for students and church teachers in Kathmandu to develop habits of careful study, humility and clear explanation that strengthen the people they serve.",
+          "scope": "country-context",
           "sources": [
             {
-              "sourceId": "nepal-yale-umn-records",
-              "locator": "PDF p. 8, Historical Note, founding and invitation to establish clinics"
+              "sourceId": "r52-nepal-crown-formation",
+              "locator": "Our Excellence for the Most High; Choose your program; Kathmandu School of the Bible"
             }
           ]
         },
         {
           "id": "kathmandu-wcc-flood-letter-context",
           "category": "church",
-          "title": "Church leaders urged support for communities beyond the capital",
-          "summary": "In its August 2026 letter after flooding in Nepal and the border region, the World Council of Churches called for attention to remote communities where recovery can be difficult. Its appeal was not limited to Kathmandu.",
-          "prayerFocus": "Pray for neighbours farther from major service centres to receive sustained help.",
-          "scope": "country-context",
-          "eventDate": "2026-08-28",
+          "title": "Sign-language learning can widen Christian participation",
+          "summary": "Crown Nepal says its students have an opportunity to learn Nepali Sign Language. The page describes a training opportunity, not a count of qualified interpreters or evidence that all Kathmandu congregations are accessible.",
+          "prayerFocus": "Pray for students learning sign language to listen to Deaf people's experience and help make Christian learning and friendship more inclusive.",
+          "scope": "place",
           "sources": [
             {
-              "sourceId": "nepal-wcc-pastoral-letter-2026",
-              "locator": "Paragraph on isolation and long-term recovery in remote mountain valleys"
+              "sourceId": "r52-nepal-crown-formation",
+              "locator": "Nepali Sign Language Training; One-on-one counseling and discussion"
+            }
+          ]
+        },
+        {
+          "id": "kathmandu-country-context-scripture-formats",
+          "category": "church",
+          "title": "Country context: Scripture beyond standard print",
+          "summary": "Nepal Bible Society links a Nepali Bible, audio Bible and a Nepali Sign Language Bible video channel. These national listings do not show use within Kathmandu or how much sign-language Scripture exists.",
+          "prayerFocus": "Pray for churches in Kathmandu to choose resources with Deaf people and others who use different formats, so that providing material also leads to understanding and belonging.",
+          "scope": "country-context",
+          "sources": [
+            {
+              "sourceId": "r52-nepal-accessible-scripture",
+              "locator": "About Us; Digital Scripture; Bible For the Deaf / Nepali Sign Language Bible (YouTube channel link); Listen to audio Bible"
             }
           ]
         }
       ],
-      "reviewedOn": "2026-12-15"
+      "reviewedOn": "2026-12-15",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      }
     }
   ]
 }

@@ -42,14 +42,6 @@
       "kind": "news"
     },
     {
-      "id": "egypt-christiandaily-191-churches",
-      "title": "Egypt legalizes 191 churches and affiliated buildings",
-      "publisher": "Christian Daily International",
-      "url": "https://www.christiandaily.com/news/egypt-legalizes-191-churches-and-affiliated-buildings",
-      "published": "2026-06-01",
-      "kind": "news"
-    },
-    {
       "id": "egypt-cwr-convert-lawmakers-letter",
       "title": "U.S. lawmakers demand Egypt release Christian convert facing execution for his faith",
       "publisher": "Catholic World Report / EWTN News",
@@ -200,6 +192,84 @@
       "url": "https://www.turkiyetoday.com/nation/turkiye-plans-to-reopen-halki-seminary-as-university-after-more-than-50-years-3222222",
       "published": "2026-06-18",
       "kind": "news"
+    },
+    {
+      "id": "egypt-etsc-formation",
+      "title": "Evangelical Theological Seminary in Cairo",
+      "publisher": "Evangelical Theological Seminary in Cairo",
+      "url": "https://etsc.org/",
+      "published": "2018-06-11",
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://etsc.org/",
+        "basis": "Brief original attributed factual description; no copied expression, translated extracts, Scripture, images or tables reproduced. Copyright remains with publisher; no open licence or endorsement asserted."
+      }
+    },
+    {
+      "id": "egypt-etsc-worship-center",
+      "title": "Martha Roy Center for Worship",
+      "publisher": "Evangelical Theological Seminary in Cairo",
+      "url": "https://etsc.org/mrcw/",
+      "published": "2022-06-30",
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://etsc.org/mrcw/",
+        "basis": "Brief original attributed factual description; no copied expression, translated extracts, Scripture, images or tables reproduced. Copyright remains with publisher; no open licence or endorsement asserted."
+      }
+    },
+    {
+      "id": "egypt-etsc-community-programs",
+      "title": "Church and Society Center: Our Programs",
+      "publisher": "Evangelical Theological Seminary in Cairo",
+      "url": "https://etsc.org/csc-programs/",
+      "published": "2024-06-11",
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://etsc.org/csc-programs/",
+        "basis": "Brief original attributed factual description; no copied expression, translated extracts, Scripture, images or tables reproduced. Copyright remains with publisher; no open licence or endorsement asserted."
+      }
+    },
+    {
+      "id": "turkiye-bible-society-mission",
+      "title": "Hakkımızda",
+      "publisher": "Kitab-ı Mukaddes Şirketi",
+      "url": "https://kitabimukaddes.com/tr/hakkimizda",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://kitabimukaddes.com/tr/hakkimizda",
+        "basis": "Brief original attributed factual description; no copied expression, translated extracts, Scripture, images or tables reproduced. Copyright remains with publisher; no open licence or endorsement asserted."
+      }
+    },
+    {
+      "id": "turkiye-bible-society-catalogue",
+      "title": "Kitab-ı Mukaddes Şirketi: catalogue",
+      "publisher": "Kitab-ı Mukaddes Şirketi",
+      "url": "https://kitabimukaddes.com/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://kitabimukaddes.com/",
+        "basis": "Brief original attributed factual description; no copied expression, translated extracts, Scripture, images or tables reproduced. Copyright remains with publisher; no open licence or endorsement asserted."
+      }
+    },
+    {
+      "id": "turkiye-sat7-turk-programming",
+      "title": "SAT-7 TÜRK",
+      "publisher": "SAT-7",
+      "url": "https://sat7.org/our-channels/channel-overview/sat-7-turk/",
+      "published": "2016-06-21",
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://sat7.org/our-channels/channel-overview/sat-7-turk/",
+        "basis": "Brief original attributed factual description; no copied expression, translated extracts, Scripture, images or tables reproduced. Copyright remains with publisher; no open licence or endorsement asserted."
+      }
     }
   ],
   "profiles": [
@@ -411,36 +481,48 @@
         {
           "id": "egypt-church-1",
           "category": "church",
-          "title": "Protestant (evangelical) churches report about 25% growth over 15 years",
-          "summary": "The president of the Protestant Community of Egypt told Christian Daily International in November 2026 that local evangelical churches have grown from about 1,200 to more than 1,500 in 15 years, across some 19 denominations. He said the government has granted over 56 free plots for churches in new cities, and that a youth leadership programme has trained hundreds of 15- to 20-year-olds, with its first cohort graduating this year. He also acknowledged that local tensions still occur from time to time.",
-          "prayerFocus": "Pray for the growing evangelical congregations and the young leaders being trained, that growth would be matched by deep discipleship and good relations with neighbours.",
+          "title": "Cairo theological formation for local churches",
+          "summary": "The Evangelical Theological Seminary in Cairo describes preparing pastors and leaders for the Evangelical Presbyterian Church in Egypt and for other churches and Christian communities in the Arab world. Its directory lists degree and certificate programs, including theological studies and a Diploma of Arabic Christian Heritage.",
+          "prayerFocus": "For ETSC learners and mentors in Cairo: faithful biblical teaching, mature character and pastoral skills that serve local congregations rather than merely confer qualifications.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2026,
+          "referenceYear": null,
           "sources": [
             {
-              "sourceId": "egypt-christiandaily-zaki-interview",
-              "locator": "Sections 'Second largest church…', 'Part of the Egyptian fabric', 'A growing church investing in the next generation'"
+              "sourceId": "egypt-etsc-formation",
+              "locator": "Our Mission Statement: Egyptian Presbyterian and other Arab-world churches; Degree Programs and Non-Degree Programs > theological studies and Diploma of Arabic Christian Heritage."
             }
           ]
         },
         {
           "id": "egypt-church-2",
           "category": "church",
-          "title": "Church legalization passes 3,800 buildings; Christian family law advances",
-          "summary": "A May 2026 government order legalized 191 more churches and church buildings, bringing the total regularized since the 2016 church-building law to 3,804, a step welcomed by Baptist and other church leaders. USCIRF earlier noted that thousands of applications were still pending and that permits can trigger local hostility. In 2026 a unified personal status (family) law for Egyptian Christians, drafted with the churches, was sent to parliament.",
-          "prayerFocus": "Pray for congregations still awaiting legal status, for peaceful acceptance of new church buildings in local communities, and for a family law that serves Christian families well.",
+          "title": "Arabic worship resources and thoughtful renewal",
+          "summary": "ETSC's 2022 description of its Martha Roy Center for Worship lists hymn, Arabic and English worship, preaching and singing resources for pastors, preachers, musicians and worship leaders. It describes reviving older hymns and renewing worship and preaching; it does not date current participation.",
+          "prayerFocus": "For Cairo worship leaders and the center's partners: Scripture-shaped preaching, intelligible words and music, and renewal that values Egyptian Christian traditions without treating style as the goal.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2026,
+          "referenceYear": null,
           "sources": [
             {
-              "sourceId": "egypt-christiandaily-191-churches",
-              "locator": "Paragraphs 1-5"
-            },
+              "sourceId": "egypt-etsc-worship-center",
+              "locator": "Martha Roy Center for Worship: mission, library/resources, Arabic and English hymn materials and preaching/worship workshops. HTML datePublished 2022-06-30; dateModified 2022-07-05."
+            }
+          ]
+        },
+        {
+          "id": "egypt-church-3",
+          "category": "church",
+          "title": "Preparing churches for community responsibility",
+          "summary": "ETSC's Church and Society Center describes training in community research, local resources and practical development planning, alongside youth formation. Its 2024 program page includes examples dated 2023; it does not verify current delivery in every listed setting.",
+          "prayerFocus": "For churches using this approach: listening before planning, honest assessment of local needs and service that respects neighbors' dignity, including care for the environment.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
             {
-              "sourceId": "egypt-uscirf-2025",
-              "locator": "Key Findings, paragraphs on church permits and al-Kom al-Ahmar violence"
+              "sourceId": "egypt-etsc-community-programs",
+              "locator": "Public Seminars; Local Churches Conferences, five training topics; Youth Training School; Christian social services Diploma. Dated seminar examples: June and September 2023. HTML datePublished 2024-06-11."
             }
           ]
         },
@@ -521,7 +603,11 @@
         "status": "found",
         "note": "Recent reporting: U.S. lawmakers' 19 November 2026 letter on a detained convert's case; November 2026 interview on evangelical church growth."
       },
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-10",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities only; institutional educational aims are not national church outcomes. Some service examples on the source page date to 2023."
+      }
     },
     {
       "placeId": "cairo",
@@ -594,32 +680,48 @@
         {
           "id": "cairo-church-1",
           "category": "church",
-          "title": "A Cairo evangelical church draws about 12,000 worshippers weekly",
-          "summary": "Ed Stetzer, writing in ChurchLeaders, reports that Kasr El Dobara Evangelical Church in central Cairo hosts about 12,000 people across nine weekly services and describes it as the largest congregation in the Arabic-speaking world. It broadcasts across the region, gives a share of its income to mission, and is planting churches among marginalized communities in Upper Egypt.",
-          "prayerFocus": "Pray for Cairo's large evangelical congregations to keep making disciples and to support smaller churches across Egypt and the region.",
+          "title": "Cairo theological formation for local churches",
+          "summary": "The Evangelical Theological Seminary in Cairo describes preparing pastors and leaders for the Evangelical Presbyterian Church in Egypt and for other churches and Christian communities in the Arab world. Its directory lists degree and certificate programs, including theological studies and a Diploma of Arabic Christian Heritage.",
+          "prayerFocus": "For ETSC learners and mentors in Cairo: faithful biblical teaching, mature character and pastoral skills that serve local congregations rather than merely confer qualifications.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2026,
+          "referenceYear": null,
           "sources": [
             {
-              "sourceId": "cairo-churchleaders-kasr-el-dobara",
-              "locator": "Opening paragraphs and section 'The Amazing Story of Kasr El Dobara'"
+              "sourceId": "egypt-etsc-formation",
+              "locator": "Our Mission Statement: Egyptian Presbyterian and other Arab-world churches; Degree Programs and Non-Degree Programs > theological studies and Diploma of Arabic Christian Heritage."
             }
           ]
         },
         {
           "id": "cairo-church-2",
           "category": "church",
-          "title": "Christian ministries serve poor neighbourhoods of Cairo",
-          "summary": "Think and Do, a ministry of the Evangelical Fellowship of Egypt, began in Upper Egypt villages and expanded into poor areas of Cairo, offering support to vulnerable women, micro-loans and vocational training alongside spiritual care. A youth leadership programme run with the fellowship draws students from Cairo among other regions.",
-          "prayerFocus": "Pray for church-based workers serving Cairo's poorer districts and for young Christians being trained as leaders.",
+          "title": "Arabic worship resources and thoughtful renewal",
+          "summary": "ETSC's 2022 description of its Martha Roy Center for Worship lists hymn, Arabic and English worship, preaching and singing resources for pastors, preachers, musicians and worship leaders. It describes reviving older hymns and renewing worship and preaching; it does not date current participation.",
+          "prayerFocus": "For Cairo worship leaders and the center's partners: Scripture-shaped preaching, intelligible words and music, and renewal that values Egyptian Christian traditions without treating style as the goal.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2026,
+          "referenceYear": null,
           "sources": [
             {
-              "sourceId": "egypt-christiandaily-zaki-interview",
-              "locator": "Sections 'Serving the wider community' and 'A growing church investing in the next generation'"
+              "sourceId": "egypt-etsc-worship-center",
+              "locator": "Martha Roy Center for Worship: mission, library/resources, Arabic and English hymn materials and preaching/worship workshops. HTML datePublished 2022-06-30; dateModified 2022-07-05."
+            }
+          ]
+        },
+        {
+          "id": "cairo-church-3",
+          "category": "church",
+          "title": "Preparing churches for community responsibility",
+          "summary": "ETSC's Church and Society Center describes training in community research, local resources and practical development planning, alongside youth formation. Its 2024 program page includes examples dated 2023; it does not verify current delivery in every listed setting.",
+          "prayerFocus": "For churches using this approach: listening before planning, honest assessment of local needs and service that respects neighbors' dignity, including care for the environment.",
+          "scope": "country-context",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "egypt-etsc-community-programs",
+              "locator": "Public Seminars; Local Churches Conferences, five training topics; Youth Training School; Christian social services Diploma. Dated seminar examples: June and September 2023. HTML datePublished 2024-06-11."
             }
           ]
         },
@@ -692,7 +794,11 @@
         "status": "found",
         "note": "Coptic Orthodox Church reports of a church consecration in Old Cairo (22 Oct 2026) and a Coptic Studies conference at St. Mark's Cathedral (8 Oct 2026)."
       },
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-10",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Cairo seminary and worship-center evidence is local; community-service training is not a claim of city-wide program delivery."
+      }
     },
     {
       "placeId": "turkiye",
@@ -875,36 +981,52 @@
         {
           "id": "turkiye-church-1",
           "category": "church",
-          "title": "About 217 Protestant fellowships, many meeting in rented space",
-          "summary": "The Association of Protestant Churches (TeK) counts about 217 Protestant churches and fellowships in 2025, three more than the previous year, mostly in Istanbul, Ankara and Izmir. Of these, 144 have some legal standing through foundations or associations; 115 rent public premises and 32 meet in homes. TeK reports that steep rent rises and inflation put some congregations at risk of closing.",
-          "prayerFocus": "Pray for Türkiye's small Protestant congregations to be sustained financially and to grow in faith and unity.",
+          "title": "Scripture and study resources in several languages",
+          "summary": "Istanbul's Kitab-ı Mukaddes Şirketi gives its mission as translating Scripture and offering it at an affordable price. Its catalogue includes Turkish study resources alongside Armenian, Kurdish and Dari titles; a catalogue listing is not a measure of local demand or national access.",
+          "prayerFocus": "For this publisher and church readers: understandable Scripture, affordable study tools and patient support for learning across language and church traditions.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2025,
+          "referenceYear": null,
           "sources": [
             {
-              "sourceId": "turkiye-tek-2025-report",
-              "locator": "Background, paragraphs 3-6; Summary bullet on rents"
+              "sourceId": "turkiye-bible-society-mission",
+              "locator": "Hakkımızda: mission and Istanbul office; global 2016 language totals omitted."
+            },
+            {
+              "sourceId": "turkiye-bible-society-catalogue",
+              "locator": "Catalogue listings: Turkish theology and New Testament Greek grammar, Kurdish children's Gospel, Armenian titles and Dari New Testament. No inventory quantity or nationwide availability inferred."
             }
           ]
         },
         {
           "id": "turkiye-church-2",
           "category": "church",
-          "title": "Churches train leaders informally amid clergy shortage",
-          "summary": "Protestants still cannot run a seminary within Türkiye's education system, so they raise leaders through apprenticeship within congregations, TeK reports. Since 2019, 178 foreign church workers – about 380 people with families – have been given entry or security codes forcing them to leave, which USCIRF says deepens leadership shortages, especially for Turkish Protestants.",
-          "prayerFocus": "Pray for Turkish pastors and lay leaders carrying more responsibility, and for sound, locally rooted leadership training.",
+          "title": "Turkish-language teaching for families",
+          "summary": "SAT-7's TÜRK channel profile, first published in 2016, describes Turkish-language programs for children, young people and women, alongside live broadcasts and teaching programs for local Christians. It identifies studios in Istanbul; the profile supplies no independently verified measure of audiences.",
+          "prayerFocus": "For Istanbul-based Christian media educators: clear Bible teaching, age-appropriate discipleship and pastoral sensitivity to the questions families actually bring.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2025,
+          "referenceYear": null,
           "sources": [
             {
-              "sourceId": "turkiye-tek-2025-report",
-              "locator": "Summary bullets; section on foreign church workers (coded individuals table 2019-2025)"
-            },
+              "sourceId": "turkiye-sat7-turk-programming",
+              "locator": "SAT-7 TÜRK: Istanbul studios; children, youth and women programming; live Bible teaching. HTML dateModified 2026-08-28. Exclusivity claims, hours and audience estimates omitted."
+            }
+          ]
+        },
+        {
+          "id": "turkiye-church-3",
+          "category": "church",
+          "title": "A Christian voice in Turkish-language media",
+          "summary": "SAT-7's TÜRK profile (first published in 2016) describes the channel as a Christian satellite broadcaster for Turkish speakers, offering teaching that supports local Christians. That is the broadcaster's stated purpose, not evidence of how every church or viewer responds.",
+          "prayerFocus": "For Turkish Christian communicators and church partners: humility, accurate representation of others and respectful witness that treats viewers' questions seriously without exploiting vulnerability.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
             {
-              "sourceId": "turkiye-uscirf-country-brief-2026",
-              "locator": "Section 'Foreign Christian Clergy'"
+              "sourceId": "turkiye-sat7-turk-programming",
+              "locator": "SAT-7 TÜRK: opening paragraphs on communicating Christian faith and teaching programs supporting local Christians; viewer testimony and contact details excluded."
             }
           ]
         },
@@ -981,7 +1103,11 @@
         "status": "found",
         "note": "ECLJ statement to an OSCE session on 14 October 2026; see also Istanbul profile for October-November 2026 Orthodox church events."
       },
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-10",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities only. Public publisher and broadcaster examples do not establish national church participation or audience size."
+      }
     },
     {
       "placeId": "istanbul",
@@ -1077,48 +1203,52 @@
         {
           "id": "istanbul-church-1",
           "category": "church",
-          "title": "Ecumenical Patriarch marks 35 years at the Phanar",
-          "summary": "On 21-22 October 2026 clergy and guests from around the world gathered in Istanbul to mark 35 years since Bartholomew's enthronement as Ecumenical Patriarch, the longest tenure in the see's history. He thanked Istanbul's small Greek Orthodox community for standing with the Patriarchate through calm and turbulent times.",
-          "prayerFocus": "Pray for the Ecumenical Patriarchate and Istanbul's small Greek Orthodox community as they sustain worship and witness in the city.",
+          "title": "Scripture and study resources in several languages",
+          "summary": "Istanbul's Kitab-ı Mukaddes Şirketi gives its mission as translating Scripture and offering it at an affordable price. Its catalogue includes Turkish study resources alongside Armenian, Kurdish and Dari titles; a catalogue listing is not a measure of local demand or national access.",
+          "prayerFocus": "For this publisher and church readers: understandable Scripture, affordable study tools and patient support for learning across language and church traditions.",
           "scope": "place",
-          "eventDate": "2026-10-22",
+          "eventDate": null,
           "referenceYear": null,
           "sources": [
             {
-              "sourceId": "istanbul-archons-patriarch-35-years",
-              "locator": "Photo caption and paragraphs 1-5"
+              "sourceId": "turkiye-bible-society-mission",
+              "locator": "Hakkımızda: mission and Istanbul office; global 2016 language totals omitted."
+            },
+            {
+              "sourceId": "turkiye-bible-society-catalogue",
+              "locator": "Catalogue listings: Turkish theology and New Testament Greek grammar, Kurdish children's Gospel, Armenian titles and Dari New Testament. No inventory quantity or nationwide availability inferred."
             }
           ]
         },
         {
           "id": "istanbul-church-2",
           "category": "church",
-          "title": "Syriac Orthodox opened the Republic's first newly built church",
-          "summary": "In October 2023 the Syriac Orthodox Church of Mor Ephrem opened in Istanbul, reported as the first Christian place of worship built since the Republic's founding in 1923. Community leaders said about 20,000 Syriac Orthodox live in the city and previously had only one church, often borrowing other communities' buildings.",
-          "prayerFocus": "Pray for Istanbul's Syriac Orthodox families and for their congregations to flourish in their new church home.",
+          "title": "Turkish-language teaching for families",
+          "summary": "SAT-7's TÜRK channel profile, first published in 2016, describes Turkish-language programs for children, young people and women, alongside live broadcasts and teaching programs for local Christians. It identifies studios in Istanbul; the profile supplies no independently verified measure of audiences.",
+          "prayerFocus": "For Istanbul-based Christian media educators: clear Bible teaching, age-appropriate discipleship and pastoral sensitivity to the questions families actually bring.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2023,
+          "referenceYear": null,
           "sources": [
             {
-              "sourceId": "istanbul-vaticannews-mor-ephrem",
-              "locator": "Paragraphs 1-6"
+              "sourceId": "turkiye-sat7-turk-programming",
+              "locator": "SAT-7 TÜRK: Istanbul studios; children, youth and women programming; live Bible teaching. HTML dateModified 2026-08-28. Exclusivity claims, hours and audience estimates omitted."
             }
           ]
         },
         {
           "id": "istanbul-church-3",
           "category": "church",
-          "title": "Istanbul is a hub for Türkiye's Protestant fellowships",
-          "summary": "Most of Türkiye's roughly 217 Protestant fellowships are in Istanbul, Ankara and Izmir, according to TeK. Its 2025 report records threatening phone calls to churches in several cities including Istanbul, and an official audit of a church association in Istanbul that disrupted its meetings.",
-          "prayerFocus": "Pray for Istanbul's Protestant congregations to be secure, to keep meeting freely, and to grow in witness across the city.",
+          "title": "A Christian voice in Turkish-language media",
+          "summary": "SAT-7's TÜRK profile (first published in 2016) describes the channel as a Christian satellite broadcaster for Turkish speakers, offering teaching that supports local Christians. That is the broadcaster's stated purpose, not evidence of how every church or viewer responds.",
+          "prayerFocus": "For Turkish Christian communicators and church partners: humility, accurate representation of others and respectful witness that treats viewers' questions seriously without exploiting vulnerability.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2025,
+          "referenceYear": null,
           "sources": [
             {
-              "sourceId": "turkiye-tek-2025-report",
-              "locator": "Background paragraph 3; Hate crimes section (threat calls); section on interference with worship (Beylikdüzü)"
+              "sourceId": "turkiye-sat7-turk-programming",
+              "locator": "SAT-7 TÜRK: opening paragraphs on communicating Christian faith and teaching programs supporting local Christians; viewer testimony and contact details excluded."
             }
           ]
         },
@@ -1195,7 +1325,11 @@
         "status": "found",
         "note": "Ecumenical Patriarch's 35th anniversary events (21-22 Oct 2026) and St Andrew's Day gathering (30 Nov 2026)."
       },
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-10",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Istanbul-based institutional examples are local; their catalogues and broadcasts do not establish city-wide language needs or reach."
+      }
     }
   ],
   "coverage": "Egypt has no official religion statistics; Christian share is given as attributed competing estimates (Pew 4.8% for 2020; Open Doors 8.7%; State Department/USCIRF about 10%), plus a Coptic Orthodox leader's 15 million and a Protestant leader's 2-3 million estimate. Türkiye figures are tiny and community-sourced (Pew 0.14%, Open Doors 0.3%; Protestants/evangelicals 7,000-10,000; Catholic and Orthodox counts via the State Department 2023 report, the latest available). Evangelical (as distinct from Protestant), Pentecostal/charismatic and Egyptian Catholic figures were unavailable. Neither Cairo nor Istanbul has defensible city-level Christian or Protestant figures; only a Syriac Orthodox community estimate for Istanbul was found."

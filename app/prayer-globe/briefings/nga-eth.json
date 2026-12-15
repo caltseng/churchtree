@@ -50,14 +50,6 @@
       "kind": "news"
     },
     {
-      "id": "nigeria-punch-bsn-2026",
-      "title": "Nigeria must embrace tech to achieve credible election â€“ BSN CEO (interview on the Bible Society of Nigeria at 60)",
-      "publisher": "The Punch",
-      "url": "https://punchng.com/nigeria-must-embrace-tech-to-achieve-credible-election-bsn-ceo/",
-      "published": "2026-02-19",
-      "kind": "news"
-    },
-    {
       "id": "nigeria-unesco-sukur",
       "title": "Sukur Cultural Landscape",
       "publisher": "UNESCO World Heritage Centre",
@@ -72,14 +64,6 @@
       "url": "https://www.britannica.com/place/Lagos-Nigeria",
       "published": "2026-12-05",
       "kind": "reference"
-    },
-    {
-      "id": "lagos-rccg-2026",
-      "title": "The Redeemed Christian Church of God â€“ official website (Holy Ghost Congress 2026; Let's Go A Fishing 2026)",
-      "publisher": "The Redeemed Christian Church of God",
-      "url": "https://www.rccg.org/",
-      "published": "2026-11",
-      "kind": "church-or-ministry"
     },
     {
       "id": "lagos-guardian-fountain-2026",
@@ -154,14 +138,6 @@
       "kind": "church-or-ministry"
     },
     {
-      "id": "addis-vaticannews-paxromana-2026",
-      "title": "Catholic Student Leaders Gathered in Addis Ababa commit to work together to Reimagine Youth Leadership and Synodality in Africa",
-      "publisher": "Vatican News",
-      "url": "https://www.vaticannews.va/en/africa/news/2026-11/catholic-students-leaders-addis-ababa-pax-romana.html",
-      "published": "2026-11-06",
-      "kind": "news"
-    },
-    {
       "id": "addis-borkena-demolition-2026",
       "title": "Addis Ababa Demolition Wave Displaces Historic Hubs",
       "publisher": "Borkena",
@@ -176,6 +152,71 @@
       "url": "https://au.int/en/overview",
       "published": null,
       "kind": "reference"
+    },
+    {
+      "id": "nigeria-bsn-deaf-scripture",
+      "title": "BSN, helping the Deaf to hear",
+      "publisher": "Bible Society of Nigeria",
+      "url": "https://www.biblesociety-nigeria.org/bsn-helping-the-deaf-to-hear/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://www.biblesociety-nigeria.org/bsn-helping-the-deaf-to-hear/",
+        "basis": "Brief original attributed factual description; no copied expression, translated extracts, Scripture, images or tables reproduced. Copyright remains with publisher; no open licence or endorsement asserted."
+      }
+    },
+    {
+      "id": "lagos-wats-formation",
+      "title": "About: West Africa Theological Seminary",
+      "publisher": "West Africa Theological Seminary",
+      "url": "https://wats.edu.ng/about-us/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://wats.edu.ng/about-us/",
+        "basis": "Brief original attributed factual description; no copied expression, translated extracts, Scripture, images or tables reproduced. Copyright remains with publisher; no open licence or endorsement asserted."
+      }
+    },
+    {
+      "id": "nigeria-bsn-relief-2026",
+      "title": "BSN Donates Bibles, Food Items Worth Over ₦50.3m to IDPs, Others",
+      "publisher": "Bible Society of Nigeria",
+      "url": "https://www.biblesociety-nigeria.org/bsn-donates-bibles-food-items-worth-over-%e2%82%a650-3m-to-idps-others/",
+      "published": "2026-10-23",
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://www.biblesociety-nigeria.org/bsn-donates-bibles-food-items-worth-over-%e2%82%a650-3m-to-idps-others/",
+        "basis": "Brief original attributed factual description; no copied expression, translated extracts, Scripture, images or tables reproduced. Copyright remains with publisher; no open licence or endorsement asserted."
+      }
+    },
+    {
+      "id": "ethiopia-egst-programmes",
+      "title": "Ethiopian Graduate School of Theology: Programmes",
+      "publisher": "Ethiopian Graduate School of Theology",
+      "url": "https://egst.edu.et/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://egst.edu.et/",
+        "basis": "Brief original attributed factual description; no copied expression, translated extracts, Scripture, images or tables reproduced. Copyright remains with publisher; no open licence or endorsement asserted."
+      }
+    },
+    {
+      "id": "ethiopia-egst-reconciliation-2026",
+      "title": "EGST Hosted Peace and Reconciliation Seminar",
+      "publisher": "Ethiopian Graduate School of Theology",
+      "url": "https://egst.edu.et/egst-hosted-peace-and-reconciliation-seminar/",
+      "published": "2026-06-30",
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://egst.edu.et/egst-hosted-peace-and-reconciliation-seminar/",
+        "basis": "Brief original attributed factual description; no copied expression, translated extracts, Scripture, images or tables reproduced. Copyright remains with publisher; no open licence or endorsement asserted."
+      }
     }
   ],
   "profiles": [
@@ -427,36 +468,48 @@
         {
           "id": "nigeria-church-1",
           "category": "church",
-          "title": "A large, diverse church with strong Pentecostal growth",
-          "summary": "CAN estimates cited by the State Department put Pentecostals at roughly 30% of Nigerian Christians, mainline Protestants at 25-30%, evangelical bodies such as ECWA at about 10% and African-instituted Aladura churches at 5-10%; Pew estimated Catholics at about a quarter. Pew's 2006 survey found renewalists made up about six in ten Protestants.",
-          "prayerFocus": "Pray for unity, sound teaching and mature discipleship across Nigeria's many church traditions.",
+          "title": "Deaf-led Scripture translation",
+          "summary": "The Bible Society of Nigeria describes Deaf translators preparing Nigerian Sign Language Scripture with partner organizations. Its undated account distinguishes Bible-story releases from the longer work of translating biblical books; a complete Bible is not claimed here.",
+          "prayerFocus": "For Deaf translators, consultants and church teachers: accurate signed communication, patient checking and congregations where Deaf people can teach and lead as well as receive.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2023,
+          "referenceYear": null,
           "sources": [
             {
-              "sourceId": "nigeria-irf-2023",
-              "locator": "Section I. Religious Demography, Pew and CAN denominational estimates"
-            },
-            {
-              "sourceId": "nigeria-pew-spirit-power-2006",
-              "locator": "Overview, renewalists six-in-ten Protestants"
+              "sourceId": "nigeria-bsn-deaf-scripture",
+              "locator": "The Journey So Far: Deaf translator training, chronological Bible stories, and subsequent full-Bible translation phase; A Call to Partnership: multi-year undertaking."
             }
           ]
         },
         {
           "id": "nigeria-church-2",
           "category": "church",
-          "title": "Scripture in Nigerian languages",
-          "summary": "The Bible Society of Nigeria said in February 2026 that full Bibles exist in 27 Nigerian languages, New Testaments in more than 60 and portions in over 100, with about 10-11 translations under way. It also reported sign-language and Braille Scripture, and trauma-healing and relief programmes for displaced people.",
-          "prayerFocus": "Pray for translators working on the remaining languages and for Scripture to reach deaf, blind and displaced Nigerians.",
+          "title": "Lagos seminary links learning and holy living",
+          "summary": "West Africa Theological Seminary describes its Lagos-based, nondenominational training as combining academic work with spiritual formation. Its stated values include discipleship accountability, caring community and respect across church backgrounds.",
+          "prayerFocus": "For WATS students and mentors in Lagos: theological depth, accountable lives and pastoral habits that build trustworthy congregations rather than personal prestige.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "lagos-wats-formation",
+              "locator": "About, relocation to Lagos; Mission; Core Values > Community, Diversity and Spiritual Formation. Undated institutional account; headcounts and superlatives omitted."
+            }
+          ]
+        },
+        {
+          "id": "nigeria-church-3",
+          "category": "church",
+          "title": "Scripture ministry with practical relief",
+          "summary": "In October 2026 the Bible Society reported food, school supplies and Bibles distributed in several states, including Lagos. Its account says the Macedonian Call initiative includes people from different religious and ethnic backgrounds.",
+          "prayerFocus": "For BSN's relief partners in Lagos and elsewhere: fair distribution, sustained attention to displaced and economically vulnerable neighbors, and compassion unconditioned on religious response.",
           "scope": "place",
           "eventDate": null,
           "referenceYear": 2026,
           "sources": [
             {
-              "sourceId": "nigeria-punch-bsn-2026",
-              "locator": "Answer to first question (translation milestones, sign language, Braille, IDP and trauma-healing programmes)"
+              "sourceId": "nigeria-bsn-relief-2026",
+              "locator": "Opening paragraphs, Lagos paragraph, distribution arrangement, and paragraph stating beneficiaries come from different religious and ethnic backgrounds."
             }
           ]
         },
@@ -537,7 +590,11 @@
         "status": "found",
         "note": "Reuters (6 Dec 2026) on Plateau attacks and The Guardian Nigeria (15 Nov 2026) on the papal nuncio's remarks, both inside the window."
       },
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-10",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities only; population and news retain their stated dates. Ministry accounts are attributed and do not establish national church trends."
+      }
     },
     {
       "placeId": "lagos",
@@ -621,36 +678,48 @@
         {
           "id": "lagos-church-1",
           "category": "church",
-          "title": "Christian-majority city and home of major church movements",
-          "summary": "The State Department notes Christianity is dominant in the South West, including Lagos, alongside significant Muslim communities. The Redeemed Christian Church of God, which reports more than 50,000 parishes worldwide, is holding its Holy Ghost Congress from 7 to 12 December 2026 at Redemption City on the Lagos-Ibadan Expressway, just outside Lagos State in Ogun State.",
-          "prayerFocus": "Pray that large gatherings and megachurches produce lasting discipleship and practical love in Lagos neighbourhoods.",
-          "scope": "place",
+          "title": "Deaf-led Scripture translation",
+          "summary": "The Bible Society of Nigeria describes Deaf translators preparing Nigerian Sign Language Scripture with partner organizations. Its undated account distinguishes Bible-story releases from the longer work of translating biblical books; a complete Bible is not claimed here.",
+          "prayerFocus": "For Deaf translators, consultants and church teachers: accurate signed communication, patient checking and congregations where Deaf people can teach and lead as well as receive.",
+          "scope": "country-context",
           "eventDate": null,
-          "referenceYear": 2026,
+          "referenceYear": null,
           "sources": [
             {
-              "sourceId": "nigeria-irf-2023",
-              "locator": "Section I. Religious Demography, South West/Lagos sentence"
-            },
-            {
-              "sourceId": "lagos-rccg-2026",
-              "locator": "'Two gatherings this December' and 'Holy Ghost Congress 2026' programme; membership statistics banner"
+              "sourceId": "nigeria-bsn-deaf-scripture",
+              "locator": "The Journey So Far: Deaf translator training, chronological Bible stories, and subsequent full-Bible translation phase; A Call to Partnership: multi-year undertaking."
             }
           ]
         },
         {
           "id": "lagos-church-2",
           "category": "church",
-          "title": "Christmas-week evangelism outreach announced",
-          "summary": "RCCG has announced a 22-27 December 2026 evangelism outreach, 'Let's Go A Fishing', to involve all its parishes, areas and regions. The church describes its aim as planting congregations within five minutes of every home.",
-          "prayerFocus": "Pray for respectful, compassionate witness by Lagos congregations and for new believers to be welcomed and taught.",
+          "title": "Lagos seminary links learning and holy living",
+          "summary": "West Africa Theological Seminary describes its Lagos-based, nondenominational training as combining academic work with spiritual formation. Its stated values include discipleship accountability, caring community and respect across church backgrounds.",
+          "prayerFocus": "For WATS students and mentors in Lagos: theological depth, accountable lives and pastoral habits that build trustworthy congregations rather than personal prestige.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "lagos-wats-formation",
+              "locator": "About, relocation to Lagos; Mission; Core Values > Community, Diversity and Spiritual Formation. Undated institutional account; headcounts and superlatives omitted."
+            }
+          ]
+        },
+        {
+          "id": "lagos-church-3",
+          "category": "church",
+          "title": "Scripture ministry with practical relief",
+          "summary": "In October 2026 the Bible Society reported food, school supplies and Bibles distributed in several states, including Lagos. Its account says the Macedonian Call initiative includes people from different religious and ethnic backgrounds.",
+          "prayerFocus": "For BSN's relief partners in Lagos and elsewhere: fair distribution, sustained attention to displaced and economically vulnerable neighbors, and compassion unconditioned on religious response.",
           "scope": "place",
           "eventDate": null,
           "referenceYear": 2026,
           "sources": [
             {
-              "sourceId": "lagos-rccg-2026",
-              "locator": "'Let's Go A Fishing' programme box; 'Who we are' section"
+              "sourceId": "nigeria-bsn-relief-2026",
+              "locator": "Opening paragraphs, Lagos paragraph, distribution arrangement, and paragraph stating beneficiaries come from different religious and ethnic backgrounds."
             }
           ]
         },
@@ -711,7 +780,11 @@
         "status": "found",
         "note": "The Guardian Nigeria (22 Nov 2026) on the Fountain of Life dispute; Channels Television (23 Oct 2026) on a building collapse; RCCG announcements of December 2026 events."
       },
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-10",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Lagos seminary and relief evidence is local; Nigerian Sign Language translation is labelled country context."
+      }
     },
     {
       "placeId": "ethiopia",
@@ -946,40 +1019,48 @@
         {
           "id": "ethiopia-church-1",
           "category": "church",
-          "title": "Rapid growth of Protestant (P'ent'ay) churches",
-          "summary": "Protestants were 18.6% of Ethiopians in the 2007 census; the 2016 DHS, which measures a different group (women aged 15-49), found 23.4%. The Ethiopian Evangelical Church Mekane Yesus alone reports about 11 million members and combines evangelism with development work across some 40 synods.",
-          "prayerFocus": "Pray for leaders, theological training and deep discipleship to keep pace with church growth.",
+          "title": "Biblical study alongside leadership and development",
+          "summary": "The Addis Ababa-based Ethiopian Graduate School of Theology lists biblical and theological studies, leadership, development, and peace-related programs. The undated directory describes educational options, not the level of training in Ethiopia's churches.",
+          "prayerFocus": "For EGST students and faculty: careful Scripture interpretation, servant leadership and the ability to connect learning with the needs of the congregations and communities they serve.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2016,
+          "referenceYear": null,
           "sources": [
             {
-              "sourceId": "ethiopia-census-2007-summary",
-              "locator": "Table 2.3"
-            },
-            {
-              "sourceId": "ethiopia-dhs-2016",
-              "locator": "Table 3.1"
-            },
-            {
-              "sourceId": "addis-ircaa-eecmy",
-              "locator": "'About EECMY', paragraph 2"
+              "sourceId": "ethiopia-egst-programmes",
+              "locator": "Programmes: PGD, MABTS, MADevS, MAPSD, MALM and MTh; Studying at EGST and location in institutional footer."
             }
           ]
         },
         {
           "id": "ethiopia-church-2",
           "category": "church",
-          "title": "Orthodox Church came through a 2023 split",
-          "summary": "In January 2023 a group broke from the Ethiopian Orthodox Tewahedo Church to form a separate Oromia synod; disputes over church property followed, including a deadly police shooting at a church in Shashemene. The State Department reports that a settlement was negotiated in February 2023.",
-          "prayerFocus": "Pray for unity, reconciliation and faithful pastoral care in the Orthodox Church across language and ethnic lines.",
+          "title": "Church formation across traditions",
+          "summary": "EGST's published core values connect rigorous study of Scripture with contextual education, cooperation among Ethiopian churches and learning across Christian traditions. These are the school's commitments, not a claim that interchurch divisions have been resolved.",
+          "prayerFocus": "For EGST's interchurch learning community: teachability, faithful Bible teaching and relationships that carry cooperation from the classroom into church life.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2023,
+          "referenceYear": null,
           "sources": [
             {
-              "sourceId": "ethiopia-irf-2023",
-              "locator": "Executive Summary, paragraph 2"
+              "sourceId": "ethiopia-egst-reconciliation-2026",
+              "locator": "Core Values > Authority of the Bible, Contextual Education, Cooperation and Partnership, Unity in Diversity and Ecumenical relationships. Core-values text is undated."
+            }
+          ]
+        },
+        {
+          "id": "ethiopia-church-3",
+          "category": "church",
+          "title": "Training for reconciliation and public service",
+          "summary": "EGST reports that its 26 June 2026 peace seminar brought churches, educators and civil-society partners together around damaged relationships, trauma and community division. Its recommendations included dialogue, mediation and further peacebuilding training.",
+          "prayerFocus": "For church leaders applying this learning: patient listening, truthful acknowledgement of harm and practical cooperation in restoring trust without forcing quick reconciliation.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": 2026,
+          "sources": [
+            {
+              "sourceId": "ethiopia-egst-reconciliation-2026",
+              "locator": "Article paragraphs 1–3: event date, participant sectors, trauma/social trust and recommendations; no participant total republished."
             }
           ]
         },
@@ -1040,7 +1121,11 @@
         "status": "found",
         "note": "AP (27 Oct 2026) on the Arsi Zone killings reported by the Orthodox Holy Synod; the same report covers the September 2026 armed alliance."
       },
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-10",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities only. Named seminary work is not national church coverage; current Bible Society evidence remained inaccessible."
+      }
     },
     {
       "placeId": "addis-ababa",
@@ -1225,32 +1310,48 @@
         {
           "id": "addis-church-1",
           "category": "church",
-          "title": "Mekane Yesus synods active across the capital",
-          "summary": "The Ethiopian Evangelical Church Mekane Yesus, named after its first Addis Ababa congregation, runs two synods in the city with 84 congregations and preaching stations and over 750,000 members including surrounding areas. They report 55 development projects in livelihoods, health, education and humanitarian response.",
-          "prayerFocus": "Pray for urban congregations to grow in discipleship and to serve the poor and displaced in the city.",
+          "title": "Biblical study alongside leadership and development",
+          "summary": "The Addis Ababa-based Ethiopian Graduate School of Theology lists biblical and theological studies, leadership, development, and peace-related programs. The undated directory describes educational options, not the level of training in Ethiopia's churches.",
+          "prayerFocus": "For EGST students and faculty: careful Scripture interpretation, servant leadership and the ability to connect learning with the needs of the congregations and communities they serve.",
           "scope": "place",
           "eventDate": null,
           "referenceYear": null,
           "sources": [
             {
-              "sourceId": "addis-ircaa-eecmy",
-              "locator": "'About EECMY', paragraphs 2-6"
+              "sourceId": "ethiopia-egst-programmes",
+              "locator": "Programmes: PGD, MABTS, MADevS, MAPSD, MALM and MTh; Studying at EGST and location in institutional footer."
             }
           ]
         },
         {
           "id": "addis-church-2",
           "category": "church",
-          "title": "Catholic student leaders from 25 countries meet in the capital",
-          "summary": "The Pan-African Assembly of the International Movement of Catholic Students (Pax Romana) met in Addis Ababa from 24 to 31 October 2026, with about 75 delegates from more than 25 countries. Speakers urged students toward ethical leadership and peace-building on university campuses.",
-          "prayerFocus": "Pray for Christian students and university chaplains in Addis Ababa to be faithful witnesses and peacemakers.",
+          "title": "Church formation across traditions",
+          "summary": "EGST's published core values connect rigorous study of Scripture with contextual education, cooperation among Ethiopian churches and learning across Christian traditions. These are the school's commitments, not a claim that interchurch divisions have been resolved.",
+          "prayerFocus": "For EGST's interchurch learning community: teachability, faithful Bible teaching and relationships that carry cooperation from the classroom into church life.",
           "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "ethiopia-egst-reconciliation-2026",
+              "locator": "Core Values > Authority of the Bible, Contextual Education, Cooperation and Partnership, Unity in Diversity and Ecumenical relationships. Core-values text is undated."
+            }
+          ]
+        },
+        {
+          "id": "addis-ababa-church-3",
+          "category": "church",
+          "title": "Training for reconciliation and public service",
+          "summary": "EGST reports that its 26 June 2026 peace seminar brought churches, educators and civil-society partners together around damaged relationships, trauma and community division. Its recommendations included dialogue, mediation and further peacebuilding training.",
+          "prayerFocus": "For church leaders applying this learning: patient listening, truthful acknowledgement of harm and practical cooperation in restoring trust without forcing quick reconciliation.",
+          "scope": "country-context",
           "eventDate": null,
           "referenceYear": 2026,
           "sources": [
             {
-              "sourceId": "addis-vaticannews-paxromana-2026",
-              "locator": "paragraphs 1-2"
+              "sourceId": "ethiopia-egst-reconciliation-2026",
+              "locator": "Article paragraphs 1–3: event date, participant sectors, trauma/social trust and recommendations; no participant total republished."
             }
           ]
         },
@@ -1291,7 +1392,11 @@
         "status": "found",
         "note": "Borkena (15 Sep 2026) on demolitions; Vatican News (6 Nov 2026) on the Catholic students' assembly held 24-31 Oct 2026."
       },
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-10",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Addis Ababa theological education is local evidence; the reconciliation seminar's national context does not imply city-wide participation."
+      }
     }
   ],
   "coverage": "Nigeria has no census religion data: the Christian share is given as Pew's 2015 estimate (48.1%, via the State Department) and a derived NDHS 2024 figure for women 15-49 (41.9%); Pentecostal and 'evangelical' (denominational family) figures are CAN estimates of shares of Christians only, and no born-again or population-level Protestant figure was found. Ethiopia's figures come from the 2007 census (Orthodox 43.5%, Protestant 18.6%, Catholic 0.7%) and EDHS 2016 (women 15-49); evangelical and Pentecostal are unavailable as separate measures because the census merges them into 'Protestant'. Addis Ababa figures are derived from 2007 census Table 3.4; Lagos has no defensible city-level religion statistics. Ethiopian census data are nearly two decades old."

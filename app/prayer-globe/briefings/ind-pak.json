@@ -114,14 +114,6 @@
       "kind": "church-or-ministry"
     },
     {
-      "id": "pakistan-csif-bible-society-2026",
-      "title": "Pakistan Bible Society: history, languages and work today",
-      "publisher": "Christian Startup and Innovation Forum (CSIF) Pakistan",
-      "url": "https://csifpakistan.org/blog/bible-societies-in-pakistan/",
-      "published": "2026-11-28",
-      "kind": "church-or-ministry"
-    },
-    {
       "id": "pakistan-cwr-supreme-court-blasphemy-2026",
       "title": "Pakistan's Supreme Court upholds Christian's death sentence for blasphemy",
       "publisher": "Catholic World Report (EWTN News)",
@@ -208,6 +200,71 @@
       "url": "https://www.dawn.com/news/1997309",
       "published": "2026-05-04",
       "kind": "news"
+    },
+    {
+      "id": "india-bsi-accessible-scripture",
+      "title": "A Bible for All",
+      "publisher": "Bible Society of India",
+      "url": "https://www.bsind.org/a-bible-for-all/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://www.bsind.org/a-bible-for-all/",
+        "basis": "Brief original attributed factual description; no copied expression, translated extracts, Scripture, images or tables reproduced. Copyright remains with publisher; no open licence or endorsement asserted."
+      }
+    },
+    {
+      "id": "india-efi-theological-commission",
+      "title": "EFI Theological Commission",
+      "publisher": "Evangelical Fellowship of India",
+      "url": "https://efionline.org/what-we-do/commissions/theological-commission/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://efionline.org/what-we-do/commissions/theological-commission/",
+        "basis": "Brief original attributed factual description; no copied expression, translated extracts, Scripture, images or tables reproduced. Copyright remains with publisher; no open licence or endorsement asserted."
+      }
+    },
+    {
+      "id": "india-efi-relief-ministry",
+      "title": "Relief: EFICOR",
+      "publisher": "Evangelical Fellowship of India",
+      "url": "https://efionline.org/what-we-do/relief/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://efionline.org/what-we-do/relief/",
+        "basis": "Brief original attributed factual description; no copied expression, translated extracts, Scripture, images or tables reproduced. Copyright remains with publisher; no open licence or endorsement asserted."
+      }
+    },
+    {
+      "id": "pakistan-pbs-mission",
+      "title": "Pakistan Bible Society: services for the church",
+      "publisher": "Pakistan Bible Society",
+      "url": "https://pbs.org.pk/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://pbs.org.pk/",
+        "basis": "Brief original attributed factual description; no copied expression, translated extracts, Scripture, images or tables reproduced. Copyright remains with publisher; no open licence or endorsement asserted."
+      }
+    },
+    {
+      "id": "pakistan-pbcs-formation",
+      "title": "Pakistan Bible Correspondence School",
+      "publisher": "Pakistan Bible Correspondence School",
+      "url": "https://pbcspk.org/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://pbcspk.org/",
+        "basis": "Brief original attributed factual description; no copied expression, translated extracts, Scripture, images or tables reproduced. Copyright remains with publisher; no open licence or endorsement asserted."
+      }
     }
   ],
   "profiles": [
@@ -390,32 +447,52 @@
         {
           "id": "india-church-1",
           "category": "church",
-          "title": "Indian Christians report high levels of prayer and Bible engagement",
-          "summary": "Pew Research Center's 2019â€“20 survey found that 77% of Indian Christian adults pray daily, 55% attend church weekly, 78% read or listen to the Bible at least weekly and 89% give to a church. Fewer affirmed some core teachings, such as belief in Judgment Day (49%) or miracles (48%), and 54% said they believe in karma.",
-          "prayerFocus": "Pray that strong habits of prayer and Scripture reading in Indian churches would deepen into confident, biblically grounded faith.",
+          "title": "Scripture in Braille and audio",
+          "summary": "In its undated account, the Bible Society of India describes Braille editions in Indian languages and digital audio for people who do not read Braille. Access involves format as well as translation.",
+          "prayerFocus": "For Indian-language Braille and audio users: accessible church teaching, patient reading companions and opportunities to contribute to congregational life.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2020,
+          "referenceYear": null,
           "sources": [
             {
-              "sourceId": "india-pew-christians-2021",
-              "locator": "Finding 3: beliefs and practices of Indian Christians"
+              "sourceId": "india-bsi-accessible-scripture",
+              "locator": "A Bible for All: 'Braille Bibles – Making the Bible Accessible', sentences on Indian-language Braille and digital audio."
             }
           ]
         },
         {
           "id": "india-church-2",
           "category": "church",
-          "title": "A diverse church rooted among Dalit and tribal communities",
-          "summary": "No single denomination holds a majority among Indian Christians: Pew found 37% Catholic, 13% Baptist and 7% each Church of North India and Church of South India. About half of Christians live in the South, and in Pew's survey 33% of Christians identified as Scheduled Caste and 24% as Scheduled Tribe; most converts to Christianity reported lower-caste and poor backgrounds.",
-          "prayerFocus": "Pray for unity among India's many church traditions and for congregations serving poor Dalit and Adivasi families with dignity.",
+          "title": "Local theological reflection",
+          "summary": "The Evangelical Fellowship of India's undated commission page describes consultations that develop evangelical responses to theological questions facing Indian churches. This is one network's work, not a description of every tradition.",
+          "prayerFocus": "For EFI's theological consultations: careful use of Scripture, teachable leaders and teaching that addresses Indian congregations' actual questions without belittling neighbors.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2020,
+          "referenceYear": null,
           "sources": [
             {
-              "sourceId": "india-pew-christians-2021",
-              "locator": "Introduction; Finding 1 (converts); Finding 2 (denominations); caste finding"
+              "sourceId": "india-efi-theological-commission",
+              "locator": "What We Do > EFI Theological Commission: sole descriptive paragraph on consultations and theological issues."
+            }
+          ]
+        },
+        {
+          "id": "india-church-3",
+          "category": "church",
+          "title": "Faith expressed through practical care",
+          "summary": "EFI's undated relief page describes EFICOR's work in relief, rehabilitation, development, adult literacy and training. The Bible Society of India also describes Scripture selections for sick people and caregivers in Christian hospitals.",
+          "prayerFocus": "For Christian relief workers, patients and caregivers: compassionate service, responsible partnerships and words of hope that respect people's dignity and freedom.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "india-efi-relief-ministry",
+              "locator": "What We Do > EFICOR, first paragraph: relief, rehabilitation, development, adult literacy and training."
+            },
+            {
+              "sourceId": "india-bsi-accessible-scripture",
+              "locator": "Braille Bibles – Making the Bible Accessible: final sentence on Scripture selections for sick people and caregivers in Christian hospitals."
             }
           ]
         },
@@ -476,7 +553,11 @@
         "status": "found",
         "note": "Human Rights Watch release dated 2026-12-09 covering events through December 2026."
       },
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-10",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities only; population and news retain their stated dates. Undated ministry descriptions are not a national church survey."
+      }
     },
     {
       "placeId": "delhi",
@@ -606,32 +687,52 @@
         {
           "id": "delhi-church-1",
           "category": "church",
-          "title": "Week-long ecumenical carol programme opens at Sacred Heart Cathedral",
-          "summary": "The Archdiocese of Delhi's Ecumenical Commission opened a week-long carol-singing programme on 5 December 2026 at Sacred Heart Cathedral. Catholic, Salvation Army and other church and ministry groups performed, with organisers describing it as a way to build cooperation across denominations.",
-          "prayerFocus": "Pray that cooperation among Delhi's churches would grow beyond Christmas into shared witness and service in the city.",
-          "scope": "place",
-          "eventDate": "2026-12-05",
+          "title": "Scripture in Braille and audio",
+          "summary": "In its undated account, the Bible Society of India describes Braille editions in Indian languages and digital audio for people who do not read Braille. Access involves format as well as translation.",
+          "prayerFocus": "For Indian-language Braille and audio users: accessible church teaching, patient reading companions and opportunities to contribute to congregational life.",
+          "scope": "country-context",
+          "eventDate": null,
           "referenceYear": null,
           "sources": [
             {
-              "sourceId": "delhi-mattersindia-carols-2026",
-              "locator": "Paragraphs 1-5"
+              "sourceId": "india-bsi-accessible-scripture",
+              "locator": "A Bible for All: 'Braille Bibles – Making the Bible Accessible', sentences on Indian-language Braille and digital audio."
             }
           ]
         },
         {
           "id": "delhi-church-2",
           "category": "church",
-          "title": "Migrant congregations from the Northeast add to Delhi's church life",
-          "summary": "Delhi has numerous congregations formed by migrants from India's northeastern states, worshipping in their own languages. A Baptist congregation of this kind held its Advent service on 6 December 2026, with a visiting pastor from a Manipur Lutheran congregation in Delhi preaching, followed by hymn-singing and a shared meal.",
-          "prayerFocus": "Pray for migrant churches in Delhi as they care for families far from home and reach out to their neighbours in the capital.",
-          "scope": "place",
-          "eventDate": "2026-12-06",
+          "title": "Local theological reflection",
+          "summary": "The Evangelical Fellowship of India's undated commission page describes consultations that develop evangelical responses to theological questions facing Indian churches. This is one network's work, not a description of every tradition.",
+          "prayerFocus": "For EFI's theological consultations: careful use of Scripture, teachable leaders and teaching that addresses Indian congregations' actual questions without belittling neighbors.",
+          "scope": "country-context",
+          "eventDate": null,
           "referenceYear": null,
           "sources": [
             {
-              "sourceId": "delhi-khalvontawi-tbc-advent-2026",
-              "locator": "Opening paragraph and message summary"
+              "sourceId": "india-efi-theological-commission",
+              "locator": "What We Do > EFI Theological Commission: sole descriptive paragraph on consultations and theological issues."
+            }
+          ]
+        },
+        {
+          "id": "delhi-church-3",
+          "category": "church",
+          "title": "Faith expressed through practical care",
+          "summary": "EFI's undated relief page describes EFICOR's work in relief, rehabilitation, development, adult literacy and training. The Bible Society of India also describes Scripture selections for sick people and caregivers in Christian hospitals.",
+          "prayerFocus": "For Christian relief workers, patients and caregivers: compassionate service, responsible partnerships and words of hope that respect people's dignity and freedom.",
+          "scope": "country-context",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "india-efi-relief-ministry",
+              "locator": "What We Do > EFICOR, first paragraph: relief, rehabilitation, development, adult literacy and training."
+            },
+            {
+              "sourceId": "india-bsi-accessible-scripture",
+              "locator": "Braille Bibles – Making the Bible Accessible: final sentence on Scripture selections for sick people and caregivers in Christian hospitals."
             }
           ]
         },
@@ -672,7 +773,11 @@
         "status": "found",
         "note": "Delhi church events on 5-6 December 2026 and the November 2026 air-quality emergency."
       },
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-10",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church priorities include labelled national context; no Delhi-wide ministry coverage is inferred."
+      }
     },
     {
       "placeId": "pakistan",
@@ -828,36 +933,48 @@
         {
           "id": "pakistan-church-1",
           "category": "church",
-          "title": "A mostly urban church concentrated in Punjab",
-          "summary": "The 2023 census counted 3.3 million Christians, about three-quarters of them in Punjab and roughly 63% in urban areas; Lahore district alone has about 602,000. Islamabad has the highest Christian share of any province or territory (4.26%). Church leaders, as reported by CSIF, believe the true number is higher than the census shows.",
-          "prayerFocus": "Pray for congregations in Pakistan's crowded cities to grow in faith and to care well for families facing poverty and pressure.",
+          "title": "Affordable Scripture and engagement",
+          "summary": "Pakistan Bible Society's undated pages describe providing Scripture in the languages people speak, in creative formats and at a price they can afford, alongside seminars and Bible engagement for churches.",
+          "prayerFocus": "For Bible Society staff and church readers: understandable materials, affordable access and teaching that joins Scripture knowledge with faithful everyday living.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2023,
+          "referenceYear": null,
           "sources": [
             {
-              "sourceId": "pakistan-pbs-2023-table9-national",
-              "locator": "Table 9, Pakistan rows (urban 2,085,361; rural 1,215,427)"
-            },
-            {
-              "sourceId": "pakistan-csif-christian-population-2026",
-              "locator": "Key facts; province table; 'Why church leaders say the real number is higher'"
+              "sourceId": "pakistan-pbs-mission",
+              "locator": "Whats we are offering; PEOPLE; PROGRAMME; Our Services for the church. Zero-valued website counters excluded."
             }
           ]
         },
         {
           "id": "pakistan-church-2",
           "category": "church",
-          "title": "Scripture available in Urdu, Punjabi and Sindhi",
-          "summary": "The Pakistan Bible Society in Lahore, active since 1863 and a member of the United Bible Societies, publishes the Revised Urdu Bible, a revised Punjabi New Testament (2020) and a complete Sindhi Bible (2022), according to CSIF. Bible Society Australia reports that its women's literacy classes helped about 38,000 women graduate from 2014 to 2025.",
-          "prayerFocus": "Pray for affordable Scripture to reach every Christian household and for literacy work to open the Bible to more women.",
+          "title": "Correspondence learning and pastoral formation",
+          "summary": "Pakistan Bible Correspondence School describes free courses on request, pastor seminars and youth discipleship among its objectives and thematic areas. This undated institutional account does not establish current enrollment or national coverage.",
+          "prayerFocus": "For PBCS learners, youth mentors and pastors: steady study, wise follow-up and leadership marked by compassion and integrity; for respectful conversations with interested neighbors.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2025,
+          "referenceYear": null,
           "sources": [
             {
-              "sourceId": "pakistan-csif-bible-society-2026",
-              "locator": "Key facts list"
+              "sourceId": "pakistan-pbcs-formation",
+              "locator": "PBCS Objectives; Thematic Areas > Bible Correspondence Courses, Pastor Seminars and Youth Discipleship Project."
+            }
+          ]
+        },
+        {
+          "id": "pakistan-church-3",
+          "category": "church",
+          "title": "Teaching alongside community care",
+          "summary": "PBCS's undated account includes community development and emergency relief alongside biblical education. It identifies marginalized communities as a focus, without providing a dated assessment of need or outcomes.",
+          "prayerFocus": "For PBCS-linked churches and relief workers: care that listens to marginalized neighbors, transparent stewardship and help offered without pressure to adopt a belief.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pakistan-pbcs-formation",
+              "locator": "Thematic Areas > Community Development and Emergency Relief; Vision and Mission on correspondence courses and holistic projects."
             }
           ]
         },
@@ -918,7 +1035,11 @@
         "status": "found",
         "note": "Supreme Court ruling of 2026-10-07 (reported 2026-12-02) and review petition filed in November 2026."
       },
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-10",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities only. Undated ministry self-reports are not national estimates; vulnerable learners and meeting details are withheld."
+      }
     },
     {
       "placeId": "karachi",
@@ -1052,36 +1173,48 @@
         {
           "id": "karachi-church-1",
           "category": "church",
-          "title": "Karachi churches contest proposed Sindh Christian family law",
-          "summary": "A private member's bill introduced on 8 September 2026 would replace colonial-era Christian marriage and divorce laws in Sindh, set 18 as the minimum marriage age, and add divorce and protection provisions. The Catholic Archdiocese of Karachi (10 September) and the Church of Pakistan's Karachi bishop (12 September) said they had not endorsed the draft and raised legal and church-related objections.",
-          "prayerFocus": "Pray for church leaders and lawmakers to agree on a law that protects Christian women and children while respecting church teaching.",
-          "scope": "place",
-          "eventDate": "2026-09-12",
+          "title": "Affordable Scripture and engagement",
+          "summary": "Pakistan Bible Society's undated pages describe providing Scripture in the languages people speak, in creative formats and at a price they can afford, alongside seminars and Bible engagement for churches.",
+          "prayerFocus": "For Bible Society staff and church readers: understandable materials, affordable access and teaching that joins Scripture knowledge with faithful everyday living.",
+          "scope": "country-context",
+          "eventDate": null,
           "referenceYear": null,
           "sources": [
             {
-              "sourceId": "karachi-christiandaily-family-law-2026",
-              "locator": "Paragraphs 1-12"
+              "sourceId": "pakistan-pbs-mission",
+              "locator": "Whats we are offering; PEOPLE; PROGRAMME; Our Services for the church. Zero-valued website counters excluded."
             }
           ]
         },
         {
           "id": "karachi-church-2",
           "category": "church",
-          "title": "Large Christian communities in Karachi East and Korangi",
-          "summary": "The 2023 census counted about 436,000 Christians across Karachi's seven districts, roughly 2.1% of residents and about four in five of Sindh's Christians. The largest numbers live in Karachi East (about 121,000) and Korangi (about 107,000), where Christians make up roughly 3% of the population.",
-          "prayerFocus": "Pray for Karachi's congregations in densely populated neighbourhoods to be places of hope, discipleship and practical care.",
+          "title": "A Karachi regional centre for Bible correspondence study",
+          "summary": "Pakistan Bible Correspondence School's undated page lists Karachi, in Sindh, as one of five regional centres coordinated by its national office, and describes free Bible courses on request. The page does not describe the Karachi centre's staff, learners or current activities.",
+          "prayerFocus": "For PBCS's Karachi team and anyone studying with the school: faithful teaching, wise follow-up and care for each learner's safety and dignity.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2023,
+          "referenceYear": null,
           "sources": [
             {
-              "sourceId": "karachi-pbs-2023-table9-sindh-districts",
-              "locator": "Table 9, Karachi East and Korangi district rows"
-            },
+              "sourceId": "pakistan-pbcs-formation",
+              "locator": "Ministry Structure: five regional centres (Peshawar, Rawalpindi, Faisalabad, Hyderabad, Karachi); Objectives: free Bible courses to anyone who asks. No Karachi-specific activity is described; learner locations and contacts withheld."
+            }
+          ]
+        },
+        {
+          "id": "karachi-church-3",
+          "category": "church",
+          "title": "Teaching alongside community care",
+          "summary": "PBCS's undated account includes community development and emergency relief alongside biblical education. It identifies marginalized communities as a focus, without providing a dated assessment of need or outcomes.",
+          "prayerFocus": "For PBCS-linked churches and relief workers: care that listens to marginalized neighbors, transparent stewardship and help offered without pressure to adopt a belief.",
+          "scope": "country-context",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
             {
-              "sourceId": "pakistan-csif-christian-population-2026",
-              "locator": "Paragraph on Karachi's seven districts"
+              "sourceId": "pakistan-pbcs-formation",
+              "locator": "Thematic Areas > Community Development and Emergency Relief; Vision and Mission on correspondence courses and holistic projects."
             }
           ]
         },
@@ -1146,7 +1279,11 @@
         "status": "found",
         "note": "Road renaming notification (2026-11-23), Karachi Port Trust church care (2026-11-26) and Sindh family-law statements (2026-09-12)."
       },
-      "reviewedOn": "2026-12-10"
+      "reviewedOn": "2026-12-10",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "National church resources are labelled country context; no city-wide reach or learner locations are inferred."
+      }
     }
   ],
   "coverage": "Christian shares come from national censuses: India 2.3% (Census 2011, latest available) and NCT of Delhi 0.87% (Census 2011, Table C-01); Pakistan 1.37% and Karachi Division 2.14% (PBS Census 2023 Table 9, with percentages and the Karachi total derived from published counts). For India, Pew's 2019-20 survey gives denominational shares among Christian adults (Catholic 37%) but no evangelical, Protestant-total or Pentecostal measure. No defensible evangelical, Protestant, Pentecostal or Catholic figures were found for Pakistan, Karachi or Delhi. Church leaders contend Pakistan's census undercounts Christians, and Delhi figures use the NCT boundary, which is narrower than the wider urban area."

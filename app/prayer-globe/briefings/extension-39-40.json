@@ -83,8 +83,72 @@
       "url": "https://whc.unesco.org/en/list/527/",
       "published": null,
       "license": "CC-BY-SA IGO 3.0",
-      "kind": "reference",
-      "license": "CC-BY-SA IGO 3.0"
+      "kind": "reference"
+    },
+    {
+      "id": "pg-20261215-r21-40-ao-itcahome",
+      "title": "Instituto Teológico Cristão de Angola",
+      "publisher": "Instituto Teológico Cristão de Angola",
+      "url": "https://itcangola.org/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://itcangola.org/",
+        "basis": "Original attributed institutional facts only; no text, course materials, images or personal stories reproduced. No open licence or permission assumed."
+      }
+    },
+    {
+      "id": "pg-20261215-r21-40-ao-itca",
+      "title": "Currículo do Instituto Teológico Cristão de Angola",
+      "publisher": "Instituto Teológico Cristão de Angola",
+      "url": "https://itcangola.org/curriculo/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://itcangola.org/curriculo/",
+        "basis": "Original attributed factual summary only; no text, images, Bible translations, tables or personal stories reproduced. No open licence or permission assumed."
+      }
+    },
+    {
+      "id": "pg-20261215-r21-40-ao-braille",
+      "title": "Word@Work Issue 2, 2026: God’s Word is transforming lives in Liberia and Angola",
+      "publisher": "Canadian Bible Society",
+      "url": "https://biblesociety.ca/wordwork-issue-2-2026-gods-word-is-transforming-lives-in-liberia-and-angola/",
+      "published": "2026-07-29",
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://biblesociety.ca/wordwork-issue-2-2026-gods-word-is-transforming-lives-in-liberia-and-angola/",
+        "basis": "Original attributed factual summary only; no text, images, Bible translations, tables or personal stories reproduced. No open licence or permission assumed."
+      }
+    },
+    {
+      "id": "pg-20261215-r21-40-ua-kts",
+      "title": "Kyiv Theological Seminary",
+      "publisher": "Kyiv Theological Seminary",
+      "url": "https://ktsonline.org/en/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://ktsonline.org/en/",
+        "basis": "Original attributed factual summary only; no text, images, Bible translations, tables or personal stories reproduced. No open licence or permission assumed."
+      }
+    },
+    {
+      "id": "pg-20261215-r21-40-ua-cbs",
+      "title": "Word@Work Issue 2, 2026: Update from Ukraine",
+      "publisher": "Canadian Bible Society",
+      "url": "https://biblesociety.ca/wordwork-issue-2-2026-update-from-ukraine/",
+      "published": "2026-07-29",
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15",
+      "reuse": {
+        "termsUrl": "https://biblesociety.ca/wordwork-issue-2-2026-update-from-ukraine/",
+        "basis": "Original attributed factual summary only; no text, images, Bible translations, tables or personal stories reproduced. No open licence or permission assumed."
+      }
     }
   ],
   "profiles": [
@@ -173,29 +237,63 @@
         {
           "id": "angola-church-1",
           "category": "church",
-          "title": "Census categories show diverse Christian affiliations",
-          "summary": "The 2024 census reported 41.1% Catholic, 38.3% Protestant and 12.7% Other Christian in its religious-affiliation results. The categories describe respondents' reported affiliations and do not establish church attendance or an evangelical identity.",
-          "prayerFocus": "Pray for churches across traditions to serve communities faithfully and work together where appropriate.",
+          "title": "Theology with Angolan context",
+          "summary": "Instituto Teológico Cristão de Angola in Huambo lists biblical interpretation, theology, preaching and Angolan church history within its curriculum.",
+          "prayerFocus": "Pray for teachers and students to connect careful Scripture study with Angola's church experience and prepare humble, accountable local leaders.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2024,
-          "sources": [{ "sourceId": "angola-census-2024-final-report", "locator": "Religious affiliation results, national percentages and category labels" }]
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-ao-itcahome",
+              "locator": "Undated Sobre o ITCA / About ITCA: theological institution in Huambo, Angola; mission to prepare leaders for church and society."
+            },
+            {
+              "sourceId": "pg-20261215-r21-40-ao-itca",
+              "locator": "Undated bilingual curriculum: biblical interpretation, church history including Angola, homiletics, discipleship, Christian ethics, leadership, counselling and children/youth ministry. Institutional homepage establishes Huambo, not Luanda."
+            }
+          ]
         },
         {
           "id": "angola-church-2",
           "category": "church",
-          "title": "Baptism reports are denomination-specific",
-          "summary": "The 3,176 baptisms reported by the Adventist regional union concern its July-August campaign in two provinces. They do not measure all Christian growth in Angola or the size of the Evangelical category in the census.",
-          "prayerFocus": "Pray for churches to care for new members and remain accountable to the communities they serve.",
+          "title": "Including Braille readers",
+          "summary": "A 2026 Canadian Bible Society account describes Braille Scripture use in Angola. It provides an example of access, not an estimate of national provision.",
+          "prayerFocus": "Pray for blind and partially sighted readers to shape church accessibility and for Scripture learning to include suitable formats and genuine participation.",
           "scope": "place",
-          "eventDate": "2026-08-01",
+          "eventDate": null,
           "referenceYear": null,
-          "sources": [{ "sourceId": "angola-adventist-outreach-2026", "locator": "Project geography, timeframe and denomination-reported baptism count" }]
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-ao-braille",
+              "locator": "Angola-specific paragraph describes an Angolan reader using Braille Scripture. Opening and Liberia paragraphs combine different countries; do not transfer their programme details to Angola."
+            }
+          ]
+        },
+        {
+          "id": "angola-church-3",
+          "category": "church",
+          "title": "Pastoral skills beyond the pulpit",
+          "summary": "ITCA's curriculum also includes counselling, Christian ethics, discipleship and ministry with children and young people. These are educational offerings, not reported service outcomes.",
+          "prayerFocus": "Pray for trainees to listen well, care responsibly for families and young people, and put ethical leadership into everyday church relationships.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-ao-itca",
+              "locator": "Undated bilingual curriculum: biblical interpretation, church history including Angola, homiletics, discipleship, Christian ethics, leadership, counselling and children/youth ministry. Institutional homepage establishes Huambo, not Luanda."
+            }
+          ]
         }
       ],
       "recent": {
         "status": "none-found",
         "note": "The latest dated church event verified in this source set was the July-August 2026 denominational campaign, outside the 90-day window."
+      },
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
       },
       "reviewedOn": "2026-12-10"
     },
@@ -272,29 +370,63 @@
         {
           "id": "luanda-church-1",
           "category": "church",
-          "title": "A Luanda congregation reported local baptisms",
-          "summary": "The Adventist regional union reports that 13 people were baptized at Metropolitan Adventist Church in Luanda on 18 July 2026, following Bible studies conducted by its headquarters employees. This is a local denominational account, not a citywide growth measure.",
-          "prayerFocus": "Pray for new believers and church workers to find supportive, grounded community.",
-          "scope": "place",
-          "eventDate": "2026-07-18",
+          "title": "Theology with Angolan context",
+          "summary": "Instituto Teológico Cristão de Angola in Huambo lists biblical interpretation, theology, preaching and Angolan church history within its curriculum.",
+          "prayerFocus": "Pray for teachers and students to connect careful Scripture study with Angola's church experience and prepare humble, accountable local leaders.",
+          "scope": "country-context",
+          "eventDate": null,
           "referenceYear": null,
-          "sources": [{ "sourceId": "angola-luanda-adventist-2026", "locator": "Metropolitan Adventist Church in Luanda; 13 baptisms, 18 July 2026" }]
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-ao-itcahome",
+              "locator": "Undated Sobre o ITCA / About ITCA: theological institution in Huambo, Angola; mission to prepare leaders for church and society."
+            },
+            {
+              "sourceId": "pg-20261215-r21-40-ao-itca",
+              "locator": "Undated bilingual curriculum: biblical interpretation, church history including Angola, homiletics, discipleship, Christian ethics, leadership, counselling and children/youth ministry. Institutional homepage establishes Huambo, not Luanda."
+            }
+          ]
         },
         {
           "id": "luanda-church-2",
           "category": "church",
-          "title": "National census categories do not equal evangelical identity",
-          "summary": "Angola's census separately lists Protestant and Other Christian affiliations, but it does not define an evangelical category. The census totals should not be used to infer Luanda's church membership or the size of a particular movement.",
-          "prayerFocus": "Pray for careful use of statistics and for churches to serve the whole city.",
+          "title": "Including Braille readers",
+          "summary": "A 2026 Canadian Bible Society account describes Braille Scripture use in Angola. It provides an example of access, not an estimate of national provision.",
+          "prayerFocus": "Pray for blind and partially sighted readers to shape church accessibility and for Scripture learning to include suitable formats and genuine participation.",
           "scope": "country-context",
           "eventDate": null,
-          "referenceYear": 2024,
-          "sources": [{ "sourceId": "angola-census-2024-final-report", "locator": "Religious affiliation categories and national coverage" }]
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-ao-braille",
+              "locator": "Angola-specific paragraph describes an Angolan reader using Braille Scripture. Opening and Liberia paragraphs combine different countries; do not transfer their programme details to Angola."
+            }
+          ]
+        },
+        {
+          "id": "luanda-church-3",
+          "category": "church",
+          "title": "Pastoral skills beyond the pulpit",
+          "summary": "ITCA's curriculum also includes counselling, Christian ethics, discipleship and ministry with children and young people. These are educational offerings, not reported service outcomes.",
+          "prayerFocus": "Pray for trainees to listen well, care responsibly for families and young people, and put ethical leadership into everyday church relationships.",
+          "scope": "country-context",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-ao-itca",
+              "locator": "Undated bilingual curriculum: biblical interpretation, church history including Angola, homiletics, discipleship, Christian ethics, leadership, counselling and children/youth ministry. Institutional homepage establishes Huambo, not Luanda."
+            }
+          ]
         }
       ],
       "recent": {
         "status": "none-found",
         "note": "The latest local church event verified was a 18 July 2026 Adventist baptism report, outside the 90-day window."
+      },
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates. The training source is in Huambo; no Luanda campus or local programme reach is established."
       },
       "reviewedOn": "2026-12-10"
     },
@@ -402,29 +534,59 @@
         {
           "id": "ukraine-church-1",
           "category": "church",
-          "title": "Religious identity is changing during wartime",
-          "summary": "The 2025 survey reports 58% Orthodox, 12% Greek Catholic, 10% simply Christian, 3% Protestant and 1% Roman Catholic. Its categories reflect respondents' self-identification and should not be read as a count of church members or evangelical Christians.",
-          "prayerFocus": "Pray for unity, care and freedom of conscience among Ukraine's diverse Christian communities.",
+          "title": "Preparing ministers during war",
+          "summary": "Kyiv Theological Seminary describes preparing people for church and wider service; its rector discusses continuing theological education amid the disruption of war.",
+          "prayerFocus": "Pray for safe, sustainable study, support for teachers and students, and pastoral judgement attentive to grief, fatigue and the communities they serve.",
           "scope": "place",
           "eventDate": null,
-          "referenceYear": 2025,
-          "sources": [{ "sourceId": "ukraine-kas-religion-2025", "locator": "Religious affiliation findings and survey interpretation" }]
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-ua-kts",
+              "locator": "Undated institutional mission and rector's statement about ministry/theological education during war; resources/library and training support. Dynamic detailed programme page supplies no readable specialisation list."
+            }
+          ]
         },
         {
           "id": "ukraine-church-2",
           "category": "church",
-          "title": "Some churches have become aid and refuge centres",
-          "summary": "The November 2026 report says parish halls have served as places of refuge and aid centres, and that displaced congregations have re-established themselves elsewhere. This is an account of wartime response, not a measure of how every church operates.",
-          "prayerFocus": "Pray for congregations providing shelter, aid and pastoral support to displaced neighbours.",
+          "title": "Scripture and patient accompaniment",
+          "summary": "Canadian Bible Society's 2026 Ukraine account describes Scripture provision for children and young people alongside church support for families. It does not establish Kyiv-specific distribution.",
+          "prayerFocus": "Pray for churches to accompany families patiently, offer understandable resources and avoid expecting material provision alone to resolve loss and displacement.",
           "scope": "place",
-          "eventDate": "2026-11-04",
+          "eventDate": null,
           "referenceYear": null,
-          "sources": [{ "sourceId": "ukraine-ishr-church-damage-2026", "locator": "Paragraph on parish halls as refuge and aid centres and displaced congregations" }]
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-ua-cbs",
+              "locator": "2026 issue account: children's/youth Scripture provision, church family care and trauma-healing seminars. Mixed/unclear reference periods for totals and Kharkiv 2022 beneficiary story excluded."
+            }
+          ]
+        },
+        {
+          "id": "ukraine-church-3",
+          "category": "church",
+          "title": "Learning to care after trauma",
+          "summary": "The same 2026 account describes Scripture-based trauma-healing seminars in Ukraine. It reports an activity, not a clinical outcome or a Kyiv programme total.",
+          "prayerFocus": "Pray for careful facilitators, safe listening and appropriate professional referrals, with freedom for people to choose whether and how to engage.",
+          "scope": "place",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-ua-cbs",
+              "locator": "2026 issue account: children's/youth Scripture provision, church family care and trauma-healing seminars. Mixed/unclear reference periods for totals and Kharkiv 2022 beneficiary story excluded."
+            }
+          ]
         }
       ],
       "recent": {
         "status": "found",
         "note": "The International Society for Human Rights published the cited report on 4 November 2026; its church-damage total is attributed to Ukrainian authorities."
+      },
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
       },
       "reviewedOn": "2026-12-10"
     },
@@ -508,29 +670,59 @@
         {
           "id": "kyiv-church-1",
           "category": "church",
-          "title": "Churches have served displaced people and neighbours",
-          "summary": "The November 2026 account describes parish halls used as shelters and aid centres and displaced congregations re-establishing themselves elsewhere. It does not disclose specific vulnerable groups or sites.",
-          "prayerFocus": "Pray for volunteers, displaced families and churches sustaining practical care.",
-          "scope": "country-context",
-          "eventDate": "2026-11-04",
+          "title": "Preparing ministers during war",
+          "summary": "Kyiv Theological Seminary describes preparing people for church and wider service; its rector discusses continuing theological education amid the disruption of war.",
+          "prayerFocus": "Pray for safe, sustainable study, support for teachers and students, and pastoral judgement attentive to grief, fatigue and the communities they serve.",
+          "scope": "place",
+          "eventDate": null,
           "referenceYear": null,
-          "sources": [{ "sourceId": "ukraine-ishr-church-damage-2026", "locator": "Paragraph on parish halls as refuge and aid centres" }]
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-ua-kts",
+              "locator": "Undated institutional mission and rector's statement about ministry/theological education during war; resources/library and training support. Dynamic detailed programme page supplies no readable specialisation list."
+            }
+          ]
         },
         {
           "id": "kyiv-church-2",
           "category": "church",
-          "title": "The national affiliation survey is not an evangelical measure",
-          "summary": "The 2025 survey lists Protestants at 3% but does not establish a distinct evangelical share or a Kyiv-only result. Protestant is not treated as synonymous with evangelical, and the city profile does not infer a local percentage.",
-          "prayerFocus": "Pray for accurate research and for Christians across traditions to serve their neighbours.",
+          "title": "Scripture and patient accompaniment",
+          "summary": "Canadian Bible Society's 2026 Ukraine account describes Scripture provision for children and young people alongside church support for families. It does not establish Kyiv-specific distribution.",
+          "prayerFocus": "Pray for churches to accompany families patiently, offer understandable resources and avoid expecting material provision alone to resolve loss and displacement.",
           "scope": "country-context",
           "eventDate": null,
-          "referenceYear": 2025,
-          "sources": [{ "sourceId": "ukraine-kas-religion-2025", "locator": "Affiliation categories and national survey scope" }]
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-ua-cbs",
+              "locator": "2026 issue account: children's/youth Scripture provision, church family care and trauma-healing seminars. Mixed/unclear reference periods for totals and Kharkiv 2022 beneficiary story excluded."
+            }
+          ]
+        },
+        {
+          "id": "kyiv-church-3",
+          "category": "church",
+          "title": "Learning to care after trauma",
+          "summary": "The same 2026 account describes Scripture-based trauma-healing seminars in Ukraine. It reports an activity, not a clinical outcome or a Kyiv programme total.",
+          "prayerFocus": "Pray for careful facilitators, safe listening and appropriate professional referrals, with freedom for people to choose whether and how to engage.",
+          "scope": "country-context",
+          "eventDate": null,
+          "referenceYear": null,
+          "sources": [
+            {
+              "sourceId": "pg-20261215-r21-40-ua-cbs",
+              "locator": "2026 issue account: children's/youth Scripture provision, church family care and trauma-healing seminars. Mixed/unclear reference periods for totals and Kharkiv 2022 beneficiary story excluded."
+            }
+          ]
         }
       ],
       "recent": {
         "status": "found",
         "note": "A November 2026 report is recent but its church-damage count is nationwide, not Kyiv-specific."
+      },
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
       },
       "reviewedOn": "2026-12-10"
     }

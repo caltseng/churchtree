@@ -44,30 +44,6 @@
       "kind": "official-statistics"
     },
     {
-      "id": "niger-christian-history-africabib",
-      "title": "Le christianisme dans la colonie du Niger",
-      "publisher": "African Studies Centre Leiden, AfricaBib",
-      "url": "https://www.africabib.org/rec.php?RID=327478470",
-      "published": null,
-      "kind": "reference"
-    },
-    {
-      "id": "niger-charter-refondation-2025",
-      "title": "Charte de la Refondation du 26 mars 2025",
-      "publisher": "Journal officiel de la République du Niger, via the Presidency of Niger",
-      "url": "https://www.presidence.ne/uploads/20260716_072647_charte-de-la-refondation-2025.pdf",
-      "published": null,
-      "kind": "reference"
-    },
-    {
-      "id": "niger-constitution-2010",
-      "title": "Constitution de la VIIème République",
-      "publisher": "Republic of Niger, via WIPO Lex",
-      "url": "https://www.wipo.int/wipolex/en/text/598017",
-      "published": "2010-11-29",
-      "kind": "reference"
-    },
-    {
       "id": "niamey-boubou-hama-museum",
       "title": "Niamey : Le Ministre de la jeunesse visite le Musée National Boubou Hama de Niamey",
       "publisher": "Agence Nigérienne de Presse",
@@ -90,6 +66,15 @@
       "url": "https://documents1.worldbank.org/curated/en/099080525153026486/pdf/P175857-1e9b975b-80c1-4535-8f9a-9468af55e711.pdf",
       "published": null,
       "kind": "reference"
+    },
+    {
+      "id": "r54-niger-bible-society-priorities",
+      "title": "L’Alliance Biblique du Niger : rendre la Bible accessible à tous",
+      "publisher": "Alliance Biblique du Niger",
+      "url": "https://alliancebiblique-niger.org/lalliance-biblique-du-niger-rendre-la-bible-accessible-a-tous/",
+      "published": null,
+      "kind": "church-or-ministry",
+      "accessedOn": "2026-12-15"
     }
   ],
   "profiles": [
@@ -205,34 +190,51 @@
         {
           "id": "niger-christian-mission-history",
           "category": "church",
-          "title": "Protestant and Catholic missions arrived in separate decades",
-          "summary": "AfricaBib's summary of Maikoréma Zakari's historical study dates the first Protestant mission to 1924 and the first Catholic mission to 1931. These are dates in the history of organised missions, not estimates of Christian affiliation.",
-          "prayerFocus": "Pray for churches of different traditions to work together and serve their neighbours.",
+          "title": "Listening resources address a multilingual setting",
+          "summary": "The Alliance Biblique du Niger describes audio Scripture through Foi Vient en Ecoutant and names languages including Zarma, Tamaseq, Kanuri, Hausa and Fulfulde in its access mission. Its undated statement does not establish complete translations in every listed language.",
+          "prayerFocus": "Pray for listeners, language advisers and Bible teachers to understand one another well, with resources that respect the languages people use at home.",
           "scope": "place",
           "sources": [
             {
-              "sourceId": "niger-christian-history-africabib",
-              "locator": "Abstract of Maikoréma Zakari's 2009 article, first four sentences"
+              "sourceId": "r54-niger-bible-society-priorities",
+              "locator": "Diffuser la Bible dans les langues du Niger; Foi Vient en Ecoutant and language examples"
             }
           ]
         },
         {
           "id": "niger-charter-freedom-of-worship",
           "category": "church",
-          "title": "Niger's 2025 charter addressed religious freedom and worship",
-          "summary": "The charter recognises Islam as the majority religion, sets conditions on public worship, and states a right to freedom of conscience and religion. This describes the text, not its enforcement.",
-          "prayerFocus": "Pray for freedom of conscience and for communities of different faiths to treat one another with respect.",
+          "title": "Children's teachers need preparation and appropriate materials",
+          "summary": "Niger's Bible Society describes Sunday-school teacher formation, educational materials and illustrated biblical content among its priorities. This undated institutional description does not establish the number of active classes or children reached.",
+          "prayerFocus": "Pray for children's teachers to explain Scripture clearly and care for children wisely, with age-appropriate resources and safe learning environments.",
           "scope": "place",
-          "referenceYear": 2025,
           "sources": [
             {
-              "sourceId": "niger-charter-refondation-2025",
-              "locator": "Decree No. 2025-160/P/CNSP and Charter Articles 3 and 34"
+              "sourceId": "r54-niger-bible-society-priorities",
+              "locator": "Préparer la prochaine génération avec la Parole, Sunday-school teacher formation and materials"
+            }
+          ]
+        },
+        {
+          "id": "niger-literacy-and-trauma-care",
+          "category": "church",
+          "title": "Literacy and care after trauma accompany Scripture work",
+          "summary": "The Alliance Biblique du Niger describes literacy work, particularly with rural communities, women and young people, and a Bible-based trauma-support programme. These are self-reported approaches, not evidence of clinical outcomes or nationwide coverage.",
+          "prayerFocus": "Pray for people learning to read and those carrying painful experiences to receive patient, dignified support, with helpers who recognize when additional professional care is needed.",
+          "scope": "place",
+          "sources": [
+            {
+              "sourceId": "r54-niger-bible-society-priorities",
+              "locator": "Alphabétisation; La Parole qui guérit les cœurs brisés"
             }
           ]
         }
       ],
-      "reviewedOn": "2026-12-15"
+      "reviewedOn": "2026-12-15",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      }
     },
     {
       "placeId": "niamey",
@@ -321,34 +323,55 @@
         {
           "id": "niamey-colonial-mission-history-context",
           "category": "church",
-          "title": "A study of colonial Niger examines relations between Christian missions and their neighbours",
-          "summary": "Historian Maikoréma Zakari examines the missions' relationships both with colonial authorities and with Muslims in Niger. The study is historical national context for Niamey, not a description of today's congregations.",
-          "prayerFocus": "Pray for churches in Niamey to listen to neighbours and work with them across differences.",
+          "title": "Country context: Scripture can be heard in local languages",
+          "summary": "Niger's Bible Society describes audio Scripture and access work in the country's languages, including Zarma and Hausa. This undated national account does not establish a Niamey listening group, translation office or local distribution rate.",
+          "prayerFocus": "Pray for Niamey churches to help people engage with Scripture in languages and formats they understand, without overlooking those who do not read easily.",
           "scope": "country-context",
           "sources": [
             {
-              "sourceId": "niger-christian-history-africabib",
-              "locator": "Abstract of Maikoréma Zakari's 2009 article, final sentence on the study's scope"
+              "sourceId": "r54-niger-bible-society-priorities",
+              "locator": "Diffuser la Bible dans les langues du Niger; Foi Vient en Ecoutant and language examples"
+            },
+            {
+              "sourceId": "r54-niger-bible-society-priorities",
+              "locator": "Alphabétisation; La Parole qui guérit les cœurs brisés"
             }
           ]
         },
         {
           "id": "niamey-religious-equality-2010",
           "category": "church",
-          "title": "Niger's 2010 constitution protected religious equality",
-          "summary": "The 2010 text prohibited religious discrimination and said the state would protect all beliefs. This is historical national context for Niamey, not a claim about law or practice today.",
-          "prayerFocus": "Pray for freedom of conscience and cooperation among neighbours of different faiths.",
+          "title": "Country context: formation for those teaching children",
+          "summary": "The Alliance Biblique du Niger describes preparing Sunday-school teachers and providing child-oriented biblical materials. No Niamey-specific class, venue or participant information is established by this national source.",
+          "prayerFocus": "Pray for adults helping children explore Christian faith to grow in patience, clear teaching and responsible care.",
           "scope": "country-context",
-          "referenceYear": 2010,
           "sources": [
             {
-              "sourceId": "niger-constitution-2010",
-              "locator": "Promulgation and official journal dates in heading; Articles 3 and 8"
+              "sourceId": "r54-niger-bible-society-priorities",
+              "locator": "Préparer la prochaine génération avec la Parole, Sunday-school teacher formation and materials"
+            }
+          ]
+        },
+        {
+          "id": "niamey-country-context-family-learning",
+          "category": "church",
+          "title": "Country context: Bible engagement includes family relationships",
+          "summary": "Niger's Bible Society describes a Bible et Famille approach that encourages shared reading and constructive family communication. This is an undated national programme description, not a verified Niamey service or evidence of improved family outcomes.",
+          "prayerFocus": "Pray for families choosing to learn together to listen to one another, address disagreements without harm and find trustworthy support when relationships are strained.",
+          "scope": "country-context",
+          "sources": [
+            {
+              "sourceId": "r54-niger-bible-society-priorities",
+              "locator": "La Parole de Dieu au cœur de la famille"
             }
           ]
         }
       ],
-      "reviewedOn": "2026-12-15"
+      "reviewedOn": "2026-12-15",
+      "christianResearch": {
+        "researchedOn": "2026-12-15",
+        "note": "Church context and prayer priorities; population and news retain their stated dates."
+      }
     }
   ]
 }

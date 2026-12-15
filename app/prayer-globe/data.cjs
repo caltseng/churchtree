@@ -80,6 +80,14 @@ function has(value) {
   return value !== null && value !== undefined;
 }
 
+function httpURL(value) {
+  try {
+    return ['http:', 'https:'].includes(new URL(value).protocol);
+  } catch {
+    return false;
+  }
+}
+
 function validate(data) {
   const errors = [];
   const fail = (message) => errors.push(message);
@@ -152,6 +160,10 @@ function validate(data) {
       if (!SOURCE_KINDS.includes(source.kind)) fail(source.id + ' has an unknown kind');
       if (source.published !== null && !model.isPartialDate(source.published))
         fail(source.id + ' has an invalid publication date');
+      if (has(source.accessedOn) && model.parseDate(source.accessedOn) === null)
+        fail(source.id + ' has an invalid access date');
+      if (has(source.reuse) && (!httpURL(source.reuse?.termsUrl) || !nonEmpty(source.reuse?.basis)))
+        fail(source.id + ' needs a reuse terms URL and basis');
     }
     for (const profile of batch.profiles || []) {
       if (profiles.has(profile.placeId)) fail('Duplicate profile: ' + profile.placeId);
@@ -185,6 +197,13 @@ function validate(data) {
     const researched = profile.researchedOn;
     if (!model.parseDate(profile.reviewedOn)) fail(id + ' needs a reviewedOn date');
     else if (model.daysBetween(researched, profile.reviewedOn) < 0) fail(id + ' was reviewed before it was researched');
+    if (has(profile.christianResearch)) {
+      const research = profile.christianResearch;
+      if (model.parseDate(research?.researchedOn) === null) fail(id + ' needs a Christian research date');
+      else if (model.daysBetween(researched, research.researchedOn) < 0)
+        fail(id + ' Christian research predates the original briefing');
+      if (!nonEmpty(research?.note)) fail(id + ' needs a Christian research scope note');
+    }
     if (!nonEmpty(profile.context?.summary)) fail(id + ' needs a context summary');
     else if (DEVOTIONAL.test(profile.context.summary)) fail(id + ' context must be neutral');
     cite(id + ' context', profile.context?.sources);
