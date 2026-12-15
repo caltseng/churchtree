@@ -1,7 +1,6 @@
 (() => {
   'use strict';
   const model = window.PrayerGlobeModel;
-  const canvas = document.getElementById('globe-canvas');
   const loadStatus = document.getElementById('globe-load-status');
   const retry = document.getElementById('globe-retry');
   const script = document.currentScript;
@@ -11,7 +10,6 @@
   loadData();
 
   async function loadControl() {
-    if (new URLSearchParams(location.search).get('renderer') === 'legacy') return;
     let timer;
     try {
       const { createGraphitiGlobe } = await Promise.race([
@@ -21,8 +19,6 @@
         }),
       ]);
       return createGraphitiGlobe;
-    } catch (error) {
-      console.warn('Graphiti Globe unavailable; using the legacy renderer:', error);
     } finally {
       clearTimeout(timer);
     }
@@ -48,20 +44,18 @@
       retry.hidden = false;
       return;
     }
-    const createGraphitiGlobe = await loadControl();
     document.getElementById('place-list').innerHTML = rendered.directory;
     document.getElementById('profiles').innerHTML = rendered.profiles;
     document.getElementById('globe-methods').innerHTML = rendered.methods;
-    document.getElementById('directory').hidden = false;
     const wasRetry = !retry.hidden;
     retry.hidden = true;
+    await start(data);
     loadStatus.textContent = '';
-    start(data, createGraphitiGlobe);
     document.documentElement.dataset.globeData = 'service';
     if (wasRetry) document.getElementById('place-search').focus();
   }
 
-  function start(data, createGraphitiGlobe) {
+  async function start(data) {
     const body = document.body;
     const stage = document.getElementById('globe');
     const toolbar = document.getElementById('globe-toolbar');
@@ -85,11 +79,7 @@
     const DEFAULT_VIEW = { lambda: 40, phi: 20, scale: 1 };
     let selected = null;
     let mode = 'prayer';
-    let graphiti = false;
-
     body.classList.add('globe-enhanced');
-    stage.hidden = false;
-    toolbar.hidden = false;
 
     // Freshness depends on the viewer's date, not the build date.
     const today = model.todayISO();
@@ -129,7 +119,7 @@
         tooltip.hidden = false;
       },
       onSpinChange(spinning) {
-        const disabled = graphiti && motion.matches;
+        const disabled = motion.matches;
         spinButton.setAttribute('aria-pressed', String(spinning));
         spinButton.disabled = disabled;
         if (disabled) {
@@ -142,17 +132,20 @@
       },
     };
     let view;
-    if (createGraphitiGlobe) {
-      try {
-        view = createGraphitiGlobe(canvas, options);
-        graphiti = true;
-      } catch (error) {
-        console.warn('Graphiti Globe could not start; using the legacy renderer:', error);
-      }
+    try {
+      const createGraphitiGlobe = await loadControl();
+      view = createGraphitiGlobe(document.getElementById('globe-mount'), options);
+      stage.hidden = false;
+      body.classList.add('has-globe');
+      document.documentElement.dataset.globeRenderer = 'graphiti';
+      window.prayerGlobeView = view;
+    } catch (error) {
+      console.error('Unable to load the interactive globe:', error);
+      document.getElementById('globe-renderer-error').textContent =
+        'The interactive globe is unavailable. Use search or the place list to open any briefing.';
     }
-    document.documentElement.dataset.globeRenderer = graphiti ? 'graphiti' : 'legacy';
-    view ??= window.PrayerGlobe.create(canvas, options);
-    window.prayerGlobeView = view;
+    toolbar.hidden = false;
+    directory.hidden = false;
 
     function announce(text) {
       status.textContent = '';
@@ -184,9 +177,9 @@
       closeButton.hidden = false;
       body.classList.add('has-selection');
       const country = found.type === 'country' ? found.place : countries.get(found.place.countryId);
-      view.setSelection(country.featureId, found.type === 'city' ? id : null);
-      view.setSpinning(false);
-      if (move) {
+      view?.setSelection(country.featureId, found.type === 'city' ? id : null);
+      view?.setSpinning(false);
+      if (view && move) {
         const current = view.getView();
         if (found.type === 'city')
           view.animateTo(
@@ -205,7 +198,7 @@
         articles
           .get(id)
           .querySelector('h2')
-          .focus({ preventScroll: !matchMedia('(max-width: 820px)').matches });
+          .focus({ preventScroll: Boolean(view) && !matchMedia('(max-width: 820px)').matches });
     }
 
     function deselect({ push = true, focusTarget = null } = {}) {
@@ -214,7 +207,7 @@
       directory.hidden = false;
       closeButton.hidden = true;
       body.classList.remove('has-selection');
-      view.setSelection(null, null);
+      view?.setSelection(null, null);
       if (push) history.pushState({ place: null }, '', model.stateURL(location.pathname, location.search, mode, null));
       if (focusTarget) focusTarget.focus();
     }
@@ -246,8 +239,8 @@
     closeButton.addEventListener('click', () => {
       const previous = selected;
       deselect();
-      const link = directory.querySelector(`[data-place-link="${previous}"]`);
-      (link || directory.querySelector('h2')).focus();
+      const link = directory.querySelector(`[data-place-link="${previous}"]:not([hidden])`);
+      (link || searchInput).focus();
     });
     searchInput.addEventListener('input', () => {
       if (selected) deselect({ push: true });
@@ -261,22 +254,30 @@
         select(first, { push: true, focus: true, move: true });
       }
     });
-    spinButton.addEventListener('click', () => view.setSpinning(!view.isSpinning()));
-    document.getElementById('zoom-in').addEventListener('click', () => view.zoomBy(1.5));
-    document.getElementById('zoom-out').addEventListener('click', () => view.zoomBy(1 / 1.5));
-    document.getElementById('reset-view').addEventListener('click', () => {
-      view.setSpinning(false);
-      view.animateTo(DEFAULT_VIEW);
-    });
-    document.getElementById('show-list').addEventListener('click', () => {
-      if (selected) deselect();
-      searchInput.focus();
-    });
+    if (view) {
+      spinButton.addEventListener('click', () => view.setSpinning(!view.isSpinning()));
+      document.getElementById('zoom-in').addEventListener('click', () => view.zoomBy(1.5));
+      document.getElementById('zoom-out').addEventListener('click', () => view.zoomBy(1 / 1.5));
+      document.getElementById('reset-view').addEventListener('click', () => {
+        view.setSpinning(false);
+        view.animateTo(DEFAULT_VIEW);
+      });
+      document.getElementById('show-list').addEventListener('click', () => {
+        if (selected) deselect();
+        searchInput.focus();
+      });
+      motion.addEventListener('change', () => {
+        if (motion.matches) view.setSpinning(false);
+        options.onSpinChange(view.isSpinning());
+      });
+      options.onSpinChange(view.isSpinning());
+    }
     // A fragment names a place, or an element inside one place's briefing (an item or section).
     function placeForFragment(fragment) {
       if (!fragment) return null;
       if (placeOf(fragment)) {
-        const target = matchMedia('(max-width: 820px)').matches ? articles.get(fragment).querySelector('h2') : null;
+        const target =
+          !view || matchMedia('(max-width: 820px)').matches ? articles.get(fragment).querySelector('h2') : null;
         return { place: fragment, target };
       }
       const target = document.getElementById(fragment);
@@ -305,12 +306,6 @@
       } else if (!state.place && selected) deselect({ push: false });
       // Other page fragments such as #about keep the open briefing.
     });
-    motion.addEventListener?.('change', () => {
-      if (motion.matches) view.setSpinning(false);
-      options.onSpinChange(view.isSpinning());
-    });
-    options.onSpinChange(view.isSpinning());
-
     applySearch();
     const initial = model.parseState(location.search, location.hash);
     setMode(initial.mode || 'prayer', { replace: false, announceChange: false });
@@ -320,7 +315,7 @@
       history.replaceState({ place: start.place }, '', location.href);
       // The fragment jumps to the article; keep the globe in view where the briefing sits beside it.
       const settle = () => {
-        if (!matchMedia('(max-width: 820px)').matches) scrollTo(0, 0);
+        if (view && !matchMedia('(max-width: 820px)').matches) scrollTo(0, 0);
         reveal(start.target);
       };
       settle();
@@ -328,7 +323,7 @@
       else addEventListener('load', () => setTimeout(settle, 0), { once: true });
     } else {
       history.replaceState({ place: null }, '', location.href);
-      view.setSpinning(!motion.matches);
+      view?.setSpinning(!motion.matches);
     }
   }
 })();

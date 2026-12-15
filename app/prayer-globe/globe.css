@@ -27,7 +27,9 @@ button svg { width: 22px; height: 22px; fill: currentColor; display: block; }
 .search-box input { width: 100%; min-height: 44px; font: inherit; padding: .5rem .75rem; border: 1px solid var(--ct-border-control); border-radius: .4rem; background: var(--ct-surface); color: var(--ct-text); }
 
 .globe-layout { display: block; }
-.globe-enhanced .globe-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 440px); gap: 1rem; height: calc(100vh - 210px); min-height: 460px; }
+.has-globe .globe-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 440px); gap: 1rem; height: calc(100vh - 210px); min-height: 460px; }
+#globe-renderer-error { margin: 0; color: var(--ct-error); }
+#globe-renderer-error:not(:empty) { margin-bottom: .8rem; }
 .globe-stage { position: relative; min-height: 0; border: 1px solid var(--ct-border); border-radius: 12px; background: var(--ct-surface); overflow: hidden;
   --globe-ocean: #d7e6ea; --globe-land: #e9e4d4; --globe-covered: #a9c99a; --globe-selected: #315b43; --globe-border: #fffdf7; --globe-graticule: #253b361f; --globe-city: #9b3e2b; }
 :root[data-theme="slate"] .globe-stage { --globe-ocean: #d6e3f0; --globe-land: #e8ebef; --globe-covered: #9fbfdc; --globe-selected: #284f7a; --globe-border: #fcfdff; }
@@ -112,7 +114,7 @@ th, td { padding: .25rem .5rem; border-bottom: 1px solid var(--ct-border); text-
 caption { text-align: left; color: var(--ct-text-secondary); padding-bottom: .3rem; }
 
 @media (max-width: 820px) {
-  .globe-enhanced .globe-layout { display: block; height: auto; min-height: 0; }
+  .has-globe .globe-layout { display: block; height: auto; min-height: 0; }
   .globe-stage { height: min(86vw, 58vh); min-height: 260px; }
   .globe-controls { flex-direction: row; top: auto; bottom: 2.6rem; right: .5rem; }
   .globe-legend { font-size: .72rem; padding: .45rem .6rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -126,7 +128,7 @@ caption { text-align: left; color: var(--ct-text-secondary); padding-bottom: .3r
   .globe-heading h1 { font-size: 1.15rem; margin: 0; }
   .globe-toolbar { margin-bottom: .4rem; }
   .mode-toggle { flex: 0 0 auto; }
-  .globe-enhanced .globe-layout { grid-template-columns: minmax(0, 1fr) minmax(260px, 45%); height: calc(100vh - 16px); min-height: 280px; display: grid; }
+  .has-globe .globe-layout { grid-template-columns: minmax(0, 1fr) minmax(260px, 45%); height: calc(100vh - 16px); min-height: 280px; display: grid; }
   .globe-stage { height: auto; }
   .globe-controls { flex-direction: column; top: .4rem; bottom: auto; gap: .3rem; }
   .globe-enhanced .briefing-panel { overflow-y: auto; margin-top: 0; }

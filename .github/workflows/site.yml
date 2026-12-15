@@ -274,7 +274,7 @@ jobs:
           pages=https://main-branch.com
           verify_globe() {
             test "$(curl -sS -o "$RUNNER_TEMP/globe.html" -w '%{http_code}' "$pages/prayer-globe/")" = 200 &&
-            grep -q 'id="globe-canvas"' "$RUNNER_TEMP/globe.html" &&
+            grep -Fq 'id="globe-mount"' "$RUNNER_TEMP/globe.html" &&
             ! grep -Eq 'id="globe-entry-link"|<article class="profile"' "$RUNNER_TEMP/globe.html" &&
             config="$(grep -oE '\.\./shared/backend-config\.js\?v=[a-f0-9]{64}' "$RUNNER_TEMP/globe.html" | cut -c4-)" &&
             test "$(curl -sS -o "$RUNNER_TEMP/backend-config.js" -w '%{http_code}' "$pages/$config")" = 200 &&

@@ -112,7 +112,7 @@ parameters and the fragment.
 | Church History compact lineage, ancestry and major-branch overview | Graphiti lineage layout (default), host SVG interactions | None; prior D3 geometry is a load-failure fallback |
 | U.S. attendance and demographic comparisons | Graphiti bars (default) | None; native bars are a load-failure fallback |
 | Global-church chooser and historical size-evidence tables | Native HTML/SVG outlines and tables | Navigation and tabular evidence, not graph renderers |
-| Prayer Globe | Graphiti projection and hit testing (default), with ChurchTree's canvas and controls | Separately pinned Pages assets and [legacy rollback](../prayer-globe.md#renderer-rollback) |
+| Prayer Globe | Graphiti canvas, projection and hit testing, with ChurchTree's toolbar | Separately pinned Pages assets; [search and briefings still work without the globe](../prayer-globe.md#when-the-globe-is-unavailable) |
 
 Page-specific builders, validators and tests live in their page's source folder
 under `app/`; site-wide tooling lives in `app/scripts/`. Static sources are

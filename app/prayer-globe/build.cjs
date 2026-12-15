@@ -2,7 +2,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const shell = require('../scripts/page-shell.cjs');
 const { globeDirectory } = require('../scripts/build-graphiti.cjs');
-const globe = require('./globe.js');
+const { featureCentre } = require('./boundaries.cjs');
 const { loadData, validate } = require('./data.cjs');
 const { renderPage } = require('./render.js');
 
@@ -15,7 +15,7 @@ const places = {
   ...data.places,
   countries: data.places.countries.map((country) => {
     const featureId = country.naturalEarthId;
-    const centre = globe.featureCentre(features.find((feature) => feature.id === featureId));
+    const centre = featureCentre(features.find((feature) => feature.id === featureId));
     return { ...country, featureId, centre: centre.map((coordinate) => Math.round(coordinate * 100) / 100) };
   }),
 };

@@ -5,7 +5,6 @@ const { pathToFileURL } = require('node:url');
 const browserTest = require('../scripts/browser-test.cjs');
 const { globeDirectory } = require('../scripts/build-graphiti.cjs');
 const { DEVOTIONAL } = require('./data.cjs');
-const { featureAt, invert } = require('./globe.js');
 const { features } = require('./world-110m.json');
 
 const repo = path.resolve(__dirname, '../..');
@@ -497,29 +496,54 @@ async function dataSource(browser, base) {
   await offline.close();
 }
 
-async function rollback(browser, base) {
-  const context = await browser.newContext({ reducedMotion: 'reduce' });
-  let requests = 0;
-  await context.route(/\/shared\/graphiti\/prayer-globe\/[a-f0-9]{40}\/adapter\.js(?:\?|$)/, (route) => {
-    requests++;
-    return route.continue();
+async function rendererFailure(browser, base, mobile) {
+  const context = await browser.newContext({
+    viewport: mobile ? { width: 390, height: 844 } : { width: 1440, height: 900 },
+    isMobile: mobile,
+    hasTouch: mobile,
+    reducedMotion: 'reduce',
   });
-  await context.route(`**/${globeDirectory}/globe-browser.js`, (route) => {
-    return route.abort();
-  });
+  if (mobile) {
+    await context.route(
+      ({ pathname }) => pathname.endsWith(`/${globeDirectory}/adapter.js`),
+      (route) =>
+        route.fulfill({
+          contentType: 'text/javascript',
+          body: 'export function createGraphitiGlobe() { throw new Error("Test mount failure"); }',
+        }),
+    );
+  } else {
+    await context.route(`**/${globeDirectory}/globe-browser.js`, (route) => route.abort());
+  }
   const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
   await page.goto(base + '/prayer-globe/?mode=overview#lagos');
-  await page.locator('html[data-globe-renderer="legacy"][data-globe-data="service"]').waitFor();
+  await page.locator('html[data-globe-data="service"]').waitFor();
+  assert.match(await page.getByRole('alert').innerText(), /interactive globe is unavailable.+search or the place list/);
+  assert(await page.locator('#globe').isHidden());
+  assert.equal(await page.locator('canvas').count(), 0);
+  assert.equal(await page.locator('html').getAttribute('data-globe-renderer'), null);
   await page.locator('#lagos.is-selected h2').waitFor();
-  assert.equal(requests, 1, 'The legacy renderer takes over when the Graphiti module cannot load');
+  assert(await page.locator('#lagos-focus').isHidden());
 
-  await page.goto(base + '/prayer-globe/?renderer=legacy&mode=overview#lagos');
-  await page.locator('html[data-globe-renderer="legacy"][data-globe-data="service"]').waitFor();
-  await page.locator('#lagos.is-selected h2').waitFor();
-  const legacyCanvas = page.locator('.globe-viewport > #globe-canvas');
-  await legacyCanvas.press('Enter');
-  assert(await page.locator('#lagos-title').evaluate((el) => el === document.activeElement));
-  assert.equal(requests, 1, 'The explicit rollback does not fetch Graphiti');
+  await page.getByRole('button', { name: 'Close briefing and show all places' }).click();
+  const directory = page.getByRole('navigation', { name: 'All places' });
+  await directory.locator('[data-place-link="lagos"]:focus').waitFor();
+  const search = page.getByRole('searchbox', { name: 'Search countries and cities' });
+  await search.fill('saigon');
+  assert.equal(await directory.getByRole('link').count(), 1);
+  await search.press('Enter');
+  await page.locator('#ho-chi-minh-city-title:focus').waitFor();
+  await page.waitForURL(/\?mode=overview#ho-chi-minh-city$/);
+  await page.getByRole('button', { name: 'Christian prayer' }).click();
+  assert(await page.locator('#ho-chi-minh-city-focus').isVisible());
+  await page.waitForURL(/\/prayer-globe\/#ho-chi-minh-city$/);
+  await page.goBack();
+  await page.locator('#directory').waitFor();
+  await directory.getByRole('link').click();
+  await page.locator('#ho-chi-minh-city-title:focus').waitFor();
+  assert.deepEqual(errors, []);
   await context.close();
 }
 
@@ -536,31 +560,11 @@ async function home(browser, base) {
   await context.close();
 }
 
-function nearBoundary(feature, [lon, lat]) {
-  // Graphiti follows great-circle edges; legacy interpolates longitude and latitude.
-  const longitudeScale = Math.cos((lat * Math.PI) / 180);
-  return feature.polygons.some((polygon) =>
-    polygon.some((ring) =>
-      ring.some(([ax, ay], i) => {
-        const [bx, by] = ring[(i + 1) % ring.length];
-        const dx = (bx - ax) * longitudeScale;
-        const dy = by - ay;
-        if (dx === 0 && dy === 0) return false;
-        const x = (lon - ax) * longitudeScale;
-        const y = lat - ay;
-        const fraction = Math.max(0, Math.min(1, (x * dx + y * dy) / (dx * dx + dy * dy)));
-        return Math.hypot(x - fraction * dx, y - fraction * dy) <= 1;
-      }),
-    ),
-  );
-}
-
 async function geometrySweep() {
   const asset = (name) => pathToFileURL(path.join(root, globeDirectory, name)).href;
   const { globeFeatures } = await import(asset('adapter.js'));
   const { globeAreaContains, projectGlobePolygon } = await import(asset('globe.js'));
   const areas = globeFeatures(features, []);
-  const byId = new Map(features.map((feature) => [feature.id, feature]));
   const cap = Math.PI / 3;
   assert(
     areas.every(
@@ -574,15 +578,10 @@ async function geometrySweep() {
   for (let phi = -75; phi <= 75; phi += 30) {
     const views = phi === 15 ? [...longitudes, -70, -60, 120, 125, 130] : longitudes;
     for (const lambda of views) {
-      const view = { lambda, phi };
-      const projected = areas.map(({ featureId, geometry }) => ({
-        featureId,
-        paths: projectGlobePolygon(geometry, { longitude: lambda, latitude: phi }),
-      }));
       const totals = new Map();
-      for (const { featureId, paths } of projected) {
+      for (const { featureId, geometry } of areas) {
         let area = totals.get(featureId) ?? 0;
-        for (const ring of paths) {
+        for (const ring of projectGlobePolygon(geometry, { longitude: lambda, latitude: phi })) {
           const twiceArea = ring.reduce((sum, { x, y }, i) => {
             const next = ring[(i + 1) % ring.length];
             return sum + x * next.y - next.x * y;
@@ -592,23 +591,6 @@ async function geometrySweep() {
         totals.set(featureId, area);
       }
       for (const [id, area] of totals) assert(area <= cap, `${id} covers ${area} at ${lambda}, ${phi} (cap ${cap})`);
-
-      for (let j = -4; j <= 4; j++) {
-        for (let i = -4; i <= 4; i++) {
-          const x = i / 5;
-          const y = j / 5;
-          if (x * x + y * y >= 1) continue;
-          const lonLat = invert(x, y, view);
-          const legacy = featureAt(features, ...lonLat);
-          const graphiti = projected.findLast(({ paths }) => globeAreaContains(paths, { x, y }))?.featureId;
-          if (legacy?.id === graphiti) continue;
-          const differing = [legacy, byId.get(graphiti)].filter(Boolean);
-          assert(
-            differing.every((feature) => nearBoundary(feature, lonLat)),
-            `At view ${lambda}, ${phi}, point ${x}, ${y} (${lonLat}): Graphiti ${graphiti ?? 'ocean'}, legacy ${legacy?.id ?? 'ocean'}`,
-          );
-        }
-      }
     }
   }
 }
@@ -624,7 +606,8 @@ browserTest(root, async ({ browser, base }) => {
     itemLinks(browser, base),
     delayedMobileLinks(browser, base),
     dataSource(browser, base),
-    rollback(browser, base),
+    rendererFailure(browser, base, false),
+    rendererFailure(browser, base, true),
     home(browser, base),
   ]);
   await mobilePointerPicking(browser, base);
