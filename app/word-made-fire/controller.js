@@ -42,6 +42,55 @@ let videoOpener;
 function videoContext(button) {
   return cards.find((card) => card.element.contains(button));
 }
+function sizeVideoLayout() {
+  if (!videoDialog.open) return;
+  const contexts = videoButtons.map(videoContext);
+  const styles = contexts.map((context) => context.styles.at(-1) || '');
+  const titles = videoButtons.map((button) => button.dataset.title);
+  const fields = [
+    ['#video-title', titles],
+    ['#video-reference', contexts.map((context) => context.references.map(FireCatalog.referenceLabel).join('; '))],
+    [
+      '#video-description',
+      videoButtons.map((button, index) => button.dataset.videoLabel + (styles[index] ? ' / ' + styles[index] : '')),
+    ],
+    ['.video-adjacent-title', titles],
+    ['.video-adjacent-style', styles],
+    ['#video-credit', videoButtons.map((button) => button.dataset.videoCredit)],
+    [
+      '#video-status',
+      [
+        'Press play to watch.',
+        'Playback blocked. Press play to watch.',
+        'Fullscreen unavailable. Continue watching here.',
+        'Video ended. Close to continue listening.',
+        'Video unavailable. Close to continue listening, or reopen to retry.',
+      ],
+    ],
+  ];
+  // Measure the whole catalog at the current text widths, not just the selected song.
+  const probe = document.createElement('div');
+  probe.setAttribute('aria-hidden', 'true');
+  probe.style.cssText = 'position:fixed;visibility:hidden;pointer-events:none;inset:0 auto auto 0;';
+  videoDialog.append(probe);
+  for (const [selector, texts] of fields) {
+    for (const element of videoDialog.querySelectorAll(selector)) {
+      const style = getComputedStyle(element);
+      for (const property of ['font', 'letter-spacing', 'text-wrap', 'overflow-wrap', 'word-break'])
+        probe.style.setProperty(property, style.getPropertyValue(property));
+      probe.style.width = element.getBoundingClientRect().width + 'px';
+      let height = 0;
+      for (const text of texts) {
+        probe.textContent = text;
+        height = Math.max(height, probe.getBoundingClientRect().height);
+      }
+      element.style.minHeight = Math.ceil(height) + 'px';
+    }
+  }
+  probe.remove();
+}
+window.addEventListener('resize', sizeVideoLayout);
+document.fonts.ready.then(sizeVideoLayout);
 function updateVideoControls() {
   const video = videoStage.querySelector('video');
   if (!video) return;
@@ -155,10 +204,8 @@ function showVideo(index, autoplay = videoDialog.dataset.playing === 'true') {
   credit.hidden = !credit.textContent;
   const info = document.querySelector('#video-info');
   info.open = false;
-  info.hidden = !button.dataset.videoNotes && !button.dataset.videoSource && !button.dataset.videoLicense;
-  document.querySelector('#video-notes').textContent = button.dataset.videoNotes;
-  document.querySelector('#video-offset').textContent =
-    'Source audio offset: ' + button.dataset.videoOffset + ' seconds.';
+  info.hidden = !button.dataset.videoDescription && !button.dataset.videoSource && !button.dataset.videoLicense;
+  document.querySelector('#video-notes').textContent = button.dataset.videoDescription;
   for (const [id, url] of [
     ['video-source', button.dataset.videoSource],
     ['video-license', button.dataset.videoLicense],
@@ -233,6 +280,7 @@ for (const [index, button] of videoButtons.entries()) {
     videoOpener = button;
     showVideo(index, true);
     videoDialog.showModal();
+    sizeVideoLayout();
   });
 }
 let current = -1,

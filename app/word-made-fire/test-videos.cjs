@@ -36,6 +36,7 @@ function metadataTests() {
     height: 1920,
     reviewNotes: 'Synthetic metadata for validator tests only; not published.',
     credit: 'Synthetic local playback fixture.',
+    description: 'A quiet lakeside campfire.',
     sourceAudioStartSeconds: 0,
     sourceUrl: 'https://example.com/footage',
     licenseUrl: 'https://example.com/license',
@@ -49,6 +50,9 @@ function metadataTests() {
   assert.equal(control(data.songs[0], null), '');
   assert.match(control({ title: '<script>"' }, video), /&lt;script&gt;&quot;/);
   assert.match(control(data.songs[0], video), /data-video-kind="preview"/);
+  assert.match(control(data.songs[0], video), /data-video-description="A quiet lakeside campfire\."/);
+  assert(!control(data.songs[0], video).includes('Synthetic metadata for validator tests'));
+  assert(!control(data.songs[0], video).includes('data-video-offset'));
   assert.match(control(data.songs[0], { ...video, kind: 'full' }), /data-video-kind="full"/);
   for (const change of [
     { songId: 'unknown' },
@@ -58,6 +62,8 @@ function metadataTests() {
     { width: 0 },
     { height: 1.5 },
     { reviewNotes: '' },
+    { description: '' },
+    { description: 12 },
     { credit: '' },
     { sourceAudioStartSeconds: -1 },
     { sourceAudioStartSeconds: NaN },
@@ -74,7 +80,16 @@ function metadataTests() {
     assert.throws(() => validate([{ ...video, ...change }], data.songs), /Invalid video/);
   assert.throws(() => validate([video, video], data.songs), /Invalid video/);
   assert.throws(() => validate({}, data.songs), /Expected a video list/);
-  validate(require('./videos.json'), data.songs);
+  const videos = validate(require('./videos.json'), data.songs);
+  for (const video of videos) {
+    assert(video.description?.trim(), 'Every published video has listener-friendly context');
+    assert(
+      !control(
+        data.songs.find((song) => song.id === video.songId),
+        video,
+      ).includes(video.reviewNotes),
+    );
+  }
 }
 
 function fixturePage() {
@@ -100,6 +115,7 @@ function fixturePage() {
           height: 480,
           credit: 'Synthetic local playback fixture.',
           reviewNotes: 'Not a production video.',
+          description: 'A quiet lakeside campfire.',
           sourceAudioStartSeconds: 0,
           sourceUrl: index === 1 ? 'https://example.com/footage' : undefined,
           licenseUrl: index === 1 ? 'https://example.com/license' : undefined,
@@ -159,6 +175,223 @@ async function mediaFixture(browser) {
     return Buffer.from(bytes);
   } finally {
     await page.close();
+  }
+}
+
+async function layoutTests(browser, base) {
+  // One minute of synthetic solid-color 90x160 VP9, encoded at one frame per six seconds.
+  const media = Buffer.from(
+    'GkXfo59ChoEBQveBAULygQRC84EIQoKEd2VibUKHgQJChYECGFOAZwEAAAAAAAMjEU2bdLpNu4tTq4QVSalmU6yBoU27i1OrhBZUrmtTrIHWTbuMU6uEElTDZ1OsggEoTbuMU6uEHFO7a1OsggMN7AEAAAAAAABZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVSalmsCrXsYMPQkBNgIxMYXZmNjEuMS4xMDBXQYxMYXZmNjEuMS4xMDBEiYhA7UwAAAAAABZUrmvNrgEAAAAAAABE14EBc8WIy4fr26PYi56cgQAitZyDdW5kiIEAhoVWX1ZQOYOBASPjg4UBZaC8AOCUsIFauoGgmoECVbCIVbeBAlW4gQISVMNn/nNzn2PAgGfImUWjh0VOQ09ERVJEh4xMYXZmNjEuMS4xMDBzc9ljwItjxYjLh+vbo9iLnmfIpEWjh0VOQ09ERVJEh5dMYXZjNjEuMy4xMDAgbGlidnB4LXZwOWfIoUWjiERVUkFUSU9ORIeTMDA6MDE6MDAuMDAwMDAwMDAwAB9DtnW054EAo6+BAACAgkmDQgAFkAn2ADgkHBhKAAAwYAAAZz///uYPH///0jH///4/B1GK0D3PAB9DtnWc54IXcKOWgQAAAIYAQJKcAFAAAANgAABZOUbQAB9DtnWc54Iu4KOWgQAAAIYAQJKcAE7gAANgAABZOUbQAB9DtnWc54JGUKOWgQAAAIYAQJKcAFAAAANgAABZOUbQAB9DtnWc54JdwKOWgQAAAIYAQJKcAE1AAANgAABZOUbQAB9DtnWc54J1MKOWgQAAAIYAQJKcAFAAAANgAABZOUbQAB9DtnWc54KMoKOWgQAAAIYAQJKcAE7gAANgAABZOUbQAB9DtnWc54KkEKOWgQAAAIYAQJKcAFAAAANgAABZOUbQAB9DtnWc54K7gKOWgQAAAIYAQJKcAEogAANgAABZOUbQAB9DtnWc54LS8KOWgQAAAIYAQJKcAFAAAANgAABZOUbQABxTu2uRu4+zgQC3iveBAfGCAavwgQM=',
+    'base64',
+  );
+  const videos = require('./videos.json');
+  const selectors = [
+    '#video-dialog',
+    '.video-heading',
+    '#video-title',
+    '#video-reference',
+    '#video-description',
+    '.video-carousel',
+    '.video-screen',
+    '#video-stage',
+    '#video-stage video',
+    '#video-previous',
+    '#video-next',
+    '#video-previous img',
+    '#video-next img',
+    '.video-footer',
+    '#video-credit',
+    '#video-info',
+    '#video-status',
+    '#video-seek',
+    '#video-play',
+    '#video-mute',
+    '#video-fullscreen',
+    '#video-close',
+    '#video-position',
+  ];
+  for (const viewport of [
+    { width: 1280, height: 850 },
+    { width: 390, height: 844 },
+    { width: 320, height: 568 },
+    { width: 844, height: 390 },
+    { width: 667, height: 375 },
+    { width: 568, height: 320 },
+  ]) {
+    const context = await browser.newContext({
+      viewport,
+      hasTouch: viewport.width < 900,
+      reducedMotion: viewport.width === 1280 ? 'no-preference' : 'reduce',
+    });
+    try {
+      const page = await context.newPage();
+      const errors = [];
+      let failVideo = false;
+      page.on('pageerror', (error) => errors.push(error.message));
+      await page.route('https://storage.googleapis.com/**', async (route) => {
+        await new Promise((resolve) => setTimeout(resolve, 200));
+        if (route.request().resourceType() === 'image')
+          return route.fulfill({ contentType: 'image/svg+xml', body: poster });
+        if (failVideo) return route.abort();
+        return route.fulfill({ contentType: 'video/webm', body: media });
+      });
+      await page.goto(base + '/word-made-fire/');
+      const watches = page.locator('.watch-video');
+      assert.equal(await watches.count(), videos.length);
+      const order = await watches.evaluateAll((buttons) =>
+        buttons.map((button) => ({
+          title: button.dataset.title,
+          src: button.dataset.videoSrc,
+          poster: button.dataset.videoPoster,
+        })),
+      );
+      const html = await page.content();
+      for (const video of videos) {
+        assert(!html.includes(video.reviewNotes), 'Internal QA notes are not shipped to listeners');
+      }
+      await watches.first().click();
+      await page.evaluate((selectors) => {
+        window.videoFrames = [];
+        window.sampleVideo = () => {
+          const dialog = document.querySelector('#video-dialog');
+          return Object.fromEntries(
+            selectors
+              .map((selector) => {
+                const element = document.querySelector(selector);
+                const rect = element.getBoundingClientRect();
+                return [selector, [rect.x, rect.y, rect.width, rect.height]];
+              })
+              .concat([['scroll', [dialog.scrollTop]]]),
+          );
+        };
+        window.recordVideo = true;
+        const tick = () => {
+          if (!window.recordVideo) return;
+          window.videoFrames.push(window.sampleVideo());
+          requestAnimationFrame(tick);
+        };
+        window.startVideoFrames = () => {
+          window.videoFrames = [window.sampleVideo()];
+          window.recordVideo = true;
+          requestAnimationFrame(tick);
+        };
+        window.startVideoFrames();
+      }, selectors);
+      const assertStable = async (label) => {
+        const frames = await page.evaluate(() => {
+          window.recordVideo = false;
+          return window.videoFrames;
+        });
+        assert(frames.length > 2, 'Measure rendered transition frames, not just end states');
+        let maximum = 0;
+        for (const selector of [...selectors, 'scroll']) {
+          for (let axis = 0; axis < frames[0][selector].length; axis++) {
+            const values = frames.map((frame) => frame[selector][axis]);
+            const drift = Math.max(...values) - Math.min(...values);
+            maximum = Math.max(maximum, drift);
+            assert(
+              drift <= 0.5,
+              `${viewport.width}x${viewport.height} ${label}: ${selector}[${axis}] shifted ${drift}px`,
+            );
+          }
+        }
+        console.log(`Video layout ${viewport.width}x${viewport.height} ${label}: max drift ${maximum}px`);
+      };
+      await page.waitForFunction(() => document.querySelector('video').readyState >= 2);
+      for (let index = 1; index <= order.length; index++) {
+        await page.keyboard.press('ArrowRight');
+        assert.equal(await page.locator('#video-title').textContent(), order[index % order.length].title);
+        await page.waitForFunction(() => document.querySelector('video').readyState >= 2);
+        await page.evaluate(() => new Promise(requestAnimationFrame));
+      }
+      await assertStable('loading + keyboard + wraparound');
+      // Establish the intentional hover/focus pose before comparing click transitions.
+      await page.locator('#video-next').click({ position: { x: 10, y: 10 } });
+      await page.mouse.move(0, 0);
+      await page.waitForTimeout(350);
+      await page.locator('#video-next').hover();
+      await page.waitForTimeout(350);
+      await page.evaluate(() => window.startVideoFrames());
+      await page.locator('#video-next').click({ position: { x: 10, y: 10 } });
+      await page.waitForFunction(() => document.querySelector('video').readyState >= 2);
+      await assertStable('Next click');
+      await page.locator('#video-previous').hover();
+      await page.locator('#video-previous').focus();
+      await page.mouse.move(0, 0);
+      await page.keyboard.press('ArrowLeft');
+      await page.waitForFunction(() => document.querySelector('video').readyState >= 2);
+      await page.waitForTimeout(350);
+      await page.evaluate(() => window.startVideoFrames());
+      await page.keyboard.press('Enter');
+      await page.waitForFunction(() => document.querySelector('video').readyState >= 2);
+      await assertStable('Previous activation');
+      // Scrolling is ordinary dialog scrolling, not an additional browsing gesture.
+      const position = await page.locator('#video-position').textContent();
+      await page.mouse.move(viewport.width / 2, viewport.height / 2);
+      await page.mouse.wheel(0, 180);
+      await page.waitForTimeout(350);
+      assert.equal(await page.locator('#video-position').textContent(), position);
+      await page.mouse.move(0, 0);
+      await page.waitForTimeout(350);
+      await page.evaluate(() => window.startVideoFrames());
+      await page.keyboard.press('ArrowRight');
+      await page.waitForFunction(() => document.querySelector('video').readyState >= 2);
+      await assertStable('browsing after dialog scroll');
+      await page.evaluate(() => window.startVideoFrames());
+      await page.locator('video').evaluate((video) => video.dispatchEvent(new Event('ended')));
+      await page.locator('#video-status').filter({ hasText: 'Video ended' }).waitFor();
+      failVideo = true;
+      await page.locator('video').evaluate((video) => {
+        video.preload = 'auto';
+        video.src += '&failure';
+        video.load();
+      });
+      await page.locator('#video-status').filter({ hasText: 'Video unavailable' }).waitFor();
+      await page.evaluate(() => new Promise(requestAnimationFrame));
+      await assertStable('ended message + native media failure');
+      assert(
+        await page
+          .locator('#video-dialog')
+          .evaluate(
+            (dialog) =>
+              dialog.scrollWidth <= dialog.clientWidth &&
+              [...dialog.querySelectorAll('button, input, summary')].every(
+                (control) =>
+                  control.getBoundingClientRect().width >= 44 && control.getBoundingClientRect().height >= 24,
+              ),
+          ),
+        'Controls retain reachable, unclipped touch targets',
+      );
+      assert(
+        await page
+          .locator('.video-footer')
+          .evaluate((footer) =>
+            [...document.querySelectorAll('.video-screen, #video-navigation button')].every(
+              (element) => element.getBoundingClientRect().bottom <= footer.getBoundingClientRect().top,
+            ),
+          ),
+        'Neither flanking preview overlaps transport controls in short viewports',
+      );
+      await page.locator('#video-info summary').click();
+      const description = await page.locator('#video-notes').textContent();
+      assert(videos.some((video) => video.description === description));
+      assert.match(await page.locator('#video-info').innerText(), /Suno AI/);
+      assert(await page.locator('#video-source').isVisible());
+      assert(await page.locator('#video-license').isVisible());
+      await page.locator('#video-license').focus();
+      assert(
+        await page.locator('#video-license').evaluate((element) => {
+          const rect = element.getBoundingClientRect();
+          return element === document.activeElement && rect.top >= 0 && rect.bottom <= innerHeight;
+        }),
+        'Short viewports can scroll to the final license link by keyboard',
+      );
+      await page.keyboard.press('Escape');
+      assert(await watches.first().evaluate((element) => element === document.activeElement));
+      assert.deepEqual(errors, []);
+    } finally {
+      await context.close();
+    }
   }
 }
 
@@ -348,7 +581,9 @@ async function testVideos(browser, base) {
       await infoSummary.focus();
       await page.keyboard.press('Enter');
       assert(await page.locator('#video-notes').isVisible());
-      assert.equal(await page.locator('#video-offset').textContent(), 'Source audio offset: 0 seconds.');
+      assert.equal(await page.locator('#video-notes').textContent(), 'A quiet lakeside campfire.');
+      assert.equal(await page.locator('#video-offset').count(), 0);
+      assert(!(await dialog.innerText()).includes('Not a production video.'));
       await page.keyboard.press('Enter');
       await close.focus();
       assert.equal(await video.getAttribute('autoplay'), null);
@@ -451,11 +686,15 @@ async function preview() {
 }
 
 module.exports = testVideos;
+module.exports.layoutTests = layoutTests;
 if (require.main === module) {
   const run =
     process.argv[2] === '--preview'
       ? preview
-      : () => require('../scripts/browser-test.cjs')(root, ({ browser, base }) => testVideos(browser, base));
+      : () =>
+          require('../scripts/browser-test.cjs')(root, ({ browser, base }) =>
+            (process.argv[2] === '--layout' ? layoutTests : testVideos)(browser, base),
+          );
   run().catch((error) => {
     console.error(error);
     process.exitCode = 1;

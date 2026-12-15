@@ -96,6 +96,8 @@ jobs:
         run: node --test app/scripts/test-backend-context.cjs
       - name: Emberline and compact mobile checks (separate 30-second budget)
         run: npm run test:fire-motion
+      - name: Video loading and navigation layout stability
+        run: npm run test:fire-layout
       - name: Unlisted standalone site checks
         run: npm run test:standalone
       - name: Homepage hover, keyboard, touch and responsive checks
