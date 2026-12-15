@@ -35,8 +35,8 @@ introducing the request.
 
 The reduced boundaries trim a self-crossing spur in Sudan at its intersection and
 remove a zero-area out-and-back segment in Belgium. The data test checks every ring;
-the renderer sweep caps projected country area and compares hits with legacy away
-from borders, including the affected Atlantic view (65 degrees west, 15 degrees north).
+the Graphiti sweep caps projected country area and checks that the affected Atlantic
+view (65 degrees west, 15 degrees north) is still water.
 
 ## Data delivery
 
@@ -53,15 +53,10 @@ JavaScript is required for the globe, place list and briefings. Without it,
 the page explains the limitation and retains the site navigation and basic
 source credits. A failed data request displays a retry button rather than stale content.
 
-### Renderer rollback
-
-The page uses Graphiti by default. If it cannot load or mount, the legacy renderer
-takes over the canvas; briefings still come from Go. For
-an explicit rollback or comparison, use
-[`/prayer-globe/?renderer=legacy&mode=overview#lagos`](https://main-branch.com/prayer-globe/?renderer=legacy&mode=overview#lagos).
-Before removing the legacy renderer, verify the live Pages build loads the
-pinned renderer and matching tagged Go release, and compare country and city
-selection, deep links, keyboard controls and touch behavior on both renderers.
+Graphiti is the only globe renderer. If it cannot load or mount, the page
+announces that the globe is unavailable and hides the globe controls. Search,
+the place directory, both briefing modes and direct links still work with the
+Go data when it is available.
 
 ## Roster
 

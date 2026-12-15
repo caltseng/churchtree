@@ -35,7 +35,7 @@ export function globeFeatures(features, cities, coveredFeatureIds = []) {
   ];
 }
 
-export function createGraphitiGlobe(legacyCanvas, options) {
+export function createGraphitiGlobe(viewport, options) {
   const features = globeFeatures(options.features, options.cities, options.coveredFeatureIds);
   const countries = new Map(
     features
@@ -73,9 +73,10 @@ export function createGraphitiGlobe(legacyCanvas, options) {
   });
   const root = host.firstElementChild;
   const canvas = root.querySelector('canvas');
-  for (const attr of ['id', 'role', 'aria-label', 'aria-describedby'])
-    canvas.setAttribute(attr, legacyCanvas.getAttribute(attr));
-  legacyCanvas.replaceWith(root);
+  canvas.id = 'globe-canvas';
+  canvas.setAttribute('role', 'img');
+  canvas.setAttribute('aria-label', viewport.dataset.canvasLabel);
+  canvas.setAttribute('aria-describedby', 'globe-help');
 
   function hitAt(event) {
     const { left, top } = canvas.getBoundingClientRect();
@@ -157,6 +158,7 @@ export function createGraphitiGlobe(legacyCanvas, options) {
     handle.flyTo({ longitude: lambda, latitude: phi, zoom: scale }, instant ? 0 : 650);
   }
 
+  viewport.append(root);
   return {
     getView,
     animateTo,

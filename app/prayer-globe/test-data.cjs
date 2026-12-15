@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const model = require('./model.js');
-const globe = require('./globe.js');
+const { containsPlace, featureCentre } = require('./boundaries.cjs');
 const { loadData, validate, DEVOTIONAL } = require('./data.cjs');
 const { index, renderContent, renderPage } = require('./render.js');
 const { esc } = require('../shared/html-escape.js');
@@ -349,36 +349,14 @@ test('URL state keeps mode and place for direct links and history', () => {
   assert.equal(model.stateURL('/prayer-globe/', '?mode=overview', 'prayer', 'lagos'), '/prayer-globe/#lagos');
 });
 
-test('orthographic projection round-trips and hit-tests countries', () => {
-  const view = { lambda: 30, phi: 10 };
-  const p = globe.project(31.2, 30.1, view);
-  assert(p.visible);
-  const [lon, lat] = globe.invert(p.x, p.y, view);
-  assert(Math.abs(lon - 31.2) < 1e-6 && Math.abs(lat - 30.1) < 1e-6);
-  assert.equal(globe.project(-150, 0, view).visible, false);
-  const egypt = data.world.features.find((f) => f.id === 'EGY');
-  assert.equal(globe.featureAt(data.world.features, 30, 26).id, 'EGY');
-  const [cx, cy] = globe.featureCentre(egypt);
+test('country boundaries validate locations and supply camera destinations', () => {
+  const egypt = data.world.features.find(({ id }) => id === 'EGY');
+  assert(containsPlace(egypt, 30, 26));
+  assert(!containsPlace(egypt, 30, 38));
+  const [cx, cy] = featureCentre(egypt);
   assert(cx > 25 && cx < 35 && cy > 22 && cy < 32);
-  assert.equal(globe.shortestLongitude(170, -170), 190);
-  // Rings straddling the horizon stay inside the disk and meet the limb at exact crossings.
-  const ring = [
-    [-40, 0],
-    [120, 0],
-    [120, 30],
-    [-40, 30],
-    [-40, 0],
-  ].map(([lon, lat]) => {
-    const p = globe.project(lon, lat, { lambda: 0, phi: 0 });
-    return [p.x, -p.y, p.z];
-  });
-  const clipped = globe.clipRing(ring);
-  assert(clipped.every(([x, y]) => Math.hypot(x, y) <= 1 + 1e-9));
-  assert(
-    clipped.some(([x, y]) => Math.abs(Math.hypot(x, y) - 1) < 1e-9 && Math.abs(y) < 1e-9),
-    'Equator crosses at the limb',
-  );
-  assert.equal(globe.clipRing(ring.map(([x, y, z]) => [x, y, -Math.abs(z) - 0.1])), null);
+  const southAfrica = data.world.features.find(({ id }) => id === 'ZAF');
+  assert(!containsPlace(southAfrica, 28.2, -29.6), 'Lesotho is excluded from the country boundary');
 });
 
 test('rendered release briefings keep prayer content in the prayer-only layer', () => {

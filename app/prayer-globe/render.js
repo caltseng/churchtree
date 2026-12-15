@@ -353,7 +353,7 @@ ${section(
     })}
 <meta name="referrer" content="no-referrer">
 <link rel="stylesheet" href="globe.css">
-<script defer src="../shared/backend-config.js"></script><script defer src="../shared/content-client.js"></script><script defer src="../shared/html-escape.js"></script><script defer src="../shared/search-normalize.js"></script><script defer src="model.js"></script><script defer src="globe.js"></script><script defer src="render.js"></script><script defer src="controller.js" data-src="${esc(controlModule)}"></script>
+<script defer src="../shared/backend-config.js"></script><script defer src="../shared/content-client.js"></script><script defer src="../shared/html-escape.js"></script><script defer src="../shared/search-normalize.js"></script><script defer src="model.js"></script><script defer src="render.js"></script><script defer src="controller.js" data-src="${esc(controlModule)}"></script>
 </head><body data-mode="prayer">${shell.header({
       className: 'site-header',
       tagline: true,
@@ -369,12 +369,13 @@ ${section(
 <div class="search-box"><label for="place-search" class="visually-hidden">Search countries and cities</label><input id="place-search" type="search" placeholder="Search countries and cities" autocomplete="off" aria-describedby="search-status"></div>
 </div>
 <p id="globe-load-status" role="status"></p>
+<p id="globe-renderer-error" role="alert"></p>
 <button type="button" id="globe-retry" hidden>Retry</button>
 <noscript><p>JavaScript is required to load the globe, its place list, and briefings.</p></noscript>
 <p id="globe-status" class="visually-hidden" role="status"></p>
 <div class="globe-layout">
 <section class="globe-stage" id="globe" aria-label="Interactive globe" hidden>
-<div class="globe-viewport"><canvas id="globe-canvas" tabindex="0" role="img" aria-label="Interactive globe. Drag or use arrow keys to rotate, plus and minus to zoom, Enter to open the place at the centre. Use search or the place list for every briefing." aria-describedby="globe-help"></canvas></div>
+<div class="globe-viewport" id="globe-mount" data-canvas-label="Interactive globe. Drag or use arrow keys to rotate, plus and minus to zoom, Enter to open the place at the centre. Use search or the place list for every briefing."></div>
 <div class="globe-tooltip" id="globe-tooltip" hidden></div>
 <div class="globe-controls" role="group" aria-label="Globe controls">
 <button type="button" id="spin-toggle" aria-pressed="false" aria-label="Automatic rotation" title="Automatic rotation">${ICONS.play}</button>

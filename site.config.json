@@ -174,10 +174,6 @@
       "destination": "prayer-globe/model.js"
     },
     {
-      "source": "app/prayer-globe/globe.js",
-      "destination": "prayer-globe/globe.js"
-    },
-    {
       "source": "app/prayer-globe/controller.js",
       "destination": "prayer-globe/controller.js"
     },

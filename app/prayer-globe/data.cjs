@@ -1,7 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const model = require('./model.js');
-const globe = require('./globe.js');
+const { containsPlace } = require('./boundaries.cjs');
 
 const ITEM_CATEGORIES = ['fact', 'society', 'freedom', 'current', 'church'];
 const SHARED_CATEGORIES = ['fact', 'society', 'freedom', 'current'];
@@ -27,9 +27,11 @@ const RESERVED_IDS = new Set([
   'globe-toolbar',
   'globe-status',
   'globe-load-status',
+  'globe-renderer-error',
   'globe-retry',
   'globe-methods',
   'globe-canvas',
+  'globe-mount',
   'globe-tooltip',
   'globe-help',
   'briefing',
@@ -128,7 +130,7 @@ function validate(data) {
       fail(city.id + ' must be larger than its recorded runner-up');
     if (country && features.has(country.naturalEarthId)) {
       const feature = features.get(country.naturalEarthId);
-      const inside = globe.featureAt([feature], city.longitude, city.latitude);
+      const inside = containsPlace(feature, city.longitude, city.latitude);
       // Simplified 1:110m coastlines can exclude coastal centroids, so allow a small coastal tolerance.
       const near = feature.polygons.some((polygon) =>
         polygon[0].some(([lon, lat]) => Math.hypot(lon - city.longitude, lat - city.latitude) < 1.5),
