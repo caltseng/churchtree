@@ -82,23 +82,24 @@ Pages publishing metadata such as `CNAME` and `.nojekyll` is not served by Go.
 The active ruleset is [Protect main with passing site checks](https://github.com/caltseng/churchtree/rules/27265401).
 Its checked-in template is `.github/rulesets/main.json`:
 
-- Require a PR to main and the `Build and test` status check.
+- Require a PR to main and the `Build and test` status check, which passes only
+  after the site test suite and both clean builds pass.
 - Require the branch to be up to date and review conversations resolved.
 - Block force pushes and branch deletion; no bypass actors.
 - Zero mandatory approving reviewers for the current solo workflow. Passing CI
   and the branch rules remain mandatory; do not conflate this with a human review.
 
 A JSON file alone does not enforce rules. Verify the GitHub ruleset's active state.
-`.github/workflows/auto-merge.yml` does not merge a PR when it is published or when
-checks finish. After the latest `Site checks and deployment` run succeeds for the
-current PR head, the trusted PR author can comment `/merge` to request a merge. The
-workflow uses the successful run's last update as a freshness check; if that update
-is newer than the comment, request the merge again after the run settles. The
-normal merge API still enforces active branch rules: required checks must pass and
-review conversations must be resolved; the current ruleset requires no approving
-reviewers. The workflow rechecks the exact head, does not check out PR code, and
-dispatches the main workflow after a successful merge. Set repository variable
-`MAIN_BRANCH_AUTOMERGE=false` to disable merge requests.
+For a trusted same-repository PR, the author can open **Files changed**, choose
+**Review changes**, enter `/merge`, select **Comment**, and submit the review.
+A Conversation comment does not authorize a merge. GitHub binds the review to a
+commit, so a new head needs a new review. A request submitted during CI is
+retried automatically when `Site checks and deployment` succeeds.
+
+The merge API still enforces active branch rules: required checks must pass and
+review conversations must be resolved. The workflow merges only the requested
+head, does not check out PR code, and dispatches the main workflow after merging.
+Set repository variable `MAIN_BRANCH_AUTOMERGE=false` to disable merge requests.
 
 ## Contributor/release sequence
 

@@ -4,14 +4,16 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const workflow = fs.readFileSync(path.join(__dirname, '..', '..', '.github', 'workflows', 'auto-merge.yml'), 'utf8');
+const workflow = fs
+  .readFileSync(path.join(__dirname, '..', '..', '.github', 'workflows', 'auto-merge.yml'), 'utf8')
+  .replace(/\r\n/g, '\n');
 const scriptMarker = '          script: |\n';
 const scriptStart = workflow.indexOf(scriptMarker);
 assert.notEqual(scriptStart, -1, 'workflow must define a GitHub Script action');
 const scriptLines = workflow
   .slice(scriptStart + scriptMarker.length)
   .trimEnd()
-  .split(/\r?\n/);
+  .split('\n');
 assert(
   scriptLines.every((line) => line.length === 0 || line.startsWith('            ')),
   'GitHub Script must remain the final, consistently-indented workflow block',
@@ -21,136 +23,126 @@ const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
 const runWorkflowScript = new AsyncFunction('github', 'context', 'core', script);
 
 function fixture(overrides = {}) {
-  const calls = { listRuns: 0, merges: [], dispatches: [] };
+  const calls = { merges: [], dispatches: [] };
   const pr = {
     number: 42,
-    state: 'open',
     author_association: 'MEMBER',
     draft: false,
-    user: { id: 7, login: 'writer' },
-    base: { ref: 'main', repo: { full_name: 'owner/repo' } },
-    head: { sha: 'current-head', ref: 'topic', repo: { id: 17, full_name: 'owner/repo' } },
+    user: { id: 7 },
+    head: { sha: 'current-head', ref: 'topic', repo: { id: 17 } },
     ...overrides.pr,
   };
   const run = {
+    event: 'pull_request',
     head_sha: 'current-head',
     head_branch: 'topic',
     head_repository: { id: 17 },
-    run_number: 1,
-    run_attempt: 1,
-    status: 'completed',
-    conclusion: 'success',
-    updated_at: '2026-12-11T12:00:00Z',
     pull_requests: [],
     ...overrides.run,
   };
-  const comment = {
+  const review = {
     body: '/merge',
-    created_at: '2026-12-11T12:01:00Z',
-    user: { id: 7, login: 'writer' },
-    ...overrides.comment,
+    state: 'COMMENTED',
+    commit_id: 'current-head',
+    user: { id: 7 },
+    ...overrides.review,
   };
+  let mergeStatus = overrides.mergeStatus;
   const github = {
     rest: {
       pulls: {
-        get: async () => ({ data: pr }),
+        list: async (request) => {
+          assert.deepEqual(request, { owner: 'owner', repo: 'repo', state: 'open', base: 'main', head: 'owner:topic' });
+          return { data: [pr] };
+        },
+        listReviews() {},
         merge: async (request) => {
           calls.merges.push(request);
+          if (mergeStatus) throw Object.assign(new Error('Merge rejected'), { status: mergeStatus });
           return { data: { merged: true } };
         },
       },
       actions: {
-        listWorkflowRuns: async (request) => {
-          calls.listRuns += 1;
-          assert.deepEqual(request, {
-            owner: 'owner',
-            repo: 'repo',
-            workflow_id: 'site.yml',
-            head_sha: pr.head.sha,
-            event: 'pull_request',
-            per_page: 100,
-          });
-          return { data: { workflow_runs: overrides.runs ?? [run] } };
-        },
         createWorkflowDispatch: async (request) => calls.dispatches.push(request),
+      },
+    },
+    paginate: {
+      async *iterator(method, request) {
+        assert.equal(method, github.rest.pulls.listReviews);
+        assert.equal(request.pull_number, pr.number);
+        for (const data of overrides.pages ?? [[review]]) yield { data };
       },
     },
   };
   const context = {
     repo: { owner: 'owner', repo: 'repo' },
-    payload: {
-      issue: { number: 42, pull_request: {} },
-      comment,
-    },
+    payload: { repository: { id: 17 }, workflow_run: run },
   };
   const notices = [];
   const core = { info() {}, notice: (message) => notices.push(message) };
-  return { calls, context, core, github, notices };
+  return {
+    calls,
+    notices,
+    execute: (event = 'pull_request') => {
+      run.event = event;
+      return runWorkflowScript(github, context, core);
+    },
+    allowMerge: () => {
+      mergeStatus = undefined;
+    },
+  };
 }
 
-test('only the trusted PR author can request a merge', async () => {
+test('only a submitted Comment review from the trusted same-repo PR author authorizes a merge', async () => {
   for (const overrides of [
-    { comment: { user: { id: 8, login: 'other' } } },
+    { pages: [] },
+    { review: { user: { id: 8 } } },
+    { review: { state: 'APPROVED' } },
     { pr: { author_association: 'CONTRIBUTOR' } },
-    { pr: { state: 'closed' } },
-    { pr: { head: { sha: 'current-head', repo: { full_name: 'fork/repo' } } } },
+    { pr: { draft: true } },
+    { pr: { head: { sha: 'current-head', repo: { id: 18 } } } },
+    { run: { head_repository: { id: 18 } } },
   ]) {
     const state = fixture(overrides);
-    await runWorkflowScript(state.github, state.context, state.core);
+    await state.execute('pull_request_review');
     assert.equal(state.calls.merges.length, 0);
     assert.equal(state.calls.dispatches.length, 0);
   }
 });
 
-test('does not merge until the latest successful current-head check predates the request', async () => {
-  for (const run of [
-    { conclusion: 'failure' },
-    { status: 'in_progress', conclusion: null },
-    { head_sha: 'old-head' },
-    { head_branch: 'other-topic' },
-    { head_repository: { id: 18 } },
-    { pull_requests: [{ number: 43 }] },
-    { updated_at: '2026-12-11T12:02:00Z' },
-    { updated_at: undefined },
-  ]) {
-    const state = fixture({ run });
-    await runWorkflowScript(state.github, state.context, state.core);
+test('a later head needs its own request even when its checks succeed', async () => {
+  for (const overrides of [{ run: { head_sha: 'old-head' } }, { review: { commit_id: 'old-head' } }]) {
+    const state = fixture(overrides);
+    await state.execute();
     assert.equal(state.calls.merges.length, 0);
-    assert.equal(state.calls.dispatches.length, 0);
   }
+});
 
-  const passedRun = {
-    head_sha: 'current-head',
-    head_branch: 'topic',
-    head_repository: { id: 17 },
-    run_number: 1,
-    run_attempt: 1,
-    status: 'completed',
-    conclusion: 'success',
-    updated_at: '2026-12-11T12:00:00Z',
-    pull_requests: [{ number: 42 }],
-  };
-  const failedRerun = {
-    ...passedRun,
-    run_attempt: 2,
-    conclusion: 'failure',
-    updated_at: '2026-12-11T12:00:30Z',
-  };
-  const state = fixture({ runs: [passedRun, failedRerun] });
-  await runWorkflowScript(state.github, state.context, state.core);
-  assert.equal(state.calls.merges.length, 0);
+test('retries the same early request after branch protection allows the exact-head merge', async () => {
+  const state = fixture({
+    mergeStatus: 405,
+    pages: [[], [{ user: { id: 7 }, state: 'COMMENTED', body: '/merge', commit_id: 'current-head' }]],
+  });
+  await state.execute();
+  assert.equal(state.notices.length, 1);
   assert.equal(state.calls.dispatches.length, 0);
+
+  state.allowMerge();
+  await state.execute();
+  assert.deepEqual(
+    state.calls.merges.map(({ sha, merge_method }) => [sha, merge_method]),
+    [
+      ['current-head', 'squash'],
+      ['current-head', 'squash'],
+    ],
+  );
+  assert.deepEqual(state.calls.dispatches, [{ owner: 'owner', repo: 'repo', workflow_id: 'site.yml', ref: 'main' }]);
 });
 
-test('merges a green exact head without completed_at or PR linkage and dispatches main', async () => {
-  const state = fixture();
-  await runWorkflowScript(state.github, state.context, state.core);
-  assert.equal(state.calls.listRuns, 1);
-  assert.equal(state.calls.merges.length, 1);
-  assert.equal(state.calls.merges[0].sha, 'current-head');
-  assert.equal(state.calls.merges[0].merge_method, 'squash');
-  assert.equal(state.calls.dispatches.length, 1);
-  assert.equal(state.calls.dispatches[0].ref, 'main');
+test('does not dispatch deployment if the head changes during the merge attempt', async () => {
+  const state = fixture({ mergeStatus: 409 });
+  await state.execute();
+  assert.equal(state.calls.dispatches.length, 0);
 });
 
 test('keeps the repository-wide opt-out', () => {

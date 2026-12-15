@@ -42,7 +42,7 @@ jobs:
           fi
 
   checks:
-    name: Build and test
+    name: Site build and tests
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
@@ -137,6 +137,23 @@ jobs:
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: dist
+
+  required-check:
+    name: Build and test
+    needs: [checks, clean-build]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Require all site checks to pass
+        env:
+          TEST_RESULT: ${{ needs.checks.result }}
+          CLEAN_BUILD_RESULT: ${{ needs.clean-build.result }}
+        run: |
+          if [[ "$TEST_RESULT" != success || "$CLEAN_BUILD_RESULT" != success ]]; then
+            echo "::error::Site build and tests: $TEST_RESULT; clean build matrix: $CLEAN_BUILD_RESULT"
+            exit 1
+          fi
 
   deploy-backend:
     name: Publish matching content service
