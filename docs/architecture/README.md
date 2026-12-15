@@ -77,8 +77,8 @@ default through the shared adapter `app/shared/graphiti-timeline.mjs`, loaded by
 `app/shared/timeline-renderer.js`. They show calendar ticks on a pinned axis,
 titled lanes (tradition families or country lanes) and compact density; the host
 toolbars own zoom, pan, fit and orientation. Church History keeps text upright
-in both orientations, including the labels Graphiti measures before layout.
-The plot scrolls across lanes when upright labels need more room.
+in both orientations. Vertical lane headings wrap only between words, and
+Graphiti measures their full longest word before laying out the scrollable lanes.
 The adapter maps year precision to Graphiti's calendar, keeps known, ongoing and
 unknown endings distinct, and carries actual node and relationship IDs into the
 existing detail panels. An asset failure or a four-second loading timeout lazily

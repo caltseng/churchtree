@@ -50,15 +50,15 @@ async function assertUprightTimelineText(plot, width, orientation, { singleLine 
   });
   assert.deepEqual(sideways, [], `Church History timeline text is upright at ${width}px (${orientation})`);
   if (!singleLine) return;
-  const brokenWords = await plot.locator('.gt-labels .gt-lane-title').evaluateAll((titles) =>
+  const unfittedWords = await plot.locator('.gt-labels .gt-lane-title').evaluateAll((titles) =>
     titles.flatMap((title) => {
       if (/\s/.test(title.textContent.trim())) return [];
       const range = document.createRange();
       range.selectNodeContents(title);
-      return range.getClientRects().length > 1 ? [title.textContent] : [];
+      return range.getClientRects().length > 1 || title.scrollWidth > title.clientWidth + 1 ? [title.textContent] : [];
     }),
   );
-  assert.deepEqual(brokenWords, [], `Single-word lane titles stay on one line at ${width}px (${orientation})`);
+  assert.deepEqual(unfittedWords, [], `Single-word lane titles fit on one line at ${width}px (${orientation})`);
 }
 
 async function assertNamedCalendar(host) {
@@ -117,6 +117,17 @@ async function testGraphiti({ browser, base }) {
   ]) {
     const hasTouch = width === 360 || height <= 390;
     const page = await browser.newPage({ viewport: { width, height }, isMobile: hasTouch, hasTouch });
+    if (width === 360) {
+      // Exercise wider fallback fonts in both measured and rendered lane titles.
+      await page.route(({ pathname }) => pathname.endsWith('/shared/explorer.css'), async (route) => {
+        const response = await route.fetch();
+        await route.fulfill({
+          response,
+          body: `${await response.text()}
+#canvas #graph .graphiti-timeline[data-orientation="vertical"] .gt-lane-title { letter-spacing: .14em; }`,
+        });
+      });
+    }
     await page.goto(url);
     const timeline = page.locator('#graph .graphiti-timeline');
     await page.getByRole('group', { name: /timeline plot/i }).waitFor();
