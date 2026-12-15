@@ -119,14 +119,17 @@ async function testGraphiti({ browser, base }) {
     const page = await browser.newPage({ viewport: { width, height }, isMobile: hasTouch, hasTouch });
     if (width === 360) {
       // Exercise wider fallback fonts in both measured and rendered lane titles.
-      await page.route(({ pathname }) => pathname.endsWith('/shared/explorer.css'), async (route) => {
-        const response = await route.fetch();
-        await route.fulfill({
-          response,
-          body: `${await response.text()}
+      await page.route(
+        ({ pathname }) => pathname.endsWith('/shared/explorer.css'),
+        async (route) => {
+          const response = await route.fetch();
+          await route.fulfill({
+            response,
+            body: `${await response.text()}
 #canvas #graph .graphiti-timeline[data-orientation="vertical"] .gt-lane-title { letter-spacing: .14em; }`,
-        });
-      });
+          });
+        },
+      );
     }
     await page.goto(url);
     const timeline = page.locator('#graph .graphiti-timeline');
