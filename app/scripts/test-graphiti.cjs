@@ -79,6 +79,14 @@ async function testGraphiti({ browser, base }) {
     assert.equal(await page.locator('#zoom-in').isVisible(), false, 'Date zoom only applies to the calendar');
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await showCalendar(page);
+    const relationships = page.getByRole('button', { name: 'Explore relationships' });
+    const button = await relationships.boundingBox();
+    const range = await timeline.locator('.gt-range').boundingBox();
+    const frame = await timeline.locator('.gt-frame').boundingBox();
+    assert(button.width === 44 && button.height >= 44, 'Presentation toggle is a compact, touch-sized icon');
+    assert(Math.abs(button.y - range.y) <= 1, 'Presentation toggle and date range share one row');
+    assert(frame.y - button.y <= 52, 'The plot starts just below the compact header');
+    assert.equal(await relationships.getAttribute('title'), 'Explore relationships');
     for (const orientation of ['vertical', 'horizontal']) {
       if (orientation === 'horizontal')
         await page.locator('#orientation-horizontal').evaluate((button) => button.click());
@@ -148,8 +156,11 @@ async function testGraphiti({ browser, base }) {
   await plot.press('+');
   const zoomed = await view(desktop);
   assert(zoomed[1] - zoomed[0] < full[1] - full[0]);
-  await desktop.getByRole('button', { name: 'Explore relationships' }).click();
+  await desktop.getByRole('button', { name: 'Explore relationships' }).press('Enter');
   await neighborhood.getByRole('heading', { name: 'Methodist Episcopal Church, South' }).waitFor();
+  const calendar = desktop.getByRole('button', { name: 'Show calendar timeline' });
+  assert.equal(await calendar.getAttribute('title'), 'Show calendar timeline');
+  assert(await calendar.evaluate((button) => button === document.activeElement), 'Switching retains keyboard focus');
   assert(near(await view(desktop), zoomed), 'The neighborhood preserves the zoomed calendar window');
   await showCalendar(desktop);
   const toggle = desktop.getByRole('button', { name: 'Filters', exact: true });
