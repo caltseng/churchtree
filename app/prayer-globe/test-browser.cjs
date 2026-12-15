@@ -35,6 +35,7 @@ async function open(context, url, errors) {
   await page.goto(url);
   await page.waitForFunction(() => window.prayerGlobeView);
   assert.equal(await page.locator('html').getAttribute('data-globe-renderer'), 'graphiti');
+  assert.equal(await page.locator('.graphiti-globe > #globe-canvas').count(), 1);
   return page;
 }
 
@@ -68,16 +69,23 @@ async function desktop(browser, base) {
   assert.notEqual((await viewOf(page)).lambda, paused, 'Drag rotates the globe');
 
   await page.evaluate(() => window.prayerGlobeView.setView({ lambda: 8, phi: 10, scale: 3 }));
-  const nigeria = await page.evaluate(() => window.prayerGlobeView.screenPoint(8, 10));
+  const centre = async () => {
+    const { x, y, width, height } = await canvas.boundingBox();
+    return { x: x + width / 2, y: y + height / 2 };
+  };
+  const nigeria = await centre();
+  await page.mouse.move(nigeria.x, nigeria.y);
+  assert.equal(await page.locator('#globe-tooltip').textContent(), 'Nigeria');
   await page.mouse.click(nigeria.x, nigeria.y);
   await page.waitForURL(/#nigeria$/);
   assert(await page.locator('#nigeria-title').evaluate((el) => el === document.activeElement));
 
   // Turn Nigeria toward the viewer, then click its city marker on the canvas.
-  await page.evaluate(() => window.prayerGlobeView.setView({ lambda: 3.3, phi: 6.6, scale: 3 }));
-  await waitView(page, (v) => v.scale === 3 && Math.abs(v.lambda - 3.3) < 0.01);
-  const lagos = await page.evaluate(() => window.prayerGlobeView.screenPoint(3.31, 6.568));
-  await page.mouse.click(lagos.x, lagos.y);
+  await page.evaluate(() => window.prayerGlobeView.setView({ lambda: 3.31, phi: 6.568, scale: 3 }));
+  const lagos = await centre();
+  await page.mouse.move(lagos.x, lagos.y - 11);
+  assert.equal(await page.locator('#globe-tooltip').textContent(), 'Lagos');
+  await page.mouse.click(lagos.x, lagos.y - 11);
   await page.waitForURL(/#lagos$/);
   assert.match(await visibleText(page), /Largest city of Nigeria/i);
   const kept = await viewOf(page);
@@ -124,8 +132,7 @@ async function desktop(browser, base) {
   await page.goBack();
   await page.waitForURL(/#lagos$/);
 
-  // Mode switching keeps the place and the globe view once any fly-to animation has settled.
-  await page.waitForFunction(() => !window.prayerGlobeView.isAnimating());
+  // Mode switching keeps the place and the deep-linked globe view.
   const viewBefore = await viewOf(page);
   const sourcesBefore = await page
     .locator('article.is-selected .profile-section:not(.prayer-only) .cite a')
@@ -187,6 +194,8 @@ async function desktop(browser, base) {
   await search.press('Enter');
   await page.waitForURL(/#ho-chi-minh-city$/);
   assert(await page.locator('#ho-chi-minh-city-title').evaluate((el) => el === document.activeElement));
+  const city = places.cities.find(({ id }) => id === 'ho-chi-minh-city');
+  await waitView(page, (v, city) => Math.abs(v.lambda - city.longitude) < 0.001 && v.phi === city.latitude, city);
   const freshness = await page
     .locator('.freshness[data-state]')
     .evaluateAll((nodes) => nodes.map((n) => n.dataset.state));
@@ -200,11 +209,14 @@ async function keyboardAndList(browser, base) {
   const errors = [];
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
   const page = await open(context, base + '/prayer-globe/', errors);
-  assert.equal(
-    await page.getByRole('button', { name: 'Automatic rotation' }).getAttribute('aria-pressed'),
-    'false',
-    'Reduced motion does not spin',
-  );
+  const spin = page.getByRole('button', { name: 'Automatic rotation' });
+  assert.equal(await spin.getAttribute('aria-pressed'), 'false', 'Reduced motion does not spin');
+  assert(await spin.isDisabled(), 'The auto-rotation control reflects the reduced motion setting');
+  assert.match(await spin.getAttribute('aria-description'), /reduced motion/);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.waitForFunction(() => !document.getElementById('spin-toggle').disabled);
+  assert.equal(await spin.getAttribute('aria-pressed'), 'false', 'Relaxing reduced motion does not auto-resume');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   const start = await viewOf(page);
   await page.waitForTimeout(300);
   assert.deepEqual(await viewOf(page), start);
@@ -320,6 +332,8 @@ async function mobile(browser, base, size) {
   await page.getByRole('button', { name: 'Zoom in' }).tap();
   await waitView(page, (v) => v.scale > 3);
   if (portrait) {
+    await page.getByRole('button', { name: 'Zoom out' }).tap();
+    await waitView(page, (v) => v.scale < 4);
     const canvas = page.locator('#globe-canvas');
     await canvas.scrollIntoViewIfNeeded();
     const box = await canvas.boundingBox();
@@ -335,7 +349,7 @@ async function mobile(browser, base, size) {
     await touch('touchMove', fingers(40));
     await touch('touchMove', fingers(55));
     await touch('touchEnd', []);
-    await waitView(page, (v) => v.scale === 8);
+    await waitView(page, (v) => v.scale === 4);
     assert.match(page.url(), /#tokyo$/, 'Pinch zooms without opening another place');
     await session.detach();
   }
@@ -345,6 +359,47 @@ async function mobile(browser, base, size) {
   assert.match(await visibleText(page), /Country context/);
   await page.screenshot({ path: path.join(shots, `prayer-globe-${size.width}x${size.height}.png`), fullPage: false });
   assert.deepEqual(errors, []);
+  await context.close();
+}
+
+async function mobilePointerPicking(browser, base) {
+  const errors = [];
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
+    reducedMotion: 'reduce',
+  });
+  const page = await open(context, `${base}/prayer-globe/?mode=overview#tokyo`, errors);
+  const canvas = page.locator('#globe-canvas');
+  const target = async () => {
+    await canvas.scrollIntoViewIfNeeded();
+    const { x, y, width, height } = await canvas.boundingBox();
+    return { x: x + width / 2, y: y + height / 2 };
+  };
+  const { x: tapX, y: tapY } = await target();
+  await page.touchscreen.tap(tapX + 11, tapY);
+  assert.match(page.url(), /#tokyo$/, 'Tapping just off the marker still picks the city');
+  await page.locator('#tokyo-title:focus').waitFor();
+
+  const { x, y } = await target();
+  const historyLength = await page.evaluate(() => history.length);
+  const session = await context.newCDPSession(page);
+  const touch = (type, touchPoints) => session.send('Input.dispatchTouchEvent', { type, touchPoints });
+  await touch('touchStart', [{ x: x - 35, y, id: 1 }]);
+  await page.mouse.move(x + 11, y);
+  await page.mouse.down();
+  await touch('touchMove', [{ x: x - 65, y, id: 1 }]);
+  await page.mouse.up();
+  await touch('touchEnd', []);
+  await waitView(page, (v) => v.scale === 4);
+  assert.equal(
+    await page.evaluate(() => history.length),
+    historyLength,
+    'Touch and mouse together do not open a place',
+  );
+  assert.deepEqual(errors, []);
+  await session.detach();
   await context.close();
 }
 
@@ -447,6 +502,9 @@ async function rollback(browser, base) {
   let requests = 0;
   await context.route(/\/shared\/graphiti\/prayer-globe\/[a-f0-9]{40}\/adapter\.js(?:\?|$)/, (route) => {
     requests++;
+    return route.continue();
+  });
+  await context.route(`**/${globeDirectory}/globe-browser.js`, (route) => {
     return route.abort();
   });
   const page = await context.newPage();
@@ -458,6 +516,9 @@ async function rollback(browser, base) {
   await page.goto(base + '/prayer-globe/?renderer=legacy&mode=overview#lagos');
   await page.locator('html[data-globe-renderer="legacy"][data-globe-data="service"]').waitFor();
   await page.locator('#lagos.is-selected h2').waitFor();
+  const legacyCanvas = page.locator('.globe-viewport > #globe-canvas');
+  await legacyCanvas.press('Enter');
+  assert(await page.locator('#lagos-title').evaluate((el) => el === document.activeElement));
   assert.equal(requests, 1, 'The explicit rollback does not fetch Graphiti');
   await context.close();
 }
@@ -495,38 +556,42 @@ function nearBoundary(feature, [lon, lat]) {
 }
 
 async function geometrySweep() {
-  const { createGlobeGeometry } = await import(pathToFileURL(path.join(root, globeDirectory, 'adapter.js')).href);
-  const geometry = createGlobeGeometry(features, []);
+  const asset = (name) => pathToFileURL(path.join(root, globeDirectory, name)).href;
+  const { globeFeatures } = await import(asset('adapter.js'));
+  const { globeAreaContains, projectGlobePolygon } = await import(asset('globe.js'));
+  const areas = globeFeatures(features, []);
   const byId = new Map(features.map((feature) => [feature.id, feature]));
   const cap = Math.PI / 3;
-  assert.equal(geometry.targetAt(0, 0, { lambda: -65, phi: 15 }, 0), null, 'Sudan must not claim Atlantic water');
+  assert(
+    areas.every(
+      ({ geometry }) =>
+        !globeAreaContains(projectGlobePolygon(geometry, { longitude: -65, latitude: 15 }), { x: 0, y: 0 }),
+    ),
+    'Sudan must not claim Atlantic water',
+  );
 
   const longitudes = Array.from({ length: 12 }, (_, i) => -155 + i * 30);
   for (let phi = -75; phi <= 75; phi += 30) {
     const views = phi === 15 ? [...longitudes, -70, -60, 120, 125, 130] : longitudes;
     for (const lambda of views) {
       const view = { lambda, phi };
-      for (const feature of features) {
-        let startX, startY, lastX, lastY;
-        let ringArea = 0;
-        let area = 0;
-        geometry.traceFeature(feature, view, {
-          moveTo(x, y) {
-            startX = lastX = x;
-            startY = lastY = y;
-          },
-          lineTo(x, y) {
-            ringArea += lastX * y - x * lastY;
-            lastX = x;
-            lastY = y;
-          },
-          closePath() {
-            area += Math.abs(ringArea + lastX * startY - startX * lastY) / 2;
-            ringArea = 0;
-          },
-        });
-        assert(area <= cap, `${feature.id} covers ${area} at ${lambda}, ${phi} (cap ${cap})`);
+      const projected = areas.map(({ featureId, geometry }) => ({
+        featureId,
+        paths: projectGlobePolygon(geometry, { longitude: lambda, latitude: phi }),
+      }));
+      const totals = new Map();
+      for (const { featureId, paths } of projected) {
+        let area = totals.get(featureId) ?? 0;
+        for (const ring of paths) {
+          const twiceArea = ring.reduce((sum, { x, y }, i) => {
+            const next = ring[(i + 1) % ring.length];
+            return sum + x * next.y - next.x * y;
+          }, 0);
+          area += Math.abs(twiceArea) / 2;
+        }
+        totals.set(featureId, area);
       }
+      for (const [id, area] of totals) assert(area <= cap, `${id} covers ${area} at ${lambda}, ${phi} (cap ${cap})`);
 
       for (let j = -4; j <= 4; j++) {
         for (let i = -4; i <= 4; i++) {
@@ -535,12 +600,12 @@ async function geometrySweep() {
           if (x * x + y * y >= 1) continue;
           const lonLat = invert(x, y, view);
           const legacy = featureAt(features, ...lonLat);
-          const graphiti = geometry.targetAt(x, y, view, 0);
-          if (legacy?.id === graphiti?.id) continue;
-          const differing = [legacy, byId.get(graphiti?.id)].filter(Boolean);
+          const graphiti = projected.findLast(({ paths }) => globeAreaContains(paths, { x, y }))?.featureId;
+          if (legacy?.id === graphiti) continue;
+          const differing = [legacy, byId.get(graphiti)].filter(Boolean);
           assert(
             differing.every((feature) => nearBoundary(feature, lonLat)),
-            `At view ${lambda}, ${phi}, point ${x}, ${y} (${lonLat}): Graphiti ${graphiti?.id ?? 'ocean'}, legacy ${legacy?.id ?? 'ocean'}`,
+            `At view ${lambda}, ${phi}, point ${x}, ${y} (${lonLat}): Graphiti ${graphiti ?? 'ocean'}, legacy ${legacy?.id ?? 'ocean'}`,
           );
         }
       }
@@ -562,6 +627,7 @@ browserTest(root, async ({ browser, base }) => {
     rollback(browser, base),
     home(browser, base),
   ]);
+  await mobilePointerPicking(browser, base);
   await geometrySweep();
   console.log(`Prayer globe browser checks passed in ${((performance.now() - started) / 1000).toFixed(1)}s.`);
 }).catch((error) => {

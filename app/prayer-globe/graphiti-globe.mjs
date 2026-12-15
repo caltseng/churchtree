@@ -1,5 +1,6 @@
-// Published beside the pinned Graphiti globe module, not the legacy globe.js.
-import { globeAreaContains, hitTestGlobe, projectGlobePoint, projectGlobePolygon } from './globe.js';
+import { mountGlobe } from './globe-browser.js';
+
+const PICK_TOLERANCE = 14;
 
 function geoRing(ring) {
   const first = ring[0];
@@ -10,72 +11,168 @@ function geoRing(ring) {
   return length < 3 ? null : ring.slice(0, length).map(([longitude, latitude]) => ({ longitude, latitude }));
 }
 
-export function createGlobeGeometry(features, cities) {
-  const polygons = new Map(
-    features.map((feature) => [
-      feature,
-      feature.polygons.flatMap(([outer, ...inner]) => {
+export function globeFeatures(features, cities, coveredFeatureIds = []) {
+  const covered = new Set(coveredFeatureIds);
+  return [
+    ...features.flatMap(({ id, name, polygons }) =>
+      polygons.flatMap(([outer, ...inner], index) => {
         const exterior = geoRing(outer);
-        return exterior ? [{ exterior, holes: inner.map(geoRing).filter(Boolean) }] : [];
+        if (!exterior) return [];
+        return {
+          id: `area:${id}:${index}`,
+          featureId: id,
+          label: name,
+          geometry: { type: 'polygon', exterior, holes: inner.map(geoRing).filter(Boolean) },
+          fill: covered.has(id) ? 'covered' : 'base',
+        };
       }),
-    ]),
-  );
-  const areas = new Map();
-  let camera;
-  let markers;
+    ),
+    ...cities.map(({ id, name: label, longitude, latitude }) => ({
+      id,
+      label,
+      geometry: { type: 'point', point: { longitude, latitude } },
+    })),
+  ];
+}
 
-  function cameraAt({ lambda, phi }) {
-    if (!camera || camera.longitude !== lambda || camera.latitude !== phi) {
-      camera = { longitude: lambda, latitude: phi };
-      areas.clear();
-      markers = undefined;
-    }
-    return camera;
+export function createGraphitiGlobe(legacyCanvas, options) {
+  const features = globeFeatures(options.features, options.cities, options.coveredFeatureIds);
+  const countries = new Map(
+    features
+      .filter(({ geometry }) => geometry.type === 'polygon')
+      .map(({ id, featureId, label }) => [id, { type: 'country', id: featureId, name: label }]),
+  );
+  const place = (pick) => (pick?.kind === 'marker' ? { type: 'city', id: pick.id } : countries.get(pick?.id));
+  const host = document.createElement('div');
+  let visible = false;
+  let spinning = false;
+  let selection = null;
+  let styledFeatures = features;
+  const pointers = new Set();
+  let tap;
+  let paddedPick;
+
+  function reportSpin(value) {
+    if (spinning === value) return;
+    spinning = value;
+    options.onSpinChange(value);
   }
 
-  function areasOf(feature, camera) {
-    if (!areas.has(feature)) {
-      areas.set(
-        feature,
-        polygons.get(feature).map((polygon) => projectGlobePolygon(polygon, camera)),
-      );
+  const handle = mountGlobe(host, {
+    features,
+    view: { longitude: options.lambda, latitude: options.phi, zoom: options.scale },
+    labelMinZoom: 2.2,
+    onPick(pick) {
+      const target = place(paddedPick ?? pick);
+      paddedPick = undefined;
+      options.onSelect(target);
+    },
+    onAutoRotateChange: (value) => {
+      if (visible) reportSpin(value);
+    },
+  });
+  const root = host.firstElementChild;
+  const canvas = root.querySelector('canvas');
+  for (const attr of ['id', 'role', 'aria-label', 'aria-describedby'])
+    canvas.setAttribute(attr, legacyCanvas.getAttribute(attr));
+  legacyCanvas.replaceWith(root);
+
+  function hitAt(event) {
+    const { left, top } = canvas.getBoundingClientRect();
+    return handle.hitTest({ x: event.clientX - left, y: event.clientY - top }, PICK_TOLERANCE);
+  }
+
+  const isTap = (event) =>
+    tap?.pointerId === event.pointerId && Math.hypot(event.clientX - tap.clientX, event.clientY - tap.clientY) < 5;
+
+  // Enlarge city tap targets without taking over Graphiti's drag, pinch or pick handling.
+  canvas.addEventListener('pointerdown', (event) => {
+    if (event.button !== 0 || pointers.size >= 2) return;
+    pointers.add(event.pointerId);
+    // Different pointer types can both be primary during the same pinch.
+    tap = pointers.size === 1 && event.isPrimary ? event : undefined;
+    // The compatibility mouse event after a touch tap would steal the briefing's focus.
+    if (tap && event.pointerType === 'touch') event.preventDefault();
+    options.onHover(null);
+  });
+  canvas.addEventListener(
+    'pointerup',
+    (event) => {
+      pointers.delete(event.pointerId);
+      const pick = isTap(event) && hitAt(event);
+      if (pick?.kind === 'marker') paddedPick = pick;
+      tap = undefined;
+    },
+    true,
+  );
+  canvas.addEventListener('pointerup', () => {
+    // On water Graphiti may not emit a pick at its smaller native radius.
+    if (!paddedPick) return;
+    const target = place(paddedPick);
+    paddedPick = undefined;
+    options.onSelect(target);
+  });
+  for (const type of ['pointercancel', 'lostpointercapture'])
+    canvas.addEventListener(type, (event) => {
+      pointers.delete(event.pointerId);
+      if (tap?.pointerId === event.pointerId) tap = undefined;
+    });
+
+  canvas.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' || event.altKey || event.ctrlKey || event.metaKey) return;
+    const target = place(handle.hitTest({ x: canvas.clientWidth / 2, y: canvas.clientHeight / 2 }, PICK_TOLERANCE));
+    if (target) {
+      event.preventDefault();
+      options.onSelect(target);
     }
-    return areas.get(feature);
+  });
+  canvas.addEventListener('pointermove', (event) => {
+    if (tap?.pointerId === event.pointerId && !isTap(event)) tap = undefined;
+    if (event.pointerType === 'touch' || event.buttons) return;
+    const target = place(hitAt(event));
+    canvas.style.cursor = target ? 'pointer' : '';
+    options.onHover(target, event);
+  });
+  canvas.addEventListener('pointerleave', () => options.onHover(null));
+
+  // Preserve the toolbar's rotation preference while pausing actual work offscreen.
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    handle.setAutoRotate(visible && spinning);
+  }).observe(canvas);
+
+  const redraw = () => handle.update(styledFeatures, selection);
+  new MutationObserver(redraw).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-theme'],
+  });
+
+  function getView() {
+    const { longitude: lambda, latitude: phi, zoom: scale } = handle.getView();
+    return { lambda, phi, scale };
+  }
+
+  function animateTo(next, instant) {
+    const { lambda, phi, scale } = { ...getView(), ...next };
+    handle.flyTo({ longitude: lambda, latitude: phi, zoom: scale }, instant ? 0 : 650);
   }
 
   return {
-    project(longitude, latitude, view) {
-      const point = projectGlobePoint({ longitude, latitude }, cameraAt(view));
-      if (!point) return { x: 0, y: 0, z: 0, visible: false };
-      const { x, y } = point;
-      return { x, y, z: Math.sqrt(Math.max(0, 1 - x * x - y * y)), visible: true };
+    getView,
+    animateTo,
+    setView: (next) => animateTo(next, true),
+    zoomBy: (factor) => animateTo({ scale: getView().scale * factor }, true),
+    isSpinning: () => spinning,
+    setSpinning(value) {
+      reportSpin(value && !options.reducedMotion());
+      handle.setAutoRotate(visible && spinning);
     },
-    traceFeature(feature, view, path) {
-      let drawn = false;
-      for (const polygon of areasOf(feature, cameraAt(view))) {
-        for (const ring of polygon) {
-          if (!ring.length) continue;
-          path.moveTo(ring[0].x, ring[0].y);
-          for (let i = 1; i < ring.length - 1; i++) path.lineTo(ring[i].x, ring[i].y);
-          path.closePath();
-          drawn = true;
-        }
-      }
-      return drawn;
-    },
-    targetAt(x, y, view, tolerance) {
-      const camera = cameraAt(view);
-      markers ??= cities.flatMap(({ id, longitude, latitude }) => {
-        const point = projectGlobePoint({ longitude, latitude }, camera);
-        return point ? [{ id, paths: [[point]] }] : [];
-      });
-      const point = { x, y };
-      const id = hitTestGlobe(markers, point, tolerance);
-      if (id !== null) return { type: 'city', id };
-      const feature = features.find((feature) =>
-        areasOf(feature, camera).some((area) => globeAreaContains(area, point)),
-      );
-      return feature ? { type: 'country', id: feature.id, name: feature.name } : null;
+    setSelection(featureId, cityId) {
+      selection = cityId;
+      styledFeatures = featureId
+        ? features.map((feature) => (feature.featureId === featureId ? { ...feature, fill: 'selected' } : feature))
+        : features;
+      redraw();
     },
   };
 }

@@ -8,9 +8,11 @@ Route: `/prayer-globe/`. An interactive globe with 160 sourced briefings: the
 - **Christian prayer**: the same shared material plus spiritual statistics, church
   conditions and editorial prayer focuses. No written prayers or Bible verses.
 
-The Pages build pins [Graphiti](https://github.com/caltseng/graphiti/tree/d114158331a6fb164e43bad62176d784e809e6d0) for orthographic
-projection and selection geometry. ChurchTree still owns canvas styling, controls,
-routes and editorial content. Each numbered citation links to
+The Pages build pins [Graphiti](https://github.com/caltseng/graphiti/tree/b5a6d0db01ef2724174ed31f39199b9ba2c8732f)
+for the orthographic canvas, gestures, picking and camera movement. ChurchTree
+still owns the toolbar, color palette, search, URLs and briefings. Graphiti caps
+zoom at 4× and disables automatic rotation when the device requests reduced
+motion. Each numbered citation links to
 its exact source entry and takes its accessible name from the source title. Publisher
 credits and external URLs are listed there; full source locators, measure methodology,
 detailed category definitions and supporting notes are grouped at the bottom of each
@@ -53,8 +55,8 @@ source credits. A failed data request displays a retry button rather than stale 
 
 ### Renderer rollback
 
-The page uses Graphiti by default. If its module fails to load or times out, only the canvas
-geometry falls back to the legacy renderer; briefings still come from Go. For
+The page uses Graphiti by default. If it cannot load or mount, the legacy renderer
+takes over the canvas; briefings still come from Go. For
 an explicit rollback or comparison, use
 [`/prayer-globe/?renderer=legacy&mode=overview#lagos`](https://main-branch.com/prayer-globe/?renderer=legacy&mode=overview#lagos).
 Before removing the legacy renderer, verify the live Pages build loads the

@@ -102,7 +102,7 @@ test('one homepage click loads the Pages Globe and only fetches its data from Go
       const document = await goto;
       assert.equal(document.status(), 200);
       assert.equal(document.request().redirectedFrom(), null);
-      await page.locator('#globe-canvas').waitFor();
+      await page.locator('.graphiti-globe > #globe-canvas').waitFor();
       await page.locator('#directory [data-place-link="lagos"]').tap();
       await page.locator('#lagos .source-note-link').first().waitFor();
       assert.equal(page.url(), `${pages}/prayer-globe/#lagos`);
@@ -111,6 +111,7 @@ test('one homepage click loads the Pages Globe and only fetches its data from Go
       assert.ok(assets.some((url) => url.startsWith(`${pages}/prayer-globe/globe.css?`)));
       assert.equal(await page.locator('html').getAttribute('data-globe-renderer'), 'graphiti');
       assert.ok(assets.some((url) => url.startsWith(`${pages}/${globeDirectory}/adapter.js?v=`)));
+      assert.ok(assets.includes(`${pages}/${globeDirectory}/globe-browser.js`));
       assert.ok(assets.includes(`${pages}/${globeDirectory}/globe.js`));
       assert.ok(assets.every((url) => new URL(url).origin === pages));
       const api = await data;

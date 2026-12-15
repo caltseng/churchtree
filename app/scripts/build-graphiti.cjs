@@ -5,7 +5,7 @@ const { stripTypeScriptTypes } = require('node:module');
 const pieRevision = 'dba27eb4aa4ec7f560497b5330164cb2cbddeec9';
 // Calendar label and route improvements (Graphiti #39); retains opt-in cards and 3D.
 const timelineRevision = '38137202eac9b661a91b55100353577cee13bfb8';
-const globeRevision = 'd114158331a6fb164e43bad62176d784e809e6d0';
+const globeRevision = 'b5a6d0db01ef2724174ed31f39199b9ba2c8732f';
 const globeDirectory = `shared/graphiti/prayer-globe/${globeRevision}`;
 const comparisonRevision = '03968a84329ed180de36ada549bd15e91d474c23';
 const comparisonFiles = ['src/lineage.ts', 'src/bars.ts', 'src/bars-browser.ts', 'src/bars-browser.css'];
@@ -65,7 +65,7 @@ module.exports = async function buildGraphiti(output) {
     ]),
     publishRevision(
       path.join(output, globeDirectory),
-      pinned(globeRevision, ['src/globe.ts', 'LICENSE', 'THIRD_PARTY_NOTICES.md']),
+      pinned(globeRevision, ['src/globe.ts', 'src/globe-browser.ts', 'LICENSE', 'THIRD_PARTY_NOTICES.md']),
       [['adapter.js', '../prayer-globe/graphiti-globe.mjs']],
     ),
   ]);

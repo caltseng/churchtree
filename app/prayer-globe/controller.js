@@ -5,22 +5,22 @@
   const loadStatus = document.getElementById('globe-load-status');
   const retry = document.getElementById('globe-retry');
   const script = document.currentScript;
-  const geometryModuleURL = new URL(script.dataset.src, script.src);
+  const controlModuleURL = new URL(script.dataset.src, script.src);
   const GRAPHITI_TIMEOUT_MS = 4000;
   retry.addEventListener('click', loadData);
   loadData();
 
-  async function loadGeometry(data) {
+  async function loadControl() {
     if (new URLSearchParams(location.search).get('renderer') === 'legacy') return;
     let timer;
     try {
-      const { createGlobeGeometry } = await Promise.race([
-        import(geometryModuleURL),
+      const { createGraphitiGlobe } = await Promise.race([
+        import(controlModuleURL),
         new Promise((_, reject) => {
           timer = setTimeout(() => reject(new Error('Graphiti Globe assets timed out')), GRAPHITI_TIMEOUT_MS);
         }),
       ]);
-      return createGlobeGeometry(data.features, data.places.cities);
+      return createGraphitiGlobe;
     } catch (error) {
       console.warn('Graphiti Globe unavailable; using the legacy renderer:', error);
     } finally {
@@ -48,7 +48,7 @@
       retry.hidden = false;
       return;
     }
-    const geometry = await loadGeometry(data);
+    const createGraphitiGlobe = await loadControl();
     document.getElementById('place-list').innerHTML = rendered.directory;
     document.getElementById('profiles').innerHTML = rendered.profiles;
     document.getElementById('globe-methods').innerHTML = rendered.methods;
@@ -56,13 +56,12 @@
     const wasRetry = !retry.hidden;
     retry.hidden = true;
     loadStatus.textContent = '';
-    start(data, geometry);
-    document.documentElement.dataset.globeRenderer = geometry ? 'graphiti' : 'legacy';
+    start(data, createGraphitiGlobe);
     document.documentElement.dataset.globeData = 'service';
     if (wasRetry) document.getElementById('place-search').focus();
   }
 
-  function start(data, geometry) {
+  function start(data, createGraphitiGlobe) {
     const body = document.body;
     const stage = document.getElementById('globe');
     const toolbar = document.getElementById('globe-toolbar');
@@ -86,6 +85,7 @@
     const DEFAULT_VIEW = { lambda: 40, phi: 20, scale: 1 };
     let selected = null;
     let mode = 'prayer';
+    let graphiti = false;
 
     body.classList.add('globe-enhanced');
     stage.hidden = false;
@@ -104,11 +104,10 @@
       node.dataset.state = state.state;
     }
 
-    const view = window.PrayerGlobe.create(canvas, {
+    const options = {
       features: data.features,
       coveredFeatureIds: roster.countries.map((c) => c.featureId),
       cities: roster.cities,
-      geometry,
       ...DEFAULT_VIEW,
       reducedMotion: () => motion.matches,
       onSelect(target) {
@@ -130,10 +129,29 @@
         tooltip.hidden = false;
       },
       onSpinChange(spinning) {
+        const disabled = graphiti && motion.matches;
         spinButton.setAttribute('aria-pressed', String(spinning));
-        spinButton.title = spinning ? 'Pause rotation' : 'Start rotation';
+        spinButton.disabled = disabled;
+        if (disabled) {
+          spinButton.title = 'Automatic rotation is disabled by the reduced motion setting';
+          spinButton.setAttribute('aria-description', spinButton.title);
+        } else {
+          spinButton.title = spinning ? 'Pause rotation' : 'Start rotation';
+          spinButton.removeAttribute('aria-description');
+        }
       },
-    });
+    };
+    let view;
+    if (createGraphitiGlobe) {
+      try {
+        view = createGraphitiGlobe(canvas, options);
+        graphiti = true;
+      } catch (error) {
+        console.warn('Graphiti Globe could not start; using the legacy renderer:', error);
+      }
+    }
+    document.documentElement.dataset.globeRenderer = graphiti ? 'graphiti' : 'legacy';
+    view ??= window.PrayerGlobe.create(canvas, options);
     window.prayerGlobeView = view;
 
     function announce(text) {
@@ -289,7 +307,9 @@
     });
     motion.addEventListener?.('change', () => {
       if (motion.matches) view.setSpinning(false);
+      options.onSpinChange(view.isSpinning());
     });
+    options.onSpinChange(view.isSpinning());
 
     applySearch();
     const initial = model.parseState(location.search, location.hash);
