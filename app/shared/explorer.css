@@ -156,14 +156,6 @@ main {
 
 #graph.graphiti-host { container-type: size; }
 #graph.graphiti-host .graphiti-timeline {
-  --gt-ink: var(--ct-text);
-  --gt-muted: var(--ct-text-muted);
-  --gt-paper: var(--ct-surface);
-  --gt-panel: var(--ct-page);
-  --gt-border: var(--ct-border-control);
-  --gt-accent: var(--ct-accent);
-  --gt-focus: var(--ct-focus);
-  --gt-line: var(--ct-relationship);
   --gt-height: max(9rem, calc(100cqh - 4.5rem));
   border: 0;
   padding: .35rem;

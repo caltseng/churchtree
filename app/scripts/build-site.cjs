@@ -57,9 +57,13 @@ const validation = spawnSync(process.execPath, [path.join(repo, 'app/scripts/val
 });
 if (validation.status !== 0) throw new Error('Content validation failed');
 const release = writeRelease(data, path.join(contentDir, 'release.json'));
+const presentation = readJSON(path.join(repo, 'history/denominations/presentation.json'));
+for (const { id, confidence } of data.edges) {
+  if (confidence === 'low') presentation.relationships[id].unverified = true;
+}
 const bundle =
   '// Generated from local JSON sources. Do not edit by hand.\nwindow.CHURCHTREE_DATA = ' +
-  JSON.stringify({ ...release.graph, release: release.release, events: [], sources: [], citations: [] }) +
+  JSON.stringify({ ...release.graph, release: release.release, presentation, events: [], sources: [], citations: [] }) +
   ';\n';
 fs.writeFileSync(path.join(output, 'data/data.js'), bundle);
 const allowed = new Set(config.publicExtensions);

@@ -5,7 +5,7 @@
     $ = (id) => document.getElementById(id);
   try {
     const { release } = window.ContentClient.getConfig();
-    if (!data || !window.d3 || release !== data.release)
+    if (!data?.presentation || !window.d3 || release !== data.release)
       throw new Error('Unable to load graph data or D3. Check your connection and rebuild data/data.js.');
   } catch (error) {
     $('graph').textContent = error.message;
@@ -46,7 +46,47 @@
     ['influence', 'Influence (not institutional succession)'],
   ]);
   const relationshipType = (edge) => relationshipTypes.get(edge.type) || 'Historical relationship';
+  const { bodies, relationships, periods } = data.presentation;
+  const relationshipPhrase = (edge) => relationships[edge.id]?.phrase;
+  const shortName = (node) => bodies[node.id]?.shortLabel || label(node);
+  const nameOf = (id) => shortName(nodes.get(id));
+  const namesOf = (ids) => new Intl.ListFormat('en').format([...new Set(ids)].map(nameOf));
+  function edgeGroupTitle(edges) {
+    const [first] = edges;
+    const phrase = relationshipPhrase(first);
+    if (phrase && edges.every((edge) => edge.from_id === first.from_id && relationshipPhrase(edge) === phrase))
+      return `${nameOf(first.from_id)} ${phrase} ${namesOf(edges.map((edge) => edge.to_id))}`;
+    if (
+      phrase === 'merged into' &&
+      edges.every((edge) => edge.to_id === first.to_id && relationshipPhrase(edge) === phrase)
+    )
+      return `${namesOf(edges.map((edge) => edge.from_id))} merged into ${nameOf(first.to_id)}`;
+    const sentence = phrase
+      ? `${nameOf(first.from_id)} ${phrase} ${nameOf(first.to_id)}`
+      : `${first.name || relationshipType(first)}: ${nameOf(first.from_id)} and ${nameOf(first.to_id)}`;
+    return `${sentence}; ${edges.length - 1} more`;
+  }
+  function edgeDate(edge) {
+    const info = relationships[edge.id];
+    if (info?.dateBasis === 'target-start') return renderer.yearPoint(null);
+    if (info?.approximate) return { kind: 'point', date: { ...renderer.yearDate(edge.year), approximate: true } };
+    if (info?.endYear)
+      return {
+        kind: 'interval',
+        start: renderer.yearDate(edge.year),
+        end: { kind: 'known', date: renderer.yearDate(info.endYear) },
+      };
+    return renderer.yearPoint(edge.year);
+  }
+  function evidenceDate(edge) {
+    const info = relationships[edge.id];
+    if (info?.dateBasis === 'target-start') return `Claim undated; ${edge.year} dates the target’s beginning`;
+    if (info?.approximate) return `About ${edge.year}`;
+    if (info?.endYear) return `${edge.year}–${info.endYear}`;
+    return edge.year ?? 'Date unknown';
+  }
   const calendarEdgeType = (edge) => {
+    if (relationships[edge.id]?.unverified) return 'Unverified relationship';
     if (edge.type === 'continuation') return 'Continuation';
     if (edge.type === 'influence') return 'Influence';
     return relationshipType(edge);
@@ -330,7 +370,7 @@
     const e = response.record;
     const { evidence, list, people } = window.ChurchDetailsHtml({ ...response, esc });
     $('details').innerHTML =
-      `<span class="badge">${esc(relationshipType(e))} · ${esc(e.year ?? 'Date unknown')}</span><h2>${esc(e.name || 'Historical relationship')}</h2><p>${esc(nodes.get(e.from_id)?.name)} → ${esc(nodes.get(e.to_id)?.name)}</p><p>${esc(e.narrative || e.description || 'Narrative not recorded.')}</p>${list('Reasons and drivers', [...new Set([...(e.reasons || []), ...(e.causes || [])])])}${list(
+      `<span class="badge">${esc(relationships[e.id]?.unverified ? 'Unverified relationship' : relationshipType(e))} · ${esc(evidenceDate(e))}</span><h2>${esc(e.name || 'Historical relationship')}</h2><p>${esc(nodes.get(e.from_id)?.name)} → ${esc(nodes.get(e.to_id)?.name)}</p><p>${esc(e.narrative || e.description || 'Narrative not recorded.')}</p>${list('Reasons and drivers', [...new Set([...(e.reasons || []), ...(e.causes || [])])])}${list(
         'Milestones',
         e.key_dates?.map((x) => `${x.year ?? '?'} — ${x.label}`),
       )}${people(e.key_figures)}<h3>Evidence</h3>${evidence([...(e.citations || []), ...(e.key_dates || []).flatMap((x) => x.citations || [])])}`;
@@ -557,6 +597,7 @@
     };
     if (graphiti) {
       try {
+        const scopedIDs = new Set(scoped.map(({ id }) => id));
         timelineControl = graphiti({
           ...options,
           name: 'Church History timeline',
@@ -564,10 +605,31 @@
           lanes: window.ChurchTimelineModel.orderTimelineFamilies(families).map((f) => ({ id: f, title: f })),
           laneOf: (n) => n.tradition_family || 'Other',
           placementOf,
+          edgePlacementOf: edgeDate,
+          isStructural: (edge) => edge.type !== 'influence' && !relationships[edge.id]?.unverified,
           label: timelineLabel,
           groupTitle: (members) => window.churchClusterTitle({ members }),
           edgeLabel: (edge) => edge.name || relationshipType(edge),
           edgeTypeLabel: calendarEdgeType,
+          edgeGroupTitle,
+          maxPlotHeight: () => Math.max(144, graph.clientHeight - 60),
+          presentationData: {
+            shortLabel: (node) => (schismMarkers.has(node.id) ? timelineLabel(node) : shortName(node)),
+            role: (node) => bodies[node.id]?.role,
+            relationshipPhrase,
+            curatedGroups: window.CHURCHTREE_GROUPS.map(({ name, members }) => ({ title: name, members })),
+            headlineRelationships: edges.flatMap(({ id }) =>
+              relationships[id]?.name ? [{ edgeId: id, name: relationships[id].name }] : [],
+            ),
+            contextPeriods: periods
+              .filter(({ sourceNodeId }) => scopedIDs.has(sourceNodeId))
+              .map(({ label, start, end, sourceNodeId }) => ({
+                label,
+                start: renderer.yearDate(start),
+                end: renderer.yearDate(end),
+                source: sourceNodeId,
+              })),
+          },
           initialPresentation: presentation,
           onPresentationChange(next) {
             presentation = next;
@@ -855,6 +917,7 @@
     previousSize = size;
     clearTimeout(resizeTimer);
     if (graph.classList.contains('graphiti-host')) {
+      timelineControl?.resize();
       graph.removeAttribute('aria-busy');
       return;
     }
