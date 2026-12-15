@@ -19,7 +19,6 @@ function validate(videos, songs) {
       !video.description.trim() ||
       typeof video.credit !== 'string' ||
       !video.credit.trim() ||
-      (video.description !== undefined && (typeof video.description !== 'string' || !video.description.trim())) ||
       !Number.isFinite(video.sourceAudioStartSeconds) ||
       video.sourceAudioStartSeconds < 0 ||
       (video.kind === 'full' && video.sourceAudioStartSeconds !== 0)

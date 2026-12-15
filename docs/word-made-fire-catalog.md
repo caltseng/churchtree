@@ -126,14 +126,14 @@ Video info stays open while browsing, with reserved description space, so
 selection does not collapse the disclosure or move the stage. Reopening Watch
 starts with Video info closed.
 
-Each video may have a concise public `description` of its song/passage or
-illustrative scenery. All currently published videos have one. Video info shows
+Each video has a concise public `description` of its song/passage or
+illustrative scenery. Video info shows
 this listener-facing text, the AI-music disclosure, and footage source/license
 links; creator credit remains visible. Keep alignment, model comparisons,
-encoding, audio offsets and review caveats in `reviewNotes` and the production
-evidence records, not in generated public data attributes or listener copy.
-Those internal notes remain required and are not listening or timing approval.
-Do not use `reviewNotes` as a fallback public description.
+encoding, audio offsets and review caveats in the UUID-keyed
+`video-production-notes.json` and production evidence records, not in generated
+public data attributes or listener copy. Those internal notes are not listening
+or timing approval and must not be used as fallback public descriptions.
 
 The previously published recordings have 30-second passage/chorus previews with lyric
 captions, original-speed audio and digest-pinned public MP4s and posters.
