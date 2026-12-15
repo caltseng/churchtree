@@ -282,7 +282,9 @@ jobs:
             grep -Fq "https://$TAG---main-branch-production-am5wudfpdq-ue.a.run.app" "$RUNNER_TEMP/backend-config.js" &&
             globe_adapter="$(grep -oE '\.\./shared/graphiti/prayer-globe/[a-f0-9]{40}/adapter\.js\?v=[a-f0-9]{64}' "$RUNNER_TEMP/globe.html" | cut -c4-)" &&
             curl --fail --silent --show-error "$pages/$globe_adapter" -o "$RUNNER_TEMP/globe-adapter.js" &&
-            grep -Fq 'export function createGlobeGeometry' "$RUNNER_TEMP/globe-adapter.js" &&
+            grep -Fq 'export function createGraphitiGlobe' "$RUNNER_TEMP/globe-adapter.js" &&
+            curl --fail --silent --show-error "$pages/${globe_adapter%/*}/globe-browser.js" -o "$RUNNER_TEMP/graphiti-globe-browser.js" &&
+            grep -Fq 'export function mountGlobe' "$RUNNER_TEMP/graphiti-globe-browser.js" &&
             curl --fail --silent --show-error "$pages/${globe_adapter%/*}/globe.js" -o "$RUNNER_TEMP/graphiti-globe.js" &&
             grep -Fq 'export function projectGlobePolygon' "$RUNNER_TEMP/graphiti-globe.js"
           }

@@ -5,22 +5,22 @@
   const loadStatus = document.getElementById('globe-load-status');
   const retry = document.getElementById('globe-retry');
   const script = document.currentScript;
-  const geometryModuleURL = new URL(script.dataset.src, script.src);
+  const controlModuleURL = new URL(script.dataset.src, script.src);
   const GRAPHITI_TIMEOUT_MS = 4000;
   retry.addEventListener('click', loadData);
   loadData();
 
-  async function loadGeometry(data) {
+  async function loadControl() {
     if (new URLSearchParams(location.search).get('renderer') === 'legacy') return;
     let timer;
     try {
-      const { createGlobeGeometry } = await Promise.race([
-        import(geometryModuleURL),
+      const { createGraphitiGlobe } = await Promise.race([
+        import(controlModuleURL),
         new Promise((_, reject) => {
           timer = setTimeout(() => reject(new Error('Graphiti Globe assets timed out')), GRAPHITI_TIMEOUT_MS);
         }),
       ]);
-      return createGlobeGeometry(data.features, data.places.cities);
+      return createGraphitiGlobe;
     } catch (error) {
       console.warn('Graphiti Globe unavailable; using the legacy renderer:', error);
     } finally {
@@ -48,7 +48,7 @@
       retry.hidden = false;
       return;
     }
-    const geometry = await loadGeometry(data);
+    const createGraphitiGlobe = await loadControl();
     document.getElementById('place-list').innerHTML = rendered.directory;
     document.getElementById('profiles').innerHTML = rendered.profiles;
     document.getElementById('globe-methods').innerHTML = rendered.methods;
@@ -56,13 +56,12 @@
     const wasRetry = !retry.hidden;
     retry.hidden = true;
     loadStatus.textContent = '';
-    start(data, geometry);
-    document.documentElement.dataset.globeRenderer = geometry ? 'graphiti' : 'legacy';
+    start(data, createGraphitiGlobe);
     document.documentElement.dataset.globeData = 'service';
     if (wasRetry) document.getElementById('place-search').focus();
   }
 
-  function start(data, geometry) {
+  function start(data, createGraphitiGlobe) {
     const body = document.body;
     const stage = document.getElementById('globe');
     const toolbar = document.getElementById('globe-toolbar');
@@ -104,11 +103,10 @@
       node.dataset.state = state.state;
     }
 
-    const view = window.PrayerGlobe.create(canvas, {
+    const options = {
       features: data.features,
       coveredFeatureIds: roster.countries.map((c) => c.featureId),
       cities: roster.cities,
-      geometry,
       ...DEFAULT_VIEW,
       reducedMotion: () => motion.matches,
       onSelect(target) {
@@ -133,7 +131,17 @@
         spinButton.setAttribute('aria-pressed', String(spinning));
         spinButton.title = spinning ? 'Pause rotation' : 'Start rotation';
       },
-    });
+    };
+    let view;
+    if (createGraphitiGlobe) {
+      try {
+        view = createGraphitiGlobe(canvas, options);
+      } catch (error) {
+        console.warn('Graphiti Globe could not start; using the legacy renderer:', error);
+      }
+    }
+    document.documentElement.dataset.globeRenderer = view ? 'graphiti' : 'legacy';
+    view ??= window.PrayerGlobe.create(canvas, options);
     window.prayerGlobeView = view;
 
     function announce(text) {
