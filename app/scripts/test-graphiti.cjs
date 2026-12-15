@@ -507,6 +507,22 @@ async function testGraphiti({ browser, base }) {
       .press('Enter');
     const group = new URL(page.url()).searchParams.get('group');
     assert.notEqual(group, 'us-adults', 'Keyboard pie activation uses the host URL');
+    const up = page.getByRole('button', { name: 'Up one level' });
+    await up.waitFor();
+    const svg = page.locator('.gp-chart > svg');
+    await svg.scrollIntoViewIfNeeded();
+    const { x, y, width, height } = await svg.boundingBox();
+    assert(
+      await page.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.classList.contains('gp-slice'), {
+        x: x + width * 0.72,
+        y: y + height * 0.72,
+      }),
+      'The circular Up target does not cover a wedge',
+    );
+    await page.mouse.click(x + width * 0.75, y + height / 2);
+    assert.equal(new URL(page.url()).searchParams.get('group'), 'us-adults', 'The outer part of the hole navigates up');
+    await page.goBack();
+    assert.equal(new URL(page.url()).searchParams.get('group'), group, 'History restores the drilled chart after Up');
     await page.locator('#back').click();
     assert.equal(new URL(page.url()).searchParams.get('group'), 'us-adults');
     await page.goBack();

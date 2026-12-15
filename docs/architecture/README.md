@@ -45,8 +45,9 @@ and `node app/scripts/test-graphiti.cjs` with Playwright.
 U.S. affiliation pies use Graphiti by default in both classification lenses
 (`app/us-denominations/graphiti-pie.mjs`). National denominators, rounded
 overflow, hatched unitemized gaps and unsliced threshold or unavailable values
-are preserved, and slice colors match the host's source rows. Drill-down and
-detail actions use the host URL and history. Source locators stay in those rows
+are preserved, and slice colors match the host's source rows. The full donut hole
+is an Up target in drilled views; the host Back control remains available.
+Drill-down and detail actions use the host URL and history. Source locators stay in those rows
 and disclosures. Focusing a source row outlines its wedge and dims the others,
 including repeated-color wedges without callouts; forced colors retain the outline.
 Pie modules and styles load only when an affiliation chart needs them, without
