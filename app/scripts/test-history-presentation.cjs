@@ -1,0 +1,103 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const test = require('node:test');
+const vm = require('node:vm');
+
+const root = path.resolve(__dirname, '../..');
+const read = (file) => fs.readFileSync(path.join(root, file), 'utf8').replace(/^\uFEFF/, '');
+const { bodies, relationships, periods } = JSON.parse(read('history/denominations/presentation.json'));
+const context = { window: {} };
+for (const file of ['.tmp/content/validation-data.js', 'app/church-history/graph-groups.js']) {
+  vm.runInNewContext(read(file), context, { filename: file });
+}
+const { CHURCHTREE_DATA: data, CHURCHTREE_GROUPS: groups } = context.window;
+const index = (rows) => new Map(rows.map((row) => [row.id, row]));
+const nodes = index(data.nodes);
+const edges = index(data.edges);
+const citations = index(data.citations);
+const sources = index(data.sources);
+const text = (value) => typeof value === 'string' && value.trim().length > 0;
+const unexplainedInitialism = /\b(?!USA\b)(?:[A-Z]{2,}[A-Z0-9&]*|Co[EGS][0-9]?)\b/;
+
+function assertSourced(row) {
+  assert.ok(row.citations?.length, `Missing citations: ${row.id}`);
+  for (const id of row.citations) {
+    assert.ok(sources.has(citations.get(id)?.source_id), `Unresolved source for ${row.id}: ${id}`);
+  }
+}
+
+test('every body has a readable full and compact label; roles reference cited bodies', () => {
+  for (const { id, name, short_label: shortLabel } of nodes.values()) {
+    assert.ok(text(name), `Missing full name: ${id}`);
+    const compact = bodies[id]?.shortLabel ?? shortLabel ?? name;
+    assert.ok(text(compact) && !unexplainedInitialism.test(compact), `Unclear compact name for ${id}: ${compact}`);
+  }
+  assert.ok(
+    Object.values(bodies).some((body) => text(body.role)),
+    'Missing parallel-body roles',
+  );
+  for (const [id, body] of Object.entries(bodies)) {
+    assert.ok(nodes.has(id), `Unknown body override: ${id}`);
+    assert.ok(Object.keys(body).length && Object.keys(body).every((key) => ['shortLabel', 'role'].includes(key)));
+    if ('shortLabel' in body) assert.ok(text(body.shortLabel), `Empty shortLabel: ${id}`);
+    if ('role' in body) {
+      assert.ok(text(body.role), `Empty role: ${id}`);
+      assertSourced(nodes.get(id));
+    }
+  }
+});
+
+test('every relationship has a sourced phrase and an explicit year or unknown date', () => {
+  assert.deepEqual(Object.keys(relationships).sort(), [...edges.keys()].sort());
+  for (const [id, edge] of edges) {
+    const { phrase, name } = relationships[id];
+    assert.ok(Object.keys(relationships[id]).every((key) => ['phrase', 'name'].includes(key)));
+    assert.ok(text(phrase) && !unexplainedInitialism.test(phrase), `Unclear relationship phrase: ${id}`);
+    assert.ok(edge.year === null || Number.isInteger(edge.year), `Invalid relationship year: ${id}`);
+    assertSourced(edge);
+    if (edge.confidence === 'low') {
+      assert.match(phrase, /\bunverified\b/, `Unqualified low-confidence relationship: ${id}`);
+    }
+    if ('name' in relationships[id]) {
+      assert.ok(text(name) && !unexplainedInitialism.test(name), `Unclear landmark name: ${id}`);
+      assert.ok(Number.isInteger(edge.year) && edge.confidence !== 'low', `Unverified landmark: ${id}`);
+    }
+  }
+  const landmarkFamilies = new Set(
+    [...edges.values()]
+      .filter(({ id }) => relationships[id].name)
+      .flatMap(({ from_id, to_id }) => [nodes.get(from_id).tradition_family, nodes.get(to_id).tradition_family]),
+  );
+  for (const family of [
+    'Adventist',
+    'Anglican',
+    'Baptist',
+    'Holiness',
+    'Lutheran',
+    'Methodist',
+    'Pentecostal',
+    'Presbyterian',
+    'Reformed',
+    'Restorationist',
+  ]) {
+    assert.ok(landmarkFamilies.has(family), `Missing landmark for ${family}`);
+  }
+});
+
+test('curated titles resolve to their exact members and periods use cited source boundaries', () => {
+  assert.ok(groups.length && periods.length, 'Missing groups or context periods');
+  for (const { name, members } of groups) {
+    assert.ok(text(name) && members.length > 1, `Invalid curated group: ${name}`);
+    assert.equal(new Set(members).size, members.length, `Repeated member in ${name}`);
+    for (const id of members) assert.ok(nodes.has(id), `Unknown member ${id} in ${name}`);
+  }
+  for (const { label, start, end, sourceNodeId } of periods) {
+    const node = nodes.get(sourceNodeId);
+    assert.ok(text(label) && node, `Missing period label or source: ${sourceNodeId}`);
+    assert.ok(Number.isInteger(start) && Number.isInteger(end) && start < end, `Invalid boundaries: ${label}`);
+    assert.equal(start, node.start_year, `Start year disagrees with source: ${label}`);
+    assert.equal(end, node.end_year, `End year disagrees with source: ${label}`);
+    assertSourced(node);
+  }
+});

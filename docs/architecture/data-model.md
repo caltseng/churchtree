@@ -32,3 +32,38 @@ names, start years, edge endpoints, successors and citation references. The
 explorer source defines which fields are displayed. Editorial standards are in
 [Historical coverage](../spec/historical-coverage-standard.md); a populated
 record is not proof of complete history.
+
+## Timeline presentation data
+
+The [presentation layer](../../history/denominations/presentation.json) adds
+editorial display copy without changing historical records or the existing
+explorer. It follows the [Graphiti timeline design contract](https://github.com/caltseng/graphiti/blob/4b14e8042a6066fed85975f783c62070cb6b5157/docs/design/timeline-zoom-design.md#presentation-data-the-data-gaps).
+Consumer adoption is separate; the overlay is not in the live payload yet.
+
+| Contract | Church History data and provenance |
+| --- | --- |
+| Body `label`, `shortLabel`, `role` | Use the node's `name` for the full label and `bodies[node.id].shortLabel` over the existing `short_label` (or `name` if neither is supplied). Optional `role` describes selected parallel bodies using their cited profiles. Roles are display annotations, not a judgment about legitimacy or ancestry. Keep `USA` as a familiar geographic designation; do not use insider initials such as `MEC` or `MECS`. |
+| Relationship `phrase` and date | Join `relationships[edge.id].phrase` with the original endpoints and `edge.year`. Read the full label as “source *phrase* target”; the copy paraphrases the edge's cited name and description. Keep source date qualifications visible wherever the date is shown; `null` means undated. |
+| Curated group `{ title, members }` | Map each existing [curated cluster](../../app/church-history/graph-groups.js)'s `name` to `title` and reuse its member IDs exactly. These editorial groupings do not imply shared ancestry or create new bodies. |
+| Headline relationship `{ name }` | Optional `relationships[edge.id].name` selects an overview landmark from the cited relationship. When several edges represent one union, only one is named at overview; the detailed view should still show every original participant. |
+| Context period `{ label, start, end }` | The period's `sourceNodeId` identifies the cited node whose start and end years bound it. These are editorial selections of recorded spans, not dates for broader movements; omit spans with an unknown endpoint. |
+
+Do not interpret the year suffix of an edge ID as a date. Separatist dissent,
+Scandinavian Lutheran influence, and the later Pentecostal influence on the
+Church of God (Cleveland) are gradual or undated in the sources. The
+reported National Baptist parentage of the Church of God in Christ is
+unverified and undated. The Foursquare record's 1923 is its documented
+Angelus Temple beginning, not verification of the reported split. Neither
+low-confidence relationship is an overview landmark. If a consumer needs to
+position an undated edge, it must distinguish a visual fallback from a
+historical date.
+
+The emergence of the Holiness movement within Methodism (1850) and the
+Holiness movement's influence on Pentecostalism (1900) use approximate era
+markers, not exact event years. The Disciples' relationship to the Independent
+Christian Churches uses 1926 as the start of the documented gradual separation
+(1926–1971), not its completion or a single split event. Show these qualifiers
+alongside the date rather than displaying a bare year as an exact event date.
+
+Run `npm run build` then `node --test app/scripts/test-history-presentation.cjs`
+to validate the overlay against the same source records used by the site.
