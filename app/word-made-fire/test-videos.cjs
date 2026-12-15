@@ -34,7 +34,8 @@ function metadataTests() {
     durationSeconds: 15,
     width: 1080,
     height: 1920,
-    reviewNotes: 'Synthetic metadata for validator tests only; not published.',
+    description: 'Lyric captions follow phrases; individual words may not line up exactly.',
+    reviewNotes: 'Internal production evidence must never reach generated HTML.',
     credit: 'Synthetic local playback fixture.',
     sourceAudioStartSeconds: 0,
     sourceUrl: 'https://example.com/footage',
@@ -48,6 +49,7 @@ function metadataTests() {
   );
   assert.equal(control(data.songs[0], null), '');
   assert.match(control({ title: '<script>"' }, video), /&lt;script&gt;&quot;/);
+  assert(!control(data.songs[0], video).includes(video.reviewNotes));
   assert.match(control(data.songs[0], video), /data-video-kind="preview"/);
   assert.match(control(data.songs[0], { ...video, kind: 'full' }), /data-video-kind="full"/);
   for (const change of [
@@ -57,7 +59,7 @@ function metadataTests() {
     { durationSeconds: NaN },
     { width: 0 },
     { height: 1.5 },
-    { reviewNotes: '' },
+    { description: ' ' },
     { credit: '' },
     { sourceAudioStartSeconds: -1 },
     { sourceAudioStartSeconds: NaN },
@@ -99,7 +101,7 @@ function fixturePage() {
           width: 270,
           height: 480,
           credit: 'Synthetic local playback fixture.',
-          reviewNotes: 'Not a production video.',
+          description: index === 1 ? 'A short lyric preview. Timing is approximate.' : 'The full lyric video.',
           sourceAudioStartSeconds: 0,
           sourceUrl: index === 1 ? 'https://example.com/footage' : undefined,
           licenseUrl: index === 1 ? 'https://example.com/license' : undefined,
@@ -164,6 +166,14 @@ async function mediaFixture(browser) {
 
 async function testVideos(browser, base) {
   metadataTests();
+  const html = fs.readFileSync(path.join(root, 'word-made-fire', 'index.html'), 'utf8');
+  assert.doesNotMatch(html, /data-video-(?:notes|offset)=|id="video-offset"/);
+  const productionNotes = require('./video-production-notes.json');
+  const { esc } = require('../shared/html-escape.js');
+  for (const { songId, description } of require('./videos.json')) {
+    assert(html.includes(`data-video-description="${esc(description)}"`), `Missing public description: ${songId}`);
+    assert(!html.includes(esc(productionNotes[songId])), `Generated page exposes production notes: ${songId}`);
+  }
   for (const viewport of [
     { width: 1280, height: 850 },
     { width: 390, height: 844 },
@@ -347,8 +357,10 @@ async function testVideos(browser, base) {
       const infoSummary = page.locator('#video-info summary');
       await infoSummary.focus();
       await page.keyboard.press('Enter');
-      assert(await page.locator('#video-notes').isVisible());
-      assert.equal(await page.locator('#video-offset').textContent(), 'Source audio offset: 0 seconds.');
+      assert(await page.locator('#video-summary').isVisible());
+      assert.equal(await page.locator('#video-summary').textContent(), 'A short lyric preview. Timing is approximate.');
+      assert(await page.getByRole('link', { name: 'Footage source', exact: true }).isVisible());
+      assert(await page.getByRole('link', { name: 'License', exact: true }).isVisible());
       await page.keyboard.press('Enter');
       await close.focus();
       assert.equal(await video.getAttribute('autoplay'), null);
@@ -376,6 +388,7 @@ async function testVideos(browser, base) {
       requests.length = 0;
       await watches.nth(1).click();
       assert.match(await dialog.innerText(), /Full video/);
+      assert.equal(await page.locator('#video-summary').textContent(), 'The full lyric video.');
       assert(!(await page.locator('#video-source').isVisible()));
       assert.equal(await page.locator('#video-source').getAttribute('href'), null);
       assert.equal(await page.locator('#video-license').getAttribute('href'), null);
