@@ -34,7 +34,17 @@
   const { escNullable: esc } = window.HTMLEscape;
   const { lifespan } = window.ChurchDetailsHtml({ sources: [], citations: [], esc });
   const label = (n) => n.short_label || n.name;
+  const fullName = (n) => n.name;
+  const relationshipTypes = new Map([
+    ['origin', 'Formation'],
+    ['split', 'Split'],
+    ['merge', 'Merger'],
+    ['continuation', 'Institutional continuation'],
+    ['influence', 'Influence (not institutional succession)'],
+  ]);
+  const relationshipType = (edge) => relationshipTypes.get(edge.type) || 'Historical relationship';
   const isActive = (n) => !n.aggregate && n.current_status === 'active';
+  let presentation = 'relationships';
   const spatialMode = 'graphiti-3d';
   const initialMode = new URL(location.href).searchParams.get('timeline');
   const legacy = initialMode === 'legacy';
@@ -71,12 +81,14 @@
   }
   function syncTimelineMode() {
     const lineage = layout === 'lineage';
-    const hideZoom = !lineage && Boolean(mount3D);
+    const relationships =
+      !lineage && !mount3D && graph.classList.contains('graphiti-host') && presentation === 'relationships';
+    const hideZoom = !lineage && (Boolean(mount3D) || relationships);
     if (hideZoom && zoomControls.contains(document.activeElement)) $('graph').focus({ preventScroll: true });
     zoomControls.hidden = hideZoom;
     const spatialStatus = $('timeline-spatial-status');
     $('timeline-renderers').hidden = lineage;
-    $('orientation').hidden = lineage || Boolean(mount3D);
+    $('orientation').hidden = lineage || Boolean(mount3D) || relationships;
     rendererSelect.disabled = !renderer;
     rendererSelect.value = loading3D || mount3D ? spatialMode : legacy || (renderer && !graphiti) ? 'legacy' : '';
     spatialStatus.hidden = lineage || !spatialNote;
@@ -85,17 +97,30 @@
     rollback2D.href = rendererURL('');
     rollbackLegacy.href = rendererURL('legacy');
     if (lineage) return;
-    const scope = focus ? label(nodes.get(selected)) + ' · ancestry' : family || 'All branches';
+    timeNavigation.hidden = !timelineControl || relationships;
+    $('period').hidden = !timelineControl || relationships;
+    $('mobile-range-toggle').hidden = relationships;
+    $('reset').hidden = relationships;
+    $('level').hidden = relationships;
+    const scope = focus ? fullName(nodes.get(selected)) + ' · ancestry' : family || 'All branches';
     const title =
       scope +
-      (mount3D ? ' · 3D timeline' : layout === 'horizontal' ? ' · horizontal timeline' : ' · proportional timeline');
+      (mount3D
+        ? ' · 3D timeline'
+        : relationships
+          ? ' · relationships'
+          : layout === 'horizontal'
+            ? ' · horizontal timeline'
+            : ' · proportional timeline');
     $('scope-title').textContent = mobile.matches ? scope : title;
     $('scope-title').setAttribute('aria-label', title);
     $('scope-title').title = title;
     if ($('graph').classList.contains('graphiti-host'))
       $('scope-note').textContent = mount3D
         ? 'Drag to orbit. Pinch or scroll to zoom.'
-        : 'Drag to pan. Pinch or use +/− to zoom.';
+        : relationships
+          ? 'Choose a church or movement to see its recorded relationships.'
+          : 'Drag to pan. Pinch or use +/− to zoom.';
   }
   function spatialUnavailable(error) {
     console.warn('Graphiti 3D unavailable; using Graphiti 2D', error);
@@ -273,7 +298,7 @@
     relationships.forEach((e) => {
       const b = document.createElement('button');
       b.className = 'relationship';
-      b.textContent = `${label(nodes.get(e.from_id))} → ${label(nodes.get(e.to_id))} · ${e.year || '?'} · ${e.type}`;
+      b.textContent = `${fullName(nodes.get(e.from_id))} → ${fullName(nodes.get(e.to_id))} · ${relationshipType(e)} · ${e.year ?? 'Date unknown'}`;
       b.onclick = () => showEdge(e);
       $('relationships').append(b);
     });
@@ -295,7 +320,7 @@
     const e = response.record;
     const { evidence, list, people } = window.ChurchDetailsHtml({ ...response, esc });
     $('details').innerHTML =
-      `<span class="badge">${esc(e.type)} · ${esc(e.year ?? 'Date unknown')}</span><h2>${esc(e.name || 'Historical relationship')}</h2><p>${esc(nodes.get(e.from_id)?.name)} → ${esc(nodes.get(e.to_id)?.name)}</p><p>${esc(e.narrative || e.description || 'Narrative not recorded.')}</p>${list('Reasons and drivers', [...new Set([...(e.reasons || []), ...(e.causes || [])])])}${list(
+      `<span class="badge">${esc(relationshipType(e))} · ${esc(e.year ?? 'Date unknown')}</span><h2>${esc(e.name || 'Historical relationship')}</h2><p>${esc(nodes.get(e.from_id)?.name)} → ${esc(nodes.get(e.to_id)?.name)}</p><p>${esc(e.narrative || e.description || 'Narrative not recorded.')}</p>${list('Reasons and drivers', [...new Set([...(e.reasons || []), ...(e.causes || [])])])}${list(
         'Milestones',
         e.key_dates?.map((x) => `${x.year ?? '?'} — ${x.label}`),
       )}${people(e.key_figures)}<h3>Evidence</h3>${evidence([...(e.citations || []), ...(e.key_dates || []).flatMap((x) => x.citations || [])])}`;
@@ -500,7 +525,8 @@
           $('year-to').value = Math.ceil(domain[1]);
         }
         $('level').textContent = Math.round(domain[0]) + '–' + Math.round(domain[1]);
-        $('count').textContent = scoped.length + ' records in scope';
+        const noun = scoped.length === 1 ? 'church or movement' : 'churches and movements';
+        $('count').textContent = `${scoped.length} ${noun} in scope`;
       },
       onCluster: (members, title) => {
         beginDetails();
@@ -529,7 +555,13 @@
           lanes: families.map((f) => ({ id: f, title: f })),
           laneOf: (n) => n.tradition_family || 'Other',
           placementOf,
-          label,
+          label: fullName,
+          edgeLabel: relationshipType,
+          initialPresentation: presentation,
+          onPresentationChange(next) {
+            presentation = next;
+            syncTimelineMode();
+          },
           onSpatialFallback: spatialUnavailable,
         });
         graph.classList.add('graphiti-host');
@@ -614,6 +646,8 @@
     graphStage.classList.toggle('lineage-stage', layout === 'lineage');
     $('mobile-range-toggle').hidden = layout === 'lineage';
     timeNavigation.hidden = layout === 'lineage';
+    $('reset').hidden = false;
+    $('level').hidden = false;
     $('branch').value = family;
     $('layout').value = layout === 'lineage' ? 'lineage' : 'timeline';
     $('orientation-vertical').setAttribute('aria-pressed', String(layout === 'timeline'));

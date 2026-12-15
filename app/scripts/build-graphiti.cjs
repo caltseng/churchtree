@@ -3,8 +3,8 @@ const path = require('node:path');
 const { stripTypeScriptTypes } = require('node:module');
 
 const pieRevision = 'dba27eb4aa4ec7f560497b5330164cb2cbddeec9';
-// Integrated 3D acceptance (Graphiti #31); the existing 2D timeline files are unchanged.
-const timelineRevision = 'dd4944dea6449a5fd5d649c7797ce25f0a84dc80';
+// Relationship-first 2D presentation (Graphiti #37); retains the 3D timeline.
+const timelineRevision = '11aa679be9be7419de3097a85e939a6d4cf1d238';
 const globeRevision = 'd114158331a6fb164e43bad62176d784e809e6d0';
 const globeDirectory = `shared/graphiti/prayer-globe/${globeRevision}`;
 const comparisonRevision = '03968a84329ed180de36ada549bd15e91d474c23';

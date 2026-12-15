@@ -82,7 +82,7 @@
   },
   {
     "id": "mec-to-mpc-1828",
-    "name": "Separation from MEC",
+    "name": "Separation from the Methodist Episcopal Church",
     "from_id": "methodist-episcopal-church",
     "to_id": "methodist-protestant-church",
     "type": "split",

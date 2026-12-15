@@ -54,6 +54,9 @@ export function renderGraphiti({
   period,
   orientation,
   label,
+  edgeLabel,
+  initialPresentation,
+  onPresentationChange,
   onRange,
   onNode,
   onEdge,
@@ -85,6 +88,7 @@ export function renderGraphiti({
   const options = {
     name,
     nodeLabel: ({ record }) => label(record),
+    edgeLabel: edgeLabel && (({ record }) => edgeLabel(record)),
     laneTitle: (id) => titles.get(id),
     density: 'compact',
     onViewChange: ({ domain, selection }) => {
@@ -96,12 +100,32 @@ export function renderGraphiti({
       else onEdge?.(model.graph.edge(selection.id).record);
     },
   };
-  let browser = mountTimeline(container, model, { ...options, initialView });
+  let presentation = initialPresentation;
+  let presentationObserver;
+  function mountFlat(view) {
+    const mounted = mountTimeline(container, model, {
+      ...options,
+      initialView: view,
+      initialPresentation: presentation,
+    });
+    if (presentation && onPresentationChange) {
+      // The pinned browser exposes its active panel in the DOM, not on the timeline handle.
+      const panel = container.querySelector('.gt-relationships');
+      presentationObserver = new MutationObserver(() => {
+        presentation = panel.hidden ? 'calendar' : 'relationships';
+        onPresentationChange(presentation);
+      });
+      presentationObserver.observe(panel, { attributes: true, attributeFilter: ['hidden'] });
+    }
+    return mounted;
+  }
+  let browser = mountFlat(initialView);
   let spatial = false;
   function setSpatial(mount3D) {
     if (Boolean(mount3D) === spatial) return;
     const view = browser.getView();
     const hadFocus = container.contains(document.activeElement);
+    presentationObserver?.disconnect();
     browser.destroy();
     spatial = false;
     if (mount3D) {
@@ -130,10 +154,10 @@ export function renderGraphiti({
         mounted?.destroy();
         spatial = false;
         container.replaceChildren();
-        browser = mountTimeline(container, model, { ...options, initialView: view });
+        browser = mountFlat(view);
         onSpatialFallback(error);
       }
-    } else browser = mountTimeline(container, model, { ...options, initialView: view });
+    } else browser = mountFlat(view);
     if (hadFocus) {
       const catalogue = container.querySelector('.gt-catalogue');
       const action = view.selection && JSON.stringify([view.selection.kind, view.selection.id]);
@@ -183,6 +207,7 @@ export function renderGraphiti({
       }
     },
     destroy() {
+      presentationObserver?.disconnect();
       browser.destroy();
       browser = null;
     },

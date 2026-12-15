@@ -85,13 +85,15 @@ existing detail panels. An asset failure or a four-second loading timeout lazily
 loads the former D3 timeline with a visible status message. Model errors are
 reported, not disguised as load failures.
 
-Church History defaults to Graphiti 2D, including at the existing
-`?timeline=graphiti` URL. Choose **Graphiti 3D** under **Filters → Timeline
-renderer**, or open `?timeline=graphiti-3d`. The 3D assets load on opt-in from
-the [integrated Graphiti revision](https://github.com/caltseng/graphiti/tree/dd4944dea6449a5fd5d649c7797ce25f0a84dc80).
-Both views use the same timeline model and details. Camera movement changes
+Church History defaults to Graphiti's 2D relationship view, including at the
+existing `?timeline=graphiti` URL. Follow named, dated cards and their recorded
+relationships, or choose **Show calendar timeline** for proportional spacing
+and date controls. Choose **Graphiti 3D** under **Filters → Timeline renderer**,
+or open `?timeline=graphiti-3d`. The 3D assets load on opt-in from the
+[pinned Graphiti revision](https://github.com/caltseng/graphiti/tree/11aa679be9be7419de3097a85e939a6d4cf1d238).
+These views use the same timeline model and details. Camera movement changes
 the view, not dates or relationships. A blocked 3D asset, unavailable WebGL2
-or a lost context returns to the plotted 2D timeline. **Use Graphiti 2D**
+or a lost context returns to the previous 2D presentation. **Use Graphiti 2D**
 preserves the current date range and selection. **Use the standard timeline**
 selects the D3 renderer (`?timeline=legacy`). Both links keep other query
 parameters and the fragment.
@@ -99,7 +101,7 @@ parameters and the fragment.
 | Surface | Renderer | Tracked gap |
 | --- | --- | --- |
 | U.S. families/traditions affiliation pies | Graphiti pie (default) | None. List and evidence views remain HTML |
-| Church History vertical/horizontal timelines | Graphiti 2D (default), Graphiti 3D (opt-in), D3 fallback/opt-out | 3D time axis runs left to right |
+| Church History relationships and timelines | Graphiti 2D relationships (default), proportional calendar, Graphiti 3D (opt-in), D3 fallback/opt-out | 3D time axis runs left to right |
 | China, Cambodia, Thailand proportional timelines | Graphiti timeline (default), D3 only on load failure | None. Era and text modes remain HTML |
 | Church History compact lineage, ancestry and major-branch overview | Graphiti lineage layout (default), host SVG interactions | None; prior D3 geometry is a load-failure fallback |
 | U.S. attendance and demographic comparisons | Graphiti bars (default) | None; native bars are a load-failure fallback |
