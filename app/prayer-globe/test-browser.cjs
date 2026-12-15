@@ -88,16 +88,22 @@ async function desktop(browser, base) {
   await page.waitForURL(/#lagos$/);
   assert.match(await visibleText(page), /Largest city of Nigeria/i);
 
-  const sourceMarker = page.locator('#lagos .cite a').first();
+  const sourceMarker = page.locator('#lagos .focus-list .source-note-link').first();
   const sourceId = (await sourceMarker.getAttribute('href')).slice(1);
   const sourceDetails = page.locator(`#lagos .source-list a[id="${sourceId}"]`);
   assert.equal(await sourceDetails.count(), 1);
   const sourceTitle = await sourceDetails.innerText();
   assert(sourceTitle.trim());
-  assert(await page.locator('#lagos .cite').first().getByRole('link', { name: sourceTitle, exact: true }).isVisible());
+  assert(
+    await page
+      .locator('#lagos .focus-list .cite')
+      .first()
+      .getByRole('link', { name: sourceTitle, exact: true })
+      .isVisible(),
+  );
   await sourceMarker.click();
   await page.waitForURL(new RegExp('#' + sourceId + '$'));
-  assert(await sourceDetails.isVisible(), 'A claim citation opens its source details');
+  assert(await sourceDetails.isVisible(), 'A trailing prayer citation opens its source details');
   const researchDetails = page.locator('#lagos .profile-research');
   if (!(await researchDetails.evaluate((details) => details.open)))
     if (!(await researchDetails.evaluate((details) => details.open)))
@@ -241,6 +247,17 @@ async function keyboardAndList(browser, base) {
       if (!article.classList.contains('is-selected') || getComputedStyle(article).display === 'none')
         throw new Error(id + ' did not open its visible briefing');
       const text = article.innerText;
+      const focuses = article.querySelectorAll('.focus-list > li');
+      if (focuses.length !== profile.items.length) throw new Error(id + ' omits prayer priorities');
+      for (const [index, item] of profile.items.entries()) {
+        const focus = focuses[index];
+        if (focus.firstChild?.nodeType !== Node.TEXT_NODE || focus.firstChild.textContent !== item.prayerFocus)
+          throw new Error(item.id + ' does not lead with its prayer priority');
+        if (focus.querySelectorAll('.source-note-link').length !== item.sources.length)
+          throw new Error(item.id + ' omits trailing prayer citations');
+        if (!focus.querySelector(`.cite a[href="#${item.id}"]`))
+          throw new Error(item.id + ' omits its trailing context link');
+      }
       for (const item of profile.items.filter((row) => row.category === 'church')) {
         for (const field of ['title', 'summary', 'prayerFocus'])
           if (!text.includes(item[field])) throw new Error(`${id} does not display ${item.id} ${field}`);

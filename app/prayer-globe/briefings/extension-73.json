@@ -62,7 +62,7 @@
         "note": "Church context and prayer priorities; population and news retain their stated dates."
       },
       "context": {
-        "summary": "The UN estimates about 17.85 million people in Cambodia in mid-2025. Phnom Penh is the country's largest urban centre.",
+        "summary": "Cambodia had an estimated 17.85 million people in mid-2025. Phnom Penh is the country's largest urban centre under the UN definition.",
         "sources": [
           {
             "sourceId": "un-wup-f01-r41",
@@ -124,7 +124,7 @@
           "id": "cambodia-angkor-successive-capitals",
           "category": "fact",
           "title": "Angkor preserves traces of successive Khmer capitals",
-          "summary": "UNESCO's English description includes the remains of Khmer imperial capitals, among them Angkor Thom and its Bayon temple.",
+          "summary": "Remains of Khmer imperial capitals at Angkor include Angkor Thom and its Bayon temple.",
           "prayerFocus": "Pray for the people who maintain Cambodia's historic sites and share their history.",
           "scope": "place",
           "sources": [
@@ -138,7 +138,7 @@
           "id": "cambodia-water-service-measures",
           "category": "society",
           "title": "Improved water access is not the same as safely managed water",
-          "summary": "A World Bank appraisal distinguishes improved sources from safely managed service, which also accounts for access at home, availability and contamination.",
+          "summary": "Safely managed water service accounts for access at home, availability and contamination, going beyond the classification of an improved source in the World Bank appraisal.",
           "prayerFocus": "Pray for reliable and safe household water, especially where access is hardest.",
           "scope": "place",
           "referenceYear": 2023,
@@ -153,7 +153,7 @@
           "id": "cambodia-piped-water-operators-2022",
           "category": "society",
           "title": "Cambodia's piped water service drew on both public and private providers",
-          "summary": "A World Bank appraisal reports that licensed private operators accounted for about 53% of Cambodia's piped connections in 2022. The figure is a share of connections, not a population coverage rate.",
+          "summary": "Licensed private operators accounted for about 53% of Cambodia's piped connections in 2022, in the World Bank appraisal. The figure is a share of connections, not a population coverage rate.",
           "prayerFocus": "Pray for public and private providers to serve households reliably and fairly.",
           "scope": "place",
           "referenceYear": 2022,
@@ -168,7 +168,7 @@
           "id": "cambodia-constitutional-religious-freedom",
           "category": "church",
           "title": "A Cambodian school teaches theology in Khmer",
-          "summary": "Phnom Penh Bible School describes Khmer-language theological teaching for the Cambodian context and participation across evangelical denominations. Its undated description concerns its own students and staff, not every Cambodian church.",
+          "summary": "Khmer-language theological teaching for the Cambodian context draws participants across evangelical denominations at Phnom Penh Bible School, in its own undated account. This concerns its own students and staff, not every Cambodian church.",
           "prayerFocus": "Khmer-speaking teachers and students at PPBS to explain Scripture clearly, develop humble leadership and engage Cambodian questions without importing ready-made answers.",
           "scope": "place",
           "sources": [
@@ -182,7 +182,7 @@
           "id": "cambodia-khmer-translation-work",
           "category": "church",
           "title": "Extension courses can be invited into local churches",
-          "summary": "PPBS describes Bible-study extension courses taught at locations convenient for church members, with individual subjects available without taking a full certificate. The courses are explicitly distinct from its campus programmes.",
+          "summary": "Bible-study extension courses can meet at locations convenient for church members, with individual subjects available without a full certificate, under PPBS's stated model. The courses are explicitly distinct from its campus programmes.",
           "prayerFocus": "Participating church members and teachers to sustain learning alongside daily responsibilities, with accessible local courses deepening Scripture understanding and discipleship.",
           "scope": "place",
           "sources": [
@@ -196,7 +196,7 @@
           "id": "cambodia-church-priority-2026",
           "category": "church",
           "title": "Training includes children, worship and evangelism",
-          "summary": "The extension curriculum lists teaching children and youth, leading worship and foundations for evangelism among its ministry subjects. These are offered training areas, not evidence of nationwide programme reach.",
+          "summary": "Teaching children and youth, leading worship and foundations for evangelism are ministry subjects in the extension curriculum. These are offered training areas, not evidence of nationwide programme reach.",
           "prayerFocus": "Teachers using this training to nurture children safely, welcome honest questions and share Christian faith with patience and respect for families and neighbours.",
           "scope": "place",
           "sources": [
@@ -216,7 +216,7 @@
         "note": "Church context and prayer priorities; population and news retain their stated dates."
       },
       "context": {
-        "summary": "The UN estimates about 2.26 million people in Phnom Penh's mid-2025 urban centre. Chaktomuk, the confluence of three waterways, lies near the city.",
+        "summary": "Phnom Penh's urban centre had an estimated 2.26 million people at mid-2025 under the UN definition. Chaktomuk, the confluence of three waterways, lies near the city.",
         "sources": [
           {
             "sourceId": "un-wup-f21-r41",
@@ -256,7 +256,7 @@
           "id": "phnom-penh-three-rivers",
           "category": "fact",
           "title": "Three waterways meet near Phnom Penh",
-          "summary": "A USGS survey identifies Chaktomuk as the confluence of the Mekong, Tonlé Sap and Bassac rivers near the city.",
+          "summary": "Chaktomuk is the confluence of the Mekong, Tonlé Sap and Bassac rivers near the city.",
           "prayerFocus": "Pray for people whose work and homes depend on the rivers.",
           "scope": "place",
           "sources": [
@@ -270,7 +270,7 @@
           "id": "phnom-penh-on-site-sanitation",
           "category": "society",
           "title": "The 2023 water appraisal examined on-site sanitation in Phnom Penh",
-          "summary": "The World Bank appraisal estimated that roughly three in ten households in Phnom Penh Capital used on-site facilities. Its estimate describes that administrative area, not the UN urban centre or conditions today.",
+          "summary": "Roughly three in ten households in Phnom Penh Capital used on-site sanitation facilities in the World Bank's 2023 appraisal estimate. This describes that administrative area, not the UN urban centre or conditions today.",
           "prayerFocus": "Pray for safe sanitation where homes are not connected to sewers.",
           "scope": "place",
           "referenceYear": 2023,
@@ -285,7 +285,7 @@
           "id": "phnom-penh-public-bus-pilot",
           "category": "society",
           "title": "A bus pilot preceded the establishment of a Phnom Penh city bus authority",
-          "summary": "JICA's appraisal describes an experimental bus service during work on the 2014 transport plan. The city subsequently took over the service and formed a bus authority.",
+          "summary": "An experimental bus service accompanied work on the 2014 transport plan, in JICA's appraisal account. The city subsequently took over the service and formed a bus authority.",
           "prayerFocus": "Pray for safe and affordable journeys to work, school and care.",
           "scope": "place",
           "referenceYear": 2014,
@@ -300,7 +300,7 @@
           "id": "phnom-penh-catholic-rebuilding-context",
           "category": "church",
           "title": "A Cambodian school teaches theology in Khmer",
-          "summary": "Phnom Penh Bible School describes Khmer-language theological teaching for the Cambodian context and participation across evangelical denominations. Its undated description concerns its own students and staff, not every Cambodian church.",
+          "summary": "Khmer-language theological teaching for the Cambodian context draws participants across evangelical denominations at Phnom Penh Bible School, in its own undated account. This concerns its own students and staff, not every Cambodian church.",
           "prayerFocus": "Khmer-speaking teachers and students at PPBS to explain Scripture clearly, develop humble leadership and engage Cambodian questions without importing ready-made answers.",
           "scope": "place",
           "sources": [
@@ -314,7 +314,7 @@
           "id": "phnom-penh-constitutional-religious-freedom-context",
           "category": "church",
           "title": "Phnom Penh's Bible school offers full-time and evening study",
-          "summary": "PPBS lists full-time degree programmes and evening study alongside its extension work. Its model offers different routes into theological learning, without establishing how accessible those routes are to every city resident.",
+          "summary": "Full-time degree programmes and evening study sit alongside extension work in PPBS's stated model. These are different routes into theological learning, without establishing how accessible they are to every city resident.",
           "prayerFocus": "Students balancing work, family and evening study at PPBS to find supportive teachers and practical opportunities to serve their churches.",
           "scope": "place",
           "sources": [
@@ -328,7 +328,7 @@
           "id": "phnom-penh-church-priority-2026",
           "category": "church",
           "title": "Training includes children, worship and evangelism",
-          "summary": "National context; this source does not establish city activity. The extension curriculum lists teaching children and youth, leading worship and foundations for evangelism among its ministry subjects. These are offered training areas, not evidence of nationwide programme reach.",
+          "summary": "Teaching children and youth, leading worship and foundations for evangelism are ministry subjects in the extension curriculum. This is national context, not verified Phnom Penh activity; these are offered training areas, not evidence of nationwide programme reach.",
           "prayerFocus": "Teachers using this training to nurture children safely, welcome honest questions and share Christian faith with patience and respect for families and neighbours.",
           "scope": "country-context",
           "sources": [

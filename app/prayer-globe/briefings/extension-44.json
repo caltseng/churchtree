@@ -99,7 +99,7 @@
     {
       "placeId": "malaysia",
       "context": {
-        "summary": "The UN estimates about 36.0 million people in Malaysia at mid-2025. Its largest urban centre is Kuala Lumpur. The 2020 census cited below uses an earlier reference year and is not the denominator for the UN estimate.",
+        "summary": "Malaysia had an estimated 36.0 million people at mid-2025 under the UN figures. Its largest urban centre is Kuala Lumpur. The 2020 census cited below uses an earlier reference year and is not the denominator for the UN estimate.",
         "sources": [
           {
             "sourceId": "un-wup-f01-r41",
@@ -171,7 +171,7 @@
           "id": "malaysia-october-2026-prices",
           "category": "current",
           "title": "October consumer prices rose 1.9% from a year earlier",
-          "summary": "In its 19 November release, Malaysia's statistics department reported annual inflation of 1.9% in October 2026, up from 1.8% in September. Transport prices rose 4.2% from October 2025, compared with a 2.5% annual increase in September.",
+          "summary": "Annual inflation was 1.9% in October 2026, up from 1.8% in September, in Malaysia's statistics department's 19 November release. Transport prices rose 4.2% from October 2025, compared with a 2.5% annual increase in September.",
           "prayerFocus": "Pray for people whose work and care responsibilities require travel as costs rise.",
           "scope": "place",
           "eventDate": "2026-11-19",
@@ -186,8 +186,8 @@
         {
           "id": "malaysia-census-urbanisation",
           "category": "society",
-          "title": "The 2020 census counted three in four people in urban areas",
-          "summary": "Malaysia's statistics department put the urban share at 75.1% in 2020, compared with 70.9% in 2010. These are national census classifications, not the UN urban-centre boundary used for the globe's largest-city selection.",
+          "title": "Three in four people lived in urban areas in the 2020 census",
+          "summary": "The urban share of Malaysia's population was 75.1% in the 2020 census, compared with 70.9% in 2010. These are national census classifications, not the UN urban-centre boundary used for the globe's largest-city selection.",
           "prayerFocus": "Pray for services and housing that meet the needs of urban residents and people in rural communities.",
           "scope": "place",
           "referenceYear": 2020,
@@ -217,7 +217,7 @@
           "id": "malaysia-sibu-catholic-convention",
           "category": "church",
           "title": "Sibu hosted a Catholic pastoral convention spanning three regions",
-          "summary": "In an address published by Herald Malaysia, the national unity minister described delegates from dioceses in Peninsular Malaysia, Sabah and Sarawak gathering in Sibu, with dialogue and cooperation across communities among the topics he addressed.",
+          "summary": "Delegates from dioceses in Peninsular Malaysia, Sabah and Sarawak gathered in Sibu for a Catholic pastoral convention. Dialogue and cooperation across communities were among the topics in the national unity minister's address, published by Herald Malaysia.",
           "prayerFocus": "Pray for relationships that make cooperation across regions and religious communities possible.",
           "scope": "place",
           "referenceYear": 2026,
@@ -232,7 +232,7 @@
           "id": "malaysia-scripture-language-resources",
           "category": "church",
           "title": "A Bible catalogue reflects varied language needs",
-          "summary": "The Bible Society of Malaysia's undated catalogue lists children's materials, Chinese–English editions, and Nepali and Myanmar Bibles. These are listed resources, not proof of stock, readership or equal access throughout Malaysia.",
+          "summary": "Children's materials, Chinese–English editions, and Nepali and Myanmar Bibles feature in the Bible Society of Malaysia's undated catalogue. These are listed resources, not proof of stock, readership or equal access throughout Malaysia.",
           "prayerFocus": "Pray for churches choosing Bible resources for children and different language communities to listen to what people understand and need, rather than assume one edition fits everyone.",
           "scope": "place",
           "sources": [
@@ -252,7 +252,7 @@
     {
       "placeId": "kuala-lumpur",
       "context": {
-        "summary": "The UN estimates about 8.44 million residents in the Kuala Lumpur urban centre in mid-2025. That settlement footprint is different from the federal territory used for local census statistics.",
+        "summary": "Kuala Lumpur's urban centre had an estimated 8.44 million residents in mid-2025 under the UN definition. That settlement footprint is different from the federal territory used for local census statistics.",
         "sources": [
           {
             "sourceId": "un-wup-f21-r41",
@@ -295,7 +295,7 @@
           "id": "kl-petronas-floor-plan",
           "category": "fact",
           "title": "Islamic geometry informed the Petronas Twin Towers' floor plans",
-          "summary": "The tower operator describes the basic floor plan as two intersecting squares, forming an eight-pointed star, with curves added to make more usable floor space. Each tower is about 452 metres high.",
+          "summary": "Two intersecting squares form an eight-pointed star in the basic floor plan, with curves added to make more usable floor space, in the tower operator's account. Each tower is about 452 metres high.",
           "prayerFocus": "Pray for the people who design, build and maintain public spaces and tall buildings.",
           "scope": "place",
           "sources": [
@@ -308,8 +308,8 @@
         {
           "id": "kl-sentral-weekend-timetable",
           "category": "current",
-          "title": "A November weekend commuter timetable listed services through KL Sentral",
-          "summary": "KTM published a timetable for 21 and 22 November 2026 for trains in both directions between Tanjung Malim and Pelabuhan Klang via KL Sentral. It covered that weekend only and does not describe the standing schedule or confirm individual trains ran.",
+          "title": "Weekend commuter services through KL Sentral were scheduled for November",
+          "summary": "Trains in both directions between Tanjung Malim and Pelabuhan Klang via KL Sentral were listed in KTM's timetable for 21 and 22 November 2026. It covered that weekend only and does not describe the standing schedule or confirm individual trains ran.",
           "prayerFocus": "Pray for reliable, accessible public transport and clear information for passengers when schedules change.",
           "scope": "place",
           "eventDate": "2026-11-21",
@@ -324,7 +324,7 @@
           "id": "kl-federal-territory-density",
           "category": "society",
           "title": "The federal territory had the highest population density in the 2020 census",
-          "summary": "The statistics department put the Federal Territory of Kuala Lumpur at 8,157 people per square kilometre in 2020, the highest figure among the states and federal territories it compared. This applies to the federal territory, not the wider built-up area.",
+          "summary": "The Federal Territory of Kuala Lumpur had 8,157 people per square kilometre in the 2020 census, the highest figure among the states and federal territories compared. This applies to the federal territory, not the wider built-up area.",
           "prayerFocus": "Pray for planners and neighbouring communities working on housing, green spaces and reliable local services.",
           "scope": "place",
           "referenceYear": 2020,
@@ -339,7 +339,7 @@
           "id": "kl-tamil-catechist-formation",
           "category": "church",
           "title": "Kuala Lumpur's Catholic archdiocese graduated its first Tamil catechetics cohort",
-          "summary": "Herald Malaysia reported that the first group finished the Tamil-language certificate in November 2026. A separate English-language programme graduated a cohort at the same event. These are archdiocesan training programmes, not citywide figures for religious participation.",
+          "summary": "The first group finished the Tamil-language certificate in November 2026, according to Herald Malaysia. A separate English-language programme graduated a cohort at the same event. These are archdiocesan training programmes, not citywide figures for religious participation.",
           "prayerFocus": "Pray that churches make teaching available in the languages their congregations use.",
           "scope": "place",
           "eventDate": "2026-11-14",
@@ -354,7 +354,7 @@
           "id": "kl-anglican-cathedral-history",
           "category": "church",
           "title": "A cathedral brings several languages into church life",
-          "summary": "St Mary's Cathedral lists English, Mandarin, Iban and Bahasa Malaysia congregations. Its website also lists a Nepali congregation in Shah Alam, outside Kuala Lumpur municipality; that congregation is not treated as city-local evidence.",
+          "summary": "English, Mandarin, Iban and Bahasa Malaysia congregations form part of St Mary's Cathedral's public listings. A listed Nepali congregation is in Shah Alam, outside Kuala Lumpur municipality; that congregation is not treated as city-local evidence.",
           "prayerFocus": "Pray for people in these language communities to receive understandable teaching and build friendships across congregations, with particular care for newcomers.",
           "scope": "place",
           "sources": [
@@ -368,7 +368,7 @@
           "id": "kl-small-group-discipleship",
           "category": "church",
           "title": "Small groups connect Bible learning and community",
-          "summary": "St Mary's describes small groups that study Scripture and support shared Christian growth, with both online and in-person options. This is the cathedral's undated programme description, not a citywide measure of discipleship.",
+          "summary": "Small groups offer Scripture study and shared Christian growth, with both online and in-person options, in St Mary's own undated programme description. This is not a citywide measure of discipleship.",
           "prayerFocus": "Pray for small-group learning to grow into dependable mutual care, and for people who cannot attend in person to be included meaningfully.",
           "scope": "place",
           "sources": [

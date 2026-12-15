@@ -57,7 +57,7 @@
         "note": "Church context and prayer priorities; population and news retain their stated dates."
       },
       "context": {
-        "summary": "The UN estimates about 12.58 million people in Bolivia in mid-2025. By the UN's urban-centre definition, La Paz narrowly ranks ahead of Santa Cruz de la Sierra.",
+        "summary": "Bolivia had an estimated 12.58 million people in mid-2025. By the UN's urban-centre definition, La Paz narrowly ranks ahead of Santa Cruz de la Sierra.",
         "sources": [
           {
             "sourceId": "un-wup-f01-r41",
@@ -124,7 +124,7 @@
           "id": "bolivia-tiwanaku-apogee",
           "category": "fact",
           "title": "Tiwanaku was a major centre in the southern Andes",
-          "summary": "UNESCO dates the pre-Hispanic city's height to the period from about 500 to 900 CE. Its remaining monuments document an earlier political and cultural centre.",
+          "summary": "The pre-Hispanic city reached its height from about 500 to 900 CE. Its remaining monuments document an earlier political and cultural centre.",
           "prayerFocus": "Pray for people who care for historic places and keep their histories accessible.",
           "scope": "place",
           "sources": [
@@ -138,7 +138,7 @@
           "id": "bolivia-ine-cpi-november-2026",
           "category": "current",
           "title": "Bolivia's November consumer price index rose 1.10% from October",
-          "summary": "The December 3 INE release separately reports a 7.83% rise over twelve months. The two rates describe different reference periods.",
+          "summary": "Consumer prices also rose 7.83% over the twelve months to November 2026, in INE's 3 December release. The monthly and annual rates describe different reference periods.",
           "prayerFocus": "Pray for households dealing with changes in everyday prices.",
           "scope": "place",
           "eventDate": "2026-12-03",
@@ -171,7 +171,7 @@
           "id": "bolivia-methodist-formal-mission-1906",
           "category": "church",
           "title": "Methodist ministry includes formation for rural lay leaders",
-          "summary": "The British Methodist Church's undated partner account identifies rural lay-leader formation and discipleship among the Bolivian Methodist Church's activities. It does not describe the whole Bolivian church.",
+          "summary": "Rural lay-leader formation and discipleship are among the Bolivian Methodist Church's activities in the British Methodist Church's undated partner account. This does not describe the whole Bolivian church.",
           "prayerFocus": "Rural Methodist lay leaders and those who train them to develop careful Bible teaching and pastoral wisdom, marked by compassion and integrity.",
           "scope": "place",
           "sources": [
@@ -184,8 +184,8 @@
         {
           "id": "bolivia-methodist-autonomous-1969",
           "category": "church",
-          "title": "A Methodist partner account links the church to Indigenous cultural re-evaluation",
-          "summary": "The same account describes the church as committed to justice and to re-evaluating Indigenous cultures, and links its work with human rights initiatives. This is a Methodist partner's description, not a judgement about Indigenous beliefs or a demographic classification.",
+          "title": "Methodist commitments include justice and Indigenous cultural re-evaluation",
+          "summary": "Justice, re-evaluation of Indigenous cultures and human rights initiatives form part of the Bolivian Methodist Church's work in a Methodist partner's description. This is not a judgement about Indigenous beliefs or a demographic classification.",
           "prayerFocus": "Church leaders to listen to Indigenous communities, honour their languages and cultural dignity and practise Christian witness without treating cultural difference as a deficit.",
           "scope": "place",
           "sources": [
@@ -199,7 +199,7 @@
           "id": "bolivia-church-priority-2026",
           "category": "church",
           "title": "Church-linked service spans schools, health and rural development",
-          "summary": "The partner describes Bolivian Methodist involvement in education, health care and rural development alongside evangelism. Its undated institutional counts and funding proportions are not used as current measures.",
+          "summary": "Education, health care and rural development accompany evangelism in the partner's account of Bolivian Methodist work. Its undated institutional counts and funding proportions are not used as current measures.",
           "prayerFocus": "Those serving through these ministries to steward resources transparently, work with local communities and provide reliable care that respects each neighbour's dignity.",
           "scope": "place",
           "sources": [
@@ -219,7 +219,7 @@
         "note": "Church context and prayer priorities; population and news retain their stated dates."
       },
       "context": {
-        "summary": "The UN estimates about 2.02 million residents in the La Paz urban centre at mid-2025, compared with about 1.98 million for Santa Cruz de la Sierra.",
+        "summary": "La Paz's urban centre had an estimated 2.02 million residents at mid-2025, compared with about 1.98 million for Santa Cruz de la Sierra under the same UN definition.",
         "sources": [
           {
             "sourceId": "un-wup-f21-r41",
@@ -257,8 +257,8 @@
         {
           "id": "la-paz-cable-car-commute-study",
           "category": "fact",
-          "title": "A study found shorter commutes for cable-car users in metropolitan La Paz",
-          "summary": "An Inter-American Development Bank working paper found shorter commutes among people who used the cable-car system because they lived near a station. The estimated benefits came mainly from El Alto, not uniformly across the metropolitan area.",
+          "title": "Some cable-car users had shorter commutes in metropolitan La Paz",
+          "summary": "Commutes were shorter among people who used the cable-car system because they lived near a station, in an Inter-American Development Bank working paper. The estimated benefits came mainly from El Alto, not uniformly across the metropolitan area.",
           "prayerFocus": "Pray for people who depend on safe, reliable public transport.",
           "scope": "place",
           "referenceYear": 2018,
@@ -272,8 +272,8 @@
         {
           "id": "la-paz-conurbation-cpi-november-2026",
           "category": "current",
-          "title": "INE recorded a 1.15% monthly price rise in the La Paz conurbation",
-          "summary": "The December 3 release gives the increase from October to November for INE's conurbation series. It is not necessarily the same geography as the UN urban centre.",
+          "title": "La Paz conurbation prices rose 1.15% in November",
+          "summary": "Consumer prices rose 1.15% from October to November 2026 in INE's La Paz conurbation series, released on 3 December. This is not necessarily the same geography as the UN urban centre.",
           "prayerFocus": "Pray for people in the area balancing the cost of essentials.",
           "scope": "place",
           "eventDate": "2026-12-03",
@@ -303,7 +303,7 @@
           "id": "la-paz-bolivia-aymara-methodist-context",
           "category": "church",
           "title": "Methodist ministry includes formation for rural lay leaders",
-          "summary": "National context; this source does not establish city activity. The British Methodist Church's undated partner account identifies rural lay-leader formation and discipleship among the Bolivian Methodist Church's activities. It does not describe the whole Bolivian church.",
+          "summary": "Rural lay-leader formation and discipleship are among the Bolivian Methodist Church's activities in the British Methodist Church's undated partner account. This is national context, not verified La Paz activity or a description of the whole Bolivian church.",
           "prayerFocus": "Rural Methodist lay leaders and those who train them to develop careful Bible teaching and pastoral wisdom, marked by compassion and integrity.",
           "scope": "country-context",
           "sources": [
@@ -316,8 +316,8 @@
         {
           "id": "la-paz-bolivia-methodist-education-context",
           "category": "church",
-          "title": "A Methodist partner account links the church to Indigenous cultural re-evaluation",
-          "summary": "National context; this source does not establish city activity. The same account describes the church as committed to justice and to re-evaluating Indigenous cultures, and links its work with human rights initiatives. This is a Methodist partner's description, not a judgement about Indigenous beliefs or a demographic classification.",
+          "title": "Methodist commitments include justice and Indigenous cultural re-evaluation",
+          "summary": "Justice, re-evaluation of Indigenous cultures and human rights initiatives form part of the Bolivian Methodist Church's work in a Methodist partner's description. This is national context, not verified La Paz activity, a judgement about Indigenous beliefs or a demographic classification.",
           "prayerFocus": "Church leaders to listen to Indigenous communities, honour their languages and cultural dignity and practise Christian witness without treating cultural difference as a deficit.",
           "scope": "country-context",
           "sources": [
@@ -331,7 +331,7 @@
           "id": "la-paz-church-priority-2026",
           "category": "church",
           "title": "Church-linked service spans schools, health and rural development",
-          "summary": "National context; this source does not establish city activity. The partner describes Bolivian Methodist involvement in education, health care and rural development alongside evangelism. Its undated institutional counts and funding proportions are not used as current measures.",
+          "summary": "Education, health care and rural development accompany evangelism in the partner's account of Bolivian Methodist work. This is national context, not verified La Paz activity; undated institutional counts and funding proportions are not used as current measures.",
           "prayerFocus": "Those serving through these ministries to steward resources transparently, work with local communities and provide reliable care that respects each neighbour's dignity.",
           "scope": "country-context",
           "sources": [

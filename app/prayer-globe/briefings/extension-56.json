@@ -77,7 +77,7 @@
     {
       "placeId": "north-korea",
       "context": {
-        "summary": "The UN estimates about 26.57 million residents in North Korea in mid-2025. Pyongyang is the largest urban centre under the UN's settlement definition.",
+        "summary": "North Korea had an estimated 26.57 million residents in mid-2025. Pyongyang is the largest urban centre under the UN's settlement definition.",
         "sources": [
           {
             "sourceId": "un-wup-f01-r41",
@@ -156,8 +156,8 @@
         {
           "id": "dprk-regional-factories-ceremony-2026",
           "category": "current",
-          "title": "State media reported the first opening ceremony in the year's regional factory programme",
-          "summary": "North Korea's state news agency reported that a ceremony on 11 December 2026 marked new light-industry facilities under the regional development programme. The ceremony does not establish that the wider programme is complete or that production has reached planned levels.",
+          "title": "New regional factories marked by a ceremony in state-media coverage",
+          "summary": "A ceremony on 11 December 2026 marked new light-industry facilities under the regional development programme, in North Korea's state news agency's account of the year's first opening ceremony. The ceremony does not establish that the wider programme is complete or that production has reached planned levels.",
           "prayerFocus": "Pray for safe work and for investment to meet the everyday needs of people outside major urban centres.",
           "scope": "place",
           "eventDate": "2026-12-11",
@@ -171,8 +171,8 @@
         {
           "id": "dprk-2017-drinking-water",
           "category": "society",
-          "title": "The country's UN submission reported gaps in safe drinking water",
-          "summary": "A national submission on the UN sustainable development goals reported that about 61% of the population had access to safe drinking water in 2017. This is a historical figure reported by the government, not a current UN estimate.",
+          "title": "Safe drinking water reached about 61% in a historical government figure",
+          "summary": "About 61% of the population had access to safe drinking water in 2017, in the government's submission on the UN sustainable development goals. This is a historical government-reported figure, not a current UN estimate.",
           "prayerFocus": "Pray for reliable drinking water and maintenance of systems that households depend on.",
           "scope": "place",
           "referenceYear": 2017,
@@ -186,8 +186,8 @@
         {
           "id": "dprk-religious-freedom-2026",
           "category": "church",
-          "title": "A religious freedom report describes severe restrictions on worship",
-          "summary": "In its 2026 report, the United States Commission on International Religious Freedom described severe penalties for religious practice and limited independent information. Official religious institutions do not establish that residents can worship freely.",
+          "title": "Religious practice faces severe penalties in USCIRF's assessment",
+          "summary": "Severe penalties for religious practice and limited independent information characterize conditions in the United States Commission on International Religious Freedom's 2026 report. Official religious institutions do not establish that residents can worship freely.",
           "prayerFocus": "Pray for people who face pressure because of their beliefs, and for freedom of conscience for everyone.",
           "scope": "place",
           "referenceYear": 2026,
@@ -223,7 +223,7 @@
     {
       "placeId": "pyongyang",
       "context": {
-        "summary": "The UN estimates about 2.90 million residents in Pyongyang's urban centre in mid-2025. The provincial survey profile covers a separate administrative area.",
+        "summary": "Pyongyang's urban centre had an estimated 2.90 million residents in mid-2025 under the UN definition. The provincial survey profile covers a separate administrative area.",
         "sources": [
           {
             "sourceId": "un-wup-f21-r41",
@@ -266,7 +266,7 @@
           "id": "pyongyang-koguryo-walls",
           "category": "fact",
           "title": "Pyongyang preserves remains of a Koguryo capital",
-          "summary": "A North Korean submission to UNESCO describes remnants of city walls and noble tombs in Pyongyang from the Koguryo period. The submission is on the Tentative List; it is not itself a World Heritage inscription.",
+          "summary": "Remnants of city walls and noble tombs in Pyongyang date to the Koguryo period in a North Korean submission to UNESCO. The submission is on the Tentative List; it is not itself a World Heritage inscription.",
           "prayerFocus": "Pray for people studying and caring for the city's historic remains.",
           "scope": "place",
           "sources": [
@@ -279,8 +279,8 @@
         {
           "id": "pyongyang-rural-photo-exhibition-2026",
           "category": "current",
-          "title": "State media reported a December photo exhibition in Pyongyang",
-          "summary": "North Korea's state news agency reported a 2 December opening for an exhibition in Pyongyang about rural development. The exhibition presented the authorities' account; it is not independent evidence of rural living conditions.",
+          "title": "A Pyongyang photo exhibition presented the state's rural-development account",
+          "summary": "A photo exhibition about rural development opened in Pyongyang on 2 December 2026, according to North Korea's state news agency. The exhibition presented the authorities' account; it is not independent evidence of rural living conditions.",
           "prayerFocus": "Pray for people in the capital and the countryside to understand and respond to one another's needs.",
           "scope": "place",
           "eventDate": "2026-12-02",
@@ -294,8 +294,8 @@
         {
           "id": "pyongyang-water-survey-proxy",
           "category": "society",
-          "title": "A provincial survey compared access to drinking water",
-          "summary": "The 2017 household survey profile for Pyongyang reported higher use of safely managed drinking water in the administrative area than nationally. The comparison is historical and does not describe the UN-defined urban centre separately.",
+          "title": "Safely managed drinking water use exceeded the national level in 2017",
+          "summary": "Use of safely managed drinking water was higher in Pyongyang's administrative area than nationally in the 2017 household survey profile. The comparison is historical and does not describe the UN-defined urban centre separately.",
           "prayerFocus": "Pray for reliable water and sanitation for residents, especially where access is less dependable.",
           "scope": "place",
           "referenceYear": 2017,
@@ -310,7 +310,7 @@
           "id": "pyongyang-country-context-worship-restrictions",
           "category": "church",
           "title": "Nationwide restrictions limit what can be verified about local worship",
-          "summary": "The 2026 USCIRF report describes government control of official religious institutions and punishment for unsanctioned worship. Its findings are national and do not establish the size or circumstances of Christian communities in Pyongyang.",
+          "summary": "Official religious institutions are government-controlled and unsanctioned worship faces punishment, according to the 2026 USCIRF report. These are national findings, not evidence of the size or circumstances of Christian communities in Pyongyang.",
           "prayerFocus": "Pray for safe exercise of conscience and for people who cannot speak openly about their beliefs.",
           "scope": "country-context",
           "referenceYear": 2026,
@@ -325,7 +325,7 @@
           "id": "pyongyang-country-context-ecumenical-history",
           "category": "church",
           "title": "Country context: Christian peacemaking concerns the peninsula",
-          "summary": "The World Council of Churches' June 2026 statement calls for peaceful coexistence and human rights on the Korean Peninsula. It is international church advocacy, not a report of congregational life, training or Scripture access in Pyongyang.",
+          "summary": "Peaceful coexistence and human rights on the Korean Peninsula are the focus of the World Council of Churches' June 2026 appeal. This is international church advocacy, not a report of congregational life, training or Scripture access in Pyongyang.",
           "prayerFocus": "Pray for peace and human dignity for people in Pyongyang, and for those offering Christian solidarity to act with patience and discretion rather than seek publicity that could put others at risk.",
           "scope": "country-context",
           "referenceYear": 2026,

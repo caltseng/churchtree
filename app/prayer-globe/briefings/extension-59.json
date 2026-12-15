@@ -84,7 +84,7 @@
     {
       "placeId": "burkina-faso",
       "context": {
-        "summary": "The UN estimates about 24.07 million residents in Burkina Faso in mid-2025. Ouagadougou is its largest urban centre under the UN settlement definition.",
+        "summary": "Burkina Faso had an estimated 24.07 million residents in mid-2025. Ouagadougou is its largest urban centre under the UN settlement definition.",
         "sources": [
           {
             "sourceId": "un-wup-f01-r41",
@@ -149,7 +149,7 @@
           "id": "burkina-loropeni-gold-trade",
           "category": "fact",
           "title": "Loropéni’s stone walls preserve traces of the gold trade",
-          "summary": "UNESCO describes Loropéni as part of a group of historic stone enclosures in the Lobi area associated with the trans-Saharan gold trade. Research has dated the ruins to at least a thousand years ago.",
+          "summary": "Loropéni is part of a group of historic stone enclosures in the Lobi area associated with the trans-Saharan gold trade. Research has dated the ruins to at least a thousand years ago.",
           "prayerFocus": "Pray for people caring for the site and for communities passing on its history.",
           "scope": "place",
           "sources": [
@@ -163,7 +163,7 @@
           "id": "burkina-water-programme-proposal",
           "category": "current",
           "title": "A September proposal outlined water and sanitation improvements",
-          "summary": "A World Bank document dated 23 September 2026 describes a proposed programme to expand access to safely managed water and sanitation and improve water resource management. It sets out objectives, not completed services.",
+          "summary": "Expanded access to safely managed water and sanitation and improved water resource management are aims of a proposed programme in a World Bank document dated 23 September 2026. These are objectives, not completed services.",
           "prayerFocus": "Pray for households without dependable access to water and for the people working to extend services.",
           "scope": "place",
           "eventDate": "2026-09-23",
@@ -177,7 +177,7 @@
         {
           "id": "burkina-census-2019-total",
           "category": "society",
-          "title": "The 2019 census counted about 20.5 million residents",
+          "title": "Burkina Faso had about 20.5 million residents in the 2019 census",
           "summary": "The national statistics institute counted 20,505,155 residents in 2019. This was the census resident population, not the UN’s mid-2025 estimate.",
           "prayerFocus": "Pray for decisions about schools, clinics and other services to reflect communities’ needs.",
           "scope": "place",
@@ -193,7 +193,7 @@
           "id": "burkina-assemblies-history-1921",
           "category": "church",
           "title": "Scripture access uses more than one format",
-          "summary": "The Alliance Biblique du Burkina Faso describes Scripture in print, audio, visual, Braille and electronic formats. Its undated account links publication with Bible engagement; conflicting project-status lists on the site are not treated as a current translation inventory.",
+          "summary": "Print, audio, visual, Braille and electronic Scripture formats are linked with Bible engagement in the Alliance Biblique du Burkina Faso's own undated account. Conflicting project-status lists on its site are not treated as a current translation inventory.",
           "prayerFocus": "Pray for people choosing Scripture formats with their communities to listen carefully to different learning needs and support understanding as well as availability.",
           "scope": "place",
           "sources": [
@@ -207,7 +207,7 @@
           "id": "burkina-religious-freedom-2015",
           "category": "church",
           "title": "Literacy work includes people with visual disabilities",
-          "summary": "The Bible Society's undated literacy description includes both sighted learners and Braille users, without distinctions of religion, age or sex. It links education with social and economic inclusion; the account does not establish current participant totals or outcomes.",
+          "summary": "Sighted learners and Braille users are included without distinctions of religion, age or sex in the Bible Society's own undated literacy description. Social and economic inclusion are aims of this education work; current participant totals and outcomes are not established.",
           "prayerFocus": "Pray for learners with and without visual disabilities to receive patient teaching and respectful support, and for churches to value their full participation.",
           "scope": "place",
           "sources": [
@@ -221,7 +221,7 @@
           "id": "burkina-childrens-teacher-formation",
           "category": "church",
           "title": "Children's teachers need biblical and educational preparation",
-          "summary": "The Alliance Biblique's undated Sunday-school account describes teacher formation that includes child psychology and the use of learning materials. Its historic reach figures are not used as evidence of current activity.",
+          "summary": "Child psychology and the use of learning materials form part of teacher formation in the Alliance Biblique's own undated Sunday-school account. Its historic reach figures are not used as evidence of current activity.",
           "prayerFocus": "Pray for those teaching children to join clear biblical understanding with age-appropriate methods, kindness and safe practice.",
           "scope": "place",
           "sources": [
@@ -241,7 +241,7 @@
     {
       "placeId": "ouagadougou",
       "context": {
-        "summary": "The UN estimates about 3.21 million residents in the Ouagadougou urban centre in mid-2025. The census monograph uses an administrative commune, not that footprint.",
+        "summary": "Ouagadougou's urban centre had an estimated 3.21 million residents in mid-2025 under the UN definition. The census monograph uses an administrative commune, not that footprint.",
         "sources": [
           {
             "sourceId": "un-wup-f21-r41",
@@ -281,7 +281,7 @@
         {
           "id": "ouagadougou-census-commune-population",
           "category": "fact",
-          "title": "The census counted about 2.42 million people in Ouagadougou commune",
+          "title": "Ouagadougou commune had about 2.42 million residents in the census",
           "summary": "The 2019 census counted 2,415,266 residents of the administrative commune. That footprint is different from the one used by the UN settlement estimate.",
           "prayerFocus": "Pray for people providing municipal services as the city grows.",
           "scope": "place",
@@ -297,7 +297,7 @@
           "id": "ouagadougou-craft-fair-2026",
           "category": "current",
           "title": "Ouagadougou opened the 18th edition of its international crafts fair",
-          "summary": "The government reported that the fair opened in Ouagadougou on 30 October 2026. Its organisers put the relationship between craft production and industry on the agenda.",
+          "summary": "The 18th international crafts fair opened in Ouagadougou on 30 October 2026, according to the government. Its organisers put the relationship between craft production and industry on the agenda.",
           "prayerFocus": "Pray for artisans to find fair markets and pass on their skills.",
           "scope": "place",
           "eventDate": "2026-10-30",
@@ -311,8 +311,8 @@
         {
           "id": "ouagadougou-commune-multilingual",
           "category": "society",
-          "title": "The commune census records several commonly spoken languages",
-          "summary": "The census monograph reports Mooré as the most commonly spoken language in the commune and also records French and Dioula. The figures describe the census question on language commonly spoken, not the number of languages each person knows.",
+          "title": "Mooré, French and Dioula feature among the commune's spoken languages",
+          "summary": "Mooré was the most commonly spoken language in the commune in the census monograph, which also records French and Dioula. The figures describe the census question on language commonly spoken, not the number of languages each person knows.",
           "prayerFocus": "Pray for residents to get clear information and public services in languages they understand.",
           "scope": "place",
           "referenceYear": 2019,
@@ -327,7 +327,7 @@
           "id": "ouagadougou-assemblies-history-country-context",
           "category": "church",
           "title": "Ouagadougou hosts a public Bible-society institution",
-          "summary": "The Alliance Biblique du Burkina Faso identifies its headquarters and an agency in Ouagadougou. Its wider mission includes Scripture in accessible formats and Bible engagement; those national aims do not establish citywide provision.",
+          "summary": "A headquarters and agency in Ouagadougou support the Alliance Biblique du Burkina Faso's wider mission of Scripture in accessible formats and Bible engagement, in its own account. Those national aims do not establish citywide provision.",
           "prayerFocus": "Pray for people connecting Bible resources with churches in Ouagadougou to listen to learners' needs and make understanding central to their service.",
           "scope": "place",
           "sources": [
@@ -345,7 +345,7 @@
           "id": "ouagadougou-worship-constitutional-context",
           "category": "church",
           "title": "Country context: literacy includes Braille learners",
-          "summary": "Burkina Faso's Bible Society describes literacy for sighted people and Braille users, open without religious, age or sex distinctions. The undated national account does not establish the location or current availability of a class in Ouagadougou.",
+          "summary": "Literacy for sighted people and Braille users is open without religious, age or sex distinctions in Burkina Faso's Bible Society's own undated national account. This does not establish the location or current availability of a class in Ouagadougou.",
           "prayerFocus": "Pray for Ouagadougou churches to welcome learners with visual disabilities and help connect people with appropriate support without making assumptions about their abilities.",
           "scope": "country-context",
           "sources": [
@@ -359,7 +359,7 @@
           "id": "ouagadougou-country-context-childrens-teachers",
           "category": "church",
           "title": "Country context: preparing adults to teach children",
-          "summary": "The national Bible Society's undated Sunday-school account describes child psychology and use of biblical teaching materials in teacher formation. It does not verify a current Ouagadougou course or participant count.",
+          "summary": "Child psychology and use of biblical teaching materials are part of teacher formation in the national Bible Society's own undated Sunday-school account. This does not verify a current Ouagadougou course or participant count.",
           "prayerFocus": "Pray for adults nurturing children's faith to keep learning themselves, explain Scripture clearly and provide responsible, gentle care.",
           "scope": "country-context",
           "sources": [

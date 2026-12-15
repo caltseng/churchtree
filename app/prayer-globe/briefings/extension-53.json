@@ -100,7 +100,7 @@
     {
       "placeId": "venezuela",
       "context": {
-        "summary": "The UN estimates about 28.52 million residents in Venezuela in mid-2025. Caracas ranks above Maracaibo under the UN's urban-centre definition.",
+        "summary": "Venezuela had an estimated 28.52 million residents in mid-2025. Caracas ranks above Maracaibo under the UN's urban-centre definition.",
         "sources": [
           {
             "sourceId": "un-wup-f01-r41",
@@ -165,7 +165,7 @@
           "id": "venezuela-canaima-table-mountains",
           "category": "fact",
           "title": "Table mountains dominate Canaima National Park",
-          "summary": "UNESCO estimates that flat-topped mountains known as tepuis cover about 65% of Canaima National Park. Waterfalls drop from the cliffs of this southeastern Venezuelan landscape.",
+          "summary": "Flat-topped mountains known as tepuis cover about 65% of Canaima National Park in UNESCO's estimate. Waterfalls drop from the cliffs of this southeastern Venezuelan landscape.",
           "prayerFocus": "Pray for people caring for the park and for the communities connected to it.",
           "scope": "place",
           "sources": [
@@ -179,7 +179,7 @@
           "id": "venezuela-november-consumer-prices",
           "category": "current",
           "title": "National consumer prices rose 3.7% in November",
-          "summary": "On 1 December 2026 the central bank reported a 3.7% rise from October in the national consumer price index. The figure is the change for one month, not annual inflation.",
+          "summary": "The national consumer price index rose 3.7% from October to November 2026, in the central bank's 1 December release. The figure is the change for one month, not annual inflation.",
           "prayerFocus": "Pray for households under financial pressure and for honest decisions that help preserve access to essentials.",
           "scope": "place",
           "eventDate": "2026-12-01",
@@ -210,7 +210,7 @@
           "id": "venezuela-bishops-education-appeal",
           "category": "church",
           "title": "The bishops' conference drew attention to problems in education and health",
-          "summary": "At the close of its October 2026 plenary, the Catholic bishops' conference presented a statement on national concerns. It drew attention to problems in education and health and called for stronger charitable support through Cáritas.",
+          "summary": "Problems in education and health and a call for stronger charitable support through Cáritas were national concerns in the Catholic bishops' conference's statement closing its October 2026 plenary.",
           "prayerFocus": "Pray for teachers, health workers and people who depend on the services they provide.",
           "scope": "place",
           "eventDate": "2026-10-23",
@@ -225,7 +225,7 @@
           "id": "venezuela-evangelical-council-formation",
           "category": "church",
           "title": "Bible projects include indigenous languages and signing",
-          "summary": "Sociedades Bíblicas Unidas en Venezuela lists translation projects in Huottöją, Curripaco, Taurepan and Venezuelan Sign Language. The undated list does not state completion dates or establish how many people have received the resulting resources.",
+          "summary": "Huottöją, Curripaco, Taurepan and Venezuelan Sign Language feature in Sociedades Bíblicas Unidas en Venezuela's undated translation-project list. Completion dates and the number of people receiving resulting resources are not established.",
           "prayerFocus": "Pray for language communities and Deaf Christians to have a strong voice in translation, and for those teaching Scripture to use forms people understand.",
           "scope": "place",
           "sources": [
@@ -239,7 +239,7 @@
           "id": "venezuela-family-scripture-learning",
           "category": "church",
           "title": "A local Bible society encourages learning across generations",
-          "summary": "Venezuela's Bible Society publishes family Bible-reading guidance that recommends age-appropriate resources and participation by different family members. This is guidance, not a survey showing how Venezuelan households practise their faith.",
+          "summary": "Age-appropriate resources and participation by different family members are recommendations in Venezuela's Bible Society's family Bible-reading guidance. This is guidance, not a survey showing how Venezuelan households practise their faith.",
           "prayerFocus": "Pray for families choosing to read together to have patient conversations, room for children's questions and opportunities to practise kindness in daily life.",
           "scope": "place",
           "sources": [
@@ -259,7 +259,7 @@
     {
       "placeId": "caracas",
       "context": {
-        "summary": "The UN estimates about 2.58 million residents in the Caracas urban centre in mid-2025. The UN footprint is not the same as a municipality or transit service area.",
+        "summary": "Caracas's urban centre had an estimated 2.58 million residents in mid-2025 under the UN definition. The UN footprint is not the same as a municipality or transit service area.",
         "sources": [
           {
             "sourceId": "un-wup-f21-r41",
@@ -311,8 +311,8 @@
         {
           "id": "caracas-metro-december-safety-response",
           "category": "current",
-          "title": "Caracas Metro reported disruptions affecting trains at two stations",
-          "summary": "On 6 December 2026 the metro operator said electrical disturbances had affected trains at two stations on successive days. It reported evacuating those trains as a precaution and taking them for inspection.",
+          "title": "Electrical disruptions affected trains at two metro stations",
+          "summary": "Electrical disturbances affected trains at two stations on successive days, prompting precautionary evacuations and withdrawal for inspection, in the metro operator's 6 December 2026 account.",
           "prayerFocus": "Pray for safe, dependable journeys and for the workers who keep the metro running.",
           "scope": "place",
           "eventDate": "2026-12-06",
@@ -326,8 +326,8 @@
         {
           "id": "caracas-december-culture-programme",
           "category": "society",
-          "title": "December listings advertised film and music in Caracas",
-          "summary": "A December 2026 cultural listing advertised an outdoor screening and a free museum concert. The listing does not establish that either event took place.",
+          "title": "A free museum concert and outdoor screening were advertised for December",
+          "summary": "An outdoor screening and a free museum concert were advertised in a December 2026 cultural listing. Whether either event took place is not established.",
           "prayerFocus": "Pray for safe, accessible places where residents can gather and take part in the arts.",
           "scope": "place",
           "referenceYear": 2026,
@@ -342,7 +342,7 @@
           "id": "caracas-catholic-university-anniversary",
           "category": "church",
           "title": "A Caracas-based Bible society serves a national network",
-          "summary": "Sociedades Bíblicas Unidas en Venezuela identifies a Caracas office and describes serving churches with Scripture in suitable languages, formats and prices. These are institutional aims, not proof of distribution levels or affordability throughout the city.",
+          "summary": "A Caracas office supports Sociedades Bíblicas Unidas en Venezuela's stated service to churches with Scripture in suitable languages, formats and prices. These are institutional aims, not proof of distribution levels or affordability throughout the city.",
           "prayerFocus": "Pray for people connecting churches and Bible resources to listen carefully to readers' needs and support understanding, not simply circulation.",
           "scope": "place",
           "sources": [
@@ -356,7 +356,7 @@
           "id": "caracas-libertador-christmas-programme",
           "category": "church",
           "title": "Country context: family learning has an intergenerational focus",
-          "summary": "The Venezuelan Bible Society's family-reading guide encourages suitable resources and participation by children and adults. It is national guidance, not evidence of a particular Caracas family programme or its results.",
+          "summary": "Suitable resources and participation by children and adults are priorities in the Venezuelan Bible Society's family-reading guide. This is national guidance, not evidence of a particular Caracas family programme or its results.",
           "prayerFocus": "Pray for families in Caracas who choose to learn together to find an unhurried rhythm, honest conversation and encouragement across generations.",
           "scope": "country-context",
           "sources": [
@@ -370,7 +370,7 @@
           "id": "caracas-country-context-scripture-language-projects",
           "category": "church",
           "title": "Country context: translation includes indigenous and Deaf readers",
-          "summary": "Venezuela's Bible Society lists Huottöją, Curripaco, Taurepan and Venezuelan Sign Language translation projects. The list is undated; it neither reports completion nor locates the indigenous-language projects in Caracas.",
+          "summary": "Huottöją, Curripaco, Taurepan and Venezuelan Sign Language feature in Venezuela's Bible Society's translation-project list. The list is undated; it neither reports completion nor locates the indigenous-language projects in Caracas.",
           "prayerFocus": "Pray for Caracas congregations to respect the different languages and ways of communicating people bring, and for national translation work to strengthen inclusive Christian learning.",
           "scope": "country-context",
           "sources": [

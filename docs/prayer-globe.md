@@ -15,6 +15,9 @@ its exact source entry and takes its accessible name from the source title. Publ
 credits and external URLs are listed there; full source locators, measure methodology,
 detailed category definitions and supporting notes are grouped at the bottom of each
 profile with links back to the claims they support.
+Prayer priorities begin with the request, thanksgiving or need; their context
+link and numbered source references follow it, rather than a linked title
+introducing the request.
 
 ## Files
 
@@ -190,6 +193,31 @@ Respect local agency, dignity and religious freedom. Do not publish identifying
 underground-church details to make a profile more specific. Public copy stays
 concise and free of internal AI/model/retrieval notes.
 
+### Point-first authoring
+
+Lead factual context with the meaningful fact and prayer priorities with the
+actual request, thanksgiving or concrete need. Avoid research-report scaffolding
+such as "The Bible Society describes...", "According to..." or "The source
+reports/prioritizes...", including in later sentences. Sources are references,
+not the point. Organizations may still be genuine subjects of local ministry
+or prayer, for example "Pray for MVT students and supervisors...".
+
+Place compact reference links after the supported point. Keep full publisher
+details, dates, locators and secondary research narration in the linked reference
+area. Preserve legally required attribution and material qualifications beside
+the claim: historical/undated evidence, allegations, uncertainty, geographic
+scope and an institution's own account must not become unqualified present-day
+or nationwide facts. Concise trailing attribution can retain those distinctions
+without opening with a source's act of reporting.
+
+An editorial-only pass is not a new research pull. Check wording against the
+existing evidence and reopen sources when meaning is unclear, rather than
+unnecessarily repeating the completed research. Preserve all source records,
+locators, IDs, measures, dates and city `country-context` labels. Do not advance
+research, review or access dates; historical research/audit registers remain
+snapshots of the passages they checked. Report the exact editorial coverage,
+preservation checks and any necessary attribution-led exceptions separately.
+
 ### December 2026 Christian-content refresh
 
 The 15 December refresh covers the Christian sections of all 80 country/area
@@ -216,6 +244,27 @@ Inaccessible sources and intentionally withheld details are documented, not
 silently treated as current evidence or zero Christian activity. The registers
 and audits describe the changed-claim scope; they do not certify every inherited
 claim or a new census/news pull.
+
+### Point-first editorial follow-up
+
+The follow-up to the refresh reviewed all 160 profiles and 993 items against
+the supported wording at `c3719d22aac7192fed501567628d427e8a860b8a`.
+It rewrote 108 context summaries and 848 items (83 titles, 844 summaries and
+two prayer-focus fields). All 993 prayer priorities now render the request
+before their context and source links; most already had request-first wording.
+
+This was an editorial pass, not another research pull. Source objects and claim
+locators, all dates, measures, IDs, categories, geographic scopes and Christian
+research notes were compared and preserved exactly. The historical registers
+above retain the wording of their audited snapshots. The 19 national-only,
+50 mixed and 11 local-only city church-item scopes are unchanged.
+
+Unnecessary source-narration openings were rewritten. Actor-led statements
+remain where an attributed statement or disagreement is itself the fact, such
+as conversion-law debates, competing explanations of attacks, the Kinshasa
+procession dispute and US litigation allegations. These are not independent
+findings or a consensus; attribution and material historical, self-report and
+coverage qualifications remain explicit.
 
 ## Attribution
 
