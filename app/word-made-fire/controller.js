@@ -153,12 +153,8 @@ function showVideo(index, autoplay = videoDialog.dataset.playing === 'true') {
   const credit = document.querySelector('#video-credit');
   credit.textContent = button.dataset.videoCredit;
   credit.hidden = !credit.textContent;
-  const info = document.querySelector('#video-info');
-  info.open = false;
-  info.hidden = !button.dataset.videoNotes && !button.dataset.videoSource && !button.dataset.videoLicense;
-  document.querySelector('#video-notes').textContent = button.dataset.videoNotes;
-  document.querySelector('#video-offset').textContent =
-    'Source audio offset: ' + button.dataset.videoOffset + ' seconds.';
+  document.querySelector('#video-info').open = false;
+  document.querySelector('#video-summary').textContent = button.dataset.videoDescription;
   for (const [id, url] of [
     ['video-source', button.dataset.videoSource],
     ['video-license', button.dataset.videoLicense],
