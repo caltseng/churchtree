@@ -25,30 +25,25 @@
       return { graphiti: null, fallbackFailed: true };
     }
   };
-  window.loadTimelineRenderer = async function (fallbackScripts, { legacy = false, timeout = 4000 } = {}) {
+  window.loadTimelineRenderer = async function (fallbackScripts, { legacy = false } = {}) {
     if (legacy) return loadFallback(fallbackScripts);
-    let timer;
     try {
-      const adapter = await Promise.race([
-        import(moduleURL('./graphiti/timeline-adapter.js')).then(async (module) => {
-          await module.loadStyles(timeout);
-          return module;
-        }),
-        new Promise((resolve, reject) => {
-          timer = setTimeout(() => reject(new Error('Graphiti did not load in time')), timeout);
-        }),
-      ]);
+      const adapter = await window.loadGraphitiModule(
+        moduleURL('./graphiti/timeline-adapter.js'),
+        'timeline-browser.css',
+      );
       return {
         graphiti: adapter.renderGraphiti,
         yearDate: adapter.yearDate,
         yearPoint: adapter.yearPoint,
-        loadSpatial: () => import(moduleURL('./graphiti/timeline-3d.js')).then((module) => module.mountTimeline3D),
+        loadSpatial: async () => {
+          const { mountTimeline3D } = await window.loadGraphitiModule(moduleURL('./graphiti/timeline-3d.js'));
+          return mountTimeline3D;
+        },
       };
     } catch (error) {
       console.error('Graphiti timeline unavailable', error);
       return loadFallback(fallbackScripts);
-    } finally {
-      clearTimeout(timer);
     }
   };
 })();

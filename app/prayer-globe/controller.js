@@ -5,24 +5,8 @@
   const retry = document.getElementById('globe-retry');
   const script = document.currentScript;
   const controlModuleURL = new URL(script.dataset.src, script.src);
-  const GRAPHITI_TIMEOUT_MS = 4000;
   retry.addEventListener('click', loadData);
   loadData();
-
-  async function loadControl() {
-    let timer;
-    try {
-      const { createGraphitiGlobe } = await Promise.race([
-        import(controlModuleURL),
-        new Promise((_, reject) => {
-          timer = setTimeout(() => reject(new Error('Graphiti Globe assets timed out')), GRAPHITI_TIMEOUT_MS);
-        }),
-      ]);
-      return createGraphitiGlobe;
-    } finally {
-      clearTimeout(timer);
-    }
-  }
 
   async function loadData() {
     retry.disabled = true;
@@ -49,13 +33,13 @@
     document.getElementById('globe-methods').innerHTML = rendered.methods;
     const wasRetry = !retry.hidden;
     retry.hidden = true;
-    await start(data);
-    loadStatus.textContent = '';
+    loadStatus.textContent = 'Loading globe…';
+    start(data);
     document.documentElement.dataset.globeData = 'service';
     if (wasRetry) document.getElementById('place-search').focus();
   }
 
-  async function start(data) {
+  function start(data) {
     const body = document.body;
     const stage = document.getElementById('globe');
     const toolbar = document.getElementById('globe-toolbar');
@@ -132,18 +116,6 @@
       },
     };
     let view;
-    try {
-      const createGraphitiGlobe = await loadControl();
-      view = createGraphitiGlobe(document.getElementById('globe-mount'), options);
-      stage.hidden = false;
-      body.classList.add('has-globe');
-      document.documentElement.dataset.globeRenderer = 'graphiti';
-      window.prayerGlobeView = view;
-    } catch (error) {
-      console.error('Unable to load the interactive globe:', error);
-      document.getElementById('globe-renderer-error').textContent =
-        'The interactive globe is unavailable. Use search or the place list to open any briefing.';
-    }
     toolbar.hidden = false;
     directory.hidden = false;
 
@@ -176,10 +148,21 @@
       directory.hidden = true;
       closeButton.hidden = false;
       body.classList.add('has-selection');
+      if (view) syncGlobeSelection(found, move, instant);
+      if (push) history.pushState({ place: id }, '', model.stateURL(location.pathname, location.search, mode, id));
+      document.getElementById('briefing').scrollTop = 0;
+      if (focus)
+        articles
+          .get(id)
+          .querySelector('h2')
+          .focus({ preventScroll: Boolean(view) && !matchMedia('(max-width: 820px)').matches });
+    }
+
+    function syncGlobeSelection(found, move, instant) {
       const country = found.type === 'country' ? found.place : countries.get(found.place.countryId);
-      view?.setSelection(country.featureId, found.type === 'city' ? id : null);
-      view?.setSpinning(false);
-      if (view && move) {
+      view.setSelection(country.featureId, found.type === 'city' ? found.place.id : null);
+      view.setSpinning(false);
+      if (move) {
         const current = view.getView();
         if (found.type === 'city')
           view.animateTo(
@@ -192,13 +175,6 @@
             instant,
           );
       }
-      if (push) history.pushState({ place: id }, '', model.stateURL(location.pathname, location.search, mode, id));
-      document.getElementById('briefing').scrollTop = 0;
-      if (focus)
-        articles
-          .get(id)
-          .querySelector('h2')
-          .focus({ preventScroll: Boolean(view) && !matchMedia('(max-width: 820px)').matches });
     }
 
     function deselect({ push = true, focusTarget = null } = {}) {
@@ -254,7 +230,20 @@
         select(first, { push: true, focus: true, move: true });
       }
     });
-    if (view) {
+    async function mountGlobe(settleInitialLink) {
+      try {
+        const { createGraphitiGlobe } = await import(controlModuleURL);
+        view = createGraphitiGlobe(document.getElementById('globe-mount'), options);
+      } catch (error) {
+        console.error('Unable to load the interactive globe:', error);
+        document.getElementById('globe-renderer-error').textContent =
+          'The interactive globe is unavailable. Use search or the place list to open any briefing.';
+        return;
+      } finally {
+        loadStatus.textContent = '';
+      }
+      stage.hidden = false;
+      body.classList.add('has-globe');
       spinButton.addEventListener('click', () => view.setSpinning(!view.isSpinning()));
       document.getElementById('zoom-in').addEventListener('click', () => view.zoomBy(1.5));
       document.getElementById('zoom-out').addEventListener('click', () => view.zoomBy(1 / 1.5));
@@ -270,7 +259,12 @@
         if (motion.matches) view.setSpinning(false);
         options.onSpinChange(view.isSpinning());
       });
+      if (selected) syncGlobeSelection(placeOf(selected), true, true);
+      else view.setSpinning(!motion.matches);
       options.onSpinChange(view.isSpinning());
+      settleInitialLink?.();
+      document.documentElement.dataset.globeRenderer = 'graphiti';
+      window.prayerGlobeView = view;
     }
     // A fragment names a place, or an element inside one place's briefing (an item or section).
     function placeForFragment(fragment) {
@@ -310,20 +304,23 @@
     const initial = model.parseState(location.search, location.hash);
     setMode(initial.mode || 'prayer', { replace: false, announceChange: false });
     const start = placeForFragment(initial.place);
+    let settleInitialLink;
     if (start) {
-      select(start.place, { move: true, instant: true });
+      select(start.place);
       history.replaceState({ place: start.place }, '', location.href);
-      // The fragment jumps to the article; keep the globe in view where the briefing sits beside it.
-      const settle = () => {
+      const initialURL = location.href;
+      // Reposition a deep link after layout changes, without jumping back after navigation.
+      settleInitialLink = () => {
+        if (location.href !== initialURL) return;
         if (view && !matchMedia('(max-width: 820px)').matches) scrollTo(0, 0);
-        reveal(start.target);
+        reveal(placeForFragment(initial.place).target);
       };
-      settle();
-      if (document.readyState === 'complete') setTimeout(settle, 0);
-      else addEventListener('load', () => setTimeout(settle, 0), { once: true });
+      settleInitialLink();
+      if (document.readyState === 'complete') setTimeout(settleInitialLink, 0);
+      else addEventListener('load', () => setTimeout(settleInitialLink, 0), { once: true });
     } else {
       history.replaceState({ place: null }, '', location.href);
-      view?.setSpinning(!motion.matches);
     }
+    mountGlobe(settleInitialLink);
   }
 })();

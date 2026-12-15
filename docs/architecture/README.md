@@ -72,6 +72,10 @@ data displays an explicit error instead of silently falling back. Run
 `node app/scripts/test-graphiti-comparisons.cjs` for desktop, phone and short
 landscape checks and screenshots under `.tmp/browser-check/`.
 
+Timelines, compact lineage and U.S. charts use `app/shared/graphiti-loader.js`
+to give each Graphiti module and its required stylesheet one four-second budget
+before switching to their fallback.
+
 Church History and the China, Cambodia and Thailand timelines use Graphiti by
 default through the shared adapter `app/shared/graphiti-timeline.mjs`, loaded by
 `app/shared/timeline-renderer.js`. They show calendar ticks on a pinned axis,

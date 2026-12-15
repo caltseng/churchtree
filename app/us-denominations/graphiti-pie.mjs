@@ -2,19 +2,6 @@
 import { createPieModel } from './pie.js';
 import { mountPie } from './pie-browser.js';
 
-export async function loadStyles() {
-  const stylesheet = document.createElement('link');
-  stylesheet.rel = 'stylesheet';
-  stylesheet.href = new URL('./pie-browser.css', import.meta.url);
-  await new Promise((resolve, reject) => {
-    stylesheet.onload = resolve;
-    stylesheet.onerror = () => {
-      stylesheet.remove();
-      reject(new Error('Graphiti stylesheet did not load'));
-    };
-    document.head.append(stylesheet);
-  });
-}
 export function renderAffiliationPie({ container, data, state, view, onNavigate }) {
   const lens = data.lenses[state.view];
   const parents = new Map(lens.panels.flatMap((panel) => panel.children.map((id) => [id, panel.parentId])));

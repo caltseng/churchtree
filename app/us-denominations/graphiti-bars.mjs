@@ -1,20 +1,6 @@
 import { createBarModel } from './bars.js';
 import { mountBars } from './bars-browser.js';
 
-export async function loadStyles() {
-  const stylesheet = document.createElement('link');
-  stylesheet.rel = 'stylesheet';
-  stylesheet.href = new URL('./bars-browser.css', import.meta.url);
-  await new Promise((resolve, reject) => {
-    stylesheet.onload = resolve;
-    stylesheet.onerror = () => {
-      stylesheet.remove();
-      reject(new Error('Graphiti bar stylesheet did not load'));
-    };
-    document.head.append(stylesheet);
-  });
-}
-
 export function renderComparisonBars({ container, data, state }) {
   const demographic = state.view === 'demographics';
   const population = demographic

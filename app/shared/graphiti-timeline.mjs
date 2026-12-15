@@ -17,27 +17,6 @@ function fractionalDay(year) {
   return start + (year - whole) * (yearStart(whole + 1) - start);
 }
 
-export async function loadStyles(timeout = 4000) {
-  const stylesheet = document.createElement('link');
-  stylesheet.rel = 'stylesheet';
-  stylesheet.href = new URL('./timeline-browser.css', import.meta.url);
-  let timer;
-  try {
-    await new Promise((resolve, reject) => {
-      const fail = () => {
-        stylesheet.remove();
-        reject(new Error('Graphiti stylesheet did not load'));
-      };
-      stylesheet.onload = resolve;
-      stylesheet.onerror = fail;
-      timer = setTimeout(fail, timeout);
-      document.head.append(stylesheet);
-    });
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
 /**
  * Mounts a Graphiti timeline with calendar ticks, a pinned axis, titled lanes and compact density.
  * `period` and every reported domain are fractional calendar years; IDs are the host record IDs.

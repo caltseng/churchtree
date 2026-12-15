@@ -194,14 +194,8 @@
     loading3D = true;
     spatialNote = 'Loading Graphiti 3D…';
     syncTimelineMode();
-    let timer;
     try {
-      const mount = await Promise.race([
-        renderer.loadSpatial(),
-        new Promise((_, reject) => {
-          timer = setTimeout(() => reject(new Error('Graphiti 3D assets timed out')), 4000);
-        }),
-      ]);
+      const mount = await renderer.loadSpatial();
       if (request !== rendererRequest) return;
       mount3D = mount;
       loading3D = false;
@@ -210,8 +204,6 @@
       syncTimelineMode();
     } catch (error) {
       if (request === rendererRequest) spatialUnavailable(error);
-    } finally {
-      clearTimeout(timer);
     }
   }
   rendererSelect.onchange = () => chooseRenderer(rendererSelect.value);
