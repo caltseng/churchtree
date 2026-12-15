@@ -89,7 +89,7 @@ async function checkReading(page, url, data, viewport, fixtures) {
       const button = page.locator(`[data-event="${id}"]`);
       await button.focus();
       await page.keyboard.press('Enter');
-      assert.equal(new URL(page.url()).hash, '#' + id);
+      await page.waitForURL((url) => url.hash === '#' + id, { timeout: 5000 });
       assert(await page.locator('#reading-selection .source-credit a').count());
       assert(await page.locator('#reading-selection .critical-note').isVisible());
       assert(
