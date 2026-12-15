@@ -70,9 +70,12 @@ async function assertNamedCalendar(host, touch) {
     mark && viewport && mark.x >= viewport.x && mark.x + mark.width <= viewport.x + viewport.width,
     'The first schism marker fits inside the calendar viewport',
   );
-  for (const name of ['Baptist and Separatist beginnings', 'American Baptist churches']) {
-    const group = labels.locator('.gt-group-label').filter({ hasText: name }).first();
-    assert.match(await group.textContent(), /\b\d{4}\b/, `${name} shows the date extent`);
+  // Which sets group at fit depends on font metrics, so check the naming contract rather than specific sets.
+  const curated = await host.evaluate(() => window.CHURCHTREE_GROUPS.map(({ name, members }) => ({ name, members })));
+  const groups = labels.locator('.gt-group-label');
+  assert((await groups.count()) >= 2, 'The fitted calendar names its groups');
+  for (const group of await groups.all()) {
+    assert.match(await group.textContent(), /\d{4}/, 'Each group shows its date extent');
     assert.match(await group.getAttribute('aria-label'), /\b\d+ entries\b.*\b\d{4}\b/);
   }
 
@@ -96,21 +99,28 @@ async function assertNamedCalendar(host, touch) {
   assert.deepEqual(clipped, [], 'Calendar labels fit inside their controls');
   assert.deepEqual(overlaps, [], 'Calendar labels leave each other visible');
 
-  const era = labels.getByRole('button', { name: /^Group: Baptist and Separatist beginnings\./ }).first();
+  const eraNames = await labels
+    .getByRole('button', { name: /^Group: / })
+    .evaluateAll((buttons) => buttons.map((button) => button.getAttribute('aria-label')));
+  const eraName = eraNames.find((name) => curated.some((group) => name.startsWith(`Group: ${group.name}.`)));
+  assert(eraName, 'At least one fitted group uses a curated title');
+  const { name: title, members } = curated.find((group) => eraName.startsWith(`Group: ${group.name}.`));
+  const count = Number(eraName.match(/\b(\d+) entries\b/)[1]);
+  const era = labels.getByRole('button', { name: eraName, exact: true }).first();
   await era.scrollIntoViewIfNeeded();
   if (touch) await era.tap();
   else await era.focus();
-  const preview = host.getByRole('region', { name: 'Timeline preview: Baptist and Separatist beginnings' });
+  const preview = host.getByRole('region', { name: `Timeline preview: ${title}` });
   await preview.waitFor();
-  assert.deepEqual(
-    (
-      await preview.locator('li button').evaluateAll((buttons) => buttons.map((b) => JSON.parse(b.dataset.gtAction)[1]))
-    ).sort(),
-    ['baptist-movement', 'early-baptist-amsterdam', 'english-separatists'],
-    'The preview lists precisely the source group members',
+  const previewed = await preview
+    .locator('li button')
+    .evaluateAll((buttons) => buttons.map((b) => JSON.parse(b.dataset.gtAction)[1]));
+  assert.equal(previewed.length, count, 'The preview lists exactly the counted group members');
+  assert(
+    previewed.every((id) => members.includes(id)),
+    `The preview lists only members of ${title}`,
   );
-  assert.match(await preview.locator('header').textContent(), /3 entries.*1606.*1609/);
-  for (const date of await preview.locator('li small').allTextContents()) assert.match(date, /\b160[69]\b/);
+  assert.match(await preview.locator('header').textContent(), new RegExp(`${count} entries`));
   if (touch) await preview.getByRole('button', { name: 'Close preview' }).tap();
   else {
     await era.press('Tab');
