@@ -203,6 +203,9 @@ button, summary { cursor: pointer; }
   #video-notes { --video-lines: 7; }
   #video-poster-play { width: 44px; height: 44px; }
 }
+@media (min-width: 500px) and (max-height: 350px) and (orientation: landscape) {
+  .video-adjacent-title, .video-adjacent-style { width: calc(100% + 80px); margin-left: -40px; }
+}
 .song-controls .open-player { border: 0; border-radius: 50%; background: var(--fire-accent); color: #000; }
 .song-controls button:hover { background: #ffad76; }
 .open-player { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 10px; }
