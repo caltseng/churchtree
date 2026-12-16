@@ -121,11 +121,8 @@ main {
   overflow: clip;
 }
 
-.graph-stage:has(.graph-tools .zoom:not([hidden])) {
-  padding-block-end: 56px;
-}
-
 .graph-stage #graph {
+  min-height: 0;
   border: 0;
   border-radius: 0;
   outline-offset: -3px;
@@ -160,7 +157,6 @@ main {
   border: 0;
   padding: .35rem;
 }
-.graph-stage:has(.graphiti-host) + .legend { display: none; }
 /* Measure and render upright text in Church History's vertical Graphiti timeline. */
 #canvas #graph .graphiti-timeline[data-orientation="vertical"] :is(.gt-labels, .gt-measure) :is(.gt-label, .gt-lane-title) {
   writing-mode: horizontal-tb;
@@ -182,7 +178,7 @@ main {
 .graph-stage #graph.graphiti-host .graphiti-timeline:not(.gt3d) {
   --gt-height: max(9rem, calc(100cqh - 2.5rem));
 }
-.graphiti-host .graphiti-timeline:has(.gt-calendar:not([hidden])) .gt-presentation-switch {
+.graphiti-host .gt-presentation-switch:has(~ .gt-calendar:not([hidden])) {
   position: absolute;
   inset-block-start: .35rem;
   inset-inline-start: .35rem;
@@ -207,7 +203,7 @@ main {
 .graphiti-host .graphiti-timeline .gt-lane-picker > * {
   flex: none;
 }
-.graph-stage #graph.graphiti-host .graphiti-timeline:has(.gt-calendar) {
+.graph-stage #graph.graphiti-host .graphiti-timeline .gt-calendar {
   --gt-height: max(9rem, calc(100cqh - 3.75rem));
 }
 
@@ -455,21 +451,23 @@ aside p,aside li {
 #period-error { flex-basis: 100%; }
 #period-error:empty { display: none; }
 .graph-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.graph-tools { position: absolute; z-index: 1; inset-inline-end: 6px; inset-block-end: 6px; }
+.graph-tools { align-self: flex-end; flex: none; z-index: 1; margin-inline-end: 6px; }
+.graph-tools:has(.zoom:not([hidden])) { margin-block: 6px; }
 .graph-tools button { min-width: 44px; min-height: 44px; padding: 5px 10px; font: 13px system-ui; white-space: nowrap; }
 .graph-tools .zoom:not([hidden]) { display: flex; gap: 5px; }
 .graph-tools .zoom button { font-size: 17px; }
 main.details-collapsed { grid-template-columns: minmax(0,1fr); }
 
-body:has(.graph-stage:not(.lineage-stage)) { height: 100dvh; overflow-y: auto; }
-body:has(.graph-stage:not(.lineage-stage)) main { flex: 1; height: auto; grid-template-rows: minmax(0, 1fr); }
-.graph-stage:not(.lineage-stage) {
+/* Keep :has() off chart ancestors: Graphiti inserts and measures labels synchronously. */
+body.timeline-layout { height: 100dvh; overflow-y: auto; }
+body.timeline-layout main { flex: 1; height: auto; grid-template-rows: minmax(0, 1fr); }
+.timeline-layout .graph-stage {
   flex: none;
   height: 100%;
   min-height: 258px;
 }
-#canvas:has(.graph-stage:not(.lineage-stage)) { padding-bottom: 0; }
-.graph-stage:not(.lineage-stage) + .legend { padding-bottom: 8px; }
+.timeline-layout #canvas { padding-bottom: 0; }
+.timeline-layout .graph-stage + .legend { display: none; }
 
 @media (max-width: 1099px) {
   .explorer-header { padding-block: 4px; }
@@ -483,8 +481,8 @@ body:has(.graph-stage:not(.lineage-stage)) main { flex: 1; height: auto; grid-te
   #mobile-pan button { display: inline-flex; justify-content: center; align-items: center; gap: 4px; }
   #time-earlier svg { transform: scaleX(-1); }
 
-  .graph-stage:not(.lineage-stage) { min-height: 218px; }
-  .graph-stage:has(#mobile-pan:not([hidden])) { padding-block-end: 56px; }
+  .timeline-layout .graph-stage { min-height: 218px; }
+  .graph-tools:has(#mobile-pan:not([hidden])) { margin-block: 6px; }
 }
 @media (max-width: 600px) {
   .explorer-header h1 .main-branch-brand { font-size: clamp(17px, 5vw, 23px); gap: 4px; }

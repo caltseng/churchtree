@@ -64,6 +64,17 @@ browserTest(root, async ({ browser, base }) => {
     if (viewport.width < 1100) await page.getByRole('button', { name: 'Back to graph' }).click();
     assert.match(await page.locator('#scope-note').textContent(), /not elapsed time/);
     await page.screenshot({ path: path.join(output, `graphiti-lineage-${viewport.width}.png`) });
+    if (viewport.width === 1440) {
+      await page.setViewportSize({ width: 1200, height: 275 });
+      const zoom = page.locator('#zoom-in');
+      assert(
+        await zoom.evaluate((button) => {
+          const box = button.getBoundingClientRect();
+          return document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2) === button;
+        }),
+        'The lineage zoom button remains reachable in short desktop windows',
+      );
+    }
     assert.deepEqual(errors, [], 'Default lineage has no uncaught errors');
     await page.close();
   }

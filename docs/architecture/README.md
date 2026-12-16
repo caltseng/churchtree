@@ -91,6 +91,12 @@ modes remain available when a graph cannot load.
 Church History defaults to Graphiti's proportional calendar, including at the
 existing `?timeline=graphiti` URL. The Catholic lane comes first so the 1054
 schism marker is visible on narrow screens.
+The explorer sets `timeline-layout` on the body and reserves space for controls
+in the stage's flex layout. Avoid `:has()` on chart ancestors: each temporary
+label Graphiti measures can otherwise trigger a style recalculation across the
+chart. `test:graphiti-history` checks load, zoom and both drag origins on the
+full calendar at 390×844 and 1440×900.
+
 The early Catholic and Eastern Orthodox markers identify the schism, not
 founding dates. At overview, named groups summarize eras without promoting
 year-precision records or the schism points to exact-day lifespan bands. Group
