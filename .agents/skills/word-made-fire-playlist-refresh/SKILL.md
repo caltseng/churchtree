@@ -50,6 +50,10 @@ repository. Only public playback copies belong in the bucket.
 
 ## 1. Compare playlist and catalog
 
+Without an isolated agent browser, use a normal browser signed out of Suno for
+the public page checks below. If that is unavailable, report the check as
+unsupported and ask through the runtime's normal question channel.
+
 1. List the playlist. The public endpoint
    `https://studio-api.prod.suno.com/api/playlist/<playlist-id>/?page=N` returns
    `num_total_results` and `playlist_clips[].clip` (`id`, `title`,
@@ -151,7 +155,7 @@ continuing.
 4. Anonymously verify each public URL (`?v=<delivery sha256>` for audio): exact
    bytes and `x-goog-generation`, plus `206` ranges with exact `Content-Range`
    at byte 0 and the midpoint. Read tags back with a native reader (Windows
-   property handler), and in Edge seek to the midpoint and confirm muted
+   property handler), and in local Edge seek to the midpoint and confirm muted
    playback advances. Muted checks are not listening.
 
 Retain the exact originals, candidates, before-manifest and receipts for rollback.
