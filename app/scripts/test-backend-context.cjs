@@ -26,7 +26,12 @@ test('gzip release smoke counts encoded GET bytes and validates the response', a
   const globe = {
     schemaVersion: 2,
     places: {
-      selection: { sources: [], next: {}, exceptions: [], notes: [] },
+      selection: {
+        sources: ['un-wup-2025-f01', 'un-wup-2025-f21'].map((id) => ({ id })),
+        next: {},
+        exceptions: [],
+        notes: [],
+      },
       countries: [{ id: 'country', cityId: 'city' }],
       cities: [{ id: 'city', countryId: 'country', runnerUp: {} }],
     },
@@ -39,6 +44,7 @@ test('gzip release smoke counts encoded GET bytes and validates the response', a
           measures: [],
           items: [],
           context: { sources: [] },
+          recent: { status: 'none-found' },
         })),
       },
     ],
@@ -131,7 +137,16 @@ test('gzip release smoke counts encoded GET bytes and validates the response', a
             }),
           ),
         ),
-      /Globe content cannot render/,
+      TypeError,
+    ],
+    [
+      'unrenderable briefing',
+      (res) => {
+        const [country, city] = globe.batches[0].profiles;
+        const batches = [{ ...globe.batches[0], profiles: [country, { ...city, recent: undefined }] }];
+        res.end(gzipSync(JSON.stringify({ ...globe, batches })));
+      },
+      /Globe briefing cannot render for city/,
     ],
     [
       'wrong origin',

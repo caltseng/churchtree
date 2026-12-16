@@ -41,7 +41,15 @@ async function checkGzipGlobe(url, browserOrigin) {
         globe.batches?.[0]?.profiles?.length,
       `${label}: missing Globe places, polygons or profiles`,
     );
-    assert.doesNotThrow(() => renderContent(globe), `${label}: Globe content cannot render`);
+    const { profile } = renderContent(globe);
+    for (const [kind, places] of [
+      ['country', globe.places.countries],
+      ['city', globe.places.cities],
+    ]) {
+      for (const place of places) {
+        assert.doesNotThrow(() => profile(place, kind), `${label}: Globe briefing cannot render for ${place.id}`);
+      }
+    }
     return { browserOrigin, bytes };
   } finally {
     response.destroy();
