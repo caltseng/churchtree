@@ -37,65 +37,18 @@ const videoPlay = document.querySelector('#video-play');
 const videoSeek = document.querySelector('#video-seek');
 const videoMute = document.querySelector('#video-mute');
 const videoStatus = document.querySelector('#video-status');
+const VIDEO_STATUS = {
+  ready: 'Press play to watch.',
+  blocked: 'Playback blocked. Press play to watch.',
+  fullscreenUnavailable: 'Fullscreen unavailable. Continue watching here.',
+  ended: 'Video ended. Close to continue listening.',
+  unavailable: 'Video unavailable. Close to continue listening, or reopen to retry.',
+};
 let videoIndex = 0;
 let videoOpener;
 function videoContext(button) {
   return cards.find((card) => card.element.contains(button));
 }
-function sizeVideoLayout() {
-  if (!videoDialog.open) return;
-  const contexts = videoButtons.map(videoContext);
-  const styles = contexts.map((context) => context.styles.at(-1) || '');
-  const titles = videoButtons.map((button) => button.dataset.title);
-  const fields = [
-    ['#video-title', titles],
-    ['#video-reference', contexts.map((context) => context.references.map(FireCatalog.referenceLabel).join('; '))],
-    [
-      '#video-description',
-      videoButtons.map((button, index) => button.dataset.videoLabel + (styles[index] ? ' / ' + styles[index] : '')),
-    ],
-    ['.video-adjacent-title', titles],
-    ['.video-adjacent-style', styles],
-    ['#video-credit', videoButtons.map((button) => button.dataset.videoCredit)],
-    ['#video-notes', videoButtons.map((button) => button.dataset.videoDescription)],
-    [
-      '#video-status',
-      [
-        'Press play to watch.',
-        'Playback blocked. Press play to watch.',
-        'Fullscreen unavailable. Continue watching here.',
-        'Video ended. Close to continue listening.',
-        'Video unavailable. Close to continue listening, or reopen to retry.',
-      ],
-    ],
-  ];
-  // Measure the whole catalog at the current text widths, not just the selected song.
-  const probe = document.createElement('div');
-  probe.setAttribute('aria-hidden', 'true');
-  probe.style.cssText = 'position:fixed;visibility:hidden;pointer-events:none;inset:0 auto auto 0;';
-  videoDialog.append(probe);
-  for (const [selector, texts] of fields) {
-    for (const element of videoDialog.querySelectorAll(selector)) {
-      const style = getComputedStyle(element);
-      for (const property of ['font', 'letter-spacing', 'text-wrap', 'overflow-wrap', 'word-break'])
-        probe.style.setProperty(property, style.getPropertyValue(property));
-      const width =
-        selector === '#video-notes'
-          ? videoDialog.querySelector('.video-footer').getBoundingClientRect().width
-          : element.getBoundingClientRect().width;
-      probe.style.width = width + 'px';
-      let height = 0;
-      for (const text of texts) {
-        probe.textContent = text;
-        height = Math.max(height, probe.getBoundingClientRect().height);
-      }
-      element.style.minHeight = Math.ceil(height) + 'px';
-    }
-  }
-  probe.remove();
-}
-window.addEventListener('resize', sizeVideoLayout);
-document.fonts.ready.then(sizeVideoLayout);
 function updateVideoControls() {
   const video = videoStage.querySelector('video');
   if (!video) return;
@@ -115,7 +68,7 @@ function playVideo(video) {
   video.play().catch((error) => {
     if (error.name === 'AbortError') return;
     if (video.isConnected && !video.error) {
-      videoStatus.textContent = 'Playback blocked. Press play to watch.';
+      videoStatus.textContent = VIDEO_STATUS.blocked;
       updateVideoControls();
     }
   });
@@ -143,12 +96,12 @@ document.querySelector('#video-fullscreen').addEventListener('click', () => {
   const video = videoStage.querySelector('video');
   if (!video) return;
   if (!video.requestFullscreen && !video.webkitEnterFullscreen) {
-    videoStatus.textContent = 'Fullscreen unavailable. Continue watching here.';
+    videoStatus.textContent = VIDEO_STATUS.fullscreenUnavailable;
     return;
   }
   const request = video.requestFullscreen?.() || video.webkitEnterFullscreen?.();
   request?.catch(() => {
-    if (video.isConnected) videoStatus.textContent = 'Fullscreen unavailable. Continue watching here.';
+    if (video.isConnected) videoStatus.textContent = VIDEO_STATUS.fullscreenUnavailable;
   });
 });
 document.addEventListener('fullscreenchange', () => {
@@ -187,11 +140,11 @@ function showVideo(index, autoplay = videoDialog.dataset.playing === 'true') {
   ]) {
     const adjacent = videoButtons[(videoIndex + offset + videoButtons.length) % videoButtons.length];
     const action = offset < 0 ? 'Previous video' : 'Next video';
-    const styles = videoContext(adjacent).styles.join(' / ');
+    const { styles } = videoContext(adjacent);
     control.querySelector('img').src = adjacent.dataset.videoPoster;
     control.querySelector('.video-adjacent-title').textContent = adjacent.dataset.title;
-    control.querySelector('.video-adjacent-style').textContent = videoContext(adjacent).styles.at(-1) || '';
-    label(control, action + ': ' + adjacent.dataset.title + (styles ? ' - ' + styles : ''));
+    control.querySelector('.video-adjacent-style').textContent = styles.at(-1) || '';
+    label(control, action + ': ' + adjacent.dataset.title + (styles.length ? ' - ' + styles.join(' / ') : ''));
   }
   resetPlayback(failed);
   updateControls();
@@ -219,7 +172,7 @@ function showVideo(index, autoplay = videoDialog.dataset.playing === 'true') {
     if (url) link.href = url;
     else link.removeAttribute('href');
   }
-  videoStatus.textContent = 'Press play to watch.';
+  videoStatus.textContent = VIDEO_STATUS.ready;
   const video = document.createElement('video');
   video.controls = false;
   video.tabIndex = 0;
@@ -253,11 +206,10 @@ function showVideo(index, autoplay = videoDialog.dataset.playing === 'true') {
     });
   }
   video.addEventListener('ended', () => {
-    if (video.isConnected) videoStatus.textContent = 'Video ended. Close to continue listening.';
+    if (video.isConnected) videoStatus.textContent = VIDEO_STATUS.ended;
   });
   video.addEventListener('error', () => {
-    if (video.isConnected && video.error)
-      videoStatus.textContent = 'Video unavailable. Close to continue listening, or reopen to retry.';
+    if (video.isConnected && video.error) videoStatus.textContent = VIDEO_STATUS.unavailable;
   });
   videoStage.append(video);
   updateVideoControls();
@@ -285,7 +237,6 @@ for (const [index, button] of videoButtons.entries()) {
     document.querySelector('#video-info').open = false;
     showVideo(index, true);
     videoDialog.showModal();
-    sizeVideoLayout();
   });
 }
 let current = -1,

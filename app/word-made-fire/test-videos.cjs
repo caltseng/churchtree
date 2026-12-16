@@ -373,6 +373,19 @@ async function layoutTests(browser, base) {
         'Neither flanking preview overlaps transport controls in short viewports',
       );
       await page.locator('#video-info summary').click();
+      if (viewport.width === 390 || viewport.width === 844) {
+        const undersizedCopy = await page.locator('#video-dialog').evaluate((dialog) =>
+          [...dialog.querySelectorAll('*')].flatMap((element) => {
+            const fontSize = parseFloat(getComputedStyle(element).fontSize);
+            return fontSize < 11 && element.checkVisibility({ visibilityProperty: true })
+              ? [...element.childNodes]
+                  .filter((node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim())
+                  .map((node) => `${fontSize}px: ${node.textContent.trim()}`)
+              : [];
+          }),
+        );
+        assert.deepEqual(undersizedCopy, [], `Readable dialog copy at ${viewport.width}x${viewport.height}`);
+      }
       const description = await page.locator('#video-notes').textContent();
       assert(videos.some((video) => video.description === description));
       assert.match(await page.locator('#video-info').innerText(), /Suno AI/);
