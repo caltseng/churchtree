@@ -18,10 +18,11 @@ controls. The site adapter maps hits to places, adds padding to city taps and
 wires the buttons to the Graphiti camera.
 
 Wheel and pinch zoom around the current camera center, up to 4×. Opening a
-place from search or the list makes it the camera focus, zooming to at least 1.3× for a country
-or 3× for a city without zooming out. Picking a place on the canvas opens its
-briefing without recentering. **Reset view** returns to the starting position
-and zoom and stops rotation without closing the briefing. Reduced motion
+place from search or the list makes it the camera focus, zooming to at least
+1.3× for a country or 3× for a city without zooming out. Picking a covered
+country or a city marker opens its briefing without recentering; an uncovered
+country is reported as having no briefing. **Reset view** restores the starting
+position and zoom and stops rotation without closing the briefing. Reduced motion
 disables automatic rotation and makes camera flights immediate; manual controls
 still work.
 

@@ -18,9 +18,10 @@ Church History opens across all branches on Graphiti's proportional calendar.
 Zoom from overview through decades, years and months. Overview groups are named
 for their historical context; open one to see its actual members and dates, not a
 new denomination. Detail views show dated cards and lifespan tracks. Vertical
-detail uses tradition tracks and a shared card column; on narrow plots use
-**Traditions** to choose which tracks to show. The months view adds in-scope
-events with source credit ([currently plain text](../architecture/data-model.md#known-gap-event-citations-are-not-links)).
+detail uses tradition tracks and a shared card column. In that layout, use
+**Traditions** to choose which tracks to show when more than one lane is in scope.
+The months view adds in-scope events with
+[plain-text source credit](../architecture/data-model.md#known-gap-event-citations-are-not-links).
 
 Narrow detail views default to vertical reading. **Filters → Vertical/Horizontal**
 changes the time direction without resetting the visible dates. An explicit
@@ -30,9 +31,10 @@ China, Cambodia and Thailand calendars keep rotated labels in vertical mode.
 Level transitions keep dates and focus anchored; reduced motion uses a short
 crossfade. See the [theme mapping](../design-language.md#graph-rendering).
 
-Select a body to see its story as dated relationships to ancestors, descendants
-and contributors. Open a relationship for its original evidence and endpoints
-without losing the calendar window. **Explore relationships** and **Graphiti 3D**
+When a selected body has structural relationships in scope, its story lists
+dated connections to ancestors, descendants and contributors. Open a
+relationship for its original evidence and endpoints without losing the
+calendar window. **Explore relationships** and **Graphiti 3D**
 are opt-in; **Compact lineage** is an alternative chronology, not proportional
 time. D3 is the 2D asset-load fallback and an explicit Church History alternative,
 not the default. An unavailable 3D view returns to 2D. See the
@@ -47,8 +49,8 @@ mobile uses touch controls and a reading sheet, with no page-width overflow.
 
 ### Prayer Globe
 
-Search countries and their largest cities or pick a place on the globe. **World
-overview** shows shared context and developments; **Christian prayer** adds
+Search covered countries and their largest cities or pick them on the globe.
+**World overview** shows shared context and developments; **Christian prayer** adds
 church context and prayer focuses. Place and mode are shareable by URL, for
 example [Lagos in World overview](https://main-branch.com/prayer-globe/?mode=overview#lagos).
 Numbered citations jump to named source entries. Search and briefings stay
