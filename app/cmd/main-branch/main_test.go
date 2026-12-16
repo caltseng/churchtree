@@ -1,10 +1,13 @@
 package main
 
 import (
+	"compress/gzip"
 	"encoding/json"
+	"io"
 	"net"
 	"net/http"
 	"net/http/httptest"
+	"strconv"
 	"strings"
 	"testing"
 )
@@ -101,15 +104,61 @@ func TestContentHTTP(t *testing.T) {
 
 func TestPrayerGlobeHTTP(t *testing.T) {
 	data := testRelease()
-	data.PrayerGlobe = json.RawMessage(`{"countries":[]}`)
+	const fixture = `{"countries":[]}`
+	var err error
+	data.PrayerGlobe, err = prepareGlobeContent([]byte(fixture))
+	if err != nil {
+		t.Fatal(err)
+	}
 	h := handler(data, map[string]bool{"https://main-branch.com": true})
 	request := httptest.NewRequest(http.MethodGet, "/api/v1/revision/prayer-globe", nil)
 	request.Header.Set("Origin", "https://main-branch.com")
 	response := httptest.NewRecorder()
 	h.ServeHTTP(response, request)
-	if response.Code != http.StatusOK || response.Body.String() != `{"countries":[]}` ||
+	if response.Code != http.StatusOK || response.Body.String() != fixture ||
+		response.Header().Get("Content-Encoding") != "" ||
 		response.Header().Get("Access-Control-Allow-Origin") != "https://main-branch.com" {
 		t.Fatalf("globe: %d %#v %q", response.Code, response.Header(), response.Body.String())
+	}
+	encodedRequest := func(method, encodings, etag string) *httptest.ResponseRecorder {
+		req := httptest.NewRequest(method, request.URL.Path, nil)
+		req.Header.Set("Accept-Encoding", encodings)
+		req.Header.Set("If-None-Match", etag)
+		rec := httptest.NewRecorder()
+		h.ServeHTTP(rec, req)
+		return rec
+	}
+	encoded := encodedRequest(http.MethodGet, "br, GZIP;q=0.8", "")
+	if encoded.Code != http.StatusOK || encoded.Header().Get("Content-Encoding") != "gzip" {
+		t.Fatalf("gzip GET: %d %#v", encoded.Code, encoded.Header())
+	}
+	reader, err := gzip.NewReader(encoded.Body)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer reader.Close()
+	if decoded, err := io.ReadAll(reader); err != nil || string(decoded) != fixture {
+		t.Fatalf("decoded globe: %q, %v", decoded, err)
+	}
+	gzipETag := encoded.Header().Get("ETag")
+	identityETag := response.Header().Get("ETag")
+	if gzipETag == "" || gzipETag == identityETag {
+		t.Fatal("globe representations must have distinct ETags")
+	}
+	head := encodedRequest(http.MethodHead, "gzip", "")
+	if head.Code != http.StatusOK || head.Body.Len() != 0 ||
+		head.Header().Get("Content-Encoding") != "gzip" || head.Header().Get("ETag") != gzipETag ||
+		head.Header().Get("Content-Length") != strconv.Itoa(len(data.PrayerGlobe.gzip)) ||
+		!strings.Contains(strings.Join(head.Header().Values("Vary"), ","), "Accept-Encoding") {
+		t.Fatalf("gzip HEAD: %d %#v (%d bytes)", head.Code, head.Header(), head.Body.Len())
+	}
+	if cached := encodedRequest(http.MethodGet, "gzip", gzipETag); cached.Code != http.StatusNotModified || cached.Body.Len() != 0 {
+		t.Fatalf("matching gzip ETag: %d (%d bytes)", cached.Code, cached.Body.Len())
+	}
+	if plain := encodedRequest(http.MethodGet, "*;q=1, gzip;q=0", gzipETag); plain.Code != http.StatusOK ||
+		plain.Body.String() != fixture || plain.Header().Get("ETag") != identityETag ||
+		plain.Header().Get("Content-Encoding") != "" {
+		t.Fatalf("gzip rejected: %d %#v %q", plain.Code, plain.Header(), plain.Body.String())
 	}
 	stale := httptest.NewRecorder()
 	h.ServeHTTP(stale, httptest.NewRequest(http.MethodGet, "/api/v1/old/prayer-globe", nil))

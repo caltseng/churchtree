@@ -260,8 +260,10 @@ test('Christian refresh scope and source access render without advancing whole-p
   source.published = null;
   source.accessedOn = '2026-12-15';
   source.reuse = { termsUrl: 'https://example.org/terms', basis: 'Original summary, not reproduced text.' };
-  const { profiles } = renderContent(copy);
-  const article = profiles.match(/<article class="profile" id="india"[\s\S]*?<\/article>/)[0];
+  const article = renderContent(copy).profile(
+    copy.places.countries.find(({ id }) => id === 'india'),
+    'country',
+  );
   const church = article.match(/<section class="profile-section prayer-only"[\s\S]*?<\/section>/)[0];
   assert.match(church, /Church context checked 15 Dec 2026/);
   assert.match(church, /not a new census &lt;estimate&gt;/);
@@ -361,9 +363,13 @@ test('country boundaries validate locations and supply camera destinations', () 
 
 test('rendered release briefings keep prayer content in the prayer-only layer', () => {
   const bundle = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../.tmp/content/prayer-globe.json'), 'utf8'));
-  const { profiles: html } = renderContent(bundle);
+  const { profile: renderProfile, fragments } = renderContent(bundle);
+  const { sources, profiles, cities } = index(bundle);
+  const html = bundle.places.countries
+    .flatMap((country) => [renderProfile(country, 'country'), renderProfile(cities.get(country.cityId), 'city')])
+    .join('\n');
   assert.equal((html.match(/<article class="profile"/g) || []).length, 160);
-  const { sources, profiles } = index(bundle);
+  const renderedFragments = new Map();
   // Remove the prayer-only layer and check the World overview text for devotional words.
   const overview = html
     .replace(/<section class="profile-section prayer-only"[\s\S]*?<\/section>/g, '')
@@ -388,6 +394,8 @@ test('rendered release briefings keep prayer content in the prayer-only layer', 
       [article, country.id],
       [city, country.cityId],
     ]) {
+      for (const [, fragment] of profile.matchAll(/ id="([^"]+)"/g))
+        if (fragment !== id) renderedFragments.set(fragment, id);
       const focuses = profile.match(/<ul class="focus-list">([\s\S]*?)<\/ul>/)[1];
       const focusItems = Array.from(focuses.matchAll(/<li>([\s\S]*?)<\/li>/g), (match) => match[1]);
       const items = profiles.get(id).items;
@@ -449,6 +457,7 @@ test('rendered release briefings keep prayer content in the prayer-only layer', 
   assert.match(html, /https:\/\/creativecommons\.org\/licenses\/by-sa\/3\.0\/igo\//);
   assert.match(html, /https:\/\/creativecommons\.org\/licenses\/by\/4\.0\/">CC BY 4\.0<\/a>/);
   assert.match(html, /https:\/\/www\.data\.gouv\.fr\/pages\/legal\/licences\/etalab-2-0">Licence Ouverte/);
+  assert.deepEqual(fragments, renderedFragments, 'Every nested briefing fragment resolves to its rendered article');
 });
 
 test('the initial page includes the Pew data-use disclaimer before briefings load', () => {
