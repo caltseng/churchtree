@@ -11,11 +11,23 @@
     scopeNodes,
     showNode,
     showEdge,
+    showGroup,
     getView,
     onReady,
   }) => {
     const $ = (id) => document.getElementById(id);
     let timelineControl = null;
+    graph.addEventListener('click', (event) => {
+      const group = event.target.closest('button[data-gt-action^=\'["group",\'][aria-pressed="true"]');
+      if (!group) return;
+      // Graphiti groups are transient aggregates, not nodes in onViewChange.
+      const preview = graph.querySelector('.gt-preview.gt-selection-card:not([hidden])');
+      const members = Array.from(
+        preview?.querySelectorAll('li button[data-gt-action^=\'["node",\']') || [],
+        (button) => JSON.parse(button.dataset.gtAction)[1],
+      );
+      if (members.length) showGroup(preview.querySelector('header strong').textContent, members);
+    });
     const { searchParams } = new URL(location.href);
     let presentation = searchParams.get('presentation') === 'relationships' ? 'relationships' : 'calendar';
     const spatialMode = 'graphiti-3d';
@@ -73,6 +85,13 @@
       toolbar.className = 'calendar-toolbar';
       range.before(toolbar);
       toolbar.append(range, graphTools);
+      const key = graph.querySelector('.gt-calendar > .gt-calendar-help');
+      const disclosure = document.createElement('details');
+      disclosure.className = 'timeline-key';
+      const summary = document.createElement('summary');
+      summary.textContent = 'Timeline key';
+      key.before(disclosure);
+      disclosure.append(summary, key);
     }
     function restoreGraphTools() {
       if (!graph.contains(graphTools)) return;
@@ -244,6 +263,7 @@
         timelineControl = renderer.renderGraphiti({
           ...options,
           name: 'Church History timeline',
+          inspector: false,
           orientation: layout === 'horizontal' ? 'horizontal' : 'vertical',
           lanes: window.ChurchTimelineModel.orderTimelineFamilies(families).map((f) => ({ id: f, title: f })),
           laneOf: (n) => n.tradition_family || 'Other',

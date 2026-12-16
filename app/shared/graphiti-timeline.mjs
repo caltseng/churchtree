@@ -49,6 +49,7 @@ export function renderGraphiti({
   edgeGroupTitle,
   presentationData,
   maxPlotHeight,
+  inspector,
   rotateLabels = false,
   lanePickerLabel,
   initialPresentation,
@@ -114,6 +115,7 @@ export function renderGraphiti({
         return maxPlotHeight?.();
       },
       rotateLabels,
+      inspector,
       lanePickerLabel,
       theme: theme(),
       initialView: view,
@@ -212,6 +214,7 @@ export function renderGraphiti({
         close.click();
         return;
       }
+      container.querySelector('.gt-preview.gt-selection-card:not([hidden]) .gt-preview-close')?.click();
       browser?.setView({ ...browser.getView(), selection: null });
     },
     reveal(id) {
@@ -221,6 +224,11 @@ export function renderGraphiti({
       } finally {
         revealing = false;
       }
+    },
+    revealEdge(id) {
+      if (spatial || !browser || !model.graph.edge(id)) return;
+      if (browser.presentation() === 'relationships') container.querySelector('.gt-presentation-switch').click();
+      browser.reveal({ kind: 'edge', id });
     },
     destroy() {
       browser?.destroy();

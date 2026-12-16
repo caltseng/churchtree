@@ -45,6 +45,12 @@ manifest). Pack `dist/*.js`, `src/*-browser.css`, `LICENSE` and
 Replace the previous archive and update the pin together, then rebuild and run
 the Graphiti, U.S. denominations and Prayer Globe browser suites.
 
+Church History's 2D timeline uses its own historical details sidebar for node,
+group and relationship selections, with Graphiti's graph-selection inspector
+disabled. Graphiti still renders event citations and the closed **Dated
+relationships** disclosure. `npm run test:graphiti-history` checks the real-data
+calendar with classic scrollbars at four desktop sizes and one phone size.
+
 U.S. affiliation pies use Graphiti in both classification lenses
 (`app/us-denominations/graphiti-pie.mjs`). National denominators, rounded
 overflow, hatched unitemized gaps and unsliced threshold or unavailable values
