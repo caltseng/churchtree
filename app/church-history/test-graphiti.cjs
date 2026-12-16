@@ -65,21 +65,6 @@ async function testNarrowEventCitations({ browser, base }) {
   const pageErrors = [];
   page.on('pageerror', (error) => pageErrors.push(error.stack));
   try {
-    if (process.env.CI) {
-      await page.route(graphitiAsset('timeline-months.js'), async (route) => {
-        const response = await route.fetch();
-        const body = (await response.text()).replace(
-          /    if \(stacked && vertical\) \{/,
-          `    window.annotationProbe = {
-  domain, level, length, vertical, stacked, candidates: candidates.map(({ event: { record } }) => record.id),
-  first: annotations.events[0], count: annotations.events.length
-};
-    if (stacked && vertical) {`,
-        );
-        assert(body.includes('window.annotationProbe'), 'Browser diagnostic matches the pinned renderer');
-        await route.fulfill({ response, body });
-      });
-    }
     await page.goto(`${base}/church-history/`);
     await assertNarrowEventCitations(page);
     console.log('Church History at 320px: 37 primary citation links and nine complete multi-source credits passed');
@@ -141,7 +126,6 @@ async function assertNarrowEventCitations(page) {
         viewport: [...root.querySelectorAll('.gt-viewport')].map((el) => [el.clientWidth, el.clientHeight]),
         range: root.querySelector('.gt-range')?.textContent,
         svg: [...root.querySelectorAll('.gt-surface > svg')].map((el) => el.childElementCount),
-        probe: window.annotationProbe,
         branch: document.getElementById('branch').value,
         events: [...root.querySelectorAll('[data-event-id], .gt-event-label')].map(
           (el) => el.dataset.eventId || el.dataset.gtAction,

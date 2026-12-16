@@ -225,6 +225,8 @@ main {
 .graph-stage #graph.graphiti-host .graphiti-timeline .gt-calendar {
   --gt-height: max(9rem, calc(100cqh - 3.75rem));
 }
+/* A fresh vertical detail plot must have room to paint before it has any content. */
+.graphiti-host .gt-calendar .gt-viewport[data-orientation="vertical"] { min-height: 9rem; }
 
 aside {
   overflow: auto;
