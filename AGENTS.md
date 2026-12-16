@@ -33,6 +33,7 @@
 
 ## Explorer and site controls
 
+- Repin only after `npm run test:graphiti-history` passes on the rebuilt site. Prefer merged Graphiti revisions with a passing production-scale Chromium benchmark (Scenario N). Keep the all-branches calendar on one continuous axis at desktop and phone widths; the real-data check limits initial tasks to 300 ms, active background/card drag tasks to 50 ms and zoom input-to-frame latency to 100 ms.
 - Default UI buttons to icons instead of visible words. Give every icon button an accessible name, a discoverable tooltip where useful, visible keyboard focus, and an easy-to-use touch target.
 - Use one compact explorer header for Search, Filters, and Info. Put Settings in the hamburger menu across the site, with Appearance under Settings.
 - Remove headings that repeat nearby labels. Keep labels and controls compact, especially in mobile filters, while keeping touch targets easy to use. Give paired controls matching visual treatments, such as mirrored arrows for Earlier and Later.
