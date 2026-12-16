@@ -205,7 +205,9 @@ async function layoutTests(browser, base) {
   ];
   for (const viewport of [
     { width: 1280, height: 850 },
+    { width: 768, height: 800 },
     { width: 390, height: 844 },
+    { width: 375, height: 844 },
     { width: 320, height: 568 },
     { width: 844, height: 390 },
     { width: 667, height: 375 },
