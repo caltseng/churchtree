@@ -208,6 +208,7 @@ async function layoutTests(browser, base) {
     { width: 768, height: 800 },
     { width: 390, height: 844 },
     { width: 375, height: 844 },
+    { width: 360, height: 844 },
     { width: 320, height: 568 },
     { width: 844, height: 390 },
     { width: 667, height: 375 },
@@ -598,7 +599,10 @@ async function testVideos(browser, base) {
         const bounds = await control.boundingBox();
         assert(bounds.width >= 44 && bounds.height >= 44);
         assert(bounds.x >= 0 && bounds.x + bounds.width <= viewport.width);
-        assert(bounds.y >= 0 && bounds.y + bounds.height <= viewport.height);
+        assert(
+          bounds.y >= 0 && bounds.y + bounds.height <= viewport.height,
+          `Navigation bounds ${bounds.y} to ${bounds.y + bounds.height} exceed ${viewport.width}x${viewport.height}`,
+        );
       }
       assert.match(await dialog.innerText(), /2-second preview/);
       assert.equal(await page.locator('#video-credit').textContent(), 'Synthetic local playback fixture.');
