@@ -62,18 +62,42 @@ async function assertEventCitation(page, control, { id, source, sources: [primar
 
 async function testNarrowEventCitations({ browser, base }) {
   const page = await browser.newPage({ viewport: { width: 320, height: 640 }, isMobile: true, hasTouch: true });
-  const pageErrors = [];
-  page.on('pageerror', (error) => pageErrors.push(error.stack));
   try {
     await page.goto(`${base}/church-history/`);
     await assertNarrowEventCitations(page);
     console.log('Church History at 320px: 37 primary citation links and nine complete multi-source credits passed');
-  } catch (error) {
-    if (pageErrors.length) console.error(pageErrors.join('\n'));
-    throw error;
   } finally {
     await page.close();
   }
+}
+
+// All lanes at 320×640 must leave the vertical month plot visible without a nested #graph scrollbar.
+async function assertVerticalMonthLayout(page, label) {
+  const layout = await label.evaluate((control) => {
+    const graph = document.querySelector('#graph');
+    const timeline = graph.querySelector('.graphiti-timeline');
+    const plot = graph.querySelector('.gt-viewport').getBoundingClientRect();
+    const box = control.getBoundingClientRect();
+    const inView = (rect) => rect.top >= 0 && rect.bottom <= innerHeight && rect.left >= 0 && rect.right <= innerWidth;
+    return {
+      level: timeline.dataset.level,
+      orientation: timeline.dataset.orientation,
+      lanes: graph.querySelectorAll('.gt-lane-picker button').length,
+      graphOverflow: graph.scrollHeight - graph.clientHeight,
+      plotHeight: plot.height,
+      plotInView: inView(plot),
+      labelInView: inView(box) && box.top >= plot.top && box.bottom <= plot.bottom,
+      text: control.textContent,
+    };
+  });
+  assert.equal(layout.level, 'months');
+  assert.equal(layout.orientation, 'vertical');
+  assert.match(layout.text, /Lutheran Reformation/);
+  assert(layout.lanes > 10, 'All tradition lanes are offered');
+  assert.equal(layout.graphOverflow, 0, 'The vertical month view leaves #graph without a vertical scrollbar');
+  assert(layout.plotHeight >= 240, `The vertical month plot has real height (${layout.plotHeight}px)`);
+  assert(layout.plotInView, 'The vertical month plot is within the viewport');
+  assert(layout.labelInView, 'The 1517 Lutheran Reformation label is visible in the plot');
 }
 
 async function assertNarrowEventCitations(page) {
@@ -115,24 +139,8 @@ async function assertNarrowEventCitations(page) {
       yearInView = event.year;
     }
     const control = page.locator(`.gt-event-label[data-gt-action='${JSON.stringify(['event', event.id])}']`);
-    try {
-      await control.waitFor({ timeout: 5000 });
-    } catch (error) {
-      const calendar = await page.locator('#graph .graphiti-timeline').evaluate((root) => ({
-        domain: window.CHURCHTREE_TIMELINE.snapshot().domain,
-        mode: root.querySelector('.gt-calendar')?.hidden ? 'relationships' : 'calendar',
-        level: root.dataset.level,
-        orientation: root.dataset.orientation,
-        viewport: [...root.querySelectorAll('.gt-viewport')].map((el) => [el.clientWidth, el.clientHeight]),
-        range: root.querySelector('.gt-range')?.textContent,
-        svg: [...root.querySelectorAll('.gt-surface > svg')].map((el) => el.childElementCount),
-        branch: document.getElementById('branch').value,
-        events: [...root.querySelectorAll('[data-event-id], .gt-event-label')].map(
-          (el) => el.dataset.eventId || el.dataset.gtAction,
-        ),
-      }));
-      throw new Error(`${event.id}: missing event label in ${JSON.stringify(calendar)}`, { cause: error });
-    }
+    await control.waitFor();
+    if (event.year === 1517) await assertVerticalMonthLayout(page, control);
     await assertEventCitation(page, control, event);
   }
 }
