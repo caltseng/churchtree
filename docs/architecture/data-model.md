@@ -37,7 +37,7 @@ record is not proof of complete history.
 
 The [presentation layer](../../history/denominations/presentation.json) supplies
 editorial display copy to the Church History calendar without changing
-historical records. It follows the [Graphiti timeline design contract](https://github.com/caltseng/graphiti/blob/a28b4b59bf99e8477868a7236254a64d78cad8b8/docs/design/timeline-zoom-design.md#presentation-data-the-data-gaps).
+historical records. It follows the [Graphiti timeline design contract](https://github.com/caltseng/graphiti/blob/e64839ef0afaf7fc43fda28349892bf72bff9297/docs/architecture/timeline-levels.md).
 The site build publishes it with the compact graph. Original records and
 citations still come from the matching content service when opened.
 
@@ -49,8 +49,8 @@ it [keeps every cited source](../../app/scripts/build-site.cjs#L64-L101) both as
 one `source` string, `Title (URL); Title (URL)`, and as `sources` records
 `{ title, url }`, publishing `{ id, label, year, source, sources, nodeIds }`.
 The explorer then
-[maps each row](../../app/church-history/explorer.js#L627) to Graphiti's
-[`TimelineEvent`](https://github.com/caltseng/graphiti/blob/a28b4b59bf99e8477868a7236254a64d78cad8b8/src/timeline-presentation.ts#L36)
+[maps each row](../../app/church-history/explorer.js#L624-L630) to Graphiti's
+[`TimelineEvent`](https://github.com/caltseng/graphiti/blob/e64839ef0afaf7fc43fda28349892bf72bff9297/src/timeline-presentation.ts#L36)
 `{ id, label, placement, source, sourceLink }` at the pinned revision. The table names
 that Graphiti contract; it is not a field list for the editorial records.
 
@@ -89,10 +89,9 @@ Before this change, the pinned Graphiti runtime printed an event's `source` as
 plain text in its details (`Source: …`), so citation URLs could not be focused
 or activated; see the
 [independent post-merge finding](https://github.com/caltseng/churchtree/pull/267#issuecomment-7755404936).
-ChurchTree now pins Graphiti
-[`a28b4b5`](https://github.com/caltseng/graphiti/blob/a28b4b59bf99e8477868a7236254a64d78cad8b8/src/timeline-presentation.ts#L43)
-([#65](https://github.com/caltseng/graphiti/pull/65)) and passes each event's
-first cited source as `sourceLink { label, href }`: a native link named by the
+ChurchTree's pinned Graphiti runtime includes
+[#65](https://github.com/caltseng/graphiti/pull/65). The explorer passes each
+event's first cited source as `sourceLink { label, href }`: a native link named by the
 source title, opened by normal browser navigation. `test-history-presentation.cjs`
 checks that all curated events publish structured sources with an HTTP(S) first
 source. `test-graphiti.cjs` checks a filtered event's link destination, keyboard
