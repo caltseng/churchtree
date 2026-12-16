@@ -29,17 +29,16 @@
       return;
     }
     document.getElementById('place-list').innerHTML = rendered.directory;
-    document.getElementById('profiles').innerHTML = rendered.profiles;
     document.getElementById('globe-methods').innerHTML = rendered.methods;
     const wasRetry = !retry.hidden;
     retry.hidden = true;
     loadStatus.textContent = 'Loading globe…';
-    start(data);
+    start(data, rendered);
     document.documentElement.dataset.globeData = 'service';
     if (wasRetry) document.getElementById('place-search').focus();
   }
 
-  function start(data) {
+  function start(data, rendered) {
     const body = document.body;
     const stage = document.getElementById('globe');
     const toolbar = document.getElementById('globe-toolbar');
@@ -55,7 +54,7 @@
     const countries = new Map(roster.countries.map((c) => [c.id, c]));
     const cities = new Map(roster.cities.map((c) => [c.id, c]));
     const byFeature = new Map(roster.countries.map((c) => [c.featureId, c]));
-    const articles = new Map([...document.querySelectorAll('article.profile')].map((a) => [a.id, a]));
+    const profiles = document.getElementById('profiles');
     const searchable = [
       ...roster.countries.map((c) => ({ ...c, type: 'country' })),
       ...roster.cities.map((c) => ({ ...c, type: 'city', countryName: countries.get(c.countryId).name })),
@@ -64,19 +63,6 @@
     let selected = null;
     let mode = 'prayer';
     body.classList.add('globe-enhanced');
-
-    // Freshness depends on the viewer's date, not the build date.
-    const today = model.todayISO();
-    for (const node of document.querySelectorAll('.freshness[data-event-date]')) {
-      const state = model.freshness(node.dataset.eventDate, today);
-      node.textContent = state.label;
-      node.dataset.state = state.state;
-    }
-    for (const node of document.querySelectorAll('.review-state[data-reviewed]')) {
-      const state = model.reviewState(node.dataset.reviewed, today);
-      node.textContent = state.label;
-      node.dataset.state = state.state;
-    }
 
     const options = {
       features: data.features,
@@ -143,8 +129,22 @@
     function select(id, { push = false, focus = false, move = false, instant = false } = {}) {
       const found = placeOf(id);
       if (!found) return deselect({ push: false });
+      if (id !== selected) {
+        profiles.innerHTML = rendered.profile(found.place, found.type);
+        profiles.firstElementChild.classList.add('is-selected');
+        const today = model.todayISO();
+        for (const node of profiles.querySelectorAll('.freshness[data-event-date]')) {
+          const state = model.freshness(node.dataset.eventDate, today);
+          node.textContent = state.label;
+          node.dataset.state = state.state;
+        }
+        for (const node of profiles.querySelectorAll('.review-state[data-reviewed]')) {
+          const state = model.reviewState(node.dataset.reviewed, today);
+          node.textContent = state.label;
+          node.dataset.state = state.state;
+        }
+      }
       selected = id;
-      for (const [key, article] of articles) article.classList.toggle('is-selected', key === id);
       directory.hidden = true;
       closeButton.hidden = false;
       body.classList.add('has-selection');
@@ -152,8 +152,7 @@
       if (push) history.pushState({ place: id }, '', model.stateURL(location.pathname, location.search, mode, id));
       document.getElementById('briefing').scrollTop = 0;
       if (focus)
-        articles
-          .get(id)
+        profiles
           .querySelector('h2')
           .focus({ preventScroll: Boolean(view) && !matchMedia('(max-width: 820px)').matches });
     }
@@ -179,7 +178,7 @@
 
     function deselect({ push = true, focusTarget = null } = {}) {
       selected = null;
-      for (const article of articles.values()) article.classList.remove('is-selected');
+      profiles.replaceChildren();
       directory.hidden = false;
       closeButton.hidden = true;
       body.classList.remove('has-selection');
@@ -268,18 +267,16 @@
     }
     // A fragment names a place, or an element inside one place's briefing (an item or section).
     function placeForFragment(fragment) {
-      if (!fragment) return null;
-      if (placeOf(fragment)) {
-        const target =
-          !view || matchMedia('(max-width: 820px)').matches ? articles.get(fragment).querySelector('h2') : null;
-        return { place: fragment, target };
-      }
-      const target = document.getElementById(fragment);
-      const article = target && target.closest('article.profile');
-      return article ? { place: article.id, target } : null;
+      return placeOf(fragment) ? fragment : rendered.fragments.get(fragment);
     }
 
-    function reveal(target) {
+    function reveal(fragment) {
+      const target =
+        fragment !== selected
+          ? document.getElementById(fragment)
+          : !view || matchMedia('(max-width: 820px)').matches
+            ? profiles.querySelector('h2')
+            : null;
       if (!target) return;
       for (
         let disclosure = target.closest('details');
@@ -295,25 +292,25 @@
       setMode(state.mode || 'prayer', { replace: false, announceChange: false });
       const found = placeForFragment(state.place);
       if (found) {
-        if (found.place !== selected) select(found.place);
-        reveal(found.target);
+        if (found !== selected) select(found);
+        reveal(state.place);
       } else if (!state.place && selected) deselect({ push: false });
       // Other page fragments such as #about keep the open briefing.
     });
     applySearch();
     const initial = model.parseState(location.search, location.hash);
     setMode(initial.mode || 'prayer', { replace: false, announceChange: false });
-    const start = placeForFragment(initial.place);
+    const initialPlace = placeForFragment(initial.place);
     let settleInitialLink;
-    if (start) {
-      select(start.place);
-      history.replaceState({ place: start.place }, '', location.href);
+    if (initialPlace) {
+      select(initialPlace);
+      history.replaceState({ place: initialPlace }, '', location.href);
       const initialURL = location.href;
       // Reposition a deep link after layout changes, without jumping back after navigation.
       settleInitialLink = () => {
         if (location.href !== initialURL) return;
         if (view && !matchMedia('(max-width: 820px)').matches) scrollTo(0, 0);
-        reveal(placeForFragment(initial.place).target);
+        reveal(initial.place);
       };
       settleInitialLink();
       if (document.readyState === 'complete') setTimeout(settleInitialLink, 0);
