@@ -67,7 +67,9 @@ its live accessibility bounds, click natively, verify keyboard focus belongs to
 that field in the browser webview (not the agent runtime's own message input,
 such as the Copilot app composer), type, press **Tab** to trigger trusted blur,
 wait for updates, then click **Done**. Reopen or read the published caption to
-confirm persistence.
+confirm persistence. Without an isolated browser, do this in the owner's
+signed-in desktop browser only with their approval; otherwise report the step
+as unsupported and ask the owner through the runtime's normal question channel.
 
 Do not hardcode a window handle, PID or coordinate. Re-discover the live target
 for every interaction. Desktop input requires foreground focus and can disrupt
