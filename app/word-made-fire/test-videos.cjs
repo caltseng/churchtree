@@ -255,6 +255,10 @@ async function layoutTests(browser, base) {
             selectors
               .map((selector) => {
                 const element = document.querySelector(selector);
+                // Neighbor buttons are measured separately; ignore intentional poster hover transforms.
+                if (element instanceof HTMLImageElement) {
+                  return [selector, [element.offsetLeft, element.offsetTop, element.offsetWidth, element.offsetHeight]];
+                }
                 const rect = element.getBoundingClientRect();
                 return [selector, [rect.x, rect.y, rect.width, rect.height]];
               })
