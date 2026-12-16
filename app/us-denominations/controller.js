@@ -20,14 +20,16 @@
   let rendererNote = '';
   // A null module marks failed or timed-out assets; each chart falls back independently.
   function loadGraphiti(renderer) {
-    renderer.loading ||= window.loadGraphitiModule(`${renderer.adapter}.js`, renderer.stylesheet).then(
-      (module) => (renderer.module = module),
-      (error) => {
-        renderer.module = null;
-        console.error(`Graphiti ${renderer.adapter} assets unavailable`, error);
-        rendererNote = 'Graphiti is unavailable. Showing the fallback chart.';
-      },
-    );
+    renderer.loading ||= Promise.resolve()
+      .then(() => window.loadGraphitiModule(`${renderer.adapter}.js`, renderer.stylesheet))
+      .then(
+        (module) => (renderer.module = module),
+        (error) => {
+          renderer.module = null;
+          console.error(`Graphiti ${renderer.adapter} assets unavailable`, error);
+          rendererNote = 'Graphiti is unavailable. Showing the fallback chart.';
+        },
+      );
     return renderer.loading;
   }
   const initial = view.readURL(data, location.search);

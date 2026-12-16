@@ -472,13 +472,15 @@
   let loading;
   let loadedLayout;
   function loadLayout() {
-    loading ||= window.loadGraphitiModule('lineage.js').then(
-      (module) => (loadedLayout = module.layoutLineage),
-      (error) => {
-        console.error('Graphiti lineage assets unavailable', error);
-        return null;
-      },
-    );
+    loading ||= Promise.resolve()
+      .then(() => window.loadGraphitiModule('lineage.js'))
+      .then(
+        (module) => (loadedLayout = module.layoutLineage),
+        (error) => {
+          console.error('Graphiti lineage assets unavailable', error);
+          return null;
+        },
+      );
     return loading;
   }
   window.renderCompactLineage = function (options) {

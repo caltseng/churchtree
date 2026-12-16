@@ -104,19 +104,21 @@ browserTest(root, async ({ browser, base }) => {
     await page.close();
   }
 
-  const fallback = await browser.newPage();
-  await fallback.route(graphitiAsset('lineage.js'), (route) => route.abort());
-  await fallback.route(graphitiAsset('affiliation-bars.js'), (route) => route.abort());
-  await fallback.goto(`${base}/church-history/`);
-  await fallback.locator('#graph .graphiti-timeline').waitFor();
-  await filters(fallback);
-  await fallback.selectOption('#layout', 'lineage');
-  await fallback.locator('[data-renderer="fallback-lineage"]').waitFor();
-  await fallback.getByText('Graphiti is unavailable. Showing the fallback lineage.').waitFor();
-  await fallback.goto(`${base}/us-denominations/?view=attendance`);
-  await fallback.locator('#interactive-view .bar-track').first().waitFor();
-  await fallback.getByText('Graphiti is unavailable. Showing the fallback chart.').waitFor();
-  await fallback.close();
+  for (const missingLoader of [false, true]) {
+    const fallback = await browser.newPage();
+    for (const name of missingLoader ? ['loader.js'] : ['lineage.js', 'affiliation-bars.js'])
+      await fallback.route(graphitiAsset(name), (route) => route.abort());
+    await fallback.goto(`${base}/church-history/`);
+    if (!missingLoader) await fallback.locator('#graph .graphiti-timeline').waitFor();
+    await filters(fallback);
+    await fallback.selectOption('#layout', 'lineage');
+    await fallback.locator('[data-renderer="fallback-lineage"]').waitFor();
+    await fallback.getByText('Graphiti is unavailable. Showing the fallback lineage.').waitFor();
+    await fallback.goto(`${base}/us-denominations/?view=attendance`);
+    await fallback.locator('#interactive-view .bar-track').first().waitFor();
+    await fallback.getByText('Graphiti is unavailable. Showing the fallback chart.').waitFor();
+    await fallback.close();
+  }
 
   const unplotted = await browser.newPage();
   await unplotted.route('**/us-denominations/public-data.js*', (route) =>
