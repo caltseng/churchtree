@@ -156,6 +156,17 @@ within the unchanged 110-second core budget.
 references, and runs the browser suites. See [user scenarios](docs/user-scenarios.md)
 for manual steps, expected behavior and automated coverage.
 
+`npm run check` runs `app/scripts/check-doc-links.cjs` after the build. It fails on
+missing local Markdown link targets and on missing `#anchors` in the same or another
+Markdown file. Anchors follow GitHub heading slugs, including `-1`, `-2` suffixes for
+duplicate headings, plus explicit HTML `id` and `name` attributes. It reports, without
+testing, external links and fragments into non-Markdown files.
+`node app/scripts/check-doc-links.cjs --external` is a manual, non-gating live report
+that never fails and does not run in CI. It groups unique http(s) URLs as ok,
+redirect, not found, blocked (401, 403, 429 or 451), transient (5xx, 408, timeouts
+or network errors) or other error. Templates, placeholders, local hosts and other
+schemes are listed as not tested, and URL fragments are never checked.
+
 Page builders share `app/scripts/page-shell.cjs` for head metadata, branded headers,
 footers, skip links and SHA-256-versioned local asset URLs. Keep the Main Branch
 lockup there and page-specific controls in each template. Word Made Fire uses the
