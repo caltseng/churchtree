@@ -65,11 +65,10 @@ for (const book of books) {
       <h1 class="reading-title">${title}</h1>
       <p>${count} questions and answers · <a href="#sources">1860 English edition</a></p>
       <form hidden data-reader-jump data-count="${count}" data-anchor="q-" action="./" method="get"><label for="question">Question</label> <input id="question" name="question" type="number" min="1" max="${count}" value="${number}" required> <button type="submit" aria-label="Go to question" title="Go to question">→</button></form>
-      <noscript><p>Use the question links below to navigate without JavaScript.</p></noscript>
-      <nav class="question-index" aria-label="Question ranges">
-        <h2>Jump to questions</h2>
-        <ul>${ranges}</ul>
-      </nav>
+      <details class="question-index">
+        <summary>Browse question ranges</summary>
+        <nav aria-label="Question ranges"><ul>${ranges}</ul></nav>
+      </details>
     </div>
     <section id="reading" aria-label="Questions and answers" tabindex="-1">
 ${questions[number - 1]}

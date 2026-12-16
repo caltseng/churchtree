@@ -21,15 +21,16 @@ body.catechism {
 .catechism h1, .catechism h2, .catechism article p { font-family: Georgia, 'Times New Roman', serif; }
 .catechism h1 { margin: 0; }
 .catechism-intro > p { color: var(--ct-text-secondary); }
-.catechism-intro input, .catechism-intro button { min-height: 44px; }
+.catechism-intro form:not([hidden]) { display: flex; align-items: center; gap: .5rem; }
+.catechism-intro input, .catechism-intro button { box-sizing: border-box; min-height: 44px; }
 .catechism-intro input { width: 5rem; }
 .catechism-intro button { min-width: 44px; }
 .question-navigation { display: flex; justify-content: space-between; gap: 1rem; }
 .question-navigation a { display: flex; align-items: center; min-height: 44px; }
-.question-index { margin: 2rem 0; padding: 1rem; border: 1px solid var(--ct-border-control); background: var(--ct-surface); border-radius: .6rem; }
-.question-index h2 { margin: 0 0 .5rem; font-size: 1.25rem; }
+.question-index { margin: .5rem 0 .75rem; }
+.question-index summary { box-sizing: border-box; width: fit-content; min-height: 44px; padding: .625rem .25rem; color: var(--ct-link); cursor: pointer; }
 .question-index ul { display: flex; flex-wrap: wrap; gap: .25rem .65rem; list-style: none; padding: 0; margin: 0; }
-.question-index a { display: block; padding: .25rem; font-variant-numeric: tabular-nums; }
+.question-index a { display: flex; align-items: center; min-height: 44px; padding-inline: .25rem; font-variant-numeric: tabular-nums; }
 .catechism article { padding: 1.25rem .75rem; border-top: 1px solid var(--ct-border); scroll-margin-top: 1rem; }
 .catechism article:target { background: var(--ct-surface); box-shadow: inset 3px 0 var(--ct-accent); }
 .catechism article h2 { margin: 0 0 .55rem; font-size: 1.125rem; line-height: 1.45; }
