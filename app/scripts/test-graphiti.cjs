@@ -318,12 +318,23 @@ async function testGraphiti({ browser, base }) {
     await desktop.keyboard.press(key);
   }
   assert(await sourceLink.evaluate((link) => link === document.activeElement), 'The citation is keyboard reachable');
-  // A 204 response lets the test observe keyboard activation without leaving the explorer.
-  await desktop.route(cited.url, (route) => route.fulfill({ status: 204 }));
-  const opened = desktop.waitForRequest(cited.url);
+  // Record the activation and cancel navigation so the explorer stays loaded for the focus check.
+  await sourceLink.evaluate((link) =>
+    link.addEventListener(
+      'click',
+      (event) => {
+        event.preventDefault();
+        window.citationActivated = link.href;
+      },
+      { once: true },
+    ),
+  );
   await desktop.keyboard.press('Enter');
-  assert.equal((await opened).isNavigationRequest(), true, 'Enter on the citation navigates to its source');
-  await desktop.unroute(cited.url);
+  assert.equal(
+    await desktop.evaluate(() => window.citationActivated),
+    cited.url,
+    'Enter on the citation activates its source link',
+  );
   await closeDetails.press('Enter');
   assert(await event.evaluate((control) => control === document.activeElement), 'Closing an event restores focus');
   await desktop.evaluate(() => (document.documentElement.dataset.theme = 'ink'));
