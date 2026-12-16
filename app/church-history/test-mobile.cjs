@@ -9,6 +9,7 @@ const {
   openCatalogue,
   timelineNode,
   domainSpan,
+  assertCalendarToolbar,
 } = require('../scripts/browser-state.cjs');
 const repoRoot = path.resolve(__dirname, '../..'),
   root = path.resolve(repoRoot, process.env.CHURCHTREE_TEST_ROOT || 'dist'),
@@ -19,26 +20,12 @@ const domain = (page) => page.evaluate(() => CHURCHTREE_TIMELINE.snapshot().doma
 
 async function assertTimelineControlsFit(page, size) {
   const stage = await page.locator('.graph-stage').boundingBox();
-  const controls = await page.locator('.graph-tools').boundingBox();
   if (size.height >= 390) {
     assert(Math.abs(stage.y + stage.height - size.height) <= 1, 'Graph frame extends to the viewport bottom');
   } else {
     assert(stage.y + stage.height > size.height, 'Short landscape scrolls instead of overlapping the controls');
   }
-  assert(controls.y + controls.height <= stage.y + stage.height, 'Controls stay inside the graph frame');
-  const graph = await page.locator('#graph').boundingBox();
-  assert(controls.y >= graph.y + graph.height, 'Overlay does not cover the scrollable plot');
-  const buttons = await page.locator('.graph-tools button:visible').evaluateAll((buttons) =>
-    buttons.map((button) => {
-      const { x, y, width, height } = button.getBoundingClientRect();
-      return { x, y, width, height };
-    }),
-  );
-  for (const { x, y, width, height } of buttons) {
-    assert(width >= 44 && height >= 44, 'Timeline controls have 44px targets');
-    assert(x >= stage.x && x + width <= stage.x + stage.width, 'Timeline controls fit the graph width');
-    assert.equal(y, controls.y, 'Timeline controls align on one row');
-  }
+  await assertCalendarToolbar(page);
 }
 
 async function assertResponsiveLayouts(page, size) {

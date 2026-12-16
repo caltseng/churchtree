@@ -23,7 +23,8 @@
     const timelineStatus = $('timeline-status');
     const rendererSelect = $('timeline-renderer');
     const rollback2D = $('timeline-rollback-2d');
-    const zoomControls = document.querySelector('.graph-tools .zoom');
+    const graphTools = document.querySelector('.graph-tools');
+    const zoomControls = graphTools.querySelector('.zoom');
     const catholicId = 'catholic-church';
     const schismMarkers = new Set([catholicId, 'eastern-orthodox-tradition']);
     const timelineLabel = (n) => (schismMarkers.has(n.id) ? `${n.name} (${n.start_year} schism)` : n.name);
@@ -65,6 +66,20 @@
     const timeNavigation = $('mobile-pan');
     $('time-earlier').onclick = () => timelineControl?.pan?.(-0.65);
     $('time-later').onclick = () => timelineControl?.pan?.(0.65);
+    function placeCalendarTools() {
+      const range = graph.querySelector('.gt-calendar > .gt-range');
+      if (!range) return;
+      const toolbar = document.createElement('div');
+      toolbar.className = 'calendar-toolbar';
+      range.before(toolbar);
+      toolbar.append(range, graphTools);
+    }
+    function restoreGraphTools() {
+      if (!graph.contains(graphTools)) return;
+      // Keep the host controls when Graphiti replaces its renderer.
+      if (graphTools.contains(document.activeElement)) graph.focus({ preventScroll: true });
+      graph.after(graphTools);
+    }
     let mount3D, spatialNote, spatialError;
     let loading3D = false;
     let rendererRequest = 0;
@@ -89,9 +104,10 @@
       const lineage = layout === 'lineage';
       const relationships = !lineage && !mount3D && timelineControl?.presentation?.() === 'relationships';
       const failed = !lineage && Boolean(spatialError);
-      const hideZoom = !lineage && (Boolean(mount3D) || relationships || failed);
-      if (hideZoom && zoomControls.contains(document.activeElement)) $('graph').focus({ preventScroll: true });
+      const hideZoom = !lineage && (!timelineControl || Boolean(mount3D) || relationships || failed);
+      if (hideZoom && zoomControls.contains(document.activeElement)) graph.focus({ preventScroll: true });
       zoomControls.hidden = hideZoom;
+      if (!lineage && !mount3D && !failed) placeCalendarTools();
       const spatialStatus = $('timeline-spatial-status');
       $('timeline-renderers').hidden = lineage;
       graph.hidden = failed;
@@ -159,6 +175,7 @@
         mount3D = mount;
         loading3D = false;
         spatialNote = 'Graphiti 3D.';
+        restoreGraphTools();
         timelineControl?.setSpatial?.(mount);
         syncTimelineMode();
       } catch (error) {
@@ -303,11 +320,12 @@
       window.CHURCHTREE_TIMELINE = timelineControl;
     }
     function reset() {
+      restoreGraphTools();
       timelineControl?.destroy?.();
       graph.classList.remove('graphiti-host');
       graph.replaceChildren();
       timelineControl = null;
-      timeNavigation.hidden = getView().layout === 'lineage';
+      timeNavigation.hidden = true;
       timelineStatus.hidden = getView().layout === 'lineage' || !timelineStatus.hasChildNodes();
       window.CHURCHTREE_TIMELINE = null;
     }

@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const fs = require('node:fs');
 const browserTest = require('../scripts/browser-test.cjs');
+const { assertCalendarToolbar } = require('../scripts/browser-state.cjs');
 const { graphitiAsset } = browserTest;
 
 const root = path.resolve(__dirname, '../../dist');
@@ -262,11 +263,10 @@ async function assertResponsiveLayout(browser, url) {
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     const relationships = page.getByRole('button', { name: 'Explore relationships' });
     const button = await relationships.boundingBox();
-    const range = await timeline.locator('.gt-range').boundingBox();
     const frame = await timeline.locator('.gt-frame').boundingBox();
     if (hasTouch) assert(button.width >= 44 && button.height >= 44, 'The presentation switch has a 44px touch target');
-    assert(Math.abs(button.y - range.y) <= 1, 'Presentation toggle and date range share one row');
     assert(frame.y - button.y <= 52, 'The plot starts just below the compact header');
+    await assertCalendarToolbar(page);
     assert.equal(await relationships.getAttribute('title'), 'Explore relationships');
     assert.equal(await relationships.textContent(), '', 'The switch is icon only');
     assert(await relationships.locator('svg[aria-hidden="true"]').isVisible());
@@ -282,20 +282,20 @@ async function assertResponsiveLayout(browser, url) {
     }
     await page.evaluate(() => window.scrollTo(0, 0));
     const stage = await page.locator('.graph-stage').boundingBox();
-    const controls = await page.locator('.graph-tools').boundingBox();
-    const graph = await page.locator('#graph').boundingBox();
     if (height >= 390) {
       assert(Math.abs(stage.y + stage.height - height) <= 1, 'Graph frame reaches the viewport bottom');
     } else {
       assert(stage.y + stage.height > height, 'Short landscape scrolls instead of overlapping the plot');
     }
-    assert(controls.y + controls.height <= stage.y + stage.height, 'Controls stay inside the graph frame');
-    assert(graph.y + graph.height <= controls.y, 'Controls stay clear of the scrollable plot and catalogue');
+    await assertCalendarToolbar(page);
     const zoomOut = page.getByRole('button', { name: 'Zoom out', exact: true });
     const zoomIn = page.getByRole('button', { name: 'Zoom in', exact: true });
     await zoomOut.focus();
     await page.keyboard.press('Tab');
     assert(await zoomIn.evaluate((button) => button === document.activeElement), 'Zoom controls retain tab order');
+    const beforeZoom = await view(page);
+    await page.keyboard.press('Enter');
+    assert(!near(await view(page), beforeZoom), 'Keyboard activation zooms the calendar');
     if (width === 360) {
       // An explicit Horizontal choice survives zooming into phone detail levels, which otherwise read vertically.
       for (let step = 0; step < 12 && (await timeline.getAttribute('data-level')) === 'overview'; step++)

@@ -1,3 +1,5 @@
+const assert = require('node:assert/strict');
+
 async function frame(page) {
   await page.evaluate(() => new Promise(requestAnimationFrame));
 }
@@ -26,4 +28,40 @@ async function openCatalogue(page) {
 
 const domainSpan = ([start, end]) => end - start;
 
-module.exports = { frame, timelineIdle, resizeGraph, timelineNode, openCatalogue, domainSpan };
+async function assertCalendarToolbar(page) {
+  const { graph, stage, plot, range, toggle, buttons, lanePickerVisible } = await page
+    .locator('.graph-stage')
+    .evaluate((element) => {
+      const box = (el) => el.getBoundingClientRect().toJSON();
+      const graph = element.querySelector('#graph');
+      const client = box(graph);
+      client.right = client.left + graph.clientWidth;
+      return {
+        graph: client,
+        stage: box(element),
+        plot: box(element.querySelector('.gt-frame')),
+        range: box(element.querySelector('.gt-range')),
+        toggle: box(element.querySelector('.gt-presentation-switch')),
+        buttons: [...element.querySelectorAll('.graph-tools button')].filter((el) => el.offsetHeight).map(box),
+        lanePickerVisible: !element.querySelector('.gt-lane-picker').hidden,
+      };
+    });
+  assert(stage.bottom - graph.bottom <= 1, 'No controls reserve space below the scrollable chart');
+  assert(buttons.length >= 2, 'Calendar zoom is visible');
+  for (const button of buttons) {
+    assert(button.width >= 44 && button.height >= 44, 'Calendar controls have 44px targets');
+    assert(
+      button.left >= range.right && button.right <= graph.right,
+      'Controls fit beside the dates and clear the scrollbar',
+    );
+    assert(button.bottom <= plot.top, 'Controls stay above the plot');
+    assert.equal(button.top, buttons[0].top, 'Controls fit in one row');
+  }
+  assert(range.bottom > buttons[0].top && range.top < buttons[0].bottom, 'Dates share the control row');
+  if (!lanePickerVisible) {
+    assert(Math.abs(buttons[0].top - toggle.top) <= 1, 'Controls share the presentation row');
+    assert(toggle.right <= range.left, 'Controls leave the presentation switch clear');
+  }
+}
+
+module.exports = { frame, timelineIdle, resizeGraph, timelineNode, openCatalogue, domainSpan, assertCalendarToolbar };

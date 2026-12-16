@@ -183,13 +183,23 @@ main {
   inset-block-start: .35rem;
   inset-inline-start: .35rem;
 }
-.graphiti-host .gt-calendar .gt-range {
+.graphiti-host .calendar-toolbar {
   display: flex;
   align-items: center;
+  gap: 6px;
   min-height: 44px;
   margin: 0 0 .35rem;
   padding-inline-start: calc(44px + .5rem);
 }
+.graphiti-host .calendar-toolbar .gt-range { margin: 0; }
+.graphiti-host .calendar-toolbar .graph-tools { flex: none; }
+.graphiti-host .calendar-toolbar .graph-tools button {
+  min-width: 44px; min-height: 44px; padding: 0;
+  color: var(--ct-text); background: var(--ct-surface); border-color: var(--ct-border-control);
+}
+.graphiti-host .calendar-toolbar .graph-tools button:hover { background: var(--ct-hover); }
+.graphiti-host .calendar-toolbar .graph-tools button:focus-visible { outline-offset: -3px; }
+.calendar-toolbar #mobile-pan span { display: none; }
 /* Vertical column choices stay on one scrollable row beside the presentation toggle, keeping the plot in view. */
 .graphiti-host .graphiti-timeline .gt-lane-picker:not([hidden]) {
   flex-wrap: nowrap;
@@ -416,14 +426,15 @@ aside p,aside li {
 .explorer-header {
   position: relative; z-index: 2;
   display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center;
-  gap: 6px; padding: 6px clamp(8px, 2vw, 22px);
+  gap: 6px; padding: 3px clamp(8px, 2vw, 22px);
   background: var(--ct-surface); border-bottom: 1px solid var(--ct-border);
 }
-.explorer-header h1 { margin: 0; }
+.explorer-header h1 { display: flex; margin: 0; }
 .explorer-actions, .graph-tools { display: flex; align-items: center; gap: 5px; }
 .explorer-actions button, .explorer-header .site-menu-trigger, #mobile-close-search {
   display: grid; place-items: center; width: 44px; min-height: 44px; padding: 0;
 }
+.explorer-header :is(.main-branch-brand, .explorer-actions button, .site-menu-trigger):focus-visible { outline-offset: -3px; }
 .explorer-actions button[aria-expanded="true"] { background: var(--ct-hover); border-color: var(--ct-accent); }
 .header-panel {
   position: absolute; inset-block-start: calc(100% + 4px); inset-inline-end: 8px;
@@ -451,8 +462,8 @@ aside p,aside li {
 #period-error { flex-basis: 100%; }
 #period-error:empty { display: none; }
 .graph-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.graph-tools { align-self: flex-end; flex: none; z-index: 1; margin-inline-end: 6px; }
-.graph-tools:has(.zoom:not([hidden])) { margin-block: 6px; }
+.graph-stage > .graph-tools { align-self: flex-end; flex: none; z-index: 1; margin-inline-end: 6px; }
+.graph-stage > .graph-tools:has(.zoom:not([hidden])) { margin-block: 6px; }
 .graph-tools button { min-width: 44px; min-height: 44px; padding: 5px 10px; font: 13px system-ui; white-space: nowrap; }
 .graph-tools .zoom:not([hidden]) { display: flex; gap: 5px; }
 .graph-tools .zoom button { font-size: 17px; }
@@ -470,11 +481,6 @@ body.timeline-layout main { flex: 1; height: auto; grid-template-rows: minmax(0,
 .timeline-layout .graph-stage + .legend { display: none; }
 
 @media (max-width: 1099px) {
-  .explorer-header { padding-block: 4px; }
-  .explorer-actions button, .explorer-header .site-menu-trigger {
-    width: 40px;
-    min-height: 40px;
-  }
   .explorer-actions svg, .explorer-header .site-menu-trigger svg { width: 18px; height: 18px; }
   .graph-tools button { padding-inline: 8px; }
   #mobile-pan:not([hidden]) { display: flex; gap: 5px; }
@@ -482,7 +488,7 @@ body.timeline-layout main { flex: 1; height: auto; grid-template-rows: minmax(0,
   #time-earlier svg { transform: scaleX(-1); }
 
   .timeline-layout .graph-stage { min-height: 218px; }
-  .graph-tools:has(#mobile-pan:not([hidden])) { margin-block: 6px; }
+  .graph-stage > .graph-tools:has(#mobile-pan:not([hidden])) { margin-block: 6px; }
 }
 @media (max-width: 600px) {
   .explorer-header h1 .main-branch-brand { font-size: clamp(17px, 5vw, 23px); gap: 4px; }
@@ -494,6 +500,8 @@ body.timeline-layout main { flex: 1; height: auto; grid-template-rows: minmax(0,
   .explorer-actions { gap: 3px; }
   .explorer-header h1 .main-branch-brand { font-size: 15px; gap: 3px; white-space: nowrap; }
   .explorer-header .main-branch-symbol { width: 22px; flex-basis: 22px; }
+  .graphiti-host .calendar-toolbar { padding-inline-start: 48px; }
+  .calendar-toolbar :is(.graph-tools, .graph-tools .zoom:not([hidden]), #mobile-pan:not([hidden])) { gap: 3px; }
 }
 
 .lineage-lane { fill: var(--ct-text-secondary); font: 12px system-ui, sans-serif; }
