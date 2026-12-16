@@ -80,7 +80,7 @@ Christian Churches uses 1926 as the start of the documented gradual separation
 (1926–1971), not its completion or a single split event. Show these qualifiers
 alongside the date rather than displaying a bare year as an exact event date.
 
-Run `npm run build` then `node --test app/scripts/test-history-presentation.cjs`
+Run `npm run build` then `node --test app/church-history/test-history-presentation.cjs`
 to validate the overlay against the same source records used by the site.
 
 ### Event citation links

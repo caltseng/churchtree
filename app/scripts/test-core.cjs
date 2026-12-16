@@ -10,11 +10,11 @@ const { checkBudget } = require('./ci-budget.cjs');
 
 const repo = path.resolve(__dirname, '../..');
 const suites = [
-  { name: 'mobile', runs: [['app/scripts/test-overview-touch.cjs'], ['app/scripts/test-mobile.cjs']] },
+  { name: 'mobile', runs: [['app/church-history/test-overview-touch.cjs'], ['app/church-history/test-mobile.cjs']] },
   {
     name: 'desktop',
     runs: [
-      ['app/scripts/test-explorer.cjs'],
+      ['app/church-history/test-explorer.cjs'],
       ['app/scripts/test-content-delivery.cjs'],
       ['app/scripts/test-pages-backend.cjs'],
     ],
@@ -25,7 +25,7 @@ const suites = [
     name: 'guards',
     runs: [
       ['app/scripts/test-build-guards.cjs'],
-      ['app/scripts/test-timeline-model.cjs'],
+      ['app/church-history/test-timeline-model.cjs'],
       ['app/scripts/test-public-privacy.cjs'],
     ],
   },

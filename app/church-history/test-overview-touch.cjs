@@ -1,8 +1,8 @@
 const assert = require('node:assert/strict'),
   fs = require('fs'),
   path = require('path');
-const browserTest = require('./browser-test.cjs');
-const { frame } = require('./browser-state.cjs');
+const browserTest = require('../scripts/browser-test.cjs');
+const { frame } = require('../scripts/browser-state.cjs');
 const repo = path.resolve(__dirname, '../..'),
   root = path.resolve(repo, process.env.CHURCHTREE_TEST_ROOT || 'dist'),
   output = path.join(repo, '.tmp/browser-check');

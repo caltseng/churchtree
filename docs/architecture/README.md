@@ -72,7 +72,7 @@ come from Graphiti. The host retains SVG binding, pan/zoom, keyboard activation
 and evidence/drill-down callbacks. The old D3 geometry is used only if the
 same-origin Graphiti module fails to load within four seconds. Invalid model
 data displays an explicit error instead of silently falling back. Run
-`node app/scripts/test-graphiti-comparisons.cjs` for desktop, phone and short
+`npm run test:graphiti-history` and `npm run test:graphiti-us` for desktop, phone and short
 landscape checks and screenshots under `.tmp/browser-check/`.
 
 Timelines, compact lineage and U.S. charts use `app/graphiti/loader.js`
