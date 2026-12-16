@@ -47,6 +47,10 @@ briefings and source data from `/api/v1/<release>/prayer-globe` on the matching
 tagged Go revision. The Go release does not ship the Globe document or its assets,
 and Pages does not ship a fallback dataset.
 
+The service prepares the gzip payload and both representation ETags at startup.
+The browser mounts only the selected briefing, using an in-memory fragment index
+to resolve deep links without rendering the other briefings.
+
 The browser defaults to Christian prayer. Use `?mode=overview` for World overview
 and fragments such as `#nigeria` or `#lagos` for direct links in either mode.
 JavaScript is required for the globe, place list and briefings. Without it,

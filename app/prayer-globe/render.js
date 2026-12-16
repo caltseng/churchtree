@@ -36,6 +36,30 @@
     return `country_context_${profileId}_${measureId}`;
   }
 
+  function populationSourceId(isCity) {
+    return isCity ? 'un-wup-2025-f21' : 'un-wup-2025-f01';
+  }
+
+  function indexFragments(ctx) {
+    const fragments = new Map();
+    for (const [id, profile] of ctx.profiles) {
+      const city = ctx.cities.get(id);
+      const countryMeasures = city ? ctx.profiles.get(city.countryId).measures : [];
+      const claims = [...profile.items, ...profile.measures];
+      const sourceIds = new Set([
+        populationSourceId(Boolean(city)),
+        ...profile.context.sources.map((ref) => ref.sourceId),
+      ]);
+      for (const claim of [...claims, ...countryMeasures]) for (const ref of claim.sources) sourceIds.add(ref.sourceId);
+      for (const suffix of ['title', 'population', 'context-summary', ...Object.keys(SECTION_TITLES)])
+        fragments.set(`${id}-${suffix}`, id);
+      for (const claim of claims) fragments.set(claim.id, id);
+      for (const measure of countryMeasures) fragments.set(countryContextClaimId(id, measure.id), id);
+      for (const sourceId of sourceIds) fragments.set(sourceDetailId(id, sourceId), id);
+    }
+    return fragments;
+  }
+
   function citations(refs, sourceNumbers, profileId, context) {
     if (!refs || !refs.length) return '';
     const links = refs.map(({ sourceId }) => {
@@ -78,7 +102,7 @@
     const city = type === 'country' ? ctx.cities.get(place.cityId) : place;
     const items = profile.items;
     const byCategory = (...categories) => items.filter((item) => categories.includes(item.category));
-    const populationSource = type === 'country' ? 'un-wup-2025-f01' : 'un-wup-2025-f21';
+    const populationSource = populationSourceId(type === 'city');
     const populationText =
       type === 'country'
         ? `${model.formatPeople(place.population2025)} people (mid-2025, UN estimate, national total${country.iso3 === 'CHN' ? ', excluding Hong Kong, Macao and Taiwan' : ''})`
@@ -321,12 +345,6 @@ ${section(
         return `<li class="directory-country"><a href="#${esc(country.id)}" data-place-link="${esc(country.id)}">${esc(country.name)}</a> <a class="city-link" href="#${esc(city.id)}" data-place-link="${esc(city.id)}">${esc(city.name)}</a></li>`;
       })
       .join('');
-    const profiles = data.places.countries
-      .flatMap((country) => [
-        renderProfile(country, 'country', ctx),
-        renderProfile(ctx.cities.get(country.cityId), 'city', ctx),
-      ])
-      .join('\n');
     const selection = data.places.selection;
     const roster = data.places.countries
       .map((c) => {
@@ -340,7 +358,12 @@ ${section(
 <div class="table-scroll"><table><caption>Roster (UN names, mid-2025)</caption><thead><tr><th scope="col">Rank</th><th scope="col">Country</th><th scope="col">Population</th><th scope="col">Largest city</th><th scope="col">Next-largest city</th></tr></thead><tbody>${roster}</tbody></table></div>
 <p>${selection.sources.map((s) => `<a href="${esc(s.url)}">${esc(s.title)}</a>`).join(' · ')}</p></details>
 <details class="prayer-only"><summary>Spiritual statistics: definitions and coverage</summary><p>Christian, Protestant, evangelical, Pentecostal or charismatic, and born-again figures are kept separate and use each publisher’s definition, denominator, geography and year. Survey shares of adults are never applied to whole populations, and national figures are never applied to cities; city pages show them only as country context. “Unavailable” means the figure was researched but not established; it does not mean zero.</p>${coverageTable(data, ctx)}<ul>${coverageNotes}</ul></details>`;
-    return { directory, profiles, methods };
+    return {
+      directory,
+      methods,
+      fragments: indexFragments(ctx),
+      profile: (place, type) => renderProfile(place, type, ctx),
+    };
   }
 
   function renderPage(shell, controlModule) {

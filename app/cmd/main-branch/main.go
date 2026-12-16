@@ -1,6 +1,8 @@
 package main
 
 import (
+	"bytes"
+	"compress/gzip"
 	"crypto/sha256"
 	"encoding/json"
 	"errors"
@@ -29,7 +31,77 @@ type release struct {
 	Edges  map[string]json.RawMessage `json:"edges"`
 	Search []searchEntry              `json:"search"`
 	// PrayerGlobe is the Prayer Globe navigation and geometry bundle, loaded from a sibling file.
-	PrayerGlobe json.RawMessage `json:"-"`
+	PrayerGlobe *globeContent `json:"-"`
+}
+
+type globeContent struct {
+	identity, gzip         []byte
+	identityETag, gzipETag string
+}
+
+func prepareGlobeContent(data []byte) (*globeContent, error) {
+	if !json.Valid(data) {
+		return nil, errors.New("invalid JSON")
+	}
+	var compressed bytes.Buffer
+	writer := gzip.NewWriter(&compressed)
+	if _, err := writer.Write(data); err != nil {
+		return nil, err
+	}
+	if err := writer.Close(); err != nil {
+		return nil, err
+	}
+	encoded := compressed.Bytes()
+	return &globeContent{data, encoded, contentETag(data), contentETag(encoded)}, nil
+}
+
+func globeEncoding(headers []string) string {
+	quality := make(map[string]float64)
+	for _, header := range headers {
+		for _, entry := range strings.Split(header, ",") {
+			coding, parameter, hasParameter := strings.Cut(strings.TrimSpace(entry), ";")
+			coding = strings.ToLower(strings.TrimSpace(coding))
+			if coding != "gzip" && coding != "identity" && coding != "*" {
+				continue
+			}
+			q := 1.0
+			if hasParameter {
+				key, value, _ := strings.Cut(strings.TrimSpace(parameter), "=")
+				var err error
+				q, err = strconv.ParseFloat(strings.TrimSpace(value), 64)
+				if !strings.EqualFold(strings.TrimSpace(key), "q") || err != nil || !(q >= 0 && q <= 1) {
+					continue
+				}
+			}
+			quality[coding] = q
+		}
+	}
+	wildcard, hasWildcard := quality["*"]
+	gzip, hasGzip := quality["gzip"]
+	if !hasGzip {
+		gzip = wildcard
+	}
+	identity, hasIdentity := quality["identity"]
+	if gzip > 0 && (!hasIdentity || gzip >= identity) {
+		return "gzip"
+	}
+	if (hasIdentity && identity > 0) || (!hasIdentity && (!hasWildcard || wildcard > 0)) {
+		return "identity"
+	}
+	return ""
+}
+
+func (g *globeContent) serve(w http.ResponseWriter, r *http.Request) {
+	w.Header().Add("Vary", "Accept-Encoding")
+	switch globeEncoding(r.Header.Values("Accept-Encoding")) {
+	case "gzip":
+		w.Header().Set("Content-Encoding", "gzip")
+		respondJSONVariant(w, r, g.gzip, g.gzipETag)
+	case "identity":
+		respondJSONVariant(w, r, g.identity, g.identityETag)
+	default:
+		http.Error(w, "no acceptable content encoding", http.StatusNotAcceptable)
+	}
 }
 
 func loadRelease(name string) (*release, error) {
@@ -57,7 +129,10 @@ func contentETag(data []byte) string {
 }
 
 func respondJSON(w http.ResponseWriter, r *http.Request, data []byte) {
-	etag := contentETag(data)
+	respondJSONVariant(w, r, data, contentETag(data))
+}
+
+func respondJSONVariant(w http.ResponseWriter, r *http.Request, data []byte, etag string) {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.Header().Set("Cache-Control", "public, max-age=0, must-revalidate")
 	w.Header().Set("ETag", etag)
@@ -186,7 +261,7 @@ func handler(d *release, allowedOrigins map[string]bool) http.HandlerFunc {
 			return
 		}
 		if len(parts) == 2 && parts[1] == "prayer-globe" && d.PrayerGlobe != nil {
-			respondJSON(w, r, d.PrayerGlobe)
+			d.PrayerGlobe.serve(w, r)
 			return
 		}
 		if len(parts) == 3 {
@@ -220,10 +295,10 @@ func main() {
 	if err != nil {
 		log.Fatalf("load prayer globe data: %v", err)
 	}
-	if !json.Valid(globe) {
-		log.Fatal("load prayer globe data: invalid JSON")
+	data.PrayerGlobe, err = prepareGlobeContent(globe)
+	if err != nil {
+		log.Fatalf("prepare prayer globe data: %v", err)
 	}
-	data.PrayerGlobe = globe
 	port := os.Getenv("PORT")
 	if port == "" {
 		port = "8080"
