@@ -30,8 +30,17 @@ for (const file of publishedPages) {
     1,
     route + ' has one site name',
   );
+  // Former one-question catechism pages redirect to their ten-question page.
+  const question = /^(wsc|wlc)\/(\d+)\.html$/.exec(route);
+  const moved = question && Number(question[2]) % 10 !== 1 && Math.floor((question[2] - 1) / 10) * 10 + 1;
   const canonical =
-    route === 'westminster/index.html' ? 'wcf/' : route.endsWith('index.html') ? route.slice(0, -10) : route;
+    route === 'westminster/index.html'
+      ? 'wcf/'
+      : moved
+        ? `${question[1]}/${moved === 1 ? '' : `${moved}.html`}`
+        : route.endsWith('index.html')
+          ? route.slice(0, -10)
+          : route;
   assert.equal((html.match(/<link rel="canonical"/g) || []).length, 1, route + ' has one canonical');
   assert(
     html.includes(`href="https://main-branch.com/${canonical}"`),
