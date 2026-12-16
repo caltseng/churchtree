@@ -52,7 +52,14 @@ async function run() {
       assert.equal(await page.locator('section#reading article').count(), 1);
       assert(await page.locator('.main-branch-symbol').evaluate((img) => img.complete && img.naturalWidth > 0));
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-      await page.getByRole('link', { name: '1–10', exact: true }).click();
+      const browse = page.locator('summary', { hasText: 'Browse question ranges' });
+      const rangeLink = page.getByRole('link', { name: '1–10', exact: true });
+      assert.equal(await rangeLink.isVisible(), false);
+      await browse.focus();
+      await browse.press('Enter');
+      assert(await rangeLink.isVisible());
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      await rangeLink.click();
       assert.equal(new URL(page.url()).hash, '#q-1');
       await page.goto(base + '/' + route + '/' + count + '.html#q-' + count);
       await page.reload();
@@ -77,6 +84,21 @@ async function run() {
     await page.goto(base + '/wlc/109.html#q-109');
     assert(await page.locator('#q-109').isVisible());
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+
+    const jumpPage = await browser.newPage({ viewport: { width: 320, height: 640 } });
+    for (const width of [320, 1170]) {
+      await jumpPage.setViewportSize({ width, height: 640 });
+      await jumpPage.goto(base + '/wsc/');
+      const jump = jumpPage.getByLabel('Question', { exact: true });
+      await jump.waitFor({ state: 'visible' });
+      const form = await jumpPage.locator('[data-reader-jump]').boundingBox();
+      const ranges = await jumpPage.locator('.question-index').boundingBox();
+      assert(ranges.y + ranges.height - form.y <= 100, `Collapsed navigation exceeds 100px at ${width}px`);
+      await jump.fill('42');
+      await jump.press('Enter');
+      await jumpPage.waitForURL('**/wsc/42.html#q-42');
+      assert.equal(await jumpPage.locator(':target').getAttribute('id'), 'q-42');
+    }
   });
 }
 
