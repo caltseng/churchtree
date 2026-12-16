@@ -5,6 +5,7 @@ const root = path.resolve(__dirname, '../..');
 const config = JSON.parse(fs.readFileSync(path.join(root, 'site.config.json'), 'utf8'));
 const { esc } = require('../shared/html-escape.js');
 const shell = require('../scripts/page-shell.cjs');
+const { graphitiDirectory } = require('../scripts/build-graphiti.cjs');
 function page(
   template,
   {
@@ -33,11 +34,12 @@ function page(
     .replace(/\{\{header\}\}\s*<!--HEADER-CONTENT-->([\s\S]*?)<!--HEADER-END-->/, (_, content) =>
       shell.header({ ...headerOptions, content }),
     )
-    .replace(/\{\{(head|header|footer)\}\}/g, (_, key) =>
+    .replace(/\{\{(head|header|footer|graphitiDirectory)\}\}/g, (_, key) =>
       ({
         head: () => shell.head({ title, description, canonical: `https://${config.domain}/${route}`, prefix }),
         header: () => shell.header(headerOptions),
         footer: () => shell.footer({ className: 'home-footer', content: footerContent, prefix, showBrand }),
+        graphitiDirectory: () => graphitiDirectory,
       })[key](),
     );
 }

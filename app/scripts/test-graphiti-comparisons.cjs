@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const fs = require('node:fs');
 const browserTest = require('./browser-test.cjs');
+const { graphitiAsset } = browserTest;
 
 const root = path.resolve(__dirname, '../../dist');
 const output = path.resolve(__dirname, '../../.tmp/browser-check');
@@ -104,8 +105,8 @@ browserTest(root, async ({ browser, base }) => {
   }
 
   const fallback = await browser.newPage();
-  await fallback.route('**/shared/graphiti/lineage.js', (route) => route.abort());
-  await fallback.route('**/shared/graphiti/affiliation-bars.js', (route) => route.abort());
+  await fallback.route(graphitiAsset('lineage.js'), (route) => route.abort());
+  await fallback.route(graphitiAsset('affiliation-bars.js'), (route) => route.abort());
   await fallback.goto(`${base}/church-history/`);
   await fallback.locator('#graph .graphiti-timeline').waitFor();
   await filters(fallback);

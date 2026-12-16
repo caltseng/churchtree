@@ -469,11 +469,10 @@
     return control;
   }
 
-  const scriptURL = document.currentScript.src;
   let loading;
   let loadedLayout;
   function loadLayout() {
-    loading ||= window.loadGraphitiModule(new URL('./graphiti/lineage.js', scriptURL)).then(
+    loading ||= window.loadGraphitiModule('lineage.js').then(
       (module) => (loadedLayout = module.layoutLineage),
       (error) => {
         console.error('Graphiti lineage assets unavailable', error);
