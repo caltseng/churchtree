@@ -108,6 +108,8 @@ short-viewport scrolling from resizing or recentering the stage and controls.
 catalog navigation and wraparound, including browsing after dialog scrolling. It
 also checks that dialog copy is at least 11 pixels on mobile portrait and landscape.
 Scrolling itself does not change the selected recording.
+Set `CHURCHTREE_TEST_CPU_THROTTLING_RATE=4` before running the layout test
+to exercise it with Chromium CPU throttling.
 Video info stays open while browsing, with reserved description space, so
 selection does not collapse the disclosure or move the stage. Reopening Watch
 starts with Video info closed.

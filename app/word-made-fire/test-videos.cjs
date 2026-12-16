@@ -221,6 +221,12 @@ async function layoutTests(browser, base) {
     });
     try {
       const page = await context.newPage();
+      if (process.env.CHURCHTREE_TEST_CPU_THROTTLING_RATE) {
+        const cdp = await context.newCDPSession(page);
+        await cdp.send('Emulation.setCPUThrottlingRate', {
+          rate: Number(process.env.CHURCHTREE_TEST_CPU_THROTTLING_RATE),
+        });
+      }
       const errors = [];
       let failVideo = false;
       let releaseInitialLoad;
@@ -230,7 +236,12 @@ async function layoutTests(browser, base) {
       page.on('pageerror', (error) => errors.push(error.message));
       await page.route('https://storage.googleapis.com/**', async (route) => {
         await initialLoad;
-        await new Promise((resolve) => setTimeout(resolve, 200));
+        // Keep the response pending long enough to sample rendered loading frames.
+        await page.evaluate(async () => {
+          for (let frame = 0; frame < 3; frame++) {
+            await new Promise(requestAnimationFrame);
+          }
+        });
         if (route.request().resourceType() === 'image')
           return route.fulfill({ contentType: 'image/svg+xml', body: poster });
         if (failVideo) return route.abort();
@@ -304,6 +315,18 @@ async function layoutTests(browser, base) {
         }
         console.log(`Video layout ${viewport.width}x${viewport.height} ${label}: max drift ${maximum}px`);
       };
+      const startSettledVideoFrames = async () => {
+        await page.waitForFunction(
+          () =>
+            !document
+              .querySelector('#video-dialog')
+              .getAnimations({ subtree: true })
+              .some((animation) => animation instanceof CSSTransition && animation.playState !== 'finished'),
+          null,
+          { timeout: 5000 },
+        );
+        await page.evaluate(() => window.startVideoFrames());
+      };
       await page.waitForFunction(() => document.querySelector('video').readyState >= 2);
       for (let index = 1; index <= order.length; index++) {
         await page.keyboard.press('ArrowRight');
@@ -313,13 +336,11 @@ async function layoutTests(browser, base) {
       }
       await assertStable('loading + keyboard + wraparound');
       // Establish the intentional hover/focus pose before comparing click transitions.
-      await page.locator('#video-next').click({ position: { x: 10, y: 10 } });
-      await page.mouse.move(0, 0);
-      await page.waitForTimeout(350);
-      await page.locator('#video-next').hover();
-      await page.waitForTimeout(350);
-      await page.evaluate(() => window.startVideoFrames());
-      await page.locator('#video-next').click({ position: { x: 10, y: 10 } });
+      const next = page.locator('#video-next');
+      await next.click({ position: { x: 10, y: 10 } });
+      await page.waitForFunction(() => document.querySelector('video').readyState >= 2);
+      await startSettledVideoFrames();
+      await next.click({ position: { x: 10, y: 10 } });
       await page.waitForFunction(() => document.querySelector('video').readyState >= 2);
       await assertStable('Next click');
       await page.locator('#video-previous').hover();
@@ -327,20 +348,27 @@ async function layoutTests(browser, base) {
       await page.mouse.move(0, 0);
       await page.keyboard.press('ArrowLeft');
       await page.waitForFunction(() => document.querySelector('video').readyState >= 2);
-      await page.waitForTimeout(350);
-      await page.evaluate(() => window.startVideoFrames());
+      await startSettledVideoFrames();
       await page.keyboard.press('Enter');
       await page.waitForFunction(() => document.querySelector('video').readyState >= 2);
       await assertStable('Previous activation');
       // Scrolling is ordinary dialog scrolling, not an additional browsing gesture.
       const position = await page.locator('#video-position').textContent();
       await page.mouse.move(viewport.width / 2, viewport.height / 2);
+      await page.locator('#video-dialog').evaluate((dialog) => {
+        window.videoWheelSettled = false;
+        // A wheel gesture only emits scrollend when the dialog can move.
+        const canScroll = dialog.scrollTop < dialog.scrollHeight - dialog.clientHeight - 1;
+        const markSettled = () => {
+          window.videoWheelSettled = true;
+        };
+        dialog.addEventListener(canScroll ? 'scrollend' : 'wheel', markSettled, { once: true });
+      });
       await page.mouse.wheel(0, 180);
-      await page.waitForTimeout(350);
+      await page.waitForFunction(() => window.videoWheelSettled, null, { timeout: 5000 });
       assert.equal(await page.locator('#video-position').textContent(), position);
       await page.mouse.move(0, 0);
-      await page.waitForTimeout(350);
-      await page.evaluate(() => window.startVideoFrames());
+      await startSettledVideoFrames();
       await page.keyboard.press('ArrowRight');
       await page.waitForFunction(() => document.querySelector('video').readyState >= 2);
       await assertStable('browsing after dialog scroll');
@@ -412,8 +440,7 @@ async function layoutTests(browser, base) {
       await page.locator('video').evaluate((video) => video.play());
       await page.waitForFunction(() => document.querySelector('video').readyState >= 2);
       await page.mouse.move(0, 0);
-      await page.waitForTimeout(350);
-      await page.evaluate(() => window.startVideoFrames());
+      await startSettledVideoFrames();
       await page.keyboard.press('ArrowRight');
       await page.waitForFunction(() => document.querySelector('video').readyState >= 2);
       assert(await page.locator('#video-info').evaluate((info) => info.open), 'Browsing keeps Video info open');
