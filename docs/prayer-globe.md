@@ -202,20 +202,16 @@ Retain the following shared-data and measurement safeguards during refreshes:
 > own work. Never identify converts, house churches or vulnerable believers. Record a
 > precise locator for every citation.
 
-For Christian content, give substantive space to several distinct locally
-grounded priorities: church renewal and discipleship, local leadership and
-formation, Scripture/language/accessibility, meaningful witness and compassionate
-service alongside community needs and strengths. Select from verified evidence,
-not a fixed quota; three or four church items can fit the existing 4–9 item
-schema. Do not fill the church section with ancient history, census definitions
+Use the [shared country prayer research method](https://github.com/caltseng/life-skills/blob/main/.agents/skills/country-prayer-sheet/references/research-method.md)
+for local specificity, including the country-name-swap check. For Prayer Globe,
+three or four church items can fit the existing 4–9 item schema without imposing
+a quota. Do not fill the church section with ancient history, census definitions
 or legal caveats in place of church life. Keep useful measure definitions and
 religious-freedom qualifications in their proper sections.
 
-Apply the **country-name-swap check**: most Christian content should not remain
-interchangeable if another country's name is substituted. Explain actual local
-work, not decorative institution names. Attribute institutional reports without
-generalizing nationally; use `country-context` for national material on city
-pages. Distinguish affiliation, evangelical share and gospel-access classifications.
+Attribute institutional reports without generalizing nationally; use
+`country-context` for national material on city pages. Distinguish affiliation,
+evangelical share and gospel-access classifications.
 Respect local agency, dignity and religious freedom. Do not publish identifying
 underground-church details to make a profile more specific. Public copy stays
 concise and free of internal AI/model/retrieval notes.
