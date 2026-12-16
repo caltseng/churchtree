@@ -31,7 +31,7 @@ For page-by-page entry points, country registration, and adding records, see the
 | Word Made Fire | `/word-made-fire/` | Black-and-orange song catalog, combined Bible-reference/style filters, one shared audio player and Suno source links |
 | Church History | `/church-history/` | Connected branch overview, compact lineage, vertical and horizontal timelines, search, sourced profiles, ancestry and successor navigation |
 | Church in China | `/china-history/` | Sourced chronology, 635-2024; Era navigator, reading chapters, timelines, search and evidence details |
-| U.S. denominations | `/us-denominations/` | U.S. adult affiliation estimates from Pew's 2023-24 Religious Landscape Study; two lenses and sourced detail |
+| U.S. denominations | `/us-denominations/` | Adult affiliation estimates from Pew's 2023-24 Religious Landscape Study; two lenses and sourced detail |
 | The global church | `/global-church/` | Country chooser for the available sourced histories |
 | Church in Cambodia | `/cambodia-history/` | Sourced chronology, 1555-2025; communities, language, displacement, timelines and text fallback |
 | Church in Thailand | `/thailand-history/` | Sourced chronology, 1567-2023; local and cross-border agency, qualified dates and text fallback |
@@ -97,11 +97,9 @@ branch. They are not part of the Main Branch build.
 
 ## Run and test
 
-Use Node.js 24 or newer and Go 1.24 or newer. Go must be available on `PATH` for
-`npm run build:server`, `npm test` and `npm run ci`; `npm test` builds the Go
-server before its test suites run. `npm run build` only builds the site. CI uses
-Node 24 on **Ubuntu 24.04**, pinned because the current Playwright version does
-not support the newer `ubuntu-latest` image.
+Use Node.js 24 or newer, Go 1.24 or newer, and `tar` on `PATH`. From the
+repository root, install the locked dependencies and Chromium, then generate
+both `dist/` and the Go API payload in `.tmp/content/`:
 
 ```sh
 npm ci
@@ -109,20 +107,41 @@ npx playwright install chromium
 npm run build
 ```
 
-In one terminal, run `npm run serve` with `LISTEN_HOST=127.0.0.1` and
-`ALLOWED_ORIGINS=http://127.0.0.1:8000` set. Go serves only the generated
-content API from `.tmp/content/` on port 8080 by default. In another terminal,
-run `node app/scripts/test-server.cjs` and open **http://127.0.0.1:8000/**.
-This local-only helper serves `dist/` and forwards versioned API requests to Go.
-Automated browser tests start both on ephemeral loopback ports. Rebuild after
-editing source files. The build uses `tar` to unpack a vendored Graphiti runtime
-for the timelines, compact lineage, U.S. charts, and prayer globe without
-downloading anything. D3 still loads
-from d3js.org on Church History for its SVG interactions and renderer fallbacks;
+Use the default ports (leave `PORT` unset). In one terminal, start the Go API
+on `127.0.0.1:8080`. In PowerShell:
+
+```powershell
+$env:LISTEN_HOST = '127.0.0.1'
+$env:ALLOWED_ORIGINS = 'http://127.0.0.1:8000'
+npm run serve
+```
+
+In a POSIX shell, use `LISTEN_HOST=127.0.0.1 ALLOWED_ORIGINS=http://127.0.0.1:8000 npm run serve`.
+In a second terminal run `node app/scripts/test-server.cjs`. This loopback-only
+preview serves `dist/` at **http://127.0.0.1:8000/** and forwards `/api/v1/`
+requests to Go. Open the home page there, then check
+`http://127.0.0.1:8000/api/v1/<release>/prayer-globe` for a JSON response, using
+the `release` from `.tmp/content/release.json`. Go does not serve the home page.
+Rebuild after editing source files; restart Go if its generated data changes.
+
+On a Phalanx Windows host with the approved churchtree environment, skip the
+dependency and browser installs and prefix each `npm` or `node` command with
+`& "C:\phalanx-muster\envs\churchtree\checks.ps1"` from this checkout. For
+example, `& "C:\phalanx-muster\envs\churchtree\checks.ps1" npm run build`.
+If the provisioned environment is missing or stale, request a refresh rather
+than using another checkout's dependencies.
+
+The full Pages build unpacks one [vendored Graphiti revision](docs/architecture/README.md#graphiti-rendering)
+with `tar`. The Prayer Globe uses that same pin, not a second archive.
+`node app/prayer-globe/build.cjs` separately generates the
+[globe page and API data](docs/prayer-globe.md#data-delivery); `npm run build`
+already runs it and assembles the preview.
+Cold dependency and browser setup may need network access. At runtime, Church
+History loads D3 from d3js.org for SVG interactions and renderer fallbacks;
 country pages request it only if Graphiti fails, and the home page and readers
 do not need it.
 
-For the same checks used in GitHub Actions:
+For the local check sequence using Chromium:
 
 ```powershell
 $env:PLAYWRIGHT_CHANNEL = 'chromium'
@@ -135,26 +154,32 @@ Run `npm run format` after editing JavaScript (`.js`, `.cjs`, or `.mjs`).
 The formatter targets 120 columns; JavaScript lines must stay within 160 columns
 except data literals. Generated bundles and build output are excluded.
 
-On macOS/Linux, set those environment variables in your shell.
+On macOS/Linux, export those environment variables in your shell.
 `PLAYWRIGHT_MODULE` selects an existing Playwright installation; the local browser
-otherwise defaults to Microsoft Edge.
+defaults to Microsoft Edge when no channel is selected. Automated browser tests
+start their own servers on ephemeral loopback ports.
 
 Full interaction flows run once per shared implementation; other viewports are
 layout smokes. Timing comparisons between different test sets are **unmatched**,
 not speedups.
 
-Word Made Fire player/filter journeys, layout smokes and motion fallbacks run in
-`npm run test:fire`, part of `npm test`; they use local media fixtures.
-`npm run test:fire-real-media` opts into live GCS playback. CI timing limits live
-in [`app/scripts/ci-budget.cjs`](app/scripts/ci-budget.cjs).
-`npm run test:core` reports each suite's duration. It runs the other suites
-concurrently (up to three lanes by default; set `CORE_TEST_LANES` to change it),
-then runs the Word Made Fire suite alone. CI enforces its 30-second budget
-within the unchanged 110-second core budget.
+[`package.json`](package.json) defines `npm run ci` as build, check,
+`test:backend`, then `npm test`. `npm test` builds the Go binary via `pretest`
+and runs core, home, U.S. denominations, countries, and Prayer Globe. Core runs
+its non-Fire suites concurrently (up to three lanes by default; override with
+`CORE_TEST_LANES`), then runs only Word Made Fire tracking and the default
+fixture-based browser suite serially. Neither `test:fire` nor `test:fire-layout`
+is part of `npm test`. `test:fire` adds layout checks to tracking and the default
+browser suite; `test:fire-motion` is separate, and `test:fire-real-media` opts
+into live GCS playback.
 
-`npm run ci` builds the artifact, checks syntax, validates data and asset
-references, and runs the browser suites. See [user scenarios](docs/user-scenarios.md)
-for manual steps, expected behavior and automated coverage.
+The [Pages workflow](.github/workflows/site.yml) uses Node 24 on Ubuntu 24.04
+and builds with `CHURCHTREE_DEPLOY=true`. In addition to the local CI coverage,
+it runs the CI-budget unit tests, Graphiti chart and timeline-comparison checks,
+backend-context build-input and routing tests, Fire motion, Fire layout, and
+standalone checks. It runs the suites as separate steps rather than calling
+`npm run ci`. See [`ci-budget.cjs`](app/scripts/ci-budget.cjs) for timing limits
+and [user scenarios](docs/user-scenarios.md) for manual checks.
 
 `npm run check` runs `app/scripts/check-doc-links.cjs` after the build. It fails on
 missing local Markdown link targets and on missing `#anchors` in the same or another
