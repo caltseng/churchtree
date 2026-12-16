@@ -28,10 +28,14 @@ export function renderComparisonBars({ container, data, state }) {
     axisLabel: (value) => `${value}%`,
     textOnly: state.format === 'list',
   });
+  host.querySelector('thead tr').deleteCell(-1);
   for (const row of host.querySelectorAll('[data-bar-id]')) {
     row.dataset[demographic ? 'demographic' : 'attendance'] = row.dataset.barId;
     const record = population.records.find((record) => record.id === row.dataset.barId);
     if (record.status) row.dataset.status = record.status;
+    const details = row.querySelector('.gb-details');
+    row.querySelector('.gb-value').append(...details.childNodes);
+    details.remove();
   }
   table.replaceWith(host);
   return control;

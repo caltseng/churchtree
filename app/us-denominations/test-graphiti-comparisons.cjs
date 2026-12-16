@@ -14,14 +14,19 @@ async function bars(page, records, kind) {
   assert.equal(await page.locator('#interactive-view .bar-track').count(), 0, 'No native bars on the default path');
   assert.deepEqual(await chart.locator('.gb-axis span').allTextContents(), ['0%', '100%']);
   assert.equal(await chart.locator('caption').count(), 1);
+  assert.equal(await chart.locator('thead th').count(), 2, 'The chart leaves no empty source column');
   assert.equal(await chart.locator('tbody th[scope="row"]').count(), records.length);
   assert.equal(await chart.locator('tbody details').count(), 0);
   for (const record of records) {
     const row = chart.locator(`[data-${kind}="${record.id}"]`);
     assert.equal(await row.locator('.gb-display').textContent(), record.valueText);
+    assert.equal(await row.locator('td').count(), 1);
     if (record.barValue === null) {
       assert.equal(await row.locator('.gb-track').count(), 0, 'Unplotted estimates are not zero-length bars');
-      assert.match(await row.textContent(), /threshold|withheld|suppressed|unavailable|no numeric bar/i);
+      assert.match(
+        await row.locator('.gb-value').textContent(),
+        /threshold|withheld|suppressed|unavailable|no numeric bar/i,
+      );
     } else {
       const ratio = await row
         .locator('.gb-track')
