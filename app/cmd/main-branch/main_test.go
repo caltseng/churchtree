@@ -160,6 +160,19 @@ func TestPrayerGlobeHTTP(t *testing.T) {
 		plain.Header().Get("Content-Encoding") != "" {
 		t.Fatalf("gzip rejected: %d %#v %q", plain.Code, plain.Header(), plain.Body.String())
 	}
+	if plain := encodedRequest(http.MethodGet, "*;q=0, identity;q=1", ""); plain.Code != http.StatusOK ||
+		plain.Body.String() != fixture {
+		t.Fatalf("identity overrides wildcard: %d %q", plain.Code, plain.Body.String())
+	}
+	for _, encodings := range []string{"br, gzip;q=0, identity;q=0", "*;q=0"} {
+		for _, method := range []string{http.MethodGet, http.MethodHead} {
+			rejected := encodedRequest(method, encodings, identityETag)
+			if rejected.Code != http.StatusNotAcceptable || rejected.Header().Get("ETag") != "" ||
+				!strings.Contains(strings.Join(rejected.Header().Values("Vary"), ","), "Accept-Encoding") {
+				t.Fatalf("%s %q: %d %#v", method, encodings, rejected.Code, rejected.Header())
+			}
+		}
+	}
 	stale := httptest.NewRecorder()
 	h.ServeHTTP(stale, httptest.NewRequest(http.MethodGet, "/api/v1/old/prayer-globe", nil))
 	if stale.Code != http.StatusConflict {

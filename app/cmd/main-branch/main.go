@@ -55,38 +55,53 @@ func prepareGlobeContent(data []byte) (*globeContent, error) {
 	return &globeContent{data, encoded, contentETag(data), contentETag(encoded)}, nil
 }
 
-func acceptsGzip(headers []string) bool {
-	wildcard := false
+func globeEncoding(headers []string) string {
+	quality := make(map[string]float64)
 	for _, header := range headers {
 		for _, entry := range strings.Split(header, ",") {
-			coding, parameter, _ := strings.Cut(strings.TrimSpace(entry), ";")
+			coding, parameter, hasParameter := strings.Cut(strings.TrimSpace(entry), ";")
 			coding = strings.ToLower(strings.TrimSpace(coding))
-			if coding != "gzip" && coding != "*" {
+			if coding != "gzip" && coding != "identity" && coding != "*" {
 				continue
 			}
-			allowed := true
-			if parameter != "" {
+			q := 1.0
+			if hasParameter {
 				key, value, _ := strings.Cut(strings.TrimSpace(parameter), "=")
-				q, err := strconv.ParseFloat(strings.TrimSpace(value), 64)
-				allowed = strings.EqualFold(strings.TrimSpace(key), "q") && err == nil && q > 0 && q <= 1
+				var err error
+				q, err = strconv.ParseFloat(strings.TrimSpace(value), 64)
+				if !strings.EqualFold(strings.TrimSpace(key), "q") || err != nil || !(q >= 0 && q <= 1) {
+					continue
+				}
 			}
-			if coding == "gzip" {
-				return allowed
-			}
-			wildcard = allowed
+			quality[coding] = q
 		}
 	}
-	return wildcard
+	wildcard, hasWildcard := quality["*"]
+	gzip, hasGzip := quality["gzip"]
+	if !hasGzip {
+		gzip = wildcard
+	}
+	identity, hasIdentity := quality["identity"]
+	if gzip > 0 && (!hasIdentity || gzip >= identity) {
+		return "gzip"
+	}
+	if (hasIdentity && identity > 0) || (!hasIdentity && (!hasWildcard || wildcard > 0)) {
+		return "identity"
+	}
+	return ""
 }
 
 func (g *globeContent) serve(w http.ResponseWriter, r *http.Request) {
 	w.Header().Add("Vary", "Accept-Encoding")
-	if acceptsGzip(r.Header.Values("Accept-Encoding")) {
+	switch globeEncoding(r.Header.Values("Accept-Encoding")) {
+	case "gzip":
 		w.Header().Set("Content-Encoding", "gzip")
 		respondJSONVariant(w, r, g.gzip, g.gzipETag)
-		return
+	case "identity":
+		respondJSONVariant(w, r, g.identity, g.identityETag)
+	default:
+		http.Error(w, "no acceptable content encoding", http.StatusNotAcceptable)
 	}
-	respondJSONVariant(w, r, g.identity, g.identityETag)
 }
 
 func loadRelease(name string) (*release, error) {
