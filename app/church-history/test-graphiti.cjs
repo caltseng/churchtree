@@ -718,8 +718,8 @@ async function assertDefaultCalendars(browser, base) {
             const title = host.locator('.gt-labels .gt-lane-title').last();
             assert.equal(
               await title.evaluate((heading) => getComputedStyle(heading).writingMode),
-              'vertical-rl',
-              `${route} preserves its compact vertical lane titles`,
+              'horizontal-tb',
+              `${route} keeps its vertical lane titles upright`,
             );
           }
           if (orientation === 'horizontal')

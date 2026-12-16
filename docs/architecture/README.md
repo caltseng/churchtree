@@ -88,9 +88,9 @@ Church History and the China, Cambodia and Thailand timelines use the shared
 Graphiti adapter `app/shared/graphiti-timeline.mjs`, loaded by
 `app/shared/timeline-renderer.js`. They show calendar ticks on a pinned axis,
 titled lanes (tradition families or country lanes) and compact density; the host
-toolbars own zoom, pan, fit and orientation. Church History keeps text upright
-in both orientations. Its vertical lane headings wrap only between words.
-The country timelines retain their compact, rotated labels in vertical mode.
+toolbars own zoom, pan, fit and orientation. Lane headings and event labels stay
+upright in both orientations. Church History's vertical lane headings wrap only
+between words.
 The adapter maps year precision to Graphiti's calendar, keeps known, ongoing and
 unknown endings distinct, and carries actual node and relationship IDs into the
 existing detail panels. Search, evidence rows and explicitly selected reading
