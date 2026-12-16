@@ -1,10 +1,12 @@
 # RFC: Time-aware relationship timeline library
 
-**Status:** Proposed requirements, not an approved implementation plan.
+**Status:** Historical RFC, not the shipped contract or an approved implementation plan.
 **Case-study revision:** `63801cfa1944071b280a14553accefe76ab230ca`.
 This document authorizes neither a library implementation nor replacement of Main
 Branch's renderer. P0 means proposed MVP requirement; P1 means follow-on.
 Architecture, defaults and unresolved choices below are recommendations.
+See the [current product scope](product-spec.md#church-history-and-country-timelines)
+and [renderer contract](../architecture/README.md#graphiti-rendering) for what shipped.
 
 ## Proposition and boundaries
 
@@ -22,8 +24,8 @@ historical truth or causation.
 
 ## Observed needs and evidence
 
-These are source observations, not claims that the proposed contract already
-exists or that this review independently exercised every browser scenario.
+These are source observations from the case-study revision, not claims that the
+proposed contract shipped or that this review independently exercised every browser scenario.
 Paths below are relative to this document.
 
 | Evidence | Current behavior or constraint |

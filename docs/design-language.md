@@ -19,6 +19,22 @@ Interface palettes are Parchment (default), Slate and Ink. Choose one under
   same meaning in every palette.
 - Before renaming or removing a role, check the explorer and reader consumers.
 
+## Graph rendering
+
+The site shell and Compact lineage SVG use the shared `--ct-*` roles. The Graphiti
+calendar adapter maps Parchment and Slate to Graphiti's light palette and Ink to
+dark; this is a light/dark mapping, not a separate Graphiti palette for each site
+theme. Calendar zoom transitions preserve the time anchors and use a crossfade
+instead of moving elements when reduced motion is requested.
+
+The Prayer Globe maps host palette roles for ocean, base land, covered land,
+selected land, outlines and city markers to Graphiti's canvas tokens in
+[`globe.css`](../app/prayer-globe/globe.css), with shared surface/text tokens for
+labels. Coverage and selection use the same roles for every country; color is
+not a per-country identity, a data scale or a substitute for the place list and
+labels. The [Globe guide](prayer-globe.md#controls-and-links) describes the
+renderer and host responsibilities.
+
 ## Type and spacing
 
 Georgia/Times for historical content and headings; system UI for controls,
