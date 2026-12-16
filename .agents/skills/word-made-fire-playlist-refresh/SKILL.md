@@ -90,9 +90,11 @@ or overwrite another session's edits during reconciliation.
 ## 3. Owner export
 
 Check the owner's existing normal browser profile through ordinary UI before
-asking them to export manually. A signed-out isolated browser canvas does not
-mean their normal Edge profile is signed out. On the exact song page, look for
-**Edit song details** and **More options → Download → MP3 → Unlock & Download**.
+asking them to export manually. A signed-out isolated agent browser (such as
+the Copilot app canvas) does not mean their normal Edge profile is signed out;
+without an isolated browser, use the normal profile directly. On the exact song
+page, look for **Edit song details** and **More options → Download → MP3 →
+Unlock & Download**.
 Never read cookies, tokens, private authentication stores or hidden APIs.
 
 Verify the intended format and enabled action before downloading. Suno's format
@@ -101,10 +103,11 @@ clicking MP3 again can deselect it and disable **Unlock & Download**. Invoke the
 download once, then reconcile the actual completed Downloads file before any
 retry. Keep Suno's default filename `<Title>.mp3` and preserve the original.
 
-Only if normal owner UI access remains unavailable, ask the owner (a Needs-you
-question under Phalanx) for the export or a signed-in browser. The in-app browser
-cannot hand off Windows Hello passkeys; offer **Try another way** (phone prompt
-or password) or a normal-browser download. Do other work while waiting.
+Only if normal owner UI access remains unavailable, ask the owner through the
+runtime's normal question channel (Needs-you under Phalanx) for the export or a
+signed-in browser. An isolated agent browser cannot hand off Windows Hello
+passkeys; offer **Try another way** (phone prompt or password) or a
+normal-browser download. Do other work while waiting.
 
 ## 4. Prepare tagged delivery copies
 
