@@ -14,16 +14,19 @@ async function bars(page, records, kind) {
   assert.equal(await page.locator('#interactive-view .bar-track').count(), 0, 'No native bars on the default path');
   assert.deepEqual(await chart.locator('.gb-axis span').allTextContents(), ['0%', '100%']);
   assert.equal(await chart.locator('caption').count(), 1);
+  assert.equal(await chart.locator('thead th').count(), 2, 'The chart leaves no empty source column');
   assert.equal(await chart.locator('tbody th[scope="row"]').count(), records.length);
+  assert.equal(await chart.locator('tbody details').count(), 0);
   for (const record of records) {
     const row = chart.locator(`[data-${kind}="${record.id}"]`);
     assert.equal(await row.locator('.gb-display').textContent(), record.valueText);
-    const source = row.locator('.row-source');
-    assert.equal(await source.count(), 1);
-    assert(await source.locator('a').count(), 'Every row retains its direct citation');
+    assert.equal(await row.locator('td').count(), 1);
     if (record.barValue === null) {
       assert.equal(await row.locator('.gb-track').count(), 0, 'Unplotted estimates are not zero-length bars');
-      assert.match(await row.textContent(), /threshold|withheld|suppressed|unavailable|no numeric bar/i);
+      assert.match(
+        await row.locator('.gb-value').textContent(),
+        /threshold|withheld|suppressed|unavailable|no numeric bar/i,
+      );
     } else {
       const ratio = await row
         .locator('.gb-track')
@@ -46,13 +49,13 @@ browserTest(root, async ({ browser, base }) => {
     await page.goto(`${base}/us-denominations/?view=attendance`);
     const attendance = await page.evaluate(() => US_AFFILIATION_DATA.attendance.records);
     await bars(page, attendance, 'attendance');
-    await page.locator('#interactive-view .row-source summary').first().press('Enter');
-    assert(await page.locator('#interactive-view .row-source[open] a').first().isVisible());
+    await page.locator('#interactive-view .info-detail summary').press('Enter');
+    assert(await page.locator('#interactive-view .info-detail[open] a').first().isVisible());
     await page.screenshot({ path: path.join(output, `graphiti-attendance-${viewport.width}.png`), fullPage: true });
     await page.click('#list-toggle');
     assert.equal(await page.locator('#interactive-view .gb-track, #interactive-view .bar-track').count(), 0);
     assert.equal(await page.locator('#interactive-view tbody tr').count(), attendance.length);
-    assert.equal(await page.locator('#interactive-view .row-source[open]').count(), 1);
+    assert.equal(await page.locator('#interactive-view .info-detail[open]').count(), 1);
     const populations = await page.evaluate(() => US_AFFILIATION_DATA.demographics.populations);
     for (const population of populations) {
       await page.goto(
@@ -76,6 +79,7 @@ browserTest(root, async ({ browser, base }) => {
       0,
     );
     assert(await unavailable.locator('#interactive-view tbody tr').first().isVisible());
+    assert(await unavailable.locator('#interactive-view .source-line a').first().isVisible());
     assert(await unavailable.getByRole('button', { name: 'Retry', exact: true }).isVisible());
     await unavailable.close();
   }

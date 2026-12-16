@@ -81,6 +81,7 @@ button[aria-pressed="true"] { background: var(--ct-accent); color: var(--ct-on-a
 .attendance-table tbody th { font-weight: normal; }
 .attendance-table .row-source { font-weight: normal; }
 #interactive-view .graphiti-bars {
+  --comparison-label-width: 40%;
   --gb-ink: var(--ct-text);
   --gb-paper: var(--ct-surface);
   --gb-mark: var(--ct-accent);
@@ -88,6 +89,9 @@ button[aria-pressed="true"] { background: var(--ct-accent); color: var(--ct-on-a
   border: 0;
   padding: 0;
 }
+#interactive-view .graphiti-bars th:first-child { width: var(--comparison-label-width); }
+#interactive-view .graphiti-bars thead th:nth-child(2) { width: auto; }
+#interactive-view .graphiti-bars .gb-axis { margin-left: var(--comparison-label-width); width: calc(100% - var(--comparison-label-width)); }
 summary { min-height: 44px; padding: .6rem .25rem; overflow-wrap: anywhere; }
 .row-source { font-size: .9rem; }
 .row-source p, .source-context, .panel-source, .credit, .coverage, .precision-note { overflow-wrap: anywhere; }

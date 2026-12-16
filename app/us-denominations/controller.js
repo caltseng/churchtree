@@ -68,20 +68,18 @@
       return;
     }
     const key = view.query({ ...state, format: 'chart' });
-    const saved = chartViews.get(key) || { scale: 1, left: 0, top: 0, sources: [] };
+    const saved = chartViews.get(key) || { scale: 1, left: 0, top: 0, infoOpen: false };
+    const info = container.querySelector('.info-detail');
+    info.open = saved.infoOpen;
     if (chart.classList.contains('pie-chart')) {
-      // The pie drills in by navigation, so it has no pan/zoom viewport; remember open source notes only.
-      const sources = [...container.querySelectorAll('.info-detail'), ...chart.querySelectorAll('.row-source')];
-      sources.forEach((source, index) => (source.open = saved.sources.includes(index)));
-      saveChart = () =>
-        chartViews.set(key, { ...saved, sources: sources.flatMap((source, index) => (source.open ? [index] : [])) });
+      saveChart = () => chartViews.set(key, { ...saved, infoOpen: info.open });
       const host = chart.querySelector('.affiliation-graphiti');
       if (host)
         mountChart(
           pieRenderer,
           host,
           ({ renderAffiliationPie }) => mountPie(renderAffiliationPie, chart, host),
-          'The affiliation chart could not load or render. Published values and sources remain in the list.',
+          'The affiliation chart could not load or render. Published values remain in the list; sources are below.',
         );
       return;
     }
@@ -95,7 +93,7 @@
           barsControl = renderComparisonBars({ container: chart, data, state });
           host.remove();
         },
-        'The comparison chart could not load or render. Published values and sources remain in the table.',
+        'The comparison chart could not load or render. Published values remain in the table; sources are below.',
       );
     }
     const shell = document.createElement('div');
@@ -119,8 +117,6 @@
     let suppressClickUntil = 0;
     const output = shell.querySelector('output');
     const buttons = shell.querySelectorAll('[data-zoom]');
-    const sources = [...chart.querySelectorAll('.row-source'), ...container.querySelectorAll('.info-detail')];
-    sources.forEach((source, index) => (source.open = saved.sources.includes(index)));
     function paint() {
       chart.style.zoom = list ? '' : String(scale);
       chart.style.width = list ? '' : viewport.clientWidth + 'px';
@@ -185,7 +181,7 @@
         : { ...points[0], distance: 0 };
     }
     viewport.addEventListener('pointerdown', (event) => {
-      if (list || event.button !== 0 || (event.pointerType === 'mouse' && event.target.closest('.row-source'))) return;
+      if (list || event.button !== 0) return;
       pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
       if (pointers.size === 1) moved = false;
       if (pointers.size > 1) moved = true;
@@ -237,7 +233,7 @@
         scale,
         left: list ? saved.left : viewport.scrollLeft,
         top: list ? saved.top : viewport.scrollTop,
-        sources: sources.flatMap((source, index) => (source.open ? [index] : [])),
+        infoOpen: info.open,
       });
   }
 
