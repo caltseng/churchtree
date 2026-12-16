@@ -1,10 +1,8 @@
 # Research-to-timeline handoff
 
-**Research remediation; existing public selection unchanged.** Current main
-already implements `/china-history/`; the earlier handoff's future-only claim
-was stale. The expanded packet stays under `research/countries/china/`, outside
-`history/denominations/sets/` and public allowlists. This work neither redesigns the renderer
-nor automatically imports the additional research.
+The public timeline is available at `/china-history/`. The research packet stays
+under `research/countries/china/`, outside `history/denominations/sets/` and
+public allowlists.
 Use [country-church-history](../../../.agents/skills/country-church-history/SKILL.md)
 and its [audit companion](../../../.agents/skills/country-church-history-audit/SKILL.md).
 
@@ -38,10 +36,9 @@ reason: H11 is supporting context outside the roster; H19 has source/date
 qualification; H50 is a measurement comparison, not a dated milestone.
 The exact remaining reasons are in that object, not inferred from absence.
 
-The [shared builder](../../../app/country-history/build.cjs) emits
-[public-data.js](../../../china-history/public-data.js) and
-[HTML articles](../../../china-history/index.html) with the same stable public
-slugs but strips research crosswalk fields and held records.
+The [shared builder](../../../app/country-history/build.cjs) generates
+`public-data.js` and HTML articles for `/china-history/` with matching stable
+public slugs, omitting research crosswalk fields and held records.
 The [shared controller](../../../app/country-history/controller.js) searches title,
 summary, caveat and aliases, and filters lane/date; it does not search the
 research packet or add historical figures from citation metadata.
@@ -125,12 +122,3 @@ A national all-roots trunk would contradict the reviewed evidence.
    set or duplicate route. Build the release, check source resolution,
    run relevant model/data/site/browser checks in the prescribed environment,
    and inspect both timeline orientations, mobile/desktop and keyboard profiles.
-
-## This stage's isolation boundary
-
-The only intended repository changes are this research packet, the reusable
-skill, and a contributor-facing README link. `site.config.json`, `history/`,
-public assets, explorer implementation, generators and generated pages remain
-unchanged. The site build should contain none of this research text or the
-skill, and no new China set. PR checks can prove that staging boundary, not the
-truth or completeness of a historical interpretation.
