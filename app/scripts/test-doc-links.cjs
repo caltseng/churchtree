@@ -26,6 +26,7 @@ const guide = [
   '-----',
   '## `npm run ci` & [Pages](https://example.com)!',
   '<a id="custom-target"></a>',
+  '<a name="legacy-target"></a> <div id="div-target"></div> <div name="div-name"></div> <abbr name="abbr-name">x</abbr>',
   '```md',
   '# Inside a fence',
   '```',
@@ -34,13 +35,25 @@ const guide = [
 test('anchors follow GitHub slugs, duplicate suffixes and explicit IDs', () => {
   assert.deepEqual(
     [...anchors(guide)].sort(),
-    ['custom-target', 'guide', 'notes', 'notes-1', 'notes-2', 'npm-run-ci--pages'].sort(),
+    [
+      'custom-target',
+      'div-target',
+      'guide',
+      'legacy-target',
+      'notes',
+      'notes-1',
+      'notes-2',
+      'npm-run-ci--pages',
+    ].sort(),
   );
 });
 
 test('same- and cross-document anchors are validated', () => {
   const base = fixture({
-    'docs/guide.md': guide + '\n[ok](#notes-2) [bad](#notes-3) [id](#custom-target) [fenced](#inside-a-fence)',
+    'docs/guide.md':
+      guide +
+      '\n[ok](#notes-2) [bad](#notes-3) [id](#custom-target) [fenced](#inside-a-fence) ' +
+      '[name](#legacy-target) [div-name](#div-name)',
     'docs/other.md':
       '[ok](guide.md#npm-run-ci--pages) [root](/docs/guide.md#notes-1) [bad](guide.md#missing) ' +
       '[top](guide.md#) [script](run.cjs#L2) [web](https://example.com/#x)',
@@ -50,9 +63,10 @@ test('same- and cross-document anchors are validated', () => {
   assert.deepEqual(result.errors, [
     'docs/guide.md: #notes-3 (missing anchor #notes-3)',
     'docs/guide.md: #inside-a-fence (missing anchor #inside-a-fence)',
+    'docs/guide.md: #div-name (missing anchor #div-name)',
     'docs/other.md: guide.md#missing (missing anchor #missing)',
   ]);
-  assert.equal(result.anchors, 7);
+  assert.equal(result.anchors, 9);
   assert.deepEqual(result.untested, ['docs/other.md: run.cjs#L2']);
   assert.equal(result.external.length, 2);
 });
