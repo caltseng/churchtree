@@ -51,7 +51,6 @@
     return edge.year ?? 'Date unknown';
   }
   const isActive = (n) => !n.aggregate && n.current_status === 'active';
-  const graphStage = document.querySelector('.graph-stage');
   const graph = $('graph');
   const graphSize = () => graph.clientWidth + 'x' + graph.clientHeight;
   let resizeTimer, previousSize;
@@ -440,7 +439,7 @@
     window.CHURCHTREE_GRAPH = null;
     graphViewKey = nextGraphKey;
     document.body.classList.toggle('major-overview', layout === 'lineage' && level === 0);
-    graphStage.classList.toggle('lineage-stage', layout === 'lineage');
+    document.body.classList.toggle('timeline-layout', layout !== 'lineage');
     $('mobile-range-toggle').hidden = layout === 'lineage';
     $('reset').hidden = false;
     $('level').hidden = false;
