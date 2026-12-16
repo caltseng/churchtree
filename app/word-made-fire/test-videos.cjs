@@ -205,7 +205,10 @@ async function layoutTests(browser, base) {
   ];
   for (const viewport of [
     { width: 1280, height: 850 },
+    { width: 768, height: 800 },
     { width: 390, height: 844 },
+    { width: 375, height: 844 },
+    { width: 360, height: 844 },
     { width: 320, height: 568 },
     { width: 844, height: 390 },
     { width: 667, height: 375 },
@@ -252,6 +255,10 @@ async function layoutTests(browser, base) {
             selectors
               .map((selector) => {
                 const element = document.querySelector(selector);
+                // Neighbor buttons are measured separately; ignore intentional poster hover transforms.
+                if (element instanceof HTMLImageElement) {
+                  return [selector, [element.offsetLeft, element.offsetTop, element.offsetWidth, element.offsetHeight]];
+                }
                 const rect = element.getBoundingClientRect();
                 return [selector, [rect.x, rect.y, rect.width, rect.height]];
               })
@@ -373,6 +380,19 @@ async function layoutTests(browser, base) {
         'Neither flanking preview overlaps transport controls in short viewports',
       );
       await page.locator('#video-info summary').click();
+      if (viewport.width === 390 || viewport.width === 844) {
+        const undersizedCopy = await page.locator('#video-dialog').evaluate((dialog) =>
+          [...dialog.querySelectorAll('*')].flatMap((element) => {
+            const fontSize = parseFloat(getComputedStyle(element).fontSize);
+            return fontSize < 11 && element.checkVisibility({ visibilityProperty: true })
+              ? [...element.childNodes]
+                  .filter((node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim())
+                  .map((node) => `${fontSize}px: ${node.textContent.trim()}`)
+              : [];
+          }),
+        );
+        assert.deepEqual(undersizedCopy, [], `Readable dialog copy at ${viewport.width}x${viewport.height}`);
+      }
       const description = await page.locator('#video-notes').textContent();
       assert(videos.some((video) => video.description === description));
       assert.match(await page.locator('#video-info').innerText(), /Suno AI/);
@@ -583,7 +603,10 @@ async function testVideos(browser, base) {
         const bounds = await control.boundingBox();
         assert(bounds.width >= 44 && bounds.height >= 44);
         assert(bounds.x >= 0 && bounds.x + bounds.width <= viewport.width);
-        assert(bounds.y >= 0 && bounds.y + bounds.height <= viewport.height);
+        assert(
+          bounds.y >= 0 && bounds.y + bounds.height <= viewport.height,
+          `Navigation bounds ${bounds.y} to ${bounds.y + bounds.height} exceed ${viewport.width}x${viewport.height}`,
+        );
       }
       assert.match(await dialog.innerText(), /2-second preview/);
       assert.equal(await page.locator('#video-credit').textContent(), 'Synthetic local playback fixture.');

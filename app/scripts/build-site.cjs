@@ -71,21 +71,24 @@ for (const { id, confidence } of data.edges) {
   presentation.events = data.events
     .filter((event) => Number.isInteger(event.year))
     .map((event) => {
-      const credits = [
+      const cited = [
         ...new Set(
           (event.citations || []).map((id) => {
             const source = sources.get(citations.get(id)?.source_id);
             if (!source) throw new Error(`Event ${event.id} cites missing evidence ${id}`);
-            return source.url ? `${source.title} (${source.url})` : source.title;
+            return source;
           }),
         ),
       ];
-      if (!credits.length) throw new Error(`Event ${event.id} has no source`);
+      if (!cited.length) throw new Error(`Event ${event.id} has no source`);
+      if (!/^https?:\/\//.test(cited[0].url || ''))
+        throw new Error(`Event ${event.id} first source needs an HTTP(S) URL`);
       return {
         id: event.id,
         label: eventLabels[event.id] || event.name,
         year: event.year,
-        source: credits.join('; '),
+        source: cited.map(({ title, url }) => (url ? `${title} (${url})` : title)).join('; '),
+        sources: cited.map(({ title, url }) => (url ? { title, url } : { title })),
         nodeIds: [
           ...new Set([
             ...(event.related_node_ids || []),

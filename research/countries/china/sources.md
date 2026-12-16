@@ -556,7 +556,10 @@ diary claim inferred from a finding aid. Do not reuse the portrait.
 
 **Cynthia Oh, edited by Angela Teo, "Giving the Very Best Version of the Bible
 to China," United Bible Societies China Partnership**, 2019-01-15.
-[Institutional history](https://ubscp.org/giving-the-very-best-version-of-the-bible-to-china/).
+[Institutional history](https://ubscp.org/giving-the-very-best-version-of-the-bible-to-china/)
+([archived 2026-02-17](https://web.archive.org/web/20260217110306/https://ubscp.org/giving-the-very-best-version-of-the-bible-to-china/)).
+On 2026-12-16 the live page served the full article with an HTTP 500 status;
+the archive has the same locators below.
 Locators: opening substantive paragraph ("Published on 22 April 1919");
 "Why and How the CUV Came About" (1890 conference, Chinese contributors and
 1907 decision); "Role of the Bible Societies"; references to Jost Oliver
@@ -820,7 +823,10 @@ Original paraphrase/link, no reproduced address.
 
 **UBS China Partnership, "Miao Bible - 106 Years of Waiting," 2009-10-01**,
 page byline Cynthia Oh, text credited Yeo Tan Tan,
-[article](https://ubscp.org/miaobible/).
+[article](https://ubscp.org/miaobible/)
+([archived 2026-01-14](https://web.archive.org/web/20260114210409/https://ubscp.org/miaobible/)).
+On 2026-12-16 the live page served the full article with an HTTP 500 status;
+the archive has the same locators below.
 Full article read; locators: "The History" (1917 NT, 1988 Ruth trial,
 1990 local OT team); "Support" (1992 institutional assistance and Chinese/
 original-language checking); opening/full-Bible publication (2009).

@@ -41,6 +41,19 @@ historical records. It follows the [Graphiti timeline design contract](https://g
 The site build publishes it with the compact graph. Original records and
 citations still come from the matching content service when opened.
 
+Three layers are distinct. The structured editorial records (`events.json`,
+`sources.json`, `citations.json`) stay structured: each event lists citation
+IDs, each citation names a `source_id`, and each source has separate `title`
+and `url` fields. The build derives presentation rows from them; for events
+it [keeps every cited source](../../app/scripts/build-site.cjs#L64-L101) both as
+one `source` string, `Title (URL); Title (URL)`, and as `sources` records
+`{ title, url }`, publishing `{ id, label, year, source, sources, nodeIds }`.
+The explorer then
+[maps each row](../../app/church-history/explorer.js#L624-L630) to Graphiti's
+[`TimelineEvent`](https://github.com/caltseng/graphiti/blob/e64839ef0afaf7fc43fda28349892bf72bff9297/src/timeline-presentation.ts#L36)
+`{ id, label, placement, source, sourceLink }` at the pinned revision. The table names
+that Graphiti contract; it is not a field list for the editorial records.
+
 | Contract | Church History data and provenance |
 | --- | --- |
 | Body `label`, `shortLabel`, `role` | Use the node's `name` for the full label and `bodies[node.id].shortLabel` over the existing `short_label` (or `name` if neither is supplied). Optional `role` describes selected parallel bodies using their cited profiles. Roles are display annotations, not a judgment about legitimacy or ancestry. Keep `USA` as a familiar geographic designation; do not use insider initials such as `MEC` or `MECS`. |
@@ -48,7 +61,7 @@ citations still come from the matching content service when opened.
 | Curated group `{ title, members }` | Map each existing [curated cluster](../../app/church-history/graph-groups.js)'s `name` to `title` and reuse its member IDs exactly. These editorial groupings do not imply shared ancestry or create new bodies. |
 | Headline relationship `{ name }` | Optional `relationships[edge.id].name` selects an overview landmark from the cited relationship. When several edges represent one union, only one is named at overview; the detailed view should still show every original participant. |
 | Context period `{ label, start, end }` | The period's `sourceNodeId` identifies the cited node whose start and end years bound it. These are editorial selections of recorded spans, not dates for broader movements; omit spans with an unknown endpoint. |
-| Event `{ id, label, placement, source }` | The build publishes every curated [`events.json`](../../history/denominations/sets/methodist-us/events.json) record with its original year. `eventLabels[event.id]` replaces an insider-initial name with everyday names; otherwise the record's `name` is used. `source` credits each cited source's title and URL. Related edges' endpoints and `related_node_ids` scope an event to a filtered view; events without either appear only when no tradition or ancestry filter is active. |
+| Event `{ id, label, placement, source, sourceLink }` | The build publishes every curated [`events.json`](../../history/denominations/sets/methodist-us/events.json) record with its original year. `eventLabels[event.id]` replaces an insider-initial name with everyday names; otherwise the record's `name` is used. `source` credits each cited source's title and URL, and `sources` keeps them as `{ title, url }` records. The explorer passes the first cited source as Graphiti's `sourceLink`, a native link in event details; Graphiti shows one link per event, so further sources stay in the published data only. Related edges' endpoints and `related_node_ids` scope an event to a filtered view; events without either appear only when no tradition or ancestry filter is active. |
 
 Do not interpret the year suffix of an edge ID as a date. Separatist dissent,
 Scandinavian Lutheran influence, and the later Pentecostal influence on the
@@ -69,3 +82,27 @@ alongside the date rather than displaying a bare year as an exact event date.
 
 Run `npm run build` then `node --test app/scripts/test-history-presentation.cjs`
 to validate the overlay against the same source records used by the site.
+
+### Event citation links
+
+Before this change, the pinned Graphiti runtime printed an event's `source` as
+plain text in its details (`Source: …`), so citation URLs could not be focused
+or activated; see the
+[independent post-merge finding](https://github.com/caltseng/churchtree/pull/267#issuecomment-7755404936).
+ChurchTree's pinned Graphiti runtime includes
+[#65](https://github.com/caltseng/graphiti/pull/65). The explorer passes each
+event's first cited source as `sourceLink { label, href }`: a native link named by the
+source title, opened by normal browser navigation. `test-history-presentation.cjs`
+checks that all curated events publish structured sources with an HTTP(S) first
+source. `test-graphiti.cjs` checks a filtered event's link destination, keyboard
+reach and activation, and that closing details restores focus to the event.
+
+Remaining gap: Graphiti accepts one link per event. Events citing several
+sources link only the first in their details; the others remain in the
+published `source` and `sources` data. Showing every source needs a Graphiti
+change.
+
+This note is not an accessibility certification. The finding also records that
+#267's pre-merge independent approval covered an earlier candidate, not the
+merged one. Its successful CI and deployment are technical facts; they do not
+make that merge retroactively compliant or approved.

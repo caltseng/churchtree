@@ -624,7 +624,13 @@
             // Unlinked events appear only in the unfiltered view rather than under an unrelated tradition.
             events: events
               .filter(({ nodeIds }) => (nodeIds.length ? nodeIds.some((id) => scopedIDs.has(id)) : !family && !focus))
-              .map(({ id, label, year, source }) => ({ id, label, placement: renderer.yearPoint(year), source })),
+              .map(({ id, label, year, source, sources: [primary] }) => ({
+                id,
+                label,
+                placement: renderer.yearPoint(year),
+                source,
+                sourceLink: { label: primary.title, href: primary.url },
+              })),
           },
           lanePickerLabel: 'Traditions',
           initialPresentation: presentation,

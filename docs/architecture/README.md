@@ -11,7 +11,8 @@ is required. Application code lives under
 [`static/`](../../static/README.md), curated history inputs under
 [`history/`](../../history/README.md), and research under
 [`research/`](../../research/README.md). Commands are the `scripts` in
-[package.json](../../package.json); `npm run ci` runs everything CI runs.
+[package.json](../../package.json); see [Run and test](../../README.md#run-and-test)
+for the loopback preview and the checks that GitHub Actions adds to `npm run ci`.
 Release and hosting policy is in [deployment](../deployment.md); the
 publication allowlist is in [public-site boundary](../public-site-boundary.md).
 
@@ -99,15 +100,18 @@ founding dates. At overview, named groups summarize eras without promoting
 year-precision records or the schism points to exact-day lifespan bands. Group
 previews list the actual members and their dates. At decades, years and months
 the horizontal view draws dated cards and lifespan tracks; vertical detail
-levels use thin per-tradition tracks with one shared card column, and narrow
-plots show the traditions chosen under **Traditions**. Phones read detail levels
-vertically by default; choosing **Horizontal** keeps that choice and scrolls a
+levels use thin per-tradition tracks with one shared card column. When more
+than one tradition lane is in scope, **Traditions** controls the visible tracks.
+Phones read detail levels vertically by default; choosing **Horizontal** keeps
+that choice and scrolls a
 proportional time axis inside the plot. Below a four-year span the months level
 adds an **Events** lane of the curated, cited events in scope, with their
-original years and source credit in each event's details. Selecting a body
-outlines its structural story (ancestors, descendants and contributors) as
-dated sentences. Level changes animate without moving dates or focus, and
-reduced motion crossfades instead. The **Ink** theme uses the dark palette.
+original years and a link to their first cited source in each event's details
+([event citation links](data-model.md#event-citation-links)).
+A body with structural links in scope has a selected story of dated
+relationships to ancestors, descendants and contributors. Level changes
+preserve date anchors and focus, and use a crossfade in reduced motion.
+See the [Graphiti palette mapping](../design-language.md#graph-rendering).
 Relationship sentences use the original records and
 qualifications, and selecting one opens its endpoints and Evidence without
 moving the timeline.
@@ -135,7 +139,7 @@ parameters and the fragment.
 | Church History compact lineage, ancestry and major-branch overview | Graphiti lineage layout (default), host SVG interactions | None; prior D3 geometry is a load-failure fallback |
 | U.S. attendance and demographic comparisons | Graphiti bars (default) | None; native bars are a load-failure fallback |
 | Global-church chooser and historical size-evidence tables | Native HTML/SVG outlines and tables | Navigation and tabular evidence, not graph renderers |
-| Prayer Globe | Graphiti canvas, projection and hit testing, with ChurchTree's toolbar | [Search and briefings still work without the globe](../prayer-globe.md#when-the-globe-is-unavailable) |
+| Prayer Globe | Graphiti canvas, camera, gestures and hit testing; [host controls, search, URLs and palette](../prayer-globe.md#controls-and-links) | [Search and briefings still work without the globe](../prayer-globe.md#when-the-globe-is-unavailable) |
 
 Page-specific builders, validators and tests live in their page's source folder
 under `app/`; site-wide tooling lives in `app/scripts/`. Static sources are
