@@ -108,7 +108,7 @@ button, summary { cursor: pointer; }
 .song-controls .watch-video { display: inline-flex; align-items: center; gap: 6px; padding: 6px; border: 0; background: transparent; color: #c7c2bb; font-size: .75rem; }
 .watch-video svg { flex: none; }
 .song-controls .watch-video:hover { background: #211b16; color: #faf7f2; }
-#video-dialog { --video-height: min(54svh, 560px); --video-width: calc(var(--video-height) * .5625); --neighbor-width: min(160px, calc(var(--video-height) * .3)); width: min(1100px, calc(100% - 24px)); max-width: none; max-height: calc(100dvh - 24px); padding: 24px 32px; border: 1px solid #63503f; border-radius: 20px; color: #fff1df; background: #15110f; box-shadow: 0 24px 100px #000b; overflow-y: auto; scrollbar-gutter: stable both-edges; overflow-anchor: none; isolation: isolate; }
+#video-dialog { --video-height: min(54svh, 560px); --video-width: calc(var(--video-height) * .5625); --neighbor-width: min(160px, calc(var(--video-height) * .3)); width: min(1100px, calc(100% - 24px)); max-width: none; max-height: calc(100dvh - 24px); padding: 24px 32px; border: 1px solid #63503f; border-radius: 20px; color: #fff1df; background: #15110f; box-shadow: 0 24px 100px #000b; overflow-y: auto; scrollbar-width: none; overflow-anchor: none; isolation: isolate; }
 #video-dialog::backdrop { background: #080605ed; backdrop-filter: blur(12px); }
 .video-ambient { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: inherit; pointer-events: none; }
 .video-ambient img { width: 100%; height: 100%; object-fit: cover; filter: blur(70px) saturate(.7); opacity: .25; transform: scale(1.15); }
