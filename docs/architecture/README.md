@@ -107,8 +107,8 @@ adds an **Events** lane of the curated, cited events in scope, with their
 original years and source credit in each event's details. That credit is plain
 text, not a link ([known gap](data-model.md#known-gap-event-citations-are-not-links)). Selecting a body
 outlines its structural story (ancestors, descendants and contributors) as
-dated sentences. Level changes animate without moving dates or focus, and
-reduced motion crossfades instead. The **Ink** theme uses the dark palette.
+dated sentences. Level changes preserve date anchors and focus, and use a
+crossfade in reduced motion. See the [Graphiti palette mapping](../design-language.md#graph-rendering).
 Relationship sentences use the original records and
 qualifications, and selecting one opens its endpoints and Evidence without
 moving the timeline.
@@ -132,7 +132,7 @@ parameters and the fragment.
 | Church History compact lineage, ancestry and major-branch overview | Graphiti lineage layout (default), host SVG interactions | None; prior D3 geometry is a load-failure fallback |
 | U.S. attendance and demographic comparisons | Graphiti bars (default) | None; native bars are a load-failure fallback |
 | Global-church chooser and historical size-evidence tables | Native HTML/SVG outlines and tables | Navigation and tabular evidence, not graph renderers |
-| Prayer Globe | Graphiti canvas, projection and hit testing, with ChurchTree's toolbar | [Search and briefings still work without the globe](../prayer-globe.md#when-the-globe-is-unavailable) |
+| Prayer Globe | Graphiti canvas, camera, gestures and hit testing; [host controls, search, URLs and palette](../prayer-globe.md#controls-and-links) | [Search and briefings still work without the globe](../prayer-globe.md#when-the-globe-is-unavailable) |
 
 Page-specific builders, validators and tests live in their page's source folder
 under `app/`; site-wide tooling lives in `app/scripts/`. Static sources are

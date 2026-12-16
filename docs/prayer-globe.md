@@ -8,18 +8,36 @@ Route: `/prayer-globe/`. An interactive globe with 160 sourced briefings: the
 - **Christian prayer**: the same shared material plus spiritual statistics, church
   conditions and editorial prayer focuses. No written prayers or Bible verses.
 
-The Pages build uses the [shared, pinned Graphiti runtime](architecture/README.md#graphiti-rendering)
-for the orthographic canvas, gestures, picking and camera movement. ChurchTree
-still owns the toolbar, color palette, search, URLs and briefings. Graphiti caps
-zoom at 4× and disables automatic rotation when the device requests reduced
-motion. Each numbered citation links to
-its exact source entry and takes its accessible name from the source title. Publisher
-credits and external URLs are listed there; full source locators, measure methodology,
-detailed category definitions and supporting notes are grouped at the bottom of each
-profile with links back to the claims they support.
+## Controls and links
+
+The site owns the mode and search toolbar, place list, URL state, briefings,
+[semantic palette](design-language.md#graph-rendering) and visible map buttons.
+The [pinned Graphiti runtime](architecture/README.md#graphiti-rendering) supplies
+the orthographic canvas, camera, hit testing, drag, wheel, pinch and keyboard
+controls. The site adapter maps hits to places, adds padding to city taps and
+wires the buttons to the Graphiti camera.
+
+Wheel and pinch zoom around the current camera center, up to 4×. Opening a
+place from search or the list makes it the camera focus, zooming to at least 1.3× for a country
+or 3× for a city without zooming out. Picking a place on the canvas opens its
+briefing without recentering. **Reset view** returns to the starting position
+and zoom and stops rotation without closing the briefing. Reduced motion
+disables automatic rotation and makes camera flights immediate; manual controls
+still work.
+
+The default mode is Christian prayer. Use `?mode=overview` for World overview
+and place fragments such as `#nigeria` or `#lagos` in either mode. A section or
+citation fragment also opens its parent briefing. Try
+[Lagos in World overview](https://main-branch.com/prayer-globe/?mode=overview#lagos).
+Each numbered citation points to its exact source entry and takes its accessible
+name from the source title. The entry links to the publisher; supporting notes
+and precise locators link back to the claims they support.
 Prayer priorities begin with the request, thanksgiving or need; their context
 link and numbered source references follow it, rather than a linked title
 introducing the request.
+
+See the [Globe scenarios](user-scenarios.md#scenarios) for search, camera,
+citations and recovery checks.
 
 ## Files
 
@@ -51,19 +69,20 @@ The service prepares the gzip payload and both representation ETags at startup.
 The browser mounts only the selected briefing, using an in-memory fragment index
 to resolve deep links without rendering the other briefings.
 
-The browser defaults to Christian prayer. Use `?mode=overview` for World overview
-and fragments such as `#nigeria` or `#lagos` for direct links in either mode.
 JavaScript is required for the globe, place list and briefings. Without it,
-the page explains the limitation and retains the site navigation and basic
-source credits. A failed data request displays a retry button rather than stale content.
+the page explains the limitation and retains site navigation and basic source
+credits. If the combined globe and briefing data fails to load, **Retry** fetches
+it again and retains the requested mode and link. There is no stale dataset or
+separate briefing request.
 
 ### When the globe is unavailable
 
-Graphiti is the only globe renderer, so loading its module has no application
-timeout. Search, the place directory, both briefing modes and direct links
-work as soon as the Go data arrives, even while the globe is loading. If
-Graphiti cannot load or mount, the page announces that the globe is
-unavailable and keeps its controls hidden.
+Graphiti is the only globe renderer. A delayed module keeps the loading status
+and can still mount; there is no application timeout for the import. Once Go
+data arrives, search, both modes, the place list and direct links work while the
+canvas is loading. If the import or mount fails, the page reports that the globe
+is unavailable and keeps the map controls hidden, but leaves those briefing
+tools usable. **Retry** is for the data load, not a renderer fallback.
 
 ## Roster
 

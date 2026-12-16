@@ -2,9 +2,12 @@
 
 ## Decision: Go service on Google Cloud
 
-The owner selected a Go backend and on-demand profiles, reader content and
-search. The static-first and Cloudflare proposal below is historical context,
-not the implementation or deployment plan.
+This section records the original Go backend decision, not the current
+deployment contract. The owner selected Go and on-demand profiles, reader
+content and search. In the shipped topology, Westminster readers are generated
+static documents served by GitHub Pages, not by Go. See
+[deployment](../docs/deployment.md#architecture) for what Pages and the API serve
+today. The static-first and Cloudflare proposal below is superseded.
 
 Build the public site and its runtime content from the same Git snapshot using
 the existing Node builders and validators. GitHub Pages serves the frontend;
@@ -22,9 +25,10 @@ The build must explicitly select public content; data available through an
 anonymous endpoint is public, even if it is not in the static site directory.
 Keep research inputs, credentials and unpublished records out of the image.
 Validate citation closure and reader output, and do not invent missing rights
-metadata. The current explorer bundle is 1,081,892 uncompressed bytes; measure
-the new initial payload against it. Preserve graph interactions and reader
-navigation, provenance, accessibility, and explicit error and retry states.
+metadata. The historical explorer baseline was 1,081,892 uncompressed bytes,
+the reference for the original initial-payload comparison. Preserve graph
+interactions and reader navigation, provenance, accessibility, and explicit
+error and retry states.
 
 Pin each Pages build to its own Cloud Run revision tag and content release.
 A server receiving an unknown release must fail visibly rather than
@@ -41,7 +45,10 @@ Keep main's required checks and branch protections intact.
 
 ## Earlier static-first proposal (superseded)
 
-## Current delivery
+### Historical delivery snapshot
+
+This describes the site at the time of the static-first proposal, before the
+Go content API. It is not the [current deployment topology](../docs/deployment.md#architecture).
 
 [The release build](../app/scripts/build-site.cjs) generates the landing and reader
 HTML, merges canonical set JSON and shared citations/sources into

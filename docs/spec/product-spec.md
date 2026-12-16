@@ -12,12 +12,31 @@ Home is a tile-based picker of available tools. Church History and the Westminst
 Confession reader are independent routes with shared identity and semantic theme
 tokens. Adding a tool should extend the inventory without displacing existing routes.
 
-Church History opens on the vertical timeline across all branches. The Compact
-lineage overview shows connected major traditions. A drill-in opens a detailed
-scoped timeline in the last orientation. A Vertical/Horizontal toggle changes the
-proportional time axis while retaining date context. Compact lineage provides an
-alternative readable chronology. Splits diverge into lanes and mergers converge;
-zoomed-out temporal clusters have meaningful titles and do not invent new bodies.
+### Church History and country timelines
+
+Church History opens across all branches on Graphiti's proportional calendar.
+Zoom from overview through decades, years and months. Overview groups are named
+for their historical context; open one to see its actual members and dates, not a
+new denomination. Detail views show dated cards and lifespan tracks. Vertical
+detail uses tradition tracks and a shared card column; on narrow plots use
+**Traditions** to choose which tracks to show. The months view adds in-scope
+events with source credit ([currently plain text](../architecture/data-model.md#known-gap-event-citations-are-not-links)).
+
+Narrow detail views default to vertical reading. **Filters → Vertical/Horizontal**
+changes the time direction without resetting the visible dates. An explicit
+**Horizontal** choice survives zooming into phone detail; scroll inside the plot
+to follow time. Church History labels stay upright in both orientations; the
+China, Cambodia and Thailand calendars keep rotated labels in vertical mode.
+Level transitions keep dates and focus anchored; reduced motion uses a short
+crossfade. See the [theme mapping](../design-language.md#graph-rendering).
+
+Select a body to see its story as dated relationships to ancestors, descendants
+and contributors. Open a relationship for its original evidence and endpoints
+without losing the calendar window. **Explore relationships** and **Graphiti 3D**
+are opt-in; **Compact lineage** is an alternative chronology, not proportional
+time. D3 is the 2D asset-load fallback and an explicit Church History alternative,
+not the default. An unavailable 3D view returns to 2D. See the
+[renderer contract](../architecture/README.md#graphiti-rendering).
 
 Users can search across branches, select nodes/edges, trace ancestors and navigate
 to supported successors. Profiles explain why a body formed and how it continued or
@@ -25,6 +44,18 @@ ended; they include milestones before key people, beliefs, documents and sources
 Lifespan labels distinguish present-day bodies, recorded endings and uncertainty.
 Origins can stay visible outside the time scale. Desktop uses a resizable split;
 mobile uses touch controls and a reading sheet, with no page-width overflow.
+
+### Prayer Globe
+
+Search countries and their largest cities or pick a place on the globe. **World
+overview** shows shared context and developments; **Christian prayer** adds
+church context and prayer focuses. Place and mode are shareable by URL, for
+example [Lagos in World overview](https://main-branch.com/prayer-globe/?mode=overview#lagos).
+Numbered citations jump to named source entries. Search and briefings stay
+available if the map renderer fails after data loads. See the
+[Prayer Globe guide](../prayer-globe.md) for controls and recovery.
+
+### Westminster
 
 The Westminster reader prioritizes its complete, identified historical text, stable
 chapter/section links and accessible navigation. Editorial study material must be
@@ -63,5 +94,7 @@ Use [user scenarios](../user-scenarios.md) for observable acceptance and
   a generated scaffold must not be counted as completed coverage.
 
 The earlier Phase 0/Mermaid and single-Presbyterian prototype phasing is historical.
-The current site is static multi-page HTML/CSS/JavaScript with Graphiti for the timelines, lineage layout and U.S. charts, and D3 for Church History SVG interactions and load-failure fallbacks;
-there is no authentication, remote data service or doctrinal-apologetics product.
+GitHub Pages serves the site and static Westminster readers. The versioned Go
+content API on Cloud Run serves Church History search and extended details and
+Prayer Globe data; it does not serve the site documents. There are no user
+accounts. See [deployment](../deployment.md#architecture) for the current topology.
