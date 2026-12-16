@@ -502,9 +502,12 @@ body.timeline-layout main { flex: 1; height: auto; grid-template-rows: minmax(0,
   .graphiti-host .calendar-toolbar { padding-inline-start: 48px; }
   .calendar-toolbar :is(.graph-tools, .graph-tools .zoom:not([hidden]), #mobile-pan:not([hidden])) { gap: 3px; }
 }
-@container (max-width: 285px) {
+@container (max-width: 310px) {
   .graphiti-host .calendar-toolbar { padding-inline-start: 0; }
-  .graphiti-host .gt-lane-picker[hidden] + .calendar-toolbar .gt-range { padding-block-start: calc(44px + .25rem); }
+  .graphiti-host .gt-lane-picker[hidden] + .calendar-toolbar .gt-range {
+    align-self: flex-start;
+    padding-block-start: calc(44px + .25rem);
+  }
   .graphiti-host .calendar-toolbar .graph-tools { margin-inline-start: auto; }
 }
 

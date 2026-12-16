@@ -427,16 +427,17 @@ async function assertNarrowScrollbarLayout(browser, base) {
   try {
     await page.goto(`${base}/church-history/`);
     await timelineIdle(page);
-    const { pageGutter, graphGutter, brandFits, clipped } = await page.evaluate(() => {
+    const { graphGutter, laneScrollbar, brandFits, clipped } = await page.evaluate(() => {
       const graph = document.querySelector('#graph');
+      const plot = graph.querySelector('.gt-viewport');
       const brand = document.querySelector('.explorer-header .main-branch-brand');
       const search = document.querySelector('#mobile-search-toggle');
       const buttons = document.querySelectorAll(
         '.explorer-actions button, .explorer-header .site-menu-trigger, .calendar-toolbar .graph-tools button',
       );
       return {
-        pageGutter: innerWidth - document.documentElement.clientWidth,
         graphGutter: graph.offsetWidth - graph.clientWidth,
+        laneScrollbar: plot.scrollWidth > plot.clientWidth && plot.offsetHeight > plot.clientHeight,
         brandFits:
           brand.scrollWidth <= brand.clientWidth &&
           brand.getBoundingClientRect().right <= search.getBoundingClientRect().left,
@@ -458,7 +459,8 @@ async function assertNarrowScrollbarLayout(browser, base) {
           .map((button) => button.getAttribute('aria-label')),
       };
     });
-    assert(pageGutter > 0 && graphGutter > 0, 'The narrow short window reserves native scrollbar space');
+    assert.equal(graphGutter, 0, 'The narrow short window does not give the graph a vertical scrollbar');
+    assert(laneScrollbar, 'The lane plot still has a native horizontal scrollbar');
     assert(brandFits, 'The full wordmark fits without overlapping Search');
     assert.deepEqual(clipped, [], 'Header, zoom and pan buttons have fully visible 44px targets');
     await assertCalendarToolbar(page);
