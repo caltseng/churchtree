@@ -104,7 +104,8 @@ plots show the traditions chosen under **Traditions**. Phones read detail levels
 vertically by default; choosing **Horizontal** keeps that choice and scrolls a
 proportional time axis inside the plot. Below a four-year span the months level
 adds an **Events** lane of the curated, cited events in scope, with their
-original years and source credit in each event's details. Selecting a body
+original years and source credit in each event's details. That credit is plain
+text, not a link ([known gap](data-model.md#known-gap-event-citations-are-not-links)). Selecting a body
 outlines its structural story (ancestors, descendants and contributors) as
 dated sentences. Level changes animate without moving dates or focus, and
 reduced motion crossfades instead. The **Ink** theme uses the dark palette.
