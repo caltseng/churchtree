@@ -45,8 +45,10 @@ affiliation, never historical lineage, and leaves timeline files untouched.
 
 - Pie drill-down for affiliations: the circle is the parent's national share,
   every numeric slice has a named, linked callout, and selection, Back, Reset,
-  breadcrumbs and browser history navigate the hierarchy. Attendance and
-  demographics use fixed 0–100% bars with an independent zoom/pan viewport.
+  breadcrumbs and browser history navigate the hierarchy. Activating a slice or
+  callout moves focus to the selected group's heading without scrolling to it.
+  Attendance and demographics use fixed 0–100% bars with an independent
+  zoom/pan viewport.
 - State lives in the URL (`view`, `group`, `dimension`, `population`, `format`);
   invalid or duplicate parameters fall back visibly. **List** shows the same
   values and sources without the chart.

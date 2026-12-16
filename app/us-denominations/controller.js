@@ -49,7 +49,7 @@
       data,
       state,
       view,
-      onNavigate: (group) => navigate({ ...state, group }),
+      onNavigate: (group) => navigate({ ...state, group }, { preventScroll: true }),
     });
     for (const slice of host.querySelectorAll('.gp-slice')) {
       const swatch = chart.querySelector(`.estimate-row[data-record="${CSS.escape(slice.dataset.gpId)}"] .swatch`);
@@ -246,7 +246,7 @@
     if (state.view === 'demographics') demographicState = { dimension: state.dimension, population: state.population };
   }
 
-  function render(previous, focus) {
+  function render(previous, { focus = true, preventScroll = false } = {}) {
     renders += 1;
     chartResize?.disconnect();
     pieControl?.destroy();
@@ -290,9 +290,9 @@
     const target =
       departing &&
       container.querySelector(`.row-target[data-group="${departing}"], .row-detail[data-group="${departing}"]`);
-    (target || container.querySelector('#group-heading')).focus({ preventScroll: Boolean(target) });
+    (target || container.querySelector('#group-heading')).focus({ preventScroll: preventScroll || Boolean(target) });
   }
-  function navigate(input, focus = true) {
+  function navigate(input, focusOptions) {
     const next = view.normalize(data, input);
     if (view.query(next) === view.query(state)) return;
     const previous = state;
@@ -301,7 +301,7 @@
     state = next;
     history.pushState(null, '', view.query(state));
     status.textContent = '';
-    render(previous, focus);
+    render(previous, focusOptions);
   }
   container.addEventListener('click', (event) => {
     const anchor = event.target.closest('a[data-group]');
@@ -341,7 +341,7 @@
   });
   reset.addEventListener('click', () => navigate({ ...state, group: 'us-adults' }));
   toggle.addEventListener('click', () => {
-    navigate({ ...state, format: state.format === 'list' ? 'chart' : 'list' }, false);
+    navigate({ ...state, format: state.format === 'list' ? 'chart' : 'list' }, { focus: false });
     toggle.focus();
   });
   window.addEventListener('popstate', () => {
@@ -353,9 +353,9 @@
     state = parsed.state;
     history.replaceState(null, '', view.query(state));
     status.textContent = parsed.corrected ? 'Invalid or incompatible link corrected to a supported view.' : '';
-    render(previous, true);
+    render(previous);
   });
-  render(null, false);
+  render(null, { focus: false });
   history.replaceState(null, '', view.query(state));
   status.textContent = initial.corrected ? 'Invalid or incompatible link corrected to a supported view.' : '';
   container.hidden = false;
