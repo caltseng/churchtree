@@ -222,11 +222,26 @@ main {
 .graphiti-host .graphiti-timeline .gt-lane-picker > * {
   flex: none;
 }
+/* Narrow or short graphs keep column choices on one scrolling row so the plot keeps its height. */
+@container (max-width: 600px) {
+  .graphiti-host .graphiti-timeline .gt-lane-picker:not([hidden]) {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+  }
+}
+@media (max-height: 500px) {
+  .graphiti-host .graphiti-timeline .gt-lane-picker:not([hidden]) {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+  }
+}
 .graph-stage #graph.graphiti-host .graphiti-timeline .gt-calendar {
   --gt-height: max(9rem, calc(100cqh - 3.75rem));
 }
-/* A fresh vertical detail plot must have room to paint before it has any content. */
-.graphiti-host .gt-calendar .gt-viewport[data-orientation="vertical"] { min-height: 9rem; }
 
 aside {
   overflow: auto;
