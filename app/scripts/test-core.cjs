@@ -8,12 +8,12 @@ const { checkBudget } = require('./ci-budget.cjs');
 
 const repo = path.resolve(__dirname, '../..');
 const suites = [
-  { name: 'mobile', runs: [['app/scripts/test-mobile.cjs']] },
-  { name: 'desktop', runs: [['app/scripts/test-explorer.cjs', 'interactive']] },
-  { name: 'explorer-fixtures', runs: [['app/scripts/test-explorer.cjs', 'fixtures']] },
+  { name: 'mobile', runs: [['app/church-history/test-mobile.cjs']] },
+  { name: 'desktop', runs: [['app/church-history/test-explorer.cjs', 'interactive']] },
+  { name: 'explorer-fixtures', runs: [['app/church-history/test-explorer.cjs', 'fixtures']] },
   { name: 'features', runs: [['app/scripts/test-features.cjs']] },
   { name: 'reader', runs: [['app/westminster/test-reader.cjs']] },
-  { name: 'overview-touch', runs: [['app/scripts/test-overview-touch.cjs']] },
+  { name: 'overview-touch', runs: [['app/church-history/test-overview-touch.cjs']] },
   { name: 'delivery', runs: [['app/scripts/test-content-delivery.cjs']] },
   { name: 'pages-backend', runs: [['app/scripts/test-pages-backend.cjs']] },
   { name: 'catechisms', runs: [['app/westminster/test-catechisms.cjs']] },

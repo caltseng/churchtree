@@ -163,24 +163,22 @@ Full interaction flows run once per shared implementation; other viewports are
 layout smokes. Timing comparisons between different test sets are **unmatched**,
 not speedups.
 
-[`package.json`](package.json) defines `npm run ci` as build, check,
-`test:backend`, then `npm test`. `npm test` builds the Go binary via `pretest`
-and runs core, home, U.S. denominations, countries, and Prayer Globe. Core runs
-its non-Fire suites concurrently (up to four lanes by default; override with
+[`package.json`](package.json) defines `npm run ci` as a deployment-mode build,
+check, `test:backend`, `npm test`, and `test:backend-context` against the staged
+deployment inputs. `npm test` builds the Go binary via `pretest` and runs core,
+Graphiti, Fire motion and layout, standalone, home, U.S. denominations,
+countries, and Prayer Globe. Core runs its non-Fire suites concurrently (up to four lanes by default; override with
 `CORE_TEST_LANES`), including separate Explorer interaction and fixture lanes.
 `npm run test:desktop` runs both Explorer groups. Core then runs only Word Made
 Fire tracking and the default fixture-based browser suite serially, enforcing
-its 30-second budget within CI's 110-second core budget. Neither `test:fire`
-nor `test:fire-layout` is part of `npm test`. `test:fire` adds layout checks to
-tracking and the default browser suite; `test:fire-motion` is separate, and
+its 30-second budget within CI's 110-second core budget. Use `test:graphiti-history`
+for timelines and lineage or `test:graphiti-us` for affiliation pies and bars.
 `test:fire-real-media` opts into live GCS playback.
 
 The [Pages workflow](.github/workflows/site.yml) uses Node 24 on Ubuntu 24.04
-and builds with `CHURCHTREE_DEPLOY=true`. In addition to the local CI coverage,
-it runs the CI-budget unit tests, Graphiti chart and timeline-comparison checks,
-backend-context build-input and routing tests, Fire motion, Fire layout, and
-standalone checks. It runs the suites as separate steps rather than calling
-`npm run ci`. See [`ci-budget.cjs`](app/scripts/ci-budget.cjs) for timing limits
+and builds with `npm run build -- --deploy`. It runs the same suites as
+`npm run ci` in separate steps, with timing limits for hosted CI.
+See [`ci-budget.cjs`](app/scripts/ci-budget.cjs) for those limits
 and [user scenarios](docs/user-scenarios.md) for manual checks.
 
 `npm run check` runs `app/scripts/check-doc-links.cjs` after the build. It fails on

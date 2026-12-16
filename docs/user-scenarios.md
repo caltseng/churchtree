@@ -8,7 +8,7 @@ See [`package.json`](../package.json) for suite commands and the
 
 Check desktop (1100px and wider uses the split view), 320px portrait, a phone
 width and short landscape, plus both a fresh and a saved theme preference.
-Use [the Graphiti suite](../app/scripts/test-graphiti.cjs) for default calendars,
+Use [the Graphiti suite](../app/church-history/test-graphiti.cjs) for default calendars,
 labels, keyboard/touch interactions and renderer recovery, and the
 [Globe browser suite](../app/prayer-globe/test-browser.cjs) for selection,
 camera, navigation, citations and simulated failures. Match evidence to the

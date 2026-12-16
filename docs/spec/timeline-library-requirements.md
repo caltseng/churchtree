@@ -46,7 +46,7 @@ instead of the missing guide or older bucket/force-layout descriptions.
 | Evidence | Shipped behavior or constraint |
 | --- | --- |
 | [Graphiti timeline adapter](../../app/shared/graphiti-timeline.mjs) | Graphiti lays out both timeline orientations, including grouping and dated relationships. The adapter supplies the ChurchTree records, lanes and evidence callbacks. |
-| [Graphiti browser checks](../../app/scripts/test-graphiti.cjs); [country date tests](../../app/country-history/test-data.cjs) | Existing assertions cover accessible grouped records, branching, calendar validation and unknown bounds; they are narrower than the proposed library release bar. |
+| [Graphiti browser checks](../../app/church-history/test-graphiti.cjs); [country date tests](../../app/country-history/test-data.cjs) | Existing assertions cover accessible grouped records, branching, calendar validation and unknown bounds; they are narrower than the proposed library release bar. |
 
 ## Proposed MVP requirements
 
