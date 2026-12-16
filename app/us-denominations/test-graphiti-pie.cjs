@@ -8,6 +8,29 @@ const root = path.resolve(__dirname, '../../dist');
 const output = path.resolve(__dirname, '../../.tmp/browser-check');
 fs.mkdirSync(output, { recursive: true });
 
+async function assertSlicePreservesScroll(page, touch) {
+  const slice = page.locator('.gp-slice[data-gp-id="christian"]');
+  await slice.waitFor();
+  const heading = page.locator('#group-heading');
+  await heading.evaluate((el) => window.scrollBy(0, el.getBoundingClientRect().bottom + 36));
+  const point = await slice.evaluate((el) => {
+    const bounds = el.getBoundingClientRect();
+    for (let y = Math.max(8, bounds.top + 8); y < Math.min(innerHeight, bounds.bottom) - 8; y += 8)
+      for (let x = bounds.left + 8; x < bounds.right - 8; x += 8)
+        if (document.elementFromPoint(x, y) === el) return { x, y };
+    return null;
+  });
+  assert(point, 'The Christian slice remains clickable with the heading above the viewport');
+  const before = await page.evaluate(() => scrollY);
+  if (touch) await page.touchscreen.tap(point.x, point.y);
+  else await page.mouse.click(point.x, point.y);
+  await page.getByRole('button', { name: 'Up one level' }).waitFor();
+  const after = await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => resolve(scrollY))));
+  assert.equal(after, before, 'Drilling into a pie slice does not scroll to the heading');
+  assert.equal(new URL(page.url()).searchParams.get('group'), 'christian');
+  assert(await heading.evaluate((el) => el === document.activeElement), 'The new heading still receives focus');
+}
+
 async function assertResponsivePies(browser, base) {
   for (const size of [
     { width: 1440, height: 900 },
@@ -107,6 +130,8 @@ async function assertResponsivePies(browser, base) {
       await page.emulateMedia({ forcedColors: 'none' });
       await page.goto(`${base}/us-denominations/`);
     }
+    await assertSlicePreservesScroll(page, size.width < 1100);
+    await page.goto(`${base}/us-denominations/`);
     await page
       .locator('.gp-left button[data-gp-id="christian"], .gp-right button[data-gp-id="christian"]')
       .press('Enter');
@@ -124,7 +149,8 @@ async function assertResponsivePies(browser, base) {
       }),
       'The circular Up target does not cover a wedge',
     );
-    await page.mouse.click(x + width * 0.75, y + height / 2);
+    const hole = await up.boundingBox();
+    await page.mouse.click(hole.x + hole.width * 0.9, hole.y + hole.height / 2);
     assert.equal(new URL(page.url()).searchParams.get('group'), 'us-adults', 'The outer part of the hole navigates up');
     await page.goBack();
     assert.equal(new URL(page.url()).searchParams.get('group'), group, 'History restores the drilled chart after Up');
