@@ -302,8 +302,29 @@ async function testGraphiti({ browser, base }) {
   );
   await event.press('Enter');
   const eventDetail = desktop.locator('.gt-inspector');
-  await eventDetail.getByText(/^Source: .*https:\/\//).waitFor();
-  await eventDetail.getByRole('button', { name: 'Close details' }).press('Enter');
+  const cited = await desktop.evaluate(() => {
+    const { events } = window.CHURCHTREE_DATA.presentation;
+    if (events.length !== 37 || !events.every(({ sources }) => /^https?:\/\//.test(sources?.[0]?.url)))
+      throw new Error('Every curated event keeps a linkable citation');
+    return events.find(({ id }) => id === 'event-mecs-1845').sources[0];
+  });
+  const sourceLink = eventDetail.getByRole('link', { name: cited.title, exact: true });
+  await sourceLink.waitFor();
+  assert.equal(await sourceLink.getAttribute('href'), cited.url, 'The event citation links to its recorded source');
+  const closeDetails = eventDetail.getByRole('button', { name: 'Close details' });
+  await closeDetails.focus();
+  for (const key of ['Tab', 'Tab', 'Tab', 'Shift+Tab', 'Shift+Tab', 'Shift+Tab', 'Shift+Tab']) {
+    if (await sourceLink.evaluate((link) => link === document.activeElement)) break;
+    await desktop.keyboard.press(key);
+  }
+  assert(await sourceLink.evaluate((link) => link === document.activeElement), 'The citation is keyboard reachable');
+  // A 204 response lets the test observe keyboard activation without leaving the explorer.
+  await desktop.route(cited.url, (route) => route.fulfill({ status: 204 }));
+  const opened = desktop.waitForRequest(cited.url);
+  await desktop.keyboard.press('Enter');
+  assert.equal((await opened).isNavigationRequest(), true, 'Enter on the citation navigates to its source');
+  await desktop.unroute(cited.url);
+  await closeDetails.press('Enter');
   assert(await event.evaluate((control) => control === document.activeElement), 'Closing an event restores focus');
   await desktop.evaluate(() => (document.documentElement.dataset.theme = 'ink'));
   await desktop.locator('#graph .graphiti-timeline[data-theme="dark"]').waitFor();

@@ -115,7 +115,7 @@ moving the timeline.
 Choose **Explore relationships** for named, dated relationship cards.
 Choose **Graphiti 3D** under **Filters → Timeline renderer**,
 or open `?timeline=graphiti-3d`. The 3D assets load on opt-in from the
-[pinned Graphiti revision](https://github.com/caltseng/graphiti/tree/38acf6fac32c69d0837dfb1aa0ac2b8621262052).
+[pinned Graphiti revision](https://github.com/caltseng/graphiti/tree/a28b4b59bf99e8477868a7236254a64d78cad8b8).
 These views use the same timeline model and details. Camera movement changes
 the view, not dates or relationships. A blocked 3D asset, unavailable WebGL2
 or a lost context returns to the previous 2D presentation. **Use Graphiti 2D**
