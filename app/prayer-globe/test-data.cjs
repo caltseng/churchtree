@@ -114,6 +114,16 @@ test('validator rejects broken roster links, citations and measures', () => {
   }
 });
 
+test('validator rejects duplicate country codes and a missing cutoff population', () => {
+  const duplicate = clone(data);
+  duplicate.places.countries[1].iso3 = duplicate.places.countries[0].iso3;
+  assert(validate(duplicate).some((error) => error.includes('duplicate country ISO3 code')));
+
+  const cutoff = clone(data);
+  delete cutoff.places.selection.next.population2025;
+  assert(validate(cutoff).some((error) => error.includes('The next country must have a positive population')));
+});
+
 test('validator keeps devotional framing and verses out of shared World overview content', () => {
   const copy = clone(data);
   const shared = firstProfile(copy, 'india').items.find((item) => item.category !== 'church');

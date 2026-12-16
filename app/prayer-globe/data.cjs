@@ -102,6 +102,12 @@ function validate(data) {
   if (!countries.length || cities.length !== countries.length)
     fail('Expected a non-empty roster with one city per country or area');
   const placeIds = new Set();
+  const countryCodes = new Set();
+  const checkCountryCode = ({ iso3 }) => {
+    if (typeof iso3 !== 'string' || !/^[A-Z]{3}$/.test(iso3) || countryCodes.has(iso3))
+      fail('Invalid or duplicate country ISO3 code: ' + iso3);
+    countryCodes.add(iso3);
+  };
   for (const place of [...countries, ...cities]) {
     if (!ID.test(place.id) || RESERVED_IDS.has(place.id)) fail('Invalid place id: ' + place.id);
     if (placeIds.has(place.id)) fail('Duplicate place id: ' + place.id);
@@ -111,6 +117,7 @@ function validate(data) {
     if (!Number.isFinite(place.population2025) || place.population2025 <= 0) fail(place.id + ' needs a population');
   }
   countries.forEach((country, index) => {
+    checkCountryCode(country);
     if (country.rank !== index + 1) fail(`${country.id} rank ${country.rank} is out of order`);
     if (index && countries[index - 1].population2025 < country.population2025)
       fail(country.id + ' is more populous than the country ranked above it');
@@ -119,9 +126,16 @@ function validate(data) {
     if (!city || city.countryId !== country.id) fail(country.id + ' must link to a city that links back');
   });
   const next = places.selection?.next;
+  if (!nonEmpty(next?.unName)) fail('The next country must have a name');
+  if (next) checkCountryCode(next);
   if (next?.rank !== countries.length + 1) fail('The next country rank must follow the covered roster');
-  if (!next || next.population2025 >= countries[countries.length - 1]?.population2025)
-    fail('The next country must be recorded and less populous than the final covered country');
+  const cutoffPopulation = next?.population2025;
+  if (
+    !Number.isFinite(cutoffPopulation) ||
+    cutoffPopulation <= 0 ||
+    cutoffPopulation >= countries.at(-1)?.population2025
+  )
+    fail('The next country must have a positive population below the final covered country');
   for (const city of cities) {
     const country = countries.find((row) => row.id === city.countryId);
     if (!country || country.cityId !== city.id) fail(city.id + ' must belong to exactly one roster country');
