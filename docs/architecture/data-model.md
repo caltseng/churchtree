@@ -41,6 +41,8 @@ historical records. It follows the [Graphiti timeline design contract](https://g
 The site build publishes it with the compact graph. Original records and
 citations still come from the matching content service when opened.
 
+The structured editorial records (`events.json`, `sources.json`, `citations.json`) retain citation IDs, source IDs, titles and URLs. The build publishes event presentation rows with the original year, flattened source credit and structured `sources` records. The explorer passes the first cited source as Graphiti's `sourceLink`; additional sources remain in the published data. The table describes the rendering contract rather than the editorial record schema.
+
 | Contract | Church History data and provenance |
 | --- | --- |
 | Body `label`, `shortLabel`, `role` | Use the node's `name` for the full label and `bodies[node.id].shortLabel` over the existing `short_label` (or `name` if neither is supplied). Optional `role` describes selected parallel bodies using their cited profiles. Roles are display annotations, not a judgment about legitimacy or ancestry. Keep `USA` as a familiar geographic designation; do not use insider initials such as `MEC` or `MECS`. |
@@ -69,3 +71,21 @@ alongside the date rather than displaying a bare year as an exact event date.
 
 Run `npm run build` then `node --test app/scripts/test-history-presentation.cjs`
 to validate the overlay against the same source records used by the site.
+
+### Known gap: event citations are not links
+
+The pinned Graphiti runtime prints an event's `source` as plain text in its
+details (`Source: …`) and tooltip. Event citations are visible as text, but their URLs cannot be focused or activated. The deployed site
+was observed using this runtime and flattened data on 2026-12-16. See the
+[independent post-merge finding](https://github.com/caltseng/churchtree/pull/267#issuecomment-7755404936).
+Graphiti
+[#65](https://github.com/caltseng/graphiti/pull/65) (merged as
+[`a28b4b5`](https://github.com/caltseng/graphiti/blob/a28b4b59bf99e8477868a7236254a64d78cad8b8/src/timeline-presentation.ts#L43))
+adds an optional structured `sourceLink { label, href }`. ChurchTree has not
+yet adopted it: the pin, build and explorer still use plain text. Phalanx item
+ChurchTree `c9b48d2fe373431aa0db2125e8ee4761` tracks that adoption. When it
+ships, update this section with the new contract and its verified evidence.
+This note is not an accessibility certification. The finding also records that
+#267's pre-merge independent approval covered an earlier candidate, not the
+merged one. Its successful CI and deployment are technical facts; they do not
+make that merge retroactively compliant or approved.

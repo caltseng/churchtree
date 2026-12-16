@@ -91,7 +91,7 @@ Adding a video does not change existing audio-first playback or unrelated entrie
 
 The Ember Room video dialog browses available videos in catalog order, wrapping
 at either end. Smaller Previous/Next poster cards flank the centered current
-video on desktop and phones, with titles and style labels distinguishing
+video on desktop and phones, with arrow icons, titles and style labels distinguishing
 recordings. Only the current video is loaded; neighbors use posters, never
 additional players. Navigation preserves paused/playing intent for previews;
 full videos still wait for Play. Left/Right navigate from the close and neighbor
@@ -100,12 +100,13 @@ The viewer includes labeled play/pause, seek, mute and fullscreen controls.
 Browsing replaces and unloads the prior video without changing the audio queue.
 Closing returns focus to the original Watch control and never resumes audio.
 
-The viewer reserves text space for the whole available-video catalog at the
-current viewport width, recalculating on resize. Poster frames have their own
+The viewer reserves text rows in CSS without measuring catalog copy or handling
+resize in JavaScript. Poster frames have their own
 geometry before images load. Keep navigation, loading/status messages and
 short-viewport scrolling from resizing or recentering the stage and controls.
 `npm run test:fire-layout` measures rendered frames through delayed poster/media loads,
-catalog navigation and wraparound, including browsing after dialog scrolling.
+catalog navigation and wraparound, including browsing after dialog scrolling. It
+also checks that dialog copy is at least 11 pixels on mobile portrait and landscape.
 Scrolling itself does not change the selected recording.
 Video info stays open while browsing, with reserved description space, so
 selection does not collapse the disclosure or move the stage. Reopening Watch
