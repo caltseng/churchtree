@@ -62,10 +62,15 @@ async function assertEventCitation(page, control, { id, source, sources: [primar
 
 async function testNarrowEventCitations({ browser, base }) {
   const page = await browser.newPage({ viewport: { width: 320, height: 640 }, isMobile: true, hasTouch: true });
+  const pageErrors = [];
+  page.on('pageerror', (error) => pageErrors.push(error.stack));
   try {
     await page.goto(`${base}/church-history/`);
     await assertNarrowEventCitations(page);
     console.log('Church History at 320px: 37 primary citation links and nine complete multi-source credits passed');
+  } catch (error) {
+    if (pageErrors.length) console.error(pageErrors.join('\n'));
+    throw error;
   } finally {
     await page.close();
   }
@@ -110,6 +115,22 @@ async function assertNarrowEventCitations(page) {
       yearInView = event.year;
     }
     const control = page.locator(`.gt-event-label[data-gt-action='${JSON.stringify(['event', event.id])}']`);
+    try {
+      await control.waitFor({ timeout: 5000 });
+    } catch (error) {
+      const calendar = await page.locator('#graph .graphiti-timeline').evaluate((root) => ({
+        domain: window.CHURCHTREE_TIMELINE.snapshot().domain,
+        mode: root.querySelector('.gt-calendar')?.hidden ? 'relationships' : 'calendar',
+        level: root.dataset.level,
+        orientation: root.dataset.orientation,
+        viewport: [root.clientWidth, root.clientHeight],
+        branch: document.getElementById('branch').value,
+        events: [...root.querySelectorAll('[data-event-id], .gt-event-label')].map(
+          (el) => el.dataset.eventId || el.dataset.gtAction,
+        ),
+      }));
+      throw new Error(`${event.id}: missing event label in ${JSON.stringify(calendar)}`, { cause: error });
+    }
     await assertEventCitation(page, control, event);
   }
 }
