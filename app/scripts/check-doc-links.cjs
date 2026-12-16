@@ -44,7 +44,7 @@ function headingText(raw) {
     .trim();
 }
 
-// Anchors GitHub renders for a Markdown file: heading slugs (duplicates get -1, -2, ...) and explicit HTML id/name.
+// Anchors GitHub renders for a Markdown file: heading slugs (duplicates get -1, -2, ...) and explicit HTML id (any tag) or name (<a> only).
 function anchors(markdown) {
   const ids = new Set(),
     counts = new Map();
@@ -95,7 +95,10 @@ function anchors(markdown) {
       add(slug(headingText(previous)));
     previous = line;
   }
-  for (const match of html.join('\n').matchAll(/<[a-z][^>]*?\s(?:id|name)\s*=\s*(["'])(.*?)\1/gi)) ids.add(match[2]);
+  // Browsers resolve fragments to any element's id, but to name only on <a>.
+  const source = html.join('\n');
+  for (const match of source.matchAll(/<[a-z][^>]*?\sid\s*=\s*(["'])(.*?)\1/gi)) ids.add(match[2]);
+  for (const match of source.matchAll(/<a(?=[\s>])[^>]*?\sname\s*=\s*(["'])(.*?)\1/gi)) ids.add(match[2]);
   return ids;
 }
 
