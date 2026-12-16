@@ -60,7 +60,7 @@
       ...roster.countries.map((c) => ({ ...c, type: 'country' })),
       ...roster.cities.map((c) => ({ ...c, type: 'city', countryName: countries.get(c.countryId).name })),
     ];
-    const DEFAULT_VIEW = { lambda: 40, phi: 20, scale: 1 };
+    const DEFAULT_VIEW = { longitude: 40, latitude: 20, zoom: 1 };
     let selected = null;
     let mode = 'prayer';
     body.classList.add('globe-enhanced');
@@ -82,7 +82,7 @@
       features: data.features,
       coveredFeatureIds: roster.countries.map((c) => c.featureId),
       cities: roster.cities,
-      ...DEFAULT_VIEW,
+      view: DEFAULT_VIEW,
       reducedMotion: () => motion.matches,
       onSelect(target) {
         if (target.type === 'city') return select(target.id, { push: true, focus: true });
@@ -166,12 +166,12 @@
         const current = view.getView();
         if (found.type === 'city')
           view.animateTo(
-            { lambda: found.place.longitude, phi: found.place.latitude, scale: Math.max(current.scale, 3) },
+            { longitude: found.place.longitude, latitude: found.place.latitude, zoom: Math.max(current.zoom, 3) },
             instant,
           );
         else
           view.animateTo(
-            { lambda: country.centre[0], phi: country.centre[1], scale: Math.max(current.scale, 1.3) },
+            { longitude: country.centre[0], latitude: country.centre[1], zoom: Math.max(current.zoom, 1.3) },
             instant,
           );
       }

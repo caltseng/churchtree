@@ -45,30 +45,30 @@ async function desktop(browser, base) {
   const page = await open(context, base + '/prayer-globe/', errors);
   const spin = page.getByRole('button', { name: 'Automatic rotation' });
   assert.equal(await spin.getAttribute('aria-pressed'), 'true', 'Globe spins when motion is allowed');
-  const before = (await viewOf(page)).lambda;
-  await waitView(page, (v, before) => v.lambda !== before, before);
-  assert.notEqual((await viewOf(page)).lambda, before, 'Rotation advances');
+  const before = (await viewOf(page)).longitude;
+  await waitView(page, (v, before) => v.longitude !== before, before);
+  assert.notEqual((await viewOf(page)).longitude, before, 'Rotation advances');
   await spin.click();
   assert.equal(await spin.getAttribute('aria-pressed'), 'false');
-  const paused = (await viewOf(page)).lambda;
+  const paused = (await viewOf(page)).longitude;
   await page.waitForTimeout(300);
-  assert.equal((await viewOf(page)).lambda, paused, 'Pause stops rotation');
+  assert.equal((await viewOf(page)).longitude, paused, 'Pause stops rotation');
 
   await page.getByRole('button', { name: 'Zoom in' }).click();
-  await waitView(page, (v) => v.scale > 1.4);
+  await waitView(page, (v) => v.zoom > 1.4);
   await page.getByRole('button', { name: 'Zoom out' }).click();
-  await waitView(page, (v) => v.scale === 1);
+  await waitView(page, (v) => v.zoom === 1);
   const canvas = page.locator('#globe-canvas');
   const box = await canvas.boundingBox();
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
   await page.mouse.wheel(0, -400);
-  await waitView(page, (v) => v.scale > 1.5);
+  await waitView(page, (v) => v.zoom > 1.5);
   await page.mouse.down();
   await page.mouse.move(box.x + box.width / 2 + 120, box.y + box.height / 2 + 40, { steps: 6 });
   await page.mouse.up();
-  assert.notEqual((await viewOf(page)).lambda, paused, 'Drag rotates the globe');
+  assert.notEqual((await viewOf(page)).longitude, paused, 'Drag rotates the globe');
 
-  await page.evaluate(() => window.prayerGlobeView.setView({ lambda: 8, phi: 10, scale: 3 }));
+  await page.evaluate(() => window.prayerGlobeView.setView({ longitude: 8, latitude: 10, zoom: 3 }));
   const centre = async () => {
     const { x, y, width, height } = await canvas.boundingBox();
     return { x: x + width / 2, y: y + height / 2 };
@@ -81,7 +81,7 @@ async function desktop(browser, base) {
   assert(await page.locator('#nigeria-title').evaluate((el) => el === document.activeElement));
 
   // Turn Nigeria toward the viewer, then click its city marker on the canvas.
-  await page.evaluate(() => window.prayerGlobeView.setView({ lambda: 3.31, phi: 6.568, scale: 3 }));
+  await page.evaluate(() => window.prayerGlobeView.setView({ longitude: 3.31, latitude: 6.568, zoom: 3 }));
   const lagos = await centre();
   await page.mouse.move(lagos.x, lagos.y - 11);
   assert.equal(await page.locator('#globe-tooltip').textContent(), 'Lagos');
@@ -183,7 +183,7 @@ async function desktop(browser, base) {
     'Prayer mode restores prayer-only source titles',
   );
   assert.deepEqual(await viewOf(page), viewBefore);
-  assert(kept.scale >= 3);
+  assert(kept.zoom >= 3);
 
   // Search by alias, then open with Enter.
   await page.getByRole('button', { name: 'All places', exact: true }).click();
@@ -195,7 +195,11 @@ async function desktop(browser, base) {
   await page.waitForURL(/#ho-chi-minh-city$/);
   assert(await page.locator('#ho-chi-minh-city-title').evaluate((el) => el === document.activeElement));
   const city = places.cities.find(({ id }) => id === 'ho-chi-minh-city');
-  await waitView(page, (v, city) => Math.abs(v.lambda - city.longitude) < 0.001 && v.phi === city.latitude, city);
+  await waitView(
+    page,
+    (v, city) => Math.abs(v.longitude - city.longitude) < 0.001 && v.latitude === city.latitude,
+    city,
+  );
   const freshness = await page
     .locator('.freshness[data-state]')
     .evaluateAll((nodes) => nodes.map((n) => n.dataset.state));
@@ -223,11 +227,11 @@ async function keyboardAndList(browser, base) {
   await page.locator('#globe-canvas').focus();
   await page.keyboard.press('ArrowRight');
   await page.keyboard.press('+');
-  await waitView(page, (v) => v.lambda > 40 && v.scale > 1);
+  await waitView(page, (v) => v.longitude > 40 && v.zoom > 1);
   const moved = await viewOf(page);
-  assert(moved.lambda > start.lambda && moved.scale > start.scale, 'Arrow and plus keys rotate and zoom');
+  assert(moved.longitude > start.longitude && moved.zoom > start.zoom, 'Arrow and plus keys rotate and zoom');
   assert(await page.locator('#globe-canvas').evaluate((el) => getComputedStyle(el).outlineStyle !== 'none'));
-  await page.evaluate(() => window.prayerGlobeView.setView({ lambda: 3.31, phi: 6.568, scale: 3 }));
+  await page.evaluate(() => window.prayerGlobeView.setView({ longitude: 3.31, latitude: 6.568, zoom: 3 }));
   await page.keyboard.press('Enter');
   await page.waitForURL(/#lagos$/);
   assert(await page.locator('#lagos-title').evaluate((el) => el === document.activeElement));
@@ -300,8 +304,8 @@ async function mobile(browser, base, size) {
   const portrait = size.height > size.width;
   const page = await open(context, portrait ? base + '/prayer-globe/' : deepLink, errors);
   if (portrait) {
-    const before = (await viewOf(page)).lambda;
-    await waitView(page, (v, before) => v.lambda !== before, before);
+    const before = (await viewOf(page)).longitude;
+    await waitView(page, (v, before) => v.longitude !== before, before);
     await page.evaluate(() => document.getElementById('directory').scrollIntoView());
     await page.waitForFunction(() => document.getElementById('globe').getBoundingClientRect().bottom < 0);
     const [paused, later] = await page.evaluate(async () => {
@@ -316,7 +320,7 @@ async function mobile(browser, base, size) {
     assert.deepEqual(later, paused, 'Globe stops rotating while the stage is offscreen');
     assert.equal(await page.getByRole('button', { name: 'Automatic rotation' }).getAttribute('aria-pressed'), 'true');
     await page.evaluate(() => window.scrollTo(0, 0));
-    await waitView(page, (v, paused) => v.lambda !== paused.lambda, paused);
+    await waitView(page, (v, paused) => v.longitude !== paused.longitude, paused);
     await page.goto(deepLink);
     await page.waitForFunction(() => window.prayerGlobeView);
   }
@@ -330,10 +334,10 @@ async function mobile(browser, base, size) {
   const stage = await page.locator('#globe').boundingBox();
   assert(stage.height >= 200, 'Globe keeps usable space');
   await page.getByRole('button', { name: 'Zoom in' }).tap();
-  await waitView(page, (v) => v.scale > 3);
+  await waitView(page, (v) => v.zoom > 3);
   if (portrait) {
     await page.getByRole('button', { name: 'Zoom out' }).tap();
-    await waitView(page, (v) => v.scale < 4);
+    await waitView(page, (v) => v.zoom < 4);
     const canvas = page.locator('#globe-canvas');
     await canvas.scrollIntoViewIfNeeded();
     const box = await canvas.boundingBox();
@@ -349,7 +353,7 @@ async function mobile(browser, base, size) {
     await touch('touchMove', fingers(40));
     await touch('touchMove', fingers(55));
     await touch('touchEnd', []);
-    await waitView(page, (v) => v.scale === 4);
+    await waitView(page, (v) => v.zoom === 4);
     assert.match(page.url(), /#tokyo$/, 'Pinch zooms without opening another place');
     await session.detach();
   }
@@ -392,7 +396,7 @@ async function mobilePointerPicking(browser, base) {
   await touch('touchMove', [{ x: x - 65, y, id: 1 }]);
   await page.mouse.up();
   await touch('touchEnd', []);
-  await waitView(page, (v) => v.scale === 4);
+  await waitView(page, (v) => v.zoom === 4);
   assert.equal(
     await page.evaluate(() => history.length),
     historyLength,
@@ -504,7 +508,11 @@ async function dataSource(browser, base) {
   assert(await page.locator('.graphiti-globe > #globe-canvas').isVisible());
   assert(await page.locator('#ho-chi-minh-city-title:focus').count());
   const city = places.cities.find(({ id }) => id === 'ho-chi-minh-city');
-  await waitView(page, (v, city) => Math.abs(v.lambda - city.longitude) < 0.001 && v.phi === city.latitude, city);
+  await waitView(
+    page,
+    (v, city) => Math.abs(v.longitude - city.longitude) < 0.001 && v.latitude === city.latitude,
+    city,
+  );
   assert.deepEqual(errors, []);
   await context.close();
 

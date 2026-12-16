@@ -2,6 +2,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const model = require('./model.js');
 const { containsPlace } = require('./boundaries.cjs');
+const { renderPage } = require('./render.js');
+const { menuHTML } = require('../shared/theme.js');
+const shell = require('../scripts/page-shell.cjs');
 
 const ITEM_CATEGORIES = ['fact', 'society', 'freedom', 'current', 'church'];
 const SHARED_CATEGORIES = ['fact', 'society', 'freedom', 'current'];
@@ -21,42 +24,9 @@ const DEVOTIONAL =
   /\b(?:let us pray|please pray|pray(?:ing)? (?:for|that|with|about)|we pray|lift (?:them|up) in prayer|prayer requests?|prayer focus(?:es)?)\b/i;
 const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 // Fixed element ids in the generated page and shared site menu.
-const RESERVED_IDS = new Set([
-  'main',
-  'globe',
-  'globe-toolbar',
-  'globe-status',
-  'globe-load-status',
-  'globe-renderer-error',
-  'globe-retry',
-  'globe-methods',
-  'globe-canvas',
-  'globe-mount',
-  'globe-tooltip',
-  'globe-help',
-  'briefing',
-  'directory',
-  'directory-title',
-  'search-status',
-  'place-list',
-  'place-search',
-  'close-briefing',
-  'profiles',
-  'spin-toggle',
-  'zoom-in',
-  'zoom-out',
-  'reset-view',
-  'show-list',
-  'about',
-  'about-heading',
-  'explore',
-  'site-menu',
-  'site-menu-title',
-  'appearance-title',
-  'theme-options',
-  'theme-reset',
-  'theme-status',
-]);
+const RESERVED_IDS = new Set(
+  [...(renderPage(shell, '') + menuHTML).matchAll(/\s(?:id|data-canvas-id)="([^"]+)"/g)].map(([, id]) => id),
+);
 
 function readJSON(file) {
   return JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
@@ -83,11 +53,8 @@ function has(value) {
 }
 
 function httpURL(value) {
-  try {
-    return ['http:', 'https:'].includes(new URL(value).protocol);
-  } catch {
-    return false;
-  }
+  const url = URL.parse(value);
+  return url && ['http:', 'https:'].includes(url.protocol) ? url : null;
 }
 
 function validate(data) {
@@ -149,14 +116,11 @@ function validate(data) {
       if (!ID.test(source.id)) fail('Invalid source id: ' + source.id);
       if (sources.has(source.id)) fail('Duplicate source id: ' + source.id);
       sources.set(source.id, source);
-      let url;
-      try {
-        url = new URL(source.url);
-      } catch {
-        fail(source.id + ' has an invalid URL');
+      const url = httpURL(source.url);
+      if (!url) {
+        fail(source.id + ' needs a valid http(s) URL');
         continue;
       }
-      if (url.protocol !== 'https:' && url.protocol !== 'http:') fail(source.id + ' must use http(s)');
       if (FORBIDDEN_HOSTS.test(url.hostname)) fail(source.id + ' uses a source excluded by reuse policy');
       if (!nonEmpty(source.title) || !nonEmpty(source.publisher)) fail(source.id + ' needs a title and publisher');
       if (!SOURCE_KINDS.includes(source.kind)) fail(source.id + ' has an unknown kind');

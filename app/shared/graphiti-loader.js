@@ -1,9 +1,6 @@
 (() => {
   'use strict';
-  const GRAPHITI_TIMEOUT_MS = 4000;
-
-  function loadStyles(url, signal) {
-    signal.throwIfAborted();
+  function loadStyles(url) {
     return new Promise((resolve, reject) => {
       const stylesheet = document.createElement('link');
       stylesheet.rel = 'stylesheet';
@@ -14,30 +11,25 @@
       };
       stylesheet.onload = resolve;
       stylesheet.onerror = () => fail(new Error(`Graphiti stylesheet did not load: ${url}`));
-      signal.addEventListener('abort', () => fail(signal.reason), { once: true });
       document.head.append(stylesheet);
     });
   }
 
   window.loadGraphitiModule = async function (url, stylesheet) {
-    const controller = new AbortController();
-    let timer;
-    try {
-      return await Promise.race([
-        import(url).then(async (module) => {
-          if (stylesheet) await loadStyles(new URL(stylesheet, url), controller.signal);
-          return module;
-        }),
-        new Promise((_, reject) => {
-          timer = setTimeout(() => {
-            const error = new Error(`Graphiti assets timed out: ${url}`);
-            controller.abort(error);
-            reject(error);
-          }, GRAPHITI_TIMEOUT_MS);
-        }),
-      ]);
-    } finally {
-      clearTimeout(timer);
-    }
+    const module = await import(url);
+    if (stylesheet) await loadStyles(new URL(stylesheet, url));
+    return module;
+  };
+
+  window.showGraphitiError = function (container, message, error) {
+    console.error(message, error);
+    const note = document.createElement('p');
+    note.setAttribute('role', 'alert');
+    note.textContent = message;
+    const retry = document.createElement('button');
+    retry.type = 'button';
+    retry.textContent = 'Retry';
+    retry.onclick = () => location.reload();
+    container.replaceChildren(note, retry);
   };
 })();

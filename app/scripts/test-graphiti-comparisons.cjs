@@ -103,19 +103,22 @@ browserTest(root, async ({ browser, base }) => {
     await page.close();
   }
 
-  const fallback = await browser.newPage();
-  await fallback.route('**/shared/graphiti/lineage.js', (route) => route.abort());
-  await fallback.route('**/shared/graphiti/affiliation-bars.js', (route) => route.abort());
-  await fallback.goto(`${base}/church-history/`);
-  await fallback.locator('#graph .graphiti-timeline').waitFor();
-  await filters(fallback);
-  await fallback.selectOption('#layout', 'lineage');
-  await fallback.locator('[data-renderer="fallback-lineage"]').waitFor();
-  await fallback.getByText('Graphiti is unavailable. Showing the fallback lineage.').waitFor();
-  await fallback.goto(`${base}/us-denominations/?view=attendance`);
-  await fallback.locator('#interactive-view .bar-track').first().waitFor();
-  await fallback.getByText('Graphiti is unavailable. Showing the fallback chart.').waitFor();
-  await fallback.close();
+  const unavailable = await browser.newPage();
+  await unavailable.route('**/shared/graphiti/lineage.js', (route) => route.abort());
+  await unavailable.route('**/shared/graphiti/affiliation-bars.js', (route) => route.abort());
+  await unavailable.goto(`${base}/church-history/`);
+  await unavailable.locator('#graph .graphiti-timeline').waitFor();
+  await filters(unavailable);
+  await unavailable.selectOption('#layout', 'lineage');
+  await unavailable.getByRole('alert').filter({ hasText: 'The lineage could not load or render' }).waitFor();
+  assert.equal(await unavailable.locator('#graph svg').count(), 0);
+  assert(await unavailable.getByRole('button', { name: 'Retry', exact: true }).isVisible());
+  await unavailable.goto(`${base}/us-denominations/?view=attendance`);
+  await unavailable.getByRole('alert').filter({ hasText: 'The comparison chart could not load or render' }).waitFor();
+  assert.equal(await unavailable.locator('#interactive-view .graphiti-bars, #interactive-view .bar-track').count(), 0);
+  assert(await unavailable.locator('#interactive-view tbody tr').first().isVisible());
+  assert(await unavailable.getByRole('button', { name: 'Retry', exact: true }).isVisible());
+  await unavailable.close();
 
   const unplotted = await browser.newPage();
   await unplotted.route('**/us-denominations/public-data.js*', (route) =>
@@ -143,7 +146,7 @@ browserTest(root, async ({ browser, base }) => {
   assert.equal(await staticPage.locator('#static-attendance .bar-track').count(), 0);
   await staticPage.close();
   console.log(
-    'Graphiti lineage and quantitative comparisons: desktop/phone/landscape, evidence, keyboard, fixed scale, unplotted rows, screenshots and fallback passed',
+    'Graphiti lineage and quantitative comparisons: desktop/phone/landscape, evidence, keyboard, fixed scale, unplotted rows, screenshots and load errors passed',
   );
 }).catch((error) => {
   console.error(error);

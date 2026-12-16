@@ -8,12 +8,7 @@ const repo = path.resolve(__dirname, '../..');
 module.exports = async function browserTest(
   root,
   run,
-  {
-    contentFile = path.join(repo, '.tmp', 'content', 'release.json'),
-    allowedOrigins,
-    rendererFallback = false,
-    ...options
-  } = {},
+  { contentFile = path.join(repo, '.tmp', 'content', 'release.json'), allowedOrigins, ...options } = {},
 ) {
   const listenHost = '127.0.0.1';
   let apiBase;
@@ -70,30 +65,8 @@ module.exports = async function browserTest(
       headless: true,
       ...options,
     });
-    // Keep legacy geometry/animation contracts on the actual asset-failure path.
-    // Graphiti suites cover the default renderers.
-    const testedBrowser = rendererFallback
-      ? new Proxy(browser, {
-          get(target, key) {
-            if (key === 'newPage' || key === 'newContext')
-              return async (...args) => {
-                const result = await target[key](...args);
-                const context = key === 'newPage' ? result.context() : result;
-                await context.route('**/shared/graphiti/affiliation-pie.js', (route) => route.abort());
-                await context.route('**/shared/graphiti/affiliation-bars.js', (route) => route.abort());
-                await context.route(
-                  ({ pathname }) => pathname.endsWith('/shared/graphiti/timeline-adapter.js'),
-                  (route) => route.abort(),
-                );
-                return result;
-              };
-            const value = Reflect.get(target, key);
-            return typeof value === 'function' ? value.bind(target) : value;
-          },
-        })
-      : browser;
     await run({
-      browser: testedBrowser,
+      browser,
       server: site,
       base,
       apiBase,

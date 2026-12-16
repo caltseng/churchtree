@@ -95,11 +95,9 @@
   let presentation = 'calendar';
   const spatialMode = 'graphiti-3d';
   const initialMode = new URL(location.href).searchParams.get('timeline');
-  const legacy = initialMode === 'legacy';
   const timelineStatus = $('timeline-status');
   const rendererSelect = $('timeline-renderer');
   const rollback2D = $('timeline-rollback-2d');
-  const rollbackLegacy = $('timeline-rollback-legacy');
   const zoomControls = document.querySelector('.graph-tools .zoom');
   const graphStage = document.querySelector('.graph-stage');
   const graph = $('graph');
@@ -110,17 +108,19 @@
     clearTimeout(resizeTimer);
     previousSize = graphSize();
   }
-  let mount3D, spatialNote;
+  let mount3D, spatialNote, spatialError;
   let loading3D = false;
   let rendererRequest = 0;
-  function timelineUnavailable(message) {
-    timelineStatus.hidden = false;
-    timelineStatus.textContent = message;
-  }
   // Load the timeline renderer alongside setup so search, details and filters respond immediately.
-  const rendererReady = window.loadTimelineRenderer(['timeline.js', 'horizontal-timeline.js'], { legacy });
-  let renderer = null,
-    graphiti = null;
+  const rendererReady = window.loadTimelineRenderer().catch((error) => {
+    timelineStatus.hidden = layout === 'lineage';
+    window.showGraphitiError(
+      timelineStatus,
+      'The timeline could not load. Search and details remain available.',
+      error,
+    );
+  });
+  let renderer;
   function rendererURL(mode) {
     const url = new URL(location.href);
     if (mode) url.searchParams.set('timeline', mode);
@@ -131,23 +131,24 @@
     const lineage = layout === 'lineage';
     const relationships =
       !lineage && !mount3D && graph.classList.contains('graphiti-host') && presentation === 'relationships';
-    const hideZoom = !lineage && (Boolean(mount3D) || relationships);
+    const failed = !lineage && Boolean(spatialError);
+    const hideZoom = !lineage && (Boolean(mount3D) || relationships || failed);
     if (hideZoom && zoomControls.contains(document.activeElement)) $('graph').focus({ preventScroll: true });
     zoomControls.hidden = hideZoom;
     const spatialStatus = $('timeline-spatial-status');
     $('timeline-renderers').hidden = lineage;
-    $('orientation').hidden = lineage || Boolean(mount3D) || relationships;
+    graph.hidden = failed;
+    $('orientation').hidden = lineage || Boolean(mount3D) || relationships || failed;
     rendererSelect.disabled = !renderer;
-    rendererSelect.value = loading3D || mount3D ? spatialMode : legacy || (renderer && !graphiti) ? 'legacy' : '';
+    rendererSelect.value = loading3D || mount3D || spatialError ? spatialMode : '';
     spatialStatus.hidden = lineage || !spatialNote;
     const note = $('timeline-spatial-note');
     if (note.textContent !== (spatialNote || '')) note.textContent = spatialNote || '';
     rollback2D.href = rendererURL('');
-    rollbackLegacy.href = rendererURL('legacy');
     if (lineage) return;
-    timeNavigation.hidden = !timelineControl || relationships;
-    $('period').hidden = !timelineControl || relationships;
-    $('mobile-range-toggle').hidden = relationships;
+    timeNavigation.hidden = !timelineControl || relationships || failed;
+    $('period').hidden = !timelineControl || relationships || failed;
+    $('mobile-range-toggle').hidden = !timelineControl || relationships || failed;
     $('reset').hidden = relationships;
     $('level').hidden = relationships;
     const scope = focus ? fullName(nodes.get(selected)) + ' · ancestry' : family || 'All branches';
@@ -171,22 +172,24 @@
           : 'Drag to pan. Pinch or use +/− to zoom.';
   }
   function spatialUnavailable(error) {
-    console.warn('Graphiti 3D unavailable; using Graphiti 2D', error);
+    const hadFocus = graph.contains(document.activeElement);
     mount3D = null;
     loading3D = false;
-    spatialNote = '3D is unavailable. Showing Graphiti 2D.';
+    spatialError = error;
+    spatialNote = 'Graphiti 3D is unavailable.';
+    window.showGraphitiError($('timeline-spatial-error'), 'Graphiti 3D could not load or render.', error);
     syncTimelineMode();
+    if (hadFocus) $('timeline-spatial-error').querySelector('button').focus();
   }
   async function chooseRenderer(mode, updateURL = true) {
-    if (mode === 'legacy' || !graphiti) {
-      location.assign(rendererURL(mode));
-      return;
-    }
     const request = ++rendererRequest;
+    spatialError = null;
+    $('timeline-spatial-error').replaceChildren();
     if (updateURL) history.replaceState(history.state, '', rendererURL(mode));
     if (mode !== spatialMode) {
       mount3D = spatialNote = null;
       loading3D = false;
+      graph.hidden = false;
       timelineControl?.setSpatial?.(null);
       syncTimelineMode();
       return;
@@ -195,7 +198,7 @@
     spatialNote = 'Loading Graphiti 3D…';
     syncTimelineMode();
     try {
-      const mount = await renderer.loadSpatial();
+      const mount = await window.loadSpatialTimeline();
       if (request !== rendererRequest) return;
       mount3D = mount;
       loading3D = false;
@@ -208,7 +211,7 @@
   }
   rendererSelect.onchange = () => chooseRenderer(rendererSelect.value);
   rollback2D.onclick = (event) => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !graphiti) return;
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !renderer) return;
     event.preventDefault();
     const hadFocus = rollback2D === document.activeElement;
     chooseRenderer('');
@@ -537,7 +540,10 @@
     else syncTimelineMode();
   });
   function renderTimeline(graph) {
-    if (!renderer) return;
+    if (!renderer) {
+      syncTimelineMode();
+      return;
+    }
     $('zoom-out').disabled = false;
     $('zoom-in').disabled = false;
     $('period').hidden = false;
@@ -557,7 +563,6 @@
       entries: scoped,
       edges,
       period,
-      presentation: { isActive },
       onNode: showNode,
       onEdge: showEdge,
       onRange: (domain) => {
@@ -569,86 +574,68 @@
         const noun = scoped.length === 1 ? 'church or movement' : 'churches and movements';
         $('count').textContent = `${scoped.length} ${noun} in scope`;
       },
-      onCluster: (members, title) => {
-        beginDetails();
-        $('details').innerHTML =
-          '<span class="badge">Nearby records in time</span><h2>' +
-          esc(title) +
-          '</h2><p>Clustered for display, not a single historical body. Zoom in or select an entry.</p><div id="cluster-members"></div>';
-        [...new Map(members.map((n) => [n.id, n])).values()].forEach((n) => {
-          const b = document.createElement('button');
-          b.className = 'relationship';
-          b.textContent = n.name + ' · ' + n.start_year;
-          b.onclick = () => {
-            showNode(n.id);
-            timelineControl?.reveal?.(n.id);
-          };
-          $('cluster-members').append(b);
-        });
-      },
     };
-    if (graphiti) {
-      try {
-        const scopedIDs = new Set(scoped.map(({ id }) => id));
-        timelineControl = graphiti({
-          ...options,
-          name: 'Church History timeline',
-          orientation: layout === 'horizontal' ? 'horizontal' : 'vertical',
-          lanes: window.ChurchTimelineModel.orderTimelineFamilies(families).map((f) => ({ id: f, title: f })),
-          laneOf: (n) => n.tradition_family || 'Other',
-          placementOf,
-          edgePlacementOf: edgeDate,
-          isStructural: (edge) => edge.type !== 'influence' && !relationships[edge.id]?.unverified,
-          label: timelineLabel,
-          groupTitle: (members) => window.churchClusterTitle({ members }),
-          edgeLabel: (edge) => edge.name || relationshipType(edge),
-          edgeTypeLabel: calendarEdgeType,
-          edgeGroupTitle,
-          maxPlotHeight: () => Math.max(144, graph.clientHeight - 60),
-          presentationData: {
-            shortLabel: (node) => (schismMarkers.has(node.id) ? timelineLabel(node) : shortName(node)),
-            role: (node) => bodies[node.id]?.role,
-            relationshipPhrase,
-            curatedGroups: window.CHURCHTREE_GROUPS.map(({ name, members }) => ({ title: name, members })),
-            headlineRelationships: edges.flatMap(({ id }) =>
-              relationships[id]?.name ? [{ edgeId: id, name: relationships[id].name }] : [],
-            ),
-            contextPeriods: periods
-              .filter(({ sourceNodeId }) => scopedIDs.has(sourceNodeId))
-              .map(({ label, start, end, sourceNodeId }) => ({
-                label,
-                start: renderer.yearDate(start),
-                end: renderer.yearDate(end),
-                source: sourceNodeId,
-              })),
-            // Unlinked events appear only in the unfiltered view rather than under an unrelated tradition.
-            events: events
-              .filter(({ nodeIds }) => (nodeIds.length ? nodeIds.some((id) => scopedIDs.has(id)) : !family && !focus))
-              .map(({ id, label, year, source }) => ({ id, label, placement: renderer.yearPoint(year), source })),
-          },
-          lanePickerLabel: 'Traditions',
-          initialPresentation: presentation,
-          onPresentationChange(next) {
-            presentation = next;
-            syncTimelineMode();
-          },
-          onSpatialFallback: spatialUnavailable,
-        });
-        graph.classList.add('graphiti-host');
-        timelineStatus.hidden = true;
-        timelineControl.setSpatial(mount3D);
-      } catch (error) {
-        console.error('Graphiti could not draw the timeline', error);
-        timelineControl?.destroy();
-        graph.classList.remove('graphiti-host');
-        graph.replaceChildren();
-        timelineControl = null;
-        timelineUnavailable('The timeline could not be drawn. Search and details remain available.');
-      }
-    } else if (window.renderChurchTimeline && window.renderHorizontalTimeline)
-      timelineControl = (layout === 'horizontal' ? window.renderHorizontalTimeline : window.renderChurchTimeline)(
-        options,
+    try {
+      const scopedIDs = new Set(scoped.map(({ id }) => id));
+      timelineControl = renderer.renderGraphiti({
+        ...options,
+        name: 'Church History timeline',
+        orientation: layout === 'horizontal' ? 'horizontal' : 'vertical',
+        lanes: window.ChurchTimelineModel.orderTimelineFamilies(families).map((f) => ({ id: f, title: f })),
+        laneOf: (n) => n.tradition_family || 'Other',
+        placementOf,
+        edgePlacementOf: edgeDate,
+        isStructural: (edge) => edge.type !== 'influence' && !relationships[edge.id]?.unverified,
+        label: timelineLabel,
+        groupTitle: (members) => window.churchClusterTitle({ members }),
+        edgeLabel: (edge) => edge.name || relationshipType(edge),
+        edgeTypeLabel: calendarEdgeType,
+        edgeGroupTitle,
+        maxPlotHeight: () => Math.max(144, graph.clientHeight - 60),
+        presentationData: {
+          shortLabel: (node) => (schismMarkers.has(node.id) ? timelineLabel(node) : shortName(node)),
+          role: (node) => bodies[node.id]?.role,
+          relationshipPhrase,
+          curatedGroups: window.CHURCHTREE_GROUPS.map(({ name, members }) => ({ title: name, members })),
+          headlineRelationships: edges.flatMap(({ id }) =>
+            relationships[id]?.name ? [{ edgeId: id, name: relationships[id].name }] : [],
+          ),
+          contextPeriods: periods
+            .filter(({ sourceNodeId }) => scopedIDs.has(sourceNodeId))
+            .map(({ label, start, end, sourceNodeId }) => ({
+              label,
+              start: renderer.yearDate(start),
+              end: renderer.yearDate(end),
+              source: sourceNodeId,
+            })),
+          // Unlinked events appear only in the unfiltered view rather than under an unrelated tradition.
+          events: events
+            .filter(({ nodeIds }) => (nodeIds.length ? nodeIds.some((id) => scopedIDs.has(id)) : !family && !focus))
+            .map(({ id, label, year, source }) => ({ id, label, placement: renderer.yearPoint(year), source })),
+        },
+        lanePickerLabel: 'Traditions',
+        initialPresentation: presentation,
+        onPresentationChange(next) {
+          presentation = next;
+          syncTimelineMode();
+        },
+        onSpatialFallback: spatialUnavailable,
+      });
+      graph.classList.add('graphiti-host');
+      timelineStatus.hidden = true;
+      timelineControl.setSpatial(mount3D);
+    } catch (error) {
+      timelineControl?.destroy();
+      graph.classList.remove('graphiti-host');
+      graph.replaceChildren();
+      timelineControl = null;
+      timelineStatus.hidden = false;
+      window.showGraphitiError(
+        timelineStatus,
+        'The timeline could not be drawn. Search and details remain available.',
+        error,
       );
+    }
     if (!timelineControl) {
       $('zoom-in').disabled = true;
       $('zoom-out').disabled = true;
@@ -657,9 +644,6 @@
       $('count').textContent = scoped.length + ' entries in scope';
     }
     timeNavigation.hidden = !timelineControl;
-    if (!graph.classList.contains('graphiti-host') && mobile.matches)
-      $('scope-note').textContent =
-        layout === 'horizontal' ? 'Drag through time; pinch to zoom.' : 'Drag to pan; pinch or +/− to zoom.';
     syncTimelineMode();
     window.CHURCHTREE_TIMELINE = timelineControl;
   }
@@ -731,6 +715,7 @@
     graph.classList.remove('graphiti-host');
     graph.replaceChildren();
     timelineControl = null;
+    timelineStatus.hidden = layout === 'lineage' || !timelineStatus.hasChildNodes();
     if (layout === 'timeline' || layout === 'horizontal') {
       renderTimeline(graph);
       rememberRenderedSize();
@@ -819,13 +804,8 @@
   $('reset').onclick = () => {
     graphViewKey = '';
     if (timelineControl) {
-      if ($('graph').classList.contains('graphiti-host')) period = null;
-      if (layout === 'horizontal' || $('graph').classList.contains('graphiti-host')) {
-        timelineControl.reset();
-        return;
-      }
       period = null;
-      render();
+      timelineControl.reset();
       return;
     }
     family = '';
@@ -864,7 +844,7 @@
       Number.isInteger(b) &&
       a < b
     ) {
-      if ($('graph').classList.contains('graphiti-host') && (a < 1 || b > 9998)) {
+      if (a < 1 || b > 9998) {
         $('period-error').textContent = 'Enter years from 1 through 9998.';
         return;
       }
@@ -934,12 +914,8 @@
     }, 100);
   }).observe(graph);
   renderer = await rendererReady;
-  graphiti = renderer.graphiti;
-  if (renderer.fallbackFailed)
-    timelineUnavailable('The timeline could not be loaded. Search and details remain available.');
-  else if (!graphiti && !legacy) timelineUnavailable('Graphiti is unavailable. Showing the standard timeline.');
   if (layout === 'timeline' || layout === 'horizontal') render();
-  if (graphiti && initialMode === spatialMode) chooseRenderer(initialMode, false);
+  if (renderer && initialMode === spatialMode) chooseRenderer(initialMode, false);
   new MutationObserver(() => timelineControl?.refreshTheme?.()).observe(document.documentElement, {
     attributes: true,
     attributeFilter: ['data-theme'],

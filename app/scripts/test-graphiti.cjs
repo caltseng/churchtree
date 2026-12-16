@@ -426,38 +426,32 @@ async function testGraphiti({ browser, base }) {
   await stage.waitFor();
   await stage.focus();
   await canvas.evaluate((element) => element.getContext('webgl2').getExtension('WEBGL_lose_context').loseContext());
-  await desktop.getByText('3D is unavailable. Showing Graphiti 2D.').waitFor();
+  await desktop.getByRole('alert').filter({ hasText: 'Graphiti 3D could not load or render' }).waitFor();
+  assert(!(await plot.isVisible()), 'Context loss does not switch renderers');
+  assert(await desktop.getByRole('button', { name: 'Retry', exact: true }).isVisible());
+  await flat.click();
   await plot.waitFor();
   assert(near(await view(desktop), zoomed), 'Context loss preserves the time domain');
-  assert(await edge.evaluate((control) => control === document.activeElement), 'Context loss restores focus in 2D');
   assert.equal(await edge.getAttribute('aria-pressed'), 'true');
 
-  const rollback = desktop.getByRole('link', { name: 'Use the standard timeline' });
-  assert.equal(await rollback.getAttribute('href'), url.replace('#graph', '&timeline=legacy#graph'));
-  requests.length = 0;
-  await rollback.click();
-  await desktop.locator('#graph .time-node').first().waitFor();
-  assert.equal(
-    await desktop
-      .locator('#graph .time-node .time-label')
-      .first()
-      .evaluate((label) => getComputedStyle(label).writingMode),
-    'horizontal-tb',
-    'The legacy timeline text stays upright',
-  );
-  assert.equal(await desktop.locator('.graphiti-timeline').count(), 0);
-  assert(!requests.some((asset) => asset.endsWith('/timeline-adapter.js')), 'Legacy opt-out does not request Graphiti');
+  assert.deepEqual(await desktop.locator('#timeline-renderer option').allTextContents(), [
+    'Graphiti 2D',
+    'Graphiti 3D',
+  ]);
   await desktop.close();
 
-  const fallback = await browser.newPage();
-  await fallback.route(
+  const unavailable = await browser.newPage();
+  await unavailable.route(
     ({ pathname }) => pathname.endsWith('/shared/graphiti/timeline-adapter.js'),
     (route) => route.abort(),
   );
-  await fallback.goto(url);
-  await fallback.getByText('Graphiti is unavailable. Showing the standard timeline.').waitFor();
-  await fallback.locator('#graph .time-node').first().waitFor();
-  await fallback.close();
+  await unavailable.goto(url);
+  await unavailable.getByRole('alert').filter({ hasText: 'The timeline could not load' }).waitFor();
+  assert.equal(await unavailable.locator('#graph svg, #graph .graphiti-timeline').count(), 0);
+  await unavailable.unrouteAll();
+  await unavailable.getByRole('button', { name: 'Retry', exact: true }).click();
+  await unavailable.locator('#graph .graphiti-timeline').waitFor();
+  await unavailable.close();
 
   for (const failure of ['webgl2', 'asset']) {
     const page = await browser.newPage();
@@ -474,7 +468,10 @@ async function testGraphiti({ browser, base }) {
         (route) => route.abort(),
       );
     await page.goto(url3D);
-    await page.getByText('3D is unavailable. Showing Graphiti 2D.').waitFor();
+    await page.getByRole('alert').filter({ hasText: 'Graphiti 3D could not load or render' }).waitFor();
+    assert(!(await page.locator('#graph').isVisible()));
+    assert.equal(new URL(page.url()).searchParams.get('timeline'), 'graphiti-3d');
+    await page.getByRole('link', { name: 'Use Graphiti 2D' }).click();
     await page.getByRole('group', { name: /timeline plot/i }).waitFor();
     assert.deepEqual(await catalogueActions(page), actions2D);
     assert.equal(await page.locator('.gt3d canvas').count(), 0);
@@ -711,7 +708,7 @@ async function testGraphiti({ browser, base }) {
     page.on('pageerror', (error) => errors.push(error.message));
     await page.goto(`${base}/us-denominations/`);
     await page.locator('.graphiti-pie').waitFor();
-    assert.equal(await page.locator('.pie-figure').count(), 0, 'The native pie only renders after asset failure');
+    assert.equal(await page.locator('.pie-figure').count(), 0);
     await page.screenshot({ path: path.join(output, `graphiti-affiliations-${size.width}.png`), fullPage: true });
     for (const lens of ['families', 'traditions']) {
       const panels = await page.evaluate((lens) => US_AFFILIATION_DATA.lenses[lens].panels, lens);
@@ -829,34 +826,17 @@ async function testGraphiti({ browser, base }) {
     assert.deepEqual(errors, [], 'Default surfaces have no uncaught browser errors');
     await page.close();
   }
-  const pieFallback = await browser.newPage();
-  await pieFallback.route('**/shared/graphiti/affiliation-pie.js', (request) => request.abort());
-  await pieFallback.goto(`${base}/us-denominations/`);
-  await pieFallback.getByText(/Graphiti is unavailable/).waitFor();
-  await pieFallback.locator('.pie').first().waitFor();
-  await pieFallback.close();
-  // A stylesheet that never arrives must not delay other routes, and the pie falls back within its bound.
-  const stalled = await browser.newPage();
-  await stalled.route('**/shared/graphiti/pie-browser.css', () => {});
-  const began = Date.now();
-  await stalled.goto(`${base}/us-denominations/?view=attendance`, { waitUntil: 'domcontentloaded' });
-  await stalled.locator('#interactive-view:not([hidden]) .attendance-chart').waitFor({ timeout: 2000 });
-  assert(Date.now() - began < 2000, 'Attendance renders without waiting for Graphiti');
-  await stalled.selectOption('#affiliation-view', 'families');
-  const fallbackStart = Date.now();
-  await stalled.locator('#interactive-view .pie').first().waitFor({ timeout: 8000 });
-  assert(Date.now() - fallbackStart < 6000, 'A stalled Graphiti stylesheet falls back within its bound');
-  await stalled.getByText(/Graphiti is unavailable/).waitFor();
-  await stalled.close();
-
   const missingModule = await browser.newPage();
-  await missingModule.route('**/shared/graphiti/affiliation-pie.js', () => {});
+  await missingModule.route('**/shared/graphiti/affiliation-pie.js', (request) => request.abort());
   await missingModule.goto(`${base}/us-denominations/?group=invalid`, { waitUntil: 'domcontentloaded' });
-  await missingModule.locator('#interactive-view .pie').first().waitFor({ timeout: 6000 });
+  await missingModule.getByRole('alert').filter({ hasText: 'The affiliation chart could not load' }).waitFor();
+  assert.equal(await missingModule.locator('#interactive-view svg, #interactive-view .graphiti-pie').count(), 0);
+  assert(await missingModule.locator('#interactive-view .estimate-row').first().isVisible());
+  assert(await missingModule.getByRole('button', { name: 'Retry', exact: true }).isVisible());
   assert.equal(
     await missingModule.locator('#route-status').textContent(),
     'Invalid or incompatible link corrected to a supported view.',
-    'An asset timeout must not replace the corrected-link message',
+    'An asset failure must not replace the corrected-link message',
   );
   await missingModule.close();
 
@@ -870,6 +850,11 @@ async function testGraphiti({ browser, base }) {
   });
   await delayed.goto(`${base}/us-denominations/`, { waitUntil: 'domcontentloaded' });
   await styleRequest;
+  assert.equal(
+    await delayed.locator('#interactive-view svg').count(),
+    0,
+    'A pending stylesheet does not mount a different pie',
+  );
   const row = delayed.locator('.estimate-row[data-record="christian"] a').first();
   await row.focus();
   await releaseStyles();
@@ -878,9 +863,7 @@ async function testGraphiti({ browser, base }) {
   await delayed.locator('#list-toggle').focus();
   assert.equal(await delayed.locator('.gp-slice.is-active').count(), 0, 'Leaving the row clears wedge emphasis');
   await delayed.close();
-  console.log(
-    'Graphiti affiliation pies: data, evidence, keyboard, history, responsive screenshots and load-failure fallback passed',
-  );
+  console.log('Graphiti affiliation pies: data, evidence, keyboard, history, responsive layout and load errors passed');
 }
 
 browserTest(root, testGraphiti, {

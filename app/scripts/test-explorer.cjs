@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const assert = require('node:assert/strict');
 const browserTest = require('./browser-test.cjs');
-const { timelineIdle, resizeGraph } = require('./browser-state.cjs');
+const { timelineIdle, resizeGraph, timelineNode, openCatalogue, domainSpan } = require('./browser-state.cjs');
 const repoRoot = path.resolve(__dirname, '../..');
 const root = path.resolve(repoRoot, process.env.CHURCHTREE_TEST_ROOT || 'dist');
 const output = path.join(repoRoot, '.tmp', 'browser-check');
@@ -15,22 +15,21 @@ async function setView(page, value) {
   await openFilters(page);
   await page.locator('#layout').selectOption(value === 'lineage' ? 'lineage' : 'timeline');
   if (value === 'lineage') await page.locator('#graph svg[data-renderer]').waitFor();
-  if (value !== 'lineage')
+  if (value !== 'lineage') {
     await page.getByRole('button', { name: value === 'horizontal' ? 'Horizontal' : 'Vertical', exact: true }).click();
+    const orientation = value === 'horizontal' ? 'horizontal' : 'vertical';
+    await page.locator(`#graph .graphiti-timeline[data-orientation="${orientation}"]`).waitFor();
+  }
 }
+const domain = (page) => page.evaluate(() => CHURCHTREE_TIMELINE.snapshot().domain);
+
 async function assertTimelineDetailsPreserveView(page) {
-  const node = page.locator('#graph .node[data-id="episcopal-church"]');
-  await node.scrollIntoViewIfNeeded();
-  const snapshot = () =>
-    page.evaluate(() => {
-      const { domain, scale } = CHURCHTREE_TIMELINE.snapshot();
-      return { domain, scale };
-    });
-  const before = await snapshot();
-  await node.click();
+  await openCatalogue(page);
+  const before = await domain(page);
+  await timelineNode(page, 'episcopal-church').click();
   assert.match(await page.locator('#details h2').innerText(), /Episcopal Church/);
   assert.equal(await page.locator('#branch').inputValue(), '');
-  assert.deepEqual(await snapshot(), before);
+  assert.deepEqual(await domain(page), before);
 }
 async function noOverlap(page, selector = '.node') {
   const boxes = await page.locator(selector).evaluateAll((items) =>
@@ -91,7 +90,7 @@ async function assertExpandedCatalog(browser, url) {
     },
   );
   await page.goto(url);
-  await page.locator('#graph .time-node').first().waitFor();
+  await timelineIdle(page);
   const search = page.locator('#search');
   const results = page.locator('#results');
   await page.getByRole('button', { name: 'Search church history' }).click();
@@ -122,23 +121,12 @@ async function assertExpandedCatalog(browser, url) {
   for (const view of ['timeline', 'horizontal']) {
     await setView(page, view);
     await page.locator('#branch').selectOption('Brethren');
-    const node = page.locator('#graph [data-id="coverage-fixture-3"]');
-    await node.waitFor();
-    const fill = await node
-      .locator('rect')
-      .first()
-      .evaluate((rect) => getComputedStyle(rect).fill);
-    assert(fill && fill !== 'none', `${view} styles a new family's node`);
-    const snapshot = () =>
-      page.evaluate(() => {
-        const { domain, scale } = CHURCHTREE_TIMELINE.snapshot();
-        return { domain, scale };
-      });
-    const before = await snapshot();
-    await node.click();
+    await openCatalogue(page);
+    const before = await domain(page);
+    await timelineNode(page, 'coverage-fixture-3').click();
     assert.equal(await page.locator('#details h2').textContent(), 'Grace Church 03');
     assert.equal(await page.locator('#branch').inputValue(), 'Brethren');
-    assert.deepEqual(await snapshot(), before);
+    assert.deepEqual(await domain(page), before);
   }
   await openFilters(page);
   await page.locator('#branch').selectOption('');
@@ -196,87 +184,26 @@ async function assertActiveStatus(browser, url) {
         },
       );
       await page.goto(url);
-      await page.locator('#graph .node').first().waitFor();
+      await timelineIdle(page);
+      await openFilters(page);
+      await page.locator('#branch').selectOption('Status fixtures');
+      await setView(page, 'lineage');
       assert.match(await page.locator('.legend').textContent(), /Bold border: recorded as active today/);
       assert(await page.locator('.legend-active').isVisible());
+      const activeNode = page.locator('#graph .node[data-id="status-active"]');
+      await activeNode.waitFor();
+      assert.equal(await page.locator('#graph .node.active').count(), 3);
       for (const theme of ['parchment', 'ink']) {
         await page.evaluate((value) => (document.documentElement.dataset.theme = value), theme);
-        for (const view of ['timeline', 'horizontal']) {
-          await setView(page, view);
-          await page.locator('#branch').selectOption('Status fixtures');
-          const filters = page.getByRole('button', { name: 'Filters', exact: true });
-          if ((await filters.getAttribute('aria-expanded')) === 'true') await filters.click();
-          await page.evaluate(() => CHURCHTREE_TIMELINE.reset());
-          const activeWidth = await page
-            .locator('#graph [data-id="status-active"] rect')
-            .evaluate((el) => parseFloat(getComputedStyle(el).strokeWidth));
-          const unknownWidth = await page
-            .locator('#graph [data-id="status-unknown"] rect')
-            .evaluate((el) => parseFloat(getComputedStyle(el).strokeWidth));
-          assert(activeWidth >= 3 && activeWidth > unknownWidth, 'Unselected active entries have a heavier border');
-          const group = page.locator('#graph .aggregate[data-members*="status-group-1"]');
-          await page.evaluate(() => CHURCHTREE_TIMELINE.reveal('status-group-1'));
-          await group.waitFor();
-          assert(
-            !(await group.evaluate((el) => el.classList.contains('active'))),
-            'Even all-active clusters are not bodies',
-          );
-          assert(!/active today/.test(await group.getAttribute('aria-label')));
-          if (viewport.width !== 1440 || theme !== 'parchment' || view !== 'timeline') {
-            assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-            assert((await page.locator('#graph').boundingBox()).height >= 160);
-            continue;
-          }
-          for (const fixture of fixtures.slice(0, 5)) {
-            await page.evaluate((id) => CHURCHTREE_TIMELINE.reveal(id), fixture.id);
-            const node = page.locator(`#graph .node[data-id="${fixture.id}"]`);
-            await node.waitFor();
-            const active = fixture.current_status === 'active';
-            assert.equal(
-              await node.evaluate((el) => el.classList.contains('active')),
-              active,
-              `${viewport.width}/${theme}/${view}/${fixture.id}`,
-            );
-            assert.equal(/active today/.test(await node.getAttribute('aria-label')), active);
-          }
-          await page.evaluate(() => CHURCHTREE_TIMELINE.reveal('status-active'));
-          const node = page.locator('#graph .node[data-id="status-active"]');
-          await node.scrollIntoViewIfNeeded();
-          const strokeWidth = () => node.locator('rect').evaluate((el) => parseFloat(getComputedStyle(el).strokeWidth));
-          const selectedWidth = await strokeWidth();
-          assert(selectedWidth >= 4, 'Active emphasis survives selection');
-          await node.focus();
-          await page.keyboard.press('Tab');
-          await page.keyboard.press('Shift+Tab');
-          assert(await node.evaluate((el) => el === document.activeElement));
-          assert((await strokeWidth()) > selectedWidth, 'Keyboard focus is distinct from active/selected emphasis');
-          const before = await page.evaluate(() => {
-            const { domain, scale } = CHURCHTREE_TIMELINE.snapshot();
-            return { domain, scale, branch: document.getElementById('branch').value };
-          });
-          await page.screenshot({ path: path.join(output, `review-active-${viewport.width}-${theme}-${view}.png`) });
-          await page.keyboard.press('Enter');
-          assert.equal(await page.locator('#details h2').textContent(), 'Status active');
-          if (mobile) {
-            await page.getByRole('dialog', { name: 'Historical details' }).waitFor();
-            await page.keyboard.press('Escape');
-            await page.getByRole('dialog', { name: 'Historical details' }).waitFor({ state: 'hidden' });
-          }
-          assert.deepEqual(
-            await page.evaluate(() => {
-              const { domain, scale } = CHURCHTREE_TIMELINE.snapshot();
-              return { domain, scale, branch: document.getElementById('branch').value };
-            }),
-            before,
-          );
-          assert(await node.evaluate((el) => el.classList.contains('active')));
-          assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-          assert((await page.locator('#graph').boundingBox()).height >= 160);
+        for (const fixture of fixtures.slice(0, 5)) {
+          const node = page.locator(`#graph .node[data-id="${fixture.id}"]`);
+          assert.equal(/active today/.test(await node.getAttribute('aria-label')), fixture.current_status === 'active');
         }
+        await activeNode.press('Enter');
+        assert.equal(await page.locator('#details h2').textContent(), 'Status active');
+        if (mobile) await page.getByRole('button', { name: 'Back to graph' }).click();
+        assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       }
-      await setView(page, 'lineage');
-      assert.equal(await page.locator('#graph .node.active').count(), 3);
-      assert.match(await page.locator('#graph [data-id="status-active"]').getAttribute('aria-label'), /active today/);
       assert.deepEqual(errors, []);
     } finally {
       await page.close();
@@ -293,7 +220,7 @@ async function assertCoverageDiscovery(browser, url, mobile) {
     const errors = [];
     page.on('pageerror', (error) => errors.push(error.message));
     await page.goto(url);
-    await page.locator('#graph .time-node').first().waitFor();
+    await timelineIdle(page);
     const hidden = ['church-of-jesus-christ-of-latter-day-saints', 'jehovahs-witnesses'];
     const retained = require('../../history/denominations/sets/us-coverage-restoration/nodes.json').filter((node) =>
       hidden.includes(node.id),
@@ -307,15 +234,10 @@ async function assertCoverageDiscovery(browser, url, mobile) {
     const results = page.locator('#results');
     for (const view of ['timeline', 'horizontal', 'lineage']) {
       await setView(page, view);
-      await page.locator('#graph .node').first().waitFor();
-      const graphIds = await page
-        .locator('#graph .node')
-        .evaluateAll((items) =>
-          items.flatMap((item) => [
-            item.getAttribute('data-id'),
-            ...(item.getAttribute('data-members')?.split(',') ?? item.__data__?.members ?? []),
-          ]),
-        );
+      const graphIds =
+        view === 'lineage'
+          ? await page.locator('#graph .node').evaluateAll((items) => items.map((item) => item.dataset.id))
+          : await timelineNode(page).evaluateAll((items) => items.map((item) => JSON.parse(item.dataset.gtAction)[1]));
       for (const { id, tradition_family } of retained) {
         assert.equal(await page.locator('#branch option').filter({ hasText: tradition_family }).count(), 0, view);
         assert(!graphIds.includes(id), `${view} exposed ${id}`);
@@ -371,9 +293,11 @@ async function assertCoverageDiscovery(browser, url, mobile) {
         await page.keyboard.press('Escape');
         await dialog.waitFor({ state: 'hidden' });
       }
-      await page.locator('#graph .node.selected').first().waitFor();
-      const selected = await page.locator('#graph .node.selected').first().getAttribute('data-members');
-      assert(selected?.split(',').includes('church-of-god-anderson'), view);
+      const year = await page.evaluate(
+        () => CHURCHTREE_DATA.nodes.find((node) => node.id === 'church-of-god-anderson').start_year,
+      );
+      const [from, to] = await domain(page);
+      assert(from <= year && year <= to, `${view} reveals the selected date`);
     }
     assert.deepEqual(errors, []);
   } finally {
@@ -388,28 +312,18 @@ browserTest(
     const errors = [];
     page.on('pageerror', (error) => errors.push(error.message));
     await page.goto(`http://127.0.0.1:${server.address().port}/church-history/`);
-    await page.locator('#graph svg[aria-label^="Proportional timeline"]').waitFor();
+    await page.locator('#graph .graphiti-timeline[data-orientation="vertical"]').waitFor();
     assert.equal(await page.locator('#layout').inputValue(), 'timeline');
     assert.equal(await page.locator('#branch').inputValue(), '');
     assert.equal(await page.locator('#orientation-vertical').getAttribute('aria-pressed'), 'true');
-    const catholic = page.locator('#graph [data-id="catholic-church"]');
-    const catholicDate = await catholic.locator('.date').textContent();
-    assert(catholicDate.trim(), 'Timeline node has a date label');
-    assert.equal(await page.locator('#graph .context, #graph .horizontal-origin').count(), 0);
-    assert(
-      await page
-        .locator('#graph path.link')
-        .evaluateAll((links) =>
-          links.every(({ __data__: edge }) => ![edge.a.id, edge.b.id].includes('catholic-church')),
-        ),
-    );
+    const catholic = timelineNode(page, 'catholic-church');
     await page.screenshot({ path: path.join(output, 'review-default-timeline.png') });
-    await catholic.focus();
-    await page.keyboard.press('Enter');
+    await openCatalogue(page);
+    await catholic.press('Enter');
     assert.equal(await page.locator('#details h2').textContent(), 'Roman Catholic Church');
     const defaultDomain = await page.evaluate(() => CHURCHTREE_TIMELINE.snapshot().domain);
     await page.getByRole('button', { name: 'Zoom in', exact: true }).click();
-    await page.waitForFunction(() => CHURCHTREE_TIMELINE.snapshot().scale >= 1.7);
+    assert(domainSpan(await domain(page)) < domainSpan(defaultDomain));
     await assertTimelineDetailsPreserveView(page);
     await openFilters(page);
     await page.getByRole('button', { name: 'Reset', exact: true }).click();
@@ -548,174 +462,40 @@ browserTest(
     await openFilters(page);
     await page.locator('#branch').selectOption('Baptist');
     await setView(page, 'timeline');
-    const initial = await page.evaluate(() => CHURCHTREE_TIMELINE.snapshot());
-    assert(initial.clusters.some((c) => c.count > 1));
-    assert(initial.clusters.every((c) => c.title && !/^\d+ (records|entries)$/.test(c.title)));
-    assert(initial.clusters.some((c) => c.title === 'Baptist and Separatist beginnings'));
-    const clusterLabels = await page.locator('.time-node.aggregate .time-label').allTextContents();
-    assert(clusterLabels.every((title) => /Baptist/.test(title)));
-    const timeline = await page.locator('#graph svg').elementHandle();
-    const box = await page.locator('#graph').boundingBox();
-    await page.mouse.move(box.x + box.width / 2, box.y + box.height * 0.7);
-    await page.mouse.wheel(0, -2000);
-    await page.waitForFunction((scale) => CHURCHTREE_TIMELINE.snapshot().scale > scale, initial.scale);
-    await timelineIdle(page);
-    assert(await timeline.evaluate((svg) => svg.isConnected), 'Switching views does not redraw during the first zoom');
-    await timeline.dispose();
-    const zoomed = await page.evaluate(() => CHURCHTREE_TIMELINE.snapshot());
-    assert(zoomed.scale > initial.scale);
-    assert(zoomed.clusters.length > initial.clusters.length, 'Zoom must disclose additional nodes');
-    await noOverlap(page);
-    await page.mouse.wheel(0, 2000);
-    await page.waitForFunction((scale) => CHURCHTREE_TIMELINE.snapshot().scale < scale, zoomed.scale);
-    await timelineIdle(page);
-    const collapsed = await page.evaluate(() => CHURCHTREE_TIMELINE.snapshot());
-    assert(collapsed.clusters.length < zoomed.clusters.length, 'Zoom out must collapse nearby records');
+    const initial = await domain(page);
+    const plot = page.locator('#graph .gt-viewport');
+    const box = await plot.boundingBox();
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height * 0.5);
+    await page.keyboard.down('Control');
+    await page.mouse.wheel(0, -300);
+    await page.keyboard.up('Control');
+    await page.waitForFunction((span) => {
+      const [start, end] = CHURCHTREE_TIMELINE.snapshot().domain;
+      return end - start < span;
+    }, domainSpan(initial));
+    const zoomed = await domain(page);
+    await page.getByRole('button', { name: 'Zoom out', exact: true }).click();
+    assert(domainSpan(await domain(page)) > domainSpan(zoomed));
     await page.screenshot({ path: path.join(output, 'review-timeline.png') });
     await setView(page, 'horizontal');
-    await timelineIdle(page);
-    const horizontalInitial = await page.evaluate(() => CHURCHTREE_TIMELINE.snapshot());
-    assert(
-      await page.locator('#graph').evaluate((el) => el.scrollWidth <= el.clientWidth + 2),
-      'Horizontal overview should fit the complete date range',
-    );
+    const horizontalInitial = await domain(page);
     await page.getByRole('button', { name: 'Zoom in', exact: true }).click();
-    assert(await page.locator('#graph').evaluate((el) => el.scrollWidth > el.clientWidth));
-    const horizontalBox = await page.locator('#graph').boundingBox();
-    await page.mouse.move(horizontalBox.x + horizontalBox.width * 0.65, horizontalBox.y + horizontalBox.height * 0.6);
-    const beforeScroll = await page.locator('#graph').evaluate((el) => el.scrollLeft);
-    await page.keyboard.down('Shift');
-    await page.mouse.wheel(0, 300);
-    await page.keyboard.up('Shift');
-    await page.waitForFunction((left) => document.getElementById('graph').scrollLeft > left, beforeScroll);
-    assert((await page.locator('#graph').evaluate((el) => el.scrollLeft)) > beforeScroll);
-    for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'Zoom in', exact: true }).click();
-    const horizontalZoomed = await page.evaluate(() => CHURCHTREE_TIMELINE.snapshot());
-    assert(horizontalZoomed.clusters.length > horizontalInitial.clusters.length);
-    await noOverlap(page);
-    assert(
-      (await page.locator('.horizontal-node .date').allTextContents()).every(
-        (label) => !/(entries|records)/.test(label),
-      ),
-    );
+    assert(domainSpan(await domain(page)) < domainSpan(horizontalInitial));
+    await openCatalogue(page);
+    const edge = page.locator(`#graph .gt-catalogue button[data-gt-action^='["edge",']`).first();
+    const beforeEdge = await domain(page);
+    await edge.press('Enter');
+    await page.locator('#details h3', { hasText: 'Evidence' }).waitFor();
+    assert.deepEqual(await domain(page), beforeEdge);
     await page.screenshot({ path: path.join(output, 'review-horizontal.png') });
     await openFilters(page);
     await page.getByRole('button', { name: 'Reset', exact: true }).click();
-    assert.equal((await page.evaluate(() => CHURCHTREE_TIMELINE.snapshot())).scale, 1);
+    assert.deepEqual(await domain(page), initial);
     await page.screenshot({ path: path.join(output, 'review-horizontal-initial.png') });
-    await openFilters(page);
-    await page.locator('#branch').selectOption('');
-    await page.getByRole('button', { name: 'Zoom in', exact: true }).click();
-    assert(await page.locator('#graph').evaluate((el) => el.scrollWidth > el.clientWidth));
-    const dragNode = page.locator('#graph .horizontal-node[data-id]').first();
-    await dragNode.scrollIntoViewIfNeeded();
-    const dragNodeBox = await dragNode.boundingBox();
-    const beforeDrag = await page.locator('#graph').evaluate((el) => el.scrollLeft);
-    const detailsBeforeDrag = await page.locator('#details h2').textContent();
-    await page.mouse.move(dragNodeBox.x + dragNodeBox.width / 2, dragNodeBox.y + dragNodeBox.height / 2);
-    await page.mouse.down();
-    await page.mouse.move(dragNodeBox.x + dragNodeBox.width / 2 - 60, dragNodeBox.y + dragNodeBox.height / 2, {
-      steps: 6,
-    });
-    await page.mouse.up();
-    await page.waitForFunction((left) => document.getElementById('graph').scrollLeft > left + 40, beforeDrag);
-    const draggedNodeId = await dragNode.getAttribute('data-id');
-    const draggedNodeName = await page.evaluate(
-      (id) => CHURCHTREE_DATA.nodes.find((node) => node.id === id).name,
-      draggedNodeId,
-    );
-    assert.equal(
-      await page.locator('#details h2').textContent(),
-      detailsBeforeDrag,
-      'Dragging a node pans without activating it',
-    );
-    await dragNode.click();
-    assert.equal(
-      await page.locator('#details h2').textContent(),
-      draggedNodeName,
-      'A regular node click still activates it',
-    );
-    const dragGraphBox = await page.locator('#graph').boundingBox();
-    const nodeBeforeOutsideDrag = await dragNode.boundingBox();
-    const detailsBeforeOutsideDrag = await page.locator('#details h2').textContent();
-    await page.mouse.move(
-      nodeBeforeOutsideDrag.x + nodeBeforeOutsideDrag.width / 2,
-      nodeBeforeOutsideDrag.y + nodeBeforeOutsideDrag.height / 2,
-    );
-    await page.mouse.down();
-    await page.mouse.move(
-      dragGraphBox.x + dragGraphBox.width + 10,
-      nodeBeforeOutsideDrag.y + nodeBeforeOutsideDrag.height / 2,
-      { steps: 8 },
-    );
-    await page.mouse.up();
-    assert.equal(
-      await page.locator('#details h2').textContent(),
-      detailsBeforeOutsideDrag,
-      'Dragging off the graph does not activate a node',
-    );
-    const nodeAfterOutsideDrag = await dragNode.boundingBox();
-    await page.mouse.click(
-      nodeAfterOutsideDrag.x + nodeAfterOutsideDrag.width / 2,
-      nodeAfterOutsideDrag.y + nodeAfterOutsideDrag.height / 2,
-    );
-    assert.equal(
-      await page.locator('#details h2').textContent(),
-      draggedNodeName,
-      'A click after a drag ending elsewhere still activates its node',
-    );
-    const edgeClick = await page.locator('#graph path.link').evaluateAll((paths) => {
-      const graph = document.getElementById('graph').getBoundingClientRect();
-      for (const path of paths) {
-        const length = path.getTotalLength(),
-          matrix = path.getScreenCTM();
-        for (const fraction of [0.25, 0.5, 0.75]) {
-          const point = path.ownerSVGElement.createSVGPoint(),
-            local = path.getPointAtLength(length * fraction);
-          point.x = local.x;
-          point.y = local.y;
-          const screen = point.matrixTransform(matrix);
-          if (
-            screen.x >= graph.left &&
-            screen.x <= graph.right &&
-            screen.y >= graph.top &&
-            screen.y <= graph.bottom &&
-            document.elementFromPoint(screen.x, screen.y) === path
-          )
-            return {
-              x: screen.x,
-              y: screen.y,
-              title:
-                path.__data__.edges.length === 1
-                  ? path.__data__.edges[0].name || 'Historical relationship'
-                  : 'Historical connections',
-            };
-        }
-      }
-      return null;
-    });
-    assert(edgeClick, 'A visible horizontal relationship can be clicked');
-    await page.mouse.click(edgeClick.x, edgeClick.y);
-    await page.waitForFunction(
-      (title) => document.querySelector('#details h2')?.textContent === title,
-      edgeClick.title,
-    );
-    await noOverlap(page);
-    await page.locator('#graph').evaluate((el) => (el.scrollTop = 350));
-    await page.waitForFunction(
-      () =>
-        document.querySelector('.horizontal-axis').getBoundingClientRect().y <
-        document.getElementById('graph').getBoundingClientRect().y + 50,
-    );
-    const axisBox = await page.locator('.horizontal-axis').boundingBox();
-    const graphBox = await page.locator('#graph').boundingBox();
-    assert(axisBox.y < graphBox.y + 50, 'Dates must remain visible while scrolling through traditions');
-    await page.screenshot({ path: path.join(output, 'review-horizontal-all.png') });
     await setView(page, 'timeline');
     await page.getByRole('button', { name: 'Search church history' }).click();
     await page.locator('#search').fill('OPC');
     await page.getByRole('button', { name: /^OPC ·/ }).click();
-    await page.locator('.time-node.selected').first().waitFor();
     await timelineIdle(page);
     const revealDomain = await page.evaluate(() => CHURCHTREE_TIMELINE.snapshot().domain);
     const selectedYear = await page.evaluate(() => CHURCHTREE_DATA.nodes.find((node) => node.id === 'opc').start_year);
@@ -723,7 +503,7 @@ browserTest(
       revealDomain[0] < selectedYear && revealDomain[1] > selectedYear,
       'Search must bring the selected date into view',
     );
-    assert(await page.locator('.time-node.selected').count());
+    assert.equal(await timelineNode(page, 'opc').getAttribute('aria-pressed'), 'true');
     await openFilters(page);
     await page.getByRole('button', { name: 'Date range', exact: true }).click();
     await page.locator('#year-from').fill('2000');
@@ -738,9 +518,11 @@ browserTest(
       const d = CHURCHTREE_TIMELINE.snapshot().domain;
       return d[1] - d[0];
     });
-    const verticalBox = await page.locator('#graph').boundingBox();
+    const verticalBox = await plot.boundingBox();
     await page.mouse.move(verticalBox.x + verticalBox.width * 0.65, verticalBox.y + verticalBox.height * 0.6);
+    await page.keyboard.down('Control');
     await page.mouse.wheel(0, -300);
+    await page.keyboard.up('Control');
     await page.waitForFunction((span) => {
       const d = CHURCHTREE_TIMELINE.snapshot().domain;
       return d[1] - d[0] < span * 0.99;
@@ -748,7 +530,6 @@ browserTest(
     await timelineIdle(page);
     await openFilters(page);
     await page.locator('#branch').selectOption('');
-    await noOverlap(page);
     await setView(page, 'lineage');
     await openFilters(page);
     await page.getByRole('button', { name: 'Reset', exact: true }).click();
@@ -783,9 +564,10 @@ browserTest(
     );
     await openFilters(page);
     assert.equal(await catholic.count(), 0);
-    assert.equal(Math.round(await page.evaluate(() => CHURCHTREE_TIMELINE.snapshot().domain[0])), 1550);
+    assert.equal(await page.locator('#branch').inputValue(), 'Presbyterian');
+    assert.equal(Math.round((await domain(page))[0]), 1560);
     await page.locator('#branch').selectOption('Catholic');
-    assert.equal(await catholic.locator('.date').textContent(), catholicDate);
+    await openCatalogue(page);
     await catholic.click();
     assert.equal(await page.locator('#details h2').textContent(), 'Roman Catholic Church');
     assert(await page.getByRole('button', { name: 'Zoom in', exact: true }).isEnabled());
@@ -811,14 +593,11 @@ browserTest(
       JSON.stringify({
         passed: true,
         families: families.length,
-        clustered: initial.clusters.length,
-        zoomed: zoomed.clusters.length,
-        collapsed: collapsed.clusters.length,
         browserErrors: errors,
       }),
     );
   },
-  { headless: !process.env.HEADED, rendererFallback: true },
+  { headless: !process.env.HEADED },
 ).catch((error) => {
   console.error(error);
   process.exitCode = 1;

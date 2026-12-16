@@ -9,16 +9,11 @@
       'Interactive data could not load. The complete sourced text remains available below.';
     return;
   }
-  const { graphiti } = await window.loadTimelineRenderer([
-    'https://d3js.org/d3.v7.min.js',
-    'timeline-model.js',
-    'timeline.js',
-    'horizontal-timeline.js',
-  ]);
-  const graphical = Boolean(
-    graphiti ||
-      (window.d3 && window.ChurchTimelineModel && window.renderChurchTimeline && window.renderHorizontalTimeline),
+  const graphitiReady = window.loadTimelineRenderer().then(
+    ({ renderGraphiti }) => ({ renderGraphiti }),
+    (error) => ({ error }),
   );
+  let renderer;
   const placementOf = ({ date }) =>
     date.kind === 'unknown'
       ? { kind: 'unplaced' }
@@ -34,7 +29,6 @@
       name: e.title,
       start_year: bounds?.start,
       interval_end: bounds?.end,
-      date_kind: e.date.kind,
       tradition_family: data.lanes.find((l) => l.id === e.lane_id).label,
     };
   });
@@ -50,8 +44,7 @@
     selected = null,
     range = null,
     trigger = null;
-  let renderedQuery = '',
-    resizeTimer;
+  let renderedQuery = '';
   function readQuery() {
     const query = new URLSearchParams(location.search);
     $('search').value = query.get('q') || '';
@@ -60,15 +53,13 @@
     $('year-to').value = query.get('to') || '';
     orientation = query.get('orientation') === 'horizontal' ? 'horizontal' : 'vertical';
     const view = query.get('view');
-    const legacyTimeline = ['orientation', 'from', 'to', 'q', 'lane'].some((key) => query.has(key));
+    const timelineBookmark = ['orientation', 'from', 'to', 'q', 'lane'].some((key) => query.has(key));
     mode =
       view === 'text' || (!view && location.hash === '#record-list')
         ? 'text'
-        : chapters && (view === 'era' || (!view && !legacyTimeline))
+        : chapters && (view === 'era' || (!view && !timelineBookmark))
           ? 'era'
-          : graphical
-            ? 'timeline'
-            : 'text';
+          : 'timeline';
     if (chapters) {
       chapter =
         chapters.find((c) => c.events.includes(location.hash.slice(1))) ||
@@ -116,24 +107,6 @@
         (!limits || !Number.isFinite(n.start_year) || (n.interval_end > limits[0] && n.start_year < limits[1])),
     );
   }
-  const presentation = {
-    clusterTitle: (c) =>
-      c.members.length === 1 ? c.members[0].title : `${c.members.length} ${c.members[0].tradition_family} records`,
-    dateLabel: (n) => dates.label(n.date),
-    intervalEnd: (n) => (['duration', 'uncertain'].includes(n.date_kind) ? n.interval_end : n.start_year),
-    lanes: (entries) => {
-      const families = data.lanes.filter((l) => entries.some((n) => n.lane_id === l.id));
-      const laneOf = (n) => families.findIndex((l) => l.id === n.lane_id);
-      return {
-        families: families.map((l) => l.label),
-        count: families.length,
-        scopedBranch: false,
-        isCatholic: () => false,
-        laneOf,
-        partition: (n) => n.lane_id,
-      };
-    },
-  };
   function showContent(content, heading, focus = true) {
     const target =
       mode === 'era'
@@ -196,27 +169,8 @@
       $('episodes')
         .querySelectorAll('button')
         .forEach((button) => button.setAttribute('aria-pressed', button.dataset.event === id));
-    graph.querySelectorAll('.node').forEach((el) => {
-      el.classList.toggle('selected', (el.dataset.members || '').split(',').includes(id));
-    });
   }
-  function cluster(members, title) {
-    trigger = document.activeElement;
-    const section = document.createElement('section'),
-      heading = document.createElement('h3');
-    heading.textContent = title;
-    const list = document.createElement('div');
-    list.className = 'cluster-members';
-    for (const member of members) {
-      const button = document.createElement('button');
-      button.textContent = dates.label(member.date) + ' / ' + member.title;
-      button.onclick = () => select(member.id, true, trigger);
-      list.append(button);
-    }
-    section.append(heading, list);
-    showContent(section, heading);
-  }
-  function draw(preserve = false) {
+  function draw() {
     let visible;
     try {
       visible = filtered();
@@ -225,7 +179,6 @@
       $('period-error').textContent = error.message;
       return false;
     }
-    if (preserve && control) range = control.snapshot().domain;
     control?.destroy();
     control = null;
     graph.classList.remove('graphiti-host');
@@ -249,26 +202,22 @@
       if (mode === 'era') drawReading(visible);
     }
     $('record-list').hidden = mode !== 'text';
-    $('text-controls').hidden = mode !== 'text' || !graphical;
+    $('text-controls').hidden = mode !== 'text';
     $('vertical').setAttribute('aria-pressed', orientation === 'vertical');
     $('horizontal').setAttribute('aria-pressed', orientation === 'horizontal');
     if (mode === 'timeline') {
-      const options = {
-        container: graph,
-        entries: visible,
-        edges: [],
-        period: range || period(),
-        presentation,
-        onNode: (id) => select(id),
-        onCluster: cluster,
-        onRange: (domain) => {
-          $('visible-range').textContent = `${Math.floor(domain[0])}-${Math.ceil(domain[1])} CE`;
-        },
-      };
-      if (graphiti) {
+      if (!renderer) graph.textContent = 'Loading timeline…';
+      else {
         try {
-          control = graphiti({
-            ...options,
+          if (renderer.error) throw renderer.error;
+          control = renderer.renderGraphiti({
+            container: graph,
+            entries: visible,
+            period: range || period(),
+            onNode: (id) => select(id),
+            onRange: (domain) => {
+              $('visible-range').textContent = `${Math.floor(domain[0])}-${Math.ceil(domain[1])} CE`;
+            },
             name: graph.getAttribute('aria-label'),
             orientation,
             rotateLabels: true,
@@ -279,27 +228,18 @@
           });
           graph.classList.add('graphiti-host');
         } catch (error) {
-          console.error('Graphiti could not draw the timeline', error);
-          graph.replaceChildren();
-          graph.textContent = 'The timeline could not be drawn. The complete sourced text remains in Text view.';
+          window.showGraphitiError(
+            graph,
+            'The timeline could not load or render. The complete sourced text remains in Text view.',
+            error,
+          );
         }
-      } else {
-        const renderer = orientation === 'vertical' ? window.renderChurchTimeline : window.renderHorizontalTimeline;
-        control = renderer(options);
-        if (!control) graph.textContent = 'No dated records match. Unplaced gaps remain in Text view.';
       }
-      if (selected)
-        graph
-          .querySelectorAll('.node')
-          .forEach((el) => el.classList.toggle('selected', (el.dataset.members || '').split(',').includes(selected)));
     }
     $('load-status').textContent =
       mode === 'era'
         ? 'Editorial chapters / sourced episodes / no institutional bridges inferred across gaps.'
-        : graphical
-          ? (graphiti || mode !== 'timeline' ? '' : 'Graphiti is unavailable. Showing the standard timeline. ') +
-            'Source-linked records / no institutional bridges are inferred across gaps.'
-          : 'The interactive timeline could not load. Search, filters and the complete sourced text remain available.';
+        : 'Source-linked records / no institutional bridges are inferred across gaps.';
     updateQuery();
     return true;
   }
@@ -375,7 +315,7 @@
     ])
       $(id).onclick = () => {
         range = control?.snapshot().domain || range;
-        mode = next === 'timeline' && !graphical ? 'text' : next;
+        mode = next;
         const url = new URL(location.href);
         url.searchParams.set('view', mode);
         history.pushState(null, '', url);
@@ -449,7 +389,6 @@
     $('year-from').value = '';
     $('year-to').value = '';
     range = null;
-    window.CHURCHTREE_HORIZONTAL_STATE = null;
     draw();
   };
   for (const next of ['vertical', 'horizontal'])
@@ -457,7 +396,6 @@
       const domain = control?.snapshot().domain;
       orientation = next;
       range = domain || range;
-      window.CHURCHTREE_HORIZONTAL_STATE = null;
       draw();
     };
   $('text-view').onclick = () => {
@@ -543,13 +481,6 @@
   }
   window.addEventListener('popstate', restore);
   window.addEventListener('hashchange', restore);
-  const resize = new ResizeObserver(() => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => {
-      if (mode === 'timeline' && !graphiti) draw(true);
-    }, 100);
-  });
-  resize.observe(graph);
   $('enhanced-actions').hidden = false;
   readQuery();
   if (!draw()) {
@@ -560,10 +491,11 @@
   }
   if (location.hash) {
     restore();
-    if (mode === 'timeline') {
-      control?.reveal(location.hash.slice(1));
-      window.scrollTo(0, 0);
-    }
   }
   if (mode === 'era') revealChapter();
+  renderer = await graphitiReady;
+  if (mode === 'timeline' && draw() && location.hash) {
+    control?.reveal(location.hash.slice(1));
+    window.scrollTo(0, 0);
+  }
 })();

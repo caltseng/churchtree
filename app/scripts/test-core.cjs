@@ -23,11 +23,7 @@ const suites = [
   { name: 'reader', runs: [['app/westminster/test-reader.cjs'], ['app/westminster/test-catechisms.cjs']] },
   {
     name: 'guards',
-    runs: [
-      ['app/scripts/test-build-guards.cjs'],
-      ['app/scripts/test-timeline-model.cjs'],
-      ['app/scripts/test-public-privacy.cjs'],
-    ],
+    runs: [['app/scripts/test-build-guards.cjs'], ['app/scripts/test-public-privacy.cjs']],
   },
 ];
 const fire = {

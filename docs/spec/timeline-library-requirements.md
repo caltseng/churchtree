@@ -30,11 +30,10 @@ Paths below are relative to this document.
 | --- | --- |
 | [Product specification](product-spec.md), **Current experience**; [user scenarios](../user-scenarios.md), GRAPH-02, TIME-01 through TIME-03 | Proportional vertical/horizontal views coexist with nonproportional Compact lineage; readers need splits, mergers, meaningful clusters and retained date context. Scenarios express acceptance expectations, not certification. |
 | [Data model](../architecture/data-model.md), **Semantics** | Multiple parents/children, dated edges, influence distinct from parentage, precise citation locators and active/ended/unknown distinctions. Canonical denomination nodes currently require integer start years. |
-| [Temporal model](../../app/shared/timeline-model.js), `cluster`, `connections`, `branchLanes`, `timelineLanes` | Screen-space distance and partitions drive grouping; relationships aggregate between groups. Same-cluster edges are skipped. Church family ordering and special IDs remain embedded. |
-| [Vertical renderer](../../app/shared/timeline.js), `draw`, `fit`, returned controls; [horizontal renderer](../../app/shared/horizontal-timeline.js), `draw`, `domain`, `zoom`, `fit` | Linear time scales, interval presentation hooks, fixed clustering gaps of 54/225 pixels, callbacks and snapshot/reveal/destroy controls. These are not rendered-bound collision guarantees; SVG IDs and horizontal state are not instance-isolated. |
+| [Graphiti timeline adapter](../../app/shared/graphiti-timeline.mjs) | Graphiti lays out both timeline orientations, including grouping and dated relationships. The adapter supplies the ChurchTree records, lanes and evidence callbacks. |
 | [Explorer](../../app/church-history/explorer.js), `renderTimeline`, `changeOrientation`, `showEdge`; temporal model `touch` | Domain snapshots bridge orientation changes; groups expose member selection; edge details and touch rebasing/suppression provide useful interaction precedents. Browser globals and page-owned controls are application coupling. |
 | [Historical dates](../../app/shared/historical-dates.js), `period`, `bounds`, `label`; [country controller](../../app/country-history/controller.js), node mapping, `filtered`, `presentation` | Current country timelines already adapt year/month/day dates, duration/uncertain/unknown kinds, custom category lanes and unplaced records. Normalized fractional-year coordinates do not establish an arbitrary-calendar elapsed-time contract. |
-| [Model tests](../../app/scripts/test-timeline-model.cjs); [country date tests](../../app/country-history/test-data.cjs), first test | Existing assertions cover membership conservation, same-date grouping, aggregation, branching, calendar validation and unknown bounds; they are narrower than the proposed library release bar. |
+| [Graphiti browser checks](../../app/scripts/test-graphiti.cjs); [country date tests](../../app/country-history/test-data.cjs) | Existing assertions cover accessible grouped records, branching, calendar validation and unknown bounds; they are narrower than the proposed library release bar. |
 
 The previously discussed `docs/second-historical-timeline.md` is absent at this
 revision. Its described future participants and cross-link capabilities are not
@@ -87,7 +86,7 @@ inputs/options and minimize unnecessary movement during zoom/filtering.
 influence is distinguishable from continuation without color alone. Hiding an
 intermediate ancestor either omits its path explicitly or shows labeled collapsed
 context retaining original relationships, never a falsely direct relationship.
-Evidence: `branchLanes`, `timelineLanes` and GRAPH-02; routing and filtering
+Evidence: the Graphiti timeline adapter and GRAPH-02; routing and filtering
 guarantees are generalization requirements.
 
 ### P0-04: Semantic zoom without data loss

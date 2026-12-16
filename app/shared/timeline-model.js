@@ -1,94 +1,7 @@
-/* Pure temporal clustering shared by both timeline orientations. Geometry is
- * supplied by the renderer; this module never changes historical dates. */
 window.ChurchTimelineModel = {
   orderTimelineFamilies(families) {
     return [...families].sort((a, b) => Number(b === 'Catholic') - Number(a === 'Catholic') || a.localeCompare(b));
   },
-  cluster(entries, scale, gap, partition = (entry) => entry.tradition_family || 'Other') {
-    const families = new Map();
-    for (const entry of entries) {
-      const family = partition(entry);
-      if (!families.has(family)) families.set(family, []);
-      families.get(family).push(entry);
-    }
-    const output = [];
-    for (const [family, members] of families) {
-      const sorted = [...members].sort((a, b) => a.start_year - b.start_year || a.id.localeCompare(b.id));
-      const groups = [];
-      for (const entry of sorted) {
-        const last = groups.at(-1);
-        if (!last || scale(entry.start_year) - scale(last[0].start_year) >= gap) groups.push([entry]);
-        else last.push(entry);
-      }
-      const position = (group) => group.reduce((sum, entry) => sum + scale(entry.start_year), 0) / group.length;
-      // Combining close centroids prevents boxes overlapping at cluster borders.
-      for (let i = 1; i < groups.length; ) {
-        if (position(groups[i]) - position(groups[i - 1]) < gap) {
-          groups[i - 1].push(...groups[i]);
-          groups.splice(i, 1);
-          i = Math.max(1, i - 1);
-        } else i++;
-      }
-      for (const group of groups)
-        output.push({
-          id: group.map((entry) => entry.id).join('|'),
-          family: group[0].tradition_family || 'Other',
-          partition: family,
-          members: group,
-          position: position(group),
-          min: group[0].start_year,
-          max: group.at(-1).start_year,
-        });
-    }
-    return output;
-  },
-  connections(clusters, edges) {
-    const membership = new Map(),
-      combined = new Map();
-    for (const cluster of clusters) for (const member of cluster.members) membership.set(member.id, cluster);
-    for (const edge of edges) {
-      const a = membership.get(edge.from_id),
-        b = membership.get(edge.to_id);
-      if (!a || !b || a === b) continue;
-      const key = a.id + '>' + b.id;
-      if (!combined.has(key)) combined.set(key, { a, b, edges: [] });
-      combined.get(key).edges.push(edge);
-    }
-    return [...combined.values()];
-  },
-};
-// Place branches by the terminal histories reachable from each body. Splits
-// diverge toward different leaves; mergers converge on their shared successor.
-window.ChurchTimelineModel.branchLanes = function (entries, edges) {
-  const ids = new Set(entries.map((n) => n.id)),
-    children = new Map(entries.map((n) => [n.id, []]));
-  for (const e of edges) if (ids.has(e.from_id) && ids.has(e.to_id)) children.get(e.from_id).push(e.to_id);
-  const leaves = entries.filter((n) => !children.get(n.id).length).sort((a, b) => a.id.localeCompare(b.id));
-  const leafIndex = new Map(leaves.map((n, i) => [n.id, i])),
-    cache = new Map(),
-    visiting = new Set();
-  function terminals(id) {
-    if (cache.has(id)) return cache.get(id);
-    if (visiting.has(id)) return new Set();
-    visiting.add(id);
-    const found = new Set();
-    if (leafIndex.has(id)) found.add(id);
-    for (const child of children.get(id) || []) for (const leaf of terminals(child)) found.add(leaf);
-    visiting.delete(id);
-    cache.set(id, found);
-    return found;
-  }
-  const positions = new Map();
-  for (const n of entries) {
-    const reach = [...terminals(n.id)];
-    positions.set(
-      n.id,
-      reach.length ? Math.round((2 * reach.reduce((sum, id) => sum + leafIndex.get(id), 0)) / reach.length) : 0,
-    );
-  }
-  const used = [...new Set(positions.values())].sort((a, b) => a - b);
-  for (const [id, slot] of positions) positions.set(id, used.indexOf(slot));
-  return { positions, count: Math.max(1, used.length) };
 };
 // Own gestures only inside the interactive viewport. Rebase on every finger
 // transition so adding/removing a finger never jumps the time scale.
@@ -232,15 +145,4 @@ window.ChurchTimelineModel.graphGestures = function (container, svg, scene, widt
       for (const [type, handler] of Object.entries(handlers)) container.removeEventListener(type, handler);
     },
   };
-};
-
-window.ChurchTimelineModel.timelineLanes = function (dated, edges) {
-  const family = (n) => n.tradition_family || 'Other';
-  const isCatholic = (n) => n.id === 'catholic-church';
-  const families = this.orderTimelineFamilies(new Set(dated.map(family)));
-  const scopedBranch = families.length === 1;
-  const branchLayout = scopedBranch ? this.branchLanes(dated, edges) : null;
-  const laneOf = (n) => (scopedBranch ? branchLayout.positions.get(n.id) : families.indexOf(family(n)));
-  const partition = (n) => (isCatholic(n) ? n.id : laneOf(n));
-  return { isCatholic, scopedBranch, laneOf, partition, count: branchLayout?.count ?? families.length, families };
 };

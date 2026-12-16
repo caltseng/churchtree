@@ -117,6 +117,7 @@ test('each panel preserves source ranking, national labels, locators and coverag
       );
       assert.deepEqual(view.ancestors(data, lens, panel.parentId), getAncestors(internal, lens, panel.parentId));
       const html = view.renderView(data, { view: lens, group: panel.parentId, format: 'chart' });
+      assert.match(html, /class="affiliation-graphiti"/);
       assert.match(html, /% of U.S. adults/);
       assert.match(html, /Fielded /);
       assert.match(html, /Pew Research Center has not reviewed or endorsed/);
@@ -128,91 +129,16 @@ test('each panel preserves source ranking, national labels, locators and coverag
         assert(html.includes(view.esc(source.row)));
         assert(html.includes(view.esc(source.url)));
         const markup = html.split(`data-record="${id}"`)[1].split('</li>')[0];
-        assert(!markup.includes('class="bar"'));
-        assert.equal(
-          html.includes(`data-slice="${id}"`),
-          record.barValue !== null,
-          'Only numeric estimates become slices',
-        );
         assert.equal(markup.includes('class="row-target"'), Boolean(tree.panels.find((p) => p.parentId === id)));
       }
-      const model = view.pieModel(data, { view: lens, group: panel.parentId }, panel);
-      assert(
-        html.indexOf('id="pie-notes"') > html.indexOf('</ol>', html.indexOf('class="estimate-list"')),
-        'Supporting notes follow the estimate key',
-      );
-      if (html.includes('class="precision-note"')) {
-        assert(html.indexOf('class="precision-note"') > html.indexOf('id="pie-notes"'), 'Precision follows the key');
-      }
-      for (const id of panel.children) {
-        const record = data.records[id];
-        const callout = html.match(new RegExp(`data-callout="${id}"[^]*?</div>`));
-        if (record.barValue === null) assert.equal(callout, null, 'Thresholds never acquire a numeric callout');
-        else {
-          assert(callout, 'Even the smallest numeric slices have visible callouts');
-          assert(callout[0].includes(view.esc(record.label)), 'Callouts contain the full category name');
-          assert.match(callout[0], /<strong>[^<]*%<\/strong>/, 'Callouts include a percentage');
-        }
-      }
-      if (model.slices.length) {
-        assert.match(html, /class="pie"/);
-        const whole = panel.parentId === 'us-adults' ? 100 : data.records[panel.parentId].barValue;
-        assert.equal(
-          model.total,
-          Math.max(whole, model.sum),
-          'Circle is the parent estimate unless rounded children exceed it',
-        );
-        const swept = model.slices.reduce((total, slice) => total + slice.end - slice.start, 0);
-        assert(Math.abs(swept / (Math.PI * 2) - model.sum / model.total) < 1e-9, 'Slices are drawn to scale');
-        assert.equal(
-          new Set(model.slices.map((slice) => slice.fill)).size,
-          model.slices.length,
-          'Each slice and legend swatch has a distinct fill',
-        );
-        if (model.sum > whole + 0.05) assert.match(html, /circle is scaled to their total/);
-        if (panel.coverage === 'selected' && whole - model.sum > 0.05)
-          assert.match(html, /Hatched: not itemized by Pew\. Not an estimate/);
-      } else {
-        assert.match(html, /No pie: each published child/);
-      }
     }
-  }
-});
-
-test('Graphiti hosts replace native pie markup without losing source rows or coverage', () => {
-  for (const [lens, tree] of Object.entries(data.lenses)) {
-    for (const panel of tree.panels) {
-      const state = { view: lens, group: panel.parentId, format: 'chart' };
-      const html = view.renderView(data, state, { graphitiPie: true });
-      assert.match(html, /class="affiliation-graphiti"/);
-      assert.doesNotMatch(html, /<svg|class="pie-figure"/);
-      for (const id of panel.children) {
-        assert(html.includes(`data-record="${id}"`));
-        assert(html.includes(view.esc(view.sourceFor(data, data.records[id]).row)));
-      }
-      assert.match(html, /No residual is inferred/);
-    }
-  }
-});
-
-test('pie palette text colors meet WCAG 4.5:1 against their fills', () => {
-  const luminance = (hex) => {
-    const [r, g, b] = [1, 3, 5]
-      .map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
-      .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
-    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  };
-  for (const [fill, ink] of view.palette) {
-    const [a, b] = [luminance(fill), luminance(ink)];
-    const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
-    assert(ratio >= 4.5, `${ink} on ${fill} is ${ratio.toFixed(2)}:1`);
   }
 });
 
 test('leaf categories explain the missing breakdown without a pie', () => {
   const html = view.renderView(data, { view: 'families', group: 'sbc', format: 'chart' });
   assert.match(html, /No finer breakdown is published\./);
-  assert(!html.includes('class="pie"') && !html.includes('data-slice='));
+  assert(!html.includes('class="affiliation-graphiti"'));
   assert.match(
     html,
     /class="source-line"[^]*Pew Research Center[^]*©/,
@@ -289,7 +215,7 @@ test('attendance retains independent populations, provenance and table/chart/sta
       assert(markup.includes(view.esc(source.row)));
       assert(markup.includes(view.esc(source.column)));
     }
-    assert(chart.includes(`style="width:${record.barValue}%"`));
+    assert(chart.includes(`<strong>${view.esc(record.valueText)}</strong>`));
   }
   assert(!staticTable.includes('class="bar"'));
   for (const markup of [chart, list, html]) {
@@ -433,7 +359,7 @@ test('demographics use independent subgroup denominators and source locators', (
       const source = view.sourceFor(data, record);
       assert.equal(source.column, original.column);
       assert.equal(source.locator, original.locator);
-      assert(chart.includes(`width:${record.barValue}%`));
+      assert(chart.includes(`<strong>${view.esc(record.valueText)}</strong>`));
       assert(chart.includes(view.esc(source.row)) && chart.includes(view.esc(source.url)));
     }
     const staticMarkup = view
@@ -445,17 +371,17 @@ test('demographics use independent subgroup denominators and source locators', (
   }
 });
 
-test('synthetic estimates render escaped text and fixed-scale numeric geometry', () => {
+test('synthetic estimates render escaped values in evidence rows', () => {
   const fixture = structuredClone(data);
   const population = fixture.demographics.populations[0];
   Object.assign(population.records[0], { status: 'numeric', valueText: '25.0% <fixture>', barValue: 25 });
   Object.assign(population.records[1], { status: 'numeric', valueText: '50.0%', barValue: 50 });
   const markup = view.renderView(fixture, { view: 'demographics', population: population.id, format: 'chart' });
   assert(markup.includes('<strong>25.0% &lt;fixture&gt;</strong>'));
-  assert(markup.includes('width:25%') && markup.includes('width:50%'));
+  assert(markup.includes('<strong>50.0%</strong>'));
   Object.assign(fixture.records.sbc, { status: 'numeric', valueText: '2.5% <fixture>', barValue: 2.5 });
   const pie = view.renderView(fixture, { view: 'families', group: 'baptist', format: 'chart' });
-  assert(pie.includes('<strong>2.5% &lt;fixture&gt;</strong>'));
+  assert(pie.includes('2.5% &lt;fixture&gt;'));
 });
 
 test('demographic URLs reject incompatible, duplicate, national and intersectional state', () => {
