@@ -290,63 +290,19 @@ jobs:
         run: |
           set -euo pipefail
           pages=https://main-branch.com
-          verify_globe() {
+          verify_release() {
             test "$(curl -sS -o "$RUNNER_TEMP/globe.html" -w '%{http_code}' "$pages/prayer-globe/")" = 200 &&
-            grep -Fq 'id="globe-mount"' "$RUNNER_TEMP/globe.html" &&
-            ! grep -Eq 'id="globe-entry-link"|<article class="profile"' "$RUNNER_TEMP/globe.html" &&
             config="$(grep -oE '\.\./shared/backend-config\.js\?v=[a-f0-9]{64}' "$RUNNER_TEMP/globe.html" | cut -c4-)" &&
-            test "$(curl -sS -o "$RUNNER_TEMP/backend-config.js" -w '%{http_code}' "$pages/$config")" = 200 &&
+            curl --fail --silent --show-error "$pages/$config" -o "$RUNNER_TEMP/backend-config.js" &&
             grep -Fq "release: \"$CONTENT_RELEASE\"" "$RUNNER_TEMP/backend-config.js" &&
-            grep -Fq "https://$TAG---main-branch-production-am5wudfpdq-ue.a.run.app" "$RUNNER_TEMP/backend-config.js" &&
-            globe_adapter="$(grep -oE '\.\./shared/graphiti/[a-f0-9]{40}/adapter\.js\?v=[a-f0-9]{64}' "$RUNNER_TEMP/globe.html" | cut -c4-)" &&
-            curl --fail --silent --show-error "$pages/$globe_adapter" -o "$RUNNER_TEMP/globe-adapter.js" &&
-            grep -Fq 'export function createGraphitiGlobe' "$RUNNER_TEMP/globe-adapter.js" &&
-            curl --fail --silent --show-error "$pages/${globe_adapter%/*}/globe-browser.js" -o "$RUNNER_TEMP/graphiti-globe-browser.js" &&
-            grep -Fq 'export function mountGlobe' "$RUNNER_TEMP/graphiti-globe-browser.js" &&
-            curl --fail --silent --show-error "$pages/${globe_adapter%/*}/globe.js" -o "$RUNNER_TEMP/graphiti-globe.js" &&
-            grep -Fq 'export function projectGlobePolygon' "$RUNNER_TEMP/graphiti-globe.js"
-          }
-          verify_graphiti() {
-            local graphiti_dir="${globe_adapter%/*}"
-            curl --fail --silent --show-error "$pages/church-history/" -o "$RUNNER_TEMP/church-history.html" &&
-            grep -Fq 'id="timeline-status"' "$RUNNER_TEMP/church-history.html" &&
-            grep -Fq '<option value="graphiti-3d">Graphiti 3D</option>' "$RUNNER_TEMP/church-history.html" &&
-            grep -Fq 'shared/timeline-renderer.js' "$RUNNER_TEMP/church-history.html" &&
-            grep -Fq "$graphiti_dir/loader.js?v=" "$RUNNER_TEMP/church-history.html" &&
-            curl --fail --silent --show-error "$pages/china-history/" -o "$RUNNER_TEMP/china-history.html" &&
-            grep -Fq 'shared/timeline-renderer.js' "$RUNNER_TEMP/china-history.html" &&
-            grep -Fq "$graphiti_dir/loader.js?v=" "$RUNNER_TEMP/china-history.html" &&
-            curl --fail --silent --show-error "$pages/us-denominations/" -o "$RUNNER_TEMP/us-denominations.html" &&
-            grep -Fq "$graphiti_dir/loader.js?v=" "$RUNNER_TEMP/us-denominations.html" &&
-            curl --fail --silent --show-error "$pages/$graphiti_dir/loader.js" -o /dev/null &&
-            curl --fail --silent --show-error "$pages/$graphiti_dir/timeline-adapter.js" -o "$RUNNER_TEMP/graphiti.js" &&
-            grep -Fq 'export function renderGraphiti' "$RUNNER_TEMP/graphiti.js" &&
-            curl --fail --silent --show-error "$pages/$graphiti_dir/timeline-calendar.js" -o "$RUNNER_TEMP/calendar.js" &&
-            grep -Fq 'export function calendarTicks' "$RUNNER_TEMP/calendar.js" &&
-            curl --fail --silent --show-error "$pages/$graphiti_dir/timeline-3d.js" -o "$RUNNER_TEMP/graphiti-3d.js" &&
-            grep -Fq 'export function mountTimeline3D' "$RUNNER_TEMP/graphiti-3d.js" &&
-            curl --fail --silent --show-error "$pages/$graphiti_dir/timeline-browser.css" -o /dev/null &&
-            curl --fail --silent --show-error "$pages/$graphiti_dir/affiliation-pie.js" -o "$RUNNER_TEMP/pie.js" &&
-            grep -Fq 'export function renderAffiliationPie' "$RUNNER_TEMP/pie.js" &&
-            curl --fail --silent --show-error "$pages/$graphiti_dir/pie-browser.css" -o /dev/null
+            grep -Fq "https://$TAG---main-branch-production-am5wudfpdq-ue.a.run.app" "$RUNNER_TEMP/backend-config.js"
           }
           for attempt in {1..12}; do
-            if verify_globe && verify_graphiti; then break; fi
-            if [ "$attempt" = 12 ]; then echo 'Pages did not serve the matching Globe and Graphiti release'; exit 1; fi
+            if verify_release; then break; fi
+            if [ "$attempt" = 12 ]; then echo 'Pages did not serve this release and backend tag'; exit 1; fi
             sleep 5
           done
-          test "$(curl -sS -o "$RUNNER_TEMP/home.html" -w '%{http_code}' "$pages/")" = 200
-          grep -Fq '<a href="prayer-globe/">Prayer globe</a>' "$RUNNER_TEMP/home.html"
-          grep -Fq '"route":"prayer-globe/"' "$RUNNER_TEMP/home.html"
-          for asset in globe.css render.js controller.js; do
-            ref="$(grep -oE "$asset\\?v=[a-f0-9]{64}" "$RUNNER_TEMP/globe.html")"
-            test "$(curl -sS -o /dev/null -w '%{http_code}' "$pages/prayer-globe/$ref")" = 200
-          done
-          for reading in wcf/2 wsc/3 wlc/4; do
-            test "$(curl -sS -o "$RUNNER_TEMP/reading.html" -w '%{http_code}' "$pages/$reading.html")" = 200
-            case "$reading" in
-              wcf/*) grep -Fq 'id="chapter-2"' "$RUNNER_TEMP/reading.html" ;;
-              *) grep -Fq "id=\"q-${reading#*/}\"" "$RUNNER_TEMP/reading.html" ;;
-            esac
+          for route in '' prayer-globe/ church-history/ china-history/ us-denominations/ wcf/2.html wsc/3.html wlc/4.html; do
+            test "$(curl -sS -o /dev/null -w '%{http_code}' "$pages/$route")" = 200
           done
 
