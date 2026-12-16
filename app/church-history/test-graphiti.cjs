@@ -16,6 +16,97 @@ const catalogueActions = (page) =>
   page
     .locator('.gt-catalogue button[data-gt-action]')
     .evaluateAll((buttons) => buttons.map((button) => button.dataset.gtAction).sort());
+
+async function assertEventCitation(page, control, { id, source, sources: [primary, ...additional] }) {
+  await control.press('Enter');
+  const detail = page.locator('.gt-inspector');
+  const link = detail.getByRole('link', { name: primary.title, exact: true });
+  await link.waitFor();
+  assert.equal(await link.getAttribute('href'), primary.url, `${id}: recorded primary URL`);
+  assert.equal(await detail.getByRole('link').count(), 1, `${id}: one actionable source`);
+  if (additional.length) {
+    const credit = detail.locator('p').filter({ has: page.getByRole('link', { name: primary.title, exact: true }) });
+    assert((await credit.innerText()).includes(source), `${id}: full supplied credit is visible`);
+    assert(
+      await credit.evaluate((p) => p.scrollWidth <= p.clientWidth + 1 && p.scrollHeight <= p.clientHeight + 1),
+      `${id}: full credit fits without clipping`,
+    );
+  }
+  const close = detail.getByRole('button', { name: 'Close details' });
+  await close.focus();
+  const focused = (locator) => locator.evaluate((element) => element === document.activeElement);
+  for (const key of ['Tab', 'Tab', 'Tab', 'Shift+Tab', 'Shift+Tab', 'Shift+Tab', 'Shift+Tab']) {
+    if (await focused(link)) break;
+    await page.keyboard.press(key);
+  }
+  assert(await focused(link), `${id}: primary source is keyboard reachable`);
+  // Capture native activation without leaving the explorer.
+  await link.evaluate((anchor) => {
+    delete window.citationActivated;
+    anchor.addEventListener(
+      'click',
+      (event) => {
+        event.preventDefault();
+        window.citationActivated = anchor.href;
+      },
+      { once: true },
+    );
+  });
+  await page.keyboard.press('Enter');
+  assert.equal(await page.evaluate(() => window.citationActivated), primary.url, `${id}: Enter activates the source`);
+  await close.press('Enter');
+  assert(await focused(control), `${id}: closing restores focus to the event`);
+}
+
+async function testNarrowEventCitations({ browser, base }) {
+  const page = await browser.newPage({ viewport: { width: 320, height: 640 }, isMobile: true, hasTouch: true });
+  try {
+    await page.goto(`${base}/church-history/`);
+    await assertNarrowEventCitations(page);
+    console.log('Church History at 320px: 37 primary citation links and nine complete multi-source credits passed');
+  } finally {
+    await page.close();
+  }
+}
+
+async function assertNarrowEventCitations(page) {
+  const events = await page.evaluate(() => window.CHURCHTREE_DATA.presentation.events);
+  assert.equal(events.length, 37, 'All curated events are present');
+  assert.deepEqual(
+    events
+      .filter(({ sources }) => sources.length > 1)
+      .map(({ id }) => id)
+      .sort(),
+    [
+      'event-abcusa-1907',
+      'event-elca-1987',
+      'event-english-reformation-1534',
+      'event-nbca-1915',
+      'event-pca-split-1973',
+      'event-pcusa-merge-1983',
+      'event-pnbc-1961',
+      'event-umc-1968',
+      'event-upcusa-merge-1958',
+    ],
+  );
+  const filters = page.getByRole('button', { name: 'Filters', exact: true });
+  const start = page.getByRole('spinbutton', { name: 'Timeline start year' });
+  let yearInView;
+  for (const event of events) {
+    if (event.year !== yearInView) {
+      if ((await filters.getAttribute('aria-expanded')) === 'false') await filters.click();
+      if (!(await start.isVisible())) await page.getByRole('button', { name: 'Date range', exact: true }).click();
+      await start.fill(String(event.year - 1));
+      await page.getByRole('spinbutton', { name: 'Timeline end year' }).fill(String(event.year + 1));
+      await page.getByRole('button', { name: 'Apply', exact: true }).click();
+      if ((await filters.getAttribute('aria-expanded')) === 'true') await filters.click();
+      yearInView = event.year;
+    }
+    const control = page.locator(`.gt-event-label[data-gt-action='${JSON.stringify(['event', event.id])}']`);
+    await assertEventCitation(page, control, event);
+  }
+}
+
 async function selectRenderer(page, value) {
   const filters = page.getByRole('button', { name: 'Filters', exact: true });
   if ((await filters.getAttribute('aria-expanded')) === 'false') await filters.click();
@@ -298,43 +389,10 @@ async function assertCalendarDetails(desktop, url) {
     0,
     'Events from other traditions stay out of a filtered branch',
   );
-  await event.press('Enter');
-  const eventDetail = desktop.locator('.gt-inspector');
-  const cited = await desktop.evaluate(() => {
-    const { events } = window.CHURCHTREE_DATA.presentation;
-    if (events.length !== 37 || !events.every(({ sources }) => /^https?:\/\//.test(sources?.[0]?.url)))
-      throw new Error('Every curated event keeps a linkable citation');
-    return events.find(({ id }) => id === 'event-mecs-1845').sources[0];
-  });
-  const sourceLink = eventDetail.getByRole('link', { name: cited.title, exact: true });
-  await sourceLink.waitFor();
-  assert.equal(await sourceLink.getAttribute('href'), cited.url, 'The event citation links to its recorded source');
-  const closeDetails = eventDetail.getByRole('button', { name: 'Close details' });
-  await closeDetails.focus();
-  for (const key of ['Tab', 'Tab', 'Tab', 'Shift+Tab', 'Shift+Tab', 'Shift+Tab', 'Shift+Tab']) {
-    if (await sourceLink.evaluate((link) => link === document.activeElement)) break;
-    await desktop.keyboard.press(key);
-  }
-  assert(await sourceLink.evaluate((link) => link === document.activeElement), 'The citation is keyboard reachable');
-  // Record the activation and cancel navigation so the explorer stays loaded for the focus check.
-  await sourceLink.evaluate((link) =>
-    link.addEventListener(
-      'click',
-      (event) => {
-        event.preventDefault();
-        window.citationActivated = link.href;
-      },
-      { once: true },
-    ),
+  const cited = await desktop.evaluate(() =>
+    window.CHURCHTREE_DATA.presentation.events.find(({ id }) => id === 'event-mecs-1845'),
   );
-  await desktop.keyboard.press('Enter');
-  assert.equal(
-    await desktop.evaluate(() => window.citationActivated),
-    cited.url,
-    'Enter on the citation activates its source link',
-  );
-  await closeDetails.press('Enter');
-  assert(await event.evaluate((control) => control === document.activeElement), 'Closing an event restores focus');
+  await assertEventCitation(desktop, event, cited);
   await desktop.evaluate(() => (document.documentElement.dataset.theme = 'ink'));
   await desktop.locator('#graph .graphiti-timeline[data-theme="dark"]').waitFor();
   await desktop.screenshot({ path: path.join(output, 'graphiti-church-history-months-dark.png') });
@@ -787,9 +845,16 @@ async function testGraphiti({ browser, base }) {
   await assertTouch3D(browser, url3D);
 }
 
-browserTest(root, testGraphiti, {
-  args: ['--disable-features=SyntheticPointerActions', '--enable-unsafe-swiftshader'],
-}).catch((error) => {
+browserTest(
+  root,
+  async (context) => {
+    await testNarrowEventCitations(context);
+    if (!process.argv.includes('--event-citations-only')) await testGraphiti(context);
+  },
+  {
+    args: ['--disable-features=SyntheticPointerActions', '--enable-unsafe-swiftshader'],
+  },
+).catch((error) => {
   console.error(error);
   process.exitCode = 1;
 });
