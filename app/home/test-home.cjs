@@ -189,6 +189,8 @@ browserTest(root, async ({ browser, base }) => {
     assert((await heading.innerText()).trim(), 'The main heading is non-empty');
     assert.equal(await page.locator('.home-footer a').getAttribute('href'), 'https://calebtseng.com/');
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    const header = await page.locator('.home-header').boundingBox();
+    assert(header.height <= (size.width <= 640 ? 112 : 68), 'The site header fits without excess vertical space');
     if (size.width === 360) {
       assert.equal(await page.evaluate(() => innerWidth), 360);
       await checkMobileSizing(page);

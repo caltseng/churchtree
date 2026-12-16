@@ -12,7 +12,7 @@ h1,p{margin:0}
 svg{display:block}
 [hidden]{display:none!important}
 .wrap{max-width:1390px;padding:0 56px;margin:auto}
-.site-nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:29px 0}
+.site-nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:10px 0}
 .site-nav .main-branch-brand{font-size:25px;gap:7px}
 .site-nav .main-branch-symbol{width:37px;height:40px;flex-basis:37px}
 .site-nav .site-menu-trigger{position:static;flex-shrink:0}
@@ -128,7 +128,7 @@ svg{display:block}
 @media(max-width:640px){
  :root{--card-width:145px}
  .wrap{padding:0 20px}
- .site-nav{padding:22px 0;gap:10px;flex-wrap:wrap}
+ .site-nav{padding-block:8px;gap:6px 10px;flex-wrap:wrap}
  .site-nav .main-branch-brand{font-size:23px}
  .site-nav .main-branch-symbol{width:31px;height:34px;flex-basis:31px}
  .site-nav .site-menu-trigger{margin-left:auto}
