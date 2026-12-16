@@ -397,15 +397,17 @@ async function assertCalendarDetails(desktop, url) {
   await desktop.locator('#details').getByRole('heading', { name: 'Split over slavery' }).waitFor();
   await desktop.locator('#details h3', { hasText: 'Evidence' }).waitFor();
   assert(near(await view(desktop), scopedRange), 'Opening a calendar relationship keeps the date range');
-  assert.match(
-    await plot.locator('.gt-node-label').filter({ hasText: 'Southern Methodist Episcopal Church' }).textContent(),
-    /1845 to 1939/,
-  );
+  const card = plot.locator('.gt-dated-card').filter({ hasText: 'Southern Methodist Episcopal Church' });
+  assert.match(await card.locator('.gt-qualifier').textContent(), /1845 \u2013 1939/);
+  assert.match(await card.getAttribute('aria-label'), /1845 to 1939/);
   await filters.click();
   await desktop.getByRole('button', { name: 'Horizontal', exact: true }).click();
   if ((await filters.getAttribute('aria-expanded')) === 'true') await filters.click();
-  const card = plot.locator('.gt-dated-card').filter({ hasText: 'Southern Methodist Episcopal Church' });
-  assert.match(await card.textContent(), /1845 to 1939.*Southern denomination after the slavery split/);
+  assert.match(
+    await card.locator('.gt-qualifier').textContent(),
+    /1845 \u2013 1939.*Southern denomination after the slavery split/,
+  );
+  assert.match(await card.getAttribute('aria-label'), /1845 to 1939/);
   await card.focus();
   const related = desktop.getByRole('region', { name: /^Timeline preview:.*Methodist Episcopal Church/ });
   await related.waitFor();
