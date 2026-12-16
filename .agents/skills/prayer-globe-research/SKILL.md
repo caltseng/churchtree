@@ -74,16 +74,19 @@ attribution-led exceptions separately, without calling the rewrite a repull.
 ## Rights, safety and evidence handoff
 
 Record each applicable reuse term's URL, permission basis and required notices;
-retain legally required attribution. Withhold names, exact locations, source links
-and combinations that could expose vulnerable people, converts, house churches or
-small cells. Public availability is not safety clearance; use safe aggregate
-context or document a gap.
+retain legally required attribution. For every publisher, original attributed
+summaries of facts are not permission to copy its expression or assets. Withhold
+names, exact locations, source links and combinations that could expose vulnerable
+people, converts, house churches or small cells. Public availability is not safety
+clearance; use safe aggregate context or document a gap. Never frame an entire
+religion or ethnicity as an enemy or repeat derogatory generalizations.
 
 Edit canonical `app/prayer-globe/briefings/*.json`, not generated output. Keep
 stable place/item/source IDs and the existing schema, modes, Go delivery and
 fallback behaviour. Keep shared context and `fact`, `current`, `society` and
 `freedom` items neutral; church items, measures and `prayerFocus` are
-Christian-only. Preserve source numbering and linked bottom-of-profile locators.
+Christian-only. Lead factual context with the fact, not the source, in every
+sentence. Preserve source numbering and linked bottom-of-profile locators.
 Keep critical date/geography qualifications beside claims; supporting detail
 belongs in the accessible research disclosure.
 
