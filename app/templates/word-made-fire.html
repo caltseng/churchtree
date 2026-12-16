@@ -107,14 +107,14 @@
 </section>
 <dialog id="video-dialog" aria-labelledby="video-title" aria-describedby="video-description">
   <div class="video-ambient" aria-hidden="true"><img id="video-ambient-poster" alt=""></div>
-  <div class="video-heading"><div><p class="video-eyebrow">Word Made Fire <span id="video-position"></span></p><h2 id="video-title" aria-live="polite" aria-atomic="true"></h2><p id="video-reference"></p><p id="video-description" class="fire-note"></p></div><button id="video-close" type="button" autofocus aria-label="Close video" title="Close video"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
+  <div class="video-heading"><div><p class="video-eyebrow"><span>Word Made Fire</span> <span id="video-position"></span></p><h2 id="video-title" aria-live="polite" aria-atomic="true"></h2><p id="video-reference"></p><p id="video-description" class="fire-note"></p></div><button id="video-close" type="button" autofocus aria-label="Close video" title="Close video"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
   <div class="video-carousel">
     <div class="video-center">
       <div class="video-screen"><div id="video-stage"></div><button id="video-poster-play" type="button" aria-label="Play video" title="Play video"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m8 5 11 7-11 7z" fill="currentColor"/></svg></button></div>
     </div>
     <nav id="video-navigation" aria-label="Browse videos" hidden>
-      <button id="video-previous" type="button" aria-label="Previous video" title="Previous video"><span class="video-neighbor-art"><img alt=""></span><span class="video-direction"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m14 6-6 6 6 6M8 12h13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Previous</span><span class="video-adjacent-title"></span><span class="video-adjacent-style"></span></button>
-      <button id="video-next" type="button" aria-label="Next video" title="Next video"><span class="video-neighbor-art"><img alt=""></span><span class="video-direction">Next<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m10 6 6 6-6 6M16 12H3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="video-adjacent-title"></span><span class="video-adjacent-style"></span></button>
+      <button id="video-previous" type="button" aria-label="Previous video" title="Previous video"><span class="video-neighbor-art"><img alt=""></span><span class="video-direction"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m14 6-6 6 6 6M8 12h13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="video-adjacent-title"></span><span class="video-adjacent-style"></span></button>
+      <button id="video-next" type="button" aria-label="Next video" title="Next video"><span class="video-neighbor-art"><img alt=""></span><span class="video-direction"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m10 6 6 6-6 6M16 12H3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="video-adjacent-title"></span><span class="video-adjacent-style"></span></button>
     </nav>
   </div>
   <div class="video-footer">
@@ -128,7 +128,7 @@
     </div>
     <p id="video-credit" class="fire-note" hidden></p>
     <details id="video-info" hidden><summary>Video info</summary><p id="video-notes" class="fire-note"></p><p class="fire-note">Music created with Suno AI; filmed scenery illustrates the song.</p><p class="fire-note"><a id="video-source" hidden>Footage source</a> <a id="video-license" hidden>Footage license</a></p></details>
-    <p id="video-status" class="fire-note" role="status">Press play to watch.</p>
+    <p id="video-status" class="fire-note" role="status"></p>
   </div>
 </dialog>
 </body>

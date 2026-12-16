@@ -1,9 +1,10 @@
 # User scenarios
 
-Observable acceptance for Main Branch. Review the generated site (`npm run build`,
-then `npm run serve` at `http://127.0.0.1:8080/`), not source files with an old
-data bundle. See [`package.json`](../package.json) and the [site workflow](../.github/workflows/site.yml)
-for the checks used in CI.
+Observable acceptance for Main Branch. Follow [Run and test](../README.md#run-and-test)
+and review the generated Pages preview at `http://127.0.0.1:8000/`, not source
+files with an old data bundle. Port 8080 is the upstream Go content API.
+See [`package.json`](../package.json) for suite commands and the
+[site workflow](../.github/workflows/site.yml) for CI coverage.
 
 Check desktop (1100px and wider uses the split view), 320px portrait, a phone
 width and short landscape, plus both a fresh and a saved theme preference.
