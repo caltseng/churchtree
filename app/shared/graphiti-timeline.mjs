@@ -88,7 +88,6 @@ export function renderGraphiti({
     },
   };
   let presentation = initialPresentation;
-  let presentationObserver;
   const theme = () => (document.documentElement.dataset.theme === 'ink' ? 'dark' : 'light');
   function mountFlat(view) {
     const mounted = mountTimeline(container, model, {
@@ -110,24 +109,10 @@ export function renderGraphiti({
       theme: theme(),
       initialView: view,
       initialPresentation: presentation,
+      onPresentationChange,
     });
     // The host's orientation control is the reader's choice; keep narrow detail levels from reverting it.
     if (view.orientation === 'horizontal') mounted.setOrientation('horizontal');
-    if (presentation && onPresentationChange) {
-      // The pinned browser exposes its active panel in the DOM, not on the timeline handle.
-      const panel = container.querySelector('.gt-relationships');
-      const toggle = panel.previousElementSibling;
-      const updateTooltip = () => {
-        toggle.title = toggle.textContent;
-      };
-      updateTooltip();
-      presentationObserver = new MutationObserver(() => {
-        updateTooltip();
-        presentation = panel.hidden ? 'calendar' : 'relationships';
-        onPresentationChange(presentation);
-      });
-      presentationObserver.observe(panel, { attributes: true, attributeFilter: ['hidden'] });
-    }
     return mounted;
   }
   let browser = mountFlat(initialView);
@@ -136,7 +121,7 @@ export function renderGraphiti({
     if (Boolean(mount3D) === spatial) return;
     const view = browser.getView();
     const hadFocus = container.contains(document.activeElement);
-    presentationObserver?.disconnect();
+    if (!spatial && initialPresentation !== undefined) presentation = browser.presentation();
     browser.destroy();
     spatial = false;
     if (mount3D) {
@@ -183,6 +168,7 @@ export function renderGraphiti({
   onRange(snapshot().domain);
   return {
     snapshot,
+    presentation: () => (spatial ? (presentation ?? 'calendar') : browser.presentation()),
     setSpatial,
     resize() {
       if (!spatial) browser.resize();
@@ -224,7 +210,6 @@ export function renderGraphiti({
       }
     },
     destroy() {
-      presentationObserver?.disconnect();
       browser.destroy();
       browser = null;
     },

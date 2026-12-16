@@ -112,10 +112,14 @@ Relationship sentences use the original records and
 qualifications, and selecting one opens its endpoints and Evidence without
 moving the timeline.
 **Reset** fits the date range without changing the calendar orientation.
-Choose **Explore relationships** for named, dated relationship cards.
+Choose **Explore relationships** for named, dated relationship cards. The icon
+switch and its accessible label come from [Graphiti's presentation contract](https://github.com/caltseng/graphiti/blob/e64839ef0afaf7fc43fda28349892bf72bff9297/docs/architecture/README.md#browser-timeline).
+Church History saves `?presentation=relationships` in the URL; switching back
+or using **Reveal on timeline** clears that parameter without changing the
+remaining query or fragment.
 Choose **Graphiti 3D** under **Filters → Timeline renderer**,
 or open `?timeline=graphiti-3d`. The 3D assets load on opt-in from the
-[pinned Graphiti revision](https://github.com/caltseng/graphiti/tree/38acf6fac32c69d0837dfb1aa0ac2b8621262052).
+[pinned Graphiti revision](https://github.com/caltseng/graphiti/tree/e64839ef0afaf7fc43fda28349892bf72bff9297).
 These views use the same timeline model and details. Camera movement changes
 the view, not dates or relationships. A blocked 3D asset, unavailable WebGL2
 or a lost context returns to the previous 2D presentation. **Use Graphiti 2D**
