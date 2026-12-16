@@ -44,6 +44,7 @@ const VIDEO_STATUS = {
   ended: 'Video ended. Close to continue listening.',
   unavailable: 'Video unavailable. Close to continue listening, or reopen to retry.',
 };
+videoStatus.textContent = VIDEO_STATUS.ready;
 let videoIndex = 0;
 let videoOpener;
 function videoContext(button) {
