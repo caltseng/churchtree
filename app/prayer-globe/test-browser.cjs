@@ -14,10 +14,10 @@ const root = process.env.CHURCHTREE_TEST_ROOT
   : path.join(repo, 'dist');
 const shots = path.join(repo, '.tmp/browser-check');
 fs.mkdirSync(shots, { recursive: true });
-const places = JSON.parse(fs.readFileSync(path.join(__dirname, 'places.json'), 'utf8'));
-const profiles = JSON.parse(fs.readFileSync(path.join(repo, '.tmp/content/prayer-globe.json'), 'utf8')).batches.flatMap(
-  (batch) => batch.profiles,
+const { places, batches } = JSON.parse(
+  fs.readFileSync(path.join(repo, '.tmp/content/prayer-globe.json'), 'utf8'),
 );
+const profiles = batches.flatMap((batch) => batch.profiles);
 
 const viewOf = (page) => page.evaluate(() => window.prayerGlobeView.getView());
 const waitView = (page, predicate, expected) =>
@@ -93,6 +93,8 @@ async function desktop(browser, base) {
   await page.getByRole('link', { name: 'Nigeria', exact: true }).first().click();
   await page.waitForURL(/#nigeria$/);
   assert.match(await visibleText(page), /Country · population rank 6/i);
+  const nigeriaCentre = places.countries.find(({ id }) => id === 'nigeria').centre;
+  await waitView(page, (v, [lambda, phi]) => Math.abs(v.lambda - lambda) < 0.001 && v.phi === phi, nigeriaCentre);
   await page.goBack();
   await page.waitForURL(/#lagos$/);
   assert.match(await visibleText(page), /Largest city of Nigeria/i);
