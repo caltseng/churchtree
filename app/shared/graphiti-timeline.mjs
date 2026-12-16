@@ -37,7 +37,7 @@ export function renderGraphiti({
   edges = [],
   lanes,
   laneOf,
-  placementOf,
+  placementOf: nodePlacementOf,
   edgePlacementOf = (record) => placementOf({ start: Number.isInteger(record.year) ? record.year : null }),
   isStructural = (record) => record.type !== 'influence',
   period,
@@ -68,7 +68,7 @@ export function renderGraphiti({
   const result = createTimeline(
     { nodes, edges: links },
     {
-      placementOf: ({ record }) => placementOf(record),
+      placementOf: ({ record }) => nodePlacementOf(record),
       edgePlacementOf: ({ record }) => edgePlacementOf(record),
       isStructural: ({ record }) => isStructural(record),
       lanes: { order: lanes.map(({ id }) => id).filter((id) => nodes.some((node) => lane(node) === id)), of: lane },
