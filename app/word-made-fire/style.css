@@ -165,24 +165,20 @@ button, summary { cursor: pointer; }
 @media (max-width: 700px) {
   #video-dialog { --neighbor-width: clamp(48px, 15vw, 68px); --video-width: calc(100vw - 72px - var(--neighbor-width) * 2); --video-height: calc(var(--video-width) * 1.777778); width: calc(100% - 16px); max-height: calc(100dvh - 16px); padding: 18px 12px; border-radius: 16px; }
   .video-heading { margin-bottom: 18px; padding-inline: 24px; }
-  .video-heading h2 { font-size: 28px; --video-lines: 2; }
+  .video-heading h2 { font-size: 28px; --video-lines: 3; }
   .video-heading .video-eyebrow { gap: 10px; margin-bottom: 12px; }
   #video-reference { font-size: 16px; }
+  #video-description { --video-lines: 2; }
   #video-close { top: -10px; right: -8px; }
   .video-carousel { grid-template-columns: var(--neighbor-width) minmax(0, 1fr) var(--neighbor-width); column-gap: 12px; }
   .video-screen { border-radius: 10px; }
   .video-neighbor-art { margin-bottom: 10px; border-radius: 6px; opacity: .85; }
   .video-direction svg { width: 12px; height: 12px; }
-  .video-adjacent-title { font-size: .75rem; --video-lines: 5; }
+  .video-adjacent-title { font-size: .75rem; --video-lines: 6; }
   .video-adjacent-style { --video-lines: 4; }
   #video-credit { --video-lines: 3; }
-  #video-notes { --video-lines: 5; }
+  #video-notes { --video-lines: 6; }
   #video-poster-play { width: 48px; height: 48px; }
-}
-@media (max-width: 374px) {
-  .video-heading h2 { --video-lines: 3; }
-  #video-description { --video-lines: 2; }
-  .video-adjacent-title, #video-notes { --video-lines: 6; }
 }
 @media (max-width: 350px) {
   #video-navigation button { margin-top: 40px; }
@@ -193,7 +189,7 @@ button, summary { cursor: pointer; }
   .video-heading h2 { font-size: 24px; margin-bottom: 2px; --video-lines: 1; }
   .video-heading .video-eyebrow { position: absolute; top: 0; left: 0; margin: 0; }
   .video-eyebrow > span:first-child { display: none; }
-  #video-description { line-height: 1.2; }
+  #video-description { line-height: 1.2; --video-lines: 1; }
   #video-reference { font-size: 14px; margin-bottom: 2px; }
   .video-carousel { grid-template-columns: minmax(0, 1fr) var(--video-width) minmax(0, 1fr); column-gap: 70px; }
   .video-footer { width: 200px; }
