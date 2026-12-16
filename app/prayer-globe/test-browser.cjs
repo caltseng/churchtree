@@ -92,7 +92,11 @@ async function desktop(browser, base) {
   await page.waitForURL(/#nigeria$/);
   assert.match(await visibleText(page), /Country · population rank 6/i);
   const nigeriaCentre = places.countries.find(({ id }) => id === 'nigeria').centre;
-  await waitView(page, (v, [lambda, phi]) => Math.abs(v.lambda - lambda) < 0.001 && v.phi === phi, nigeriaCentre);
+  await waitView(
+    page,
+    (v, [longitude, latitude]) => Math.abs(v.longitude - longitude) < 0.001 && v.latitude === latitude,
+    nigeriaCentre,
+  );
   await page.goBack();
   await page.waitForURL(/#lagos$/);
   assert.match(await visibleText(page), /Largest city of Nigeria/i);
@@ -115,8 +119,7 @@ async function desktop(browser, base) {
   assert(await sourceDetails.isVisible(), 'A trailing prayer citation opens its source details');
   const researchDetails = page.locator('#lagos .profile-research');
   if (!(await researchDetails.evaluate((details) => details.open)))
-    if (!(await researchDetails.evaluate((details) => details.open)))
-      await researchDetails.locator(':scope > summary').click();
+    await researchDetails.locator(':scope > summary').click();
   assert(await researchDetails.locator('.source-locators a[href^="#"]').count(), 'Source locators link back to claims');
   const claimId = (await researchDetails.locator('.source-locators a[href^="#"]').first().getAttribute('href')).slice(
     1,
@@ -619,13 +622,13 @@ async function geometrySweep() {
   );
 
   const longitudes = Array.from({ length: 12 }, (_, i) => -155 + i * 30);
-  for (let phi = -75; phi <= 75; phi += 30) {
-    const views = phi === 15 ? [...longitudes, -70, -60, 120, 125, 130] : longitudes;
-    for (const lambda of views) {
+  for (let latitude = -75; latitude <= 75; latitude += 30) {
+    const views = latitude === 15 ? [...longitudes, -70, -60, 120, 125, 130] : longitudes;
+    for (const longitude of views) {
       const totals = new Map();
       for (const { featureId, geometry } of areas) {
         let area = totals.get(featureId) ?? 0;
-        for (const ring of projectGlobePolygon(geometry, { longitude: lambda, latitude: phi })) {
+        for (const ring of projectGlobePolygon(geometry, { longitude, latitude })) {
           const twiceArea = ring.reduce((sum, { x, y }, i) => {
             const next = ring[(i + 1) % ring.length];
             return sum + x * next.y - next.x * y;
@@ -634,7 +637,8 @@ async function geometrySweep() {
         }
         totals.set(featureId, area);
       }
-      for (const [id, area] of totals) assert(area <= cap, `${id} covers ${area} at ${lambda}, ${phi} (cap ${cap})`);
+      for (const [id, area] of totals)
+        assert(area <= cap, `${id} covers ${area} at ${longitude}, ${latitude} (cap ${cap})`);
     }
   }
 }
