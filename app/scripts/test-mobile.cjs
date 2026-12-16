@@ -228,6 +228,50 @@ browserTest(root, async ({ browser, server }) => {
         await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
         await frame(page);
       }
+      async function touchOrigin(orientation, branch, offsets) {
+        const surface = page.locator('#graph .gt-viewport .gt-surface');
+        await surface.scrollIntoViewIfNeeded();
+        await timelineIdle(page);
+        const horizontal = orientation === 'Horizontal';
+        const { origin, bounds, targets } = await surface.evaluate(
+          (element, { horizontal, offsets }) => {
+            const rects = [element, element.closest('.gt-viewport'), element.closest('#graph')].map((node) =>
+              node.getBoundingClientRect(),
+            );
+            const left = Math.max(0, ...rects.map((rect) => rect.left));
+            const right = Math.min(innerWidth, ...rects.map((rect) => rect.right));
+            const top = Math.max(0, ...rects.map((rect) => rect.top));
+            const bottom = Math.min(innerHeight, ...rects.map((rect) => rect.bottom));
+            const bounds = { left, right, top, bottom };
+            const radius = Math.max(...offsets.map(Math.abs));
+            const insetX = horizontal ? radius : 0;
+            const insetY = horizontal ? 0 : radius;
+            const targets = new Set();
+            if (right - left > insetX * 2 && bottom - top > insetY * 2)
+              for (const row of [0.5, 0.25, 0.75])
+                for (const column of [0.5, 0.25, 0.75]) {
+                  const x = Math.round(left + insetX + column * (right - left - 2 * insetX));
+                  const y = Math.round(top + insetY + row * (bottom - top - 2 * insetY));
+                  const hits = offsets.map((offset) =>
+                    document.elementFromPoint(x + (horizontal ? offset : 0), y + (horizontal ? 0 : offset)),
+                  );
+                  if (hits.every((target) => element.contains(target))) return { origin: { x, y } };
+                  for (const hit of hits) targets.add(hit ? `${hit.tagName}.${hit.getAttribute('class') || ''}` : null);
+                }
+            return { bounds, targets: [...targets] };
+          },
+          { horizontal, offsets },
+        );
+        assert(
+          origin,
+          `${orientation} ${branch || 'all branches'} gesture needs exposed plot space: ${JSON.stringify({ bounds, targets })}`,
+        );
+        return (delta, id = 0) => ({
+          id,
+          x: origin.x + (horizontal ? delta : 0),
+          y: origin.y + (horizontal ? 0 : delta),
+        });
+      }
       for (const orientation of ['Vertical', 'Horizontal'])
         for (const branch of ['Presbyterian', '']) {
           await openFilters();
@@ -239,31 +283,10 @@ browserTest(root, async ({ browser, server }) => {
           await page.locator('#branch').selectOption(branch);
           await page.getByRole('button', { name: orientation, exact: true }).tap();
           await closeFilters();
-          const viewport = page.locator('#graph .gt-viewport');
-          await viewport.scrollIntoViewIfNeeded();
-          await timelineIdle(page);
-          const { x, y } = await viewport.evaluate((plot) => {
-            const { left, right, top, bottom } = plot.getBoundingClientRect();
-            return {
-              x: Math.round((Math.max(0, left) + Math.min(innerWidth, right)) / 2),
-              y: Math.round((Math.max(0, top) + Math.min(innerHeight, bottom)) / 2),
-            };
-          });
-          const point = (delta, id = 0) => ({
-            id,
-            x: x + (orientation === 'Horizontal' ? delta : 0),
-            y: y + (orientation === 'Vertical' ? delta : 0),
-          });
+          const pinchOffsets = [-55, -25, 0, 25, 55];
+          const point = await touchOrigin(orientation, branch, pinchOffsets);
           const a = [point(-25), point(25, 1)];
           const b = [point(-55), point(55, 1)];
-          const surface = viewport.locator('.gt-surface');
-          assert(
-            await surface.evaluate(
-              (element, points) => points.every(({ x, y }) => element.contains(document.elementFromPoint(x, y))),
-              [...a, ...b],
-            ),
-            `${orientation} ${branch || 'all branches'} pinch starts and ends inside the gesture surface`,
-          );
           const initial = await domain();
           const scale = await page.evaluate(() => visualViewport.scale);
           await gesture(a, b);
@@ -275,23 +298,25 @@ browserTest(root, async ({ browser, server }) => {
             'Pinch inside timeline must not zoom webpage',
           );
           // Removing one finger rebases at the remaining contact; cancellation clears it.
-          await startGesture(b);
-          await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [b[0]] });
+          const reverse = await touchOrigin(orientation, branch, pinchOffsets);
+          const wide = [reverse(-55), reverse(55, 1)];
+          await startGesture(wide);
+          await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [wide[0]] });
           assert(
             Math.abs(domainSpan(await domain()) - domainSpan(zoomed)) < 0.001,
             'Finger transition must not jump scale',
           );
           await client.send('Input.dispatchTouchEvent', { type: 'touchCancel', touchPoints: [] });
-          await gesture(b, a);
+          await gesture(wide, [reverse(-25), reverse(25, 1)]);
           assert(domainSpan(await domain()) > domainSpan(zoomed) * 1.1, 'Reverse pinch must zoom out');
           assert(
             !(await page.getByRole('dialog', { name: 'Historical details' }).isVisible()),
             'Pinch must not activate a node',
           );
           await page.getByRole('button', { name: 'Zoom in', exact: true }).tap();
-          await timelineIdle(page);
+          const pan = await touchOrigin(orientation, branch, [0]);
           const beforePan = await domain();
-          await gesture([point(0)], [point(-65)]);
+          await gesture([pan(0)], [pan(-65)]);
           const panned = await domain();
           assert(
             Math.max(...panned.map((v, i) => Math.abs(v - beforePan[i]))) > 0.1,
