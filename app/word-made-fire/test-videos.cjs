@@ -262,8 +262,11 @@ async function layoutTests(browser, base) {
         const style = getComputedStyle(dialog);
         return {
           width: style.scrollbarWidth,
-          reserved: dialog.offsetWidth - dialog.clientWidth -
-            parseFloat(style.borderLeftWidth) - parseFloat(style.borderRightWidth),
+          reserved:
+            dialog.offsetWidth -
+            dialog.clientWidth -
+            parseFloat(style.borderLeftWidth) -
+            parseFloat(style.borderRightWidth),
         };
       });
       assert.equal(scrollbar.width, 'none', 'The player has no visible scrollbar');
