@@ -303,6 +303,12 @@ browserTest(root, async ({ browser, server }) => {
         await page.getByRole('button', { name: orientation, exact: true }).press('Enter');
         await filters.press('Enter');
         await page.getByRole('button', { name: 'Filters', exact: true, expanded: false }).waitFor();
+        await timelineIdle(page);
+        const closePreview = page.getByRole('button', { name: 'Close preview', exact: true });
+        if (await closePreview.isVisible()) {
+          await closePreview.press('Enter');
+          await closePreview.waitFor({ state: 'hidden' });
+        }
       }
       for (const orientation of ['Vertical', 'Horizontal'])
         for (const branch of ['Presbyterian', '']) {
