@@ -14,7 +14,6 @@
     "test:backend": "go test ./app/cmd/main-branch && node --test app/scripts/test-content-release.cjs",
     "check": "npm run format:check && node --test app/scripts/test-auto-merge.cjs app/scripts/test-history-presentation.cjs app/scripts/test-doc-links.cjs && node app/scripts/check-code.cjs && node app/us-denominations/data.cjs && node app/country-history/validate.cjs && node app/prayer-globe/validate.cjs && node app/scripts/validate-data.cjs .tmp/content/validation-data.js && node app/scripts/verify-site.cjs && node app/standalone/verify-standalone.cjs && node app/scripts/check-doc-links.cjs",
     "test:standalone": "node app/standalone/test-standalone.cjs",
-    "test:model": "node app/scripts/test-timeline-model.cjs",
     "test:desktop": "node app/scripts/test-explorer.cjs",
     "test:mobile": "node app/scripts/test-overview-touch.cjs && node app/scripts/test-mobile.cjs",
     "test:core": "node app/scripts/test-core.cjs",

@@ -157,7 +157,7 @@ function build() {
     canonical: `https://${shell.domain}/us-denominations/`,
   })}
 <link rel="stylesheet" href="affiliation.css">
-<script defer src="public-data.js"></script><script defer src="../shared/html-escape.js"></script><script defer src="../${graphitiDirectory}/loader.js"></script><script defer src="view.js"></script><script defer src="controller.js"></script>
+<script defer src="public-data.js"></script><script defer src="../shared/html-escape.js"></script><script defer src="../shared/graphiti-error.js"></script><script defer src="../${graphitiDirectory}/loader.js"></script><script defer src="view.js"></script><script defer src="controller.js"></script>
 </head><body>${shell.header({
     className: 'site-header',
     tagline: true,

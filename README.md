@@ -137,9 +137,9 @@ with `tar`. The Prayer Globe uses that same pin, not a second archive.
 [globe page and API data](docs/prayer-globe.md#data-delivery); `npm run build`
 already runs it and assembles the preview.
 Cold dependency and browser setup may need network access. At runtime, Church
-History loads D3 from d3js.org for SVG interactions and renderer fallbacks;
-country pages request it only if Graphiti fails, and the home page and readers
-do not need it.
+History loads D3 from d3js.org only when Compact lineage is selected, for SVG
+interactions. Country timelines use Graphiti; the home page and readers do not
+need D3.
 
 For the local check sequence using Chromium:
 
@@ -166,12 +166,14 @@ not speedups.
 [`package.json`](package.json) defines `npm run ci` as build, check,
 `test:backend`, then `npm test`. `npm test` builds the Go binary via `pretest`
 and runs core, home, U.S. denominations, countries, and Prayer Globe. Core runs
-its non-Fire suites concurrently (up to three lanes by default; override with
-`CORE_TEST_LANES`), then runs only Word Made Fire tracking and the default
-fixture-based browser suite serially. Neither `test:fire` nor `test:fire-layout`
-is part of `npm test`. `test:fire` adds layout checks to tracking and the default
-browser suite; `test:fire-motion` is separate, and `test:fire-real-media` opts
-into live GCS playback.
+its non-Fire suites concurrently (up to four lanes by default; override with
+`CORE_TEST_LANES`), including separate Explorer interaction and fixture lanes.
+`npm run test:desktop` runs both Explorer groups. Core then runs only Word Made
+Fire tracking and the default fixture-based browser suite serially, enforcing
+its 30-second budget within CI's 110-second core budget. Neither `test:fire`
+nor `test:fire-layout` is part of `npm test`. `test:fire` adds layout checks to
+tracking and the default browser suite; `test:fire-motion` is separate, and
+`test:fire-real-media` opts into live GCS playback.
 
 The [Pages workflow](.github/workflows/site.yml) uses Node 24 on Ubuntu 24.04
 and builds with `CHURCHTREE_DEPLOY=true`. In addition to the local CI coverage,

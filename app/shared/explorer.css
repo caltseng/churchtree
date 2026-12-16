@@ -154,7 +154,7 @@ main {
   margin-inline-end: .5em;
 }
 
-#graph.graphiti-host { container-type: size; }
+#graph.graphiti-host { container-type: size; isolation: isolate; }
 #graph.graphiti-host .graphiti-timeline {
   --gt-height: max(9rem, calc(100cqh - 4.5rem));
   border: 0;
@@ -377,37 +377,6 @@ aside p,aside li {
   stroke-width: 4px;
 }
 
-.horizontal-scene {
-  position: relative;
-  min-height: 100%;
-}
-
-.horizontal-scene>svg {
-  display: block;
-}
-
-.horizontal-lanes {
-  position: sticky;
-  left: 0;
-  width: 155px;
-  background: var(--ct-surface);
-  border-right: 1px solid var(--ct-border);
-  pointer-events: none;
-  z-index: 2;
-}
-
-.horizontal-lane-label {
-  position: absolute;
-  left: 10px;
-  width: 135px;
-  font: 13px/1.4 system-ui;
-  color: var(--ct-text-secondary);
-}
-
-.horizontal-axis text {
-  font: 11px system-ui;
-}
-
 .link.mixed { stroke: var(--ct-relationship-mixed); stroke-dasharray: 4 3; }
 #period-error { color: var(--ct-error); font: 12px system-ui; }
 .node:focus-visible rect { stroke: var(--ct-focus); stroke-width: 3; }
@@ -443,12 +412,6 @@ aside p,aside li {
   body { height: auto; min-height: 100dvh; overflow-y: auto; }
   main { flex: none; height: 520px; }
 }
-@media (max-width: 1099px) {
-  .horizontal-lanes { width: 96px; }
-  .horizontal-origin { left: 7px; width: 80px; }
-  .horizontal-lane-label { left: 7px; width: 80px; font-size: 11px; overflow-wrap: anywhere; }
-}
-
 .legend-line { display: inline-block; width: 16px; margin-right: 5px; vertical-align: middle; border-top: 2px solid var(--ct-relationship); }
 .legend-line.split { border-color: var(--ct-relationship-split); }
 .legend-line.mixed { border-color: var(--ct-relationship-mixed); border-top-style: dashed; }

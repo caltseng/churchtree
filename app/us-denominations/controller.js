@@ -17,20 +17,20 @@
   const barsRenderer = { adapter: 'affiliation-bars', stylesheet: 'bars-browser.css' };
   let pieControl;
   let barsControl;
-  let rendererNote = '';
-  // A null module marks failed or timed-out assets; each chart falls back independently.
-  function loadGraphiti(renderer) {
-    renderer.loading ||= Promise.resolve()
-      .then(() => window.loadGraphitiModule(`${renderer.adapter}.js`, renderer.stylesheet))
-      .then(
-        (module) => (renderer.module = module),
-        (error) => {
-          renderer.module = null;
-          console.error(`Graphiti ${renderer.adapter} assets unavailable`, error);
-          rendererNote = 'Graphiti is unavailable. Showing the fallback chart.';
-        },
-      );
-    return renderer.loading;
+  function mountChart(renderer, host, mount, message) {
+    const pending = renders;
+    host.setAttribute('aria-busy', 'true');
+    renderer.loading ||= Promise.resolve().then(() =>
+      window.loadGraphitiModule(`${renderer.adapter}.js`, renderer.stylesheet),
+    );
+    renderer.loading
+      .then((module) => {
+        if (pending === renders) mount(module);
+      })
+      .catch((error) => {
+        if (pending === renders) window.showGraphitiError(host, message, error);
+      })
+      .finally(() => host.removeAttribute('aria-busy'));
   }
   const initial = view.readURL(data, location.search);
   let state = initial.state;
@@ -41,115 +41,10 @@
   let saveChart = () => {};
   let chartResize;
   let renders = 0;
-  let animating = false;
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-  // One pie animation runs at a time; any newer animation or render settles it to its final geometry first.
-  let motion = null;
-  let pendingFill = null;
-  const TOP = -Math.PI / 2,
-    TURN = Math.PI * 2;
-  const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-  const easeOut = (t) => 1 - Math.pow(1 - t, 3);
-  function settle() {
-    if (!motion) return;
-    const current = motion;
-    motion = null;
-    current.end(false);
-  }
-  function tween(ms, ease, step, end) {
-    settle();
-    const began = performance.now();
-    const handle = {
-      end(completed) {
-        cancelAnimationFrame(handle.frame);
-        step(1);
-        end(completed);
-      },
-    };
-    motion = handle;
-    step(0);
-    handle.frame = requestAnimationFrame(function frame(now) {
-      if (motion !== handle) return;
-      const t = Math.min(1, (now - began) / ms);
-      if (t < 1) {
-        step(ease(t));
-        handle.frame = requestAnimationFrame(frame);
-      } else {
-        motion = null;
-        handle.end(true);
-      }
-    });
-  }
-  function geometry(pie) {
-    return [...pie.querySelectorAll('.pie-slice')].map((el) => ({
-      el,
-      path: el.querySelector('path'),
-      d: el.querySelector('path').getAttribute('d'),
-      start: Number(el.dataset.start),
-      end: Number(el.dataset.end),
-    }));
-  }
-  // Drilling in: the new children sweep clockwise over a ring in the chosen slice's colour.
-  function sweep(pie, fill) {
-    const slices = geometry(pie);
-    let under = null;
-    if (fill) {
-      under = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-      under.setAttribute('class', 'pie-underlay');
-      under.setAttribute('aria-hidden', 'true');
-      under.setAttribute('fill', fill);
-      under.setAttribute('d', view.arcPath(TOP, TOP + TURN));
-      pie.querySelector('.pie-slices').before(under);
-    }
-    pie.classList.add('pie-sweeping');
-    tween(
-      480,
-      easeOut,
-      (p) => {
-        slices.forEach((s) =>
-          s.path.setAttribute('d', p === 1 ? s.d : view.arcPath(TOP + (s.start - TOP) * p, TOP + (s.end - TOP) * p)),
-        );
-        if (under) under.style.opacity = String(1 - p);
-      },
-      () => {
-        under?.remove();
-        pie.classList.remove('pie-sweeping');
-      },
-    );
-  }
-  // Zooming out: the slice we came from shrinks from a full ring back into place as its siblings return.
-  function collapse(pie, id) {
-    const slice = geometry(pie).find((s) => s.el.dataset.group === id);
-    if (!slice) return sweep(pie, null);
-    const mid = (slice.start + slice.end) / 2;
-    slice.el.classList.add('pie-chosen');
-    pie.classList.add('pie-collapsing');
-    tween(
-      460,
-      easeInOut,
-      (p) => {
-        slice.path.setAttribute(
-          'd',
-          p === 1
-            ? slice.d
-            : view.arcPath(
-                mid - Math.PI + (slice.start - mid + Math.PI) * p,
-                mid + Math.PI + (slice.end - mid - Math.PI) * p,
-              ),
-        );
-        if (p > 0.45) pie.classList.remove('pie-collapsing');
-      },
-      () => {
-        pie.classList.remove('pie-collapsing');
-        slice.el.classList.remove('pie-chosen');
-      },
-    );
-  }
-
-  function mountGraphiti(chart, host) {
-    host.removeAttribute('aria-busy');
-    pieControl = pieRenderer.module.renderAffiliationPie({
+  function mountPie(renderAffiliationPie, chart, host) {
+    pieControl = renderAffiliationPie({
       container: host,
       data,
       state,
@@ -158,23 +53,12 @@
     });
     for (const slice of host.querySelectorAll('.gp-slice')) {
       const swatch = chart.querySelector(`.estimate-row[data-record="${CSS.escape(slice.dataset.gpId)}"] .swatch`);
-      if (swatch) swatch.style.background = slice.getAttribute('fill');
+      if (swatch) {
+        swatch.classList.remove('swatch-empty');
+        swatch.style.background = slice.getAttribute('fill');
+      }
     }
     highlight({ target: document.activeElement }, true);
-  }
-
-  function mountComparison(chart) {
-    chart.removeAttribute('aria-busy');
-    try {
-      barsControl = barsRenderer.module.renderComparisonBars({ container: chart, data, state });
-    } catch (error) {
-      console.error('Graphiti comparison rendering failed', error);
-      const note = document.createElement('p');
-      note.setAttribute('role', 'alert');
-      note.textContent =
-        'The comparison chart could not be rendered. Published values and sources remain in the table.';
-      chart.prepend(note);
-    }
   }
 
   function enhanceChart() {
@@ -191,95 +75,28 @@
       sources.forEach((source, index) => (source.open = saved.sources.includes(index)));
       saveChart = () =>
         chartViews.set(key, { ...saved, sources: sources.flatMap((source, index) => (source.open ? [index] : [])) });
-      if (pieRenderer.module !== null && state.format === 'chart' && view.panelFor(data, state)) {
-        const host = chart.querySelector('.affiliation-graphiti');
-        if (pieRenderer.module) return mountGraphiti(chart, host);
-        host.setAttribute('aria-busy', 'true');
-        const pending = renders;
-        loadGraphiti(pieRenderer).then(() => {
-          if (pending !== renders) return;
-          if (pieRenderer.module) mountGraphiti(chart, host);
-          else {
-            const row = container.contains(document.activeElement) && document.activeElement.closest('.estimate-row');
-            saveChart();
-            render(null, false);
-            if (!status.textContent) status.textContent = rendererNote;
-            if (row)
-              container.querySelector(`.estimate-row[data-record="${CSS.escape(row.dataset.record)}"] a`)?.focus();
-          }
-        });
-        return;
-      }
-      const plot = chart.querySelector('.pie-plot');
-      if (plot && state.format === 'chart') {
-        const pie = plot.querySelector('.pie'),
-          connectors = plot.querySelector('.pie-connectors');
-        function connect() {
-          const box = plot.getBoundingClientRect(),
-            matrix = pie.getScreenCTM();
-          if (!box.width || !matrix) return;
-          connectors.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
-          connectors.replaceChildren(
-            ...[...plot.querySelectorAll('.pie-callout')].map((label) => {
-              const slice = [...pie.querySelectorAll('.pie-slice')].find(
-                (el) => el.dataset.group === label.dataset.callout,
-              );
-              const mid = (Number(slice.dataset.start) + Number(slice.dataset.end)) / 2;
-              const point = (radius) => {
-                const p = new DOMPoint(radius * Math.cos(mid), radius * Math.sin(mid)).matrixTransform(matrix);
-                return `${p.x - box.x},${p.y - box.y}`;
-              };
-              const rect = label.getBoundingClientRect();
-              const left = label.parentElement.classList.contains('pie-callouts-left');
-              const x = left ? rect.right + 3 : rect.left - 3;
-              const edge = pie.getBoundingClientRect();
-              const elbow = left ? edge.left - box.x : edge.right - box.x;
-              const outer = new DOMPoint(110 * Math.cos(mid), 110 * Math.sin(mid)).matrixTransform(matrix);
-              const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-              path.dataset.connector = label.dataset.callout;
-              path.setAttribute(
-                'd',
-                `M${point(102)} L${point(110)} L${elbow},${outer.y - box.y} L${x - box.x},${rect.top + rect.height / 2 - box.y}`,
-              );
-              return path;
-            }),
-          );
-        }
-        chartResize = new ResizeObserver(connect);
-        chartResize.observe(plot);
-        connect();
-      }
+      const host = chart.querySelector('.affiliation-graphiti');
+      if (host)
+        mountChart(
+          pieRenderer,
+          host,
+          ({ renderAffiliationPie }) => mountPie(renderAffiliationPie, chart, host),
+          'The affiliation chart could not load or render. Published values and sources remain in the list.',
+        );
       return;
     }
-    if (state.format === 'chart' && barsRenderer.module !== null) {
-      if (barsRenderer.module) mountComparison(chart);
-      else {
-        const pending = renders;
-        chart.setAttribute('aria-busy', 'true');
-        loadGraphiti(barsRenderer).then(() => {
-          if (pending !== renders) return;
-          chart.removeAttribute('aria-busy');
-          if (barsRenderer.module) mountComparison(chart);
-          else {
-            // Add the native bars in place so focus and open sources survive the fallback.
-            const attendance = state.view === 'attendance';
-            const attr = attendance ? 'data-attendance' : 'data-demographic';
-            const records = attendance
-              ? data.attendance.records
-              : data.demographics.populations.find((row) => row.id === state.population).records;
-            records.forEach((record) => {
-              if (record.barValue === null) return;
-              chart
-                .querySelector(`[${attr}="${CSS.escape(record.id)}"] td strong`)
-                ?.insertAdjacentHTML(
-                  'afterend',
-                  `<div class="bar-track" aria-hidden="true"><span class="bar" style="width:${Number(record.barValue)}%"></span></div>`,
-                );
-            });
-            if (!status.textContent) status.textContent = rendererNote;
-          }
-        });
-      }
+    if (state.format === 'chart') {
+      const host = document.createElement('div');
+      chart.prepend(host);
+      mountChart(
+        barsRenderer,
+        host,
+        ({ renderComparisonBars }) => {
+          barsControl = renderComparisonBars({ container: chart, data, state });
+          host.remove();
+        },
+        'The comparison chart could not load or render. Published values and sources remain in the table.',
+      );
     }
     const shell = document.createElement('div');
     shell.className = 'chart-shell';
@@ -431,19 +248,13 @@
 
   function render(previous, focus) {
     renders += 1;
-    settle();
     chartResize?.disconnect();
     pieControl?.destroy();
     pieControl = null;
     barsControl?.destroy();
     barsControl = null;
-    container.innerHTML = view.renderView(data, state, {
-      graphitiPie: pieRenderer.module !== null,
-      graphitiBars: barsRenderer.module !== null,
-    });
+    container.innerHTML = view.renderView(data, state);
     enhanceChart();
-    const fill = pendingFill;
-    pendingFill = null;
     container.classList.remove('level-in', 'level-out');
     if (
       previous &&
@@ -455,13 +266,6 @@
       const up = view.ancestors(data, previous.view, previous.group).includes(state.group);
       void container.offsetWidth;
       container.classList.add(up ? 'level-out' : 'level-in');
-      const pie = container.querySelector('.pie');
-      if (pie && state.format === 'chart') {
-        pie.classList.add(up ? 'pie-enter-out' : 'pie-enter-in');
-        const path = [...view.ancestors(data, previous.view, previous.group), previous.group];
-        if (up) collapse(pie, path[path.indexOf(state.group) + 1]);
-        else sweep(pie, fill);
-      }
     }
     selector.value = state.view;
     back.hidden = reset.hidden = !isAffiliation(state);
@@ -496,79 +300,20 @@
     remember();
     state = next;
     history.pushState(null, '', view.query(state));
-    status.textContent = rendererNote;
+    status.textContent = '';
     render(previous, focus);
-  }
-  function visible(element) {
-    const rect = element.getBoundingClientRect();
-    return rect.bottom > 0 && rect.top < innerHeight;
-  }
-  // Grow the chosen slice to a full ring before showing its breakdown.
-  function zoomInto(group, done) {
-    const slice = [...container.querySelectorAll('.pie-slice')].find((el) => el.dataset.group === group);
-    if (!slice || reduceMotion.matches || state.format === 'list' || !visible(slice.ownerSVGElement)) return done();
-    settle();
-    animating = true;
-    const pie = slice.ownerSVGElement,
-      path = slice.querySelector('path');
-    const start = Number(slice.dataset.start),
-      end = Number(slice.dataset.end),
-      mid = (start + end) / 2;
-    pie.classList.add('pie-zooming', 'pie-busy');
-    slice.classList.add('pie-chosen');
-    tween(
-      360,
-      easeInOut,
-      (p) => {
-        path.setAttribute('d', view.arcPath(start + (mid - Math.PI - start) * p, end + (mid + Math.PI - end) * p));
-      },
-      (completed) => {
-        animating = false;
-        pie.classList.remove('pie-busy');
-        if (!completed) return;
-        pendingFill = path.getAttribute('fill');
-        done();
-        pendingFill = null;
-      },
-    );
   }
   container.addEventListener('click', (event) => {
     const anchor = event.target.closest('a[data-group]');
     if (!anchor || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    if (animating) return;
-    const group = anchor.dataset.group,
-      from = state;
-    const go = () => {
-      if (state === from) navigate({ ...state, group });
-    };
-    if (anchor.classList.contains('pie-center')) go();
-    else zoomInto(group, go);
+    navigate({ ...state, group: anchor.dataset.group });
   });
-  container.addEventListener('keydown', (event) => {
-    const slice = event.target.closest && event.target.closest('.pie-slice');
-    if (!slice) return;
-    const slices = [...container.querySelectorAll('.pie-slice')];
-    let index = slices.indexOf(slice);
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
-      slice.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
-      return;
-    }
-    if (['ArrowRight', 'ArrowDown'].includes(event.key)) index = (index + 1) % slices.length;
-    else if (['ArrowLeft', 'ArrowUp'].includes(event.key)) index = (index - 1 + slices.length) % slices.length;
-    else if (event.key === 'Home') index = 0;
-    else if (event.key === 'End') index = slices.length - 1;
-    else return;
-    event.preventDefault();
-    slices.forEach((el, i) => el.setAttribute('tabindex', i === index ? '0' : '-1'));
-    slices[index].focus();
-  });
-  const linked = '.pie-slice, .pie-callout, .estimate-row, .gp-slice, .gp-left button, .gp-right button';
-  const linkId = (el) => el.dataset.slice || el.dataset.callout || el.dataset.record || el.dataset.gpId;
+  const linked = '.estimate-row, .gp-slice, .gp-left button, .gp-right button';
+  const linkId = (el) => el.dataset.record || el.dataset.gpId;
   function highlight(event, on) {
     const source = event.target.closest && event.target.closest(linked);
-    if (!source || !container.querySelector('.pie, .graphiti-pie')) return;
+    if (!source || !container.querySelector('.graphiti-pie')) return;
     const id = linkId(source);
     container.querySelectorAll('.is-active').forEach((el) => el.classList.remove('is-active'));
     if (!on) return;
@@ -607,14 +352,12 @@
     const parsed = view.readURL(data, location.search);
     state = parsed.state;
     history.replaceState(null, '', view.query(state));
-    status.textContent = parsed.corrected
-      ? 'Invalid or incompatible link corrected to a supported view.'
-      : rendererNote;
+    status.textContent = parsed.corrected ? 'Invalid or incompatible link corrected to a supported view.' : '';
     render(previous, true);
   });
   render(null, false);
   history.replaceState(null, '', view.query(state));
-  status.textContent = initial.corrected ? 'Invalid or incompatible link corrected to a supported view.' : rendererNote;
+  status.textContent = initial.corrected ? 'Invalid or incompatible link corrected to a supported view.' : '';
   container.hidden = false;
   controls.hidden = false;
   document.getElementById('static-view').hidden = true;

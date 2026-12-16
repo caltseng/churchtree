@@ -135,62 +135,12 @@
     return `<details class="info-detail"><summary><span aria-hidden="true">&#9432;</span> Info<span class="visually-hidden">: sources, methods and notes for ${esc(label)}</span></summary>
       <div class="info-body">${body}</div></details>`;
   }
-  // Fixed fills with a text color that meets 4.5:1 for in-slice percentages.
-  const palette = [
-    ['#315b43', '#ffffff'],
-    ['#d6b579', '#1f2a26'],
-    ['#284f7a', '#ffffff'],
-    ['#6e9d50', '#1f2a26'],
-    ['#9c3f57', '#ffffff'],
-    ['#7a5a3f', '#ffffff'],
-    ['#5b4a8a', '#ffffff'],
-    ['#5fa3a3', '#1f2a26'],
-    ['#a04b18', '#ffffff'],
-    ['#b7b06a', '#1f2a26'],
-    ['#3e6f8f', '#ffffff'],
-    ['#d99a6c', '#1f2a26'],
-    ['#e3c4d0', '#1f2a26'],
-    ['#c7d6e6', '#1f2a26'],
-  ];
-  const RADIUS = 100,
-    INNER = 56,
-    TURN = Math.PI * 2;
   const fmt = (n) => String(Math.round(n * 1000) / 1000);
-  function arcPath(start, end, outer = RADIUS, inner = INNER) {
-    const sweep = Math.max(0, Math.min(end - start, TURN - 1e-4)),
-      finish = start + sweep,
-      large = sweep > Math.PI ? 1 : 0;
-    const at = (r, a) => `${fmt(r * Math.cos(a))} ${fmt(r * Math.sin(a))}`;
-    return `M${at(outer, start)}A${outer} ${outer} 0 ${large} 1 ${at(outer, finish)}L${at(inner, finish)}A${inner} ${inner} 0 ${large} 0 ${at(inner, start)}Z`;
-  }
-  function pieModel(data, state, panel) {
-    const numeric = panel.children.filter((id) => data.records[id].barValue !== null);
-    const sum = numeric.reduce((total, id) => total + data.records[id].barValue, 0);
-    const whole = state.group === 'us-adults' ? 100 : data.records[state.group].barValue;
-    const total = Math.max(whole || 0, sum);
-    let angle = -Math.PI / 2;
-    const slices = numeric.map((id, index) => {
-      const sweep = total ? (data.records[id].barValue / total) * TURN : 0;
-      const slice = {
-        id,
-        start: angle,
-        end: angle + sweep,
-        fill: palette[index % palette.length][0],
-        ink: palette[index % palette.length][1],
-      };
-      angle += sweep;
-      return slice;
-    });
-    return { whole, sum, total, slices, colors: new Map(slices.map((slice) => [slice.id, slice.fill])) };
-  }
-  function row(data, state, id, model, staticMode, staticSources) {
+  function row(data, state, id, staticMode, staticSources) {
     const record = data.records[id];
     const target = { ...state, group: id };
     const expandable = Boolean(panelFor(data, target));
-    const color = !staticMode && model && model.colors.get(id);
-    const swatch = staticMode
-      ? ''
-      : `<span class="swatch${color ? '' : ' swatch-empty'}" aria-hidden="true"${color ? ` style="background:${color}"` : ''}></span>`;
+    const swatch = staticMode ? '' : '<span class="swatch swatch-empty" aria-hidden="true"></span>';
     const name = expandable
       ? `<a class="row-target" data-group="${esc(id)}" href="${query(target)}${staticMode ? '#static-' + state.view + '-' + id : ''}">${swatch}${esc(record.label)} <span aria-hidden="true">&rsaquo;</span></a>`
       : staticMode
@@ -202,78 +152,16 @@
       ${['unavailable', 'suppressed'].includes(record.status) ? `<small>${esc(record.reason)}; no slice.</small>` : ''}
       ${staticSources ? staticSources(record) : sourceDetail(data, record)}</div>`;
   }
-  function renderPie(data, state, panel, model) {
-    const record = data.records[state.group];
-    const label = esc(record.label);
-    const parentId = ancestors(data, state.view, state.group).at(-1);
-    if (!model.slices.length) {
-      return `<p class="pie-empty">No pie: each published child of ${label} is an upper threshold or unavailable. Exact values are listed below.</p>`;
-    }
-    const callouts = model.slices.map((slice) => {
-      const mid = (slice.start + slice.end) / 2;
-      return { ...slice, mid, side: Math.cos(mid) < 0 ? 'left' : 'right', y: Math.sin(mid) };
-    });
-    const labels = (side) =>
-      `<div class="pie-callouts pie-callouts-${side}">${callouts
-        .filter((slice) => slice.side === side)
-        .sort((a, b) => a.y - b.y)
-        .map((slice) => {
-          const child = data.records[slice.id];
-          const target = { ...state, group: slice.id };
-          const expandable = Boolean(panelFor(data, target));
-          return `<a class="pie-callout" data-callout="${esc(slice.id)}" data-group="${esc(slice.id)}" href="${query(target)}"
-          aria-label="${esc(child.label)}, ${estimate(child)}. ${expandable ? 'Zoom in' : 'Open details'}"><span>${esc(child.label)}</span>
-          <strong>${esc(child.valueText)}</strong></a>`;
-        })
-        .join('')}</div>`;
-    const slices = model.slices
-      .map((slice, index) => {
-        const child = data.records[slice.id];
-        const target = { ...state, group: slice.id };
-        const expandable = Boolean(panelFor(data, target));
-        const mid = (slice.start + slice.end) / 2;
-        const text =
-          slice.end - slice.start >= 0.32
-            ? `<text class="pie-label" x="${fmt(78 * Math.cos(mid))}" y="${fmt(78 * Math.sin(mid))}" fill="${slice.ink}" aria-hidden="true">${esc(child.valueText)}</text>`
-            : '';
-        return `<a class="pie-slice" href="${query(target)}" data-group="${esc(slice.id)}" data-slice="${esc(slice.id)}"
-        data-start="${fmt(slice.start)}" data-end="${fmt(slice.end)}" tabindex="${index ? -1 : 0}"
-        style="--dx:${fmt(6 * Math.cos(mid))}px;--dy:${fmt(6 * Math.sin(mid))}px"
-        aria-label="${esc(child.label)}, ${estimate(child)}. ${expandable ? 'Zoom in' : 'Open details'}">
-        <title>${esc(child.label)}: ${estimate(child)}</title><path d="${arcPath(slice.start, slice.end)}" fill="${slice.fill}"/>${text}</a>`;
-      })
-      .join('');
-    const center = parentId
-      ? `<a class="pie-center" href="${query({ ...state, group: parentId })}" data-group="${esc(parentId)}" aria-label="Zoom out to ${esc(data.records[parentId].label)}">
-        <title>Zoom out to ${esc(data.records[parentId].label)}</title><circle r="${INNER - 4}"/>
-        <text class="pie-center-value" y="-4">${esc(record.valueText)}</text><text class="pie-center-note" y="16">&#9650; Zoom out</text></a>`
-      : `<g class="pie-center" aria-hidden="true"><circle r="${INNER - 4}"/>
-        <text class="pie-center-value" y="-4">100%</text><text class="pie-center-note" y="16">U.S. adults</text></g>`;
-    const scale =
-      model.sum > (model.whole || 0) + 0.05
-        ? `Circle: published child total, ${fmt(model.sum)}% of U.S. adults. Selected ${label}: ${estimate(record)}.`
-        : state.group === 'us-adults'
-          ? 'Full circle: all U.S. adults.'
-          : `Full circle: ${label}, ${estimate(record)}.`;
-    return `<figure class="pie-figure">
-      <figcaption id="pie-help" class="pie-help"><span>${scale} Labels are shares of all U.S. adults.<span class="visually-hidden"> Arrow keys move between slices; Enter zooms in.${parentId ? ' The centre zooms out.' : ''}</span></span></figcaption>
-      <div class="pie-plot">
-      <svg class="pie-connectors" aria-hidden="true"></svg>${labels('left')}
-      <svg class="pie" viewBox="-112 -112 224 224" role="group" aria-labelledby="pie-title" aria-describedby="pie-help pie-notes">
-      <title id="pie-title">Pie chart of ${label}: ${panel.coverage === 'selected' ? 'published detail' : 'affiliations'}</title>
-      <defs><pattern id="pie-gap-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-      <rect class="pie-gap-base" width="8" height="8"/><line class="pie-gap-line" x1="0" y1="0" x2="0" y2="8"/></pattern></defs>
-      <path class="pie-gap" d="${arcPath(0, TURN)}" fill="url(#pie-gap-hatch)" aria-hidden="true"/>
-      <g class="pie-slices">${slices}</g>${center}</svg>${labels('right')}</div></figure>`;
-  }
-  function pieNotes(data, state, panel, model) {
-    const gap = model.whole ? model.whole - model.sum : 0;
-    const shown = gap > 0.05 && model.slices.length;
+  function pieNotes(data, state, panel) {
     const unsliced = panel.children.filter((id) => data.records[id].barValue === null);
+    const numeric = panel.children.filter((id) => data.records[id].barValue !== null);
+    const sum = numeric.reduce((total, id) => total + data.records[id].barValue, 0);
+    const whole = state.group === 'us-adults' ? 100 : data.records[state.group].barValue;
+    const shown = whole - sum > 0.05 && numeric.length;
     return `<div id="pie-notes" class="pie-notes">
       ${
-        model.sum > (model.whole || 0) + 0.05
-          ? `<span>Rounded slices total ${fmt(model.sum)}%, above ${esc(data.records[state.group].label)}'s ${esc(data.records[state.group].valueText)}, so the circle is scaled to their total.</span>`
+        sum > (whole || 0) + 0.05
+          ? `<span>Rounded slices total ${fmt(sum)}%, above ${esc(data.records[state.group].label)}'s ${esc(data.records[state.group].valueText)}, so the circle is scaled to their total.</span>`
           : ''
       }
       ${
@@ -316,13 +204,12 @@
       ${context(data)}${helpText}`,
     )}`;
   }
-  function renderView(data, state, { graphitiPie = false, graphitiBars = false } = {}) {
-    if (state.view === 'demographics') return renderDemographics(data, state, false, undefined, graphitiBars);
-    if (state.view === 'attendance') return renderAttendance(data, state.format, false, undefined, graphitiBars);
+  function renderView(data, state) {
+    if (state.view === 'demographics') return renderDemographics(data, state);
+    if (state.view === 'attendance') return renderAttendance(data, state.format);
     const record = data.records[state.group];
     const panel = panelFor(data, state);
     const path = [...ancestors(data, state.view, state.group), state.group];
-    const model = panel && pieModel(data, state, panel);
     return `<nav aria-label="Affiliation breadcrumb"><ol class="breadcrumbs">${path
       .map(
         (id) =>
@@ -344,9 +231,9 @@
       ${
         panel
           ? `${coverageLine(panel)}<div class="chart pie-chart" data-format="${state.format}">
-      ${graphitiPie ? '<div class="affiliation-graphiti"></div>' : renderPie(data, state, panel, model)}
-      <ol class="estimate-list">${panel.children.map((id, index) => `<li style="--i:${index}">${row(data, state, id, model, false)}</li>`).join('')}</ol>
-      ${pieNotes(data, state, panel, model)}</div>
+      ${state.format === 'chart' ? '<div class="affiliation-graphiti"></div>' : ''}
+      <ol class="estimate-list">${panel.children.map((id, index) => `<li style="--i:${index}">${row(data, state, id, false)}</li>`).join('')}</ol>
+      ${pieNotes(data, state, panel)}</div>
       ${precisionNote(data, [state.group, ...panel.children])}
       ${panelContext(data, state, panel)}`
           : `<p class="leaf-note">No finer breakdown is published.</p>
@@ -358,7 +245,7 @@
       )}`
       }`;
   }
-  function renderAttendance(data, format, staticMode = false, staticSources, graphitiBars = false) {
+  function renderAttendance(data, format, staticMode = false, staticSources) {
     const attendance = data.attendance;
     return `<h2 id="${staticMode ? 'static-attendance-heading' : 'group-heading'}" tabindex="-1">Religious service attendance</h2>
       <p><strong>${esc(attendance.denominatorLabel)}</strong>. ${esc(attendance.metric)}, excluding weddings and funerals.</p>
@@ -366,8 +253,7 @@
       <div class="chart attendance-chart" data-format="${format}">
       <p>Fixed scale: 0-100%, ${esc(attendance.axisLabel)}.</p>
       <table class="attendance-table"><caption>Monthly-or-more in-person attendance, 2023-24</caption>
-      <thead><tr><th scope="col">Religious group (adult population)</th><th scope="col">Monthly or more often
-      <p class="axis"><span>0%</span><span>100%</span></p></th></tr></thead>
+      <thead><tr><th scope="col">Religious group (adult population)</th><th scope="col">Monthly or more often</th></tr></thead>
       <tbody>${attendance.records
         .map(
           (record) => `<tr data-attendance="${esc(record.id)}">
@@ -377,7 +263,7 @@
             : `<details class="row-source"><summary>Source and caveats for ${esc(record.label)}</summary>
         <p>${citation(sourceFor(data, record))}</p><p>Published label: ${esc(record.sourceLabel)}. ${esc(sourceFor(data, record).caveat)}</p></details>`
         }</th>
-        <td><strong>${esc(record.valueText)}</strong>${!staticMode && !graphitiBars ? `<div class="bar-track" aria-hidden="true"><span class="bar" style="width:${record.barValue}%"></span></div>` : ''}</td>
+        <td><strong>${esc(record.valueText)}</strong></td>
       </tr>`,
         )
         .join('')}</tbody></table></div>
@@ -411,7 +297,7 @@
             )}`
       }`;
   }
-  function renderDemographics(data, state, staticMode = false, staticSources, graphitiBars = false) {
+  function renderDemographics(data, state, staticMode = false, staticSources) {
     const demographics = data.demographics;
     const population = demographics.populations.find((row) => row.id === state.population);
     const dimension = demographics.dimensions.find((row) => row.id === population.dimension);
@@ -420,8 +306,7 @@
       <div class="chart demographic-chart" data-format="${state.format}">
       <p>Fixed scale: 0-100% of the selected demographic population.</p>
       <table class="attendance-table"><caption>Selected broad affiliations within ${esc(population.denominatorLabel)}, 2023-24</caption>
-      <thead><tr><th scope="col">Affiliation</th><th scope="col">% within selected population
-      <p class="axis"><span>0%</span><span>100%</span></p></th></tr></thead>
+      <thead><tr><th scope="col">Affiliation</th><th scope="col">% within selected population</th></tr></thead>
       <tbody>${population.records
         .map(
           (record) => `<tr data-demographic="${esc(record.id)}" data-status="${esc(record.status)}">
@@ -432,7 +317,6 @@
         <p>${citation(sourceFor(data, record))}</p><p>Denominator: ${esc(population.denominatorLabel)}.</p></details>`
         }</th>
         <td><strong>${esc(record.valueText)}</strong>
-        ${record.barValue !== null && !staticMode && !graphitiBars ? `<div class="bar-track" aria-hidden="true"><span class="bar" style="width:${record.barValue}%"></span></div>` : ''}
         ${record.status === 'threshold' ? '<small>Published upper threshold; no numeric bar.</small>' : ''}
         ${record.reason ? `<small>${esc(record.reason)}; no numeric bar.</small>` : ''}</td>
       </tr>`,
@@ -481,7 +365,7 @@
         Hierarchy: ${link(data.sources[panel.sourceId])}; ${esc(panel.locator)}.</p>
         <ol class="estimate-list">${panel.children
           .map(
-            (id) => `<li>${row(data, state, id, null, true, staticSources)}
+            (id) => `<li>${row(data, state, id, true, staticSources)}
         ${panelFor(data, { ...state, group: id }) ? `<details class="nested-detail"><summary>Explore ${esc(data.records[id].label)} &mdash; published children</summary>${nested({ ...state, group: id })}</details>` : ''}</li>`,
           )
           .join('')}</ol></section>`;
@@ -542,8 +426,5 @@
     renderView,
     renderStatic,
     context,
-    arcPath,
-    pieModel,
-    palette,
   };
 });
