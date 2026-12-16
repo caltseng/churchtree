@@ -15,6 +15,16 @@ function createServer(root, apiOrigin = () => null) {
     const origin = apiOrigin();
     if (pathname.startsWith('/api/v1/') && origin) {
       const target = new URL(origin);
+      const fail = (error) => {
+        if (response.destroyed) return;
+        console.error('Local API request failed:', error.message);
+        if (response.headersSent) {
+          response.destroy();
+        } else {
+          response.writeHead(502);
+          response.end('Content service unavailable');
+        }
+      };
       const upstream = http.request(
         {
           hostname: target.hostname,
@@ -24,14 +34,14 @@ function createServer(root, apiOrigin = () => null) {
           headers: request.headers,
         },
         (reply) => {
+          reply.on('error', fail);
           response.writeHead(reply.statusCode, reply.headers);
           reply.pipe(response);
         },
       );
-      upstream.on('error', (error) => {
-        console.error('Local API request failed:', error.message);
-        response.writeHead(502);
-        response.end('Content service unavailable');
+      upstream.on('error', fail);
+      response.on('close', () => {
+        if (!response.writableFinished) upstream.destroy();
       });
       request.pipe(upstream);
       return;

@@ -117,12 +117,15 @@ export function renderGraphiti({
   }
   let browser = mountFlat(initialView);
   let spatial = false;
+  let unavailableView;
+  const currentView = () => browser?.getView() ?? unavailableView;
   function setSpatial(mount3D) {
-    if (Boolean(mount3D) === spatial) return;
-    const view = browser.getView();
+    if (browser && Boolean(mount3D) === spatial) return;
+    const view = currentView();
     const hadFocus = container.contains(document.activeElement);
-    if (!spatial && initialPresentation !== undefined) presentation = browser.presentation();
-    browser.destroy();
+    if (browser && !spatial && initialPresentation !== undefined) presentation = browser.presentation();
+    browser?.destroy();
+    browser = null;
     spatial = false;
     if (mount3D) {
       let mounted;
@@ -136,7 +139,6 @@ export function renderGraphiti({
             // A failed WebGL mount can report before the renderer handle exists.
             queueMicrotask(() => {
               if (!mounted || browser !== mounted) return;
-              setSpatial(null);
               onSpatialFallback(error);
             });
           },
@@ -148,10 +150,12 @@ export function renderGraphiti({
         stage.parentElement.prepend(stage, container.querySelector('.gt-catalogue'));
       } catch (error) {
         mounted?.destroy();
+        browser = null;
+        unavailableView = view;
         spatial = false;
         container.replaceChildren();
-        browser = mountFlat(view);
         onSpatialFallback(error);
+        return;
       }
     } else browser = mountFlat(view);
     if (hadFocus) {
@@ -164,30 +168,30 @@ export function renderGraphiti({
       (control || catalogue.querySelector('summary')).focus();
     }
   }
-  const snapshot = () => ({ domain: years(browser.getView().domain) });
+  const snapshot = () => ({ domain: years(currentView().domain) });
   onRange(snapshot().domain);
   return {
     snapshot,
-    presentation: () => (spatial ? (presentation ?? 'calendar') : browser.presentation()),
+    presentation: () => (!spatial && browser ? browser.presentation() : (presentation ?? 'calendar')),
     setSpatial,
     resize() {
-      if (!spatial) browser.resize();
+      if (!spatial) browser?.resize();
     },
     refreshTheme() {
       if (spatial) browser.refreshTheme?.();
-      else container.querySelector('.graphiti-timeline').dataset.theme = theme();
+      else if (browser) container.querySelector('.graphiti-timeline').dataset.theme = theme();
     },
     reset() {
       if (spatial) browser.reset();
-      else browser.fit();
+      else browser?.fit();
     },
     step(factor) {
-      if (!model.extent) return;
+      if (!browser || !model.extent) return;
       const view = browser.getView();
       browser.setView({ ...view, domain: zoomDomain(view.domain, factor, 0.5, model.extent).domain });
     },
     pan(fraction) {
-      if (!model.extent) return;
+      if (!browser || !model.extent) return;
       const view = browser.getView();
       const delta = fraction * (view.domain.end - view.domain.start);
       browser.setView({ ...view, domain: panDomain(view.domain, delta, model.extent).domain });
@@ -199,18 +203,18 @@ export function renderGraphiti({
         close.click();
         return;
       }
-      browser.setView({ ...browser.getView(), selection: null });
+      browser?.setView({ ...browser.getView(), selection: null });
     },
     reveal(id) {
       revealing = true;
       try {
-        return browser.reveal({ kind: 'node', id });
+        return browser?.reveal({ kind: 'node', id });
       } finally {
         revealing = false;
       }
     },
     destroy() {
-      browser.destroy();
+      browser?.destroy();
       browser = null;
     },
   };

@@ -10,9 +10,6 @@ const {
   affiliationId,
   thresholdId,
   intersectionId,
-  rootSiblingId,
-  lastRootSliceId,
-  otherRootId,
   rootAttendance,
   firstDimension,
   firstPopulation,
@@ -20,6 +17,8 @@ const {
   lastPopulation,
   qualifiedPopulation,
 } = require('./test-browser-fixtures.cjs');
+
+const callout = (id) => `.gp-left button[data-gp-id="${id}"], .gp-right button[data-gp-id="${id}"]`;
 
 async function checkKeyboardAndZoom(browser, base) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 960 }, reducedMotion: 'reduce' });
@@ -29,8 +28,10 @@ async function checkKeyboardAndZoom(browser, base) {
   assert.equal(await page.locator('.skip-link').evaluate((el) => el === document.activeElement), true);
   await page.keyboard.press('Enter');
   async function tabTo(selector) {
+    const target = page.locator(selector);
+    await target.waitFor();
     for (let i = 0; i < 80; i++) {
-      if (await page.locator(selector).evaluate((el) => el === document.activeElement)) return;
+      if (await target.evaluate((el) => el === document.activeElement)) return;
       await page.keyboard.press('Tab');
     }
     throw new Error('Keyboard could not reach ' + selector);
@@ -48,37 +49,39 @@ async function checkKeyboardAndZoom(browser, base) {
     await content.locator(`.row-target[data-group="${familyId}"]`).evaluate((el) => el === document.activeElement),
   );
   await page.goto(base + '/us-denominations/');
-  await tabTo(`#interactive-view .pie-slice[data-group="${religionId}"]`);
-  assert.equal(await content.locator('.pie-slice[tabindex="0"]').count(), 1, 'Pie is a single tab stop');
+  const callouts = content.locator('.gp-left button, .gp-right button');
+  const first = content.locator('.gp-left button[tabindex="0"], .gp-right button[tabindex="0"]');
+  const firstId = await first.getAttribute('data-gp-id');
+  await tabTo(callout(firstId));
+  assert.equal(await first.count(), 1, 'Callouts use a single tab stop');
   assert(
-    await page.evaluate(() => getComputedStyle(document.activeElement.querySelector('path')).strokeWidth === '4px'),
-    'Focused slice is outlined',
+    await page.evaluate(() => getComputedStyle(document.activeElement).outlineStyle !== 'none'),
+    'Focused callout is outlined',
   );
   await page.keyboard.press('ArrowRight');
-  assert.equal(await page.evaluate(() => document.activeElement.dataset.group), rootSiblingId);
+  const secondId = await page.evaluate(() => document.activeElement.dataset.gpId);
+  assert(secondId && secondId !== firstId);
   assert(
-    await content.locator(`[data-record="${rootSiblingId}"]`).evaluate((el) => el.classList.contains('is-active')),
-    'Focused slice highlights its row',
+    await content.locator(`[data-record="${secondId}"]`).evaluate((el) => el.classList.contains('is-active')),
+    'Focused callout highlights its row',
   );
   await page.keyboard.press('End');
-  assert.equal(await page.evaluate(() => document.activeElement.dataset.group), lastRootSliceId);
+  assert.equal(
+    await page.evaluate(() => document.activeElement.dataset.gpId),
+    await callouts.last().getAttribute('data-gp-id'),
+  );
   await page.keyboard.press('Home');
-  await page.keyboard.press('ArrowRight');
-  await page.keyboard.press('Enter');
-  assert.equal(await content.locator('#group-heading').textContent(), data.records[rootSiblingId].label);
-  assert(await content.locator('#group-heading').evaluate((el) => el === document.activeElement));
-  await tabTo('#interactive-view .pie-center');
-  await page.keyboard.press('Enter');
-  assert.equal(await content.locator('#group-heading').textContent(), data.records[rootId].label);
+  assert.equal(await page.evaluate(() => document.activeElement.dataset.gpId), firstId);
   await page.goto(base + `/us-denominations/?view=families&group=${religionId}`);
-  await tabTo(`#interactive-view .pie-callout[data-group="${affiliationId}"]`);
+  const target = content.locator(callout(affiliationId));
+  await target.focus();
   assert(
     await page.evaluate(() => getComputedStyle(document.activeElement).outlineStyle !== 'none'),
     'Callout focus is visible',
   );
   assert(
     await content
-      .locator(`.pie-slice[data-group="${affiliationId}"]`)
+      .locator(`.gp-slice[data-gp-id="${affiliationId}"]`)
       .evaluate((el) => el.classList.contains('is-active')),
     'Callout focus highlights its slice',
   );
@@ -89,14 +92,8 @@ async function checkKeyboardAndZoom(browser, base) {
     'Enter selects callout',
   );
   assert(await content.locator('#group-heading').evaluate((el) => el === document.activeElement));
-  await page.goto(base + `/us-denominations/?view=families&group=${religionId}`);
-  await tabTo(`#interactive-view .pie-slice[data-group="${affiliationId}"]`);
-  await page.keyboard.press(' ');
-  assert.equal(
-    await content.locator('#group-heading').textContent(),
-    data.records[affiliationId].label,
-    'Space selects a slice',
-  );
+  await content.getByRole('button', { name: 'Up one level' }).press('Space');
+  assert.equal(await content.locator('#group-heading').textContent(), data.records[religionId].label);
   await page.goto(base + `/us-denominations/?view=families&group=${familyId}`);
   await tabTo('#affiliation-view');
   await page.keyboard.press('End');
@@ -219,104 +216,18 @@ async function checkMotion(browser, base, size) {
   });
   const motionErrors = [];
   motion.on('pageerror', (error) => motionErrors.push(error.message));
-  // Keep protocol latency from completing animations between rapid inputs or state assertions.
-  await motion.clock.install({ time: new Date(0) });
-  await motion.clock.pauseAt(new Date(1000));
   await motion.goto(base + '/us-denominations/');
-  await motion.locator(`.pie-slice[data-group="${religionId}"]`).focus();
-  await motion.keyboard.press('Enter');
-  assert(
-    await motion.locator('.pie').evaluate((el) => el.classList.contains('pie-zooming')),
-    'Selected slice zooms before navigation',
-  );
-  assert.equal(new URL(motion.url()).searchParams.get('group'), rootId, 'Zoom finishes before drilling in');
-  await motion.clock.runFor(400);
-  await motion.locator('#group-heading', { hasText: data.records[religionId].label }).waitFor();
-  assert(await motion.locator('.pie').evaluate((el) => el.classList.contains('pie-enter-in')), 'Child pie zooms in');
-  await motion.locator('.pie-center').click();
-  await motion.locator('#group-heading', { hasText: data.records[rootId].label }).waitFor();
-  assert(await motion.locator('.pie').evaluate((el) => el.classList.contains('pie-enter-out')), 'Parent pie zooms out');
-  if (size.width === 1280) {
-    await motion.clock.runFor(1100);
-    assert.equal(
-      await motion
-        .locator('.pie-busy, .pie-zooming, .pie-sweeping, .pie-collapsing, .pie-chosen, .pie-underlay')
-        .count(),
-      0,
-    );
-    assert(await motion.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-    assert.deepEqual(motionErrors, []);
-    await motion.close();
-    console.log('Desktop motion layout and settled-state smoke: passed');
-    return;
-  }
-  const press = async (group) => {
-    await motion.locator(`.pie-slice[data-group="${group}"]`).focus();
-    await motion.keyboard.press('Enter');
-  };
-  // After any interrupted motion, the pie must rest at its true geometry with no transient state left behind.
-  const assertSettled = async (group, label) => {
-    await motion.clock.runFor(1100);
-    await motion.locator('#group-heading', { hasText: label }).waitFor();
-    assert.equal(new URL(motion.url()).searchParams.get('group'), group, `Rapid input ends at ${label}`);
-    assert.equal(
-      await motion
-        .locator('.pie-busy, .pie-zooming, .pie-sweeping, .pie-collapsing, .pie-chosen, .pie-underlay')
-        .count(),
-      0,
-      `No transient pie state remains at ${label}`,
-    );
-    assert.deepEqual(
-      await motion.evaluate(() => {
-        const view = window.USAffiliationView,
-          data = window.US_AFFILIATION_DATA;
-        const fresh = document.createElement('div');
-        fresh.innerHTML = view.renderView(data, view.readURL(data, location.search).state);
-        const expected = new Map(
-          [...fresh.querySelectorAll('.pie-slice')].map((el) => [
-            el.dataset.group,
-            el.querySelector('path').getAttribute('d'),
-          ]),
-        );
-        return [...document.querySelectorAll('#interactive-view .pie-slice')]
-          .filter((el) => el.querySelector('path').getAttribute('d') !== expected.get(el.dataset.group))
-          .map((el) => el.dataset.group);
-      }),
-      [],
-      `Slices rest at their published geometry at ${label}`,
-    );
-  };
-  await press(religionId);
-  await press(otherRootId);
-  await assertSettled(religionId, data.records[religionId].label);
-  await motion.goto(base + '/us-denominations/');
-  await press(religionId);
-  await motion.clock.runFor(400);
-  await motion.waitForFunction(
-    (label) =>
-      document.querySelector('#group-heading')?.textContent === label && document.querySelector('.pie.pie-sweeping'),
-    data.records[religionId].label,
-    { polling: 'raf' },
-  );
-  await press(affiliationId);
-  await assertSettled(affiliationId, data.records[affiliationId].label);
-  await press(familyId);
-  await motion.locator('#back').click();
-  await assertSettled(religionId, data.records[religionId].label);
-  await motion.locator('#back').click();
-  await motion.waitForFunction(
-    (label) =>
-      document.querySelector('#group-heading')?.textContent === label && document.querySelector('.pie .pie-chosen'),
-    data.records[rootId].label,
-    { polling: 'raf' },
-  );
-  await press(religionId);
-  await assertSettled(religionId, data.records[religionId].label);
+  await motion.locator(callout(religionId)).press('Enter');
+  await motion.locator(callout(affiliationId)).press('Enter');
+  await motion.getByRole('button', { name: 'Up one level' }).click();
   await motion.locator('#reset').click();
-  await assertSettled(rootId, data.records[rootId].label);
+  await motion.locator(callout(religionId)).waitFor();
+  assert.equal(new URL(motion.url()).searchParams.get('group'), rootId);
+  assert.equal(await motion.locator('#group-heading').textContent(), data.records[rootId].label);
+  assert(await motion.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   assert.deepEqual(motionErrors, []);
   await motion.close();
-  console.log(`Pie transitions, rapid input and interruption with motion allowed ${size.width}px: passed`);
+  console.log(`Graphiti drill-in and reset with motion allowed ${size.width}px: passed`);
 }
 
 async function checkAccessibilityAndMotion(browser, base) {

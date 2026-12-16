@@ -117,118 +117,7 @@
     return [...edgeMap.values()];
   }
 
-  function overviewPositions(entries, width, positions) {
-    let height = 0;
-    const rows = d3.group(entries, (n) => majorRows[n.family] ?? 5);
-    const cardsPerRow = 1 + Math.floor((width - 240) / 220);
-    let row = 0;
-    for (const [, members] of [...rows].sort(([a], [b]) => a - b)) {
-      for (let start = 0; start < members.length; start += cardsPerRow) {
-        const cards = members.slice(start, start + cardsPerRow);
-        const y = 35 + row++ * 112;
-        cards.forEach((n, i) =>
-          positions.set(n.id, { x: 30 + (i * (width - 240)) / Math.max(1, cards.length - 1), y }),
-        );
-        height = y + 100;
-      }
-    }
-    return height;
-  }
-
-  function chronologyPositions(entries, edges, width, positions) {
-    let height = 0;
-    const ordered = [...entries].sort(
-      (a, b) => (a.context ? -1 : b.context ? 1 : 0) || a.start_year - b.start_year || a.id.localeCompare(b.id),
-    );
-    const branchLayout = window.ChurchTimelineModel.branchLanes(entries, edges);
-    let lastYear = null,
-      row = -1;
-    const spacing = Math.min(235, (width - 250) / Math.max(1, branchLayout.count - 1));
-    for (const n of ordered) {
-      if (!n.context && n.start_year !== lastYear) {
-        row++;
-        lastYear = n.start_year;
-      }
-      let py = n.context ? 25 : 155 + row * 94;
-      const slot = branchLayout.positions.get(n.id) || 0,
-        px = 25 + slot * spacing;
-      // Compact chronology may add vertical room to keep full-size cards legible.
-      for (const previous of positions.values())
-        if (Math.abs(previous.x - px) < 220 && py < previous.y + 65) py = previous.y + 65;
-      positions.set(n.id, { x: px, y: py });
-      height = Math.max(height, py + 100);
-    }
-    return height;
-  }
-
-  // Route each overlapping connection through its own side channel. Horizontal
-  // portions use gutters between rows rather than cutting through node cards.
-  function assignLanes(edges, positions) {
-    const lanes = [];
-    edges.sort((a, b) => positions.get(a.from_id).y - positions.get(b.from_id).y);
-    for (const e of edges) {
-      const a = positions.get(e.from_id),
-        b = positions.get(e.to_id);
-      const lo = Math.min(a.y, b.y),
-        hi = Math.max(a.y, b.y);
-      let lane = lanes.findIndex((spans) => spans.every((s) => hi < s[0] || lo > s[1]));
-      if (lane < 0) {
-        lane = lanes.length;
-        lanes.push([]);
-      }
-      lanes[lane].push([lo, hi]);
-      e.lane = lane;
-    }
-    return lanes.length;
-  }
-
-  function edgePath(e, entries, positions) {
-    const a = positions.get(e.from_id),
-      b = positions.get(e.to_id);
-    if (a.y === b.y) {
-      const yy = a.y - 17 - (e.lane % 3) * 6;
-      return `M${a.x + 102},${a.y} C${a.x + 102},${yy} ${b.x + 102},${yy} ${b.x + 102},${b.y - 3}`;
-    }
-    const sx = a.x + 102,
-      sy = a.y + 54,
-      tx = b.x + 102,
-      ty = b.y;
-    const blockers = entries
-      .filter((n) => n.id !== e.from_id && n.id !== e.to_id)
-      .map((n) => positions.get(n.id))
-      .filter(
-        (p) =>
-          p.y + 54 > Math.min(sy, ty) &&
-          p.y < Math.max(sy, ty) &&
-          p.x < Math.max(sx, tx) + 12 &&
-          p.x + 205 > Math.min(sx, tx) - 12,
-      );
-    if (!blockers.length && ty > sy)
-      return `M${sx},${sy} C${sx},${(sy + ty) / 2} ${tx},${(sy + ty) / 2} ${tx},${ty - 3}`;
-    const involved = [a, b, ...blockers],
-      left = Math.max(15, Math.min(...involved.map((p) => p.x)) - 22 - (e.lane % 4) * 9),
-      r = Math.max(...involved.map((p) => p.x)) + 230 + (e.lane % 4) * 9;
-    const channel = Math.abs(sx - left) + Math.abs(tx - left) < Math.abs(sx - r) + Math.abs(tx - r) ? left : r;
-    const y1 = sy + 12 + (e.lane % 3) * 4,
-      y2 = ty - 14 - (e.lane % 3) * 4;
-    const points = [
-      [sx, sy],
-      [sx, y1],
-      [channel, y1],
-      [channel, y2],
-      [tx, y2],
-      [tx, ty - 3],
-    ];
-    const p = d3.path();
-    p.moveTo(...points[0]);
-    for (let i = 1; i < points.length - 1; i++) {
-      p.arcTo(...points[i], ...points[i + 1], 5);
-    }
-    p.lineTo(...points.at(-1));
-    return p.toString();
-  }
-
-  function drawEdges(scene, svg, edges, entries, positions, onConnection) {
+  function drawEdges(scene, svg, edges, entries, routes, onConnection) {
     scene
       .append('g')
       .selectAll('path')
@@ -244,7 +133,7 @@
       )
       .attr('marker-end', 'url(#arrow)')
       .attr('stroke-dasharray', (e) => (e.context ? '5 4' : null))
-      .attr('d', (e) => e.graphitiPath || edgePath(e, entries, positions))
+      .attr('d', (e) => routes.get(e.id))
       .on('mouseenter', function (_, e) {
         svg.selectAll('.link').style('opacity', (other) => (other === e ? 1 : 0.12));
         d3.select(this).raise();
@@ -349,93 +238,70 @@
     const label = presentation.label || ((n) => n.short_label || n.name);
     const edges = collapseEdges(entries, rawEdges);
     onLayout?.({ edges });
-    const positions = new Map(),
-      width = Math.max(650, container.clientWidth - 20);
-    let height;
-    let laneCount = 0;
-    let lineage;
-    if (graphitiLayout) {
-      const familyOf = (n) => n.family || n.tradition_family || 'Other';
-      const laneOf = (n) => (overview ? String(majorRows[familyOf(n)] ?? 5) : familyOf(n));
-      const laneIds = [...new Set(entries.map(laneOf))].sort((a, b) =>
-        overview ? Number(a) - Number(b) : (majorRows[a] ?? 5) - (majorRows[b] ?? 5) || a.localeCompare(b),
-      );
-      const years = (list) => list.map((n) => n.start_year).filter(Number.isFinite);
-      const datedYears = years(entries.filter((n) => !n.context));
-      const firstYear = Math.min(...(datedYears.length ? datedYears : years(entries)), 1e4);
-      const result = graphitiLayout(
-        {
-          nodes: entries.map((n) => ({
-            id: n.id,
-            kind: n.aggregate ? 'aggregate' : 'body',
-            label: label(n),
-            laneId: laneOf(n),
-            ordinal: overview
-              ? (majorRows[familyOf(n)] ?? 5)
-              : n.context
-                ? firstYear - 1
-                : Number.isFinite(n.start_year)
-                  ? n.start_year
-                  : firstYear,
-            ...(n.aggregate ? { aggregate: { memberIds: n.members } } : {}),
-          })),
-          edges: edges.map((e) => ({
-            id: e.id,
-            kind: e.type,
-            source: e.from_id,
-            target: e.to_id,
-            label: e.originals.map((original) => original.name || original.type).join('; '),
-            ...(e.context
-              ? {
-                  role: 'collapsed-ancestry',
-                  hiddenHops: Math.max(...e.originals.map((original) => original.path?.length || 1)),
-                }
-              : { role: 'split' }),
-          })),
-          lanes: laneIds.map((id) => ({
-            id,
-            label: overview
-              ? entries
-                  .filter((n) => laneOf(n) === id)
-                  .map(familyOf)
-                  .join(' / ')
-              : id,
-          })),
-        },
-        { cardWidth: 205, cardHeight: 54, columnGap: 40, laneGap: 32 },
-      );
-      if (!result.ok) {
-        container.innerHTML =
-          '<p class="empty" role="alert">The lineage could not be laid out. Please use the timeline or search.</p>';
-        throw new Error(`Graphiti rejected the lineage: ${JSON.stringify(result.diagnostics)}`);
-      }
-      lineage = result.value;
-      lineage.nodes.forEach((card) => positions.set(card.node.id, { x: card.x, y: card.y }));
-      const routes = new Map(lineage.edges.map((route) => [route.edge.id, route.path]));
-      edges.forEach((edge) => {
-        edge.graphitiPath = routes.get(edge.id);
-      });
-      height = lineage.bounds.height;
-    } else {
-      // The former D3 layout runs only after a Graphiti asset load failure.
-      height = overview
-        ? overviewPositions(entries, width, positions)
-        : chronologyPositions(entries, edges, width, positions);
-      laneCount = assignLanes(edges, positions);
+    const width = Math.max(650, container.clientWidth - 20);
+    const familyOf = (n) => n.family || n.tradition_family || 'Other';
+    const laneOf = (n) => (overview ? String(majorRows[familyOf(n)] ?? 5) : familyOf(n));
+    const laneIds = [...new Set(entries.map(laneOf))].sort((a, b) =>
+      overview ? Number(a) - Number(b) : (majorRows[a] ?? 5) - (majorRows[b] ?? 5) || a.localeCompare(b),
+    );
+    const years = (list) => list.map((n) => n.start_year).filter(Number.isFinite);
+    const datedYears = years(entries.filter((n) => !n.context));
+    const firstYear = Math.min(...(datedYears.length ? datedYears : years(entries)), 1e4);
+    const result = graphitiLayout(
+      {
+        nodes: entries.map((n) => ({
+          id: n.id,
+          kind: n.aggregate ? 'aggregate' : 'body',
+          label: label(n),
+          laneId: laneOf(n),
+          ordinal: overview
+            ? (majorRows[familyOf(n)] ?? 5)
+            : n.context
+              ? firstYear - 1
+              : Number.isFinite(n.start_year)
+                ? n.start_year
+                : firstYear,
+          ...(n.aggregate ? { aggregate: { memberIds: n.members } } : {}),
+        })),
+        edges: edges.map((e) => ({
+          id: e.id,
+          kind: e.type,
+          source: e.from_id,
+          target: e.to_id,
+          label: e.originals.map((original) => original.name || original.type).join('; '),
+          ...(e.context
+            ? {
+                role: 'collapsed-ancestry',
+                hiddenHops: Math.max(...e.originals.map((original) => original.path?.length || 1)),
+              }
+            : { role: 'split' }),
+        })),
+        lanes: laneIds.map((id) => ({
+          id,
+          label: overview
+            ? entries
+                .filter((n) => laneOf(n) === id)
+                .map(familyOf)
+                .join(' / ')
+            : id,
+        })),
+      },
+      { cardWidth: 205, cardHeight: 54, columnGap: 40, laneGap: 32 },
+    );
+    if (!result.ok) {
+      throw new Error(`Graphiti rejected the lineage: ${JSON.stringify(result.diagnostics)}`);
     }
-    const right = overview ? width - 5 : Math.max(...[...positions.values()].map((p) => p.x + 205)) + 25;
-    const actualWidth = lineage
-      ? Math.max(width, lineage.bounds.width)
-      : overview
-        ? width
-        : Math.max(width, right + laneCount * 16 + 25);
-    height = Math.max(height, container.clientHeight - 20);
+    const lineage = result.value;
+    const positions = new Map(lineage.nodes.map((card) => [card.node.id, { x: card.x, y: card.y }]));
+    const routes = new Map(lineage.edges.map((route) => [route.edge.id, route.path]));
+    const actualWidth = Math.max(width, lineage.bounds.width);
+    const height = Math.max(lineage.bounds.height, container.clientHeight - 20);
     const svg = d3
       .select(container)
       .append('svg')
       .attr('width', actualWidth)
       .attr('height', height)
-      .attr('data-renderer', lineage ? 'graphiti-lineage' : 'fallback-lineage')
+      .attr('data-renderer', 'graphiti-lineage')
       .attr('aria-label', overview ? 'Connected major traditions' : 'Historical lineage graph');
     svg
       .append('defs')
@@ -451,67 +317,89 @@
       .attr('d', 'M0,-3L7,0L0,3Z')
       .attr('fill', 'var(--ct-arrow)');
     const scene = svg.append('g').attr('class', 'graph-scene');
-    if (lineage) {
-      scene
-        .append('g')
-        .attr('aria-hidden', 'true')
-        .selectAll('text')
-        .data(lineage.lanes)
-        .join('text')
-        .attr('class', 'lineage-lane')
-        .attr('x', 24)
-        .attr('y', (lane) => lane.y + 19)
-        .text((lane) => lane.label);
-    }
+    scene
+      .append('g')
+      .attr('aria-hidden', 'true')
+      .selectAll('text')
+      .data(lineage.lanes)
+      .join('text')
+      .attr('class', 'lineage-lane')
+      .attr('x', 24)
+      .attr('y', (lane) => lane.y + 19)
+      .text((lane) => lane.label);
     const control = window.ChurchTimelineModel.graphGestures(container, svg, scene, actualWidth, height, scale);
-    drawEdges(scene, svg, edges, entries, positions, onConnection);
+    drawEdges(scene, svg, edges, entries, routes, onConnection);
     drawCards(scene, entries, positions, { selected, isActive, label, onNode });
     return control;
   }
 
   let loading;
   let loadedLayout;
+  function loadD3() {
+    if (window.d3) return;
+    return new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'https://d3js.org/d3.v7.min.js';
+      const fail = () => {
+        clearTimeout(timeout);
+        script.remove();
+        reject(new Error('D3 did not load for Compact lineage.'));
+      };
+      const timeout = setTimeout(fail, 4000);
+      script.onerror = fail;
+      script.onload = () => {
+        if (!window.d3) return fail();
+        clearTimeout(timeout);
+        resolve();
+      };
+      document.head.append(script);
+    });
+  }
   function loadLayout() {
-    loading ||= Promise.resolve()
-      .then(() => window.loadGraphitiModule('lineage.js'))
-      .then(
-        (module) => (loadedLayout = module.layoutLineage),
-        (error) => {
-          console.error('Graphiti lineage assets unavailable', error);
-          return null;
-        },
-      );
+    loading ||= (async () => {
+      const [module] = await Promise.all([window.loadGraphitiModule('lineage.js'), loadD3()]);
+      return (loadedLayout = module.layoutLineage);
+    })();
     return loading;
   }
   window.renderCompactLineage = function (options) {
     if (!options.entries.length) return renderLineage(options);
-    if (loadedLayout) return renderLineage({ ...options, graphitiLayout: loadedLayout });
     let destroyed = false;
     let control;
-    options.container.setAttribute('aria-busy', 'true');
-    loadLayout().then((graphitiLayout) => {
-      if (destroyed) return;
-      options.container.removeAttribute('aria-busy');
-      if (!graphitiLayout) {
-        const note = document.createElement('p');
-        note.setAttribute('role', 'status');
-        note.textContent = 'Graphiti is unavailable. Showing the fallback lineage.';
-        options.container.append(note);
+    const { container } = options;
+    const unavailable = (error) => {
+      if (!destroyed) {
+        container.removeAttribute('aria-busy');
+        window.showGraphitiError(
+          container,
+          'The lineage could not load or render. Search remains available.',
+          error,
+          options.onRetry,
+        );
       }
+    };
+    if (loadedLayout) {
       try {
-        control = renderLineage({ ...options, graphitiLayout });
+        return renderLineage({ ...options, graphitiLayout: loadedLayout });
       } catch (error) {
-        options.container.innerHTML =
-          '<p class="empty" role="alert">The lineage could not be laid out. Please use the timeline or search.</p>';
-        console.error('Lineage rendering failed', error);
+        unavailable(error);
+        return null;
       }
-    });
+    }
+    container.setAttribute('aria-busy', 'true');
+    loadLayout()
+      .then((graphitiLayout) => {
+        if (destroyed) return;
+        container.removeAttribute('aria-busy');
+        control = renderLineage({ ...options, graphitiLayout });
+      })
+      .catch(unavailable);
     return {
       snapshot: () => control?.snapshot() || { scale: options.scale || 1, left: 0, top: 0 },
       destroy() {
         destroyed = true;
         control?.destroy();
-        options.container.removeAttribute('aria-busy');
+        container.removeAttribute('aria-busy');
       },
     };
   };

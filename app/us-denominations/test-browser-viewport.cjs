@@ -15,8 +15,6 @@ const {
   traditionId,
   intersectionId,
   smallTraditionId,
-  largeChildId,
-  smallChildId,
   scopedAttendance,
   firstDimension,
   secondDimension,
@@ -97,22 +95,25 @@ function viewportHelpers(page, content, size) {
     });
   }
   async function selectSlice(id) {
-    await content.locator('.pie').scrollIntoViewIfNeeded();
-    const point = await page.evaluate((group) => {
-      const slice = [...document.querySelectorAll('.pie-slice')].find((el) => el.dataset.group === group);
-      const mid = (Number(slice.dataset.start) + Number(slice.dataset.end)) / 2;
-      const svg = slice.ownerSVGElement,
-        p = svg.createSVGPoint();
-      p.x = 80 * Math.cos(mid);
-      p.y = 80 * Math.sin(mid);
-      const screen = p.matrixTransform(svg.getScreenCTM());
-      return { x: screen.x, y: screen.y };
-    }, id);
-    assert.equal(
-      await page.evaluate(({ x, y }) => document.elementFromPoint(x, y).closest('.pie-slice')?.dataset.group, point),
-      id,
-      'Slice midpoint is hit-testable',
-    );
+    const slice = content.locator(`.gp-slice[data-gp-id="${id}"]`);
+    await slice.scrollIntoViewIfNeeded();
+    const point = await slice.evaluate((el) => {
+      const bounds = el.getBoundingClientRect();
+      for (let y = Math.ceil(bounds.top) + 3; y < bounds.bottom - 3; y += 2)
+        for (let x = Math.ceil(bounds.left) + 3; x < bounds.right - 3; x += 2)
+          if (
+            [
+              [0, 0],
+              [-3, 0],
+              [3, 0],
+              [0, -3],
+              [0, 3],
+            ].every(([dx, dy]) => document.elementFromPoint(x + dx, y + dy) === el)
+          )
+            return { x, y };
+      return null;
+    });
+    assert(point, `Slice ${id} is hit-testable`);
     if (size.width < 700) await page.touchscreen.tap(point.x, point.y);
     else await page.mouse.click(point.x, point.y);
   }
@@ -121,11 +122,9 @@ function viewportHelpers(page, content, size) {
 
 async function checkPieLayouts({ page, content, base, size, heading }) {
   await heading(data.records[rootId].label);
-  // With Graphiti blocked, the native pie arrives after the asynchronous load failure.
-  await content.locator('.pie-slice').first().waitFor();
-  assert(await content.locator('.pie-slice').count(), 'Root pie has numeric affiliation slices');
+  await content.locator('.gp-slice').first().waitFor();
   assert.equal(await content.locator('.chart-viewport').count(), 0, 'Pie replaces the pan/zoom bar chart');
-  assert.match(await content.locator('.pie-help').textContent(), /Full circle: all U\.S\. adults\./);
+  assert.match(await content.locator('.gp-coverage').textContent(), /Published denominator: 100% of U.S. adults/);
   assert(await content.locator('.source-line a').first().isVisible(), 'Root keeps a visible direct source link');
   assert.equal(await content.locator('.info-detail').getAttribute('open'), null, 'Secondary notes start behind Info');
   for (const [lens, group] of [
@@ -137,36 +136,21 @@ async function checkPieLayouts({ page, content, base, size, heading }) {
     ['traditions', smallTraditionId],
   ]) {
     await page.goto(`${base}/us-denominations/?view=${lens}&group=${group}`);
-    const layout = await content.locator('.pie-plot').evaluate(async (plot) => {
+    const layout = await content.locator('.gp-plot').evaluate(async (plot) => {
       await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-      const pie = plot.querySelector('.pie'),
-        box = plot.getBoundingClientRect();
-      const labels = [...plot.querySelectorAll('.pie-callout')];
+      const box = plot.getBoundingClientRect();
+      const labels = [...plot.querySelectorAll('.gp-left button, .gp-right button')];
       const rects = labels.map((label) => label.getBoundingClientRect());
       const data = window.US_AFFILIATION_DATA;
       return {
         count: labels.length,
-        slices: pie.querySelectorAll('.pie-slice').length,
-        connectors: plot.querySelectorAll('.pie-connectors path').length,
-        outsideRing: [...plot.querySelectorAll('.pie-connectors path')].every((path) => {
-          const inverse = pie.getScreenCTM().inverse(),
-            screen = path.getScreenCTM();
-          for (let i = 0; i <= 30; i++) {
-            const point = path
-              .getPointAtLength((path.getTotalLength() * i) / 30)
-              .matrixTransform(screen)
-              .matrixTransform(inverse);
-            if (Math.hypot(point.x, point.y) < 101) return false;
-          }
-          return true;
-        }),
+        slices: plot.querySelectorAll('.gp-slice').length,
         text: labels.every((label) => {
-          const record = data.records[label.dataset.callout];
+          const record = data.records[label.dataset.gpId];
           return (
-            label.querySelector('span').textContent === record.label &&
-            label.querySelector('strong').textContent.includes('%') &&
-            label.scrollWidth <= label.clientWidth + 1 &&
-            parseFloat(getComputedStyle(label).fontSize) >= 14
+            label.textContent.includes(record.label) &&
+            label.textContent.includes(record.valueText) &&
+            label.scrollWidth <= label.clientWidth + 1
           );
         }),
         fits: rects.every(
@@ -181,51 +165,33 @@ async function checkPieLayouts({ page, content, base, size, heading }) {
             (b, j) => i === j || a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom,
           ),
         ),
-        order: Boolean(
-          plot
-            .closest('.chart')
-            .querySelector('.estimate-list')
-            .compareDocumentPosition(document.getElementById('pie-notes')) & Node.DOCUMENT_POSITION_FOLLOWING,
-        ),
-        described: pie.getAttribute('aria-describedby'),
       };
     });
-    assert.equal(layout.count, layout.slices, 'Every slice has a category and value beside the chart');
-    assert.equal(layout.connectors, layout.count, 'Leader lines identify even small slices');
-    assert(layout.outsideRing, 'Callout leaders never run across another slice');
+    assert(layout.count > 0 && layout.count <= layout.slices, 'Graphiti labels a subset of numeric slices');
     assert(
       layout.text && layout.fits && layout.separated,
       `Full readable labels fit without overlap: ${lens}/${group}`,
     );
-    assert(layout.order, 'Supporting notes follow the complete key');
-    assert.equal(layout.described, 'pie-help pie-notes', 'Context and moved caveats remain associated');
     assert(
       await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
       'Callouts never widen the page',
     );
     if (group === smallTraditionId)
       await content
-        .locator('.pie-figure')
+        .locator('.graphiti-pie')
         .screenshot({ path: path.join(output, `us-pie-labels-${lens}-${group}-${size.width}.png`) });
   }
 }
 
 async function checkCallouts({ page, content, base, size, heading }) {
-  for (const [group, id, name, part] of [
-    [religionId, affiliationId, data.records[affiliationId].label, 'span'],
-    [religionId, largeChildId, data.records[largeChildId].label, 'strong'],
-    [religionId, smallChildId, data.records[smallChildId].label, 'span'],
-    [familyId, numericLeafId, data.records[numericLeafId].label, 'strong'],
-  ]) {
+  for (const group of [religionId, familyId]) {
     await page.goto(`${base}/us-denominations/?view=families&group=${group}`);
-    const callout = content.locator(`.pie-callout[data-group="${id}"]`);
-    const slice = content.locator(`.pie-slice[data-group="${id}"]`);
-    assert.equal(await callout.getAttribute('href'), await slice.getAttribute('href'));
-    assert.equal(await callout.getAttribute('aria-label'), await slice.getAttribute('aria-label'));
-    assert((await callout.boundingBox()).height >= 44, 'Callout is a touch target');
-    if (size.width < 700) await callout.locator(part).tap();
-    else await callout.locator(part).click();
-    await heading(name);
+    const callout = content.locator('.gp-left button, .gp-right button').first();
+    const id = await callout.getAttribute('data-gp-id');
+    assert.equal(await content.locator(`.gp-slice[data-gp-id="${id}"]`).count(), 1);
+    if (size.width < 700) await callout.tap();
+    else await callout.click();
+    await heading(data.records[id].label);
     assert(
       await content.locator('#group-heading').evaluate((el) => el === document.activeElement),
       'Callout drill-in focuses heading',
@@ -243,6 +209,7 @@ async function checkCallouts({ page, content, base, size, heading }) {
 
 async function checkChartGestures({ page, context, content, base, size, chartSnapshot }) {
   await page.goto(base + '/us-denominations/?view=attendance');
+  await content.locator('.graphiti-bars').waitFor();
   const viewport = content.locator('.chart-viewport');
   await viewport.scrollIntoViewIfNeeded();
   const initialChart = await chartSnapshot();
@@ -333,24 +300,19 @@ async function checkWideLayoutSummary({ page, content, base, size, openInfo }) {
 async function checkDrillDown({ page, content, base, size, heading, fits, open, selectSlice }) {
   await page.goto(base + `/us-denominations/?view=families&group=${familyId}`);
   await content.locator(`[data-record="${numericLeafId}"] summary`).click();
-  assert(await content.locator('.pie-slice').count());
-  assert.match(
-    await content.locator(`.pie-slice[data-group="${numericLeafId}"]`).getAttribute('aria-label'),
-    /of U.S. adults\. Open details$/,
-  );
+  await content.locator('.graphiti-pie').waitFor();
+  assert.match(await content.locator(`.gp-slice[data-gp-id="${numericLeafId}"] title`).textContent(), /of U.S. adults/);
   assert.equal(
-    await content.locator(`.pie-slice[data-group="${thresholdId}"]`).count(),
+    await content.locator(`.gp-slice[data-gp-id="${thresholdId}"]`).count(),
     0,
     'Threshold never becomes a slice',
   );
-  assert((await content.locator('#pie-help').textContent()).includes(`Full circle: ${data.records[familyId].label},`));
-  assert.match(await content.locator('#pie-help').textContent(), /of U\.S\. adults/);
-  assert.match(await content.locator('#pie-notes').textContent(), /Hatched: not itemized by Pew\. Not an estimate/);
-  assert.match(await content.locator('#pie-notes').textContent(), /No slice: .*<.*%/);
+  assert.match(await content.locator('.gp-coverage').textContent(), /Published denominator: .*of U\.S\. adults/);
+  assert.match(await content.locator('.gp-coverage').textContent(), /unitemized coverage, not an estimated category/);
   await selectSlice(numericLeafId);
   await heading(data.records[numericLeafId].label);
   assert.match(await content.textContent(), /No finer breakdown is published/);
-  assert.equal(await content.locator('.pie').count(), 0, 'Leaf draws no finer pie');
+  assert.equal(await content.locator('.graphiti-pie').count(), 0, 'Leaf draws no finer pie');
   assert(await content.locator('.source-line a').first().isVisible(), 'Leaf keeps a visible direct source link');
   assert.match(await content.locator('.source-line').textContent(), /©.*Pew Research Center/);
   assert((await content.locator('.info-body').isVisible()) === false, 'Leaf notes start collapsed behind Info');
@@ -369,13 +331,17 @@ async function checkDrillDown({ page, content, base, size, heading, fits, open, 
     'Back restores source disclosure',
   );
   await page.locator('#list-toggle').click();
-  assert(await content.locator('.pie').isHidden(), 'List hides the pie');
+  assert(await content.locator('.graphiti-pie').isHidden(), 'List hides the pie');
   await page.locator('#list-toggle').click();
-  assert(await content.locator('.pie').isVisible(), 'Chart restores the pie');
+  await content.locator('.graphiti-pie').waitFor();
   await content.locator(`[data-record="${thresholdId}"] .row-detail`).click();
   await heading(data.records[thresholdId].label);
   assert.match(await content.locator('.selected-estimate').textContent(), /<.*% of U.S. adults/);
-  assert.equal(await content.locator('.bar, .pie').count(), 0, 'Threshold leaf never acquires a bar or slice');
+  assert.equal(
+    await content.locator('.graphiti-bars, .graphiti-pie').count(),
+    0,
+    'Threshold leaf never acquires a bar or slice',
+  );
   await page.goto(base + `/us-denominations/?view=families&group=${religionId}`);
   await selectSlice(affiliationId);
   await heading(data.records[affiliationId].label);
@@ -383,16 +349,9 @@ async function checkDrillDown({ page, content, base, size, heading, fits, open, 
     await content.locator('#group-heading').evaluate((el) => el === document.activeElement),
     'Slice drill-in focuses heading',
   );
-  assert(
-    (await content.locator('.pie-help').textContent()).includes(`Full circle: ${data.records[affiliationId].label},`),
-  );
-  await content.locator('.pie-center').scrollIntoViewIfNeeded();
-  if (size.width < 700) await content.locator('.pie-center').tap();
-  else await content.locator('.pie-center').click();
+  await content.getByRole('button', { name: 'Up one level' }).click();
   await heading(data.records[religionId].label);
-  assert.match(await content.locator('#pie-help').textContent(), /Circle: published child total,/);
-  assert((await content.locator('#pie-help').textContent()).includes(`Selected ${data.records[religionId].label}:`));
-  assert.match(await content.locator('#pie-notes').textContent(), /circle is scaled to their total/);
+  assert.match(await content.locator('.gp-coverage').textContent(), /Known values exceed the published denominator/);
   await fits();
   await page.goto(base + '/us-denominations/');
   await heading(data.records[rootId].label);
@@ -402,7 +361,6 @@ async function checkDrillDown({ page, content, base, size, heading, fits, open, 
   await open(affiliationId, data.records[affiliationId].label);
   await open(familyId, data.records[familyId].label);
   assert.match(await content.locator('.selected-estimate').textContent(), /% of U.S. adults/);
-  assert.equal(await content.locator(`[data-record="${thresholdId}"] .bar`).count(), 0);
   assert.equal(await content.locator(`[data-record="${numericLeafId}"] .row-target`).count(), 0);
   assert.match(await content.locator('.coverage').textContent(), /Selected published detail/);
   await content.locator(`[data-record="${thresholdId}"] summary`).click();
@@ -430,7 +388,7 @@ async function checkDrillDown({ page, content, base, size, heading, fits, open, 
     })),
   );
   assert.deepEqual(listRows, chartRows);
-  assert.equal(await content.locator('.bar:visible').count(), 0);
+  assert.equal(await content.locator('.graphiti-pie').count(), 0);
   assert(await page.locator('#list-toggle').evaluate((el) => el === document.activeElement));
   await page.reload();
   assert.equal(await page.locator('#list-toggle').getAttribute('aria-pressed'), 'true');
@@ -487,9 +445,22 @@ async function checkDrillDown({ page, content, base, size, heading, fits, open, 
   await page.screenshot({ path: path.join(output, `us-affiliation-${familyId}-${size.width}.png`), fullPage: true });
 }
 
+function comparisonRows(content, key) {
+  return content.locator('tbody tr').evaluateAll(
+    (rows, key) =>
+      rows.map((row) => ({
+        id: row.dataset[key],
+        label: row.querySelector('th').firstChild.textContent,
+        value: row.querySelector('.gb-display, td strong').textContent,
+      })),
+    key,
+  );
+}
+
 async function checkAttendance({ page, content, base, size, heading, openInfo }) {
   await page.locator('#affiliation-view').selectOption('attendance');
   await heading('Religious service attendance');
+  await content.locator('.graphiti-bars').waitFor();
   assert(await content.locator('#group-heading').evaluate((el) => el === document.activeElement));
   assert.equal(new URL(page.url()).search, '?view=attendance');
   assert(!(await page.locator('#back').isVisible()));
@@ -502,21 +473,14 @@ async function checkAttendance({ page, content, base, size, heading, openInfo })
   assert(!/ of U.S. adults/.test(await content.textContent()));
   await openInfo(/Info.*religious service attendance/);
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-  const attendanceRows = () =>
-    content.locator('tbody tr').evaluateAll((rows) =>
-      rows.map((row) => ({
-        id: row.dataset.attendance,
-        text: row.textContent,
-      })),
-    );
+  const attendanceRows = () => comparisonRows(content, 'attendance');
   const attendanceChart = await attendanceRows();
   for (const record of data.attendance.records) {
     const row = content.locator(`[data-attendance="${record.id}"]`);
-    const percent = parseFloat(await row.locator('td strong').textContent());
     const ratio = await row
-      .locator('.bar-track')
-      .evaluate((track) => track.firstElementChild.getBoundingClientRect().width / (track.clientWidth - 1));
-    assert(Math.abs(ratio - percent / 100) < 0.01, 'Bar uses a fixed 100% scale');
+      .locator('.gb-track')
+      .evaluate((track) => track.firstElementChild.getBoundingClientRect().width / track.clientWidth);
+    assert(Math.abs(ratio - record.barValue / 100) < 0.015, 'Bar uses a fixed 100% scale');
   }
   await content.locator(`[data-attendance="${scopedAttendance.id}"] summary`).click();
   assert(await content.locator(`[data-attendance="${scopedAttendance.id}"] a`).isVisible());
@@ -530,7 +494,7 @@ async function checkAttendance({ page, content, base, size, heading, openInfo })
   await page.locator('#list-toggle').click();
   assert.deepEqual(await attendanceRows(), attendanceChart);
   assert(await content.locator('.info-detail[open] .info-body').isVisible(), 'List preserves attendance Info');
-  assert.equal(await content.locator('.bar:visible').count(), 0);
+  assert.equal(await content.locator('.graphiti-bars').count(), 0);
   assert(await page.locator('#list-toggle').evaluate((el) => el === document.activeElement));
   await page.locator('#affiliation-view').selectOption('families');
   await heading(data.records[familyId].label);
@@ -584,20 +548,18 @@ async function checkDemographics({ page, content, base, size, heading, openInfo 
   await page.locator('#demographic-dimension').selectOption(qualifiedPopulation.dimension);
   await page.locator('#demographic-population').selectOption(qualifiedPopulation.id);
   await heading(`Affiliations within ${qualifiedPopulation.label}`);
+  await content.locator('.graphiti-bars').waitFor();
   assert(await content.locator('#group-heading').evaluate((el) => el === document.activeElement));
   assert((await content.textContent()).includes(qualifiedPopulation.denominatorLabel));
-  const demographicRows = () => content.locator('tbody tr').evaluateAll((rows) => rows.map((row) => row.textContent));
+  const demographicRows = () => comparisonRows(content, 'demographic');
   const demographicChart = await demographicRows();
   const barRatio = await content
-    .locator(`[data-demographic="${demographicRecord.id}"] .bar-track`)
-    .evaluate((track) => track.firstElementChild.getBoundingClientRect().width / (track.clientWidth - 1));
-  const percent = parseFloat(
-    await content.locator(`[data-demographic="${demographicRecord.id}"] td strong`).textContent(),
-  );
-  assert(Math.abs(barRatio - percent / 100) < 0.01);
+    .locator(`[data-demographic="${demographicRecord.id}"] .gb-track`)
+    .evaluate((track) => track.firstElementChild.getBoundingClientRect().width / track.clientWidth);
+  assert(Math.abs(barRatio - demographicRecord.barValue / 100) < 0.015);
   await page.locator('#list-toggle').click();
   assert.deepEqual(await demographicRows(), demographicChart);
-  assert.equal(await content.locator('.bar:visible').count(), 0);
+  assert.equal(await content.locator('.graphiti-bars').count(), 0);
   await content.locator(`[data-demographic="${demographicRecord.id}"] summary`).click();
   assert(await content.locator(`[data-demographic="${demographicRecord.id}"] a`).isVisible());
   assert(

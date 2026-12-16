@@ -398,7 +398,7 @@ ${section(
 <p id="globe-status" class="visually-hidden" role="status"></p>
 <div class="globe-layout">
 <section class="globe-stage" id="globe" aria-label="Interactive globe" hidden>
-<div class="globe-viewport" id="globe-mount" data-canvas-label="Interactive globe. Drag or use arrow keys to rotate, plus and minus to zoom, Enter to open the place at the centre. Use search or the place list for every briefing."></div>
+<div class="globe-viewport" id="globe-mount" data-canvas-id="globe-canvas" data-canvas-label="Interactive globe. Drag or use arrow keys to rotate, plus and minus to zoom, Enter to open the place at the centre. Use search or the place list for every briefing."></div>
 <div class="globe-tooltip" id="globe-tooltip" hidden></div>
 <div class="globe-controls" role="group" aria-label="Globe controls">
 <button type="button" id="spin-toggle" aria-pressed="false" aria-label="Automatic rotation" title="Automatic rotation">${ICONS.play}</button>

@@ -36,8 +36,8 @@ dated connections to ancestors, descendants and contributors. Open a
 relationship for its original evidence and endpoints without losing the
 calendar window. **Explore relationships** and **Graphiti 3D**
 are opt-in; **Compact lineage** is an alternative chronology, not proportional
-time. D3 is the 2D asset-load fallback and an explicit Church History alternative,
-not the default. An unavailable 3D view returns to 2D. See the
+time. Renderer failures show a retry instead of switching automatically. If 3D is
+unavailable, readers can explicitly choose **Use Graphiti 2D**. See the
 [renderer contract](../architecture/README.md#graphiti-rendering).
 
 Users can search across branches, select nodes/edges, trace ancestors and navigate

@@ -24,7 +24,7 @@ async function assertResponsivePies(browser, base) {
     page.on('pageerror', (error) => errors.push(error.message));
     await page.goto(`${base}/us-denominations/`);
     await page.locator('.graphiti-pie').waitFor();
-    assert.equal(await page.locator('.pie-figure').count(), 0, 'The native pie only renders after asset failure');
+    assert.equal(await page.locator('.pie-figure').count(), 0);
     await page.screenshot({ path: path.join(output, `graphiti-affiliations-${size.width}.png`), fullPage: true });
     for (const lens of ['families', 'traditions']) {
       const panels = await page.evaluate((lens) => US_AFFILIATION_DATA.lenses[lens].panels, lens);
@@ -144,35 +144,36 @@ async function assertResponsivePies(browser, base) {
   }
 }
 
-async function assertPieFallbackAndLazyMount(browser, base) {
-  const pieFallback = await browser.newPage();
-  await pieFallback.route(graphitiAsset('affiliation-pie.js'), (request) => request.abort());
-  await pieFallback.goto(`${base}/us-denominations/`);
-  await pieFallback.getByText(/Graphiti is unavailable/).waitFor();
-  await pieFallback.locator('.pie').first().waitFor();
-  await pieFallback.close();
-  // A stylesheet that never arrives must not delay other routes, and the pie falls back within its bound.
+async function assertPieRecoveryAndLazyMount(browser, base) {
   const stalled = await browser.newPage();
-  await stalled.route(graphitiAsset('pie-browser.css'), () => {});
+  const pieStyles = graphitiAsset('pie-browser.css');
+  await stalled.route(pieStyles, () => {});
   await Promise.all([
-    stalled.locator('#interactive-view:not([hidden]) .attendance-chart').waitFor({ timeout: 2000 }),
+    stalled.locator('#interactive-view:not([hidden]) .graphiti-bars').waitFor({ timeout: 2000 }),
     stalled.goto(`${base}/us-denominations/?view=attendance`, { waitUntil: 'domcontentloaded', timeout: 2000 }),
   ]);
   await Promise.all([
-    stalled.locator('#interactive-view .pie').first().waitFor({ timeout: 6000 }),
+    stalled.getByRole('alert').filter({ hasText: 'The affiliation chart could not load' }).waitFor({ timeout: 6000 }),
     stalled.selectOption('#affiliation-view', 'families', { timeout: 6000 }),
   ]);
-  await stalled.getByText(/Graphiti is unavailable/).waitFor();
+  assert.equal(await stalled.locator('#interactive-view [aria-busy="true"], #interactive-view svg').count(), 0);
+  assert(await stalled.locator('#interactive-view .estimate-row').first().isVisible());
+  await stalled.unroute(pieStyles);
+  await stalled.getByRole('button', { name: 'Retry', exact: true }).click();
+  await stalled.locator('.gp-slice').first().waitFor();
   await stalled.close();
 
   const missingModule = await browser.newPage();
   await missingModule.route(graphitiAsset('affiliation-pie.js'), () => {});
   await missingModule.goto(`${base}/us-denominations/?group=invalid`, { waitUntil: 'domcontentloaded' });
-  await missingModule.locator('#interactive-view .pie').first().waitFor({ timeout: 6000 });
+  await missingModule.getByRole('alert').filter({ hasText: 'The affiliation chart could not load' }).waitFor();
+  assert.equal(await missingModule.locator('#interactive-view svg, #interactive-view .graphiti-pie').count(), 0);
+  assert(await missingModule.locator('#interactive-view .estimate-row').first().isVisible());
+  assert(await missingModule.getByRole('button', { name: 'Retry', exact: true }).isVisible());
   assert.equal(
     await missingModule.locator('#route-status').textContent(),
     'Invalid or incompatible link corrected to a supported view.',
-    'An asset timeout must not replace the corrected-link message',
+    'An asset failure must not replace the corrected-link message',
   );
   await missingModule.close();
 
@@ -186,6 +187,11 @@ async function assertPieFallbackAndLazyMount(browser, base) {
   });
   await delayed.goto(`${base}/us-denominations/`, { waitUntil: 'domcontentloaded' });
   await styleRequest;
+  assert.equal(
+    await delayed.locator('#interactive-view svg').count(),
+    0,
+    'A pending stylesheet does not mount a different pie',
+  );
   const row = delayed.locator('.estimate-row[data-record="christian"] a').first();
   await row.focus();
   await releaseStyles();
@@ -198,10 +204,8 @@ async function assertPieFallbackAndLazyMount(browser, base) {
 
 async function testGraphitiPie({ browser, base }) {
   await assertResponsivePies(browser, base);
-  await assertPieFallbackAndLazyMount(browser, base);
-  console.log(
-    'Graphiti affiliation pies: data, evidence, keyboard, history, responsive screenshots and load-failure fallback passed',
-  );
+  await assertPieRecoveryAndLazyMount(browser, base);
+  console.log('Graphiti affiliation pies: data, evidence, keyboard, history, responsive layout and load errors passed');
 }
 
 browserTest(root, testGraphitiPie, {

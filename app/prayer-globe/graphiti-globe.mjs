@@ -60,7 +60,7 @@ export function createGraphitiGlobe(viewport, options) {
 
   const handle = mountGlobe(host, {
     features,
-    view: { longitude: options.lambda, latitude: options.phi, zoom: options.scale },
+    view: options.view,
     labelMinZoom: 2.2,
     onPick(pick) {
       const target = place(paddedPick ?? pick);
@@ -73,7 +73,7 @@ export function createGraphitiGlobe(viewport, options) {
   });
   const root = host.firstElementChild;
   const canvas = root.querySelector('canvas');
-  canvas.id = 'globe-canvas';
+  canvas.id = viewport.dataset.canvasId;
   canvas.setAttribute('role', 'img');
   canvas.setAttribute('aria-label', viewport.dataset.canvasLabel);
   canvas.setAttribute('aria-describedby', 'globe-help');
@@ -148,22 +148,19 @@ export function createGraphitiGlobe(viewport, options) {
     attributeFilter: ['data-theme'],
   });
 
-  function getView() {
-    const { longitude: lambda, latitude: phi, zoom: scale } = handle.getView();
-    return { lambda, phi, scale };
-  }
-
   function animateTo(next, instant) {
-    const { lambda, phi, scale } = { ...getView(), ...next };
-    handle.flyTo({ longitude: lambda, latitude: phi, zoom: scale }, instant ? 0 : 650);
+    handle.flyTo(next, instant ? 0 : 650);
   }
 
   viewport.append(root);
   return {
-    getView,
+    getView: () => handle.getView(),
     animateTo,
     setView: (next) => animateTo(next, true),
-    zoomBy: (factor) => animateTo({ scale: getView().scale * factor }, true),
+    zoomBy(factor) {
+      const current = handle.getView();
+      animateTo({ ...current, zoom: current.zoom * factor }, true);
+    },
     isSpinning: () => spinning,
     setSpinning(value) {
       reportSpin(value && !options.reducedMotion());

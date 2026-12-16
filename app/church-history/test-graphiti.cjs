@@ -478,12 +478,18 @@ async function assertRendererSwitching(desktop, { url, relationshipsURL, request
   await stage.waitFor();
   await stage.focus();
   await canvas.evaluate((element) => element.getContext('webgl2').getExtension('WEBGL_lose_context').loseContext());
-  await desktop.getByText('3D is unavailable. Showing Graphiti 2D.').waitFor();
+  await desktop.getByRole('alert').filter({ hasText: 'Graphiti 3D could not load or render' }).waitFor();
+  assert(!(await plot.isVisible()), 'Context loss does not switch renderers');
+  assert(await desktop.getByRole('button', { name: 'Retry', exact: true }).isVisible());
+  await flat.click();
   await plot.waitFor();
   assert(near(await view(desktop), zoomed), 'Context loss preserves the time domain');
-  assert(await edge.evaluate((control) => control === document.activeElement), 'Context loss restores focus in 2D');
   assert.equal(await edge.getAttribute('aria-pressed'), 'true');
 
+  assert.deepEqual(await desktop.locator('#timeline-renderer option').allTextContents(), [
+    'Graphiti 2D',
+    'Graphiti 3D',
+  ]);
   await showRelationships(desktop);
   await picker.selectOption(mec);
   await split.click();
@@ -492,32 +498,22 @@ async function assertRendererSwitching(desktop, { url, relationshipsURL, request
   assert.equal(new URL(desktop.url()).searchParams.has('presentation'), false, 'Reveal clears the relationship URL');
   assert(await desktop.locator('#zoom-in').isVisible(), 'Reveal restores the host calendar controls');
 
-  const rollback = desktop.getByRole('link', { name: 'Use the standard timeline' });
-  assert.equal(await rollback.getAttribute('href'), url.replace('#graph', '&timeline=legacy#graph'));
-  requests.length = 0;
-  await rollback.click();
-  await desktop.locator('#graph .time-node').first().waitFor();
-  assert.equal(
-    await desktop
-      .locator('#graph .time-node .time-label')
-      .first()
-      .evaluate((label) => getComputedStyle(label).writingMode),
-    'horizontal-tb',
-    'The legacy timeline text stays upright',
-  );
-  assert.equal(await desktop.locator('.graphiti-timeline').count(), 0);
-  assert(!requests.some((asset) => asset.endsWith('/timeline-adapter.js')), 'Legacy opt-out does not request Graphiti');
   await desktop.close();
   return actions2D;
 }
 
-async function assertRendererFallbacks(browser, url, url3D, actions2D) {
-  const fallback = await browser.newPage();
-  await fallback.route(graphitiAsset('timeline-adapter.js'), (route) => route.abort());
-  await fallback.goto(url);
-  await fallback.getByText('Graphiti is unavailable. Showing the standard timeline.').waitFor();
-  await fallback.locator('#graph .time-node').first().waitFor();
-  await fallback.close();
+async function assertRendererRecovery(browser, url, url3D, actions2D) {
+  for (const asset of ['timeline-adapter.js', 'loader.js']) {
+    const unavailable = await browser.newPage();
+    await unavailable.route(graphitiAsset(asset), (route) => route.abort());
+    await unavailable.goto(url);
+    await unavailable.getByRole('alert').filter({ hasText: 'The timeline could not load' }).waitFor();
+    assert.equal(await unavailable.locator('#graph svg, #graph .graphiti-timeline').count(), 0);
+    await unavailable.unrouteAll();
+    await unavailable.getByRole('button', { name: 'Retry', exact: true }).click();
+    await unavailable.locator('#graph .graphiti-timeline').waitFor();
+    await unavailable.close();
+  }
 
   for (const failure of ['webgl2', 'asset']) {
     const page = await browser.newPage();
@@ -530,7 +526,10 @@ async function assertRendererFallbacks(browser, url, url3D, actions2D) {
       });
     } else await page.route(graphitiAsset('timeline-3d.js'), (route) => route.abort());
     await page.goto(url3D);
-    await page.getByText('3D is unavailable. Showing Graphiti 2D.').waitFor();
+    await page.getByRole('alert').filter({ hasText: 'Graphiti 3D could not load or render' }).waitFor();
+    assert(!(await page.locator('#graph').isVisible()));
+    assert.equal(new URL(page.url()).searchParams.get('timeline'), 'graphiti-3d');
+    await page.getByRole('link', { name: 'Use Graphiti 2D' }).click();
     await page.getByRole('group', { name: /timeline plot/i }).waitFor();
     assert.deepEqual(await catalogueActions(page), actions2D);
     assert.equal(await page.locator('.gt3d canvas').count(), 0);
@@ -556,8 +555,7 @@ async function assertDefaultCalendars(browser, base) {
       const fallbackRequests = [];
       page.on('request', (request) => {
         const legacy = /\/shared\/(horizontal-)?timeline\.js$/.test(request.url());
-        if (legacy || (route !== 'church-history' && /d3js\.org/.test(request.url())))
-          fallbackRequests.push(request.url());
+        if (legacy || /d3js\.org/.test(request.url())) fallbackRequests.push(request.url());
       });
       await page.goto(`${base}/${route}/${route === 'church-history' ? '' : '?view=timeline'}`);
       const host = page.locator('#graph .graphiti-timeline, #timeline .graphiti-timeline').first();
@@ -783,7 +781,7 @@ async function testGraphiti({ browser, base }) {
   await assertCalendarDetails(desktop, url);
   const { zoomed, edge } = await assertRelationshipNavigation(desktop, url, relationshipsURL);
   const actions2D = await assertRendererSwitching(desktop, { url, relationshipsURL, requests, zoomed, edge });
-  await assertRendererFallbacks(browser, url, url3D, actions2D);
+  await assertRendererRecovery(browser, url, url3D, actions2D);
   await assertDefaultCalendars(browser, base);
   await assertPhoneCalendar(browser, url, relationshipsURL);
   await assertTouch3D(browser, url3D);

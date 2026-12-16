@@ -66,14 +66,18 @@ browserTest(root, async ({ browser, base }) => {
     await page.close();
   }
 
-  for (const missingLoader of [false, true]) {
-    const fallback = await browser.newPage();
-    for (const name of missingLoader ? ['loader.js'] : ['affiliation-bars.js'])
-      await fallback.route(graphitiAsset(name), (route) => route.abort());
-    await fallback.goto(`${base}/us-denominations/?view=attendance`);
-    await fallback.locator('#interactive-view .bar-track').first().waitFor();
-    await fallback.getByText('Graphiti is unavailable. Showing the fallback chart.').waitFor();
-    await fallback.close();
+  for (const asset of ['affiliation-bars.js', 'loader.js']) {
+    const unavailable = await browser.newPage();
+    await unavailable.route(graphitiAsset(asset), (route) => route.abort());
+    await unavailable.goto(`${base}/us-denominations/?view=attendance`);
+    await unavailable.getByRole('alert').filter({ hasText: 'The comparison chart could not load or render' }).waitFor();
+    assert.equal(
+      await unavailable.locator('#interactive-view .graphiti-bars, #interactive-view .bar-track').count(),
+      0,
+    );
+    assert(await unavailable.locator('#interactive-view tbody tr').first().isVisible());
+    assert(await unavailable.getByRole('button', { name: 'Retry', exact: true }).isVisible());
+    await unavailable.close();
   }
 
   const unplotted = await browser.newPage();
@@ -102,7 +106,7 @@ browserTest(root, async ({ browser, base }) => {
   assert.equal(await staticPage.locator('#static-attendance .bar-track').count(), 0);
   await staticPage.close();
   console.log(
-    'Graphiti quantitative comparisons: desktop/phone/landscape, evidence, keyboard, fixed scale, unplotted rows, screenshots and fallback passed',
+    'Graphiti quantitative comparisons: desktop/phone/landscape, evidence, keyboard, fixed scale, unplotted rows, screenshots and load errors passed',
   );
 }).catch((error) => {
   console.error(error);

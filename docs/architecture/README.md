@@ -45,7 +45,7 @@ manifest). Pack `dist/*.js`, `src/*-browser.css`, `LICENSE` and
 Replace the previous archive and update the pin together, then rebuild and run
 the Graphiti, U.S. denominations and Prayer Globe browser suites.
 
-U.S. affiliation pies use Graphiti by default in both classification lenses
+U.S. affiliation pies use Graphiti in both classification lenses
 (`app/us-denominations/graphiti-pie.mjs`). National denominators, rounded
 overflow, hatched unitemized gaps and unsliced threshold or unavailable values
 are preserved, and slice colors match the host's source rows. The full donut hole
@@ -54,33 +54,30 @@ Drill-down and detail actions use the host URL and history. Source locators stay
 and disclosures. Focusing a source row outlines its wedge and dims the others,
 including repeated-color wedges without callouts; forced colors retain the outline.
 Pie modules and styles load only when an affiliation chart needs them, without
-delaying attendance, demographic, list or detail views. Asset failures or a
-four-second loading timeout render the native pie with a visible status message
-(a corrected-link message takes priority). Model errors are not disguised as load failures.
+delaying attendance, demographic, list or detail views. Affiliation rows and
+their sources remain available if the chart fails.
 
 Attendance and demographic comparisons use Graphiti's bar model and browser
 renderer on the explicit `[0, 100]` domain. Each record keeps its published text,
 independent denominator and row-level source disclosure in the accessible table.
 Threshold and withheld values are unplotted, never treated as zero. Static/no-JS
-and list views remain text tables. The former HTML bars run only after a bar
-module or stylesheet fails to load within four seconds.
+and list views remain text tables, as does a comparison whose chart fails.
 
-Compact lineage uses Graphiti's pure `layoutLineage` API by default, including
+Compact lineage uses Graphiti's pure `layoutLineage` API, including
 the major-family overview, aggregates and collapsed origin-context connections.
 Ranks show order, not elapsed time; family lanes and gutter-routed connectors
 come from Graphiti. The host retains SVG binding, pan/zoom, keyboard activation
-and evidence/drill-down callbacks. The old D3 geometry is used only if the
-same-origin Graphiti module fails to load within four seconds. Invalid model
-data displays an explicit error instead of silently falling back. Run
+and evidence/drill-down callbacks. Run
 `npm run test:graphiti-history` and `npm run test:graphiti-us` for desktop, phone and short
 landscape checks and screenshots under `.tmp/browser-check/`.
 
 Timelines, compact lineage and U.S. charts use `app/graphiti/loader.js`
-to give each Graphiti module and its required stylesheet one four-second budget
-before switching to their fallback.
+to load each Graphiti module and its required stylesheet within four seconds.
+A load or render failure displays an error with **Retry** instead of switching
+renderers. Compact lineage retries in the same scope.
 
-Church History and the China, Cambodia and Thailand timelines use Graphiti by
-default through the shared adapter `app/shared/graphiti-timeline.mjs`, loaded by
+Church History and the China, Cambodia and Thailand timelines use the shared
+Graphiti adapter `app/shared/graphiti-timeline.mjs`, loaded by
 `app/shared/timeline-renderer.js`. They show calendar ticks on a pinned axis,
 titled lanes (tradition families or country lanes) and compact density; the host
 toolbars own zoom, pan, fit and orientation. Church History keeps text upright
@@ -88,13 +85,12 @@ in both orientations. Its vertical lane headings wrap only between words.
 The country timelines retain their compact, rotated labels in vertical mode.
 The adapter maps year precision to Graphiti's calendar, keeps known, ongoing and
 unknown endings distinct, and carries actual node and relationship IDs into the
-existing detail panels. An asset failure or a four-second loading timeout lazily
-loads the former D3 timeline with a visible status message. Model errors are
-reported, not disguised as load failures.
+existing detail panels. Search, evidence rows and explicitly selected reading
+modes remain available when a graph cannot load.
 
 Church History defaults to Graphiti's proportional calendar, including at the
-existing `?timeline=graphiti` URL. Its lane order follows the standard timeline,
-leading with Catholic so the 1054 schism marker is visible on narrow screens.
+existing `?timeline=graphiti` URL. The Catholic lane comes first so the 1054
+schism marker is visible on narrow screens.
 The early Catholic and Eastern Orthodox markers identify the schism, not
 founding dates. At overview, named groups summarize eras without promoting
 year-precision records or the schism points to exact-day lifespan bands. Group
@@ -103,8 +99,8 @@ the horizontal view draws dated cards and lifespan tracks; vertical detail
 levels use thin per-tradition tracks with one shared card column. When more
 than one tradition lane is in scope, **Traditions** controls the visible tracks.
 Phones read detail levels vertically by default; choosing **Horizontal** keeps
-that choice and scrolls a
-proportional time axis inside the plot. Below a four-year span the months level
+that choice and scrolls a proportional time axis inside the plot. Below a
+four-year span the months level
 adds an **Events** lane of the curated, cited events in scope, with their
 original years and a link to their first cited source in each event's details
 ([event citation links](data-model.md#event-citation-links)).
@@ -126,18 +122,17 @@ or open `?timeline=graphiti-3d`. The 3D assets load on opt-in from the
 [pinned Graphiti revision](https://github.com/caltseng/graphiti/tree/e64839ef0afaf7fc43fda28349892bf72bff9297).
 These views use the same timeline model and details. Camera movement changes
 the view, not dates or relationships. A blocked 3D asset, unavailable WebGL2
-or a lost context returns to the previous 2D presentation. **Use Graphiti 2D**
-preserves the current date range and selection. **Use the standard timeline**
-selects the D3 renderer (`?timeline=legacy`). Both links keep other query
-parameters and the fragment.
+or a lost context displays an error. Readers can retry 3D or explicitly choose
+**Use Graphiti 2D**, which preserves the date range, selection, and other URL
+parameters and fragment.
 
 | Surface | Renderer | Tracked gap |
 | --- | --- | --- |
-| U.S. families/traditions affiliation pies | Graphiti pie (default) | None. List and evidence views remain HTML |
-| Church History relationships and timelines | Graphiti proportional calendar (default), 2D relationship cards and 3D (opt-in), D3 fallback/opt-out | 3D time axis runs left to right |
-| China, Cambodia, Thailand proportional timelines | Graphiti timeline (default), D3 only on load failure | None. Era and text modes remain HTML |
-| Church History compact lineage, ancestry and major-branch overview | Graphiti lineage layout (default), host SVG interactions | None; prior D3 geometry is a load-failure fallback |
-| U.S. attendance and demographic comparisons | Graphiti bars (default) | None; native bars are a load-failure fallback |
+| U.S. families/traditions affiliation pies | Graphiti pie | List and evidence views remain HTML |
+| Church History relationships and timelines | Graphiti proportional calendar (default), 2D relationship cards and 3D (opt-in) | 3D time axis runs left to right |
+| China, Cambodia, Thailand proportional timelines | Graphiti timeline | Era and text modes remain HTML |
+| Church History compact lineage, ancestry and major-branch overview | Graphiti lineage layout, host SVG interactions | None |
+| U.S. attendance and demographic comparisons | Graphiti bars | Values and sources remain in HTML tables |
 | Global-church chooser and historical size-evidence tables | Native HTML/SVG outlines and tables | Navigation and tabular evidence, not graph renderers |
 | Prayer Globe | Graphiti canvas, camera, gestures and hit testing; [host controls, search, URLs and palette](../prayer-globe.md#controls-and-links) | [Search and briefings still work without the globe](../prayer-globe.md#when-the-globe-is-unavailable) |
 

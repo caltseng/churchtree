@@ -68,19 +68,30 @@ browserTest(root, async ({ browser, base }) => {
     await page.close();
   }
 
-  for (const missingLoader of [false, true]) {
-    const fallback = await browser.newPage();
-    for (const name of missingLoader ? ['loader.js'] : ['lineage.js'])
-      await fallback.route(graphitiAsset(name), (route) => route.abort());
-    await fallback.goto(`${base}/church-history/`);
-    if (!missingLoader) await fallback.locator('#graph .graphiti-timeline').waitFor();
-    await filters(fallback);
-    await fallback.selectOption('#layout', 'lineage');
-    await fallback.locator('[data-renderer="fallback-lineage"]').waitFor();
-    await fallback.getByText('Graphiti is unavailable. Showing the fallback lineage.').waitFor();
-    await fallback.close();
+  for (const [asset, label] of [
+    ['https://d3js.org/**', 'D3'],
+    [graphitiAsset('lineage.js'), 'Graphiti lineage module'],
+  ]) {
+    const unavailable = await browser.newPage();
+    await unavailable.route(asset, (route) => route.abort());
+    await unavailable.goto(`${base}/church-history/`);
+    await unavailable.locator('#graph .graphiti-timeline').waitFor();
+    await unavailable.getByRole('button', { name: 'Search church history' }).click();
+    await unavailable.locator('#search').fill('PCA');
+    await unavailable.getByRole('button', { name: /^PCA ·/ }).waitFor();
+    await filters(unavailable);
+    await unavailable.selectOption('#branch', 'Presbyterian');
+    await unavailable.selectOption('#layout', 'lineage');
+    await unavailable.getByRole('alert').filter({ hasText: 'The lineage could not load or render' }).waitFor();
+    assert.equal(await unavailable.locator('#graph svg').count(), 0);
+    await unavailable.unroute(asset);
+    await unavailable.getByRole('button', { name: 'Retry', exact: true }).click();
+    await unavailable.locator('#graph [data-renderer="graphiti-lineage"]').waitFor();
+    assert.equal(await unavailable.locator('#layout').inputValue(), 'lineage', `${label}: Retry keeps lineage`);
+    assert.equal(await unavailable.locator('#branch').inputValue(), 'Presbyterian', `${label}: Retry keeps scope`);
+    await unavailable.close();
   }
-  console.log('Graphiti lineage: desktop/phone/landscape, evidence, keyboard, screenshots and fallback passed');
+  console.log('Graphiti lineage: desktop/phone/landscape, evidence, keyboard, screenshots and load errors passed');
 }).catch((error) => {
   console.error(error);
   process.exitCode = 1;

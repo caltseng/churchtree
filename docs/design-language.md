@@ -21,7 +21,7 @@ Interface palettes are Parchment (default), Slate and Ink. Choose one under
 
 ## Graph rendering
 
-The site shell and D3 fallback use the shared `--ct-*` roles. The Graphiti
+The site shell and Compact lineage SVG use the shared `--ct-*` roles. The Graphiti
 calendar adapter maps Parchment and Slate to Graphiti's light palette and Ink to
 dark; this is a light/dark mapping, not a separate Graphiti palette for each site
 theme. Calendar zoom transitions preserve the time anchors and use a crossfade

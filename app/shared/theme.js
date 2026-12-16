@@ -1,5 +1,26 @@
 /* Apply the saved preference before paint. This file is safe on any page using theme.css. */
 (() => {
+  const menuHTML = `<dialog id="site-menu" aria-labelledby="site-menu-title">
+    <div class="site-menu-heading">
+      <h2 id="site-menu-title" tabindex="-1">Site menu</h2>
+      <button type="button" data-menu-close>Close</button>
+    </div>
+    <div data-menu-home>
+      <a href="#explore">All explorations</a>
+      <button type="button" data-menu-settings>Settings <span aria-hidden="true">›</span></button>
+      <a href="https://calebtseng.com">About me</a>
+    </div>
+    <section data-menu-preferences aria-labelledby="appearance-title" hidden>
+      <button type="button" data-menu-back>← Back to menu</button>
+      <h3 id="appearance-title">Appearance</h3>
+      <fieldset id="theme-options"><legend>Color palette</legend></fieldset>
+      <div class="theme-footer"><button type="button" id="theme-reset">Reset to Parchment</button><span id="theme-status" role="status"></span></div>
+    </section>
+  </dialog>`;
+  if (typeof module === 'object' && module.exports) {
+    module.exports = { menuHTML };
+    return;
+  }
   const key = 'churchtree.theme';
   const palettes = [
     ['parchment', 'Parchment', 'Warm paper with garden greens.'],
@@ -27,25 +48,8 @@
       '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
     header.insertBefore(trigger, header.querySelector('.header-panel'));
 
-    const dialog = document.createElement('dialog');
-    dialog.id = 'site-menu';
-    dialog.setAttribute('aria-labelledby', 'site-menu-title');
-    dialog.innerHTML = `<div class="site-menu-heading">
-      <h2 id="site-menu-title" tabindex="-1">Site menu</h2>
-      <button type="button" data-menu-close>Close</button>
-    </div>
-    <div data-menu-home>
-      <a href="#explore">All explorations</a>
-      <button type="button" data-menu-settings>Settings <span aria-hidden="true">›</span></button>
-      <a href="https://calebtseng.com">About me</a>
-    </div>
-    <section data-menu-preferences aria-labelledby="appearance-title" hidden>
-      <button type="button" data-menu-back>← Back to menu</button>
-      <h3 id="appearance-title">Appearance</h3>
-      <fieldset id="theme-options"><legend>Color palette</legend></fieldset>
-      <div class="theme-footer"><button type="button" id="theme-reset">Reset to Parchment</button><span id="theme-status" role="status"></span></div>
-    </section>`;
-    document.body.append(dialog);
+    document.body.insertAdjacentHTML('beforeend', menuHTML);
+    const dialog = document.getElementById('site-menu');
     const homeLink = dialog.querySelector('a');
     homeLink.href = new URL('./#explore', header.querySelector('.main-branch-brand').href);
     const title = dialog.querySelector('#site-menu-title');

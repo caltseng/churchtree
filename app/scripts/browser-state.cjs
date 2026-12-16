@@ -3,22 +3,27 @@ async function frame(page) {
 }
 
 async function timelineIdle(page) {
-  await page.waitForFunction(
-    () =>
-      document.querySelector('#graph svg') &&
-      ![...document.querySelectorAll('#graph svg, #graph svg *')].some((element) => element.__transition),
-  );
+  await page.locator('#graph .gt-viewport').waitFor();
+  await frame(page);
 }
 
 async function resizeGraph(page, viewport) {
-  const previous = await page.locator('#graph svg').elementHandle();
-  try {
-    await page.setViewportSize(viewport);
-    await page.waitForFunction((svg) => document.querySelector('#graph svg') !== svg, previous);
-    await timelineIdle(page);
-  } finally {
-    await previous.dispose();
-  }
+  await page.setViewportSize(viewport);
+  await frame(page);
 }
 
-module.exports = { frame, timelineIdle, resizeGraph };
+function timelineNode(page, id) {
+  const catalogue = page.locator('#graph .gt-catalogue');
+  return catalogue.locator(
+    id ? `button[data-gt-action='${JSON.stringify(['node', id])}']` : `button[data-gt-action^='["node",']`,
+  );
+}
+
+async function openCatalogue(page) {
+  const catalogue = page.locator('#graph .gt-catalogue');
+  if (!(await catalogue.evaluate((el) => el.open))) await catalogue.locator('summary').click();
+}
+
+const domainSpan = ([start, end]) => end - start;
+
+module.exports = { frame, timelineIdle, resizeGraph, timelineNode, openCatalogue, domainSpan };

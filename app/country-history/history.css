@@ -33,11 +33,6 @@
 .country-history .sources li>span {display:block;font:12px/1.5 system-ui}
 .country-history .sources p {font-size:13px}
 .country-history .source-credit {font:12px/1.6 system-ui;overflow-wrap:anywhere;margin-top:12px}
-.country-history .event-interval {stroke:var(--ct-focus);stroke-width:6;opacity:.65;pointer-events:none}
-.country-history .event-interval.uncertain {stroke-dasharray:5 5}
-.country-history .horizontal-lane-label {white-space:normal;line-height:1.2}
-.country-history .cluster-members {display:grid;gap:6px}
-.country-history .cluster-members button {text-align:left}
 .country-history #record-dialog {width:min(720px,100%);max-height:92dvh;background:var(--ct-surface);color:var(--ct-text);border:1px solid var(--ct-border);border-radius:10px;padding:16px}
 .country-dialog-header {display:flex;justify-content:space-between;align-items:center;gap:8px;position:sticky;top:-16px;background:var(--ct-surface);padding:8px 0;z-index:1}
 @media(max-width:1099px) {
