@@ -18,6 +18,16 @@ async function smokeGoSite(origin, release) {
       assert.match(await response.text(), content, path);
     }),
   );
+  const globe = await fetch(new URL(`/api/v1/${release}/prayer-globe`, origin), {
+    method: 'HEAD',
+    headers: { 'Accept-Encoding': 'gzip' },
+    redirect: 'manual',
+    signal: AbortSignal.timeout(15000),
+  });
+  assert.equal(globe.status, 200);
+  assert.equal(globe.headers.get('content-encoding'), 'gzip');
+  const length = Number(globe.headers.get('content-length'));
+  assert(length > 0 && length <= 400_000, `Gzip Prayer Globe payload is ${length} bytes (limit: 400,000)`);
   for (const path of [
     '/',
     '/church-history/',

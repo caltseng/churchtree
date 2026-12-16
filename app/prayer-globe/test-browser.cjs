@@ -14,10 +14,8 @@ const root = process.env.CHURCHTREE_TEST_ROOT
   : path.join(repo, 'dist');
 const shots = path.join(repo, '.tmp/browser-check');
 fs.mkdirSync(shots, { recursive: true });
-const places = JSON.parse(fs.readFileSync(path.join(__dirname, 'places.json'), 'utf8'));
-const profiles = JSON.parse(fs.readFileSync(path.join(repo, '.tmp/content/prayer-globe.json'), 'utf8')).batches.flatMap(
-  (batch) => batch.profiles,
-);
+const { places, batches } = JSON.parse(fs.readFileSync(path.join(repo, '.tmp/content/prayer-globe.json'), 'utf8'));
+const profiles = batches.flatMap((batch) => batch.profiles);
 
 const viewOf = (page) => page.evaluate(() => window.prayerGlobeView.getView());
 const waitView = (page, predicate, expected) =>
@@ -43,6 +41,7 @@ async function desktop(browser, base) {
   const errors = [];
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await open(context, base + '/prayer-globe/', errors);
+  assert.equal(await page.locator('#profiles > *').count(), 0, 'Directory load mounts no briefings');
   const spin = page.getByRole('button', { name: 'Automatic rotation' });
   assert.equal(await spin.getAttribute('aria-pressed'), 'true', 'Globe spins when motion is allowed');
   const before = (await viewOf(page)).longitude;
@@ -92,6 +91,8 @@ async function desktop(browser, base) {
   await page.getByRole('link', { name: 'Nigeria', exact: true }).first().click();
   await page.waitForURL(/#nigeria$/);
   assert.match(await visibleText(page), /Country · population rank 6/i);
+  const nigeriaCentre = places.countries.find(({ id }) => id === 'nigeria').centre;
+  await waitView(page, (v, [lambda, phi]) => Math.abs(v.lambda - lambda) < 0.001 && v.phi === phi, nigeriaCentre);
   await page.goBack();
   await page.waitForURL(/#lagos$/);
   assert.match(await visibleText(page), /Largest city of Nigeria/i);
@@ -289,10 +290,11 @@ async function keyboardAndList(browser, base) {
       )
         throw new Error(id + ' omits its Christian-only research scope');
     }
-    document.getElementById('close-briefing').click();
   }, profiles);
   const details = page.locator('article.profile').first().locator('details').first();
   assert(await details.count());
+  await page.locator('#close-briefing').click();
+  assert.equal(await page.locator('#profiles > *').count(), 0);
   assert.deepEqual(errors, []);
   await context.close();
 }
@@ -427,7 +429,7 @@ async function itemLinks(browser, base) {
   const errors = [];
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   const added = await open(context, base + '/prayer-globe/?mode=overview#abidjan', errors);
-  assert.equal(await added.locator('article.profile').count(), 160);
+  assert.equal(await added.locator('#profiles > *').count(), 1, 'A direct link mounts only its briefing');
   assert.match(await added.locator('#abidjan .profile-links').innerText(), /Flagged as a capital in UN city data/);
   assert.match(
     await added.locator('#abidjan').innerText(),
@@ -439,9 +441,15 @@ async function itemLinks(browser, base) {
   assert(await page.locator('#nigeria-society-1').isVisible());
   await page.locator('#nigeria .profile-links a').click();
   await page.waitForURL(/#lagos$/);
+  assert.equal(await page.locator('#profiles > *').count(), 1, 'Switching places replaces the briefing');
   await page.goBack();
   await page.waitForURL(/#nigeria-society-1$/);
   assert.match(await visibleText(page), /population rank 6/i, 'Back to an item link restores its briefing');
+  const measure = profiles.find(({ placeId }) => placeId === 'nigeria').measures[0];
+  const measureFragment = `country_context_lagos_${measure.id}`;
+  const linked = await open(context, `${base}/prayer-globe/#${measureFragment}`, errors);
+  assert.equal(await linked.locator('#profiles > *').count(), 1);
+  assert(await linked.locator(`#lagos .country-context-measures[open] [id="${measureFragment}"]`).isVisible());
   assert.deepEqual(errors, []);
   await context.close();
 }
