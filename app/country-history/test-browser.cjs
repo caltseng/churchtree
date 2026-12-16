@@ -183,16 +183,13 @@ browserTest(root, async ({ browser, base }) => {
           }),
           `Useful graph area is visible initially: ${country.id} ${viewport.width}x${viewport.height} ${JSON.stringify(await page.locator('#graph').boundingBox())}`,
         );
-        // Preserve the original Cambodia/Thailand lane-layout check without adding a new China layout gate.
-        if (!country.readingChapters) {
-          assert(
-            await page.locator('#graph .gt-labels .gt-lane-title').evaluateAll((labels) => {
-              const boxes = labels.map((label) => label.getBoundingClientRect()).sort((a, b) => a.left - b.left);
-              return boxes.length > 0 && boxes.every((box, index) => !index || box.left >= boxes[index - 1].right);
-            }),
-            'Lane headings do not overlap',
-          );
-        }
+        assert(
+          await page.locator('#graph .gt-labels .gt-lane-title').evaluateAll((labels) => {
+            const boxes = labels.map((label) => label.getBoundingClientRect()).sort((a, b) => a.left - b.left);
+            return boxes.length > 0 && boxes.every((box, index) => !index || box.left >= boxes[index - 1].right);
+          }),
+          'Lane headings do not overlap',
+        );
         if (fullFlow) {
           await page.getByRole('button', { name: 'Filters', exact: true }).click();
           await page.locator('#lane').selectOption(lane);
@@ -210,6 +207,16 @@ browserTest(root, async ({ browser, base }) => {
           await page.locator('#' + orientation).click();
           await page.locator(`#graph .graphiti-timeline[data-orientation="${orientation}"]`).waitFor();
           assert.equal(await page.locator('#visible-range').innerText(), period);
+          for (const selector of ['.gt-lane-title', '.gt-label']) {
+            assert(
+              await page.locator(`#graph .gt-labels ${selector}`).evaluateAll((labels) => {
+                return (
+                  labels.length > 0 && labels.every((label) => getComputedStyle(label).writingMode === 'horizontal-tb')
+                );
+              }),
+              `${country.id} ${viewport.width}x${viewport.height} ${orientation}: text reads left to right (${selector})`,
+            );
+          }
           if (orientation === 'horizontal') {
             assert(
               await page.locator('#graph .gt-axis .gt-date').evaluateAll((labels) => {
