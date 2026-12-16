@@ -21,7 +21,7 @@ new denomination. Detail views show dated cards and lifespan tracks. Vertical
 detail uses tradition tracks and a shared card column. In that layout, use
 **Traditions** to choose which tracks to show when more than one lane is in scope.
 The months view adds in-scope events with
-[plain-text source credit](../architecture/data-model.md#known-gap-event-citations-are-not-links).
+a [link to each event's first cited source](../architecture/data-model.md#event-citation-links).
 
 Narrow detail views default to vertical reading. **Filters → Vertical/Horizontal**
 changes the time direction without resetting the visible dates. An explicit

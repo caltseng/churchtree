@@ -57,9 +57,11 @@ the API-only HTTP probes used for Cloud Run, exercise no-JavaScript reader navig
 and verify the Globe's one-click Pages navigation and cross-origin data request.
 The deployment workflow also checks the published Globe route and tagged configuration.
 For an authorized published release, use
-`node app/scripts/smoke-go-site.cjs <revision-url> <api-release-id>` to rerun the
-network probes. They require direct responses on the Go URL, not redirects to
-the existing site.
+`node app/scripts/smoke-go-site.cjs <revision-url> <api-release-id> https://main-branch.com https://www.main-branch.com`
+to rerun the network probes for both production origins. They require direct
+responses on the Go URL, not redirects to the existing site. The Globe probe
+checks CORS and schema 2, and stops reading if the raw gzip GET body exceeds
+400,000 encoded bytes, regardless of `Content-Length`.
 
 ### Public route and resource inventory
 

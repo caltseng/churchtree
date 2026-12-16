@@ -148,13 +148,17 @@ test('published events keep their recorded years, use everyday names and credit 
   vm.runInNewContext(read('dist/data/data.js'), published);
   const { events } = published.window.CHURCHTREE_DATA.presentation;
   assert.equal(events.length, data.events.length, 'Every curated event is published');
-  for (const { id, label, year, source, nodeIds } of events) {
+  for (const { id, label, year, source, sources: published, nodeIds } of events) {
     const event = recorded.get(id);
     assert.equal(year, event.year, id);
     assert.ok(text(label) && !unexplainedInitialism.test(label), `Unclear event label: ${id}: ${label}`);
     assertSourced(event);
-    for (const citation of event.citations)
-      assert.ok(source.includes(sources.get(citations.get(citation).source_id).title), `Missing credit: ${id}`);
+    const expected = [
+      ...new Set(event.citations.map((citation) => sources.get(citations.get(citation).source_id))),
+    ].map(({ title, url }) => (url ? { title, url } : { title }));
+    assert.equal(JSON.stringify(published), JSON.stringify(expected), `Structured sources: ${id}`);
+    assert.match(published[0].url, /^https?:\/\//, `Linkable primary source: ${id}`);
+    for (const { title } of expected) assert.ok(source.includes(title), `Missing credit: ${id}`);
     for (const node of nodeIds) assert.ok(nodes.has(node), `Unknown event scope ${node} for ${id}`);
   }
 });

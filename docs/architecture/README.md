@@ -102,8 +102,8 @@ Phones read detail levels vertically by default; choosing **Horizontal** keeps
 that choice and scrolls a proportional time axis inside the plot. Below a
 four-year span the months level
 adds an **Events** lane of the curated, cited events in scope, with their
-original years and source credit in each event's details. That credit is plain
-text, not a link ([known gap](data-model.md#known-gap-event-citations-are-not-links)).
+original years and a link to their first cited source in each event's details
+([event citation links](data-model.md#event-citation-links)).
 A body with structural links in scope has a selected story of dated
 relationships to ancestors, descendants and contributors. Level changes
 preserve date anchors and focus, and use a crossfade in reduced motion.
@@ -115,7 +115,7 @@ moving the timeline.
 Choose **Explore relationships** for named, dated relationship cards.
 Choose **Graphiti 3D** under **Filters → Timeline renderer**,
 or open `?timeline=graphiti-3d`. The 3D assets load on opt-in from the
-[pinned Graphiti revision](https://github.com/caltseng/graphiti/tree/38acf6fac32c69d0837dfb1aa0ac2b8621262052).
+[pinned Graphiti revision](https://github.com/caltseng/graphiti/tree/a28b4b59bf99e8477868a7236254a64d78cad8b8).
 These views use the same timeline model and details. Camera movement changes
 the view, not dates or relationships. A blocked 3D asset, unavailable WebGL2
 or a lost context displays an error. Readers can retry 3D or explicitly choose
