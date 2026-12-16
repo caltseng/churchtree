@@ -30,8 +30,9 @@ uploads. Read the [production guide](word-made-fire-video-production.md) and
   file picker for the intended local file. Without an isolated browser, use the
   owner's signed-in desktop browser only with their approval; otherwise report
   the step as unsupported and ask the owner through the runtime's normal
-  question channel (Needs-you under Phalanx). A page-context attempt to fetch GCS video failed
-  under browser restrictions; do not bypass login, CORS or browser protections.
+  question channel (Needs-you under Phalanx). A page-context attempt to fetch
+  GCS video failed under browser restrictions; do not bypass login, CORS or
+  browser protections.
 - Never collect cookies, passwords or tokens, or use private endpoints. Do not
   persist browser/auth data, local paths, window/process IDs or coordinates in
   the repository.
@@ -64,9 +65,9 @@ browser typing or `execCommand`, even when the call appears successful.
 The verified recovery route was real input in the actual browser field: locate
 its live accessibility bounds, click natively, verify keyboard focus belongs to
 that field in the browser webview (not the agent runtime's own message input,
-such as the Copilot app composer), type, press
-**Tab** to trigger trusted blur, wait for updates, then click **Done**. Reopen or
-read the published caption to confirm persistence.
+such as the Copilot app composer), type, press **Tab** to trigger trusted blur,
+wait for updates, then click **Done**. Reopen or read the published caption to
+confirm persistence.
 
 Do not hardcode a window handle, PID or coordinate. Re-discover the live target
 for every interaction. Desktop input requires foreground focus and can disrupt
