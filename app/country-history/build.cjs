@@ -3,6 +3,7 @@ const fs = require('fs'),
 const dates = require('../shared/historical-dates.js');
 const { esc } = require('../shared/html-escape.js');
 const shell = require('../scripts/page-shell.cjs');
+const { graphitiDirectory } = require('../scripts/build-graphiti.cjs');
 const { loadCountry } = require('./validate.cjs');
 const validateReading = require('./validate-reading.cjs');
 module.exports = function buildCountryHistory(
@@ -174,6 +175,7 @@ ${relations
       canonical: `https://${domain}/${country.path}`,
     }),
     country: esc(country.title),
+    graphitiDirectory,
     description: esc(country.pageDescription),
     domain: esc(domain),
     path: esc(country.path),

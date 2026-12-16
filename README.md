@@ -115,9 +115,11 @@ content API from `.tmp/content/` on port 8080 by default. In another terminal,
 run `node app/scripts/test-server.cjs` and open **http://127.0.0.1:8000/**.
 This local-only helper serves `dist/` and forwards versioned API requests to Go.
 Automated browser tests start both on ephemeral loopback ports. Rebuild after
-editing source files. The build downloads pinned Graphiti modules for U.S.
-charts, country timelines, and Church History timelines and lineage. Church
-History still loads D3 from d3js.org for Compact lineage SVG interactions.
+editing source files. The build uses `tar` to unpack a vendored Graphiti runtime
+for the timelines, compact lineage, U.S. charts, and prayer globe without
+downloading anything. D3 still loads
+from d3js.org on Church History for its SVG interactions; the home page and readers
+do not need it.
 
 For the same checks used in GitHub Actions:
 

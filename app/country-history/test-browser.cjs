@@ -306,7 +306,7 @@ browserTest(root, async ({ browser, base }) => {
       await noJS.close();
       const offline = await browser.newPage();
       await offline.route(
-        ({ pathname }) => pathname.endsWith('/shared/graphiti/timeline-adapter.js'),
+        ({ pathname }) => /\/shared\/graphiti\/[^/]+\/timeline-adapter\.js$/.test(pathname),
         (route) => route.abort(),
       );
       if (country.readingChapters) {

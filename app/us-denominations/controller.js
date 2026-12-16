@@ -13,7 +13,6 @@
   const reset = document.getElementById('reset');
   const toggle = document.getElementById('list-toggle');
   const status = document.getElementById('route-status');
-  const scriptURL = document.currentScript.src;
   const pieRenderer = { adapter: 'affiliation-pie', stylesheet: 'pie-browser.css' };
   const barsRenderer = { adapter: 'affiliation-bars', stylesheet: 'bars-browser.css' };
   let pieControl;
@@ -21,10 +20,7 @@
   function mountChart(renderer, host, mount, message) {
     const pending = renders;
     host.setAttribute('aria-busy', 'true');
-    renderer.loading ||= window.loadGraphitiModule(
-      new URL(`../shared/graphiti/${renderer.adapter}.js`, scriptURL),
-      renderer.stylesheet,
-    );
+    renderer.loading ||= window.loadGraphitiModule(`${renderer.adapter}.js`, renderer.stylesheet);
     renderer.loading
       .then((module) => {
         if (pending === renders) mount(module);

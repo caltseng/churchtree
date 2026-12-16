@@ -6,10 +6,8 @@ description: Sync the Word Made Fire catalog with the authoritative Suno Bible p
 # Word Made Fire playlist refresh
 
 Use when the [Suno Bible playlist](https://suno.com/playlist/b184ad9d-0841-4a49-822f-9f94f06e2706)
-and the site differ. This captures the workflows that delivered PR #152
-(2026-12-04: additions only) and the 2026-12-05 sync (additions and a removal).
-Read [the catalog guide](../../../docs/word-made-fire-catalog.md) and `AGENTS.md`
-first; they remain authoritative. To write new songs, use the
+and the site differ. Read [the catalog guide](../../../docs/word-made-fire-catalog.md)
+and `AGENTS.md` first; they remain authoritative. To write new songs, use the
 [word-made-fire](../word-made-fire/SKILL.md) skill instead.
 
 Also use this skill when the owner says "update everything", "sync with Suno",
@@ -18,15 +16,8 @@ The [tracking matrix](../../../docs/word-made-fire-tracking.md) records each
 UUID across Suno, website song/audio, website video/poster, and Instagram.
 This is a manual request, not permission to create a recurring schedule.
 
-**New-recording default:** each newly discovered distinct UUID needs both its
-song and a finished **30-second music-and-animated-lyric preview on the website**.
-Prioritize fitting realistic scenic footage; if no good scenic fit is available,
-use real filmed fire with varied scenic settings and framing across recordings.
-Never reuse source footage across recordings; crops, trims, speeds and grades
-do not make a new source. Read the
-[standing production workflow](../../../docs/word-made-fire-video-production.md#new-playlist-recordings-standing-default)
-before starting. This is a manual refresh workflow, not scheduled or automatic
-discovery, and does not authorize future Instagram posts.
+For new recordings, follow the
+[standing production workflow](../../../docs/word-made-fire-video-production.md#new-playlist-recordings-standing-default).
 
 The playlist is authoritative: the site shows exactly its UUIDs. Never re-export,
 re-tag or re-upload existing songs, edit the pinned
@@ -66,8 +57,7 @@ repository. Only public playback copies belong in the bucket.
    is reached; cross-check the signed-out playlist page if the API changes.
 2. Compare UUIDs, not titles, with `songs` in `app/word-made-fire/data.cjs`.
    - New UUID: candidate addition. A replacement UUID is a new entry, not a rename.
-   - Catalog UUID missing from the playlist: **remove it** (owner decision,
-     2026-12-05; this reverses the earlier keep-absences rule). See
+   - Catalog UUID missing from the playlist: **remove it**. See
      [Removals](#removals). Only remove after reading every page to the reported
      total; a failed or partial listing is not evidence of absence.
    - Same title or passage under two UUIDs: report it; do not merge or drop either.
@@ -80,7 +70,7 @@ repository. Only public playback copies belong in the bucket.
    check time, total, unique UUIDs, and each captured page's count and SHA-256.
    Preserve raw captures outside Git. Keep every previously tracked UUID;
    never remove historical rows. New recordings stay `blocked` with concrete
-   dependencies until their reviewed song and finished preview can activate.
+   dependencies until the website addition is ready under the production workflow.
    Partial progress must not be reported as a completed synchronization.
 
 ## 2. Artwork
@@ -101,8 +91,7 @@ or overwrite another session's edits during reconciliation.
 
 Check the owner's existing normal browser profile through ordinary UI before
 asking them to export manually. A signed-out isolated browser canvas does not
-mean their normal Edge profile is signed out. The existing owner profile
-resolved the 2026-12-14 refresh without a new login: the exact song page exposed
+mean their normal Edge profile is signed out. On the exact song page, look for
 **Edit song details** and **More options → Download → MP3 → Unlock & Download**.
 Never read cookies, tokens, private authentication stores or hidden APIs.
 
@@ -131,7 +120,7 @@ Copy each export unchanged to `originals/<uuid>.mp3`, then build
   `TXXX:ALBUMARTIST`. Never transcode or overwrite a local file.
 
 First prove the method: re-tag an already-published original and require the
-result to equal its published delivery bytes exactly (it did for #152).
+result to equal its published delivery bytes exactly.
 
 Write `candidate-manifest.json` with each song's UUID, title, reference,
 expected duration, object name `songs/<uuid>/audio.mp3`, original and delivery
@@ -178,17 +167,9 @@ Retain the exact originals, candidates, before-manifest and receipts for rollbac
   `independentReview`) and update `publishedManifest` to the new generation,
   SHA-256, bytes and verification time.
 - Replace hard-coded song counts in docs with count-free wording.
-- For each new UUID, produce and review the finished 30-second preview under the
-  [production guide](../../../docs/word-made-fire-video-production.md), preserving
-  original-speed audio, verified lyrics/cues, exact source offset, numeric
-  references, branding and source/license/hash provenance. Use unique footage,
-  scenic-first with real-fire fallback; vary fire settings and wide, medium and
-  close framing across recordings. Host immutable checksum-pinned MP4/poster
-  pairs and add their reviewed `app/word-made-fire/videos.json` entries under the
+- Add the reviewed `app/word-made-fire/videos.json` entries under the
   [video contract](../../../docs/word-made-fire-catalog.md#optional-videos).
-  Preserve unrelated approved video entries and existing audio. An audio-only
-  addition or draft video is incomplete; report input, rights, review or hosting
-  blockers rather than activating placeholders.
+  Preserve unrelated approved video entries and existing audio.
 
 ### Removals
 
@@ -208,12 +189,11 @@ For each catalog UUID absent from the playlist:
 - Remove its active `videos.json` entry too; retain its full immutable
   audio/video/poster URLs and audio generation in the tracking row's `retained`.
   Mark the row `retired`, retaining prior Reel identities and media digests.
-  Never delete cloud media. **Keep matching Instagram Reels online as historical
-  posts**, for this and future playlist removals (owner decision, 2026-12-14).
-  Do not ask for social deletion each refresh. Hand off exact UUID/permalink
-  mappings as retained history; preserve prior verified deletions as facts.
-  In particular preserve the original space/victory Death Swallowed Up Reel
-  unless the owner explicitly changes that protection.
+  Never delete cloud media or social posts during a refresh. **Keep matching
+  Instagram Reels online as historical posts**; do not ask for deletion approval
+  during routine refreshes. Hand off exact UUID/permalink mappings and preserve
+  prior verified deletions as facts. See the [owner decisions](../../../docs/decisions.md#word-made-fire)
+  for recording-specific protection.
 
 ### Cross-platform receipts and matrix
 
@@ -261,11 +241,10 @@ Run `npm run ci` and `npm run test:fire-real-media` (live GCS playback). Confirm
 URL and no card for a removed UUID. Then follow `AGENTS.md`: commit only source
 inputs and open a PR to `main` listing added and removed UUIDs, the unchanged
 count, retained bucket objects, new previews, media proof and checks. Complete
-the production guide's encoded-media, listening, timing, phone-readability and
-player checks for each new preview. Obtain any
-required independent final-head approval and merge only with green CI. After
+the production workflow's media acceptance checks. Obtain any required
+independent final-head approval and merge only with green CI. After
 merge, confirm the deployed page lists exactly the playlist's songs and each
-new UUID's Watch control plays its matching finished 30-second preview.
+new UUID's Watch control plays its reviewed preview.
 
 ## Pitfalls
 

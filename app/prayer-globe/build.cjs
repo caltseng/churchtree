@@ -1,7 +1,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const shell = require('../scripts/page-shell.cjs');
-const { globeDirectory } = require('../scripts/build-graphiti.cjs');
+const { graphitiDirectory } = require('../scripts/build-graphiti.cjs');
 const { featureCentre } = require('./boundaries.cjs');
 const { loadData, validate } = require('./data.cjs');
 const { renderPage } = require('./render.js');
@@ -31,5 +31,5 @@ fs.writeFileSync(
   path.join(contentDir, 'prayer-globe.json'),
   JSON.stringify({ schemaVersion: 2, places, features, batches }),
 );
-fs.writeFileSync(path.join(__dirname, 'index.html'), renderPage(shell, `../${globeDirectory}/adapter.js`));
+fs.writeFileSync(path.join(__dirname, 'index.html'), renderPage(shell, `../${graphitiDirectory}/adapter.js`));
 console.log(`Built prayer globe: ${data.places.countries.length} country and city pairs.`);

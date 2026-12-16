@@ -333,13 +333,10 @@
     return control;
   }
 
-  const scriptURL = document.currentScript.src;
   let loading;
   let loadedLayout;
   function loadLayout() {
-    loading ||= window
-      .loadGraphitiModule(new URL('./graphiti/lineage.js', scriptURL))
-      .then((module) => (loadedLayout = module.layoutLineage));
+    loading ||= window.loadGraphitiModule('lineage.js').then((module) => (loadedLayout = module.layoutLineage));
     return loading;
   }
   window.renderCompactLineage = function (options) {

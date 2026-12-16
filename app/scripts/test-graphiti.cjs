@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const fs = require('node:fs');
 const browserTest = require('./browser-test.cjs');
+const { graphitiAsset } = browserTest;
 
 const root = path.resolve(__dirname, '../../dist');
 const output = path.resolve(__dirname, '../../.tmp/browser-check');
@@ -441,10 +442,7 @@ async function testGraphiti({ browser, base }) {
   await desktop.close();
 
   const unavailable = await browser.newPage();
-  await unavailable.route(
-    ({ pathname }) => pathname.endsWith('/shared/graphiti/timeline-adapter.js'),
-    (route) => route.abort(),
-  );
+  await unavailable.route(graphitiAsset('timeline-adapter.js'), (route) => route.abort());
   await unavailable.goto(url);
   await unavailable.getByRole('alert').filter({ hasText: 'The timeline could not load' }).waitFor();
   assert.equal(await unavailable.locator('#graph svg, #graph .graphiti-timeline').count(), 0);
@@ -462,11 +460,7 @@ async function testGraphiti({ browser, base }) {
           return type === 'webgl2' ? null : getContext.call(this, type, ...args);
         };
       });
-    } else
-      await page.route(
-        ({ pathname }) => pathname.endsWith('/shared/graphiti/timeline-3d.js'),
-        (route) => route.abort(),
-      );
+    } else await page.route(graphitiAsset('timeline-3d.js'), (route) => route.abort());
     await page.goto(url3D);
     await page.getByRole('alert').filter({ hasText: 'Graphiti 3D could not load or render' }).waitFor();
     assert(!(await page.locator('#graph').isVisible()));
@@ -827,7 +821,7 @@ async function testGraphiti({ browser, base }) {
     await page.close();
   }
   const missingModule = await browser.newPage();
-  await missingModule.route('**/shared/graphiti/affiliation-pie.js', (request) => request.abort());
+  await missingModule.route(graphitiAsset('affiliation-pie.js'), (request) => request.abort());
   await missingModule.goto(`${base}/us-denominations/?group=invalid`, { waitUntil: 'domcontentloaded' });
   await missingModule.getByRole('alert').filter({ hasText: 'The affiliation chart could not load' }).waitFor();
   assert.equal(await missingModule.locator('#interactive-view svg, #interactive-view .graphiti-pie').count(), 0);
@@ -843,7 +837,7 @@ async function testGraphiti({ browser, base }) {
   const delayed = await browser.newPage();
   let releaseStyles;
   const styleRequest = new Promise((resolve) => {
-    delayed.route('**/shared/graphiti/pie-browser.css', (route) => {
+    delayed.route(graphitiAsset('pie-browser.css'), (route) => {
       releaseStyles = () => route.continue();
       resolve();
     });

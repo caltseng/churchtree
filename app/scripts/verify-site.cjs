@@ -2,6 +2,7 @@ const fs = require('fs'),
   path = require('path'),
   assert = require('node:assert/strict');
 const root = process.argv[2] ? path.resolve(process.argv[2]) : path.resolve(__dirname, '../../dist');
+const { graphitiDirectory } = require('./build-graphiti.cjs');
 function files(folder) {
   return fs.readdirSync(folder).flatMap((name) => {
     const file = path.join(folder, name);
@@ -45,5 +46,11 @@ assert(
   'Development files must not be published',
 );
 assert.equal(fs.readFileSync(path.join(root, 'CNAME'), 'utf8').trim(), 'main-branch.com');
+const graphiti = path.join(root, graphitiDirectory);
+assert.deepEqual(
+  fs.readdirSync(path.dirname(graphiti)),
+  [path.basename(graphiti)],
+  'Graphiti assets must share one revision directory',
+);
 if (errors.length) throw new Error(errors.join('\n'));
 console.log('Published asset references and artifact boundaries pass.');

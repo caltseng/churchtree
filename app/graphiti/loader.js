@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  const here = new URL(document.currentScript.src);
   function loadStyles(url) {
     return new Promise((resolve, reject) => {
       const stylesheet = document.createElement('link');
@@ -15,7 +16,9 @@
     });
   }
 
-  window.loadGraphitiModule = async function (url, stylesheet) {
+  window.loadGraphitiModule = async function (name, stylesheet) {
+    const url = new URL(name, here);
+    url.search = here.search;
     const module = await import(url);
     if (stylesheet) await loadStyles(new URL(stylesheet, url));
     return module;

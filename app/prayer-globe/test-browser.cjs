@@ -4,7 +4,7 @@ const path = require('node:path');
 const { setTimeout: delay } = require('node:timers/promises');
 const { pathToFileURL } = require('node:url');
 const browserTest = require('../scripts/browser-test.cjs');
-const { globeDirectory } = require('../scripts/build-graphiti.cjs');
+const { graphitiDirectory } = require('../scripts/build-graphiti.cjs');
 const { DEVOTIONAL } = require('./data.cjs');
 const { features } = require('./world-110m.json');
 
@@ -485,7 +485,7 @@ async function dataSource(browser, base) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   let releaseModule;
   const ready = new Promise((resolve) => (releaseModule = resolve));
-  await context.route(`**/${globeDirectory}/globe-browser.js`, async (route) => {
+  await context.route(`**/${graphitiDirectory}/globe-browser.js`, async (route) => {
     await Promise.all([delay(6000), ready]);
     await route.continue();
   });
@@ -538,7 +538,7 @@ async function rendererFailure(browser, base, mobile) {
   });
   if (mobile) {
     await context.route(
-      ({ pathname }) => pathname.endsWith(`/${globeDirectory}/adapter.js`),
+      ({ pathname }) => pathname.endsWith(`/${graphitiDirectory}/adapter.js`),
       (route) =>
         route.fulfill({
           contentType: 'text/javascript',
@@ -546,7 +546,7 @@ async function rendererFailure(browser, base, mobile) {
         }),
     );
   } else {
-    await context.route(`**/${globeDirectory}/globe-browser.js`, (route) => route.abort());
+    await context.route(`**/${graphitiDirectory}/globe-browser.js`, (route) => route.abort());
   }
   const page = await context.newPage();
   const errors = [];
@@ -597,7 +597,7 @@ async function home(browser, base) {
 }
 
 async function geometrySweep() {
-  const asset = (name) => pathToFileURL(path.join(root, globeDirectory, name)).href;
+  const asset = (name) => pathToFileURL(path.join(root, graphitiDirectory, name)).href;
   const { globeFeatures } = await import(asset('adapter.js'));
   const { globeAreaContains, projectGlobePolygon } = await import(asset('globe.js'));
   const areas = globeFeatures(features, []);

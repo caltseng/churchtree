@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const fs = require('node:fs');
 const browserTest = require('./browser-test.cjs');
+const { graphitiAsset } = browserTest;
 
 const root = path.resolve(__dirname, '../../dist');
 const output = path.resolve(__dirname, '../../.tmp/browser-check');
@@ -104,8 +105,8 @@ browserTest(root, async ({ browser, base }) => {
   }
 
   const unavailable = await browser.newPage();
-  await unavailable.route('**/shared/graphiti/lineage.js', (route) => route.abort());
-  await unavailable.route('**/shared/graphiti/affiliation-bars.js', (route) => route.abort());
+  await unavailable.route(graphitiAsset('lineage.js'), (route) => route.abort());
+  await unavailable.route(graphitiAsset('affiliation-bars.js'), (route) => route.abort());
   await unavailable.goto(`${base}/church-history/`);
   await unavailable.locator('#graph .graphiti-timeline').waitFor();
   await filters(unavailable);
