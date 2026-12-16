@@ -16,7 +16,7 @@ the song and a **finished 30-second music-and-animated-lyric preview**. Prioriti
 realistic scenic footage that fits the recording and passage. If no good scenic
 fit is available, use real filmed fire, varying scenic settings and wide,
 medium and close framing across recordings. Never reuse source footage across
-recordings, including footage already in the catalog: different crops, trims,
+recordings, including when replacing existing previews: different crops, trims,
 speeds or grades of the same source do not make it new footage.
 
 Use the sample-first process below to develop the preview, not as the final
@@ -39,12 +39,9 @@ previews or the recording-specific fire decisions below.
 
 - Start small and iterate before making a full-song video. Use portrait **9:16**
   for Shorts/Reels.
-- Use an active background. For new recordings, follow the scenic-first default
-  above. The existing website/local replacement direction is
-  real filmed fire in varied scenic settings, mixing wide, medium and close
-  framing; the owner rejected the abstract and food treatments. Do not reuse
-  footage across recordings: another crop, trim, grade or playback speed of the
-  same source does not make it distinct. These decisions supersede the earlier
+- Use an active background. For the website/local replacements below, the owner
+  chose real filmed fire over abstract and food treatments, with varied scenery
+  and framing. This decision supersedes the earlier
   preference against generic fire for the nine recordings listed below.
   Expressive typography and animation should support the lyrics rather than
   leave a static, unchanging font.
