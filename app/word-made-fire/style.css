@@ -192,7 +192,7 @@ button, summary { cursor: pointer; }
   #video-description { line-height: 1.2; --video-lines: 1; }
   #video-reference { font-size: 14px; margin-bottom: 2px; }
   .video-carousel { grid-template-columns: minmax(0, 1fr) var(--video-width) minmax(0, 1fr); column-gap: 70px; }
-  .video-footer { width: 200px; }
+  .video-footer { width: 280px; }
   .video-transport { gap: 0; }
   .video-neighbor-art { margin-bottom: 8px; }
   .video-adjacent-title, .video-adjacent-style { width: calc(100% + 40px); margin-left: -20px; font-size: .75rem; }
