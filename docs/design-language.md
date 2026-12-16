@@ -44,4 +44,6 @@ tokens. Dark mode is an explicit choice, not an automatic system preference.
 
 The Church History calendar groups zoom and mobile date navigation with the
 date range above the plot, clear of the presentation switch and scrollbars.
+In narrow scrollports, the dates wrap below the presentation switch and the
+explorer wordmark can wrap without reducing the buttons' touch targets.
 Compact lineage keeps its own zoom strip, and 3D uses its native camera zoom.

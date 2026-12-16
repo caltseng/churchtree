@@ -422,7 +422,54 @@ async function assertPhoneDetails(page, size, searchToggle) {
   await page.screenshot({ path: path.join(output, `mobile-graph-${size.width}x${size.height}.png`) });
 }
 
-browserTest(root, async ({ browser, server }) => {
+async function assertNarrowScrollbarLayout(browser, base) {
+  const page = await browser.newPage({ viewport: { width: 320, height: 256 }, hasTouch: true });
+  try {
+    await page.goto(`${base}/church-history/`);
+    await timelineIdle(page);
+    const { pageGutter, graphGutter, brandFits, clipped } = await page.evaluate(() => {
+      const graph = document.querySelector('#graph');
+      const brand = document.querySelector('.explorer-header .main-branch-brand');
+      const search = document.querySelector('#mobile-search-toggle');
+      const buttons = document.querySelectorAll(
+        '.explorer-actions button, .explorer-header .site-menu-trigger, .calendar-toolbar .graph-tools button',
+      );
+      return {
+        pageGutter: innerWidth - document.documentElement.clientWidth,
+        graphGutter: graph.offsetWidth - graph.clientWidth,
+        brandFits:
+          brand.scrollWidth <= brand.clientWidth &&
+          brand.getBoundingClientRect().right <= search.getBoundingClientRect().left,
+        clipped: [...buttons]
+          .filter((button) => {
+            const { left, right, top, bottom, width, height } = button.getBoundingClientRect();
+            const x = left + width / 2;
+            const y = top + height / 2;
+            const edges = [
+              [left + 1, y],
+              [right - 1, y],
+              [x, top + 1],
+              [x, bottom - 1],
+            ];
+            return (
+              width < 44 || height < 44 || edges.some(([x, y]) => !button.contains(document.elementFromPoint(x, y)))
+            );
+          })
+          .map((button) => button.getAttribute('aria-label')),
+      };
+    });
+    assert(pageGutter > 0 && graphGutter > 0, 'The narrow short window reserves native scrollbar space');
+    assert(brandFits, 'The full wordmark fits without overlapping Search');
+    assert.deepEqual(clipped, [], 'Header, zoom and pan buttons have fully visible 44px targets');
+    await assertCalendarToolbar(page);
+    await page.screenshot({ path: path.join(output, 'mobile-native-scrollbars-320x256.png') });
+  } finally {
+    await page.close();
+  }
+}
+
+async function testMobile({ browser, server, base }) {
+  await assertNarrowScrollbarLayout(browser, base);
   const context = await browser.newContext({ isMobile: true, hasTouch: true, deviceScaleFactor: 1 });
   for (const size of [
     { width: 390, height: 844 },
@@ -470,6 +517,11 @@ browserTest(root, async ({ browser, server }) => {
     console.log(`Mobile ${size.width}×${size.height}: passed`);
   }
   await context.close();
+}
+
+browserTest(root, testMobile, {
+  ignoreDefaultArgs: ['--hide-scrollbars'],
+  args: ['--disable-features=OverlayScrollbar,FluentOverlayScrollbar'],
 }).catch((error) => {
   console.error(error);
   process.exitCode = 1;

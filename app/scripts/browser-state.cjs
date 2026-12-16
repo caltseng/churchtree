@@ -29,18 +29,22 @@ async function openCatalogue(page) {
 const domainSpan = ([start, end]) => end - start;
 
 async function assertCalendarToolbar(page) {
-  const { graph, stage, plot, range, toggle, buttons, lanePickerVisible } = await page
+  const { graph, stage, plot, range, dateText, toggle, buttons, lanePickerVisible } = await page
     .locator('.graph-stage')
     .evaluate((element) => {
       const box = (el) => el.getBoundingClientRect().toJSON();
       const graph = element.querySelector('#graph');
       const client = box(graph);
       client.right = client.left + graph.clientWidth;
+      const range = element.querySelector('.gt-range');
+      const text = document.createRange();
+      text.selectNodeContents(range);
       return {
         graph: client,
         stage: box(element),
         plot: box(element.querySelector('.gt-frame')),
-        range: box(element.querySelector('.gt-range')),
+        range: box(range),
+        dateText: box(text),
         toggle: box(element.querySelector('.gt-presentation-switch')),
         buttons: [...element.querySelectorAll('.graph-tools button')].filter((el) => el.offsetHeight).map(box),
         lanePickerVisible: !element.querySelector('.gt-lane-picker').hidden,
@@ -60,7 +64,10 @@ async function assertCalendarToolbar(page) {
   assert(range.bottom > buttons[0].top && range.top < buttons[0].bottom, 'Dates share the control row');
   if (!lanePickerVisible) {
     assert(Math.abs(buttons[0].top - toggle.top) <= 1, 'Controls share the presentation row');
-    assert(toggle.right <= range.left, 'Controls leave the presentation switch clear');
+    assert(
+      toggle.right <= dateText.left || toggle.bottom <= dateText.top,
+      'Dates fit beside or just below the presentation switch',
+    );
   }
 }
 

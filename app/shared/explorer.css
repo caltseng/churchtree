@@ -191,8 +191,8 @@ main {
   margin: 0 0 .35rem;
   padding-inline-start: calc(44px + .5rem);
 }
-.graphiti-host .calendar-toolbar .gt-range { margin: 0; }
-.graphiti-host .calendar-toolbar .graph-tools { flex: none; }
+.graphiti-host .calendar-toolbar .gt-range { margin: 0; overflow-wrap: anywhere; }
+.graphiti-host .calendar-toolbar .graph-tools { flex: none; align-self: flex-start; }
 .graphiti-host .calendar-toolbar .graph-tools button {
   min-width: 44px; min-height: 44px; padding: 0;
   color: var(--ct-text); background: var(--ct-surface); border-color: var(--ct-border-control);
@@ -430,6 +430,7 @@ aside p,aside li {
   background: var(--ct-surface); border-bottom: 1px solid var(--ct-border);
 }
 .explorer-header h1 { display: flex; margin: 0; }
+.explorer-header h1 .main-branch-brand { flex-shrink: 1; }
 .explorer-actions, .graph-tools { display: flex; align-items: center; gap: 5px; }
 .explorer-actions button, .explorer-header .site-menu-trigger, #mobile-close-search {
   display: grid; place-items: center; width: 44px; min-height: 44px; padding: 0;
@@ -498,10 +499,15 @@ body.timeline-layout main { flex: 1; height: auto; grid-template-rows: minmax(0,
 @media (max-width: 360px) {
   .explorer-header { gap: 4px; padding-inline: 6px; }
   .explorer-actions { gap: 3px; }
-  .explorer-header h1 .main-branch-brand { font-size: 15px; gap: 3px; white-space: nowrap; }
+  .explorer-header h1 .main-branch-brand { font-size: 15px; gap: 3px; }
   .explorer-header .main-branch-symbol { width: 22px; flex-basis: 22px; }
   .graphiti-host .calendar-toolbar { padding-inline-start: 48px; }
   .calendar-toolbar :is(.graph-tools, .graph-tools .zoom:not([hidden]), #mobile-pan:not([hidden])) { gap: 3px; }
+}
+@container (max-width: 285px) {
+  .graphiti-host .calendar-toolbar { padding-inline-start: 0; }
+  .graphiti-host .gt-lane-picker[hidden] + .calendar-toolbar .gt-range { padding-block-start: calc(44px + .25rem); }
+  .graphiti-host .calendar-toolbar .graph-tools { margin-inline-start: auto; }
 }
 
 .lineage-lane { fill: var(--ct-text-secondary); font: 12px system-ui, sans-serif; }
