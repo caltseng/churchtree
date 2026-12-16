@@ -297,7 +297,7 @@ jobs:
             test "$(curl -sS -o "$RUNNER_TEMP/backend-config.js" -w '%{http_code}' "$pages/$config")" = 200 &&
             grep -Fq "release: \"$CONTENT_RELEASE\"" "$RUNNER_TEMP/backend-config.js" &&
             grep -Fq "https://$TAG---main-branch-production-am5wudfpdq-ue.a.run.app" "$RUNNER_TEMP/backend-config.js" &&
-            globe_adapter="$(grep -oE '\.\./shared/graphiti/prayer-globe/[a-f0-9]{40}/adapter\.js\?v=[a-f0-9]{64}' "$RUNNER_TEMP/globe.html" | cut -c4-)" &&
+            globe_adapter="$(grep -oE '\.\./shared/graphiti/[a-f0-9]{40}/adapter\.js\?v=[a-f0-9]{64}' "$RUNNER_TEMP/globe.html" | cut -c4-)" &&
             curl --fail --silent --show-error "$pages/$globe_adapter" -o "$RUNNER_TEMP/globe-adapter.js" &&
             grep -Fq 'export function createGraphitiGlobe' "$RUNNER_TEMP/globe-adapter.js" &&
             curl --fail --silent --show-error "$pages/${globe_adapter%/*}/globe-browser.js" -o "$RUNNER_TEMP/graphiti-globe-browser.js" &&
@@ -306,22 +306,28 @@ jobs:
             grep -Fq 'export function projectGlobePolygon' "$RUNNER_TEMP/graphiti-globe.js"
           }
           verify_graphiti() {
+            local graphiti_dir="${globe_adapter%/*}"
             curl --fail --silent --show-error "$pages/church-history/" -o "$RUNNER_TEMP/church-history.html" &&
             grep -Fq 'id="timeline-status"' "$RUNNER_TEMP/church-history.html" &&
             grep -Fq '<option value="graphiti-3d">Graphiti 3D</option>' "$RUNNER_TEMP/church-history.html" &&
             grep -Fq 'shared/timeline-renderer.js' "$RUNNER_TEMP/church-history.html" &&
+            grep -Fq "$graphiti_dir/loader.js?v=" "$RUNNER_TEMP/church-history.html" &&
             curl --fail --silent --show-error "$pages/china-history/" -o "$RUNNER_TEMP/china-history.html" &&
             grep -Fq 'shared/timeline-renderer.js' "$RUNNER_TEMP/china-history.html" &&
-            curl --fail --silent --show-error "$pages/shared/graphiti/timeline-adapter.js" -o "$RUNNER_TEMP/graphiti.js" &&
+            grep -Fq "$graphiti_dir/loader.js?v=" "$RUNNER_TEMP/china-history.html" &&
+            curl --fail --silent --show-error "$pages/us-denominations/" -o "$RUNNER_TEMP/us-denominations.html" &&
+            grep -Fq "$graphiti_dir/loader.js?v=" "$RUNNER_TEMP/us-denominations.html" &&
+            curl --fail --silent --show-error "$pages/$graphiti_dir/loader.js" -o /dev/null &&
+            curl --fail --silent --show-error "$pages/$graphiti_dir/timeline-adapter.js" -o "$RUNNER_TEMP/graphiti.js" &&
             grep -Fq 'export function renderGraphiti' "$RUNNER_TEMP/graphiti.js" &&
-            curl --fail --silent --show-error "$pages/shared/graphiti/timeline-calendar.js" -o "$RUNNER_TEMP/calendar.js" &&
+            curl --fail --silent --show-error "$pages/$graphiti_dir/timeline-calendar.js" -o "$RUNNER_TEMP/calendar.js" &&
             grep -Fq 'export function calendarTicks' "$RUNNER_TEMP/calendar.js" &&
-            curl --fail --silent --show-error "$pages/shared/graphiti/timeline-3d.js" -o "$RUNNER_TEMP/graphiti-3d.js" &&
+            curl --fail --silent --show-error "$pages/$graphiti_dir/timeline-3d.js" -o "$RUNNER_TEMP/graphiti-3d.js" &&
             grep -Fq 'export function mountTimeline3D' "$RUNNER_TEMP/graphiti-3d.js" &&
-            curl --fail --silent --show-error "$pages/shared/graphiti/timeline-browser.css" -o /dev/null &&
-            curl --fail --silent --show-error "$pages/shared/graphiti/affiliation-pie.js" -o "$RUNNER_TEMP/pie.js" &&
+            curl --fail --silent --show-error "$pages/$graphiti_dir/timeline-browser.css" -o /dev/null &&
+            curl --fail --silent --show-error "$pages/$graphiti_dir/affiliation-pie.js" -o "$RUNNER_TEMP/pie.js" &&
             grep -Fq 'export function renderAffiliationPie' "$RUNNER_TEMP/pie.js" &&
-            curl --fail --silent --show-error "$pages/shared/graphiti/pie-browser.css" -o /dev/null
+            curl --fail --silent --show-error "$pages/$graphiti_dir/pie-browser.css" -o /dev/null
           }
           for attempt in {1..12}; do
             if verify_globe && verify_graphiti; then break; fi

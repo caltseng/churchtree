@@ -5,25 +5,12 @@ lyrics and style prompts, use the [Word Made Fire skill](../.agents/skills/word-
 To sync with the Suno Bible playlist (add new recordings, remove absent ones),
 follow the [playlist refresh skill](../.agents/skills/word-made-fire-playlist-refresh/SKILL.md).
 For music and lyric videos, follow the
-[video production guide](word-made-fire-video-production.md).
+[video production guide](word-made-fire-video-production.md), including the
+[standing workflow for new recordings](word-made-fire-video-production.md#new-playlist-recordings-standing-default).
 The [tracking matrix](word-made-fire-tracking.md) distinguishes playlist
 membership, website availability, finished previews, verified Instagram
 publication and retired history by recording UUID. It also names incomplete
 dependencies; an available video is not proof of a published Reel.
-
-## New playlist recordings: song and preview
-
-Every new distinct UUID discovered during a manual playlist refresh defaults to
-adding both the song and a finished **30-second music-and-animated-lyric preview**
-to the website. Prioritize fitting realistic scenic footage; use real filmed
-fire if no good scenic fit is available, with varied scenic settings and framing
-across recordings. Never reuse source footage across recordings, even with a
-different crop, trim, speed or grade. Follow the
-[standing production workflow](word-made-fire-video-production.md#new-playlist-recordings-standing-default)
-and [video delivery contract](#optional-videos), preserving original-speed audio,
-UUID identity, timing, branding, provenance and existing publication safeguards.
-Report blockers instead of treating an audio-only addition as complete.
-This default adds neither automatic discovery nor future Instagram publishing.
 
 ## Add or correct a song
 
@@ -31,9 +18,8 @@ This default adds neither automatic discovery nor future Instagram publishing.
    [Bible playlist](https://suno.com/playlist/b184ad9d-0841-4a49-822f-9f94f06e2706).
    Record the exact Suno UUID, title and public style labels. A replacement UUID
    is a different entry, not a rename. The playlist is authoritative: a catalog
-   UUID absent from a complete playlist listing is removed (owner decision,
-   2026-12-05), with its bucket objects retained for rollback. Syncs are run
-   manually, not automatically.
+   UUID absent from a complete playlist listing is removed, with its bucket
+   objects retained for rollback. Syncs are run manually, not automatically.
 2. Set `references` and `styles` only from confirmed evidence; use empty arrays
    for unknown values. A reference has the full canonical `book` name, a positive
    `chapter` and inclusive positive verse `start`/`end` (both `null` for a whole
@@ -101,8 +87,7 @@ Audio remains the default. `app/word-made-fire/videos.json` is a separate
 editorial list: do not add rough studies, placeholder cloud URLs or
 unapproved media. Each entry adds one secondary Watch control to its song.
 Songs without an entry keep their existing audio-only controls.
-The schema remains optional; the new-recording workflow above expects a finished
-preview without changing existing audio-first playback or unrelated entries.
+Adding a video does not change existing audio-first playback or unrelated entries.
 
 The Ember Room video dialog browses available videos in catalog order, wrapping
 at either end. Smaller Previous/Next poster cards flank the centered current

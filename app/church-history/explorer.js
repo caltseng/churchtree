@@ -5,8 +5,8 @@
     $ = (id) => document.getElementById(id);
   try {
     const { release } = window.ContentClient.getConfig();
-    if (!data?.presentation || !window.d3 || release !== data.release)
-      throw new Error('Unable to load graph data or D3. Check your connection and rebuild data/data.js.');
+    if (!data?.presentation || release !== data.release)
+      throw new Error('Unable to load graph data. Check your connection and rebuild data/data.js.');
   } catch (error) {
     $('graph').textContent = error.message;
     return;
@@ -759,6 +759,14 @@
       presentation: { isActive, label },
       onNode: openLineageEntry,
       onConnection: showConnection,
+      onRetry: () => {
+        // A failed module import can remain cached until the document reloads.
+        history.replaceState(
+          { ...history.state, lineageRetry: { level, family, selected, focused: Boolean(focus), lastTimeline } },
+          '',
+        );
+        location.reload();
+      },
       onLayout: ({ edges: shown }) => {
         if (level === 0) $('count').textContent = `${entries.length} branches · ${shown.length} connections`;
       },
@@ -887,6 +895,13 @@
   splitter.setAttribute('aria-valuenow', Math.round($('details').getBoundingClientRect().width));
   splitter.setAttribute('aria-valuemin', '300');
   splitter.setAttribute('aria-valuemax', Math.round(innerWidth * 0.55));
+  if (history.state?.lineageRetry) {
+    const { lineageRetry, ...state } = history.state;
+    history.replaceState(state, '');
+    ({ level, family, selected, lastTimeline } = lineageRetry);
+    focus = lineageRetry.focused && nodes.has(selected) ? ancestors(selected) : null;
+    layout = 'lineage';
+  }
   render();
   new ResizeObserver(() => {
     const size = graphSize();

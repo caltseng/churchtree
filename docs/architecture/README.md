@@ -33,14 +33,16 @@ publication allowlist is in [public-site boundary](../public-site-boundary.md).
 
 ### Graphiti rendering
 
-Every build compiles allowlisted Graphiti modules from the exact commits pinned
-in `app/scripts/build-graphiti.cjs`, which needs Node.js 24. Lineage and bars
-are pinned separately so their adoption does not upgrade the existing timeline
-or pie modules. Only
-same-origin browser assets and the upstream MIT license and notices are published
-under `shared/graphiti/`. No upstream demo, test data, runtime service, or
-dependency is shipped. To reproduce, run `npm run build`, `npm run build:server`
-and `node app/scripts/test-graphiti.cjs` with Playwright.
+The build unpacks the vendored Graphiti browser runtime in `app/graphiti/`.
+`app/scripts/build-graphiti.cjs` pins one revision for every surface and publishes
+the runtime, site adapters, upstream MIT license and notices under
+`shared/graphiti/<revision>/`. Builds need no Graphiti downloads or compilation.
+To update the archive, check out the intended Graphiti commit and run its
+TypeScript compiler (`tsc -p tsconfig.json`, using the version in Graphiti's
+manifest). Pack `dist/*.js`, `src/*-browser.css`, `LICENSE` and
+`THIRD_PARTY_NOTICES.md` at the root of `app/graphiti/graphiti-<revision>.tgz`.
+Replace the previous archive and update the pin together, then rebuild and run
+the Graphiti, U.S. denominations and Prayer Globe browser suites.
 
 U.S. affiliation pies use Graphiti in both classification lenses
 (`app/us-denominations/graphiti-pie.mjs`). National denominators, rounded
@@ -68,9 +70,10 @@ and evidence/drill-down callbacks. Run
 `node app/scripts/test-graphiti-comparisons.cjs` for desktop, phone and short
 landscape checks and screenshots under `.tmp/browser-check/`.
 
-Timelines, compact lineage and U.S. charts use `app/shared/graphiti-loader.js`
-to load each Graphiti module and its required stylesheet. A load or render
-failure displays an error with **Retry** instead of switching renderers.
+Timelines, compact lineage and U.S. charts use `app/graphiti/loader.js`
+to load each Graphiti module and its required stylesheet within four seconds.
+A load or render failure displays an error with **Retry** instead of switching
+renderers. Compact lineage retries in the same scope.
 
 Church History and the China, Cambodia and Thailand timelines use the shared
 Graphiti adapter `app/shared/graphiti-timeline.mjs`, loaded by
@@ -123,7 +126,7 @@ parameters and fragment.
 | Church History compact lineage, ancestry and major-branch overview | Graphiti lineage layout, host SVG interactions | None |
 | U.S. attendance and demographic comparisons | Graphiti bars | Values and sources remain in HTML tables |
 | Global-church chooser and historical size-evidence tables | Native HTML/SVG outlines and tables | Navigation and tabular evidence, not graph renderers |
-| Prayer Globe | Graphiti canvas, projection and hit testing, with ChurchTree's toolbar | Separately pinned Pages assets; [search and briefings still work without the globe](../prayer-globe.md#when-the-globe-is-unavailable) |
+| Prayer Globe | Graphiti canvas, projection and hit testing, with ChurchTree's toolbar | [Search and briefings still work without the globe](../prayer-globe.md#when-the-globe-is-unavailable) |
 
 Page-specific builders, validators and tests live in their page's source folder
 under `app/`; site-wide tooling lives in `app/scripts/`. Static sources are

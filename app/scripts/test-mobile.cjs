@@ -208,13 +208,17 @@ browserTest(root, async ({ browser, server }) => {
     await timelineIdle(page);
     if (size.width === 390) {
       const client = await context.newCDPSession(page);
+      async function startGesture(points) {
+        for (let count = 1; count <= points.length; count++)
+          await client.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: points.slice(0, count) });
+      }
       async function gesture(points, endPoints) {
-        await client.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: points });
+        await startGesture(points);
         for (let i = 1; i <= 12; i++) {
           await client.send('Input.dispatchTouchEvent', {
             type: 'touchMove',
             touchPoints: points.map((p, j) => ({
-              id: j,
+              id: p.id,
               x: p.x + ((endPoints[j].x - p.x) * i) / 12,
               y: p.y + ((endPoints[j].y - p.y) * i) / 12,
             })),
@@ -235,19 +239,31 @@ browserTest(root, async ({ browser, server }) => {
           await page.locator('#branch').selectOption(branch);
           await page.getByRole('button', { name: orientation, exact: true }).tap();
           await closeFilters();
-          await page.locator('#graph').scrollIntoViewIfNeeded();
+          const viewport = page.locator('#graph .gt-viewport');
+          await viewport.scrollIntoViewIfNeeded();
           await timelineIdle(page);
-          const box = await page.locator('#graph .gt-viewport').boundingBox(),
-            x = box.x + box.width * 0.58,
-            y = box.y + Math.min(box.height * 0.6, 180);
-          const a = [
-              { id: 0, x: x - 25, y: y - 25 },
-              { id: 1, x: x + 25, y: y + 25 },
-            ],
-            b = [
-              { id: 0, x: x - 55, y: y - 55 },
-              { id: 1, x: x + 55, y: y + 55 },
-            ];
+          const { x, y } = await viewport.evaluate((plot) => {
+            const { left, right, top, bottom } = plot.getBoundingClientRect();
+            return {
+              x: Math.round((Math.max(0, left) + Math.min(innerWidth, right)) / 2),
+              y: Math.round((Math.max(0, top) + Math.min(innerHeight, bottom)) / 2),
+            };
+          });
+          const point = (delta, id = 0) => ({
+            id,
+            x: x + (orientation === 'Horizontal' ? delta : 0),
+            y: y + (orientation === 'Vertical' ? delta : 0),
+          });
+          const a = [point(-25), point(25, 1)];
+          const b = [point(-55), point(55, 1)];
+          const surface = viewport.locator('.gt-surface');
+          assert(
+            await surface.evaluate(
+              (element, points) => points.every(({ x, y }) => element.contains(document.elementFromPoint(x, y))),
+              [...a, ...b],
+            ),
+            `${orientation} ${branch || 'all branches'} pinch starts and ends inside the gesture surface`,
+          );
           const initial = await domain();
           const scale = await page.evaluate(() => visualViewport.scale);
           await gesture(a, b);
@@ -259,7 +275,7 @@ browserTest(root, async ({ browser, server }) => {
             'Pinch inside timeline must not zoom webpage',
           );
           // Removing one finger rebases at the remaining contact; cancellation clears it.
-          await client.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: b });
+          await startGesture(b);
           await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [b[0]] });
           assert(
             Math.abs(domainSpan(await domain()) - domainSpan(zoomed)) < 0.001,
@@ -275,7 +291,7 @@ browserTest(root, async ({ browser, server }) => {
           await page.getByRole('button', { name: 'Zoom in', exact: true }).tap();
           await timelineIdle(page);
           const beforePan = await domain();
-          await gesture([{ id: 0, x, y }], [{ id: 0, x: x - 65, y: y - 65 }]);
+          await gesture([point(0)], [point(-65)]);
           const panned = await domain();
           assert(
             Math.max(...panned.map((v, i) => Math.abs(v - beforePan[i]))) > 0.1,

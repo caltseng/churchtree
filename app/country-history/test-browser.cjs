@@ -2,6 +2,7 @@ const assert = require('node:assert/strict'),
   fs = require('node:fs'),
   path = require('node:path');
 const browserTest = require('../scripts/browser-test.cjs');
+const { graphitiAsset } = browserTest;
 const { resizeGraph, openCatalogue, timelineNode } = require('../scripts/browser-state.cjs');
 const { createHash } = require('node:crypto');
 const { countryHistories } = require('../../site.config.json');
@@ -305,10 +306,7 @@ browserTest(root, async ({ browser, base }) => {
       assert(!(await noJS.locator('#timeline-panel').isVisible()));
       await noJS.close();
       const offline = await browser.newPage();
-      await offline.route(
-        ({ pathname }) => pathname.endsWith('/shared/graphiti/timeline-adapter.js'),
-        (route) => route.abort(),
-      );
+      await offline.route(graphitiAsset('timeline-adapter.js'), (route) => route.abort());
       if (country.readingChapters) {
         const feature = data.events.find((event) => event.id === reading.chapters[0].feature);
         await offline.goto(`${url}?view=era#${feature.id}`);

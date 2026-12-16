@@ -2,8 +2,13 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const path = require('node:path');
 const { spawn } = require('node:child_process');
 const createServer = require('./test-server.cjs');
+const { graphitiDirectory } = require('./build-graphiti.cjs');
 
 const repo = path.resolve(__dirname, '../..');
+const graphitiAsset =
+  (name) =>
+  ({ pathname }) =>
+    pathname.endsWith(`/${graphitiDirectory}/${name}`);
 
 module.exports = async function browserTest(
   root,
@@ -81,3 +86,4 @@ module.exports = async function browserTest(
     }
   }
 };
+module.exports.graphitiAsset = graphitiAsset;

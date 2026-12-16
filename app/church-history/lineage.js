@@ -333,13 +333,33 @@
     return control;
   }
 
-  const scriptURL = document.currentScript.src;
   let loading;
   let loadedLayout;
+  function loadD3() {
+    if (window.d3) return;
+    return new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'https://d3js.org/d3.v7.min.js';
+      const fail = () => {
+        clearTimeout(timeout);
+        script.remove();
+        reject(new Error('D3 did not load for Compact lineage.'));
+      };
+      const timeout = setTimeout(fail, 4000);
+      script.onerror = fail;
+      script.onload = () => {
+        if (!window.d3) return fail();
+        clearTimeout(timeout);
+        resolve();
+      };
+      document.head.append(script);
+    });
+  }
   function loadLayout() {
-    loading ||= window
-      .loadGraphitiModule(new URL('./graphiti/lineage.js', scriptURL))
-      .then((module) => (loadedLayout = module.layoutLineage));
+    loading ||= (async () => {
+      const [module] = await Promise.all([window.loadGraphitiModule('lineage.js'), loadD3()]);
+      return (loadedLayout = module.layoutLineage);
+    })();
     return loading;
   }
   window.renderCompactLineage = function (options) {
@@ -350,7 +370,12 @@
     const unavailable = (error) => {
       if (!destroyed) {
         container.removeAttribute('aria-busy');
-        window.showGraphitiError(container, 'The lineage could not load or render. Search remains available.', error);
+        window.showGraphitiError(
+          container,
+          'The lineage could not load or render. Search remains available.',
+          error,
+          options.onRetry,
+        );
       }
     };
     if (loadedLayout) {

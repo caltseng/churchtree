@@ -8,7 +8,7 @@ Route: `/prayer-globe/`. An interactive globe with 160 sourced briefings: the
 - **Christian prayer**: the same shared material plus spiritual statistics, church
   conditions and editorial prayer focuses. No written prayers or Bible verses.
 
-The Pages build pins [Graphiti](https://github.com/caltseng/graphiti/tree/b5a6d0db01ef2724174ed31f39199b9ba2c8732f)
+The Pages build uses the [shared, pinned Graphiti runtime](architecture/README.md#graphiti-rendering)
 for the orthographic canvas, gestures, picking and camera movement. ChurchTree
 still owns the toolbar, color palette, search, URLs and briefings. Graphiti caps
 zoom at 4× and disables automatic rotation when the device requests reduced

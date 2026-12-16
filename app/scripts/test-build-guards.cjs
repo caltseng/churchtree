@@ -7,6 +7,7 @@ const root = path.resolve(__dirname, '../..'),
   fixtures = path.join(root, '.tmp', 'build-guard-checks');
 const htmlEscape = require('../shared/html-escape.js');
 const { asset } = require('./page-shell.cjs');
+const { graphitiDirectory } = require('./build-graphiti.cjs');
 const { createHash } = require('node:crypto');
 const fireData = require('../word-made-fire/data.cjs');
 const buildFire = require('../word-made-fire/build.cjs');
@@ -86,7 +87,8 @@ assert.notEqual(bad.status, 0);
 assert.match(bad.stderr, /Dangling edge/);
 assert.match(bad.stderr, /Unresolved citation/);
 const site = path.join(fixtures, 'site');
-fs.mkdirSync(site);
+const graphiti = path.join(site, graphitiDirectory);
+fs.mkdirSync(graphiti, { recursive: true });
 fs.writeFileSync(path.join(site, 'CNAME'), 'main-branch.com\n');
 fs.writeFileSync(path.join(site, 'index.html'), '<link rel="stylesheet" href="missing.css">');
 const missing = run('verify-site.cjs', site);
@@ -94,6 +96,12 @@ assert.notEqual(missing.status, 0);
 assert.match(missing.stderr, /missing missing.css/);
 fs.writeFileSync(path.join(site, 'missing.css'), '');
 assert.equal(run('verify-site.cjs', site).status, 0);
+const oldGraphitiAsset = path.join(path.dirname(graphiti), 'timeline-adapter.js');
+fs.writeFileSync(oldGraphitiAsset, '');
+const mixedGraphiti = run('verify-site.cjs', site);
+assert.notEqual(mixedGraphiti.status, 0);
+assert.match(mixedGraphiti.stderr, /Graphiti assets must share one revision directory/);
+fs.unlinkSync(oldGraphitiAsset);
 fs.mkdirSync(path.join(site, 'app'));
 const exposed = run('verify-site.cjs', site);
 assert.notEqual(exposed.status, 0);
@@ -158,7 +166,7 @@ fs.writeFileSync(path.join(fixtureRuntime, 'index.html'), runtimeHTML);
 fs.writeFileSync(path.join(fixtureRuntime, 'site.css'), '');
 for (const name of ['content-release.cjs', 'validate-data.cjs'])
   fs.copyFileSync(path.join(__dirname, name), path.join(fixtureScripts, name));
-// The fixture build stays offline; test-graphiti covers the pinned Graphiti download.
+// This fixture exercises the public-file guard, not Graphiti publication.
 fs.writeFileSync(path.join(fixtureScripts, 'build-graphiti.cjs'), 'module.exports = async () => {};');
 fs.mkdirSync(path.join(fixtures, 'app/shared'), { recursive: true });
 fs.copyFileSync(

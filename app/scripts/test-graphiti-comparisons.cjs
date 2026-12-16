@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const fs = require('node:fs');
 const browserTest = require('./browser-test.cjs');
+const { graphitiAsset } = browserTest;
 
 const root = path.resolve(__dirname, '../../dist');
 const output = path.resolve(__dirname, '../../.tmp/browser-check');
@@ -103,22 +104,43 @@ browserTest(root, async ({ browser, base }) => {
     await page.close();
   }
 
-  const unavailable = await browser.newPage();
-  await unavailable.route('**/shared/graphiti/lineage.js', (route) => route.abort());
-  await unavailable.route('**/shared/graphiti/affiliation-bars.js', (route) => route.abort());
-  await unavailable.goto(`${base}/church-history/`);
-  await unavailable.locator('#graph .graphiti-timeline').waitFor();
-  await filters(unavailable);
-  await unavailable.selectOption('#layout', 'lineage');
-  await unavailable.getByRole('alert').filter({ hasText: 'The lineage could not load or render' }).waitFor();
-  assert.equal(await unavailable.locator('#graph svg').count(), 0);
-  assert(await unavailable.getByRole('button', { name: 'Retry', exact: true }).isVisible());
-  await unavailable.goto(`${base}/us-denominations/?view=attendance`);
-  await unavailable.getByRole('alert').filter({ hasText: 'The comparison chart could not load or render' }).waitFor();
-  assert.equal(await unavailable.locator('#interactive-view .graphiti-bars, #interactive-view .bar-track').count(), 0);
-  assert(await unavailable.locator('#interactive-view tbody tr').first().isVisible());
-  assert(await unavailable.getByRole('button', { name: 'Retry', exact: true }).isVisible());
-  await unavailable.close();
+  for (const [asset, label] of [
+    ['https://d3js.org/**', 'D3'],
+    [graphitiAsset('lineage.js'), 'Graphiti lineage module'],
+  ]) {
+    const unavailable = await browser.newPage();
+    await unavailable.route(asset, (route) => route.abort());
+    await unavailable.goto(`${base}/church-history/`);
+    await unavailable.locator('#graph .graphiti-timeline').waitFor();
+    await unavailable.getByRole('button', { name: 'Search church history' }).click();
+    await unavailable.locator('#search').fill('PCA');
+    await unavailable.getByRole('button', { name: /^PCA ·/ }).waitFor();
+    await filters(unavailable);
+    await unavailable.selectOption('#branch', 'Presbyterian');
+    await unavailable.selectOption('#layout', 'lineage');
+    await unavailable.getByRole('alert').filter({ hasText: 'The lineage could not load or render' }).waitFor();
+    assert.equal(await unavailable.locator('#graph svg').count(), 0);
+    await unavailable.unroute(asset);
+    await unavailable.getByRole('button', { name: 'Retry', exact: true }).click();
+    await unavailable.locator('#graph [data-renderer="graphiti-lineage"]').waitFor();
+    assert.equal(await unavailable.locator('#layout').inputValue(), 'lineage', `${label}: Retry keeps lineage`);
+    assert.equal(await unavailable.locator('#branch').inputValue(), 'Presbyterian', `${label}: Retry keeps scope`);
+    await unavailable.close();
+  }
+
+  for (const asset of ['affiliation-bars.js', 'loader.js']) {
+    const unavailable = await browser.newPage();
+    await unavailable.route(graphitiAsset(asset), (route) => route.abort());
+    await unavailable.goto(`${base}/us-denominations/?view=attendance`);
+    await unavailable.getByRole('alert').filter({ hasText: 'The comparison chart could not load or render' }).waitFor();
+    assert.equal(
+      await unavailable.locator('#interactive-view .graphiti-bars, #interactive-view .bar-track').count(),
+      0,
+    );
+    assert(await unavailable.locator('#interactive-view tbody tr').first().isVisible());
+    assert(await unavailable.getByRole('button', { name: 'Retry', exact: true }).isVisible());
+    await unavailable.close();
+  }
 
   const unplotted = await browser.newPage();
   await unplotted.route('**/us-denominations/public-data.js*', (route) =>
