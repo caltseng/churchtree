@@ -42,8 +42,9 @@ async function run() {
       page.on('request', recordAPI);
       for (const [url, target, selector] of [
         ['/wcf/?chapter=2#chapter-2', '/wcf/2.html#chapter-2', '#chapter-2'],
-        ['/wsc/?question=3#q-3', '/wsc/3.html#q-3', '#q-3'],
-        ['/wlc/?question=4#q-4', '/wlc/4.html#q-4', '#q-4'],
+        ['/wsc/?question=3#q-3', '/wsc/#q-3', '#q-3'],
+        ['/wlc/?question=14#q-14', '/wlc/11.html#q-14', '#q-14'],
+        ['/wlc/4.html#q-4', '/wlc/#q-4', '#q-4'],
       ]) {
         await page.goto(siteOrigin + url);
         await page.locator(selector).waitFor();

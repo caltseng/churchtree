@@ -20,11 +20,18 @@ async function run() {
         fs.readFileSync(path.join(repo, 'history/westminster', route, 'questions.json'), 'utf8'),
       );
       const count = source.length;
+      const start = (number) => Math.floor((number - 1) / 10) * 10 + 1;
       for (const { number, question, answer } of source) {
-        const html = fs.readFileSync(path.join(root, route, number === 1 ? 'index.html' : `${number}.html`), 'utf8');
-        assert(html.includes(`<h2><a href="#q-${number}">Q. ${number}.</a> ${esc(question)}</h2>`));
+        const file = (n) => path.join(root, route, n === 1 ? 'index.html' : `${n}.html`);
+        const html = fs.readFileSync(file(start(number)), 'utf8');
+        assert(html.includes(`<h3><a href="#q-${number}">Q. ${number}.</a> ${esc(question)}</h3>`));
         assert(html.includes(`<p class="reading-prose"><b>A.</b> ${esc(answer)}</p>`));
-        assert.equal((html.match(/<article /g) || []).length, 1);
+        assert.equal((html.match(/<article /g) || []).length, Math.min(10, count - start(number) + 1));
+        if (number !== start(number)) {
+          const stub = fs.readFileSync(file(number), 'utf8');
+          const target = `${start(number) === 1 ? './' : `${start(number)}.html`}#q-${number}`;
+          assert(stub.includes(`<meta http-equiv="refresh" content="0; url=${target}">`));
+        }
       }
       await page.goto(base + '/');
       await page.locator('.home-fallback a[href="westminster-standards/"]').click();
@@ -35,21 +42,25 @@ async function run() {
       const actual = await page.locator('article').evaluateAll((articles) =>
         articles.map((article) => ({
           id: article.id,
-          question: article.querySelector('h2').textContent,
+          question: article.querySelector('h3').textContent,
           answer: article.querySelector('p').textContent,
-          permalink: article.querySelector('h2 a').getAttribute('href'),
+          permalink: article.querySelector('h3 a').getAttribute('href'),
         })),
       );
       assert.deepEqual(
         actual,
-        source.slice(0, 1).map(({ question, answer }, index) => ({
+        source.slice(0, 10).map(({ question, answer }, index) => ({
           id: 'q-' + (index + 1),
           question: 'Q. ' + (index + 1) + '. ' + question,
           answer: 'A. ' + answer,
           permalink: '#q-' + (index + 1),
         })),
       );
-      assert.equal(await page.locator('section#reading article').count(), 1);
+      assert.deepEqual(await page.locator('#reading h2').allTextContents(), [
+        'Introduction',
+        'What man is to believe concerning God',
+      ]);
+      assert.equal(await page.locator('.question-index [aria-current="page"]').textContent(), '1–10');
       assert(await page.locator('.main-branch-symbol').evaluate((img) => img.complete && img.naturalWidth > 0));
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       const browse = page.locator('summary', { hasText: 'Browse question ranges' });
@@ -59,13 +70,24 @@ async function run() {
       await browse.press('Enter');
       assert(await rangeLink.isVisible());
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      await page.getByRole('link', { name: 'Questions 11–20 →' }).click();
+      assert.equal(page.url(), base + '/' + route + '/11.html#q-11');
+      assert.equal(await page.locator('section#reading article').count(), 10);
+      await browse.press('Enter');
+      await page.getByRole('link', { name: 'What duty God requires of man', exact: true }).click();
+      const duty = route === 'wsc' ? 39 : 91;
+      assert.equal(page.url(), base + '/' + route + '/' + start(duty) + '.html#q-' + duty);
+      assert.equal(await page.locator('#duty + article').getAttribute('id'), 'q-' + duty);
+      await browse.press('Enter');
       await rangeLink.click();
       assert.equal(new URL(page.url()).hash, '#q-1');
+      const last = start(count);
       await page.goto(base + '/' + route + '/' + count + '.html#q-' + count);
+      await page.waitForURL(base + '/' + route + '/' + last + '.html#q-' + count);
       await page.reload();
       assert.equal(await page.locator(':target').getAttribute('id'), 'q-' + count);
       await page.waitForFunction(() => {
-        const heading = document.querySelector(':target h2');
+        const heading = document.querySelector(':target h3');
         if (!heading) return false;
         const { top, bottom } = heading.getBoundingClientRect();
         return bottom > 0 && top < innerHeight;
@@ -82,6 +104,7 @@ async function run() {
 
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(base + '/wlc/109.html#q-109');
+    await page.waitForURL(base + '/wlc/101.html#q-109');
     assert(await page.locator('#q-109').isVisible());
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 
@@ -96,7 +119,7 @@ async function run() {
       assert(ranges.y + ranges.height - form.y <= 100, `Collapsed navigation exceeds 100px at ${width}px`);
       await jump.fill('42');
       await jump.press('Enter');
-      await jumpPage.waitForURL('**/wsc/42.html#q-42');
+      await jumpPage.waitForURL('**/wsc/41.html#q-42');
       assert.equal(await jumpPage.locator(':target').getAttribute('id'), 'q-42');
     }
   });

@@ -3,8 +3,11 @@
   const form = document.querySelector('[data-reader-jump]');
   const input = form.elements[0];
   const valid = (number) => /^[1-9]\d*$/.test(number) && Number(number) <= Number(form.dataset.count);
-  const url = (number, hash = '') =>
-    `${number === '1' ? './' : `${number}.html`}${hash || `#${form.dataset.anchor}${number}`}`;
+  const size = Number(form.dataset.pageSize) || 1;
+  const url = (number, hash = '') => {
+    const start = Math.floor((number - 1) / size) * size + 1;
+    return `${start === 1 ? './' : `${start}.html`}${hash || `#${form.dataset.anchor}${number}`}`;
+  };
   const values = new URLSearchParams(location.search).getAll(input.name);
   if (values.length) {
     if (values.length === 1 && valid(values[0])) {

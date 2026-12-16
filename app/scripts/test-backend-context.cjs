@@ -202,8 +202,13 @@ test('only API inputs are packaged and Pages pins their matching release', () =>
   }
   for (const [route, count] of Object.entries({ wcf: 33, wsc: 107, wlc: 196 })) {
     for (let number = 1; number <= count; number++) {
+      const file = route === 'wcf' || number % 10 === 1 ? number : 'redirect';
       const html = read(path.join(site, route, number === 1 ? 'index.html' : `${number}.html`));
-      assert.match(html, new RegExp(`id="${route === 'wcf' ? 'chapter' : 'q'}-${number}"`));
+      if (file === 'redirect') {
+        assert.match(html, new RegExp(`url=(\\./|\\d+\\.html)#q-${number}"`));
+      } else {
+        assert.match(html, new RegExp(`id="${route === 'wcf' ? 'chapter' : 'q'}-${number}"`));
+      }
       assert.doesNotMatch(html, /\.run\.app|backend-config\.js|content-client\.js/);
     }
   }
@@ -225,9 +230,9 @@ test('Go is API-only and ordinary Pages documents navigate without JavaScript', 
       await page.getByRole('heading', { level: 1 }).waitFor();
       for (const route of ['wsc', 'wlc']) {
         await page.goto(`${base}/${route}/`);
-        await page.getByRole('link', { name: 'Next question' }).click();
-        assert.equal(page.url(), `${base}/${route}/2.html#q-2`);
-        await page.locator('#q-2').waitFor();
+        await page.getByRole('link', { name: 'Questions 11–20 →' }).click();
+        assert.equal(page.url(), `${base}/${route}/11.html#q-11`);
+        await page.locator('#q-11').waitFor();
       }
       await page.goto(`${base}/church-history/`);
       const notice = page.locator('noscript p');
