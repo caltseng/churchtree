@@ -14,9 +14,7 @@ const root = process.env.CHURCHTREE_TEST_ROOT
   : path.join(repo, 'dist');
 const shots = path.join(repo, '.tmp/browser-check');
 fs.mkdirSync(shots, { recursive: true });
-const { places, batches } = JSON.parse(
-  fs.readFileSync(path.join(repo, '.tmp/content/prayer-globe.json'), 'utf8'),
-);
+const { places, batches } = JSON.parse(fs.readFileSync(path.join(repo, '.tmp/content/prayer-globe.json'), 'utf8'));
 const profiles = batches.flatMap((batch) => batch.profiles);
 
 const viewOf = (page) => page.evaluate(() => window.prayerGlobeView.getView());
