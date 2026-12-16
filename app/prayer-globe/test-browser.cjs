@@ -426,10 +426,18 @@ async function itemLinks(browser, base) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   const added = await open(context, base + '/prayer-globe/?mode=overview#abidjan', errors);
   assert.equal(await added.locator('#profiles > *').count(), 1, 'A direct link mounts only its briefing');
-  assert.match(await added.locator('#abidjan .profile-links').innerText(), /Flagged as a capital in UN city data/);
-  assert.match(
-    await added.locator('#abidjan').innerText(),
-    /lists Yamoussoukro as the capital|Yamoussoukro is the national capital/,
+  const city = places.cities.find(({ id }) => id === 'abidjan');
+  const country = places.countries.find(({ id }) => id === city.countryId);
+  const countryLink = added.locator('#abidjan .profile-links').getByRole('link', { name: country.name, exact: true });
+  assert.equal(await countryLink.getAttribute('href'), `#${country.id}`);
+  assert.equal(
+    await countryLink.evaluate((link) => Boolean(link.nextSibling?.textContent.trim())),
+    city.capital,
+    'The city link shows the UN capital note when it is flagged',
+  );
+  assert.equal(
+    await added.locator('#abidjan-context-summary').textContent(),
+    profiles.find(({ placeId }) => placeId === city.id).context.summary,
   );
   await added.close();
   const page = await open(context, base + '/prayer-globe/#nigeria-society-1', errors);

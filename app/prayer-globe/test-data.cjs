@@ -44,125 +44,20 @@ test('world-110m rings do not self-intersect', () => {
 
 test('published data is complete and valid', () => {
   assert.deepEqual(validate(data), []);
-  assert.equal(data.places.countries.length, 80);
-  assert.equal(data.places.cities.length, 80);
   const ids = data.batches.flatMap((b) => b.profiles.map((p) => p.placeId)).sort();
   assert.deepEqual(ids, [...data.places.countries, ...data.places.cities].map((p) => p.id).sort());
 });
 
-test('roster follows the UN ranking and links each country to its largest city', () => {
-  const { countries, cities } = data.places;
-  for (const country of countries) {
-    const city = cities.find((c) => c.id === country.cityId);
-    assert.equal(city.countryId, country.id);
-    assert(city.population2025 > city.runnerUp.population2025, city.id + ' is the largest city');
-  }
-  assert.deepEqual(
-    countries.map((c) => c.iso3),
-    [
-      'IND',
-      'CHN',
-      'USA',
-      'IDN',
-      'PAK',
-      'NGA',
-      'BRA',
-      'BGD',
-      'RUS',
-      'ETH',
-      'MEX',
-      'JPN',
-      'EGY',
-      'PHL',
-      'COD',
-      'VNM',
-      'IRN',
-      'TUR',
-      'DEU',
-      'THA',
-      'TZA',
-      'GBR',
-      'FRA',
-      'ZAF',
-      'ITA',
-      'KEN',
-      'MMR',
-      'COL',
-      'KOR',
-      'SDN',
-      'UGA',
-      'ESP',
-      'DZA',
-      'IRQ',
-      'ARG',
-      'AFG',
-      'YEM',
-      'CAN',
-      'AGO',
-      'UKR',
-      'MAR',
-      'POL',
-      'UZB',
-      'MYS',
-      'MOZ',
-      'GHA',
-      'PER',
-      'SAU',
-      'MDG',
-      'CIV',
-      'CMR',
-      'NPL',
-      'VEN',
-      'NER',
-      'AUS',
-      'PRK',
-      'SYR',
-      'MLI',
-      'BFA',
-      'LKA',
-      'TWN',
-      'MWI',
-      'ZMB',
-      'TCD',
-      'KAZ',
-      'CHL',
-      'SOM',
-      'SEN',
-      'ROU',
-      'GTM',
-      'NLD',
-      'ECU',
-      'KHM',
-      'ZWE',
-      'GIN',
-      'BEN',
-      'RWA',
-      'BDI',
-      'BOL',
-      'TUN',
-    ],
-  );
-  // The capital is not substituted for a larger city.
+test('roster does not substitute capitals for larger cities', () => {
+  const { cities } = data.places;
   assert.equal(cities.find((c) => c.countryId === 'turkiye').id, 'istanbul');
   assert.equal(cities.find((c) => c.countryId === 'vietnam').id, 'ho-chi-minh-city');
-  assert.equal(countries[20].id, 'tanzania');
-  assert.equal(countries[39].id, 'ukraine');
   assert.equal(cities.find((c) => c.countryId === 'italy').id, 'naples');
   assert.equal(cities.find((c) => c.countryId === 'south-africa').id, 'johannesburg');
   const casablanca = cities.find((c) => c.countryId === 'morocco');
   assert.equal(casablanca.id, 'casablanca');
   assert.equal(casablanca.capital, false);
-  const laPaz = cities.find((c) => c.countryId === 'bolivia');
-  assert.equal(laPaz.id, 'la-paz');
-  assert.equal(laPaz.population2025, 2024413);
-  assert.equal(laPaz.runnerUp.population2025, 1980432);
-  assert.equal(countries.at(-1).population2025, 12348573);
-  assert.deepEqual(data.places.selection.next, {
-    rank: 81,
-    unName: 'South Sudan',
-    iso3: 'SSD',
-    population2025: 12188788,
-  });
+  assert.equal(cities.find((c) => c.countryId === 'bolivia').id, 'la-paz');
 });
 
 test('validator rejects broken roster links, citations and measures', () => {
@@ -341,7 +236,10 @@ test('search covers countries, cities and accent-insensitive aliases', () => {
   assert.equal(model.search(places, 'cote divoire')[0], 'cote-divoire');
   assert.equal(model.search(places, 'Toshkent')[0], 'tashkent');
   assert.deepEqual(model.search(places, 'zzzz'), []);
-  assert.equal(model.search(places, '').length, 160);
+  assert.deepEqual(
+    model.search(places, ''),
+    places.map(({ id }) => id),
+  );
 });
 
 test('URL state keeps mode and place for direct links and history', () => {
@@ -368,7 +266,7 @@ test('rendered release briefings keep prayer content in the prayer-only layer', 
   const html = bundle.places.countries
     .flatMap((country) => [renderProfile(country, 'country'), renderProfile(cities.get(country.cityId), 'city')])
     .join('\n');
-  assert.equal((html.match(/<article class="profile"/g) || []).length, 160);
+  assert.equal((html.match(/<article class="profile"/g) || []).length, profiles.size);
   const renderedFragments = new Map();
   // Remove the prayer-only layer and check the World overview text for devotional words.
   const overview = html

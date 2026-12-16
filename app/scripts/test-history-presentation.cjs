@@ -102,24 +102,18 @@ test('the published timeline overlay qualifies original records without changing
   const released = JSON.parse(read('.tmp/content/release.json'));
   assert.equal(graph.release, released.release);
   const liveEdges = index(graph.edges);
-  for (const [id, qualifier] of [
-    ['methodist-movement-to-holiness-movement-1850', { approximate: true }],
-    ['holiness-movement-to-pentecostalism-1900', { approximate: true }],
-    ['disciples-to-independent-1926', { endYear: 1971 }],
-    ['ag-to-foursquare-1923', { dateBasis: 'target-start', unverified: true }],
-    ['nbcusa-to-cogic-1896', { unverified: true }],
-    ['alc-to-elca-1987', { year: 1988 }],
-    ['pentecostalism-to-cogic-1897', { year: 1907 }],
-  ]) {
+  const liveRelationships = graph.presentation.relationships;
+  assert.deepEqual(Object.keys(liveRelationships).sort(), Object.keys(relationships).sort());
+  for (const [id, qualifier] of Object.entries(relationships)) {
     const edge = liveEdges.get(id);
-    assert.equal(edge.year, edges.get(id).year, id);
-    assert.equal(edge.from_id, edges.get(id).from_id, id);
-    assert.equal(edge.to_id, edges.get(id).to_id, id);
-    for (const [key, value] of Object.entries(qualifier))
-      assert.equal(key === 'year' ? edge[key] : graph.presentation.relationships[id][key], value, `${id}: ${key}`);
-    assert.equal(graph.presentation.relationships[id].phrase, relationships[id].phrase);
-    assert.ok(released.edges[id].record.citations.length);
-    assert.ok(!Object.hasOwn(edge, 'citations'));
+    const original = edges.get(id);
+    assert.equal(edge.year, original.year, id);
+    assert.equal(edge.from_id, original.from_id, id);
+    assert.equal(edge.to_id, original.to_id, id);
+    const expected = original.confidence === 'low' ? { ...qualifier, unverified: true } : qualifier;
+    assert.deepEqual({ ...liveRelationships[id] }, expected, id);
+    assert.ok(released.edges[id].record.citations.length, id);
+    assert.ok(!Object.hasOwn(edge, 'citations'), id);
   }
 });
 

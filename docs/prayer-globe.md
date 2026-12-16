@@ -98,9 +98,12 @@ store persons. Display File 21's capital flag as a source classification, not a
 statement of legal capital status. For example, the workbook flags Abidjan,
 while [Côte d’Ivoire lists Yamoussoukro as its capital](https://diplomatie.gouv.ci/informations-utiles/presentation-de-la-c%C3%B4te-d-ivoire).
 File 21 coordinates are population-weighted centroids (columns
-`J` and `K`). Record the 81st country or area and each city's runner-up to make
-the cutoff and city selection checkable. To refresh, download both files from
-<https://population.un.org/wup/downloads>, re-rank, and update `app/prayer-globe/places.json`.
+`J` and `K`). Record the first country or area outside the roster and each
+city's runner-up to make the cutoff and city selection checkable. To refresh,
+download both files from <https://population.un.org/wup/downloads>, re-rank,
+and update `app/prayer-globe/places.json`. If the roster grows, add the new
+briefings and update the cutoff and published counts; tests read the roster
+from the data.
 
 ## Data model
 
