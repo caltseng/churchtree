@@ -178,7 +178,7 @@ for (const entry of [...(config.publicFiles || []), ...countryFiles]) {
 }
 const versionedCSS = new Set();
 for (const file of files(output).filter((file) => file.endsWith('.css'))) versionCSS(file);
-const deploy = process.env.CHURCHTREE_DEPLOY === 'true';
+const deploy = process.argv.includes('--deploy') || process.env.CHURCHTREE_DEPLOY === 'true';
 // Preserve existing bookmarks, including chapter and section fragments.
 fs.mkdirSync(path.join(output, 'westminster'), { recursive: true });
 fs.writeFileSync(
