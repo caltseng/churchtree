@@ -15,7 +15,9 @@ async function openFilters(page) {
 }
 async function setView(page, value) {
   await openFilters(page);
-  await page.locator('#layout').selectOption(value === 'lineage' ? 'lineage' : 'timeline');
+  const layout = page.locator('#layout');
+  const option = value === 'lineage' ? 'lineage' : 'timeline';
+  if ((await layout.inputValue()) !== option) await layout.selectOption(option);
   if (value === 'lineage') await page.locator('#graph svg[data-renderer]').waitFor();
   if (value !== 'lineage') {
     await page.getByRole('button', { name: value === 'horizontal' ? 'Horizontal' : 'Vertical', exact: true }).click();

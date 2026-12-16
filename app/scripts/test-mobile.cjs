@@ -299,7 +299,8 @@ browserTest(root, async ({ browser, server }) => {
       async function setGestureLayout(orientation, branch) {
         // A tap immediately after a gesture can be consumed to stop native scrolling.
         if ((await filters.getAttribute('aria-expanded')) === 'false') await filters.press('Enter');
-        await page.locator('#branch').selectOption(branch);
+        const branchFilter = page.locator('#branch');
+        if ((await branchFilter.inputValue()) !== branch) await branchFilter.selectOption(branch);
         await page.getByRole('button', { name: orientation, exact: true }).press('Enter');
         await filters.press('Enter');
         await page.getByRole('button', { name: 'Filters', exact: true, expanded: false }).waitFor();
