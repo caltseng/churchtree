@@ -140,6 +140,7 @@ async function assertNamedCalendar(host, touch) {
 async function testGraphiti({ browser, base }) {
   const url = `${base}/church-history/?example=keep#graph`;
   const url3D = url.replace('#graph', '&timeline=graphiti-3d#graph');
+  const relationshipsURL = url.replace('#graph', '&presentation=relationships#graph');
   for (const [width, height] of [
     [360, 800],
     [830, 824],
@@ -174,10 +175,12 @@ async function testGraphiti({ browser, base }) {
     const button = await relationships.boundingBox();
     const range = await timeline.locator('.gt-range').boundingBox();
     const frame = await timeline.locator('.gt-frame').boundingBox();
-    assert(button.width === 44 && button.height >= 44, 'Presentation toggle is a compact, touch-sized icon');
+    if (hasTouch) assert(button.width >= 44 && button.height >= 44, 'The presentation switch has a 44px touch target');
     assert(Math.abs(button.y - range.y) <= 1, 'Presentation toggle and date range share one row');
     assert(frame.y - button.y <= 52, 'The plot starts just below the compact header');
     assert.equal(await relationships.getAttribute('title'), 'Explore relationships');
+    assert.equal(await relationships.textContent(), '', 'The switch is icon only');
+    assert(await relationships.locator('svg[aria-hidden="true"]').isVisible());
     for (const orientation of ['vertical', 'horizontal']) {
       if (orientation === 'horizontal')
         await page.locator('#orientation-horizontal').evaluate((button) => button.click());
@@ -228,6 +231,7 @@ async function testGraphiti({ browser, base }) {
   const neighborhood = desktop.locator('.gt-relationship-graph');
   const plot = desktop.getByRole('group', { name: /timeline plot/i });
   await plot.waitFor();
+  assert.equal(desktop.url(), url, 'Mounting the default calendar leaves the URL alone');
   assert.equal(await plot.getAttribute('data-orientation'), 'vertical');
   const initialRange = await view(desktop);
   const filters = desktop.getByRole('button', { name: 'Filters', exact: true });
@@ -347,10 +351,12 @@ async function testGraphiti({ browser, base }) {
   await filters.click();
 
   await showRelationships(desktop);
+  assert.equal(desktop.url(), relationshipsURL);
   assert(!(await desktop.locator('#zoom-in').isVisible()), 'Date zoom only applies to the calendar');
   await filters.click();
   await branch.selectOption('Methodist');
   assert(await picker.isVisible(), 'Filtering preserves the chosen relationship view');
+  assert.equal(desktop.url(), relationshipsURL);
   await branch.selectOption('');
   await filters.click();
   const mec = 'methodist-episcopal-church';
@@ -373,6 +379,7 @@ async function testGraphiti({ browser, base }) {
   assert.equal(await picker.inputValue(), mecs);
   assert(near(await view(desktop), fullRelationships), 'Following endpoints does not change the date window');
   await showCalendar(desktop);
+  assert.equal(desktop.url(), url, 'Returning to calendar clears only the presentation parameter');
   const full = await view(desktop);
   await plot.press('+');
   const zoomed = await view(desktop);
@@ -426,11 +433,12 @@ async function testGraphiti({ browser, base }) {
   assert.equal(await desktop.getByRole('link', { name: 'Use the standard timeline' }).count(), 0);
   assert(!requests.some((asset) => asset.endsWith('/timeline-3d.js')), 'The default 2D view never requests 3D');
   const actions2D = await catalogueActions(desktop);
+  await showRelationships(desktop);
   await selectRenderer(desktop, 'graphiti-3d');
   assert.equal(await desktop.locator('.graph-tools .zoom').isVisible(), false, '3D uses its native camera zoom only');
   const stage = desktop.getByRole('group', { name: /^3D timeline\./ });
   await stage.waitFor();
-  assert.equal(desktop.url(), url3D);
+  assert.equal(desktop.url(), relationshipsURL.replace('#graph', '&timeline=graphiti-3d#graph'));
   assert.equal(
     await desktop.locator('.gt3d .gt-catalogue summary').evaluate((label) => getComputedStyle(label).writingMode),
     'horizontal-tb',
@@ -447,8 +455,11 @@ async function testGraphiti({ browser, base }) {
   assert(near(await view(desktop), zoomed), 'Orbit does not change the recorded time domain');
 
   const flat = desktop.getByRole('link', { name: 'Use Graphiti 2D' });
-  assert.equal(await flat.getAttribute('href'), url);
+  assert.equal(await flat.getAttribute('href'), relationshipsURL);
   await flat.click();
+  await neighborhood.waitFor();
+  assert.equal(desktop.url(), relationshipsURL, 'Leaving 3D restores the active 2D presentation');
+  await showCalendar(desktop);
   await plot.waitFor();
   assert.equal(desktop.url(), url);
   assert.equal(await canvas.count(), 0, 'One-click 2D rollback removes the WebGL canvas');
@@ -471,6 +482,14 @@ async function testGraphiti({ browser, base }) {
     'Graphiti 2D',
     'Graphiti 3D',
   ]);
+  await showRelationships(desktop);
+  await picker.selectOption(mec);
+  await split.click();
+  await desktop.locator('.gt-inspector').getByRole('button', { name: 'Reveal on timeline' }).click();
+  await plot.waitFor();
+  assert.equal(new URL(desktop.url()).searchParams.has('presentation'), false, 'Reveal clears the relationship URL');
+  assert(await desktop.locator('#zoom-in').isVisible(), 'Reveal restores the host calendar controls');
+
   await desktop.close();
 
   for (const asset of ['timeline-adapter.js', 'loader.js']) {
@@ -533,6 +552,8 @@ async function testGraphiti({ browser, base }) {
         assert(await host.locator('.gt-viewport').isVisible(), 'The calendar is visible without toggling views');
         assert.equal(await host.locator('.gt-lane-title').first().textContent(), 'Catholic');
         await assertNamedCalendar(host, size.width < 1100);
+      } else {
+        assert.equal(await host.locator('.gt-presentation-switch').count(), 0, 'Country timelines stay calendar-only');
       }
       assert(await host.locator('.gt-lane-title').count(), `${route} titles its lanes`);
       if (size.width === 1440)
@@ -597,12 +618,21 @@ async function testGraphiti({ browser, base }) {
     hasTouch: true,
   });
   await mobile.goto(url);
-  await showRelationships(mobile);
+  await mobile.getByRole('button', { name: 'Explore relationships' }).tap();
+  assert.equal(mobile.url(), relationshipsURL);
+  await mobile.reload();
+  const mobileCalendar = mobile.getByRole('button', { name: 'Show calendar timeline' });
+  await mobileCalendar.waitFor();
+  assert.equal(mobile.url(), relationshipsURL, 'Reload restores the opted-in relationship presentation');
+  assert.equal(await mobileCalendar.getAttribute('title'), 'Show calendar timeline');
+  const mobileSwitch = await mobileCalendar.boundingBox();
+  assert(mobileSwitch.width >= 44 && mobileSwitch.height >= 44, 'The return switch keeps its touch target');
   await mobile.getByLabel('Find an entry').selectOption(mec);
   await mobile.getByRole('button', { name: 'Back to graph' }).tap();
   await mobile.locator('.gt-relationship-focus').getByText('Methodist Episcopal Church', { exact: true }).waitFor();
   assert(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-  await showCalendar(mobile);
+  await mobileCalendar.tap();
+  assert.equal(mobile.url(), url);
   const mobilePlot = mobile.getByRole('group', { name: /timeline plot/i });
   await mobilePlot.waitFor();
   const session = await mobile.context().newCDPSession(mobile);
@@ -854,15 +884,16 @@ async function testGraphiti({ browser, base }) {
     await page.close();
   }
   const stalled = await browser.newPage();
-  await stalled.goto(`${base}/us-denominations/?view=attendance`, { waitUntil: 'domcontentloaded' });
-  await stalled.locator('#interactive-view .graphiti-bars').waitFor();
   const pieStyles = graphitiAsset('pie-browser.css');
   await stalled.route(pieStyles, () => {});
-  await stalled.selectOption('#affiliation-view', 'families');
-  await stalled
-    .getByRole('alert')
-    .filter({ hasText: 'The affiliation chart could not load' })
-    .waitFor({ timeout: 8000 });
+  await Promise.all([
+    stalled.locator('#interactive-view:not([hidden]) .graphiti-bars').waitFor({ timeout: 2000 }),
+    stalled.goto(`${base}/us-denominations/?view=attendance`, { waitUntil: 'domcontentloaded', timeout: 2000 }),
+  ]);
+  await Promise.all([
+    stalled.getByRole('alert').filter({ hasText: 'The affiliation chart could not load' }).waitFor({ timeout: 6000 }),
+    stalled.selectOption('#affiliation-view', 'families', { timeout: 6000 }),
+  ]);
   assert.equal(await stalled.locator('#interactive-view [aria-busy="true"], #interactive-view svg').count(), 0);
   assert(await stalled.locator('#interactive-view .estimate-row').first().isVisible());
   await stalled.unroute(pieStyles);

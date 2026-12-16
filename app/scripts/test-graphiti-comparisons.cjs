@@ -62,8 +62,17 @@ browserTest(root, async ({ browser, base }) => {
     await page.locator('#graph .graphiti-timeline').waitFor();
     await lineage(page);
     await page.locator('#graph:not([aria-busy="true"]) .node[data-id="pca"]').waitFor();
-    await page.waitForTimeout(500);
     await page.locator('#graph .node[data-id="pca"]').focus();
+    await page.waitForFunction(
+      (state) => {
+        const snapshot = JSON.stringify(CHURCHTREE_GRAPH.snapshot());
+        state.idleFrames = state.snapshot === snapshot ? state.idleFrames + 1 : 0;
+        state.snapshot = snapshot;
+        return state.idleFrames >= 2;
+      },
+      { snapshot: null, idleFrames: 0 },
+      { timeout: 5000 },
+    );
     const camera = () => page.evaluate(() => CHURCHTREE_GRAPH.snapshot());
     const before = await camera();
     await page.locator('#graph .node[data-id="pca"]').press('Enter');

@@ -92,9 +92,10 @@
     return relationshipType(edge);
   };
   const isActive = (n) => !n.aggregate && n.current_status === 'active';
-  let presentation = 'calendar';
+  const { searchParams } = new URL(location.href);
+  let presentation = searchParams.get('presentation') === 'relationships' ? 'relationships' : 'calendar';
   const spatialMode = 'graphiti-3d';
-  const initialMode = new URL(location.href).searchParams.get('timeline');
+  const initialMode = searchParams.get('timeline');
   const timelineStatus = $('timeline-status');
   const rendererSelect = $('timeline-renderer');
   const rollback2D = $('timeline-rollback-2d');
@@ -129,8 +130,7 @@
   }
   function syncTimelineMode() {
     const lineage = layout === 'lineage';
-    const relationships =
-      !lineage && !mount3D && graph.classList.contains('graphiti-host') && presentation === 'relationships';
+    const relationships = !lineage && !mount3D && timelineControl?.presentation?.() === 'relationships';
     const failed = !lineage && Boolean(spatialError);
     const hideZoom = !lineage && (Boolean(mount3D) || relationships || failed);
     if (hideZoom && zoomControls.contains(document.activeElement)) $('graph').focus({ preventScroll: true });
@@ -625,6 +625,10 @@
         initialPresentation: presentation,
         onPresentationChange(next) {
           presentation = next;
+          const url = new URL(location.href);
+          if (next === 'relationships') url.searchParams.set('presentation', next);
+          else url.searchParams.delete('presentation');
+          history.replaceState(history.state, '', url);
           syncTimelineMode();
         },
         onSpatialFallback: spatialUnavailable,
