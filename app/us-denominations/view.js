@@ -101,7 +101,27 @@
   }
   function citation(source) {
     return `${esc(source.publisher)} (${esc(source.publicationDate)}), ${link(source)}.
-      ${esc(source.locator)}; column: ${esc(source.column)}; row: ${esc(source.path ? source.path.join(' > ') : source.row)}.`;
+      ${esc(source.locator)}; column: ${esc(source.column)}.`;
+  }
+  function rowLocator(source) {
+    return esc(source.path ? source.path.join(' > ') : source.row);
+  }
+  function sourceRecords(data, records, notes = () => '') {
+    const groups = new Map();
+    for (const record of records) {
+      const source = sourceFor(data, record);
+      const id = record.source.contextId;
+      if (!groups.has(id)) groups.set(id, { source, rows: [] });
+      groups
+        .get(id)
+        .rows.push(`<li><strong>${esc(record.label)}</strong>: ${rowLocator(source)}.${notes(record)}</li>`);
+    }
+    return `<h3>Sources by estimate</h3>${[...groups.values()]
+      .map(
+        ({ source, rows }) => `<p>${citation(source)}</p>
+        <ul class="source-records">${rows.join('')}</ul>${source.caveat ? `<p>${esc(source.caveat)}</p>` : ''}`,
+      )
+      .join('')}`;
   }
   function context(data) {
     return `<p class="source-context">Pew Research Center, 2023-24 Religious Landscape Study, published ${esc(data.study.publicationDate)}.
@@ -110,16 +130,10 @@
       <p class="credit">${data.reuse.notices.map(esc).join(' ')}. ${esc(data.reuse.disclaimer)}
       <a href="#methodology">Methods, classification, questionnaire and reuse</a>.</p>`;
   }
-  function recordNotes(data, record) {
-    const source = sourceFor(data, record);
-    return `<p>${citation(source)}</p><p>${esc(source.caveat)}</p>
-      ${record.reason ? `<p>${esc(record.reason)}</p>` : ''}
-      <p>Published label: ${esc(record.sourceLabel)}. ${kind(record)}.
-      ${record.scope.tradition ? `Pew tradition: ${esc(record.scope.tradition.replace(/-/g, ' '))}.` : ''}</p>`;
-  }
-  function sourceDetail(data, record) {
-    return `<details class="row-source"><summary>Source<span class="visually-hidden"> and caveats for ${esc(record.label)}</span></summary>
-      ${recordNotes(data, record)}</details>`;
+  function affiliationNotes(record) {
+    return ` Published label: ${esc(record.sourceLabel)}. ${kind(record)}.
+      ${record.scope.tradition ? `Pew tradition: ${esc(record.scope.tradition.replace(/-/g, ' '))}.` : ''}
+      ${record.reason ? esc(record.reason) : ''}`;
   }
   const kind = (record) => esc(record.kind.replace(/-/g, ' '));
   function estimate(record) {
@@ -150,7 +164,7 @@
       <div class="row-label">${name}<strong class="national-value">${estimate(record)}</strong></div>
       ${record.status === 'threshold' ? '<small>Upper threshold; no slice.</small>' : ''}
       ${['unavailable', 'suppressed'].includes(record.status) ? `<small>${esc(record.reason)}; no slice.</small>` : ''}
-      ${staticSources ? staticSources(record) : sourceDetail(data, record)}</div>`;
+      ${staticSources ? staticSources(record) : ''}</div>`;
   }
   function pieNotes(data, state, panel) {
     const unsliced = panel.children.filter((id) => data.records[id].barValue === null);
@@ -192,14 +206,13 @@
   }
   function panelContext(data, state, panel) {
     const source = data.sources[panel.sourceId];
-    const sources = [state.group, ...panel.children].map((id) => sourceFor(data, data.records[id]));
-    const record = data.records[state.group];
+    const records = [state.group, ...panel.children].map((id) => data.records[id]);
+    const sources = records.map((record) => sourceFor(data, record));
     return `${sourceLine(data, sources)}${info(
-      record.label,
+      records[0].label,
       `<p>${panel.coverage === 'selected' ? partial : complete}</p>
-      ${state.group === 'us-adults' ? '' : `<p><strong>${esc(record.label)}</strong></p>${recordNotes(data, record)}`}
-      <p class="panel-source">Hierarchy: ${link(source)}; ${esc(panel.locator)}.
-      Each row's Source identifies its estimate, column and precise locator.</p>
+      <p class="panel-source">Hierarchy: ${link(source)}; ${esc(panel.locator)}.</p>
+      ${sourceRecords(data, state.group === 'us-adults' ? records.slice(1) : records, affiliationNotes)}
       ${panel.children.concat(state.group).some((id) => Object.hasOwn(data.interactiveStrings, id)) ? precisionDetail : ''}
       ${context(data)}${helpText}`,
     )}`;
@@ -240,7 +253,7 @@
       ${precisionNote(data, [state.group])}
       ${sourceLine(data, [sourceFor(data, record)])}${info(
         record.label,
-        `${recordNotes(data, record)}
+        `${sourceRecords(data, [record], affiliationNotes)}
       ${Object.hasOwn(data.interactiveStrings, state.group) ? precisionDetail : ''}${context(data)}`,
       )}`
       }`;
@@ -257,12 +270,7 @@
       <tbody>${attendance.records
         .map(
           (record) => `<tr data-attendance="${esc(record.id)}">
-        <th scope="row">${esc(record.label)}${
-          staticSources
-            ? staticSources(record)
-            : `<details class="row-source"><summary>Source and caveats for ${esc(record.label)}</summary>
-        <p>${citation(sourceFor(data, record))}</p><p>Published label: ${esc(record.sourceLabel)}. ${esc(sourceFor(data, record).caveat)}</p></details>`
-        }</th>
+        <th scope="row">${esc(record.label)}${staticSources ? staticSources(record) : ''}</th>
         <td><strong>${esc(record.valueText)}</strong></td>
       </tr>`,
         )
@@ -278,9 +286,8 @@
           : `${sourceLine(data, [data.sources['attendance-chapter'], data.sources.report])}${info(
               'religious service attendance',
               `
-      <p class="panel-source">Pew Research Center (${esc(data.study.publicationDate)}), ${link(data.sources['attendance-chapter'])}.
-      Attending religious services in person, table 08-04 (attachment 199166); ${link(data.sources.report)}, printed p. 165 (PDF p. 166).
-      Column: NET Monthly or more often; each row's Source gives its precise row.</p>
+      ${sourceRecords(data, attendance.records, (record) => ` Published label: ${esc(record.sourceLabel)}.`)}
+      <p class="panel-source">Also in ${link(data.sources.report)}, printed p. 165 (PDF p. 166).</p>
       <p class="source-context">2023-24 Religious Landscape Study, published ${esc(data.study.publicationDate)}.
       Fielded July 17, 2023-March 4, 2024; 36,908 adults in the 50 U.S. states and D.C.
       <strong>${esc(attendance.denominatorLabel)}</strong>. ${esc(attendance.responseDefinition)}
@@ -310,12 +317,7 @@
       <tbody>${population.records
         .map(
           (record) => `<tr data-demographic="${esc(record.id)}" data-status="${esc(record.status)}">
-        <th scope="row">${esc(record.label)}${
-          staticSources
-            ? staticSources(record)
-            : `<details class="row-source"><summary>Source for ${esc(record.label)}</summary>
-        <p>${citation(sourceFor(data, record))}</p><p>Denominator: ${esc(population.denominatorLabel)}.</p></details>`
-        }</th>
+        <th scope="row">${esc(record.label)}${staticSources ? staticSources(record) : ''}</th>
         <td><strong>${esc(record.valueText)}</strong>
         ${record.status === 'threshold' ? '<small>Published upper threshold; no numeric bar.</small>' : ''}
         ${record.reason ? `<small>${esc(record.reason)}; no numeric bar.</small>` : ''}</td>
@@ -333,7 +335,7 @@
         population.label,
         `
       <p>${esc(population.nonresponse)} ${esc(population.uncertainty)}</p>
-      <p class="panel-source">${citation(sourceFor(data, population.records[0]))} All three rows link to their exact source row and column.</p>
+      ${sourceRecords(data, population.records)}
       <p class="source-context">Pew Research Center, 2023-24 Religious Landscape Study, published ${esc(data.study.publicationDate)}.
       Fielded July 17, 2023-March 4, 2024 in the 50 U.S. states and D.C.
       Measure: ${esc(demographics.metric)}. Denominator: ${esc(population.denominatorLabel)}.</p>
@@ -354,7 +356,7 @@
       const id = sources.get(key).id;
       if (caveat && !caveats.has(caveat)) caveats.set(caveat, caveats.size + 1);
       return `<p class="row-source"><a href="#static-source-${id}">Source ${id}</a>;
-        row: ${esc(path ? path.join(' > ') : row)}.${record.sourceLabel && record.sourceLabel !== row ? ` Published label: ${esc(record.sourceLabel)}.` : ''}</p>`;
+        row: ${rowLocator({ row, path })}.${record.sourceLabel && record.sourceLabel !== row ? ` Published label: ${esc(record.sourceLabel)}.` : ''}</p>`;
     }
     function nested(state) {
       const panel = panelFor(data, state);

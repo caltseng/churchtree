@@ -100,10 +100,10 @@ async function checkKeyboardAndZoom(browser, base) {
   await page.keyboard.press('Enter');
   assert.equal(await content.locator('#group-heading').textContent(), 'Religious service attendance');
   assert(await content.locator('#group-heading').evaluate((el) => el === document.activeElement));
-  await tabTo(`#interactive-view [data-attendance="${rootAttendance.id}"] summary`);
+  await tabTo('#interactive-view .info-detail summary');
   assert(await page.evaluate(() => getComputedStyle(document.activeElement).outlineStyle !== 'none'));
   await page.keyboard.press('Enter');
-  await tabTo(`#interactive-view [data-attendance="${rootAttendance.id}"] a`);
+  await tabTo('#interactive-view .info-body > p:first-of-type a');
   assert(await page.evaluate(() => document.activeElement.href.includes('pewresearch.org')));
   await page.goto(
     base + `/us-denominations/?view=demographics&dimension=${firstDimension.id}&population=${firstPopulation.id}`,
@@ -120,9 +120,9 @@ async function checkKeyboardAndZoom(browser, base) {
   await page.keyboard.press('End');
   await page.keyboard.press('Enter');
   assert.equal(await content.locator('#group-heading').textContent(), `Affiliations within ${lastPopulation.label}`);
-  await tabTo(`#interactive-view [data-demographic="${religionId}"] summary`);
+  await tabTo('#interactive-view .info-detail summary');
   await page.keyboard.press('Enter');
-  await tabTo(`#interactive-view [data-demographic="${religionId}"] a`);
+  await tabTo('#interactive-view .info-body > h3 + p a');
   assert(await page.evaluate(() => document.activeElement.href.includes('pewresearch.org')));
   // A 1280px desktop browser at 200% page zoom has a 640px CSS layout viewport.
   const session = await page.context().newCDPSession(page);

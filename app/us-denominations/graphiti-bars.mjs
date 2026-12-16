@@ -7,13 +7,6 @@ export function renderComparisonBars({ container, data, state }) {
     ? data.demographics.populations.find((row) => row.id === state.population)
     : data.attendance;
   const table = container.querySelector('table');
-  const focused = table.contains(document.activeElement) ? document.activeElement : null;
-  const sources = new Map(
-    [...table.querySelectorAll('tbody tr')].map((row) => [
-      row.dataset.attendance || row.dataset.demographic,
-      row.querySelector('.row-source'),
-    ]),
-  );
   const result = createBarModel({
     domain: [0, 100],
     records: population.records.map((record) => ({
@@ -39,9 +32,7 @@ export function renderComparisonBars({ container, data, state }) {
     row.dataset[demographic ? 'demographic' : 'attendance'] = row.dataset.barId;
     const record = population.records.find((record) => record.id === row.dataset.barId);
     if (record.status) row.dataset.status = record.status;
-    row.querySelector('.gb-details').append(sources.get(record.id));
   }
   table.replaceWith(host);
-  focused?.focus({ preventScroll: true });
   return control;
 }

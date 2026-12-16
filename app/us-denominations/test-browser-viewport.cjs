@@ -127,6 +127,14 @@ async function checkPieLayouts({ page, content, base, size, heading }) {
   assert.match(await content.locator('.gp-coverage').textContent(), /Published denominator: 100% of U.S. adults/);
   assert(await content.locator('.source-line a').first().isVisible(), 'Root keeps a visible direct source link');
   assert.equal(await content.locator('.info-detail').getAttribute('open'), null, 'Secondary notes start behind Info');
+  assert.equal(await content.locator('.estimate-list details').count(), 0, 'No disclosures inside the estimate list');
+  assert(
+    await content.locator('.info-detail').evaluate((info) => {
+      const chart = info.parentElement.querySelector('.pie-chart');
+      return Boolean(chart.compareDocumentPosition(info) & Node.DOCUMENT_POSITION_FOLLOWING);
+    }),
+    'Shared Info follows the breakdown',
+  );
   for (const [lens, group] of [
     ['families', rootId],
     ['families', religionId],
@@ -297,9 +305,9 @@ async function checkWideLayoutSummary({ page, content, base, size, openInfo }) {
   await page.screenshot({ path: path.join(output, `us-demographics-${size.width}.png`), fullPage: true });
 }
 
-async function checkDrillDown({ page, content, base, size, heading, fits, open, selectSlice }) {
+async function checkDrillDown({ page, content, base, size, heading, fits, open, openInfo, selectSlice }) {
   await page.goto(base + `/us-denominations/?view=families&group=${familyId}`);
-  await content.locator(`[data-record="${numericLeafId}"] summary`).click();
+  await content.locator('.info-detail summary').click();
   await content.locator('.graphiti-pie').waitFor();
   assert.match(await content.locator(`.gp-slice[data-gp-id="${numericLeafId}"] title`).textContent(), /of U.S. adults/);
   assert.equal(
@@ -326,10 +334,7 @@ async function checkDrillDown({ page, content, base, size, heading, fits, open, 
   );
   await page.locator('#back').click();
   await heading(data.records[familyId].label);
-  assert(
-    (await content.locator(`[data-record="${numericLeafId}"] .row-source`).getAttribute('open')) !== null,
-    'Back restores source disclosure',
-  );
+  assert(await content.locator('.info-detail[open] .info-body').isVisible(), 'Back restores shared Info');
   await page.locator('#list-toggle').click();
   assert(await content.locator('.graphiti-pie').isHidden(), 'List hides the pie');
   await page.locator('#list-toggle').click();
@@ -363,19 +368,19 @@ async function checkDrillDown({ page, content, base, size, heading, fits, open, 
   assert.match(await content.locator('.selected-estimate').textContent(), /% of U.S. adults/);
   assert.equal(await content.locator(`[data-record="${numericLeafId}"] .row-target`).count(), 0);
   assert.match(await content.locator('.coverage').textContent(), /Selected published detail/);
-  await content.locator(`[data-record="${thresholdId}"] summary`).click();
-  assert(
-    (await content.locator(`[data-record="${thresholdId}"] .row-source`).textContent()).includes(
-      view.sourceFor(data, data.records[thresholdId]).locator,
-    ),
-  );
-  assert(await content.locator(`[data-record="${thresholdId}"] a[href$=".pdf"]`).isVisible());
+  const threshold = data.records[thresholdId];
+  const thresholdSource = view.sourceFor(data, threshold);
+  await openInfo(labelPattern(data.records[familyId].label));
+  const infoBody = content.locator('.info-body');
+  assert((await infoBody.textContent()).includes(thresholdSource.locator));
+  assert(await infoBody.locator(`a[href="${thresholdSource.url}"]`).first().isVisible());
+  assert(await infoBody.locator('.source-records strong').getByText(threshold.label, { exact: true }).isVisible());
+  const chartSources = await infoBody.textContent();
   const chartRows = await content.locator('.estimate-row').evaluateAll((rows) =>
     rows.map((row) => ({
       id: row.dataset.record,
       value: row.querySelector('.national-value').textContent,
       name: row.querySelector('.row-label').textContent,
-      source: row.querySelector('.row-source').textContent,
     })),
   );
   await page.locator('#list-toggle').click();
@@ -384,10 +389,11 @@ async function checkDrillDown({ page, content, base, size, heading, fits, open, 
       id: row.dataset.record,
       value: row.querySelector('.national-value').textContent,
       name: row.querySelector('.row-label').textContent,
-      source: row.querySelector('.row-source').textContent,
     })),
   );
   assert.deepEqual(listRows, chartRows);
+  assert(await infoBody.isVisible(), 'List preserves affiliation Info');
+  assert.equal(await infoBody.textContent(), chartSources);
   assert.equal(await content.locator('.graphiti-pie').count(), 0);
   assert(await page.locator('#list-toggle').evaluate((el) => el === document.activeElement));
   await page.reload();
@@ -482,13 +488,8 @@ async function checkAttendance({ page, content, base, size, heading, openInfo })
       .evaluate((track) => track.firstElementChild.getBoundingClientRect().width / track.clientWidth);
     assert(Math.abs(ratio - record.barValue / 100) < 0.015, 'Bar uses a fixed 100% scale');
   }
-  await content.locator(`[data-attendance="${scopedAttendance.id}"] summary`).click();
-  assert(await content.locator(`[data-attendance="${scopedAttendance.id}"] a`).isVisible());
-  assert(
-    (await content.locator(`[data-attendance="${scopedAttendance.id}"] .row-source`).textContent()).includes(
-      view.sourceFor(data, scopedAttendance).row,
-    ),
-  );
+  assert.equal(await content.locator('tbody details').count(), 0);
+  assert((await content.locator('.source-records').textContent()).includes(view.sourceFor(data, scopedAttendance).row));
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await page.screenshot({ path: path.join(output, `us-attendance-${size.width}.png`), fullPage: true });
   await page.locator('#list-toggle').click();
@@ -560,14 +561,9 @@ async function checkDemographics({ page, content, base, size, heading, openInfo 
   await page.locator('#list-toggle').click();
   assert.deepEqual(await demographicRows(), demographicChart);
   assert.equal(await content.locator('.graphiti-bars').count(), 0);
-  await content.locator(`[data-demographic="${demographicRecord.id}"] summary`).click();
-  assert(await content.locator(`[data-demographic="${demographicRecord.id}"] a`).isVisible());
-  assert(
-    (await content.locator(`[data-demographic="${demographicRecord.id}"] .row-source`).textContent()).includes(
-      demographicSource.column,
-    ),
-  );
   await openInfo(labelPattern(qualifiedPopulation.label));
+  assert((await content.locator('.info-body').textContent()).includes(demographicSource.column));
+  assert(await content.locator('.info-body').locator(`a[href="${demographicSource.url}"]`).first().isVisible());
   await page.locator('#list-toggle').click();
   assert(await content.locator('.info-detail[open] .info-body').isVisible(), 'Chart preserves demographic Info');
   await page.locator('#list-toggle').click();

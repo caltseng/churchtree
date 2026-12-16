@@ -123,11 +123,15 @@ test('each panel preserves source ranking, national labels, locators and coverag
       assert.match(html, /Pew Research Center has not reviewed or endorsed/);
       assert.match(html, /No residual is inferred/);
       if (panel.coverage === 'selected') assert.match(html, /Published detail covers selected reported affiliations/);
+      const [chart, info] = html.split('<details class="info-detail">');
+      assert(!chart.includes('class="row-source"'));
+      assert.match(info, /Sources by estimate/);
       for (const id of panel.children) {
         const record = data.records[id];
         const source = view.sourceFor(data, record);
-        assert(html.includes(view.esc(source.row)));
-        assert(html.includes(view.esc(source.url)));
+        const locator = source.path ? source.path.join(' > ') : source.row;
+        assert(info.includes(`<li><strong>${view.esc(record.label)}</strong>: ${view.esc(locator)}.`));
+        assert(info.includes(view.esc(source.url)));
         const markup = html.split(`data-record="${id}"`)[1].split('</li>')[0];
         assert.equal(markup.includes('class="row-target"'), Boolean(tree.panels.find((p) => p.parentId === id)));
       }
@@ -204,12 +208,16 @@ test('attendance retains independent populations, provenance and table/chart/sta
   assert.equal(chart.replace('data-format="chart"', 'data-format="list"'), list);
   const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
   const staticTable = html.split('<section id="static-attendance"')[1].split('</section>')[0];
+  const [values, sources] = chart.split('<details class="info-detail">');
+  assert(!values.includes('class="row-source"'));
+  assert.equal(sources.split('table 08-04 (attachment 199166)').length - 1, 1, 'Shared locator appears once');
   for (const record of data.attendance.records) {
     const display = presentation(internal, record.id);
     const source = view.sourceFor(data, record);
     assert.equal(source.row, display.source.row);
     assert.equal(source.locator, display.source.locator);
     assert(!Object.hasOwn(data.records, record.id));
+    assert(sources.includes(`<li><strong>${view.esc(record.label)}</strong>: ${view.esc(source.row)}.`));
     for (const markup of [chart, list, html]) {
       assert(markup.includes(`data-attendance="${record.id}"`));
       assert(markup.includes(view.esc(source.row)));
