@@ -576,6 +576,8 @@
       },
     };
     try {
+      // Graphiti measures synchronously on mount; size the host before that first paint.
+      graph.classList.add('graphiti-host');
       const scopedIDs = new Set(scoped.map(({ id }) => id));
       timelineControl = renderer.renderGraphiti({
         ...options,
@@ -621,7 +623,6 @@
         },
         onSpatialFallback: spatialUnavailable,
       });
-      graph.classList.add('graphiti-host');
       timelineStatus.hidden = true;
       timelineControl.setSpatial(mount3D);
     } catch (error) {

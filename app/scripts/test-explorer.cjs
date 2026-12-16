@@ -6,6 +6,8 @@ const { timelineIdle, resizeGraph, timelineNode, openCatalogue, domainSpan } = r
 const repoRoot = path.resolve(__dirname, '../..');
 const root = path.resolve(repoRoot, process.env.CHURCHTREE_TEST_ROOT || 'dist');
 const output = path.join(repoRoot, '.tmp', 'browser-check');
+const scenario = process.argv[2] || 'all';
+if (!['all', 'interactive', 'fixtures'].includes(scenario)) throw new Error(`Unknown Explorer scenario: ${scenario}`);
 fs.mkdirSync(output, { recursive: true });
 async function openFilters(page) {
   const button = page.getByRole('button', { name: 'Filters', exact: true });
@@ -305,13 +307,26 @@ async function assertCoverageDiscovery(browser, url, mobile) {
   }
 }
 
+async function assertFixtures(browser, url) {
+  await assertCoverageDiscovery(browser, url, false);
+  await assertCoverageDiscovery(browser, url, true);
+  await assertExpandedCatalog(browser, url);
+  await assertActiveStatus(browser, url);
+}
+
 browserTest(
   root,
-  async ({ browser, server }) => {
+  async ({ browser, base }) => {
+    const url = `${base}/church-history/`;
+    if (scenario === 'fixtures') {
+      await assertFixtures(browser, url);
+      console.log('Explorer coverage discovery, expanded catalogue and active status: passed');
+      return;
+    }
     const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
     const errors = [];
     page.on('pageerror', (error) => errors.push(error.message));
-    await page.goto(`http://127.0.0.1:${server.address().port}/church-history/`);
+    await page.goto(url);
     await page.locator('#graph .graphiti-timeline[data-orientation="vertical"]').waitFor();
     assert.equal(await page.locator('#layout').inputValue(), 'timeline');
     assert.equal(await page.locator('#branch').inputValue(), '');
@@ -584,11 +599,8 @@ browserTest(
     await info.click();
     assert(await page.locator('#details').isVisible());
     assert.deepEqual(errors, []);
-    const url = `http://127.0.0.1:${server.address().port}/church-history/`;
-    await assertCoverageDiscovery(browser, url, false);
-    await assertCoverageDiscovery(browser, url, true);
-    await assertExpandedCatalog(browser, url);
-    await assertActiveStatus(browser, url);
+    await page.close();
+    if (scenario === 'all') await assertFixtures(browser, url);
     console.log(
       JSON.stringify({
         passed: true,

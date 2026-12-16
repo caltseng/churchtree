@@ -1,8 +1,8 @@
 'use strict';
 // Runs the core suites in concurrent lanes. Each suite starts its own static
 // server, Go content service and browser on ephemeral ports and writes
-// distinct screenshots, so they are independent. Suites are listed longest
-// first (measured hosted CI seconds) so idle lanes pick up the shorter ones.
+// distinct screenshots, so they are independent. Start the heavier browser
+// groups first so idle lanes can pick up the shorter ones.
 const { spawn } = require('node:child_process');
 const os = require('node:os');
 const path = require('node:path');
@@ -11,15 +11,13 @@ const { checkBudget } = require('./ci-budget.cjs');
 const repo = path.resolve(__dirname, '../..');
 const suites = [
   { name: 'mobile', runs: [['app/scripts/test-overview-touch.cjs'], ['app/scripts/test-mobile.cjs']] },
-  {
-    name: 'desktop',
-    runs: [
-      ['app/scripts/test-explorer.cjs'],
-      ['app/scripts/test-content-delivery.cjs'],
-      ['app/scripts/test-pages-backend.cjs'],
-    ],
-  },
+  { name: 'desktop', runs: [['app/scripts/test-explorer.cjs', 'interactive']] },
+  { name: 'explorer-fixtures', runs: [['app/scripts/test-explorer.cjs', 'fixtures']] },
   { name: 'features', runs: [['app/scripts/test-features.cjs']] },
+  {
+    name: 'delivery',
+    runs: [['app/scripts/test-content-delivery.cjs'], ['app/scripts/test-pages-backend.cjs']],
+  },
   { name: 'reader', runs: [['app/westminster/test-reader.cjs'], ['app/westminster/test-catechisms.cjs']] },
   {
     name: 'guards',
@@ -58,7 +56,7 @@ async function runSuite(suite) {
 }
 
 async function main() {
-  const lanes = Math.max(1, Number(process.env.CORE_TEST_LANES) || Math.min(3, os.availableParallelism()));
+  const lanes = Math.max(1, Number(process.env.CORE_TEST_LANES) || Math.min(4, os.availableParallelism()));
   const queue = [...suites];
   const results = [];
   const start = performance.now();
