@@ -261,7 +261,8 @@ jobs:
         env:
           BACKEND_URL: ${{ steps.verify-backend.outputs.url }}
         run: |
-          node app/scripts/smoke-go-site.cjs "$BACKEND_URL" "$CONTENT_RELEASE"
+          node app/scripts/smoke-go-site.cjs "$BACKEND_URL" "$CONTENT_RELEASE" \
+            https://main-branch.com https://www.main-branch.com
           printf 'Verified Main Branch content revision: [%s](%s)\n' "$TAG" "$BACKEND_URL" >> "$GITHUB_STEP_SUMMARY"
 
   deploy:
