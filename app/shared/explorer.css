@@ -200,8 +200,18 @@ main {
 .graphiti-host .calendar-toolbar .graph-tools button:hover { background: var(--ct-hover); }
 .graphiti-host .calendar-toolbar .graph-tools button:focus-visible { outline-offset: -3px; }
 .calendar-toolbar #mobile-pan span { display: none; }
-.graphiti-host .timeline-key { flex: none; }
-.graphiti-host .timeline-key summary { cursor: pointer; color: var(--gt-accent); }
+.graphiti-host .gt-calendar > .gt-calendar-help.timeline-key-collapsed { display: none; }
+.graphiti-host .graphiti-timeline .timeline-key {
+  flex: none;
+  align-self: start;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--gt-accent);
+  cursor: pointer;
+  text-decoration: underline;
+}
 /* Wrap column choices so the plot owns the only lane scrollbar. */
 .graphiti-host .graphiti-timeline .gt-lane-picker:not([hidden]) {
   flex-wrap: wrap;

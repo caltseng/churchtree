@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const fs = require('node:fs');
 const browserTest = require('../scripts/browser-test.cjs');
-const { assertCalendarToolbar } = require('../scripts/browser-state.cjs');
+const { assertCalendarToolbar, timelineIdle } = require('../scripts/browser-state.cjs');
 const { graphitiAsset } = browserTest;
 
 const root = path.resolve(__dirname, '../../dist');
@@ -72,6 +72,7 @@ async function testNarrowEventCitations({ browser, base }) {
 }
 
 async function assertNarrowEventCitations(page) {
+  await timelineIdle(page);
   const events = await page.evaluate(() => window.CHURCHTREE_DATA.presentation.events);
   assert.equal(events.length, 37, 'All curated events are present');
   assert.deepEqual(
@@ -101,6 +102,10 @@ async function assertNarrowEventCitations(page) {
       await start.fill(String(event.year - 1));
       await page.getByRole('spinbutton', { name: 'Timeline end year' }).fill(String(event.year + 1));
       await page.getByRole('button', { name: 'Apply', exact: true }).click();
+      assert(
+        near(await view(page), [event.year - 1, event.year + 1]),
+        `${event.id}: calendar uses the requested two-year detail window`,
+      );
       if ((await filters.getAttribute('aria-expanded')) === 'true') await filters.click();
       yearInView = event.year;
     }

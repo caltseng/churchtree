@@ -86,12 +86,20 @@
       range.before(toolbar);
       toolbar.append(range, graphTools);
       const key = graph.querySelector('.gt-calendar > .gt-calendar-help');
-      const disclosure = document.createElement('details');
-      disclosure.className = 'timeline-key';
-      const summary = document.createElement('summary');
-      summary.textContent = 'Timeline key';
-      key.before(disclosure);
-      disclosure.append(summary, key);
+      // Graphiti moves the key around the plot when it enters or leaves phone overview.
+      key.id = 'timeline-key-content';
+      key.classList.add('timeline-key-collapsed');
+      const toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.className = 'timeline-key';
+      toggle.textContent = 'Timeline key';
+      toggle.setAttribute('aria-controls', key.id);
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.onclick = () => {
+        toggle.setAttribute('aria-expanded', String(!key.classList.toggle('timeline-key-collapsed')));
+      };
+      if (getView().layout === 'horizontal') toolbar.after(toggle);
+      else key.before(toggle);
     }
     function restoreGraphTools() {
       if (!graph.contains(graphTools)) return;
