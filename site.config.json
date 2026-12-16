@@ -46,6 +46,10 @@
       "destination": "shared/explorer-search.js"
     },
     {
+      "source": "app/church-history/explorer-timeline.js",
+      "destination": "shared/explorer-timeline.js"
+    },
+    {
       "source": "app/church-history/explorer.js",
       "destination": "shared/explorer.js"
     },

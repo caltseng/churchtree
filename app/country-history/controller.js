@@ -10,18 +10,10 @@
     return;
   }
   const graphitiReady = window.loadTimelineRenderer().then(
-    ({ renderGraphiti }) => ({ renderGraphiti }),
+    ({ renderGraphiti, placementOf }) => ({ renderGraphiti, placementOf }),
     (error) => ({ error }),
   );
   let renderer;
-  const placementOf = ({ date }) =>
-    date.kind === 'unknown'
-      ? { kind: 'unplaced' }
-      : date.kind === 'point'
-        ? { kind: 'point', date: { value: date.start } }
-        : date.kind === 'uncertain'
-          ? { kind: 'uncertain', earliest: { value: date.start }, latest: { value: date.end } }
-          : { kind: 'interval', start: { value: date.start }, end: { kind: 'known', date: { value: date.end } } };
   const nodes = data.events.map((e) => {
     const bounds = dates.bounds(e.date);
     return {
@@ -223,7 +215,7 @@
             rotateLabels: true,
             lanes: data.lanes.map(({ id, label }) => ({ id, title: label })),
             laneOf: (n) => n.lane_id,
-            placementOf,
+            placementOf: ({ date }) => renderer.placementOf(date),
             label: (n) => n.title,
           });
           graph.classList.add('graphiti-host');

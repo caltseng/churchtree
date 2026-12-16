@@ -4,8 +4,17 @@ import { mountTimeline } from './timeline-browser.js';
 const dayMs = 86400000;
 const yearStart = (year) => Date.parse(`${String(year).padStart(4, '0')}-01-01`) / dayMs;
 export const yearDate = (year) => ({ value: String(year).padStart(4, '0') });
-export const yearPoint = (year) =>
-  Number.isInteger(year) ? { kind: 'point', date: yearDate(year) } : { kind: 'unplaced' };
+export function placementOf({ kind = 'point', start, end, ongoing = false, approximate = false }) {
+  if (kind === 'unknown' || start == null) return { kind: 'unplaced' };
+  const date = (value) => (typeof value === 'number' ? yearDate(value) : { value });
+  if (kind === 'point') return { kind, date: approximate ? { ...date(start), approximate } : date(start) };
+  if (kind === 'uncertain') return { kind, earliest: date(start), latest: date(end) };
+  return {
+    kind: 'interval',
+    start: date(start),
+    end: end != null ? { kind: 'known', date: date(end) } : { kind: ongoing ? 'ongoing' : 'unknown' },
+  };
+}
 function fractionalYear(day) {
   const year = new Date(day * dayMs).getUTCFullYear();
   const start = yearStart(year);
@@ -29,7 +38,7 @@ export function renderGraphiti({
   lanes,
   laneOf,
   placementOf,
-  edgePlacementOf = (record) => yearPoint(record.year),
+  edgePlacementOf = (record) => placementOf({ start: Number.isInteger(record.year) ? record.year : null }),
   isStructural = (record) => record.type !== 'influence',
   period,
   orientation,
