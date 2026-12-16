@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  const here = new URL(document.currentScript.src);
   const GRAPHITI_TIMEOUT_MS = 4000;
 
   function loadStyles(url, signal) {
@@ -19,7 +20,9 @@
     });
   }
 
-  window.loadGraphitiModule = async function (url, stylesheet) {
+  window.loadGraphitiModule = async function (name, stylesheet) {
+    const url = new URL(name, here);
+    url.search = here.search;
     const controller = new AbortController();
     let timer;
     try {

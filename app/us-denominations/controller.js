@@ -13,7 +13,6 @@
   const reset = document.getElementById('reset');
   const toggle = document.getElementById('list-toggle');
   const status = document.getElementById('route-status');
-  const scriptURL = document.currentScript.src;
   const pieRenderer = { adapter: 'affiliation-pie', stylesheet: 'pie-browser.css' };
   const barsRenderer = { adapter: 'affiliation-bars', stylesheet: 'bars-browser.css' };
   let pieControl;
@@ -21,8 +20,8 @@
   let rendererNote = '';
   // A null module marks failed or timed-out assets; each chart falls back independently.
   function loadGraphiti(renderer) {
-    renderer.loading ||= window
-      .loadGraphitiModule(new URL(`../shared/graphiti/${renderer.adapter}.js`, scriptURL), renderer.stylesheet)
+    renderer.loading ||= Promise.resolve()
+      .then(() => window.loadGraphitiModule(`${renderer.adapter}.js`, renderer.stylesheet))
       .then(
         (module) => (renderer.module = module),
         (error) => {

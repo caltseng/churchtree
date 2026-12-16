@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const fs = require('node:fs');
 const browserTest = require('./browser-test.cjs');
+const { graphitiAsset } = browserTest;
 
 const root = path.resolve(__dirname, '../../dist');
 const output = path.resolve(__dirname, '../../.tmp/browser-check');
@@ -450,10 +451,7 @@ async function testGraphiti({ browser, base }) {
   await desktop.close();
 
   const fallback = await browser.newPage();
-  await fallback.route(
-    ({ pathname }) => pathname.endsWith('/shared/graphiti/timeline-adapter.js'),
-    (route) => route.abort(),
-  );
+  await fallback.route(graphitiAsset('timeline-adapter.js'), (route) => route.abort());
   await fallback.goto(url);
   await fallback.getByText('Graphiti is unavailable. Showing the standard timeline.').waitFor();
   await fallback.locator('#graph .time-node').first().waitFor();
@@ -468,11 +466,7 @@ async function testGraphiti({ browser, base }) {
           return type === 'webgl2' ? null : getContext.call(this, type, ...args);
         };
       });
-    } else
-      await page.route(
-        ({ pathname }) => pathname.endsWith('/shared/graphiti/timeline-3d.js'),
-        (route) => route.abort(),
-      );
+    } else await page.route(graphitiAsset('timeline-3d.js'), (route) => route.abort());
     await page.goto(url3D);
     await page.getByText('3D is unavailable. Showing Graphiti 2D.').waitFor();
     await page.getByRole('group', { name: /timeline plot/i }).waitFor();
@@ -830,14 +824,14 @@ async function testGraphiti({ browser, base }) {
     await page.close();
   }
   const pieFallback = await browser.newPage();
-  await pieFallback.route('**/shared/graphiti/affiliation-pie.js', (request) => request.abort());
+  await pieFallback.route(graphitiAsset('affiliation-pie.js'), (request) => request.abort());
   await pieFallback.goto(`${base}/us-denominations/`);
   await pieFallback.getByText(/Graphiti is unavailable/).waitFor();
   await pieFallback.locator('.pie').first().waitFor();
   await pieFallback.close();
   // A stylesheet that never arrives must not delay other routes, and the pie falls back within its bound.
   const stalled = await browser.newPage();
-  await stalled.route('**/shared/graphiti/pie-browser.css', () => {});
+  await stalled.route(graphitiAsset('pie-browser.css'), () => {});
   const began = Date.now();
   await stalled.goto(`${base}/us-denominations/?view=attendance`, { waitUntil: 'domcontentloaded' });
   await stalled.locator('#interactive-view:not([hidden]) .attendance-chart').waitFor({ timeout: 2000 });
@@ -850,7 +844,7 @@ async function testGraphiti({ browser, base }) {
   await stalled.close();
 
   const missingModule = await browser.newPage();
-  await missingModule.route('**/shared/graphiti/affiliation-pie.js', () => {});
+  await missingModule.route(graphitiAsset('affiliation-pie.js'), () => {});
   await missingModule.goto(`${base}/us-denominations/?group=invalid`, { waitUntil: 'domcontentloaded' });
   await missingModule.locator('#interactive-view .pie').first().waitFor({ timeout: 6000 });
   assert.equal(
@@ -863,7 +857,7 @@ async function testGraphiti({ browser, base }) {
   const delayed = await browser.newPage();
   let releaseStyles;
   const styleRequest = new Promise((resolve) => {
-    delayed.route('**/shared/graphiti/pie-browser.css', (route) => {
+    delayed.route(graphitiAsset('pie-browser.css'), (route) => {
       releaseStyles = () => route.continue();
       resolve();
     });

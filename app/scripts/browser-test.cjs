@@ -2,8 +2,13 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const path = require('node:path');
 const { spawn } = require('node:child_process');
 const createServer = require('./test-server.cjs');
+const { graphitiDirectory } = require('./build-graphiti.cjs');
 
 const repo = path.resolve(__dirname, '../..');
+const graphitiAsset =
+  (name) =>
+  ({ pathname }) =>
+    pathname.endsWith(`/${graphitiDirectory}/${name}`);
 
 module.exports = async function browserTest(
   root,
@@ -79,12 +84,8 @@ module.exports = async function browserTest(
               return async (...args) => {
                 const result = await target[key](...args);
                 const context = key === 'newPage' ? result.context() : result;
-                await context.route('**/shared/graphiti/affiliation-pie.js', (route) => route.abort());
-                await context.route('**/shared/graphiti/affiliation-bars.js', (route) => route.abort());
-                await context.route(
-                  ({ pathname }) => pathname.endsWith('/shared/graphiti/timeline-adapter.js'),
-                  (route) => route.abort(),
-                );
+                for (const name of ['affiliation-pie.js', 'affiliation-bars.js', 'timeline-adapter.js'])
+                  await context.route(graphitiAsset(name), (route) => route.abort());
                 return result;
               };
             const value = Reflect.get(target, key);
@@ -108,3 +109,4 @@ module.exports = async function browserTest(
     }
   }
 };
+module.exports.graphitiAsset = graphitiAsset;

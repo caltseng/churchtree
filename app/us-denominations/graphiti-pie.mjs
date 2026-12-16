@@ -1,4 +1,3 @@
-// Published as shared/graphiti/affiliation-pie.js beside the pinned Graphiti modules.
 import { createPieModel } from './pie.js';
 import { mountPie } from './pie-browser.js';
 
