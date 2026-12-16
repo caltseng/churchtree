@@ -258,6 +258,16 @@ async function layoutTests(browser, base) {
         })),
       );
       await watches.first().click();
+      const scrollbar = await page.locator('#video-dialog').evaluate((dialog) => {
+        const style = getComputedStyle(dialog);
+        return {
+          width: style.scrollbarWidth,
+          reserved: dialog.offsetWidth - dialog.clientWidth -
+            parseFloat(style.borderLeftWidth) - parseFloat(style.borderRightWidth),
+        };
+      });
+      assert.equal(scrollbar.width, 'none', 'The player has no visible scrollbar');
+      assert.equal(scrollbar.reserved, 0, 'The dialog reserves no horizontal scrollbar gutter');
       await page.evaluate((selectors) => {
         window.videoFrames = [];
         window.sampleVideo = () => {
