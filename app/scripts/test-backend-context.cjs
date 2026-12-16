@@ -33,9 +33,22 @@ test('gzip release smoke counts encoded GET bytes and validates the response', a
         notes: [],
       },
       countries: [{ id: 'country', cityId: 'city' }],
-      cities: [{ id: 'city', countryId: 'country', runnerUp: {} }],
+      cities: [{ id: 'city', countryId: 'country', runnerUp: {}, longitude: 0, latitude: 0 }],
     },
-    features: [{ polygons: [{}] }],
+    features: [
+      {
+        polygons: [
+          [
+            [
+              [0, 0],
+              [1, 0],
+              [0, 1],
+              [0, 0],
+            ],
+          ],
+        ],
+      },
+    ],
     batches: [
       {
         sources: [],
@@ -126,6 +139,11 @@ test('gzip release smoke counts encoded GET bytes and validates the response', a
       { code: 'ERR_ENCODING_INVALID_ENCODED_DATA' },
     ],
     ['wrong schema', (res) => res.end(gzipSync(JSON.stringify({ ...globe, schemaVersion: 1 }))), /schemaVersion 2/],
+    [
+      'malformed geometry after a valid feature',
+      (res) => res.end(gzipSync(JSON.stringify({ ...globe, features: [...globe.features, { polygons: [{}] }] }))),
+      /invalid Globe geometry/,
+    ],
     [
       'incomplete schema 2',
       (res) =>

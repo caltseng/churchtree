@@ -6,6 +6,23 @@ const { renderContent } = require('../prayer-globe/render.js');
 
 const gzipLimit = 400_000;
 
+function nonemptyArray(values, predicate) {
+  return Array.isArray(values) && values.length > 0 && values.every(predicate);
+}
+
+function validGeometry(globe) {
+  return (
+    nonemptyArray(globe.features, (feature) =>
+      nonemptyArray(feature?.polygons, (polygon) =>
+        nonemptyArray(polygon, (ring) =>
+          nonemptyArray(ring, (point) => Array.isArray(point) && point.length === 2 && point.every(Number.isFinite)),
+        ),
+      ),
+    ) &&
+    nonemptyArray(globe.places?.cities, (city) => Number.isFinite(city?.longitude) && Number.isFinite(city.latitude))
+  );
+}
+
 async function checkGzipGlobe(url, browserOrigin) {
   const headers = { 'Accept-Encoding': 'gzip' };
   if (browserOrigin) headers.Origin = browserOrigin;
@@ -34,12 +51,10 @@ async function checkGzipGlobe(url, browserOrigin) {
     assert.equal(engine.bytesWritten, bytes, `${label}: trailing data after gzip`);
     const globe = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(buffer));
     assert.equal(globe?.schemaVersion, 2, `${label}: expected schemaVersion 2`);
+    assert(validGeometry(globe), `${label}: invalid Globe geometry`);
     assert(
-      globe.places?.countries?.length &&
-        globe.places?.cities?.length &&
-        globe.features?.[0]?.polygons?.length &&
-        globe.batches?.[0]?.profiles?.length,
-      `${label}: missing Globe places, polygons or profiles`,
+      globe.places.countries?.length && globe.batches?.[0]?.profiles?.length,
+      `${label}: missing Globe countries or profiles`,
     );
     const { profile } = renderContent(globe);
     for (const [kind, places] of [
