@@ -11,7 +11,8 @@ is required. Application code lives under
 [`static/`](../../static/README.md), curated history inputs under
 [`history/`](../../history/README.md), and research under
 [`research/`](../../research/README.md). Commands are the `scripts` in
-[package.json](../../package.json); `npm run ci` runs everything CI runs.
+[package.json](../../package.json); see [Run and test](../../README.md#run-and-test)
+for the loopback preview and the checks that GitHub Actions adds to `npm run ci`.
 Release and hosting policy is in [deployment](../deployment.md); the
 publication allowlist is in [public-site boundary](../public-site-boundary.md).
 
