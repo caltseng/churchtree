@@ -7,21 +7,27 @@ lineage. [`sources.json`](../../history/us-denominations/sources.json) records p
 The [route specification](../../docs/us-denominations-spec.md) owns intent, data
 caveats and non-goals.
 
-## Offline commands
+## Offline route commands
 
-From the repository root:
+From the repository root, use the checked-in data to generate the route's
+`index.html` and `public-data.js`, validate the inputs, or print their source
+ledgers. These commands do not fetch dependencies or source data:
 
 ```text
-npm run build
-npm run test:us-denominations
 node app/us-denominations/build.cjs
 node app/us-denominations/data.cjs
 node app/us-denominations/data.cjs --ledger
 node app/us-denominations/demographics.cjs --ledger
 ```
 
-Build before route tests. These commands download nothing; the build and reader
-must remain offline. Ledgers resolve every cell's source title, panel/column/row
+This route-only build does not assemble `dist/` or publish the Graphiti assets.
+For `npm run test:us-denominations`, first follow [Run and test](../../README.md#run-and-test)
+to prepare Playwright and Chromium, run `npm run build` for the whole Pages site
+and API data, and run `npm run build:server` for the test harness. Cold setup
+can require network access; the full build itself unpacks Graphiti from the
+checked-in archive, with no Graphiti fetch or cache required.
+
+Ledgers resolve every cell's source title, panel/column/row
 or complete interactive path and each lens's subset mapping from the inputs,
 not a second copy of the values.
 
