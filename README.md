@@ -186,7 +186,7 @@ and [user scenarios](docs/user-scenarios.md) for manual checks.
 `npm run check` runs `app/scripts/check-doc-links.cjs` after the build. It fails on
 missing local Markdown link targets and on missing `#anchors` in the same or another
 Markdown file. Anchors follow GitHub heading slugs, including `-1`, `-2` suffixes for
-duplicate headings, plus explicit HTML `id` and `name` attributes. It reports, without
+duplicate headings, plus explicit HTML `id` attributes and `name` on `<a>` tags. It reports, without
 testing, external links and fragments into non-Markdown files.
 `node app/scripts/check-doc-links.cjs --external` is a manual, non-gating live report
 that never fails and does not run in CI. It groups unique http(s) URLs as ok,
