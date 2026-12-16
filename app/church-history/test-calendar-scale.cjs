@@ -1,5 +1,6 @@
 const assert = require('node:assert/strict');
 const path = require('node:path');
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const browserTest = require('../scripts/browser-test.cjs');
 
 const domain = (page) => page.evaluate(() => window.CHURCHTREE_TIMELINE.snapshot().domain);
@@ -13,7 +14,13 @@ async function point(page, card) {
       for (let x = box.left + 20; x < box.right - 10; x += 8) {
         const hit = document.elementFromPoint(x, y);
         if (!plot.contains(hit) || !hit.closest('.gt-surface')) continue;
-        if (card ? hit.closest('button.gt-node-label:not(.gt-hit)') : !hit.closest('button, a, .gt-lane-title')) {
+        const control = hit.closest('button.gt-node-label:not(.gt-hit)');
+        const id = control && JSON.parse(control.dataset.gtAction)[1];
+        if (
+          card
+            ? id && window.CHURCHTREE_DATA.edges.some((e) => e.from_id === id || e.to_id === id)
+            : !hit.closest('button, a, .gt-lane-title')
+        ) {
           return { x, y, dy: y < box.top + box.height / 2 ? 120 : -120 };
         }
       }
@@ -35,7 +42,8 @@ async function zoom(page, type) {
             observer.disconnect();
             requestAnimationFrame(() => {
               clearTimeout(timeout);
-              resolve(performance.now() - event.timeStamp);
+              window.zoomPaint = performance.now();
+              resolve(window.zoomPaint - event.timeStamp);
             });
           });
           observer.observe(document.querySelector('.gt-axis'), { childList: true });
@@ -56,7 +64,12 @@ async function zoom(page, type) {
   assert.notEqual(elapsed, null, `${type} did not update the axis`);
   const after = await domain(page);
   assert.ok(after[1] - after[0] < before[1] - before[0], `${type} must zoom in`);
-  return elapsed;
+  await frame(page);
+  const task = await page.evaluate((elapsed) => {
+    const end = window.zoomPaint;
+    return window.longestTask(end - elapsed, end);
+  }, elapsed);
+  return { elapsed, task };
 }
 
 async function drag(page, touch, card) {
@@ -69,7 +82,11 @@ async function drag(page, touch, card) {
       type,
       touchPoints: type === 'touchEnd' ? [] : [{ x, y: y + offset }],
     });
-  if (!touch) await page.mouse.move(x, y);
+  const preview = page.locator('.gt-preview');
+  if (!touch) {
+    await page.mouse.move(x, y);
+    if (card) await preview.waitFor({ state: 'visible' });
+  }
   const start = await page.evaluate(() => performance.now());
   if (touch) await send('touchStart');
   else await page.mouse.down();
@@ -86,11 +103,110 @@ async function drag(page, touch, card) {
   else await page.mouse.up();
   await frame(page);
   assert.notEqual((await domain(page))[0], before[0], `${card ? 'card' : 'background'} must pan time`);
+  if (!touch && card) assert(await preview.isHidden(), 'dragging from a hovered card dismisses its preview');
   return page.evaluate(([start, end]) => window.longestTask(start, end), [start, end]);
 }
 
+async function chartGeometry(page) {
+  return page.locator('#graph').evaluate((graph) => {
+    const plot = graph.querySelector('.gt-viewport');
+    const axes = [graph, ...graph.querySelectorAll('*')].flatMap((el) => {
+      const style = getComputedStyle(el);
+      return [
+        ...(style.overflowX.match(/auto|scroll/) && el.scrollWidth > el.clientWidth ? [[el.className, 'X']] : []),
+        ...(style.overflowY.match(/auto|scroll/) && el.scrollHeight > el.clientHeight ? [[el.className, 'Y']] : []),
+      ];
+    });
+    const bounds = (selector) => [...plot.querySelectorAll(selector)].map((el) => el.getBoundingClientRect());
+    const cards = bounds('.gt-node-label, .gt-group-label');
+    const overlap = bounds('.gt-lane-title').some((a) =>
+      cards.some((b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom),
+    );
+    return {
+      axes,
+      outer: [graph.scrollLeft, graph.scrollTop, scrollX, scrollY],
+      position: [plot.getBoundingClientRect().x, plot.getBoundingClientRect().y, plot.scrollLeft, plot.scrollTop],
+      classic: plot.offsetHeight - plot.clientHeight > 2,
+      overlap,
+    };
+  });
+}
+
+async function checkSelection(page, mobile, viewport) {
+  const geometry = await chartGeometry(page);
+  assert.deepEqual(geometry.axes, [['gt-viewport', 'X']], `only lanes overflow: ${JSON.stringify(geometry)}`);
+  assert.deepEqual(geometry.outer, [0, 0, 0, 0], '#graph and the page do not scroll');
+  assert(geometry.classic, 'the lane scrollbar is visible under classic Chromium scrollbars');
+  assert(!geometry.overlap, 'lane titles do not cover cards');
+  assert.equal(await page.locator('#graph .gt-dated-relationships').getAttribute('open'), null);
+  const dialog = page.locator('#mobile-details');
+  for (const [kind, detail] of [
+    ['group', '#group-members button'],
+    ['node', '#ancestry'],
+    ['edge', 'h3:text-is("Evidence")'],
+  ]) {
+    if (kind === 'edge') {
+      const filters = page.getByRole('button', { name: 'Filters', exact: true });
+      await filters.click();
+      const start = page.getByRole('spinbutton', { name: 'Timeline start year' });
+      if (!(await start.isVisible())) await page.getByRole('button', { name: 'Date range', exact: true }).click();
+      await start.fill('1810');
+      await page.getByRole('spinbutton', { name: 'Timeline end year' }).fill('1860');
+      await page.getByRole('button', { name: 'Apply', exact: true }).click();
+      if ((await filters.getAttribute('aria-expanded')) === 'true') await filters.click();
+      await frame(page);
+    }
+    const plot = page.locator('.gt-viewport');
+    const findHit = () =>
+      plot.evaluate((plot, kind) => {
+        const box = plot.getBoundingClientRect();
+        for (let y = box.top + 4; y < box.top + plot.clientHeight; y += 4) {
+          for (let x = box.left + 4; x < box.left + plot.clientWidth; x += 4) {
+            const mark = document.elementFromPoint(x, y)?.closest(`button[data-gt-action^='["${kind}",']`);
+            if (mark && plot.contains(mark)) return { x, y };
+          }
+        }
+      }, kind);
+    let hit = await findHit();
+    if (!hit) {
+      const max = await plot.evaluate((el) => el.scrollWidth - el.clientWidth);
+      for (let offset = 120; !hit && offset < max + 120; offset += 120) {
+        await plot.evaluate((el, offset) => {
+          el.scrollLeft = offset;
+        }, offset);
+        await frame(page);
+        hit = await findHit();
+      }
+    }
+    assert(hit, `${viewport.width}: visible ${kind} mark`);
+    const before = await chartGeometry(page);
+    assert.deepEqual(before.axes, geometry.axes, 'only the lane plot scrolls before selection, including when zoomed');
+    assert(!before.overlap, 'lane titles leave cards visible when zoomed');
+    const range = await domain(page);
+    if (mobile) await page.touchscreen.tap(hit.x, hit.y);
+    else await page.mouse.click(hit.x, hit.y);
+    await page.locator(`#details ${detail}`).first().waitFor({ timeout: 5000 });
+    await frame(page);
+    const after = await chartGeometry(page);
+    assert.deepEqual(after.position, before.position, `${kind} selection does not move the chart`);
+    assert.deepEqual(after.outer, [0, 0, 0, 0], `${kind} selection does not scroll the page`);
+    if (kind !== 'group') assert.deepEqual(after.axes, before.axes, `${kind} selection adds no scrollbar`);
+    assert.deepEqual(await domain(page), range, `${kind} selection keeps the date range`);
+    assert.equal(
+      await page.locator('#graph .gt-inspector').count(),
+      0,
+      'only the Church History sidebar renders details',
+    );
+    if (kind === 'edge' && process.env.CALENDAR_SCREENSHOTS)
+      await page.screenshot({
+        path: path.join(process.env.CALENDAR_SCREENSHOTS, `after-selection-${viewport.width}.png`),
+      });
+    if (mobile) await dialog.getByRole('button', { name: 'Back to graph' }).tap();
+  }
+}
+
 async function check(browser, base, viewport, mobile) {
-  const page = await browser.newPage({ viewport, isMobile: mobile, hasTouch: mobile });
+  const page = await browser.newPage({ viewport, hasTouch: mobile, deviceScaleFactor: 1.5 });
   try {
     await page.addInitScript(() => {
       const tasks = [];
@@ -118,14 +234,41 @@ async function check(browser, base, viewport, mobile) {
     const initial = await page.evaluate((end) => window.longestTask(0, end), rendered);
     console.log({ viewport, initial, click, wheel, background, card });
     assert.ok(initial <= 300, 'initial task exceeds 300 ms');
-    assert.ok(Math.max(click, wheel) <= 100, 'zoom exceeds 100 ms');
-    assert.ok(Math.max(background, card) <= 50, 'active drag task exceeds 50 ms');
+    assert.ok(Math.max(click.elapsed, wheel.elapsed) <= 100, 'zoom exceeds 100 ms');
+    assert.equal(Math.max(click.task, wheel.task, background, card), 0, 'pan and zoom must not produce long tasks');
+    await page.goto(`${base}/church-history/`);
+    await page.locator('.gt-axis .gt-date').first().waitFor();
+    await frame(page);
+    await checkSelection(page, mobile, viewport);
   } finally {
     await page.close();
   }
 }
 
-browserTest(path.resolve(__dirname, '../../dist'), async ({ browser, base }) => {
-  await check(browser, base, { width: 1440, height: 900 }, false);
-  await check(browser, base, { width: 390, height: 844 }, true);
+const launch = { ignoreDefaultArgs: ['--hide-scrollbars'] };
+async function run({ browser, base }) {
+  for (const [width, height] of [
+    [1440, 900],
+    [390, 844],
+    [1280, 720],
+    [1920, 1080],
+    [1227, 870],
+  ])
+    await check(browser, base, { width, height }, width < 1100);
+}
+
+async function main() {
+  const base = process.env.CALENDAR_LIVE_BASE;
+  if (!base) return browserTest(path.resolve(__dirname, '../../dist'), run, launch);
+  const browser = await chromium.launch(launch);
+  try {
+    await run({ browser, base });
+  } finally {
+    await browser.close();
+  }
+}
+
+main().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
 });

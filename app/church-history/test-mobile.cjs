@@ -286,6 +286,64 @@ async function assertPinchAndPan(page, context, filters) {
   await setGestureLayout('Vertical', 'Presbyterian');
 }
 
+async function assertPhoneOverviewKey(page, url) {
+  // Graphiti's phone overview requires exact-day intervals; Church History uses year precision.
+  await page.route('**/shared/timeline-renderer.js?*', async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({
+      response,
+      body: `${await response.text()}
+        const loadRenderer = window.loadTimelineRenderer;
+        window.loadTimelineRenderer = async () => {
+          const renderer = await loadRenderer();
+          return {
+            ...renderer,
+            renderGraphiti(options) {
+              const exactDate = (date) => ({ value: date.value + '-01-01' });
+              return renderer.renderGraphiti({
+                ...options,
+                placementOf(record) {
+                  const placement = options.placementOf(record);
+                  if (placement.kind !== 'interval') return placement;
+                  return {
+                    ...placement,
+                    start: exactDate(placement.start),
+                    end: placement.end.kind === 'known'
+                      ? { kind: 'known', date: exactDate(placement.end.date) }
+                      : placement.end,
+                  };
+                },
+              });
+            },
+          };
+        };`,
+    });
+  });
+  await page.goto(url);
+  await timelineIdle(page);
+  const filters = page.getByRole('button', { name: 'Filters', exact: true });
+  await filters.press('Enter');
+  await page.locator('#branch').selectOption('Presbyterian');
+  await page.getByRole('button', { name: 'Horizontal', exact: true }).press('Enter');
+  await filters.press('Enter');
+  const phoneOverview = page.locator('.gt-surface[data-phone-overview]');
+  await phoneOverview.waitFor();
+  const toggle = page.getByRole('button', { name: 'Timeline key' });
+  const key = page.locator('#timeline-key-content');
+  await page.setViewportSize({ width: 680, height: 844 });
+  await phoneOverview.waitFor({ state: 'detached' });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await phoneOverview.waitFor();
+  assert.equal(await key.count(), 1, 'The control still references the key after Graphiti repaints');
+  assert(await key.isHidden(), 'Phone overview keeps the key collapsed after repaint');
+  await toggle.press('Enter');
+  assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
+  assert(await key.isVisible());
+  assert(await key.evaluate((el) => el.nextElementSibling?.classList.contains('gt-frame')));
+  await toggle.press('Enter');
+  assert(await key.isHidden());
+}
+
 async function assertPhoneTimeline(page, context, size, graphBefore) {
   assert.equal(await page.locator('#branch').isVisible(), false, 'Filters start collapsed');
   const filters = page.getByRole('button', { name: 'Filters', exact: true });
@@ -427,16 +485,17 @@ async function assertNarrowScrollbarLayout(browser, base) {
   try {
     await page.goto(`${base}/church-history/`);
     await timelineIdle(page);
-    const { pageGutter, graphGutter, brandFits, clipped } = await page.evaluate(() => {
+    const { graphGutter, laneScrollbar, brandFits, clipped } = await page.evaluate(() => {
       const graph = document.querySelector('#graph');
+      const plot = graph.querySelector('.gt-viewport');
       const brand = document.querySelector('.explorer-header .main-branch-brand');
       const search = document.querySelector('#mobile-search-toggle');
       const buttons = document.querySelectorAll(
         '.explorer-actions button, .explorer-header .site-menu-trigger, .calendar-toolbar .graph-tools button',
       );
       return {
-        pageGutter: innerWidth - document.documentElement.clientWidth,
         graphGutter: graph.offsetWidth - graph.clientWidth,
+        laneScrollbar: plot.scrollWidth > plot.clientWidth && plot.offsetHeight > plot.clientHeight,
         brandFits:
           brand.scrollWidth <= brand.clientWidth &&
           brand.getBoundingClientRect().right <= search.getBoundingClientRect().left,
@@ -458,7 +517,8 @@ async function assertNarrowScrollbarLayout(browser, base) {
           .map((button) => button.getAttribute('aria-label')),
       };
     });
-    assert(pageGutter > 0 && graphGutter > 0, 'The narrow short window reserves native scrollbar space');
+    assert.equal(graphGutter, 0, 'The narrow short window does not give the graph a vertical scrollbar');
+    assert(laneScrollbar, 'The lane plot still has a native horizontal scrollbar');
     assert(brandFits, 'The full wordmark fits without overlapping Search');
     assert.deepEqual(clipped, [], 'Header, zoom and pan buttons have fully visible 44px targets');
     await assertCalendarToolbar(page);
@@ -516,6 +576,9 @@ async function testMobile({ browser, server, base }) {
     await page.close();
     console.log(`Mobile ${size.width}×${size.height}: passed`);
   }
+  const overview = await context.newPage();
+  await overview.setViewportSize({ width: 390, height: 844 });
+  await assertPhoneOverviewKey(overview, `http://127.0.0.1:${server.address().port}/church-history/`);
   await context.close();
 }
 

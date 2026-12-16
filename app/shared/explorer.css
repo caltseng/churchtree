@@ -200,12 +200,21 @@ main {
 .graphiti-host .calendar-toolbar .graph-tools button:hover { background: var(--ct-hover); }
 .graphiti-host .calendar-toolbar .graph-tools button:focus-visible { outline-offset: -3px; }
 .calendar-toolbar #mobile-pan span { display: none; }
-/* Vertical column choices stay on one scrollable row beside the presentation toggle, keeping the plot in view. */
+.graphiti-host .gt-calendar > .gt-calendar-help.timeline-key-collapsed { display: none; }
+.graphiti-host .graphiti-timeline .timeline-key {
+  flex: none;
+  align-self: start;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--gt-accent);
+  cursor: pointer;
+  text-decoration: underline;
+}
+/* Wrap column choices so the plot owns the only lane scrollbar. */
 .graphiti-host .graphiti-timeline .gt-lane-picker:not([hidden]) {
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scrollbar-width: thin;
+  flex-wrap: wrap;
   min-height: 44px;
   margin: 0 0 .25rem;
   padding-inline-start: calc(44px + .5rem);
@@ -216,6 +225,8 @@ main {
 .graph-stage #graph.graphiti-host .graphiti-timeline .gt-calendar {
   --gt-height: max(9rem, calc(100cqh - 3.75rem));
 }
+/* A fresh vertical detail plot must have room to paint before it has any content. */
+.graphiti-host .gt-calendar .gt-viewport[data-orientation="vertical"] { min-height: 9rem; }
 
 aside {
   overflow: auto;
@@ -488,7 +499,6 @@ body.timeline-layout main { flex: 1; height: auto; grid-template-rows: minmax(0,
   #mobile-pan button { display: inline-flex; justify-content: center; align-items: center; gap: 4px; }
   #time-earlier svg { transform: scaleX(-1); }
 
-  .timeline-layout .graph-stage { min-height: 218px; }
   .graph-stage > .graph-tools:has(#mobile-pan:not([hidden])) { margin-block: 6px; }
 }
 @media (max-width: 600px) {
@@ -504,9 +514,12 @@ body.timeline-layout main { flex: 1; height: auto; grid-template-rows: minmax(0,
   .graphiti-host .calendar-toolbar { padding-inline-start: 48px; }
   .calendar-toolbar :is(.graph-tools, .graph-tools .zoom:not([hidden]), #mobile-pan:not([hidden])) { gap: 3px; }
 }
-@container (max-width: 285px) {
+@container (max-width: 310px) {
   .graphiti-host .calendar-toolbar { padding-inline-start: 0; }
-  .graphiti-host .gt-lane-picker[hidden] + .calendar-toolbar .gt-range { padding-block-start: calc(44px + .25rem); }
+  .graphiti-host .gt-lane-picker[hidden] + .calendar-toolbar .gt-range {
+    align-self: flex-start;
+    padding-block-start: calc(44px + .25rem);
+  }
   .graphiti-host .calendar-toolbar .graph-tools { margin-inline-start: auto; }
 }
 

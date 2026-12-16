@@ -66,7 +66,7 @@ async function assertCalendarToolbar(page) {
     assert(Math.abs(buttons[0].top - toggle.top) <= 1, 'Controls share the presentation row');
     assert(
       toggle.right <= dateText.left || toggle.bottom <= dateText.top,
-      'Dates fit beside or just below the presentation switch',
+      `Dates fit beside or just below the presentation switch: ${JSON.stringify({ toggle, dateText, range })}`,
     );
   }
 }

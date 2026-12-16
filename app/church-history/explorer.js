@@ -70,6 +70,7 @@
     scopeNodes,
     showNode,
     showEdge,
+    showGroup: showTimelineGroup,
     getView: () => ({
       layout,
       period,
@@ -222,6 +223,25 @@
         'Milestones',
         e.key_dates?.map((x) => `${x.year ?? '?'} — ${x.label}`),
       )}${people(e.key_figures)}<h3>Evidence</h3>${evidence([...(e.citations || []), ...(e.key_dates || []).flatMap((x) => x.citations || [])])}`;
+    if (timeline.control?.presentation() === 'relationships') {
+      const reveal = document.createElement('button');
+      reveal.textContent = 'Reveal on timeline';
+      reveal.onclick = () => {
+        if (detailsDialog.open) {
+          detailsDialog.addEventListener('close', () => timeline.control?.revealEdge(e.id), { once: true });
+          detailsDialog.close();
+        } else timeline.control?.revealEdge(e.id);
+      };
+      $('details').querySelector('h2').after(reveal);
+    }
+    $('details').scrollTop = 0;
+  }
+  function showTimelineGroup(title, members) {
+    beginDetails();
+    $('details').innerHTML =
+      `<span class="badge">Historical group</span><h2>${esc(title)}</h2><p>A display group of ${members.length} recorded entries, not a separate denomination.</p><h3>Included entries</h3><div id="group-members"></div>`;
+    groupMemberButtons(members, showNode);
+    $('details').scrollTop = 0;
   }
   function openNode(id) {
     if (!family && !focus && layout === 'lineage') layout = lastTimeline;
@@ -249,11 +269,15 @@
         .querySelector(`[data-id="${CSS.escape(n.members[0])}"]`)
         ?.scrollIntoView({ block: 'center', inline: 'center' });
     };
-    n.members.forEach((id) => {
+    groupMemberButtons(n.members, openNode);
+  }
+  function groupMemberButtons(members, select) {
+    members.forEach((id) => {
       const b = document.createElement('button');
       b.className = 'relationship';
       b.textContent = nodes.get(id).name;
-      b.onclick = () => openNode(id);
+      b.dataset.id = id;
+      b.onclick = () => select(id);
       $('group-members').append(b);
     });
   }

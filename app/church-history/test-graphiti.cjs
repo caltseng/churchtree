@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const fs = require('node:fs');
 const browserTest = require('../scripts/browser-test.cjs');
-const { assertCalendarToolbar } = require('../scripts/browser-state.cjs');
+const { assertCalendarToolbar, timelineIdle } = require('../scripts/browser-state.cjs');
 const { graphitiAsset } = browserTest;
 
 const root = path.resolve(__dirname, '../../dist');
@@ -20,7 +20,7 @@ const catalogueActions = (page) =>
 
 async function assertEventCitation(page, control, { id, source, sources: [primary, ...additional] }) {
   await control.press('Enter');
-  const detail = page.locator('.gt-inspector');
+  const detail = page.locator('.gt-event-details');
   const link = detail.getByRole('link', { name: primary.title, exact: true });
   await link.waitFor();
   assert.equal(await link.getAttribute('href'), primary.url, `${id}: recorded primary URL`);
@@ -34,6 +34,7 @@ async function assertEventCitation(page, control, { id, source, sources: [primar
     );
   }
   const close = detail.getByRole('button', { name: 'Close details' });
+  await control.press('F2');
   await close.focus();
   const focused = (locator) => locator.evaluate((element) => element === document.activeElement);
   for (const key of ['Tab', 'Tab', 'Tab', 'Shift+Tab', 'Shift+Tab', 'Shift+Tab', 'Shift+Tab']) {
@@ -61,16 +62,22 @@ async function assertEventCitation(page, control, { id, source, sources: [primar
 
 async function testNarrowEventCitations({ browser, base }) {
   const page = await browser.newPage({ viewport: { width: 320, height: 640 }, isMobile: true, hasTouch: true });
+  const pageErrors = [];
+  page.on('pageerror', (error) => pageErrors.push(error.stack));
   try {
     await page.goto(`${base}/church-history/`);
     await assertNarrowEventCitations(page);
     console.log('Church History at 320px: 37 primary citation links and nine complete multi-source credits passed');
+  } catch (error) {
+    if (pageErrors.length) console.error(pageErrors.join('\n'));
+    throw error;
   } finally {
     await page.close();
   }
 }
 
 async function assertNarrowEventCitations(page) {
+  await timelineIdle(page);
   const events = await page.evaluate(() => window.CHURCHTREE_DATA.presentation.events);
   assert.equal(events.length, 37, 'All curated events are present');
   assert.deepEqual(
@@ -100,10 +107,32 @@ async function assertNarrowEventCitations(page) {
       await start.fill(String(event.year - 1));
       await page.getByRole('spinbutton', { name: 'Timeline end year' }).fill(String(event.year + 1));
       await page.getByRole('button', { name: 'Apply', exact: true }).click();
+      assert(
+        near(await view(page), [event.year - 1, event.year + 1]),
+        `${event.id}: calendar uses the requested two-year detail window`,
+      );
       if ((await filters.getAttribute('aria-expanded')) === 'true') await filters.click();
       yearInView = event.year;
     }
     const control = page.locator(`.gt-event-label[data-gt-action='${JSON.stringify(['event', event.id])}']`);
+    try {
+      await control.waitFor({ timeout: 5000 });
+    } catch (error) {
+      const calendar = await page.locator('#graph .graphiti-timeline').evaluate((root) => ({
+        domain: window.CHURCHTREE_TIMELINE.snapshot().domain,
+        mode: root.querySelector('.gt-calendar')?.hidden ? 'relationships' : 'calendar',
+        level: root.dataset.level,
+        orientation: root.dataset.orientation,
+        viewport: [...root.querySelectorAll('.gt-viewport')].map((el) => [el.clientWidth, el.clientHeight]),
+        range: root.querySelector('.gt-range')?.textContent,
+        svg: [...root.querySelectorAll('.gt-surface > svg')].map((el) => el.childElementCount),
+        branch: document.getElementById('branch').value,
+        events: [...root.querySelectorAll('[data-event-id], .gt-event-label')].map(
+          (el) => el.dataset.eventId || el.dataset.gtAction,
+        ),
+      }));
+      throw new Error(`${event.id}: missing event label in ${JSON.stringify(calendar)}`, { cause: error });
+    }
     await assertEventCitation(page, control, event);
   }
 }
@@ -202,8 +231,22 @@ async function assertNamedCalendar(host, touch) {
   const count = Number(eraName.match(/\b(\d+) entries\b/)[1]);
   const era = labels.getByRole('button', { name: eraName, exact: true }).first();
   await era.scrollIntoViewIfNeeded();
-  if (touch) await era.tap();
-  else await era.focus();
+  if (touch) {
+    await era.tap();
+    const dialog = host.page().getByRole('dialog', { name: 'Historical details' });
+    await dialog.getByRole('heading', { name: title, exact: true }).waitFor();
+    const included = await dialog
+      .locator('#group-members button')
+      .evaluateAll((buttons) => buttons.map((button) => button.dataset.id));
+    assert.equal(included.length, count, 'The sidebar lists exactly the counted group members');
+    assert(
+      included.every((id) => members.includes(id)),
+      'The sidebar lists only members of the curated group',
+    );
+    await dialog.getByRole('button', { name: 'Back to graph' }).tap();
+    return;
+  }
+  await era.focus();
   const preview = host.getByRole('region', { name: `Timeline preview: ${title}` });
   await preview.waitFor();
   const previewed = await preview
@@ -215,18 +258,15 @@ async function assertNamedCalendar(host, touch) {
     `The preview lists only members of ${title}`,
   );
   assert.match(await preview.locator('header').textContent(), new RegExp(`${count} entries`));
-  if (touch) await preview.getByRole('button', { name: 'Close preview' }).tap();
-  else {
-    await era.press('Tab');
-    assert(
-      await preview
-        .locator('li button')
-        .first()
-        .evaluate((control) => control === document.activeElement),
-    );
-    await preview.locator('li button').first().press('Escape');
-    assert(await era.evaluate((control) => control === document.activeElement), 'Escape restores focus to the era');
-  }
+  await era.press('Tab');
+  assert(
+    await preview
+      .locator('li button')
+      .first()
+      .evaluate((control) => control === document.activeElement),
+  );
+  await preview.locator('li button').first().press('Escape');
+  assert(await era.evaluate((control) => control === document.activeElement), 'Escape restores focus to the era');
   await preview.waitFor({ state: 'hidden' });
 }
 
@@ -481,7 +521,7 @@ async function assertRelationshipNavigation(desktop, url, relationshipsURL) {
     .waitFor();
   await desktop.locator('#details #ancestry').waitFor();
   assert(near(await view(desktop), zoomed), 'Reading a node preserves the visible time domain');
-  await desktop.locator('.gt-inspector').getByRole('button', { name: 'Close details' }).press('Enter');
+  assert.equal(await desktop.locator('.gt-inspector').count(), 0);
   assert(await pca.evaluate((control) => control === document.activeElement));
   const edge = catalogue.locator('button[data-gt-action^=\'["edge",\']').first();
   await edge.press('Enter');
@@ -551,7 +591,7 @@ async function assertRendererSwitching(desktop, { url, relationshipsURL, request
   await showRelationships(desktop);
   await picker.selectOption(mec);
   await split.click();
-  await desktop.locator('.gt-inspector').getByRole('button', { name: 'Reveal on timeline' }).click();
+  await desktop.locator('#details').getByRole('button', { name: 'Reveal on timeline' }).click();
   await plot.waitFor();
   assert.equal(new URL(desktop.url()).searchParams.has('presentation'), false, 'Reveal clears the relationship URL');
   assert(await desktop.locator('#zoom-in').isVisible(), 'Reveal restores the host calendar controls');
