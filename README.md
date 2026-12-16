@@ -138,7 +138,8 @@ with `tar`. The Prayer Globe uses that same pin, not a second archive.
 already runs it and assembles the preview.
 Cold dependency and browser setup may need network access. At runtime, Church
 History loads D3 from d3js.org only when Compact lineage is selected, for SVG
-interactions.
+interactions. Country timelines use Graphiti; the home page and readers do not
+need D3.
 
 For the local check sequence using Chromium:
 
