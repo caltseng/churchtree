@@ -88,7 +88,6 @@ module.exports = async function browserTest(
                   await context.route(graphitiAsset(name), (route) => route.abort());
                 return result;
               };
-            module.exports.graphitiAsset = graphitiAsset;
             const value = Reflect.get(target, key);
             return typeof value === 'function' ? value.bind(target) : value;
           },
@@ -110,3 +109,4 @@ module.exports = async function browserTest(
     }
   }
 };
+module.exports.graphitiAsset = graphitiAsset;
