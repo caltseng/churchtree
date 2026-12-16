@@ -358,8 +358,11 @@ async function assertPhoneTimeline(page, context, size, graphBefore) {
       y = box.y + box.height * 0.55;
     const before = await domain(page);
     await client.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
-    for (let i = 1; i <= 8; i++)
-      await client.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x - i * 20, y }] });
+    // Ease to a stop: Chromium can consume the next tap to cancel a high-velocity fling.
+    for (let i = 1; i <= 8; i++) {
+      const distance = 160 * (1 - (1 - i / 8) ** 3);
+      await client.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x - distance, y }] });
+    }
     await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
     assert((await domain(page))[0] > before[0], 'A real touch swipe must pan time horizontally');
   }

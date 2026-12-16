@@ -62,6 +62,8 @@ async function zoom(page, type) {
 async function drag(page, touch, card) {
   const before = await domain(page);
   const { x, y, dy } = await point(page, card);
+  const plot = page.locator('.gt-surface > svg');
+  const top = (await plot.boundingBox()).y;
   const send = (type, offset = 0) =>
     touch.send('Input.dispatchTouchEvent', {
       type,
@@ -77,6 +79,8 @@ async function drag(page, touch, card) {
   }
   // As in Graphiti Scenario N, release commits layout separately from active panning.
   await frame(page);
+  const displacement = (await plot.boundingBox()).y - top;
+  assert.ok(displacement * Math.sign(dy) > 5, `${card ? 'card' : 'background'} drag must move the plot before release`);
   const end = await page.evaluate(() => performance.now());
   if (touch) await send('touchEnd');
   else await page.mouse.up();
