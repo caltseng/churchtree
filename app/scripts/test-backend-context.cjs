@@ -25,9 +25,23 @@ test('gzip release smoke counts encoded GET bytes and validates the response', a
   const browserOrigins = ['https://main-branch.com', 'https://www.main-branch.com'];
   const globe = {
     schemaVersion: 2,
-    places: { countries: [{}], cities: [{}] },
+    places: {
+      selection: { sources: [], next: {}, exceptions: [], notes: [] },
+      countries: [{ id: 'country', cityId: 'city' }],
+      cities: [{ id: 'city', countryId: 'country', runnerUp: {} }],
+    },
     features: [{ polygons: [{}] }],
-    batches: [{ profiles: [{}] }],
+    batches: [
+      {
+        sources: [],
+        profiles: ['country', 'city'].map((placeId) => ({
+          placeId,
+          measures: [],
+          items: [],
+          context: { sources: [] },
+        })),
+      },
+    ],
   };
   const largeJson = JSON.stringify({ ...globe, padding: 'x'.repeat(400_001) });
   assert(Buffer.byteLength(largeJson) > 400_000);
@@ -59,29 +73,74 @@ test('gzip release smoke counts encoded GET bytes and validates the response', a
   const origin = `http://127.0.0.1:${server.address().port}`;
 
   await t.test('passes without HEAD length and measures compressed, not decoded, bytes', async () => {
-    serveGlobe = (res) => { res.write(valid); res.end(); };
-    const head = await fetch(`${origin}${api}/prayer-globe`, { method: 'HEAD', headers: { 'Accept-Encoding': 'gzip' } });
+    serveGlobe = (res) => {
+      res.write(valid);
+      res.end();
+    };
+    const head = await fetch(`${origin}${api}/prayer-globe`, {
+      method: 'HEAD',
+      headers: { 'Accept-Encoding': 'gzip' },
+    });
     assert.equal(head.headers.get('content-length'), null);
-    assert.deepEqual(await smokeGoSite(origin, release, ...browserOrigins),
-      browserOrigins.map((browserOrigin) => ({ browserOrigin, bytes: valid.length })));
+    assert.deepEqual(
+      await smokeGoSite(origin, release, ...browserOrigins),
+      browserOrigins.map((browserOrigin) => ({ browserOrigin, bytes: valid.length })),
+    );
   });
 
-  await t.test('rejects over-budget streaming data before the server ends the response', { timeout: 5000 }, async () => {
-    let disconnected;
-    serveGlobe = (res) => {
-      disconnected = once(res, 'close');
-      res.write(oversized);
-    };
-    await assert.rejects(smokeGoSite(origin, release), /exceeds 400,000 encoded bytes/);
-    await disconnected;
-  });
+  await t.test(
+    'rejects over-budget streaming data before the server ends the response',
+    { timeout: 5000 },
+    async () => {
+      let disconnected;
+      serveGlobe = (res) => {
+        disconnected = once(res, 'close');
+        res.write(oversized);
+      };
+      await assert.rejects(smokeGoSite(origin, release), /exceeds 400,000 encoded bytes/);
+      await disconnected;
+    },
+  );
 
   for (const [name, respond, error] of [
-    ['wrong encoding', (res) => { res.setHeader('content-encoding', 'identity'); res.end(valid); }, /expected gzip/],
+    [
+      'wrong encoding',
+      (res) => {
+        res.setHeader('content-encoding', 'identity');
+        res.end(valid);
+      },
+      /expected gzip/,
+    ],
     ['malformed gzip', (res) => res.end('not gzip'), { code: 'Z_DATA_ERROR' }],
+    ['trailing gzip data', (res) => res.end(Buffer.concat([valid, Buffer.from([0, 5])])), /trailing data after gzip/],
     ['malformed JSON', (res) => res.end(gzipSync('{')), SyntaxError],
+    [
+      'malformed UTF-8',
+      (res) => res.end(gzipSync(Buffer.from([0x22, 0xff, 0x22]))),
+      { code: 'ERR_ENCODING_INVALID_ENCODED_DATA' },
+    ],
     ['wrong schema', (res) => res.end(gzipSync(JSON.stringify({ ...globe, schemaVersion: 1 }))), /schemaVersion 2/],
-    ['wrong origin', (res) => { res.setHeader('access-control-allow-origin', '*'); res.end(valid); }, /CORS/],
+    [
+      'incomplete schema 2',
+      (res) =>
+        res.end(
+          gzipSync(
+            JSON.stringify({
+              ...globe,
+              places: { ...globe.places, selection: undefined },
+            }),
+          ),
+        ),
+      /Globe content cannot render/,
+    ],
+    [
+      'wrong origin',
+      (res) => {
+        res.setHeader('access-control-allow-origin', '*');
+        res.end(valid);
+      },
+      /CORS/,
+    ],
   ]) {
     await t.test(`rejects ${name}`, async () => {
       serveGlobe = respond;

@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const http = require('node:http');
 const https = require('node:https');
 const { gunzipSync } = require('node:zlib');
+const { renderContent } = require('../prayer-globe/render.js');
 
 const gzipLimit = 400_000;
 
@@ -29,13 +30,18 @@ async function checkGzipGlobe(url, browserOrigin) {
       assert(bytes <= gzipLimit, `${label}: gzip body exceeds 400,000 encoded bytes`);
       chunks.push(chunk);
     }
-    const globe = JSON.parse(gunzipSync(Buffer.concat(chunks, bytes)).toString('utf8'));
+    const { buffer, engine } = gunzipSync(Buffer.concat(chunks, bytes), { info: true });
+    assert.equal(engine.bytesWritten, bytes, `${label}: trailing data after gzip`);
+    const globe = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(buffer));
     assert.equal(globe?.schemaVersion, 2, `${label}: expected schemaVersion 2`);
     assert(
-      globe.places?.countries?.length && globe.places?.cities?.length &&
-      globe.features?.[0]?.polygons?.length && globe.batches?.[0]?.profiles?.length,
+      globe.places?.countries?.length &&
+        globe.places?.cities?.length &&
+        globe.features?.[0]?.polygons?.length &&
+        globe.batches?.[0]?.profiles?.length,
       `${label}: missing Globe places, polygons or profiles`,
     );
+    assert.doesNotThrow(() => renderContent(globe), `${label}: Globe content cannot render`);
     return { browserOrigin, bytes };
   } finally {
     response.destroy();
@@ -55,7 +61,9 @@ async function smokeGoSite(origin, release, ...browserOrigins) {
   assert.match(await node.text(), /"id":"pca"/, nodePath);
   const globeURL = new URL(`/api/v1/${release}/prayer-globe`, origin);
   const measurements = await Promise.all(
-    (browserOrigins.length ? browserOrigins : [undefined]).map((browserOrigin) => checkGzipGlobe(globeURL, browserOrigin)),
+    (browserOrigins.length ? browserOrigins : [undefined]).map((browserOrigin) =>
+      checkGzipGlobe(globeURL, browserOrigin),
+    ),
   );
   for (const path of [
     '/',
