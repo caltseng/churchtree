@@ -5,6 +5,9 @@ const path = require('node:path');
 const test = require('node:test');
 const vm = require('node:vm');
 const { createHash } = require('node:crypto');
+const { once } = require('node:events');
+const { createServer } = require('node:http');
+const { gzipSync } = require('node:zlib');
 const { graphitiDirectory } = require('./build-graphiti.cjs');
 const { stageBackend } = require('./backend-context.cjs');
 const browserTest = require('./browser-test.cjs');
@@ -15,6 +18,77 @@ const staged = path.join(repo, '.tmp', 'backend-context');
 const contentFile = path.join(staged, 'content', 'release.json');
 const site = path.join(repo, 'dist');
 const read = (file) => fs.readFileSync(file, 'utf8');
+
+test('gzip release smoke counts encoded GET bytes and validates the response', async (t) => {
+  const release = 'a'.repeat(64);
+  const api = `/api/v1/${release}`;
+  const browserOrigins = ['https://main-branch.com', 'https://www.main-branch.com'];
+  const globe = {
+    schemaVersion: 2,
+    places: { countries: [{}], cities: [{}] },
+    features: [{ polygons: [{}] }],
+    batches: [{ profiles: [{}] }],
+  };
+  const largeJson = JSON.stringify({ ...globe, padding: 'x'.repeat(400_001) });
+  assert(Buffer.byteLength(largeJson) > 400_000);
+  const valid = gzipSync(largeJson);
+  const oversized = gzipSync(largeJson, { level: 0 });
+  assert(valid.length < 400_000 && oversized.length > 400_000);
+  let serveGlobe;
+  const server = createServer((req, res) => {
+    if (req.url === `${api}/prayer-globe`) {
+      res.setHeader('content-type', 'application/json');
+      res.setHeader('content-encoding', req.headers['accept-encoding'] === 'gzip' ? 'gzip' : 'identity');
+      if (req.headers.origin) res.setHeader('access-control-allow-origin', req.headers.origin);
+      if (req.method === 'HEAD') return res.end();
+      return serveGlobe(res);
+    }
+    if (req.url === `${api}/nodes/pca`) {
+      res.setHeader('content-type', 'application/json');
+      return res.end('{"record":{"id":"pca"}}');
+    }
+    res.writeHead(404, { 'content-type': 'text/plain' }).end('not found');
+  }).listen(0, '127.0.0.1');
+  t.after(() => {
+    const closed = once(server, 'close');
+    server.close();
+    server.closeAllConnections();
+    return closed;
+  });
+  await once(server, 'listening');
+  const origin = `http://127.0.0.1:${server.address().port}`;
+
+  await t.test('passes without HEAD length and measures compressed, not decoded, bytes', async () => {
+    serveGlobe = (res) => { res.write(valid); res.end(); };
+    const head = await fetch(`${origin}${api}/prayer-globe`, { method: 'HEAD', headers: { 'Accept-Encoding': 'gzip' } });
+    assert.equal(head.headers.get('content-length'), null);
+    assert.deepEqual(await smokeGoSite(origin, release, ...browserOrigins),
+      browserOrigins.map((browserOrigin) => ({ browserOrigin, bytes: valid.length })));
+  });
+
+  await t.test('rejects over-budget streaming data before the server ends the response', { timeout: 5000 }, async () => {
+    let disconnected;
+    serveGlobe = (res) => {
+      disconnected = once(res, 'close');
+      res.write(oversized);
+    };
+    await assert.rejects(smokeGoSite(origin, release), /exceeds 400,000 encoded bytes/);
+    await disconnected;
+  });
+
+  for (const [name, respond, error] of [
+    ['wrong encoding', (res) => { res.setHeader('content-encoding', 'identity'); res.end(valid); }, /expected gzip/],
+    ['malformed gzip', (res) => res.end('not gzip'), { code: 'Z_DATA_ERROR' }],
+    ['malformed JSON', (res) => res.end(gzipSync('{')), SyntaxError],
+    ['wrong schema', (res) => res.end(gzipSync(JSON.stringify({ ...globe, schemaVersion: 1 }))), /schemaVersion 2/],
+    ['wrong origin', (res) => { res.setHeader('access-control-allow-origin', '*'); res.end(valid); }, /CORS/],
+  ]) {
+    await t.test(`rejects ${name}`, async () => {
+      serveGlobe = respond;
+      await assert.rejects(smokeGoSite(origin, release, browserOrigins[0]), error);
+    });
+  }
+});
 
 test('only API inputs are packaged and Pages pins their matching release', () => {
   const tag = read(path.join(repo, '.tmp', 'backend-tag')).trim();
