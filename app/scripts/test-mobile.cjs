@@ -229,11 +229,20 @@ browserTest(root, async ({ browser, server }) => {
         await frame(page);
       }
       async function touchOrigin(orientation, branch, offsets) {
-        const surface = page.locator('#graph .gt-viewport .gt-surface');
-        await surface.scrollIntoViewIfNeeded();
-        await timelineIdle(page);
+        const surface = page.locator(
+          `#graph .gt-viewport[data-orientation="${orientation.toLowerCase()}"] .gt-surface`,
+        );
+        await surface.waitFor();
+        await frame(page);
+        // The phone overview interleaves plotted bands with a long list of dated entries.
+        const plot =
+          (await surface.getAttribute('data-phone-overview')) === null
+            ? surface
+            : surface.locator('.gt-phone-strip').first();
+        await plot.scrollIntoViewIfNeeded();
+        await frame(page);
         const horizontal = orientation === 'Horizontal';
-        const { origin, bounds, targets } = await surface.evaluate(
+        const { origin, bounds, targets } = await plot.evaluate(
           (element, { horizontal, offsets }) => {
             const rects = [element, element.closest('.gt-viewport'), element.closest('#graph')].map((node) =>
               node.getBoundingClientRect(),
@@ -256,12 +265,27 @@ browserTest(root, async ({ browser, server }) => {
                     document.elementFromPoint(x + (horizontal ? offset : 0), y + (horizontal ? 0 : offset)),
                   );
                   if (hits.every((target) => element.contains(target))) return { origin: { x, y } };
-                  for (const hit of hits) targets.add(hit ? `${hit.tagName}.${hit.getAttribute('class') || ''}` : null);
+                  for (const hit of hits)
+                    if (!element.contains(hit))
+                      targets.add(
+                        hit
+                          ? [hit, hit.parentElement, hit.parentElement?.parentElement]
+                              .filter(Boolean)
+                              .map((node) =>
+                                [node.localName, node.id, node.getAttribute('class')].filter(Boolean).join(':'),
+                              )
+                              .join(' < ')
+                          : null,
+                      );
                 }
             return { bounds, targets: [...targets] };
           },
           { horizontal, offsets },
         );
+        if (!origin)
+          await page.screenshot({
+            path: path.join(output, `mobile-gesture-${orientation.toLowerCase()}-${branch || 'all'}-miss.png`),
+          });
         assert(
           origin,
           `${orientation} ${branch || 'all branches'} gesture needs exposed plot space: ${JSON.stringify({ bounds, targets })}`,
@@ -272,17 +296,17 @@ browserTest(root, async ({ browser, server }) => {
           y: origin.y + (horizontal ? 0 : delta),
         });
       }
+      async function setGestureLayout(orientation, branch) {
+        // A tap immediately after a gesture can be consumed to stop native scrolling.
+        if ((await filters.getAttribute('aria-expanded')) === 'false') await filters.press('Enter');
+        await page.locator('#branch').selectOption(branch);
+        await page.getByRole('button', { name: orientation, exact: true }).press('Enter');
+        await filters.press('Enter');
+        await page.getByRole('button', { name: 'Filters', exact: true, expanded: false }).waitFor();
+      }
       for (const orientation of ['Vertical', 'Horizontal'])
         for (const branch of ['Presbyterian', '']) {
-          await openFilters();
-          assert.equal(
-            await filters.getAttribute('aria-expanded'),
-            'true',
-            `Opening filters before ${orientation} ${branch || 'all branches'} pinch`,
-          );
-          await page.locator('#branch').selectOption(branch);
-          await page.getByRole('button', { name: orientation, exact: true }).tap();
-          await closeFilters();
+          await setGestureLayout(orientation, branch);
           const pinchOffsets = [-55, -25, 0, 25, 55];
           const point = await touchOrigin(orientation, branch, pinchOffsets);
           const a = [point(-25), point(25, 1)];
@@ -323,9 +347,7 @@ browserTest(root, async ({ browser, server }) => {
             orientation + ' ' + branch + ' One-finger drag must pan time ' + JSON.stringify({ beforePan, panned }),
           );
         }
-      await openFilters();
-      await page.locator('#branch').selectOption('Presbyterian');
-      await page.getByRole('button', { name: 'Vertical', exact: true }).tap();
+      await setGestureLayout('Vertical', 'Presbyterian');
     }
     await closeFilters();
     const start = await page.evaluate(() => CHURCHTREE_TIMELINE.snapshot());
