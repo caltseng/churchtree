@@ -33,7 +33,7 @@ the host sidebar or next to the selection, never in a duplicate panel. Provide o
 single-column Text view in date order, with one sentence per entry and no meaning carried only
 by styling. Show dates at their actual precision (1054, not 1054-01-01). Give every mark or icon
 an obvious meaning or a visible label and include it in Key. Keep the calendar timeline as the
-default and compare against the previous version before shipping a chart change.
+default and verify that the new chart is at least as clear as the previous version before shipping.
 
 > it got split into 2 different charts instead of 1 big one, which is what I want
 >
@@ -84,7 +84,7 @@ renderer and host responsibilities.
 >
 > Make all the L2 headers consistent also. And more compact.
 >
-> This screen also has way too much filler. And not enough information desnity and poor use of the screen real estate.
+> way too much filler. And not enough information desnity and poor use of the screen real estate.
 
 ## Controls and copy
 
@@ -92,8 +92,9 @@ renderer and host responsibilities.
   lists, Help and notes, behind compact buttons in the chart's toolbar row.
 - **No picker or chip rows.** Prefer direct manipulation: selecting a lane heading isolates
   that lane, with a visible way to clear the filter.
-- **No duplicates.** Use one view switcher per surface, one control for each action (not two
-  Text view buttons), and one consistently formatted date range label.
+- **No duplicates.** Use one view switcher per surface, one control for each action and one
+  consistently formatted date range label. Never give two controls on the same surface the same
+  label (for example, two Text view buttons).
 - **No filler.** Move instructions, captions that restate controls and methodology notes
   into Help, Info or Key. Keep a page description only when it states facts the view does not
   show. Keep required attribution, compact source links and caveats essential to reading
@@ -133,10 +134,11 @@ camera zoom.
 ## UI review and delivery
 
 For UI changes, compare before/after screenshots in real browsers using production-scale data
-and real, visible scrollbars. Check 1440x900, 1227x870 at 1.5 scale and phone width. Measure
-what the reader sees: content drawn in every frame, scroll position and vertical space used,
-not only long tasks. For timelines, also check both orientations in narrow portrait and short
-landscape, visible keyboard focus and touch access, and that opening details preserves the view.
+and real, visible scrollbars, and include the screenshots in the PR. Check 1440x900, 1227x870
+at 1.5 scale and phone width. Measure what the reader sees: content drawn in every frame,
+scroll position and vertical space used, not only long tasks. For timelines, also check both
+orientations in narrow portrait and short landscape, keyboard focus visibility and order, touch
+access, and that opening details preserves the view.
 
 Fix shared chart behavior in Graphiti first, then propagate the verified revision to Main Branch
 and keep requirements current in both repositories.
