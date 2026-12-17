@@ -96,7 +96,7 @@
     return `<ul class="measures">${measures.map((measure) => renderMeasure(measure, sourceNumbers, profileId, claimIdFor(measure))).join('')}</ul>`;
   }
 
-  function renderProfile(place, type, ctx) {
+  function renderProfile(place, type, ctx, today) {
     const profile = ctx.profiles.get(place.id);
     const country = type === 'country' ? place : ctx.countries.get(place.countryId);
     const city = type === 'country' ? ctx.cities.get(place.cityId) : place;
@@ -241,7 +241,7 @@
       })
       .join('');
     const christianResearch = profile.christianResearch
-      ? `<p class="profile-dates christian-research">Church context checked ${esc(model.formatDate(profile.christianResearch.researchedOn))}. ${esc(profile.christianResearch.note)}</p>`
+      ? `<p class="christian-research">${esc(profile.christianResearch.note)}</p>`
       : '';
     const church =
       christianResearch +
@@ -262,9 +262,10 @@
       .map((item) => `<li>${esc(item.prayerFocus)}${citations(item.sources, sourceNumbers, place.id, item)}</li>`)
       .join('');
     const label = type === 'country' ? `Country · population rank ${place.rank}` : `Largest city of ${country.name}`;
+    const { updatedOn, reviewDue } = model.briefingFreshness(profile, today);
     return `<article class="profile" id="${id}" data-place="${id}" data-type="${type}" aria-labelledby="${id}-title">
 <header class="profile-header"><p class="eyebrow">${esc(label)}</p><h2 id="${id}-title" tabindex="-1">${esc(place.name)}</h2>${links}
-<p class="profile-dates">Researched ${esc(model.formatDate(profile.researchedOn))} · <span class="review-state" data-reviewed="${esc(profile.reviewedOn)}">Last reviewed ${esc(model.formatDate(profile.reviewedOn))}</span></p></header>
+<p class="profile-dates">Updated <time datetime="${esc(updatedOn)}">${esc(model.formatDate(updatedOn))}</time>${reviewDue ? ' · <span class="review-due">review due</span>' : ''}</p></header>
 ${section(
   'context',
   `<p class="population" id="${id}-population" tabindex="-1">${esc(populationText)}</p>${citations([{ sourceId: populationSource }], sourceNumbers, place.id)}<p id="${id}-context-summary" tabindex="-1">${esc(profile.context.summary)}</p>${citations(profile.context.sources, sourceNumbers, place.id)}${byCategory(
@@ -290,7 +291,7 @@ ${section(
 ${section('focus', `<ul class="focus-list">${focuses}</ul>`, 'prayer-only')}
 ${section(
   'sources',
-  `<p>Research date: ${esc(model.formatDate(profile.researchedOn))}. Developments are labelled recent only within ${model.RECENT_WINDOW_DAYS} days of today; older items stay as dated background.</p><ol class="source-list">${sourceList}</ol><details class="profile-research"><summary>Supporting notes and claim locators for ${esc(place.name)} <span class="overview-only">(${researchNotes.filter((note) => !note.prayerOnly).length} notes, ${sharedSources.size} sources)</span><span class="prayer-only">(${researchNotes.length} notes, ${usedSources.length} sources)</span></summary><div class="research-details"><h4>Supporting notes</h4>${notesList}<h4>Source claim locators</h4><ol class="source-locators">${sourceLocators}</ol>${focusNote}</div></details>`,
+  `<p>Developments are labelled recent only within ${model.RECENT_WINDOW_DAYS} days of today; older items stay as dated background.</p><ol class="source-list">${sourceList}</ol><details class="profile-research"><summary>Supporting notes and claim locators for ${esc(place.name)} <span class="overview-only">(${researchNotes.filter((note) => !note.prayerOnly).length} notes, ${sharedSources.size} sources)</span><span class="prayer-only">(${researchNotes.length} notes, ${usedSources.length} sources)</span></summary><div class="research-details"><h4>Supporting notes</h4>${notesList}<h4>Source claim locators</h4><ol class="source-locators">${sourceLocators}</ol>${focusNote}</div></details>`,
 )}
 </article>`;
   }
@@ -362,7 +363,7 @@ ${section(
       directory,
       methods,
       fragments: indexFragments(ctx),
-      profile: (place, type) => renderProfile(place, type, ctx),
+      profile: (place, type, today = model.todayISO()) => renderProfile(place, type, ctx, today),
     };
   }
 

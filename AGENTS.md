@@ -15,31 +15,35 @@
 - The public website is named **Main Branch**, at `main-branch.com`.
 - The selected logo is Woodland solid, the side-graft mark: `static/assets/brand/logos/main-branch.svg`. The horizontal asset is `static/assets/brand/logos/main-branch-wordmark.svg`.
 - Preserve its three fixed colors: bark `#9B7555`, leaf `#6E9D50`, straw `#D6B579`. Use `app/shared/brand.css` for page lockups, with accessible text and a link home.
+- Put the page name (the only `h1`) beside Main Branch in the site header. No separate title band and no tagline: remove HISTORY · IDEAS · SOURCES. As the owner put it: "Let's merge headers."
 - Update source templates/builders so branding survives a rebuild. Church History uses `app/templates/church-history.html`; keep the hand-authored logo studies tracked.
 
 ## Citations and attribution
 
-- Cite the sources for substantive historical claims and for data displayed in visualizations. Prefer primary sources where available. Place visible credit and a direct source link near the relevant claim, section, chart or drill-down. A bibliography can supplement these citations.
+- Cite substantive historical claims and visualized data, preferring primary sources. End the supporting sentence or line with a visible numbered link to the source, not a separate line or a "Source:" label. Identify the source in the marker's accessible name and keep full credit and provenance in the numbered source list. This includes briefings, chart details, previews and lists.
 - When displaying sourced data, identify the publisher, measure, population or denominator, publication date and reference period as applicable. Show meaningful rounding, thresholds, missing values and coverage limits. Link to the applicable questionnaire, methods or classification when they affect interpretation.
 - Preserve row-level or section-level provenance with a precise source locator. Document transformations and calculations so a reviewer can reproduce the result. Verify reuse terms and carry through required attribution, notices and permissions in the generated output.
 - Make source links, credit and caveats available to keyboard and screen-reader users. Check that they appear in the generated page and remain available at each relevant level of interaction.
 
 ## Concise copy and disclosures
 
-- Keep UI copy short. Remove text that repeats nearby labels, restates the chart or adds no needed information.
+- No filler on the surface: move instructions, captions that restate the controls and methodology notes to Help, Info or Key. Keep a page description only if it states facts the view does not show.
+- Show one short "Last updated" note per briefing or record, using the latest review date. Keep review history in source data, not in per-section check stamps or researched/reviewed pairs.
 - Collapse secondary attribution, methodology, notices and disclaimer detail behind a clearly labelled Info or disclosure control, especially in drill-down and terminal views. Use a native or equally accessible control that works by keyboard, announces its purpose to screen readers and keeps focus in a sensible place.
 - Keep these visible: legally required attribution, a compact source credit or direct source link near substantive claims and data, and caveats critical to reading a chart correctly, such as thresholds, missing values and incomplete coverage.
 - Collapse supporting detail instead of silently deleting provenance or hiding essential qualifications. Delete a disclaimer only if it is unnecessary; do not keep every disclaimer by default.
 
 ## Explorer and site controls
 
+- Apply the [Main Branch design language](docs/design-language.md#page-layout) to every UI change. Below the merged header, use at most one compact L2 toolbar with consistent height, spacing and control style across pages: view switcher, then search and filters, then actions (such as Info and Share). No titles or descriptions in this row.
+- Give the chart, globe or reader the viewport: all chrome above it should take about 15% of desktop viewport height at most. Prioritize the graph in narrow portrait and short landscape. Use spare room for data: expand clusters when they fit, size lanes to their content and open at the data extent.
+- No chart footers or picker/chip rows. Keep playback, Key, lists, Help and notes behind compact toolbar buttons. Prefer direct manipulation: a clickable lane label isolates that lane, with a visible way to clear the filter.
+- Use one view switcher, one control per purpose and one date range label with one format. Never give two controls on the same surface the same label. Keep controls about 32 px tall on desktop and in the same row; phones keep at least 44 px hit areas without visually enlarging controls.
 - Repin only after `npm run test:graphiti-history` passes on the rebuilt site. Prefer merged Graphiti revisions with a passing production-scale Chromium benchmark (Scenario N). Keep the all-branches calendar on one continuous axis at desktop and phone widths; the real-data check limits initial tasks to 300 ms, active background/card drag tasks to 50 ms and zoom input-to-frame latency to 100 ms.
-- Default UI buttons to icons instead of visible words. Give every icon button an accessible name, a discoverable tooltip where useful, visible keyboard focus, and an easy-to-use touch target.
-- Use one compact explorer header for Search, Filters, and Info. Put Settings in the hamburger menu across the site, with Appearance under Settings.
-- Remove headings that repeat nearby labels. Keep labels and controls compact, especially in mobile filters, while keeping touch targets easy to use. Give paired controls matching visual treatments, such as mirrored arrows for Earlier and Later.
-- Give the graph priority in narrow portrait and short landscape layouts. Move lower-priority legend content below the initial view when it frees useful graph space. Integrate explanatory context into the timeline when a separate section would crowd the graph.
+- Prefer icons for buttons when their purpose is obvious; otherwise show a label. Provide accessible names, visible keyboard focus and useful tooltips. Give paired controls matching treatments, such as mirrored Earlier and Later arrows. Put Settings in the site menu, with Appearance under Settings.
 - Default the explorer to all branches in the proportional calendar; keep the relationship view and Compact lineage selectable. Preserve the user's filters, date range, and zoom when they inspect details and return to the graph.
-- Browser-test both vertical and horizontal timeline modes in narrow mobile portrait and short landscape. Check how much graph is visible on load, whether header and filter controls are usable by touch, and whether opening details preserves the view. Also check desktop layout and keyboard access, including focus visibility and order.
+- Follow [Graphiti's chart UI guidance](https://github.com/caltseng/graphiti/blob/main/docs/design/ui-guidance.md) for chart behavior. Fix shared chart behavior in Graphiti first, propagate the verified revision to Main Branch and keep the affected requirements current.
+- For UI changes, compare before/after screenshots in real browsers with production-scale data and visible, native scrollbars: 1440x900, 1227x870 at 1.5 scale and phone width. Include the screenshots in the PR and confirm the new chart is at least as clear as the old one. Measure visible content in every frame, scroll position and vertical space, not just long tasks. Check both timeline orientations in narrow portrait and short landscape, touch access, keyboard focus visibility and order, and that opening details preserves the view.
 
 ## Word Made Fire
 

@@ -130,16 +130,11 @@
       const found = placeOf(id);
       if (!found) return deselect({ push: false });
       if (id !== selected) {
-        profiles.innerHTML = rendered.profile(found.place, found.type);
-        profiles.firstElementChild.classList.add('is-selected');
         const today = model.todayISO();
+        profiles.innerHTML = rendered.profile(found.place, found.type, today);
+        profiles.firstElementChild.classList.add('is-selected');
         for (const node of profiles.querySelectorAll('.freshness[data-event-date]')) {
           const state = model.freshness(node.dataset.eventDate, today);
-          node.textContent = state.label;
-          node.dataset.state = state.state;
-        }
-        for (const node of profiles.querySelectorAll('.review-state[data-reviewed]')) {
-          const state = model.reviewState(node.dataset.reviewed, today);
           node.textContent = state.label;
           node.dataset.state = state.state;
         }
