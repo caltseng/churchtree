@@ -160,6 +160,12 @@ async function desktop(browser, base) {
   for (const title of prayerOnlySourceTitles)
     assert(!overviewResearchText.includes(title.trim()), 'World overview hides prayer-only source titles');
   const overviewText = await visibleText(page);
+  assert.equal(await page.locator('#lagos .profile-dates:visible').count(), 1);
+  assert.match(
+    await page.locator('#lagos .profile-dates').innerText(),
+    /^Updated \d{1,2} \w{3} \d{4}( · review due)?$/,
+  );
+  assert.doesNotMatch(overviewText, /Church context checked|Researched |Last reviewed|Research date:/);
   assert.doesNotMatch(overviewText, DEVOTIONAL, 'World overview has no devotional text');
   assert.doesNotMatch(overviewText, /Christians and church life|Prayer focuses/);
   assert.equal(await page.locator('#lagos .christian-research:visible').count(), 0);
@@ -267,6 +273,11 @@ async function keyboardAndList(browser, base) {
       if (!article.classList.contains('is-selected') || getComputedStyle(article).display === 'none')
         throw new Error(id + ' did not open its visible briefing');
       const text = article.innerText;
+      const updates = article.querySelectorAll('.profile-dates');
+      if (updates.length !== 1 || !/^Updated \d{1,2} \w{3} \d{4}( · review due)?$/.test(updates[0].innerText))
+        throw new Error(id + ' does not show one Updated note');
+      if (/Church context checked|Researched |Last reviewed|Research date:/.test(article.textContent))
+        throw new Error(id + ' still contains a legacy date stamp');
       const focuses = article.querySelectorAll('.focus-list > li');
       if (focuses.length !== profile.items.length) throw new Error(id + ' omits prayer priorities');
       for (const [index, item] of profile.items.entries()) {
@@ -287,10 +298,7 @@ async function keyboardAndList(browser, base) {
         if (element.querySelectorAll('.cite a').length !== item.sources.length)
           throw new Error(item.id + ' omits a source citation');
       }
-      if (
-        profile.christianResearch &&
-        (!text.includes('Church context checked') || !text.includes(profile.christianResearch.note))
-      )
+      if (profile.christianResearch && !text.includes(profile.christianResearch.note))
         throw new Error(id + ' omits its Christian-only research scope');
     }
   }, profiles);
