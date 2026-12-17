@@ -158,9 +158,9 @@ main {
   inset-block-start: .35rem;
   inset-inline-start: .35rem;
 }
-/* Graphiti playback follows the plot (moved in DOM order) as one compact row, so the plot keeps
-   its height; short landscape layouts leave it out entirely. An empty caption stays in the
-   accessibility tree for its live announcements. */
+/* Graphiti playback follows the plot (moved in DOM order) as one compact row, behind the
+   toolbar's Playback button. An empty or hidden caption stays in the accessibility tree for its
+   live announcements. */
 .graphiti-host .gt-calendar > .gt-playback:not([hidden]) {
   display: flex;
   flex-wrap: wrap;
@@ -176,7 +176,8 @@ main {
 .graphiti-host .gt-playback-steps[open] { flex-basis: 100%; order: 1; }
 .graphiti-host .gt-playback-steps summary { line-height: var(--ct-control-size); }
 .graphiti-host .gt-playback-caption { flex-basis: 100%; height: auto; }
-.graphiti-host .gt-playback-caption:empty {
+.graphiti-host .gt-playback-caption:empty,
+#graph.graphiti-host[data-hide-playback] .gt-calendar > .gt-playback {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -188,9 +189,13 @@ main {
   .graphiti-host .gt-playback-controls label { font-size: 0; }
   .graphiti-host .gt-playback-controls select { font-size: 1rem; }
 }
-@media (max-height: 500px) {
-  .graphiti-host .gt-calendar > .gt-playback:not([hidden]) { display: none; }
+/* Closed panels leave the plot the whole graph height. */
+#graph.graphiti-host[data-hide-playback] .gt-calendar > .gt-playback > :not(.gt-playback-caption),
+#graph.graphiti-host[data-hide-lists] .gt-calendar > :is(.gt-lane-picker, .gt-calendar-help, .gt-route-overflow, .gt-dated-relationships),
+#graph.graphiti-host[data-hide-lists] .gt-calendar-mount > .gt-catalogue {
+  display: none;
 }
+#graph.graphiti-host[data-hide-playback] .gt-calendar > .gt-playback { padding: 0; }
 .graphiti-host .calendar-toolbar {
   display: flex;
   align-items: center;
@@ -209,24 +214,12 @@ main {
 .graphiti-host .calendar-toolbar .graph-tools button:hover { background: var(--ct-hover); }
 .graphiti-host .calendar-toolbar .graph-tools button:focus-visible { outline-offset: -3px; }
 .calendar-toolbar #mobile-pan span { display: none; }
-.graphiti-host .gt-calendar > .gt-calendar-help.timeline-key-collapsed { display: none; }
-.graphiti-host .graphiti-timeline .timeline-key {
-  flex: none;
-  align-self: start;
-  min-height: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--gt-accent);
-  cursor: pointer;
-  text-decoration: underline;
-}
+#timeline-extras:not([hidden]) { display: flex; gap: var(--ct-control-gap); }
 /* Wrap column choices so the plot owns the only lane scrollbar. */
 .graphiti-host .graphiti-timeline .gt-lane-picker:not([hidden]) {
   flex-wrap: wrap;
   min-height: var(--ct-control-size);
-  margin: 0 0 .25rem;
-  padding-inline-start: calc(var(--ct-control-size) + .5rem);
+  margin: .25rem 0 0;
 }
 .graphiti-host .graphiti-timeline .gt-lane-picker > * {
   flex: none;
@@ -521,12 +514,15 @@ body.timeline-layout main { flex: 1; height: auto; grid-template-rows: minmax(0,
   .explorer-actions { gap: 3px; }
   .explorer-header h1 .main-branch-brand { font-size: 15px; gap: 3px; }
   .explorer-header .main-branch-symbol { width: 22px; flex-basis: 22px; }
-  .calendar-toolbar :is(.graph-tools, .graph-tools .zoom:not([hidden]), #mobile-pan:not([hidden])) { gap: 3px; }
+  .calendar-toolbar :is(.graph-tools, .graph-tools .zoom:not([hidden]), #mobile-pan:not([hidden]), #timeline-extras:not([hidden])) { gap: 3px; }
 }
 @container (max-width: 310px) {
   .graphiti-host .calendar-toolbar { padding-inline-start: 0; }
-  .graphiti-host .gt-lane-picker[hidden] + .calendar-toolbar .gt-range {
+  .graphiti-host .calendar-toolbar .gt-range {
     align-self: flex-start;
+    flex-shrink: 1;
+    min-width: 0;
+    white-space: nowrap;
     padding-block-start: calc(var(--ct-control-size) + .25rem);
   }
   .graphiti-host .calendar-toolbar .graph-tools { margin-inline-start: auto; }

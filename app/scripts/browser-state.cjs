@@ -39,7 +39,14 @@ function timelineNode(page, id) {
   );
 }
 
+// The key, lane picker and lists sit behind the calendar toolbar's Key and lists button.
+async function openTimelineLists(page) {
+  const toggle = page.locator('#lists-toggle');
+  if ((await toggle.isVisible()) && (await toggle.getAttribute('aria-expanded')) === 'false') await toggle.click();
+}
+
 async function openCatalogue(page) {
+  await openTimelineLists(page);
   const catalogue = page.locator('#graph .gt-catalogue');
   if (!(await catalogue.evaluate((el) => el.open))) await catalogue.locator('summary').click();
 }
@@ -65,7 +72,7 @@ async function assertCalendarToolbar(page) {
         dateText: box(text),
         toggle: box(element.querySelector('.gt-presentation-switch')),
         buttons: [...element.querySelectorAll('.graph-tools button')].filter((el) => el.offsetHeight).map(box),
-        lanePickerVisible: !element.querySelector('.gt-lane-picker').hidden,
+        lanePickerVisible: element.querySelector('.gt-lane-picker').checkVisibility(),
       };
     });
   assert(stage.bottom - graph.bottom <= 1, 'No controls reserve space below the scrollable chart');
@@ -74,7 +81,7 @@ async function assertCalendarToolbar(page) {
     assert(button.width >= 32 && button.height >= 32, 'Calendar controls have usable targets');
     assert(
       button.left >= range.right && button.right <= graph.right,
-      'Controls fit beside the dates and clear the scrollbar',
+      `Controls fit beside the dates and clear the scrollbar: ${JSON.stringify({ button, range, graph })}`,
     );
     assert(button.bottom <= plot.top, 'Controls stay above the plot');
     assert.equal(button.top, buttons[0].top, 'Controls fit in one row');
@@ -95,6 +102,7 @@ module.exports = {
   timelineIdle,
   resizeGraph,
   timelineNode,
+  openTimelineLists,
   openCatalogue,
   domainSpan,
   assertCalendarToolbar,

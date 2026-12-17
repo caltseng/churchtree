@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const fs = require('node:fs');
 const browserTest = require('../scripts/browser-test.cjs');
-const { assertCalendarToolbar, timelineIdle } = require('../scripts/browser-state.cjs');
+const { assertCalendarToolbar, openTimelineLists, timelineIdle } = require('../scripts/browser-state.cjs');
 const { graphitiAsset } = browserTest;
 
 const root = path.resolve(__dirname, '../../dist');
@@ -315,12 +315,21 @@ async function assertResponsiveLayout(browser, url) {
     if (hasTouch)
       assert(button.width >= 32 && button.height >= 32, 'The presentation switch has a usable touch target');
     assert(frame.y - button.y <= 52, 'The plot starts just below the compact header');
+    const graphBox = await page.locator('#graph').boundingBox();
+    // Graphiti keeps a 160px minimum plot, so only taller graphs can be checked for filling.
+    if (height > 500)
+      assert(frame.height >= graphBox.height * 0.75, `The plot fills the graph (${frame.height}/${graphBox.height}px)`);
     const play = timeline.getByRole('button', { name: 'Play history' });
-    if (height > 500) {
-      const playBox = await play.boundingBox();
-      assert(playBox && playBox.y >= frame.y + frame.height, 'History playback follows the plot');
-      assert(playBox.height >= 32, 'Playback has a usable touch target');
-    } else assert(!(await play.isVisible()), 'Short layouts leave playback out to keep the plot');
+    const playbackToggle = page.getByRole('button', { name: 'Playback', exact: true });
+    assert(!(await play.isVisible()), 'Playback stays behind its toolbar button so the plot keeps its height');
+    await playbackToggle.click();
+    assert.equal(await playbackToggle.getAttribute('aria-expanded'), 'true');
+    const playBox = await play.boundingBox();
+    const openFrame = await timeline.locator('.gt-frame').boundingBox();
+    assert(playBox && playBox.y >= openFrame.y + openFrame.height, 'History playback follows the plot');
+    assert(playBox.height >= 32, 'Playback has a usable touch target');
+    await playbackToggle.click();
+    assert(!(await play.isVisible()), 'Closing playback returns its row to the plot');
     await assertCalendarToolbar(page);
     assert.equal(await relationships.getAttribute('title'), 'Explore relationships');
     assert.equal(await relationships.textContent(), '', 'The switch is icon only');
@@ -361,6 +370,7 @@ async function assertResponsiveLayout(browser, url) {
       assert(await page.locator('#time-earlier').evaluate((button) => button === document.activeElement));
       await page.keyboard.press('Tab');
       assert(await page.locator('#time-later').evaluate((button) => button === document.activeElement));
+      await page.getByRole('button', { name: 'Key and lists', exact: true }).click();
       await page.getByText('All entries and relationships', { exact: true }).click();
       await page.locator('.gt-catalogue[open] [data-gt-action]').last().scrollIntoViewIfNeeded();
     }
@@ -513,6 +523,7 @@ async function assertRelationshipNavigation(desktop, url, relationshipsURL) {
   assert(near(await view(desktop), zoomed), 'Orientation change preserves the visible time domain');
 
   const catalogue = desktop.locator('.gt-catalogue');
+  await openTimelineLists(desktop);
   await catalogue.locator('summary').press('Enter');
   const expected = await desktop.evaluate(() => {
     const { nodes, edges } = window.CHURCHTREE_DATA;
@@ -797,6 +808,7 @@ async function assertPhoneCalendar(browser, url, relationshipsURL) {
     assert(after[1] - after[0] < before[1] - before[0], `Touch pinch zooms the ${orientation} timeline`);
     assert.equal(await mobile.locator('#mobile-details').evaluate((dialog) => dialog.open), false);
   }
+  await openTimelineLists(mobile);
   await mobile.locator('.gt-catalogue summary').tap();
   const mobileNode = mobile.locator('.gt-catalogue button[data-gt-action=\'["node","pca"]\']');
   for (let visit = 0; visit < 2; visit++) {
