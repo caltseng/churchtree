@@ -11,7 +11,7 @@ svg{display:block}
 .site-nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:10px 0}
 .site-nav .main-branch-brand{font-size:25px;gap:7px}
 .site-nav .main-branch-symbol{width:37px;height:40px;flex-basis:37px}
-.site-nav .site-menu-trigger{position:static;flex-shrink:0}
+.site-nav .site-menu-trigger{flex-shrink:0}
 .site-links{display:flex;align-items:center;gap:26px;font-size:12px;margin-left:auto}
 .site-links>a,.home-footer a,.home-fallback a{display:inline-flex;align-items:center}
 .site-links>a:hover{text-decoration:underline;text-underline-offset:5px}

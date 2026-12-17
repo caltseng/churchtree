@@ -128,11 +128,11 @@ choice, not an automatic system preference.
 [`app/shared/controls.css`](../app/shared/controls.css), loaded by every page through
 `theme.css`, is the one control style for buttons, selects, text inputs, icon
 buttons (`.icon-button`) and segmented toggles (`.segmented`). Its tokens keep
-controls visually compact: `--ct-control-size` is 32px, or 36px on coarse pointers,
-with `--ct-control-padding`, `--ct-control-gap`, `--ct-control-radius`,
-`--ct-control-font` and `--ct-icon-size`. Page stylesheets size controls with
-these tokens and add only layout or color; they do not restate base button rules.
-The visual size does not replace the phone hit-area requirement.
+controls compact: `--ct-control-size` (32px), `--ct-control-padding`,
+`--ct-control-gap`, `--ct-control-radius`, `--ct-control-font` and
+`--ct-icon-size`. On coarse pointers buttons keep that visual size and gain an
+invisible hit area `--ct-touch-target` (44px) tall. Page stylesheets size controls
+with these tokens and add only layout or color; they do not restate base button rules.
 
 Keep controls in the single toolbar row. In Church History, group date navigation
 and zoom with the one date range, clear of the plot and scrollbars. At narrow

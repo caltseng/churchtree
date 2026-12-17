@@ -16,7 +16,7 @@
 .country-main {display:grid;height:auto;grid-template-columns:minmax(0,1fr) minmax(280px,32%);gap:12px;padding:0 16px 16px}
 .country-main:has(#selection[hidden]) {grid-template-columns:minmax(0,1fr)}
 .country-exploration {min-width:0}
-.country-toolbar {display:flex;flex-wrap:wrap;align-items:center;gap:var(--ct-control-gap);margin:6px 0}
+.country-toolbar {display:flex;flex-wrap:wrap;align-items:center;gap:var(--ct-control-row-gap) var(--ct-control-gap);margin:6px 0}
 .country-history #graph {height:clamp(340px,64vh,760px);min-height:0}
 .country-history #graph-help,.country-history .lane-note {font:12px/1.5 system-ui;margin:4px 0}
 .country-history #visible-range {font:12px system-ui}
@@ -43,6 +43,11 @@
  .country-intro {padding:5px 10px;font-size:12px}
  .country-history #graph {height:58dvh;min-height:250px}
  .country-history #graph-help {margin-bottom:6px}
+}
+/* The key wraps to two lines on phones. Reserving them keeps it from resizing the plot as
+   in-view key items change, which would otherwise repaint the timeline in a loop. */
+@media(max-width:560px) {
+ .country-history .gt-calendar-help {min-height:calc(2lh + .3rem);align-content:flex-start}
 }
 @media(max-height:500px) and (orientation:landscape) {
  .country-history #graph {height:70dvh;min-height:240px}

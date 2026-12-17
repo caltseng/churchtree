@@ -8,10 +8,21 @@
   --ct-control-radius: 6px;
   --ct-control-font: 13px/1.2 system-ui, sans-serif;
   --ct-icon-size: 16px;
+  --ct-touch-target: 44px;
+  --ct-control-row-gap: var(--ct-control-gap);
 }
-/* Touch keeps a compact control with a workable target. */
+/* Touch keeps controls visually compact; an invisible box extends each button's hit area
+   vertically and halfway into the gap beside it. Graphiti sizes its own touch targets. */
 @media (pointer: coarse) {
-  :root { --ct-control-size: 36px; }
+  /* Wrapped control rows need room for the vertical hit extension. */
+  :root { --ct-control-row-gap: calc(var(--ct-touch-target) - var(--ct-control-size)); }
+  :where(button, .icon-button):where(:not(.graphiti-timeline *)) { position: relative; }
+  :where(button, .icon-button):where(:not(.graphiti-timeline *))::after {
+    content: "";
+    position: absolute;
+    inset: min(0px, (var(--ct-control-size) - var(--ct-touch-target)) / 2) calc(var(--ct-control-gap) / -2);
+  }
+  .segmented > button::after { inset-inline: 0; }
 }
 
 :where(button, select, input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"])) {

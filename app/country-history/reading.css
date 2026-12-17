@@ -38,7 +38,6 @@
  #chapters [aria-current] {border-top-color:var(--ct-accent)}
  #reading-detail {padding:16px}
  .episode-list {max-height:260px}
- #reading-views {gap:4px}
 }
 @media(max-height:500px) and (orientation:landscape) {
  #chapters {position:static}
