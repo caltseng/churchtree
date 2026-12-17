@@ -99,9 +99,9 @@
     const shell = document.createElement('div');
     shell.className = 'chart-shell';
     shell.innerHTML = `<div class="chart-controls" role="group" aria-label="Chart zoom">
-      <button type="button" data-zoom="out" aria-label="Zoom chart out">&minus;</button>
+      <button type="button" class="icon-button" data-zoom="out" aria-label="Zoom chart out">&minus;</button>
       <output aria-live="polite" aria-label="Chart zoom level"></output>
-      <button type="button" data-zoom="in" aria-label="Zoom chart in">+</button>
+      <button type="button" class="icon-button" data-zoom="in" aria-label="Zoom chart in">+</button>
       <button type="button" data-zoom="reset">Fit chart</button></div>
       <p id="chart-help" class="chart-help">Pinch or +/&minus; to zoom; drag or arrow keys to pan; 0 fits.</p>
       <div class="chart-viewport" tabindex="0" role="region" aria-label="Religious comparison chart" aria-describedby="chart-help"></div>`;

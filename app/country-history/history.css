@@ -7,9 +7,8 @@
 .country-history #filters-panel {display:flex;flex-wrap:wrap;gap:10px;align-items:end}
 .country-history #filters-panel label {display:grid;gap:4px}
 .country-history #filters-panel input {width:8em}
-.country-history button {min-height:44px}
 .country-history a {color:var(--ct-link)}
-.country-history details>summary {cursor:pointer;padding:8px 0;min-height:40px}
+.country-history details>summary {cursor:pointer;padding:6px 0}
 .country-history summary:focus-visible,.country-history article:focus-visible,.country-history #graph:focus-visible {outline:3px solid var(--ct-focus);outline-offset:3px}
 .country-intro {padding:8px 18px;font-size:14px}
 .country-intro p {margin:0 0 4px;line-height:1.4}
@@ -17,8 +16,7 @@
 .country-main {display:grid;height:auto;grid-template-columns:minmax(0,1fr) minmax(280px,32%);gap:12px;padding:0 16px 16px}
 .country-main:has(#selection[hidden]) {grid-template-columns:minmax(0,1fr)}
 .country-exploration {min-width:0}
-.country-toolbar {display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0}
-.country-toolbar button[aria-pressed=true] {border:2px solid var(--ct-focus);font-weight:bold}
+.country-toolbar {display:flex;flex-wrap:wrap;align-items:center;gap:var(--ct-control-row-gap) var(--ct-control-gap);margin:6px 0}
 .country-history #graph {height:clamp(340px,64vh,760px);min-height:0}
 .country-history #graph-help,.country-history .lane-note {font:12px/1.5 system-ui;margin:4px 0}
 .country-history #visible-range {font:12px system-ui}
@@ -42,11 +40,14 @@
  .country-history .main-branch-copy {display:none}
  .country-history h1 {margin-left:0;font-size:17px}
  .country-history .explorer-actions {gap:3px}
- .country-history .explorer-actions button {padding:7px;min-width:44px;font-size:13px}
  .country-intro {padding:5px 10px;font-size:12px}
  .country-history #graph {height:58dvh;min-height:250px}
  .country-history #graph-help {margin-bottom:6px}
- .country-history .country-toolbar button {padding:7px 9px}
+}
+/* The key wraps to two lines on phones. Reserving them keeps it from resizing the plot as
+   in-view key items change, which would otherwise repaint the timeline in a loop. */
+@media(max-width:560px) {
+ .country-history .gt-calendar-help {min-height:calc(2lh + .3rem);align-content:flex-start}
 }
 @media(max-height:500px) and (orientation:landscape) {
  .country-history #graph {height:70dvh;min-height:240px}

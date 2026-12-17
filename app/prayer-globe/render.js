@@ -389,7 +389,7 @@ ${section(
 <div class="globe-heading"><h1><span class="prayer-only">Prayer globe</span><span class="overview-only">World globe</span></h1>
 <p class="intro">Sourced briefings on the 80 most populous countries and areas and their largest cities.<span class="prayer-only"> Includes church context and prayer focuses.</span></p></div>
 <div class="globe-toolbar" id="globe-toolbar" hidden>
-<div class="mode-toggle" role="group" aria-label="Briefing mode"><button type="button" data-mode-choice="overview" aria-pressed="false">World overview</button><button type="button" data-mode-choice="prayer" aria-pressed="true">Christian prayer</button></div>
+<div class="mode-toggle segmented" role="group" aria-label="Briefing mode"><button type="button" data-mode-choice="overview" aria-pressed="false">World overview</button><button type="button" data-mode-choice="prayer" aria-pressed="true">Christian prayer</button></div>
 <div class="search-box"><label for="place-search" class="visually-hidden">Search countries and cities</label><input id="place-search" type="search" placeholder="Search countries and cities" autocomplete="off" aria-describedby="search-status"></div>
 </div>
 <p id="globe-load-status" role="status"></p>
@@ -402,17 +402,17 @@ ${section(
 <div class="globe-viewport" id="globe-mount" data-canvas-id="globe-canvas" data-canvas-label="Interactive globe. Drag or use arrow keys to rotate, plus and minus to zoom, Enter to open the place at the centre. Use search or the place list for every briefing."></div>
 <div class="globe-tooltip" id="globe-tooltip" hidden></div>
 <div class="globe-controls" role="group" aria-label="Globe controls">
-<button type="button" id="spin-toggle" aria-pressed="false" aria-label="Automatic rotation" title="Automatic rotation">${ICONS.play}</button>
-<button type="button" id="zoom-in" aria-label="Zoom in" title="Zoom in">${ICONS.plus}</button>
-<button type="button" id="zoom-out" aria-label="Zoom out" title="Zoom out">${ICONS.minus}</button>
-<button type="button" id="reset-view" aria-label="Reset view" title="Reset view">${ICONS.reset}</button>
-<button type="button" id="show-list" aria-label="All places" title="All places">${ICONS.list}</button>
+<button type="button" id="spin-toggle" class="icon-button" aria-pressed="false" aria-label="Automatic rotation" title="Automatic rotation">${ICONS.play}</button>
+<button type="button" id="zoom-in" class="icon-button" aria-label="Zoom in" title="Zoom in">${ICONS.plus}</button>
+<button type="button" id="zoom-out" class="icon-button" aria-label="Zoom out" title="Zoom out">${ICONS.minus}</button>
+<button type="button" id="reset-view" class="icon-button" aria-label="Reset view" title="Reset view">${ICONS.reset}</button>
+<button type="button" id="show-list" class="icon-button" aria-label="All places" title="All places">${ICONS.list}</button>
 </div>
 <p id="globe-help" class="globe-legend"><span class="swatch covered"></span>Briefing <span class="swatch city"></span>City briefing <span class="swatch none"></span>No briefing yet<span class="legend-hint">. Zoom in to see city names.</span></p>
 </section>
 <div class="briefing-panel" id="briefing">
 <nav id="directory" class="directory" aria-labelledby="directory-title" hidden><h2 id="directory-title">All places</h2><p id="search-status" class="search-status" role="status"></p><ol class="place-list" id="place-list"></ol></nav>
-<button type="button" class="close-briefing" id="close-briefing" aria-label="Close briefing and show all places" title="All places" hidden>${ICONS.close}</button>
+<button type="button" class="close-briefing icon-button" id="close-briefing" aria-label="Close briefing and show all places" title="All places" hidden>${ICONS.close}</button>
 <div id="profiles" class="profiles"></div>
 </div>
 </div>

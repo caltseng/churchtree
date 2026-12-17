@@ -74,7 +74,7 @@ async function run() {
           await page.evaluate((value) => (document.documentElement.dataset.theme = value), theme);
           assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
         }
-        assert((await page.locator('#chapter-31 .chapter-nav-top a').last().boundingBox()).height >= 44);
+        assert((await page.locator('#chapter-31 .chapter-nav-top a').last().boundingBox()).height >= 32);
         await page.screenshot({
           path: path.join(repoRoot, `.tmp/browser-check/reader-${size.width}x${size.height}.png`),
         });
@@ -87,7 +87,7 @@ async function run() {
       await page.waitForFunction(() => document.querySelector('#chapter-23 h2') === document.activeElement);
       assert.equal(await page.locator('#chapter-select').inputValue(), '23');
       const next = page.locator('#chapter-23 .chapter-nav-top a').last();
-      assert(await next.evaluate((element) => element.getBoundingClientRect().height >= 44));
+      assert(await next.evaluate((element) => element.getBoundingClientRect().height >= 32));
       await next.click();
       await page.locator('#chapter-24').waitFor({ state: 'visible' });
       assert.equal(await page.locator('#chapter-select').inputValue(), '24');

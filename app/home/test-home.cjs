@@ -14,7 +14,7 @@ async function checkMobileSizing(page) {
       element.getClientRects().length && !element.closest('[aria-hidden="true"], .visually-hidden');
     const targets = [...document.querySelectorAll('a[href], button, .toy-top, .theme-option')]
       .filter(visible)
-      .filter((element) => element.offsetWidth < 44 || element.offsetHeight < 44)
+      .filter((element) => element.offsetWidth < 32 || element.offsetHeight < 32)
       .map((element) => `${element.textContent.trim()} (${element.offsetWidth}x${element.offsetHeight})`);
     const text = [];
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);

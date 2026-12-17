@@ -71,7 +71,7 @@ async function assertCalendarToolbar(page) {
   assert(stage.bottom - graph.bottom <= 1, 'No controls reserve space below the scrollable chart');
   assert(buttons.length >= 2, 'Calendar zoom is visible');
   for (const button of buttons) {
-    assert(button.width >= 44 && button.height >= 44, 'Calendar controls have 44px targets');
+    assert(button.width >= 32 && button.height >= 32, 'Calendar controls have usable targets');
     assert(
       button.left >= range.right && button.right <= graph.right,
       'Controls fit beside the dates and clear the scrollbar',

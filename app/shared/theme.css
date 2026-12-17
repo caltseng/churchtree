@@ -1,4 +1,5 @@
 /* Shared semantic colors; contract: docs/design-language.md */
+@import url("controls.css");
 @import url("theme-controls.css");
 
 .skip-link {

@@ -32,10 +32,10 @@
 {{readingControls}}
 {{readingPanel}}
 <div id="timeline-panel" hidden>
-<div class="country-toolbar"><div role="group" aria-label="Timeline orientation"><button id="vertical" aria-pressed="true">Vertical</button><button id="horizontal" aria-pressed="false">Horizontal</button></div><button id="text-view">Text view</button></div>
+<div class="country-toolbar"><div class="segmented" role="group" aria-label="Timeline orientation"><button id="vertical" aria-pressed="true">Vertical</button><button id="horizontal" aria-pressed="false">Horizontal</button></div><button id="text-view">Text view</button></div>
 <p class="lane-note">Display lanes, not lineage. Select a cluster to inspect every member.</p>
 <div id="graph" role="region" tabindex="0" aria-label="Church in {{country}} timeline" aria-describedby="graph-help"></div>
-<div class="country-toolbar"><button id="earlier">← Earlier</button><button id="later">Later →</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-in" aria-label="Zoom in">+</button><span id="visible-range"></span></div>
+<div class="country-toolbar"><button id="earlier">← Earlier</button><button id="later">Later →</button><button id="zoom-out" class="icon-button" aria-label="Zoom out">−</button><button id="zoom-in" class="icon-button" aria-label="Zoom in">+</button><span id="visible-range"></span></div>
 <p id="graph-help">Arrow keys pan; + / − zoom. All records and sources are also available in Text view without dragging or color.</p>
 </div>
 <p id="load-status" role="status">Sourced chronology. Interactive timeline requires JavaScript; the complete text remains below.</p>

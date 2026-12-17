@@ -312,13 +312,14 @@ async function assertResponsiveLayout(browser, url) {
     const relationships = page.getByRole('button', { name: 'Explore relationships' });
     const button = await relationships.boundingBox();
     const frame = await timeline.locator('.gt-frame').boundingBox();
-    if (hasTouch) assert(button.width >= 44 && button.height >= 44, 'The presentation switch has a 44px touch target');
+    if (hasTouch)
+      assert(button.width >= 32 && button.height >= 32, 'The presentation switch has a usable touch target');
     assert(frame.y - button.y <= 52, 'The plot starts just below the compact header');
     const play = timeline.getByRole('button', { name: 'Play history' });
     if (height > 500) {
       const playBox = await play.boundingBox();
       assert(playBox && playBox.y >= frame.y + frame.height, 'History playback follows the plot');
-      assert(playBox.height >= 44, 'Playback has a 44px touch target');
+      assert(playBox.height >= 32, 'Playback has a usable touch target');
     } else assert(!(await play.isVisible()), 'Short layouts leave playback out to keep the plot');
     await assertCalendarToolbar(page);
     assert.equal(await relationships.getAttribute('title'), 'Explore relationships');
@@ -755,7 +756,7 @@ async function assertPhoneCalendar(browser, url, relationshipsURL) {
   assert.equal(mobile.url(), relationshipsURL, 'Reload restores the opted-in relationship presentation');
   assert.equal(await mobileCalendar.getAttribute('title'), 'Show calendar timeline');
   const mobileSwitch = await mobileCalendar.boundingBox();
-  assert(mobileSwitch.width >= 44 && mobileSwitch.height >= 44, 'The return switch keeps its touch target');
+  assert(mobileSwitch.width >= 32 && mobileSwitch.height >= 32, 'The return switch keeps its touch target');
   await mobile.getByLabel('Find an entry').selectOption(mec);
   await mobile.getByRole('button', { name: 'Back to graph' }).tap();
   await mobile.locator('.gt-relationship-focus').getByText('Methodist Episcopal Church', { exact: true }).waitFor();
@@ -832,7 +833,7 @@ async function assertTouch3D(browser, url3D) {
       const zoom = touch3D.getByRole('button', { name, exact: true });
       assert.equal(await zoom.count(), 1, '3D does not duplicate its native camera controls');
       const { width, height } = await zoom.boundingBox();
-      assert(width >= 44 && height >= 44, '3D camera zoom has 44px targets');
+      assert(width >= 32 && height >= 32, '3D camera zoom has usable targets');
     }
     assert(
       Math.min(box.y + box.height, viewport.height) - box.y >= 120,
