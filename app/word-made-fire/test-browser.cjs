@@ -267,6 +267,7 @@ async function journey(browser, base) {
       assert(await audio.evaluate((element, original) => element === original && !element.paused, identity));
       await page.locator('#player-size').click();
       await page.locator('.fire-footer a').scrollIntoViewIfNeeded();
+      assert(await page.getByRole('banner').evaluate((header) => header.getBoundingClientRect().bottom <= 0));
       await page.waitForFunction(
         () =>
           document.querySelector('.fire-footer a').getBoundingClientRect().bottom <=
