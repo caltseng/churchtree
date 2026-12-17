@@ -1,22 +1,50 @@
 /* HTML builders for the Church History details panel. Every recorded value is escaped. */
-window.ChurchDetailsHtml = function ({ sources: sourceList, citations: citationList, esc }) {
-  const sources = new Map(sourceList.map((s) => [s.id, s])),
+window.ChurchDetailsHtml = function ({
+  sources: sourceList,
+  citations: citationList,
+  esc,
+  sourcePrefix = 'history-source',
+}) {
+  const sources = new Map(sourceList.map((s, i) => [s.id, { ...s, number: i + 1 }])),
     citations = new Map(citationList.map((c) => [c.id, c]));
-  function evidence(ids) {
-    const unique = [...new Set(ids || [])];
-    if (!unique.length) return '<p>No claim-linked citations recorded for this entry.</p>';
-    return unique
+  const targetId = (s) => `${sourcePrefix}-${s.number}`;
+  function markers(ids) {
+    const used = new Set((ids || []).map((id) => citations.get(id)?.source_id));
+    const links = [...used]
+      .filter((id) => sources.has(id))
       .map((id) => {
-        const c = citations.get(id),
-          s = sources.get(c?.source_id);
-        if (!c || !s) return `<p>Evidence unavailable: ${esc(id)}</p>`;
+        const s = sources.get(id);
+        return window.HTMLEscape.citationMarker(s.number, targetId(s), s.publisher || s.title);
+      })
+      .join('');
+    return links ? '&nbsp;' + links : '';
+  }
+  function evidence() {
+    if (!citationList.length) return '<p>No claim-linked citations recorded for this entry.</p>';
+    return sourceList
+      .map(({ id }) => {
+        const s = sources.get(id);
         const url = safeLink(s.url);
-        return `<div class="source">${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a>` : esc(s.title)}${c.note ? `<p>${esc(c.note)}</p>` : ''}<div>${esc(c.locator || '')}</div><small>${esc(s.kind || 'Source')} · accessed ${esc(c.accessed || 'not recorded')}</small></div>`;
+        const refs = citationList.filter((c) => c.source_id === id);
+        const details = refs
+          .map(
+            (c) =>
+              `${c.note ? `<p>${esc(c.note)}</p>` : ''}<div>${esc(c.locator || '')}</div><small>${esc(s.kind || 'Source')} · accessed ${esc(c.accessed || 'not recorded')}</small>`,
+          )
+          .join('');
+        return `<div class="source" id="${targetId(s)}" tabindex="-1"><strong>[${s.number}]</strong> ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a>` : esc(s.title)} · ${esc(s.publisher || 'Publisher not recorded')} · ${esc(s.published || 'Publication date not recorded')}${details}</div>`;
       })
       .join('');
   }
-  function list(title, items) {
-    return items?.length ? `<h3>${title}</h3><ul>${items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
+  function list(title, items, refs) {
+    return items?.length
+      ? `<h3>${title}</h3><ul>${items.map((x) => `<li>${esc(x)}${markers(refs)}</li>`).join('')}</ul>`
+      : '';
+  }
+  function milestones(items, refs) {
+    return items?.length
+      ? `<h3>Milestones</h3><ul>${items.map((x) => `<li>${esc(x.year ?? '?')} &mdash; ${esc(x.label)}${markers(x.citations || refs)}</li>`).join('')}</ul>`
+      : '';
   }
   function safeLink(url) {
     try {
@@ -42,8 +70,8 @@ window.ChurchDetailsHtml = function ({ sources: sourceList, citations: citationL
                 esc(person.role || '') +
                 '</p><p>' +
                 esc(person.summary || '') +
+                markers(person.citations) +
                 '</p>' +
-                evidence(person.citations) +
                 '</div>'
               );
             })
@@ -84,8 +112,8 @@ window.ChurchDetailsHtml = function ({ sources: sourceList, citations: citationL
                 esc(x.year || '') +
                 '<p>' +
                 esc(x.significance || '') +
+                markers(x.citations) +
                 '</p>' +
-                evidence(x.citations) +
                 '</div>'
               );
             })
@@ -98,5 +126,5 @@ window.ChurchDetailsHtml = function ({ sources: sourceList, citations: citationL
     if (node.current_status === 'active') return start + '–present';
     return start + '–end unknown';
   }
-  return { evidence, list, people, reading, documents, lifespan };
+  return { evidence, markers, list, milestones, people, reading, documents, lifespan };
 };

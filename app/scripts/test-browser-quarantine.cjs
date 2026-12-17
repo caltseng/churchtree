@@ -3,8 +3,9 @@
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
 const { quarantined } = require('./browser-quarantine.cjs');
+const { cases } = require('./browser-quarantine.json');
 
-const id = 'catechism-range-return';
+const [id] = Object.keys(cases);
 
 function setMode(t, mode) {
   const previous = process.env.CHURCHTREE_TEST_QUARANTINE;
@@ -21,7 +22,7 @@ test('required CI skips only a registered scenario and signals its caller to use
   setMode(t, 'skip');
   assert.equal(await quarantined(id, check), false);
   assert.equal(check.mock.callCount(), 0);
-  assert.match(log.mock.calls[0].arguments[0], /SKIP catechism-range-return: Investigate/);
+  assert(log.mock.calls[0].arguments[0].startsWith(`[quarantine] SKIP ${id}: Investigate`));
   await assert.rejects(quarantined('misspelled-case', check), /Unregistered browser quarantine/);
 });
 
@@ -37,5 +38,5 @@ test('advisory mode reports a pass only after the original check succeeds', asyn
   );
   assert.equal(log.mock.callCount(), 0);
   assert.equal(await quarantined(id, async () => {}), true);
-  assert.match(log.mock.calls[0].arguments[0], /PASS catechism-range-return/);
+  assert.equal(log.mock.calls[0].arguments[0], `[quarantine] PASS ${id}`);
 });

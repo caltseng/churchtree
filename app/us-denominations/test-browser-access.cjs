@@ -162,7 +162,7 @@ async function checkNoJavaScript(browser, base) {
     await staticFamily.locator(`[data-record="${thresholdId}"] .national-value`).textContent(),
     /<.*% of U.S. adults/,
   );
-  const thresholdSource = staticFamily.locator(`[data-record="${thresholdId}"] .row-source a`);
+  const thresholdSource = staticFamily.locator(`[data-record="${thresholdId}"] .citation-marker`);
   await thresholdSource.focus();
   await staticPage.keyboard.press('Enter');
   const sourceLocator = staticPage.locator(new URL(staticPage.url()).hash);

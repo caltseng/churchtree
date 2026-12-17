@@ -1,9 +1,9 @@
 :root {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: Georgia,'Times New Roman',serif;
   color: var(--ct-text);
   background: var(--ct-page);
   font-size: 15px;
-  --details-width: clamp(360px, 30vw, 560px);
+  --details-width: clamp(360px,30vw,560px);
 }
 
 * {
@@ -69,7 +69,7 @@ input {
 
 main {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 7px var(--details-width);
+  grid-template-columns: minmax(0,1fr) 7px var(--details-width);
   height: auto;
   min-height: 0;
   flex: 1;
@@ -113,65 +113,50 @@ main {
   height: 0;
 }
 
-#timeline-status,
-#timeline-spatial-status {
+#timeline-status, #timeline-spatial-status {
   margin: 0;
   padding: 4px 16px;
-  font-size: 0.85rem;
+  font-size: .85rem;
 }
 #timeline-spatial-status a {
   display: inline-flex;
   align-items: center;
   min-height: 24px;
-  margin-inline-end: 0.5em;
+  margin-inline-end: .5em;
 }
 
-#graph.graphiti-host {
-  container-type: size;
-  isolation: isolate;
-}
+#graph.graphiti-host { container-type: size; isolation: isolate; }
 #graph.graphiti-host .graphiti-timeline {
   --gt-height: max(9rem, calc(100cqh - 4.5rem));
   border: 0;
-  padding: 0.35rem;
+  padding: .35rem;
 }
 /* Measure and render upright text in Church History's vertical Graphiti timeline. */
-#canvas
-  #graph
-  .graphiti-timeline[data-orientation='vertical']
-  :is(.gt-labels, .gt-measure)
-  :is(.gt-label, .gt-lane-title) {
+#canvas #graph .graphiti-timeline[data-orientation="vertical"] :is(.gt-labels, .gt-measure) :is(.gt-label, .gt-lane-title) {
   writing-mode: horizontal-tb;
 }
-#canvas #graph .graphiti-timeline[data-orientation='vertical'] .gt-lane-title {
+#canvas #graph .graphiti-timeline[data-orientation="vertical"] .gt-lane-title {
   white-space: normal;
   overflow-wrap: normal;
 }
-#canvas #graph .graphiti-timeline[data-orientation='vertical'] .gt-measure .gt-lane-title {
+#canvas #graph .graphiti-timeline[data-orientation="vertical"] .gt-measure .gt-lane-title {
   inline-size: max-content;
   min-inline-size: min-content;
 }
-.graph-stage #graph .gt3d button,
-.graph-stage #graph .gt3d summary {
+.graph-stage #graph .gt3d button, .graph-stage #graph .gt3d summary {
   min-width: var(--ct-control-size);
   min-height: var(--ct-control-size);
 }
 /* The host controls the date range; the 3D toolbar controls only the camera. */
-#graph.graphiti-host .graphiti-timeline:not(.gt3d) .gt-controls {
-  display: none;
-}
+#graph.graphiti-host .graphiti-timeline:not(.gt3d) .gt-controls { display: none; }
 .graph-stage #graph.graphiti-host .graphiti-timeline:not(.gt3d) {
   --gt-height: max(9rem, calc(100cqh - 2.5rem));
 }
-#graph.graphiti-host .gt-presentation-switch {
-  box-sizing: border-box;
-  min-width: var(--ct-control-size);
-  min-height: var(--ct-control-size);
-}
+#graph.graphiti-host .gt-presentation-switch { box-sizing: border-box; min-width: var(--ct-control-size); min-height: var(--ct-control-size); }
 .graphiti-host .gt-presentation-switch:has(~ .gt-calendar:not([hidden])) {
   position: absolute;
-  inset-block-start: 0.35rem;
-  inset-inline-start: 0.35rem;
+  inset-block-start: .35rem;
+  inset-inline-start: .35rem;
 }
 /* Graphiti playback follows the plot (moved in DOM order) as one compact row, behind the
    toolbar's Playback button. An empty or closed caption stays in the accessibility tree for its
@@ -180,42 +165,17 @@ main {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  column-gap: 0.5rem;
-  padding: 0.25rem 0.5rem 0;
+  column-gap: .5rem;
+  padding: .25rem .5rem 0;
 }
-#graph.graphiti-host .gt-playback-controls {
-  flex: 1 1 0;
-  flex-wrap: nowrap;
-  gap: 0.35rem;
-  min-width: min-content;
-}
-#graph.graphiti-host .gt-playback-controls :is(button, label, .gt-playback-date) {
-  flex: none;
-  white-space: nowrap;
-}
-#graph.graphiti-host .gt-playback-controls input {
-  flex: 1 1 4rem;
-  min-width: 3rem;
-}
-.graphiti-host .gt-playback-controls :is(button, select) {
-  min-height: var(--ct-control-size);
-  padding-inline: 8px;
-  font: var(--ct-control-font);
-}
-.graphiti-host .gt-playback-steps {
-  flex: none;
-}
-.graphiti-host .gt-playback-steps[open] {
-  flex-basis: 100%;
-  order: 1;
-}
-.graphiti-host .gt-playback-steps summary {
-  line-height: var(--ct-control-size);
-}
-.graphiti-host .gt-playback-caption {
-  flex-basis: 100%;
-  height: auto;
-}
+#graph.graphiti-host .gt-playback-controls { flex: 1 1 0; flex-wrap: nowrap; gap: .35rem; min-width: min-content; }
+#graph.graphiti-host .gt-playback-controls :is(button, label, .gt-playback-date) { flex: none; white-space: nowrap; }
+#graph.graphiti-host .gt-playback-controls input { flex: 1 1 4rem; min-width: 3rem; }
+.graphiti-host .gt-playback-controls :is(button, select) { min-height: var(--ct-control-size); padding-inline: 8px; font: var(--ct-control-font); }
+.graphiti-host .gt-playback-steps { flex: none; }
+.graphiti-host .gt-playback-steps[open] { flex-basis: 100%; order: 1; }
+.graphiti-host .gt-playback-steps summary { line-height: var(--ct-control-size); }
+.graphiti-host .gt-playback-caption { flex-basis: 100%; height: auto; }
 .graphiti-host .gt-playback-caption:empty,
 #graph.timeline-playback-collapsed .gt-calendar > .gt-playback {
   position: absolute;
@@ -225,75 +185,41 @@ main {
   clip-path: inset(50%);
 }
 @container (max-width: 600px) {
-  .graphiti-host .gt-playback-date {
-    display: none;
-  }
-  .graphiti-host .gt-playback-controls label {
-    font-size: 0;
-  }
-  .graphiti-host .gt-playback-controls select {
-    font-size: 1rem;
-  }
+  .graphiti-host .gt-playback-date { display: none; }
+  .graphiti-host .gt-playback-controls label { font-size: 0; }
+  .graphiti-host .gt-playback-controls select { font-size: 1rem; }
 }
 /* A closed Playback button leaves the plot the whole graph height. */
-#graph.timeline-playback-collapsed .gt-calendar > .gt-playback > :not(.gt-playback-caption) {
-  display: none;
-}
-#graph.timeline-playback-collapsed .gt-calendar > .gt-playback {
-  padding: 0;
-}
+#graph.timeline-playback-collapsed .gt-calendar > .gt-playback > :not(.gt-playback-caption) { display: none; }
+#graph.timeline-playback-collapsed .gt-calendar > .gt-playback { padding: 0; }
 .graphiti-host .calendar-toolbar {
   display: flex;
   align-items: center;
   gap: 6px;
   min-height: var(--ct-control-size);
-  margin: 0 0 0.35rem;
-  padding-inline-start: calc(var(--ct-control-size) + 0.5rem);
+  margin: 0 0 .35rem;
+  padding-inline-start: calc(var(--ct-control-size) + .5rem);
 }
-.graphiti-host .calendar-toolbar .gt-range {
-  margin: 0;
-  overflow-wrap: anywhere;
-}
-.graphiti-host .calendar-toolbar .graph-tools {
-  flex: none;
-  align-self: flex-start;
-}
+.graphiti-host .calendar-toolbar .gt-range { margin: 0; overflow-wrap: anywhere; }
+.graphiti-host .calendar-toolbar .graph-tools { flex: none; align-self: flex-start; }
 /* Graphiti styles buttons inside its timeline; the host toolbar keeps the shared look. */
 .graphiti-host .calendar-toolbar .graph-tools button {
-  min-height: var(--ct-control-size);
-  padding-block: 0;
-  border-radius: var(--ct-control-radius);
-  color: var(--ct-text);
-  background: var(--ct-surface);
-  border-color: var(--ct-border-control);
-  font: var(--ct-control-font);
+  min-height: var(--ct-control-size); padding-block: 0; border-radius: var(--ct-control-radius);
+  color: var(--ct-text); background: var(--ct-surface); border-color: var(--ct-border-control); font: var(--ct-control-font);
 }
-.graphiti-host .calendar-toolbar .graph-tools button:hover {
-  background: var(--ct-hover);
-}
-.graphiti-host .calendar-toolbar .graph-tools button:focus-visible {
-  outline-offset: -3px;
-}
-.calendar-toolbar #mobile-pan span {
-  display: none;
-}
+.graphiti-host .calendar-toolbar .graph-tools button:hover { background: var(--ct-hover); }
+.graphiti-host .calendar-toolbar .graph-tools button:focus-visible { outline-offset: -3px; }
+.calendar-toolbar #mobile-pan span { display: none; }
 /* The key, column picker and entry lists open from the toolbar; an open list stays visible so Graphiti can focus it. */
-#graph.timeline-extras-collapsed
-  .graphiti-timeline:not(.gt3d):has(.gt-calendar:not([hidden]))
-  :is(
-    .gt-lane-picker,
-    .gt-calendar-help,
-    .gt-route-overflow:not([open]),
-    .gt-dated-relationships:not([open]),
-    .gt-catalogue:not([open])
-  ) {
+#graph.timeline-extras-collapsed .graphiti-timeline:not(.gt3d):has(.gt-calendar:not([hidden]))
+  :is(.gt-lane-picker, .gt-calendar-help, .gt-route-overflow:not([open]), .gt-dated-relationships:not([open]), .gt-catalogue:not([open])) {
   display: none;
 }
 /* Wrap column choices so the plot owns the only lane scrollbar. */
 .graphiti-host .graphiti-timeline .gt-lane-picker:not([hidden]) {
   flex-wrap: wrap;
   min-height: var(--ct-control-size);
-  margin: 0.25rem 0 0;
+  margin: .25rem 0 0;
 }
 .graphiti-host .graphiti-timeline .gt-lane-picker > * {
   flex: none;
@@ -366,9 +292,7 @@ aside a {
   stroke-width: 2.5;
 }
 
-.node.active.selected rect {
-  stroke-width: 4;
-}
+.node.active.selected rect { stroke-width: 4; }
 
 .node text {
   fill: var(--ct-text);
@@ -386,7 +310,7 @@ aside a {
   stroke: var(--ct-relationship);
   stroke-width: 1.5;
   cursor: pointer;
-  opacity: 0.7;
+  opacity: .7;
 }
 
 .link.split {
@@ -432,18 +356,17 @@ aside a {
   letter-spacing: 1px;
 }
 
-#canvas,
-aside {
+#canvas,aside {
   min-height: 0;
 }
+
 
 aside h2 {
   font-size: 26px;
   line-height: 1.2;
 }
 
-aside p,
-aside li {
+aside p,aside li {
   font-size: 16px;
 }
 
@@ -453,13 +376,11 @@ aside li {
   touch-action: none;
 }
 
-#splitter:hover,
-#splitter:focus {
+#splitter:hover,#splitter:focus {
   background: var(--ct-splitter-hover);
 }
 
-.link:hover,
-.link:focus {
+.link:hover,.link:focus {
   opacity: 1;
   stroke-width: 4;
 }
@@ -487,377 +408,126 @@ aside li {
   stroke-width: 4px;
 }
 
-.link.mixed {
-  stroke: var(--ct-relationship-mixed);
-  stroke-dasharray: 4 3;
-}
-#period-error {
-  color: var(--ct-error);
-  font: 12px system-ui;
-}
-.node:focus-visible rect {
-  stroke: var(--ct-focus);
-  stroke-width: 3;
-}
-.node.active:focus-visible rect {
-  stroke-width: 5;
-}
+.link.mixed { stroke: var(--ct-relationship-mixed); stroke-dasharray: 4 3; }
+#period-error { color: var(--ct-error); font: 12px system-ui; }
+.node:focus-visible rect { stroke: var(--ct-focus); stroke-width: 3; }
+.node.active:focus-visible rect { stroke-width: 5; }
 
 /* Mobile controls and reading sheet are isolated from the desktop workspace. */
-.mobile-only {
-  display: none;
-}
-#mobile-details {
-  border: 1px solid var(--ct-border-control);
-  border-radius: 14px;
-  padding: 0;
-  color: var(--ct-text);
-  background: var(--ct-surface);
-}
-#mobile-details::backdrop {
-  background: var(--ct-backdrop);
-}
-#mobile-details[open] {
-  display: flex;
-  flex-direction: column;
-  width: min(560px, calc(100vw - 16px));
-  height: min(88dvh, 900px);
-  max-height: calc(100dvh - 16px);
-}
-.mobile-dialog-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px 16px;
-  border-bottom: 1px solid var(--ct-border);
-  font: 14px system-ui;
-}
-#mobile-details-body {
-  min-height: 0;
-  flex: 1;
-  display: flex;
-}
-#mobile-details-body aside {
-  min-width: 0;
-  width: 100%;
-  border: 0;
-}
+.mobile-only { display: none; }
+#mobile-details, #timeline-evidence { border: 1px solid var(--ct-border-control); border-radius: 14px; padding: 0; color: var(--ct-text); background: var(--ct-surface); }
+#mobile-details::backdrop, #timeline-evidence::backdrop { background: var(--ct-backdrop); }
+#timeline-evidence { width: min(560px,calc(100vw - 16px)); max-height: 88dvh; }
+#timeline-evidence-body { padding: 12px 16px; overflow-wrap: anywhere; }
+#mobile-details[open] { display: flex; flex-direction: column; width: min(560px,calc(100vw - 16px)); height: min(88dvh,900px); max-height: calc(100dvh - 16px); }
+.mobile-dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--ct-border); font: 14px system-ui; }
+#mobile-details-body { min-height: 0; flex: 1; display: flex; }
+#mobile-details-body aside { min-width: 0; width: 100%; border: 0; }
 @media (max-width: 1099px) {
-  body {
-    min-width: 0;
-    width: 100%;
-    height: 100dvh;
-  }
-  main {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  #splitter {
-    display: none;
-  }
-  #canvas {
-    padding: 10px 10px 8px;
-  }
-  #graph {
-    min-height: 160px;
-    overscroll-behavior: contain;
-    -webkit-overflow-scrolling: touch;
-  }
-  .legend {
-    gap: 4px 9px;
-    font-size: 9px;
-  }
-  .legend span:last-child {
-    display: none;
-  }
-  .mobile-only:not([hidden]) {
-    display: block;
-  }
-  #mobile-details-body aside {
-    padding: 16px;
-  }
-  #mobile-details-body h2 {
-    font-size: 25px;
-  }
+  body { min-width: 0; width: 100%; height: 100dvh; }
+  main { grid-template-columns: minmax(0,1fr); }
+  #splitter { display: none; }
+  #canvas { padding: 10px 10px 8px; }
+  #graph { min-height: 160px; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  .legend { gap: 4px 9px; font-size: 9px; }
+  .legend span:last-child { display: none; }
+  .mobile-only:not([hidden]) { display: block; }
+  #mobile-details-body aside { padding: 16px; }
+  #mobile-details-body h2 { font-size: 25px; }
 }
 @media (max-width: 1099px) and (max-height: 650px) {
-  body {
-    height: auto;
-    min-height: 100dvh;
-    overflow-y: auto;
-  }
-  main {
-    flex: none;
-    height: 520px;
-  }
+  body { height: auto; min-height: 100dvh; overflow-y: auto; }
+  main { flex: none; height: 520px; }
 }
-.legend-line {
-  display: inline-block;
-  width: 16px;
-  margin-right: 5px;
-  vertical-align: middle;
-  border-top: 2px solid var(--ct-relationship);
-}
-.legend-line.split {
-  border-color: var(--ct-relationship-split);
-}
-.legend-line.mixed {
-  border-color: var(--ct-relationship-mixed);
-  border-top-style: dashed;
-}
-.legend-active {
-  display: inline-block;
-  width: 16px;
-  height: 11px;
-  margin-right: 5px;
-  vertical-align: middle;
-  border: 3px solid var(--ct-text-secondary);
-  border-radius: 3px;
-}
+.legend-line { display: inline-block; width: 16px; margin-right: 5px; vertical-align: middle; border-top: 2px solid var(--ct-relationship); }
+.legend-line.split { border-color: var(--ct-relationship-split); }
+.legend-line.mixed { border-color: var(--ct-relationship-mixed); border-top-style: dashed; }
+.legend-active { display: inline-block; width: 16px; height: 11px; margin-right: 5px; vertical-align: middle; border: 3px solid var(--ct-text-secondary); border-radius: 3px; }
 
 .explorer-header {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
-  align-items: center;
-  gap: 6px;
-  padding: 3px clamp(8px, 2vw, 22px);
-  background: var(--ct-surface);
-  border-bottom: 1px solid var(--ct-border);
+  position: relative; z-index: 2;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center;
+  gap: 6px; padding: 3px clamp(8px, 2vw, 22px);
+  background: var(--ct-surface); border-bottom: 1px solid var(--ct-border);
 }
-.explorer-header h1 {
-  display: flex;
-  margin: 0;
-}
-.explorer-header h1 .main-branch-brand {
-  flex-shrink: 1;
-}
-.explorer-actions,
-.graph-tools {
-  display: flex;
-  align-items: center;
-  gap: var(--ct-control-gap);
-}
+.explorer-header h1 { display: flex; margin: 0; }
+.explorer-header h1 .main-branch-brand { flex-shrink: 1; }
+.explorer-actions, .graph-tools { display: flex; align-items: center; gap: var(--ct-control-gap); }
 
-.explorer-header :is(.main-branch-brand, .explorer-actions button, .site-menu-trigger):focus-visible {
-  outline-offset: -3px;
-}
-.explorer-actions button[aria-expanded='true'] {
-  background: var(--ct-hover);
-  border-color: var(--ct-accent);
-}
+.explorer-header :is(.main-branch-brand, .explorer-actions button, .site-menu-trigger):focus-visible { outline-offset: -3px; }
+.explorer-actions button[aria-expanded="true"] { background: var(--ct-hover); border-color: var(--ct-accent); }
 .header-panel {
-  position: absolute;
-  inset-block-start: calc(100% + 4px);
-  inset-inline-end: 8px;
-  box-sizing: border-box;
-  width: min(calc(100% - 16px), 390px);
-  padding: 10px;
-  border: 1px solid var(--ct-border);
-  border-radius: 9px;
-  background: var(--ct-surface);
-  box-shadow: 0 8px 24px var(--ct-shadow);
-  max-height: min(65dvh, 380px);
-  overflow: auto;
+  position: absolute; inset-block-start: calc(100% + 4px); inset-inline-end: 8px;
+  box-sizing: border-box; width: min(calc(100% - 16px), 390px);
+  padding: 10px; border: 1px solid var(--ct-border); border-radius: 9px;
+  background: var(--ct-surface); box-shadow: 0 8px 24px var(--ct-shadow);
+  max-height: min(65dvh, 380px); overflow: auto;
 }
-.explorer-header [hidden],
-.graph-tools [hidden],
-#splitter[hidden] {
-  display: none;
-}
-#search-form label {
-  display: block;
-  margin-bottom: 4px;
-  font-size: 12px;
-}
-#search {
-  min-width: 0;
-  font-size: 16px;
-}
-.search-progress {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-}
-.search-progress:has(#search-status:not(:empty)) {
-  margin-top: 6px;
-}
-#search-status {
-  font: 13px/1.4 system-ui;
-  color: var(--ct-text-muted);
-}
-#results:not(:empty) {
-  margin-top: 6px;
-  font: 13px/1.4 system-ui;
-}
-#view-settings:not([hidden]) {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-}
-#view-settings label {
-  display: grid;
-  gap: 3px;
-  font-size: 12px;
-}
-#view-settings select {
-  width: 100%;
-}
-#view-settings .orientation,
-#timeline-renderers,
-#period,
-#clear-focus {
-  grid-column: 1 / -1;
-}
-#view-settings .orientation button {
-  flex: 1;
-}
-#period {
-  display: none;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-.dates-open #period:not([hidden]) {
-  display: flex;
-}
-#period input {
-  flex: 1;
-  width: 0;
-  min-width: 65px;
-}
-#period-error {
-  flex-basis: 100%;
-}
-#period-error:empty {
-  display: none;
-}
-.graph-status {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-.graph-stage > .graph-tools {
-  align-self: flex-end;
-  flex: none;
-  z-index: 1;
-  margin-inline-end: 6px;
-}
-.graph-stage > .graph-tools:has(.zoom:not([hidden])) {
-  margin-block: 6px;
-}
-.graph-tools button {
-  white-space: nowrap;
-}
-.graph-tools .zoom:not([hidden]) {
-  display: flex;
-  gap: var(--ct-control-gap);
-}
-.graph-tools .zoom button {
-  font-size: 17px;
-}
-main.details-collapsed {
-  grid-template-columns: minmax(0, 1fr);
-}
+.explorer-header [hidden], .graph-tools [hidden], #splitter[hidden] { display: none; }
+#search-form label { display: block; margin-bottom: 4px; font-size: 12px; }
+#search { min-width: 0; font-size: 16px; }
+.search-progress { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.search-progress:has(#search-status:not(:empty)) { margin-top: 6px; }
+#search-status { font: 13px/1.4 system-ui; color: var(--ct-text-muted); }
+#results:not(:empty) { margin-top: 6px; font: 13px/1.4 system-ui; }
+#view-settings:not([hidden]) { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+#view-settings label { display: grid; gap: 3px; font-size: 12px; }
+#view-settings select { width: 100%; }
+#view-settings .orientation, #timeline-renderers, #period, #clear-focus { grid-column: 1 / -1; }
+#view-settings .orientation button { flex: 1; }
+#period { display: none; align-items: center; gap: 6px; flex-wrap: wrap; }
+.dates-open #period:not([hidden]) { display: flex; }
+#period input { flex: 1; width: 0; min-width: 65px; }
+#period-error { flex-basis: 100%; }
+#period-error:empty { display: none; }
+.graph-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.graph-stage > .graph-tools { align-self: flex-end; flex: none; z-index: 1; margin-inline-end: 6px; }
+.graph-stage > .graph-tools:has(.zoom:not([hidden])) { margin-block: 6px; }
+.graph-tools button { white-space: nowrap; }
+.graph-tools .zoom:not([hidden]) { display: flex; gap: var(--ct-control-gap); }
+.graph-tools .zoom button { font-size: 17px; }
+main.details-collapsed { grid-template-columns: minmax(0,1fr); }
 
 /* Keep :has() off chart ancestors: Graphiti inserts and measures labels synchronously. */
-body.timeline-layout {
-  height: 100dvh;
-  overflow-y: auto;
-}
-body.timeline-layout main {
-  flex: 1;
-  height: auto;
-  grid-template-rows: minmax(0, 1fr);
-}
+body.timeline-layout { height: 100dvh; overflow-y: auto; }
+body.timeline-layout main { flex: 1; height: auto; grid-template-rows: minmax(0, 1fr); }
 .timeline-layout .graph-stage {
   flex: none;
   height: 100%;
   min-height: 258px;
 }
-.timeline-layout #canvas {
-  padding-bottom: 0;
-}
-.timeline-layout .graph-stage + .legend {
-  display: none;
-}
+.timeline-layout #canvas { padding-bottom: 0; }
+.timeline-layout .graph-stage + .legend { display: none; }
 
 @media (max-width: 1099px) {
-  #mobile-pan:not([hidden]) {
-    display: flex;
-    gap: var(--ct-control-gap);
-  }
-  #mobile-pan button {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    gap: 4px;
-  }
-  #time-earlier svg {
-    transform: scaleX(-1);
-  }
+  #mobile-pan:not([hidden]) { display: flex; gap: var(--ct-control-gap); }
+  #mobile-pan button { display: inline-flex; justify-content: center; align-items: center; gap: 4px; }
+  #time-earlier svg { transform: scaleX(-1); }
 
-  .graph-stage > .graph-tools:has(#mobile-pan:not([hidden])) {
-    margin-block: 6px;
-  }
+  .graph-stage > .graph-tools:has(#mobile-pan:not([hidden])) { margin-block: 6px; }
 }
 @media (max-width: 600px) {
-  .explorer-header h1 .main-branch-brand {
-    font-size: clamp(17px, 5vw, 23px);
-    gap: 4px;
-  }
-  .explorer-header .main-branch-symbol {
-    width: 28px;
-    flex-basis: 28px;
-  }
-  #canvas {
-    padding-top: 6px;
-  }
+  .explorer-header h1 .main-branch-brand { font-size: clamp(17px, 5vw, 23px); gap: 4px; }
+  .explorer-header .main-branch-symbol { width: 28px; flex-basis: 28px; }
+  #canvas { padding-top: 6px; }
 }
 @media (max-width: 360px) {
-  .explorer-header {
-    gap: 4px;
-    padding-inline: 6px;
-  }
-  .explorer-actions {
-    gap: 3px;
-  }
-  .explorer-header h1 .main-branch-brand {
-    font-size: 15px;
-    gap: 3px;
-  }
-  .explorer-header .main-branch-symbol {
-    width: 22px;
-    flex-basis: 22px;
-  }
-  .calendar-toolbar :is(.graph-tools, .graph-tools .zoom:not([hidden]), #mobile-pan:not([hidden])) {
-    gap: 3px;
-  }
+  .explorer-header { gap: 4px; padding-inline: 6px; }
+  .explorer-actions { gap: 3px; }
+  .explorer-header h1 .main-branch-brand { font-size: 15px; gap: 3px; }
+  .explorer-header .main-branch-symbol { width: 22px; flex-basis: 22px; }
+  .calendar-toolbar :is(.graph-tools, .graph-tools .zoom:not([hidden]), #mobile-pan:not([hidden])) { gap: 3px; }
 }
 @container (max-width: 310px) {
-  .graphiti-host .calendar-toolbar {
-    padding-inline-start: 0;
-  }
+  .graphiti-host .calendar-toolbar { padding-inline-start: 0; }
   .graphiti-host .calendar-toolbar .gt-range {
     align-self: flex-start;
     flex-shrink: 1;
     min-width: 0;
     white-space: nowrap;
-    padding-block-start: calc(var(--ct-control-size) + 0.25rem);
+    padding-block-start: calc(var(--ct-control-size) + .25rem);
   }
-  .graphiti-host .calendar-toolbar .graph-tools {
-    margin-inline-start: auto;
-  }
+  .graphiti-host .calendar-toolbar .graph-tools { margin-inline-start: auto; }
 }
 
-.lineage-lane {
-  fill: var(--ct-text-secondary);
-  font:
-    12px system-ui,
-    sans-serif;
-}
+.lineage-lane { fill: var(--ct-text-secondary); font: 12px system-ui, sans-serif; }

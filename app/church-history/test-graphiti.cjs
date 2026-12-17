@@ -18,22 +18,18 @@ const catalogueActions = (page) =>
     .locator('.gt-catalogue button[data-gt-action]')
     .evaluateAll((buttons) => buttons.map((button) => button.dataset.gtAction).sort());
 
-async function assertEventCitation(page, control, { id, source, sources: [primary, ...additional] }) {
+async function assertEventCitation(page, control, { id, sources, citations }) {
   await control.press('Enter');
   const detail = page.locator('.gt-event-details');
-  const link = detail.getByRole('link', { name: primary.title, exact: true });
-  await link.waitFor();
-  assert.equal(await link.getAttribute('href'), primary.url, `${id}: recorded primary URL`);
-  assert.equal(await detail.getByRole('link').count(), 1, `${id}: one actionable source`);
-  if (additional.length) {
-    const credit = detail.locator('p').filter({ has: page.getByRole('link', { name: primary.title, exact: true }) });
-    assert((await credit.innerText()).includes(source), `${id}: full supplied credit is visible`);
-    assert(
-      await credit.evaluate((p) => p.scrollWidth <= p.clientWidth + 1 && p.scrollHeight <= p.clientHeight + 1),
-      `${id}: full credit fits without clipping`,
-    );
-  }
+  const links = detail.locator('.graphiti-citations a');
+  await links.first().waitFor();
+  const markers = sources.map((_, i) => `[${i + 1}]`);
+  assert.deepEqual(await links.allTextContents(), markers, `${id}: all markers appear in source order`);
+  const line = detail.locator('p').filter({ has: page.locator('.graphiti-citations a') });
+  assert((await line.textContent()).endsWith(markers.join('')), `${id}: citations end the date line`);
+  assert.doesNotMatch(await detail.innerText(), /^\s*Sources?:/m);
   const close = detail.getByRole('button', { name: 'Close details' });
+  const link = links.first();
   await control.press('F2');
   await close.focus();
   const focused = (locator) => locator.evaluate((element) => element === document.activeElement);
@@ -42,20 +38,28 @@ async function assertEventCitation(page, control, { id, source, sources: [primar
     await page.keyboard.press(key);
   }
   assert(await focused(link), `${id}: primary source is keyboard reachable`);
-  // Capture native activation without leaving the explorer.
-  await link.evaluate((anchor) => {
-    delete window.citationActivated;
-    anchor.addEventListener(
-      'click',
-      (event) => {
-        event.preventDefault();
-        window.citationActivated = anchor.href;
-      },
-      { once: true },
-    );
-  });
-  await page.keyboard.press('Enter');
-  assert.equal(await page.evaluate(() => window.citationActivated), primary.url, `${id}: Enter activates the source`);
+  assert.notEqual(await link.evaluate((anchor) => getComputedStyle(anchor).outlineStyle), 'none');
+  for (const [i, source] of sources.entries()) {
+    const marker = detail.getByRole('link', {
+      name: `Source ${i + 1}: ${source.publisher || source.title}`,
+      exact: true,
+    });
+    const href = await marker.getAttribute('href');
+    await marker.press('Enter');
+    const dialog = page.locator('#timeline-evidence[open]');
+    const entry = dialog.locator(`[id="${href.slice(1)}"]`);
+    assert(await entry.isVisible(), `${id}: Enter opens evidence for ${markers[i]}`);
+    assert(await focused(entry), `${id}: evidence receives focus`);
+    const text = await entry.innerText();
+    for (const credit of [markers[i], source.title, source.publisher, source.published].filter(Boolean))
+      assert(text.includes(credit), `${id}: evidence retains ${credit}`);
+    for (const { locator } of citations.filter(({ source_id }) => source_id === source.id)) {
+      if (locator) assert(text.includes(locator), `${id}: evidence retains ${locator}`);
+    }
+    if (source.url) assert.equal(await entry.locator('a').evaluate((anchor) => anchor.href), new URL(source.url).href);
+    await dialog.getByRole('button', { name: 'Back to chart' }).press('Enter');
+    await dialog.waitFor({ state: 'hidden' });
+  }
   await close.press('Enter');
   assert(await focused(control), `${id}: closing restores focus to the event`);
 }
@@ -65,7 +69,7 @@ async function testNarrowEventCitations({ browser, base }) {
   try {
     await page.goto(`${base}/church-history/`);
     await assertNarrowEventCitations(page);
-    console.log('Church History at 320px: 37 primary citation links and nine complete multi-source credits passed');
+    console.log('Church History at 320px: inline citations and complete evidence for all 37 events passed');
   } finally {
     await page.close();
   }

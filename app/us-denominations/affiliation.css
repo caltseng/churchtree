@@ -77,7 +77,6 @@ select, summary { cursor: pointer; }
 .attendance-table th, .attendance-table td { text-align: left; vertical-align: top; padding: .6rem .25rem; border-bottom: 1px solid var(--ct-border); overflow-wrap: anywhere; }
 .attendance-table th:first-child { width: 60%; }
 .attendance-table tbody th { font-weight: normal; }
-.attendance-table .row-source { font-weight: normal; }
 #interactive-view .graphiti-bars {
   --comparison-label-width: 40%;
   --gb-ink: var(--ct-text);
@@ -94,8 +93,7 @@ summary { padding: .4rem .25rem; overflow-wrap: anywhere; }
 .row-source { font-size: .9rem; }
 .row-source p, .source-context, .panel-source, .credit, .coverage, .precision-note { overflow-wrap: anywhere; }
 .coverage, .precision-note { background: var(--ct-surface); border-left: 3px solid var(--ct-border-control); padding: .75rem; }
-.source-context, .credit, .panel-source, .source-line { font-size: .9rem; color: var(--ct-text-secondary); }
-.source-line { margin: 1rem 0 .25rem; overflow-wrap: anywhere; }
+.source-context, .credit, .panel-source { font-size: .9rem; color: var(--ct-text-secondary); }
 .info-detail { font-size: .9rem; }
 .info-detail > summary { display: inline-flex; align-items: center; gap: .35rem; min-width: var(--ct-control-size); padding: .4rem .5rem .4rem .25rem; }
 .info-body { padding: 0 .75rem .25rem; border-left: 2px solid var(--ct-border); overflow-wrap: anywhere; }

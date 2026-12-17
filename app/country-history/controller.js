@@ -138,6 +138,8 @@
     }
     const article = originals.get(id).cloneNode(true);
     article.removeAttribute('id');
+    for (const entry of article.querySelectorAll('.sources [id]')) entry.id = 'selected-' + entry.id;
+    for (const marker of article.querySelectorAll('.citation-marker')) marker.hash = 'selected-' + marker.hash.slice(1);
     article.hidden = false;
     article.querySelector('h3 a').replaceWith(document.createTextNode(node.title));
     if (mode === 'text') {
@@ -423,6 +425,16 @@
   };
   document.addEventListener('click', (event) => {
     const link = event.target.closest('a[href^="#"]');
+    if (link?.matches('.citation-marker')) {
+      const target = document.getElementById(link.hash.slice(1));
+      if (!target) return;
+      event.preventDefault();
+      for (let parent = target.parentElement; parent; parent = parent.parentElement) {
+        if (parent instanceof HTMLDetailsElement) parent.open = true;
+      }
+      target.focus();
+      return;
+    }
     if (!link || !byId.has(link.hash.slice(1))) return;
     event.preventDefault();
     select(link.hash.slice(1), true, link);

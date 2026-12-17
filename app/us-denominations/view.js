@@ -4,7 +4,7 @@
   else root.USAffiliationView = factory(root.HTMLEscape);
 })(typeof globalThis === 'object' ? globalThis : this, function (htmlEscape) {
   'use strict';
-  const { esc } = htmlEscape;
+  const { esc, citationMarker } = htmlEscape;
   const partial =
     'Published detail covers selected reported affiliations, not an exhaustive inventory. No residual is inferred. Totals and children may differ because of rounding or available detail.';
   const complete =
@@ -106,6 +106,15 @@
   function rowLocator(source) {
     return esc(source.path ? source.path.join(' > ') : source.row);
   }
+  function recordMarkers(data) {
+    const numbers = new Map(Object.keys(data.sourceContexts).map((id, i) => [id, i + 1]));
+    return (record) => {
+      const id = record.source.contextId;
+      const number = numbers.get(id);
+      const source = sourceFor(data, record);
+      return '&nbsp;' + citationMarker(number, `estimate-source-${number}`, source.publisher);
+    };
+  }
   function sourceRecords(data, records, notes = () => '') {
     const groups = new Map();
     for (const record of records) {
@@ -116,9 +125,13 @@
         .get(id)
         .rows.push(`<li><strong>${esc(record.label)}</strong>: ${rowLocator(source)}.${notes(record)}</li>`);
     }
-    return `<h3>Sources by estimate</h3>${[...groups.values()]
+    const numbers = new Map(Object.keys(data.sourceContexts).map((id, i) => [id, i + 1]));
+    return `<h3>Sources by estimate</h3>${[...groups]
       .map(
-        ({ source, rows }) => `<p>${citation(source)}</p>
+        ([
+          id,
+          { source, rows },
+        ]) => `<p id="estimate-source-${numbers.get(id)}" tabindex="-1"><strong>[${numbers.get(id)}]</strong> ${citation(source)}</p>
         <ul class="source-records">${rows.join('')}</ul>${source.caveat ? `<p>${esc(source.caveat)}</p>` : ''}`,
       )
       .join('')}`;
@@ -139,18 +152,15 @@
   function estimate(record) {
     return `${esc(record.valueText)}${record.id === 'us-adults' ? '' : ' of U.S. adults'}`;
   }
-  // Compact visible credit with direct links; the Info disclosure holds the full locators and notices.
-  function sourceLine(data, sources) {
-    const unique = [...new Map(sources.map((source) => [source.url, source])).values()];
-    return `<p class="source-line">Source: ${esc(unique[0].publisher)}, ${unique.map(link).join('; ')}.
-      ${data.reuse.notices.map(esc).join(' ')}.</p>`;
+  function credit(data) {
+    return `<p class="credit">${data.reuse.notices.map(esc).join(' ')}.</p>`;
   }
   function info(label, body) {
     return `<details class="info-detail"><summary><span aria-hidden="true">&#9432;</span> Info<span class="visually-hidden">: sources, methods and notes for ${esc(label)}</span></summary>
       <div class="info-body">${body}</div></details>`;
   }
   const fmt = (n) => String(Math.round(n * 1000) / 1000);
-  function row(data, state, id, staticMode, staticSources) {
+  function row(data, state, id, staticMode, markers) {
     const record = data.records[id];
     const target = { ...state, group: id };
     const expandable = Boolean(panelFor(data, target));
@@ -161,10 +171,10 @@
         ? `<span class="row-name">${esc(record.label)}</span>`
         : `<a class="row-detail" data-group="${esc(id)}" href="${query(target)}">${swatch}${esc(record.label)} <span aria-hidden="true">&rsaquo;</span></a>`;
     return `<div class="estimate-row" data-record="${esc(id)}" data-status="${esc(record.status)}">
-      <div class="row-label">${name}<strong class="national-value">${estimate(record)}</strong></div>
+      <div class="row-label">${name}<strong class="national-value">${estimate(record)}${markers(record)}</strong></div>
       ${record.status === 'threshold' ? '<small>Upper threshold; no slice.</small>' : ''}
       ${['unavailable', 'suppressed'].includes(record.status) ? `<small>${esc(record.reason)}; no slice.</small>` : ''}
-      ${staticSources ? staticSources(record) : ''}</div>`;
+      </div>`;
   }
   function pieNotes(data, state, panel) {
     const unsliced = panel.children.filter((id) => data.records[id].barValue === null);
@@ -207,8 +217,7 @@
   function panelContext(data, state, panel) {
     const source = data.sources[panel.sourceId];
     const records = [state.group, ...panel.children].map((id) => data.records[id]);
-    const sources = records.map((record) => sourceFor(data, record));
-    return `${sourceLine(data, sources)}${info(
+    return `${credit(data)}${info(
       records[0].label,
       `<p>${panel.coverage === 'selected' ? partial : complete}</p>
       <p class="panel-source">Hierarchy: ${link(source)}; ${esc(panel.locator)}.</p>
@@ -222,6 +231,7 @@
     if (state.view === 'attendance') return renderAttendance(data, state.format);
     const record = data.records[state.group];
     const panel = panelFor(data, state);
+    const markers = recordMarkers(data);
     const path = [...ancestors(data, state.view, state.group), state.group];
     return `<nav aria-label="Affiliation breadcrumb"><ol class="breadcrumbs">${path
       .map(
@@ -239,26 +249,26 @@
           ? ''
           : `<p class="selected-estimate"><strong>${estimate(record)}</strong> &middot; ${kind(record)}${
               record.status === 'threshold' ? ' &middot; upper threshold' : ''
-            }</p>`
+            }${markers(record)}</p>`
       }
       ${
         panel
           ? `${coverageLine(panel)}<div class="chart pie-chart" data-format="${state.format}">
       ${state.format === 'chart' ? '<div class="affiliation-graphiti"></div>' : ''}
-      <ol class="estimate-list">${panel.children.map((id, index) => `<li style="--i:${index}">${row(data, state, id, false)}</li>`).join('')}</ol>
+      <ol class="estimate-list">${panel.children.map((id, index) => `<li style="--i:${index}">${row(data, state, id, false, markers)}</li>`).join('')}</ol>
       ${pieNotes(data, state, panel)}</div>
       ${precisionNote(data, [state.group, ...panel.children])}
       ${panelContext(data, state, panel)}`
           : `<p class="leaf-note">No finer breakdown is published.</p>
       ${precisionNote(data, [state.group])}
-      ${sourceLine(data, [sourceFor(data, record)])}${info(
+      ${credit(data)}${info(
         record.label,
         `${sourceRecords(data, [record], affiliationNotes)}
       ${Object.hasOwn(data.interactiveStrings, state.group) ? precisionDetail : ''}${context(data)}`,
       )}`
       }`;
   }
-  function renderAttendance(data, format, staticMode = false, staticSources) {
+  function renderAttendance(data, format, staticMode = false, markers = recordMarkers(data)) {
     const attendance = data.attendance;
     return `<h2 id="${staticMode ? 'static-attendance-heading' : 'group-heading'}" tabindex="-1">Religious service attendance</h2>
       <p><strong>${esc(attendance.denominatorLabel)}</strong>. ${esc(attendance.metric)}, excluding weddings and funerals.</p>
@@ -270,8 +280,8 @@
       <tbody>${attendance.records
         .map(
           (record) => `<tr data-attendance="${esc(record.id)}">
-        <th scope="row">${esc(record.label)}${staticSources ? staticSources(record) : ''}</th>
-        <td><strong>${esc(record.valueText)}</strong></td>
+        <th scope="row">${esc(record.label)}</th>
+        <td><strong>${esc(record.valueText)}</strong>${markers(record)}</td>
       </tr>`,
         )
         .join('')}</tbody></table></div>
@@ -283,7 +293,7 @@
       Whole-percent estimates are retained as published, without summing rounded frequency cells.</p>
       <p>${link(data.sources.report)}, printed p. 165 (PDF p. 166).
       <a href="#methodology">Study methods and reuse</a>.</p>`
-          : `${sourceLine(data, [data.sources['attendance-chapter'], data.sources.report])}${info(
+          : `${credit(data)}${info(
               'religious service attendance',
               `
       ${sourceRecords(data, attendance.records, (record) => ` Published label: ${esc(record.sourceLabel)}.`)}
@@ -304,7 +314,7 @@
             )}`
       }`;
   }
-  function renderDemographics(data, state, staticMode = false, staticSources) {
+  function renderDemographics(data, state, staticMode = false, markers = recordMarkers(data)) {
     const demographics = data.demographics;
     const population = demographics.populations.find((row) => row.id === state.population);
     const dimension = demographics.dimensions.find((row) => row.id === population.dimension);
@@ -317,10 +327,10 @@
       <tbody>${population.records
         .map(
           (record) => `<tr data-demographic="${esc(record.id)}" data-status="${esc(record.status)}">
-        <th scope="row">${esc(record.label)}${staticSources ? staticSources(record) : ''}</th>
+        <th scope="row">${esc(record.label)}</th>
         <td><strong>${esc(record.valueText)}</strong>
         ${record.status === 'threshold' ? '<small>Published upper threshold; no numeric bar.</small>' : ''}
-        ${record.reason ? `<small>${esc(record.reason)}; no numeric bar.</small>` : ''}</td>
+        ${record.reason ? `<small>${esc(record.reason)}; no numeric bar.</small>` : ''}${markers(record)}</td>
       </tr>`,
         )
         .join('')}</tbody></table></div>
@@ -331,7 +341,7 @@
       <a href="#methodology">study methods and reuse</a>.</p>`
           : `<p>${esc(dimension.definition)}</p>
       <p class="coverage">${esc(demographics.caveat)}</p>
-      ${sourceLine(data, [sourceFor(data, population.records[0]), demographics.questionnaire])}${info(
+      ${credit(data)}${info(
         population.label,
         `
       <p>${esc(population.nonresponse)} ${esc(population.uncertainty)}</p>
@@ -352,11 +362,14 @@
     function staticSources(record) {
       const { row, path, caveat, ...source } = sourceFor(data, record);
       const key = JSON.stringify({ ...source, caveat });
-      if (!sources.has(key)) sources.set(key, { id: sources.size + 1, source, caveat });
-      const id = sources.get(key).id;
+      if (!sources.has(key)) sources.set(key, { id: sources.size + 1, source, caveat, rows: new Map() });
+      const { id, rows } = sources.get(key);
+      rows.set(
+        record.id,
+        `<li>${rowLocator({ row, path })}${record.sourceLabel && record.sourceLabel !== row ? `; published as ${esc(record.sourceLabel)}` : ''}</li>`,
+      );
       if (caveat && !caveats.has(caveat)) caveats.set(caveat, caveats.size + 1);
-      return `<p class="row-source"><a href="#static-source-${id}">Source ${id}</a>;
-        row: ${rowLocator({ row, path })}.${record.sourceLabel && record.sourceLabel !== row ? ` Published label: ${esc(record.sourceLabel)}.` : ''}</p>`;
+      return `&nbsp;<a class="citation-marker" href="#src${id}" aria-labelledby="sn${id}">[${id}]</a>`;
     }
     function nested(state) {
       const panel = panelFor(data, state);
@@ -394,8 +407,8 @@
     return `${panels}<section id="static-notes"><h2>Comparison notes</h2>
       <p id="static-selected">${partial}</p><p id="static-complete">${complete.replace(' No residual is inferred.', '')}</p>
       <p>Affiliation values are shares of U.S. adults, not membership rolls or children.
-      Upper thresholds are not zero estimates. Each Source link gives the publisher, date, exact table locator, column and caveats;
-      the row is identified beside the estimate. <a href="#methodology">Methods, classification, precision and reuse</a>.</p>
+      Upper thresholds are not zero estimates. Each numbered link gives the publisher, date, exact table and row locators, column and caveats.
+      <a href="#methodology">Methods, classification, precision and reuse</a>.</p>
       <section id="static-demographic-notes"><h3>Demographic definitions</h3>
       <p>${esc(data.demographics.caveat)}</p>
       ${data.demographics.dimensions
@@ -409,9 +422,14 @@
       <h3>Source locators</h3>
       ${[...sources.values()]
         .map(
-          ({ id, source, caveat }) => `<p id="static-source-${id}"><strong>Source ${id}</strong>:
+          ({
+            id,
+            source,
+            caveat,
+            rows,
+          }) => `<p id="src${id}" tabindex="-1"><span class="visually-hidden" id="sn${id}">Source ${id}: ${esc(source.publisher)}</span><strong>[${id}]</strong>
       ${esc(source.publisher)} (${esc(source.publicationDate)}), ${link(source)}.
-      ${esc(source.locator)}; column: ${esc(source.column)}.${caveat ? ` <a href="#static-caveat-${caveats.get(caveat)}">Caveat ${caveats.get(caveat)}</a>.` : ''}</p>`,
+      ${esc(source.locator)}; column: ${esc(source.column)}.${caveat ? ` <a href="#static-caveat-${caveats.get(caveat)}">Caveat ${caveats.get(caveat)}</a>.` : ''}</p><ul>${[...rows.values()].join('')}</ul>`,
         )
         .join('')}
       ${[...caveats].map(([text, id]) => `<p id="static-caveat-${id}"><strong>Caveat ${id}</strong>: ${esc(text)}</p>`).join('')}
