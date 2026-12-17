@@ -263,6 +263,12 @@ async function check(browser, base, viewport, mobile) {
     assert.equal(await page.locator('.gt-surface > svg').count(), 1);
     assert.equal(await page.locator('.gt-panel').count(), 0);
     assert.equal(await page.locator('.gt-lane-picker').count(), 0);
+    assert.deepEqual(
+      await page.locator('.gt-calendar > :visible').evaluateAll((children) => children.map(({ classList }) => classList[0])),
+      ['gt-header', 'gt-frame'],
+      'the calendar has only its header and plot',
+    );
+    assert(await page.locator('#canvas > .legend').isHidden(), 'the host legend is not a timeline footer');
     if (process.env.CALENDAR_SCREENSHOTS)
       await page.screenshot({ path: path.join(process.env.CALENDAR_SCREENSHOTS, `${viewport.width}.png`) });
     const click = await zoom(page, 'click');
@@ -294,7 +300,7 @@ async function checkLaneShare(browser, base) {
   try {
     await page.goto(`${base}/church-history/`);
     const baptist = page.getByRole('button', { name: 'Show only Baptist', exact: true });
-    const chip = page.getByRole('button', { name: 'Show all lanes', exact: true });
+    const chip = page.getByRole('button', { name: 'Showing Baptist only. Show all lanes', exact: true });
     await baptist.waitFor();
     const position = (await chartGeometry(page)).position;
     const lists = page.getByRole('dialog', { name: 'Key and lists' });
@@ -306,7 +312,8 @@ async function checkLaneShare(browser, base) {
     assert.deepEqual((await chartGeometry(page)).position, position);
     await baptist.click();
     await chip.waitFor();
-    const lanes = page.locator('#graph .gt-lane-title');
+    const lanes = page.locator('#graph .gt-lane-title:visible');
+    await frame(page);
     assert.deepEqual(await lanes.allTextContents(), ['Baptist']);
     await page.getByRole('button', { name: 'Share timeline' }).click();
     const link = await page.getByRole('textbox', { name: 'Timeline link' }).inputValue();
@@ -314,10 +321,12 @@ async function checkLaneShare(browser, base) {
     await page.getByRole('button', { name: 'Done' }).click();
     await page.goto(link);
     await chip.waitFor();
+    await baptist.waitFor();
     assert.deepEqual(await lanes.allTextContents(), ['Baptist']);
     await chip.focus();
     await page.keyboard.press('Escape');
     await chip.waitFor({ state: 'hidden' });
+    await frame(page);
     assert.equal(new URL(page.url()).searchParams.has('lane'), false);
     assert.ok((await lanes.count()) > 1, 'clearing focus brings back all lanes');
     await page.goto(`${base}/church-history/?lane=not-a-lane`);
@@ -343,6 +352,7 @@ async function checkContinuousPan(page, touch) {
     await page.getByRole('button', { name: 'Apply', exact: true }).click();
     if ((await filters.getAttribute('aria-expanded')) === 'true') await filters.click();
     await page.locator(`.gt-calendar-mount[data-level="${level}"] .gt-date`).first().waitFor();
+    await frame(page);
     const plot = page.locator('.gt-viewport');
     const { x, y } = await plot.evaluate((viewport) => {
       const box = viewport.getBoundingClientRect();
@@ -362,7 +372,7 @@ async function checkContinuousPan(page, touch) {
       const channel = new MessageChannel();
       let request;
       channel.port1.onmessage = () => {
-        const cards = surface.querySelectorAll(
+        const cards = viewport.querySelectorAll(
           ':is(.gt-labels, .gt-tile-labels) :is(.gt-node-label, .gt-group-label):not(.gt-hit)',
         );
         frames.push({
@@ -396,23 +406,23 @@ async function checkContinuousPan(page, touch) {
         return frames;
       };
     });
-    const mouseOrTouch = (type, offset = 0) =>
+    const sendTouch = (type, offset = 0) =>
       touch.send('Input.dispatchTouchEvent', {
         type,
         touchPoints: type === 'touchEnd' ? [] : [{ x, y: y + offset }],
       });
-    if (touch) await mouseOrTouch('touchStart');
+    if (touch) await sendTouch('touchStart');
     else {
       await page.mouse.move(x, y);
       await page.mouse.down();
     }
     for (let offset = 20; offset <= 600; offset += 20) {
-      if (touch) await mouseOrTouch('touchMove', offset);
+      if (touch) await sendTouch('touchMove', offset);
       else await page.mouse.move(x, y + offset);
       await page.evaluate(() => new Promise(requestAnimationFrame));
     }
     await frame(page);
-    if (touch) await mouseOrTouch('touchEnd');
+    if (touch) await sendTouch('touchEnd');
     else await page.mouse.up();
     await frame(page);
     await page.waitForFunction(() => !document.querySelector('.gt-surface.is-gliding'));
@@ -420,7 +430,8 @@ async function checkContinuousPan(page, touch) {
     const frames = await page.evaluate(() => window.endPanCapture());
     const moving = frames.filter((frame) => frame.moving);
     assert.ok(moving.length >= 15, `${level}: sampled only ${moving.length} moving frames`);
-    assert.ok(frames.every(({ drawn }) => drawn), `${level}: a captured frame contained no visible cards`);
+    const blank = frames.filter(({ drawn }) => !drawn);
+    assert.equal(blank.length, 0, `${level}: frames without cards: ${JSON.stringify(blank.slice(0, 5))}`);
     assert.ok(moving.every(({ start, label }) => Number.isFinite(start) && label.trim()), `${level}: missing range`);
     assert.ok(new Set(moving.map(({ label }) => label)).size > 1, `${level}: range froze while panning`);
     const settled = frames[frames.indexOf(moving.at(-1)) + 1];
