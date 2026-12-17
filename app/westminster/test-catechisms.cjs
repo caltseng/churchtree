@@ -66,6 +66,9 @@ async function run() {
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       const browse = page.locator('summary', { hasText: 'Browse question ranges' });
       const rangeLink = page.getByRole('link', { name: '1–10', exact: true });
+      // Chromium focuses the linked question once the new page's stylesheets load. Wait for it so
+      // that focus cannot move between a keyboard check focusing the summary and pressing Enter.
+      const questionFocused = () => page.locator(':target:focus').waitFor();
       assert.equal(await rangeLink.isVisible(), false);
       await browse.focus();
       await browse.press('Enter');
@@ -74,11 +77,13 @@ async function run() {
       await page.getByRole('link', { name: 'Questions 11–20 →' }).click();
       assert.equal(page.url(), base + '/' + route + '/11.html#q-11');
       assert.equal(await page.locator('section#reading article').count(), 10);
+      await questionFocused();
       await browse.press('Enter');
       await page.getByRole('link', { name: 'What duty God requires of man', exact: true }).click();
       const duty = route === 'wsc' ? 39 : 91;
       assert.equal(page.url(), base + '/' + route + '/' + start(duty) + '.html#q-' + duty);
       assert.equal(await page.locator('#duty + article').getAttribute('id'), 'q-' + duty);
+      await questionFocused();
       await quarantined('catechism-range-return', async () => {
         await browse.press('Enter');
         await rangeLink.click();
