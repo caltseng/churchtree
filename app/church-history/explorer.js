@@ -228,8 +228,26 @@
   }
   function showTimelineGroup(title, members) {
     beginDetails();
+    const era = window.churchClusterEra(d.presentation.eras, members);
+    let framing = '';
+    if (era?.title === title) {
+      const { markers, evidence } = window.ChurchDetailsHtml({ ...era, esc });
+      framing = `<p>Editorial era: ${esc(era.title)}${markers(era.citations.map(({ id }) => id))}</p><details><summary>Era evidence</summary>${evidence()}</details>`;
+    }
     $('details').innerHTML =
-      `<span class="badge">Historical group</span><h2>${esc(title)}</h2><p>A display group of ${members.length} recorded entries, not a separate denomination.</p><h3>Included entries</h3><div id="group-members"></div>`;
+      `<span class="badge">Historical group</span><h2>${esc(title)}</h2>${framing}<p>A display group of ${members.length} recorded entries, not a separate denomination.</p><h3>Included entries</h3><div id="group-members"></div>`;
+    if (framing) {
+      const evidence = $('details').querySelector('details');
+      $('details')
+        .querySelectorAll('p a.citation-marker')
+        .forEach((link) => {
+          link.addEventListener('click', (event) => {
+            event.preventDefault();
+            evidence.open = true;
+            evidence.querySelector(link.getAttribute('href')).focus();
+          });
+        });
+    }
     groupMemberButtons(members, showNode);
     $('details').scrollTop = 0;
   }

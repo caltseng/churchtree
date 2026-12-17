@@ -6,7 +6,7 @@ const vm = require('node:vm');
 
 const root = path.resolve(__dirname, '../..');
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8').replace(/^\uFEFF/, '');
-const { bodies, relationships, periods } = JSON.parse(read('history/denominations/presentation.json'));
+const { bodies, relationships, periods, eras } = JSON.parse(read('history/denominations/presentation.json'));
 const context = { window: {} };
 for (const file of ['.tmp/content/validation-data.js', 'app/church-history/graph-groups.js']) {
   vm.runInNewContext(read(file), context, { filename: file });
@@ -132,6 +132,49 @@ test('curated titles resolve to their exact members and periods use cited source
     assert.equal(end, node.end_year, `End year disagrees with source: ${label}`);
     assertSourced(node);
   }
+});
+
+test('cited eras partition the visible lanes by recorded start year', () => {
+  const published = { window: {} };
+  vm.runInNewContext(read('dist/data/data.js'), published);
+  const live = published.window.CHURCHTREE_DATA.presentation.eras;
+  const excluded = new Set(['church-of-jesus-christ-of-latter-day-saints', 'jehovahs-witnesses']);
+  const lanes = Map.groupBy(
+    [...nodes.values()].filter(({ id }) => !excluded.has(id)),
+    ({ tradition_family }) => tradition_family,
+  );
+  assert.deepEqual(new Set(eras.map(({ lane }) => lane)), new Set(lanes.keys()));
+  for (const [lane, records] of lanes) {
+    const partitions = eras.filter((era) => era.lane === lane);
+    const years = records.map(({ start_year }) => start_year);
+    assert.equal(partitions[0].start, Math.min(...years), lane);
+    assert.equal(partitions.at(-1).end, Math.max(...years), lane);
+    for (const [i, era] of partitions.entries()) {
+      const { title, start, end, members } = era;
+      assert.ok(text(title) && title.toLowerCase() !== lane.toLowerCase(), lane);
+      assert.ok(Number.isInteger(start) && Number.isInteger(end) && start <= end, title);
+      if (i) assert.equal(start, partitions[i - 1].end + 1, title);
+      const expected = records.filter(({ start_year }) => start <= start_year && start_year <= end);
+      assert.ok(expected.length, title);
+      assert.deepEqual([...members].sort(), expected.map(({ id }) => id).sort(), title);
+      assertSourced({ ...era, id: title });
+      const publishedEra = live[eras.indexOf(era)];
+      assert.deepEqual(
+        Array.from(publishedEra.citations, ({ id }) => id),
+        era.citations,
+      );
+      for (const id of era.citations) {
+        const { locator, source_id } = citations.get(id);
+        assert.ok(text(locator), id);
+        const publishedSource = publishedEra.sources.find(({ id }) => id === source_id);
+        assert.equal(publishedSource.url, sources.get(source_id).url, id);
+      }
+    }
+  }
+  const match = context.window.churchClusterEra;
+  assert.equal(match(eras, ['english-separatists', 'baptist-movement']).title, 'English Separatist beginnings');
+  assert.equal(match(eras, ['english-separatists', 'triennial-convention']), undefined);
+  assert.equal(match(eras, ['english-separatists', 'church-of-england']), undefined);
 });
 
 test('published events keep their recorded years, use everyday names and credit their sources', () => {

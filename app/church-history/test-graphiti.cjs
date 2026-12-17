@@ -211,7 +211,7 @@ async function assertNamedCalendar(host, touch) {
     'The first schism marker fits inside the calendar viewport',
   );
   // Which sets group at fit depends on font metrics, so check the naming contract rather than specific sets.
-  const curated = await host.evaluate(() => window.CHURCHTREE_GROUPS.map(({ name, members }) => ({ name, members })));
+  const curated = await host.evaluate(() => window.CHURCHTREE_DATA.presentation.eras);
   const groups = labels.locator('.gt-group-label');
   assert((await groups.count()) >= 2, 'The fitted calendar names its groups');
   for (const group of await groups.all()) {
@@ -242,9 +242,9 @@ async function assertNamedCalendar(host, touch) {
   const eraNames = await labels
     .getByRole('button', { name: /^Group: / })
     .evaluateAll((buttons) => buttons.map((button) => button.getAttribute('aria-label')));
-  const eraName = eraNames.find((name) => curated.some((group) => name.startsWith(`Group: ${group.name}.`)));
+  const eraName = eraNames.find((name) => curated.some(({ title }) => name.startsWith(`Group: ${title}.`)));
   assert(eraName, 'At least one fitted group uses a curated title');
-  const { name: title, members } = curated.find((group) => eraName.startsWith(`Group: ${group.name}.`));
+  const { title, members } = curated.find(({ title }) => eraName.startsWith(`Group: ${title}.`));
   const count = Number(eraName.match(/\b(\d+) entries\b/)[1]);
   const era = labels.getByRole('button', { name: eraName, exact: true }).first();
   await era.scrollIntoViewIfNeeded();
@@ -252,6 +252,10 @@ async function assertNamedCalendar(host, touch) {
     await era.tap();
     const dialog = host.page().getByRole('dialog', { name: 'Historical details' });
     await dialog.getByRole('heading', { name: title, exact: true }).waitFor();
+    const marker = dialog.getByRole('link', { name: /^Source 1: / });
+    const target = await marker.getAttribute('href');
+    await marker.tap();
+    await dialog.locator(`${target} a[href^="http"]`).waitFor();
     const included = await dialog
       .locator('#group-members button')
       .evaluateAll((buttons) => buttons.map((button) => button.dataset.id));
