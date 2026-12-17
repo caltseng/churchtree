@@ -54,6 +54,8 @@ export function renderGraphiti({
   motion,
   initialPresentation,
   onPresentationChange,
+  initialFocusedLane,
+  onLaneFocusChange,
   onRange,
   onNode,
   onEdge,
@@ -79,6 +81,8 @@ export function renderGraphiti({
   const model = result.value;
   const initialView = resetTimelineView(model, { start: 0, end: 1 }, orientation);
   if (period) initialView.domain = { start: fractionalDay(period[0]), end: fractionalDay(period[1]) };
+  if (model.lanes.includes(initialFocusedLane)) initialView.focusedLane = initialFocusedLane;
+  let focusedLane = initialView.focusedLane;
   const years = ({ start, end }) => [fractionalYear(start), fractionalYear(end)];
   let selected = null;
   let revealing = false;
@@ -121,12 +125,20 @@ export function renderGraphiti({
       initialView: view,
       initialPresentation: presentation,
       onPresentationChange,
+      onViewChange(view) {
+        if (focusedLane !== view.focusedLane) {
+          focusedLane = view.focusedLane;
+          onLaneFocusChange?.(focusedLane);
+        }
+        options.onViewChange(view);
+      },
     });
     // The host's orientation control is the reader's choice; keep narrow detail levels from reverting it.
     if (view.orientation === 'horizontal') mounted.setOrientation('horizontal');
     return mounted;
   }
   let browser = mountFlat(initialView);
+  onLaneFocusChange?.(browser.getView().focusedLane);
   let spatial = false;
   let unavailableView;
   const currentView = () => browser?.getView() ?? unavailableView;

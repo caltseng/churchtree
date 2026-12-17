@@ -56,6 +56,9 @@ Detail cards use compact symbols for ongoing and
 unknown end dates, with full date wording in accessible names and tooltips.
 `npm run test:graphiti-history` checks the real-data calendar with classic
 scrollbars at four desktop sizes and one phone size.
+Clicking a lane title isolates that tradition. The header's Share timeline
+control includes that focus in the `lane` query parameter; removing the focus
+chip or pressing Escape restores all lanes and clears the parameter.
 
 #### Graphiti motion
 

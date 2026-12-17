@@ -54,6 +54,21 @@
     const rollback2D = $('timeline-rollback-2d');
     const graphTools = document.querySelector('.graph-tools');
     const zoomControls = graphTools.querySelector('.zoom');
+    const share = $('timeline-share');
+    const shareDialog = $('timeline-share-dialog');
+    const shareURL = $('timeline-share-url');
+    function syncLaneURL(lane) {
+      const url = new URL(location.href);
+      if (url.searchParams.get('lane') === (lane ?? null)) return;
+      if (lane === undefined) url.searchParams.delete('lane');
+      else url.searchParams.set('lane', lane);
+      history.replaceState(history.state, '', url);
+    }
+    share.onclick = () => {
+      shareURL.value = location.href;
+      shareDialog.showModal();
+      shareURL.select();
+    };
     const catholicId = 'catholic-church';
     const schismMarkers = new Set([catholicId, 'eastern-orthodox-tradition']);
     const timelineLabel = (n) => (schismMarkers.has(n.id) ? `${n.name} (${n.start_year} schism)` : n.name);
@@ -161,6 +176,7 @@
       const failed = !lineage && Boolean(spatialError);
       const hideZoom = !lineage && (!timelineControl || Boolean(mount3D) || relationships || failed);
       if (hideZoom && graphTools.contains(document.activeElement)) graph.focus({ preventScroll: true });
+      share.hidden = lineage || hideZoom;
       zoomControls.hidden = hideZoom;
       if (!lineage && !mount3D && !failed) placeCalendarTools();
       const spatialStatus = $('timeline-spatial-status');
@@ -344,6 +360,8 @@
           },
           motion: timelineMotion,
           initialPresentation: presentation,
+          initialFocusedLane: new URL(location.href).searchParams.get('lane'),
+          onLaneFocusChange: syncLaneURL,
           onPresentationChange(next) {
             presentation = next;
             const url = new URL(location.href);

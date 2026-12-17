@@ -240,7 +240,11 @@ async function checkSelection(page, mobile, viewport) {
 }
 
 async function check(browser, base, viewport, mobile) {
-  const page = await browser.newPage({ viewport, hasTouch: mobile, deviceScaleFactor: 1.5 });
+  const page = await browser.newPage({
+    viewport,
+    hasTouch: mobile,
+    deviceScaleFactor: viewport.width === 1227 ? 1.5 : 1,
+  });
   try {
     await page.addInitScript(() => {
       const tasks = [];
@@ -258,6 +262,7 @@ async function check(browser, base, viewport, mobile) {
     assert.equal(await page.locator('.gt-axis').count(), 1, `${viewport.width}: one calendar axis`);
     assert.equal(await page.locator('.gt-surface > svg').count(), 1);
     assert.equal(await page.locator('.gt-panel').count(), 0);
+    assert.equal(await page.locator('.gt-lane-picker').count(), 0);
     if (process.env.CALENDAR_SCREENSHOTS)
       await page.screenshot({ path: path.join(process.env.CALENDAR_SCREENSHOTS, `${viewport.width}.png`) });
     const click = await zoom(page, 'click');
@@ -278,8 +283,151 @@ async function check(browser, base, viewport, mobile) {
     await page.locator('.gt-axis .gt-date').first().waitFor();
     await frame(page);
     await checkSelection(page, mobile, viewport);
+    if ([1440, 1227, 390].includes(viewport.width)) await checkContinuousPan(page, touch);
   } finally {
     await page.close();
+  }
+}
+
+async function checkLaneShare(browser, base) {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  try {
+    await page.goto(`${base}/church-history/`);
+    const baptist = page.getByRole('button', { name: 'Show only Baptist', exact: true });
+    const chip = page.getByRole('button', { name: 'Show all lanes', exact: true });
+    await baptist.waitFor();
+    const position = (await chartGeometry(page)).position;
+    const lists = page.getByRole('dialog', { name: 'Key and lists' });
+    await page.locator('.gt-lists-toggle').click();
+    await lists.waitFor();
+    assert.deepEqual((await chartGeometry(page)).position, position);
+    await page.keyboard.press('Escape');
+    await lists.waitFor({ state: 'hidden' });
+    assert.deepEqual((await chartGeometry(page)).position, position);
+    await baptist.click();
+    await chip.waitFor();
+    const lanes = page.locator('#graph .gt-lane-title');
+    assert.deepEqual(await lanes.allTextContents(), ['Baptist']);
+    await page.getByRole('button', { name: 'Share timeline' }).click();
+    const link = await page.getByRole('textbox', { name: 'Timeline link' }).inputValue();
+    assert.equal(new URL(link).searchParams.get('lane'), 'Baptist');
+    await page.getByRole('button', { name: 'Done' }).click();
+    await page.goto(link);
+    await chip.waitFor();
+    assert.deepEqual(await lanes.allTextContents(), ['Baptist']);
+    await chip.focus();
+    await page.keyboard.press('Escape');
+    await chip.waitFor({ state: 'hidden' });
+    assert.equal(new URL(page.url()).searchParams.has('lane'), false);
+    assert.ok((await lanes.count()) > 1, 'clearing focus brings back all lanes');
+    await page.goto(`${base}/church-history/?lane=not-a-lane`);
+    await baptist.waitFor();
+    assert.equal(new URL(page.url()).searchParams.has('lane'), false);
+  } finally {
+    await page.close();
+  }
+}
+
+async function checkContinuousPan(page, touch) {
+  for (const [level, from, to] of [
+    ['overview', 1925, 2015],
+    ['decades', 1951, 1989],
+    ['years', 1964, 1976],
+  ]) {
+    const filters = page.getByRole('button', { name: 'Filters', exact: true });
+    await filters.click();
+    const start = page.getByRole('spinbutton', { name: 'Timeline start year' });
+    if (!(await start.isVisible())) await page.getByRole('button', { name: 'Date range', exact: true }).click();
+    await start.fill(String(from));
+    await page.getByRole('spinbutton', { name: 'Timeline end year' }).fill(String(to));
+    await page.getByRole('button', { name: 'Apply', exact: true }).click();
+    if ((await filters.getAttribute('aria-expanded')) === 'true') await filters.click();
+    await page.locator(`.gt-calendar-mount[data-level="${level}"] .gt-date`).first().waitFor();
+    const plot = page.locator('.gt-viewport');
+    const { x, y } = await plot.evaluate((viewport) => {
+      const box = viewport.getBoundingClientRect();
+      for (let y = box.top + 60; y + 600 < box.bottom; y += 6)
+        for (let x = box.left + 20; x < box.right - 20; x += 6) {
+          const hit = document.elementFromPoint(x, y);
+          if (hit?.closest('.gt-surface') && !hit.closest('button, a')) return { x, y };
+        }
+      throw new Error('No background hit point for a 600px drag');
+    });
+    await page.evaluate(() => {
+      const viewport = document.querySelector('.gt-viewport');
+      const range = document.querySelector('.gt-range');
+      const surface = viewport.querySelector('.gt-surface');
+      const box = viewport.getBoundingClientRect();
+      const frames = [];
+      const channel = new MessageChannel();
+      let request;
+      channel.port1.onmessage = () => {
+        const cards = surface.querySelectorAll(
+          ':is(.gt-labels, .gt-tile-labels) :is(.gt-node-label, .gt-group-label):not(.gt-hit)',
+        );
+        frames.push({
+          time: performance.now(),
+          moving: surface.matches('.is-panning, .is-gliding'),
+          start: Number(range.dataset.gtStart),
+          label: range.textContent,
+          drawn: Array.from(cards).some((card) => {
+            const rect = card.getBoundingClientRect();
+            return (
+              rect.bottom > box.top &&
+              rect.top < box.bottom &&
+              rect.right > box.left &&
+              rect.left < box.right &&
+              getComputedStyle(card).visibility === 'visible' &&
+              Number(getComputedStyle(card).opacity) > 0 &&
+              getComputedStyle(card.closest('.gt-tile') || card).contentVisibility !== 'hidden'
+            );
+          }),
+        });
+      };
+      const sample = () => {
+        channel.port2.postMessage(null);
+        request = requestAnimationFrame(sample);
+      };
+      request = requestAnimationFrame(sample);
+      window.endPanCapture = () => {
+        cancelAnimationFrame(request);
+        channel.port1.close();
+        channel.port2.close();
+        return frames;
+      };
+    });
+    const mouseOrTouch = (type, offset = 0) =>
+      touch.send('Input.dispatchTouchEvent', {
+        type,
+        touchPoints: type === 'touchEnd' ? [] : [{ x, y: y + offset }],
+      });
+    if (touch) await mouseOrTouch('touchStart');
+    else {
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+    }
+    for (let offset = 20; offset <= 600; offset += 20) {
+      if (touch) await mouseOrTouch('touchMove', offset);
+      else await page.mouse.move(x, y + offset);
+      await page.evaluate(() => new Promise(requestAnimationFrame));
+    }
+    await frame(page);
+    if (touch) await mouseOrTouch('touchEnd');
+    else await page.mouse.up();
+    await frame(page);
+    await page.waitForFunction(() => !document.querySelector('.gt-surface.is-gliding'));
+    await frame(page);
+    const frames = await page.evaluate(() => window.endPanCapture());
+    const moving = frames.filter((frame) => frame.moving);
+    assert.ok(moving.length >= 15, `${level}: sampled only ${moving.length} moving frames`);
+    assert.ok(frames.every(({ drawn }) => drawn), `${level}: a captured frame contained no visible cards`);
+    assert.ok(moving.every(({ start, label }) => Number.isFinite(start) && label.trim()), `${level}: missing range`);
+    assert.ok(new Set(moving.map(({ label }) => label)).size > 1, `${level}: range froze while panning`);
+    const settled = frames[frames.indexOf(moving.at(-1)) + 1];
+    assert.ok(settled && settled.time - moving.at(-1).time <= 100, `${level}: layout did not settle on time`);
+    const task = await page.evaluate(([start, end]) => window.longestTask(start, end), [moving[0].time, settled.time]);
+    assert.equal(task, 0, `${level}: long task during pan`);
+    console.log({ level, distance: 600, frames: frames.length, moving: moving.length, task });
   }
 }
 
@@ -293,6 +441,7 @@ async function run({ browser, base }) {
     [1227, 870],
   ])
     await check(browser, base, { width, height }, width < 1100);
+  await checkLaneShare(browser, base);
 }
 
 async function main() {

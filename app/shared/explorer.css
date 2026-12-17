@@ -372,8 +372,12 @@ aside p,aside li {
 
 /* Mobile controls and reading sheet are isolated from the desktop workspace. */
 .mobile-only { display: none; }
-#mobile-details, #timeline-evidence { border: 1px solid var(--ct-border-control); border-radius: 14px; padding: 0; color: var(--ct-text); background: var(--ct-surface); }
-#mobile-details::backdrop, #timeline-evidence::backdrop { background: var(--ct-backdrop); }
+#mobile-details, #timeline-evidence, #timeline-share-dialog { border: 1px solid var(--ct-border-control); border-radius: 14px; padding: 0; color: var(--ct-text); background: var(--ct-surface); }
+#mobile-details::backdrop, #timeline-evidence::backdrop, #timeline-share-dialog::backdrop { background: var(--ct-backdrop); }
+#timeline-share-dialog form { display: grid; gap: 12px; padding: 16px; width: min(440px, calc(100vw - 32px)); }
+#timeline-share-dialog label { display: grid; gap: 6px; }
+#timeline-share-dialog input { min-width: 0; }
+#timeline-share-dialog button { justify-self: end; }
 #timeline-evidence { width: min(560px,calc(100vw - 16px)); max-height: 88dvh; }
 #timeline-evidence-body { padding: 12px 16px; overflow-wrap: anywhere; }
 #mobile-details[open] { display: flex; flex-direction: column; width: min(560px,calc(100vw - 16px)); height: min(88dvh,900px); max-height: calc(100dvh - 16px); }
