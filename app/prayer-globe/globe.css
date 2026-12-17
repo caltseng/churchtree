@@ -73,7 +73,7 @@ button svg { fill: currentColor; display: block; }
 .profile-header .eyebrow { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ct-text-muted); margin: 1rem 0 0; }
 .profile-header h2 { font: normal 1.8rem/1.15 Georgia, serif; margin: .2rem 0 .3rem; }
 .profile-links, .profile-dates { margin: .1rem 0; font-size: .9rem; color: var(--ct-text-secondary); }
-.review-state[data-state="due"] { color: var(--ct-error); }
+.review-due { color: var(--ct-error); }
 .profile-section h3 { font-size: 1.05rem; margin: 1.2rem 0 .4rem; padding-top: .6rem; border-top: 1px solid var(--ct-border); }
 .population { font-weight: 600; margin: .2rem 0; }
 .briefing-item { margin: .8rem 0; }
