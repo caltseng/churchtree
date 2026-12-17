@@ -144,14 +144,23 @@ test('retries the same early request after branch protection allows the exact-he
   );
   assert.deepEqual(state.calls.dispatches, [
     { owner: 'owner', repo: 'repo', workflow_id: 'site.yml', ref: 'main' },
-    { owner: 'owner', repo: 'repo', workflow_id: 'browser-quarantine.yml', ref: 'main', inputs: { revision: mergedSha } },
+    {
+      owner: 'owner',
+      repo: 'repo',
+      workflow_id: 'browser-quarantine.yml',
+      ref: 'main',
+      inputs: { revision: mergedSha },
+    },
   ]);
 });
 
 test('dispatches Site first and reports an advisory dispatch failure without blocking deployment', async () => {
   const state = fixture({ failedDispatch: 'browser-quarantine.yml' });
   await state.execute();
-  assert.deepEqual(state.calls.dispatches.map(({ workflow_id }) => workflow_id), ['site.yml', 'browser-quarantine.yml']);
+  assert.deepEqual(
+    state.calls.dispatches.map(({ workflow_id }) => workflow_id),
+    ['site.yml', 'browser-quarantine.yml'],
+  );
   assert.equal(state.warnings.length, 1);
   assert.match(state.warnings[0], /advisory quarantine could not be dispatched.*Dispatch unavailable/);
 });
