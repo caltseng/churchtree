@@ -354,7 +354,7 @@ async function assertPhoneOverviewKey(page, url) {
   await toggle.press('Enter');
   assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
   assert(await key.isVisible());
-  await lists.getByRole('button', { name: 'Close key and lists' }).press('Enter');
+  await page.keyboard.press('Escape');
   assert(await key.isHidden());
   assert(await toggle.evaluate((el) => el === document.activeElement));
 }

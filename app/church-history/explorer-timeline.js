@@ -64,6 +64,10 @@
     );
     const evidenceDialog = $('timeline-evidence');
     graph.addEventListener('click', (click) => {
+      if (click.detail === 0 && click.target.closest('.gt-playback-toggle[aria-pressed="true"]')) {
+        graph.querySelector('.gt-playback:not([hidden]) .gt-playback-pause')?.focus({ preventScroll: true });
+        return;
+      }
       const link = click.target.closest('.graphiti-citations a');
       const href = link?.getAttribute('href');
       const event = eventSources.get(href);
@@ -394,6 +398,9 @@
     return {
       get control() {
         return timelineControl;
+      },
+      closeLists() {
+        graph.querySelector('.gt-lists-toggle[aria-expanded="true"]')?.click();
       },
       reset,
       render: renderTimeline,

@@ -71,10 +71,12 @@ button controls. Graphiti reduces `full` motion when the operating system
 requests reduced motion. Other Graphiti charts use Graphiti's defaults.
 
 **Play history** starts playback and opens Graphiti's compact controls over the
-plot without resizing it, including in short windows. The date label follows the
-timeline data's precision. Turning on reduced motion pauses active playback.
-Glide commits a dragged or swiped domain once its release momentum settles, so
-browser checks wait for that commit rather than reading the domain at release.
+plot without resizing it, including in short windows. Keyboard activation moves
+focus into those controls. The date label follows the timeline data's precision,
+and turning on reduced motion pauses active playback. Opening site search or
+Filters closes the chart's Key and lists panel. During drag and release glide,
+Graphiti keeps neighbouring spans drawn and updates the range label. Browser
+checks wait for the domain to commit after the release momentum settles.
 
 U.S. affiliation pies use Graphiti in both classification lenses
 (`app/us-denominations/graphiti-pie.mjs`). National denominators, rounded

@@ -333,6 +333,7 @@ async function assertResponsiveLayout(browser, url) {
     await play.waitFor();
     const playBox = await play.boundingBox();
     assert(playBox.width >= 32 && playBox.height >= 32, 'Playback is reachable even in short layouts');
+    assert(playBox.y + playBox.height <= frame.y, 'Play sits in the header above the plot');
     assert(await playback.isHidden(), 'The strip starts closed');
     if (width === 844) await play.press('Enter');
     else await play.click();
@@ -340,6 +341,7 @@ async function assertResponsiveLayout(browser, url) {
     assert.equal(await play.getAttribute('data-gt-state'), 'playing');
     const panel = await playback.boundingBox();
     assert(panel && panel.x >= frame.x && panel.x + panel.width <= frame.x + frame.width + 1);
+    assert(panel.height <= 40, `The playback strip stays compact (${panel.height}px)`);
     assert(panel.y >= frame.y && panel.y + panel.height <= frame.y + frame.height + 1, 'Playback overlays the plot');
     assert.deepEqual(
       await timeline.locator('.gt-frame').boundingBox(),
@@ -349,6 +351,20 @@ async function assertResponsiveLayout(browser, url) {
     const date = playback.getByRole('slider', { name: 'Playback date' });
     assert.match(await date.getAttribute('aria-valuetext'), /^\d{1,4}$/, 'Year-only data omits month and day');
     if (width === 844) {
+      assert(
+        await playback
+          .getByRole('button', { name: 'Pause', exact: true })
+          .evaluate((el) => el === document.activeElement),
+      );
+      await page.keyboard.press('Tab');
+      assert(
+        await playback
+          .getByRole('button', { name: 'Stop', exact: true })
+          .evaluate((el) => el === document.activeElement),
+      );
+      await page.keyboard.press('Tab');
+      assert(await playback.getByRole('combobox', { name: 'Speed' }).evaluate((el) => el === document.activeElement));
+      assert.equal(await play.getAttribute('data-gt-state'), 'playing', 'Tabbing to Speed does not pause playback');
       for (let tick = 0; tick < 2; tick++) {
         await page.waitForFunction(
           (previous) => document.querySelector('.gt-playback-date').textContent !== previous,
@@ -365,6 +381,29 @@ async function assertResponsiveLayout(browser, url) {
     await playback.getByRole('button', { name: 'Stop', exact: true }).click();
     assert(await playback.isHidden(), 'Stop closes the playback overlay');
     assert(await play.evaluate((button) => button === document.activeElement), 'Stop restores toolbar focus');
+    if (width === 844) {
+      const full = await view(page);
+      await page.getByRole('button', { name: 'Zoom in', exact: true }).tap();
+      await timelineIdle(page);
+      assert(!near(await view(page), full), 'Zoom makes a reset observable');
+      await page.getByRole('button', { name: 'Key and lists', exact: true }).tap();
+      const lists = page.getByRole('dialog', { name: 'Key and lists' });
+      await lists.waitFor();
+      const filters = page.getByRole('button', { name: 'Filters', exact: true });
+      await filters.tap();
+      assert(await lists.isHidden(), 'Opening Filters dismisses the chart popover');
+      assert(
+        await page.locator('#timeline-renderer').evaluate((select) => {
+          const { left, top, width, height } = select.getBoundingClientRect();
+          return select === document.elementFromPoint(left + width / 2, top + height / 2);
+        }),
+        'The renderer selector is reachable by touch',
+      );
+      await page.getByRole('button', { name: 'Reset', exact: true }).tap();
+      await timelineIdle(page);
+      assert(near(await view(page), full), 'Reset works after opening Filters over the chart');
+      await filters.tap();
+    }
     await assertCalendarToolbar(page);
     assert.equal(await relationships.getAttribute('title'), 'Explore relationships');
     assert.equal(await relationships.textContent(), '', 'The switch is icon only');
