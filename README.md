@@ -120,9 +120,9 @@ Research plans and incomplete study notes are not published scholarly commentary
 
 ## Design prototypes
 
-The selected Pink site and the existing missions profile are published as
-unlisted standalone sites; see [publication scope and source provenance](static/standalone/README.md).
-They are not part of Main Branch's discovery navigation or search.
+The selected Pink site is published as an unlisted standalone site; see
+[publication scope and source provenance](static/standalone/README.md).
+It is not part of Main Branch's discovery navigation or search.
 
 The standalone Pink Foundation concepts live on the
 [`codex/pink-foundation-prototype`](https://github.com/caltseng/churchtree/tree/codex/pink-foundation-prototype/prototypes/pink-foundation)
