@@ -65,6 +65,7 @@
 .page-header :is(.page-bar button, .page-toolbar :is(button, .toolbar-link)):disabled { opacity: .55; }
 .page-header :is(.page-bar, .page-toolbar) :focus-visible { outline: 2px solid var(--ct-focus); outline-offset: 2px; }
 .page-header .page-bar .site-menu-trigger { display: grid; place-items: center; flex: 0 0 32px; width: 32px; padding: 0; }
+.page-header .page-bar button.icon-button,
 .page-header .icon-button { display: inline-grid; place-items: center; width: 32px; padding: 0; }
 .page-header :is(.page-bar, .page-toolbar) svg { width: 18px; height: 18px; }
 .page-toolbar summary { cursor: pointer; list-style: none; }
