@@ -144,12 +144,15 @@ disclosure.
 Each batch has a fixed `researchedOn` date and each profile a `reviewedOn` date.
 Rebuilding never changes them. In the browser, a `current` item is labelled recent
 only while it is within 90 days of the viewer's date, then it becomes dated
-background. Profiles more than 180 days past review are marked "review due".
+background. Profiles more than 180 days past review are due for refresh; this is
+for maintainers and is not shown on the page.
 
 A Christian-only refresh uses optional `christianResearch.researchedOn` and a
-short `note` on each affected profile. Its date appears inside the Christian
-section and covers church context and prayer priorities, not unchanged census
-measures, shared news or the whole profile. Source `accessedOn` records retrieval;
+short internal `note` on each affected profile. It covers church context and
+prayer priorities, not unchanged census measures, shared news or the whole
+profile. The page shows only one "Last updated" date: the later of `reviewedOn`
+and `christianResearch.researchedOn`. Research and review dates and notes stay in
+the data. Source `accessedOn` records retrieval;
 `published` and reference periods retain their actual dates. Optional source
 `reuse` records `termsUrl` and the factual-summary/permission `basis` in the
 linked supporting notes.

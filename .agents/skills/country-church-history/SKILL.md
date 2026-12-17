@@ -129,7 +129,9 @@ episode or document need not become a denomination node.
   breadth C. Do not silently downgrade gaps to "not applicable."
 - State who reviewed, when, exactly what was read and remaining limitations.
   Writer self-review is not independent scholarly review. Do not claim approval
-  merely because mechanical checks pass.
+  merely because mechanical checks pass. Keep these review records in the packet:
+  public copy shows at most one plain "Last updated <date>", with no research,
+  audit or review stamps, method notes or review-status disclaimers.
 - Explain reuse of the existing denomination timeline's model, layouts, search,
   profiles, provenance and accessible controls, while identifying incompatible
   units, discontinuities, uncertain dates, multiple geographies and non-lineage

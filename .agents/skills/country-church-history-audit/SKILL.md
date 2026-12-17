@@ -85,6 +85,8 @@ finding's before/after disposition. Reconcile stale statements in the packet,
 especially claims about an absent public timeline or now-researched topics.
 State remaining source imbalance and whose review actually occurred. Writer
 self-review and mechanical checks are not independent scholarly approval.
+Flag research, retrieval, audit or review stamps, extra dates, method notes and
+review-status disclaimers in public timeline copy; allow one plain "Last updated <date>".
 
 ## Deliverable and completion gate
 
