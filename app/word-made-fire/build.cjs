@@ -94,7 +94,10 @@ ${request ? '<p class="fire-note">' + esc(request.inspiration) + '. ' + esc(requ
 </div></details>
 </div>
 <div class="song-caption">
+<div class="song-heading">
 <h3><a href="${esc(url)}">${esc(song.title)}<span class="song-source" aria-hidden="true"> &nearr;</span><span class="sr-only"> on Suno</span></a></h3>
+<button hidden type="button" class="share-song icon-button" aria-label="Share: ${esc(song.title)}" title="Share song"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M7 10H5v10h14V10h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
 <p>${reference}</p>
 <div class="song-caption-footer">
 <p class="song-genre fire-note">${style}</p>
@@ -103,6 +106,7 @@ ${request ? '<p class="fire-note">' + esc(request.inspiration) + '. ' + esc(requ
           videos.find((video) => video.songId === song.id),
         )}<button hidden type="button" class="open-player icon-button" data-audio-url="${esc(audio)}" data-audio-version="${recording.sha256}" data-song-id="${song.id}" data-title="${esc(song.title)}" aria-controls="global-player" aria-label="Play: ${esc(song.title)}" title="Play"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4v16l14-8z" fill="currentColor"/></svg></button></div>
 </div>
+<div class="share-feedback fire-note" role="status"></div>
 </div>
 </li>`;
       })

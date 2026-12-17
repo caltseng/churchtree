@@ -33,6 +33,87 @@ const playing = (page) =>
     return !audio.paused && audio.currentTime > 0.1;
   });
 
+async function sharing(browser, base) {
+  const song = data.songs.at(-2);
+  const canonical = `https://main-branch.com/word-made-fire/?song=${song.id}`;
+  const route = base + '/word-made-fire/';
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+    reducedMotion: 'reduce',
+  });
+  try {
+    const page = await context.newPage();
+    await page.route('https://storage.googleapis.com/**', (route) =>
+      route.fulfill({ contentType: 'audio/wav', body: fixture }),
+    );
+    await page.addInitScript(() => {
+      Math.random = () => 0;
+      const play = HTMLMediaElement.prototype.play;
+      HTMLMediaElement.prototype.play = function () {
+        if (!navigator.userActivation.isActive)
+          return Promise.reject(new DOMException('Autoplay blocked for this test', 'NotAllowedError'));
+        return play.call(this);
+      };
+    });
+    await page.goto(route + '?campaign=not-shared');
+    const cards = page.locator('.song-card');
+    assert.deepEqual(
+      await page
+        .locator('.share-song:visible')
+        .evaluateAll((buttons) => buttons.map((button) => button.getAttribute('aria-label'))),
+      data.songs.map(({ title }) => `Share: ${title}`),
+    );
+    await page.evaluate(() => {
+      Object.defineProperty(navigator, 'share', {
+        configurable: true,
+        value: async (data) => {
+          window.shared = data;
+        },
+      });
+      Object.defineProperty(navigator, 'clipboard', {
+        value: {
+          writeText: async (url) => {
+            window.copied = url;
+          },
+        },
+      });
+    });
+    const card = cards.nth(-2);
+    const share = card.getByRole('button', { name: `Share: ${song.title}`, exact: true });
+    const hitArea = await share.boundingBox();
+    assert(hitArea.width >= 44 && hitArea.height >= 44);
+    await share.focus();
+    await page.keyboard.press('Enter');
+    assert.deepEqual(await page.evaluate(() => window.shared), { title: song.title, url: canonical });
+    assert.equal(await page.evaluate(() => window.copied), undefined);
+    await page.evaluate(() => Object.defineProperty(navigator, 'share', { value: undefined }));
+    await share.tap();
+    await card.getByRole('status').getByText('Link copied.', { exact: true }).waitFor();
+    assert.equal(await page.evaluate(() => window.copied), canonical);
+
+    await page.goto(base + new URL(canonical).pathname + new URL(canonical).search);
+    await page.getByText('Press Play to listen.', { exact: true }).waitFor();
+    assert.equal(await page.locator('#player-title').textContent(), song.title);
+    assert.equal(await page.locator('audio').getAttribute('src'), audioUrl(song));
+    assert.equal(await card.locator('[aria-current="true"]').count(), 1);
+    const bounds = await card.boundingBox();
+    const playerBounds = await page.locator('#global-player').boundingBox();
+    assert(bounds.y >= 0 && bounds.y + bounds.height <= playerBounds.y, 'Linked song is in view above the player');
+    await page.locator('#player-play').tap();
+    await playing(page);
+
+    for (const invalid of ['not-a-song', '00000000-0000-4000-8000-000000000000']) {
+      await page.goto(route + '?song=' + invalid);
+      assert.equal(await page.locator('#player-title').textContent(), data.songs[0].title);
+      assert(await page.locator('audio').evaluate((element) => element.paused));
+      assert.equal(await page.evaluate(() => scrollY), 0);
+    }
+  } finally {
+    await context.close();
+  }
+}
+
 async function freshStarts(browser, base, realMedia = false) {
   const cases = [
     ['mouse', '#player-play'],
@@ -360,6 +441,7 @@ module.exports = async function testFire() {
   await browserTest(
     root,
     async ({ browser, base }) => {
+      await sharing(browser, base);
       await freshStarts(browser, base);
       await journey(browser, base);
       await visibility(browser, base + '/word-made-fire/', fixture);

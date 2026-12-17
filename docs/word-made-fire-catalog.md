@@ -38,6 +38,10 @@ dependencies; an available video is not proof of a published Reel.
    playback URLs from each UUID; do not add audio bytes, credentials, iframe
    markup or arbitrary playback URLs.
 
+Song shares use `https://main-branch.com/word-made-fire/?song=<recording UUID>`.
+Keep the UUID for metadata corrections so existing links still cue the same
+recording. If autoplay is blocked, the shared player leaves the song ready to play.
+
 ## Artwork
 
 Use the recording's actual public metadata, not a nearby playlist row. Save the
