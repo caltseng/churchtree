@@ -2,7 +2,7 @@
 
 Main Branch is a growing collection of explorations in Christian living and
 learning through history, foundational texts, music and data. The project began
-as ChurchTree; GitHub Pages serves the public site at **main-branch.com**. The Go
+as ChurchTree; GitHub Pages serves the public site at [main-branch.com](https://main-branch.com/). The Go
 service on Cloud Run serves the versioned content API, not site pages or assets.
 No database or login is required.
 
@@ -40,6 +40,12 @@ For page-by-page entry points, country registration, and adding records, see the
 | Westminster Shorter Catechism | `/wsc/` | Complete 107 questions and answers, question links and edition sources |
 | Westminster Larger Catechism | `/wlc/` | Complete 196 questions and answers, question links and edition sources |
 
+### [Home](https://main-branch.com/): rabbit trails
+
+![The Prayer globe card opens in place on hover, then closes and moves when dragged by its top edge.](docs/readme-demos/home-rabbit-trails.gif)
+
+*Preview a rabbit-trail card, then drag it to rearrange the board.*
+
 The home card **The global church** opens the country chooser. Existing country
 links and fragments remain country-specific.
 
@@ -57,6 +63,32 @@ responsive checks include 44 × 44 CSS pixel touch targets, an 11px text floor,
 and no Google Fonts requests at 360px. Geometry checks wait for the active CSS
 transitions to settle, including replacements; the opening check still measures
 the transitions that finish. The suite also runs in `npm test` and the deployment workflow.
+
+### [Prayer Globe](https://main-branch.com/prayer-globe/): country briefings
+
+![The globe rotates and zooms in before the Nigeria link opens a country briefing beside the map.](docs/readme-demos/prayer-globe-briefing.gif)
+
+*Zoom in and select Nigeria from All places to read its briefing.*
+
+### [Church History](https://main-branch.com/church-history/): timeline playback
+
+![Play history advances a date marker down the vertical timeline and reveals branches as it passes.](docs/readme-demos/church-history-playback.gif)
+
+*Play the calendar at 4× speed to see when branches appear.*
+
+The history explorer opens on the vertical timeline. Choose Compact lineage for
+the connected major-branches overview, or toggle Vertical / Horizontal. Nearby
+entries form named groups; splits and mergers use distinct lanes. Profiles open
+in a mobile reading sheet or a resizable desktop panel. The Catholic Church's
+1054 timeline marker is not a claim that its history began then.
+
+### [Church in China](https://main-branch.com/china-history/): reading chapters
+
+![Later chapter advances the era navigator from the Tang-era Xi'an stele through the next two chapters, changing the selected episode beside it.](docs/readme-demos/china-history-chapters.gif)
+
+*Use Later chapter and Earlier chapter to explore the sourced chronology.*
+
+### Other site details
 
 The **Word Made Fire** home card opens a standalone-feeling black-and-orange
 subsite with its own fixed theme. Song links and the Listen and About fragments
@@ -78,12 +110,6 @@ selected or their section enters the viewport.
 The reader hosts the historical 1647 English text in Schaff's 1919 edition, with
 specified exclusions and spelling conventions; see the [source/licensing memo](research/westminster/content-sources.md).
 Research plans and incomplete study notes are not published scholarly commentary.
-
-The history explorer opens on the vertical timeline. Choose Compact lineage for
-the connected major-branches overview, or toggle Vertical / Horizontal. Nearby
-entries form named groups; splits and mergers use distinct lanes. Profiles open
-in a mobile reading sheet or a resizable desktop panel. The Catholic Church's
-1054 timeline marker is not a claim that its history began then.
 
 ## Design prototypes
 
@@ -148,6 +174,9 @@ $env:PLAYWRIGHT_CHANNEL = 'chromium'
 $env:CHURCHTREE_TEST_ROOT = 'dist'
 npm run ci
 ```
+
+The README GIFs are [recorded from the public site](docs/readme-demos/README.md)
+and live outside the Pages build.
 
 Run `npm run format` after editing JavaScript (`.js`, `.cjs`, or `.mjs`).
 `npm run format:check` runs Prettier without writing files and is required by CI.
