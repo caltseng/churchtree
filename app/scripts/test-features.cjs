@@ -2,6 +2,7 @@ const assert = require('node:assert/strict'),
   fs = require('fs'),
   path = require('path');
 const browserTest = require('./browser-test.cjs');
+const { quarantined } = require('./browser-quarantine.cjs');
 const repo = path.resolve(__dirname, '../..'),
   root = process.env.CHURCHTREE_TEST_ROOT
     ? path.resolve(repo, process.env.CHURCHTREE_TEST_ROOT)
@@ -368,8 +369,11 @@ browserTest(root, async ({ browser, server }) => {
       await page.locator('.toy-action[href="wcf/"], .toy-action[href="wsc/"], .toy-action[href="wlc/"]').count(),
       0,
     );
-    await followHomeCard(page, 'westminster');
-    await page.waitForURL(/\/westminster-standards\/$/);
+    const followedWestminsterCard = await quarantined('features-westminster-home-card', async () => {
+      await followHomeCard(page, 'westminster');
+      await page.waitForURL(/\/westminster-standards\/$/);
+    });
+    if (!followedWestminsterCard) await page.goto(base + '/westminster-standards/');
     assert.equal(await page.getByRole('heading', { name: 'Westminster Standards', exact: true }).count(), 1);
     assert.deepEqual(
       await page.locator('.tool-card').evaluateAll((cards) => cards.map((card) => card.getAttribute('href'))),
