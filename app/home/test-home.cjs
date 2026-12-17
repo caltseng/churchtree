@@ -296,9 +296,22 @@ browserTest(root, async ({ browser, base }) => {
         .locator('.art *')
         .evaluateAll((elements) => elements.every((el) => getComputedStyle(el).animationName === 'none')),
     );
+    const focusedTrigger = cards.locator('button.toy-trigger').first();
+    await focusedTrigger.focus();
+    assert.equal(await focusedTrigger.getAttribute('aria-expanded'), 'true');
     await page.setViewportSize({ width: size.height, height: size.width });
     await settleLayout(page);
-    await cards.locator('button.toy-trigger').first().press('Enter');
+    assert(await focusedTrigger.evaluate((el) => el === document.activeElement));
+    assert.equal(
+      await focusedTrigger.getAttribute('aria-expanded'),
+      'true',
+      'Resize relayout keeps the focused card open',
+    );
+    assert.equal(
+      await page.locator('.toy.is-expanded .toy-details').evaluate((el) => el.inert),
+      false,
+      'Resize relayout keeps the focused card actionable',
+    );
     assert(await boundsFit(), 'Resize relayout keeps inline details inside board');
     await page.setViewportSize(size);
     await page.getByRole('button', { name: /A little tidier/ }).click();
