@@ -35,8 +35,9 @@ When a selected body has structural relationships in scope, its story lists
 dated connections to ancestors, descendants and contributors. Open a
 relationship for its original evidence and endpoints without losing the
 calendar window. **Explore relationships** and **Graphiti 3D**
-are opt-in; **Compact lineage** is an alternative chronology, not proportional
-time. Renderer failures show a retry instead of switching automatically. If 3D is
+are opt-in. **Trace ancestry** drills the same proportional calendar down to a
+body's ancestors; a toolbar chip returns to the previous view and
+`?ancestry=<id>` restores the drill-down. Renderer failures show a retry instead of switching automatically. If 3D is
 unavailable, readers can explicitly choose **Use Graphiti 2D**. See the
 [renderer contract](../architecture/README.md#graphiti-rendering).
 

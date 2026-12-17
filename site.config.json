@@ -58,10 +58,6 @@
       "destination": "shared/graph-groups.js"
     },
     {
-      "source": "app/church-history/lineage.js",
-      "destination": "shared/lineage.js"
-    },
-    {
       "source": "app/shared/search-normalize.js",
       "destination": "shared/search-normalize.js"
     },

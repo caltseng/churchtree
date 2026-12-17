@@ -72,8 +72,8 @@ checks CORS and schema 2, and stops reading if the raw gzip GET body exceeds
 
 Exceptions: Word Made Fire MP3/MP4 objects and their bucket-hosted media
 derivatives remain direct Google Cloud Storage requests, preserving byte-range
-streaming and independent media versioning. The existing external D3 and
-Babylon.js runtimes, off-site citations, and Suno and standalone third-party
+streaming and independent media versioning. The existing external
+Babylon.js runtime, off-site citations, and Suno and standalone third-party
 destinations also stay on their original hosts. These are not Pages-served
 site text or assets. Moving media to Go or self-hosting external runtimes would
 require an explicit owner decision on egress, caching, updates and licensing.

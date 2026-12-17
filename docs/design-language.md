@@ -47,7 +47,7 @@ default and verify that the new chart is at least as clear as the previous versi
 >
 > The previous graph was easier to understand.
 
-The site shell and Compact lineage SVG use the shared `--ct-*` roles. The Graphiti
+The site shell uses the shared `--ct-*` roles. The Graphiti
 calendar adapter maps Parchment and Slate to Graphiti's light palette and Ink to
 dark; this is a light/dark mapping, not a separate Graphiti palette for each site
 theme. Calendar zoom transitions preserve time anchors. Make each motion configurable
@@ -145,8 +145,8 @@ with these tokens and add only layout or color; they do not restate base button 
 Keep controls in the single toolbar row. In Church History, group date navigation
 and zoom with the one date range, clear of the plot and scrollbars. At narrow
 widths, compact or disclose secondary controls instead of wrapping dates below
-the presentation switch. Keep lineage zoom in the toolbar too; 3D keeps native
-camera zoom.
+the presentation switch. The Trace ancestry clear chip sits in the same toolbar;
+3D keeps native camera zoom.
 
 Country histories default to the calendar timeline and use **Era navigator /
 Timeline / Text** and the orientation toggle in the shared L2 row. Scope, evidence limits and usage notes

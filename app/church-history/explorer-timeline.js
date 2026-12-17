@@ -161,7 +161,7 @@
     let rendererRequest = 0;
     // Load the timeline renderer alongside setup so search, details and filters respond immediately.
     const rendererReady = window.loadTimelineRenderer().catch((error) => {
-      timelineStatus.hidden = getView().layout === 'lineage';
+      timelineStatus.hidden = false;
       window.showGraphitiError(
         timelineStatus,
         'The timeline could not load. Search and details remain available.',
@@ -177,26 +177,23 @@
     }
     function syncTimelineMode() {
       const { layout, scope, compact } = getView();
-      const lineage = layout === 'lineage';
-      const relationships = !lineage && !mount3D && timelineControl?.presentation?.() === 'relationships';
-      const failed = !lineage && Boolean(spatialError);
-      const hideZoom = !lineage && (!timelineControl || Boolean(mount3D) || relationships || failed);
+      const relationships = !mount3D && timelineControl?.presentation?.() === 'relationships';
+      const failed = Boolean(spatialError);
+      const hideZoom = !timelineControl || Boolean(mount3D) || relationships || failed;
       if (hideZoom && graphTools.contains(document.activeElement)) graph.focus({ preventScroll: true });
-      share.hidden = lineage || hideZoom;
+      share.hidden = hideZoom;
       placeTimeNavigation();
       zoomControls.hidden = hideZoom;
-      if (!lineage && !mount3D && !failed) placeCalendarTools();
+      if (!mount3D && !failed) placeCalendarTools();
       const spatialStatus = $('timeline-spatial-status');
-      $('timeline-renderers').hidden = lineage;
       graph.hidden = failed;
-      $('orientation').hidden = lineage || Boolean(mount3D) || relationships || failed;
+      $('orientation').hidden = Boolean(mount3D) || relationships || failed;
       rendererSelect.disabled = !renderer;
       rendererSelect.value = loading3D || mount3D || spatialError ? spatialMode : '';
-      spatialStatus.hidden = lineage || !spatialNote;
+      spatialStatus.hidden = !spatialNote;
       const note = $('timeline-spatial-note');
       if (note.textContent !== (spatialNote || '')) note.textContent = spatialNote || '';
       rollback2D.href = rendererURL('');
-      if (lineage) return;
       timeNavigation.hidden = !timelineControl || relationships || failed;
       $('period').hidden = !timelineControl || relationships || failed;
       $('mobile-range-toggle').hidden = !timelineControl || relationships || failed;
@@ -410,12 +407,12 @@
       graph.replaceChildren();
       timelineControl = null;
       timeNavigation.hidden = true;
-      timelineStatus.hidden = getView().layout === 'lineage' || !timelineStatus.hasChildNodes();
+      timelineStatus.hidden = !timelineStatus.hasChildNodes();
       window.CHURCHTREE_TIMELINE = null;
     }
     async function initialize() {
       renderer = await rendererReady;
-      if (getView().layout !== 'lineage') onReady();
+      onReady();
       if (renderer && initialMode === spatialMode) chooseRenderer(initialMode, false);
       new MutationObserver(() => timelineControl?.refreshTheme?.()).observe(document.documentElement, {
         attributes: true,

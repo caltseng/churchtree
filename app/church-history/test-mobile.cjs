@@ -524,7 +524,7 @@ async function assertNarrowScrollbarLayout(browser, base) {
       const brand = document.querySelector('.explorer-header .page-name');
       const search = document.querySelector('#mobile-search-toggle');
       const buttons = document.querySelectorAll(
-        '.explorer-actions button, .explorer-header .site-menu-trigger, .calendar-toolbar .graph-tools button',
+        '.explorer-actions button, .explorer-header .site-menu-trigger, .calendar-toolbar .graph-tools button:not([hidden])',
       );
       return {
         graphGutter: graph.offsetWidth - graph.clientWidth,
@@ -641,7 +641,6 @@ async function testMobile({ browser, server, base }) {
     page.on('pageerror', (e) => errors.push(e.message));
     await page.goto(`http://127.0.0.1:${server.address().port}/church-history/`);
     await page.locator('#graph .graphiti-timeline[data-orientation="vertical"]').waitFor();
-    assert.equal(await page.locator('#layout').inputValue(), 'timeline');
     assert.equal(await page.locator('#branch').inputValue(), '');
     assert.equal(await page.locator('#orientation-vertical').getAttribute('aria-pressed'), 'true');
     assert(
