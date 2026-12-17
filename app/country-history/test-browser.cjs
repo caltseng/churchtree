@@ -261,6 +261,9 @@ browserTest(root, async ({ browser, base }) => {
           await page.waitForURL('**/global-church/');
           await page.locator(`.tool-card[data-id="${country.id}"]`).focus();
           await page.keyboard.press('Enter');
+          // Let the card's navigation finish so a later goto is not interrupted by it.
+          await page.waitForURL(url);
+          await page.waitForLoadState();
         } else await page.goto(url);
         if (country.readingChapters) {
           if (viewport.width === 390) await checkReading(page, url, data, viewport, reading);
