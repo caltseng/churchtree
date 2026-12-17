@@ -79,6 +79,7 @@ browserTest(root, async ({ browser, base }) => {
   );
   await verify(page, proof);
   await page.goto(`${base}/church-history/`);
+  await page.getByRole('button', { name: 'Key and lists', exact: true }).waitFor();
   await openCatalogue(page);
   await timelineNode(page, 'episcopal-church').click();
   await verify(page, page.locator('#details li').filter({ hasText: 'First General Convention' }).first());
