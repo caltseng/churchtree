@@ -15,7 +15,7 @@ const labels = {
   'textual-revision': 'Textual revision',
   'subscription-procedure': 'Subscription procedure',
 };
-const { escReader: esc } = require('../shared/html-escape.js');
+const { escReader: esc, citationMarker } = require('../shared/html-escape.js');
 const safeURL = (url) => /^https:\/\/|^#(?:section|chapter|study|note)-[\w-]+$/.test(url);
 const allIDs = new Set();
 assert.equal(notes.schemaVersion, 1);
@@ -53,15 +53,30 @@ for (const [id, s] of Object.entries(sources)) {
     assert(s[field], `Missing ${field} on ${id}`);
   assert(/^https:\/\//.test(s.url));
 }
-const citations = (refs) =>
-  `<ul class="note-citations">${refs.map((r) => `<li><a href="${esc(r.url || sources[r.sourceId].url)}">${esc(sources[r.sourceId].title)} · ${esc(r.locator)}${r.url?.startsWith('#') ? '' : ' ↗'}</a><span>${esc(r.supports)}</span></li>`).join('')}</ul>`;
+function citations(refs, prefix) {
+  const groups = Map.groupBy(refs, (ref) => ref.sourceId);
+  const numbers = Object.keys(sources);
+  const entries = [...groups].map(([id, citations]) => {
+    const source = sources[id];
+    const number = numbers.indexOf(id) + 1;
+    const target = `${prefix}-source-${id}`;
+    return {
+      marker: citationMarker(number, target, source.institution),
+      entry: `<li id="${esc(target)}" tabindex="-1"><strong>[${number}]</strong> <a href="${esc(source.url)}">${esc(source.title)}</a> · ${esc(source.institution)} · ${esc(source.date)}<ul>${citations.map((r) => `<li><a href="${esc(r.url || source.url)}">${esc(r.locator)}</a><span>${esc(r.supports)}</span></li>`).join('')}</ul></li>`,
+    };
+  });
+  return {
+    markers: '&nbsp;' + entries.map((entry) => entry.marker).join(''),
+    list: `<ul class="note-citations">${entries.map((entry) => entry.entry).join('')}</ul>`,
+  };
+}
 function renderChapter(number) {
   const c = notes.chapters[number - 1];
   const entries = c.entries
-    .map(
-      (e) =>
-        `<section class="study-note" id="${esc(e.id)}" aria-labelledby="${esc(e.id)}-title" tabindex="-1"><div class="note-label">${esc(labels[e.kind])}<a href="#${esc(e.id)}" aria-label="Permanent link: ${esc(e.title)}">#</a></div><h4 id="${esc(e.id)}-title">${esc(e.title)}</h4><p class="note-sections">On ${e.sections.map((s) => `<a href="#section-${number}-${s}" data-study-return>${number}.${s}</a>`).join(', ')}</p><p class="note-body">${esc(e.body)}</p>${citations(e.citations)}</section>`,
-    )
+    .map((e) => {
+      const evidence = citations(e.citations, e.id);
+      return `<section class="study-note" id="${esc(e.id)}" aria-labelledby="${esc(e.id)}-title" tabindex="-1"><div class="note-label">${esc(labels[e.kind])}<a href="#${esc(e.id)}" aria-label="Permanent link: ${esc(e.title)}">#</a></div><h4 id="${esc(e.id)}-title">${esc(e.title)}</h4><p class="note-sections">On ${e.sections.map((s) => `<a href="#section-${number}-${s}" data-study-return>${number}.${s}</a>`).join(', ')}</p><p class="note-body">${esc(e.body)}${evidence.markers}</p>${evidence.list}</section>`;
+    })
     .join('');
   const reading = c.furtherReading
     .map((id) => {
@@ -72,7 +87,8 @@ function renderChapter(number) {
   return `<details class="study" id="study-${number}"><summary><span class="study-summary-title">Go deeper <span aria-hidden="true">↗</span></span><span class="study-summary-meta">Context, differences &amp; editions · ${c.entries.length} notes</span></summary><div class="study-body"><header class="study-heading"><p class="eyebrow">EDITORIAL STUDY NOTES · CHAPTER ${number}</p><h3>A closer reading</h3><p>${esc(c.orientation)}</p><div class="study-tools"><a href="#section-${number}-1" data-study-return>Return to the confession ↓</a><a href="#study-${number}" aria-label="Permanent link to chapter ${number} study notes">Link to these notes</a><a class="study-disclaimer" href="#study-method">About all study notes</a></div></header>${entries}${pca.render(number, citations)}<details class="study-reading"><summary>Sources &amp; further reading <span>${c.furtherReading.length}</span></summary><ul>${reading}</ul></details><div class="study-bottom"><a href="#section-${number}-1" data-study-return>Return to the confession ↓</a></div></div></details>`;
 }
 function renderPolicy() {
-  return `<details class="study-method" id="study-method"><summary>About the study notes &amp; research limits</summary><div><p>${esc(notes.editorialPolicy)}</p><h3>${esc(notes.subscriptionScope.title)}</h3><p>${esc(notes.subscriptionScope.body)}</p>${citations(notes.subscriptionScope.citations)}${pca.renderMethod(citations)}<h3>Research limits</h3><ul>${notes.researchLimits.map((s) => `<li>${esc(s)}</li>`).join('')}</ul><p>Each note links the historical passage and its supporting documents. “Reading the text” is an editorial explanation of the confession; other labels distinguish historical context, comparison, revision and subscription procedure.</p><p><a href="study-notes.json">Study data (JSON) ↓</a> · <a href="study-sources.json">Source registry (JSON) ↓</a></p><p>Last updated ${esc(notes.lastReviewed)}. All modern commentary is paraphrased; no publisher’s study guide is reproduced.</p></div></details>`;
+  const evidence = citations(notes.subscriptionScope.citations, 'subscription');
+  return `<details class="study-method" id="study-method"><summary>About the study notes &amp; research limits</summary><div><p>${esc(notes.editorialPolicy)}</p><h3>${esc(notes.subscriptionScope.title)}</h3><p>${esc(notes.subscriptionScope.body)}${evidence.markers}</p>${evidence.list}${pca.renderMethod(citations)}<h3>Research limits</h3><ul>${notes.researchLimits.map((s) => `<li>${esc(s)}</li>`).join('')}</ul><p>Each note links the historical passage and its supporting documents. “Reading the text” is an editorial explanation of the confession; other labels distinguish historical context, comparison, revision and subscription procedure.</p><p><a href="study-notes.json">Study data (JSON) ↓</a> · <a href="study-sources.json">Source registry (JSON) ↓</a></p><p>Last updated ${esc(notes.lastReviewed)}. All modern commentary is paraphrased; no publisher’s study guide is reproduced.</p></div></details>`;
 }
 module.exports = { renderChapter, renderPolicy, notes, sources };
 if (require.main === module)

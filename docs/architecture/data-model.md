@@ -37,7 +37,7 @@ record is not proof of complete history.
 
 The [presentation layer](../../history/denominations/presentation.json) supplies
 editorial display copy to the Church History calendar without changing
-historical records. It follows the [Graphiti timeline design contract](https://github.com/caltseng/graphiti/blob/2938758f5fe86de4d412fa2a7eb8919f45e1534e/docs/architecture/timeline-levels.md).
+historical records. It follows the [Graphiti timeline design contract](https://github.com/caltseng/graphiti/blob/ec41eaaf5bf39c59558ab2000bc5fd45985ce910/docs/architecture/timeline-levels.md).
 The site build publishes it with the compact graph. Original records and
 citations still come from the matching content service when opened.
 
@@ -45,12 +45,13 @@ Three layers are distinct. The structured editorial records (`events.json`,
 `sources.json`, `citations.json`) stay structured: each event lists citation
 IDs, each citation names a `source_id`, and each source has separate `title`
 and `url` fields. The build derives presentation rows from them; for events
-it [keeps every cited source](../../app/scripts/build-site.cjs#L64-L101) both as
-one `source` string, `Title (URL); Title (URL)`, and as `sources` records
-`{ title, url }`, publishing `{ id, label, year, source, sources, nodeIds }`.
+It [keeps every cited source](../../app/scripts/build-site.cjs#L64-L109) as
+`sources` records `{ id, title, url, publisher, published, kind }` and each
+claim-level reference as `citations` `{ id, source_id, locator, accessed, note }`,
+publishing `{ id, label, year, sources, citations, nodeIds }`.
 The [Church History timeline controller](../../app/church-history/explorer-timeline.js) maps each row to Graphiti's
-[`TimelineEvent`](https://github.com/caltseng/graphiti/blob/2938758f5fe86de4d412fa2a7eb8919f45e1534e/src/timeline-presentation.ts#L36)
-`{ id, label, placement, source, sourceLink }` at the pinned revision. The table names
+[`TimelineEvent`](https://github.com/caltseng/graphiti/blob/ec41eaaf5bf39c59558ab2000bc5fd45985ce910/src/timeline-presentation.ts#L37)
+`{ id, label, placement, citations }` at the pinned revision. The table names
 that Graphiti contract; it is not a field list for the editorial records. Church History and
 Country History use the [shared Graphiti adapter](../../app/shared/graphiti-timeline.mjs) to map dates to placements.
 
@@ -61,7 +62,7 @@ Country History use the [shared Graphiti adapter](../../app/shared/graphiti-time
 | Curated group `{ title, members }` | Map each existing [curated cluster](../../app/church-history/graph-groups.js)'s `name` to `title` and reuse its member IDs exactly. These editorial groupings do not imply shared ancestry or create new bodies. |
 | Headline relationship `{ name }` | Optional `relationships[edge.id].name` selects an overview landmark from the cited relationship. When several edges represent one union, only one is named at overview; the detailed view should still show every original participant. |
 | Context period `{ label, start, end }` | The period's `sourceNodeId` identifies the cited node whose start and end years bound it. These are editorial selections of recorded spans, not dates for broader movements; omit spans with an unknown endpoint. |
-| Event `{ id, label, placement, source, sourceLink }` | The build publishes every curated [`events.json`](../../history/denominations/sets/methodist-us/events.json) record with its original year. `eventLabels[event.id]` replaces an insider-initial name with everyday names; otherwise the record's `name` is used. `source` credits each cited source's title and URL, and `sources` keeps them as `{ title, url }` records. Graphiti shows the full `source` credit in event details alongside one native link (`sourceLink`) to the first cited source. Related edges' endpoints and `related_node_ids` scope an event to a filtered view; events without either appear only when no tradition or ancestry filter is active. |
+| Event `{ id, label, placement, citations }` | The build publishes every curated [`events.json`](../../history/denominations/sets/methodist-us/events.json) record with its original year. `eventLabels[event.id]` replaces an insider-initial name with everyday names; otherwise the record's `name` is used. `sources` keeps every cited source with its publisher, title, date and URL. Each becomes one `citations` entry `{ name, marker, href }`, so Graphiti ends the event's date line with `[1][2]` markers named by the source; a marker opens the numbered evidence entry. Related edges' endpoints and `related_node_ids` scope an event to a filtered view; events without either appear only when no tradition or ancestry filter is active. |
 
 Do not interpret the year suffix of an edge ID as a date. Separatist dissent,
 Scandinavian Lutheran influence, and the later Pentecostal influence on the
@@ -89,17 +90,14 @@ Before this change, the pinned Graphiti runtime printed an event's `source` as
 plain text in its details (`Source: …`), so citation URLs could not be focused
 or activated; see the
 [independent post-merge finding](https://github.com/caltseng/churchtree/pull/267#issuecomment-7755404936).
-ChurchTree's pinned Graphiti runtime includes
-[#65](https://github.com/caltseng/graphiti/pull/65). The explorer passes each
-event's first cited source as `sourceLink { label, href }`: a native link named by the
-source title, opened by normal browser navigation. `test-history-presentation.cjs`
-checks that all curated events publish structured sources with an HTTP(S) first
-source. `test-graphiti.cjs` checks the link destinations, keyboard reach and
-activation, and that closing details restores focus to the event.
-
-With [Graphiti #80](https://github.com/caltseng/graphiti/pull/80), details also
-show the full supplied credit text, including on narrow screens. Only the first
-source is actionable; additional source titles and URLs are visible text.
+With [Graphiti #111](https://github.com/caltseng/graphiti/pull/111), the explorer
+passes every cited source as an inline `[n]` marker at the end of the event's date
+line, with no `Source:` label. Each marker is named `Source n: Publisher` and opens
+a dialog focused on the numbered entry with the publisher, title, date, locator and
+link. `test-history-presentation.cjs` checks that all curated events publish their
+sources in order. `test-graphiti.cjs` checks marker order, accessible names, visible
+focus, keyboard activation, complete evidence, and that closing details restores
+focus to the event.
 
 This note is not an accessibility certification. The finding also records that
 #267's pre-merge independent approval covered an earlier candidate, not the

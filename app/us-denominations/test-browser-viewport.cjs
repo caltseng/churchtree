@@ -37,8 +37,8 @@ function viewportHelpers(page, content, size) {
     const summary = detail.locator('summary');
     assert.match(await summary.textContent(), name);
     assert.equal(await detail.getAttribute('open'), null, 'Secondary provenance starts collapsed');
-    assert(await content.locator('.source-line a').first().isVisible(), 'Direct source stays visible');
-    assert.match(await content.locator('.source-line').textContent(), /©.*Pew Research Center/);
+    assert(await content.locator('.citation-marker').first().isVisible(), 'Inline source stays visible');
+    assert.match(await content.locator('.credit:visible').textContent(), /©.*Pew Research Center/);
     await summary.focus();
     await page.keyboard.press('Shift+Tab');
     await page.keyboard.press('Tab');
@@ -132,7 +132,7 @@ async function checkPieLayouts({ page, content, base, size, heading }) {
   await content.locator('.gp-slice').first().waitFor();
   assert.equal(await content.locator('.chart-viewport').count(), 0, 'Pie replaces the pan/zoom bar chart');
   assert.match(await content.locator('.gp-coverage').textContent(), /Published denominator: 100% of U.S. adults/);
-  assert(await content.locator('.source-line a').first().isVisible(), 'Root keeps a visible direct source link');
+  assert(await content.locator('.citation-marker').first().isVisible(), 'Root keeps a visible inline source link');
   assert.equal(await content.locator('.info-detail').getAttribute('open'), null, 'Secondary notes start behind Info');
   assert.equal(await content.locator('.estimate-list details').count(), 0, 'No disclosures inside the estimate list');
   assert(
@@ -305,7 +305,7 @@ async function checkWideLayoutSummary({ page, content, base, size, openInfo }) {
       `/us-denominations/?view=demographics&dimension=${qualifiedPopulation.dimension}&population=${qualifiedPopulation.id}`,
   );
   assert((await content.textContent()).includes(qualifiedPopulation.denominatorLabel));
-  assert(await content.locator('.source-line a').first().isVisible());
+  assert(await content.locator('.citation-marker').first().isVisible());
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   // Toolbar fields are compact (32px) on desktop and 44px tall on touch screens.
   for (const id of ['demographic-dimension', 'demographic-population'])
@@ -329,8 +329,8 @@ async function checkDrillDown({ page, content, base, size, heading, fits, open, 
   await heading(data.records[numericLeafId].label);
   assert.match(await content.textContent(), /No finer breakdown is published/);
   assert.equal(await content.locator('.graphiti-pie').count(), 0, 'Leaf draws no finer pie');
-  assert(await content.locator('.source-line a').first().isVisible(), 'Leaf keeps a visible direct source link');
-  assert.match(await content.locator('.source-line').textContent(), /©.*Pew Research Center/);
+  assert(await content.locator('.citation-marker').first().isVisible(), 'Leaf keeps a visible inline source link');
+  assert.match(await content.locator('.credit:visible').textContent(), /©.*Pew Research Center/);
   assert((await content.locator('.info-body').isVisible()) === false, 'Leaf notes start collapsed behind Info');
   await content.locator('.info-detail summary').focus();
   await page.keyboard.press('Enter');

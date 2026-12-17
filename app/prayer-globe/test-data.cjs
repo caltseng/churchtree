@@ -305,7 +305,7 @@ test('rendered release briefings keep prayer content in the prayer-only layer', 
     const article = html.match(new RegExp(`<article class="profile" id="${country.id}"[\\s\\S]*?</article>`))[0];
     assert(article.includes(`href="#${country.cityId}"`), country.id + ' links to its city');
     assert.match(article, /class="profile-research"/, country.id + ' has bottom research details');
-    assert.match(article, /class="source-note-link"/, country.id + ' links claims to source details');
+    assert.match(article, /class="citation-marker source-note-link"/, country.id + ' links claims to source details');
     assert.match(article, /Source claim locators/, country.id + ' retains source-to-claim locators');
     assert.doesNotMatch(article, /class="locator"/, country.id + ' does not interrupt claims with full locators');
     const city = html.match(new RegExp(`<article class="profile" id="${country.cityId}"[\\s\\S]*?</article>`))[0];
@@ -324,7 +324,7 @@ test('rendered release briefings keep prayer content in the prayer-only layer', 
       for (const [index, item] of items.entries()) {
         const focus = focusItems[index];
         assert(
-          focus.startsWith(`${esc(item.prayerFocus)}<p class="cite">`),
+          focus.startsWith(`${esc(item.prayerFocus)} <a class="focus-context"`),
           item.id + ' puts the request before context and reference links',
         );
         assert(
@@ -339,16 +339,17 @@ test('rendered release briefings keep prayer content in the prayer-only layer', 
       }
       const entries = Array.from(profile.matchAll(/<a id="(source_detail_[^"]+)" href="([^"]+)">([^<]+)<\/a>/g));
       const markers = Array.from(
-        profile.matchAll(/<a class="source-note-link" href="#([^"]+)" aria-labelledby="\1">\[(\d+)\]<\/a>/g),
+        profile.matchAll(
+          /<a class="citation-marker source-note-link" href="#([^"]+)" aria-label="Source (\d+): ([^"]+)">\[\2\]<\/a>/g,
+        ),
       );
-      const citationCount = [...profile.matchAll(/<p class="cite">([\s\S]*?)<\/p>/g)].reduce(
-        (count, [, citation]) => count + (citation.match(/<a class="source-note-link"/g) || []).length,
-        0,
-      );
+      const citationCount = [...profile.matchAll(/class="citation-marker source-note-link"/g)].length;
+      assert.doesNotMatch(profile, />\s*Sources?:\s*<|class="cite"/);
       assert.equal(markers.length, citationCount, id + ' labels every citation with its exact fragment target');
-      for (const [, target, number] of markers) {
+      for (const [, target, number, name] of markers) {
         const source = sources.get(target.slice(`source_detail_${id}_`.length));
         assert(source, target + ' names a known source');
+        assert.equal(name, esc(source.publisher));
         const isPew = /^(?:www\.)?pewresearch\.org$/.test(new URL(source.url).hostname);
         const entry = entries[Number(number) - 1];
         assert.deepEqual(entry?.slice(1), [target, esc(source.url), esc(isPew ? source.url : source.title)]);

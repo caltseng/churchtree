@@ -78,7 +78,7 @@ async function assertResponsivePies(browser, base) {
           ),
           'The source key matches Graphiti slice colors',
         );
-        assert(await page.locator('#interactive-view .source-line a').count());
+        assert(await page.locator('#interactive-view .citation-marker').count());
         assert(
           await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
           'Affiliation pie fits viewport',

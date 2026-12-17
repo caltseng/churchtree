@@ -1,7 +1,7 @@
 const fs = require('fs'),
   path = require('path');
 const dates = require('../shared/historical-dates.js');
-const { esc } = require('../shared/html-escape.js');
+const { esc, citationMarker } = require('../shared/html-escape.js');
 const shell = require('../scripts/page-shell.cjs');
 const { graphitiDirectory } = require('../scripts/build-graphiti.cjs');
 const { loadCountry } = require('./validate.cjs');
@@ -77,23 +77,26 @@ module.exports = function buildCountryHistory(
       belief: 'Belief, not affiliation',
     };
     function snapshot(o) {
+      const sourceIds = [...new Set(o.citations.map((c) => c.source_id))];
+      const sourceId = (id) => `size-${o.id}-source-${id}`;
+      const markers = sourceIds
+        .map((id, i) => citationMarker(i + 1, sourceId(id), evidence.sources[id].publisher))
+        .join('');
       return `<article id="size-${esc(o.id)}" class="size-snapshot" tabindex="-1">
 <p class="record-meta">Reference: ${esc(o.reference)} / ${esc(o.tradition)} / ${esc(measureLabels[o.measure])}</p>
-<h3>${esc(o.magnitude)}</h3><p>${esc(o.population)}</p><p>${esc(o.age)}</p>
+<h3>${esc(o.magnitude)}&nbsp;${markers}</h3><p>${esc(o.population)}</p><p>${esc(o.age)}</p>
 <p class="critical-note">${esc(o.uncertainty.note)}</p>
-<p class="source-credit">${esc(o.attribution)}. ${[...new Set(o.citations.map((c) => c.source_id))]
-        .map((id) => {
-          const s = evidence.sources[id];
-          return `<a href="${esc(s.url)}">${esc(s.publisher)}</a> (${esc(s.published)})`;
-        })
-        .join('; ')}.</p>
+<p class="source-credit">${esc(o.attribution)}.</p>
 <details><summary>Geography, method and confidence</summary>
 <dl><dt>Geography</dt><dd>${esc(o.geography)}</dd><dt>Method</dt><dd>${esc(o.method)}</dd>
 <dt>Uncertainty</dt><dd>${esc(o.uncertainty.type.replace(/-/g, ' '))}</dd><dt>Confidence</dt><dd>${esc(o.confidence)}</dd></dl>
-<ul class="sources">${o.citations
-        .map((c) => {
-          const s = evidence.sources[c.source_id];
-          return `<li><a href="${esc(s.url)}">${esc(s.title)}</a><span>Published: ${esc(s.published)}</span><p>${esc(c.locator)}</p><p>${esc(s.context)}</p></li>`;
+<ul class="sources">${sourceIds
+        .map((id, i) => {
+          const s = evidence.sources[id];
+          return `<li id="${esc(sourceId(id))}" tabindex="-1"><strong>[${i + 1}]</strong> <a href="${esc(s.url)}">${esc(s.title)}</a><span>${esc(s.publisher)}; ${esc(s.published)}</span>${o.citations
+            .filter((c) => c.source_id === id)
+            .map((c) => `<p>${esc(c.locator)}</p>`)
+            .join('')}<p>${esc(s.context)}</p></li>`;
         })
         .join(
           '',
@@ -136,37 +139,52 @@ ${chapters
     (a, b) =>
       (dates.bounds(a.date)?.start ?? Infinity) - (dates.bounds(b.date)?.start ?? Infinity) || a.id.localeCompare(b.id),
   );
-  function evidence(ids) {
-    return [...new Set(ids)]
-      .map((id) => {
-        const c = data.citations.find((c) => c.id === id),
-          s = data.sources.find((s) => s.id === c.source_id);
-        return `<li><a href="${esc(s.url)}">${esc(s.title)}</a> <span>${esc(s.publisher)}; ${esc(s.published)}</span><p>${esc(c.locator)}</p><details><summary>Source context</summary><p>${esc(s.perspective)} Accessed ${esc(c.accessed)}.</p></details></li>`;
+  const sources = new Map(data.sources.map((s, i) => [s.id, { ...s, number: i + 1 }]));
+  const citations = new Map(data.citations.map((c) => [c.id, c]));
+  function sourceGroups(ids) {
+    const groups = new Map();
+    for (const id of new Set(ids)) {
+      const c = citations.get(id);
+      if (!groups.has(c.source_id)) groups.set(c.source_id, []);
+      groups.get(c.source_id).push(c);
+    }
+    return groups;
+  }
+  const targetId = (prefix, id) => `${prefix}-source-${id}`;
+  function markers(ids, prefix) {
+    return (
+      '&nbsp;' +
+      [...sourceGroups(ids).keys()]
+        .map((id) => {
+          const s = sources.get(id);
+          return citationMarker(s.number, targetId(prefix, id), s.publisher);
+        })
+        .join('')
+    );
+  }
+  function evidence(ids, prefix) {
+    return [...sourceGroups(ids)]
+      .map(([id, refs]) => {
+        const s = sources.get(id);
+        return `<li id="${esc(targetId(prefix, id))}" tabindex="-1"><strong>[${s.number}]</strong> <a href="${esc(s.url)}">${esc(s.title)}</a> <span>${esc(s.publisher)}; ${esc(s.published)}</span>${refs.map((c) => `<p>${esc(c.locator)}</p><details><summary>Source context</summary><p>${esc(s.perspective)} Accessed ${esc(c.accessed)}.</p></details>`).join('')}</li>`;
       })
       .join('');
   }
   function article(event) {
     const relations = data.relations.filter((r) => [r.from_id, r.to_id].includes(event.id));
     return `<article id="${event.id}" data-record="${event.id}" data-lane="${event.lane_id}" tabindex="-1">
-<p class="record-meta">${esc(lane.get(event.lane_id))} / ${esc(event.review)} / ${esc(dates.label(event.date))}</p>
+<p class="record-meta">${esc(lane.get(event.lane_id))} / ${esc(event.review)} / ${esc(dates.label(event.date))}${markers(event.claim_citations.date, event.id)}</p>
 <h3><a href="#${event.id}">${esc(event.title)}</a></h3>
-<p>${esc(event.summary)}</p><p class="critical-note">${esc(event.caveat)}</p>
+<p>${esc(event.summary)}${markers(event.claim_citations.summary, event.id)}</p><p class="critical-note">${esc(event.caveat)}</p>
 <details class="record-evidence"><summary>Date basis and sources</summary><p>${esc(event.date.basis)}${event.testimony ? '. Testimony: ' + esc(event.testimony) + '.' : ''}</p>
-<ul class="sources">${evidence(Object.values(event.claim_citations).flat())}</ul></details>
+<ul class="sources">${evidence(Object.values(event.claim_citations).flat(), event.id)}</ul></details>
 ${relations
   .map((r) => {
     const target = r.from_id === event.id ? r.to_id : r.from_id;
-    return `<div class="record-relation"><p><strong>${esc(r.type)} (not lineage):</strong> ${esc(r.summary)} <a href="#${target}">${esc(data.events.find((e) => e.id === target).title)}</a></p><details><summary>Relationship evidence</summary><ul class="sources">${evidence(r.claim_citations.summary)}</ul></details></div>`;
+    const prefix = `${event.id}-${r.id}`;
+    return `<div class="record-relation"><p><strong>${esc(r.type)} (not lineage):</strong> ${esc(r.summary)} <a href="#${target}">${esc(data.events.find((e) => e.id === target).title)}</a>${markers(r.claim_citations.summary, prefix)}</p><details><summary>Relationship evidence</summary><ul class="sources">${evidence(r.claim_citations.summary, prefix)}</ul></details></div>`;
   })
-  .join('')}
-<p class="source-credit">Source: ${[
-      ...new Set(event.claim_citations.summary.map((id) => data.citations.find((c) => c.id === id).source_id)),
-    ]
-      .map((id) => {
-        const s = data.sources.find((s) => s.id === id);
-        return `<a href="${esc(s.url)}">${esc(s.publisher)}</a>`;
-      })
-      .join('; ')}.</p></article>`;
+  .join('')}</article>`;
   }
   const values = {
     head: shell.head({

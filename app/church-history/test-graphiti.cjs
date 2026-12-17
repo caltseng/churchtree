@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const fs = require('node:fs');
 const browserTest = require('../scripts/browser-test.cjs');
-const { assertCalendarToolbar, timelineIdle } = require('../scripts/browser-state.cjs');
+const { assertCalendarToolbar, openTimelineLists, timelineIdle } = require('../scripts/browser-state.cjs');
 const { graphitiAsset } = browserTest;
 
 const root = path.resolve(__dirname, '../../dist');
@@ -18,22 +18,18 @@ const catalogueActions = (page) =>
     .locator('.gt-catalogue button[data-gt-action]')
     .evaluateAll((buttons) => buttons.map((button) => button.dataset.gtAction).sort());
 
-async function assertEventCitation(page, control, { id, source, sources: [primary, ...additional] }) {
+async function assertEventCitation(page, control, { id, sources, citations }) {
   await control.press('Enter');
   const detail = page.locator('.gt-event-details');
-  const link = detail.getByRole('link', { name: primary.title, exact: true });
-  await link.waitFor();
-  assert.equal(await link.getAttribute('href'), primary.url, `${id}: recorded primary URL`);
-  assert.equal(await detail.getByRole('link').count(), 1, `${id}: one actionable source`);
-  if (additional.length) {
-    const credit = detail.locator('p').filter({ has: page.getByRole('link', { name: primary.title, exact: true }) });
-    assert((await credit.innerText()).includes(source), `${id}: full supplied credit is visible`);
-    assert(
-      await credit.evaluate((p) => p.scrollWidth <= p.clientWidth + 1 && p.scrollHeight <= p.clientHeight + 1),
-      `${id}: full credit fits without clipping`,
-    );
-  }
+  const links = detail.locator('.graphiti-citations a');
+  await links.first().waitFor();
+  const markers = sources.map((_, i) => `[${i + 1}]`);
+  assert.deepEqual(await links.allTextContents(), markers, `${id}: all markers appear in source order`);
+  const line = detail.locator('p').filter({ has: page.locator('.graphiti-citations a') });
+  assert((await line.textContent()).endsWith(markers.join('')), `${id}: citations end the date line`);
+  assert.doesNotMatch(await detail.innerText(), /^\s*Sources?:/m);
   const close = detail.getByRole('button', { name: 'Close details' });
+  const link = links.first();
   await control.press('F2');
   await close.focus();
   const focused = (locator) => locator.evaluate((element) => element === document.activeElement);
@@ -42,20 +38,28 @@ async function assertEventCitation(page, control, { id, source, sources: [primar
     await page.keyboard.press(key);
   }
   assert(await focused(link), `${id}: primary source is keyboard reachable`);
-  // Capture native activation without leaving the explorer.
-  await link.evaluate((anchor) => {
-    delete window.citationActivated;
-    anchor.addEventListener(
-      'click',
-      (event) => {
-        event.preventDefault();
-        window.citationActivated = anchor.href;
-      },
-      { once: true },
-    );
-  });
-  await page.keyboard.press('Enter');
-  assert.equal(await page.evaluate(() => window.citationActivated), primary.url, `${id}: Enter activates the source`);
+  assert.notEqual(await link.evaluate((anchor) => getComputedStyle(anchor).outlineStyle), 'none');
+  for (const [i, source] of sources.entries()) {
+    const marker = detail.getByRole('link', {
+      name: `Source ${i + 1}: ${source.publisher || source.title}`,
+      exact: true,
+    });
+    const href = await marker.getAttribute('href');
+    await marker.press('Enter');
+    const dialog = page.locator('#timeline-evidence[open]');
+    const entry = dialog.locator(`[id="${href.slice(1)}"]`);
+    assert(await entry.isVisible(), `${id}: Enter opens evidence for ${markers[i]}`);
+    assert(await focused(entry), `${id}: evidence receives focus`);
+    const text = await entry.innerText();
+    for (const credit of [markers[i], source.title, source.publisher, source.published].filter(Boolean))
+      assert(text.includes(credit), `${id}: evidence retains ${credit}`);
+    for (const { locator } of citations.filter(({ source_id }) => source_id === source.id)) {
+      if (locator) assert(text.includes(locator), `${id}: evidence retains ${locator}`);
+    }
+    if (source.url) assert.equal(await entry.locator('a').evaluate((anchor) => anchor.href), new URL(source.url).href);
+    await dialog.getByRole('button', { name: 'Back to chart' }).press('Enter');
+    await dialog.waitFor({ state: 'hidden' });
+  }
   await close.press('Enter');
   assert(await focused(control), `${id}: closing restores focus to the event`);
 }
@@ -65,7 +69,7 @@ async function testNarrowEventCitations({ browser, base }) {
   try {
     await page.goto(`${base}/church-history/`);
     await assertNarrowEventCitations(page);
-    console.log('Church History at 320px: 37 primary citation links and nine complete multi-source credits passed');
+    console.log('Church History at 320px: inline citations and complete evidence for all 37 events passed');
   } finally {
     await page.close();
   }
@@ -361,6 +365,7 @@ async function assertResponsiveLayout(browser, url) {
       assert(await page.locator('#time-earlier').evaluate((button) => button === document.activeElement));
       await page.keyboard.press('Tab');
       assert(await page.locator('#time-later').evaluate((button) => button === document.activeElement));
+      await openTimelineLists(page);
       await page.getByText('All entries and relationships', { exact: true }).click();
       await page.locator('.gt-catalogue[open] [data-gt-action]').last().scrollIntoViewIfNeeded();
     }
@@ -513,6 +518,7 @@ async function assertRelationshipNavigation(desktop, url, relationshipsURL) {
   assert(near(await view(desktop), zoomed), 'Orientation change preserves the visible time domain');
 
   const catalogue = desktop.locator('.gt-catalogue');
+  await openTimelineLists(desktop);
   await catalogue.locator('summary').press('Enter');
   const expected = await desktop.evaluate(() => {
     const { nodes, edges } = window.CHURCHTREE_DATA;
@@ -624,9 +630,11 @@ async function assertRendererRecovery(browser, url, url3D, actions2D) {
     await unavailable.goto(url);
     await unavailable.getByRole('alert').filter({ hasText: 'The timeline could not load' }).waitFor();
     assert.equal(await unavailable.locator('#graph svg, #graph .graphiti-timeline').count(), 0);
+    assert(await unavailable.locator('#timeline-extras-toggle').isHidden(), 'No key toggle without a timeline');
     await unavailable.unrouteAll();
     await unavailable.getByRole('button', { name: 'Retry', exact: true }).click();
     await unavailable.locator('#graph .graphiti-timeline').waitFor();
+    await unavailable.locator('#timeline-extras-toggle').waitFor();
     await unavailable.close();
   }
 
@@ -797,6 +805,7 @@ async function assertPhoneCalendar(browser, url, relationshipsURL) {
     assert(after[1] - after[0] < before[1] - before[0], `Touch pinch zooms the ${orientation} timeline`);
     assert.equal(await mobile.locator('#mobile-details').evaluate((dialog) => dialog.open), false);
   }
+  await openTimelineLists(mobile);
   await mobile.locator('.gt-catalogue summary').tap();
   const mobileNode = mobile.locator('.gt-catalogue button[data-gt-action=\'["node","pca"]\']');
   for (let visit = 0; visit < 2; visit++) {

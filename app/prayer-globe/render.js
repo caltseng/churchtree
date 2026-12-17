@@ -1,9 +1,10 @@
 (function (root, factory) {
   if (typeof module === 'object' && module.exports)
-    module.exports = factory(require('../shared/html-escape.js').esc, require('./model.js'));
-  else root.PrayerGlobeRender = factory(root.HTMLEscape.esc, root.PrayerGlobeModel);
-})(globalThis, function (esc, model) {
+    module.exports = factory(require('../shared/html-escape.js'), require('./model.js'));
+  else root.PrayerGlobeRender = factory(root.HTMLEscape, root.PrayerGlobeModel);
+})(globalThis, function (htmlEscape, model) {
   'use strict';
+  const { esc, citationMarker } = htmlEscape;
 
   const SECTION_TITLES = {
     context: 'Place context',
@@ -60,40 +61,28 @@
     return fragments;
   }
 
-  function citations(refs, sourceNumbers, profileId, context) {
-    if (!refs || !refs.length) return '';
-    const links = refs.map(({ sourceId }) => {
-      const id = esc(sourceDetailId(profileId, sourceId));
-      return `<a class="source-note-link" href="#${id}" aria-labelledby="${id}">[${sourceNumbers.get(sourceId)}]</a>`;
-    });
-    const contextLink = context
-      ? `<a href="#${esc(context.id)}" aria-label="Context: ${esc(context.title)}" title="${esc(context.title)}">Context</a> · `
-      : '';
-    return `<p class="cite">${contextLink}${refs.length > 1 ? 'Sources' : 'Source'}: ${links.join('; ')}</p>`;
-  }
-
   function scopeTag(scope) {
     return scope === 'country-context' ? '<span class="scope-tag">Country context</span>' : '';
   }
 
-  function renderItem(item, sourceNumbers, profileId) {
+  function renderItem(item, citations) {
     const dated =
       item.category === 'current'
         ? `<p class="freshness" data-event-date="${esc(item.eventDate)}">Reported ${esc(model.formatDate(item.eventDate))}</p>`
         : item.referenceYear
           ? `<p class="freshness background">Background · ${esc(item.referenceYear)}</p>`
           : '';
-    return `<div class="briefing-item" id="${esc(item.id)}" tabindex="-1" data-category="${esc(item.category)}"><h4>${esc(item.title)}${scopeTag(item.scope)}</h4>${dated}<p>${esc(item.summary)}</p>${citations(item.sources, sourceNumbers, profileId)}</div>`;
+    return `<div class="briefing-item" id="${esc(item.id)}" tabindex="-1" data-category="${esc(item.category)}"><h4>${esc(item.title)}${scopeTag(item.scope)}</h4>${dated}<p>${esc(item.summary)}${citations(item.sources)}</p></div>`;
   }
 
-  function renderMeasure(measure, sourceNumbers, profileId, claimId = measure.id) {
+  function renderMeasure(measure, citations, claimId) {
     const value = model.formatMeasure(measure);
     const meta = [measure.denominator, measure.geography, measure.year].filter(Boolean).map(esc).join(' · ');
-    return `<li class="measure" id="${esc(claimId)}" tabindex="-1" data-status="${esc(measure.status)}" data-category="${esc(measure.category)}"><span class="measure-label">${esc(model.measureLabel(measure.category))}${scopeTag(measure.scope)}</span> <strong class="measure-value">${esc(value)}</strong>${measure.status === 'unavailable' ? ' <span class="measure-meta">Not established; not zero.</span>' : ` <span class="measure-meta">${meta}</span>`}${citations(measure.sources, sourceNumbers, profileId)}</li>`;
+    return `<li class="measure" id="${esc(claimId)}" tabindex="-1" data-status="${esc(measure.status)}" data-category="${esc(measure.category)}"><span class="measure-label">${esc(model.measureLabel(measure.category))}${scopeTag(measure.scope)}</span> <strong class="measure-value">${esc(value)}</strong> <span class="measure-meta">${measure.status === 'unavailable' ? 'Not established; not zero.' : meta}${citations(measure.sources)}</span></li>`;
   }
 
-  function renderMeasures(measures, sourceNumbers, profileId, claimIdFor = (measure) => measure.id) {
-    return `<ul class="measures">${measures.map((measure) => renderMeasure(measure, sourceNumbers, profileId, claimIdFor(measure))).join('')}</ul>`;
+  function renderMeasures(measures, citations, claimIdFor = (measure) => measure.id) {
+    return `<ul class="measures">${measures.map((measure) => renderMeasure(measure, citations, claimIdFor(measure))).join('')}</ul>`;
   }
 
   function renderProfile(place, type, ctx, today) {
@@ -147,6 +136,20 @@
     );
     const sharedSources = new Set(sharedReferences.map((ref) => ref.sourceId));
     const sourceNumbers = new Map(usedSources.map((source, index) => [source.id, index + 1]));
+    const citations = (refs) =>
+      refs?.length
+        ? '&nbsp;' +
+          [...new Set(refs.map((ref) => ref.sourceId))]
+            .map((id) =>
+              citationMarker(
+                sourceNumbers.get(id),
+                sourceDetailId(place.id, id),
+                ctx.sources.get(id).publisher,
+                'source-note-link',
+              ),
+            )
+            .join('')
+        : '';
     const researchNotes = [];
     const addNote = (claimId, claimLabel, term, text, prayerOnly = false) => {
       if (text) researchNotes.push({ claimId, claimLabel, term, text, prayerOnly });
@@ -218,9 +221,9 @@
             ? 'publication date not stated'
             : '';
         if (/^Pew Research Center(?:$| \()/.test(source.publisher)) {
-          return `<li${visibility}>&ldquo;${esc(source.title)}.&rdquo; Pew Research Center, Washington, D.C.${date ? ` (${date})` : ''} <a id="${id}" href="${url}">${url}</a>${license}</li>`;
+          return `<li value="${sourceNumbers.get(source.id)}"${visibility}>&ldquo;${esc(source.title)}.&rdquo; Pew Research Center, Washington, D.C.${date ? ` (${date})` : ''} <a id="${id}" href="${url}">${url}</a>${license}</li>`;
         }
-        return `<li${visibility}><a id="${id}" href="${url}">${esc(source.title)}</a>. ${esc(source.publisher)}${date ? ', ' + date : ''}.${license}</li>`;
+        return `<li value="${sourceNumbers.get(source.id)}"${visibility}><a id="${id}" href="${url}">${esc(source.title)}</a>. ${esc(source.publisher)}${date ? ', ' + date : ''}.${license}</li>`;
       })
       .join('');
     const sourceLocators = usedSources
@@ -246,20 +249,22 @@
     const church =
       christianResearch +
       '<p class="caveat">Statistics use publisher-defined categories.</p>' +
-      (profile.measures.length ? renderMeasures(profile.measures, sourceNumbers, place.id) : '') +
+      (profile.measures.length ? renderMeasures(profile.measures, citations) : '') +
       (countryMeasures.length
         ? `<details class="country-context-measures"><summary>Country context: ${esc(country.name)} figures</summary>${renderMeasures(
             countryMeasures.map((m) => ({ ...m, scope: 'country-context' })),
-            sourceNumbers,
-            place.id,
+            citations,
             (measure) => countryContextClaimId(place.id, measure.id),
           )}</details>`
         : '') +
       byCategory('church')
-        .map((item) => renderItem(item, sourceNumbers, place.id))
+        .map((item) => renderItem(item, citations))
         .join('');
     const focuses = items
-      .map((item) => `<li>${esc(item.prayerFocus)}${citations(item.sources, sourceNumbers, place.id, item)}</li>`)
+      .map(
+        (item) =>
+          `<li>${esc(item.prayerFocus)} <a class="focus-context" href="#${esc(item.id)}" aria-label="Context: ${esc(item.title)}" title="${esc(item.title)}">Context</a>${citations(item.sources)}</li>`,
+      )
       .join('');
     const label = type === 'country' ? `Country · population rank ${place.rank}` : `Largest city of ${country.name}`;
     const { updatedOn, reviewDue } = model.briefingFreshness(profile, today);
@@ -268,10 +273,10 @@
 <p class="profile-dates">Updated <time datetime="${esc(updatedOn)}">${esc(model.formatDate(updatedOn))}</time>${reviewDue ? ' · <span class="review-due">review due</span>' : ''}</p></header>
 ${section(
   'context',
-  `<p class="population" id="${id}-population" tabindex="-1">${esc(populationText)}</p>${citations([{ sourceId: populationSource }], sourceNumbers, place.id)}<p id="${id}-context-summary" tabindex="-1">${esc(profile.context.summary)}</p>${citations(profile.context.sources, sourceNumbers, place.id)}${byCategory(
+  `<p class="population" id="${id}-population" tabindex="-1">${esc(populationText)}${citations([{ sourceId: populationSource }])}</p><p id="${id}-context-summary" tabindex="-1">${esc(profile.context.summary)}${citations(profile.context.sources)}</p>${byCategory(
     'fact',
   )
-    .map((item) => renderItem(item, sourceNumbers, place.id))
+    .map((item) => renderItem(item, citations))
     .join('')}`,
 )}
 ${section('church', church, 'prayer-only')}
@@ -279,13 +284,13 @@ ${section(
   'current',
   recentNote +
     byCategory('current')
-      .map((item) => renderItem(item, sourceNumbers, place.id))
+      .map((item) => renderItem(item, citations))
       .join(''),
 )}
 ${section(
   'concerns',
   byCategory('society', 'freedom')
-    .map((item) => renderItem(item, sourceNumbers, place.id))
+    .map((item) => renderItem(item, citations))
     .join('') || '<p class="empty-state">No additional concerns are listed beyond the developments above.</p>',
 )}
 ${section('focus', `<ul class="focus-list">${focuses}</ul>`, 'prayer-only')}

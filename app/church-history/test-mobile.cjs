@@ -339,7 +339,7 @@ async function assertPhoneOverviewKey(page, url) {
   await filters.press('Enter');
   const phoneOverview = page.locator('.gt-surface[data-phone-overview]');
   await phoneOverview.waitFor();
-  const toggle = page.getByRole('button', { name: 'Timeline key' });
+  const toggle = page.getByRole('button', { name: 'Key and lists' });
   const key = page.locator('#timeline-key-content');
   await page.setViewportSize({ width: 680, height: 844 });
   await phoneOverview.waitFor({ state: 'detached' });

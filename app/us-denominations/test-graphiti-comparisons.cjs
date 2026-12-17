@@ -79,7 +79,7 @@ browserTest(root, async ({ browser, base }) => {
       0,
     );
     assert(await unavailable.locator('#interactive-view tbody tr').first().isVisible());
-    assert(await unavailable.locator('#interactive-view .source-line a').first().isVisible());
+    assert(await unavailable.locator('#interactive-view .citation-marker').first().isVisible());
     assert(await unavailable.getByRole('button', { name: 'Retry', exact: true }).isVisible());
     await unavailable.close();
   }

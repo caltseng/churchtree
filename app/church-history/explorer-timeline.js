@@ -57,6 +57,27 @@
     const schismMarkers = new Set([catholicId, 'eastern-orthodox-tradition']);
     const timelineLabel = (n) => (schismMarkers.has(n.id) ? `${n.name} (${n.start_year} schism)` : n.name);
     const { bodies, relationships, periods, events = [] } = d.presentation;
+    const eventSourcePrefix = (id) => `timeline-source-${id}`;
+    const eventSources = new Map(
+      events.flatMap((event) => event.sources.map((_, i) => [`#${eventSourcePrefix(event.id)}-${i + 1}`, event])),
+    );
+    const evidenceDialog = $('timeline-evidence');
+    graph.addEventListener('click', (click) => {
+      const link = click.target.closest('.graphiti-citations a');
+      const href = link?.getAttribute('href');
+      const event = eventSources.get(href);
+      if (!event) return;
+      click.preventDefault();
+      const { evidence } = window.ChurchDetailsHtml({
+        ...event,
+        esc: window.HTMLEscape.escNullable,
+        sourcePrefix: eventSourcePrefix(event.id),
+      });
+      $('timeline-evidence-title').textContent = event.label;
+      $('timeline-evidence-body').innerHTML = evidence();
+      evidenceDialog.showModal();
+      $(href.slice(1)).focus();
+    });
     const relationshipPhrase = (edge) => relationships[edge.id]?.phrase;
     const shortName = (node) => bodies[node.id]?.shortLabel || label(node);
     const nameOf = (id) => shortName(nodes.get(id));
@@ -104,22 +125,48 @@
       // Playback is secondary to the plot, so it follows the plot in both visual and focus order.
       const playback = graph.querySelector('.gt-calendar > .gt-playback');
       if (playback) graph.querySelector('.gt-calendar > .gt-frame')?.after(playback);
-      const key = graph.querySelector('.gt-calendar > .gt-calendar-help');
       // Graphiti moves the key around the plot when it enters or leaves phone overview.
-      key.id = 'timeline-key-content';
-      key.classList.add('timeline-key-collapsed');
-      const toggle = document.createElement('button');
-      toggle.type = 'button';
-      toggle.className = 'timeline-key';
-      toggle.textContent = 'Timeline key';
-      toggle.setAttribute('aria-controls', key.id);
-      toggle.setAttribute('aria-expanded', 'false');
-      toggle.onclick = () => {
-        toggle.setAttribute('aria-expanded', String(!key.classList.toggle('timeline-key-collapsed')));
-      };
-      if (getView().layout === 'horizontal') toolbar.after(toggle);
-      else key.before(toggle);
+      graph.querySelector('.gt-calendar > .gt-calendar-help').id = 'timeline-key-content';
+      syncExtrasToggle();
     }
+    // The key and entry lists stay in Graphiti's DOM (it focuses and reorders them) but are
+    // hidden behind one toolbar button so the plot keeps the vertical space.
+    const extrasToggle = document.createElement('button');
+    extrasToggle.type = 'button';
+    extrasToggle.id = 'timeline-extras-toggle';
+    extrasToggle.className = 'icon-button';
+    extrasToggle.setAttribute('aria-label', 'Key and lists');
+    extrasToggle.title = 'Key and lists';
+    extrasToggle.setAttribute('aria-controls', 'timeline-key-content');
+    extrasToggle.innerHTML =
+      '<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 4h8M6 8h8M6 12h8"/><circle cx="2.5" cy="4" r=".6" fill="currentColor"/><circle cx="2.5" cy="8" r=".6" fill="currentColor"/><circle cx="2.5" cy="12" r=".6" fill="currentColor"/></svg>';
+    graphTools.append(extrasToggle);
+    extrasToggle.hidden = true;
+    graph.classList.add('timeline-extras-collapsed');
+    const extrasSelector = '.gt-calendar-help, .gt-route-overflow, .gt-dated-relationships, .gt-catalogue';
+    function syncExtrasToggle() {
+      extrasToggle.setAttribute('aria-expanded', String(!graph.classList.contains('timeline-extras-collapsed')));
+    }
+    function setExtras(expanded) {
+      graph.classList.toggle('timeline-extras-collapsed', !expanded);
+      if (!expanded)
+        for (const details of graph.querySelectorAll('.graphiti-timeline:not(.gt3d) details[open]'))
+          if (details.matches(extrasSelector)) details.open = false;
+      syncExtrasToggle();
+    }
+    extrasToggle.onclick = () => {
+      const expand = graph.classList.contains('timeline-extras-collapsed');
+      setExtras(expand);
+      if (expand) graph.querySelector('#timeline-key-content')?.scrollIntoView({ block: 'nearest' });
+    };
+    // Graphiti may open a list itself, for example to restore focus to an entry.
+    graph.addEventListener(
+      'toggle',
+      (event) => {
+        if (event.target.open && event.target.matches?.(extrasSelector)) setExtras(true);
+      },
+      true,
+    );
     function restoreGraphTools() {
       if (!graph.contains(graphTools)) return;
       // Keep the host controls when Graphiti replaces its renderer.
@@ -153,6 +200,9 @@
       const hideZoom = !lineage && (!timelineControl || Boolean(mount3D) || relationships || failed);
       if (hideZoom && zoomControls.contains(document.activeElement)) graph.focus({ preventScroll: true });
       zoomControls.hidden = hideZoom;
+      const hideExtras = lineage || hideZoom;
+      if (hideExtras && extrasToggle === document.activeElement) graph.focus({ preventScroll: true });
+      extrasToggle.hidden = hideExtras;
       if (!lineage && !mount3D && !failed) placeCalendarTools();
       const spatialStatus = $('timeline-spatial-status');
       $('timeline-renderers').hidden = lineage;
@@ -322,12 +372,15 @@
             // Unlinked events appear only in the unfiltered view rather than under an unrelated tradition.
             events: events
               .filter(({ nodeIds }) => (nodeIds.length ? nodeIds.some((id) => scopedIDs.has(id)) : unfiltered))
-              .map(({ id, label, year, source, sources: [primary] }) => ({
+              .map(({ id, label, year, sources }) => ({
                 id,
                 label,
                 placement: renderer.placementOf({ start: year }),
-                source,
-                sourceLink: { label: primary.title, href: primary.url },
+                citations: sources.map(({ publisher, title }, i) => ({
+                  name: publisher || title,
+                  marker: i + 1,
+                  href: `#${eventSourcePrefix(id)}-${i + 1}`,
+                })),
               })),
           },
           lanePickerLabel: 'Traditions',
