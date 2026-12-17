@@ -305,7 +305,8 @@
       const target = document.getElementById(marker.hash.slice(1));
       if (target) {
         event.preventDefault();
-        target.closest('details').open = true;
+        const details = target.closest('details');
+        if (details) details.open = true;
         target.focus();
       }
       return;
