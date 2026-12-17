@@ -5,6 +5,7 @@ const study = require('./study-build.cjs');
 const proofs = require('./proofs-build.cjs');
 const { escReader: esc } = require('../shared/html-escape.js');
 const shell = require('../scripts/page-shell.cjs');
+const toolbar = require('./toolbar.cjs');
 const chapters = data.chapters;
 const toc = chapters
   .map(
@@ -51,17 +52,17 @@ function readerPage(chapter) {
     canonical: `https://${shell.domain}/wcf/${chapter.number === 1 ? '' : `${chapter.number}.html`}`,
   })}<link rel="stylesheet" href="reader.css"><link rel="stylesheet" href="../shared/reading.css"><script defer src="../shared/reader-loader.js"></script><script defer src="reader.js"></script></head>
 <body>${shell.header({
-    className: 'site-header',
-    tagline: true,
+    pageName: 'Westminster Confession of Faith',
     skipTarget: 'reading',
     skipLabel: 'Skip to reading',
-    content: '<a class="back" href="../westminster-standards/">← Westminster Standards</a>',
+    toolbarLabel: 'Westminster documents',
+    toolbar: toolbar('wcf'),
   })}
-<div class="introduction"><div><p class="eyebrow">THE WESTMINSTER STANDARDS · 1646–1647</p><h1 class="reading-title">Westminster Confession of Faith<span class="title-dot">.</span></h1><p class="dek">A historic expression of Reformed belief, in 33 chapters.</p><p><a href="../wsc/">Westminster Shorter Catechism</a> · <a href="../wlc/">Westminster Larger Catechism</a></p></div><div class="edition"><span class="edition-mark" aria-hidden="true">W</span><p>THE HISTORICAL TEXT</p><p>1647 English edition<br>Schaff’s spelling &amp; punctuation</p><a href="#sources">About this edition ↗</a></div></div>
 <div class="reader-layout"><aside class="contents"><form class="chapter-picker" hidden data-reader-jump data-count="33" data-anchor="chapter-" action="./" method="get"><label for="chapter-select">Jump to chapter</label><select name="chapter" id="chapter-select">${options(chapter.number)}</select><button type="submit" aria-label="Go to selected chapter" title="Go to selected chapter">→</button></form><noscript><p>Use the chapter links below to navigate without JavaScript.</p></noscript><details open><summary>All chapters <span>33</span></summary><nav aria-label="Table of contents"><ol>${toc}</ol></nav></details></aside>
 <main id="reading" tabindex="-1">${articles[chapter.number - 1]}
 ${shell.footer({
   content: `<details class="edition-note" id="sources"><summary>Edition, sources &amp; study-note limits</summary><div>
+<p>A historic expression of Reformed belief, in 33 chapters, from the Westminster Standards (1646–1647).</p>
 <p>Completed by the Westminster Assembly in 1646 and published with Scripture proofs in 1647, this confession became an influential Reformed standard. Churches have since adopted different revisions; this historical text does not represent every denomination’s present standard. <a href="https://westminsterassembly.org/principal-documents-of-the-assembly-facsimile-editions/">Westminster Assembly Project: printing history ↗</a></p>
 <p>This reader presents the historical 1647 English wording as printed in Philip Schaff’s <cite>The Creeds of Christendom</cite>, volume III, fourth edition (1919), pp. 600–673, with Schaff’s modernized spelling and punctuation. The American alterations, Latin translation and editorial notes are omitted. The biblical book list in 1.2 is arranged as continuous prose.</p>
 <p class="proof-credit">Scripture references are imported from that edition’s historical English column, not a modern denominational selection. Each group links its exact source note. Latin duplicates and bracketed American additions are excluded. Expanded labels use CCEL’s reference metadata, with documented chapter/verse corrections to match the printed labels; the <a href="scripture-proofs.json">proof data</a> retain those labels, locators and corrections. This is not a fresh collation with the 1647 printing. Bible links open the ASV (1901) on Bible Gateway, a separate site; Bible text is not reproduced here.</p>

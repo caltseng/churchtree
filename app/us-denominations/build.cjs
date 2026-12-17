@@ -159,21 +159,20 @@ function build() {
 <link rel="stylesheet" href="affiliation.css">
 <script defer src="public-data.js"></script><script defer src="../shared/html-escape.js"></script><script defer src="../shared/graphiti-error.js"></script><script defer src="../${graphitiDirectory}/loader.js"></script><script defer src="view.js"></script><script defer src="controller.js"></script>
 </head><body>${shell.header({
-    className: 'site-header',
-    tagline: true,
+    pageName: 'U.S. denominations',
     skipTarget: 'main',
     skipLabel: 'Skip to U.S. denominations',
-    content: '<a class="info-link" href="#methodology">Info</a>',
-  })}
-<main id="main" tabindex="-1"><h1>U.S. denominations</h1>
-<p class="intro">Pew Research Center &middot; 2023-24 Religious Landscape Study</p>
-<div id="route-controls" class="route-controls" hidden>
-<label for="affiliation-view">View <select id="affiliation-view"><option value="families">Families and denominations</option><option value="traditions">Protestant traditions</option><option value="demographics">Affiliations within demographics</option><option value="attendance">Religious service attendance</option></select></label>
-<div id="demographic-controls" class="route-controls" hidden>
+    toolbarLabel: 'Chart controls',
+    toolbar: `<div id="route-controls" class="toolbar-group route-controls" hidden>
+<label for="affiliation-view"><span class="toolbar-label">View</span> <select id="affiliation-view"><option value="families">Families and denominations</option><option value="traditions">Protestant traditions</option><option value="demographics">Affiliations within demographics</option><option value="attendance">Religious service attendance</option></select></label>
+<div id="demographic-controls" class="toolbar-group" hidden>
 <label for="demographic-dimension">Demographic <select id="demographic-dimension">${data.demographics.dimensions.map((row) => `<option value="${esc(row.id)}">${esc(row.label)}</option>`).join('')}</select></label>
 <label for="demographic-population">Population <select id="demographic-population"></select></label></div>
 <button type="button" id="back">Back</button><button type="button" id="reset">Reset</button>
 <button type="button" id="list-toggle" aria-pressed="false">List</button></div>
+<div class="toolbar-end">${shell.infoLink('#methodology')}</div>`,
+  })}
+<main id="main" tabindex="-1">
 <p id="route-status" role="status"></p>
 <section id="interactive-view" aria-label="Selected religious comparison" hidden></section>
 <section id="static-view" aria-label="All published comparisons"><nav aria-label="Static views"><a href="#static-families-title">Families and denominations</a> &middot; <a href="#static-traditions-title">Protestant traditions</a> &middot; <a href="?view=attendance#static-attendance">Religious service attendance</a> &middot; <a href="?view=demographics#static-demographics">Affiliations within demographics</a></nav><p>Expand a group to see its published children. Each estimate has a Source note.</p>${view.renderStatic(data)}</section>

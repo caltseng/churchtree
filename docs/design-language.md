@@ -71,6 +71,13 @@ renderer and host responsibilities.
 - **One consistent L2 row at most.** Below the header, use the same compact height, spacing,
   control style and order across pages: view switcher, search and filters, then actions such
   as Info and Share at the end. No title or description belongs in this row.
+- **Shared component.** Build both rows with `header()` in `app/scripts/page-shell.cjs`
+  (`.page-bar` for Main Branch › page name, `.page-toolbar` for the L2 row) and style them only
+  from `app/shared/brand.css`: a 48 px header row, a 42 px L2 row and 32 px controls that keep
+  44 px touch targets on coarse pointers. Use `infoLink()` and `iconLabel()` for Info, Search,
+  Filters and similar controls, which show only their icon on phones, and `long-label` /
+  `short-label` spans when a phone needs a shorter visible name. Keep the full name as the
+  accessible name. Only Home uses `siteHeader()`.
 - **Content over chrome.** Let the chart, globe or reader fill the viewport. Keep the combined
   site header, page toolbar and any chart header chrome above it within about 15% of the desktop
   viewport height. Give the graph priority in narrow portrait and short landscape too. Use room

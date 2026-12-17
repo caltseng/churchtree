@@ -63,7 +63,7 @@ async function run() {
       assert.equal(await page.locator('.question-index [aria-current="page"]').textContent(), '1–10');
       assert(await page.locator('.main-branch-symbol').evaluate((img) => img.complete && img.naturalWidth > 0));
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-      const browse = page.locator('summary', { hasText: 'Browse question ranges' });
+      const browse = page.locator('.question-index summary');
       const rangeLink = page.getByRole('link', { name: '1–10', exact: true });
       // Chromium focuses the linked question once the new page's stylesheets load. Wait for it so
       // that focus cannot move between a keyboard check focusing the summary and pressing Enter.
@@ -98,11 +98,13 @@ async function run() {
         return bottom > 0 && top < innerHeight;
       });
       const other = books.find(([candidate]) => candidate !== route);
-      await page.getByRole('link', { name: other[1], exact: true }).click();
+      // The toolbar's document switcher names each document by its full title and its abbreviation.
+      const switcher = page.getByRole('navigation', { name: 'Westminster Standards' });
+      await switcher.getByRole('link', { name: new RegExp('^' + other[1]) }).click();
       assert.equal(page.url(), base + '/' + other[0] + '/');
-      await page.getByRole('link', { name: 'Westminster Confession of Faith', exact: true }).click();
+      await switcher.getByRole('link', { name: /^Westminster Confession of Faith/ }).click();
       assert.equal(page.url(), base + '/wcf/');
-      await page.getByRole('link', { name: title, exact: true }).click();
+      await switcher.getByRole('link', { name: new RegExp('^' + title) }).click();
       assert.equal(page.url(), base + '/' + route + '/');
       console.log(title + ' routes, text, anchors and navigation pass with JavaScript disabled.');
     }

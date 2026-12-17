@@ -10,18 +10,19 @@
 <script defer src="motion.js"></script>
 </head>
 <body>
-{{skip}}
-<header class="fire-dock">
-  <div class="fire-header">
-    <a class="fire-brand" href="./" aria-label="Word Made Fire home">
-      <span class="fire-logo" data-fire-scene data-effect="waves" data-layers="../assets/word-made-fire/optimized/manifest.json">
-        <img class="fire-mark" src="../assets/word-made-fire/optimized/mark.webp" width="256" height="256" alt="">
-        <canvas class="native-logo" width="1" height="1" aria-hidden="true"></canvas>
-      </span>
-      <span>Word Made Fire</span>
-    </a>
-    <button id="fire-filters-toggle" class="icon-button" type="button" hidden aria-expanded="false" aria-controls="fire-filters-panel" aria-label="Filters" title="Filters"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h16M8 3v6m8 0v6m-6 0v6"/></svg></button>
-  </div>
+{{header}}
+<!--fire-name--><span class="fire-logo" data-fire-scene data-effect="waves" data-layers="../assets/word-made-fire/optimized/manifest.json">
+  <img class="fire-mark" src="../assets/word-made-fire/optimized/mark.webp" width="256" height="256" alt="">
+  <canvas class="native-logo" width="1" height="1" aria-hidden="true"></canvas>
+</span><span>Word Made Fire</span><!--/fire-name-->
+<!--fire-background--><div class="fire-background" data-fire-scene data-effect="pages" aria-hidden="true">
+  <img src="../assets/word-made-fire/optimized/warm-pages.webp" width="1440" height="480" alt="">
+  <canvas class="native-scene" aria-hidden="true"></canvas>
+</div><!--/fire-background-->
+<!--fire-toolbar--><div class="toolbar-group">
+  <button id="fire-filters-toggle" type="button" hidden aria-expanded="false" aria-controls="fire-filters-panel"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h16M8 3v6m8 0v6m-6 0v6"/></svg>Filters</button>
+</div>
+<div class="toolbar-end">{{info}}</div>
   <div id="fire-filters-panel" hidden>
     <form id="song-filters" class="song-filters" hidden aria-label="Song filters">
       <fieldset id="book-filter" class="book-picker" role="radiogroup" aria-labelledby="book-label" aria-describedby="book-help"><legend id="book-label">Book of the Bible</legend>{{fire-bookTiles}}</fieldset>
@@ -32,24 +33,9 @@
       <p id="verse-help" class="fire-note">Book, chapter or verse range; for example Jas 1:2-4.</p>
     </form>
   </div>
-</header>
-<section class="fire-masthead" aria-labelledby="fire-title">
-  <div class="fire-background" data-fire-scene data-effect="pages" aria-hidden="true">
-    <img src="../assets/word-made-fire/optimized/warm-pages.webp" width="1440" height="480" alt="">
-    <canvas class="native-scene" aria-hidden="true"></canvas>
-  </div>
-  <div class="fire-hero">
-    <div class="fire-intro">
-      <p class="fire-eyebrow">Scripture. Music.</p>
-      <h1 id="fire-title">Word Made Fire</h1>
-      <blockquote class="fire-tagline">Were not our hearts burning within us while he talked with us on the road and opened the Scriptures to us?<cite>&mdash; Luke 24:32</cite></blockquote>
-      <p class="fire-lead"><span class="fire-ancient">Ancient words.</span> <span class="fire-fresh">Fresh beats.</span></p>
-      <p class="fire-subline">Bible verses with a sound for today.</p>
-      <p id="fire-motion-status" class="fire-note sr-only" aria-live="polite"></p>
-    </div>
-  </div>
-</section>
+<!--/fire-toolbar-->
 <main id="main" tabindex="-1">
+  <p id="fire-motion-status" class="fire-note sr-only" aria-live="polite"></p>
   <section class="fire-section" id="listen" aria-labelledby="listen-title">
     <p class="fire-eyebrow">Listen</p>
     <h2 id="listen-title" class="sr-only">Songs</h2>
@@ -68,6 +54,9 @@
   <section class="fire-section" id="about" aria-labelledby="about-title">
     <p class="fire-eyebrow">About</p>
     <h2 id="about-title">Bible verses, made musical</h2>
+    <blockquote class="fire-tagline">Were not our hearts burning within us while he talked with us on the road and opened the Scriptures to us?<cite>&mdash; Luke 24:32</cite></blockquote>
+    <p class="fire-lead"><span class="fire-ancient">Ancient words.</span> <span class="fire-fresh">Fresh beats.</span></p>
+    <p class="fire-subline">Bible verses with a sound for today.</p>
     <p>Word Made Fire makes short Bible-verse music. Browse its songs here or listen on Suno.</p>
   </section>
 </main>

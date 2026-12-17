@@ -444,18 +444,9 @@ aside p,aside li {
 .legend-line.mixed { border-color: var(--ct-relationship-mixed); border-top-style: dashed; }
 .legend-active { display: inline-block; width: 16px; height: 11px; margin-right: 5px; vertical-align: middle; border: 3px solid var(--ct-text-secondary); border-radius: 3px; }
 
-.explorer-header {
-  position: relative; z-index: 2;
-  display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center;
-  gap: 6px; padding: 3px clamp(8px, 2vw, 22px);
-  background: var(--ct-surface); border-bottom: 1px solid var(--ct-border);
-}
-.explorer-header h1 { display: flex; margin: 0; }
-.explorer-header h1 .main-branch-brand { flex-shrink: 1; }
 .explorer-actions, .graph-tools { display: flex; align-items: center; gap: var(--ct-control-gap); }
-
-.explorer-header :is(.main-branch-brand, .explorer-actions button, .site-menu-trigger):focus-visible { outline-offset: -3px; }
-.explorer-actions button[aria-expanded="true"] { background: var(--ct-hover); border-color: var(--ct-accent); }
+.explorer-actions button { display: grid; place-items: center; width: var(--ct-control-size); padding: 0; }
+#mobile-close-search { display: grid; place-items: center; width: 44px; min-height: 44px; padding: 0; }
 .header-panel {
   position: absolute; inset-block-start: calc(100% + 4px); inset-inline-end: 8px;
   box-sizing: border-box; width: min(calc(100% - 16px), 390px);
@@ -507,15 +498,10 @@ body.timeline-layout main { flex: 1; height: auto; grid-template-rows: minmax(0,
   .graph-stage > .graph-tools:has(#mobile-pan:not([hidden])) { margin-block: 6px; }
 }
 @media (max-width: 600px) {
-  .explorer-header h1 .main-branch-brand { font-size: clamp(17px, 5vw, 23px); gap: 4px; }
-  .explorer-header .main-branch-symbol { width: 28px; flex-basis: 28px; }
   #canvas { padding-top: 6px; }
 }
 @media (max-width: 360px) {
-  .explorer-header { gap: 4px; padding-inline: 6px; }
-  .explorer-actions { gap: 3px; }
-  .explorer-header h1 .main-branch-brand { font-size: 15px; gap: 3px; }
-  .explorer-header .main-branch-symbol { width: 22px; flex-basis: 22px; }
+  .explorer-actions { gap: 4px; }
   .calendar-toolbar :is(.graph-tools, .graph-tools .zoom:not([hidden]), #mobile-pan:not([hidden])) { gap: 3px; }
 }
 @container (max-width: 310px) {

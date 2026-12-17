@@ -39,10 +39,21 @@ browserTest(root, async ({ browser, server }) => {
     const boxes = await Promise.all((await controls.all()).map((button) => button.boundingBox()));
     assert(
       boxes.every((box) => Math.abs(box.y - boxes[0].y) < 3 && box.width >= 32 && box.height >= 32),
-      'Header actions fit on one row with at least 32 px targets',
+      'Header actions fit on one row as compact controls',
     );
-    const brand = await header.locator('.main-branch-brand').boundingBox();
-    assert(brand.x + brand.width + 4 <= boxes[0].x, 'Brand leaves space before the header actions');
+    const touchTargets = await controls.evaluateAll((buttons) =>
+      buttons.map((button) => {
+        const after = getComputedStyle(button, '::after');
+        // The ::after hit area is positioned from the padding box.
+        return [button.clientWidth - 2 * parseFloat(after.left), button.clientHeight - 2 * parseFloat(after.top)];
+      }),
+    );
+    assert(
+      touchTargets.every(([width, height]) => width >= 44 && height >= 44),
+      'Header actions have 44 px touch targets',
+    );
+    const brand = await header.locator('.page-name').boundingBox();
+    assert(brand.x + brand.width + 4 <= boxes[0].x, 'Page name leaves space before the header actions');
     assert(
       await page.locator('.graph-status').evaluate((el) => el.offsetHeight <= 1),
       'Overview title takes no space above graph',
