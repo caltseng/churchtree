@@ -410,7 +410,7 @@ browserTest(root, async ({ browser, server }) => {
       const skip = await checkSkipLink(page, size, route);
       const country = countryHistories.find((country) => route === '/' + country.path);
       if (country) {
-        await page.locator(country.readingChapters ? '#proportional-view' : '#timeline-view').click();
+        await page.locator('#timeline-view').click();
         assert.equal(new URL(page.url()).hash, '', route + ' view change clears the skip fragment');
         if (country.readingChapters) {
           await page.goBack();

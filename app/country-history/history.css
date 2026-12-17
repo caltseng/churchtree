@@ -1,7 +1,7 @@
-.country-history {min-width:0;height:auto;min-height:100vh;overflow:auto;display:block}
+.country-history {min-width:0;height:auto;min-height:100dvh;overflow:auto;display:block}
 .country-history [hidden] {display:none!important}
-.country-history .page-toolbar {flex-wrap:wrap}
-.country-history .header-panel {position:static;flex:1 0 100%;width:100%;max-height:none;box-shadow:none;font-size:14px}
+.country-history .header-panel {font-size:14px}
+.country-history:not(:has(#info-toggle:not([hidden]))) #scope-info {position:static;flex:1 0 100%;width:100%;max-height:none;box-shadow:none}
 .country-history #scope-info h2 {margin:0 0 6px;font-size:16px}
 .country-history #scope-info p {margin:0 0 6px;line-height:1.45;max-width:85ch}
 .country-history #filters-panel {display:flex;flex-wrap:wrap;gap:10px;align-items:end}
@@ -16,12 +16,23 @@
 .country-main {display:grid;height:auto;grid-template-columns:minmax(0,1fr) minmax(280px,32%);gap:12px;padding:0 16px 16px}
 .country-main:has(#selection[hidden]) {grid-template-columns:minmax(0,1fr)}
 .country-exploration {min-width:0}
-.country-exploration>.critical-note {margin:8px 0;font:12px/1.4 system-ui}
-.country-toolbar {display:flex;flex-wrap:wrap;align-items:center;gap:var(--ct-control-row-gap) var(--ct-control-gap);margin:6px 0}
-.country-history #graph {height:clamp(340px,64vh,760px);min-height:0}
-.country-history #graph-help,.country-history .lane-note {font:12px/1.5 system-ui;margin:4px 0}
-.country-history #visible-range {font:12px system-ui}
-.country-history #selection {border:1px solid var(--ct-border);border-radius:8px;max-height:80vh;position:sticky;top:8px;padding:16px}
+.country-history #orientation[aria-pressed="false"] span:last-child,
+.country-history #orientation[aria-pressed="true"] span:first-child {display:none}
+.country-history #load-status:empty {margin:0}
+.country-history[data-view="timeline"] {display:flex;height:100dvh;overflow:clip}
+.country-history[data-view="timeline"] .country-main {flex:1;padding-bottom:0}
+.country-history[data-view="timeline"] :is(.country-exploration,#timeline-panel) {display:flex;flex:1;flex-direction:column;min-height:0}
+.country-history #graph {min-height:0;overflow:clip;outline-offset:-3px}
+.country-history #graph.graphiti-host .graphiti-timeline {
+  /* Let Graphiti size its plot from the flex frame and allocate spare tracks to members. */
+  --gt-height: initial;
+}
+.country-history #graph.graphiti-host .graphiti-timeline .gt-controls {display:flex;flex-wrap:nowrap;gap:4px}
+.country-history #graph .gt-controls :is([aria-label="Fit timeline"],[aria-label="Switch timeline orientation"]) {display:none}
+.country-history #graph .gt-header {flex-wrap:nowrap;gap:4px;margin-block-end:4px}
+.country-history #graph .gt-header-actions {flex-wrap:nowrap;gap:4px}
+.country-history .gt-header .gt-lane-focus-chip span:first-child {max-width:14ch;overflow:hidden;text-overflow:ellipsis}
+.country-history #selection {border:1px solid var(--ct-border);border-radius:8px;padding:16px}
 .country-history #record-list {max-width:95ch;margin:0 auto}
 .country-history article {padding:14px 0;border-bottom:1px solid var(--ct-border);scroll-margin-top:16px}
 .country-history article h3 {font-size:20px;margin:4px 0 10px}
@@ -36,17 +47,30 @@
 .country-dialog-header {display:flex;justify-content:space-between;align-items:center;gap:8px;position:sticky;top:-16px;background:var(--ct-surface);padding:8px 0;z-index:1}
 @media(max-width:1099px) {
  .country-main {display:block;padding:0 8px 10px}
+ .country-history[data-view="timeline"] .country-main {display:flex}
  .country-history #selection {display:none}
  .country-intro {padding:5px 10px;font-size:12px}
- .country-history #graph {height:58dvh;min-height:250px}
- .country-history #graph-help {margin-bottom:6px}
 }
-/* The key wraps to two lines on phones. Reserving them keeps it from resizing the plot as
-   in-view key items change, which would otherwise repaint the timeline in a loop. */
-@media(max-width:560px) {
+@media(pointer:fine) {
+ .country-history #graph.graphiti-host .graphiti-timeline {padding-block-start:0}
 }
-@media(max-height:500px) and (orientation:landscape) {
- .country-history #graph {height:70dvh;min-height:240px}
+@media(max-width:600px) {
+ .country-history .gt-header :is(.gt-lists-text,.gt-lane-focus-chip span:first-child) {
+   position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap
+ }
+ .country-history #graph .gt-header button:not([hidden]) {padding-inline:0;min-inline-size:var(--ct-control-size)}
+ .country-history #graph .gt-header .gt-controls [aria-label^="Pan "] {font-size:0}
+ .country-history .gt-header .gt-controls [aria-label^="Pan "]::before {font:var(--ct-control-font)}
+ .country-history .gt-header .gt-controls [aria-label="Pan earlier"]::before {content:"\2190"}
+ .country-history .gt-header .gt-controls [aria-label="Pan later"]::before {content:"\2192"}
+ .country-history #graph .gt-header > .gt-range {flex:1 1 auto;white-space:normal;font-size:.75rem;line-height:1.15}
+}
+@media(min-width:360px) and (max-width:600px) and (pointer:coarse) {
+ .country-history #graph .gt-header button:not([hidden]) {min-inline-size:var(--ct-touch-target)}
+}
+@media(max-width:360px) {
+ .country-history .page-toolbar #history-views button {padding-inline:6px}
+ .country-history .page-toolbar #enhanced-actions {gap:4px}
 }
 @media(prefers-reduced-motion:reduce) {
  .country-history * {scroll-behavior:auto!important;animation:none!important;transition:none!important}

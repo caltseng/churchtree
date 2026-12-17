@@ -1,5 +1,4 @@
 #reading-panel {font:16px/1.55 system-ui,sans-serif}
-.reading-note {font-size:13px;color:var(--ct-text-secondary);max-width:95ch}
 .reading-layout {display:grid;grid-template-columns:210px minmax(0,1fr) minmax(300px,.95fr);gap:24px;align-items:start;max-width:1600px;margin:auto}
 .reading-layout>* {min-width:0}
 #chapters {display:grid;gap:6px;position:sticky;top:16px;grid-row:1 / span 2}
@@ -8,8 +7,6 @@
 #chapters [aria-current] {background:var(--ct-group);border-color:var(--ct-accent);font-weight:bold}
 #chapter-title {font:500 28px/1.2 Georgia,serif;margin:8px 0 12px}
 .chapter-steps {display:flex;justify-content:space-between;gap:8px;margin:18px 0}
-.reading-lane {display:grid;gap:5px}
-.reading-lane select {width:100%;min-width:0;max-width:100%}
 .episode-list {display:grid;gap:8px;max-height:370px;overflow:auto;padding:4px;margin:0 -4px 8px}
 .episode-list button {display:block;text-align:left;width:100%;padding:8px 10px;border-color:var(--ct-border)}
 .episode-list span {display:block;font-size:12px;color:var(--ct-text-secondary);margin-bottom:4px}
@@ -18,7 +15,6 @@
 #reading-detail article {padding-top:0}
 #reading-detail article h3 {font:500 27px/1.2 Georgia,serif}
 #size-evidence {grid-column:2;grid-row:2;border-top:1px solid var(--ct-border);padding-top:18px}
-#size-evidence>p {font-size:13px}
 .country-history .size-snapshot {margin:12px 0;padding:14px;border:1px dashed var(--ct-node-border);border-radius:6px;background:var(--ct-surface)}
 .size-snapshot>p {font-size:13px;line-height:1.55}
 .size-snapshot dd {margin:0 0 10px}

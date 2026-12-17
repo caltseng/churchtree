@@ -86,7 +86,12 @@ in a mobile reading sheet or a resizable desktop panel. The Catholic Church's
 
 ![Later chapter advances the era navigator from the Tang-era Xi'an stele through the next two chapters, changing the selected episode beside it.](docs/readme-demos/china-history-chapters.gif)
 
-*Use Later chapter and Earlier chapter to explore the sourced chronology.*
+*Open Era navigator, then use Later chapter and Earlier chapter to explore the sourced chronology.*
+
+All three country histories open in **Timeline**. **Era navigator** offers
+editorial chapters in China and date groups in Cambodia and Thailand; **Text**
+lists the full sourced chronology. Open **Info** for scope and evidence limits,
+or **Key and lists** for the chart legend and entries.
 
 ### Other site details
 

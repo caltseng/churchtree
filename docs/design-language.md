@@ -147,6 +147,13 @@ widths, compact or disclose secondary controls instead of wrapping dates below
 the presentation switch. Keep lineage zoom in the toolbar too; 3D keeps native
 camera zoom.
 
+Country histories default to the calendar timeline and use **Era navigator /
+Timeline / Text** and the orientation toggle in the shared L2 row. Scope, evidence limits and usage notes
+are in **Info**; keep each record's own caveats and citations with that record.
+The country plot uses Graphiti's native range, pan, zoom and **Key and lists**
+in its header. Give Graphiti a viewport-sized flex frame rather than setting a
+plot height: a fixed `--gt-height` opts out of its spare-track layout.
+
 ## UI review and delivery
 
 For UI changes, compare before/after screenshots in real browsers using production-scale data

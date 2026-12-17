@@ -3,15 +3,19 @@
 <head>
 {{head}}
 <link rel="stylesheet" href="../shared/explorer.css"><link rel="stylesheet" href="../country-history/history.css">
-{{readingAssets}}
+<link rel="stylesheet" href="../country-history/reading.css">
 <script defer src="../shared/historical-dates.js"></script><script defer src="../shared/graphiti-error.js"></script><script defer src="../{{graphitiDirectory}}/loader.js"></script><script defer src="../shared/timeline-renderer.js"></script>
 <script defer src="public-data.js"></script><script defer src="../shared/search-normalize.js"></script><script defer src="../country-history/controller.js"></script>
 </head>
 <body class="country-history">
 {{header}}
 <!--HEADER-CONTENT-->
-{{readingControls}}
-<div class="segmented" role="group" aria-label="Timeline orientation" id="orientation-views" hidden><button id="vertical" aria-pressed="true" aria-label="Vertical"><span class="long-label">Vertical</span><span class="short-label" aria-hidden="true">&#8597;</span></button><button id="horizontal" aria-pressed="false" aria-label="Horizontal"><span class="long-label">Horizontal</span><span class="short-label" aria-hidden="true">&#8596;</span></button></div>
+<div id="history-views" class="segmented" role="group" aria-label="History view" hidden>
+<button id="era-view" data-history-view="era" aria-pressed="false" aria-label="Era navigator"><span class="long-label">Era navigator</span><span class="short-label" aria-hidden="true">Eras</span></button>
+<button id="timeline-view" data-history-view="timeline" aria-pressed="false">Timeline</button>
+<button id="text-view" data-history-view="text" aria-pressed="false">Text</button>
+</div>
+<button id="orientation" class="icon-button" aria-label="Horizontal timeline" aria-pressed="false" title="Switch timeline orientation" hidden><span aria-hidden="true">&#8597;</span><span aria-hidden="true">&#8596;</span></button>
 <div class="toolbar-group" id="enhanced-actions" hidden>
 <button id="search-toggle" aria-expanded="false" aria-controls="search-panel">{{searchLabel}}</button>
 <button id="filters-toggle" aria-expanded="false" aria-controls="filters-panel">{{filtersLabel}}</button>
@@ -30,19 +34,15 @@
 <!--HEADER-END-->
 <main class="country-main">
 <section class="country-exploration" aria-label="{{country}} historical episodes">
-<p class="critical-note"><!--CRITICAL--></p>
 {{readingPanel}}
 <div id="timeline-panel" hidden>
-<p class="lane-note">Display lanes, not lineage. Select a cluster to inspect every member.</p>
-<div id="graph" role="region" tabindex="0" aria-label="Church in {{country}} timeline" aria-describedby="graph-help"></div>
-<div class="country-toolbar"><button id="earlier">← Earlier</button><button id="later">Later →</button><button id="zoom-out" class="icon-button" aria-label="Zoom out">−</button><button id="zoom-in" class="icon-button" aria-label="Zoom in">+</button><span id="visible-range"></span></div>
-<p id="graph-help">Arrow keys pan; + / − zoom. All records and sources are also available in Text view without dragging or color.</p>
+<div id="graph" tabindex="-1" aria-label="Church in {{country}} timeline"></div>
 </div>
-<p id="load-status" role="status">Sourced chronology. Interactive timeline requires JavaScript; the complete text remains below.</p>
-<p id="count" role="status"></p>
+<p id="load-status" role="status"></p>
+<p id="text-empty" role="status" hidden>No records match the current filters.</p>
 <div id="record-list" tabindex="-1" aria-label="Sourced chronology"><!--RECORDS--></div>
 </section>
-<aside id="selection" aria-label="Selected historical details" hidden><p>Select an episode to read its evidence.</p></aside>
+<aside id="selection" aria-label="Selected historical details" hidden></aside>
 </main>
 <dialog id="record-dialog" aria-label="Historical details"><div class="country-dialog-header"><strong>Historical details</strong><button id="back-to-timeline">Back to timeline</button></div><div id="dialog-content"></div></dialog>
 <noscript><p class="country-intro">{{noScript}}</p></noscript>

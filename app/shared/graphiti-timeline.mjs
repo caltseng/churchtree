@@ -98,7 +98,7 @@ export function renderGraphiti({
         focusedLane = lane;
         onLaneFocusChange?.(lane);
       }
-      onRange(years(domain));
+      onRange?.(years(domain));
       const changed = selected?.id !== selection?.id || selected?.kind !== selection?.kind;
       selected = selection;
       if (revealing || !changed || !selection) return;
@@ -205,9 +205,12 @@ export function renderGraphiti({
     }
   }
   const snapshot = () => ({ domain: years(currentView().domain) });
-  onRange(snapshot().domain);
+  onRange?.(snapshot().domain);
   return {
     snapshot,
+    setOrientation(orientation) {
+      if (!spatial) browser?.setOrientation(orientation);
+    },
     presentation: () => (!spatial && browser ? browser.presentation() : (presentation ?? 'calendar')),
     setSpatial,
     resize() {
