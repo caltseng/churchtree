@@ -63,6 +63,7 @@ browserTest(root, async ({ browser, base }) => {
   assert.equal(new URL(search.url()).search, '', 'Search terms are not put in the URL');
 
   await page.route(/\/nodes\/pcus$/, (route) => route.fulfill({ status: 503, body: 'Unavailable' }));
+  await page.getByRole('button', { name: 'Key and lists' }).click();
   await page.locator('.gt-catalogue summary').click();
   await page.locator('.gt-catalogue button[data-gt-action=\'["node","pcus"]\']').click();
   await page.getByRole('alert').waitFor();

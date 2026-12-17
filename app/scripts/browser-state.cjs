@@ -39,7 +39,14 @@ function timelineNode(page, id) {
   );
 }
 
+// Church History keeps the key and entry lists behind one toolbar button.
+async function openTimelineLists(page) {
+  const toggle = page.locator('#timeline-extras-toggle:visible');
+  if ((await toggle.count()) && (await toggle.getAttribute('aria-expanded')) === 'false') await toggle.click();
+}
+
 async function openCatalogue(page) {
+  await openTimelineLists(page);
   const catalogue = page.locator('#graph .gt-catalogue');
   if (!(await catalogue.evaluate((el) => el.open))) await catalogue.locator('summary').click();
 }
@@ -96,6 +103,7 @@ module.exports = {
   resizeGraph,
   timelineNode,
   openCatalogue,
+  openTimelineLists,
   domainSpan,
   assertCalendarToolbar,
 };
