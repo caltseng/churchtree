@@ -43,10 +43,13 @@ affiliation, never historical lineage, and leaves timeline files untouched.
 
 ## Interaction and layout
 
-- Pie drill-down for affiliations: the circle is the parent's national share,
-  every numeric slice has a named, linked callout, and selection, Back, Reset,
-  breadcrumbs and browser history navigate the hierarchy. Activating a slice or
-  callout moves focus to the selected group's heading without scrolling to it.
+- Pie drill-down for affiliations: the circle is the parent's national share.
+  Graphiti animates between levels without remounting; its center arrow, Back,
+  Reset, ancestor breadcrumbs and browser history navigate the hierarchy.
+  The current level appears once as the heading. Activating a slice or callout
+  focuses the heading without scrolling to it. A leaf retains the parent pie
+  and highlights the selected slice; thresholds and unavailable values never
+  acquire a slice, even in a direct leaf link.
   Attendance and demographics use fixed 0–100% bars with an independent
   zoom/pan viewport.
 - State lives in the URL (`view`, `group`, `dimension`, `population`, `format`);
@@ -64,8 +67,8 @@ affiliation, never historical lineage, and leaves timeline files untouched.
 Every chart, drill-down, list and fallback keeps a compact visible Pew credit,
 direct source link and notice, plus the measure and denominator. Thresholds and
 partial coverage stay beside affected estimates. The interactive view groups
-source rows by citation in one **Info** disclosure below each breakdown, along
-with fielding, methods and disclaimers. The no-JavaScript view links to shared
+source rows by citation in one **Info** disclosure near the chart, along with
+the published denominator, known total, fielding, methods and disclaimers. The no-JavaScript view links to shared
 source locators. Each figure resolves to its source row, and a derived value
 keeps its inputs, formula and rounding.
 

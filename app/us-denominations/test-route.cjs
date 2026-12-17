@@ -139,10 +139,12 @@ test('each panel preserves source ranking, national labels, locators and coverag
   }
 });
 
-test('leaf categories explain the missing breakdown without a pie', () => {
+test('a leaf deep link retains the parent chart slot, but list mode omits it', () => {
   const html = view.renderView(data, { view: 'families', group: 'sbc', format: 'chart' });
   assert.match(html, /No finer breakdown is published\./);
-  assert(!html.includes('class="affiliation-graphiti"'));
+  assert.match(html, /class="affiliation-graphiti"/);
+  const list = view.renderView(data, { view: 'families', group: 'sbc', format: 'list' });
+  assert(!list.includes('class="affiliation-graphiti"'));
   assert.match(
     html,
     /class="selected-estimate"[^]*?class="citation-marker"[^>]*aria-label="Source \d+: Pew Research Center"/,
@@ -153,6 +155,9 @@ test('leaf categories explain the missing breakdown without a pie', () => {
     /<details class="info-detail"[^]*Pew Research Center has not reviewed or endorsed/,
     'Disclaimer moves behind Info',
   );
+  const info = html.split('<details class="info-detail"')[1].split('</details>')[0];
+  assert.match(info, /Published denominator: 12% of U\.S\. adults/);
+  assert(info.includes('American Baptist Churches USA'), 'Info cites the other estimates still drawn');
 });
 
 test('missing and suppressed fixtures retain reasons, exact text and no fabricated bars', () => {

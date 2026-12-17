@@ -130,13 +130,14 @@ async function checkPieLayouts({ page, content, base, size, heading }) {
   await heading(data.records[rootId].label);
   await content.locator('.gp-slice').first().waitFor();
   assert.equal(await content.locator('.chart-viewport').count(), 0, 'Pie replaces the pan/zoom bar chart');
-  assert.match(await content.locator('.gp-coverage').textContent(), /Published denominator: 100% of U.S. adults/);
+  assert.match(await content.locator('.info-body').textContent(), /Published denominator: 100% of U.S. adults/);
+  assert(await content.locator('.gp-coverage').isHidden());
   assert(await content.locator('.citation-marker').first().isVisible(), 'Root keeps a visible inline source link');
   assert.equal(await content.locator('.info-detail').getAttribute('open'), null, 'Secondary notes start behind Info');
   assert.equal(await content.locator('.estimate-list details').count(), 0, 'No disclosures inside the estimate list');
   assert(
     await content.locator('.info-detail').evaluate((info) => {
-      const chart = info.parentElement.querySelector('.pie-chart');
+      const chart = info.closest('.pie-chart').querySelector('.affiliation-graphiti');
       return Boolean(chart.compareDocumentPosition(info) & Node.DOCUMENT_POSITION_FOLLOWING);
     }),
     'Shared Info follows the breakdown',
@@ -322,12 +323,12 @@ async function checkDrillDown({ page, content, base, size, heading, fits, open, 
     0,
     'Threshold never becomes a slice',
   );
-  assert.match(await content.locator('.gp-coverage').textContent(), /Published denominator: .*of U\.S\. adults/);
-  assert.match(await content.locator('.gp-coverage').textContent(), /unitemized coverage, not an estimated category/);
+  assert.match(await content.locator('.info-body').textContent(), /Published denominator: .*of U\.S\. adults/);
+  assert.match(await content.locator('.pie-notes:visible').textContent(), /not itemized by Pew. Not an estimate/);
   await selectSlice(numericLeafId);
   await heading(data.records[numericLeafId].label);
   assert.match(await content.textContent(), /No finer breakdown is published/);
-  assert.equal(await content.locator('.graphiti-pie').count(), 0, 'Leaf draws no finer pie');
+  assert(await content.locator(`.gp-slice.is-selected[data-gp-id="${numericLeafId}"]`).isVisible());
   assert(await content.locator('.citation-marker').first().isVisible(), 'Leaf keeps a visible inline source link');
   assert.match(await content.locator('.credit:visible').textContent(), /©.*Pew Research Center/);
   assert((await content.locator('.info-body').isVisible()) === false, 'Leaf notes start collapsed behind Info');
@@ -349,11 +350,8 @@ async function checkDrillDown({ page, content, base, size, heading, fits, open, 
   await content.locator(`[data-record="${thresholdId}"] .row-detail`).click();
   await heading(data.records[thresholdId].label);
   assert.match(await content.locator('.selected-estimate').textContent(), /<.*% of U.S. adults/);
-  assert.equal(
-    await content.locator('.graphiti-bars, .graphiti-pie').count(),
-    0,
-    'Threshold leaf never acquires a bar or slice',
-  );
+  assert(await content.locator('.graphiti-pie').isVisible(), 'Threshold leaf retains its parent chart');
+  assert.equal(await content.locator('.gp-slice.is-selected').count(), 0, 'Thresholds never acquire a slice');
   await page.goto(base + `/us-denominations/?view=families&group=${religionId}`);
   await selectSlice(affiliationId);
   await heading(data.records[affiliationId].label);
@@ -363,7 +361,10 @@ async function checkDrillDown({ page, content, base, size, heading, fits, open, 
   );
   await content.getByRole('button', { name: 'Up one level' }).click();
   await heading(data.records[religionId].label);
-  assert.match(await content.locator('.gp-coverage').textContent(), /Known values exceed the published denominator/);
+  assert.match(
+    await content.locator('.pie-notes:visible').textContent(),
+    /above the published .*scaled to their total/,
+  );
   await fits();
   await page.goto(base + '/us-denominations/');
   await heading(data.records[rootId].label);

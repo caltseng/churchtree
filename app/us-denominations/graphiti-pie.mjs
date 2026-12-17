@@ -1,6 +1,15 @@
 import { createPieModel } from './pie.js';
 import { mountPie } from './pie-browser.js';
 
+const pieMotion = {
+  level: 'full',
+  transitions: true,
+  entrance: false,
+  feedback: false,
+  dataChanges: false,
+  stories: false,
+};
+
 export function renderAffiliationPie({ container, data, state, view, onNavigate }) {
   const lens = data.lenses[state.view];
   const parents = new Map(lens.panels.flatMap((panel) => panel.children.map((id) => [id, panel.parentId])));
@@ -41,21 +50,77 @@ export function renderAffiliationPie({ container, data, state, view, onNavigate 
   });
   const result = createPieModel({ id: state.view, records });
   if (!result.ok) throw new Error(`Graphiti rejected the affiliation hierarchy: ${JSON.stringify(result.diagnostics)}`);
+  const levelOf = (group) => (panels.has(group) ? group : parents.get(group));
+  const stateFor = (level) => ({
+    version: 1,
+    hierarchyId: state.view,
+    path: [...view.ancestors(data, state.view, level), level],
+  });
+  let selected;
+  let syncing = false;
   const mounted = mountPie(container, result.value, {
     name: 'U.S. adult religious affiliations',
-    initialState: {
-      version: 1,
-      hierarchyId: state.view,
-      path: [...view.ancestors(data, state.view, state.group), state.group],
-    },
-    onStateChange: ({ path }) => onNavigate(path.at(-1)),
-    onDetail: ({ id }) => onNavigate(id),
-    describeMetadata: ({ id }) => {
-      const source = view.sourceFor(data, data.records[id]);
-      return `${source.publisher}; ${source.title}; ${source.row}. Full source and caveats follow the chart.`;
+    motion: pieMotion,
+    initialState: stateFor(levelOf(state.group)),
+    onStateChange: ({ path }) => {
+      if (!syncing) onNavigate(path.at(-1));
     },
   });
   if (!mounted.ok)
     throw new Error(`Graphiti could not mount the affiliation pie: ${JSON.stringify(mounted.diagnostics)}`);
-  return mounted.value;
+  const pie = mounted.value;
+  const currentLevel = () => pie.getState().path.at(-1);
+  const events = new AbortController();
+  const capture = { capture: true, signal: events.signal };
+
+  // Graphiti owns panel drills; the host URL owns leaf details, including deep links and browser history.
+  container.addEventListener(
+    'click',
+    (event) => {
+      const target = event.target.closest('[data-gp-id], .gp-up, .gp-back');
+      if (!target) return;
+      const id = target.dataset.gpId;
+      if (id ? panels.has(id) : !selected) return;
+      event.stopPropagation();
+      onNavigate(id && id !== selected ? id : currentLevel());
+    },
+    capture,
+  );
+  container.addEventListener(
+    'keydown',
+    (event) => {
+      if (event.key !== 'Escape' || !selected || event.repeat) return;
+      event.preventDefault();
+      event.stopPropagation();
+      onNavigate(currentLevel());
+    },
+    capture,
+  );
+
+  function setGroup(group) {
+    const level = levelOf(group);
+    if (level !== currentLevel()) {
+      syncing = true;
+      try {
+        const next = pie.setState(stateFor(level));
+        if (!next.ok) throw new Error(`Graphiti rejected the affiliation level: ${JSON.stringify(next.diagnostics)}`);
+      } finally {
+        syncing = false;
+      }
+    }
+    selected = group === level ? undefined : group;
+    for (const mark of container.querySelectorAll('[data-gp-id]')) {
+      const picked = mark.dataset.gpId === selected;
+      mark.classList.toggle('is-selected', picked);
+      if (mark.hasAttribute('aria-pressed')) mark.setAttribute('aria-pressed', String(picked));
+    }
+  }
+  setGroup(state.group);
+  return {
+    setGroup,
+    destroy() {
+      events.abort();
+      pie.destroy();
+    },
+  };
 }
