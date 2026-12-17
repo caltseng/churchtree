@@ -101,8 +101,9 @@ ${request ? '<p class="fire-note">' + esc(request.inspiration) + '. ' + esc(requ
 <div class="song-controls">${videoCatalog.control(
           song,
           videos.find((video) => video.songId === song.id),
-        )}<button hidden type="button" class="open-player icon-button" data-audio-url="${esc(audio)}" data-audio-version="${recording.sha256}" data-song-id="${song.id}" data-title="${esc(song.title)}" aria-controls="global-player" aria-label="Play: ${esc(song.title)}" title="Play"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4v16l14-8z" fill="currentColor"/></svg></button></div>
+        )}<button hidden type="button" class="share-song icon-button" aria-label="Share: ${esc(song.title)}" title="Share"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4M6 11H4v10h16V11h-2"/></svg></button><button hidden type="button" class="open-player icon-button" data-audio-url="${esc(audio)}" data-audio-version="${recording.sha256}" data-song-id="${song.id}" data-title="${esc(song.title)}" aria-controls="global-player" aria-label="Play: ${esc(song.title)}" title="Play"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4v16l14-8z" fill="currentColor"/></svg></button></div>
 </div>
+<p class="share-status fire-note" role="status"></p>
 </div>
 </li>`;
       })

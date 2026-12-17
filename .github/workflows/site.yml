@@ -99,6 +99,8 @@ jobs:
         run: node app/scripts/ci-budget.cjs fire npm run test:fire-motion
       - name: Video loading and navigation layout stability
         run: npm run test:fire-layout
+      - name: Song sharing and deep-link playback
+        run: npm run test:fire-sharing
       - name: Unlisted standalone site checks
         run: npm run test:standalone
       - name: Homepage hover, keyboard, touch and responsive checks

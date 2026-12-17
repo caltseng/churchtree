@@ -104,6 +104,7 @@ summary { cursor: pointer; }
 .song-back .liner-label { color: var(--fire-accent); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; }
 .song-back:focus-visible { outline: 2px solid var(--fire-accent); outline-offset: 0; }
 .song-controls { display: flex; flex: none; align-items: center; gap: 8px; }
+.song-card .share-status:empty { margin: 0; }
 .song-caption-footer:has(.watch-video) { flex-wrap: wrap; }
 .song-caption-footer:has(.watch-video) .song-controls { margin-left: auto; max-width: 100%; flex-wrap: wrap; justify-content: flex-end; }
 .song-controls .watch-video { display: inline-flex; align-items: center; gap: 6px; padding: 6px; border: 0; background: transparent; color: #c7c2bb; font-size: .75rem; }
@@ -208,6 +209,10 @@ summary { cursor: pointer; }
   .video-adjacent-title, .video-adjacent-style { width: calc(100% + 80px); margin-left: -40px; }
 }
 .song-controls .open-player { border: 0; border-radius: 50%; background: var(--fire-accent); color: #000; }
+.song-controls .share-song:hover { color: #000; }
+@media (pointer: coarse) {
+  .song-controls .share-song { min-width: var(--ct-touch-target); }
+}
 .song-controls button:hover { background: #ffad76; }
 .current-song { border-color: var(--fire-accent); }
 .library-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
