@@ -507,7 +507,6 @@ function setFiltersOpen(open) {
   filterToggle.setAttribute('aria-expanded', String(open));
 }
 filterToggle.hidden = false;
-dock.classList.add('is-sticky');
 new ResizeObserver(() => {
   document.documentElement.style.setProperty(
     '--fire-dock-height',
