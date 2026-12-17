@@ -17,6 +17,8 @@
     journeys: false,
     networkTime: false,
   });
+  // Graphiti annotation lane matching no tradition lane: shown unfocused, hidden under any lane focus.
+  const CROSS_TRADITION_LANE = 'church-history:cross-tradition';
   window.createChurchTimeline = ({
     graph,
     data: d,
@@ -316,6 +318,12 @@
         // Graphiti measures synchronously on mount; size the host before that first paint.
         graph.classList.add('graphiti-host');
         const scopedIDs = new Set(scoped.map(({ id }) => id));
+        const laneOfId = (id) => nodes.get(id)?.tradition_family || 'Other';
+        // Cross-tradition and unlinked events belong to no single lane, so any lane focus hides them.
+        const eventLane = (nodeIds) => {
+          const lanes = new Set(nodeIds.map(laneOfId));
+          return lanes.size === 1 ? [...lanes][0] : CROSS_TRADITION_LANE;
+        };
         timelineControl = renderer.renderGraphiti({
           ...options,
           name: 'Church History timeline',
@@ -347,14 +355,16 @@
                 start: renderer.yearDate(start),
                 end: renderer.yearDate(end),
                 source: sourceNodeId,
+                lane: laneOfId(sourceNodeId),
               })),
             // Unlinked events appear only in the unfiltered view rather than under an unrelated tradition.
             events: events
               .filter(({ nodeIds }) => (nodeIds.length ? nodeIds.some((id) => scopedIDs.has(id)) : unfiltered))
-              .map(({ id, label, year, sources }) => ({
+              .map(({ id, label, year, sources, nodeIds }) => ({
                 id,
                 label,
                 placement: renderer.placementOf({ start: year }),
+                lane: eventLane(nodeIds),
                 citations: sources.map(({ publisher, title }, i) => ({
                   name: publisher || title,
                   marker: i + 1,
