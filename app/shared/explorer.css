@@ -191,6 +191,8 @@ main {
 .calendar-toolbar #mobile-pan span { display: none; }
 @media (pointer: coarse) {
   .calendar-toolbar button { position: relative; }
+  /* Graphiti widens coarse header buttons; the 44px target comes from the ::after extension instead. */
+  #graph.graphiti-host .calendar-toolbar button:not(.gt-lane-focus-chip) { min-inline-size: 0; }
   .calendar-toolbar button::after,
   .graphiti-host .gt-presentation-switch:has(~ .gt-calendar:not([hidden]))::after {
     content: "";
