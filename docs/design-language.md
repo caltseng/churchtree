@@ -144,8 +144,8 @@ with these tokens and add only layout or color; they do not restate base button 
 Keep controls in the single toolbar row. In Church History, group date navigation
 and zoom with the one date range, clear of the plot and scrollbars. At narrow
 widths, compact or disclose secondary controls instead of wrapping dates below
-the presentation switch. Keep lineage zoom in the toolbar too; 3D keeps native
-camera zoom.
+the presentation switch. The Trace ancestry clear chip sits in the same toolbar;
+3D keeps native camera zoom.
 
 Country histories default to the calendar timeline and use **Era navigator /
 Timeline / Text** and the orientation toggle in the shared L2 row. Scope, evidence limits and usage notes
