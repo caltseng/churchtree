@@ -2,178 +2,52 @@ body.catechism {
   margin: 0;
   background: var(--ct-page);
   color: var(--ct-text);
-  font:
-    1rem/1.55 system-ui,
-    sans-serif;
+  font: 1rem/1.55 system-ui, sans-serif;
 }
-.catechism a {
-  color: var(--ct-link);
-  text-underline-offset: 0.18em;
-}
-.catechism a.main-branch-brand {
-  color: var(--ct-text);
-}
-.catechism main {
-  max-width: 46rem;
-  padding: clamp(1.5rem, 5vw, 4rem) 1rem;
-  margin: auto;
-}
-.catechism h1,
-.catechism h2,
-.catechism h3,
-.catechism article p {
-  font-family: Georgia, 'Times New Roman', serif;
-}
-.catechism h1 {
-  margin: 0;
-}
-.page-toolbar [data-reader-jump]:not([hidden]) {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.page-toolbar [data-reader-jump] input {
-  width: 4.5rem;
-}
-@media (max-width: 600px) {
-  .page-toolbar [data-reader-jump] input {
-    width: 3.5rem;
-  }
-}
-.page-toolbar .question-index {
-  margin: 0;
-}
-.page-toolbar .question-index > summary {
-  width: auto;
-  color: var(--ct-text);
-}
-.question-navigation {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-}
-.question-navigation a {
-  display: flex;
-  align-items: center;
-  min-height: var(--ct-control-size);
-}
-.question-pager {
-  display: inline-flex;
-  gap: 6px;
-}
-.catechism .visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-/* Phones show just the range ("← 1–10"), and the narrowest just the arrows; the full label stays
-   in each link's name and tooltip. */
-@media (max-width: 600px) {
-  .question-pager .pager-word {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-}
+.catechism a { color: var(--ct-link); text-underline-offset: .18em; }
+.catechism a.main-branch-brand { color: var(--ct-text); }
+.catechism main { max-width: 46rem; padding: clamp(1.5rem, 5vw, 4rem) 1rem; margin: auto; }
+.catechism h1, .catechism h2, .catechism h3, .catechism article p { font-family: Georgia, 'Times New Roman', serif; }
+.catechism h1 { margin: 0; }
+.page-toolbar [data-reader-jump]:not([hidden]) { display: flex; align-items: center; gap: 6px; }
+.page-toolbar [data-reader-jump] input { width: 4.5rem; }
+@media (max-width: 600px) { .page-toolbar [data-reader-jump] input { width: 3.5rem; } }
+.page-toolbar .question-index { margin: 0; }
+.page-toolbar .question-index > summary { width: auto; color: var(--ct-text); }
+.question-navigation { display: flex; justify-content: space-between; gap: 1rem; }
+.question-navigation a { display: flex; align-items: center; min-height: var(--ct-control-size); }
+.question-pager { display: inline-flex; gap: 6px; }
+.catechism .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Desktop shows "← Questions 1–10", phones just "← 1–10" and the narrowest just the arrow; the
+   full label stays in each link's name and tooltip. */
+@media (max-width: 600px) { .question-pager .pager-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
 @media (max-width: 380px) {
-  .question-pager .pager-label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-  .page-header .page-toolbar .question-pager a {
-    justify-content: center;
-    width: 32px;
-    padding: 0;
-  }
+  .question-pager .pager-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .page-header .page-toolbar .question-pager a { justify-content: center; width: 32px; padding: 0; }
 }
-.question-index {
-  margin: 0.5rem 0 0.75rem;
-}
-.question-index summary {
-  box-sizing: border-box;
-  width: fit-content;
-  min-height: var(--ct-control-size);
-  padding: 0.375rem 0.25rem;
-  color: var(--ct-link);
-  cursor: pointer;
-}
-.question-index ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 0.65rem;
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-.question-index a {
-  display: flex;
-  align-items: center;
-  min-height: var(--ct-control-size);
-  padding-inline: 0.25rem;
-  font-variant-numeric: tabular-nums;
-}
-.question-index a[aria-current] {
-  font-weight: 700;
-  text-decoration: none;
-}
-.question-index .part-index {
-  display: grid;
-  gap: 0.1rem;
-  list-style: none;
-  margin: 0 0 0.75rem;
-  padding: 0 0 0.75rem;
-  border-bottom: 1px solid var(--ct-border);
-}
-.question-index .part-index li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0 1rem;
-}
-.question-index .part-index a {
-  display: flex;
-  align-items: center;
-  min-height: var(--ct-control-size);
-  padding: 0;
-}
-.question-index .part-index span {
-  color: var(--ct-text-secondary);
-  font-variant-numeric: tabular-nums;
-}
-.catechism-part {
-  margin: 2rem 0 0.75rem;
-  font-size: 1.35rem;
-  scroll-margin-top: 1rem;
-}
-.catechism article {
-  padding: 1.25rem 0.75rem;
-  border-top: 1px solid var(--ct-border);
-  scroll-margin-top: 1rem;
-}
-.catechism article:target {
-  background: var(--ct-surface);
-  box-shadow: inset 3px 0 var(--ct-accent);
-}
-.catechism article h3 {
-  margin: 0 0 0.55rem;
-  font-size: 1.125rem;
-  line-height: 1.45;
-}
-.catechism article p {
-  margin: 0;
-}
-.catechism footer {
-  border-top: 1px solid var(--ct-border);
-  margin-top: 1rem;
-}
+.question-index { margin: 0; }
+.page-toolbar .question-index > summary { width: auto; color: var(--ct-text); }
+.question-navigation { display: flex; justify-content: space-between; gap: 1rem; }
+.question-navigation a { display: flex; align-items: center; min-height: var(--ct-control-size); }
+.question-pager { display: inline-flex; gap: 6px; }
+.catechism .visually-hidden, .question-pager .pager-word, .question-pager .pager-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Desktop shows "← Questions 1–10", phones just "← 1–10" and the narrowest just the arrow; the
+   full label stays in each link's name and tooltip. */
+@media (min-width: 601px) { .question-pager .pager-word { position: static; width: auto; height: auto; overflow: visible; clip-path: none; } }
+@media (min-width: 381px) { .question-pager .pager-label { position: static; width: auto; height: auto; overflow: visible; clip-path: none; } }
+@media (max-width: 380px) { .page-header .page-toolbar .question-pager a { justify-content: center; width: 32px; padding: 0; } }
+.question-index { margin: .5rem 0 .75rem; }
+.question-index summary { box-sizing: border-box; width: fit-content; min-height: var(--ct-control-size); padding: .375rem .25rem; color: var(--ct-link); cursor: pointer; }
+.question-index ul { display: flex; flex-wrap: wrap; gap: .25rem .65rem; list-style: none; padding: 0; margin: 0; }
+.question-index a { display: flex; align-items: center; min-height: var(--ct-control-size); padding-inline: .25rem; font-variant-numeric: tabular-nums; }
+.question-index a[aria-current] { font-weight: 700; text-decoration: none; }
+.question-index .part-index { display: grid; gap: .1rem; list-style: none; margin: 0 0 .75rem; padding: 0 0 .75rem; border-bottom: 1px solid var(--ct-border); }
+.question-index .part-index li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; }
+.question-index .part-index a { display: flex; align-items: center; min-height: var(--ct-control-size); padding: 0; }
+.question-index .part-index span { color: var(--ct-text-secondary); font-variant-numeric: tabular-nums; }
+.catechism-part { margin: 2rem 0 .75rem; font-size: 1.35rem; scroll-margin-top: 1rem; }
+.catechism article { padding: 1.25rem .75rem; border-top: 1px solid var(--ct-border); scroll-margin-top: 1rem; }
+.catechism article:target { background: var(--ct-surface); box-shadow: inset 3px 0 var(--ct-accent); }
+.catechism article h3 { margin: 0 0 .55rem; font-size: 1.125rem; line-height: 1.45; }
+.catechism article p { margin: 0; }
+.catechism footer { border-top: 1px solid var(--ct-border); margin-top: 1rem; }
