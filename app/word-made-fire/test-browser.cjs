@@ -87,6 +87,20 @@ async function sharing(browser, base) {
     await page.keyboard.press('Enter');
     assert.deepEqual(await page.evaluate(() => window.shared), { title: song.title, url: canonical });
     assert.equal(await page.evaluate(() => window.copied), undefined);
+    await page.evaluate(() =>
+      Object.defineProperty(navigator, 'share', {
+        value: async () => {
+          throw new DOMException('No share targets', 'AbortError');
+        },
+      }),
+    );
+    await share.tap();
+    const copy = card.getByRole('button', { name: `Copy link: ${song.title}`, exact: true });
+    await copy.waitFor();
+    assert.equal(await page.evaluate(() => window.copied), undefined);
+    await copy.press('Enter');
+    await card.getByRole('status').getByText('Link copied.', { exact: true }).waitFor();
+    assert.equal(await page.evaluate(() => window.copied), canonical);
     await page.evaluate(() => Object.defineProperty(navigator, 'share', { value: undefined }));
     await share.tap();
     await card.getByRole('status').getByText('Link copied.', { exact: true }).waitFor();
@@ -456,10 +470,14 @@ module.exports.motion = () =>
   browserTest(root, ({ browser, base }) => visibility(browser, base + '/word-made-fire/', fixture), options);
 module.exports.realMedia = () =>
   browserTest(root, ({ browser, base }) => freshStarts(browser, process.env.FIRE_PUBLIC_BASE || base, true), options);
-const modes = { '--motion': module.exports.motion, '--real-media': module.exports.realMedia };
+const modes = {
+  '--motion': module.exports.motion,
+  '--real-media': module.exports.realMedia,
+  '--sharing': () => browserTest(root, ({ browser, base }) => sharing(browser, base), options),
+};
 if (require.main === module) {
   const run = process.argv[2] ? modes[process.argv[2]] : module.exports;
-  if (!run) throw new Error('Usage: node app/word-made-fire/test-browser.cjs [--motion|--real-media]');
+  if (!run) throw new Error('Usage: node app/word-made-fire/test-browser.cjs [--motion|--real-media|--sharing]');
   run().catch((error) => {
     console.error(error);
     process.exitCode = 1;

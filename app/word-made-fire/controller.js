@@ -572,25 +572,38 @@ filters.addEventListener('reset', () => {
 });
 const canonical = document.querySelector('link[rel="canonical"]').href;
 const songParam = 'song';
-async function shareSong(button, feedback) {
+function enableSharing(button, share, copy, feedback) {
   const url = new URL(canonical);
   url.searchParams.set(songParam, button.dataset.songId);
   const shareData = { title: button.dataset.title, url: url.href };
-  feedback.textContent = '';
-  if (navigator.share) {
+  async function copyLink() {
     try {
-      await navigator.share(shareData);
-      return;
-    } catch (error) {
-      if (error.name === 'AbortError') return;
+      await navigator.clipboard.writeText(url.href);
+      feedback.textContent = 'Link copied.';
+    } catch {
+      feedback.textContent = 'Copy this link: ' + url.href;
     }
   }
-  try {
-    await navigator.clipboard.writeText(url.href);
-    feedback.textContent = 'Link copied.';
-  } catch {
-    feedback.textContent = 'Copy this link: ' + url.href;
-  }
+  copy.addEventListener('click', copyLink);
+  share.hidden = false;
+  share.addEventListener('click', async () => {
+    feedback.textContent = '';
+    copy.hidden = true;
+    if (navigator.share) {
+      try {
+        await navigator.share(shareData);
+        return;
+      } catch (error) {
+        // Abort also means no share targets are available. Don't copy without a new gesture.
+        if (error.name === 'AbortError') {
+          copy.hidden = false;
+          feedback.textContent = 'Use Copy link to share without the share sheet.';
+          return;
+        }
+      }
+    }
+    await copyLink();
+  });
 }
 for (const card of cards) {
   const { element } = card;
@@ -658,10 +671,12 @@ for (const card of cards) {
   });
   const button = element.querySelector('[data-audio-url]');
   if (button) {
-    const share = element.querySelector('.share-song');
-    const feedback = element.querySelector('.share-feedback');
-    share.hidden = false;
-    share.addEventListener('click', () => shareSong(button, feedback));
+    enableSharing(
+      button,
+      element.querySelector('.share-song'),
+      element.querySelector('.copy-song-link'),
+      element.querySelector('.share-feedback'),
+    );
     button.hidden = false;
     button.addEventListener('click', () => {
       const index = tracks.indexOf(card);

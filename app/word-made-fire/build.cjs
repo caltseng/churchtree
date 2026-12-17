@@ -107,6 +107,7 @@ ${request ? '<p class="fire-note">' + esc(request.inspiration) + '. ' + esc(requ
         )}<button hidden type="button" class="open-player icon-button" data-audio-url="${esc(audio)}" data-audio-version="${recording.sha256}" data-song-id="${song.id}" data-title="${esc(song.title)}" aria-controls="global-player" aria-label="Play: ${esc(song.title)}" title="Play"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4v16l14-8z" fill="currentColor"/></svg></button></div>
 </div>
 <div class="share-feedback fire-note" role="status"></div>
+<button hidden type="button" class="copy-song-link" aria-label="Copy link: ${esc(song.title)}">Copy link</button>
 </div>
 </li>`;
       })

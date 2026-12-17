@@ -212,6 +212,7 @@ summary { cursor: pointer; }
 .song-controls .open-player { border: 0; border-radius: 50%; background: var(--fire-accent); color: #000; }
 .song-controls button:hover { background: #ffad76; }
 .share-feedback:not(:empty) { margin-top: 8px; color: var(--fire-accent); }
+.copy-song-link { min-height: var(--ct-control-size); margin-top: 4px; }
 .current-song { border-color: var(--fire-accent); }
 .library-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .global-player { position: fixed; inset: auto 0 0; z-index: 25; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 1.4fr) auto; align-items: center; gap: 0 24px; padding: 10px max(24px, calc((100% - 1120px) / 2)) max(8px, env(safe-area-inset-bottom)); border-top: 1px solid #63503f; background: #15110f; box-shadow: 0 -8px 24px #0008; }
@@ -253,6 +254,7 @@ summary { min-height: var(--ct-control-size); padding-block: 4px; }
 }
 @media (max-width: 600px) {
   .song-heading .share-song { min-width: var(--ct-touch-target); min-height: var(--ct-touch-target); }
+  .copy-song-link { min-height: var(--ct-touch-target); }
   main, .fire-footer { width: calc(100% - 32px); }
   .fire-dock { --page-gutter: 16px; }
   .fire-logo { flex-basis: 26px; width: 26px; height: 26px; }
