@@ -319,12 +319,33 @@ async function assertResponsiveLayout(browser, url) {
     if (hasTouch)
       assert(button.width >= 32 && button.height >= 32, 'The presentation switch has a usable touch target');
     assert(frame.y - button.y <= 52, 'The plot starts just below the compact header');
-    const play = timeline.getByRole('button', { name: 'Play history' });
-    if (height > 500) {
-      const playBox = await play.boundingBox();
-      assert(playBox && playBox.y >= frame.y + frame.height, 'History playback follows the plot');
-      assert(playBox.height >= 32, 'Playback has a usable touch target');
-    } else assert(!(await play.isVisible()), 'Short layouts leave playback out to keep the plot');
+    const playback = page.locator('#timeline-playback');
+    const openPlayback = page.getByRole('button', { name: 'Playback', exact: true });
+    const play = timeline.getByRole('button', { name: 'Play history', exact: true });
+    assert(await openPlayback.isVisible(), 'The chart toolbar offers playback even in short layouts');
+    assert(await playback.isHidden(), 'Playback is not another row under the plot');
+    await openPlayback.press('Enter');
+    const panel = await playback.boundingBox();
+    assert(panel && panel.x >= 0 && panel.y >= 0 && panel.x + panel.width <= width && panel.y + panel.height <= height);
+    const playBox = await play.boundingBox();
+    assert(playBox.width >= 44 && playBox.height >= 44, 'Compact playback keeps full touch targets');
+    assert.deepEqual(await timeline.locator('.gt-frame').boundingBox(), frame, 'Playback does not resize the plot');
+    if (width === 844) {
+      const date = playback.getByRole('slider', { name: 'Playback date' });
+      const start = await date.getAttribute('aria-valuetext');
+      assert.match(start, /^\d{1,4}$/, 'Year-only data omits month and day');
+      await play.press('Enter');
+      assert.equal(await play.getAttribute('aria-pressed'), 'true');
+      assert.equal(await play.getAttribute('data-gt-state'), 'playing');
+      await page.waitForFunction((start) => document.querySelector('.gt-playback-date').textContent !== start, start);
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.waitForFunction(() => document.querySelector('.gt-playback-toggle').dataset.gtState === 'paused');
+      assert.equal(await play.getAttribute('aria-pressed'), 'false');
+      await playback.getByRole('button', { name: 'Stop', exact: true }).click();
+    }
+    await page.keyboard.press('Escape');
+    assert(await playback.isHidden(), 'Escape closes playback');
+    assert(await openPlayback.evaluate((button) => button === document.activeElement), 'Escape restores toolbar focus');
     await assertCalendarToolbar(page);
     assert.equal(await relationships.getAttribute('title'), 'Explore relationships');
     assert.equal(await relationships.textContent(), '', 'The switch is icon only');

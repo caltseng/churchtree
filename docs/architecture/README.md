@@ -39,8 +39,8 @@ The build unpacks the vendored Graphiti browser runtime in `app/graphiti/`.
 the runtime, site adapters, upstream MIT license and notices under
 `shared/graphiti/<revision>/`. Builds need no Graphiti downloads or compilation.
 To update the archive, check out the intended Graphiti commit and run its
-TypeScript compiler (`tsc -p tsconfig.json`, using the version in Graphiti's
-manifest). Pack `dist/*.js`, `src/*-browser.css`, `LICENSE` and
+`npm run build` (TypeScript plus the static browser bundle, using the versions
+in Graphiti's manifest). Pack `dist/*.js`, `src/*-browser.css`, `LICENSE` and
 `THIRD_PARTY_NOTICES.md` at the root of `app/graphiti/graphiti-<revision>.tgz`.
 Replace the previous archive and update the pin together, then rebuild and run
 the Graphiti, U.S. denominations and Prayer Globe browser suites.
@@ -68,10 +68,11 @@ off and keeps Graphiti's default automatic rotation, which the host **Automatic 
 button controls. Graphiti reduces `full` motion when the operating system
 requests reduced motion. Other Graphiti charts use Graphiti's defaults.
 
-The playback controls follow the plot in visual and focus order, in one row.
-Layouts 500px tall or less leave them out so the plot keeps its height. Glide
-commits a dragged or swiped domain once its release momentum settles, so browser
-checks wait for that commit rather than reading the domain at release.
+The Playback toolbar button opens Graphiti's compact controls over the plot,
+without resizing it in short windows. The date label follows the timeline data's
+precision. Turning on reduced motion pauses active playback. Glide commits a
+dragged or swiped domain once its release momentum settles, so browser checks
+wait for that commit rather than reading the domain at release.
 
 U.S. affiliation pies use Graphiti in both classification lenses
 (`app/us-denominations/graphiti-pie.mjs`). National denominators, rounded
@@ -147,13 +148,13 @@ qualifications, and selecting one opens its endpoints and Evidence without
 moving the timeline.
 **Reset** fits the date range without changing the calendar orientation.
 Choose **Explore relationships** for named, dated relationship cards. The icon
-switch and its accessible label come from [Graphiti's presentation contract](https://github.com/caltseng/graphiti/blob/ec41eaaf5bf39c59558ab2000bc5fd45985ce910/docs/architecture/README.md#browser-timeline).
+switch and its accessible label come from [Graphiti's presentation contract](https://github.com/caltseng/graphiti/blob/2efdf97f89b10dae05c0e1a0e28d9631d22e46bb/docs/architecture/README.md#browser-timeline).
 Church History saves `?presentation=relationships` in the URL; switching back
 or using **Reveal on timeline** clears that parameter without changing the
 remaining query or fragment.
 Choose **Graphiti 3D** under **Filters → Timeline renderer**,
 or open `?timeline=graphiti-3d`. The 3D assets load on opt-in from the
-[pinned Graphiti revision](https://github.com/caltseng/graphiti/tree/ec41eaaf5bf39c59558ab2000bc5fd45985ce910).
+[pinned Graphiti revision](https://github.com/caltseng/graphiti/tree/2efdf97f89b10dae05c0e1a0e28d9631d22e46bb).
 These views use the same timeline model and details. Camera movement changes
 the view, not dates or relationships. A blocked 3D asset, unavailable WebGL2
 or a lost context displays an error. Readers can retry 3D or explicitly choose

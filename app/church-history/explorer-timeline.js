@@ -10,6 +10,7 @@
     glide: true,
     transitions: true,
     playback: true,
+    compactPlayback: true,
     stillGoing: true,
     // No host data yet: no authored story steps, no place itineraries and no network chart.
     stories: false,
@@ -53,6 +54,7 @@
     const rollback2D = $('timeline-rollback-2d');
     const graphTools = document.querySelector('.graph-tools');
     const zoomControls = graphTools.querySelector('.zoom');
+    const playbackToggle = $('timeline-playback-toggle');
     const catholicId = 'catholic-church';
     const schismMarkers = new Set([catholicId, 'eastern-orthodox-tradition']);
     const timelineLabel = (n) => (schismMarkers.has(n.id) ? `${n.name} (${n.start_year} schism)` : n.name);
@@ -122,9 +124,6 @@
       toolbar.className = 'calendar-toolbar';
       range.before(toolbar);
       toolbar.append(range, graphTools);
-      // Playback is secondary to the plot, so it follows the plot in both visual and focus order.
-      const playback = graph.querySelector('.gt-calendar > .gt-playback');
-      if (playback) graph.querySelector('.gt-calendar > .gt-frame')?.after(playback);
       // Graphiti moves the key around the plot when it enters or leaves phone overview.
       graph.querySelector('.gt-calendar > .gt-calendar-help').id = 'timeline-key-content';
       syncExtrasToggle();
@@ -203,6 +202,16 @@
       const hideExtras = lineage || hideZoom;
       if (hideExtras && extrasToggle === document.activeElement) graph.focus({ preventScroll: true });
       extrasToggle.hidden = hideExtras;
+      const playback = graph.querySelector('.gt-calendar > .gt-playback');
+      playbackToggle.hidden = hideExtras || !playback;
+      if (playbackToggle.hidden) {
+        if (playback?.matches(':popover-open')) playback.hidePopover();
+        if (document.activeElement === playbackToggle) graph.focus({ preventScroll: true });
+      } else if (!playback.id) {
+        playback.id = 'timeline-playback';
+        playback.setAttribute('popover', 'auto');
+        playback.querySelector('.gt-playback-toggle').setAttribute('autofocus', '');
+      }
       if (!lineage && !mount3D && !failed) placeCalendarTools();
       const spatialStatus = $('timeline-spatial-status');
       $('timeline-renderers').hidden = lineage;
