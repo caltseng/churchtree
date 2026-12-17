@@ -142,17 +142,24 @@ test('published events keep their recorded years, use everyday names and credit 
   vm.runInNewContext(read('dist/data/data.js'), published);
   const { events } = published.window.CHURCHTREE_DATA.presentation;
   assert.equal(events.length, data.events.length, 'Every curated event is published');
-  for (const { id, label, year, source, sources: published, nodeIds } of events) {
+  for (const { id, label, year, sources: published, citations: publishedRefs, nodeIds } of events) {
     const event = recorded.get(id);
     assert.equal(year, event.year, id);
     assert.ok(text(label) && !unexplainedInitialism.test(label), `Unclear event label: ${id}: ${label}`);
     assertSourced(event);
-    const expected = [
-      ...new Set(event.citations.map((citation) => sources.get(citations.get(citation).source_id))),
-    ].map(({ title, url }) => (url ? { title, url } : { title }));
-    assert.equal(JSON.stringify(published), JSON.stringify(expected), `Structured sources: ${id}`);
-    assert.match(published[0].url, /^https?:\/\//, `Linkable primary source: ${id}`);
-    for (const { title } of expected) assert.ok(source.includes(title), `Missing credit: ${id}`);
+    const refs = event.citations.map((citation) => citations.get(citation));
+    const expected = [...new Set(refs.map(({ source_id }) => sources.get(source_id)))];
+    assert.equal(published.length, expected.length, `One marker per source: ${id}`);
+    for (const [i, source] of expected.entries()) {
+      for (const field of ['id', 'title', 'url', 'publisher', 'published', 'kind'])
+        assert.equal(published[i][field], source[field], `${id}: source ${i + 1} retains ${field}`);
+      assert.match(published[i].url, /^https?:\/\//, `${id}: linkable source ${i + 1}`);
+    }
+    assert.equal(publishedRefs.length, refs.length, `Every citation is retained: ${id}`);
+    for (const [i, ref] of refs.entries()) {
+      for (const field of ['id', 'source_id', 'locator', 'accessed', 'note'])
+        assert.equal(publishedRefs[i][field], ref[field], `${id}: citation ${i + 1} retains ${field}`);
+    }
     for (const node of nodeIds) assert.ok(nodes.has(node), `Unknown event scope ${node} for ${id}`);
   }
 });

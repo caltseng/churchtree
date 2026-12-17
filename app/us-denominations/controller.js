@@ -300,6 +300,16 @@
     render(previous, focusOptions);
   }
   container.addEventListener('click', (event) => {
+    const marker = event.target.closest('.citation-marker');
+    if (marker && event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+      const target = document.getElementById(marker.hash.slice(1));
+      if (target) {
+        event.preventDefault();
+        target.closest('details').open = true;
+        target.focus();
+      }
+      return;
+    }
     const anchor = event.target.closest('a[data-group]');
     if (!anchor || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();

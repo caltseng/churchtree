@@ -86,7 +86,6 @@ button svg { width: 22px; height: 22px; fill: currentColor; display: block; }
 .briefing-item { margin: .8rem 0; }
 .briefing-item h4 { margin: 0 0 .15rem; font-size: 1rem; }
 .briefing-item p { margin: .15rem 0; }
-.cite { font-size: .82rem; color: var(--ct-text-secondary); overflow-wrap: anywhere; }
 .locator { color: var(--ct-text-muted); }
 .freshness { font-size: .8rem; font-weight: 600; color: var(--ct-text-secondary); }
 .freshness[data-state="recent"] { color: var(--ct-accent); }

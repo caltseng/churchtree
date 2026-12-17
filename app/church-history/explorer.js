@@ -175,13 +175,14 @@
     }
     if (request.signal.aborted) return;
     const n = response.record;
-    const { evidence, list, people, reading, documents } = window.ChurchDetailsHtml({ ...response, esc });
+    const { evidence, markers, list, milestones, people, reading, documents } = window.ChurchDetailsHtml({
+      ...response,
+      esc,
+    });
+    const refs = n.profile_citations || {};
     const relationships = d.edges.filter((e) => e.from_id === id || e.to_id === id);
     $('details').innerHTML =
-      `<span class="badge">${esc(n.kind || 'Historical body')} · ${esc(lifespan(n))}</span><h2>${esc(n.name)}</h2><p>${esc(n.summary || n.notes || 'A detailed summary has not yet been recorded.')}</p><button id="ancestry">Trace ancestry</button><h3>Identity</h3><p>${[n.tradition_family, n.region, n.ecclesial_orientation, n.current_status].filter(Boolean).map(esc).join(' · ')}</p><h3>Why it formed</h3><p>${esc(n.formation_narrative || 'The causes and circumstances of formation have not yet been fully documented.')}</p><h3>What happened to it</h3><p>${esc(n.ending_narrative || (n.current_status === 'active' ? 'Recorded as active. Its later development has not yet been fully documented.' : 'Its ending or continuation has not yet been fully documented.'))}</p>${successors(n)}${list('Core beliefs', n.core_beliefs)}${list('Distinctives', n.distinctives)}${list(
-        'Milestones',
-        n.key_dates?.map((x) => `${x.year ?? '?'} — ${x.label}`),
-      )}${people(n.key_figures)}${documents(n.key_documents)}${reading(n.further_reading)}<h3>Scale</h3><p>${esc(n.size_estimate || 'Not recorded')}</p><h3>Relationships</h3><div id="relationships"></div><h3>Evidence</h3>${evidence([...(n.citations || []), ...(n.key_dates || []).flatMap((x) => x.citations || [])])}`;
+      `<span class="badge">${esc(n.kind || 'Historical body')} · ${esc(lifespan(n))}</span><h2>${esc(n.name)}</h2><p>${esc(n.summary || n.notes || 'A detailed summary has not yet been recorded.')}${markers(refs.summary || n.citations)}</p><button id="ancestry">Trace ancestry</button><h3>Identity</h3><p>${[n.tradition_family, n.region, n.ecclesial_orientation, n.current_status].filter(Boolean).map(esc).join(' · ')}</p><h3>Why it formed</h3><p>${esc(n.formation_narrative || 'The causes and circumstances of formation have not yet been fully documented.')}${markers(refs.formation_narrative)}</p><h3>What happened to it</h3><p>${esc(n.ending_narrative || (n.current_status === 'active' ? 'Recorded as active. Its later development has not yet been fully documented.' : 'Its ending or continuation has not yet been fully documented.'))}${markers(refs.ending_narrative)}</p>${successors(n)}${list('Core beliefs', n.core_beliefs, refs.core_beliefs)}${list('Distinctives', n.distinctives, refs.distinctives)}${milestones(n.key_dates, refs.key_dates)}${people(n.key_figures)}${documents(n.key_documents)}${reading(n.further_reading)}<h3>Scale</h3><p>${esc(n.size_estimate || 'Not recorded')}${markers(refs.size_estimate)}</p><h3>Relationships</h3><div id="relationships"></div><h3>Evidence</h3>${evidence()}`;
     $('details')
       .querySelectorAll('[data-successor]')
       .forEach((b) => (b.onclick = () => openNode(b.dataset.successor)));
@@ -217,12 +218,9 @@
     }
     if (request.signal.aborted) return;
     const e = response.record;
-    const { evidence, list, people } = window.ChurchDetailsHtml({ ...response, esc });
+    const { evidence, markers, list, milestones, people } = window.ChurchDetailsHtml({ ...response, esc });
     $('details').innerHTML =
-      `<span class="badge">${esc(relationships[e.id]?.unverified ? 'Unverified relationship' : relationshipType(e))} · ${esc(evidenceDate(e))}</span><h2>${esc(e.name || 'Historical relationship')}</h2><p>${esc(nodes.get(e.from_id)?.name)} → ${esc(nodes.get(e.to_id)?.name)}</p><p>${esc(e.narrative || e.description || 'Narrative not recorded.')}</p>${list('Reasons and drivers', [...new Set([...(e.reasons || []), ...(e.causes || [])])])}${list(
-        'Milestones',
-        e.key_dates?.map((x) => `${x.year ?? '?'} — ${x.label}`),
-      )}${people(e.key_figures)}<h3>Evidence</h3>${evidence([...(e.citations || []), ...(e.key_dates || []).flatMap((x) => x.citations || [])])}`;
+      `<span class="badge">${esc(relationships[e.id]?.unverified ? 'Unverified relationship' : relationshipType(e))} · ${esc(evidenceDate(e))}</span><h2>${esc(e.name || 'Historical relationship')}</h2><p>${esc(nodes.get(e.from_id)?.name)} → ${esc(nodes.get(e.to_id)?.name)}</p><p>${esc(e.narrative || e.description || 'Narrative not recorded.')}${markers(e.citations)}</p>${list('Reasons and drivers', [...new Set([...(e.reasons || []), ...(e.causes || [])])])}${milestones(e.key_dates)}${people(e.key_figures)}<h3>Evidence</h3>${evidence()}`;
     if (timeline.control?.presentation() === 'relationships') {
       const reveal = document.createElement('button');
       reveal.textContent = 'Reveal on timeline';

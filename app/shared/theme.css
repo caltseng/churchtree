@@ -112,3 +112,4 @@
 .theme-option[data-theme="parchment"] { --s1: #fffdf7; --s2: #315b43; --s3: #457b95; --s4: #826296; }
 .theme-option[data-theme="slate"] { --s1: #fcfdff; --s2: #284f7a; --s3: #3476a0; --s4: #8560a6; }
 .theme-option[data-theme="ink"] { --s1: #202d3d; --s2: #a4c8ed; --s3: #7db8e3; --s4: #cba7ec; }
+.citation-marker:focus-visible { outline: 2px solid var(--ct-focus, currentColor); outline-offset: 2px; }

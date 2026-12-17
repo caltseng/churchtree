@@ -19,7 +19,7 @@
     "test:graphiti-history": "node app/church-history/test-calendar-scale.cjs && node app/church-history/test-graphiti.cjs && node app/church-history/test-graphiti-lineage.cjs",
     "test:graphiti-us": "node app/us-denominations/test-graphiti-pie.cjs && node app/us-denominations/test-graphiti-comparisons.cjs",
     "test:backend-context": "node --test app/scripts/test-backend-context.cjs",
-    "test:core": "node app/scripts/test-core.cjs",
+    "test:core": "node app/scripts/test-core.cjs && node app/scripts/test-inline-citations.cjs",
     "pretest": "npm run build:server",
     "test": "npm run test:core && npm run test:graphiti-history && npm run test:graphiti-us && npm run test:fire-motion && npm run test:fire-layout && npm run test:standalone && npm run test:home && npm run test:us-denominations && npm run test:countries && npm run test:prayer-globe",
     "ci": "npm run build -- --deploy && npm run check && npm run test:backend && npm test && npm run test:backend-context",

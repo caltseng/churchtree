@@ -107,13 +107,8 @@ async function desktop(browser, base) {
   assert.equal(await sourceDetails.count(), 1);
   const sourceTitle = await sourceDetails.innerText();
   assert(sourceTitle.trim());
-  assert(
-    await page
-      .locator('#lagos .focus-list .cite')
-      .first()
-      .getByRole('link', { name: sourceTitle, exact: true })
-      .isVisible(),
-  );
+  assert.match(await sourceMarker.getAttribute('aria-label'), /^Source \d+: \S/);
+  assert.match(await sourceMarker.innerText(), /^\[\d+\]$/);
   await sourceMarker.click();
   await page.waitForURL(new RegExp('#' + sourceId + '$'));
   assert(await sourceDetails.isVisible(), 'A trailing prayer citation opens its source details');
@@ -139,7 +134,7 @@ async function desktop(browser, base) {
   // Mode switching keeps the place and the deep-linked globe view.
   const viewBefore = await viewOf(page);
   const sourcesBefore = await page
-    .locator('article.is-selected .profile-section:not(.prayer-only) .cite a')
+    .locator('article.is-selected .profile-section:not(.prayer-only) .citation-marker')
     .evaluateAll((a) => a.map((x) => x.getAttribute('href')));
   const overview = page.getByRole('button', { name: 'World overview' });
   await overview.click();
@@ -172,7 +167,7 @@ async function desktop(browser, base) {
   assert.match(overviewText, /Place context[\s\S]*Key concerns[\s\S]*Research notes and sources/);
   assert.deepEqual(
     await page
-      .locator('article.is-selected .profile-section:not(.prayer-only) .cite a')
+      .locator('article.is-selected .profile-section:not(.prayer-only) .citation-marker')
       .evaluateAll((a) => a.map((x) => x.getAttribute('href'))),
     sourcesBefore,
     'Shared citations agree across modes',
@@ -284,9 +279,11 @@ async function keyboardAndList(browser, base) {
         const focus = focuses[index];
         if (focus.firstChild?.nodeType !== Node.TEXT_NODE || focus.firstChild.textContent !== item.prayerFocus)
           throw new Error(item.id + ' does not lead with its prayer priority');
-        if (focus.querySelectorAll('.source-note-link').length !== item.sources.length)
+        if (
+          focus.querySelectorAll('.source-note-link').length !== new Set(item.sources.map((ref) => ref.sourceId)).size
+        )
           throw new Error(item.id + ' omits trailing prayer citations');
-        if (!focus.querySelector(`.cite a[href="#${item.id}"]`))
+        if (!focus.querySelector(`.focus-context[href="#${item.id}"]`))
           throw new Error(item.id + ' omits its trailing context link');
       }
       for (const item of profile.items.filter((row) => row.category === 'church')) {
@@ -295,7 +292,10 @@ async function keyboardAndList(browser, base) {
         const element = document.getElementById(item.id);
         if (item.scope === 'country-context' && !element.querySelector('h4').innerText.includes('Country context'))
           throw new Error(item.id + ' omits its national scope');
-        if (element.querySelectorAll('.cite a').length !== item.sources.length)
+        if (
+          element.querySelectorAll('p > .citation-marker').length !==
+          new Set(item.sources.map((ref) => ref.sourceId)).size
+        )
           throw new Error(item.id + ' omits a source citation');
       }
       if (profile.christianResearch && !text.includes(profile.christianResearch.note))

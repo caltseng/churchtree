@@ -57,6 +57,27 @@
     const schismMarkers = new Set([catholicId, 'eastern-orthodox-tradition']);
     const timelineLabel = (n) => (schismMarkers.has(n.id) ? `${n.name} (${n.start_year} schism)` : n.name);
     const { bodies, relationships, periods, events = [] } = d.presentation;
+    const eventSourcePrefix = (id) => `timeline-source-${id}`;
+    const eventSources = new Map(
+      events.flatMap((event) => event.sources.map((_, i) => [`#${eventSourcePrefix(event.id)}-${i + 1}`, event])),
+    );
+    const evidenceDialog = $('timeline-evidence');
+    graph.addEventListener('click', (click) => {
+      const link = click.target.closest('.graphiti-citations a');
+      const href = link?.getAttribute('href');
+      const event = eventSources.get(href);
+      if (!event) return;
+      click.preventDefault();
+      const { evidence } = window.ChurchDetailsHtml({
+        ...event,
+        esc: window.HTMLEscape.escNullable,
+        sourcePrefix: eventSourcePrefix(event.id),
+      });
+      $('timeline-evidence-title').textContent = event.label;
+      $('timeline-evidence-body').innerHTML = evidence();
+      evidenceDialog.showModal();
+      $(href.slice(1)).focus();
+    });
     const relationshipPhrase = (edge) => relationships[edge.id]?.phrase;
     const shortName = (node) => bodies[node.id]?.shortLabel || label(node);
     const nameOf = (id) => shortName(nodes.get(id));
@@ -322,12 +343,15 @@
             // Unlinked events appear only in the unfiltered view rather than under an unrelated tradition.
             events: events
               .filter(({ nodeIds }) => (nodeIds.length ? nodeIds.some((id) => scopedIDs.has(id)) : unfiltered))
-              .map(({ id, label, year, source, sources: [primary] }) => ({
+              .map(({ id, label, year, sources }) => ({
                 id,
                 label,
                 placement: renderer.placementOf({ start: year }),
-                source,
-                sourceLink: { label: primary.title, href: primary.url },
+                citations: sources.map(({ publisher, title }, i) => ({
+                  name: publisher || title,
+                  marker: i + 1,
+                  href: `#${eventSourcePrefix(id)}-${i + 1}`,
+                })),
               })),
           },
           lanePickerLabel: 'Traditions',

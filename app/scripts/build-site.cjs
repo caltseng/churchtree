@@ -71,24 +71,32 @@ for (const { id, confidence } of data.edges) {
   presentation.events = data.events
     .filter((event) => Number.isInteger(event.year))
     .map((event) => {
-      const cited = [
-        ...new Set(
-          (event.citations || []).map((id) => {
-            const source = sources.get(citations.get(id)?.source_id);
-            if (!source) throw new Error(`Event ${event.id} cites missing evidence ${id}`);
-            return source;
-          }),
-        ),
-      ];
+      const refs = (event.citations || []).map((id) => {
+        const ref = citations.get(id);
+        if (!sources.has(ref?.source_id)) throw new Error(`Event ${event.id} cites missing evidence ${id}`);
+        return ref;
+      });
+      const cited = [...new Set(refs.map(({ source_id }) => sources.get(source_id)))];
       if (!cited.length) throw new Error(`Event ${event.id} has no source`);
-      if (!/^https?:\/\//.test(cited[0].url || ''))
-        throw new Error(`Event ${event.id} first source needs an HTTP(S) URL`);
       return {
         id: event.id,
         label: eventLabels[event.id] || event.name,
         year: event.year,
-        source: cited.map(({ title, url }) => (url ? `${title} (${url})` : title)).join('; '),
-        sources: cited.map(({ title, url }) => (url ? { title, url } : { title })),
+        sources: cited.map(({ id, title, url, publisher, published, kind }) => ({
+          id,
+          title,
+          url,
+          publisher,
+          published,
+          kind,
+        })),
+        citations: refs.map(({ id, source_id, locator, accessed, note }) => ({
+          id,
+          source_id,
+          locator,
+          accessed,
+          note,
+        })),
         nodeIds: [
           ...new Set([
             ...(event.related_node_ids || []),

@@ -53,7 +53,7 @@ async function run() {
       if (size.width === 390)
         assert.deepEqual(
           await page
-            .locator('.scripture-proofs li>a:not(.proof-source)')
+            .locator('.scripture-proofs div > ul:not(.note-citations) > li > a:not(.proof-source)')
             .evaluateAll((links) => links.map((link) => ({ reference: link.textContent, url: link.href }))),
           expectedProofs.map(({ reference }) => ({
             reference,
