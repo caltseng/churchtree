@@ -44,7 +44,8 @@ publication/reference dates distinct. Research registers under
 `app/prayer-globe/research/` are audit inputs, not evidence that a source was read.
 
 Flag research, check or review stamps, extra dates, method notes or review-status
-disclaimers in public copy; allow one plain update date.
+disclaimers in public copy; allow one plain update date, the Christian scope note
+and the overdue "review due" marker.
 
 For an editorial-only point-first pass, compare every changed passage with its
 previous supported meaning and the existing evidence/locators. Reopen evidence

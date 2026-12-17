@@ -36,7 +36,8 @@ not a completed review.
 Public copy shows one plain update date. Research, check and review stamps, extra
 dates, method notes and review-status disclaimers are internal process records:
 keep them in data or the research register, not on the page. Keep citations and
-limitations that change how readers use the content, phrased for them.
+limitations that change how readers use the content, phrased for them. The
+Christian scope note and the overdue "review due" marker are reader-facing, not stamps.
 
 For assisted discovery/extraction, prefer deterministic authoritative APIs and
 search, then the lowest-cost capable model, escalating for difficult discovery,
