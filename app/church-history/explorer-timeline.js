@@ -65,7 +65,9 @@
     const evidenceDialog = $('timeline-evidence');
     graph.addEventListener('click', (click) => {
       if (click.detail === 0 && click.target.closest('.gt-playback-toggle[aria-pressed="true"]')) {
-        graph.querySelector('.gt-playback:not([hidden]) .gt-playback-pause')?.focus({ preventScroll: true });
+        const pause = graph.querySelector('.gt-playback:not([hidden]) .gt-playback-pause');
+        pause?.focus({ preventScroll: true });
+        pause?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
         return;
       }
       const link = click.target.closest('.graphiti-citations a');

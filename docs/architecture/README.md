@@ -72,8 +72,9 @@ requests reduced motion. Other Graphiti charts use Graphiti's defaults.
 
 **Play history** starts playback and opens Graphiti's compact controls over the
 plot without resizing it, including in short windows. Keyboard activation moves
-focus into those controls. The date label follows the timeline data's precision,
-and turning on reduced motion pauses active playback. Opening site search or
+focus into those controls and scrolls them into view if needed. The date label
+follows the timeline data's precision, and turning on reduced motion pauses
+active playback. Opening site search or
 Filters closes the chart's Key and lists panel. During drag and release glide,
 Graphiti keeps neighbouring spans drawn and updates the range label. Browser
 checks wait for the domain to commit after the release momentum settles.

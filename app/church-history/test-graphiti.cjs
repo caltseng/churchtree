@@ -335,26 +335,36 @@ async function assertResponsiveLayout(browser, url) {
     assert(playBox.width >= 32 && playBox.height >= 32, 'Playback is reachable even in short layouts');
     assert(playBox.y + playBox.height <= frame.y, 'Play sits in the header above the plot');
     assert(await playback.isHidden(), 'The strip starts closed');
+    const scrollBefore = await page.evaluate(() => scrollY);
     if (width === 844) await play.press('Enter');
+    else if (width === 667) await play.press('Space');
     else await play.click();
     assert.equal(await play.getAttribute('aria-pressed'), 'true');
     assert.equal(await play.getAttribute('data-gt-state'), 'playing');
+    const activeFrame = await timeline.locator('.gt-frame').boundingBox();
     const panel = await playback.boundingBox();
-    assert(panel && panel.x >= frame.x && panel.x + panel.width <= frame.x + frame.width + 1);
+    assert(panel && panel.x >= activeFrame.x && panel.x + panel.width <= activeFrame.x + activeFrame.width + 1);
     assert(panel.height <= 40, `The playback strip stays compact (${panel.height}px)`);
-    assert(panel.y >= frame.y && panel.y + panel.height <= frame.y + frame.height + 1, 'Playback overlays the plot');
+    assert(
+      panel.y >= activeFrame.y && panel.y + panel.height <= activeFrame.y + activeFrame.height + 1,
+      'Playback overlays the plot',
+    );
+    const scrollDelta = (await page.evaluate(() => scrollY)) - scrollBefore;
     assert.deepEqual(
-      await timeline.locator('.gt-frame').boundingBox(),
+      { ...activeFrame, y: activeFrame.y + scrollDelta },
       frame,
-      'Playback does not change plot geometry',
+      'Playback reveals the controls without changing the plot layout',
     );
     const date = playback.getByRole('slider', { name: 'Playback date' });
     assert.match(await date.getAttribute('aria-valuetext'), /^\d{1,4}$/, 'Year-only data omits month and day');
-    if (width === 844) {
+    if (height <= 390) {
+      const pause = playback.getByRole('button', { name: 'Pause', exact: true });
       assert(
-        await playback
-          .getByRole('button', { name: 'Pause', exact: true })
-          .evaluate((el) => el === document.activeElement),
+        await pause.evaluate((el) => {
+          const { top, bottom } = el.getBoundingClientRect();
+          return el === document.activeElement && top >= 0 && bottom <= innerHeight;
+        }),
+        'Keyboard Play reveals the focused Pause button',
       );
       await page.keyboard.press('Tab');
       assert(
@@ -365,6 +375,8 @@ async function assertResponsiveLayout(browser, url) {
       await page.keyboard.press('Tab');
       assert(await playback.getByRole('combobox', { name: 'Speed' }).evaluate((el) => el === document.activeElement));
       assert.equal(await play.getAttribute('data-gt-state'), 'playing', 'Tabbing to Speed does not pause playback');
+    }
+    if (width === 844) {
       for (let tick = 0; tick < 2; tick++) {
         await page.waitForFunction(
           (previous) => document.querySelector('.gt-playback-date').textContent !== previous,
@@ -380,7 +392,13 @@ async function assertResponsiveLayout(browser, url) {
     }
     await playback.getByRole('button', { name: 'Stop', exact: true }).click();
     assert(await playback.isHidden(), 'Stop closes the playback overlay');
-    assert(await play.evaluate((button) => button === document.activeElement), 'Stop restores toolbar focus');
+    assert(
+      await play.evaluate((button) => {
+        const { top, bottom } = button.getBoundingClientRect();
+        return button === document.activeElement && top >= 0 && bottom <= innerHeight;
+      }),
+      'Stop restores visible toolbar focus',
+    );
     if (width === 844) {
       const full = await view(page);
       await page.getByRole('button', { name: 'Zoom in', exact: true }).tap();
