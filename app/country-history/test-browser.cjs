@@ -103,7 +103,7 @@ async function checkReading(page, url, data, viewport, fixtures) {
       await button.focus();
       await page.keyboard.press('Enter');
       await page.waitForURL((url) => url.hash === '#' + id, { timeout: 5000 });
-      assert(await page.locator('#reading-selection .source-credit a').count());
+      assert(await page.locator('#reading-selection article .citation-marker').count());
       assert(await page.locator('#reading-selection .critical-note').isVisible());
       assert(
         await page
@@ -294,7 +294,7 @@ browserTest(root, async ({ browser, base }) => {
           await details.locator('article').waitFor({ state: 'visible' });
           const selectedRange = await page.locator('#visible-range').innerText();
           assert(await details.locator('article').isVisible());
-          assert(await details.locator('.source-credit a').count());
+          assert(await details.locator('article .citation-marker').count());
           assert(await details.locator('.critical-note').isVisible());
           await details.locator('.record-evidence > summary').click();
           assert(await details.locator('.sources li').first().isVisible());

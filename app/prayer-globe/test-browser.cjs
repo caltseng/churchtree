@@ -278,7 +278,10 @@ async function keyboardAndList(browser, base) {
       if (focuses.length !== profile.items.length) throw new Error(id + ' omits prayer priorities');
       for (const [index, item] of profile.items.entries()) {
         const focus = focuses[index];
-        if (focus.firstChild?.nodeType !== Node.TEXT_NODE || focus.firstChild.textContent !== item.prayerFocus)
+        if (
+          focus.firstChild?.nodeType !== Node.TEXT_NODE ||
+          focus.firstChild.textContent.trimEnd() !== item.prayerFocus
+        )
           throw new Error(item.id + ' does not lead with its prayer priority');
         if (
           focus.querySelectorAll('.source-note-link').length !== new Set(item.sources.map((ref) => ref.sourceId)).size
@@ -453,8 +456,10 @@ async function itemLinks(browser, base) {
     city.capital,
     'The city link shows the UN capital note when it is flagged',
   );
+  const contextSummary = await added.locator('#abidjan-context-summary').textContent();
+  assert.match(contextSummary, /\u00a0(?:\[\d+\])+$/, 'The context summary ends with its citation markers');
   assert.equal(
-    await added.locator('#abidjan-context-summary').textContent(),
+    contextSummary.replace(/\u00a0(?:\[\d+\])+$/, ''),
     profiles.find(({ placeId }) => placeId === city.id).context.summary,
   );
   await added.close();
