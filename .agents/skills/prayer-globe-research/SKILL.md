@@ -28,10 +28,16 @@ exclusions and unresolved gaps before claiming coverage.
 
 For a Christian-content refresh, preserve batch `researchedOn`, profile
 `reviewedOn`, shared news, measures and their dates unless actually re-researched.
-Use `christianResearch.researchedOn` and a short public scope/limitation `note`
-for a completed review of the church items and prayer priorities only; it is not
-a measurement date or whole-profile review. An access failure or rebuild is not
-a completed review.
+Record `christianResearch.researchedOn` and a short reader-facing scope/limitation
+`note` for a completed review of the church items and prayer priorities only; it
+is not a measurement date or whole-profile review. An access failure or rebuild is
+not a completed review.
+
+Public copy shows one plain update date. Research, check and review stamps, extra
+dates, method notes and review-status disclaimers are internal process records:
+keep them in data or the research register, not on the page. Keep citations and
+limitations that change how readers use the content, phrased for them. The
+Christian scope note and the overdue "review due" marker are reader-facing, not stamps.
 
 For assisted discovery/extraction, prefer deterministic authoritative APIs and
 search, then the lowest-cost capable model, escalating for difficult discovery,
