@@ -262,7 +262,9 @@ items.forEach((item, index) => {
   top.addEventListener('lostpointercapture', endDrag);
 });
 function layoutCards(mode, { shuffle = false, keepOpen = false } = {}) {
-  const open = keepOpen ? expanded : null;
+  // A refresh keeps only a card the user is still on; one awaiting its hover/focus close closes as before.
+  const open =
+    keepOpen && expanded && (expanded.contains(document.activeElement) || expanded.matches(':hover')) ? expanded : null;
   if (!open) {
     closeCard();
     dismissed = null;
