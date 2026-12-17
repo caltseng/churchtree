@@ -53,6 +53,24 @@ unknown end dates, with full date wording in accessible names and tooltips.
 `npm run test:graphiti-history` checks the real-data calendar with classic
 scrollbars at four desktop sizes and one phone size.
 
+#### Graphiti motion
+
+Church History and Prayer Globe set every Graphiti `motion` key explicitly
+(`timelineMotion` in `app/church-history/explorer-timeline.js` and `globeMotion`
+in `app/prayer-globe/graphiti-globe.mjs`). Both keep entrance, feedback, data
+changes, trace, glide and transitions on. Church History also turns on history
+playback and the still-going pulse for ongoing entries. Stories, journeys and
+network time stay off because ChurchTree has no authored story steps, ordered
+place itineraries or network chart yet; the globe leaves the timeline-only keys
+off and keeps Graphiti's default automatic rotation, which the host **Automatic rotation**
+button controls. Graphiti reduces `full` motion when the operating system
+requests reduced motion. Other Graphiti charts use Graphiti's defaults.
+
+The playback controls follow the plot in visual and focus order, in one row.
+Layouts 500px tall or less leave them out so the plot keeps its height. Glide
+commits a dragged or swiped domain once its release momentum settles, so browser
+checks wait for that commit rather than reading the domain at release.
+
 U.S. affiliation pies use Graphiti in both classification lenses
 (`app/us-denominations/graphiti-pie.mjs`). National denominators, rounded
 overflow, hatched unitemized gaps and unsliced threshold or unavailable values
@@ -127,13 +145,13 @@ qualifications, and selecting one opens its endpoints and Evidence without
 moving the timeline.
 **Reset** fits the date range without changing the calendar orientation.
 Choose **Explore relationships** for named, dated relationship cards. The icon
-switch and its accessible label come from [Graphiti's presentation contract](https://github.com/caltseng/graphiti/blob/fe85bc70ed27d5d40ea83d1bd61949b34eb9ea5a/docs/architecture/README.md#browser-timeline).
+switch and its accessible label come from [Graphiti's presentation contract](https://github.com/caltseng/graphiti/blob/2938758f5fe86de4d412fa2a7eb8919f45e1534e/docs/architecture/README.md#browser-timeline).
 Church History saves `?presentation=relationships` in the URL; switching back
 or using **Reveal on timeline** clears that parameter without changing the
 remaining query or fragment.
 Choose **Graphiti 3D** under **Filters → Timeline renderer**,
 or open `?timeline=graphiti-3d`. The 3D assets load on opt-in from the
-[pinned Graphiti revision](https://github.com/caltseng/graphiti/tree/fe85bc70ed27d5d40ea83d1bd61949b34eb9ea5a).
+[pinned Graphiti revision](https://github.com/caltseng/graphiti/tree/2938758f5fe86de4d412fa2a7eb8919f45e1534e).
 These views use the same timeline model and details. Camera movement changes
 the view, not dates or relationships. A blocked 3D asset, unavailable WebGL2
 or a lost context displays an error. Readers can retry 3D or explicitly choose

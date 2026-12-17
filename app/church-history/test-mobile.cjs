@@ -17,6 +17,17 @@ const repoRoot = path.resolve(__dirname, '../..'),
 fs.mkdirSync(output, { recursive: true });
 
 const domain = (page) => page.evaluate(() => CHURCHTREE_TIMELINE.snapshot().domain);
+// Glide commits a panned domain once the release momentum settles.
+async function pannedDomain(page, before) {
+  await page
+    .waitForFunction(
+      (start) => CHURCHTREE_TIMELINE.snapshot().domain.some((v, i) => Math.abs(v - start[i]) > 0.1),
+      before,
+      { timeout: 3000 },
+    )
+    .catch(() => {});
+  return domain(page);
+}
 
 async function assertTimelineControlsFit(page, size) {
   const stage = await page.locator('.graph-stage').boundingBox();
@@ -277,7 +288,7 @@ async function assertPinchAndPan(page, context, filters) {
       const pan = await touchOrigin(orientation, branch, [0]);
       const beforePan = await domain(page);
       await gesture([pan(0)], [pan(-65)]);
-      const panned = await domain(page);
+      const panned = await pannedDomain(page, beforePan);
       assert(
         Math.max(...panned.map((v, i) => Math.abs(v - beforePan[i]))) > 0.1,
         orientation + ' ' + branch + ' One-finger drag must pan time ' + JSON.stringify({ beforePan, panned }),
@@ -409,7 +420,7 @@ async function assertPhoneTimeline(page, context, size, graphBefore) {
       await client.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x - distance, y }] });
     }
     await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-    assert((await domain(page))[0] > before[0], 'A real touch swipe must pan time horizontally');
+    assert((await pannedDomain(page, before))[0] > before[0], 'A real touch swipe must pan time horizontally');
   }
 }
 

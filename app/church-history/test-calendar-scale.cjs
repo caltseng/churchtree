@@ -7,25 +7,30 @@ const domain = (page) => page.evaluate(() => window.CHURCHTREE_TIMELINE.snapshot
 const frame = (page) =>
   page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
 
-async function point(page, card) {
-  const result = await page.locator('.gt-viewport').evaluate((plot, card) => {
-    const box = plot.getBoundingClientRect();
-    for (let y = box.top + 60; y < box.bottom - 10; y += 8) {
-      for (let x = box.left + 20; x < box.right - 10; x += 8) {
-        const hit = document.elementFromPoint(x, y);
-        if (!plot.contains(hit) || !hit.closest('.gt-surface')) continue;
-        const control = hit.closest('button.gt-node-label:not(.gt-hit)');
-        const id = control && JSON.parse(control.dataset.gtAction)[1];
-        if (
-          card
-            ? id && window.CHURCHTREE_DATA.edges.some((e) => e.from_id === id || e.to_id === id)
-            : !hit.closest('button, a, .gt-lane-title')
-        ) {
-          return { x, y, dy: y < box.top + box.height / 2 ? 120 : -120 };
+async function point(page, card, skip = 0) {
+  const result = await page.locator('.gt-viewport').evaluate(
+    (plot, [card, skip]) => {
+      const box = plot.getBoundingClientRect();
+      const seen = new Set();
+      for (let y = box.top + 60; y < box.bottom - 10; y += 8) {
+        for (let x = box.left + 20; x < box.right - 10; x += 8) {
+          const hit = document.elementFromPoint(x, y);
+          if (!plot.contains(hit) || !hit.closest('.gt-surface')) continue;
+          const control = hit.closest('button.gt-node-label:not(.gt-hit)');
+          const id = control && JSON.parse(control.dataset.gtAction)[1];
+          if (
+            card
+              ? id && !seen.has(id) && window.CHURCHTREE_DATA.edges.some((e) => e.from_id === id || e.to_id === id)
+              : !hit.closest('button, a, .gt-lane-title')
+          ) {
+            if (card && seen.add(id).size <= skip) continue;
+            return { x, y, dy: y < box.top + box.height / 2 ? 120 : -120 };
+          }
         }
       }
-    }
-  }, card);
+    },
+    [card, skip],
+  );
   assert.ok(result, `visible ${card ? 'card' : 'background'} required`);
   return result;
 }
@@ -72,9 +77,19 @@ async function zoom(page, type) {
   return { elapsed, task };
 }
 
-async function drag(page, touch, card) {
+// direction overrides the drag sign so a second drag can leave the extent edge a glide reached.
+async function drag(page, touch, card, direction) {
   const before = await domain(page);
-  const { x, y, dy } = await point(page, card);
+  const preview = page.locator('.gt-preview');
+  let target = await point(page, card);
+  if (!touch) await page.mouse.move(target.x, target.y);
+  // Graphiti previews only cards with relationships plotted in the current view.
+  for (let skip = 1; !touch && card && !(await previewed(preview)); skip++) {
+    target = await point(page, card, skip);
+    await page.mouse.move(target.x, target.y);
+  }
+  const { x, y } = target;
+  const dy = direction ? Math.sign(direction) * Math.abs(target.dy) : target.dy;
   const plot = page.locator('.gt-surface > svg');
   const top = (await plot.boundingBox()).y;
   const send = (type, offset = 0) =>
@@ -82,11 +97,6 @@ async function drag(page, touch, card) {
       type,
       touchPoints: type === 'touchEnd' ? [] : [{ x, y: y + offset }],
     });
-  const preview = page.locator('.gt-preview');
-  if (!touch) {
-    await page.mouse.move(x, y);
-    if (card) await preview.waitFor({ state: 'visible' });
-  }
   const start = await page.evaluate(() => performance.now());
   if (touch) await send('touchStart');
   else await page.mouse.down();
@@ -101,10 +111,33 @@ async function drag(page, touch, card) {
   const end = await page.evaluate(() => performance.now());
   if (touch) await send('touchEnd');
   else await page.mouse.up();
-  await frame(page);
-  assert.notEqual((await domain(page))[0], before[0], `${card ? 'card' : 'background'} must pan time`);
+  // Graphiti glide (M8) carries the pan after release and commits the domain once it settles.
+  assert.notEqual((await settle(page, before))[0], before[0], `${card ? 'card' : 'background'} must pan time`);
   if (!touch && card) assert(await preview.isHidden(), 'dragging from a hovered card dismisses its preview');
-  return page.evaluate(([start, end]) => window.longestTask(start, end), [start, end]);
+  return { task: await page.evaluate(([start, end]) => window.longestTask(start, end), [start, end]), dy };
+}
+
+const previewed = (preview) =>
+  preview.waitFor({ state: 'visible', timeout: 1000 }).then(
+    () => true,
+    () => false,
+  );
+
+// Waits up to 3 s for the domain to leave `before` and then hold still for 300 ms.
+async function settle(page, before) {
+  let last = before;
+  let stillSince = null;
+  for (const deadline = Date.now() + 3000; Date.now() < deadline; ) {
+    await frame(page);
+    const current = await domain(page);
+    const moved = current[0] !== before[0];
+    if (moved && current[0] === last[0] && current[1] === last[1]) {
+      stillSince ??= Date.now();
+      if (Date.now() - stillSince >= 300) return current;
+    } else stillSince = null;
+    last = current;
+  }
+  return last;
 }
 
 async function chartGeometry(page) {
@@ -112,8 +145,9 @@ async function chartGeometry(page) {
     const plot = graph.querySelector('.gt-viewport');
     const picker = graph.querySelector('.gt-lane-picker:not([hidden])');
     // The lane picker is a single row of controls that may scroll on its own; it is not a chart axis.
+    // Content in closed disclosures, such as the playback steps list, is not rendered.
     const axes = [graph, ...graph.querySelectorAll('*')].flatMap((el) => {
-      if (el === picker) return [];
+      if (el === picker || !el.checkVisibility()) return [];
       const style = getComputedStyle(el);
       return [
         ...(style.overflowX.match(/auto|scroll/) && el.scrollWidth > el.clientWidth ? [[el.className, 'X']] : []),
@@ -241,12 +275,16 @@ async function check(browser, base, viewport, mobile) {
     const wheel = await zoom(page, 'wheel');
     const touch = mobile && (await page.context().newCDPSession(page));
     const background = await drag(page, touch, false);
-    const card = await drag(page, touch, true);
+    const card = await drag(page, touch, true, -background.dy);
     const initial = await page.evaluate((end) => window.longestTask(0, end), rendered);
     console.log({ viewport, initial, click, wheel, background, card });
     assert.ok(initial <= 300, 'initial task exceeds 300 ms');
     assert.ok(Math.max(click.elapsed, wheel.elapsed) <= 100, 'zoom exceeds 100 ms');
-    assert.equal(Math.max(click.task, wheel.task, background, card), 0, 'pan and zoom must not produce long tasks');
+    assert.equal(
+      Math.max(click.task, wheel.task, background.task, card.task),
+      0,
+      'pan and zoom must not produce long tasks',
+    );
     await page.goto(`${base}/church-history/`);
     await page.locator('.gt-axis .gt-date').first().waitFor();
     await frame(page);

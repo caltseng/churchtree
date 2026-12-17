@@ -2,6 +2,25 @@ import { mountGlobe } from './globe-browser.js';
 
 const PICK_TOLERANCE = 14;
 
+// Every applicable Graphiti motion capability is set explicitly; see docs/prayer-globe.md#motion.
+// `autoRotate` keeps its default (on): an explicit value would add Graphiti's own rotation
+// control beside the host's Automatic rotation button.
+export const globeMotion = Object.freeze({
+  level: 'full',
+  entrance: true,
+  feedback: true,
+  dataChanges: true,
+  trace: true,
+  glide: true,
+  transitions: true,
+  // The roster has no ordered itineraries or story steps; the timeline-only keys don't apply.
+  journeys: false,
+  stories: false,
+  playback: false,
+  stillGoing: false,
+  networkTime: false,
+});
+
 function geoRing(ring) {
   const first = ring[0];
   const last = ring.at(-1);
@@ -62,6 +81,7 @@ export function createGraphitiGlobe(viewport, options) {
     features,
     view: options.view,
     labelMinZoom: 2.2,
+    motion: globeMotion,
     onPick(pick) {
       const target = place(paddedPick ?? pick);
       paddedPick = undefined;

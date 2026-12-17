@@ -52,6 +52,7 @@ export function renderGraphiti({
   inspector,
   rotateLabels = false,
   lanePickerLabel,
+  motion,
   initialPresentation,
   onPresentationChange,
   onRange,
@@ -88,6 +89,7 @@ export function renderGraphiti({
     edgeLabel: edgeLabel && (({ record }) => edgeLabel(record)),
     laneTitle: (id) => titles.get(id),
     density: 'compact',
+    ...(motion && { motion }),
     onViewChange: ({ domain, selection }) => {
       onRange(years(domain));
       const changed = selected?.id !== selection?.id || selected?.kind !== selection?.kind;

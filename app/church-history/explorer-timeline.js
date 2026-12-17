@@ -1,5 +1,21 @@
 (() => {
   'use strict';
+  // Every Graphiti motion capability is set explicitly; see docs/architecture/README.md#graphiti-motion.
+  const timelineMotion = Object.freeze({
+    level: 'full',
+    entrance: true,
+    feedback: true,
+    dataChanges: true,
+    trace: true,
+    glide: true,
+    transitions: true,
+    playback: true,
+    stillGoing: true,
+    // No host data yet: no authored story steps, no place itineraries and no network chart.
+    stories: false,
+    journeys: false,
+    networkTime: false,
+  });
   window.createChurchTimeline = ({
     graph,
     data: d,
@@ -85,6 +101,9 @@
       toolbar.className = 'calendar-toolbar';
       range.before(toolbar);
       toolbar.append(range, graphTools);
+      // Playback is secondary to the plot, so it follows the plot in both visual and focus order.
+      const playback = graph.querySelector('.gt-calendar > .gt-playback');
+      if (playback) graph.querySelector('.gt-calendar > .gt-frame')?.after(playback);
       const key = graph.querySelector('.gt-calendar > .gt-calendar-help');
       // Graphiti moves the key around the plot when it enters or leaves phone overview.
       key.id = 'timeline-key-content';
@@ -312,6 +331,7 @@
               })),
           },
           lanePickerLabel: 'Traditions',
+          motion: timelineMotion,
           initialPresentation: presentation,
           onPresentationChange(next) {
             presentation = next;

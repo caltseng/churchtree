@@ -40,6 +40,16 @@ introducing the request.
 See the [Globe scenarios](user-scenarios.md#scenarios) for search, camera,
 citations and recovery checks.
 
+### Motion
+
+The globe sets Graphiti's motion options explicitly (`globeMotion` in
+`app/prayer-globe/graphiti-globe.mjs`): entrance, pick feedback, data changes,
+trace, camera glide and transitions are on. Journeys and stories stay off because
+the roster has no ordered itineraries or story steps, and playback, still-going
+and network time apply only to other chart types. Automatic rotation keeps
+Graphiti's default, so the host **Automatic rotation** button remains its only control. See
+[Graphiti motion](architecture/README.md#graphiti-motion).
+
 ## Files
 
 | File                                                 | Role                                                                                                                                 |

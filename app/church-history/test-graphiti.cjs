@@ -314,6 +314,12 @@ async function assertResponsiveLayout(browser, url) {
     const frame = await timeline.locator('.gt-frame').boundingBox();
     if (hasTouch) assert(button.width >= 44 && button.height >= 44, 'The presentation switch has a 44px touch target');
     assert(frame.y - button.y <= 52, 'The plot starts just below the compact header');
+    const play = timeline.getByRole('button', { name: 'Play history' });
+    if (height > 500) {
+      const playBox = await play.boundingBox();
+      assert(playBox && playBox.y >= frame.y + frame.height, 'History playback follows the plot');
+      assert(playBox.height >= 44, 'Playback has a 44px touch target');
+    } else assert(!(await play.isVisible()), 'Short layouts leave playback out to keep the plot');
     await assertCalendarToolbar(page);
     assert.equal(await relationships.getAttribute('title'), 'Explore relationships');
     assert.equal(await relationships.textContent(), '', 'The switch is icon only');
