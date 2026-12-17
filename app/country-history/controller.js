@@ -194,7 +194,13 @@
       if (mode === 'era') drawReading(visible);
     }
     $('record-list').hidden = mode !== 'text';
-    $('text-controls').hidden = mode !== 'text';
+    $('orientation-views').hidden = mode !== 'timeline';
+    if (!chapters)
+      for (const [id, value] of [
+        ['timeline-view', 'timeline'],
+        ['text-view', 'text'],
+      ])
+        $(id).setAttribute('aria-pressed', mode === value);
     $('vertical').setAttribute('aria-pressed', orientation === 'vertical');
     $('horizontal').setAttribute('aria-pressed', orientation === 'horizontal');
     if (mode === 'timeline') {
@@ -339,15 +345,19 @@
       (button || $('chapter-title')).focus();
     };
   }
-  for (const [button, panel] of [
+  const panels = [
     ['search-toggle', 'search-panel'],
     ['filters-toggle', 'filters-panel'],
-  ]) {
+    ['info-toggle', 'scope-info'],
+  ];
+  for (const [button, panel] of panels) {
     $(button).onclick = () => {
       const open = $(panel).hidden;
-      $(panel).hidden = !open;
-      $(button).setAttribute('aria-expanded', open);
-      if (open) $(panel).querySelector('input,select').focus();
+      for (const [other, otherPanel] of panels) {
+        $(otherPanel).hidden = other !== button || !open;
+        $(other).setAttribute('aria-expanded', other === button && open);
+      }
+      if (open) ($(panel).querySelector('input,select') || $(panel).querySelector('h2')).focus();
     };
     $(panel).addEventListener('keydown', (event) => {
       if (event.key === 'Escape') {
@@ -357,11 +367,6 @@
       }
     });
   }
-  $('info-toggle').onclick = () => {
-    $('scope-info').open = !$('scope-info').open;
-    $('info-toggle').setAttribute('aria-expanded', $('scope-info').open);
-  };
-  $('scope-info').ontoggle = () => $('info-toggle').setAttribute('aria-expanded', $('scope-info').open);
   $('search-panel').onsubmit = (event) => {
     event.preventDefault();
     mode = 'text';
@@ -389,18 +394,22 @@
       range = domain || range;
       draw();
     };
-  $('text-view').onclick = () => {
+  function showText() {
     range = control?.snapshot().domain || range;
     mode = 'text';
     draw();
     $('record-list').focus();
-  };
-  document.querySelector('.skip-link').onclick = $('text-view').onclick;
-  $('timeline-view').onclick = () => {
-    mode = 'timeline';
-    draw();
-    graph.focus();
-  };
+  }
+  document.querySelector('.skip-link').onclick = showText;
+  if (!chapters) {
+    $('timeline-views').hidden = false;
+    $('text-view').onclick = showText;
+    $('timeline-view').onclick = () => {
+      mode = 'timeline';
+      draw();
+      graph.focus();
+    };
+  }
   $('zoom-in').onclick = () => control?.step(1.5);
   $('zoom-out').onclick = () => control?.step(1 / 1.5);
   $('earlier').onclick = () => control?.pan(-0.4);
@@ -473,6 +482,9 @@
   window.addEventListener('popstate', restore);
   window.addEventListener('hashchange', restore);
   $('enhanced-actions').hidden = false;
+  // Without JavaScript the scope notes stay visible; with it they open from Info.
+  $('scope-info').hidden = true;
+  $('info-toggle').hidden = false;
   readQuery();
   if (!draw()) {
     // Keep malformed deep-link bounds visible for correction; never silently normalize them.

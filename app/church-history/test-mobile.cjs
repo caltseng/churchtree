@@ -499,7 +499,7 @@ async function assertNarrowScrollbarLayout(browser, base) {
     const { graphGutter, laneScrollbar, brandFits, clipped } = await page.evaluate(() => {
       const graph = document.querySelector('#graph');
       const plot = graph.querySelector('.gt-viewport');
-      const brand = document.querySelector('.explorer-header .main-branch-brand');
+      const brand = document.querySelector('.explorer-header .page-name');
       const search = document.querySelector('#mobile-search-toggle');
       const buttons = document.querySelectorAll(
         '.explorer-actions button, .explorer-header .site-menu-trigger, .calendar-toolbar .graph-tools button',
@@ -512,17 +512,26 @@ async function assertNarrowScrollbarLayout(browser, base) {
           brand.getBoundingClientRect().right <= search.getBoundingClientRect().left,
         clipped: [...buttons]
           .filter((button) => {
-            const { left, right, top, bottom, width, height } = button.getBoundingClientRect();
+            // Compact controls extend their touch target with ::after. Every point of the centred 44px
+            // area must reach this button, or an adjacent control whose area shares the gap.
+            const { left, top, width, height } = button.getBoundingClientRect();
             const x = left + width / 2;
             const y = top + height / 2;
+            const reach = Math.max(width, height, 44) / 2 - 0.5;
+            if (!button.contains(document.elementFromPoint(x, y))) return true;
             const edges = [
-              [left + 1, y],
-              [right - 1, y],
-              [x, top + 1],
-              [x, bottom - 1],
+              [x - reach, y],
+              [x + reach, y],
+              [x, y - reach],
+              [x, y + reach],
             ];
             return (
-              width < 32 || height < 32 || edges.some(([x, y]) => !button.contains(document.elementFromPoint(x, y)))
+              width < 32 ||
+              height < 32 ||
+              edges.some(([x, y]) => {
+                const hit = document.elementFromPoint(x, y);
+                return !hit || ![...buttons].some((control) => control.contains(hit));
+              })
             );
           })
           .map((button) => button.getAttribute('aria-label')),
@@ -530,8 +539,8 @@ async function assertNarrowScrollbarLayout(browser, base) {
     });
     assert.equal(graphGutter, 0, 'The narrow short window does not give the graph a vertical scrollbar');
     assert(laneScrollbar, 'The lane plot still has a native horizontal scrollbar');
-    assert(brandFits, 'The full wordmark fits without overlapping Search');
-    assert.deepEqual(clipped, [], 'Header, zoom and pan buttons have fully visible usable targets');
+    assert(brandFits, 'The full page name fits without overlapping Search');
+    assert.deepEqual(clipped, [], 'Header, zoom and pan buttons have unobstructed 44px touch targets');
     await assertCalendarToolbar(page);
     await page.screenshot({ path: path.join(output, 'mobile-native-scrollbars-320x256.png') });
   } finally {

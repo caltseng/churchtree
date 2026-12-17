@@ -379,19 +379,18 @@ ${section(
 <link rel="stylesheet" href="globe.css">
 <script defer src="../shared/backend-config.js"></script><script defer src="../shared/content-client.js"></script><script defer src="../shared/html-escape.js"></script><script defer src="../shared/search-normalize.js"></script><script defer src="model.js"></script><script defer src="render.js"></script><script defer src="controller.js" data-src="${esc(controlModule)}"></script>
 </head><body data-mode="prayer">${shell.header({
-      className: 'site-header',
-      tagline: true,
+      pageName: 'Prayer globe',
+      pageNameHtml: '<span class="prayer-only">Prayer globe</span><span class="overview-only">World globe</span>',
       skipTarget: 'main',
       skipLabel: 'Skip to globe briefings',
-      content: '<a class="info-link" href="#about">Info</a>',
-    })}
-<main id="main" tabindex="-1">
-<div class="globe-heading"><h1><span class="prayer-only">Prayer globe</span><span class="overview-only">World globe</span></h1>
-<p class="intro">Sourced briefings on the 80 most populous countries and areas and their largest cities.<span class="prayer-only"> Includes church context and prayer focuses.</span></p></div>
-<div class="globe-toolbar" id="globe-toolbar" hidden>
-<div class="mode-toggle segmented" role="group" aria-label="Briefing mode"><button type="button" data-mode-choice="overview" aria-pressed="false">World overview</button><button type="button" data-mode-choice="prayer" aria-pressed="true">Christian prayer</button></div>
+      toolbarLabel: 'Globe controls',
+      toolbar: `<div class="toolbar-group globe-toolbar" id="globe-toolbar" hidden>
+<div class="segmented mode-toggle" role="group" aria-label="Briefing mode"><button type="button" data-mode-choice="overview" aria-pressed="false">World overview</button><button type="button" data-mode-choice="prayer" aria-pressed="true">Christian prayer</button></div>
 <div class="search-box"><label for="place-search" class="visually-hidden">Search countries and cities</label><input id="place-search" type="search" placeholder="Search countries and cities" autocomplete="off" aria-describedby="search-status"></div>
 </div>
+<div class="toolbar-end">${shell.infoLink('#about')}</div>`,
+    })}
+<main id="main" tabindex="-1">
 <p id="globe-load-status" role="status"></p>
 <p id="globe-renderer-error" role="alert"></p>
 <button type="button" id="globe-retry" hidden>Retry</button>
@@ -417,6 +416,7 @@ ${section(
 </div>
 </div>
 <section id="about" class="about" aria-labelledby="about-heading"><h2 id="about-heading">Sources and methods</h2>
+<p>Sourced briefings on the 80 most populous countries and areas and their largest cities.<span class="prayer-only"> Christian prayer mode adds church context and prayer focuses.</span></p>
 <p>Places: United Nations, <a href="https://population.un.org/wup/">World Urbanization Prospects 2025</a> (CC BY 3.0 IGO), consistent with World Population Prospects 2024. Boundaries: <a href="https://www.naturalearthdata.com/">Natural Earth</a> 1:110m Admin 0 v5.1.2, public domain. Boundaries are for navigation, not a statement on disputed borders.</p>
 <div id="globe-methods"></div>
 <details><summary>Freshness and review</summary><p>Each development shows its event or report date. It is labelled recent only within ${model.RECENT_WINDOW_DAYS} days of today and then becomes dated background. Research dates never change when the site is rebuilt. A briefing older than ${model.REVIEW_DUE_DAYS} days since review is marked as due for review.</p></details>

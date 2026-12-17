@@ -133,7 +133,9 @@ module.exports = async function visibility(browser, url, audioBytes) {
       );
       if (mode === 'reduced') {
         const bytes = await Promise.all(images.map(async (response) => (await response.body()).length));
-        assert(bytes.reduce((sum, size) => sum + size, 0) <= 150000, 'Fire images before scrolling stay within 150 KB');
+        // The compact header leaves two rows of song art on the first screen, so the budget covers the header
+        // scene plus those visible covers.
+        assert(bytes.reduce((sum, size) => sum + size, 0) <= 180000, 'Fire images before scrolling stay within 180 KB');
         assert.equal(await page.locator('[data-fire-scene] canvas:visible').count(), 0);
       }
       if (mode === 'no-webgl')

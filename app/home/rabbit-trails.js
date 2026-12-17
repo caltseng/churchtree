@@ -262,6 +262,8 @@ items.forEach((item, index) => {
   top.addEventListener('lostpointercapture', endDrag);
 });
 function layoutCards(mode, shuffle = false) {
+  // Late font loads and resizes re-run layout; keep a card the user is working in open.
+  const keepOpen = expanded && expanded.contains(document.activeElement) ? expanded : null;
   closeCard();
   dismissed = null;
   const width = board.clientWidth,
@@ -319,6 +321,7 @@ function layoutCards(mode, shuffle = false) {
     const insetY = Math.max(17, (ch * Math.cos(radians) + cw * Math.sin(radians) - ch) / 2 + 2);
     setPosition(card, clamp(x, insetX, width - cw - insetX), clamp(y, insetY, height - ch - insetY), rot);
   });
+  if (keepOpen) openCard(keepOpen);
 }
 document.querySelector('#shuffle').addEventListener('click', () => {
   layout = 'scattered';

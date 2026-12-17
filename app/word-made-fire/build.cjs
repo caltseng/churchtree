@@ -113,8 +113,25 @@ ${request ? '<p class="fire-note">' + esc(request.inspiration) + '. ' + esc(requ
 if (require.main === module) {
   const root = path.resolve(__dirname, '..');
   const values = module.exports(require('./data.cjs'));
-  const html = fs
-    .readFileSync(path.join(root, 'templates/word-made-fire.html'), 'utf8')
+  const template = fs.readFileSync(path.join(root, 'templates/word-made-fire.html'), 'utf8');
+  const parts = {};
+  const page = template.replace(/<!--fire-(\w+)-->([\s\S]*?)<!--\/fire-\1-->\n?/g, (_, key, markup) => {
+    parts[key] = markup;
+    return '';
+  });
+  const html = page
+    .replace('{{header}}', () =>
+      shell.header({
+        className: 'fire-dock',
+        pageName: 'Word Made Fire',
+        pageNameHtml: parts.name,
+        content: parts.background,
+        toolbar: parts.toolbar.replace('{{info}}', () => shell.infoLink('#about')),
+        toolbarLabel: 'Song tools',
+        skipTarget: 'main',
+        skipLabel: 'Skip to Word Made Fire',
+      }),
+    )
     .replace(/\{\{fire-(\w+)\}\}/g, (_, key) => {
       if (!Object.hasOwn(values, key)) throw new Error('Unknown Fire template field: ' + key);
       return values[key];
@@ -127,10 +144,8 @@ if (require.main === module) {
         siteName: 'Word Made Fire',
         icon: 'assets/word-made-fire/optimized/poster.png',
         themeScript: false,
-        brandStyles: false,
       }),
-    )
-    .replace('{{skip}}', () => shell.skipLink('main', 'Skip to Word Made Fire'));
+    );
   fs.mkdirSync(path.join(root, 'word-made-fire'), { recursive: true });
   fs.writeFileSync(path.join(root, 'word-made-fire/index.html'), html);
   console.log('Built Word Made Fire: ' + values.count + ' songs.');

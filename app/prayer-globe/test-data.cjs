@@ -382,7 +382,7 @@ test('rendered release briefings keep prayer content in the prayer-only layer', 
 });
 
 test('the initial page includes the Pew data-use disclaimer before briefings load', () => {
-  const shell = { domain: 'example.test', head: () => '', header: () => '' };
+  const shell = { domain: 'example.test', head: () => '', header: () => '', infoLink: () => '' };
   const html = renderPage(shell, 'graphiti');
   assert.match(
     html,

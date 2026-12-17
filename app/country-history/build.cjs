@@ -180,11 +180,14 @@ ${relations
     domain: esc(domain),
     path: esc(country.path),
     searchPlaceholder: esc(country.searchPlaceholder),
+    searchLabel: shell.iconLabel('search', 'Search'),
+    filtersLabel: shell.iconLabel('filters', 'Filters'),
+    infoLabel: shell.iconLabel('info', 'Info'),
     scopeDetails: country.scopeDetails || '',
     readingAssets: country.readingChapters ? '<link rel="stylesheet" href="../country-history/reading.css">' : '',
     readingControls: country.readingChapters
-      ? '<nav id="reading-views" class="country-toolbar" aria-label="History view" hidden><button id="era-view" aria-pressed="false">Era navigator</button><button id="proportional-view" aria-pressed="false">Proportional timeline</button><button id="sourced-view" aria-pressed="false">Text view</button></nav>'
-      : '',
+      ? '<div id="reading-views" class="segmented" role="group" aria-label="History view" hidden><button id="era-view" aria-pressed="false">Era navigator</button><button id="proportional-view" aria-pressed="false" aria-label="Proportional timeline"><span class="long-label">Proportional timeline</span><span class="short-label">Timeline</span></button><button id="sourced-view" aria-pressed="false" aria-label="Text view"><span class="long-label">Text view</span><span class="short-label">Text</span></button></div>'
+      : '<div id="timeline-views" class="segmented" role="group" aria-label="History view" hidden><button id="timeline-view" aria-pressed="false">Timeline</button><button id="text-view" aria-pressed="false" aria-label="Text view"><span class="long-label">Text view</span><span class="short-label">Text</span></button></div>',
     readingPanel,
     afterScope: country.showCountryChooser ? '\n<p><a href="../global-church/">Choose another country</a></p>' : '',
     noScript: esc(
@@ -197,9 +200,11 @@ ${relations
     .replace(/\{\{header\}\}\s*<!--HEADER-CONTENT-->([\s\S]*?)<!--HEADER-END-->/, (_, content) =>
       shell.header({
         className: 'explorer-header',
+        pageName: `Church in ${country.title}`,
         skipTarget: 'record-list',
         skipLabel: 'Skip to sourced records',
-        content,
+        toolbar: content,
+        toolbarLabel: 'History view and tools',
       }),
     )
     .replace(/\{\{(\w+)\}\}/g, (_, key) => {
@@ -207,10 +212,8 @@ ${relations
       return values[key];
     });
   const html = template
-    .replace(
-      '<!--SCOPE-->',
-      `<p>${esc(data.scope)}</p><p class="critical-note">Last verified event: ${esc(lastVerified)}. Gaps are not extinction dates.</p>`,
-    )
+    .replace('<!--SCOPE-->', `<p>${esc(data.scope)}</p>`)
+    .replace('<!--CRITICAL-->', `Last verified event: ${esc(lastVerified)}. Gaps are not extinction dates.`)
     .replace(
       '<!--INFO-->',
       `<p>${esc(data.geography)}</p><p>${esc(data.limits)}</p><p>Solid interval marks show periods; dashed intervals show approximate or competing date bases, not institutional continuity. Undated gaps remain in the text view. Sorting within partial dates is an editorial convention.</p><p>All summaries are original paraphrases with passage locators. No scans, portraits, Bible text or translated extracts are reproduced. Sources express different institutional perspectives; linked versions may depend on the same underlying evidence.</p>`,
