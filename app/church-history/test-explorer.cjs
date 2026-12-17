@@ -238,10 +238,20 @@ async function assertCoverageDiscovery(browser, url, mobile) {
     const results = page.locator('#results');
     for (const view of ['timeline', 'horizontal', 'lineage']) {
       await setView(page, view);
+      if (view !== 'lineage') {
+        // The open Filters panel can cover the chart header on phones.
+        const filters = page.getByRole('button', { name: 'Filters', exact: true });
+        if ((await filters.getAttribute('aria-expanded')) === 'true') await filters.click();
+        await openCatalogue(page);
+      }
       const graphIds =
         view === 'lineage'
           ? await page.locator('#graph .node').evaluateAll((items) => items.map((item) => item.dataset.id))
           : await timelineNode(page).evaluateAll((items) => items.map((item) => JSON.parse(item.dataset.gtAction)[1]));
+      if (view !== 'lineage') {
+        assert(graphIds.length, `${view} lists entries`);
+        await page.locator('#graph .gt-lists-toggle').click();
+      }
       for (const { id, tradition_family } of retained) {
         assert.equal(await page.locator('#branch option').filter({ hasText: tradition_family }).count(), 0, view);
         assert(!graphIds.includes(id), `${view} exposed ${id}`);
