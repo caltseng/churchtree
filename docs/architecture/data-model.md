@@ -45,7 +45,7 @@ Three layers are distinct. The structured editorial records (`events.json`,
 `sources.json`, `citations.json`) stay structured: each event lists citation
 IDs, each citation names a `source_id`, and each source has separate `title`
 and `url` fields. The build derives presentation rows from them; for events
-It [keeps every cited source](../../app/scripts/build-site.cjs#L64-L109) as
+it [keeps every cited source](../../app/scripts/build-site.cjs) as
 `sources` records `{ id, title, url, publisher, published, kind }` and each
 claim-level reference as `citations` `{ id, source_id, locator, accessed, note }`,
 publishing `{ id, label, year, sources, citations, nodeIds }`.
@@ -59,7 +59,7 @@ Country History use the [shared Graphiti adapter](../../app/shared/graphiti-time
 | --- | --- |
 | Body `label`, `shortLabel`, `role` | Use the node's `name` for the full label and `bodies[node.id].shortLabel` over the existing `short_label` (or `name` if neither is supplied). Optional `role` describes selected parallel bodies using their cited profiles. Roles are display annotations, not a judgment about legitimacy or ancestry. Keep `USA` as a familiar geographic designation; do not use insider initials such as `MEC` or `MECS`. |
 | Relationship `phrase` and date | Join `relationships[edge.id].phrase` with the original endpoints and `edge.year`. Read the full label as “source *phrase* target”; the copy paraphrases the edge's cited name and description. The overlay marks approximate years and the documented end of gradual separation. `null` means undated; a `target-start` year remains in Evidence, not as the date of the relationship. Low-confidence routes are references, not institutional lineage. |
-| Curated group `{ title, members }` | Map each existing [curated cluster](../../app/church-history/graph-groups.js)'s `name` to `title` and reuse its member IDs exactly. These editorial groupings do not imply shared ancestry or create new bodies. |
+| Cluster `groupTitle` and curated group `{ title, members }` | `eras` partitions each visible tradition by the recorded **start years** of its entries. Inclusive bounds cover from the first to the last plotted start; they are display bins, not claims about when a movement began or ended. Each era lists its exact members and citations for its framing. Use the title only when every cluster member belongs to that era; otherwise let Graphiti name it from its members. The pinned renderer's existing [editorial stack member IDs](../../app/church-history/graph-groups.js) are unchanged; these are neither ancestry nor additional bodies. Opening an era-titled cluster shows numbered framing citations with full evidence. |
 | Headline relationship `{ name }` | Optional `relationships[edge.id].name` selects an overview landmark from the cited relationship. When several edges represent one union, only one is named at overview; the detailed view should still show every original participant. |
 | Context period `{ label, start, end }` | The period's `sourceNodeId` identifies the cited node whose start and end years bound it. These are editorial selections of recorded spans, not dates for broader movements; omit spans with an unknown endpoint. |
 | Event `{ id, label, placement, citations, lane }` | The build publishes every curated [`events.json`](../../history/denominations/sets/methodist-us/events.json) record with its original year. `eventLabels[event.id]` replaces an insider-initial name with everyday names; otherwise the record's `name` is used. `sources` keeps every cited source with its publisher, title, date and URL. Each becomes one `citations` entry `{ name, marker, href }`, so Graphiti ends the event's date line with `[1][2]` markers named by the source; a marker opens the numbered evidence entry. Related edges' endpoints and `related_node_ids` scope an event to a filtered view; events without either appear only when no tradition or ancestry filter is active. `lane` is the tradition shared by every linked record, or `church-history:cross-tradition` when they span traditions or none, so lane focus hides it. |
@@ -83,6 +83,8 @@ alongside the date rather than displaying a bare year as an exact event date.
 
 Run `npm run build` then `node --test app/church-history/test-history-presentation.cjs`
 to validate the overlay against the same source records used by the site.
+After `npm run build:server`, run `node app/church-history/test-cluster-labels.cjs`
+to list and validate rendered cluster labels at desktop and phone widths.
 
 ### Event citation links
 

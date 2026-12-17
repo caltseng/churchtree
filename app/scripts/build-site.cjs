@@ -65,6 +65,20 @@ for (const { id, confidence } of data.edges) {
 {
   const sources = new Map(data.sources.map((source) => [source.id, source]));
   const citations = new Map(data.citations.map((citation) => [citation.id, citation]));
+  const publishEra = (era) => {
+    const refs = era.citations.map((id) => {
+      const ref = citations.get(id);
+      if (!sources.has(ref?.source_id)) throw new Error(`Era ${era.title} cites missing evidence ${id}`);
+      return ref;
+    });
+    if (!refs.length) throw new Error(`Era ${era.title} has no source`);
+    return {
+      ...era,
+      citations: refs,
+      sources: [...new Set(refs.map(({ source_id }) => sources.get(source_id)))],
+    };
+  };
+  if ('eras' in presentation) presentation.eras = presentation.eras.map(publishEra);
   const edgeEnds = new Map(data.edges.map((edge) => [edge.id, [edge.from_id, edge.to_id]]));
   const eventLabels = presentation.eventLabels || {};
   delete presentation.eventLabels;

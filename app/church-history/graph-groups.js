@@ -69,15 +69,7 @@ window.CHURCHTREE_GROUPS = [
     ['millerism', 'seventh-day-adventist-church', 'advent-christian-church', 'church-of-god-seventh-day'],
   ],
 ].map(([name, members], i) => ({ id: 'group-' + i, name, members }));
-window.churchClusterTitle = (cluster) => {
-  if (cluster.members.length === 1) return cluster.members[0].short_label || cluster.members[0].name;
-  const ids = cluster.members.map((n) => n.id);
-  const shared = (window.CHURCHTREE_GROUPS || [])
-    .filter((group) => ids.every((id) => group.members.includes(id)))
-    .sort((a, b) => a.members.length - b.members.length)[0];
-  if (shared) return shared.name;
-  const tradition = cluster.members[0].tradition_family || 'Other';
-  const american = cluster.members.every((n) => n.region === 'US' || n.geographic_origin === 'US');
-  const churches = cluster.members.every((n) => n.kind === 'denomination');
-  return `${american ? 'American ' : ''}${tradition} ${churches ? 'churches' : 'developments'}`;
+window.churchClusterEra = (eras, memberIds) => {
+  if (memberIds.length < 2) return;
+  return eras.find(({ members }) => memberIds.every((id) => members.includes(id)));
 };

@@ -74,7 +74,8 @@
     const catholicId = 'catholic-church';
     const schismMarkers = new Set([catholicId, 'eastern-orthodox-tradition']);
     const timelineLabel = (n) => (schismMarkers.has(n.id) ? `${n.name} (${n.start_year} schism)` : n.name);
-    const { bodies, relationships, periods, events = [] } = d.presentation;
+    const { bodies, relationships, periods, events = [], eras } = d.presentation;
+    const titleForMembers = (ids) => window.churchClusterEra(eras, ids)?.title;
     const eventSourcePrefix = (id) => `timeline-source-${id}`;
     const eventSources = new Map(
       events.flatMap((event) => event.sources.map((_, i) => [`#${eventSourcePrefix(event.id)}-${i + 1}`, event])),
@@ -335,7 +336,7 @@
           edgePlacementOf: edgeDate,
           isStructural: (edge) => edge.type !== 'influence' && !relationships[edge.id]?.unverified,
           label: timelineLabel,
-          groupTitle: (members) => window.churchClusterTitle({ members }),
+          groupTitle: (members) => titleForMembers(members.map(({ id }) => id)),
           edgeLabel: (edge) => edge.name || relationshipType(edge),
           edgeTypeLabel: calendarEdgeType,
           edgeGroupTitle,
@@ -344,7 +345,11 @@
             shortLabel: (node) => (schismMarkers.has(node.id) ? timelineLabel(node) : shortName(node)),
             role: (node) => bodies[node.id]?.role,
             relationshipPhrase,
-            curatedGroups: window.CHURCHTREE_GROUPS.map(({ name, members }) => ({ title: name, members })),
+            // Preserve the pinned renderer's editorial stacks without overriding cross-era names.
+            curatedGroups: window.CHURCHTREE_GROUPS.map(({ members }) => ({
+              title: titleForMembers(members) ?? '',
+              members,
+            })),
             headlineRelationships: edges.flatMap(({ id }) =>
               relationships[id]?.name ? [{ edgeId: id, name: relationships[id].name }] : [],
             ),
