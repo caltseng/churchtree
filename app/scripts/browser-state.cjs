@@ -39,14 +39,8 @@ function timelineNode(page, id) {
   );
 }
 
-// Church History keeps the key and entry lists behind one toolbar button, which appears once the
-// timeline has drawn; 3D shows the lists without it.
+// Church History keeps the key and entry lists behind one toolbar button.
 async function openTimelineLists(page) {
-  await page.waitForFunction(
-    () =>
-      document.querySelector('#timeline-extras-toggle')?.checkVisibility() ||
-      document.querySelector('#graph .gt-catalogue summary')?.checkVisibility(),
-  );
   const toggle = page.locator('#timeline-extras-toggle:visible');
   if ((await toggle.count()) && (await toggle.getAttribute('aria-expanded')) === 'false') await toggle.click();
 }
