@@ -10,6 +10,7 @@
     glide: true,
     transitions: true,
     playback: true,
+    compactPlayback: true,
     stillGoing: true,
     // No host data yet: no authored story steps, no place itineraries and no network chart.
     stories: false,
@@ -63,6 +64,12 @@
     );
     const evidenceDialog = $('timeline-evidence');
     graph.addEventListener('click', (click) => {
+      if (click.detail === 0 && click.target.closest('.gt-playback-toggle[aria-pressed="true"]')) {
+        const pause = graph.querySelector('.gt-playback:not([hidden]) .gt-playback-pause');
+        pause?.focus({ preventScroll: true });
+        pause?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        return;
+      }
       const link = click.target.closest('.graphiti-citations a');
       const href = link?.getAttribute('href');
       const event = eventSources.get(href);
@@ -115,13 +122,12 @@
     const timeNavigation = $('mobile-pan');
     $('time-earlier').onclick = () => timelineControl?.pan?.(-0.65);
     $('time-later').onclick = () => timelineControl?.pan?.(0.65);
-    // Graphiti's header row holds Play, Key and lists and the range; the host tools join that row
-    // so the chart keeps one compact toolbar and nothing renders below the plot.
     function placeCalendarTools() {
       const header = graph.querySelector('.gt-calendar > .gt-header');
-      if (!header) return;
+      if (!header || header.contains(graphTools)) return;
       header.classList.add('calendar-toolbar');
-      if (graphTools.parentElement !== header) header.append(graphTools);
+      header.prepend(header.querySelector('.gt-range'));
+      header.append(graphTools);
     }
     function restoreGraphTools() {
       if (!graph.contains(graphTools)) return;
@@ -154,7 +160,7 @@
       const relationships = !lineage && !mount3D && timelineControl?.presentation?.() === 'relationships';
       const failed = !lineage && Boolean(spatialError);
       const hideZoom = !lineage && (!timelineControl || Boolean(mount3D) || relationships || failed);
-      if (hideZoom && zoomControls.contains(document.activeElement)) graph.focus({ preventScroll: true });
+      if (hideZoom && graphTools.contains(document.activeElement)) graph.focus({ preventScroll: true });
       zoomControls.hidden = hideZoom;
       if (!lineage && !mount3D && !failed) placeCalendarTools();
       const spatialStatus = $('timeline-spatial-status');
@@ -336,7 +342,6 @@
                 })),
               })),
           },
-          lanePickerLabel: 'Traditions',
           motion: timelineMotion,
           initialPresentation: presentation,
           onPresentationChange(next) {
@@ -395,6 +400,9 @@
     return {
       get control() {
         return timelineControl;
+      },
+      closeLists() {
+        graph.querySelector('.gt-lists-toggle[aria-expanded="true"]')?.click();
       },
       reset,
       render: renderTimeline,

@@ -51,7 +51,6 @@ export function renderGraphiti({
   maxPlotHeight,
   inspector,
   rotateLabels = false,
-  lanePickerLabel,
   motion,
   initialPresentation,
   onPresentationChange,
@@ -118,7 +117,6 @@ export function renderGraphiti({
       },
       rotateLabels,
       inspector,
-      lanePickerLabel,
       theme: theme(),
       initialView: view,
       initialPresentation: presentation,
@@ -171,16 +169,30 @@ export function renderGraphiti({
         return;
       }
     } else browser = mountFlat(view);
-    if (hadFocus) {
-      const catalogue = container.querySelector('.gt-catalogue');
-      // The 2D timeline keeps its entry list behind Key and lists, so focus returns to the plot.
-      if (!catalogue) return container.querySelector('.gt-viewport')?.focus({ preventScroll: true });
-      const action = view.selection && JSON.stringify([view.selection.kind, view.selection.id]);
+    if (!hadFocus) return;
+    const action = view.selection && JSON.stringify([view.selection.kind, view.selection.id]);
+    if (spatial) {
+      const catalogue = container.querySelector('.gt3d .gt-catalogue');
       const control = [...catalogue.querySelectorAll('button[data-gt-action]')].find(
         (button) => button.dataset.gtAction === action,
       );
       if (control) catalogue.open = true;
       (control || catalogue.querySelector('summary')).focus();
+    } else {
+      const toggle = container.querySelector('.gt-lists-toggle:not([hidden])');
+      if (!toggle?.checkVisibility()) {
+        container.querySelector('.gt-presentation-switch')?.focus({ preventScroll: true });
+        return;
+      }
+      if (!action) {
+        toggle.focus({ preventScroll: true });
+        return;
+      }
+      toggle.click();
+      const control = [...container.querySelectorAll('.gt-lists-index button[data-gt-action]')].find(
+        (button) => button.dataset.gtAction === action,
+      );
+      control?.focus({ preventScroll: true });
     }
   }
   const snapshot = () => ({ domain: years(currentView().domain) });

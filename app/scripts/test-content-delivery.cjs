@@ -2,6 +2,7 @@
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const browserTest = require('./browser-test.cjs');
+const { openTimelineLists, timelineNode } = require('./browser-state.cjs');
 
 const root = path.resolve(__dirname, '../..', process.env.CHURCHTREE_TEST_ROOT || 'dist');
 
@@ -63,8 +64,8 @@ browserTest(root, async ({ browser, base }) => {
   assert.equal(new URL(search.url()).search, '', 'Search terms are not put in the URL');
 
   await page.route(/\/nodes\/pcus$/, (route) => route.fulfill({ status: 503, body: 'Unavailable' }));
-  await page.getByRole('button', { name: 'Key and lists', exact: true }).click();
-  await page.locator('.gt-lists button[data-gt-action=\'["node","pcus"]\']').click();
+  await openTimelineLists(page);
+  await timelineNode(page, 'pcus').click();
   await page.getByRole('alert').waitFor();
   assert.match(await page.getByRole('alert').innerText(), /Unable to load details/);
   await page.unroute(/\/nodes\/pcus$/);
@@ -73,7 +74,7 @@ browserTest(root, async ({ browser, base }) => {
   assert.match(await page.locator('#details h2').innerText(), /Presbyterian/);
 
   await page.route(/\/nodes\/pca$/, (route) => route.fulfill({ status: 409, body: 'Stale release' }));
-  await page.locator('.gt-lists button[data-gt-action=\'["node","pca"]\']').click();
+  await timelineNode(page, 'pca').click();
   await page.getByRole('alert').waitFor();
   assert.match(await page.getByRole('alert').innerText(), /Reload the page/);
   await page.close();

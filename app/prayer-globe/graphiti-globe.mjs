@@ -17,6 +17,7 @@ export const globeMotion = Object.freeze({
   journeys: false,
   stories: false,
   playback: false,
+  compactPlayback: false,
   stillGoing: false,
   networkTime: false,
 });

@@ -158,49 +158,44 @@ main {
   inset-block-start: .35rem;
   inset-inline-start: .35rem;
 }
-.graphiti-host .calendar-toolbar {
-  display: flex;
+#graph.graphiti-host .calendar-toolbar {
+  --calendar-gap: 4px;
+  display: grid;
+  grid-template: "range actions tools" / minmax(0, 1fr) max-content max-content;
   align-items: center;
-  gap: 6px;
+  gap: var(--calendar-gap);
   min-height: var(--ct-control-size);
   margin: 0 0 .35rem;
-  padding-inline-start: calc(var(--ct-control-size) + .5rem);
+  padding-inline-start: calc(var(--ct-control-size) + var(--calendar-gap));
 }
-.graphiti-host .calendar-toolbar .gt-range { margin: 0; overflow-wrap: anywhere; }
-.graphiti-host .calendar-toolbar .graph-tools { flex: none; align-self: flex-start; }
-#graph.graphiti-host .calendar-toolbar > .gt-header-actions { align-self: flex-start; }
-/* Graphiti styles buttons inside its timeline; the host toolbar keeps the shared look. */
-.graphiti-host .calendar-toolbar .graph-tools button {
+#graph.graphiti-host .calendar-toolbar > .gt-range {
+  grid-area: range;
+  margin: 0;
+  text-align: start;
+}
+.graphiti-host .calendar-toolbar .gt-header-actions { grid-area: actions; gap: var(--calendar-gap); }
+.graphiti-host .calendar-toolbar .graph-tools { grid-area: tools; }
+.graphiti-host .calendar-toolbar :is(.graph-tools button, .gt-playback-toggle, .gt-lists-toggle) {
   min-height: var(--ct-control-size); padding-block: 0; border-radius: var(--ct-control-radius);
   color: var(--ct-text); background: var(--ct-surface); border-color: var(--ct-border-control); font: var(--ct-control-font);
 }
-.graphiti-host .calendar-toolbar .graph-tools button:hover { background: var(--ct-hover); }
-.graphiti-host .calendar-toolbar .graph-tools button:focus-visible { outline-offset: -3px; }
-.calendar-toolbar #mobile-pan span { display: none; }
-/* Graphiti's Play and Key and lists buttons match the host controls in the shared header row. */
-#graph.graphiti-host .calendar-toolbar :is(.gt-playback-toggle, .gt-lists-toggle) {
-  box-sizing: border-box;
-  min-height: var(--ct-control-size);
-  border-radius: var(--ct-control-radius);
-  font: var(--ct-control-font);
+.graphiti-host .calendar-toolbar :is(.gt-playback-toggle, .gt-lists-toggle) {
+  position: relative; box-sizing: border-box; inline-size: var(--ct-control-size);
+  justify-content: center; padding-inline: 0;
 }
-/* Narrow graphs keep the header on one row: those buttons show icons only, and their text
-   remains the accessible name. */
-@container (max-width: 600px) {
-  #graph.graphiti-host .calendar-toolbar { flex-wrap: nowrap; }
-  #graph.graphiti-host .calendar-toolbar > .gt-range { flex-basis: 0; }
-  #graph.graphiti-host .calendar-toolbar :is(.gt-playback-toggle, .gt-lists-toggle) {
-    justify-content: center;
-    min-width: var(--ct-control-size);
-    padding-inline: 0;
-  }
-  #graph.graphiti-host .calendar-toolbar :is(.gt-playback-text, .gt-lists-text) {
+.graphiti-host .calendar-toolbar .gt-lists-text {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.graphiti-host .calendar-toolbar button:hover { background: var(--ct-hover); }
+.graphiti-host .calendar-toolbar button:focus-visible { outline-offset: -3px; }
+.calendar-toolbar #mobile-pan span { display: none; }
+@media (pointer: coarse) {
+  .calendar-toolbar button { position: relative; }
+  .calendar-toolbar button::after,
+  .graphiti-host .gt-presentation-switch:has(~ .gt-calendar:not([hidden]))::after {
+    content: "";
     position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+    inset: min(0px, (var(--ct-control-size) - var(--ct-touch-target)) / 2) 0;
   }
 }
 .graph-stage #graph.graphiti-host .graphiti-timeline .gt-calendar {
@@ -464,20 +459,28 @@ body.timeline-layout main { flex: 1; height: auto; grid-template-rows: minmax(0,
 }
 @media (max-width: 360px) {
   .explorer-actions { gap: 4px; }
-  .calendar-toolbar :is(.graph-tools, .graph-tools .zoom:not([hidden]), #mobile-pan:not([hidden])) { gap: 3px; }
 }
-/* The narrowest graphs drop the dates under the button row instead of clipping them. */
-@container (max-width: 310px) {
-  #graph.graphiti-host .calendar-toolbar > .gt-range {
-    align-self: flex-start;
-    flex: 1 1 0;
-    min-width: 0;
-    overflow: visible;
-    text-align: start;
-    white-space: nowrap;
-    padding-block-start: calc(var(--ct-control-size) + .25rem);
+@container (max-width: 550px) {
+  #graph.graphiti-host .calendar-toolbar { --calendar-gap: 2px; }
+  .calendar-toolbar :is(.graph-tools, .zoom:not([hidden]), #mobile-pan:not([hidden])) { gap: var(--calendar-gap); }
+  .calendar-toolbar .gt-lane-focus-chip:not([hidden]) {
+    position: relative; min-width: var(--ct-control-size); min-block-size: var(--ct-control-size);
   }
-  .graphiti-host .calendar-toolbar .graph-tools { margin-inline-start: auto; }
+  .calendar-toolbar .gt-lane-focus-chip span:first-child {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+}
+@container (max-width: 400px) {
+  #graph.graphiti-host .calendar-toolbar:has(.gt-lane-focus-chip:not([hidden])) {
+    grid-template-areas: ". actions tools" "range range range";
+    padding-inline-start: 0;
+  }
+}
+@container (max-width: 325px) {
+  #graph.graphiti-host .calendar-toolbar {
+    grid-template-areas: ". actions tools" "range range range";
+    padding-inline-start: 0;
+  }
 }
 
 .lineage-lane { fill: var(--ct-text-secondary); font: 12px system-ui, sans-serif; }

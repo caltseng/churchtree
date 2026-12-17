@@ -44,7 +44,6 @@
 /* The key wraps to two lines on phones. Reserving them keeps it from resizing the plot as
    in-view key items change, which would otherwise repaint the timeline in a loop. */
 @media(max-width:560px) {
- .country-history .gt-calendar-help {min-height:calc(2lh + .3rem);align-content:flex-start}
 }
 @media(max-height:500px) and (orientation:landscape) {
  .country-history #graph {height:70dvh;min-height:240px}

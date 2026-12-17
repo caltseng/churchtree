@@ -32,34 +32,28 @@ async function resizeGraph(page, viewport) {
   await frame(page);
 }
 
-// The 2D timeline lists entries in Graphiti's Key and lists panel; the 3D view keeps its catalogue.
-const timelineLists = (page) => page.locator('#graph :is(.gt-lists, .gt-catalogue)');
-
 function timelineNode(page, id) {
-  return timelineLists(page).locator(
+  const catalogue = page.locator('#graph .gt-lists-index, #graph .gt3d .gt-catalogue');
+  return catalogue.locator(
     id ? `button[data-gt-action='${JSON.stringify(['node', id])}']` : `button[data-gt-action^='["node",']`,
   );
 }
 
-// Graphiti keeps the key and the entry and relationship list behind its Key and lists button.
 async function openTimelineLists(page) {
-  const toggle = page.locator('#graph .gt-lists-toggle');
-  if ((await toggle.count()) && (await toggle.getAttribute('aria-expanded')) === 'false') await toggle.click();
-  if (await toggle.count()) await page.locator('#graph .gt-lists:not([hidden]) .gt-stubs').waitFor();
+  const toggle = page.getByRole('button', { name: 'Key and lists', exact: true });
+  if ((await toggle.getAttribute('aria-expanded')) === 'false') await toggle.click();
 }
 
-// Opens the list of entries: the 2D Key and lists panel, or the 3D view's catalogue disclosure.
 async function openCatalogue(page) {
   const catalogue = page.locator('#graph .gt3d .gt-catalogue');
-  if (await catalogue.count()) {
-    if (!(await catalogue.evaluate((el) => el.open))) await catalogue.locator('summary').click();
-  } else await openTimelineLists(page);
+  if (!(await catalogue.count())) await openTimelineLists(page);
+  else if (!(await catalogue.evaluate((el) => el.open))) await catalogue.locator('summary').click();
 }
 
 const domainSpan = ([start, end]) => end - start;
 
 async function assertCalendarToolbar(page) {
-  const { graph, stage, plot, range, dateText, toggle, buttons, chartButtons } = await page
+  const { graph, stage, plot, range, dateText, toggle, buttons } = await page
     .locator('.graph-stage')
     .evaluate((element) => {
       const box = (el) => el.getBoundingClientRect().toJSON();
@@ -76,36 +70,29 @@ async function assertCalendarToolbar(page) {
         range: box(range),
         dateText: box(text),
         toggle: box(element.querySelector('.gt-presentation-switch')),
-        buttons: [...element.querySelectorAll('.graph-tools button')].filter((el) => el.offsetHeight).map(box),
-        chartButtons: [...element.querySelectorAll('.calendar-toolbar :is(.gt-playback-toggle, .gt-lists-toggle)')]
+        buttons: [
+          ...element.querySelectorAll(
+            '.calendar-toolbar :is(.graph-tools button, .gt-playback-toggle, .gt-lists-toggle)',
+          ),
+        ]
           .filter((el) => el.offsetHeight)
           .map(box),
       };
     });
   assert(stage.bottom - graph.bottom <= 1, 'No controls reserve space below the scrollable chart');
-  assert(buttons.length >= 2, 'Calendar zoom is visible');
+  assert(buttons.length >= 4, 'Zoom, playback and Key and lists are visible');
   for (const button of buttons) {
     assert(button.width >= 32 && button.height >= 32, 'Calendar controls have usable targets');
     assert(
-      button.left >= range.right && button.right <= graph.right,
+      (button.left >= dateText.right || button.bottom <= dateText.top) && button.right <= graph.right + 1,
       'Controls fit beside the dates and clear the scrollbar',
     );
     assert(button.bottom <= plot.top, 'Controls stay above the plot');
     assert.equal(button.top, buttons[0].top, 'Controls fit in one row');
   }
-  assert.equal(chartButtons.length, 2, 'Play and Key and lists share the chart header');
-  for (const button of chartButtons) {
-    assert(button.width >= 32 && button.height >= 32, 'Play and Key and lists have usable targets');
-    assert(Math.abs(button.top - buttons[0].top) <= 1, 'Play and Key and lists share the control row');
-    assert(button.right <= range.left, 'Play and Key and lists precede the dates');
-    assert(button.left >= toggle.right, 'Play and Key and lists clear the presentation switch');
-  }
-  assert(range.bottom > buttons[0].top && range.top < buttons[0].bottom, 'Dates share the control row');
+  assert(dateText.right <= range.right + 1 && dateText.bottom <= plot.top, 'The full date range fits above the plot');
   assert(Math.abs(buttons[0].top - toggle.top) <= 1, 'Controls share the presentation row');
-  assert(
-    toggle.right <= dateText.left || toggle.bottom <= dateText.top,
-    `Dates fit beside or just below the presentation switch: ${JSON.stringify({ toggle, dateText, range })}`,
-  );
+  assert(toggle.right <= dateText.left || toggle.bottom <= dateText.top, 'Dates clear the presentation switch');
 }
 
 module.exports = {

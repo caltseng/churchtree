@@ -83,16 +83,18 @@ async function assertPhoneSearch(page, size, searchToggle) {
     await page.getByRole('button', { name: 'Zoom in', exact: true }).tap();
     assert(domainSpan(await domain(page)) < domainSpan(initial));
     await openCatalogue(page);
-    const before = await domain(page);
     await timelineNode(page, 'episcopal-church').tap();
     await page.getByRole('dialog', { name: 'Historical details' }).waitFor();
     assert.match(await page.locator('#details h2').innerText(), /Episcopal Church/);
     assert.equal(await page.locator('#branch').inputValue(), '');
-    assert.deepEqual(await domain(page), before);
+    const revealed = await domain(page);
+    const startYear = await page.evaluate(
+      () => CHURCHTREE_DATA.nodes.find(({ id }) => id === 'episcopal-church').start_year,
+    );
+    assert(revealed[0] <= startYear && revealed[1] >= startYear, 'The list reveals the entry date');
     await page.getByRole('button', { name: 'Back to graph' }).tap();
-    assert.deepEqual(await domain(page), before);
-    const lists = page.locator('#graph .gt-lists-toggle');
-    if ((await lists.getAttribute('aria-expanded')) === 'true') await lists.tap();
+    assert.deepEqual(await domain(page), revealed);
+    await page.getByRole('button', { name: 'Close key and lists' }).tap();
     await page.evaluate(() => scrollTo(0, 0));
   }
   await searchToggle.tap();
@@ -340,20 +342,21 @@ async function assertPhoneOverviewKey(page, url) {
   await filters.press('Enter');
   const phoneOverview = page.locator('.gt-surface[data-phone-overview]');
   await phoneOverview.waitFor();
-  const toggle = page.locator('#graph .gt-lists-toggle');
-  const key = page.locator('#graph .gt-lists-key');
+  const toggle = page.getByRole('button', { name: 'Key and lists', exact: true });
+  const lists = page.getByRole('dialog', { name: 'Key and lists', includeHidden: true });
+  const key = lists.getByRole('region', { name: 'Timeline key', includeHidden: true });
   await page.setViewportSize({ width: 680, height: 844 });
   await phoneOverview.waitFor({ state: 'detached' });
   await page.setViewportSize({ width: 390, height: 844 });
   await phoneOverview.waitFor();
-  assert.equal(await key.count(), 1, 'Key and lists still holds the key after Graphiti repaints');
-  assert(await key.isHidden(), 'Phone overview keeps the key closed after repaint');
+  assert.equal(await key.count(), 1, 'The control still references the key after Graphiti repaints');
+  assert(await key.isHidden(), 'Phone overview keeps the key collapsed after repaint');
   await toggle.press('Enter');
   assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
   assert(await key.isVisible());
   await page.keyboard.press('Escape');
   assert(await key.isHidden());
-  assert(await toggle.evaluate((el) => el === document.activeElement), 'Escape returns focus to Key and lists');
+  assert(await toggle.evaluate((el) => el === document.activeElement));
 }
 
 async function assertPhoneTimeline(page, context, size, graphBefore) {
@@ -401,29 +404,45 @@ async function assertPhoneTimeline(page, context, size, graphBefore) {
   assert(await page.locator('#year-from').isVisible());
   await page.getByRole('button', { name: 'Date range', exact: true }).tap();
   assert(!(await page.locator('#year-from').isVisible()));
+  if (size.width === 390) await page.getByRole('button', { name: 'Reset', exact: true }).tap();
   await closeFilters();
   await page.evaluate(() => scrollTo(0, 0));
   await assertTimelineControlsFit(page, size);
   if (size.width === 390) {
+    const swipeDistance = 160;
     await page.getByRole('button', { name: 'Zoom in', exact: true }).tap();
     await timelineIdle(page);
-    const plot = page.locator('#graph .gt-viewport');
+    const plot = page.locator('#graph .gt-viewport[data-orientation="horizontal"] .gt-surface');
     await plot.scrollIntoViewIfNeeded();
-    const box = await plot.boundingBox();
-    // Swipe across the drawn lanes: a zoomed span with few lanes leaves empty viewport below them.
-    const lanes = await page.locator('#graph .gt-surface').boundingBox();
+    await frame(page);
+    const { origin, bounds } = await plot.evaluate((element, distance) => {
+      const surface = element.getBoundingClientRect();
+      const viewport = element.closest('.gt-viewport').getBoundingClientRect();
+      const left = Math.max(0, viewport.left, surface.left) + distance;
+      const right = Math.min(innerWidth, viewport.right, surface.right);
+      const top = Math.max(0, viewport.top, surface.top);
+      const bottom = Math.min(innerHeight, viewport.bottom, surface.bottom);
+      for (let y = Math.ceil(top + 12); y < bottom - 12; y += 12)
+        for (let x = Math.floor(right - 12); x > left + 12; x -= 12) {
+          const hit = document.elementFromPoint(x, y);
+          if (element.contains(hit) && !hit.closest('button, a')) return { origin: { x, y } };
+        }
+      return { bounds: { left, right, top, bottom } };
+    }, swipeDistance);
+    assert(origin, `Swipe needs exposed chart space: ${JSON.stringify(bounds)}`);
+    const { x, y } = origin;
     const client = await context.newCDPSession(page);
-    const x = box.x + box.width * 0.86,
-      y = lanes.y + Math.min(lanes.height, box.height) * 0.55;
     const before = await domain(page);
     await client.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
     // Ease to a stop: Chromium can consume the next tap to cancel a high-velocity fling.
     for (let i = 1; i <= 8; i++) {
-      const distance = 160 * (1 - (1 - i / 8) ** 3);
+      const distance = swipeDistance * (1 - (1 - i / 8) ** 3);
       await client.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x - distance, y }] });
+      await frame(page);
     }
     await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-    assert((await pannedDomain(page, before))[0] > before[0], 'A real touch swipe must pan time horizontally');
+    const after = await pannedDomain(page, before);
+    assert(after[0] > before[0], `A real touch swipe must pan time horizontally: ${before} -> ${after}`);
   }
 }
 
@@ -505,7 +524,7 @@ async function assertNarrowScrollbarLayout(browser, base) {
       const brand = document.querySelector('.explorer-header .page-name');
       const search = document.querySelector('#mobile-search-toggle');
       const buttons = document.querySelectorAll(
-        '.explorer-actions button, .explorer-header .site-menu-trigger, .calendar-toolbar :is(.graph-tools, .gt-header-actions) button:not([hidden])',
+        '.explorer-actions button, .explorer-header .site-menu-trigger, .calendar-toolbar .graph-tools button',
       );
       return {
         graphGutter: graph.offsetWidth - graph.clientWidth,

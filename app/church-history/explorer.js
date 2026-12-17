@@ -358,6 +358,7 @@
     },
   });
   function showPanel(panel, button, open) {
+    if (open) timeline.closeLists();
     panel.hidden = !open;
     button.setAttribute('aria-expanded', String(open));
   }
