@@ -93,7 +93,11 @@ export function renderGraphiti({
     laneTitle: (id) => titles.get(id),
     density: 'compact',
     ...(motion && { motion }),
-    onViewChange: ({ domain, selection }) => {
+    onViewChange: ({ domain, selection, focusedLane: lane }) => {
+      if (focusedLane !== lane) {
+        focusedLane = lane;
+        onLaneFocusChange?.(lane);
+      }
       onRange(years(domain));
       const changed = selected?.id !== selection?.id || selected?.kind !== selection?.kind;
       selected = selection;
@@ -125,13 +129,6 @@ export function renderGraphiti({
       initialView: view,
       initialPresentation: presentation,
       onPresentationChange,
-      onViewChange(view) {
-        if (focusedLane !== view.focusedLane) {
-          focusedLane = view.focusedLane;
-          onLaneFocusChange?.(focusedLane);
-        }
-        options.onViewChange(view);
-      },
     });
     // The host's orientation control is the reader's choice; keep narrow detail levels from reverting it.
     if (view.orientation === 'horizontal') mounted.setOrientation('horizontal');

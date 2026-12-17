@@ -730,6 +730,19 @@ async function assertRendererSwitching(desktop, { url, relationshipsURL, request
   assert.equal(new URL(desktop.url()).searchParams.has('presentation'), false, 'Reveal clears the relationship URL');
   assert(await desktop.locator('#zoom-in').isVisible(), 'Reveal restores the host calendar controls');
 
+  const baptist = desktop.getByRole('button', { name: 'Show only Baptist', exact: true });
+  await baptist.click();
+  assert.equal(new URL(desktop.url()).searchParams.get('lane'), 'Baptist');
+  await selectRenderer(desktop, 'graphiti-3d');
+  await stage.waitFor();
+  await desktop.getByRole('button', { name: 'Filters', exact: true }).click();
+  await desktop.getByRole('button', { name: 'Reset', exact: true }).click();
+  await flat.click();
+  await plot.waitFor();
+  await desktop.getByRole('button', { name: 'Share timeline' }).click();
+  const link = await desktop.getByRole('textbox', { name: 'Timeline link' }).inputValue();
+  assert.equal(new URL(link).searchParams.has('lane'), false, 'A spatial reset clears the shared lane');
+
   await desktop.close();
   return actions2D;
 }

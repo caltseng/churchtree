@@ -264,7 +264,9 @@ async function check(browser, base, viewport, mobile) {
     assert.equal(await page.locator('.gt-panel').count(), 0);
     assert.equal(await page.locator('.gt-lane-picker').count(), 0);
     assert.deepEqual(
-      await page.locator('.gt-calendar > :visible').evaluateAll((children) => children.map(({ classList }) => classList[0])),
+      await page
+        .locator('.gt-calendar > :visible')
+        .evaluateAll((children) => children.map(({ classList }) => classList[0])),
       ['gt-header', 'gt-frame'],
       'the calendar has only its header and plot',
     );
@@ -359,17 +361,20 @@ async function checkContinuousPan(page, touch) {
     ['decades', 1951, 1989],
     ['years', 1964, 1976],
   ]) {
-    const filters = page.getByRole('button', { name: 'Filters', exact: true });
-    await filters.click();
-    const start = page.getByRole('spinbutton', { name: 'Timeline start year' });
-    if (!(await start.isVisible())) await page.getByRole('button', { name: 'Date range', exact: true }).click();
-    await start.fill(String(from));
-    await page.getByRole('spinbutton', { name: 'Timeline end year' }).fill(String(to));
-    await page.getByRole('button', { name: 'Apply', exact: true }).click();
-    if ((await filters.getAttribute('aria-expanded')) === 'true') await filters.click();
-    await page.locator(`.gt-calendar-mount[data-level="${level}"] .gt-date`).first().waitFor();
-    await waitForChartPaint(page);
-    await frame(page);
+    async function setRange() {
+      const filters = page.getByRole('button', { name: 'Filters', exact: true });
+      await filters.click();
+      const start = page.getByRole('spinbutton', { name: 'Timeline start year' });
+      if (!(await start.isVisible())) await page.getByRole('button', { name: 'Date range', exact: true }).click();
+      await start.fill(String(from));
+      await page.getByRole('spinbutton', { name: 'Timeline end year' }).fill(String(to));
+      await page.getByRole('button', { name: 'Apply', exact: true }).click();
+      if ((await filters.getAttribute('aria-expanded')) === 'true') await filters.click();
+      await page.locator(`.gt-calendar-mount[data-level="${level}"] .gt-date`).first().waitFor();
+      await waitForChartPaint(page);
+      await frame(page);
+    }
+    await setRange();
     const plot = page.locator('.gt-viewport');
     const { x, y } = await plot.evaluate((viewport) => {
       const box = viewport.getBoundingClientRect();
@@ -380,6 +385,36 @@ async function checkContinuousPan(page, touch) {
         }
       throw new Error('No background hit point for a 600px drag');
     });
+    const sendTouch = (type, offset = 0) =>
+      touch.send('Input.dispatchTouchEvent', {
+        type,
+        touchPoints: type === 'touchEnd' ? [] : [{ x, y: y + offset }],
+      });
+    async function pan() {
+      if (touch) await sendTouch('touchStart');
+      else {
+        await page.mouse.move(x, y);
+        await page.mouse.down();
+      }
+      for (let offset = 20; offset <= 600; offset += 20) {
+        if (touch) await sendTouch('touchMove', offset);
+        else await page.mouse.move(x, y + offset);
+        await page.evaluate(() => new Promise(requestAnimationFrame));
+      }
+      await frame(page);
+      if (touch) await sendTouch('touchEnd');
+      else await page.mouse.up();
+      await frame(page);
+      await page.waitForFunction(() => !document.querySelector('.gt-surface.is-gliding'));
+      await frame(page);
+    }
+    const before = await domain(page);
+    const taskStart = await page.evaluate(() => performance.now());
+    await pan();
+    const task = await page.evaluate((start) => window.longestTask(start, performance.now()), taskStart);
+    assert.notEqual((await domain(page))[0], before[0], `${level}: the 600px drag did not pan time`);
+    assert.equal(task, 0, `${level}: the 600px drag produced a ${task}ms long task`);
+    await setRange();
     await page.evaluate(() => {
       const viewport = document.querySelector('.gt-viewport');
       const range = document.querySelector('.gt-range');
@@ -421,42 +456,25 @@ async function checkContinuousPan(page, touch) {
         return frames;
       };
     });
-    const sendTouch = (type, offset = 0) =>
-      touch.send('Input.dispatchTouchEvent', {
-        type,
-        touchPoints: type === 'touchEnd' ? [] : [{ x, y: y + offset }],
-      });
-    if (touch) await sendTouch('touchStart');
-    else {
-      await page.mouse.move(x, y);
-      await page.mouse.down();
-    }
-    for (let offset = 20; offset <= 600; offset += 20) {
-      if (touch) await sendTouch('touchMove', offset);
-      else await page.mouse.move(x, y + offset);
-      await page.evaluate(() => new Promise(requestAnimationFrame));
-    }
-    await frame(page);
-    if (touch) await sendTouch('touchEnd');
-    else await page.mouse.up();
-    await frame(page);
-    await page.waitForFunction(() => !document.querySelector('.gt-surface.is-gliding'));
-    await frame(page);
+    await pan();
     const frames = await page.evaluate(() => window.endPanCapture());
     const moving = frames.filter((frame) => frame.moving);
     assert.ok(moving.length >= 15, `${level}: sampled only ${moving.length} moving frames`);
     const blank = frames.filter(({ drawn }) => !drawn);
     assert.equal(blank.length, 0, `${level}: frames without cards: ${JSON.stringify(blank.slice(0, 5))}`);
-    assert.ok(moving.every(({ start, label }) => Number.isFinite(start) && label.trim()), `${level}: missing range`);
+    assert.ok(
+      moving.every(({ start, label }) => Number.isFinite(start) && label.trim()),
+      `${level}: missing range`,
+    );
     assert.ok(new Set(moving.map(({ label }) => label)).size > 1, `${level}: range froze while panning`);
     const settled = frames[frames.indexOf(moving.at(-1)) + 1];
     assert.ok(settled && settled.time - moving.at(-1).time <= 100, `${level}: layout did not settle on time`);
     // Per-frame geometry reads can force layout. Keep the input timing gate on the unsampled drags.
-    const sampledTask = await page.evaluate(([start, end]) => window.longestTask(start, end), [
-      moving[0].time,
-      moving.at(-1).time,
-    ]);
-    console.log({ level, distance: 600, frames: frames.length, moving: moving.length, sampledTask });
+    const sampledTask = await page.evaluate(
+      ([start, end]) => window.longestTask(start, end),
+      [moving[0].time, moving.at(-1).time],
+    );
+    console.log({ level, distance: 600, frames: frames.length, moving: moving.length, task, sampledTask });
   }
 }
 
