@@ -90,8 +90,26 @@ async function checkReading(page, url, data, viewport, fixtures) {
       document.getElementById('reading-panel').contains(document.activeElement),
   );
   assert(await page.locator('#reading-selection article').isVisible());
-  await page.goto(`${url}?view=era`);
+  const alternateFor = (chapter) => {
+    const featured = data.events.find((event) => event.id === chapter.feature);
+    return data.events.find((event) => chapter.events.includes(event.id) && event.lane_id !== featured.lane_id);
+  };
+  const mixed = chapters.find(alternateFor);
+  assert(mixed, 'At least one Era includes an episode in a different lane than its featured episode');
+  const alternate = alternateFor(mixed);
+  await page.goto(`${url}?view=era&era=${mixed.id}`);
   await page.locator('#reading-panel').waitFor({ state: 'visible' });
+  await page.getByRole('button', { name: 'Filters', exact: true }).click();
+  await page.locator('#lane').selectOption(alternate.lane_id);
+  await page.locator('#filters-panel button', { hasText: 'Apply' }).click();
+  assert.equal(new URL(page.url()).hash, '');
+  const selectedEpisode = page.locator('#episodes button[aria-pressed="true"]');
+  assert.equal(await selectedEpisode.count(), 1);
+  assert.equal(
+    await page.locator('#reading-selection h3').innerText(),
+    await selectedEpisode.locator('strong').innerText(),
+  );
+  await page.goto(`${url}?view=era`);
   for (const chapter of chapters) {
     await page.locator(`[data-chapter="${chapter.id}"]`).click();
     assert.equal(await page.locator('#chapter-title').innerText(), chapter.title);
@@ -170,6 +188,7 @@ async function checkTimelineLayout(page, viewport, country) {
       unused: innerHeight - box.bottom,
       scroll: document.scrollingElement.scrollHeight - innerHeight,
       toolbarHeight: toolbar.getBoundingClientRect().height,
+      toolbarFits: toolbar.scrollWidth <= toolbar.clientWidth + 1,
       headerFits: header.scrollWidth <= header.clientWidth + 1,
       rangeFits: range.scrollWidth <= range.clientWidth + 1,
       buttons: controls.map((button) => button.getAttribute('aria-label') || button.textContent.trim()),
@@ -181,7 +200,11 @@ async function checkTimelineLayout(page, viewport, country) {
   assert(geometry.flowing, `Graphiti allocates spare rows: ${label}`);
   assert(geometry.unused <= 8 && geometry.scroll <= 1, `No space or page scroll below plot: ${label}`);
   assert(
-    geometry.toolbarHeight <= 48 && geometry.rows === 1 && geometry.headerFits && geometry.rangeFits,
+    geometry.toolbarHeight <= 48 &&
+      geometry.toolbarFits &&
+      geometry.rows === 1 &&
+      geometry.headerFits &&
+      geometry.rangeFits,
     `Compact controls and one readable range: ${label}`,
   );
   assert(
@@ -290,6 +313,18 @@ browserTest(root, async ({ browser, base }) => {
         if (fullFlow) {
           await page.getByRole('button', { name: 'Filters', exact: true }).click();
           await page.locator('#lane').selectOption(lane);
+          await page.locator('#year-from').fill('2000');
+          await page.locator('#year-to').fill('1800');
+          await page.keyboard.press('Escape');
+          await page.locator('#orientation').click();
+          const draft = new URL(page.url()).searchParams;
+          assert.equal(draft.get('orientation'), 'horizontal');
+          for (const key of ['lane', 'from', 'to']) assert.equal(draft.has(key), false, `${key} remains unapplied`);
+          await page.reload();
+          await page.locator('#graph .gt-viewport[data-orientation="horizontal"]').waitFor();
+          assert.equal(await page.locator('#year-from').inputValue(), '');
+          await page.getByRole('button', { name: 'Filters', exact: true }).click();
+          await page.locator('#lane').selectOption(lane);
           await page.locator('#year-from').fill(from);
           await page.locator('#year-to').fill(to);
           await page.locator('#filters-panel button', { hasText: 'Apply' }).click();
@@ -338,6 +373,24 @@ browserTest(root, async ({ browser, base }) => {
             assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
             await openCatalogue(page);
             assert(await timelineNode(page).count());
+            if (viewport.width === 1440 && country.id === flowCountry.id && orientation === 'vertical') {
+              const entry = timelineNode(page).first();
+              await entry.press('Enter');
+              await page.locator('#selection article').waitFor({ state: 'visible' });
+              assert(await entry.evaluate((el) => el === document.activeElement));
+              await page.keyboard.press('F2');
+              assert(await page.locator('#selection h3').evaluate((el) => el === document.activeElement));
+              await page.keyboard.press('Tab');
+              assert(
+                await page
+                  .locator('#selection h3 + p .citation-marker')
+                  .first()
+                  .evaluate((el) => el === document.activeElement),
+              );
+              await page.keyboard.press('F2');
+              assert(await entry.evaluate((el) => el === document.activeElement));
+              assert.equal(await range.innerText(), period);
+            }
             await page.getByRole('button', { name: 'Close key and lists' }).click();
             await page.screenshot({ path: path.join(output, `${country.id}-${orientation}-${viewport.width}.png`) });
             continue;
@@ -350,6 +403,13 @@ browserTest(root, async ({ browser, base }) => {
             );
             const zoomed = await range.innerText();
             assert.notEqual(zoomed, period);
+            if (orientation === 'vertical') {
+              await page.getByRole('button', { name: 'Text', exact: true }).click();
+              await page.locator('#record-list').waitFor({ state: 'visible' });
+              await page.goBack();
+              await range.waitFor({ state: 'visible' });
+              assert.equal(await range.innerText(), zoomed);
+            }
             await resizeTimeline(page, { ...viewport, width: viewport.width + 40 });
             assert.equal(await range.innerText(), zoomed);
             await resizeTimeline(page, { ...viewport, width: viewport.width + 40, height: viewport.height + 40 });

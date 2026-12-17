@@ -69,8 +69,10 @@
  .country-history #graph .gt-header button:not([hidden]) {min-inline-size:var(--ct-touch-target)}
 }
 @media(max-width:360px) {
- .country-history .page-toolbar #history-views button {padding-inline:6px}
- .country-history .page-toolbar #enhanced-actions {gap:4px}
+ .country-history .page-toolbar,
+ .country-history .page-toolbar #enhanced-actions {flex-wrap:nowrap}
+ .country-history .page-toolbar #history-views button {min-inline-size:0;padding-inline:4px}
+ .country-history .page-toolbar #enhanced-actions {flex:none;gap:4px}
 }
 @media(prefers-reduced-motion:reduce) {
  .country-history * {scroll-behavior:auto!important;animation:none!important;transition:none!important}

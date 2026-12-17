@@ -30,7 +30,9 @@
   let chapter = chapters[0];
   const views = [...$('history-views').querySelectorAll('[data-history-view]')];
   const dialog = $('record-dialog'),
-    graph = $('graph');
+    graph = $('graph'),
+    sidebar = $('selection');
+  let filters;
   let control = null,
     orientation = 'vertical',
     mode = 'timeline',
@@ -40,10 +42,17 @@
   let renderedQuery = '';
   function readQuery() {
     const query = new URLSearchParams(location.search);
-    $('search').value = query.get('q') || '';
-    $('lane').value = data.lanes.some((l) => l.id === query.get('lane')) ? query.get('lane') : '';
-    $('year-from').value = query.get('from') || '';
-    $('year-to').value = query.get('to') || '';
+    const lane = query.get('lane');
+    filters = {
+      q: query.get('q') || '',
+      lane: data.lanes.some((l) => l.id === lane) ? lane : '',
+      from: query.get('from') || '',
+      to: query.get('to') || '',
+    };
+    $('search').value = filters.q;
+    $('lane').value = filters.lane;
+    $('year-from').value = filters.from;
+    $('year-to').value = filters.to;
     orientation = query.get('orientation') === 'horizontal' ? 'horizontal' : 'vertical';
     const view = query.get('view');
     mode =
@@ -58,10 +67,7 @@
     const url = new URL(location.href);
     if (mode !== 'text' && url.hash === '#record-list') url.hash = '';
     for (const [key, value] of Object.entries({
-      q: $('search').value.trim(),
-      lane: $('lane').value,
-      from: $('year-from').value,
-      to: $('year-to').value,
+      ...filters,
       orientation: orientation === 'horizontal' ? orientation : '',
       view: mode,
       era: mode === 'era' || chapter !== chapters[0] ? chapter.id : '',
@@ -69,12 +75,16 @@
       if (value) url.searchParams.set(key, value);
       else url.searchParams.delete(key);
     }
-    history.replaceState(null, '', url);
+    history.replaceState(history.state, '', url);
     renderedQuery = location.search;
   }
-  function period() {
-    const a = $('year-from').value,
-      b = $('year-to').value;
+  function pushQuery(url) {
+    range = control?.snapshot().domain || range;
+    const state = { countryRange: range };
+    history.replaceState(state, '');
+    history.pushState(state, '', url);
+  }
+  function period({ from: a, to: b } = filters) {
     if (!a && !b) return null;
     const from = a ? Number(a) : 100,
       to = b ? Number(b) : 2100;
@@ -83,8 +93,8 @@
     return [from, to + 1];
   }
   function filtered() {
-    const q = normalize($('search').value),
-      lane = $('lane').value,
+    const q = normalize(filters.q),
+      { lane } = filters,
       limits = period();
     return nodes.filter(
       (n) =>
@@ -93,13 +103,26 @@
         (!limits || !Number.isFinite(n.start_year) || (n.interval_end > limits[0] && n.start_year < limits[1])),
     );
   }
+  function applyFilters(next, nextMode = mode) {
+    try {
+      period(next);
+    } catch (error) {
+      $('period-error').textContent = error.message;
+      return false;
+    }
+    filters = next;
+    mode = nextMode;
+    range = null;
+    history.replaceState(null, '');
+    return draw();
+  }
   function showContent(content, heading, focus = true) {
     const target =
       mode === 'era'
         ? $('reading-selection')
         : matchMedia('(max-width:1099px)').matches
           ? $('dialog-content')
-          : $('selection');
+          : sidebar;
     target.replaceChildren(content);
     target.hidden = false;
     if (mode === 'era') $('reading-detail').hidden = false;
@@ -129,7 +152,7 @@
     if (push && location.hash !== '#' + id) {
       const url = new URL(location.href);
       url.hash = id;
-      history.pushState(null, '', url);
+      pushQuery(url);
     }
     const article = originals.get(id).cloneNode(true);
     article.removeAttribute('id');
@@ -178,7 +201,7 @@
     $('timeline-panel').hidden = mode !== 'timeline';
     $('reading-panel').hidden = mode !== 'era';
     if (mode === 'era' && dialog.open) dialog.close();
-    if (mode !== 'timeline') $('selection').hidden = true;
+    if (mode !== 'timeline') sidebar.hidden = true;
     for (const button of views) button.setAttribute('aria-pressed', button.dataset.historyView === mode);
     if (mode === 'era') drawReading(visible);
     $('record-list').hidden = mode !== 'text';
@@ -204,6 +227,7 @@
             placementOf: ({ date }) => renderer.placementOf(date),
             label: (n) => n.title,
           });
+          graph.querySelector('.gt-viewport')?.setAttribute('aria-keyshortcuts', 'F2');
         } catch (error) {
           graph.classList.remove('graphiti-host');
           window.showGraphitiError(
@@ -251,7 +275,7 @@
       ?.querySelectorAll('[data-size-chapter]')
       .forEach((section) => (section.hidden = section.dataset.sizeChapter !== chapter.id));
     const id =
-      selected && chapter.events.includes(selected)
+      selected && chapter.events.includes(selected) && (ids.has(selected) || location.hash === `#${selected}`)
         ? selected
         : events.find((n) => n.id === chapter.feature)?.id || events[0]?.id;
     if (id) select(id, false, null, false);
@@ -267,7 +291,7 @@
     const url = new URL(location.href);
     url.searchParams.set('era', chapter.id);
     url.hash = '';
-    history.pushState(null, '', url);
+    pushQuery(url);
     draw();
     $('chapter-title').focus();
     revealChapter();
@@ -280,12 +304,11 @@
   for (const button of views)
     button.onclick = () => {
       const next = button.dataset.historyView;
-      if (mode === next || $('period-error').textContent) return;
-      range = control?.snapshot().domain || range;
+      if (mode === next || !document.body.dataset.view) return;
       mode = next;
       const url = new URL(location.href);
       url.searchParams.set('view', mode);
-      history.pushState(null, '', url);
+      pushQuery(url);
       draw();
       if (selected && location.hash) select(selected, false);
       else if (mode === 'era') {
@@ -329,9 +352,7 @@
   }
   $('search-panel').onsubmit = (event) => {
     event.preventDefault();
-    mode = 'text';
-    range = null;
-    if (draw()) {
+    if (applyFilters({ ...filters, q: $('search').value.trim() }, 'text')) {
       $('search-panel').hidden = true;
       $('search-toggle').setAttribute('aria-expanded', 'false');
       $('record-list').focus({ preventScroll: true });
@@ -339,16 +360,14 @@
   };
   $('filters-panel').onsubmit = (event) => {
     event.preventDefault();
-    range = null;
-    draw();
+    applyFilters({ ...filters, lane: $('lane').value, from: $('year-from').value, to: $('year-to').value });
   };
   $('reset').onclick = () => {
     $('search').value = '';
     $('lane').value = '';
     $('year-from').value = '';
     $('year-to').value = '';
-    range = null;
-    draw();
+    applyFilters({ q: '', lane: '', from: '', to: '' });
   };
   $('orientation').onclick = () => {
     orientation = orientation === 'vertical' ? 'horizontal' : 'vertical';
@@ -357,12 +376,41 @@
     updateQuery();
   };
   function showText() {
-    range = control?.snapshot().domain || range;
     mode = 'text';
+    const url = new URL(location.href);
+    url.hash = 'record-list';
+    pushQuery(url);
     draw();
     $('record-list').focus();
   }
-  document.querySelector('.skip-link').onclick = showText;
+  document.querySelector('.skip-link').onclick = (event) => {
+    if (!document.body.dataset.view) return;
+    event.preventDefault();
+    showText();
+  };
+  function focusChart() {
+    const fallback = graph.querySelector('.gt-viewport');
+    (trigger?.isConnected ? trigger : fallback || graph).focus({ preventScroll: true });
+  }
+  graph.addEventListener(
+    'keydown',
+    (event) => {
+      if (event.key !== 'F2' || sidebar.hidden) return;
+      const heading = sidebar.querySelector('h3');
+      if (!heading) return;
+      event.preventDefault();
+      event.stopPropagation();
+      trigger = document.activeElement;
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    },
+    true,
+  );
+  sidebar.addEventListener('keydown', (event) => {
+    if (event.key !== 'F2' || mode !== 'timeline') return;
+    event.preventDefault();
+    focusChart();
+  });
   document.addEventListener('click', (event) => {
     const link = event.target.closest('a[href^="#"]');
     if (link?.matches('.citation-marker')) {
@@ -386,13 +434,12 @@
       (button || $('chapter-title')).focus();
       return;
     }
-    const fallback = graph.querySelector('.gt-viewport');
-    (trigger?.isConnected ? trigger : fallback || graph).focus({ preventScroll: true });
+    focusChart();
   });
   function restore() {
     if (location.search !== renderedQuery) {
       readQuery();
-      range = null;
+      range = history.state?.countryRange || null;
       if (!draw()) return;
     }
     if (location.hash === '#record-list') {
@@ -406,7 +453,7 @@
     else {
       selected = null;
       if (dialog.open) dialog.close();
-      $('selection').hidden = true;
+      sidebar.hidden = true;
       if (mode === 'era') drawReading(filtered());
     }
     // History traversal can restore focus after popstate; focus the rendered Era context afterward.
