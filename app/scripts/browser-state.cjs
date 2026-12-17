@@ -72,7 +72,7 @@ async function assertCalendarToolbar(page) {
         dateText: box(text),
         toggle: box(element.querySelector('.gt-presentation-switch')),
         buttons: [...element.querySelectorAll('.graph-tools button')].filter((el) => el.offsetHeight).map(box),
-        lanePickerVisible: !element.querySelector('.gt-lane-picker').hidden,
+        lanePickerVisible: element.querySelector('.gt-lane-picker').checkVisibility(),
       };
     });
   assert(stage.bottom - graph.bottom <= 1, 'No controls reserve space below the scrollable chart');

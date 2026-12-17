@@ -158,9 +158,9 @@ main {
   inset-block-start: .35rem;
   inset-inline-start: .35rem;
 }
-/* Graphiti playback follows the plot (moved in DOM order) as one compact row, so the plot keeps
-   its height; short landscape layouts leave it out entirely. An empty caption stays in the
-   accessibility tree for its live announcements. */
+/* Graphiti playback follows the plot (moved in DOM order) as one compact row, behind the
+   toolbar's Playback button. An empty or closed caption stays in the accessibility tree for its
+   live announcements. */
 .graphiti-host .gt-calendar > .gt-playback:not([hidden]) {
   display: flex;
   flex-wrap: wrap;
@@ -176,7 +176,8 @@ main {
 .graphiti-host .gt-playback-steps[open] { flex-basis: 100%; order: 1; }
 .graphiti-host .gt-playback-steps summary { line-height: var(--ct-control-size); }
 .graphiti-host .gt-playback-caption { flex-basis: 100%; height: auto; }
-.graphiti-host .gt-playback-caption:empty {
+.graphiti-host .gt-playback-caption:empty,
+#graph.timeline-playback-collapsed .gt-calendar > .gt-playback {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -188,9 +189,9 @@ main {
   .graphiti-host .gt-playback-controls label { font-size: 0; }
   .graphiti-host .gt-playback-controls select { font-size: 1rem; }
 }
-@media (max-height: 500px) {
-  .graphiti-host .gt-calendar > .gt-playback:not([hidden]) { display: none; }
-}
+/* A closed Playback button leaves the plot the whole graph height. */
+#graph.timeline-playback-collapsed .gt-calendar > .gt-playback > :not(.gt-playback-caption) { display: none; }
+#graph.timeline-playback-collapsed .gt-calendar > .gt-playback { padding: 0; }
 .graphiti-host .calendar-toolbar {
   display: flex;
   align-items: center;
@@ -209,17 +210,16 @@ main {
 .graphiti-host .calendar-toolbar .graph-tools button:hover { background: var(--ct-hover); }
 .graphiti-host .calendar-toolbar .graph-tools button:focus-visible { outline-offset: -3px; }
 .calendar-toolbar #mobile-pan span { display: none; }
-/* The key and entry lists open from the toolbar; an open list stays visible so Graphiti can focus it. */
+/* The key, column picker and entry lists open from the toolbar; an open list stays visible so Graphiti can focus it. */
 #graph.timeline-extras-collapsed .graphiti-timeline:not(.gt3d):has(.gt-calendar:not([hidden]))
-  :is(.gt-calendar-help, .gt-route-overflow:not([open]), .gt-dated-relationships:not([open]), .gt-catalogue:not([open])) {
+  :is(.gt-lane-picker, .gt-calendar-help, .gt-route-overflow:not([open]), .gt-dated-relationships:not([open]), .gt-catalogue:not([open])) {
   display: none;
 }
 /* Wrap column choices so the plot owns the only lane scrollbar. */
 .graphiti-host .graphiti-timeline .gt-lane-picker:not([hidden]) {
   flex-wrap: wrap;
   min-height: var(--ct-control-size);
-  margin: 0 0 .25rem;
-  padding-inline-start: calc(var(--ct-control-size) + .5rem);
+  margin: .25rem 0 0;
 }
 .graphiti-host .graphiti-timeline .gt-lane-picker > * {
   flex: none;
@@ -506,8 +506,11 @@ body.timeline-layout main { flex: 1; height: auto; grid-template-rows: minmax(0,
 }
 @container (max-width: 310px) {
   .graphiti-host .calendar-toolbar { padding-inline-start: 0; }
-  .graphiti-host .gt-lane-picker[hidden] + .calendar-toolbar .gt-range {
+  .graphiti-host .calendar-toolbar .gt-range {
     align-self: flex-start;
+    flex-shrink: 1;
+    min-width: 0;
+    white-space: nowrap;
     padding-block-start: calc(var(--ct-control-size) + .25rem);
   }
   .graphiti-host .calendar-toolbar .graph-tools { margin-inline-start: auto; }

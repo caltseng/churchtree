@@ -319,12 +319,23 @@ async function assertResponsiveLayout(browser, url) {
     if (hasTouch)
       assert(button.width >= 32 && button.height >= 32, 'The presentation switch has a usable touch target');
     assert(frame.y - button.y <= 52, 'The plot starts just below the compact header');
+    const graphBox = await page.locator('#graph').boundingBox();
+    // Graphiti keeps a 160px minimum plot, so only taller graphs can be checked for filling.
+    if (height > 500)
+      assert(frame.height >= graphBox.height * 0.75, `The plot fills the graph (${frame.height}/${graphBox.height}px)`);
     const play = timeline.getByRole('button', { name: 'Play history' });
-    if (height > 500) {
-      const playBox = await play.boundingBox();
-      assert(playBox && playBox.y >= frame.y + frame.height, 'History playback follows the plot');
-      assert(playBox.height >= 32, 'Playback has a usable touch target');
-    } else assert(!(await play.isVisible()), 'Short layouts leave playback out to keep the plot');
+    const playbackToggle = page.getByRole('button', { name: 'Playback', exact: true });
+    assert(!(await play.isVisible()), 'Playback stays behind its toolbar button so the plot keeps its height');
+    await playbackToggle.click();
+    assert.equal(await playbackToggle.getAttribute('aria-expanded'), 'true');
+    const playBox = await play.boundingBox();
+    const openFrame = await timeline.locator('.gt-frame').boundingBox();
+    const openGraph = await page.locator('#graph').boundingBox();
+    assert(playBox && playBox.y >= openFrame.y + openFrame.height, 'History playback follows the plot');
+    assert(playBox.y + playBox.height <= openGraph.y + openGraph.height + 1, 'Opening playback brings it into view');
+    assert(playBox.height >= 32, 'Playback has a usable touch target');
+    await playbackToggle.click();
+    assert(!(await play.isVisible()), 'Closing playback returns its row to the plot');
     await assertCalendarToolbar(page);
     assert.equal(await relationships.getAttribute('title'), 'Explore relationships');
     assert.equal(await relationships.textContent(), '', 'The switch is icon only');

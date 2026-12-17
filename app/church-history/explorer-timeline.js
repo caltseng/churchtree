@@ -122,13 +122,43 @@
       toolbar.className = 'calendar-toolbar';
       range.before(toolbar);
       toolbar.append(range, graphTools);
-      // Playback is secondary to the plot, so it follows the plot in both visual and focus order.
+      // Playback and the lane picker are secondary to the plot, so they follow it in both visual and
+      // focus order, behind the Playback and Key and lists buttons.
+      const frame = graph.querySelector('.gt-calendar > .gt-frame');
       const playback = graph.querySelector('.gt-calendar > .gt-playback');
-      if (playback) graph.querySelector('.gt-calendar > .gt-frame')?.after(playback);
+      if (playback) {
+        playback.id = 'timeline-playback';
+        frame?.after(playback);
+      }
+      const picker = graph.querySelector('.gt-calendar > .gt-lane-picker');
+      if (picker) (playback || frame)?.after(picker);
       // Graphiti moves the key around the plot when it enters or leaves phone overview.
       graph.querySelector('.gt-calendar > .gt-calendar-help').id = 'timeline-key-content';
       syncExtrasToggle();
+      syncPlaybackToggle();
     }
+    // Playback stays closed until asked for so the plot keeps the graph's height; its caption
+    // stays in the accessibility tree for live announcements.
+    const playbackToggle = document.createElement('button');
+    playbackToggle.type = 'button';
+    playbackToggle.id = 'timeline-playback-toggle';
+    playbackToggle.className = 'icon-button';
+    playbackToggle.setAttribute('aria-label', 'Playback');
+    playbackToggle.title = 'Playback';
+    playbackToggle.setAttribute('aria-controls', 'timeline-playback');
+    playbackToggle.innerHTML =
+      '<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M5 3.5v9l7.5-4.5z"/></svg>';
+    graphTools.append(playbackToggle);
+    playbackToggle.hidden = true;
+    graph.classList.add('timeline-playback-collapsed');
+    function syncPlaybackToggle() {
+      playbackToggle.setAttribute('aria-expanded', String(!graph.classList.contains('timeline-playback-collapsed')));
+    }
+    playbackToggle.onclick = () => {
+      const open = graph.classList.toggle('timeline-playback-collapsed') === false;
+      syncPlaybackToggle();
+      if (open) graph.querySelector('#timeline-playback')?.scrollIntoView({ block: 'nearest' });
+    };
     // The key and entry lists stay in Graphiti's DOM (it focuses and reorders them) but are
     // hidden behind one toolbar button so the plot keeps the vertical space.
     const extrasToggle = document.createElement('button');
@@ -201,8 +231,10 @@
       if (hideZoom && zoomControls.contains(document.activeElement)) graph.focus({ preventScroll: true });
       zoomControls.hidden = hideZoom;
       const hideExtras = lineage || hideZoom;
-      if (hideExtras && extrasToggle === document.activeElement) graph.focus({ preventScroll: true });
+      if (hideExtras && [extrasToggle, playbackToggle].includes(document.activeElement))
+        graph.focus({ preventScroll: true });
       extrasToggle.hidden = hideExtras;
+      playbackToggle.hidden = hideExtras;
       if (!lineage && !mount3D && !failed) placeCalendarTools();
       const spatialStatus = $('timeline-spatial-status');
       $('timeline-renderers').hidden = lineage;

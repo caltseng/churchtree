@@ -13,15 +13,6 @@
         "https://github.com/caltseng/churchtree/actions/runs/49436164199/attempts/1"
       ],
       "investigation": "Investigate prayer-globe-mobile-mode (Phalanx 4874ebf2e9af4838b20b286ba7d8fab1)"
-    },
-    "us-denominations-home-card": {
-      "script": "app/us-denominations/test-browser.cjs",
-      "symptom": "The U.S. denominations homepage card action times out waiting to become actionable after focus.",
-      "evidence": [
-        "https://github.com/caltseng/churchtree/actions/runs/48910868993/attempts/1",
-        "https://github.com/caltseng/churchtree/actions/runs/48910868993/attempts/2"
-      ],
-      "investigation": "Investigate us-denominations-home-card (Phalanx 42818b7fc7054110898c4e09d4f18ff2)"
     }
   }
 }
