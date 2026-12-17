@@ -522,7 +522,7 @@ async function assertNarrowScrollbarLayout(browser, base) {
               [x, bottom - 1],
             ];
             return (
-              width < 44 || height < 44 || edges.some(([x, y]) => !button.contains(document.elementFromPoint(x, y)))
+              width < 32 || height < 32 || edges.some(([x, y]) => !button.contains(document.elementFromPoint(x, y)))
             );
           })
           .map((button) => button.getAttribute('aria-label')),
@@ -531,7 +531,7 @@ async function assertNarrowScrollbarLayout(browser, base) {
     assert.equal(graphGutter, 0, 'The narrow short window does not give the graph a vertical scrollbar');
     assert(laneScrollbar, 'The lane plot still has a native horizontal scrollbar');
     assert(brandFits, 'The full wordmark fits without overlapping Search');
-    assert.deepEqual(clipped, [], 'Header, zoom and pan buttons have fully visible 44px targets');
+    assert.deepEqual(clipped, [], 'Header, zoom and pan buttons have fully visible usable targets');
     await assertCalendarToolbar(page);
     await page.screenshot({ path: path.join(output, 'mobile-native-scrollbars-320x256.png') });
   } finally {

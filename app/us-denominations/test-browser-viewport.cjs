@@ -63,11 +63,11 @@ function viewportHelpers(page, content, size) {
       })),
     );
     assert(
-      rows.every((row) => row.height >= 44 && row.scroll <= row.width + 1),
-      'Names wrap within 44px targets',
+      rows.every((row) => row.height >= 32 && row.scroll <= row.width + 1),
+      'Names wrap within usable targets',
     );
     for (const id of ['back', 'reset', 'list-toggle', 'affiliation-view']) {
-      assert((await page.locator('#' + id).boundingBox()).height >= 44);
+      assert((await page.locator('#' + id).boundingBox()).height >= 32);
     }
   }
   async function open(id, name) {
@@ -301,7 +301,7 @@ async function checkWideLayoutSummary({ page, content, base, size, openInfo }) {
   assert(await content.locator('.source-line a').first().isVisible());
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   for (const id of ['demographic-dimension', 'demographic-population'])
-    assert((await page.locator('#' + id).boundingBox()).height >= 44);
+    assert((await page.locator('#' + id).boundingBox()).height >= 32);
   await page.screenshot({ path: path.join(output, `us-demographics-${size.width}.png`), fullPage: true });
 }
 
@@ -542,7 +542,7 @@ async function checkDemographics({ page, content, base, size, heading, openInfo 
         'Demographic content wraps',
       );
       for (const id of ['demographic-dimension', 'demographic-population']) {
-        assert((await page.locator('#' + id).boundingBox()).height >= 44);
+        assert((await page.locator('#' + id).boundingBox()).height >= 32);
       }
     }
   }

@@ -1,0 +1,52 @@
+/* Shared controls: buttons, icon buttons, segmented toggles, selects and text inputs.
+   Base rules have zero specificity, so page classes adjust layout and color without
+   overrides. Size controls with these tokens instead of page-specific pixel values. */
+:root {
+  --ct-control-size: 32px;
+  --ct-control-padding: 10px;
+  --ct-control-gap: 4px;
+  --ct-control-radius: 6px;
+  --ct-control-font: 13px/1.2 system-ui, sans-serif;
+  --ct-icon-size: 16px;
+}
+/* Touch keeps a compact control with a workable target. */
+@media (pointer: coarse) {
+  :root { --ct-control-size: 36px; }
+}
+
+:where(button, select, input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"])) {
+  box-sizing: border-box;
+  min-height: var(--ct-control-size);
+  padding: 0 var(--ct-control-padding);
+  border: 1px solid var(--ct-border-control);
+  border-radius: var(--ct-control-radius);
+  color: var(--ct-text);
+  background: var(--ct-surface);
+  font: var(--ct-control-font);
+}
+:where(button) { cursor: pointer; }
+:where(button:not(:disabled):hover) { background: var(--ct-hover); }
+:where(button:disabled) { cursor: default; opacity: .45; }
+:where(button, select, input, summary, a, [tabindex]):where(:focus-visible) { outline: 2px solid var(--ct-focus); outline-offset: 2px; }
+/* Mobile Safari zooms into fields with text smaller than 16px. */
+@media (pointer: coarse) {
+  :where(select, input) { font-size: 16px; }
+}
+
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--ct-control-size);
+  min-width: var(--ct-control-size);
+  height: var(--ct-control-size);
+  padding: 0;
+}
+.icon-button svg { width: var(--ct-icon-size); height: var(--ct-icon-size); }
+
+.segmented { display: inline-flex; border: 1px solid var(--ct-border-control); border-radius: var(--ct-control-radius); overflow: hidden; }
+.segmented[hidden] { display: none; }
+.segmented > button { min-height: calc(var(--ct-control-size) - 2px); border: 0; border-radius: 0; background: transparent; }
+.segmented > button + button { border-inline-start: 1px solid var(--ct-border-control); }
+.segmented > [aria-pressed="true"] { background: var(--ct-accent); color: var(--ct-on-accent); }
+.segmented > button:focus-visible { outline-offset: -3px; }

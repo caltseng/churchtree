@@ -333,7 +333,7 @@ async function mobile(browser, base, size) {
   assert(await page.locator('#tokyo').isVisible());
   for (const name of ['Zoom in', 'Zoom out', 'Automatic rotation', 'Reset view', 'All places']) {
     const target = await page.getByRole('button', { name, exact: true }).boundingBox();
-    assert(target.width >= 44 && target.height >= 44, name + ' is an easy touch target');
+    assert(target.width >= 32 && target.height >= 32, name + ' is an easy touch target');
   }
   assert.equal(await page.getByRole('button', { name: 'World overview' }).getAttribute('aria-pressed'), 'true');
   const stage = await page.locator('#globe').boundingBox();

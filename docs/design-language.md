@@ -39,8 +39,15 @@ renderer and host responsibilities.
 
 Georgia/Times for historical content and headings; system UI for controls,
 metadata and graph labels. Prefer a 4px spacing rhythm, about 1.6 reading
-line-height and touch targets of at least 44px. These are guidelines, not shared
-tokens. Dark mode is an explicit choice, not an automatic system preference.
+line-height. Dark mode is an explicit choice, not an automatic system preference.
+
+[`app/shared/controls.css`](../app/shared/controls.css), loaded by every page through
+`theme.css`, is the one control style for buttons, selects, text inputs, icon
+buttons (`.icon-button`) and segmented toggles (`.segmented`). Its tokens keep
+controls compact: `--ct-control-size` is 32px, or 36px on coarse pointers, with
+`--ct-control-padding`, `--ct-control-gap`, `--ct-control-radius`, `--ct-control-font`
+and `--ct-icon-size`. Page stylesheets size controls with these tokens and add
+only layout or color; they do not restate base button rules.
 
 The Church History calendar groups zoom and mobile date navigation with the
 date range above the plot, clear of the presentation switch and scrollbars.

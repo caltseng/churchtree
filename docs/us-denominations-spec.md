@@ -53,7 +53,7 @@ affiliation, never historical lineage, and leaves timeline files untouched.
   invalid or duplicate parameters fall back visibly. **List** shows the same
   values and sources without the chart.
 - Generated static content provides every value, locator and caveat without
-  JavaScript. Use native controls, visible focus, 44px targets, no hover-only
+  JavaScript. Use native controls, visible focus, shared compact control targets, no hover-only
   content, and keep the route usable at 320px, short landscape and 200% zoom.
   Reduced motion removes animation.
 - Emulated layouts and DOM keyboard checks are not real screen-reader testing;

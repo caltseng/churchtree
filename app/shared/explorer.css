@@ -46,40 +46,13 @@ p {
   color: var(--ct-text-muted);
 }
 
-button,input,select {
-  font: 14px system-ui;
-  border: 1px solid var(--ct-border-control);
-  border-radius: 6px;
-  padding: 9px 12px;
-  background: var(--ct-surface);
-  color: var(--ct-text);
-}
-
-button {
-  cursor: pointer;
-}
-
-button:hover {
-  background: var(--ct-hover);
-}
-
-button:disabled {
-  opacity: .4;
-  cursor: default;
-}
-
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible {
-  outline: 3px solid var(--ct-focus);
-  outline-offset: 3px;
-}
-
 label {
   font: 13px system-ui;
 }
 
 .search-row {
   display: flex;
-  gap: 6px;
+  gap: var(--ct-control-gap);
 }
 
 input {
@@ -90,7 +63,8 @@ input {
   display: block;
   width: 100%;
   text-align: left;
-  margin: 3px 0;
+  margin: 2px 0;
+  padding-block: 4px;
 }
 
 main {
@@ -170,14 +144,15 @@ main {
   min-inline-size: min-content;
 }
 .graph-stage #graph .gt3d button, .graph-stage #graph .gt3d summary {
-  min-width: 44px;
-  min-height: 44px;
+  min-width: var(--ct-control-size);
+  min-height: var(--ct-control-size);
 }
 /* The host controls the date range; the 3D toolbar controls only the camera. */
 #graph.graphiti-host .graphiti-timeline:not(.gt3d) .gt-controls { display: none; }
 .graph-stage #graph.graphiti-host .graphiti-timeline:not(.gt3d) {
   --gt-height: max(9rem, calc(100cqh - 2.5rem));
 }
+#graph.graphiti-host .gt-presentation-switch { box-sizing: border-box; min-width: var(--ct-control-size); min-height: var(--ct-control-size); }
 .graphiti-host .gt-presentation-switch:has(~ .gt-calendar:not([hidden])) {
   position: absolute;
   inset-block-start: .35rem;
@@ -193,13 +168,13 @@ main {
   column-gap: .5rem;
   padding: .25rem .5rem 0;
 }
-#graph.graphiti-host .gt-playback-controls { flex: 1 1 0; flex-wrap: nowrap; gap: .35rem; min-width: 0; }
+#graph.graphiti-host .gt-playback-controls { flex: 1 1 0; flex-wrap: nowrap; gap: .35rem; min-width: min-content; }
 #graph.graphiti-host .gt-playback-controls :is(button, label, .gt-playback-date) { flex: none; white-space: nowrap; }
 #graph.graphiti-host .gt-playback-controls input { flex: 1 1 4rem; min-width: 3rem; }
-.graphiti-host .gt-playback-controls :is(button, select) { min-height: 44px; }
+.graphiti-host .gt-playback-controls :is(button, select) { min-height: var(--ct-control-size); padding-inline: 8px; font: var(--ct-control-font); }
 .graphiti-host .gt-playback-steps { flex: none; }
 .graphiti-host .gt-playback-steps[open] { flex-basis: 100%; order: 1; }
-.graphiti-host .gt-playback-steps summary { line-height: 44px; }
+.graphiti-host .gt-playback-steps summary { line-height: var(--ct-control-size); }
 .graphiti-host .gt-playback-caption { flex-basis: 100%; height: auto; }
 .graphiti-host .gt-playback-caption:empty {
   position: absolute;
@@ -220,15 +195,16 @@ main {
   display: flex;
   align-items: center;
   gap: 6px;
-  min-height: 44px;
+  min-height: var(--ct-control-size);
   margin: 0 0 .35rem;
-  padding-inline-start: calc(44px + .5rem);
+  padding-inline-start: calc(var(--ct-control-size) + .5rem);
 }
 .graphiti-host .calendar-toolbar .gt-range { margin: 0; overflow-wrap: anywhere; }
 .graphiti-host .calendar-toolbar .graph-tools { flex: none; align-self: flex-start; }
+/* Graphiti styles buttons inside its timeline; the host toolbar keeps the shared look. */
 .graphiti-host .calendar-toolbar .graph-tools button {
-  min-width: 44px; min-height: 44px; padding: 0;
-  color: var(--ct-text); background: var(--ct-surface); border-color: var(--ct-border-control);
+  min-height: var(--ct-control-size); padding-block: 0; border-radius: var(--ct-control-radius);
+  color: var(--ct-text); background: var(--ct-surface); border-color: var(--ct-border-control); font: var(--ct-control-font);
 }
 .graphiti-host .calendar-toolbar .graph-tools button:hover { background: var(--ct-hover); }
 .graphiti-host .calendar-toolbar .graph-tools button:focus-visible { outline-offset: -3px; }
@@ -248,9 +224,9 @@ main {
 /* Wrap column choices so the plot owns the only lane scrollbar. */
 .graphiti-host .graphiti-timeline .gt-lane-picker:not([hidden]) {
   flex-wrap: wrap;
-  min-height: 44px;
+  min-height: var(--ct-control-size);
   margin: 0 0 .25rem;
-  padding-inline-start: calc(44px + .5rem);
+  padding-inline-start: calc(var(--ct-control-size) + .5rem);
 }
 .graphiti-host .graphiti-timeline .gt-lane-picker > * {
   flex: none;
@@ -391,9 +367,6 @@ aside a {
   min-height: 0;
 }
 
-.search-row input,.search-row button {
-  padding: 7px 10px;
-}
 
 aside h2 {
   font-size: 26px;
@@ -446,12 +419,7 @@ aside p,aside li {
 #period-error { color: var(--ct-error); font: 12px system-ui; }
 .node:focus-visible rect { stroke: var(--ct-focus); stroke-width: 3; }
 .node.active:focus-visible rect { stroke-width: 5; }
-.orientation { display: flex; border: 1px solid var(--ct-border-control); border-radius: 7px; overflow: hidden; }
-.orientation[hidden] { display: none; }
-.orientation button { border: 0; border-radius: 0; background: transparent; padding: 7px 11px; }
-.orientation button + button { border-left: 1px solid var(--ct-border-control); }
-.orientation button[aria-pressed="true"] { background: var(--ct-accent); color: var(--ct-on-accent); }
-.orientation button:focus-visible { outline-offset: -3px; }
+
 /* Mobile controls and reading sheet are isolated from the desktop workspace. */
 .mobile-only { display: none; }
 #mobile-details { border: 1px solid var(--ct-border-control); border-radius: 14px; padding: 0; color: var(--ct-text); background: var(--ct-surface); }
@@ -471,7 +439,6 @@ aside p,aside li {
   .mobile-only:not([hidden]) { display: block; }
   #mobile-details-body aside { padding: 16px; }
   #mobile-details-body h2 { font-size: 25px; }
-  #mobile-close-details { font-size: 14px; min-height: 44px; }
 }
 @media (max-width: 1099px) and (max-height: 650px) {
   body { height: auto; min-height: 100dvh; overflow-y: auto; }
@@ -490,10 +457,8 @@ aside p,aside li {
 }
 .explorer-header h1 { display: flex; margin: 0; }
 .explorer-header h1 .main-branch-brand { flex-shrink: 1; }
-.explorer-actions, .graph-tools { display: flex; align-items: center; gap: 5px; }
-.explorer-actions button, .explorer-header .site-menu-trigger, #mobile-close-search {
-  display: grid; place-items: center; width: 44px; min-height: 44px; padding: 0;
-}
+.explorer-actions, .graph-tools { display: flex; align-items: center; gap: var(--ct-control-gap); }
+
 .explorer-header :is(.main-branch-brand, .explorer-actions button, .site-menu-trigger):focus-visible { outline-offset: -3px; }
 .explorer-actions button[aria-expanded="true"] { background: var(--ct-hover); border-color: var(--ct-accent); }
 .header-panel {
@@ -512,20 +477,19 @@ aside p,aside li {
 #results:not(:empty) { margin-top: 6px; font: 13px/1.4 system-ui; }
 #view-settings:not([hidden]) { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
 #view-settings label { display: grid; gap: 3px; font-size: 12px; }
-#view-settings select, #view-settings button, #search-form button { min-width: 0; min-height: 40px; padding: 5px 8px; font: 13px/1.25 system-ui; }
 #view-settings select { width: 100%; }
 #view-settings .orientation, #timeline-renderers, #period, #clear-focus { grid-column: 1 / -1; }
 #view-settings .orientation button { flex: 1; }
 #period { display: none; align-items: center; gap: 6px; flex-wrap: wrap; }
 .dates-open #period:not([hidden]) { display: flex; }
-#period input { flex: 1; width: 0; min-width: 65px; min-height: 40px; padding: 5px 7px; font-size: 16px; }
+#period input { flex: 1; width: 0; min-width: 65px; }
 #period-error { flex-basis: 100%; }
 #period-error:empty { display: none; }
 .graph-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .graph-stage > .graph-tools { align-self: flex-end; flex: none; z-index: 1; margin-inline-end: 6px; }
 .graph-stage > .graph-tools:has(.zoom:not([hidden])) { margin-block: 6px; }
-.graph-tools button { min-width: 44px; min-height: 44px; padding: 5px 10px; font: 13px system-ui; white-space: nowrap; }
-.graph-tools .zoom:not([hidden]) { display: flex; gap: 5px; }
+.graph-tools button { white-space: nowrap; }
+.graph-tools .zoom:not([hidden]) { display: flex; gap: var(--ct-control-gap); }
 .graph-tools .zoom button { font-size: 17px; }
 main.details-collapsed { grid-template-columns: minmax(0,1fr); }
 
@@ -541,9 +505,7 @@ body.timeline-layout main { flex: 1; height: auto; grid-template-rows: minmax(0,
 .timeline-layout .graph-stage + .legend { display: none; }
 
 @media (max-width: 1099px) {
-  .explorer-actions svg, .explorer-header .site-menu-trigger svg { width: 18px; height: 18px; }
-  .graph-tools button { padding-inline: 8px; }
-  #mobile-pan:not([hidden]) { display: flex; gap: 5px; }
+  #mobile-pan:not([hidden]) { display: flex; gap: var(--ct-control-gap); }
   #mobile-pan button { display: inline-flex; justify-content: center; align-items: center; gap: 4px; }
   #time-earlier svg { transform: scaleX(-1); }
 
@@ -559,14 +521,13 @@ body.timeline-layout main { flex: 1; height: auto; grid-template-rows: minmax(0,
   .explorer-actions { gap: 3px; }
   .explorer-header h1 .main-branch-brand { font-size: 15px; gap: 3px; }
   .explorer-header .main-branch-symbol { width: 22px; flex-basis: 22px; }
-  .graphiti-host .calendar-toolbar { padding-inline-start: 48px; }
   .calendar-toolbar :is(.graph-tools, .graph-tools .zoom:not([hidden]), #mobile-pan:not([hidden])) { gap: 3px; }
 }
 @container (max-width: 310px) {
   .graphiti-host .calendar-toolbar { padding-inline-start: 0; }
   .graphiti-host .gt-lane-picker[hidden] + .calendar-toolbar .gt-range {
     align-self: flex-start;
-    padding-block-start: calc(44px + .25rem);
+    padding-block-start: calc(var(--ct-control-size) + .25rem);
   }
   .graphiti-host .calendar-toolbar .graph-tools { margin-inline-start: auto; }
 }

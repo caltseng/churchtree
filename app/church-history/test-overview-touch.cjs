@@ -38,8 +38,8 @@ browserTest(root, async ({ browser, server }) => {
     assert.equal(await controls.count(), 4, 'Search, Filters, Details and Site menu share the header');
     const boxes = await Promise.all((await controls.all()).map((button) => button.boundingBox()));
     assert(
-      boxes.every((box) => Math.abs(box.y - boxes[0].y) < 3 && box.width >= 40 && box.height >= 40),
-      'Header actions fit on one row with at least 40 px targets',
+      boxes.every((box) => Math.abs(box.y - boxes[0].y) < 3 && box.width >= 32 && box.height >= 32),
+      'Header actions fit on one row with at least 32 px targets',
     );
     const brand = await header.locator('.main-branch-brand').boundingBox();
     assert(brand.x + brand.width + 4 <= boxes[0].x, 'Brand leaves space before the header actions');

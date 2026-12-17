@@ -405,7 +405,7 @@ async function layoutTests(browser, base) {
               dialog.scrollWidth <= dialog.clientWidth &&
               [...dialog.querySelectorAll('button, input, summary')].every(
                 (control) =>
-                  control.getBoundingClientRect().width >= 44 && control.getBoundingClientRect().height >= 24,
+                  control.getBoundingClientRect().width >= 32 && control.getBoundingClientRect().height >= 24,
               ),
           ),
         'Controls retain reachable, unclipped touch targets',
@@ -549,7 +549,7 @@ async function testVideos(browser, base) {
             const bounds = card.getBoundingClientRect();
             return [...card.querySelectorAll('.song-controls button')].every((button) => {
               const box = button.getBoundingClientRect();
-              return box.width >= 44 && box.height >= 44 && box.left >= bounds.left && box.right <= bounds.right;
+              return box.width >= 32 && box.height >= 32 && box.left >= bounds.left && box.right <= bounds.right;
             });
           }),
         ),
@@ -641,7 +641,7 @@ async function testVideos(browser, base) {
       assert.equal(await video.getAttribute('data-test-play-requests'), '2');
       for (const control of [nextVideo, previousVideo]) {
         const bounds = await control.boundingBox();
-        assert(bounds.width >= 44 && bounds.height >= 44);
+        assert(bounds.width >= 32 && bounds.height >= 32);
         assert(bounds.x >= 0 && bounds.x + bounds.width <= viewport.width);
         assert(
           bounds.y >= 0 && bounds.y + bounds.height <= viewport.height,

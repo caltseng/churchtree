@@ -40,7 +40,7 @@
 
     const trigger = document.createElement('button');
     trigger.type = 'button';
-    trigger.className = 'site-menu-trigger';
+    trigger.className = 'site-menu-trigger icon-button';
     trigger.setAttribute('aria-label', 'Site menu');
     trigger.setAttribute('aria-haspopup', 'dialog');
     trigger.setAttribute('aria-controls', 'site-menu');
