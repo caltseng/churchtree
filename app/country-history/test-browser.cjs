@@ -208,6 +208,8 @@ browserTest(root, async ({ browser, base }) => {
           await page.locator(`#graph .graphiti-timeline[data-orientation="${orientation}"]`).waitFor();
           assert.equal(await page.locator('#visible-range').innerText(), period);
           for (const selector of ['.gt-lane-title', '.gt-label']) {
+            // Wait for the new orientation's labels before checking them.
+            await page.locator(`#graph .gt-labels ${selector}`).first().waitFor({ state: 'attached' });
             assert(
               await page.locator(`#graph .gt-labels ${selector}`).evaluateAll((labels) => {
                 return (
