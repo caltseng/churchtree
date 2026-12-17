@@ -319,7 +319,7 @@ async function keyboardAndList(browser, base) {
 async function mobile(browser, base, size, saveNativeTrace) {
   const errors = [];
   const context = await browser.newContext({ viewport: size, hasTouch: true, isMobile: true });
-  if (process.env.CHURCHTREE_TEST_QUARANTINE !== 'skip') await armTapTrace(context, Boolean(saveNativeTrace));
+  if (process.env.CHURCHTREE_TEST_QUARANTINE !== 'skip') await armTapTrace(context, saveNativeTrace ? size : undefined);
   const deepLink = base + '/prayer-globe/?mode=overview#tokyo';
   const portrait = size.height > size.width;
   const page = await open(context, portrait ? base + '/prayer-globe/' : deepLink, errors);

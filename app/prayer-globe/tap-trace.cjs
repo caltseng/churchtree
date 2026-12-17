@@ -9,8 +9,10 @@ const path = require('node:path');
 const traceLimit = 256;
 const collectTimeout = 5000;
 
-function recordInput({ limit, nativeMarks }) {
+function recordInput({ limit, nativeViewport }) {
   if (window.__tapTrace) return;
+  const nativePrefix = nativeViewport && `prayer-globe-mode-tap:${nativeViewport}:`;
+  if (nativePrefix) performance.mark(`${nativePrefix}clock:${Date.now()}`);
   const events = [];
   const describe = (node) => {
     if (!(node instanceof Element)) return node ? node.nodeName : null;
@@ -46,12 +48,12 @@ function recordInput({ limit, nativeMarks }) {
         const x = point.clientX;
         const y = point.clientY;
         if (
-          nativeMarks &&
+          nativePrefix &&
           event.isTrusted &&
           event.target instanceof Element &&
           event.target.closest('button[data-mode-choice="prayer"]')
         )
-          performance.mark(`prayer-globe-mode-tap:${innerWidth}x${innerHeight}:${type}`);
+          performance.mark(`${nativePrefix}${type}`);
         push({
           type,
           time: event.timeStamp,
@@ -129,8 +131,11 @@ const withTimeout = (promise, label, timeout = collectTimeout) =>
     ),
   ]);
 
-async function armTapTrace(context, nativeMarks = false) {
-  await context.addInitScript(recordInput, { limit: traceLimit, nativeMarks });
+async function armTapTrace(context, nativeViewport) {
+  await context.addInitScript(recordInput, {
+    limit: traceLimit,
+    nativeViewport: nativeViewport && `${nativeViewport.width}x${nativeViewport.height}`,
+  });
 }
 
 async function startNativeTapTrace(browser, directory) {
