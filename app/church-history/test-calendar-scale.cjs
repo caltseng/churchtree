@@ -303,22 +303,34 @@ async function check(browser, base, viewport, mobile) {
   }
 }
 
-async function checkLaneShare(browser, base) {
-  const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+async function checkLaneShare(browser, base, viewport) {
+  const mobile = viewport.width === 390;
+  const page = await browser.newPage({
+    viewport,
+    deviceScaleFactor: viewport.width === 1227 ? 1.5 : 1,
+    hasTouch: mobile,
+    reducedMotion: 'reduce',
+  });
   try {
     await page.goto(`${base}/church-history/`);
     const baptist = page.getByRole('button', { name: 'Show only Baptist', exact: true });
     const chip = page.getByRole('button', { name: 'Showing Baptist only. Show all lanes', exact: true });
     await baptist.waitFor();
-    const position = (await chartGeometry(page)).position;
+    const { position, outer } = await chartGeometry(page);
+    async function checkPosition() {
+      const current = await chartGeometry(page);
+      assert.deepEqual(current.position, position);
+      assert.deepEqual(current.outer, outer);
+    }
     const lists = page.getByRole('dialog', { name: 'Key and lists' });
     await page.locator('.gt-lists-toggle').click();
     await lists.waitFor();
-    assert.deepEqual((await chartGeometry(page)).position, position);
+    await checkPosition();
     await page.keyboard.press('Escape');
     await lists.waitFor({ state: 'hidden' });
-    assert.deepEqual((await chartGeometry(page)).position, position);
-    await baptist.click();
+    await checkPosition();
+    if (mobile) await baptist.tap();
+    else await baptist.click();
     await chip.waitFor();
     const lanes = page.locator('#graph .gt-lane-title:visible');
     await frame(page);
@@ -327,6 +339,11 @@ async function checkLaneShare(browser, base) {
     const link = await page.getByRole('textbox', { name: 'Timeline link' }).inputValue();
     assert.equal(new URL(link).searchParams.get('lane'), 'Baptist');
     await page.getByRole('button', { name: 'Done' }).click();
+    if (mobile) await chip.tap();
+    else await chip.click();
+    await chip.waitFor({ state: 'hidden' });
+    assert.equal(new URL(page.url()).searchParams.has('lane'), false);
+    assert.ok((await lanes.count()) > 1, 'the chip restores all lanes');
     await page.goto(link);
     await chip.waitFor();
     await baptist.waitFor();
@@ -480,7 +497,12 @@ async function checkContinuousPan(page, touch) {
 
 const launch = { ignoreDefaultArgs: ['--hide-scrollbars'] };
 async function run({ browser, base }) {
-  await checkLaneShare(browser, base);
+  for (const [width, height] of [
+    [1440, 900],
+    [1227, 870],
+    [390, 844],
+  ])
+    await checkLaneShare(browser, base, { width, height });
   for (const [width, height] of [
     [1440, 900],
     [390, 844],
