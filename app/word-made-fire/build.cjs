@@ -125,7 +125,7 @@ if (require.main === module) {
         className: 'fire-dock',
         pageName: 'Word Made Fire',
         pageNameHtml: parts.name,
-        content: parts.background,
+        content: parts.background + parts.intro,
         toolbar: parts.toolbar.replace('{{info}}', () => shell.infoLink('#about')),
         toolbarLabel: 'Song tools',
         skipTarget: 'main',

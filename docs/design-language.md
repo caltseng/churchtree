@@ -79,6 +79,11 @@ renderer and host responsibilities.
   `short-label` spans when a phone needs a shorter visible name. Keep the full name as the
   accessible name. In the page bar, center icon-only artwork in its button without
   the horizontal padding used by text controls. Only Home uses `siteHeader()`.
+- **Word Made Fire exception.** The owner approved keeping "Ancient words. Fresh beats." and
+  the one-line intro with its Suno Bible playlist link inside the animated Word Made Fire
+  header. This is the exception to the merged-header tagline and no-description rules, not a
+  separate title band, an L2 description or an About duplicate. Keep the copy compact and
+  readable over the animated scene and its reduced-motion fallback.
 - **Content over chrome.** Let the chart, globe or reader fill the viewport. Keep the combined
   site header, page toolbar and any chart header chrome above it within about 15% of the desktop
   viewport height. Give the graph priority in narrow portrait and short landscape too. Use room

@@ -1,5 +1,6 @@
 'use strict';
 const assert = require('node:assert/strict');
+const { playlistUrl } = require('./data.cjs');
 
 async function nativeVisibility(browser, url, audioBytes) {
   // Managed Playwright pages force visibility through their primary CDP session.
@@ -128,6 +129,21 @@ module.exports = async function visibility(browser, url, audioBytes) {
         if (response.request().resourceType() === 'image') images.push(response);
       });
       await page.goto(url);
+      const header = page.getByRole('banner');
+      const intro = header.getByText(
+        'Word Made Fire makes short Bible-verse music. Browse its songs here or listen on Suno.',
+        { exact: true },
+      );
+      assert(await header.getByText('Ancient words. Fresh beats.', { exact: true }).isVisible());
+      assert(await intro.isVisible());
+      assert.equal(
+        await intro.getByRole('link', { name: 'listen on Suno', exact: true }).getAttribute('href'),
+        playlistUrl,
+      );
+      assert.doesNotMatch(
+        await page.locator('#about').innerText(),
+        /Ancient words\.|Fresh beats\.|Word Made Fire makes short Bible-verse music\./,
+      );
       await page.waitForFunction(() =>
         [...document.images].every((image) => !image.getAttribute('src') || (image.complete && image.naturalWidth > 0)),
       );
