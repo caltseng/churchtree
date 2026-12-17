@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const fs = require('node:fs');
 const browserTest = require('../scripts/browser-test.cjs');
-const { assertCalendarToolbar, timelineIdle } = require('../scripts/browser-state.cjs');
+const { assertCalendarToolbar, openTimelineLists, timelineIdle } = require('../scripts/browser-state.cjs');
 const { graphitiAsset } = browserTest;
 
 const root = path.resolve(__dirname, '../../dist');
@@ -361,6 +361,7 @@ async function assertResponsiveLayout(browser, url) {
       assert(await page.locator('#time-earlier').evaluate((button) => button === document.activeElement));
       await page.keyboard.press('Tab');
       assert(await page.locator('#time-later').evaluate((button) => button === document.activeElement));
+      await openTimelineLists(page);
       await page.getByText('All entries and relationships', { exact: true }).click();
       await page.locator('.gt-catalogue[open] [data-gt-action]').last().scrollIntoViewIfNeeded();
     }
@@ -513,6 +514,7 @@ async function assertRelationshipNavigation(desktop, url, relationshipsURL) {
   assert(near(await view(desktop), zoomed), 'Orientation change preserves the visible time domain');
 
   const catalogue = desktop.locator('.gt-catalogue');
+  await openTimelineLists(desktop);
   await catalogue.locator('summary').press('Enter');
   const expected = await desktop.evaluate(() => {
     const { nodes, edges } = window.CHURCHTREE_DATA;
@@ -624,9 +626,11 @@ async function assertRendererRecovery(browser, url, url3D, actions2D) {
     await unavailable.goto(url);
     await unavailable.getByRole('alert').filter({ hasText: 'The timeline could not load' }).waitFor();
     assert.equal(await unavailable.locator('#graph svg, #graph .graphiti-timeline').count(), 0);
+    assert(await unavailable.locator('#timeline-extras-toggle').isHidden(), 'No key toggle without a timeline');
     await unavailable.unrouteAll();
     await unavailable.getByRole('button', { name: 'Retry', exact: true }).click();
     await unavailable.locator('#graph .graphiti-timeline').waitFor();
+    await unavailable.locator('#timeline-extras-toggle').waitFor();
     await unavailable.close();
   }
 
@@ -797,6 +801,7 @@ async function assertPhoneCalendar(browser, url, relationshipsURL) {
     assert(after[1] - after[0] < before[1] - before[0], `Touch pinch zooms the ${orientation} timeline`);
     assert.equal(await mobile.locator('#mobile-details').evaluate((dialog) => dialog.open), false);
   }
+  await openTimelineLists(mobile);
   await mobile.locator('.gt-catalogue summary').tap();
   const mobileNode = mobile.locator('.gt-catalogue button[data-gt-action=\'["node","pca"]\']');
   for (let visit = 0; visit < 2; visit++) {
