@@ -409,27 +409,34 @@ async function assertPhoneTimeline(page, context, size, graphBefore) {
   await page.evaluate(() => scrollTo(0, 0));
   await assertTimelineControlsFit(page, size);
   if (size.width === 390) {
+    const swipeDistance = 160;
     await page.getByRole('button', { name: 'Zoom in', exact: true }).tap();
     await timelineIdle(page);
-    const plot = page.locator('#graph .gt-viewport');
+    const plot = page.locator('#graph .gt-viewport[data-orientation="horizontal"] .gt-surface');
     await plot.scrollIntoViewIfNeeded();
-    const client = await context.newCDPSession(page);
-    const origin = await plot.evaluate((element) => {
-      const box = element.getBoundingClientRect();
-      const x = Math.min(innerWidth, box.right) - 24;
-      for (const fraction of [0.55, 0.25, 0.75]) {
-        const y = box.top + box.height * fraction;
-        const hit = document.elementFromPoint(x, y);
-        if (hit?.closest('.gt-surface') && !hit.closest('button, a')) return { x, y };
-      }
-    });
-    assert(origin, 'Swipe starts on exposed chart space');
+    await frame(page);
+    const { origin, bounds } = await plot.evaluate((element, distance) => {
+      const surface = element.getBoundingClientRect();
+      const viewport = element.closest('.gt-viewport').getBoundingClientRect();
+      const left = Math.max(0, viewport.left, surface.left) + distance;
+      const right = Math.min(innerWidth, viewport.right, surface.right);
+      const top = Math.max(0, viewport.top, surface.top);
+      const bottom = Math.min(innerHeight, viewport.bottom, surface.bottom);
+      for (let y = Math.ceil(top + 12); y < bottom - 12; y += 12)
+        for (let x = Math.floor(right - 12); x > left + 12; x -= 12) {
+          const hit = document.elementFromPoint(x, y);
+          if (element.contains(hit) && !hit.closest('button, a')) return { origin: { x, y } };
+        }
+      return { bounds: { left, right, top, bottom } };
+    }, swipeDistance);
+    assert(origin, `Swipe needs exposed chart space: ${JSON.stringify(bounds)}`);
     const { x, y } = origin;
+    const client = await context.newCDPSession(page);
     const before = await domain(page);
     await client.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
     // Ease to a stop: Chromium can consume the next tap to cancel a high-velocity fling.
     for (let i = 1; i <= 8; i++) {
-      const distance = 160 * (1 - (1 - i / 8) ** 3);
+      const distance = swipeDistance * (1 - (1 - i / 8) ** 3);
       await client.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x - distance, y }] });
       await frame(page);
     }
