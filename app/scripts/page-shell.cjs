@@ -48,19 +48,55 @@ function head({
 ${brandStyles ? `<link rel="stylesheet" href="${esc(prefix)}shared/brand.css">` : ''}`;
 }
 
-function brand({ prefix = '../', tagline = false } = {}) {
-  return `<a class="main-branch-brand" href="${esc(prefix)}" aria-label="Main Branch home"><img class="main-branch-symbol" src="${esc(prefix)}assets/brand/main-branch.svg" width="44" height="44" alt=""><span class="main-branch-copy">Main Branch${tagline ? '<small>HISTORY · IDEAS · SOURCES</small>' : ''}</span></a>`;
+function brand({ prefix = '../' } = {}) {
+  return `<a class="main-branch-brand" href="${esc(prefix)}" aria-label="Main Branch home"><img class="main-branch-symbol" src="${esc(prefix)}assets/brand/main-branch.svg" width="44" height="44" alt=""><span class="main-branch-copy">Main Branch</span></a>`;
 }
 
 function skipLink(target, label) {
   return `<a class="skip-link" href="#${esc(target)}">${esc(label)}</a>`;
 }
 
-// Content is trusted page-template markup; text and URLs use the escaping helper.
-function header({ className, content = '', prefix, tagline, brandHeading = false, skipTarget, skipLabel }) {
-  const lockup = brand({ prefix, tagline });
+// The landing page keeps its own header without a page name.
+function siteHeader({ className, content = '', prefix, skipTarget, skipLabel }) {
   return `${skipLink(skipTarget, skipLabel)}
-<header class="${esc(className)}">${brandHeading ? `<h1>${lockup}</h1>` : lockup}${content}</header>`;
+<header class="${esc(className)}">${brand({ prefix })}${content}</header>`;
+}
+
+// Every other page: Main Branch › page name (the only h1) in one row, then at most one L2 toolbar.
+// `content` (header-row actions) and `toolbar` are trusted page-template markup; `pageNameHtml` is
+// trusted markup for names that change with the page mode.
+function header({
+  className = '',
+  pageName,
+  pageNameHtml,
+  content = '',
+  toolbar = '',
+  toolbarLabel,
+  prefix,
+  skipTarget,
+  skipLabel,
+}) {
+  if (!pageName) throw new Error('A page header needs a page name');
+  return `${skipLink(skipTarget, skipLabel)}
+<header class="page-header${className ? ` ${esc(className)}` : ''}"><div class="page-bar">${brand({ prefix })}<span class="page-crumb" aria-hidden="true">›</span><h1 class="page-name">${pageNameHtml || esc(pageName)}</h1>${content}</div>${toolbar ? `\n<div class="page-toolbar" role="group" aria-label="${esc(toolbarLabel || `${pageName} controls`)}">${toolbar}</div>` : ''}</header>`;
+}
+
+// L2 toolbar parts. On phones `.toolbar-text` is visually hidden so the control shows only its icon.
+const icons = {
+  info: '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>',
+  search:
+    '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>',
+  filters:
+    '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h16M8 3v6m8 0v6m-6 0v6"/></svg>',
+  list: '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>',
+};
+
+function iconLabel(icon, text) {
+  return `${icons[icon]}<span class="toolbar-text">${esc(text)}</span>`;
+}
+
+function infoLink(href) {
+  return `<a class="toolbar-link" href="${esc(href)}">${iconLabel('info', 'Info')}</a>`;
 }
 
 function footer({ className, content, prefix, showBrand = false, id, tag = 'footer' }) {
@@ -68,4 +104,4 @@ function footer({ className, content, prefix, showBrand = false, id, tag = 'foot
   return `<${tag}${className ? ` class="${esc(className)}"` : ''}${id ? ` id="${esc(id)}"` : ''}>${showBrand ? brand({ prefix }) : ''}${content}</${tag}>`;
 }
 
-module.exports = { head, header, footer, skipLink, domain, asset };
+module.exports = { head, header, siteHeader, brand, footer, skipLink, iconLabel, infoLink, domain, asset };

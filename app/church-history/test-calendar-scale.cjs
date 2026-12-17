@@ -143,11 +143,8 @@ async function settle(page, before) {
 async function chartGeometry(page) {
   return page.locator('#graph').evaluate((graph) => {
     const plot = graph.querySelector('.gt-viewport');
-    const picker = graph.querySelector('.gt-lane-picker:not([hidden])');
-    // The lane picker is a single row of controls that may scroll on its own; it is not a chart axis.
-    // Content in closed disclosures, such as the playback steps list, is not rendered.
     const axes = [graph, ...graph.querySelectorAll('*')].flatMap((el) => {
-      if (el === picker || !el.checkVisibility()) return [];
+      if (!el.checkVisibility()) return [];
       const style = getComputedStyle(el);
       return [
         ...(style.overflowX.match(/auto|scroll/) && el.scrollWidth > el.clientWidth ? [[el.className, 'X']] : []),
@@ -161,13 +158,6 @@ async function chartGeometry(page) {
     );
     return {
       axes,
-      pickerRows: picker
-        ? (() => {
-            const items = [...picker.children].filter((el) => el.offsetParent);
-            const bottom = Math.min(...items.map((el) => el.offsetTop + el.offsetHeight));
-            return items.some((el) => el.offsetTop >= bottom) ? 2 : 1;
-          })()
-        : 0,
       outer: [graph.scrollLeft, graph.scrollTop, scrollX, scrollY],
       position: [plot.getBoundingClientRect().x, plot.getBoundingClientRect().y, plot.scrollLeft, plot.scrollTop],
       classic: plot.offsetHeight - plot.clientHeight > 2,
@@ -182,7 +172,7 @@ async function checkSelection(page, mobile, viewport) {
   assert.deepEqual(geometry.outer, [0, 0, 0, 0], '#graph and the page do not scroll');
   assert(geometry.classic, 'the lane scrollbar is visible under classic Chromium scrollbars');
   assert(!geometry.overlap, 'lane titles do not cover cards');
-  assert.equal(await page.locator('#graph .gt-dated-relationships').getAttribute('open'), null);
+  assert(await page.getByRole('dialog', { name: 'Key and lists' }).isHidden());
   const dialog = page.locator('#mobile-details');
   for (const [kind, detail] of [
     ['group', '#group-members button'],
@@ -225,7 +215,6 @@ async function checkSelection(page, mobile, viewport) {
     assert(hit, `${viewport.width}: visible ${kind} mark`);
     const before = await chartGeometry(page);
     assert.deepEqual(before.axes, geometry.axes, 'only the lane plot scrolls before selection, including when zoomed');
-    if (mobile) assert(before.pickerRows <= 1, `${viewport.width}: lane choices stay on one row`);
     assert(!before.overlap, 'lane titles leave cards visible when zoomed');
     const range = await domain(page);
     if (mobile) await page.touchscreen.tap(hit.x, hit.y);

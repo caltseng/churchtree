@@ -158,70 +158,44 @@ main {
   inset-block-start: .35rem;
   inset-inline-start: .35rem;
 }
-/* The compact controls overlay the chart without taking height from the plot. */
-#timeline-playback:not(:popover-open) { display: none; }
-#timeline-playback {
-  box-sizing: border-box;
-  inset: auto 0 max(.5rem, env(safe-area-inset-bottom));
-  margin: 0 auto;
-  inline-size: min(calc(100% - 1rem), 28rem);
-  max-block-size: calc(100dvh - 1rem);
-  overflow: auto;
-  padding: .5rem;
-  color: var(--ct-text);
-  background: var(--ct-surface);
-  border: 1px solid var(--ct-border);
-  border-radius: 9px;
-  box-shadow: 0 8px 24px var(--ct-shadow);
-}
-.graphiti-host .calendar-toolbar {
-  display: flex;
+#graph.graphiti-host .calendar-toolbar {
+  --calendar-gap: 4px;
+  display: grid;
+  grid-template: "range actions tools" / minmax(0, 1fr) max-content max-content;
   align-items: center;
-  gap: 6px;
+  gap: var(--calendar-gap);
   min-height: var(--ct-control-size);
   margin: 0 0 .35rem;
-  padding-inline-start: calc(var(--ct-control-size) + .5rem);
+  padding-inline-start: calc(var(--ct-control-size) + var(--calendar-gap));
 }
-.graphiti-host .calendar-toolbar .gt-range { margin: 0; overflow-wrap: anywhere; }
-.graphiti-host .calendar-toolbar .graph-tools { flex: none; align-self: flex-start; }
-/* Graphiti styles buttons inside its timeline; the host toolbar keeps the shared look. */
-.graphiti-host .calendar-toolbar .graph-tools button {
+#graph.graphiti-host .calendar-toolbar > .gt-range {
+  grid-area: range;
+  margin: 0;
+  text-align: start;
+}
+.graphiti-host .calendar-toolbar .gt-header-actions { grid-area: actions; gap: var(--calendar-gap); }
+.graphiti-host .calendar-toolbar .graph-tools { grid-area: tools; }
+.graphiti-host .calendar-toolbar :is(.graph-tools button, .gt-playback-toggle, .gt-lists-toggle) {
   min-height: var(--ct-control-size); padding-block: 0; border-radius: var(--ct-control-radius);
   color: var(--ct-text); background: var(--ct-surface); border-color: var(--ct-border-control); font: var(--ct-control-font);
 }
-.graphiti-host .calendar-toolbar .graph-tools button:hover { background: var(--ct-hover); }
-.graphiti-host .calendar-toolbar .graph-tools button:focus-visible { outline-offset: -3px; }
+.graphiti-host .calendar-toolbar :is(.gt-playback-toggle, .gt-lists-toggle) {
+  position: relative; box-sizing: border-box; inline-size: var(--ct-control-size);
+  justify-content: center; padding-inline: 0;
+}
+.graphiti-host .calendar-toolbar .gt-lists-text {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.graphiti-host .calendar-toolbar button:hover { background: var(--ct-hover); }
+.graphiti-host .calendar-toolbar button:focus-visible { outline-offset: -3px; }
 .calendar-toolbar #mobile-pan span { display: none; }
-/* The key and entry lists open from the toolbar; an open list stays visible so Graphiti can focus it. */
-#graph.timeline-extras-collapsed .graphiti-timeline:not(.gt3d):has(.gt-calendar:not([hidden]))
-  :is(.gt-calendar-help, .gt-route-overflow:not([open]), .gt-dated-relationships:not([open]), .gt-catalogue:not([open])) {
-  display: none;
-}
-/* Wrap column choices so the plot owns the only lane scrollbar. */
-.graphiti-host .graphiti-timeline .gt-lane-picker:not([hidden]) {
-  flex-wrap: wrap;
-  min-height: var(--ct-control-size);
-  margin: 0 0 .25rem;
-  padding-inline-start: calc(var(--ct-control-size) + .5rem);
-}
-.graphiti-host .graphiti-timeline .gt-lane-picker > * {
-  flex: none;
-}
-/* Narrow or short graphs keep column choices on one scrolling row so the plot keeps its height. */
-@container (max-width: 600px) {
-  .graphiti-host .graphiti-timeline .gt-lane-picker:not([hidden]) {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scrollbar-width: thin;
-  }
-}
-@media (max-height: 500px) {
-  .graphiti-host .graphiti-timeline .gt-lane-picker:not([hidden]) {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scrollbar-width: thin;
+@media (pointer: coarse) {
+  .calendar-toolbar button { position: relative; }
+  .calendar-toolbar button::after,
+  .graphiti-host .gt-presentation-switch:has(~ .gt-calendar:not([hidden]))::after {
+    content: "";
+    position: absolute;
+    inset: min(0px, (var(--ct-control-size) - var(--ct-touch-target)) / 2) 0;
   }
 }
 .graph-stage #graph.graphiti-host .graphiti-timeline .gt-calendar {
@@ -427,18 +401,9 @@ aside p,aside li {
 .legend-line.mixed { border-color: var(--ct-relationship-mixed); border-top-style: dashed; }
 .legend-active { display: inline-block; width: 16px; height: 11px; margin-right: 5px; vertical-align: middle; border: 3px solid var(--ct-text-secondary); border-radius: 3px; }
 
-.explorer-header {
-  position: relative; z-index: 2;
-  display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center;
-  gap: 6px; padding: 3px clamp(8px, 2vw, 22px);
-  background: var(--ct-surface); border-bottom: 1px solid var(--ct-border);
-}
-.explorer-header h1 { display: flex; margin: 0; }
-.explorer-header h1 .main-branch-brand { flex-shrink: 1; }
 .explorer-actions, .graph-tools { display: flex; align-items: center; gap: var(--ct-control-gap); }
-
-.explorer-header :is(.main-branch-brand, .explorer-actions button, .site-menu-trigger):focus-visible { outline-offset: -3px; }
-.explorer-actions button[aria-expanded="true"] { background: var(--ct-hover); border-color: var(--ct-accent); }
+.explorer-actions button { display: grid; place-items: center; width: var(--ct-control-size); padding: 0; }
+#mobile-close-search { display: grid; place-items: center; width: 44px; min-height: 44px; padding: 0; }
 .header-panel {
   position: absolute; inset-block-start: calc(100% + 4px); inset-inline-end: 8px;
   box-sizing: border-box; width: min(calc(100% - 16px), 390px);
@@ -490,25 +455,32 @@ body.timeline-layout main { flex: 1; height: auto; grid-template-rows: minmax(0,
   .graph-stage > .graph-tools:has(#mobile-pan:not([hidden])) { margin-block: 6px; }
 }
 @media (max-width: 600px) {
-  .explorer-header h1 .main-branch-brand { font-size: clamp(17px, 5vw, 23px); gap: 4px; }
-  .explorer-header .main-branch-symbol { width: 28px; flex-basis: 28px; }
   #canvas { padding-top: 6px; }
 }
 @media (max-width: 360px) {
-  .explorer-header { gap: 4px; padding-inline: 6px; }
-  .explorer-actions { gap: 3px; }
-  .explorer-header h1 .main-branch-brand { font-size: 15px; gap: 3px; }
-  .explorer-header .main-branch-symbol { width: 22px; flex-basis: 22px; }
-  .calendar-toolbar :is(.graph-tools, .graph-tools .zoom:not([hidden]), #mobile-pan:not([hidden])) { gap: 3px; }
+  .explorer-actions { gap: 4px; }
 }
-@container (max-width: 310px) {
-  .graphiti-host .calendar-toolbar { padding-inline-start: 0; gap: 2px; }
-  .graphiti-host .gt-lane-picker[hidden] + .calendar-toolbar .gt-range {
-    align-self: flex-start;
-    padding-block-start: calc(var(--ct-control-size) + .25rem);
+@container (max-width: 550px) {
+  #graph.graphiti-host .calendar-toolbar { --calendar-gap: 2px; }
+  .calendar-toolbar :is(.graph-tools, .zoom:not([hidden]), #mobile-pan:not([hidden])) { gap: var(--calendar-gap); }
+  .calendar-toolbar .gt-lane-focus-chip:not([hidden]) {
+    position: relative; min-width: var(--ct-control-size); min-block-size: var(--ct-control-size);
   }
-  .graphiti-host .calendar-toolbar .graph-tools { margin-inline-start: auto; }
-  .graphiti-host .calendar-toolbar :is(.graph-tools, .zoom:not([hidden]), #mobile-pan:not([hidden])) { gap: 2px; }
+  .calendar-toolbar .gt-lane-focus-chip span:first-child {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+}
+@container (max-width: 400px) {
+  #graph.graphiti-host .calendar-toolbar:has(.gt-lane-focus-chip:not([hidden])) {
+    grid-template-areas: ". actions tools" "range range range";
+    padding-inline-start: 0;
+  }
+}
+@container (max-width: 325px) {
+  #graph.graphiti-host .calendar-toolbar {
+    grid-template-areas: ". actions tools" "range range range";
+    padding-inline-start: 0;
+  }
 }
 
 .lineage-lane { fill: var(--ct-text-secondary); font: 12px system-ui, sans-serif; }

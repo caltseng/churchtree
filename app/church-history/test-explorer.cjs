@@ -13,6 +13,10 @@ async function openFilters(page) {
   const button = page.getByRole('button', { name: 'Filters', exact: true });
   if ((await button.getAttribute('aria-expanded')) === 'false') await button.click();
 }
+async function closeFilters(page) {
+  const button = page.getByRole('button', { name: 'Filters', exact: true });
+  if ((await button.getAttribute('aria-expanded')) === 'true') await button.click();
+}
 async function setView(page, value) {
   await openFilters(page);
   const layout = page.locator('#layout');
@@ -238,10 +242,16 @@ async function assertCoverageDiscovery(browser, url, mobile) {
     const results = page.locator('#results');
     for (const view of ['timeline', 'horizontal', 'lineage']) {
       await setView(page, view);
+      if (view !== 'lineage') {
+        await closeFilters(page);
+        await openCatalogue(page);
+      }
       const graphIds =
         view === 'lineage'
           ? await page.locator('#graph .node').evaluateAll((items) => items.map((item) => item.dataset.id))
           : await timelineNode(page).evaluateAll((items) => items.map((item) => JSON.parse(item.dataset.gtAction)[1]));
+      assert(graphIds.length, `${view} exposes its permitted records`);
+      if (view !== 'lineage') await page.getByRole('button', { name: 'Close key and lists' }).click();
       for (const { id, tradition_family } of retained) {
         assert.equal(await page.locator('#branch option').filter({ hasText: tradition_family }).count(), 0, view);
         assert(!graphIds.includes(id), `${view} exposed ${id}`);
@@ -491,12 +501,13 @@ async function assertTimelineAndLayout(page) {
   await page.getByRole('button', { name: 'Zoom in', exact: true }).click();
   assert(domainSpan(await domain(page)) < domainSpan(horizontalInitial));
   await openCatalogue(page);
-  const edge = page.locator(`#graph .gt-catalogue button[data-gt-action^='["edge",']`).first();
-  const beforeEdge = await domain(page);
+  const edge = page.locator('#graph .gt-lists-index button[data-gt-action=\'["edge","triennial-to-sbc-1845"]\']');
   await edge.press('Enter');
   await page.locator('#details h3', { hasText: 'Evidence' }).waitFor();
-  assert.deepEqual(await domain(page), beforeEdge);
+  const [start, end] = await domain(page);
+  assert(start <= 1845 && end >= 1845, 'The list brings the relationship date into view');
   await page.screenshot({ path: path.join(output, 'review-horizontal.png') });
+  await page.getByRole('button', { name: 'Close key and lists' }).click();
   await openFilters(page);
   await page.getByRole('button', { name: 'Reset', exact: true }).click();
   assert.deepEqual(await domain(page), initial);
@@ -512,7 +523,9 @@ async function assertTimelineAndLayout(page) {
     revealDomain[0] < selectedYear && revealDomain[1] > selectedYear,
     'Search must bring the selected date into view',
   );
+  await openCatalogue(page);
   assert.equal(await timelineNode(page, 'opc').getAttribute('aria-pressed'), 'true');
+  await page.getByRole('button', { name: 'Close key and lists' }).click();
   await openFilters(page);
   await page.getByRole('button', { name: 'Date range', exact: true }).click();
   await page.locator('#year-from').fill('2000');
@@ -571,14 +584,18 @@ async function assertTimelineAndLayout(page) {
     'true',
     'Drill-in should preserve the last timeline orientation',
   );
-  await openFilters(page);
+  await openCatalogue(page);
   assert.equal(await catholic.count(), 0);
+  await page.getByRole('button', { name: 'Close key and lists' }).click();
   assert.equal(await page.locator('#branch').inputValue(), 'Presbyterian');
   assert.equal(Math.round((await domain(page))[0]), 1560);
+  await openFilters(page);
   await page.locator('#branch').selectOption('Catholic');
+  await closeFilters(page);
   await openCatalogue(page);
   await catholic.click();
   assert.equal(await page.locator('#details h2').textContent(), 'Roman Catholic Church');
+  await page.getByRole('button', { name: 'Close key and lists' }).click();
   assert(await page.getByRole('button', { name: 'Zoom in', exact: true }).isEnabled());
   for (const width of [1100, 1440]) {
     await resizeGraph(page, { width, height: 800 });

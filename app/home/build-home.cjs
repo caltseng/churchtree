@@ -16,28 +16,20 @@ function page(
     skipLabel,
     footerContent,
     showBrand = false,
-    brandHeading = false,
+    pageName,
     skipTarget = 'explore',
     headerClass,
-    tagline = !brandHeading,
   },
 ) {
-  const headerOptions = {
-    className: headerClass || (brandHeading ? 'explorer-header' : 'home-header'),
-    prefix,
-    tagline,
-    brandHeading,
-    skipTarget,
-    skipLabel,
-  };
+  const headerOptions = { className: headerClass, pageName, prefix, skipTarget, skipLabel };
+  const renderHeader = (content) =>
+    pageName ? shell.header({ ...headerOptions, content }) : shell.siteHeader({ ...headerOptions, content });
   return template
-    .replace(/\{\{header\}\}\s*<!--HEADER-CONTENT-->([\s\S]*?)<!--HEADER-END-->/, (_, content) =>
-      shell.header({ ...headerOptions, content }),
-    )
+    .replace(/\{\{header\}\}\s*<!--HEADER-CONTENT-->([\s\S]*?)<!--HEADER-END-->/, (_, content) => renderHeader(content))
     .replace(/\{\{(head|header|footer|graphitiDirectory)\}\}/g, (_, key) =>
       ({
         head: () => shell.head({ title, description, canonical: `https://${config.domain}/${route}`, prefix }),
-        header: () => shell.header(headerOptions),
+        header: () => renderHeader(''),
         footer: () => shell.footer({ className: 'home-footer', content: footerContent, prefix, showBrand }),
         graphitiDirectory: () => graphitiDirectory,
       })[key](),
@@ -118,7 +110,6 @@ let html = page(fs.readFileSync(path.join(root, 'app/templates/home.html'), 'utf
     'Explore fresh ways to live and learn as a Christian through history, foundational texts, music and data.',
   prefix: './',
   headerClass: 'home-header site-nav',
-  tagline: false,
   skipLabel: 'Skip to explorations',
   footerContent:
     '<strong>Follow your curiosity. Keep the sources.</strong><span>History, Scripture, music, and the world outside your window.</span><a href="https://calebtseng.com/" target="_blank" rel="noopener">About me &#8599;</a>',
@@ -140,6 +131,7 @@ const collection = page(fs.readFileSync(path.join(root, 'app/templates/westminst
   description:
     'Read the Westminster Confession of Faith, Shorter Catechism and Larger Catechism, with complete texts, document navigation and edition sources.',
   route: 'westminster-standards/',
+  pageName: 'Westminster Standards',
   skipLabel: 'Skip to readings',
   footerContent:
     '<a href="../#explore">All explorations</a><p>Source and edition information accompanies each document.</p>',
@@ -162,6 +154,7 @@ const countries = page(fs.readFileSync(path.join(root, 'app/templates/global-chu
   title: 'The global church · Main Branch',
   description: 'Choose a sourced country history, with selected episodes, source credit and explicit coverage gaps.',
   route: 'global-church/',
+  pageName: 'The global church',
   skipLabel: 'Skip to countries',
   footerContent:
     '<a href="../#explore">All explorations</a><p>Source credit and coverage limits accompany each history.</p>',
@@ -177,7 +170,8 @@ fs.writeFileSync(
     description:
       'Explore church history with Main Branch: interactive maps and timelines of Christian traditions, with sourced histories.',
     route: 'church-history/',
-    brandHeading: true,
+    pageName: 'Church History',
+    headerClass: 'explorer-header',
     skipTarget: 'graph',
     skipLabel: 'Skip to church history graph',
   }),

@@ -2,6 +2,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { esc: escape } = require('../shared/html-escape.js');
 const shell = require('../scripts/page-shell.cjs');
+const toolbar = require('./toolbar.cjs');
 
 const root = path.resolve(__dirname, '../..');
 const pageSize = 10;
@@ -21,7 +22,6 @@ const books = [
 
 for (const book of books) {
   const { route, title, count, pages } = book;
-  const other = books.find((candidate) => candidate !== book);
   const folder = path.join(root, route);
   const source = path.join(root, 'history/westminster', route, 'questions.json');
   const entries = JSON.parse(fs.readFileSync(source, 'utf8'));
@@ -85,25 +85,21 @@ for (const book of books) {
 </head>
 <body class="catechism">
   ${shell.header({
-    className: 'catechism-header',
+    pageName: title,
     skipTarget: 'reading',
     skipLabel: 'Skip to questions',
-    content: `<nav aria-label="Related Westminster readings">
-      <a href="../westminster-standards/">Westminster Standards</a>
-      <a href="../wcf/">Westminster Confession of Faith</a>
-      <a href="../${other.route}/">${other.title}</a>
-    </nav>`,
+    toolbarLabel: 'Catechism navigation',
+    toolbar: toolbar(
+      route,
+      `<div class="toolbar-group">
+      <form hidden data-reader-jump data-count="${count}" data-anchor="q-" data-page-size="${pageSize}" action="./" method="get"><label for="question"><span class="toolbar-text">Question</span></label> <input id="question" name="question" type="number" min="1" max="${count}" value="${start}" required> <button type="submit" aria-label="Go to question" title="Go to question">→</button></form>
+      <details class="question-index">
+        <summary>${shell.iconLabel('list', 'Questions')}</summary>
+        <nav aria-label="Question ranges"><ol class="part-index">${partLinks}</ol><ul>${ranges}</ul></nav>
+      </details></div>`,
+    ),
   })}
   <main>
-    <div class="catechism-intro">
-      <h1 class="reading-title">${title}</h1>
-      <p>${count} questions and answers · <a href="#sources">1860 English edition</a></p>
-      <form hidden data-reader-jump data-count="${count}" data-anchor="q-" data-page-size="${pageSize}" action="./" method="get"><label for="question">Question</label> <input id="question" name="question" type="number" min="1" max="${count}" value="${start}" required> <button type="submit" aria-label="Go to question" title="Go to question">→</button></form>
-      <details class="question-index">
-        <summary>Browse question ranges</summary>
-        <nav aria-label="Question ranges"><ol class="part-index">${partLinks}</ol><ul>${ranges}</ul></nav>
-      </details>
-    </div>
     <section id="reading" aria-label="Questions and answers" tabindex="-1">
 ${reading(start)}
         <nav class="question-navigation" aria-label="Question pages">${previous}${next}</nav>
@@ -112,6 +108,7 @@ ${reading(start)}
       id: 'sources',
       content: `
       <h2>About this edition</h2>
+      <p>All ${count} questions and answers of the ${title}.</p>
       <p>The Westminster Assembly’s English text is presented from <cite>The Confession of Faith; the Larger and Shorter Catechisms, with the Scripture-Proofs at Large</cite> (London: T. Nelson and Sons, 1860), pp. ${pages}. The reader contains the complete questions and answers. Scripture proof notes are available in the scanned edition.</p>
       <p>Part headings are editorial and follow the catechism’s own division of Scripture’s teaching in Q. ${bookParts[0].division}.</p>
       <p>The historical text is in the U.S. public domain. The digital transcription is from Ian Buchanan’s Confessions Corpus and is available under CC0 1.0.</p>

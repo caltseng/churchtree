@@ -38,7 +38,7 @@ h1 em { color: var(--ct-accent); font-weight: normal; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: auto 0 25px; }
 .tags li { border: 1px solid var(--ct-border); border-radius: 20px; padding: 5px 9px; font: 10px system-ui; color: var(--ct-text-secondary); }
 .card-action { display: flex; justify-content: space-between; font: 600 13px system-ui; color: var(--ct-accent); border-top: 1px solid var(--ct-border); padding-top: 17px; }
-#explore { padding-bottom: 48px; }
+#explore { padding-block: 28px 48px; }
 .home-footer { max-width: 1240px; margin: auto; padding: 22px 30px 30px; border-top: 1px solid var(--ct-border); display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .home-footer>span { font-weight: bold; }
 .home-footer p { font: 11px/1.5 system-ui; color: var(--ct-text-muted); }
@@ -55,7 +55,7 @@ h1 em { color: var(--ct-accent); font-weight: normal; }
  .card-copy h3 { font-size: 27px; }
  .book-page { padding: 24px 15px; }
  .book-page h3 { font-size: 18px; }
- #explore { padding-bottom: 30px; }
+ #explore { padding-block: 20px 30px; }
  .home-footer { padding: 20px 18px; flex-direction: column; align-items: flex-start; gap: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .tool-card { transition: none; } }

@@ -35,8 +35,9 @@
   } catch {}
   document.documentElement.dataset.theme = active;
   document.addEventListener('DOMContentLoaded', () => {
-    const header = document.querySelector('.home-header, .explorer-header, .site-header, .catechism-header');
+    const header = document.querySelector('.page-header, .home-header');
     if (!header) return;
+    const bar = header.querySelector('.page-bar') || header;
 
     const trigger = document.createElement('button');
     trigger.type = 'button';
@@ -46,7 +47,7 @@
     trigger.setAttribute('aria-controls', 'site-menu');
     trigger.innerHTML =
       '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
-    header.insertBefore(trigger, header.querySelector('.header-panel'));
+    bar.insertBefore(trigger, bar.querySelector(':scope > .header-panel'));
 
     document.body.insertAdjacentHTML('beforeend', menuHTML);
     const dialog = document.getElementById('site-menu');

@@ -1,6 +1,3 @@
-.country-introduction { max-width: 850px; padding-bottom: 48px; }
-.country-introduction h1 em { white-space: nowrap; }
-.country-introduction .lead { max-width: 660px; }
 .country-section-heading { border-top: 1px solid var(--ct-border); padding-top: 23px; gap: 16px; }
 .country-section-heading p { margin: 0; font: 12px/1.5 system-ui; color: var(--ct-text-secondary); }
 .country-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,300px),1fr)); gap: 22px; }
@@ -28,7 +25,6 @@
 .country-map-notes summary:focus-visible { outline: 3px solid var(--ct-focus); outline-offset: 4px; }
 .country-map-notes details p { margin: 0 0 12px; }
 @media (max-width: 700px) {
- .country-introduction { padding-top: 36px; padding-bottom: 32px; }
  .country-section-heading { align-items: flex-start; flex-direction: column; gap: 6px; padding-top: 18px; }
  .country-map { height: 224px; background-size: 36px 36px; }
  .country-map::before { width: 176px; height: 176px; }

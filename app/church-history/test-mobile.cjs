@@ -83,15 +83,18 @@ async function assertPhoneSearch(page, size, searchToggle) {
     await page.getByRole('button', { name: 'Zoom in', exact: true }).tap();
     assert(domainSpan(await domain(page)) < domainSpan(initial));
     await openCatalogue(page);
-    const before = await domain(page);
     await timelineNode(page, 'episcopal-church').tap();
     await page.getByRole('dialog', { name: 'Historical details' }).waitFor();
     assert.match(await page.locator('#details h2').innerText(), /Episcopal Church/);
     assert.equal(await page.locator('#branch').inputValue(), '');
-    assert.deepEqual(await domain(page), before);
+    const revealed = await domain(page);
+    const startYear = await page.evaluate(
+      () => CHURCHTREE_DATA.nodes.find(({ id }) => id === 'episcopal-church').start_year,
+    );
+    assert(revealed[0] <= startYear && revealed[1] >= startYear, 'The list reveals the entry date');
     await page.getByRole('button', { name: 'Back to graph' }).tap();
-    assert.deepEqual(await domain(page), before);
-    await page.locator('#graph .gt-catalogue summary').tap();
+    assert.deepEqual(await domain(page), revealed);
+    await page.getByRole('button', { name: 'Close key and lists' }).tap();
     await page.evaluate(() => scrollTo(0, 0));
   }
   await searchToggle.tap();
@@ -339,8 +342,9 @@ async function assertPhoneOverviewKey(page, url) {
   await filters.press('Enter');
   const phoneOverview = page.locator('.gt-surface[data-phone-overview]');
   await phoneOverview.waitFor();
-  const toggle = page.getByRole('button', { name: 'Key and lists' });
-  const key = page.locator('#timeline-key-content');
+  const toggle = page.getByRole('button', { name: 'Key and lists', exact: true });
+  const lists = page.getByRole('dialog', { name: 'Key and lists', includeHidden: true });
+  const key = lists.getByRole('region', { name: 'Timeline key', includeHidden: true });
   await page.setViewportSize({ width: 680, height: 844 });
   await phoneOverview.waitFor({ state: 'detached' });
   await page.setViewportSize({ width: 390, height: 844 });
@@ -350,9 +354,9 @@ async function assertPhoneOverviewKey(page, url) {
   await toggle.press('Enter');
   assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
   assert(await key.isVisible());
-  assert(await key.evaluate((el) => el.nextElementSibling?.classList.contains('gt-frame')));
-  await toggle.press('Enter');
+  await lists.getByRole('button', { name: 'Close key and lists' }).press('Enter');
   assert(await key.isHidden());
+  assert(await toggle.evaluate((el) => el === document.activeElement));
 }
 
 async function assertPhoneTimeline(page, context, size, graphBefore) {
@@ -400,6 +404,7 @@ async function assertPhoneTimeline(page, context, size, graphBefore) {
   assert(await page.locator('#year-from').isVisible());
   await page.getByRole('button', { name: 'Date range', exact: true }).tap();
   assert(!(await page.locator('#year-from').isVisible()));
+  if (size.width === 390) await page.getByRole('button', { name: 'Reset', exact: true }).tap();
   await closeFilters();
   await page.evaluate(() => scrollTo(0, 0));
   await assertTimelineControlsFit(page, size);
@@ -408,19 +413,29 @@ async function assertPhoneTimeline(page, context, size, graphBefore) {
     await timelineIdle(page);
     const plot = page.locator('#graph .gt-viewport');
     await plot.scrollIntoViewIfNeeded();
-    const box = await plot.boundingBox();
     const client = await context.newCDPSession(page);
-    const x = box.x + box.width * 0.86,
-      y = box.y + box.height * 0.55;
+    const origin = await plot.evaluate((element) => {
+      const box = element.getBoundingClientRect();
+      const x = Math.min(innerWidth, box.right) - 24;
+      for (const fraction of [0.55, 0.25, 0.75]) {
+        const y = box.top + box.height * fraction;
+        const hit = document.elementFromPoint(x, y);
+        if (hit?.closest('.gt-surface') && !hit.closest('button, a')) return { x, y };
+      }
+    });
+    assert(origin, 'Swipe starts on exposed chart space');
+    const { x, y } = origin;
     const before = await domain(page);
     await client.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
     // Ease to a stop: Chromium can consume the next tap to cancel a high-velocity fling.
     for (let i = 1; i <= 8; i++) {
       const distance = 160 * (1 - (1 - i / 8) ** 3);
       await client.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x - distance, y }] });
+      await frame(page);
     }
     await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-    assert((await pannedDomain(page, before))[0] > before[0], 'A real touch swipe must pan time horizontally');
+    const after = await pannedDomain(page, before);
+    assert(after[0] > before[0], `A real touch swipe must pan time horizontally: ${before} -> ${after}`);
   }
 }
 
@@ -499,7 +514,7 @@ async function assertNarrowScrollbarLayout(browser, base) {
     const { graphGutter, laneScrollbar, brandFits, clipped } = await page.evaluate(() => {
       const graph = document.querySelector('#graph');
       const plot = graph.querySelector('.gt-viewport');
-      const brand = document.querySelector('.explorer-header .main-branch-brand');
+      const brand = document.querySelector('.explorer-header .page-name');
       const search = document.querySelector('#mobile-search-toggle');
       const buttons = document.querySelectorAll(
         '.explorer-actions button, .explorer-header .site-menu-trigger, .calendar-toolbar .graph-tools button',
@@ -512,17 +527,28 @@ async function assertNarrowScrollbarLayout(browser, base) {
           brand.getBoundingClientRect().right <= search.getBoundingClientRect().left,
         clipped: [...buttons]
           .filter((button) => {
-            const { left, right, top, bottom, width, height } = button.getBoundingClientRect();
+            // Header controls extend their touch target with ::after. Every point of the centred 44px
+            // area must reach this button, or an adjacent control whose area shares the gap. Timeline
+            // zoom and pan buttons only need a fully visible compact target.
+            const { left, top, width, height } = button.getBoundingClientRect();
             const x = left + width / 2;
             const y = top + height / 2;
+            const header = button.closest('.explorer-header');
+            const reach = header ? Math.max(width, height, 44) / 2 - 0.5 : Math.min(width, height) / 2 - 1;
+            if (!button.contains(document.elementFromPoint(x, y))) return true;
             const edges = [
-              [left + 1, y],
-              [right - 1, y],
-              [x, top + 1],
-              [x, bottom - 1],
+              [x - reach, y],
+              [x + reach, y],
+              [x, y - reach],
+              [x, y + reach],
             ];
             return (
-              width < 32 || height < 32 || edges.some(([x, y]) => !button.contains(document.elementFromPoint(x, y)))
+              width < 32 ||
+              height < 32 ||
+              edges.some(([x, y]) => {
+                const hit = document.elementFromPoint(x, y);
+                return !hit || ![...buttons].some((control) => control.contains(hit));
+              })
             );
           })
           .map((button) => button.getAttribute('aria-label')),
@@ -530,8 +556,8 @@ async function assertNarrowScrollbarLayout(browser, base) {
     });
     assert.equal(graphGutter, 0, 'The narrow short window does not give the graph a vertical scrollbar');
     assert(laneScrollbar, 'The lane plot still has a native horizontal scrollbar');
-    assert(brandFits, 'The full wordmark fits without overlapping Search');
-    assert.deepEqual(clipped, [], 'Header, zoom and pan buttons have fully visible usable targets');
+    assert(brandFits, 'The full page name fits without overlapping Search');
+    assert.deepEqual(clipped, [], 'Header, zoom and pan buttons have unobstructed 44px touch targets');
     await assertCalendarToolbar(page);
     await page.screenshot({ path: path.join(output, 'mobile-native-scrollbars-320x256.png') });
   } finally {

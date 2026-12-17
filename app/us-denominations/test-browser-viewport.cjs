@@ -1,6 +1,5 @@
 const assert = require('node:assert/strict');
 const path = require('node:path');
-const { quarantined } = require('../scripts/browser-quarantine.cjs');
 const {
   data,
   view,
@@ -68,7 +67,13 @@ function viewportHelpers(page, content, size) {
       'Names wrap within usable targets',
     );
     for (const id of ['back', 'reset', 'list-toggle', 'affiliation-view']) {
-      assert((await page.locator('#' + id).boundingBox()).height >= 32);
+      // Compact toolbar buttons reach 44px through their ::after hit area.
+      const hitHeight = await page.locator('#' + id).evaluate((el) => {
+        const inset = parseFloat(getComputedStyle(el, '::after').top);
+        // The ::after hit area is positioned from the padding box.
+        return inset < 0 ? el.clientHeight - 2 * inset : el.getBoundingClientRect().height;
+      });
+      assert(hitHeight >= 44, `#${id} has a 44px touch target`);
     }
   }
   async function open(id, name) {
@@ -301,8 +306,9 @@ async function checkWideLayoutSummary({ page, content, base, size, openInfo }) {
   assert((await content.textContent()).includes(qualifiedPopulation.denominatorLabel));
   assert(await content.locator('.citation-marker').first().isVisible());
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  // Toolbar fields are compact (32px) on desktop and 44px tall on touch screens.
   for (const id of ['demographic-dimension', 'demographic-population'])
-    assert((await page.locator('#' + id).boundingBox()).height >= 32);
+    assert((await page.locator('#' + id).boundingBox()).height >= (size.width < 700 ? 44 : 32));
   await page.screenshot({ path: path.join(output, `us-demographics-${size.width}.png`), fullPage: true });
 }
 
@@ -627,12 +633,9 @@ async function checkViewport(browser, base, size) {
   const page = await context.newPage(),
     errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  const followedHomeCard = await quarantined('us-denominations-home-card', async () => {
-    await page.goto(base + '/');
-    await page.locator('.toy[data-id="us-denominations"] .toy-trigger').focus();
-    await page.locator('.toy[data-id="us-denominations"] .toy-action').click();
-  });
-  if (!followedHomeCard) await page.goto(base + '/us-denominations/');
+  await page.goto(base + '/');
+  await page.locator('.toy[data-id="us-denominations"] .toy-trigger').focus();
+  await page.locator('.toy[data-id="us-denominations"] .toy-action').click();
   const content = page.locator('#interactive-view');
   const t = { page, context, content, base, size, ...viewportHelpers(page, content, size) };
   await checkPieLayouts(t);

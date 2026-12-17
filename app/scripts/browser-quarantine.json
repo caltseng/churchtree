@@ -1,15 +1,6 @@
 {
   "reenable": "Fix the root cause, then record 20 consecutive passing fresh Browser quarantine runs of the fixed check before removing it from quarantine.",
   "cases": {
-    "catechism-range-return": {
-      "script": "app/westminster/test-catechisms.cjs",
-      "symptom": "The no-JavaScript Browse question ranges return to 1–10 times out waiting for the link.",
-      "evidence": [
-        "https://github.com/caltseng/churchtree/actions/runs/49974275028/attempts/1",
-        "https://github.com/caltseng/churchtree/actions/runs/49974275028/attempts/2"
-      ],
-      "investigation": "Investigate catechism-range-return (Phalanx cb52c2923031407baff56a04e3a7af0e)"
-    },
     "prayer-globe-mobile-mode": {
       "script": "app/prayer-globe/test-browser.cjs",
       "symptom": "Tapping Christian prayer on mobile times out waiting for prayer mode, or the briefing renders without the Prayer focuses heading.",
@@ -22,28 +13,6 @@
         "https://github.com/caltseng/churchtree/actions/runs/49436164199/attempts/1"
       ],
       "investigation": "Investigate prayer-globe-mobile-mode (Phalanx 4874ebf2e9af4838b20b286ba7d8fab1)"
-    },
-    "features-westminster-home-card": {
-      "script": "app/scripts/test-features.cjs",
-      "symptom": "The desktop Westminster homepage card action times out waiting to become actionable after focus.",
-      "evidence": [
-        "https://github.com/caltseng/churchtree/actions/runs/49603964288/attempts/1",
-        "https://github.com/caltseng/churchtree/actions/runs/49603964288/attempts/2",
-        "https://github.com/caltseng/churchtree/actions/runs/49213386941/attempts/1",
-        "https://github.com/caltseng/churchtree/actions/runs/49213386941/attempts/2",
-        "https://github.com/caltseng/churchtree/actions/runs/48921103150/attempts/1",
-        "https://github.com/caltseng/churchtree/actions/runs/48921103150/attempts/2"
-      ],
-      "investigation": "Investigate features-westminster-home-card (Phalanx 3859c1d02b5f4589b4191333ff5658cc)"
-    },
-    "us-denominations-home-card": {
-      "script": "app/us-denominations/test-browser.cjs",
-      "symptom": "The U.S. denominations homepage card action times out waiting to become actionable after focus.",
-      "evidence": [
-        "https://github.com/caltseng/churchtree/actions/runs/48910868993/attempts/1",
-        "https://github.com/caltseng/churchtree/actions/runs/48910868993/attempts/2"
-      ],
-      "investigation": "Investigate us-denominations-home-card (Phalanx 42818b7fc7054110898c4e09d4f18ff2)"
     }
   }
 }

@@ -269,7 +269,9 @@ browserTest(root, async ({ browser, base }) => {
           }
           if (!fullFlow) {
             assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+            await openCatalogue(page);
             assert(await timelineNode(page).count());
+            await page.getByRole('button', { name: 'Close key and lists' }).click();
             await page.screenshot({ path: path.join(output, `${country.id}-${orientation}-${viewport.width}.png`) });
             continue;
           }
@@ -363,7 +365,7 @@ browserTest(root, async ({ browser, base }) => {
       await offline.getByRole('alert').filter({ hasText: 'The timeline could not load or render' }).waitFor();
       assert.equal(await offline.locator('#graph svg, #graph .graphiti-timeline').count(), 0);
       assert(await offline.getByRole('button', { name: 'Retry', exact: true }).isVisible());
-      await offline.locator('#text-view').click();
+      await offline.locator(country.readingChapters ? '#sourced-view' : '#text-view').click();
       assert.equal(await offline.locator('#record-list article:visible').count(), data.events.length);
       await offline.close();
     }),
