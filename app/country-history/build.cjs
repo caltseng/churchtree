@@ -239,7 +239,7 @@ ${relations
 <p>Solid interval marks show periods; dashed intervals show approximate or competing date bases, not institutional continuity. Undated gaps remain in Text. Sorting within partial dates is an editorial convention.</p>
 <p>Era groups do not mark institutional lifespans or a continuous genealogy.${country.readingChapters ? '' : ' Dated episodes are grouped by their earliest supported year.'}</p>
 ${sizeEvidence ? '<p>Church-size evidence is a set of separate snapshots, not a growth series. Search, date and display lane filters do not apply. Unknown is not zero. Affiliation, belief, official counts and cumulative baptisms are different measures. No interpolation, combined national total or implied growth rate.</p>' : ''}
-<p>Arrow keys pan; plus and minus zoom. Select a cluster to inspect its members, or open Key and lists. On desktop, press F2 to move between the chart and the selected record's evidence. Text has all records and sources without dragging or color.</p>
+<p>Arrow keys pan; plus and minus zoom. Select a cluster to inspect its members, or open Key and lists. On desktop, press Shift+F2 to move between the chart and the selected record's evidence. Text has all records and sources without dragging or color.</p>
 <p>All summaries are original paraphrases with passage locators. No scans, portraits, Bible text or translated extracts are reproduced. Sources express different institutional perspectives; linked versions may depend on the same underlying evidence.</p>`,
     )
     .replace('<!--LANES-->', data.lanes.map((l) => `<option value="${l.id}">${esc(l.label)}</option>`).join(''))

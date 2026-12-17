@@ -153,7 +153,7 @@ are in **Info**; keep each record's own caveats and citations with that record.
 The country plot uses Graphiti's native range, pan, zoom and **Key and lists**
 in its header. Give Graphiti a viewport-sized flex frame rather than setting a
 plot height: a fixed `--gt-height` opts out of its spare-track layout.
-On desktop, **F2** moves between the chart and the selected record's evidence
+On desktop, **Shift+F2** moves between the chart and the selected record's evidence
 without changing the range or moving focus on selection.
 
 ## UI review and delivery

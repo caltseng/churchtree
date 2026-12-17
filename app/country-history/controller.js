@@ -227,7 +227,7 @@
             placementOf: ({ date }) => renderer.placementOf(date),
             label: (n) => n.title,
           });
-          graph.querySelector('.gt-viewport')?.setAttribute('aria-keyshortcuts', 'F2');
+          graph.querySelector('.gt-viewport')?.setAttribute('aria-keyshortcuts', 'Shift+F2');
         } catch (error) {
           graph.classList.remove('graphiti-host');
           window.showGraphitiError(
@@ -392,10 +392,13 @@
     const fallback = graph.querySelector('.gt-viewport');
     (trigger?.isConnected ? trigger : fallback || graph).focus({ preventScroll: true });
   }
+  // Graphiti uses unmodified F2 to focus the selected cluster's members.
+  const isEvidenceShortcut = (event) =>
+    event.key === 'F2' && event.shiftKey && !event.altKey && !event.ctrlKey && !event.metaKey;
   graph.addEventListener(
     'keydown',
     (event) => {
-      if (event.key !== 'F2' || sidebar.hidden) return;
+      if (!isEvidenceShortcut(event) || sidebar.hidden) return;
       const heading = sidebar.querySelector('h3');
       if (!heading) return;
       event.preventDefault();
@@ -407,7 +410,7 @@
     true,
   );
   sidebar.addEventListener('keydown', (event) => {
-    if (event.key !== 'F2' || mode !== 'timeline') return;
+    if (!isEvidenceShortcut(event) || mode !== 'timeline') return;
     event.preventDefault();
     focusChart();
   });

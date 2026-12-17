@@ -373,12 +373,13 @@ browserTest(root, async ({ browser, base }) => {
             assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
             await openCatalogue(page);
             assert(await timelineNode(page).count());
-            if (viewport.width === 1440 && country.id === flowCountry.id && orientation === 'vertical') {
+            const verifyShortcuts = viewport.width === 1440 && country.readingChapters && orientation === 'vertical';
+            if (verifyShortcuts) {
               const entry = timelineNode(page).first();
               await entry.press('Enter');
               await page.locator('#selection article').waitFor({ state: 'visible' });
               assert(await entry.evaluate((el) => el === document.activeElement));
-              await page.keyboard.press('F2');
+              await page.keyboard.press('Shift+F2');
               assert(await page.locator('#selection h3').evaluate((el) => el === document.activeElement));
               await page.keyboard.press('Tab');
               assert(
@@ -387,11 +388,21 @@ browserTest(root, async ({ browser, base }) => {
                   .first()
                   .evaluate((el) => el === document.activeElement),
               );
-              await page.keyboard.press('F2');
+              await page.keyboard.press('Shift+F2');
               assert(await entry.evaluate((el) => el === document.activeElement));
               assert.equal(await range.innerText(), period);
             }
             await page.getByRole('button', { name: 'Close key and lists' }).click();
+            if (verifyShortcuts) {
+              await resizeTimeline(page, { ...viewport, height: 420 });
+              const cluster = page.locator('#graph .gt-labels .gt-group-label:visible').first();
+              await cluster.press('Enter', { timeout: 5000 });
+              await page.keyboard.press('F2');
+              await page.waitForFunction(() => document.activeElement?.closest('#graph .gt-selection-card'), null, {
+                timeout: 5000,
+              });
+              await resizeTimeline(page, viewport);
+            }
             await page.screenshot({ path: path.join(output, `${country.id}-${orientation}-${viewport.width}.png`) });
             continue;
           }
