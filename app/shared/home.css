@@ -2,6 +2,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; }
 a { color: var(--ct-link); }
+a:focus-visible { outline: 3px solid var(--ct-focus); outline-offset: 4px; }
 .home-header { max-width: 1240px; margin: auto; padding: 30px 30px 22px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--ct-border); }
 .brand { font-size: 29px; font-weight: bold; color: inherit; text-decoration: none; }
 .brand span { display: block; font: 9px system-ui; letter-spacing: 2.1px; color: var(--ct-text-muted); margin-top: 7px; }
