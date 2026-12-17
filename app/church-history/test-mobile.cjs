@@ -572,7 +572,59 @@ async function assertNarrowScrollbarLayout(browser, base) {
   }
 }
 
+async function assertHeaderSearchLayout({ browser, base }) {
+  const screenshots = process.env.CHURCHTREE_HEADER_SCREENSHOTS;
+  const failures = [];
+  for (const [width, height, deviceScaleFactor, hasTouch] of [
+    [390, 844, 1, true],
+    [320, 568, 1, true],
+    [1227, 870, 1.5, false],
+    ...(screenshots ? [[1440, 900, 1, false]] : []),
+  ]) {
+    const page = await browser.newPage({
+      viewport: { width, height },
+      deviceScaleFactor,
+      hasTouch,
+      isMobile: hasTouch,
+    });
+    try {
+      await page.goto(process.env.CHURCHTREE_HEADER_TEST_URL || `${base}/church-history/`);
+      await timelineIdle(page);
+      if (screenshots) await page.screenshot({ path: path.join(screenshots, `header-${width}.png`) });
+      const { insets, aligned } = await page.locator('#mobile-search-toggle').evaluate((button) => {
+        const svg = button.querySelector('svg');
+        const bounds = svg.getBBox();
+        const matrix = svg.getScreenCTM();
+        const start = new DOMPoint(bounds.x, bounds.y).matrixTransform(matrix);
+        const end = new DOMPoint(bounds.x + bounds.width, bounds.y + bounds.height).matrixTransform(matrix);
+        const box = button.getBoundingClientRect();
+        const neighbors = [...button.closest('.page-bar').querySelectorAll('button')].filter(
+          (neighbor) => neighbor.getClientRects().length,
+        );
+        return {
+          insets: [start.x - box.left, box.right - end.x, start.y - box.top, box.bottom - end.y],
+          aligned: neighbors.every((neighbor) => {
+            const rect = neighbor.getBoundingClientRect();
+            return Math.abs(rect.top - box.top) <= 1 && Math.abs(rect.bottom - box.bottom) <= 1;
+          }),
+        };
+      });
+      const [left, right, top, bottom] = insets;
+      if (Math.abs(left - right) > 1 || Math.abs(top - bottom) > 1 || !aligned) {
+        failures.push(`${width}x${height} @${deviceScaleFactor}: insets ${insets.join(', ')}, aligned: ${aligned}`);
+      }
+      assert.equal(await page.locator('.page-bar h1').count(), 1);
+      assert.equal(await page.locator('.page-toolbar:visible, .header-panel:visible').count(), 0);
+    } finally {
+      await page.close();
+    }
+  }
+  assert.deepEqual(failures, [], 'Search artwork must have equal opposing insets and align with the header buttons');
+}
+
 async function testMobile({ browser, server, base }) {
+  await assertHeaderSearchLayout({ browser, base });
+  if (process.argv.includes('--header-only')) return;
   await assertNarrowScrollbarLayout(browser, base);
   const context = await browser.newContext({ isMobile: true, hasTouch: true, deviceScaleFactor: 1 });
   for (const size of [

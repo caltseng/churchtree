@@ -77,7 +77,8 @@ renderer and host responsibilities.
   44 px touch targets on coarse pointers. Use `infoLink()` and `iconLabel()` for Info, Search,
   Filters and similar controls, which show only their icon on phones, and `long-label` /
   `short-label` spans when a phone needs a shorter visible name. Keep the full name as the
-  accessible name. Only Home uses `siteHeader()`.
+  accessible name. In the page bar, center icon-only artwork in its button without
+  the horizontal padding used by text controls. Only Home uses `siteHeader()`.
 - **Content over chrome.** Let the chart, globe or reader fill the viewport. Keep the combined
   site header, page toolbar and any chart header chrome above it within about 15% of the desktop
   viewport height. Give the graph priority in narrow portrait and short landscape too. Use room
