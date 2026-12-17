@@ -38,131 +38,96 @@ async function run() {
         if (response.url().startsWith(base) && response.status() >= 400)
           errors.push(`${response.status()} ${response.url()}`);
       });
-      for (const route of ['/pink/', '/missions/']) {
-        const images = [];
-        const recordImages = (response) => {
-          if (response.request().resourceType() === 'image') images.push(response);
-        };
-        if (route === '/pink/') page.on('response', recordImages);
-        const response = await page.goto(base + route);
-        assert.equal(response.status(), 200, route);
-        assert.equal(await page.locator('meta[name=robots]').getAttribute('content'), 'noindex, nofollow');
-        assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), `https://main-branch.com${route}`);
-        if (route === '/pink/') {
-          await page.waitForLoadState('networkidle');
-          page.off('response', recordImages);
-          const bytes = await Promise.all(images.map(async (image) => (await image.body()).length));
-          const total = bytes.reduce((sum, size) => sum + size, 0);
-          assert(total <= 150000, `Pink images before scrolling: ${total} B at ${width}x${height}`);
-          console.log(`Pink first-load images at ${width}x${height}: ${total} B`);
-        }
-        await page.evaluate(async () => {
-          await Promise.all(
-            [...document.images]
-              .filter((image) => image.getAttribute('src'))
-              .map((image) => {
-                image.loading = 'eager';
-                return image.decode();
-              }),
-          );
-        });
-        assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), route + ' overflow');
-        if (route === '/pink/') {
-          await assertPinkStyles(page);
-          assert.equal(await page.locator('.prototype-bar').count(), 0);
-          assert.equal(await page.locator('.hero-slide').count(), 5);
-          await page.locator('.place-card img').first().scrollIntoViewIfNeeded();
-          await page.waitForFunction(() => document.querySelector('.place-card img').naturalWidth > 0);
-          const screenshots = path.resolve(__dirname, '../../.tmp/browser-check');
-          fs.mkdirSync(screenshots, { recursive: true });
-          await page
-            .locator('.future-explorer')
-            .screenshot({ path: path.join(screenshots, `pink-flower-${width}.png`) });
-          assert.equal(
-            new URL(await page.locator('.brand-logo img').first().getAttribute('src'), base + route).pathname,
-            '/pink/pink-logo.png',
-          );
-          for (const [key, id] of Object.entries({
-            social: 'socialization',
-            education: 'education',
-            health: 'health-hygiene',
-            life: 'life-skills',
-            community: 'community-service',
-          })) {
-            await page.locator(`[data-program="${key}"]`).click();
-            assert.equal(await page.locator(`[data-program="${key}"]`).getAttribute('aria-pressed'), 'true');
-            assert.equal(await page.locator('#program-copy').textContent(), pink.pages[id].sections[0].paragraphs[0]);
-          }
-          await page.locator('[data-program=social]').focus();
-          await page.keyboard.press('ArrowRight');
-          assert.equal(await page.locator('[data-program=education]').getAttribute('aria-pressed'), 'true');
-          await page.locator('[data-slide-next]').click();
-          await page.locator('#hero-slide-position').filter({ hasText: '02 / 05' }).waitFor();
-          await page.locator('[data-slide-previous]').focus();
-          await page.keyboard.press('End');
-          await page.locator('#hero-slide-position').filter({ hasText: '05 / 05' }).waitFor();
-          const homeLinks = await page.locator('a').evaluateAll((links) => links.map((link) => link.href));
-          assert(homeLinks.every((url) => !/playground\.html|futures\.html/.test(url)));
-          await page.goto(base + '/pink/explore.html#about/founder');
-          await page.locator('[id="about/founder"]').waitFor();
-          await assertPinkStyles(page);
-          assert.equal(await page.locator('meta[name=robots]').getAttribute('content'), 'noindex, nofollow');
-          assert.match(await page.locator('[id="about/founder"]').textContent(), /Bob Faber/);
-          assert.match(await page.locator('[id="about/founder"] p').first().textContent(), /^I\b/);
-          assert.equal(
-            new URL(await page.locator('.reader-breadcrumb a').first().getAttribute('href'), page.url()).pathname,
-            '/pink/',
-          );
-          for (const id of [...Object.keys(pink.pages), ...pink.news.map((item) => item.id)]) {
-            await page.goto(base + '/pink/explore.html#' + id);
-            await page.locator('#reader-title').waitFor();
-            assert.equal(
-              await page.locator('#reader-title').textContent(),
-              (pink.pages[id] || pink.news.find((item) => item.id === id)).title,
-            );
-            assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${id} overflow`);
-          }
-        } else {
-          assert.equal(await page.locator('.chapter').count(), 6);
-          await page.locator('.country-choices:not([hidden])').waitFor();
-          if (width <= 680) await page.locator('#scene-next').click();
-          else await page.locator('.scene-nav a[href="#kingdom"]').click();
-          await page.waitForFunction(
-            () => document.querySelector('.scene-nav [aria-current=location]')?.hash === '#kingdom',
-          );
-          await page.locator('.scene-nav a[href="#skills"]').click();
-          await page.getByRole('button', { name: 'Bulgaria', exact: true }).click();
-          assert.equal(
-            await page.getByRole('button', { name: 'Bulgaria', exact: true }).getAttribute('aria-expanded'),
-            'true',
-          );
-          assert(await page.locator('#country-bulgaria').isVisible());
-          await page.goto(base + '/missions/?view=storybook');
-          await page.waitForFunction(() => !document.body.classList.contains('world'));
-          assert(!(await page.locator('body').evaluate((body) => body.classList.contains('world'))));
-          const profileLinks = await page
-            .locator('a[href*="profile/"]')
-            .evaluateAll((links) => links.map((link) => link.href));
-          assert(
-            profileLinks.length > 0 && profileLinks.every((url) => url.startsWith('https://calebtseng.com/profile/')),
-          );
-          assert(
-            await page
-              .locator('#connect')
-              .textContent()
-              .then((text) => text.includes('prayers')),
-          );
-        }
+      const route = '/pink/';
+      const images = [];
+      const recordImages = (response) => {
+        if (response.request().resourceType() === 'image') images.push(response);
+      };
+      page.on('response', recordImages);
+      const response = await page.goto(base + route);
+      assert.equal(response.status(), 200, route);
+      assert.equal(await page.locator('meta[name=robots]').getAttribute('content'), 'noindex, nofollow');
+      assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), `https://main-branch.com${route}`);
+      await page.waitForLoadState('networkidle');
+      page.off('response', recordImages);
+      const bytes = await Promise.all(images.map(async (image) => (await image.body()).length));
+      const total = bytes.reduce((sum, size) => sum + size, 0);
+      assert(total <= 150000, `Pink images before scrolling: ${total} B at ${width}x${height}`);
+      console.log(`Pink first-load images at ${width}x${height}: ${total} B`);
+      await page.evaluate(async () => {
+        await Promise.all(
+          [...document.images]
+            .filter((image) => image.getAttribute('src'))
+            .map((image) => {
+              image.loading = 'eager';
+              return image.decode();
+            }),
+        );
+      });
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), route + ' overflow');
+      await assertPinkStyles(page);
+      assert.equal(await page.locator('.prototype-bar').count(), 0);
+      assert.equal(await page.locator('.hero-slide').count(), 5);
+      await page.locator('.place-card img').first().scrollIntoViewIfNeeded();
+      await page.waitForFunction(() => document.querySelector('.place-card img').naturalWidth > 0);
+      const screenshots = path.resolve(__dirname, '../../.tmp/browser-check');
+      fs.mkdirSync(screenshots, { recursive: true });
+      await page.locator('.future-explorer').screenshot({ path: path.join(screenshots, `pink-flower-${width}.png`) });
+      assert.equal(
+        new URL(await page.locator('.brand-logo img').first().getAttribute('src'), base + route).pathname,
+        '/pink/pink-logo.png',
+      );
+      for (const [key, id] of Object.entries({
+        social: 'socialization',
+        education: 'education',
+        health: 'health-hygiene',
+        life: 'life-skills',
+        community: 'community-service',
+      })) {
+        await page.locator(`[data-program="${key}"]`).click();
+        assert.equal(await page.locator(`[data-program="${key}"]`).getAttribute('aria-pressed'), 'true');
+        assert.equal(await page.locator('#program-copy').textContent(), pink.pages[id].sections[0].paragraphs[0]);
+      }
+      await page.locator('[data-program=social]').focus();
+      await page.keyboard.press('ArrowRight');
+      assert.equal(await page.locator('[data-program=education]').getAttribute('aria-pressed'), 'true');
+      await page.locator('[data-slide-next]').click();
+      await page.locator('#hero-slide-position').filter({ hasText: '02 / 05' }).waitFor();
+      await page.locator('[data-slide-previous]').focus();
+      await page.keyboard.press('End');
+      await page.locator('#hero-slide-position').filter({ hasText: '05 / 05' }).waitFor();
+      const homeLinks = await page.locator('a').evaluateAll((links) => links.map((link) => link.href));
+      assert(homeLinks.every((url) => !/playground\.html|futures\.html/.test(url)));
+      await page.goto(base + '/pink/explore.html#about/founder');
+      await page.locator('[id="about/founder"]').waitFor();
+      await assertPinkStyles(page);
+      assert.equal(await page.locator('meta[name=robots]').getAttribute('content'), 'noindex, nofollow');
+      assert.match(await page.locator('[id="about/founder"]').textContent(), /Bob Faber/);
+      assert.match(await page.locator('[id="about/founder"] p').first().textContent(), /^I\b/);
+      assert.equal(
+        new URL(await page.locator('.reader-breadcrumb a').first().getAttribute('href'), page.url()).pathname,
+        '/pink/',
+      );
+      for (const id of [...Object.keys(pink.pages), ...pink.news.map((item) => item.id)]) {
+        await page.goto(base + '/pink/explore.html#' + id);
+        await page.locator('#reader-title').waitFor();
+        assert.equal(
+          await page.locator('#reader-title').textContent(),
+          (pink.pages[id] || pink.news.find((item) => item.id === id)).title,
+        );
+        assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${id} overflow`);
       }
       const folder = path.resolve(__dirname, '../../.tmp/browser-check');
       fs.mkdirSync(folder, { recursive: true });
-      await page.screenshot({ path: path.join(folder, `missions-${width}.png`) });
+      await page.screenshot({ path: path.join(folder, `pink-readers-${width}.png`) });
       await context.close();
-      console.log(
-        `${base}: Pink flower/slideshow, 24 readers and missions navigation/views at ${width}x${height} passed.`,
-      );
+      console.log(`${base}: Pink flower/slideshow and 24 readers at ${width}x${height} passed.`);
     }
     const page = await browser.newPage({ reducedMotion: 'reduce', viewport: { width: 1440, height: 1000 } });
+    for (const route of ['/missions', '/missions/', '/missions/index.html', '/missions/scenes.js', '/missions.html']) {
+      const response = await page.request.get(base + route);
+      assert.equal(response.status(), 404, route + ': missions is hosted only on calebtseng.com');
+    }
     const requests = [];
     page.on('request', (request) => requests.push(new URL(request.url()).pathname));
     await page.clock.install();

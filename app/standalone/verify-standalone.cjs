@@ -11,6 +11,8 @@ function files(folder) {
 }
 
 module.exports = function verifyStandalone(root) {
+  for (const route of ['missions', 'missions.html'])
+    assert(!fs.existsSync(path.join(root, route)), `${route}: missions must not be published on Main Branch`);
   for (const site of sites) {
     const source = path.join(__dirname, '../../static/standalone', site.path);
     const folder = path.join(root, site.path);

@@ -1,8 +1,8 @@
 # Unlisted standalone sites
 
 The normal build copies the runtime directories registered in `sites.json` verbatim
-to `/pink/` and `/missions/`. These are public direct URLs, not private or authenticated
-sites. Source HTML includes `noindex, nofollow` and the canonical URL for its public route.
+to `/pink/`. This is a public direct URL, not a private or authenticated
+site. Source HTML includes `noindex, nofollow` and the canonical URL for its public route.
 Keep only public runtime files in the registered directories; the publisher rejects
 hidden entries, symlinks and unsupported file extensions. Use lowercase extensions.
 They are deliberately absent from `site.config.json` discovery lists, shared
@@ -25,15 +25,9 @@ Natural Earth and Bootstrap Icons attribution stays with the runtime.
 title are removed. The reader's home links use `./`; photos, content records, CSS,
 flower and slideshow are preserved.
 
-The missions profile is `missions.html` and its directly referenced runtime assets
-from `caltseng/caleb_tseng_home` commit
-`4fcee0594fef0f1f8202343ea412e28ac435511d`. No other personal pages/assets are
-published. Its source repository is unchanged. The page becomes
-`missions/index.html`; its two view links stay local, and existing personal-site
-links resolve to the original `https://calebtseng.com/profile/` rather than a
-nonexistent Main Branch profile. The source canonical points to the new URL.
-Copy, chapter order, photo, flags, animation and pinned Babylon.js script with SRI
-are preserved.
+The missions profile belongs only at
+[`https://calebtseng.com/missions.html`](https://calebtseng.com/missions.html),
+maintained in `caltseng/caleb_tseng_home`. Do not vendor or publish it on Main Branch.
 
 When refreshing a snapshot, copy runtime files byte-for-byte from the new pinned
 revision and reapply only the documented route and metadata adaptations. Update the
