@@ -21,11 +21,39 @@ Interface palettes are Parchment (default), Slate and Ink. Choose one under
 
 ## Graph rendering
 
+Follow [Graphiti's chart UI guidance](https://github.com/caltseng/graphiti/blob/main/docs/design/ui-guidance.md)
+for shared chart behavior. Main Branch must preserve one continuous chart, without split panels
+or repeated axes, and one scrollbar, without same-axis nesting or a native time-axis scrollbar.
+Use direct pan and zoom: the chart follows the pointer, dragging works anywhere (including on
+cards), and content stays drawn throughout drag and glide. A click without movement still
+selects. Dismiss hover previews when a pan starts or the pointer leaves.
+
+Selection must not jump the scroll position or move focus away from the chart. Show details in
+the host sidebar or next to the selection, never in a duplicate panel. Provide one titled,
+single-column Text view in date order, with one sentence per entry and no meaning carried only
+by styling. Show dates at their actual precision (1054, not 1054-01-01). Give every mark or icon
+an obvious meaning or a visible label and include it in Key. Keep the calendar timeline as the
+default and compare against the previous version before shipping a chart change.
+
+> it got split into 2 different charts instead of 1 big one, which is what I want
+>
+> Why are there 2 scrollbars. This seems wrong. Should only have 1 scroll bar
+>
+> I can't click and drag. / When I pan the stuff is not loaded in properly. / The vertical pan being broken makes it unusable
+>
+> I clicked into something and this is super hard to understand what is going on here
+>
+> I also don't understand the icons.
+>
+> The previous graph was easier to understand.
+
 The site shell and Compact lineage SVG use the shared `--ct-*` roles. The Graphiti
 calendar adapter maps Parchment and Slate to Graphiti's light palette and Ink to
 dark; this is a light/dark mapping, not a separate Graphiti palette for each site
-theme. Calendar zoom transitions preserve the time anchors and use a crossfade
-instead of moving elements when reduced motion is requested.
+theme. Calendar zoom transitions preserve time anchors. Make each motion configurable
+on or off by the host, respect reduced motion, and never delay or hide content.
+
+> all of these should be configurable by the integrator / host. so should be able to be enable/disabled
 
 The Prayer Globe maps host palette roles for ocean, base land, covered land,
 selected land, outlines and city markers to Graphiti's canvas tokens in
@@ -35,15 +63,84 @@ not a per-country identity, a data scale or a substitute for the place list and
 labels. The [Globe guide](prayer-globe.md#controls-and-links) describes the
 renderer and host responsibilities.
 
+## Page layout
+
+- **One header.** Put the page name beside Main Branch in the site header, for example
+  **Main Branch › Prayer globe**. Use the page name as the only `h1`. Do not add a separate
+  title band or a tagline under Main Branch; remove HISTORY · IDEAS · SOURCES.
+- **One consistent L2 row at most.** Below the header, use the same compact height, spacing,
+  control style and order across pages: view switcher, search and filters, then actions such
+  as Info and Share at the end. No title or description belongs in this row.
+- **Content over chrome.** Let the chart, globe or reader fill the viewport. Keep the combined
+  site header, page toolbar and any chart header chrome above it within about 15% of the desktop
+  viewport height. Give the graph priority in narrow portrait and short landscape too. Use room
+  for more data: expand clusters into their members when they fit, size lanes to their content
+  and open zoomed to the data extent instead of wasting space.
+
+> Instead of havin ganother "Prayer Globe" header, add "Prayer Globe" next to Main Branch in th
+> eheader. Let's merge headers.
+>
+> Remove the "Histories Ideas Sources" annotation
+>
+> Make all the L2 headers consistent also. And more compact.
+>
+> This screen also has way too much filler. And not enough information desnity and poor use of the screen real estate.
+
+## Controls and copy
+
+- **No chart footer.** Keep secondary controls and content, including playback, Key/legend,
+  lists, Help and notes, behind compact buttons in the chart's toolbar row.
+- **No picker or chip rows.** Prefer direct manipulation: selecting a lane heading isolates
+  that lane, with a visible way to clear the filter.
+- **No duplicates.** Use one view switcher per surface, one control for each action (not two
+  Text view buttons), and one consistently formatted date range label.
+- **No filler.** Move instructions, captions that restate controls and methodology notes
+  into Help, Info or Key. Keep a page description only when it states facts the view does not
+  show. Keep required attribution, compact source links and caveats essential to reading
+  the data visible near what they support; disclose secondary detail without discarding it.
+- **One short freshness note.** Use a single `Last updated 10 Dec 2026`-style note per
+  briefing or record, reflecting the latest review date. Record detailed review history in
+  the source data, not in per-section check stamps or researched/reviewed pairs.
+- **Inline citations.** End the supported sentence or line with a linked marker such as `[8]`,
+  including in briefings, chart details, previews and lists. No `Source:` label or separate
+  citation line. The marker's accessible name identifies the source (for example
+  `Source 8: Thai Bible Society`); keep full credit and provenance in the numbered source list.
+
+> Get rid of this footer. Put it somewhere else or hide it behind a button. I hate it. It takes too much vertical space
+>
+> Remove this picker.
+>
+> Make these top level labels clickable. When clicked, it shows only that denomination. With an option to exit out of that filter.
+>
+> Remove all of these "Church context checked 15 Dec 2026. " ... Just keep the "Last updated" note. --> Even "Researched 10 Dec 2026 · Last reviewed 10 Dec 2026" is too verbose.
+>
+> For this, just put [8] at the end of the line. Don't add the word "source" or add an unnnecessary newline here. Apply this principal across all areas.
+
 ## Type and spacing
 
 Georgia/Times for historical content and headings; system UI for controls,
 metadata and graph labels. Prefer a 4px spacing rhythm, about 1.6 reading
-line-height and touch targets of at least 44px. These are guidelines, not shared
-tokens. Dark mode is an explicit choice, not an automatic system preference.
+line-height and controls about 32 px tall on desktop. On phones keep touch
+targets at least 44 px through hit area, not visual bulk. These are guidelines,
+not shared tokens. Dark mode is an explicit choice, not an automatic system preference.
 
-The Church History calendar groups zoom and mobile date navigation with the
-date range above the plot, clear of the presentation switch and scrollbars.
-In narrow scrollports, the dates wrap below the presentation switch and the
-explorer wordmark can wrap without reducing the buttons' touch targets.
-Compact lineage keeps its own zoom strip, and 3D uses its native camera zoom.
+Keep controls in the single toolbar row. In Church History, group date navigation
+and zoom with the one date range, clear of the plot and scrollbars. At narrow
+widths, compact or disclose secondary controls instead of wrapping dates below
+the presentation switch. Keep lineage zoom in the toolbar too; 3D keeps native
+camera zoom.
+
+## UI review and delivery
+
+For UI changes, compare before/after screenshots in real browsers using production-scale data
+and real, visible scrollbars. Check 1440x900, 1227x870 at 1.5 scale and phone width. Measure
+what the reader sees: content drawn in every frame, scroll position and vertical space used,
+not only long tasks. For timelines, also check both orientations in narrow portrait and short
+landscape, visible keyboard focus and touch access, and that opening details preserves the view.
+
+Fix shared chart behavior in Graphiti first, then propagate the verified revision to Main Branch
+and keep requirements current in both repositories.
+
+> the demo content in graphiti repo needs to be able to handle this and have data at this aout of scale so that it's tested properly.
+>
+> I want the fix to be made in graphiti and then propagated through. Keep requirements up to date.
