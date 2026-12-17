@@ -370,7 +370,7 @@ async function assertResponsiveLayout(browser, url) {
       assert(await page.locator('#time-earlier').evaluate((button) => button === document.activeElement));
       await page.keyboard.press('Tab');
       assert(await page.locator('#time-later').evaluate((button) => button === document.activeElement));
-      await page.getByRole('button', { name: 'Key and lists', exact: true }).click();
+      await openTimelineLists(page);
       await page.getByText('All entries and relationships', { exact: true }).click();
       await page.locator('.gt-catalogue[open] [data-gt-action]').last().scrollIntoViewIfNeeded();
     }
@@ -635,9 +635,11 @@ async function assertRendererRecovery(browser, url, url3D, actions2D) {
     await unavailable.goto(url);
     await unavailable.getByRole('alert').filter({ hasText: 'The timeline could not load' }).waitFor();
     assert.equal(await unavailable.locator('#graph svg, #graph .graphiti-timeline').count(), 0);
+    assert(await unavailable.locator('#timeline-extras-toggle').isHidden(), 'No key toggle without a timeline');
     await unavailable.unrouteAll();
     await unavailable.getByRole('button', { name: 'Retry', exact: true }).click();
     await unavailable.locator('#graph .graphiti-timeline').waitFor();
+    await unavailable.locator('#timeline-extras-toggle').waitFor();
     await unavailable.close();
   }
 

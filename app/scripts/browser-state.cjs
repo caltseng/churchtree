@@ -39,10 +39,10 @@ function timelineNode(page, id) {
   );
 }
 
-// The key, lane picker and lists sit behind the calendar toolbar's Key and lists button.
+// Church History keeps the key and entry lists behind one toolbar button.
 async function openTimelineLists(page) {
-  const toggle = page.locator('#lists-toggle');
-  if ((await toggle.isVisible()) && (await toggle.getAttribute('aria-expanded')) === 'false') await toggle.click();
+  const toggle = page.locator('#timeline-extras-toggle:visible');
+  if ((await toggle.count()) && (await toggle.getAttribute('aria-expanded')) === 'false') await toggle.click();
 }
 
 async function openCatalogue(page) {
@@ -81,7 +81,7 @@ async function assertCalendarToolbar(page) {
     assert(button.width >= 32 && button.height >= 32, 'Calendar controls have usable targets');
     assert(
       button.left >= range.right && button.right <= graph.right,
-      `Controls fit beside the dates and clear the scrollbar: ${JSON.stringify({ button, range, graph })}`,
+      'Controls fit beside the dates and clear the scrollbar',
     );
     assert(button.bottom <= plot.top, 'Controls stay above the plot');
     assert.equal(button.top, buttons[0].top, 'Controls fit in one row');
@@ -102,8 +102,8 @@ module.exports = {
   timelineIdle,
   resizeGraph,
   timelineNode,
-  openTimelineLists,
   openCatalogue,
+  openTimelineLists,
   domainSpan,
   assertCalendarToolbar,
 };

@@ -101,49 +101,80 @@
       toolbar.className = 'calendar-toolbar';
       range.before(toolbar);
       toolbar.append(range, graphTools);
-      // Playback, the lane picker, key and lists are secondary to the plot: they follow it in visual and
-      // focus order and stay behind the toolbar's Playback and Key and lists buttons (syncExtras).
+      // Playback and the lane picker are secondary to the plot, so they follow it in both visual and
+      // focus order, behind the Playback and Key and lists buttons.
       const frame = graph.querySelector('.gt-calendar > .gt-frame');
       const playback = graph.querySelector('.gt-calendar > .gt-playback');
-      if (playback) frame.after(playback);
-      const picker = graph.querySelector('.gt-calendar > .gt-lane-picker');
-      if (picker) (playback || frame).after(picker);
-      // Graphiti moves the key around the plot when it enters or leaves phone overview.
-      for (const [selector, id] of [
-        ['.gt-calendar > .gt-playback', 'timeline-playback'],
-        ['.gt-calendar > .gt-lane-picker', 'timeline-lanes'],
-        ['.gt-calendar > .gt-calendar-help', 'timeline-key-content'],
-        ['.gt-calendar > .gt-route-overflow', 'timeline-route-overflow'],
-        ['.gt-calendar > .gt-dated-relationships', 'timeline-dated-relationships'],
-        ['.gt-calendar-mount > .gt-catalogue', 'timeline-catalogue'],
-      ]) {
-        const element = graph.querySelector(selector);
-        if (element) element.id = id;
+      if (playback) {
+        playback.id = 'timeline-playback';
+        frame?.after(playback);
       }
+      const picker = graph.querySelector('.gt-calendar > .gt-lane-picker');
+      if (picker) (playback || frame)?.after(picker);
+      // Graphiti moves the key around the plot when it enters or leaves phone overview.
+      graph.querySelector('.gt-calendar > .gt-calendar-help').id = 'timeline-key-content';
+      syncExtrasToggle();
+      syncPlaybackToggle();
     }
-    const playbackToggle = $('playback-toggle');
-    const listsToggle = $('lists-toggle');
-    listsToggle.setAttribute(
-      'aria-controls',
-      'timeline-lanes timeline-key-content timeline-route-overflow timeline-dated-relationships timeline-catalogue',
-    );
-    let playbackOpen = false;
-    let listsOpen = false;
-    let extrasActive = false;
-    function syncExtras() {
-      playbackToggle.setAttribute('aria-expanded', String(playbackOpen));
-      listsToggle.setAttribute('aria-expanded', String(listsOpen));
-      graph.toggleAttribute('data-hide-playback', extrasActive && !playbackOpen);
-      graph.toggleAttribute('data-hide-lists', extrasActive && !listsOpen);
+    // Playback stays closed until asked for so the plot keeps the graph's height; its caption
+    // stays in the accessibility tree for live announcements.
+    const playbackToggle = document.createElement('button');
+    playbackToggle.type = 'button';
+    playbackToggle.id = 'timeline-playback-toggle';
+    playbackToggle.className = 'icon-button';
+    playbackToggle.setAttribute('aria-label', 'Playback');
+    playbackToggle.title = 'Playback';
+    playbackToggle.setAttribute('aria-controls', 'timeline-playback');
+    playbackToggle.innerHTML =
+      '<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M5 3.5v9l7.5-4.5z"/></svg>';
+    graphTools.append(playbackToggle);
+    playbackToggle.hidden = true;
+    graph.classList.add('timeline-playback-collapsed');
+    function syncPlaybackToggle() {
+      playbackToggle.setAttribute('aria-expanded', String(!graph.classList.contains('timeline-playback-collapsed')));
     }
     playbackToggle.onclick = () => {
-      playbackOpen = !playbackOpen;
-      syncExtras();
+      graph.classList.toggle('timeline-playback-collapsed');
+      syncPlaybackToggle();
     };
-    listsToggle.onclick = () => {
-      listsOpen = !listsOpen;
-      syncExtras();
+    // The key and entry lists stay in Graphiti's DOM (it focuses and reorders them) but are
+    // hidden behind one toolbar button so the plot keeps the vertical space.
+    const extrasToggle = document.createElement('button');
+    extrasToggle.type = 'button';
+    extrasToggle.id = 'timeline-extras-toggle';
+    extrasToggle.className = 'icon-button';
+    extrasToggle.setAttribute('aria-label', 'Key and lists');
+    extrasToggle.title = 'Key and lists';
+    extrasToggle.setAttribute('aria-controls', 'timeline-key-content');
+    extrasToggle.innerHTML =
+      '<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 4h8M6 8h8M6 12h8"/><circle cx="2.5" cy="4" r=".6" fill="currentColor"/><circle cx="2.5" cy="8" r=".6" fill="currentColor"/><circle cx="2.5" cy="12" r=".6" fill="currentColor"/></svg>';
+    graphTools.append(extrasToggle);
+    extrasToggle.hidden = true;
+    graph.classList.add('timeline-extras-collapsed');
+    const extrasSelector = '.gt-calendar-help, .gt-route-overflow, .gt-dated-relationships, .gt-catalogue';
+    function syncExtrasToggle() {
+      extrasToggle.setAttribute('aria-expanded', String(!graph.classList.contains('timeline-extras-collapsed')));
+    }
+    function setExtras(expanded) {
+      graph.classList.toggle('timeline-extras-collapsed', !expanded);
+      if (!expanded)
+        for (const details of graph.querySelectorAll('.graphiti-timeline:not(.gt3d) details[open]'))
+          if (details.matches(extrasSelector)) details.open = false;
+      syncExtrasToggle();
+    }
+    extrasToggle.onclick = () => {
+      const expand = graph.classList.contains('timeline-extras-collapsed');
+      setExtras(expand);
+      if (expand) graph.querySelector('#timeline-key-content')?.scrollIntoView({ block: 'nearest' });
     };
+    // Graphiti may open a list itself, for example to restore focus to an entry.
+    graph.addEventListener(
+      'toggle',
+      (event) => {
+        if (event.target.open && event.target.matches?.(extrasSelector)) setExtras(true);
+      },
+      true,
+    );
     function restoreGraphTools() {
       if (!graph.contains(graphTools)) return;
       // Keep the host controls when Graphiti replaces its renderer.
@@ -177,11 +208,12 @@
       const hideZoom = !lineage && (!timelineControl || Boolean(mount3D) || relationships || failed);
       if (hideZoom && zoomControls.contains(document.activeElement)) graph.focus({ preventScroll: true });
       zoomControls.hidden = hideZoom;
+      const hideExtras = lineage || hideZoom;
+      if (hideExtras && [extrasToggle, playbackToggle].includes(document.activeElement))
+        graph.focus({ preventScroll: true });
+      extrasToggle.hidden = hideExtras;
+      playbackToggle.hidden = hideExtras;
       if (!lineage && !mount3D && !failed) placeCalendarTools();
-      extrasActive = !lineage && !hideZoom;
-      if (!extrasActive && $('timeline-extras').contains(document.activeElement)) graph.focus({ preventScroll: true });
-      $('timeline-extras').hidden = !extrasActive;
-      syncExtras();
       const spatialStatus = $('timeline-spatial-status');
       $('timeline-renderers').hidden = lineage;
       graph.hidden = failed;
