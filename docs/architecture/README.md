@@ -68,8 +68,10 @@ off and keeps Graphiti's default automatic rotation, which the host **Automatic 
 button controls. Graphiti reduces `full` motion when the operating system
 requests reduced motion. Other Graphiti charts use Graphiti's defaults.
 
-The playback controls follow the plot in visual and focus order, in one row.
-Layouts 500px tall or less leave them out so the plot keeps its height. Glide
+The playback controls follow the plot in visual and focus order, in one row, behind
+the calendar toolbar's **Playback** button; the key, column (lane) picker and
+relationship lists sit behind its **Key and lists** button. Both start closed so
+the plot keeps the graph's full height. Glide
 commits a dragged or swiped domain once its release momentum settles, so browser
 checks wait for that commit rather than reading the domain at release.
 

@@ -95,6 +95,7 @@ const scenes = [
       const play = controls.getByRole('button', { name: 'Play history' });
       const stop = controls.getByRole('button', { name: 'Stop', exact: true });
       const date = controls.getByRole('slider', { name: 'Playback date' });
+      await page.getByRole('button', { name: 'Playback', exact: true }).click();
       await play.waitFor();
       await controls.getByRole('combobox', { name: 'Speed' }).selectOption('4');
       // Start from the same stopped state the viewer sees at the end of the loop.
