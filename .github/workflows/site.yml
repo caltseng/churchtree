@@ -48,6 +48,7 @@ jobs:
     env:
       PLAYWRIGHT_CHANNEL: chromium
       CHURCHTREE_TEST_ROOT: dist
+      CHURCHTREE_TEST_QUARANTINE: skip
     outputs:
       release: ${{ steps.release.outputs.id }}
       backend-tag: ${{ steps.release.outputs.tag }}

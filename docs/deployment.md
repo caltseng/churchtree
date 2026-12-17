@@ -101,6 +101,8 @@ retried automatically when `Site checks and deployment` succeeds.
 The merge API still enforces active branch rules: required checks must pass and
 review conversations must be resolved. The workflow merges only the requested
 head, does not check out PR code, and dispatches the main workflow after merging.
+It separately dispatches [advisory browser checks](browser-quarantine.md) on the
+merge commit; the deployment does not wait for them.
 Set repository variable `MAIN_BRANCH_AUTOMERGE=false` to disable merge requests.
 
 ## Contributor/release sequence

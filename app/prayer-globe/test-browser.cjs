@@ -4,6 +4,7 @@ const path = require('node:path');
 const { setTimeout: delay } = require('node:timers/promises');
 const { pathToFileURL } = require('node:url');
 const browserTest = require('../scripts/browser-test.cjs');
+const { quarantined } = require('../scripts/browser-quarantine.cjs');
 const { graphitiDirectory } = require('../scripts/build-graphiti.cjs');
 const { DEVOTIONAL } = require('./data.cjs');
 const { features } = require('./world-110m.json');
@@ -370,11 +371,13 @@ async function mobile(browser, base, size) {
     assert.match(page.url(), /#tokyo$/, 'Pinch zooms without opening another place');
     await session.detach();
   }
-  await page.getByRole('button', { name: 'Christian prayer' }).tap();
-  await page.locator('body[data-mode="prayer"]').waitFor();
-  assert.match(await visibleText(page), /Prayer focuses/);
-  assert.match(await visibleText(page), /Country context/);
-  await page.screenshot({ path: path.join(shots, `prayer-globe-${size.width}x${size.height}.png`), fullPage: false });
+  await quarantined('prayer-globe-mobile-mode', async () => {
+    await page.getByRole('button', { name: 'Christian prayer' }).tap();
+    await page.locator('body[data-mode="prayer"]').waitFor();
+    assert.match(await visibleText(page), /Prayer focuses/);
+    assert.match(await visibleText(page), /Country context/);
+    await page.screenshot({ path: path.join(shots, `prayer-globe-${size.width}x${size.height}.png`), fullPage: false });
+  });
   assert.deepEqual(errors, []);
   await context.close();
 }

@@ -21,6 +21,7 @@ assert(
 const script = scriptLines.map((line) => line.slice(12)).join('\n');
 const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
 const runWorkflowScript = new AsyncFunction('github', 'context', 'core', script);
+const mergedSha = 'a'.repeat(40);
 
 function fixture(overrides = {}) {
   const calls = { merges: [], dispatches: [] };
@@ -59,11 +60,14 @@ function fixture(overrides = {}) {
         merge: async (request) => {
           calls.merges.push(request);
           if (mergeStatus) throw Object.assign(new Error('Merge rejected'), { status: mergeStatus });
-          return { data: { merged: true } };
+          return { data: { merged: true, sha: mergedSha } };
         },
       },
       actions: {
-        createWorkflowDispatch: async (request) => calls.dispatches.push(request),
+        createWorkflowDispatch: async (request) => {
+          calls.dispatches.push(request);
+          if (request.workflow_id === overrides.failedDispatch) throw new Error('Dispatch unavailable');
+        },
       },
     },
     paginate: {
@@ -79,10 +83,12 @@ function fixture(overrides = {}) {
     payload: { repository: { id: 17 }, workflow_run: run },
   };
   const notices = [];
-  const core = { info() {}, notice: (message) => notices.push(message) };
+  const warnings = [];
+  const core = { info() {}, notice: (message) => notices.push(message), warning: (message) => warnings.push(message) };
   return {
     calls,
     notices,
+    warnings,
     execute: (event = 'pull_request') => {
       run.event = event;
       return runWorkflowScript(github, context, core);
@@ -136,7 +142,27 @@ test('retries the same early request after branch protection allows the exact-he
       ['current-head', 'squash'],
     ],
   );
-  assert.deepEqual(state.calls.dispatches, [{ owner: 'owner', repo: 'repo', workflow_id: 'site.yml', ref: 'main' }]);
+  assert.deepEqual(state.calls.dispatches, [
+    { owner: 'owner', repo: 'repo', workflow_id: 'site.yml', ref: 'main' },
+    {
+      owner: 'owner',
+      repo: 'repo',
+      workflow_id: 'browser-quarantine.yml',
+      ref: 'main',
+      inputs: { revision: mergedSha },
+    },
+  ]);
+});
+
+test('dispatches Site first and reports an advisory dispatch failure without blocking deployment', async () => {
+  const state = fixture({ failedDispatch: 'browser-quarantine.yml' });
+  await state.execute();
+  assert.deepEqual(
+    state.calls.dispatches.map(({ workflow_id }) => workflow_id),
+    ['site.yml', 'browser-quarantine.yml'],
+  );
+  assert.equal(state.warnings.length, 1);
+  assert.match(state.warnings[0], /advisory quarantine could not be dispatched.*Dispatch unavailable/);
 });
 
 test('does not dispatch deployment if the head changes during the merge attempt', async () => {
