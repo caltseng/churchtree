@@ -31,7 +31,12 @@ async function assertTimelineDetailsPreserveView(page) {
   await timelineNode(page, 'episcopal-church').click();
   assert.match(await page.locator('#details h2').innerText(), /Episcopal Church/);
   assert.equal(await page.locator('#branch').inputValue(), '');
-  assert.deepEqual(await domain(page), before);
+  // Graphiti reveals an activated entry's card at its recorded date; details must not reset the zoom.
+  const after = await domain(page);
+  const span = before[1] - before[0];
+  assert(Math.abs(after[1] - after[0] - span) < span / 1000, `Opening details keeps the zoom: ${before} -> ${after}`);
+  const start = await page.evaluate(() => CHURCHTREE_DATA.nodes.find((n) => n.id === 'episcopal-church').start_year);
+  assert(after[0] <= start && start <= after[1], 'The selected record stays in view');
 }
 async function assertExpandedCatalog(browser, url) {
   const page = await browser.newPage({ viewport: { width: 1200, height: 800 } });
@@ -80,7 +85,7 @@ async function assertExpandedCatalog(browser, url) {
   const results = page.locator('#results');
   await page.getByRole('button', { name: 'Search church history' }).click();
   await search.fill('Grace Church 15');
-  assert.match(await results.locator('button').first().textContent(), /Grace Church 15/);
+  assert.match(await results.locator('button').first().textContent(), /Grace Church 15 · 1855–now/);
   await search.fill('GRACES   Fellowship');
   assert.match(await results.locator('button').first().textContent(), /Grace Church 15/);
   await search.fill('Shared Name');
@@ -100,6 +105,7 @@ async function assertExpandedCatalog(browser, url) {
   assert.match(await page.evaluate(() => document.activeElement.textContent), /Grace Church 12/);
   await results.getByRole('button', { name: /Grace Church 15/ }).click();
   assert.equal(await page.locator('#details h2').textContent(), 'Grace Church 15');
+  assert.match(await page.locator('#details .badge').textContent(), /1855–now/);
   await openFilters(page);
   for (const family of families)
     assert(await page.locator('#branch option').filter({ hasText: family }).count(), family);

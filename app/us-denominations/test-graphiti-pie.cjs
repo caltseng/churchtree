@@ -255,6 +255,13 @@ async function assertContinuousDrill(browser, base) {
     }
     for (const id of ['christian', 'protestant', 'baptist', 'sbc'])
       await move(pie.locator(`.gp-slice[data-gp-id="${id}"]`), id, id !== 'sbc');
+    for (let repeat = 0; repeat < 3; repeat++) {
+      await pie
+        .locator('.gp-slice[data-gp-id="sbc"]')
+        .evaluate((slice) => slice.dispatchEvent(new MouseEvent('click', { bubbles: true })));
+      assert.equal(new URL(page.url()).searchParams.get('group'), 'sbc', 'Activating the selected leaf again keeps it');
+      assert.equal(await pie.locator('.gp-slice.is-selected[data-gp-id="sbc"]').count(), 1);
+    }
 
     await page.mouse.move(0, 0);
     assert(await pie.locator('.gp-slice.is-selected[data-gp-id="sbc"]').isVisible());

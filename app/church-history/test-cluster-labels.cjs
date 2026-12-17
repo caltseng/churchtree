@@ -61,12 +61,14 @@ async function clusters(page, name, requireCrossEra = false) {
 }
 
 browserTest(path.resolve(__dirname, '../../dist'), async ({ browser, base }) => {
-  for (const [width, height] of [
-    [1440, 900],
-    [390, 844],
+  for (const [width, height, deviceScaleFactor] of [
+    [1440, 900, 1],
+    [1227, 870, 1.5],
+    [390, 844, 1],
   ]) {
     const page = await browser.newPage({
       viewport: { width, height },
+      deviceScaleFactor,
       isMobile: width === 390,
       hasTouch: width === 390,
       reducedMotion: 'reduce',
@@ -74,7 +76,7 @@ browserTest(path.resolve(__dirname, '../../dist'), async ({ browser, base }) => 
     try {
       await page.goto(`${base}/church-history/`);
       await page.locator('#graph .gt-calendar .gt-node-label').first().waitFor({ state: 'attached' });
-      assert.ok(await clusters(page, `${width}x${height} default`), 'Default view must exercise cluster labels');
+      assert.ok(await clusters(page, `${width}x${height} default`, true), 'Default view must exercise cluster labels');
       await page.getByRole('button', { name: 'Filters', exact: true }).click();
       const start = page.getByRole('spinbutton', { name: 'Timeline start year' });
       if (!(await start.isVisible())) await page.getByRole('button', { name: 'Date range', exact: true }).click();
@@ -82,10 +84,7 @@ browserTest(path.resolve(__dirname, '../../dist'), async ({ browser, base }) => 
       await page.getByRole('spinbutton', { name: 'Timeline end year' }).fill('1989');
       await page.getByRole('button', { name: 'Apply', exact: true }).click();
       await page.locator('#graph .gt-calendar-mount[data-level="decades"] .gt-date').first().waitFor();
-      assert.ok(
-        await clusters(page, `${width}x${height} decades (1951–1989)`, true),
-        'Decades must exercise cluster labels',
-      );
+      assert.ok(await clusters(page, `${width}x${height} decades (1951–1989)`), 'Decades must exercise cluster labels');
     } finally {
       await page.close();
     }

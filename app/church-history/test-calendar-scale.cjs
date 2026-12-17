@@ -17,15 +17,21 @@ async function point(page, card, skip = 0) {
         for (let x = box.left + 20; x < box.right - 10; x += 8) {
           const hit = document.elementFromPoint(x, y);
           if (!plot.contains(hit) || !hit.closest('.gt-surface')) continue;
-          const control = hit.closest('button.gt-node-label:not(.gt-hit)');
-          const id = control && JSON.parse(control.dataset.gtAction)[1];
+          const control = hit.closest('button:is(.gt-node-label, .gt-group-label):not(.gt-hit)');
+          const action = control?.dataset.gtAction;
+          const [kind, id] = action ? JSON.parse(action) : [];
+          const members = kind === 'group' ? id : [id];
           if (
             card
-              ? id && !seen.has(id) && window.CHURCHTREE_DATA.edges.some((e) => e.from_id === id || e.to_id === id)
+              ? action &&
+                !seen.has(action) &&
+                window.CHURCHTREE_DATA.edges.some((e) => members.includes(e.from_id) || members.includes(e.to_id))
               : !hit.closest('button, a, .gt-lane-title')
           ) {
-            if (card && seen.add(id).size <= skip) continue;
-            return { x, y, dy: y < box.top + box.height / 2 ? 120 : -120 };
+            if (card && seen.add(action).size <= skip) continue;
+            // Keep the grab inside the card: an edge pixel can sit under the preview that hovering opens.
+            const py = card ? Math.min(Math.max(y, control.getBoundingClientRect().top + 6), box.bottom - 10) : y;
+            return { x, y: py, dy: py < box.top + box.height / 2 ? 120 : -120 };
           }
         }
       }
@@ -240,6 +246,51 @@ async function checkSelection(page, mobile, viewport) {
   }
 }
 
+async function assertTrueDateOverview(page) {
+  await waitForChartPaint(page);
+  const result = await page.locator('#graph').evaluate((graph) => {
+    const nodes = new Map(window.CHURCHTREE_DATA.nodes.map((node) => [node.id, node]));
+    const viewport = graph.querySelector('.gt-viewport').getBoundingClientRect();
+    const axis = graph.querySelector('.gt-axis');
+    const ticks = [...axis.querySelectorAll('.gt-date')].flatMap((tick) =>
+      /^\d{4}$/.test(tick.textContent.trim())
+        ? [{ year: Number(tick.textContent), y: axis.getBoundingClientRect().top + parseFloat(tick.style.top) }]
+        : [],
+    );
+    if (ticks.length < 2) throw new Error('Overview requires two dated ticks to measure true positions');
+    const day = (year) => Date.UTC(year, 0, 1);
+    const position = (year) =>
+      ticks[0].y +
+      ((day(year) - day(ticks[0].year)) * (ticks[1].y - ticks[0].y)) / (day(ticks[1].year) - day(ticks[0].year));
+    const cards = [...graph.querySelectorAll('button:is(.gt-node-label, .gt-group-label):not(.gt-hit)')].flatMap(
+      (card) => {
+        const [kind, payload] = JSON.parse(card.dataset.gtAction);
+        const members = kind === 'group' ? payload : [payload];
+        const box = card.getBoundingClientRect();
+        if (
+          box.right <= viewport.left ||
+          box.left >= viewport.right ||
+          box.bottom <= viewport.top ||
+          box.top >= viewport.bottom ||
+          !card.checkVisibility({ opacityProperty: true, visibilityProperty: true, contentVisibilityAuto: true })
+        )
+          return [];
+        const start = Math.min(...members.map((id) => nodes.get(id).start_year));
+        return [{ title: card.textContent, members, start, error: box.top - position(start) }];
+      },
+    );
+    return {
+      displaced: cards.filter(({ error }) => Math.abs(error) > 1),
+      americanBaptist: cards.filter(({ members }) => members.includes('american-baptist-churches-usa')),
+    };
+  });
+  assert.deepEqual(result.displaced, [], 'Every visible overview card starts at its recorded date');
+  assert.ok(
+    result.americanBaptist.some(({ start }) => start === 1907),
+    `Default overview must show American Baptist or a genuinely 1907-starting cluster: ${JSON.stringify(result.americanBaptist)}`,
+  );
+}
+
 async function check(browser, base, viewport, mobile) {
   const page = await browser.newPage({
     viewport,
@@ -260,6 +311,7 @@ async function check(browser, base, viewport, mobile) {
     await page.locator('.gt-axis .gt-date').first().waitFor();
     await frame(page);
     const rendered = await page.evaluate(() => performance.now());
+    if ([1440, 1227, 390].includes(viewport.width)) await assertTrueDateOverview(page);
     assert.equal(await page.locator('.gt-axis').count(), 1, `${viewport.width}: one calendar axis`);
     assert.equal(await page.locator('.gt-surface > svg').count(), 1);
     assert.equal(await page.locator('.gt-panel').count(), 0);

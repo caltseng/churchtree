@@ -50,7 +50,8 @@ affiliation, never historical lineage, and leaves timeline files untouched.
   The current level appears once as the heading. Activating a slice or callout
   focuses the heading without scrolling to it. A leaf retains the parent pie
   and highlights the selected slice; thresholds and unavailable values never
-  acquire a slice, even in a direct leaf link. Escape dismisses a leaf and keeps
+  acquire a slice, even in a direct leaf link. Activating the selected leaf
+  again keeps it selected. Escape dismisses a leaf and keeps
   the focused pie control visible, scrolling only as far as needed.
   Attendance and demographics use fixed 0–100% bars with an independent
   zoom/pan viewport.

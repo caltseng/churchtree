@@ -1,4 +1,4 @@
-window.ChurchExplorerSearch = function ({ panel, nodes, label, onSelect }) {
+window.ChurchExplorerSearch = function ({ panel, nodes, label, lifespan, onSelect }) {
   const input = document.getElementById('search');
   const results = document.getElementById('results');
   const status = document.getElementById('search-status');
@@ -67,8 +67,7 @@ window.ChurchExplorerSearch = function ({ panel, nodes, label, onSelect }) {
         button.type = 'button';
         const short = label(node);
         const title = short === node.name ? node.name : `${short} · ${node.name}`;
-        const year = node.start_year ?? 'Unknown origin';
-        button.textContent = `${title} · ${year} · ${node.tradition_family || 'Other'}`;
+        button.textContent = `${title} · ${lifespan(node)} · ${node.tradition_family || 'Other'}`;
         button.onclick = () => onSelect(node.id);
         results.append(button);
       }

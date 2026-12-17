@@ -17,6 +17,13 @@ const repoRoot = path.resolve(__dirname, '../..'),
 fs.mkdirSync(output, { recursive: true });
 
 const domain = (page) => page.evaluate(() => CHURCHTREE_TIMELINE.snapshot().domain);
+// Graphiti's camera spans days; leap-weighted fractional years change span when the view only pans.
+const yearStart = (year) => Date.parse(`${String(year).padStart(4, '0')}-01-01`) / 86400000;
+const toDay = (year) => {
+  const whole = Math.floor(year);
+  return yearStart(whole) + (year - whole) * (yearStart(whole + 1) - yearStart(whole));
+};
+const daySpan = ([start, end]) => toDay(end) - toDay(start);
 // Glide commits a panned domain once the release momentum settles.
 async function pannedDomain(page, before) {
   await page
@@ -276,10 +283,7 @@ async function assertPinchAndPan(page, context, filters) {
       const wide = [reverse(-55), reverse(55, 1)];
       await startGesture(wide);
       await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [wide[0]] });
-      assert(
-        Math.abs(domainSpan(await domain(page)) - domainSpan(zoomed)) < 0.001,
-        'Finger transition must not jump scale',
-      );
+      assert(Math.abs(daySpan(await domain(page)) - daySpan(zoomed)) < 0.001, 'Finger transition must not jump scale');
       await client.send('Input.dispatchTouchEvent', { type: 'touchCancel', touchPoints: [] });
       await gesture(wide, [reverse(-25), reverse(25, 1)]);
       assert(domainSpan(await domain(page)) > domainSpan(zoomed) * 1.1, 'Reverse pinch must zoom out');
@@ -301,38 +305,7 @@ async function assertPinchAndPan(page, context, filters) {
 }
 
 async function assertPhoneOverviewKey(page, url) {
-  // Graphiti's phone overview requires exact-day intervals; Church History uses year precision.
-  await page.route('**/shared/timeline-renderer.js?*', async (route) => {
-    const response = await route.fetch();
-    await route.fulfill({
-      response,
-      body: `${await response.text()}
-        const loadRenderer = window.loadTimelineRenderer;
-        window.loadTimelineRenderer = async () => {
-          const renderer = await loadRenderer();
-          return {
-            ...renderer,
-            renderGraphiti(options) {
-              const exactDate = (date) => ({ value: date.value + '-01-01' });
-              return renderer.renderGraphiti({
-                ...options,
-                placementOf(record) {
-                  const placement = options.placementOf(record);
-                  if (placement.kind !== 'interval') return placement;
-                  return {
-                    ...placement,
-                    start: exactDate(placement.start),
-                    end: placement.end.kind === 'known'
-                      ? { kind: 'known', date: exactDate(placement.end.date) }
-                      : placement.end,
-                  };
-                },
-              });
-            },
-          };
-        };`,
-    });
-  });
+  // Graphiti draws the phone overview as the true-date calendar; resizing across the phone breakpoint repaints it.
   await page.goto(url);
   await timelineIdle(page);
   const filters = page.getByRole('button', { name: 'Filters', exact: true });
@@ -340,15 +313,16 @@ async function assertPhoneOverviewKey(page, url) {
   await page.locator('#branch').selectOption('Presbyterian');
   await page.getByRole('button', { name: 'Horizontal', exact: true }).press('Enter');
   await filters.press('Enter');
-  const phoneOverview = page.locator('.gt-surface[data-phone-overview]');
-  await phoneOverview.waitFor();
+  const overview = page.locator('#graph .graphiti-timeline[data-level="overview"] .gt-surface');
+  await overview.waitFor();
   const toggle = page.getByRole('button', { name: 'Key and lists', exact: true });
   const lists = page.getByRole('dialog', { name: 'Key and lists', includeHidden: true });
   const key = lists.getByRole('region', { name: 'Timeline key', includeHidden: true });
   await page.setViewportSize({ width: 680, height: 844 });
-  await phoneOverview.waitFor({ state: 'detached' });
+  await timelineIdle(page);
   await page.setViewportSize({ width: 390, height: 844 });
-  await phoneOverview.waitFor();
+  await timelineIdle(page);
+  await overview.waitFor();
   assert.equal(await key.count(), 1, 'The control still references the key after Graphiti repaints');
   assert(await key.isHidden(), 'Phone overview keeps the key collapsed after repaint');
   await toggle.press('Enter');
