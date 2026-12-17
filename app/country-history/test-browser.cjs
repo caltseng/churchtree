@@ -76,6 +76,9 @@ async function checkReading(page, url, data, viewport, fixtures) {
     feature = data.events.find((event) => event.id === first.feature);
   await page.goto(`${url}?lane=${feature.lane_id}`);
   await page.locator('#graph .graphiti-timeline').waitFor();
+  const deepLink = new URL(page.url());
+  assert.equal(deepLink.pathname, new URL(url).pathname);
+  assert.equal(deepLink.searchParams.get('lane'), feature.lane_id);
   assert(!(await page.locator('#reading-panel').isVisible()));
   assert.equal(await page.locator('#lane').inputValue(), feature.lane_id);
   await page.goto(`${url}?view=era&era=${first.id}#${feature.id}`);
@@ -259,11 +262,11 @@ browserTest(root, async ({ browser, base }) => {
           await page.locator('.toy[data-id="global-church"] .toy-action').focus();
           await page.keyboard.press('Enter');
           await page.waitForURL('**/global-church/');
-          await page.locator(`.tool-card[data-id="${country.id}"]`).focus();
-          await page.keyboard.press('Enter');
-          // Let the card's navigation finish so a later goto is not interrupted by it.
-          await page.waitForURL(url);
-          await page.waitForLoadState();
+          // Observe the card navigation before starting a separate deep-link navigation.
+          await Promise.all([
+            page.waitForURL(url, { waitUntil: 'load' }),
+            page.locator(`.tool-card[data-id="${country.id}"]`).press('Enter'),
+          ]);
         } else await page.goto(url);
         if (country.readingChapters) {
           if (viewport.width === 390) await checkReading(page, url, data, viewport, reading);
@@ -397,9 +400,24 @@ browserTest(root, async ({ browser, base }) => {
             }
             await page.getByRole('button', { name: 'Close key and lists' }).click();
             if (verifyShortcuts) {
+              const drawing = page.locator('#graph .gt-viewport .gt-surface > svg');
+              const originalHeight = Number(await drawing.getAttribute('height'));
               await resizeTimeline(page, { ...viewport, height: 420 });
+              // CSS resizes before Graphiti repaints; an old cluster can disappear during activation.
+              await page.waitForFunction(
+                (height) => {
+                  const resized = document.querySelector('#graph .gt-viewport .gt-surface > svg')?.height.baseVal.value;
+                  return resized > 0 && resized < height;
+                },
+                originalHeight,
+                { timeout: 5000 },
+              );
               const cluster = page.locator('#graph .gt-labels .gt-group-label:visible').first();
               await cluster.press('Enter', { timeout: 5000 });
+              await page
+                .locator('#graph .gt-selection-card')
+                .filter({ hasText: 'Members keep their own dates and relationships.' })
+                .waitFor({ timeout: 5000 });
               await page.keyboard.press('F2');
               await page.waitForFunction(() => document.activeElement?.closest('#graph .gt-selection-card'), null, {
                 timeout: 5000,
