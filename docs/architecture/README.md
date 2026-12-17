@@ -56,6 +56,11 @@ Detail cards use compact symbols for ongoing and
 unknown end dates, with full date wording in accessible names and tooltips.
 `npm run test:graphiti-history` checks the real-data calendar with classic
 scrollbars at four desktop sizes and one phone size.
+Clicking a lane title isolates that tradition. The header's Share timeline
+control includes that focus in the `lane` query parameter; removing the focus
+chip or pressing Escape restores all lanes and clears the parameter.
+Below 360 CSS pixels, Earlier and Later move into Filters so the range,
+focus chip and calendar controls still fit in one header row.
 
 #### Graphiti motion
 
@@ -154,13 +159,13 @@ qualifications, and selecting one opens its endpoints and Evidence without
 moving the timeline.
 **Reset** fits the date range without changing the calendar orientation.
 Choose **Explore relationships** for named, dated relationship cards. The icon
-switch and its accessible label come from [Graphiti's presentation contract](https://github.com/caltseng/graphiti/blob/01371e1479970bee7d295e66119eea0107d8148e/docs/architecture/README.md#browser-timeline).
+switch and its accessible label come from [Graphiti's presentation contract](https://github.com/caltseng/graphiti/blob/9ef7cc6310b1c83b505cd9cb1c9f91e1ca0e2992/docs/architecture/README.md#browser-timeline).
 Church History saves `?presentation=relationships` in the URL; switching back
 or using **Reveal on timeline** clears that parameter without changing the
 remaining query or fragment.
 Choose **Graphiti 3D** under **Filters → Timeline renderer**,
 or open `?timeline=graphiti-3d`. The 3D assets load on opt-in from the
-[pinned Graphiti revision](https://github.com/caltseng/graphiti/tree/01371e1479970bee7d295e66119eea0107d8148e).
+[pinned Graphiti revision](https://github.com/caltseng/graphiti/tree/9ef7cc6310b1c83b505cd9cb1c9f91e1ca0e2992).
 These views use the same timeline model and details. Camera movement changes
 the view, not dates or relationships. A blocked 3D asset, unavailable WebGL2
 or a lost context displays an error. Readers can retry 3D or explicitly choose

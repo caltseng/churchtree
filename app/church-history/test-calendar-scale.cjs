@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const browserTest = require('../scripts/browser-test.cjs');
+const { assertCalendarToolbar } = require('../scripts/browser-state.cjs');
 
 const domain = (page) => page.evaluate(() => window.CHURCHTREE_TIMELINE.snapshot().domain);
 const frame = (page) =>
@@ -240,7 +241,11 @@ async function checkSelection(page, mobile, viewport) {
 }
 
 async function check(browser, base, viewport, mobile) {
-  const page = await browser.newPage({ viewport, hasTouch: mobile, deviceScaleFactor: 1.5 });
+  const page = await browser.newPage({
+    viewport,
+    hasTouch: mobile,
+    deviceScaleFactor: [1440, 390].includes(viewport.width) ? 1 : 1.5,
+  });
   try {
     await page.addInitScript(() => {
       const tasks = [];
@@ -258,8 +263,19 @@ async function check(browser, base, viewport, mobile) {
     assert.equal(await page.locator('.gt-axis').count(), 1, `${viewport.width}: one calendar axis`);
     assert.equal(await page.locator('.gt-surface > svg').count(), 1);
     assert.equal(await page.locator('.gt-panel').count(), 0);
-    if (process.env.CALENDAR_SCREENSHOTS)
+    assert.equal(await page.locator('.gt-lane-picker').count(), 0);
+    assert.deepEqual(
+      await page
+        .locator('.gt-calendar > :visible')
+        .evaluateAll((children) => children.map(({ classList }) => classList[0])),
+      ['gt-header', 'gt-frame'],
+      'the calendar has only its header and plot',
+    );
+    assert(await page.locator('#canvas > .legend').isHidden(), 'the host legend is not a timeline footer');
+    if (process.env.CALENDAR_SCREENSHOTS) {
+      await waitForChartPaint(page);
       await page.screenshot({ path: path.join(process.env.CALENDAR_SCREENSHOTS, `${viewport.width}.png`) });
+    }
     const click = await zoom(page, 'click');
     const wheel = await zoom(page, 'wheel');
     const touch = mobile && (await page.context().newCDPSession(page));
@@ -278,13 +294,210 @@ async function check(browser, base, viewport, mobile) {
     await page.locator('.gt-axis .gt-date').first().waitFor();
     await frame(page);
     await checkSelection(page, mobile, viewport);
+    if ([1440, 1227, 390].includes(viewport.width)) {
+      await page.goto(`${base}/church-history/`);
+      await page.locator('.gt-axis .gt-date').first().waitFor();
+      await checkContinuousPan(page, touch);
+    }
   } finally {
     await page.close();
   }
 }
 
+async function checkLaneShare(browser, base, viewport) {
+  const mobile = viewport.width === 390;
+  const page = await browser.newPage({
+    viewport,
+    deviceScaleFactor: viewport.width === 1227 ? 1.5 : 1,
+    hasTouch: mobile,
+    reducedMotion: 'reduce',
+  });
+  try {
+    await page.goto(`${base}/church-history/`);
+    const baptist = page.getByRole('button', { name: 'Show only Baptist', exact: true });
+    const chip = page.getByRole('button', { name: 'Showing Baptist only. Show all lanes', exact: true });
+    await baptist.waitFor();
+    const { position, outer } = await chartGeometry(page);
+    async function checkPosition() {
+      const current = await chartGeometry(page);
+      assert.deepEqual(current.position, position);
+      assert.deepEqual(current.outer, outer);
+    }
+    const lists = page.getByRole('dialog', { name: 'Key and lists' });
+    await page.locator('.gt-lists-toggle').click();
+    await lists.waitFor();
+    await checkPosition();
+    await page.keyboard.press('Escape');
+    await lists.waitFor({ state: 'hidden' });
+    await checkPosition();
+    if (mobile) await baptist.tap();
+    else await baptist.click();
+    await chip.waitFor();
+    const lanes = page.locator('#graph .gt-lane-title:visible');
+    await lanes.nth(1).waitFor({ state: 'hidden' });
+    assert.deepEqual(await lanes.allTextContents(), ['Baptist']);
+    await assertCalendarToolbar(page);
+    await page.getByRole('button', { name: 'Share timeline' }).click();
+    const link = await page.getByRole('textbox', { name: 'Timeline link' }).inputValue();
+    assert.equal(new URL(link).searchParams.get('lane'), 'Baptist');
+    await page.getByRole('button', { name: 'Done' }).click();
+    if (mobile) await chip.tap();
+    else await chip.click();
+    await chip.waitFor({ state: 'hidden' });
+    assert.equal(new URL(page.url()).searchParams.has('lane'), false);
+    await lanes.nth(1).waitFor();
+    await page.goto(link);
+    await chip.waitFor();
+    await baptist.waitFor();
+    assert.deepEqual(await lanes.allTextContents(), ['Baptist']);
+    await chip.focus();
+    await page.keyboard.press('Escape');
+    await chip.waitFor({ state: 'hidden' });
+    await lanes.nth(1).waitFor();
+    assert.equal(new URL(page.url()).searchParams.has('lane'), false);
+    await page.goto(`${base}/church-history/?lane=not-a-lane`);
+    await baptist.waitFor();
+    assert.equal(new URL(page.url()).searchParams.has('lane'), false);
+  } finally {
+    await page.close();
+  }
+}
+
+function waitForChartPaint(page) {
+  return page.waitForFunction(() => {
+    const graph = document.querySelector('#graph');
+    return (
+      !graph.querySelector('[data-graphiti-entrance-pending]') &&
+      !graph.getAnimations({ subtree: true }).some(({ playState }) => playState === 'running')
+    );
+  });
+}
+
+async function checkContinuousPan(page, touch) {
+  for (const [level, from, to] of [
+    ['overview', 1925, 2015],
+    ['decades', 1951, 1989],
+    ['years', 1964, 1976],
+  ]) {
+    async function setRange() {
+      const filters = page.getByRole('button', { name: 'Filters', exact: true });
+      await filters.click();
+      const start = page.getByRole('spinbutton', { name: 'Timeline start year' });
+      if (!(await start.isVisible())) await page.getByRole('button', { name: 'Date range', exact: true }).click();
+      await start.fill(String(from));
+      await page.getByRole('spinbutton', { name: 'Timeline end year' }).fill(String(to));
+      await page.getByRole('button', { name: 'Apply', exact: true }).click();
+      if ((await filters.getAttribute('aria-expanded')) === 'true') await filters.click();
+      await page.locator(`.gt-calendar-mount[data-level="${level}"] .gt-date`).first().waitFor();
+      await waitForChartPaint(page);
+      await frame(page);
+    }
+    await setRange();
+    const plot = page.locator('.gt-viewport');
+    const { x, y } = await plot.evaluate((viewport) => {
+      const box = viewport.getBoundingClientRect();
+      for (let y = box.top + 60; y + 600 < box.bottom; y += 6)
+        for (let x = box.left + 20; x < box.right - 20; x += 6) {
+          const hit = document.elementFromPoint(x, y);
+          if (hit?.closest('.gt-surface') && !hit.closest('button, a')) return { x, y };
+        }
+      throw new Error('No background hit point for a 600px drag');
+    });
+    const sendTouch = (type, offset = 0) =>
+      touch.send('Input.dispatchTouchEvent', {
+        type,
+        touchPoints: type === 'touchEnd' ? [] : [{ x, y: y + offset }],
+      });
+    async function pan() {
+      if (touch) await sendTouch('touchStart');
+      else {
+        await page.mouse.move(x, y);
+        await page.mouse.down();
+      }
+      for (let offset = 20; offset <= 600; offset += 20) {
+        if (touch) await sendTouch('touchMove', offset);
+        else await page.mouse.move(x, y + offset);
+        await page.evaluate(() => new Promise(requestAnimationFrame));
+      }
+      await frame(page);
+      if (touch) await sendTouch('touchEnd');
+      else await page.mouse.up();
+      await frame(page);
+      await page.waitForFunction(() => !document.querySelector('.gt-surface.is-gliding'));
+      await frame(page);
+    }
+    const before = await domain(page);
+    const taskStart = await page.evaluate(() => performance.now());
+    await pan();
+    const task = await page.evaluate((start) => window.longestTask(start, performance.now()), taskStart);
+    assert.notEqual((await domain(page))[0], before[0], `${level}: the 600px drag did not pan time`);
+    assert.equal(task, 0, `${level}: the 600px drag produced a ${task}ms long task`);
+    await setRange();
+    await page.evaluate(() => {
+      const viewport = document.querySelector('.gt-viewport');
+      const range = document.querySelector('.gt-range');
+      const surface = viewport.querySelector('.gt-surface');
+      const box = viewport.getBoundingClientRect();
+      const frames = [];
+      let request;
+      const sample = (time) => {
+        const cards = viewport.querySelectorAll(
+          ':is(.gt-labels, .gt-tile-labels) :is(.gt-node-label, .gt-group-label):not(.gt-hit)',
+        );
+        frames.push({
+          time,
+          moving: surface.matches('.is-panning, .is-gliding'),
+          start: Number(range.dataset.gtStart),
+          label: range.textContent,
+          drawn: Array.from(cards).some((card) => {
+            const rect = card.getBoundingClientRect();
+            return (
+              rect.bottom > box.top &&
+              rect.top < box.bottom &&
+              rect.right > box.left &&
+              rect.left < box.right &&
+              card.checkVisibility({ opacityProperty: true, visibilityProperty: true, contentVisibilityAuto: true })
+            );
+          }),
+        });
+        request = requestAnimationFrame(sample);
+      };
+      request = requestAnimationFrame(sample);
+      window.endPanCapture = () => {
+        cancelAnimationFrame(request);
+        return frames;
+      };
+    });
+    await pan();
+    const frames = await page.evaluate(() => window.endPanCapture());
+    const moving = frames.filter((frame) => frame.moving);
+    assert.ok(moving.length >= 30, `${level}: sampled only ${moving.length} moving frames`);
+    const blank = frames.filter(({ drawn }) => !drawn);
+    assert.equal(blank.length, 0, `${level}: frames without cards: ${JSON.stringify(blank.slice(0, 5))}`);
+    assert.ok(
+      moving.every(({ start, label }) => Number.isFinite(start) && label.trim()),
+      `${level}: missing range`,
+    );
+    assert.ok(new Set(moving.map(({ label }) => label)).size > 1, `${level}: range froze while panning`);
+    const settled = frames[frames.indexOf(moving.at(-1)) + 1];
+    assert.ok(settled && settled.time - moving.at(-1).time <= 100, `${level}: layout did not settle on time`);
+    // Per-frame geometry reads can force layout. Keep the input timing gate on the unsampled drags.
+    const sampledTask = await page.evaluate(
+      ([start, end]) => window.longestTask(start, end),
+      [moving[0].time, moving.at(-1).time],
+    );
+    console.log({ level, distance: 600, frames: frames.length, moving: moving.length, task, sampledTask });
+  }
+}
+
 const launch = { ignoreDefaultArgs: ['--hide-scrollbars'] };
 async function run({ browser, base }) {
+  for (const [width, height] of [
+    [1440, 900],
+    [1227, 870],
+    [390, 844],
+  ])
+    await checkLaneShare(browser, base, { width, height });
   for (const [width, height] of [
     [1440, 900],
     [390, 844],

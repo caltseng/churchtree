@@ -54,6 +54,8 @@ export function renderGraphiti({
   motion,
   initialPresentation,
   onPresentationChange,
+  initialFocusedLane,
+  onLaneFocusChange,
   onRange,
   onNode,
   onEdge,
@@ -79,6 +81,8 @@ export function renderGraphiti({
   const model = result.value;
   const initialView = resetTimelineView(model, { start: 0, end: 1 }, orientation);
   if (period) initialView.domain = { start: fractionalDay(period[0]), end: fractionalDay(period[1]) };
+  if (model.lanes.includes(initialFocusedLane)) initialView.focusedLane = initialFocusedLane;
+  let focusedLane = initialView.focusedLane;
   const years = ({ start, end }) => [fractionalYear(start), fractionalYear(end)];
   let selected = null;
   let revealing = false;
@@ -89,7 +93,11 @@ export function renderGraphiti({
     laneTitle: (id) => titles.get(id),
     density: 'compact',
     ...(motion && { motion }),
-    onViewChange: ({ domain, selection }) => {
+    onViewChange: ({ domain, selection, focusedLane: lane }) => {
+      if (focusedLane !== lane) {
+        focusedLane = lane;
+        onLaneFocusChange?.(lane);
+      }
       onRange(years(domain));
       const changed = selected?.id !== selection?.id || selected?.kind !== selection?.kind;
       selected = selection;
@@ -127,6 +135,7 @@ export function renderGraphiti({
     return mounted;
   }
   let browser = mountFlat(initialView);
+  onLaneFocusChange?.(browser.getView().focusedLane);
   let spatial = false;
   let unavailableView;
   const currentView = () => browser?.getView() ?? unavailableView;
