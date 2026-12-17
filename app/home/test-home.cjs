@@ -2,26 +2,11 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const fs = require('node:fs');
 const browserTest = require('../scripts/browser-test.cjs');
+const { settleLayout } = require('../scripts/browser-state.cjs');
 const { pages, countryHistories, westminsterDocuments } = require('../../site.config.json');
 const root = path.resolve(__dirname, '../../dist');
 const output = path.resolve(__dirname, '../../.tmp/browser-check');
 fs.mkdirSync(output, { recursive: true });
-
-const settleLayout = (page) =>
-  page.waitForFunction(
-    (state) => {
-      const busy =
-        document.fonts.status === 'loading' ||
-        document
-          .getAnimations()
-          .some((animation) => animation instanceof CSSTransition && animation.playState !== 'finished');
-      // Check consecutive frames so font and resize callbacks can schedule a replacement layout.
-      state.idleFrames = busy ? 0 : state.idleFrames + 1;
-      return state.idleFrames >= 3;
-    },
-    { idleFrames: 0 },
-    { timeout: 5000 },
-  );
 
 async function checkMobileSizing(page) {
   const undersized = await page.evaluate(() => {
