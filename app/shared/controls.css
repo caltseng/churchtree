@@ -12,7 +12,7 @@
   --ct-control-row-gap: var(--ct-control-gap);
 }
 /* Touch keeps controls visually compact; an invisible box extends each button's hit area
-   vertically and halfway into the gap beside it. Graphiti sizes its own touch targets. */
+   vertically. Graphiti sizes its own touch targets. */
 @media (pointer: coarse) {
   /* Wrapped control rows need room for the vertical hit extension. */
   :root { --ct-control-row-gap: calc(var(--ct-touch-target) - var(--ct-control-size)); }
@@ -20,9 +20,8 @@
   :where(button, .icon-button):where(:not(.graphiti-timeline *))::after {
     content: "";
     position: absolute;
-    inset: min(0px, (var(--ct-control-size) - var(--ct-touch-target)) / 2) calc(var(--ct-control-gap) / -2);
+    inset: min(0px, (var(--ct-control-size) - var(--ct-touch-target)) / 2) 0;
   }
-  .segmented > button::after { inset-inline: 0; }
 }
 
 :where(button, select, input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"])) {
@@ -55,9 +54,11 @@
 }
 .icon-button svg { width: var(--ct-icon-size); height: var(--ct-icon-size); }
 
-.segmented { display: inline-flex; border: 1px solid var(--ct-border-control); border-radius: var(--ct-control-radius); overflow: hidden; }
+.segmented { display: inline-flex; border: 1px solid var(--ct-border-control); border-radius: var(--ct-control-radius); }
 .segmented[hidden] { display: none; }
 .segmented > button { min-height: calc(var(--ct-control-size) - 2px); border: 0; border-radius: 0; background: transparent; }
 .segmented > button + button { border-inline-start: 1px solid var(--ct-border-control); }
+.segmented > button:first-child { border-start-start-radius: calc(var(--ct-control-radius) - 1px); border-end-start-radius: calc(var(--ct-control-radius) - 1px); }
+.segmented > button:last-child { border-start-end-radius: calc(var(--ct-control-radius) - 1px); border-end-end-radius: calc(var(--ct-control-radius) - 1px); }
 .segmented > [aria-pressed="true"] { background: var(--ct-accent); color: var(--ct-on-accent); }
 .segmented > button:focus-visible { outline-offset: -3px; }
