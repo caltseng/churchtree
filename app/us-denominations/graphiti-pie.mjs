@@ -73,6 +73,11 @@ export function renderAffiliationPie({ container, data, state, view, onNavigate 
   const events = new AbortController();
   const capture = { capture: true, signal: events.signal };
 
+  function leaveDetail() {
+    // The parent pie is already mounted, so its focused control can stay in place.
+    onNavigate(currentLevel(), !container.contains(container.ownerDocument.activeElement));
+  }
+
   // Graphiti owns panel drills; the host URL owns leaf details, including deep links and browser history.
   container.addEventListener(
     'click',
@@ -82,7 +87,8 @@ export function renderAffiliationPie({ container, data, state, view, onNavigate 
       const id = target.dataset.gpId;
       if (id ? panels.has(id) : !selected) return;
       event.stopPropagation();
-      onNavigate(id && id !== selected ? id : currentLevel());
+      if (id && id !== selected) onNavigate(id);
+      else leaveDetail();
     },
     capture,
   );
@@ -92,7 +98,7 @@ export function renderAffiliationPie({ container, data, state, view, onNavigate 
       if (event.key !== 'Escape' || !selected || event.repeat) return;
       event.preventDefault();
       event.stopPropagation();
-      onNavigate(currentLevel());
+      leaveDetail();
     },
     capture,
   );

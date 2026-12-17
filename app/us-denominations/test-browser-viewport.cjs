@@ -324,7 +324,7 @@ async function checkDrillDown({ page, content, base, size, heading, fits, open, 
     'Threshold never becomes a slice',
   );
   assert.match(await content.locator('.info-body').textContent(), /Published denominator: .*of U\.S\. adults/);
-  assert.match(await content.locator('.pie-notes:visible').textContent(), /not itemized by Pew. Not an estimate/);
+  assert.match(await content.locator('.pie-notes:visible').textContent(), /not itemized as numeric estimates/);
   await selectSlice(numericLeafId);
   await heading(data.records[numericLeafId].label);
   assert.match(await content.textContent(), /No finer breakdown is published/);

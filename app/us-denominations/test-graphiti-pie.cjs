@@ -283,9 +283,20 @@ async function assertContinuousDrill(browser, base) {
       await move(pie.getByRole('button', { name: 'Up one level' }), id, id !== 'baptist');
     await page.goto(`${base}/us-denominations/?view=families&group=sbc`);
     await pie.locator('.gp-slice.is-selected[data-gp-id="sbc"]').waitFor();
-    await pie.getByRole('button', { name: 'Up one level' }).press('Escape');
+    const parent = pie.getByRole('button', { name: 'Up one level' });
+    await parent.press('Escape');
     assert.equal(new URL(page.url()).searchParams.get('group'), 'baptist');
     assert.equal(await pie.locator('.gp-slice.is-selected').count(), 0);
+    assert(
+      await parent.evaluate((button) => {
+        const { top, bottom } = button.getBoundingClientRect();
+        return button === document.activeElement && top >= 0 && bottom <= innerHeight;
+      }),
+      'Dismissing a leaf keeps visible keyboard focus in the pie',
+    );
+    await page.keyboard.press('Escape');
+    assert.equal(new URL(page.url()).searchParams.get('group'), 'protestant');
+    await page.goBack();
     await page.goBack();
     await pie.locator('.gp-slice.is-selected[data-gp-id="sbc"]').waitFor();
     await page.close();

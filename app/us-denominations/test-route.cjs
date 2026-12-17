@@ -160,6 +160,14 @@ test('a leaf deep link retains the parent chart slot, but list mode omits it', (
   assert(info.includes('American Baptist Churches USA'), 'Info cites the other estimates still drawn');
 });
 
+test('hatching does not attribute omitted threshold values to rounding', () => {
+  const protestant = view.renderView(data, { view: 'families', group: 'protestant', format: 'chart' });
+  assert.match(protestant, /Hatched: coverage not itemized as numeric estimates/);
+  assert.match(protestant, /No slice:.*&lt;0\.3%/);
+  const root = view.renderView(data, { view: 'families', group: 'us-adults', format: 'chart' });
+  assert.match(root, /Hatched: rounding gap/);
+});
+
 test('missing and suppressed fixtures retain reasons, exact text and no fabricated bars', () => {
   for (const status of ['unavailable', 'suppressed']) {
     const fixture = structuredClone(data);

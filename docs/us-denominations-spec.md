@@ -30,8 +30,9 @@ affiliation, never historical lineage, and leaves timeline files untouched.
 - Distinguish numeric estimates, published thresholds (e.g. `<0.3%`) and
   unavailable or suppressed rows. Only numeric values get slices, bars or ratios.
 - Partial children are **Published detail**. Never infer a residual group or
-  sum separately rounded cells; the pie's hatched **not itemized** arc shows
-  coverage, not an estimate. Totals and children may differ by rounding.
+  sum separately rounded cells. Hatching marks coverage without numeric
+  estimates when detail is partial or some values are undrawn; otherwise it
+  marks a rounding gap. Neither hatch is an estimate.
 - A Baptist row within Mainline is the mainline subset; the full family lives in
   the families lens. Appendix B names alone never enter the numeric view.
 - Pew classified 36% of Protestants with nonspecific identities using race and/or
@@ -49,7 +50,8 @@ affiliation, never historical lineage, and leaves timeline files untouched.
   The current level appears once as the heading. Activating a slice or callout
   focuses the heading without scrolling to it. A leaf retains the parent pie
   and highlights the selected slice; thresholds and unavailable values never
-  acquire a slice, even in a direct leaf link.
+  acquire a slice, even in a direct leaf link. Escape dismisses a leaf without
+  moving focus out of the parent pie.
   Attendance and demographics use fixed 0–100% bars with an independent
   zoom/pan viewport.
 - State lives in the URL (`view`, `group`, `dimension`, `population`, `format`);

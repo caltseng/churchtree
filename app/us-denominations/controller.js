@@ -48,7 +48,7 @@
       data,
       state,
       view,
-      onNavigate: (group) => navigate({ ...state, group }, { preventScroll: true }),
+      onNavigate: (group, focus) => navigate({ ...state, group }, { preventScroll: true, focus }),
     });
     syncPieRows(chart, host);
   }

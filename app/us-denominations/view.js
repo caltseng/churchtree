@@ -194,8 +194,8 @@
       ${
         shown
           ? `<span class="pie-key"><span class="swatch swatch-gap" aria-hidden="true"></span>${
-              panel.coverage === 'selected'
-                ? 'Hatched: not itemized by Pew. Not an estimate; no residual is inferred.'
+              panel.coverage === 'selected' || unsliced.length
+                ? 'Hatched: coverage not itemized as numeric estimates. Not an estimate; no residual is inferred.'
                 : 'Hatched: rounding gap, not an unlisted group.'
             }</span>`
           : ''
