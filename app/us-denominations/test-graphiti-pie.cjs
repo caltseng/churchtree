@@ -150,7 +150,7 @@ async function assertResponsivePies(browser, base) {
       'The circular Up target does not cover a wedge',
     );
     const hole = await up.boundingBox();
-    await page.mouse.click(hole.x + hole.width * 0.9, hole.y + hole.height / 2);
+    await up.click({ position: { x: hole.width * 0.9, y: hole.height / 2 } });
     assert.equal(new URL(page.url()).searchParams.get('group'), 'us-adults', 'The outer part of the hole navigates up');
     await page.goBack();
     assert.equal(new URL(page.url()).searchParams.get('group'), group, 'History restores the drilled chart after Up');
@@ -228,8 +228,73 @@ async function assertPieRecoveryAndLazyMount(browser, base) {
   await delayed.close();
 }
 
+async function assertContinuousDrill(browser, base) {
+  for (const { width, height, dpr = 1, reducedMotion } of [
+    { width: 1440, height: 900, reducedMotion: 'no-preference' },
+    { width: 1227, height: 870, dpr: 1.5, reducedMotion: 'no-preference' },
+    { width: 390, height: 844, reducedMotion: 'reduce' },
+  ]) {
+    const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: dpr, reducedMotion });
+    await page.goto(`${base}/us-denominations/`);
+    const pie = page.locator('.graphiti-pie');
+    const svg = await pie.locator('.gp-chart > svg').elementHandle();
+    const motion = pie.locator('.gp-drill-motion');
+    const heading = page.locator('#group-heading');
+    async function move(control, id, animate) {
+      const moving = await control.evaluate((element) => {
+        element.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+        return Boolean(document.querySelector('.gp-drill-motion circle'));
+      });
+      assert.equal(moving, animate && reducedMotion !== 'reduce', `Expected drill motion for ${id}`);
+      assert(await svg.evaluate((el) => el.isConnected), 'The original pie stays mounted');
+      assert.equal(new URL(page.url()).searchParams.get('group'), id);
+      assert.equal(await heading.textContent(), await page.evaluate((id) => US_AFFILIATION_DATA.records[id].label, id));
+      await motion.waitFor({ state: 'detached' });
+      const parent = pie.getByRole('button', { name: 'Up one level' });
+      if (id !== 'us-adults') assert.equal((await parent.textContent()).trim(), '', 'The parent control is icon-only');
+    }
+    for (const id of ['christian', 'protestant', 'baptist', 'sbc'])
+      await move(pie.locator(`.gp-slice[data-gp-id="${id}"]`), id, id !== 'sbc');
+
+    await page.mouse.move(0, 0);
+    assert(await pie.locator('.gp-slice.is-selected[data-gp-id="sbc"]').isVisible());
+    assert.equal(await pie.locator('.gp-slice.is-selected').count(), 1);
+    assert(await page.locator('.affiliation-summary .credit').isVisible());
+    assert.equal(
+      await page
+        .locator('.breadcrumbs')
+        .getByText(await heading.textContent(), { exact: true })
+        .count(),
+      0,
+    );
+    for (const theme of ['parchment', 'slate', 'ink']) {
+      const surfaces = await page.evaluate((theme) => {
+        document.documentElement.dataset.theme = theme;
+        const selectors = ['.affiliation-panel', '.affiliation-summary', '.graphiti-pie'];
+        return selectors.map((selector) => {
+          let el = document.querySelector(selector);
+          while (getComputedStyle(el).backgroundColor === 'rgba(0, 0, 0, 0)') el = el.parentElement;
+          return getComputedStyle(el).backgroundColor;
+        });
+      }, theme);
+      assert.equal(new Set(surfaces).size, 1, `Title, summary and pie share one ${theme} surface`);
+    }
+    for (const id of ['baptist', 'protestant', 'christian', 'us-adults'])
+      await move(pie.getByRole('button', { name: 'Up one level' }), id, id !== 'baptist');
+    await page.goto(`${base}/us-denominations/?view=families&group=sbc`);
+    await pie.locator('.gp-slice.is-selected[data-gp-id="sbc"]').waitFor();
+    await pie.getByRole('button', { name: 'Up one level' }).press('Escape');
+    assert.equal(new URL(page.url()).searchParams.get('group'), 'baptist');
+    assert.equal(await pie.locator('.gp-slice.is-selected').count(), 0);
+    await page.goBack();
+    await pie.locator('.gp-slice.is-selected[data-gp-id="sbc"]').waitFor();
+    await page.close();
+  }
+}
+
 async function testGraphitiPie({ browser, base }) {
   await assertResponsivePies(browser, base);
+  await assertContinuousDrill(browser, base);
   await assertPieRecoveryAndLazyMount(browser, base);
   console.log('Graphiti affiliation pies: data, evidence, keyboard, history, responsive layout and load errors passed');
 }

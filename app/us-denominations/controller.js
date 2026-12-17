@@ -41,7 +41,6 @@
   let saveChart = () => {};
   let chartResize;
   let renders = 0;
-  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
   function mountPie(renderAffiliationPie, chart, host) {
     pieControl = renderAffiliationPie({
@@ -51,6 +50,10 @@
       view,
       onNavigate: (group) => navigate({ ...state, group }, { preventScroll: true }),
     });
+    syncPieRows(chart, host);
+  }
+
+  function syncPieRows(chart, host) {
     for (const slice of host.querySelectorAll('.gp-slice')) {
       const swatch = chart.querySelector(`.estimate-row[data-record="${CSS.escape(slice.dataset.gpId)}"] .swatch`);
       if (swatch) {
@@ -74,13 +77,19 @@
     if (chart.classList.contains('pie-chart')) {
       saveChart = () => chartViews.set(key, { ...saved, infoOpen: info.open });
       const host = chart.querySelector('.affiliation-graphiti');
-      if (host)
-        mountChart(
-          pieRenderer,
-          host,
-          ({ renderAffiliationPie }) => mountPie(renderAffiliationPie, chart, host),
-          'The affiliation chart could not load or render. Published values remain in the list; sources are below.',
-        );
+      if (host) {
+        if (pieControl) {
+          pieControl.setGroup(state.group);
+          syncPieRows(chart, host);
+        } else {
+          mountChart(
+            pieRenderer,
+            host,
+            ({ renderAffiliationPie }) => mountPie(renderAffiliationPie, chart, host),
+            'The affiliation chart could not load or render. Published values and sources remain on the page.',
+          );
+        }
+      }
       return;
     }
     if (state.format === 'chart') {
@@ -245,24 +254,22 @@
   function render(previous, { focus = true, preventScroll = false } = {}) {
     renders += 1;
     chartResize?.disconnect();
-    pieControl?.destroy();
-    pieControl = null;
     barsControl?.destroy();
     barsControl = null;
-    container.innerHTML = view.renderView(data, state);
-    enhanceChart();
-    container.classList.remove('level-in', 'level-out');
-    if (
-      previous &&
-      previous.view === state.view &&
-      previous.group !== state.group &&
-      isAffiliation(state) &&
-      !reduceMotion.matches
-    ) {
-      const up = view.ancestors(data, previous.view, previous.group).includes(state.group);
-      void container.offsetWidth;
-      container.classList.add(up ? 'level-out' : 'level-in');
+    const markup = view.renderView(data, state);
+    if (pieControl && previous?.view === state.view && state.format === 'chart') {
+      // Leave the pie connected so Graphiti can animate between the old and new panels.
+      const next = document.createElement('template');
+      next.innerHTML = markup;
+      const sections = '[data-affiliation-content]';
+      const current = container.querySelectorAll(sections);
+      next.content.querySelectorAll(sections).forEach((section, index) => current[index].replaceWith(section));
+    } else {
+      pieControl?.destroy();
+      pieControl = null;
+      container.innerHTML = markup;
     }
+    enhanceChart();
     selector.value = state.view;
     back.hidden = reset.hidden = !isAffiliation(state);
     demographicControls.hidden = state.view !== 'demographics';

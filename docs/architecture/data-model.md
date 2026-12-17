@@ -37,7 +37,7 @@ record is not proof of complete history.
 
 The [presentation layer](../../history/denominations/presentation.json) supplies
 editorial display copy to the Church History calendar without changing
-historical records. It follows the [Graphiti timeline design contract](https://github.com/caltseng/graphiti/blob/9f976824d1ba30ee7f4b5e970c0da3d35326eb9a/docs/architecture/timeline-levels.md).
+historical records. It follows the [Graphiti timeline design contract](https://github.com/caltseng/graphiti/blob/028d725a1c0a82f8c2a82560c7908e3a20c1f5d9/docs/architecture/timeline-levels.md).
 The site build publishes it with the compact graph. Original records and
 citations still come from the matching content service when opened.
 
@@ -50,7 +50,7 @@ it [keeps every cited source](../../app/scripts/build-site.cjs) as
 claim-level reference as `citations` `{ id, source_id, locator, accessed, note }`,
 publishing `{ id, label, year, sources, citations, nodeIds }`.
 The [Church History timeline controller](../../app/church-history/explorer-timeline.js) maps each row to Graphiti's
-[`TimelineEvent`](https://github.com/caltseng/graphiti/blob/9f976824d1ba30ee7f4b5e970c0da3d35326eb9a/src/timeline-presentation.ts)
+[`TimelineEvent`](https://github.com/caltseng/graphiti/blob/028d725a1c0a82f8c2a82560c7908e3a20c1f5d9/src/timeline-presentation.ts)
 `{ id, label, placement, citations, lane }` at the pinned revision. The table names
 that Graphiti contract; it is not a field list for the editorial records. Church History and
 Country History use the [shared Graphiti adapter](../../app/shared/graphiti-timeline.mjs) to map dates to placements.

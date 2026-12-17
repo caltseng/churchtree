@@ -160,6 +160,9 @@
       <div class="info-body">${body}</div></details>`;
   }
   const fmt = (n) => String(Math.round(n * 1000) / 1000);
+  function pieDenominator(data, panel) {
+    return panel.parentId === 'us-adults' ? 100 : data.records[panel.parentId].barValue;
+  }
   function row(data, state, id, staticMode, markers) {
     const record = data.records[id];
     const target = { ...state, group: id };
@@ -176,16 +179,16 @@
       ${['unavailable', 'suppressed'].includes(record.status) ? `<small>${esc(record.reason)}; no slice.</small>` : ''}
       </div>`;
   }
-  function pieNotes(data, state, panel) {
+  function pieNotes(data, panel) {
     const unsliced = panel.children.filter((id) => data.records[id].barValue === null);
     const numeric = panel.children.filter((id) => data.records[id].barValue !== null);
     const sum = numeric.reduce((total, id) => total + data.records[id].barValue, 0);
-    const whole = state.group === 'us-adults' ? 100 : data.records[state.group].barValue;
-    const shown = whole - sum > 0.05 && numeric.length;
+    const whole = pieDenominator(data, panel);
+    const shown = whole !== null && whole - sum > 0.05 && sum > 0;
     return `<div id="pie-notes" class="pie-notes">
       ${
-        sum > (whole || 0) + 0.05
-          ? `<span>Rounded slices total ${fmt(sum)}%, above ${esc(data.records[state.group].label)}'s ${esc(data.records[state.group].valueText)}, so the circle is scaled to their total.</span>`
+        whole !== null && sum > whole + 0.05
+          ? `<span>Rounded slices total ${fmt(sum)}%, above the published ${fmt(whole)}%, so the circle is scaled to their total.</span>`
           : ''
       }
       ${
@@ -197,6 +200,7 @@
             }</span>`
           : ''
       }
+      ${sum === 0 ? '<span>No positive published estimates to draw.</span>' : ''}
       ${unsliced.length ? `<span class="pie-key">No slice: ${unsliced.map((id) => `${esc(data.records[id].label)} (${esc(data.records[id].valueText)})`).join(', ')}; thresholds and unavailable values are not drawn.</span>` : ''}
       </div>`;
   }
@@ -210,21 +214,31 @@
   const precisionDetail =
     '<p>Report decimals and interactive displays are independently published strings, not re-rounded report cells; ordinary rounding does not explain 11.5% versus 11%.</p>';
   const helpText =
-    '<p>Select a slice or its label, or use arrow keys and Enter, to zoom in. The centre, Back, Reset and breadcrumbs zoom out. List shows the same values without the pie.</p>';
+    '<p>Select a slice or its label, or use arrow keys and Enter. At the final level, the pie keeps that slice highlighted. The centre, Back, Reset and breadcrumbs go back out. List shows the same values without the pie.</p>';
   function coverageLine(panel) {
     return panel.coverage === 'selected' ? '<p class="coverage">Selected published detail, not every group.</p>' : '';
   }
+  function pieMethod(data, panel) {
+    const whole = pieDenominator(data, panel);
+    const total = panel.children.reduce((sum, id) => sum + (data.records[id].barValue ?? 0), 0);
+    return `<p>Published denominator: ${whole === null ? 'none; angles use the known total' : `${fmt(whole)}% of U.S. adults`}. Known numeric total: ${fmt(total)}%.</p>`;
+  }
   function panelContext(data, state, panel) {
     const source = data.sources[panel.sourceId];
-    const records = [state.group, ...panel.children].map((id) => data.records[id]);
-    return `${credit(data)}${info(
-      records[0].label,
+    const ids = [panel.parentId, ...panel.children];
+    return info(
+      data.records[state.group].label,
       `<p>${panel.coverage === 'selected' ? partial : complete}</p>
       <p class="panel-source">Hierarchy: ${link(source)}; ${esc(panel.locator)}.</p>
-      ${sourceRecords(data, state.group === 'us-adults' ? records.slice(1) : records, affiliationNotes)}
-      ${panel.children.concat(state.group).some((id) => Object.hasOwn(data.interactiveStrings, id)) ? precisionDetail : ''}
+      ${pieMethod(data, panel)}
+      ${sourceRecords(
+        data,
+        ids.map((id) => data.records[id]),
+        affiliationNotes,
+      )}
+      ${ids.some((id) => Object.hasOwn(data.interactiveStrings, id)) ? precisionDetail : ''}
       ${context(data)}${helpText}`,
-    )}`;
+    );
   }
   function renderView(data, state) {
     if (state.view === 'demographics') return renderDemographics(data, state);
@@ -232,41 +246,45 @@
     const record = data.records[state.group];
     const panel = panelFor(data, state);
     const markers = recordMarkers(data);
-    const path = [...ancestors(data, state.view, state.group), state.group];
-    return `<nav aria-label="Affiliation breadcrumb"><ol class="breadcrumbs">${path
-      .map(
-        (id) =>
-          `<li>${
-            id === state.group
-              ? `<span aria-current="page">${esc(data.records[id].label)}</span>`
-              : `<a data-group="${esc(id)}" href="${query({ ...state, group: id })}">${esc(data.records[id].label)}</a>`
-          }</li>`,
-      )
-      .join('')}</ol></nav>
-      <h2 id="group-heading" tabindex="-1">${esc(record.label)}</h2>
+    const path = ancestors(data, state.view, state.group);
+    const chart = state.format === 'chart';
+    const displayedPanel = panel ?? (chart ? panelFor(data, { ...state, group: path.at(-1) }) : undefined);
+    return `<div data-affiliation-content>
       ${
-        state.group === 'us-adults'
-          ? ''
-          : `<p class="selected-estimate"><strong>${estimate(record)}</strong> &middot; ${kind(record)}${
-              record.status === 'threshold' ? ' &middot; upper threshold' : ''
-            }${markers(record)}</p>`
-      }
+        path.length
+          ? `<nav aria-label="Affiliation breadcrumb"><ol class="breadcrumbs">${path
+              .map(
+                (id) =>
+                  `<li><a data-group="${esc(id)}" href="${query({ ...state, group: id })}">${esc(data.records[id].label)}</a></li>`,
+              )
+              .join('')}</ol></nav>`
+          : ''
+      }</div>
+      <section class="affiliation-panel" aria-labelledby="group-heading">
+      <div class="affiliation-summary" data-affiliation-content>
+      <h2 id="group-heading" tabindex="-1" aria-current="page">${esc(record.label)}</h2>
+      <p class="selected-estimate">${
+        state.group === 'us-adults' ? 'Share of U.S. adults' : `<strong>${estimate(record)}</strong>`
+      }${record.status === 'threshold' ? ' &middot; upper threshold; no slice' : ''}${markers(record)}</p>
+      ${panel ? '' : '<p class="leaf-note">No finer breakdown is published.</p>'}
+      ${credit(data)}
+      </div>
+      <div class="chart pie-chart" data-format="${state.format}">
+      ${chart ? '<div class="affiliation-graphiti"></div>' : ''}
+      <div class="affiliation-evidence" data-affiliation-content>
+      ${displayedPanel ? coverageLine(displayedPanel) + pieNotes(data, displayedPanel) : ''}
+      ${precisionNote(data, displayedPanel ? [displayedPanel.parentId, ...displayedPanel.children] : [state.group])}
       ${
-        panel
-          ? `${coverageLine(panel)}<div class="chart pie-chart" data-format="${state.format}">
-      ${state.format === 'chart' ? '<div class="affiliation-graphiti"></div>' : ''}
-      <ol class="estimate-list">${panel.children.map((id, index) => `<li style="--i:${index}">${row(data, state, id, false, markers)}</li>`).join('')}</ol>
-      ${pieNotes(data, state, panel)}</div>
-      ${precisionNote(data, [state.group, ...panel.children])}
-      ${panelContext(data, state, panel)}`
-          : `<p class="leaf-note">No finer breakdown is published.</p>
-      ${precisionNote(data, [state.group])}
-      ${credit(data)}${info(
-        record.label,
-        `${sourceRecords(data, [record], affiliationNotes)}
+        displayedPanel
+          ? panelContext(data, state, displayedPanel)
+          : info(
+              record.label,
+              `${sourceRecords(data, [record], affiliationNotes)}
       ${Object.hasOwn(data.interactiveStrings, state.group) ? precisionDetail : ''}${context(data)}`,
-      )}`
-      }`;
+            )
+      }</div>
+      <div data-affiliation-content>${panel ? `<ol class="estimate-list">${panel.children.map((id) => `<li>${row(data, state, id, false, markers)}</li>`).join('')}</ol>` : ''}</div>
+      </div></section>`;
   }
   function renderAttendance(data, format, staticMode = false, markers = recordMarkers(data)) {
     const attendance = data.attendance;
