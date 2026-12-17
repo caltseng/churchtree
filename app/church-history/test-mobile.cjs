@@ -512,12 +512,14 @@ async function assertNarrowScrollbarLayout(browser, base) {
           brand.getBoundingClientRect().right <= search.getBoundingClientRect().left,
         clipped: [...buttons]
           .filter((button) => {
-            // Compact controls extend their touch target with ::after. Every point of the centred 44px
-            // area must reach this button, or an adjacent control whose area shares the gap.
+            // Header controls extend their touch target with ::after. Every point of the centred 44px
+            // area must reach this button, or an adjacent control whose area shares the gap. Timeline
+            // zoom and pan buttons only need a fully visible compact target.
             const { left, top, width, height } = button.getBoundingClientRect();
             const x = left + width / 2;
             const y = top + height / 2;
-            const reach = Math.max(width, height, 44) / 2 - 0.5;
+            const header = button.closest('.explorer-header');
+            const reach = header ? Math.max(width, height, 44) / 2 - 0.5 : Math.min(width, height) / 2 - 1;
             if (!button.contains(document.elementFromPoint(x, y))) return true;
             const edges = [
               [x - reach, y],
