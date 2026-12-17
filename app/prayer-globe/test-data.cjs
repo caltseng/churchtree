@@ -168,12 +168,15 @@ test('Christian refresh scope and source access render without advancing whole-p
   const article = renderContent(copy).profile(
     copy.places.countries.find(({ id }) => id === 'india'),
     'country',
+    reviewedOn,
   );
   const church = article.match(/<section class="profile-section prayer-only"[\s\S]*?<\/section>/)[0];
-  assert.match(church, /Church context checked 15 Dec 2026/);
   assert.match(church, /not a new census &lt;estimate&gt;/);
-  assert(article.includes(`data-reviewed="${reviewedOn}"`));
-  assert(article.includes(`Researched ${model.formatDate(researchedOn)}`));
+  assert.equal((article.match(/class="profile-dates"/g) || []).length, 1);
+  assert.match(article, /Updated <time datetime="2026-12-15">15 Dec 2026<\/time><\/p>/);
+  assert.doesNotMatch(article, /Church context checked|Researched |Last reviewed|Research date:|review due/);
+  assert.equal(profile.reviewedOn, reviewedOn);
+  assert.equal(copy.batches.find((batch) => batch.profiles.includes(profile)).researchedOn, researchedOn);
   assert.match(article, /class="profile-research"[\s\S]*Accessed 15 Dec 2026/);
   assert.match(article, /publication date not stated/);
   assert.match(article, /href="https:\/\/example.org\/terms">Reuse terms<\/a>: Original summary/);
@@ -197,8 +200,18 @@ test('freshness labels expire after the declared window', () => {
   assert.match(model.freshness('2026-09-10', '2026-12-10').label, /Earlier development/);
   assert.equal(model.freshness('2026-11-20', '2027-03-01').state, 'background');
   assert.equal(model.freshness('not-a-date', '2026-12-10').state, 'undated');
-  assert.equal(model.reviewState('2026-12-10', '2027-07-01').state, 'due');
-  assert.equal(model.reviewState('2026-12-10', '2027-01-01').state, 'current');
+});
+
+test('briefing freshness uses the latest date without resetting the review deadline', () => {
+  const profile = { researchedOn: '2026-12-09', reviewedOn: '2026-12-10' };
+  assert.deepEqual(model.briefingFreshness(profile, '2027-06-08'), {
+    updatedOn: '2026-12-10',
+    reviewDue: false,
+  });
+  assert.deepEqual(
+    model.briefingFreshness({ ...profile, christianResearch: { researchedOn: '2027-06-09' } }, '2027-06-09'),
+    { updatedOn: '2027-06-09', reviewDue: true },
+  );
 });
 
 test('measures format ranges, estimates and unavailable values distinctly', () => {
