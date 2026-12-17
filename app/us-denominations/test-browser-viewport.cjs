@@ -1,6 +1,5 @@
 const assert = require('node:assert/strict');
 const path = require('node:path');
-const { quarantined } = require('../scripts/browser-quarantine.cjs');
 const {
   data,
   view,
@@ -627,12 +626,9 @@ async function checkViewport(browser, base, size) {
   const page = await context.newPage(),
     errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  const followedHomeCard = await quarantined('us-denominations-home-card', async () => {
-    await page.goto(base + '/');
-    await page.locator('.toy[data-id="us-denominations"] .toy-trigger').focus();
-    await page.locator('.toy[data-id="us-denominations"] .toy-action').click();
-  });
-  if (!followedHomeCard) await page.goto(base + '/us-denominations/');
+  await page.goto(base + '/');
+  await page.locator('.toy[data-id="us-denominations"] .toy-trigger').focus();
+  await page.locator('.toy[data-id="us-denominations"] .toy-action').click();
   const content = page.locator('#interactive-view');
   const t = { page, context, content, base, size, ...viewportHelpers(page, content, size) };
   await checkPieLayouts(t);
