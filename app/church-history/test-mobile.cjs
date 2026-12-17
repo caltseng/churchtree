@@ -91,7 +91,8 @@ async function assertPhoneSearch(page, size, searchToggle) {
     assert.deepEqual(await domain(page), before);
     await page.getByRole('button', { name: 'Back to graph' }).tap();
     assert.deepEqual(await domain(page), before);
-    await page.locator('#graph .gt-catalogue summary').tap();
+    const lists = page.locator('#graph .gt-lists-toggle');
+    if ((await lists.getAttribute('aria-expanded')) === 'true') await lists.tap();
     await page.evaluate(() => scrollTo(0, 0));
   }
   await searchToggle.tap();
@@ -339,20 +340,20 @@ async function assertPhoneOverviewKey(page, url) {
   await filters.press('Enter');
   const phoneOverview = page.locator('.gt-surface[data-phone-overview]');
   await phoneOverview.waitFor();
-  const toggle = page.getByRole('button', { name: 'Key and lists' });
-  const key = page.locator('#timeline-key-content');
+  const toggle = page.locator('#graph .gt-lists-toggle');
+  const key = page.locator('#graph .gt-lists-key');
   await page.setViewportSize({ width: 680, height: 844 });
   await phoneOverview.waitFor({ state: 'detached' });
   await page.setViewportSize({ width: 390, height: 844 });
   await phoneOverview.waitFor();
-  assert.equal(await key.count(), 1, 'The control still references the key after Graphiti repaints');
-  assert(await key.isHidden(), 'Phone overview keeps the key collapsed after repaint');
+  assert.equal(await key.count(), 1, 'Key and lists still holds the key after Graphiti repaints');
+  assert(await key.isHidden(), 'Phone overview keeps the key closed after repaint');
   await toggle.press('Enter');
   assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
   assert(await key.isVisible());
-  assert(await key.evaluate((el) => el.nextElementSibling?.classList.contains('gt-frame')));
-  await toggle.press('Enter');
+  await page.keyboard.press('Escape');
   assert(await key.isHidden());
+  assert(await toggle.evaluate((el) => el === document.activeElement), 'Escape returns focus to Key and lists');
 }
 
 async function assertPhoneTimeline(page, context, size, graphBefore) {
@@ -409,9 +410,11 @@ async function assertPhoneTimeline(page, context, size, graphBefore) {
     const plot = page.locator('#graph .gt-viewport');
     await plot.scrollIntoViewIfNeeded();
     const box = await plot.boundingBox();
+    // Swipe across the drawn lanes: a zoomed span with few lanes leaves empty viewport below them.
+    const lanes = await page.locator('#graph .gt-surface').boundingBox();
     const client = await context.newCDPSession(page);
     const x = box.x + box.width * 0.86,
-      y = box.y + box.height * 0.55;
+      y = lanes.y + Math.min(lanes.height, box.height) * 0.55;
     const before = await domain(page);
     await client.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
     // Ease to a stop: Chromium can consume the next tap to cancel a high-velocity fling.
@@ -502,7 +505,7 @@ async function assertNarrowScrollbarLayout(browser, base) {
       const brand = document.querySelector('.explorer-header .page-name');
       const search = document.querySelector('#mobile-search-toggle');
       const buttons = document.querySelectorAll(
-        '.explorer-actions button, .explorer-header .site-menu-trigger, .calendar-toolbar .graph-tools button',
+        '.explorer-actions button, .explorer-header .site-menu-trigger, .calendar-toolbar :is(.graph-tools, .gt-header-actions) button:not([hidden])',
       );
       return {
         graphGutter: graph.offsetWidth - graph.clientWidth,

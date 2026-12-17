@@ -182,7 +182,7 @@ async function checkSelection(page, mobile, viewport) {
   assert.deepEqual(geometry.outer, [0, 0, 0, 0], '#graph and the page do not scroll');
   assert(geometry.classic, 'the lane scrollbar is visible under classic Chromium scrollbars');
   assert(!geometry.overlap, 'lane titles do not cover cards');
-  assert.equal(await page.locator('#graph .gt-dated-relationships').getAttribute('open'), null);
+  assert(await page.locator('#graph .gt-lists').isHidden(), 'Key and lists starts closed');
   const dialog = page.locator('#mobile-details');
   for (const [kind, detail] of [
     ['group', '#group-members button'],

@@ -238,10 +238,20 @@ async function assertCoverageDiscovery(browser, url, mobile) {
     const results = page.locator('#results');
     for (const view of ['timeline', 'horizontal', 'lineage']) {
       await setView(page, view);
+      if (view !== 'lineage') {
+        // The open Filters panel can cover the chart header on phones.
+        const filters = page.getByRole('button', { name: 'Filters', exact: true });
+        if ((await filters.getAttribute('aria-expanded')) === 'true') await filters.click();
+        await openCatalogue(page);
+      }
       const graphIds =
         view === 'lineage'
           ? await page.locator('#graph .node').evaluateAll((items) => items.map((item) => item.dataset.id))
           : await timelineNode(page).evaluateAll((items) => items.map((item) => JSON.parse(item.dataset.gtAction)[1]));
+      if (view !== 'lineage') {
+        assert(graphIds.length, `${view} lists entries`);
+        await page.locator('#graph .gt-lists-toggle').click();
+      }
       for (const { id, tradition_family } of retained) {
         assert.equal(await page.locator('#branch option').filter({ hasText: tradition_family }).count(), 0, view);
         assert(!graphIds.includes(id), `${view} exposed ${id}`);
@@ -491,11 +501,12 @@ async function assertTimelineAndLayout(page) {
   await page.getByRole('button', { name: 'Zoom in', exact: true }).click();
   assert(domainSpan(await domain(page)) < domainSpan(horizontalInitial));
   await openCatalogue(page);
-  const edge = page.locator(`#graph .gt-catalogue button[data-gt-action^='["edge",']`).first();
+  const edge = page.locator(`#graph .gt-lists .gt-stubs button[data-gt-action^='["edge",']`).first();
   const beforeEdge = await domain(page);
   await edge.press('Enter');
   await page.locator('#details h3', { hasText: 'Evidence' }).waitFor();
-  assert.deepEqual(await domain(page), beforeEdge);
+  // Graphiti pans to a relationship chosen from Key and lists and keeps the zoom.
+  assert(Math.abs(domainSpan(await domain(page)) - domainSpan(beforeEdge)) < 0.01);
   await page.screenshot({ path: path.join(output, 'review-horizontal.png') });
   await openFilters(page);
   await page.getByRole('button', { name: 'Reset', exact: true }).click();
@@ -512,7 +523,9 @@ async function assertTimelineAndLayout(page) {
     revealDomain[0] < selectedYear && revealDomain[1] > selectedYear,
     'Search must bring the selected date into view',
   );
+  await openCatalogue(page);
   assert.equal(await timelineNode(page, 'opc').getAttribute('aria-pressed'), 'true');
+  await page.locator('#graph .gt-lists-toggle').click();
   await openFilters(page);
   await page.getByRole('button', { name: 'Date range', exact: true }).click();
   await page.locator('#year-from').fill('2000');

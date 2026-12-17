@@ -269,7 +269,10 @@ browserTest(root, async ({ browser, base }) => {
           }
           if (!fullFlow) {
             assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+            // Entry lists render only inside the open Key and lists panel.
+            await openCatalogue(page);
             assert(await timelineNode(page).count());
+            await page.locator('#graph .gt-lists-toggle').click();
             await page.screenshot({ path: path.join(output, `${country.id}-${orientation}-${viewport.width}.png`) });
             continue;
           }
