@@ -61,3 +61,11 @@ jobs:
               ...context.repo, workflow_id: 'site.yml', ref: 'main'
             });
             core.info(`Merged PR #${pr.number}; dispatched main validation and deployment.`);
+            try {
+              await github.rest.actions.createWorkflowDispatch({
+                ...context.repo, workflow_id: 'browser-quarantine.yml', ref: 'main',
+                inputs: { revision: merged.sha }
+              });
+            } catch (error) {
+              core.warning(`PR #${pr.number} merged, but advisory quarantine could not be dispatched for ${merged.sha}: ${error.message}`);
+            }

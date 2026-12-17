@@ -123,6 +123,8 @@ branch. They are not part of the Main Branch build.
 
 ## Run and test
 
+See [Browser test quarantine](docs/browser-quarantine.md) for advisory checks, flaky-test triage, and re-enable criteria.
+
 Use Node.js 24 or newer, Go 1.24 or newer, and `tar` on `PATH`. From the
 repository root, install the locked dependencies and Chromium, then generate
 both `dist/` and the Go API payload in `.tmp/content/`:
