@@ -91,10 +91,11 @@ const scenes = [
     route: '/church-history/',
     name: 'church-history-playback',
     async steps(page) {
-      const controls = page.getByRole('group', { name: 'Timeline playback' });
+      const controls = page.getByRole('group', { name: 'Timeline playback', includeHidden: true });
       const play = page.getByRole('button', { name: 'Play history' });
       const stop = controls.getByRole('button', { name: 'Stop', exact: true });
-      const date = controls.getByRole('slider', { name: 'Playback date' });
+      // The strip hides once stopped, so the date is read from it while hidden too.
+      const date = controls.getByRole('slider', { name: 'Playback date', includeHidden: true });
       // Play sits in the chart header; its strip (speed, scrub and Stop) shows only during playback.
       await play.click();
       await controls.getByRole('combobox', { name: 'Speed' }).selectOption('4');
