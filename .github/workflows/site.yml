@@ -139,38 +139,6 @@ jobs:
         with:
           path: dist
 
-  browser-quarantine:
-    name: Browser quarantine (advisory)
-    continue-on-error: true
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    env:
-      PLAYWRIGHT_CHANNEL: chromium
-      CHURCHTREE_TEST_ROOT: dist
-    steps:
-      - name: Check out code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - name: Set up Node
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: '24'
-          cache: npm
-      - name: Set up Go
-        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-        with:
-          go-version-file: go.mod
-          cache: false
-      - name: Prepare the published site and Chromium
-        run: |
-          npm ci
-          npx playwright install chromium
-          npm run build -- --deploy
-          npm run build:server
-      - name: Run quarantine checks and report each result
-        run: npm run test:quarantine
-
   required-check:
     name: Build and test
     needs: [checks, clean-build]

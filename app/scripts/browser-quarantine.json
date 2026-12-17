@@ -1,5 +1,5 @@
 {
-  "reenable": "Fix the root cause, then record 20 consecutive passing fresh Site runs of the fixed check before removing it from quarantine.",
+  "reenable": "Fix the root cause, then record 20 consecutive passing fresh Browser quarantine runs of the fixed check before removing it from quarantine.",
   "cases": {
     "catechism-range-return": {
       "script": "app/westminster/test-catechisms.cjs",
