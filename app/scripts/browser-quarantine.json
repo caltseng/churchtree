@@ -1,15 +1,6 @@
 {
   "reenable": "Fix the root cause, then record 20 consecutive passing fresh Browser quarantine runs of the fixed check before removing it from quarantine.",
   "cases": {
-    "catechism-range-return": {
-      "script": "app/westminster/test-catechisms.cjs",
-      "symptom": "The no-JavaScript Browse question ranges return to 1–10 times out waiting for the link.",
-      "evidence": [
-        "https://github.com/caltseng/churchtree/actions/runs/49974275028/attempts/1",
-        "https://github.com/caltseng/churchtree/actions/runs/49974275028/attempts/2"
-      ],
-      "investigation": "Investigate catechism-range-return (Phalanx cb52c2923031407baff56a04e3a7af0e)"
-    },
     "prayer-globe-mobile-mode": {
       "script": "app/prayer-globe/test-browser.cjs",
       "symptom": "Tapping Christian prayer on mobile times out waiting for prayer mode, or the briefing renders without the Prayer focuses heading.",

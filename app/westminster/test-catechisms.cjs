@@ -2,7 +2,6 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const browserTest = require('../scripts/browser-test.cjs');
-const { quarantined } = require('../scripts/browser-quarantine.cjs');
 const { esc } = require('../shared/html-escape.js');
 
 const repo = path.resolve(__dirname, '../..');
@@ -84,11 +83,9 @@ async function run() {
       assert.equal(page.url(), base + '/' + route + '/' + start(duty) + '.html#q-' + duty);
       assert.equal(await page.locator('#duty + article').getAttribute('id'), 'q-' + duty);
       await questionFocused();
-      await quarantined('catechism-range-return', async () => {
-        await browse.press('Enter');
-        await rangeLink.click();
-        assert.equal(new URL(page.url()).hash, '#q-1');
-      });
+      await browse.press('Enter');
+      await rangeLink.click();
+      assert.equal(new URL(page.url()).hash, '#q-1');
       const last = start(count);
       await page.goto(base + '/' + route + '/' + count + '.html#q-' + count);
       await page.waitForURL(base + '/' + route + '/' + last + '.html#q-' + count);
