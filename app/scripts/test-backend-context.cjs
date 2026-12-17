@@ -230,8 +230,11 @@ test('Go is API-only and ordinary Pages documents navigate without JavaScript', 
       await page.getByRole('heading', { level: 1 }).waitFor();
       for (const route of ['wsc', 'wlc']) {
         await page.goto(`${base}/${route}/`);
-        await page.getByRole('link', { name: 'Questions 11–20 →' }).click();
-        assert.equal(page.url(), `${base}/${route}/11.html#q-11`);
+        await page
+          .getByRole('navigation', { name: 'Question pages, bottom' })
+          .getByRole('link', { name: 'Questions 11–20 →' })
+          .click();
+        assert.equal(page.url(), `${base}/${route}/11.html`);
         await page.locator('#q-11').waitFor();
       }
       await page.goto(`${base}/church-history/`);

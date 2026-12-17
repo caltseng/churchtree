@@ -16,6 +16,26 @@ body.catechism {
 .page-toolbar .question-index > summary { width: auto; color: var(--ct-text); }
 .question-navigation { display: flex; justify-content: space-between; gap: 1rem; }
 .question-navigation a { display: flex; align-items: center; min-height: var(--ct-control-size); }
+.question-pager { display: inline-flex; gap: 6px; }
+.catechism .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Desktop shows "← Questions 1–10", phones just "← 1–10" and the narrowest just the arrow; the
+   full label stays in each link's name and tooltip. */
+@media (max-width: 600px) { .question-pager .pager-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
+@media (max-width: 380px) {
+  .question-pager .pager-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .page-header .page-toolbar .question-pager a { justify-content: center; width: 32px; padding: 0; }
+}
+.question-index { margin: 0; }
+.page-toolbar .question-index > summary { width: auto; color: var(--ct-text); }
+.question-navigation { display: flex; justify-content: space-between; gap: 1rem; }
+.question-navigation a { display: flex; align-items: center; min-height: var(--ct-control-size); }
+.question-pager { display: inline-flex; gap: 6px; }
+.catechism .visually-hidden, .question-pager .pager-word, .question-pager .pager-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Desktop shows "← Questions 1–10", phones just "← 1–10" and the narrowest just the arrow; the
+   full label stays in each link's name and tooltip. */
+@media (min-width: 601px) { .question-pager .pager-word { position: static; width: auto; height: auto; overflow: visible; clip-path: none; } }
+@media (min-width: 381px) { .question-pager .pager-label { position: static; width: auto; height: auto; overflow: visible; clip-path: none; } }
+@media (max-width: 380px) { .page-header .page-toolbar .question-pager a { justify-content: center; width: 32px; padding: 0; } }
 .question-index { margin: .5rem 0 .75rem; }
 .question-index summary { box-sizing: border-box; width: fit-content; min-height: var(--ct-control-size); padding: .375rem .25rem; color: var(--ct-link); cursor: pointer; }
 .question-index ul { display: flex; flex-wrap: wrap; gap: .25rem .65rem; list-style: none; padding: 0; margin: 0; }

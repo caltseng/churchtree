@@ -28,4 +28,22 @@
     jump();
   });
   if (input.tagName === 'SELECT') input.addEventListener('change', jump);
+
+  // After a page change, announce the new range politely; focus stays at the top of the new page.
+  const status = document.querySelector('[data-page-status]');
+  if (!status) return;
+  const key = 'reader-page-changed';
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('.question-pager a, .question-navigation a, .question-index a');
+    if (!link || link.hash) return;
+    try {
+      sessionStorage.setItem(key, '1');
+    } catch {}
+  });
+  let changed = false;
+  try {
+    changed = sessionStorage.getItem(key) === '1';
+    sessionStorage.removeItem(key);
+  } catch {}
+  if (changed && !location.hash) setTimeout(() => (status.textContent = status.dataset.pageStatus), 150);
 })();

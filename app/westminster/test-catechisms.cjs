@@ -63,29 +63,73 @@ async function run() {
       assert.equal(await page.locator('.question-index [aria-current="page"]').textContent(), '1–10');
       assert(await page.locator('.main-branch-symbol').evaluate((img) => img.complete && img.naturalWidth > 0));
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      // Both pagers carry the same labels and destinations, and the first/last pages omit the missing link.
+      const range = (first) => `${first}–${Math.min(first + 9, count)}`;
+      const file = (first) => (first === 1 ? './' : `${first}.html`);
+      const assertPagers = async (first) => {
+        const expected = [];
+        if (first > 1) expected.push([`← Questions ${range(first - 10)}`, file(first - 10)]);
+        if (first + 10 <= count) expected.push([`Questions ${range(first + 10)} →`, file(first + 10)]);
+        for (const where of ['top', 'bottom']) {
+          const nav = page.getByRole('navigation', { name: `Question pages, ${where}`, exact: true });
+          assert.equal(await nav.count(), 1);
+          const links = await nav
+            .getByRole('link')
+            .evaluateAll((all) => all.map((a) => [a.textContent.replace(/\s+/g, ' ').trim(), a.getAttribute('href')]));
+          assert.deepEqual(links, expected, `${route} ${where} pager on page ${first}`);
+          for (const [name] of expected) assert.equal(await nav.getByRole('link', { name, exact: true }).count(), 1);
+        }
+        const top = await page.locator('.page-toolbar .question-pager').boundingBox();
+        const toolbar = await page.locator('.page-toolbar').boundingBox();
+        assert(top.y >= toolbar.y && top.y + top.height <= toolbar.y + toolbar.height, 'Top pager sits in L2');
+      };
+      // A page change opens the new page at its top without focusing, highlighting or scrolling to a question.
+      const assertPageTop = async (url) => {
+        assert.equal(page.url(), url);
+        assert.deepEqual(
+          await page.evaluate(() => ({
+            focus: document.activeElement === document.body,
+            target: Boolean(document.querySelector(':target, article:focus')),
+            y: scrollY,
+          })),
+          { focus: true, target: false, y: 0 },
+        );
+      };
+      await assertPagers(1);
       const browse = page.locator('.question-index summary');
       const rangeLink = page.getByRole('link', { name: '1–10', exact: true });
-      // Chromium focuses the linked question once the new page's stylesheets load. Wait for it so
-      // that focus cannot move between a keyboard check focusing the summary and pressing Enter.
-      const questionFocused = () => page.locator(':target:focus').waitFor();
+      const topPager = page.getByRole('navigation', { name: 'Question pages, top' });
+      const bottomPager = page.getByRole('navigation', { name: 'Question pages, bottom' });
       assert.equal(await rangeLink.isVisible(), false);
       await browse.focus();
       await browse.press('Enter');
       assert(await rangeLink.isVisible());
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-      await page.getByRole('link', { name: 'Questions 11–20 →' }).click();
-      assert.equal(page.url(), base + '/' + route + '/11.html#q-11');
+      await browse.press('Enter');
+      await topPager.getByRole('link', { name: 'Questions 11–20 →' }).focus();
+      await page.keyboard.press('Enter');
+      await page.waitForURL(base + '/' + route + '/11.html');
+      await assertPageTop(base + '/' + route + '/11.html');
       assert.equal(await page.locator('section#reading article').count(), 10);
-      await questionFocused();
+      await assertPagers(11);
+      await bottomPager.getByRole('link', { name: '← Questions 1–10' }).click();
+      await assertPageTop(base + '/' + route + '/');
+      await page.goto(base + '/' + route + '/21.html');
+      await assertPagers(21);
+      await bottomPager.getByRole('link', { name: 'Questions 31–40 →' }).click();
+      await assertPageTop(base + '/' + route + '/31.html');
       await browse.press('Enter');
       await page.getByRole('link', { name: 'What duty God requires of man', exact: true }).click();
       const duty = route === 'wsc' ? 39 : 91;
-      assert.equal(page.url(), base + '/' + route + '/' + start(duty) + '.html#q-' + duty);
+      assert.equal(
+        page.url(),
+        base + '/' + route + '/' + start(duty) + '.html' + (start(duty) === duty ? '' : '#duty'),
+      );
       assert.equal(await page.locator('#duty + article').getAttribute('id'), 'q-' + duty);
-      await questionFocused();
-      await browse.press('Enter');
+      assert(await page.evaluate(() => document.activeElement === document.body));
+      if (!(await page.locator('.question-index').evaluate((details) => details.open))) await browse.press('Enter');
       await rangeLink.click();
-      assert.equal(new URL(page.url()).hash, '#q-1');
+      await assertPageTop(base + '/' + route + '/');
       const last = start(count);
       await page.goto(base + '/' + route + '/' + count + '.html#q-' + count);
       await page.waitForURL(base + '/' + route + '/' + last + '.html#q-' + count);
@@ -97,6 +141,7 @@ async function run() {
         const { top, bottom } = heading.getBoundingClientRect();
         return bottom > 0 && top < innerHeight;
       });
+      await assertPagers(last);
       const other = books.find(([candidate]) => candidate !== route);
       // The toolbar's document switcher names each document by its full title and its abbreviation.
       const switcher = page.getByRole('navigation', { name: 'Westminster Standards' });
@@ -128,6 +173,31 @@ async function run() {
       await jump.press('Enter');
       await jumpPage.waitForURL('**/wsc/41.html#q-42');
       assert.equal(await jumpPage.locator(':target').getAttribute('id'), 'q-42');
+    }
+
+    // With JavaScript, a page change politely announces the new range and leaves focus at the page top.
+    await jumpPage.setViewportSize({ width: 1440, height: 900 });
+    for (const [route, count] of [
+      ['wsc', 107],
+      ['wlc', 196],
+    ]) {
+      await jumpPage.goto(base + '/' + route + '/11.html');
+      const status = jumpPage.locator('[data-page-status]');
+      assert.equal(await status.getAttribute('role'), 'status');
+      assert.equal(await status.textContent(), '');
+      await jumpPage
+        .getByRole('navigation', { name: 'Question pages, top' })
+        .getByRole('link', { name: 'Questions 21–30 →' })
+        .click();
+      await jumpPage.waitForURL(base + '/' + route + '/21.html');
+      await jumpPage.waitForFunction(
+        (text) => document.querySelector('[data-page-status]').textContent === text,
+        `Questions 21–30 of ${count}`,
+      );
+      assert.deepEqual(
+        await jumpPage.evaluate(() => [document.activeElement === document.body, location.hash, scrollY]),
+        [true, '', 0],
+      );
     }
   });
 }
