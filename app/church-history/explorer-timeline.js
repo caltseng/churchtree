@@ -179,7 +179,9 @@
       const hideZoom = !lineage && (!timelineControl || Boolean(mount3D) || relationships || failed);
       if (hideZoom && zoomControls.contains(document.activeElement)) graph.focus({ preventScroll: true });
       zoomControls.hidden = hideZoom;
-      extrasToggle.hidden = lineage || Boolean(mount3D) || relationships || failed;
+      const hideExtras = lineage || hideZoom;
+      if (hideExtras && extrasToggle === document.activeElement) graph.focus({ preventScroll: true });
+      extrasToggle.hidden = hideExtras;
       if (!lineage && !mount3D && !failed) placeCalendarTools();
       const spatialStatus = $('timeline-spatial-status');
       $('timeline-renderers').hidden = lineage;
