@@ -102,18 +102,14 @@ independent denominator and row-level source disclosure in the accessible table.
 Threshold and withheld values are unplotted, never treated as zero. Static/no-JS
 and list views remain text tables, as does a comparison whose chart fails.
 
-Compact lineage uses Graphiti's pure `layoutLineage` API, including
-the major-family overview, aggregates and collapsed origin-context connections.
-Ranks show order, not elapsed time; family lanes and gutter-routed connectors
-come from Graphiti. The host retains SVG binding, pan/zoom, keyboard activation
-and evidence/drill-down callbacks. Run
+Run
 `npm run test:graphiti-history` and `npm run test:graphiti-us` for desktop, phone and short
 landscape checks and screenshots under `.tmp/browser-check/`.
 
-Timelines, compact lineage and U.S. charts use `app/graphiti/loader.js`
+Timelines and U.S. charts use `app/graphiti/loader.js`
 to load each Graphiti module and its required stylesheet within four seconds.
 A load or render failure displays an error with **Retry** instead of switching
-renderers. Compact lineage retries in the same scope.
+renderers.
 
 Church History and the China, Cambodia and Thailand timelines use the shared
 Graphiti adapter `app/shared/graphiti-timeline.mjs`, loaded by
@@ -158,6 +154,10 @@ Relationship sentences use the original records and
 qualifications, and selecting one opens its endpoints and Evidence without
 moving the timeline.
 **Reset** fits the date range without changing the calendar orientation.
+**Trace ancestry** in a profile drills the same calendar down to that body and
+its recorded ancestors: same axis, zoom, cards, routes and controls, with only
+their lanes in scope. The chart toolbar's ancestry chip returns to the view the
+reader came from, and `?ancestry=<id>` restores the drill-down from a shared URL.
 Choose **Explore relationships** for named, dated relationship cards. The icon
 switch and its accessible label come from [Graphiti's presentation contract](https://github.com/caltseng/graphiti/blob/d92115ac3322941c11041ddba8d53eabb7c6edf4/docs/architecture/README.md#browser-timeline).
 Church History saves `?presentation=relationships` in the URL; switching back
@@ -175,9 +175,9 @@ parameters and fragment.
 | Surface | Renderer | Tracked gap |
 | --- | --- | --- |
 | U.S. families/traditions affiliation pies | Graphiti pie | List and evidence views remain HTML |
-| Church History relationships and timelines | Graphiti proportional calendar (default), 2D relationship cards and 3D (opt-in) | 3D time axis runs left to right |
-| China, Cambodia, Thailand proportional timelines | Graphiti timeline | Era and text modes remain HTML |
-| Church History compact lineage, ancestry and major-branch overview | Graphiti lineage layout, host SVG interactions | None |
+| Church History all-branches overview, tradition filters and timelines | Graphiti proportional calendar via `app/shared/graphiti-timeline.mjs` (default), 2D relationship cards and 3D (opt-in) | 3D time axis runs left to right |
+| Church History Trace ancestry | Same Graphiti calendar, filtered to the body and its ancestors (`?ancestry=<id>`) | None |
+| China, Cambodia, Thailand proportional timelines | Graphiti timeline via `app/shared/graphiti-timeline.mjs` | Era and text modes remain HTML |
 | U.S. attendance and demographic comparisons | Graphiti bars | Values and sources remain in HTML tables |
 | Global-church chooser and historical size-evidence tables | Native HTML/SVG outlines and tables | Navigation and tabular evidence, not graph renderers |
 | Prayer Globe | Graphiti canvas, camera, gestures and hit testing; [host controls, search, URLs and palette](../prayer-globe.md#controls-and-links) | [Search and briefings still work without the globe](../prayer-globe.md#when-the-globe-is-unavailable) |

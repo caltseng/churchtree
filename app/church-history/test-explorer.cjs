@@ -19,15 +19,9 @@ async function closeFilters(page) {
 }
 async function setView(page, value) {
   await openFilters(page);
-  const layout = page.locator('#layout');
-  const option = value === 'lineage' ? 'lineage' : 'timeline';
-  if ((await layout.inputValue()) !== option) await layout.selectOption(option);
-  if (value === 'lineage') await page.locator('#graph svg[data-renderer]').waitFor();
-  if (value !== 'lineage') {
-    await page.getByRole('button', { name: value === 'horizontal' ? 'Horizontal' : 'Vertical', exact: true }).click();
-    const orientation = value === 'horizontal' ? 'horizontal' : 'vertical';
-    await page.locator(`#graph .graphiti-timeline[data-orientation="${orientation}"]`).waitFor();
-  }
+  await page.getByRole('button', { name: value === 'horizontal' ? 'Horizontal' : 'Vertical', exact: true }).click();
+  const orientation = value === 'horizontal' ? 'horizontal' : 'vertical';
+  await page.locator(`#graph .graphiti-timeline[data-orientation="${orientation}"]`).waitFor();
 }
 const domain = (page) => page.evaluate(() => CHURCHTREE_TIMELINE.snapshot().domain);
 
@@ -38,23 +32,6 @@ async function assertTimelineDetailsPreserveView(page) {
   assert.match(await page.locator('#details h2').innerText(), /Episcopal Church/);
   assert.equal(await page.locator('#branch').inputValue(), '');
   assert.deepEqual(await domain(page), before);
-}
-async function noOverlap(page, selector = '.node') {
-  const boxes = await page.locator(selector).evaluateAll((items) =>
-    items.map((item) => ({
-      ...item.getBoundingClientRect().toJSON(),
-      record: item.getAttribute('data-members') || item.getAttribute('data-id'),
-    })),
-  );
-  for (let i = 0; i < boxes.length; i++)
-    for (let j = i + 1; j < boxes.length; j++) {
-      const a = boxes[i],
-        b = boxes[j];
-      assert(
-        !(a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top),
-        `Overlapping nodes ${JSON.stringify(a)}, ${JSON.stringify(b)}`,
-      );
-    }
 }
 async function assertExpandedCatalog(browser, url) {
   const page = await browser.newPage({ viewport: { width: 1200, height: 800 } });
@@ -136,12 +113,6 @@ async function assertExpandedCatalog(browser, url) {
     assert.equal(await page.locator('#branch').inputValue(), 'Brethren');
     assert.deepEqual(await domain(page), before);
   }
-  await openFilters(page);
-  await page.locator('#branch').selectOption('');
-  await setView(page, 'lineage');
-  await page.locator('[data-id="family:Oriental Orthodox"]').waitFor();
-  await noOverlap(page, '#graph .node rect');
-  await page.screenshot({ path: path.join(output, 'review-lineage-new-families.png') });
   await page.close();
 }
 async function assertActiveStatus(browser, url) {
@@ -195,20 +166,18 @@ async function assertActiveStatus(browser, url) {
       await timelineIdle(page);
       await openFilters(page);
       await page.locator('#branch').selectOption('Status fixtures');
-      await setView(page, 'lineage');
-      assert.match(await page.locator('.legend').textContent(), /Bold border: recorded as active today/);
-      assert(await page.locator('.legend-active').isVisible());
-      const activeNode = page.locator('#graph .node[data-id="status-active"]');
-      await activeNode.waitFor();
-      assert.equal(await page.locator('#graph .node.active').count(), 3);
+      await closeFilters(page);
+      await timelineIdle(page);
+      await openCatalogue(page);
+      const shown = await timelineNode(page).evaluateAll((items) =>
+        items.map((item) => JSON.parse(item.dataset.gtAction)[1]),
+      );
+      assert.deepEqual(shown.sort(), fixtures.map(({ id }) => id).sort(), 'Every status fixture stays reachable');
       for (const theme of ['parchment', 'ink']) {
         await page.evaluate((value) => (document.documentElement.dataset.theme = value), theme);
-        for (const fixture of fixtures.slice(0, 5)) {
-          const node = page.locator(`#graph .node[data-id="${fixture.id}"]`);
-          assert.equal(/active today/.test(await node.getAttribute('aria-label')), fixture.current_status === 'active');
-        }
-        await activeNode.press('Enter');
-        assert.equal(await page.locator('#details h2').textContent(), 'Status active');
+        await openCatalogue(page);
+        await timelineNode(page, 'status-active').press('Enter');
+        await page.locator('#details h2', { hasText: 'Status active' }).waitFor();
         if (mobile) await page.getByRole('button', { name: 'Back to graph' }).click();
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       }
@@ -240,18 +209,15 @@ async function assertCoverageDiscovery(browser, url, mobile) {
     );
     const search = page.getByRole('button', { name: 'Search church history', exact: true });
     const results = page.locator('#results');
-    for (const view of ['timeline', 'horizontal', 'lineage']) {
+    for (const view of ['timeline', 'horizontal']) {
       await setView(page, view);
-      if (view !== 'lineage') {
-        await closeFilters(page);
-        await openCatalogue(page);
-      }
-      const graphIds =
-        view === 'lineage'
-          ? await page.locator('#graph .node').evaluateAll((items) => items.map((item) => item.dataset.id))
-          : await timelineNode(page).evaluateAll((items) => items.map((item) => JSON.parse(item.dataset.gtAction)[1]));
+      await closeFilters(page);
+      await openCatalogue(page);
+      const graphIds = await timelineNode(page).evaluateAll((items) =>
+        items.map((item) => JSON.parse(item.dataset.gtAction)[1]),
+      );
       assert(graphIds.length, `${view} exposes its permitted records`);
-      if (view !== 'lineage') await page.getByRole('button', { name: 'Close key and lists' }).click();
+      await page.getByRole('button', { name: 'Close key and lists' }).click();
       for (const { id, tradition_family } of retained) {
         assert.equal(await page.locator('#branch option').filter({ hasText: tradition_family }).count(), 0, view);
         assert(!graphIds.includes(id), `${view} exposed ${id}`);
@@ -328,7 +294,6 @@ async function assertFixtures(browser, url) {
 
 async function assertDefaultExplorer(page) {
   await page.locator('#graph .graphiti-timeline[data-orientation="vertical"]').waitFor();
-  assert.equal(await page.locator('#layout').inputValue(), 'timeline');
   assert.equal(await page.locator('#branch').inputValue(), '');
   assert.equal(await page.locator('#orientation-vertical').getAttribute('aria-pressed'), 'true');
   const catholic = timelineNode(page, 'catholic-church');
@@ -343,77 +308,11 @@ async function assertDefaultExplorer(page) {
   await openFilters(page);
   await page.getByRole('button', { name: 'Reset', exact: true }).click();
   assert.deepEqual(await page.evaluate(() => CHURCHTREE_TIMELINE.snapshot().domain), defaultDomain);
-  assert.equal(await page.locator('#layout').inputValue(), 'timeline');
   await page.locator('#orientation-horizontal').click();
   await page.getByRole('button', { name: 'Zoom in', exact: true }).click();
   await assertTimelineDetailsPreserveView(page);
   await page.reload();
-  await setView(page, 'lineage');
-  await page.locator('[data-id="family:Presbyterian"]').waitFor();
-  const overviewBox = await page.locator('#graph').boundingBox();
-  await page.mouse.move(overviewBox.x + overviewBox.width / 2, overviewBox.y + overviewBox.height / 2);
-  await page.keyboard.down('Control');
-  await page.mouse.wheel(0, -200);
-  await page.keyboard.up('Control');
-  await page.waitForFunction(() => CHURCHTREE_GRAPH.snapshot().scale > 1.5);
-  assert(
-    (await page.evaluate(() => CHURCHTREE_GRAPH.snapshot().scale)) > 1.5,
-    'Desktop Ctrl+wheel zooms spatial overview',
-  );
-  const spatialBefore = await page.evaluate(() => CHURCHTREE_GRAPH.snapshot());
-  const dragPoint = await page.locator('#graph').evaluate((el) => {
-    const r = el.getBoundingClientRect();
-    for (let y = r.top + 8; y < r.bottom - 20; y += 20)
-      for (let x = r.left + 80; x < r.right - 20; x += 20) {
-        const hit = document.elementFromPoint(x, y);
-        if (el.contains(hit) && !hit.closest('.node,.link')) return { x, y };
-      }
-    throw Error('No background point');
-  });
-  await page.mouse.move(dragPoint.x, dragPoint.y);
-  await page.mouse.down();
-  await page.mouse.move(dragPoint.x - 60, dragPoint.y, { steps: 6 });
-  await page.mouse.up();
-  assert(
-    (await page.evaluate(() => CHURCHTREE_GRAPH.snapshot().left)) > spatialBefore.left + 40,
-    'Desktop background drag pans overview ' +
-      JSON.stringify({ spatialBefore, after: await page.evaluate(() => CHURCHTREE_GRAPH.snapshot()) }),
-  );
-  await page.locator('#graph').focus();
-  await page.keyboard.press('-');
-  assert(
-    (await page.evaluate(() => CHURCHTREE_GRAPH.snapshot().scale)) < spatialBefore.scale,
-    'Keyboard minus zooms the spatial graph',
-  );
-  await page.keyboard.press('0');
-  assert(
-    Math.abs((await page.evaluate(() => CHURCHTREE_GRAPH.snapshot().scale)) - 1) < 1e-9,
-    'Keyboard zero resets spatial zoom',
-  );
-  await page.reload();
-  await setView(page, 'lineage');
-  await page.locator('[data-id="family:Presbyterian"]').waitFor();
-  await noOverlap(page);
-  await page.screenshot({ path: path.join(output, 'review-overview.png') });
-  await page.getByRole('button', { name: 'Presbyterian', exact: true }).click();
-  assert.equal(
-    await page.locator('#layout').inputValue(),
-    'timeline',
-    'Overview drill-in should open the detailed timeline',
-  );
-  await page.screenshot({ path: path.join(output, 'review-branch-timeline.png') });
-  await setView(page, 'lineage');
-  const branchPositions = await page
-    .locator('.node:not(.context)')
-    .evaluateAll((ns) => ns.map((n) => n.getAttribute('transform')));
-  assert(new Set(branchPositions.map((t) => t.split(',')[0])).size > 1, 'Branches must not form a single column');
-  await page.screenshot({ path: path.join(output, 'review-branch-lineage.png') });
-  await page.getByRole('button', { name: 'Zoom out', exact: true }).click();
-  const grouped = await page.locator('.node').count();
-  assert(await page.locator('.context').count());
-  await page.getByRole('button', { name: 'Zoom in', exact: true }).click();
-  assert((await page.locator('.node').count()) > grouped);
-  await noOverlap(page);
+  await timelineIdle(page);
   await page.route(
     (url) => /\/api\/v1\/[^/]+\/nodes\/pca$/.test(url.pathname),
     async (route) => {
@@ -450,9 +349,12 @@ async function assertDefaultExplorer(page) {
   await page.locator('#ancestry').waitFor();
   assert.match(await page.locator('#details').innerText(), /Why it formed/);
   assert(await page.locator('#details .badge').innerText());
-  await page.locator('[data-id="pcus"]').click();
+  await openCatalogue(page);
+  await timelineNode(page, 'pcus').click();
+  await page.locator('#details h2', { hasText: 'Presbyterian Church in the United States' }).waitFor();
   assert(await page.locator('#details .badge').innerText());
-  await page.locator('[data-id="pca"]').click();
+  await timelineNode(page, 'pca').click();
+  await page.getByRole('button', { name: 'Close key and lists' }).click();
   await page.getByRole('link', { name: 'Person fixture', exact: true }).waitFor();
   assert(await page.locator('#details a').count());
   assert(await page.getByRole('link', { name: 'Person fixture', exact: true }).count());
@@ -460,8 +362,13 @@ async function assertDefaultExplorer(page) {
   assert.match(await page.locator('#details').innerText(), /Article context fixture/);
   assert.match(await page.locator('#details').innerText(), /Document context fixture/);
   await page.getByRole('button', { name: 'Trace ancestry' }).click();
-  assert(await page.locator('.context').count());
-  await noOverlap(page);
+  const clear = page.getByRole('button', { name: 'Clear Presbyterian Church in America ancestry' });
+  await clear.waitFor();
+  assert.equal(new URL(page.url()).searchParams.get('ancestry'), 'pca');
+  assert.equal(await page.locator('#graph svg[data-renderer]').count(), 0, 'Ancestry stays in the Graphiti calendar');
+  await page.screenshot({ path: path.join(output, 'review-ancestry.png') });
+  await clear.click();
+  await clear.waitFor({ state: 'hidden' });
 }
 
 async function assertTimelineAndLayout(page) {
@@ -469,15 +376,6 @@ async function assertTimelineAndLayout(page) {
   const families = await page
     .locator('#branch option')
     .evaluateAll((options) => options.map((o) => o.value).filter(Boolean));
-  for (const family of families) {
-    await openFilters(page);
-    await page.locator('#branch').selectOption(family);
-    await setView(page, 'lineage');
-    await page.getByRole('button', { name: 'Zoom out', exact: true }).click();
-    await noOverlap(page);
-    await page.getByRole('button', { name: 'Zoom in', exact: true }).click();
-    await noOverlap(page);
-  }
   await openFilters(page);
   await page.locator('#branch').selectOption('Baptist');
   await setView(page, 'timeline');
@@ -552,8 +450,6 @@ async function assertTimelineAndLayout(page) {
   await timelineIdle(page);
   await openFilters(page);
   await page.locator('#branch').selectOption('');
-  await setView(page, 'lineage');
-  await openFilters(page);
   await page.getByRole('button', { name: 'Reset', exact: true }).click();
   await resizeGraph(page, { width: 1280, height: 800 });
   assert(await page.evaluate(() => document.body.scrollHeight <= innerHeight));
@@ -562,27 +458,14 @@ async function assertTimelineAndLayout(page) {
   await page.locator('#splitter').focus();
   await page.keyboard.press('ArrowLeft');
   assert((await page.locator('#details').evaluate((el) => el.clientWidth)) > before);
-  // Graphiti assigns each ordered card its own column; the overview pans inside the graph pane.
-  assert(
-    await page.evaluate(() => {
-      const graph = document.getElementById('graph');
-      return (
-        graph.getBoundingClientRect().right <= innerWidth &&
-        graph.scrollWidth > graph.clientWidth &&
-        getComputedStyle(graph).overflowX !== 'visible'
-      );
-    }),
-  );
   await page.screenshot({ path: path.join(output, 'review-desktop.png') });
   await setView(page, 'horizontal');
-  await setView(page, 'lineage');
-  await openFilters(page);
-  await page.locator('#branch').selectOption('');
-  await page.getByRole('button', { name: 'Presbyterian', exact: true }).click();
+  await page.locator('#branch').selectOption('Presbyterian');
+  await closeFilters(page);
   assert.equal(
     await page.locator('#orientation-horizontal').getAttribute('aria-pressed'),
     'true',
-    'Drill-in should preserve the last timeline orientation',
+    'Changing branch should preserve the timeline orientation',
   );
   await openCatalogue(page);
   assert.equal(await catholic.count(), 0);

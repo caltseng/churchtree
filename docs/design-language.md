@@ -47,7 +47,7 @@ default and verify that the new chart is at least as clear as the previous versi
 >
 > The previous graph was easier to understand.
 
-The site shell and Compact lineage SVG use the shared `--ct-*` roles. The Graphiti
+The site shell uses the shared `--ct-*` roles. The Graphiti
 calendar adapter maps Parchment and Slate to Graphiti's light palette and Ink to
 dark; this is a light/dark mapping, not a separate Graphiti palette for each site
 theme. Calendar zoom transitions preserve time anchors. Make each motion configurable

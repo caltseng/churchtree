@@ -21,15 +21,14 @@
     edges: data.edges.filter((e) => nodes.has(e.from_id) && nodes.has(e.to_id)),
   };
   const families = [...new Set(d.nodes.map((n) => n.tradition_family || 'Other'))].sort();
-  let level = 0,
-    family = '',
+  // `ancestry` drills the shared Graphiti timeline down to one body and its recorded ancestors.
+  let family = '',
     selected = null,
+    ancestry = null,
     focus = null,
+    beforeAncestry = null,
     layout = 'timeline',
-    period = null,
-    lastTimeline = 'timeline';
-  let graphControl = null,
-    graphViewKey = '';
+    period = null;
   const { escNullable: esc } = window.HTMLEscape;
   const { lifespan } = window.ChurchDetailsHtml({ sources: [], citations: [], esc });
   const label = (n) => n.short_label || n.name;
@@ -74,7 +73,7 @@
     getView: () => ({
       layout,
       period,
-      scope: focus ? fullName(nodes.get(selected)) + ' ? ancestry' : family || 'All branches',
+      scope: ancestry ? fullName(nodes.get(ancestry)) + ' · ancestry' : family || 'All branches',
       compact: mobile.matches,
       unfiltered: !family && !focus,
     }),
@@ -165,7 +164,6 @@
     selected = id;
     $('details').innerHTML =
       `<span class="badge">Historical body</span><h2>${esc(initial.name)}</h2><p role="status">Loading details…</p>`;
-    document.querySelectorAll('.node').forEach((el) => el.classList.toggle('selected', el.dataset.id === id));
     let response;
     try {
       response = await getDetails('nodes', id, request);
@@ -187,12 +185,7 @@
       .querySelectorAll('[data-successor]')
       .forEach((b) => (b.onclick = () => openNode(b.dataset.successor)));
     $('ancestry').onclick = () => {
-      focus = ancestors(id);
-      family = '';
-      period = null;
-      layout = 'lineage';
-      level = 2;
-      render();
+      traceAncestry(id);
       if (detailsDialog.open) detailsDialog.close();
     };
     relationships.forEach((e) => {
@@ -203,7 +196,6 @@
       $('relationships').append(b);
     });
     $('details').scrollTop = 0;
-    document.querySelectorAll('.node').forEach((el) => el.classList.toggle('selected', el.dataset.id === id));
   }
   async function showEdge(entry) {
     const request = beginDetails();
@@ -242,32 +234,44 @@
     $('details').scrollTop = 0;
   }
   function openNode(id) {
-    if (!family && !focus && layout === 'lineage') layout = lastTimeline;
     selected = id;
     period = null;
     family = nodes.get(id).tradition_family || 'Other';
-    focus = null;
-    level = 2;
+    setAncestry(null);
     render();
     showNode(id);
     timeline.control?.reveal?.(id);
-    requestAnimationFrame(() =>
-      document.querySelector(`[data-id="${CSS.escape(id)}"]`)?.scrollIntoView({ block: 'center', inline: 'center' }),
-    );
   }
-  function groupDetails(n) {
-    beginDetails();
-    $('details').innerHTML =
-      `<span class="badge">Collapsed historical group</span><h2>${esc(n.name)}</h2><p>A display group of ${n.members.length} recorded entries, not a separate denomination.</p><button id="expand-group">Expand group</button><h3>Included entries</h3><div id="group-members"></div>`;
-    $('expand-group').onclick = () => {
-      if (detailsDialog.open) detailsDialog.close();
-      level = 2;
-      render();
-      document
-        .querySelector(`[data-id="${CSS.escape(n.members[0])}"]`)
-        ?.scrollIntoView({ block: 'center', inline: 'center' });
-    };
-    groupMemberButtons(n.members, openNode);
+  function setAncestry(id) {
+    ancestry = id && nodes.has(id) ? id : null;
+    focus = ancestry ? ancestors(ancestry) : null;
+    const url = new URL(location.href);
+    if (url.searchParams.get('ancestry') === ancestry) return;
+    if (ancestry) url.searchParams.set('ancestry', ancestry);
+    else url.searchParams.delete('ancestry');
+    history.replaceState(history.state, '', url);
+  }
+  function traceAncestry(id) {
+    // Remember the view the reader drilled down from so clearing returns to it.
+    if (!ancestry) beforeAncestry = { family, period: timeline.control?.snapshot().domain || period };
+    selected = id;
+    family = '';
+    period = null;
+    setAncestry(id);
+    // A lane isolated in the full view may not exist among the ancestors.
+    const url = new URL(location.href);
+    url.searchParams.delete('lane');
+    history.replaceState(history.state, '', url);
+    render();
+    timeline.control?.reveal?.(id);
+  }
+  function clearAncestry() {
+    const id = ancestry;
+    ({ family, period } = beforeAncestry || { family: '', period: null });
+    beforeAncestry = null;
+    setAncestry(null);
+    render();
+    if (id && scopeNodes().some((n) => n.id === id)) timeline.control?.reveal?.(id);
   }
   function groupMemberButtons(members, select) {
     members.forEach((id) => {
@@ -412,191 +416,47 @@
     if (!$('graph').classList.contains('graphiti-host')) render();
     else timeline.sync();
   });
-  function showConnection(e) {
-    if (e.originals.length === 1 && !e.context) {
-      showEdge(e.originals[0]);
-      return;
-    }
-    beginDetails();
-    $('details').innerHTML =
-      `<span class="badge">${e.context ? 'Origin context' : 'Grouped relationships'}</span><h2>${e.originals.length} recorded connection${e.originals.length === 1 ? '' : 's'}</h2><p>${e.context ? 'Intermediate ancestors are collapsed. This does not assert a direct split.' : 'This line combines these recorded relationships.'}</p><div id="connection-list"></div>`;
-    e.originals.forEach((original) => {
-      const b = document.createElement('button');
-      b.className = 'relationship';
-      b.textContent = original.context
-        ? 'Show collapsed ancestry path'
-        : `${original.name || original.type} · ${original.year || '?'}`;
-      b.onclick = () => {
-        if (original.context) {
-          $('details').innerHTML =
-            '<h2>Collapsed lineage path</h2>' +
-            original.path
-              .map((id) => {
-                const item = d.edges.find((e) => e.id === id);
-                return `<p>${esc(nodes.get(item.from_id).name)} → ${esc(nodes.get(item.to_id).name)} · ${esc(item.year)}</p>`;
-              })
-              .join('');
-        } else showEdge(original);
-      };
-      $('connection-list').append(b);
-    });
-  }
-  function openLineageEntry(n) {
-    if (n.family) {
-      family = n.family;
-      focus = null;
-      selected = null;
-      level = 2;
-      period = null;
-      layout = lastTimeline;
-      scopeIntroduction();
-      render();
-    } else if (n.aggregate) groupDetails(n);
-    else showNode(n.id);
-  }
   function render() {
-    const nextGraphKey = layout + ':' + level + ':' + family + ':' + (focus || '');
-    const graphScale = nextGraphKey === graphViewKey ? graphControl?.snapshot().scale || 1 : 1;
-    graphControl?.destroy();
-    graphControl = null;
-    window.CHURCHTREE_GRAPH = null;
-    graphViewKey = nextGraphKey;
-    document.body.classList.toggle('major-overview', layout === 'lineage' && level === 0);
-    document.body.classList.toggle('timeline-layout', layout !== 'lineage');
-    $('mobile-range-toggle').hidden = layout === 'lineage';
-    $('reset').hidden = false;
-    $('level').hidden = false;
+    document.body.classList.add('timeline-layout');
     $('branch').value = family;
-    $('layout').value = layout === 'lineage' ? 'lineage' : 'timeline';
     $('orientation-vertical').setAttribute('aria-pressed', String(layout === 'timeline'));
     $('orientation-horizontal').setAttribute('aria-pressed', String(layout === 'horizontal'));
-    $('period').hidden = layout !== 'timeline' || level === 0;
-    $('level').textContent = ['1 · Major branches', '2 · Historical groups', '3 · Denominations'][level];
-    $('zoom-out').disabled = level === 0;
-    $('zoom-in').disabled = level === 2;
-    $('clear-focus').hidden = !focus;
+    const clear = $('clear-focus');
+    clear.hidden = !ancestry;
+    if (ancestry) {
+      const body = nodes.get(ancestry);
+      clear.querySelector('span').textContent = `${label(body)} ancestry`;
+      clear.setAttribute('aria-label', `Clear ${fullName(body)} ancestry`);
+      clear.title = `Clear ${fullName(body)} ancestry and return to the full timeline`;
+    }
     timeline.reset();
-    if (layout === 'timeline' || layout === 'horizontal') {
-      timeline.render();
-      rememberRenderedSize();
-      graph.removeAttribute('aria-busy');
-      return;
-    }
-    timeline.sync();
-    $('scope-title').removeAttribute('aria-label');
-    $('scope-title').removeAttribute('title');
-    let scoped = [];
-    if (level === 0) {
-      $('scope-title').textContent = 'Major branches';
-      $('scope-note').textContent = 'Connections summarize recorded relationships. Spacing is not elapsed time.';
-    } else {
-      if (!family && !focus) family = 'Presbyterian';
-      $('branch').value = family;
-      scoped = scopeNodes();
-    }
-    const { entries, edges } = window.compactLineageScope({
-      data: d,
-      level,
-      families,
-      scoped,
-      ancestors,
-      groups: window.CHURCHTREE_GROUPS,
-    });
-    if (level) {
-      $('scope-title').textContent = (focus ? `${label(nodes.get(selected))} · ancestry` : family) + ' · lineage';
-      $('scope-note').textContent =
-        'Chronological order; spacing is not elapsed time. Dashed nodes are earlier origins.';
-      $('count').textContent = `${scoped.length} of ${scoped.length} records · ${entries.length} visible nodes`;
-    }
-    graphControl = window.renderCompactLineage({
-      container: graph,
-      entries,
-      edges,
-      overview: level === 0,
-      selected,
-      scale: graphScale,
-      presentation: { isActive, label },
-      onNode: openLineageEntry,
-      onConnection: showConnection,
-      onRetry: () => {
-        // A failed module import can remain cached until the document reloads.
-        history.replaceState(
-          { ...history.state, lineageRetry: { level, family, selected, focused: Boolean(focus), lastTimeline } },
-          '',
-        );
-        location.reload();
-      },
-      onLayout: ({ edges: shown }) => {
-        if (level === 0) $('count').textContent = `${entries.length} branches · ${shown.length} connections`;
-      },
-    });
-    window.CHURCHTREE_GRAPH = graphControl;
+    timeline.render();
     rememberRenderedSize();
+    graph.removeAttribute('aria-busy');
   }
-  $('zoom-in').onclick = () => {
-    if (timeline.control) {
-      timeline.control.step(1.7);
-      return;
-    }
-    if (level < 2) {
-      level++;
-      render();
-    }
-  };
-  $('zoom-out').onclick = () => {
-    if (timeline.control) {
-      timeline.control.step(1 / 1.7);
-      return;
-    }
-    if (level > 0) {
-      level--;
-      if (!level) {
-        focus = null;
-        family = '';
-      }
-      render();
-    }
-  };
+  $('zoom-in').onclick = () => timeline.control?.step(1.7);
+  $('zoom-out').onclick = () => timeline.control?.step(1 / 1.7);
   $('branch').onchange = () => {
     period = null;
-    const fromAll = !family && !focus;
     family = $('branch').value;
-    if (fromAll && family && layout === 'lineage') layout = lastTimeline;
-    focus = null;
     selected = null;
-    level = family ? 2 : 0;
+    beforeAncestry = null;
+    setAncestry(null);
     scopeIntroduction();
     render();
   };
   $('reset').onclick = () => {
-    graphViewKey = '';
+    period = null;
     if (timeline.control) {
-      period = null;
       timeline.control.reset();
       return;
     }
-    family = '';
-    level = 0;
-    focus = null;
-    selected = null;
-    $('search').value = '';
-    search();
-    scopeIntroduction();
-    render();
-  };
-  $('layout').onchange = () => {
-    layout = $('layout').value === 'lineage' ? 'lineage' : lastTimeline;
-    if (layout === 'timeline' || layout === 'horizontal') lastTimeline = layout;
-    if (layout === 'timeline' || layout === 'horizontal') level = 2;
-    period = null;
     render();
   };
   function changeOrientation(next) {
     if (layout === next) return;
     period = timeline.control?.snapshot().domain || period;
     layout = next;
-    lastTimeline = next;
-    level = 2;
     render();
   }
   $('orientation-vertical').onclick = () => changeOrientation('timeline');
@@ -621,9 +481,9 @@
     } else $('period-error').textContent = 'Enter whole years, with the start earlier than the end.';
   };
   $('clear-focus').onclick = () => {
-    focus = null;
-    family = nodes.get(selected)?.tradition_family || 'Presbyterian';
-    render();
+    const hadFocus = $('clear-focus') === document.activeElement;
+    clearAncestry();
+    if (hadFocus) graph.focus({ preventScroll: true });
   };
   const splitter = $('splitter');
   function resizeDetails(width) {
@@ -654,13 +514,11 @@
   splitter.setAttribute('aria-valuenow', Math.round($('details').getBoundingClientRect().width));
   splitter.setAttribute('aria-valuemin', '300');
   splitter.setAttribute('aria-valuemax', Math.round(innerWidth * 0.55));
-  if (history.state?.lineageRetry) {
-    const { lineageRetry, ...state } = history.state;
-    history.replaceState(state, '');
-    ({ level, family, selected, lastTimeline } = lineageRetry);
-    focus = lineageRetry.focused && nodes.has(selected) ? ancestors(selected) : null;
-    layout = 'lineage';
-  }
+  const sharedAncestry = new URL(location.href).searchParams.get('ancestry');
+  if (sharedAncestry && nodes.has(sharedAncestry)) {
+    selected = sharedAncestry;
+    setAncestry(sharedAncestry);
+  } else if (sharedAncestry) setAncestry(null);
   render();
   new ResizeObserver(() => {
     const size = graphSize();
@@ -688,4 +546,5 @@
     }, 100);
   }).observe(graph);
   await timeline.initialize();
+  if (ancestry) timeline.control?.reveal?.(ancestry);
 })();

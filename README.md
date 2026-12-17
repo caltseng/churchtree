@@ -29,7 +29,7 @@ For page-by-page entry points, country registration, and adding records, see the
 | Home | `/` | Draggable rabbit-trail cards with inline details and direct exploration links |
 | Prayer globe | `/prayer-globe/` | Spinning, zoomable globe of the 80 most populous countries and areas and their largest cities; sourced briefings in World overview or Christian prayer mode ([maintainer notes](docs/prayer-globe.md)) |
 | Word Made Fire | `/word-made-fire/` | Black-and-orange song catalog, combined Bible-reference/style filters, one shared audio player and Suno source links |
-| Church History | `/church-history/` | Connected branch overview, compact lineage, vertical and horizontal timelines, search, sourced profiles, ancestry and successor navigation |
+| Church History | `/church-history/` | Vertical and horizontal timelines, search, sourced profiles, ancestry drill-down and successor navigation |
 | Church in China | `/china-history/` | Sourced chronology, 635-2024; Era navigator, reading chapters, timelines, search and evidence details |
 | U.S. denominations | `/us-denominations/` | Adult affiliation estimates from Pew's 2023-24 Religious Landscape Study; two lenses and sourced detail |
 | The global church | `/global-church/` | Country chooser for the available sourced histories |
@@ -76,8 +76,10 @@ the transitions that finish. The suite also runs in `npm test` and the deploymen
 
 *Play the calendar at 4× speed to see when branches appear.*
 
-The history explorer opens on the vertical timeline. Choose Compact lineage for
-the connected major-branches overview, or toggle Vertical / Horizontal. Nearby
+The history explorer opens on the vertical timeline with all branches; toggle
+Vertical / Horizontal. **Trace ancestry** in a profile narrows the same timeline
+to that body and its recorded ancestors (`?ancestry=<id>`); its toolbar chip
+returns to the previous view. Nearby
 entries form named groups; splits and mergers use distinct lanes. Profiles open
 in a mobile reading sheet or a resizable desktop panel. The Catholic Church's
 1054 timeline marker is not a claim that its history began then.
@@ -169,10 +171,8 @@ with `tar`. The Prayer Globe uses that same pin, not a second archive.
 `node app/prayer-globe/build.cjs` separately generates the
 [globe page and API data](docs/prayer-globe.md#data-delivery); `npm run build`
 already runs it and assembles the preview.
-Cold dependency and browser setup may need network access. At runtime, Church
-History loads D3 from d3js.org only when Compact lineage is selected, for SVG
-interactions. Country timelines use Graphiti; the home page and readers do not
-need D3.
+Cold dependency and browser setup may need network access. No page loads D3 at runtime:
+Church History and country timelines use Graphiti.
 
 For the local check sequence using Chromium:
 
