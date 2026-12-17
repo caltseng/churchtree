@@ -7,7 +7,7 @@ const browserTest = require('../scripts/browser-test.cjs');
 const { quarantined } = require('../scripts/browser-quarantine.cjs');
 const { graphitiDirectory } = require('../scripts/build-graphiti.cjs');
 const { DEVOTIONAL } = require('./data.cjs');
-const { armTapTrace, traceTapFailure } = require('./tap-trace.cjs');
+const { armTapTrace, startNativeTapTrace, traceTapFailure } = require('./tap-trace.cjs');
 const { features } = require('./world-110m.json');
 
 const repo = path.resolve(__dirname, '../..');
@@ -316,10 +316,10 @@ async function keyboardAndList(browser, base) {
   await context.close();
 }
 
-async function mobile(browser, base, size) {
+async function mobile(browser, base, size, saveNativeTrace) {
   const errors = [];
   const context = await browser.newContext({ viewport: size, hasTouch: true, isMobile: true });
-  if (process.env.CHURCHTREE_TEST_QUARANTINE !== 'skip') await armTapTrace(context);
+  if (process.env.CHURCHTREE_TEST_QUARANTINE !== 'skip') await armTapTrace(context, saveNativeTrace ? size : undefined);
   const deepLink = base + '/prayer-globe/?mode=overview#tokyo';
   const portrait = size.height > size.width;
   const page = await open(context, portrait ? base + '/prayer-globe/' : deepLink, errors);
@@ -380,7 +380,7 @@ async function mobile(browser, base, size) {
   const id = 'prayer-globe-mobile-mode';
   const button = 'Christian prayer';
   await quarantined(id, () =>
-    traceTapFailure({ page, id, viewport: size, button, directory: traces, errors }, async (mark) => {
+    traceTapFailure({ page, id, viewport: size, button, directory: traces, errors, saveNativeTrace }, async (mark) => {
       await page.getByRole('button', { name: button }).tap();
       mark('tapped');
       await page.locator('body[data-mode="prayer"]').waitFor();
@@ -680,12 +680,20 @@ async function geometrySweep() {
 }
 
 browserTest(root, async ({ browser, base }) => {
+  let saveNativeTrace;
+  if (process.env.CHURCHTREE_TEST_QUARANTINE === 'report' && process.env.CHURCHTREE_TRACE_NATIVE_TAP === '1') {
+    try {
+      saveNativeTrace = await startNativeTapTrace(browser, traces);
+    } catch (error) {
+      console.error('Unable to start Prayer Globe native gesture trace:', error);
+    }
+  }
   const started = performance.now();
   await Promise.all([
     desktop(browser, base),
     keyboardAndList(browser, base),
-    mobile(browser, base, { width: 390, height: 844 }),
-    mobile(browser, base, { width: 844, height: 390 }),
+    mobile(browser, base, { width: 390, height: 844 }, saveNativeTrace),
+    mobile(browser, base, { width: 844, height: 390 }, saveNativeTrace),
     noScript(browser, base),
     itemLinks(browser, base),
     delayedMobileLinks(browser, base),
