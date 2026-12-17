@@ -567,6 +567,28 @@ filters.addEventListener('reset', () => {
   book.querySelector('[value=""]').checked = true;
   filterSongs();
 });
+const canonicalPage = document.querySelector('link[rel="canonical"]').href;
+const linkedSongId = new URLSearchParams(location.search).get('song');
+let linkedTrack = -1;
+async function shareSong({ songId, title }, feedback) {
+  const url = new URL(canonicalPage);
+  url.searchParams.set('song', songId);
+  feedback.textContent = '';
+  if (navigator.share) {
+    try {
+      await navigator.share({ title, url: url.href });
+      return;
+    } catch (error) {
+      if (error.name === 'AbortError') return;
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(url.href);
+    feedback.textContent = 'Link copied.';
+  } catch {
+    feedback.textContent = 'Could not copy the song link.';
+  }
+}
 for (const card of cards) {
   const { element } = card;
   const details = element.querySelector('.song-details');
@@ -633,13 +655,19 @@ for (const card of cards) {
   });
   const button = element.querySelector('[data-audio-url]');
   if (button) {
+    const index = tracks.indexOf(card);
+    if (button.dataset.songId === linkedSongId) linkedTrack = index;
+    const share = element.querySelector('.share-song');
+    const feedback = element.querySelector('.share-status');
+    share.hidden = false;
+    share.addEventListener('click', () => shareSong(button.dataset, feedback));
     button.hidden = false;
     button.addEventListener('click', () => {
-      const index = tracks.indexOf(card);
       if (index === current) togglePlayback();
       else startQueue(false, index);
     });
   }
 }
-if (tracks.length) selectTrack(Math.floor(Math.random() * tracks.length), false);
+if (linkedTrack >= 0) selectTrack(linkedTrack);
+else if (tracks.length) selectTrack(Math.floor(Math.random() * tracks.length), false);
 filterSongs();

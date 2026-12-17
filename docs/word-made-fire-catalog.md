@@ -66,6 +66,11 @@ element; it needs no CORS change, proxy, backend or credentials. Only public
 playback copies belong in the bucket; keep masters and all audio outside Git.
 Do not expand cloud permissions.
 
+Each recording's Share control uses the canonical `/word-made-fire/?song=UUID`
+URL, so links survive title changes and catalog reordering. Linked songs try to
+play on arrival; if autoplay is blocked, the player keeps the song selected for
+one-tap playback. Removed UUIDs open the usual paused landing view.
+
 The `playback.json` `sourceReceipt` pins the byte-exact original export receipt in
 `app/word-made-fire/source-export-20261201.receipt`, which the builder verifies
 offline. The build never fetches remote manifests or live Suno images.

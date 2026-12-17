@@ -33,6 +33,94 @@ const playing = (page) =>
     return !audio.paused && audio.currentTime > 0.1;
   });
 
+async function sharing(browser, base) {
+  const landing = base + '/word-made-fire/';
+  const song = data.songs[0];
+  const expected = `https://main-branch.com/word-made-fire/?song=${song.id}`;
+  await Promise.all(
+    [false, true].map(async (phone) => {
+      const context = await browser.newContext({
+        viewport: phone ? { width: 390, height: 844 } : { width: 1440, height: 900 },
+        hasTouch: phone,
+        reducedMotion: 'reduce',
+      });
+      try {
+        const page = await context.newPage();
+        const errors = [];
+        page.on('pageerror', (error) => errors.push(error.message));
+        await page.addInitScript((phone) => {
+          Math.random = () => 0.5;
+          Object.defineProperty(navigator, 'share', {
+            value: phone ? (payload) => Promise.resolve((window.shared = payload)) : undefined,
+          });
+          Object.defineProperty(navigator, 'clipboard', {
+            value: { writeText: (url) => Promise.resolve((window.copied = url)) },
+          });
+          if (phone) {
+            const play = HTMLMediaElement.prototype.play;
+            HTMLMediaElement.prototype.play = function () {
+              if (!navigator.userActivation.hasBeenActive)
+                return Promise.reject(new DOMException('Autoplay blocked for this test', 'NotAllowedError'));
+              return play.call(this);
+            };
+          }
+        }, phone);
+        await page.route('https://storage.googleapis.com/**', (route) =>
+          route.fulfill({ contentType: 'audio/wav', body: fixture }),
+        );
+        await page.goto(landing + '?song=retired#listen');
+        const audio = page.locator('audio');
+        assert.equal(await audio.getAttribute('src'), audioUrl(data.songs[Math.floor(0.5 * data.songs.length)]));
+        assert(await audio.evaluate((element) => element.paused && element.currentTime === 0));
+        assert.deepEqual(
+          await page.locator('.share-song').evaluateAll(
+            (buttons, size) =>
+              buttons.map((button) => {
+                const { top, bottom } = getComputedStyle(button, '::after');
+                const hitHeight = button.offsetHeight - (parseFloat(top) || 0) - (parseFloat(bottom) || 0);
+                return [
+                  button.getAttribute('aria-label'),
+                  button.checkVisibility() && button.offsetWidth >= size && hitHeight >= size,
+                ];
+              }),
+            phone ? 44 : 32,
+          ),
+          data.songs.map(({ title }) => [`Share: ${title}`, true]),
+        );
+        const share = page
+          .locator('.song-card')
+          .first()
+          .getByRole('button', { name: `Share: ${song.title}`, exact: true });
+        let url;
+        if (phone) {
+          await share.tap();
+          const payload = await page.evaluate(() => window.shared);
+          assert.deepEqual(payload, { title: song.title, url: expected });
+          url = payload.url;
+        } else {
+          await share.press('Enter');
+          await page.getByText('Link copied.', { exact: true }).waitFor({ state: 'visible' });
+          url = await page.evaluate(() => window.copied);
+          assert.equal(url, expected);
+        }
+        await page.goto(landing + new URL(url).search);
+        assert.equal(await audio.getAttribute('src'), audioUrl(song));
+        assert.equal(await page.locator('.open-player[aria-current="true"]').getAttribute('data-song-id'), song.id);
+        assert.equal(await page.locator('#player-title').textContent(), song.title);
+        if (phone) {
+          await page.getByText('Playback blocked. Retry to play.', { exact: true }).waitFor({ state: 'visible' });
+          assert(await audio.evaluate((element) => element.paused));
+          await page.locator('#player-retry').tap();
+        }
+        await playing(page);
+        assert.deepEqual(errors, []);
+      } finally {
+        await context.close();
+      }
+    }),
+  );
+}
+
 async function freshStarts(browser, base, realMedia = false) {
   const cases = [
     ['mouse', '#player-play'],
@@ -372,12 +460,21 @@ module.exports = async function testFire() {
 };
 module.exports.motion = () =>
   browserTest(root, ({ browser, base }) => visibility(browser, base + '/word-made-fire/', fixture), options);
+module.exports.sharing = () =>
+  browserTest(root, ({ browser, base }) => sharing(browser, base), {
+    ...options,
+    args: [...options.args, '--autoplay-policy=no-user-gesture-required'],
+  });
 module.exports.realMedia = () =>
   browserTest(root, ({ browser, base }) => freshStarts(browser, process.env.FIRE_PUBLIC_BASE || base, true), options);
-const modes = { '--motion': module.exports.motion, '--real-media': module.exports.realMedia };
+const modes = {
+  '--motion': module.exports.motion,
+  '--sharing': module.exports.sharing,
+  '--real-media': module.exports.realMedia,
+};
 if (require.main === module) {
   const run = process.argv[2] ? modes[process.argv[2]] : module.exports;
-  if (!run) throw new Error('Usage: node app/word-made-fire/test-browser.cjs [--motion|--real-media]');
+  if (!run) throw new Error('Usage: node app/word-made-fire/test-browser.cjs [--motion|--sharing|--real-media]');
   run().catch((error) => {
     console.error(error);
     process.exitCode = 1;
