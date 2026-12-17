@@ -74,8 +74,13 @@ export function renderAffiliationPie({ container, data, state, view, onNavigate 
   const capture = { capture: true, signal: events.signal };
 
   function leaveDetail() {
-    // The parent pie is already mounted, so its focused control can stay in place.
-    onNavigate(currentLevel(), !container.contains(container.ownerDocument.activeElement));
+    const focused = container.ownerDocument.activeElement;
+    const retainFocus = container.contains(focused);
+    onNavigate(currentLevel(), !retainFocus);
+    // The summary can shrink above the still-mounted pie and move the focused control offscreen.
+    if (retainFocus && focused.matches(':focus-visible')) {
+      focused.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+    }
   }
 
   // Graphiti owns panel drills; the host URL owns leaf details, including deep links and browser history.

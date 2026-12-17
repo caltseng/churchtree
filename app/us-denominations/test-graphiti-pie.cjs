@@ -299,6 +299,27 @@ async function assertContinuousDrill(browser, base) {
     await page.goBack();
     await page.goBack();
     await pie.locator('.gp-slice.is-selected[data-gp-id="sbc"]').waitFor();
+    await page.locator('#methodology details').evaluateAll((disclosures) => {
+      for (const disclosure of disclosures) disclosure.open = true;
+    });
+    const scrolled = await parent.evaluate((button) => {
+      button.focus({ preventScroll: true });
+      window.scrollBy({ top: button.getBoundingClientRect().top - 8, behavior: 'instant' });
+      return { top: button.getBoundingClientRect().top, focused: button === document.activeElement };
+    });
+    assert(
+      scrolled.focused && scrolled.top >= 0 && scrolled.top < 12,
+      `The focused center control starts just inside the ${width}px viewport: ${JSON.stringify(scrolled)}`,
+    );
+    await page.keyboard.press('Escape');
+    assert.equal(new URL(page.url()).searchParams.get('group'), 'baptist');
+    assert(
+      await parent.evaluate((button) => {
+        const { top, bottom } = button.getBoundingClientRect();
+        return button === document.activeElement && top > -1 && bottom <= innerHeight;
+      }),
+      'Dismissing the leaf keeps the same control visible after the content above it shrinks',
+    );
     await page.close();
   }
 }
