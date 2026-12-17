@@ -3,7 +3,7 @@ const assert = require('node:assert/strict'),
   path = require('node:path');
 const browserTest = require('../scripts/browser-test.cjs');
 const { graphitiAsset } = browserTest;
-const { resizeGraph, openCatalogue, timelineNode } = require('../scripts/browser-state.cjs');
+const { resizeGraph, openCatalogue, timelineNode, settleLayout } = require('../scripts/browser-state.cjs');
 const { createHash } = require('node:crypto');
 const { countryHistories } = require('../../site.config.json');
 const repo = path.resolve(__dirname, '../..');
@@ -19,6 +19,39 @@ async function resizeTimeline(page, viewport) {
   assert(
     await plot.evaluate((el) => el.getBoundingClientRect().right <= innerWidth),
     'Resized Graphiti plot fits the viewport',
+  );
+}
+
+// Graphiti repaints the label layer a frame or more after an orientation change, once its
+// ResizeObserver re-measures the viewport. Wait until labels stop being replaced so checks
+// read settled, attached labels rather than nodes detached mid-repaint.
+async function settleLabels(page) {
+  await page.evaluate(
+    () =>
+      new Promise((resolve, reject) => {
+        const graph = document.getElementById('graph');
+        const holdsLabels = (node) =>
+          node.nodeType === 1 && (node.matches('.gt-labels, .gt-label') || node.querySelector('.gt-labels, .gt-label'));
+        const touchesLabels = (record) =>
+          record.target.closest?.('.gt-labels') || [...record.addedNodes, ...record.removedNodes].some(holdsLabels);
+        let frames = 0,
+          since = performance.now();
+        const observer = new MutationObserver((records) => {
+          if (!records.some(touchesLabels)) return;
+          frames = 0;
+          since = performance.now();
+        });
+        observer.observe(graph, { childList: true, subtree: true });
+        const deadline = performance.now() + 10000;
+        const tick = () => {
+          const settled = ++frames >= 3 && performance.now() - since >= 200;
+          if (!settled && performance.now() <= deadline) return requestAnimationFrame(tick);
+          observer.disconnect();
+          if (settled) resolve();
+          else reject(new Error('Timeline labels kept repainting'));
+        };
+        requestAnimationFrame(tick);
+      }),
   );
 }
 
@@ -145,6 +178,7 @@ browserTest(root, async ({ browser, base }) => {
         page.on('pageerror', (error) => errors.push(error.message));
         if (viewport.width === 390) {
           await page.goto(base + '/');
+          await settleLayout(page);
           await page.locator('.toy[data-id="global-church"] .toy-trigger').focus();
           await page.locator('.toy[data-id="global-church"] .toy-action').focus();
           await page.keyboard.press('Enter');
@@ -207,16 +241,19 @@ browserTest(root, async ({ browser, base }) => {
           await page.locator('#' + orientation).click();
           await page.locator(`#graph .graphiti-timeline[data-orientation="${orientation}"]`).waitFor();
           assert.equal(await page.locator('#visible-range').innerText(), period);
+          await settleLabels(page);
           for (const selector of ['.gt-lane-title', '.gt-label']) {
-            // Wait for the new orientation's labels before checking them.
-            await page.locator(`#graph .gt-labels ${selector}`).first().waitFor({ state: 'attached' });
+            // Query and read in one task so a repaint cannot detach the labels being checked.
+            const modes = await page.evaluate(
+              (selector) =>
+                [...document.querySelectorAll(`#graph .gt-labels ${selector}`)].map(
+                  (label) => getComputedStyle(label).writingMode,
+                ),
+              selector,
+            );
             assert(
-              await page.locator(`#graph .gt-labels ${selector}`).evaluateAll((labels) => {
-                return (
-                  labels.length > 0 && labels.every((label) => getComputedStyle(label).writingMode === 'horizontal-tb')
-                );
-              }),
-              `${country.id} ${viewport.width}x${viewport.height} ${orientation}: text reads left to right (${selector})`,
+              modes.length > 0 && modes.every((mode) => mode === 'horizontal-tb'),
+              `${country.id} ${viewport.width}x${viewport.height} ${orientation}: text reads left to right (${selector}) ${JSON.stringify([...new Set(modes)])}`,
             );
           }
           if (orientation === 'horizontal') {

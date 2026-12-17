@@ -4,6 +4,24 @@ async function frame(page) {
   await page.evaluate(() => new Promise(requestAnimationFrame));
 }
 
+// Wait until fonts and CSS transitions are idle, e.g. before driving home-page cards whose
+// font and resize callbacks re-run the card layout (closing any open card).
+const settleLayout = (page) =>
+  page.waitForFunction(
+    (state) => {
+      const busy =
+        document.fonts.status === 'loading' ||
+        document
+          .getAnimations()
+          .some((animation) => animation instanceof CSSTransition && animation.playState !== 'finished');
+      // Check consecutive frames so font and resize callbacks can schedule a replacement layout.
+      state.idleFrames = busy ? 0 : state.idleFrames + 1;
+      return state.idleFrames >= 3;
+    },
+    { idleFrames: 0 },
+    { timeout: 5000 },
+  );
+
 async function timelineIdle(page) {
   await page.locator('#graph .gt-viewport').waitFor();
   await frame(page);
@@ -71,4 +89,13 @@ async function assertCalendarToolbar(page) {
   }
 }
 
-module.exports = { frame, timelineIdle, resizeGraph, timelineNode, openCatalogue, domainSpan, assertCalendarToolbar };
+module.exports = {
+  frame,
+  settleLayout,
+  timelineIdle,
+  resizeGraph,
+  timelineNode,
+  openCatalogue,
+  domainSpan,
+  assertCalendarToolbar,
+};

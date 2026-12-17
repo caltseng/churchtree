@@ -67,11 +67,10 @@
     };
   }
 
-  function reviewState(reviewedOn, today, dueDays = REVIEW_DUE_DAYS) {
+  function briefingFreshness({ researchedOn, reviewedOn, christianResearch }, today) {
+    const updatedOn = [researchedOn, reviewedOn, christianResearch?.researchedOn].filter(Boolean).sort().pop();
     const age = daysBetween(reviewedOn, today);
-    if (age === null) return { state: 'unknown', label: 'Review date unknown' };
-    if (age > dueDays) return { state: 'due', label: `Last reviewed ${formatDate(reviewedOn)} · review due` };
-    return { state: 'current', label: 'Last reviewed ' + formatDate(reviewedOn) };
+    return { updatedOn, reviewDue: age !== null && age > REVIEW_DUE_DAYS };
   }
 
   function round(value) {
@@ -152,7 +151,7 @@
     todayISO,
     daysBetween,
     freshness,
-    reviewState,
+    briefingFreshness,
     formatPeople,
     formatMeasure,
     measureLabel,
