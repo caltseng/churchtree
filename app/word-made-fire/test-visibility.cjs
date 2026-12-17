@@ -132,10 +132,27 @@ module.exports = async function visibility(browser, url, audioBytes) {
         [...document.images].every((image) => !image.getAttribute('src') || (image.complete && image.naturalWidth > 0)),
       );
       if (mode === 'reduced') {
+        // Covers load when their card scrolls into view, so wait for every on-screen cover first.
+        await page.waitForFunction(() =>
+          [...document.querySelectorAll('img.song-artwork')].every((image) => {
+            const box = image.getBoundingClientRect();
+            const onScreen = box.bottom > 0 && box.top < innerHeight;
+            return !onScreen || (image.getAttribute('src') && image.complete && image.naturalWidth > 0);
+          }),
+        );
+        assert(
+          await page.evaluate(() =>
+            [...document.querySelectorAll('img.song-artwork[src]')].every((image) => {
+              const box = image.getBoundingClientRect();
+              return box.bottom > 0 && box.top < innerHeight;
+            }),
+          ),
+          'Only on-screen song covers load before scrolling',
+        );
         const bytes = await Promise.all(images.map(async (response) => (await response.body()).length));
-        // The compact header leaves two rows of song art on the first screen, so the budget covers the header
-        // scene plus those visible covers.
-        assert(bytes.reduce((sum, size) => sum + size, 0) <= 180000, 'Fire images before scrolling stay within 180 KB');
+        // The compact header leaves two rows of song art on the first screen. The budget covers the header
+        // scene, those covers and the player's now-playing art, which shows a random song (up to 30 KB).
+        assert(bytes.reduce((sum, size) => sum + size, 0) <= 200000, 'Fire images before scrolling stay within 200 KB');
         assert.equal(await page.locator('[data-fire-scene] canvas:visible').count(), 0);
       }
       if (mode === 'no-webgl')
