@@ -261,9 +261,14 @@ items.forEach((item, index) => {
   top.addEventListener('pointercancel', endDrag);
   top.addEventListener('lostpointercapture', endDrag);
 });
-function layoutCards(mode, shuffle = false) {
-  closeCard();
-  dismissed = null;
+function layoutCards(mode, { shuffle = false, keepOpen = false } = {}) {
+  // A refresh keeps only a card the user is still on; one awaiting its hover/focus close closes as before.
+  const open =
+    keepOpen && expanded && (expanded.contains(document.activeElement) || expanded.matches(':hover')) ? expanded : null;
+  if (!open) {
+    closeCard();
+    dismissed = null;
+  }
   const width = board.clientWidth,
     height = board.clientHeight,
     mobile = width < 530;
@@ -319,10 +324,16 @@ function layoutCards(mode, shuffle = false) {
     const insetY = Math.max(17, (ch * Math.cos(radians) + cw * Math.sin(radians) - ch) / 2 + 2);
     setPosition(card, clamp(x, insetX, width - cw - insetX), clamp(y, insetY, height - ch - insetY), rot);
   });
+  if (open) {
+    // Re-place the open card for the new layout without closing it: closing would make its details inert
+    // while focus stays on the trigger, so a keyboard user could not reach them until focus moved away.
+    expanded = null;
+    openCard(open);
+  }
 }
 document.querySelector('#shuffle').addEventListener('click', () => {
   layout = 'scattered';
-  layoutCards(layout, true);
+  layoutCards(layout, { shuffle: true });
   announce('Cards mixed up. Hover, tap, or focus any card to explore.');
 });
 document.querySelector('#tidy').addEventListener('click', () => {
@@ -356,7 +367,7 @@ function refreshLayout() {
   if (layoutFrame !== null) return;
   layoutFrame = requestAnimationFrame(() => {
     layoutFrame = null;
-    layoutCards(layout);
+    layoutCards(layout, { keepOpen: true });
   });
 }
 new ResizeObserver(refreshLayout).observe(board);
