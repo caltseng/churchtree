@@ -75,6 +75,25 @@ for (const country of countryHistories) {
     );
     assert(!('held' in data));
     assert(data.citations.every((citation) => !('research' in citation)));
+    assert.deepEqual(
+      Array.from(data.reading.chapters)
+        .flatMap((chapter) => [...chapter.events])
+        .sort(),
+      canonical.events.map(({ id }) => id).sort(),
+    );
+    if (!country.readingChapters) {
+      for (const chapter of data.reading.chapters) {
+        const starts = Array.from(
+          chapter.events,
+          (id) => dates.bounds(canonical.events.find((event) => event.id === id).date)?.start,
+        );
+        assert(
+          starts.every(
+            (start) => (start === undefined ? 'undated' : `years-${Math.floor(start / 100) * 100}`) === chapter.id,
+          ),
+        );
+      }
+    }
     const html = fs.readFileSync(path.join(root, country.path, 'index.html'), 'utf8');
     for (const event of data.events) {
       assert(!('research' in event));
@@ -181,6 +200,6 @@ test('China reading groups preserve exactly the canonical roster; observations s
   assert.match(html, /Cumulative baptisms, not living membership/);
   for (const country of ['cambodia', 'thailand']) {
     const other = fs.readFileSync(path.join(root, country + '-history/index.html'), 'utf8');
-    assert(!other.includes('id="reading-panel"'));
+    assert(!other.includes('id="size-evidence"'));
   }
 });

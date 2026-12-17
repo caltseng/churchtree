@@ -26,10 +26,13 @@
   });
   const byId = new Map(nodes.map((n) => [n.id, n]));
   const originals = new Map([...$('record-list').children].map((el) => [el.id, el]));
-  const chapters = data.reading?.chapters;
-  let chapter = chapters?.[0];
+  const { chapters } = data.reading;
+  let chapter = chapters[0];
+  const views = [...$('history-views').querySelectorAll('[data-history-view]')];
   const dialog = $('record-dialog'),
-    graph = $('graph');
+    graph = $('graph'),
+    sidebar = $('selection');
+  let filters;
   let control = null,
     orientation = 'vertical',
     mode = 'timeline',
@@ -39,48 +42,49 @@
   let renderedQuery = '';
   function readQuery() {
     const query = new URLSearchParams(location.search);
-    $('search').value = query.get('q') || '';
-    $('lane').value = data.lanes.some((l) => l.id === query.get('lane')) ? query.get('lane') : '';
-    $('year-from').value = query.get('from') || '';
-    $('year-to').value = query.get('to') || '';
+    const lane = query.get('lane');
+    filters = {
+      q: query.get('q') || '',
+      lane: data.lanes.some((l) => l.id === lane) ? lane : '',
+      from: query.get('from') || '',
+      to: query.get('to') || '',
+    };
+    $('search').value = filters.q;
+    $('lane').value = filters.lane;
+    $('year-from').value = filters.from;
+    $('year-to').value = filters.to;
     orientation = query.get('orientation') === 'horizontal' ? 'horizontal' : 'vertical';
     const view = query.get('view');
-    const timelineBookmark = ['orientation', 'from', 'to', 'q', 'lane'].some((key) => query.has(key));
     mode =
-      view === 'text' || (!view && location.hash === '#record-list')
-        ? 'text'
-        : chapters && (view === 'era' || (!view && !timelineBookmark))
-          ? 'era'
-          : 'timeline';
-    if (chapters) {
-      chapter =
-        chapters.find((c) => c.events.includes(location.hash.slice(1))) ||
-        chapters.find((c) => c.id === query.get('era')) ||
-        chapters[0];
-      selected = byId.has(location.hash.slice(1)) ? location.hash.slice(1) : null;
-    }
+      view === 'text' || (!view && location.hash === '#record-list') ? 'text' : view === 'era' ? 'era' : 'timeline';
+    chapter =
+      chapters.find((c) => c.events.includes(location.hash.slice(1))) ||
+      chapters.find((c) => c.id === query.get('era')) ||
+      chapters[0];
+    selected = byId.has(location.hash.slice(1)) ? location.hash.slice(1) : null;
   }
   function updateQuery() {
     const url = new URL(location.href);
     if (mode !== 'text' && url.hash === '#record-list') url.hash = '';
     for (const [key, value] of Object.entries({
-      q: $('search').value.trim(),
-      lane: $('lane').value,
-      from: $('year-from').value,
-      to: $('year-to').value,
+      ...filters,
       orientation: orientation === 'horizontal' ? orientation : '',
-      view: chapters ? mode : mode === 'text' ? mode : '',
-      era: chapters ? chapter.id : '',
+      view: mode,
+      era: mode === 'era' || chapter !== chapters[0] ? chapter.id : '',
     })) {
       if (value) url.searchParams.set(key, value);
       else url.searchParams.delete(key);
     }
-    history.replaceState(null, '', url);
+    history.replaceState(history.state, '', url);
     renderedQuery = location.search;
   }
-  function period() {
-    const a = $('year-from').value,
-      b = $('year-to').value;
+  function pushQuery(url) {
+    range = control?.snapshot().domain || range;
+    const state = { countryRange: range };
+    history.replaceState(state, '');
+    history.pushState(state, '', url);
+  }
+  function period({ from: a, to: b } = filters) {
     if (!a && !b) return null;
     const from = a ? Number(a) : 100,
       to = b ? Number(b) : 2100;
@@ -89,8 +93,8 @@
     return [from, to + 1];
   }
   function filtered() {
-    const q = normalize($('search').value),
-      lane = $('lane').value,
+    const q = normalize(filters.q),
+      { lane } = filters,
       limits = period();
     return nodes.filter(
       (n) =>
@@ -99,15 +103,29 @@
         (!limits || !Number.isFinite(n.start_year) || (n.interval_end > limits[0] && n.start_year < limits[1])),
     );
   }
+  function applyFilters(next, nextMode = mode) {
+    try {
+      period(next);
+    } catch (error) {
+      $('period-error').textContent = error.message;
+      return false;
+    }
+    filters = next;
+    mode = nextMode;
+    range = null;
+    history.replaceState(null, '');
+    return draw();
+  }
   function showContent(content, heading, focus = true) {
     const target =
       mode === 'era'
         ? $('reading-selection')
         : matchMedia('(max-width:1099px)').matches
           ? $('dialog-content')
-          : $('selection');
+          : sidebar;
     target.replaceChildren(content);
     target.hidden = false;
+    if (mode === 'era') $('reading-detail').hidden = false;
     if (target === $('dialog-content')) {
       if (!dialog.open) dialog.showModal();
       $('back-to-timeline').focus();
@@ -134,7 +152,7 @@
     if (push && location.hash !== '#' + id) {
       const url = new URL(location.href);
       url.hash = id;
-      history.pushState(null, '', url);
+      pushQuery(url);
     }
     const article = originals.get(id).cloneNode(true);
     article.removeAttribute('id');
@@ -179,45 +197,29 @@
     graph.replaceChildren();
     const ids = new Set(visible.map((n) => n.id));
     for (const [id, article] of originals) article.hidden = !ids.has(id);
-    const gaps = visible.filter((n) => n.review === 'gap').length;
-    $('count').textContent = `${visible.length} records${gaps ? `, including ${gaps} unplaced research gaps` : ''}.`;
+    document.body.dataset.view = mode;
     $('timeline-panel').hidden = mode !== 'timeline';
-    if (chapters) {
-      $('reading-panel').hidden = mode !== 'era';
-      if (mode === 'era' && dialog.open) dialog.close();
-      if (mode === 'era') $('selection').hidden = true;
-      $('reading-lane').value = $('lane').value;
-      for (const [id, value] of [
-        ['era-view', 'era'],
-        ['proportional-view', 'timeline'],
-        ['sourced-view', 'text'],
-      ])
-        $(id).setAttribute('aria-pressed', mode === value);
-      if (mode === 'era') drawReading(visible);
-    }
+    $('reading-panel').hidden = mode !== 'era';
+    if (mode === 'era' && dialog.open) dialog.close();
+    if (mode !== 'timeline') sidebar.hidden = true;
+    for (const button of views) button.setAttribute('aria-pressed', button.dataset.historyView === mode);
+    if (mode === 'era') drawReading(visible);
     $('record-list').hidden = mode !== 'text';
-    $('orientation-views').hidden = mode !== 'timeline';
-    if (!chapters)
-      for (const [id, value] of [
-        ['timeline-view', 'timeline'],
-        ['text-view', 'text'],
-      ])
-        $(id).setAttribute('aria-pressed', mode === value);
-    $('vertical').setAttribute('aria-pressed', orientation === 'vertical');
-    $('horizontal').setAttribute('aria-pressed', orientation === 'horizontal');
+    $('text-empty').hidden = mode !== 'text' || visible.length > 0;
+    $('orientation').hidden = mode !== 'timeline';
+    $('orientation').setAttribute('aria-pressed', orientation === 'horizontal');
+    $('load-status').textContent = '';
     if (mode === 'timeline') {
       if (!renderer) graph.textContent = 'Loading timeline…';
       else {
         try {
           if (renderer.error) throw renderer.error;
+          graph.classList.add('graphiti-host');
           control = renderer.renderGraphiti({
             container: graph,
             entries: visible,
             period: range || period(),
-            onNode: (id) => select(id),
-            onRange: (domain) => {
-              $('visible-range').textContent = `${Math.floor(domain[0])}-${Math.ceil(domain[1])} CE`;
-            },
+            onNode: (id) => select(id, true, document.activeElement, false),
             name: graph.getAttribute('aria-label'),
             orientation,
             lanes: data.lanes.map(({ id, label }) => ({ id, title: label })),
@@ -225,8 +227,9 @@
             placementOf: ({ date }) => renderer.placementOf(date),
             label: (n) => n.title,
           });
-          graph.classList.add('graphiti-host');
+          graph.querySelector('.gt-viewport')?.setAttribute('aria-keyshortcuts', 'Shift+F2');
         } catch (error) {
+          graph.classList.remove('graphiti-host');
           window.showGraphitiError(
             graph,
             'The timeline could not load or render. The complete sourced text remains in Text view.',
@@ -235,19 +238,15 @@
         }
       }
     }
-    $('load-status').textContent =
-      mode === 'era'
-        ? 'Editorial chapters / sourced episodes / no institutional bridges inferred across gaps.'
-        : 'Source-linked records / no institutional bridges are inferred across gaps.';
     updateQuery();
     return true;
   }
   function drawReading(visible) {
     const index = chapters.indexOf(chapter),
       ids = new Set(visible.map((n) => n.id));
-    $('chapter-position').textContent = `Reading chapter ${index + 1} of ${chapters.length} / ${chapter.dates}`;
     $('chapter-title').textContent = chapter.title;
-    $('chapter-summary').textContent = chapter.summary;
+    $('chapter-summary').textContent = chapter.summary || '';
+    $('chapter-summary').hidden = !chapter.summary;
     $('previous-chapter').disabled = index === 0;
     $('next-chapter').disabled = index === chapters.length - 1;
     $('chapters')
@@ -257,9 +256,7 @@
         else link.removeAttribute('aria-current');
       });
     const events = chapter.events.map((id) => byId.get(id)).filter((n) => ids.has(n.id));
-    $('episode-count').textContent = events.length
-      ? `${events.length} episodes, including any unplaced gaps.`
-      : 'No episodes match in this chapter. Change the display lane, search or date filters.';
+    $('episode-empty').hidden = events.length > 0;
     $('episodes').replaceChildren(
       ...events.map((n) => {
         const button = document.createElement('button'),
@@ -275,19 +272,17 @@
       }),
     );
     $('size-evidence')
-      .querySelectorAll('[data-size-chapter]')
+      ?.querySelectorAll('[data-size-chapter]')
       .forEach((section) => (section.hidden = section.dataset.sizeChapter !== chapter.id));
     const id =
-      selected && chapter.events.includes(selected)
+      selected && chapter.events.includes(selected) && (ids.has(selected) || location.hash === `#${selected}`)
         ? selected
         : events.find((n) => n.id === chapter.feature)?.id || events[0]?.id;
     if (id) select(id, false, null, false);
     else {
       selected = null;
-      const message = document.createElement('p');
-      message.textContent =
-        'No episode selected. Choose another chapter or change filters. Size evidence remains separately scoped.';
-      $('reading-selection').replaceChildren(message);
+      $('reading-selection').replaceChildren();
+      $('reading-detail').hidden = true;
     }
   }
   function changeChapter(next) {
@@ -296,7 +291,7 @@
     const url = new URL(location.href);
     url.searchParams.set('era', chapter.id);
     url.hash = '';
-    history.pushState(null, '', url);
+    pushQuery(url);
     draw();
     $('chapter-title').focus();
     revealChapter();
@@ -305,48 +300,34 @@
     const current = $('chapters').querySelector('[aria-current]');
     if (current) $('chapters').scrollLeft = current.offsetLeft - $('chapters').offsetLeft;
   }
-  if (chapters) {
-    $('reading-views').hidden = false;
-    for (const [id, next] of [
-      ['era-view', 'era'],
-      ['proportional-view', 'timeline'],
-      ['sourced-view', 'text'],
-    ])
-      $(id).onclick = () => {
-        range = control?.snapshot().domain || range;
-        mode = next;
-        const url = new URL(location.href);
-        url.searchParams.set('view', mode);
-        history.pushState(null, '', url);
-        draw();
-        if (selected && location.hash) select(selected, false);
-        else (mode === 'era' ? $('chapter-title') : mode === 'text' ? $('record-list') : graph).focus();
-      };
-    $('chapters')
-      .querySelectorAll('a')
-      .forEach(
-        (link) =>
-          (link.onclick = (event) => {
-            event.preventDefault();
-            changeChapter(chapters.find((c) => c.id === link.dataset.chapter));
-          }),
-      );
-    $('previous-chapter').onclick = () => changeChapter(chapters[chapters.indexOf(chapter) - 1]);
-    $('next-chapter').onclick = () => changeChapter(chapters[chapters.indexOf(chapter) + 1]);
-    $('reading-lane').onchange = () => {
-      $('lane').value = $('reading-lane').value;
-      selected = null;
+  $('history-views').hidden = false;
+  for (const button of views)
+    button.onclick = () => {
+      const next = button.dataset.historyView;
+      if (mode === next || !document.body.dataset.view) return;
+      mode = next;
       const url = new URL(location.href);
-      url.hash = '';
-      url.searchParams.set('lane', $('lane').value);
-      history.pushState(null, '', url);
+      url.searchParams.set('view', mode);
+      pushQuery(url);
       draw();
+      if (selected && location.hash) select(selected, false);
+      else if (mode === 'era') {
+        $('chapter-title').focus();
+        revealChapter();
+      } else if (mode === 'text') $('record-list').focus();
+      else (graph.querySelector('.gt-viewport') || graph).focus({ preventScroll: true });
     };
-    $('back-to-episodes').onclick = () => {
-      const button = [...$('episodes').querySelectorAll('button')].find((b) => b.dataset.event === selected);
-      (button || $('chapter-title')).focus();
+  for (const link of $('chapters').querySelectorAll('a'))
+    link.onclick = (event) => {
+      event.preventDefault();
+      changeChapter(chapters.find((c) => c.id === link.dataset.chapter));
     };
-  }
+  $('previous-chapter').onclick = () => changeChapter(chapters[chapters.indexOf(chapter) - 1]);
+  $('next-chapter').onclick = () => changeChapter(chapters[chapters.indexOf(chapter) + 1]);
+  $('back-to-episodes').onclick = () => {
+    const button = [...$('episodes').querySelectorAll('button')].find((b) => b.dataset.event === selected);
+    (button || $('chapter-title')).focus();
+  };
   const panels = [
     ['search-toggle', 'search-panel'],
     ['filters-toggle', 'filters-panel'],
@@ -359,7 +340,7 @@
         $(otherPanel).hidden = other !== button || !open;
         $(other).setAttribute('aria-expanded', other === button && open);
       }
-      if (open) ($(panel).querySelector('input,select') || $(panel).querySelector('h2')).focus();
+      if (open) ($(panel).querySelector('input,select') || $(panel).querySelector('h2')).focus({ preventScroll: true });
     };
     $(panel).addEventListener('keydown', (event) => {
       if (event.key === 'Escape') {
@@ -371,67 +352,68 @@
   }
   $('search-panel').onsubmit = (event) => {
     event.preventDefault();
-    mode = 'text';
-    range = null;
-    draw();
-    $('record-list').focus({ preventScroll: true });
+    if (applyFilters({ ...filters, q: $('search').value.trim() }, 'text')) {
+      $('search-panel').hidden = true;
+      $('search-toggle').setAttribute('aria-expanded', 'false');
+      $('record-list').focus({ preventScroll: true });
+    }
   };
   $('filters-panel').onsubmit = (event) => {
     event.preventDefault();
-    range = null;
-    draw();
+    applyFilters({ ...filters, lane: $('lane').value, from: $('year-from').value, to: $('year-to').value });
   };
   $('reset').onclick = () => {
     $('search').value = '';
     $('lane').value = '';
     $('year-from').value = '';
     $('year-to').value = '';
-    range = null;
-    draw();
+    applyFilters({ q: '', lane: '', from: '', to: '' });
   };
-  for (const next of ['vertical', 'horizontal'])
-    $(next).onclick = () => {
-      const domain = control?.snapshot().domain;
-      orientation = next;
-      range = domain || range;
-      draw();
-    };
+  $('orientation').onclick = () => {
+    orientation = orientation === 'vertical' ? 'horizontal' : 'vertical';
+    control?.setOrientation(orientation);
+    $('orientation').setAttribute('aria-pressed', orientation === 'horizontal');
+    updateQuery();
+  };
   function showText() {
-    range = control?.snapshot().domain || range;
     mode = 'text';
+    const url = new URL(location.href);
+    url.hash = 'record-list';
+    pushQuery(url);
     draw();
     $('record-list').focus();
   }
-  document.querySelector('.skip-link').onclick = showText;
-  if (!chapters) {
-    $('timeline-views').hidden = false;
-    $('text-view').onclick = showText;
-    $('timeline-view').onclick = () => {
-      mode = 'timeline';
-      draw();
-      graph.focus();
-    };
-  }
-  $('zoom-in').onclick = () => control?.step(1.5);
-  $('zoom-out').onclick = () => control?.step(1 / 1.5);
-  $('earlier').onclick = () => control?.pan(-0.4);
-  $('later').onclick = () => control?.pan(0.4);
-  graph.onkeydown = (event) => {
-    if (event.target !== graph) return;
-    if (['+', '=', '-', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(event.key)) {
-      event.preventDefault();
-      if (['+', '=', '-'].includes(event.key)) control?.step(event.key === '-' ? 1 / 1.5 : 1.5);
-      else if (
-        (orientation === 'vertical' && ['ArrowUp', 'ArrowDown'].includes(event.key)) ||
-        (orientation === 'horizontal' && ['ArrowLeft', 'ArrowRight'].includes(event.key))
-      )
-        control?.pan(['ArrowUp', 'ArrowLeft'].includes(event.key) ? -0.2 : 0.2);
-      else {
-        graph.scrollLeft += event.key === 'ArrowLeft' ? -80 : event.key === 'ArrowRight' ? 80 : 0;
-        graph.scrollTop += event.key === 'ArrowUp' ? -80 : event.key === 'ArrowDown' ? 80 : 0;
-      }
-    }
+  document.querySelector('.skip-link').onclick = (event) => {
+    if (!document.body.dataset.view) return;
+    event.preventDefault();
+    showText();
   };
+  function focusChart() {
+    const fallback = graph.querySelector('.gt-viewport');
+    (trigger?.isConnected ? trigger : fallback || graph).focus({ preventScroll: true });
+  }
+  // Graphiti uses unmodified F2 to focus the selected cluster's members.
+  const isEvidenceShortcut = (event) =>
+    event.key === 'F2' && event.shiftKey && !event.altKey && !event.ctrlKey && !event.metaKey;
+  graph.addEventListener(
+    'keydown',
+    (event) => {
+      if (!isEvidenceShortcut(event) || sidebar.hidden) return;
+      const heading = sidebar.querySelector('h3');
+      if (!heading) return;
+      event.preventDefault();
+      event.stopPropagation();
+      trigger = document.activeElement;
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    },
+    true,
+  );
+  sidebar.addEventListener('keydown', (event) => {
+    if (!isEvidenceShortcut(event) || mode !== 'timeline') return;
+    event.preventDefault();
+    focusChart();
+  });
   document.addEventListener('click', (event) => {
     const link = event.target.closest('a[href^="#"]');
     if (link?.matches('.citation-marker')) {
@@ -455,15 +437,12 @@
       (button || $('chapter-title')).focus();
       return;
     }
-    const fallback =
-      selected &&
-      [...graph.querySelectorAll('.node')].find((el) => (el.dataset.members || '').split(',').includes(selected));
-    (trigger?.isConnected ? trigger : fallback || graph).focus({ preventScroll: true });
+    focusChart();
   });
   function restore() {
     if (location.search !== renderedQuery) {
       readQuery();
-      range = null;
+      range = history.state?.countryRange || null;
       if (!draw()) return;
     }
     if (location.hash === '#record-list') {
@@ -477,7 +456,7 @@
     else {
       selected = null;
       if (dialog.open) dialog.close();
-      $('selection').hidden = true;
+      sidebar.hidden = true;
       if (mode === 'era') drawReading(filtered());
     }
     // History traversal can restore focus after popstate; focus the rendered Era context afterward.

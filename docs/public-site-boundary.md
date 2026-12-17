@@ -35,8 +35,9 @@ The China timeline publishes only its generated `china-history/index.html` and
 crosswalks, held-record ledger, template, validator and tests are not public files.
 The approved projection contains original summaries, critical caveats, source
 metadata and passage locators, not the staged research packet or copied media.
-China's Era navigator additionally uses public chapter metadata and sourced
-observation HTML. Its `reading.cjs`,
+The Era navigator groups already-public episode IDs by date in Cambodia and
+Thailand. China's navigator instead uses public editorial chapter metadata and
+sourced observation HTML. Its `reading.cjs`,
 `observations.cjs` inputs and the `app/country-history/validate-reading.cjs` validator
 are not published.
 `npm run test:countries` checks this route-specific boundary as well as data isolation

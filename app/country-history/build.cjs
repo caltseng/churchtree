@@ -64,12 +64,15 @@ module.exports = function buildCountryHistory(
       accessed,
     })),
   };
-  let readingPanel = '';
+  const sorted = [...data.events].sort(
+    (a, b) =>
+      (dates.bounds(a.date)?.start ?? Infinity) - (dates.bounds(b.date)?.start ?? Infinity) || a.id.localeCompare(b.id),
+  );
+  let chapters, sizeEvidence;
   if (country.readingChapters) {
-    const chapters = require(path.join(sourceDirectory, 'reading.cjs'));
+    chapters = require(path.join(sourceDirectory, 'reading.cjs'));
     const evidence = require(path.join(sourceDirectory, 'observations.cjs'));
     validateReading(chapters, evidence, canonical);
-    data.reading = { chapters };
     const measureLabels = {
       'cumulative-flow': 'Cumulative baptisms, not living membership',
       'population-estimate': 'Population estimate',
@@ -103,26 +106,7 @@ module.exports = function buildCountryHistory(
         )}</ul><p>Passages reviewed and accessed ${esc(evidence.reviewed)}. Attribution review, not independent demographic enumeration.</p>
 </details></article>`;
     }
-    readingPanel = `<section id="reading-panel" aria-label="Era navigator" hidden>
-<p class="reading-note">Reading chapters, not proportional time, institutional lifespans or a continuous genealogy.</p>
-<div class="reading-layout"><nav id="chapters" aria-label="Reading chapters">${chapters
-      .map(
-        (c, i) =>
-          `<a href="?view=era&amp;era=${c.id}" data-chapter="${c.id}"><span>${i + 1} / ${esc(c.dates)}</span>${esc(c.title)}</a>`,
-      )
-      .join('')}</nav>
-<section class="reading-story" aria-labelledby="chapter-title"><p id="chapter-position" class="record-meta"></p>
-<h2 id="chapter-title" tabindex="-1"></h2><p id="chapter-summary"></p>
-<div class="chapter-steps"><button id="previous-chapter">Earlier chapter</button><button id="next-chapter">Later chapter</button></div>
-<label class="reading-lane">Display lane <select id="reading-lane"><option value="">All traditions and context</option>${data.lanes
-      .map((l) => `<option value="${l.id}">${esc(l.label)}</option>`)
-      .join('')}</select></label>
-<p id="episode-count" role="status"></p><div id="episodes" class="episode-list"></div></section>
-<aside id="reading-detail" aria-label="Selected historical episode"><div id="reading-selection"></div>
-<button id="back-to-episodes">Back to chapter episodes</button></aside>
-<section id="size-evidence" aria-labelledby="size-heading"><h2 id="size-heading">Church-size evidence</h2>
-<p>Separate snapshots, not a growth series. This track is not filtered by display lane, search or date range. Unknown is not zero.</p>
-<p class="reading-note">Affiliation, belief, official counts and cumulative baptisms are different measures. No interpolation, combined national total or implied growth rate.</p>
+    sizeEvidence = `<section id="size-evidence" aria-labelledby="size-heading"><h2 id="size-heading">Church-size evidence</h2>
 ${chapters
   .map(
     (c) =>
@@ -132,13 +116,34 @@ ${chapters
         .join('')}</section>`,
   )
   .join('')}
-</section></div></section>`;
+</section>`;
+  } else {
+    const bands = Map.groupBy(sorted, (event) => {
+      const bounds = dates.bounds(event.date);
+      return bounds ? Math.floor(bounds.start / 100) * 100 : null;
+    });
+    chapters = [...bands].map(([year, events]) => ({
+      id: year === null ? 'undated' : `years-${year}`,
+      title: year === null ? 'Undated' : `${year}\u2013${year + 99}`,
+      events: events.map(({ id }) => id),
+    }));
   }
+  data.reading = { chapters };
+  const readingPanel = `<section id="reading-panel" aria-label="Era navigator" hidden>
+<div class="reading-layout"><nav id="chapters" aria-label="Reading chapters">${chapters
+    .map(
+      (c) =>
+        `<a href="?view=era&amp;era=${c.id}" data-chapter="${c.id}">${c.dates ? `<span>${esc(c.dates)}</span>` : ''}${esc(c.title)}</a>`,
+    )
+    .join('')}</nav>
+<section class="reading-story" aria-labelledby="chapter-title">
+<h2 id="chapter-title" tabindex="-1"></h2><p id="chapter-summary" hidden></p>
+<div class="chapter-steps"><button id="previous-chapter">Earlier chapter</button><button id="next-chapter">Later chapter</button></div>
+<p id="episode-empty" role="status" hidden>No episodes match the current filters.</p><div id="episodes" class="episode-list"></div></section>
+<aside id="reading-detail" aria-label="Selected historical episode" hidden><div id="reading-selection"></div>
+<button id="back-to-episodes">Back to chapter episodes</button></aside>
+${sizeEvidence || ''}</div></section>`;
   const lane = new Map(data.lanes.map((l) => [l.id, l.label]));
-  const sorted = [...data.events].sort(
-    (a, b) =>
-      (dates.bounds(a.date)?.start ?? Infinity) - (dates.bounds(b.date)?.start ?? Infinity) || a.id.localeCompare(b.id),
-  );
   const sources = new Map(data.sources.map((s, i) => [s.id, { ...s, number: i + 1 }]));
   const citations = new Map(data.citations.map((c) => [c.id, c]));
   function sourceGroups(ids) {
@@ -202,10 +207,6 @@ ${relations
     filtersLabel: shell.iconLabel('filters', 'Filters'),
     infoLabel: shell.iconLabel('info', 'Info'),
     scopeDetails: country.scopeDetails || '',
-    readingAssets: country.readingChapters ? '<link rel="stylesheet" href="../country-history/reading.css">' : '',
-    readingControls: country.readingChapters
-      ? '<div id="reading-views" class="segmented" role="group" aria-label="History view" hidden><button id="era-view" aria-pressed="false">Era navigator</button><button id="proportional-view" aria-pressed="false" aria-label="Proportional timeline"><span class="long-label">Proportional timeline</span><span class="short-label">Timeline</span></button><button id="sourced-view" aria-pressed="false" aria-label="Text view"><span class="long-label">Text view</span><span class="short-label">Text</span></button></div>'
-      : '<div id="timeline-views" class="segmented" role="group" aria-label="History view" hidden><button id="timeline-view" aria-pressed="false">Timeline</button><button id="text-view" aria-pressed="false" aria-label="Text view"><span class="long-label">Text view</span><span class="short-label">Text</span></button></div>',
     readingPanel,
     afterScope: country.showCountryChooser ? '\n<p><a href="../global-church/">Choose another country</a></p>' : '',
     noScript: esc(
@@ -231,10 +232,15 @@ ${relations
     });
   const html = template
     .replace('<!--SCOPE-->', `<p>${esc(data.scope)}</p>`)
-    .replace('<!--CRITICAL-->', `Last verified event: ${esc(lastVerified)}. Gaps are not extinction dates.`)
     .replace(
       '<!--INFO-->',
-      `<p>${esc(data.geography)}</p><p>${esc(data.limits)}</p><p>Solid interval marks show periods; dashed intervals show approximate or competing date bases, not institutional continuity. Undated gaps remain in the text view. Sorting within partial dates is an editorial convention.</p><p>All summaries are original paraphrases with passage locators. No scans, portraits, Bible text or translated extracts are reproduced. Sources express different institutional perspectives; linked versions may depend on the same underlying evidence.</p>`,
+      `<p>${esc(data.geography)}</p><p>${esc(data.limits)}</p>
+<p>Last verified event: ${esc(lastVerified)}. Gaps are not extinction dates. Display lanes are not lineages.</p>
+<p>Solid interval marks show periods; dashed intervals show approximate or competing date bases, not institutional continuity. Undated gaps remain in Text. Sorting within partial dates is an editorial convention.</p>
+<p>Era groups do not mark institutional lifespans or a continuous genealogy.${country.readingChapters ? '' : ' Dated episodes are grouped by their earliest supported year.'}</p>
+${sizeEvidence ? '<p>Church-size evidence is a set of separate snapshots, not a growth series. Search, date and display lane filters do not apply. Unknown is not zero. Affiliation, belief, official counts and cumulative baptisms are different measures. No interpolation, combined national total or implied growth rate.</p>' : ''}
+<p>Arrow keys pan; plus and minus zoom. Select a cluster to inspect its members, or open Key and lists. On desktop, press Shift+F2 to move between the chart and the selected record's evidence. Text has all records and sources without dragging or color.</p>
+<p>All summaries are original paraphrases with passage locators. No scans, portraits, Bible text or translated extracts are reproduced. Sources express different institutional perspectives; linked versions may depend on the same underlying evidence.</p>`,
     )
     .replace('<!--LANES-->', data.lanes.map((l) => `<option value="${l.id}">${esc(l.label)}</option>`).join(''))
     .replace('<!--RECORDS-->', sorted.map(article).join('\n'));

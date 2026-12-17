@@ -74,15 +74,13 @@ async function checkReading(page, url, data, viewport, fixtures) {
   const { chapters, chapter, next, spread } = fixtures;
   const first = chapters[0],
     feature = data.events.find((event) => event.id === first.feature);
-  await page.locator('#reading-panel').waitFor({ state: 'visible' });
-  assert(!(await page.locator('#record-dialog').isVisible()));
   await page.goto(`${url}?lane=${feature.lane_id}`);
   await page.locator('#graph .graphiti-timeline').waitFor();
   assert(!(await page.locator('#reading-panel').isVisible()));
   assert.equal(await page.locator('#lane').inputValue(), feature.lane_id);
   await page.goto(`${url}?view=era&era=${first.id}#${feature.id}`);
   await page.locator('#reading-selection article').waitFor();
-  await page.locator('#proportional-view').click();
+  await page.locator('#timeline-view').click();
   if (viewport.width < 1100) await page.locator('#record-dialog').waitFor({ state: 'visible' });
   await page.goBack();
   await page.locator('#reading-panel').waitFor({ state: 'visible' });
@@ -92,8 +90,26 @@ async function checkReading(page, url, data, viewport, fixtures) {
       document.getElementById('reading-panel').contains(document.activeElement),
   );
   assert(await page.locator('#reading-selection article').isVisible());
-  await page.goto(url);
+  const alternateFor = (chapter) => {
+    const featured = data.events.find((event) => event.id === chapter.feature);
+    return data.events.find((event) => chapter.events.includes(event.id) && event.lane_id !== featured.lane_id);
+  };
+  const mixed = chapters.find(alternateFor);
+  assert(mixed, 'At least one Era includes an episode in a different lane than its featured episode');
+  const alternate = alternateFor(mixed);
+  await page.goto(`${url}?view=era&era=${mixed.id}`);
   await page.locator('#reading-panel').waitFor({ state: 'visible' });
+  await page.getByRole('button', { name: 'Filters', exact: true }).click();
+  await page.locator('#lane').selectOption(alternate.lane_id);
+  await page.locator('#filters-panel button', { hasText: 'Apply' }).click();
+  assert.equal(new URL(page.url()).hash, '');
+  const selectedEpisode = page.locator('#episodes button[aria-pressed="true"]');
+  assert.equal(await selectedEpisode.count(), 1);
+  assert.equal(
+    await page.locator('#reading-selection h3').innerText(),
+    await selectedEpisode.locator('strong').innerText(),
+  );
+  await page.goto(`${url}?view=era`);
   for (const chapter of chapters) {
     await page.locator(`[data-chapter="${chapter.id}"]`).click();
     assert.equal(await page.locator('#chapter-title').innerText(), chapter.title);
@@ -122,7 +138,7 @@ async function checkReading(page, url, data, viewport, fixtures) {
   await page.goto(`${url}?view=era&era=${chapter.id}&lane=${selected.lane_id}#${selected.id}`);
   await page.locator('#reading-selection article').waitFor();
   assert.equal(await page.locator('#chapter-title').innerText(), chapter.title);
-  assert.equal(await page.locator('#reading-lane').inputValue(), selected.lane_id);
+  assert.equal(await page.locator('#lane').inputValue(), selected.lane_id);
   await page.reload();
   await page.locator('#reading-selection article').waitFor();
   assert((await page.locator('#reading-selection').innerText()).includes(selected.title));
@@ -133,9 +149,12 @@ async function checkReading(page, url, data, viewport, fixtures) {
   const emptyLane = data.lanes.find(
     (lane) => !chapter.events.some((id) => data.events.find((event) => event.id === id).lane_id === lane.id),
   );
-  await page.locator('#reading-lane').selectOption(emptyLane.id);
+  await page.getByRole('button', { name: 'Filters', exact: true }).click();
+  await page.locator('#lane').selectOption(emptyLane.id);
+  await page.locator('#filters-panel button', { hasText: 'Apply' }).click();
+  await page.keyboard.press('Escape');
   assert.equal(await page.locator('#episodes button').count(), 0);
-  assert.match(await page.locator('#episode-count').innerText(), /No episodes match/);
+  assert(await page.locator('#episode-empty').isVisible());
   assert((await page.locator('#size-evidence').innerText()).includes(chapter.gap));
   await page.goto(`${url}?view=era&era=${spread[0].chapter}`);
   for (const observation of spread) {
@@ -150,7 +169,64 @@ async function checkReading(page, url, data, viewport, fixtures) {
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.screenshot({ path: path.join(output, `china-era-${viewport.width}.png`) });
   await page.goto(url);
-  await page.locator('#proportional-view').click();
+}
+
+async function checkTimelineLayout(page, viewport, country) {
+  const views = page.getByRole('group', { name: 'History view', exact: true });
+  assert.equal(await views.getByRole('button').count(), 3);
+  for (const name of ['Era navigator', 'Timeline', 'Text'])
+    assert.equal(await views.getByRole('button', { name, exact: true }).count(), 1);
+  const plot = page.locator('#graph .gt-viewport');
+  const geometry = await plot.evaluate((element) => {
+    const toolbar = document.querySelector('.page-toolbar');
+    const header = document.querySelector('.gt-calendar > .gt-header');
+    const box = element.getBoundingClientRect();
+    const controls = [...header.querySelectorAll('button')].filter((button) => button.checkVisibility());
+    const range = header.querySelector('.gt-range');
+    return {
+      plotTop: box.top,
+      unused: innerHeight - box.bottom,
+      scroll: document.scrollingElement.scrollHeight - innerHeight,
+      toolbarHeight: toolbar.getBoundingClientRect().height,
+      toolbarFits: toolbar.scrollWidth <= toolbar.clientWidth + 1,
+      headerFits: header.scrollWidth <= header.clientWidth + 1,
+      rangeFits: range.scrollWidth <= range.clientWidth + 1,
+      buttons: controls.map((button) => button.getAttribute('aria-label') || button.textContent.trim()),
+      rows: [...new Set(controls.map((button) => button.getBoundingClientRect().top))].length,
+      flowing: element.closest('.graphiti-timeline').hasAttribute('data-flow'),
+    };
+  });
+  const label = `${country.id} ${viewport.width}x${viewport.height}: ${JSON.stringify(geometry)}`;
+  assert(geometry.flowing, `Graphiti allocates spare rows: ${label}`);
+  assert(geometry.unused <= 8 && geometry.scroll <= 1, `No space or page scroll below plot: ${label}`);
+  assert(
+    geometry.toolbarHeight <= 48 &&
+      geometry.toolbarFits &&
+      geometry.rows === 1 &&
+      geometry.headerFits &&
+      geometry.rangeFits,
+    `Compact controls and one readable range: ${label}`,
+  );
+  assert(
+    geometry.plotTop <= (viewport.width >= 1100 ? Math.ceil(viewport.height * 0.15) : 140),
+    `Chrome leaves space for data: ${label}`,
+  );
+  for (const name of ['Pan earlier', 'Pan later', 'Zoom in', 'Zoom out'])
+    assert(geometry.buttons.includes(name), `Graphiti toolbar contains ${name}: ${label}`);
+  assert.equal(await page.locator('#graph .gt-range:visible').count(), 1);
+  const info = page.getByRole('button', { name: 'Info', exact: true });
+  const scope = page.getByRole('heading', { name: 'Scope, gaps and evidence' });
+  await info.press('Enter');
+  assert(await scope.evaluate((heading) => document.activeElement === heading));
+  assert.match(await page.locator('#scope-info').innerText(), /Gaps are not extinction dates/);
+  assert.equal((await plot.boundingBox()).y, geometry.plotTop);
+  await page.keyboard.press('Escape');
+  assert(await info.evaluate((button) => document.activeElement === button));
+  assert(!(await scope.isVisible()));
+  await openCatalogue(page);
+  assert.equal((await plot.boundingBox()).y, geometry.plotTop);
+  assert.equal((await plot.boundingBox()).height, viewport.height - geometry.unused - geometry.plotTop);
+  await page.getByRole('button', { name: 'Close key and lists' }).click();
 }
 
 browserTest(root, async ({ browser, base }) => {
@@ -166,7 +242,7 @@ browserTest(root, async ({ browser, base }) => {
       const to = '2100';
       const url = base + '/' + country.path;
       for (const viewport of [
-        { width: 1440, height: 1000 },
+        { width: 1440, height: 900 },
         { width: 390, height: 844 },
         { width: 320, height: 568 },
         { width: 844, height: 390 },
@@ -198,16 +274,26 @@ browserTest(root, async ({ browser, base }) => {
             await page.locator(`#size-${reading.spread[0].id} summary`).click();
             assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
             await page.screenshot({ path: path.join(output, `china-era-${viewport.width}.png`) });
-            await page.locator('#proportional-view').click();
+            await page.locator('#timeline-view').click();
             if (viewport.width < 1100) {
               await page.locator('#record-dialog').waitFor({ state: 'visible' });
               await page.keyboard.press('Escape');
             } else assert(await page.locator('#selection article').isVisible());
             await page.goto(url);
-            await page.locator('#proportional-view').click();
           }
         }
         await page.locator('#graph .graphiti-timeline').waitFor();
+        await checkTimelineLayout(page, viewport, country);
+        if (!reading && viewport.width === 390) {
+          await page.locator('#era-view').click();
+          await page.locator('#reading-panel').waitFor();
+          await page.locator('#reading-selection article .citation-marker').first().waitFor();
+          const firstEra = await page.locator('#chapter-title').innerText();
+          await page.locator('#next-chapter').click();
+          assert.notEqual(await page.locator('#chapter-title').innerText(), firstEra);
+          await page.goto(`${url}?view=timeline`);
+          await page.locator('#graph .graphiti-timeline').waitFor();
+        }
         assert.equal(new URL(page.url()).pathname, new URL(url).pathname);
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
         assert(
@@ -227,6 +313,18 @@ browserTest(root, async ({ browser, base }) => {
         if (fullFlow) {
           await page.getByRole('button', { name: 'Filters', exact: true }).click();
           await page.locator('#lane').selectOption(lane);
+          await page.locator('#year-from').fill('2000');
+          await page.locator('#year-to').fill('1800');
+          await page.keyboard.press('Escape');
+          await page.locator('#orientation').click();
+          const draft = new URL(page.url()).searchParams;
+          assert.equal(draft.get('orientation'), 'horizontal');
+          for (const key of ['lane', 'from', 'to']) assert.equal(draft.has(key), false, `${key} remains unapplied`);
+          await page.reload();
+          await page.locator('#graph .gt-viewport[data-orientation="horizontal"]').waitFor();
+          assert.equal(await page.locator('#year-from').inputValue(), '');
+          await page.getByRole('button', { name: 'Filters', exact: true }).click();
+          await page.locator('#lane').selectOption(lane);
           await page.locator('#year-from').fill(from);
           await page.locator('#year-to').fill(to);
           await page.locator('#filters-panel button', { hasText: 'Apply' }).click();
@@ -237,11 +335,15 @@ browserTest(root, async ({ browser, base }) => {
         for (const orientation of ['vertical', 'horizontal']) {
           if (fullFlow) await page.goto(`${url}?from=${from}&to=${to}&lane=${lane}`);
           await page.locator('#graph .graphiti-timeline').waitFor();
-          const period = await page.locator('#visible-range').innerText();
-          await page.locator('#' + orientation).click();
+          const range = page.locator('#graph .gt-range');
+          await page.waitForFunction(() => document.querySelector('#graph .gt-range')?.textContent);
+          const period = await range.innerText();
+          const toggle = page.locator('#orientation');
+          if ((await toggle.getAttribute('aria-pressed')) !== String(orientation === 'horizontal'))
+            await toggle.click();
           await page.locator(`#graph .graphiti-timeline[data-orientation="${orientation}"]`).waitFor();
-          assert.equal(await page.locator('#visible-range').innerText(), period);
           await settleLabels(page);
+          assert.equal(await range.innerText(), period);
           for (const selector of ['.gt-lane-title', '.gt-label']) {
             // Query and read in one task so a repaint cannot detach the labels being checked.
             const modes = await page.evaluate(
@@ -271,22 +373,58 @@ browserTest(root, async ({ browser, base }) => {
             assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
             await openCatalogue(page);
             assert(await timelineNode(page).count());
+            const verifyShortcuts = viewport.width === 1440 && country.readingChapters && orientation === 'vertical';
+            if (verifyShortcuts) {
+              const entry = timelineNode(page).first();
+              await entry.press('Enter');
+              await page.locator('#selection article').waitFor({ state: 'visible' });
+              assert(await entry.evaluate((el) => el === document.activeElement));
+              await page.keyboard.press('Shift+F2');
+              assert(await page.locator('#selection h3').evaluate((el) => el === document.activeElement));
+              await page.keyboard.press('Tab');
+              assert(
+                await page
+                  .locator('#selection h3 + p .citation-marker')
+                  .first()
+                  .evaluate((el) => el === document.activeElement),
+              );
+              await page.keyboard.press('Shift+F2');
+              assert(await entry.evaluate((el) => el === document.activeElement));
+              assert.equal(await range.innerText(), period);
+            }
             await page.getByRole('button', { name: 'Close key and lists' }).click();
+            if (verifyShortcuts) {
+              await resizeTimeline(page, { ...viewport, height: 420 });
+              const cluster = page.locator('#graph .gt-labels .gt-group-label:visible').first();
+              await cluster.press('Enter', { timeout: 5000 });
+              await page.keyboard.press('F2');
+              await page.waitForFunction(() => document.activeElement?.closest('#graph .gt-selection-card'), null, {
+                timeout: 5000,
+              });
+              await resizeTimeline(page, viewport);
+            }
             await page.screenshot({ path: path.join(output, `${country.id}-${orientation}-${viewport.width}.png`) });
             continue;
           }
           if (fullFlow) {
-            await page.locator('#zoom-in').click();
+            await page.getByRole('button', { name: 'Zoom in', exact: true }).click();
             await page.waitForFunction(
-              (previous) => document.getElementById('visible-range').textContent !== previous,
+              (previous) => document.querySelector('#graph .gt-range').textContent !== previous,
               period,
             );
-            const zoomed = await page.locator('#visible-range').innerText();
+            const zoomed = await range.innerText();
             assert.notEqual(zoomed, period);
+            if (orientation === 'vertical') {
+              await page.getByRole('button', { name: 'Text', exact: true }).click();
+              await page.locator('#record-list').waitFor({ state: 'visible' });
+              await page.goBack();
+              await range.waitFor({ state: 'visible' });
+              assert.equal(await range.innerText(), zoomed);
+            }
             await resizeTimeline(page, { ...viewport, width: viewport.width + 40 });
-            assert.equal(await page.locator('#visible-range').innerText(), zoomed);
+            assert.equal(await range.innerText(), zoomed);
             await resizeTimeline(page, { ...viewport, width: viewport.width + 40, height: viewport.height + 40 });
-            assert.equal(await page.locator('#visible-range').innerText(), zoomed);
+            assert.equal(await range.innerText(), zoomed);
             await resizeTimeline(page, viewport);
           }
           await openCatalogue(page);
@@ -294,7 +432,7 @@ browserTest(root, async ({ browser, base }) => {
           const details = viewport.width < 1100 ? page.locator('#record-dialog') : page.locator('#selection');
           await details.waitFor({ state: 'visible' });
           await details.locator('article').waitFor({ state: 'visible' });
-          const selectedRange = await page.locator('#visible-range').innerText();
+          const selectedRange = await range.innerText();
           assert(await details.locator('article').isVisible());
           assert(await details.locator('article .citation-marker').count());
           assert(await details.locator('.critical-note').isVisible());
@@ -304,7 +442,7 @@ browserTest(root, async ({ browser, base }) => {
             await page.locator('#back-to-timeline').click();
             await page.waitForFunction(() => document.getElementById('graph').contains(document.activeElement));
           }
-          assert.equal(await page.locator('#visible-range').innerText(), selectedRange);
+          assert.equal(await range.innerText(), selectedRange);
           if (fullFlow) {
             assert.equal(await page.locator('#lane').inputValue(), lane);
             assert.equal(await page.locator('#year-from').inputValue(), from);
@@ -365,7 +503,7 @@ browserTest(root, async ({ browser, base }) => {
       await offline.getByRole('alert').filter({ hasText: 'The timeline could not load or render' }).waitFor();
       assert.equal(await offline.locator('#graph svg, #graph .graphiti-timeline').count(), 0);
       assert(await offline.getByRole('button', { name: 'Retry', exact: true }).isVisible());
-      await offline.locator(country.readingChapters ? '#sourced-view' : '#text-view').click();
+      await offline.locator('#text-view').click();
       assert.equal(await offline.locator('#record-list article:visible').count(), data.events.length);
       await offline.close();
     }),
@@ -374,7 +512,7 @@ browserTest(root, async ({ browser, base }) => {
   const manifest = countryHistories.map((country) => ({
     route: country.id,
     events: require(path.join(repo, country.source, 'data.cjs')).events.map((event) => event.id),
-    viewports: ['1440x1000', '390x844', '320x568', '844x390'],
+    viewports: ['1440x900', '390x844', '320x568', '844x390'],
   }));
   console.log(
     JSON.stringify({
