@@ -51,10 +51,12 @@ jobs:
           npx playwright install chromium
           npm run build -- --deploy
           npm run build:server
-      - name: Run quarantine checks and report each result
-        run: npm run test:quarantine
-      - name: Save quarantine failure traces
-        if: failure()
+      - name: Compare original and isolated Prayer Globe taps
+        env:
+          CHURCHTREE_TEST_QUARANTINE: report
+        run: node app/prayer-globe/test-browser.cjs --diagnose-mode-tap 6
+      - name: Save Prayer Globe diagnostic traces
+        if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: quarantine-failure-traces

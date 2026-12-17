@@ -316,7 +316,7 @@ async function keyboardAndList(browser, base) {
   await context.close();
 }
 
-async function mobile(browser, base, size) {
+async function mobile(browser, base, size, probe) {
   const errors = [];
   const context = await browser.newContext({ viewport: size, hasTouch: true, isMobile: true });
   if (process.env.CHURCHTREE_TEST_QUARANTINE !== 'skip') await armTapTrace(context);
@@ -353,11 +353,14 @@ async function mobile(browser, base, size) {
   assert.equal(await page.getByRole('button', { name: 'World overview' }).getAttribute('aria-pressed'), 'true');
   const stage = await page.locator('#globe').boundingBox();
   assert(stage.height >= 200, 'Globe keeps usable space');
+  if (probe) await page.evaluate((label) => performance.mark(label), `churchtree-tap:${probe.label}`);
   await page.getByRole('button', { name: 'Zoom in' }).tap();
   await waitView(page, (v) => v.zoom > 3);
   if (portrait) {
     await page.getByRole('button', { name: 'Zoom out' }).tap();
     await waitView(page, (v) => v.zoom < 4);
+  }
+  if (portrait && (probe?.pinch ?? true)) {
     const canvas = page.locator('#globe-canvas');
     await canvas.scrollIntoViewIfNeeded();
     const box = await canvas.boundingBox();
@@ -380,21 +383,92 @@ async function mobile(browser, base, size) {
   const id = 'prayer-globe-mobile-mode';
   const button = 'Christian prayer';
   await quarantined(id, () =>
-    traceTapFailure({ page, id, viewport: size, button, directory: traces, errors }, async (mark) => {
-      await page.getByRole('button', { name: button }).tap();
-      mark('tapped');
-      await page.locator('body[data-mode="prayer"]').waitFor();
-      mark('prayer mode');
-      assert.match(await visibleText(page), /Prayer focuses/);
-      assert.match(await visibleText(page), /Country context/);
-      await page.screenshot({
-        path: path.join(shots, `prayer-globe-${size.width}x${size.height}.png`),
-        fullPage: false,
-      });
-    }),
+    traceTapFailure(
+      { page, id, viewport: size, button, directory: probe ? path.join(traces, probe.label) : traces, errors },
+      async (mark) => {
+        await page.getByRole('button', { name: button }).tap();
+        mark('tapped');
+        await page.locator('body[data-mode="prayer"]').waitFor();
+        mark('prayer mode');
+        assert.match(await visibleText(page), /Prayer focuses/);
+        assert.match(await visibleText(page), /Country context/);
+        await page.screenshot({
+          path: path.join(shots, `prayer-globe-${size.width}x${size.height}.png`),
+          fullPage: false,
+        });
+      },
+    ),
   );
   assert.deepEqual(errors, []);
   await context.close();
+}
+
+async function diagnoseModeTap(browser, base, pairs) {
+  assert(Number.isInteger(pairs) && pairs >= 1 && pairs <= 6, 'Expected one to six diagnostic pairs');
+  assert.equal(process.env.CHURCHTREE_TEST_QUARANTINE, 'report');
+  const session = await browser.newBrowserCDPSession();
+  const events = [];
+  const results = [];
+  const relevant = /Gesture|Touch|Fling|Tap|InputEvent|action|churchtree-tap:/i;
+  const domInput = /^(pointerdown|pointerup|pointercancel|touchstart|touchend|touchcancel|click)$/;
+  session.on('Tracing.dataCollected', ({ value }) => {
+    events.push(
+      ...value.filter(
+        (entry) =>
+          relevant.test(entry.name) || (entry.name === 'EventDispatch' && domInput.test(entry.args?.data?.type)),
+      ),
+    );
+  });
+  await session.send('Tracing.start', {
+    categories: 'input,latencyInfo,devtools.timeline,blink.user_timing',
+    transferMode: 'ReportEvents',
+  });
+  try {
+    for (let pair = 1; pair <= pairs; pair++) {
+      for (const pinch of pair % 2 ? [true, false] : [false, true]) {
+        const label = `${pair}-${pinch ? 'pinch' : 'isolated'}`;
+        const startedAt = new Date().toISOString();
+        const outcomes = await Promise.allSettled([
+          mobile(browser, base, { width: 390, height: 844 }, { label: `${label}-portrait`, pinch }),
+          mobile(browser, base, { width: 844, height: 390 }, { label: `${label}-landscape`, pinch: false }),
+        ]);
+        await Promise.all(browser.contexts().map((context) => context.close()));
+        for (const [index, outcome] of outcomes.entries()) {
+          const viewport = index === 0 ? 'portrait' : 'landscape';
+          const result = {
+            label,
+            viewport,
+            startedAt,
+            endedAt: new Date().toISOString(),
+            status: outcome.status,
+            error: outcome.status === 'rejected' ? String(outcome.reason?.stack || outcome.reason) : undefined,
+          };
+          results.push(result);
+          console.log(JSON.stringify(result));
+        }
+      }
+      if (results.some(({ status }) => status === 'rejected')) break;
+    }
+  } finally {
+    const settled = new Promise((resolve, reject) => {
+      const timeout = setTimeout(() => reject(new Error('Chromium tracing did not finish')), 10000);
+      session.once('Tracing.tracingComplete', () => {
+        clearTimeout(timeout);
+        resolve();
+      });
+    });
+    await Promise.all([settled, session.send('Tracing.end')]);
+    fs.mkdirSync(traces, { recursive: true });
+    fs.writeFileSync(
+      path.join(traces, 'native-touch-gesture-diagnostic.json'),
+      JSON.stringify({ browser: browser.version(), results, events }) + '\n',
+    );
+    await session.detach();
+  }
+  assert(
+    results.every(({ status }) => status === 'fulfilled'),
+    'A diagnostic tap failed; see the native trace',
+  );
 }
 
 async function mobilePointerPicking(browser, base) {
@@ -680,6 +754,10 @@ async function geometrySweep() {
 }
 
 browserTest(root, async ({ browser, base }) => {
+  if (process.argv[2] === '--diagnose-mode-tap') {
+    await diagnoseModeTap(browser, base, Number(process.argv[3]));
+    return;
+  }
   const started = performance.now();
   await Promise.all([
     desktop(browser, base),
