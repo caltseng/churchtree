@@ -155,8 +155,9 @@
       playbackToggle.setAttribute('aria-expanded', String(!graph.classList.contains('timeline-playback-collapsed')));
     }
     playbackToggle.onclick = () => {
-      graph.classList.toggle('timeline-playback-collapsed');
+      const open = graph.classList.toggle('timeline-playback-collapsed') === false;
       syncPlaybackToggle();
+      if (open) graph.querySelector('#timeline-playback')?.scrollIntoView({ block: 'nearest' });
     };
     // The key and entry lists stay in Graphiti's DOM (it focuses and reorders them) but are
     // hidden behind one toolbar button so the plot keeps the vertical space.

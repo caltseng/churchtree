@@ -330,7 +330,9 @@ async function assertResponsiveLayout(browser, url) {
     assert.equal(await playbackToggle.getAttribute('aria-expanded'), 'true');
     const playBox = await play.boundingBox();
     const openFrame = await timeline.locator('.gt-frame').boundingBox();
+    const openGraph = await page.locator('#graph').boundingBox();
     assert(playBox && playBox.y >= openFrame.y + openFrame.height, 'History playback follows the plot');
+    assert(playBox.y + playBox.height <= openGraph.y + openGraph.height + 1, 'Opening playback brings it into view');
     assert(playBox.height >= 32, 'Playback has a usable touch target');
     await playbackToggle.click();
     assert(!(await play.isVisible()), 'Closing playback returns its row to the plot');
