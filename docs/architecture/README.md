@@ -47,8 +47,10 @@ the Graphiti, U.S. denominations and Prayer Globe browser suites.
 
 Church History's 2D timeline uses its own historical details sidebar for node,
 group and relationship selections, with Graphiti's graph-selection inspector
-disabled. Graphiti still renders event citations and the closed **Dated
-relationships** disclosure. Detail cards use compact symbols for ongoing and
+disabled. Graphiti renders inline event citation markers using the host's
+source order. Activating a marker opens the event's numbered evidence at the
+matching source. Graphiti also renders the closed **Dated relationships**
+disclosure. Detail cards use compact symbols for ongoing and
 unknown end dates, with full date wording in accessible names and tooltips.
 `npm run test:graphiti-history` checks the real-data calendar with classic
 scrollbars at four desktop sizes and one phone size.
@@ -145,13 +147,13 @@ qualifications, and selecting one opens its endpoints and Evidence without
 moving the timeline.
 **Reset** fits the date range without changing the calendar orientation.
 Choose **Explore relationships** for named, dated relationship cards. The icon
-switch and its accessible label come from [Graphiti's presentation contract](https://github.com/caltseng/graphiti/blob/2938758f5fe86de4d412fa2a7eb8919f45e1534e/docs/architecture/README.md#browser-timeline).
+switch and its accessible label come from [Graphiti's presentation contract](https://github.com/caltseng/graphiti/blob/ec41eaaf5bf39c59558ab2000bc5fd45985ce910/docs/architecture/README.md#browser-timeline).
 Church History saves `?presentation=relationships` in the URL; switching back
 or using **Reveal on timeline** clears that parameter without changing the
 remaining query or fragment.
 Choose **Graphiti 3D** under **Filters → Timeline renderer**,
 or open `?timeline=graphiti-3d`. The 3D assets load on opt-in from the
-[pinned Graphiti revision](https://github.com/caltseng/graphiti/tree/2938758f5fe86de4d412fa2a7eb8919f45e1534e).
+[pinned Graphiti revision](https://github.com/caltseng/graphiti/tree/ec41eaaf5bf39c59558ab2000bc5fd45985ce910).
 These views use the same timeline model and details. Camera movement changes
 the view, not dates or relationships. A blocked 3D asset, unavailable WebGL2
 or a lost context displays an error. Readers can retry 3D or explicitly choose

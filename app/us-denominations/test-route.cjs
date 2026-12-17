@@ -145,8 +145,8 @@ test('leaf categories explain the missing breakdown without a pie', () => {
   assert(!html.includes('class="affiliation-graphiti"'));
   assert.match(
     html,
-    /class="source-line"[^]*Pew Research Center[^]*©/,
-    'Leaf keeps a visible source credit and notice',
+    /class="selected-estimate"[^]*?class="citation-marker"[^>]*aria-label="Source \d+: Pew Research Center"/,
+    'Leaf cites the displayed estimate',
   );
   assert.match(
     html,
@@ -291,13 +291,14 @@ test('built HTML shares repeated notes, stays below 120 KB and preserves every s
   );
   function checkRow(markup, record) {
     const resolved = view.sourceFor(data, record);
-    const target = markup.match(/href="#(static-source-\d+)"/);
+    const target = markup.match(/href="#(src\d+)"/);
     assert(target, `Source link for ${record.id}`);
     const source = html.split(`id="${target[1]}"`)[1].split('</p>')[0];
     for (const value of ['url', 'publisher', 'publicationDate', 'locator', 'column']) {
       assert(source.includes(view.esc(resolved[value])), `${record.id}: ${value}`);
     }
-    assert(markup.includes(view.esc(resolved.path ? resolved.path.join(' > ') : resolved.row)), record.id);
+    const locators = html.split(`id="${target[1]}"`)[1].split('</ul>')[0];
+    assert(locators.includes(view.esc(resolved.path ? resolved.path.join(' > ') : resolved.row)), record.id);
     if (resolved.caveat) {
       const caveat = source.match(/href="#(static-caveat-\d+)"/);
       assert(caveat, `${record.id}: caveat link`);
@@ -333,7 +334,7 @@ test('shared static sources preserve distinct caveats on otherwise identical sou
   fixture.records.catholic.source = { ...fixture.records.christian.source, contextId: 'distinct' };
   const html = view.renderStatic(fixture);
   const row = html.split('data-record="catholic"')[1].split('</li>')[0];
-  const sourceId = row.match(/href="#(static-source-\d+)"/)[1];
+  const sourceId = row.match(/href="#(src\d+)"/)[1];
   const source = html.split(`id="${sourceId}"`)[1].split('</p>')[0];
   const caveatId = source.match(/href="#(static-caveat-\d+)"/)[1];
   assert(html.split(`id="${caveatId}"`)[1].split('</p>')[0].includes('Distinct population caveat.'));

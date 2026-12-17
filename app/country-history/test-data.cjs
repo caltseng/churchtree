@@ -80,7 +80,8 @@ for (const country of countryHistories) {
       assert(!('research' in event));
       const article = html.split(`<article id="${event.id}"`)[1]?.split('</article>')[0];
       assert(article, event.id);
-      assert.match(article, /class="source-credit"/);
+      assert.match(article, /&nbsp;<a class="citation-marker"[^>]+aria-label="Source \d+: [^"]+">\[\d+\]<\/a>/);
+      assert.doesNotMatch(article, /<p[^>]*>\s*Sources?:/);
       assert.match(article, /class="critical-note"/);
       for (const id of Object.values(event.claim_citations).flat()) {
         const citation = data.citations.find((row) => row.id === id);

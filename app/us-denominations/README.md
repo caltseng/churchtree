@@ -131,6 +131,9 @@ interactive `path`. `sourceContexts` stores each distinct locator, column and
 caveat once and references canonical metadata in `sources` by `sourceId`.
 `view.sourceFor(data, record)` resolves citations for both static and browser
 rendering; unknown references throw rather than silently omit provenance.
+Each estimate ends with a numbered marker. In the interactive view it opens
+the matching source in Info; the no-JavaScript view links to shared numbered
+entries with the published row locators.
 Build-time inputs, expanded presentations and demographic ledgers are unchanged.
 Inputs, hashes, review tooling and CommonJS loaders remain internal.
 Generated HTML is capped at 120,000 UTF-8 bytes; route tests check every fallback

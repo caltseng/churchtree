@@ -7,6 +7,12 @@ export function renderComparisonBars({ container, data, state }) {
     ? data.demographics.populations.find((row) => row.id === state.population)
     : data.attendance;
   const table = container.querySelector('table');
+  const citations = new Map(
+    population.records.map((record, index) => [
+      record.id,
+      table.tBodies[0].rows[index].querySelector('.citation-marker'),
+    ]),
+  );
   const result = createBarModel({
     domain: [0, 100],
     records: population.records.map((record) => ({
@@ -35,6 +41,8 @@ export function renderComparisonBars({ container, data, state }) {
     if (record.status) row.dataset.status = record.status;
     const details = row.querySelector('.gb-details');
     row.querySelector('.gb-value').append(...details.childNodes);
+    const marker = citations.get(record.id);
+    if (marker) row.querySelector('.gb-value').append('\u00a0', marker);
     details.remove();
   }
   table.replaceWith(host);
