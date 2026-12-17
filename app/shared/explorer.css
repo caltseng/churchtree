@@ -480,10 +480,12 @@ body.timeline-layout main { flex: 1; height: auto; grid-template-rows: minmax(0,
     padding-inline-start: 0;
   }
 }
-@container (max-width: 325px) {
+@container (max-width: 375px) {
   #graph.graphiti-host .calendar-toolbar {
     grid-template-areas: ". actions tools" "range range range";
     padding-inline-start: 0;
+    row-gap: 0;
+    margin-block-end: 2px;
   }
 }
 
