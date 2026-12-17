@@ -63,9 +63,8 @@ browserTest(root, async ({ browser, base }) => {
   assert.equal(new URL(search.url()).search, '', 'Search terms are not put in the URL');
 
   await page.route(/\/nodes\/pcus$/, (route) => route.fulfill({ status: 503, body: 'Unavailable' }));
-  await page.getByRole('button', { name: 'Key and lists' }).click();
-  await page.locator('.gt-catalogue summary').click();
-  await page.locator('.gt-catalogue button[data-gt-action=\'["node","pcus"]\']').click();
+  await page.getByRole('button', { name: 'Key and lists', exact: true }).click();
+  await page.locator('.gt-lists button[data-gt-action=\'["node","pcus"]\']').click();
   await page.getByRole('alert').waitFor();
   assert.match(await page.getByRole('alert').innerText(), /Unable to load details/);
   await page.unroute(/\/nodes\/pcus$/);
@@ -74,7 +73,7 @@ browserTest(root, async ({ browser, base }) => {
   assert.match(await page.locator('#details h2').innerText(), /Presbyterian/);
 
   await page.route(/\/nodes\/pca$/, (route) => route.fulfill({ status: 409, body: 'Stale release' }));
-  await page.locator('.gt-catalogue button[data-gt-action=\'["node","pca"]\']').click();
+  await page.locator('.gt-lists button[data-gt-action=\'["node","pca"]\']').click();
   await page.getByRole('alert').waitFor();
   assert.match(await page.getByRole('alert').innerText(), /Reload the page/);
   await page.close();

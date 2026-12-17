@@ -491,11 +491,12 @@ async function assertTimelineAndLayout(page) {
   await page.getByRole('button', { name: 'Zoom in', exact: true }).click();
   assert(domainSpan(await domain(page)) < domainSpan(horizontalInitial));
   await openCatalogue(page);
-  const edge = page.locator(`#graph .gt-catalogue button[data-gt-action^='["edge",']`).first();
+  const edge = page.locator(`#graph .gt-lists .gt-stubs button[data-gt-action^='["edge",']`).first();
   const beforeEdge = await domain(page);
   await edge.press('Enter');
   await page.locator('#details h3', { hasText: 'Evidence' }).waitFor();
-  assert.deepEqual(await domain(page), beforeEdge);
+  // Graphiti pans to a relationship chosen from Key and lists and keeps the zoom.
+  assert(Math.abs(domainSpan(await domain(page)) - domainSpan(beforeEdge)) < 0.01);
   await page.screenshot({ path: path.join(output, 'review-horizontal.png') });
   await openFilters(page);
   await page.getByRole('button', { name: 'Reset', exact: true }).click();
@@ -512,7 +513,9 @@ async function assertTimelineAndLayout(page) {
     revealDomain[0] < selectedYear && revealDomain[1] > selectedYear,
     'Search must bring the selected date into view',
   );
+  await openCatalogue(page);
   assert.equal(await timelineNode(page, 'opc').getAttribute('aria-pressed'), 'true');
+  await page.locator('#graph .gt-lists-toggle').click();
   await openFilters(page);
   await page.getByRole('button', { name: 'Date range', exact: true }).click();
   await page.locator('#year-from').fill('2000');

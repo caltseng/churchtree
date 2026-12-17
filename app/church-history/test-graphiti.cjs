@@ -13,10 +13,28 @@ const view = (page) => page.evaluate(() => window.CHURCHTREE_TIMELINE.snapshot()
 const near = (a, b) => a.every((year, i) => Math.abs(year - b[i]) < 0.00001);
 const showCalendar = (page) => page.getByRole('button', { name: 'Show calendar timeline' }).click();
 const showRelationships = (page) => page.getByRole('button', { name: 'Explore relationships' }).click();
-const catalogueActions = (page) =>
-  page
-    .locator('.gt-catalogue button[data-gt-action]')
+// 2D lists its entries in the Key and lists panel (rendered only while open); 3D keeps a catalogue.
+async function catalogueActions(page) {
+  const toggle = page.locator('#graph .gt-lists-toggle');
+  const open = (await toggle.count()) > 0 && (await toggle.getAttribute('aria-expanded')) === 'false';
+  if (open) await openTimelineLists(page);
+  const actions = await page
+    .locator('#graph :is(.gt-lists .gt-stubs, .gt-catalogue) button[data-gt-action]')
     .evaluateAll((buttons) => buttons.map((button) => button.dataset.gtAction).sort());
+  if (open) await toggle.click();
+  return actions;
+}
+
+// Reads a list row's pressed state, opening the 2D Key and lists panel (rendered only while open) if needed.
+async function pressedAction(page, key) {
+  const control = page.locator(`#graph :is(.gt-lists .gt-stubs, .gt-catalogue) button[data-gt-action='${key}']`);
+  const toggle = page.locator('#graph .gt-lists-toggle');
+  const open = !(await control.count()) && (await toggle.count()) > 0;
+  if (open) await openTimelineLists(page);
+  const pressed = await control.first().getAttribute('aria-pressed');
+  if (open) await toggle.click();
+  return pressed;
+}
 
 async function assertEventCitation(page, control, { id, sources, citations }) {
   await control.press('Enter');
@@ -86,7 +104,7 @@ async function assertVerticalMonthLayout(page, label) {
     return {
       level: timeline.dataset.level,
       orientation: timeline.dataset.orientation,
-      lanes: graph.querySelectorAll('.gt-lane-picker button').length,
+      lanes: new Set([...graph.querySelectorAll('.gt-lane-title')].map((title) => title.textContent)).size,
       graphOverflow: graph.scrollHeight - graph.clientHeight,
       plotHeight: plot.height,
       plotInView: inView(plot),
@@ -185,7 +203,7 @@ async function assertUprightTimelineText(plot, width, orientation, { singleLine 
   });
   assert.deepEqual(sideways, [], `Church History timeline text is upright at ${width}px (${orientation})`);
   if (!singleLine) return;
-  const unfittedWords = await plot.locator('.gt-labels .gt-lane-title').evaluateAll((titles) =>
+  const unfittedWords = await plot.locator('.gt-labels:not(.gt-tiles *) .gt-lane-title').evaluateAll((titles) =>
     titles.flatMap((title) => {
       if (/\s/.test(title.textContent.trim())) return [];
       const range = document.createRange();
@@ -197,7 +215,8 @@ async function assertUprightTimelineText(plot, width, orientation, { singleLine 
 }
 
 async function assertNamedCalendar(host, touch) {
-  const labels = host.locator('.gt-labels');
+  // Overscan tiles hold inert copies of neighbouring spans; read only the live drawing.
+  const labels = host.locator('.gt-labels:not(.gt-tiles *)');
   const schism = labels.locator('.gt-node-label').filter({ hasText: 'Roman Catholic Church (1054 schism)' });
   const mark = await schism.boundingBox();
   const viewport = await host.locator('.gt-viewport').boundingBox();
@@ -323,19 +342,24 @@ async function assertResponsiveLayout(browser, url) {
     // Graphiti keeps a 160px minimum plot, so only taller graphs can be checked for filling.
     if (height > 500)
       assert(frame.height >= graphBox.height * 0.75, `The plot fills the graph (${frame.height}/${graphBox.height}px)`);
+    // Play sits in the chart header; its strip overlays the plot's bottom edge without resizing it.
     const play = timeline.getByRole('button', { name: 'Play history' });
-    const playbackToggle = page.getByRole('button', { name: 'Playback', exact: true });
-    assert(!(await play.isVisible()), 'Playback stays behind its toolbar button so the plot keeps its height');
-    await playbackToggle.click();
-    assert.equal(await playbackToggle.getAttribute('aria-expanded'), 'true');
     const playBox = await play.boundingBox();
-    const openFrame = await timeline.locator('.gt-frame').boundingBox();
-    const openGraph = await page.locator('#graph').boundingBox();
-    assert(playBox && playBox.y >= openFrame.y + openFrame.height, 'History playback follows the plot');
-    assert(playBox.y + playBox.height <= openGraph.y + openGraph.height + 1, 'Opening playback brings it into view');
-    assert(playBox.height >= 32, 'Playback has a usable touch target');
-    await playbackToggle.click();
-    assert(!(await play.isVisible()), 'Closing playback returns its row to the plot');
+    assert(playBox && playBox.y + playBox.height <= frame.y, 'Play sits in the header above the plot');
+    assert(playBox.height >= 32, 'Play has a usable touch target');
+    await play.click();
+    const strip = timeline.getByRole('group', { name: 'Timeline playback' });
+    await strip.waitFor();
+    const stripBox = await strip.boundingBox();
+    assert.deepEqual(await timeline.locator('.gt-frame').boundingBox(), frame, 'Playback keeps the plot size');
+    assert(stripBox.height <= 40, `The playback strip stays compact (${stripBox.height}px)`);
+    assert(
+      stripBox.y >= frame.y && stripBox.y + stripBox.height <= frame.y + frame.height + 1,
+      'The playback strip stays inside the plot frame',
+    );
+    await strip.getByRole('button', { name: 'Stop' }).click();
+    await strip.waitFor({ state: 'hidden' });
+    assert(await play.evaluate((button) => button === document.activeElement), 'Stop returns focus to Play');
     await assertCalendarToolbar(page);
     assert.equal(await relationships.getAttribute('title'), 'Explore relationships');
     assert.equal(await relationships.textContent(), '', 'The switch is icon only');
@@ -377,8 +401,7 @@ async function assertResponsiveLayout(browser, url) {
       await page.keyboard.press('Tab');
       assert(await page.locator('#time-later').evaluate((button) => button === document.activeElement));
       await openTimelineLists(page);
-      await page.getByText('All entries and relationships', { exact: true }).click();
-      await page.locator('.gt-catalogue[open] [data-gt-action]').last().scrollIntoViewIfNeeded();
+      await page.locator('#graph .gt-lists .gt-stubs [data-gt-action]').last().scrollIntoViewIfNeeded();
     }
     await page.close();
   }
@@ -428,7 +451,9 @@ async function assertCalendarDetails(desktop, url) {
   await desktop.locator('#details').getByRole('heading', { name: 'Split over slavery' }).waitFor();
   await desktop.locator('#details h3', { hasText: 'Evidence' }).waitFor();
   assert(near(await view(desktop), scopedRange), 'Opening a calendar relationship keeps the date range');
-  const card = plot.locator('.gt-dated-card').filter({ hasText: 'Southern Methodist Episcopal Church' });
+  const card = plot
+    .locator('.gt-dated-card:not(.gt-tiles *)')
+    .filter({ hasText: 'Southern Methodist Episcopal Church' });
   assert.match(await card.locator('.gt-qualifier').textContent(), /1845 \u2013 1939/);
   assert.match(await card.getAttribute('aria-label'), /1845 to 1939/);
   await filters.click();
@@ -528,9 +553,8 @@ async function assertRelationshipNavigation(desktop, url, relationshipsURL) {
   assert.equal(await plot.getAttribute('data-orientation'), 'horizontal');
   assert(near(await view(desktop), zoomed), 'Orientation change preserves the visible time domain');
 
-  const catalogue = desktop.locator('.gt-catalogue');
+  const catalogue = desktop.locator('#graph .gt-lists .gt-stubs');
   await openTimelineLists(desktop);
-  await catalogue.locator('summary').press('Enter');
   const expected = await desktop.evaluate(() => {
     const { nodes, edges } = window.CHURCHTREE_DATA;
     const excluded = ['church-of-jesus-christ-of-latter-day-saints', 'jehovahs-witnesses'];
@@ -554,14 +578,16 @@ async function assertRelationshipNavigation(desktop, url, relationshipsURL) {
     .getByRole('heading', { name: /Presbyterian Church in America/ })
     .waitFor();
   await desktop.locator('#details #ancestry').waitFor();
-  assert(near(await view(desktop), zoomed), 'Reading a node preserves the visible time domain');
+  // Graphiti reveals an entry chosen from Key and lists, moving the chart to it if needed.
+  const [start, end] = await view(desktop);
+  const pcaStart = await desktop.evaluate(() => window.CHURCHTREE_DATA.nodes.find(({ id }) => id === 'pca').start_year);
+  assert(start <= pcaStart && pcaStart <= end, 'Reading a node from the list reveals it on the chart');
   assert.equal(await desktop.locator('.gt-inspector').count(), 0);
   assert(await pca.evaluate((control) => control === document.activeElement));
   const edge = catalogue.locator('button[data-gt-action^=\'["edge",\']').first();
   await edge.press('Enter');
   await desktop.locator('#details h3', { hasText: 'Evidence' }).waitFor();
-  assert(near(await view(desktop), zoomed), 'Reading a relationship preserves the visible time domain');
-  return { zoomed, edge };
+  return { zoomed: await view(desktop), edge: await edge.getAttribute('data-gt-action') };
 }
 
 async function assertRendererSwitching(desktop, { url, relationshipsURL, requests, zoomed, edge }) {
@@ -586,7 +612,7 @@ async function assertRendererSwitching(desktop, { url, relationshipsURL, request
   );
   assert(near(await view(desktop), zoomed), 'Entering 3D preserves the time domain');
   assert.deepEqual(await catalogueActions(desktop), actions2D, '3D uses the same nodes and relationships as 2D');
-  assert.equal(await edge.getAttribute('aria-pressed'), 'true');
+  assert.equal(await pressedAction(desktop, edge), 'true');
   const canvas = stage.locator('canvas');
   const pixels = await canvas.screenshot({ path: path.join(output, 'graphiti-church-history-3d.png') });
   await stage.press('ArrowRight');
@@ -604,7 +630,7 @@ async function assertRendererSwitching(desktop, { url, relationshipsURL, request
   assert.equal(desktop.url(), url);
   assert.equal(await canvas.count(), 0, 'One-click 2D rollback removes the WebGL canvas');
   assert(near(await view(desktop), zoomed));
-  assert.equal(await edge.getAttribute('aria-pressed'), 'true');
+  assert.equal(await pressedAction(desktop, edge), 'true');
 
   await selectRenderer(desktop, 'graphiti-3d');
   await stage.waitFor();
@@ -616,7 +642,7 @@ async function assertRendererSwitching(desktop, { url, relationshipsURL, request
   await flat.click();
   await plot.waitFor();
   assert(near(await view(desktop), zoomed), 'Context loss preserves the time domain');
-  assert.equal(await edge.getAttribute('aria-pressed'), 'true');
+  assert.equal(await pressedAction(desktop, edge), 'true');
 
   assert.deepEqual(await desktop.locator('#timeline-renderer option').allTextContents(), [
     'Graphiti 2D',
@@ -641,11 +667,11 @@ async function assertRendererRecovery(browser, url, url3D, actions2D) {
     await unavailable.goto(url);
     await unavailable.getByRole('alert').filter({ hasText: 'The timeline could not load' }).waitFor();
     assert.equal(await unavailable.locator('#graph svg, #graph .graphiti-timeline').count(), 0);
-    assert(await unavailable.locator('#timeline-extras-toggle').isHidden(), 'No key toggle without a timeline');
+    assert.equal(await unavailable.locator('#graph .gt-lists-toggle').count(), 0, 'No key toggle without a timeline');
     await unavailable.unrouteAll();
     await unavailable.getByRole('button', { name: 'Retry', exact: true }).click();
     await unavailable.locator('#graph .graphiti-timeline').waitFor();
-    await unavailable.locator('#timeline-extras-toggle').waitFor();
+    await unavailable.locator('#graph .calendar-toolbar .gt-lists-toggle').waitFor();
     await unavailable.close();
   }
 
@@ -718,7 +744,7 @@ async function assertDefaultCalendars(browser, base) {
               const top = !vertical && canScroll ? axis.bottom : plot.top;
               const right = plot.left + viewport.clientLeft + viewport.clientWidth;
               const bottom = plot.top + viewport.clientTop + viewport.clientHeight;
-              const titles = [...timeline.querySelectorAll('.gt-labels .gt-lane-title')];
+              const titles = [...timeline.querySelectorAll('.gt-labels:not(.gt-tiles *) .gt-lane-title')];
               const outside = titles.filter((title) => {
                 if (canScroll) {
                   viewport.scrollTo(0, 0);
@@ -741,7 +767,7 @@ async function assertDefaultCalendars(browser, base) {
           );
           assert.deepEqual(outside, [], `${route} can show every lane at 1440 in ${orientation} orientation`);
           if (route !== 'church-history') {
-            const title = host.locator('.gt-labels .gt-lane-title').last();
+            const title = host.locator('.gt-labels:not(.gt-tiles *) .gt-lane-title').last();
             assert.equal(
               await title.evaluate((heading) => getComputedStyle(heading).writingMode),
               'horizontal-tb',
@@ -817,8 +843,7 @@ async function assertPhoneCalendar(browser, url, relationshipsURL) {
     assert.equal(await mobile.locator('#mobile-details').evaluate((dialog) => dialog.open), false);
   }
   await openTimelineLists(mobile);
-  await mobile.locator('.gt-catalogue summary').tap();
-  const mobileNode = mobile.locator('.gt-catalogue button[data-gt-action=\'["node","pca"]\']');
+  const mobileNode = mobile.locator('#graph .gt-lists button[data-gt-action=\'["node","pca"]\']');
   for (let visit = 0; visit < 2; visit++) {
     await mobileNode.tap();
     await mobile.locator('#mobile-details[open] #ancestry').waitFor();

@@ -92,17 +92,15 @@ const scenes = [
     name: 'church-history-playback',
     async steps(page) {
       const controls = page.getByRole('group', { name: 'Timeline playback' });
-      const play = controls.getByRole('button', { name: 'Play history' });
+      const play = page.getByRole('button', { name: 'Play history' });
       const stop = controls.getByRole('button', { name: 'Stop', exact: true });
       const date = controls.getByRole('slider', { name: 'Playback date' });
-      await page.getByRole('button', { name: 'Playback', exact: true }).click();
-      await play.waitFor();
+      // Play sits in the chart header; its strip (speed, scrub and Stop) shows only during playback.
+      await play.click();
       await controls.getByRole('combobox', { name: 'Speed' }).selectOption('4');
       // Start from the same stopped state the viewer sees at the end of the loop.
-      await play.click();
-      await controls.getByRole('button', { name: 'Pause', exact: true }).waitFor();
-      await play.waitFor();
       await stop.click();
+      await controls.waitFor({ state: 'hidden' });
       await resetFocus(page);
       await page.waitForTimeout(600);
       const start = await date.inputValue();

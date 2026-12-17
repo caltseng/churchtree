@@ -173,6 +173,8 @@ export function renderGraphiti({
     } else browser = mountFlat(view);
     if (hadFocus) {
       const catalogue = container.querySelector('.gt-catalogue');
+      // The 2D timeline keeps its entry list behind Key and lists, so focus returns to the plot.
+      if (!catalogue) return container.querySelector('.gt-viewport')?.focus({ preventScroll: true });
       const action = view.selection && JSON.stringify([view.selection.kind, view.selection.id]);
       const control = [...catalogue.querySelectorAll('button[data-gt-action]')].find(
         (button) => button.dataset.gtAction === action,
