@@ -304,6 +304,61 @@ async function check(browser, base, viewport, mobile) {
   }
 }
 
+// A focused lane hides other traditions' eras, events and list rows, not just their cards.
+// Only events whose linked records all sit in the lane belong to it; cross-tradition and unlinked ones don't.
+async function assertLaneScoped(page, lane) {
+  const scope = await page.evaluate((lane) => {
+    const { nodes, presentation } = window.CHURCHTREE_DATA;
+    const inLane = new Set(nodes.filter((n) => (n.tradition_family || 'Other') === lane).map((n) => n.id));
+    const shown = (element) => element.checkVisibility() && element.getBoundingClientRect().width > 0;
+    const periods = presentation.periods.filter(({ sourceNodeId }) => inLane.has(sourceNodeId));
+    const laneEvents = new Set(
+      presentation.events
+        .filter(({ nodeIds }) => nodeIds.length && nodeIds.every((id) => inLane.has(id)))
+        .map(({ id }) => id),
+    );
+    return {
+      bands: [...document.querySelectorAll('#graph .gt-period-band')].filter(shown).length,
+      labels: [...document.querySelectorAll('#graph .gt-period-label')].filter(shown).map((e) => e.textContent.trim()),
+      periods: periods.map(({ label }) => label),
+      // Laid-out event marks, including ones the label pass declutters away.
+      events: [...document.querySelectorAll('#graph [data-gt-action^=\'["event"\']')]
+        .map((e) => JSON.parse(e.dataset.gtAction)[1])
+        .filter((id) => !laneEvents.has(id)),
+    };
+  }, lane);
+  assert.ok(scope.bands <= scope.periods.length, `${lane} focus shades other lanes' eras: ${JSON.stringify(scope)}`);
+  for (const label of scope.labels) assert.ok(scope.periods.includes(label), `${lane} focus labels ${label}`);
+  assert.deepEqual([...new Set(scope.events)], [], `${lane} focus shows cross-tradition or other lanes' events`);
+  await page.locator('.gt-lists-toggle').click();
+  const lists = page.getByRole('dialog', { name: 'Key and lists' });
+  await lists.waitFor();
+  const outside = await lists.evaluate((dialog, lane) => {
+    const { nodes, edges, presentation } = window.CHURCHTREE_DATA;
+    const laneOf = new Map(nodes.map((n) => [n.id, n.tradition_family || 'Other']));
+    const edgeById = new Map(edges.map((e) => [e.id, e]));
+    const eventById = new Map(presentation.events.map((e) => [e.id, e]));
+    return [
+      ...dialog.querySelectorAll('.gt-lists-index li > button[data-gt-action], .gt-lists-index li [data-gt-action]'),
+    ]
+      .map((button) => JSON.parse(button.dataset.gtAction))
+      .filter(([kind, id]) => {
+        if (kind === 'node') return laneOf.get(id) !== lane;
+        if (kind === 'event') {
+          const nodeIds = eventById.get(id)?.nodeIds ?? [];
+          return !nodeIds.length || nodeIds.some((node) => laneOf.get(node) !== lane);
+        }
+        if (kind !== 'edge') return false;
+        const edge = edgeById.get(id);
+        return edge && laneOf.get(edge.from_id) !== lane && laneOf.get(edge.to_id) !== lane;
+      })
+      .map(([kind, id]) => `${kind}:${id}`);
+  }, lane);
+  assert.deepEqual([...new Set(outside)], [], `${lane} focus lists other lanes`);
+  await page.keyboard.press('Escape');
+  await lists.waitFor({ state: 'hidden' });
+}
+
 async function checkLaneShare(browser, base, viewport) {
   const mobile = viewport.width === 390;
   const page = await browser.newPage({
@@ -336,6 +391,7 @@ async function checkLaneShare(browser, base, viewport) {
     const lanes = page.locator('#graph .gt-lane-title:visible');
     await lanes.nth(1).waitFor({ state: 'hidden' });
     assert.deepEqual(await lanes.allTextContents(), ['Baptist']);
+    await assertLaneScoped(page, 'Baptist');
     await assertCalendarToolbar(page);
     await page.getByRole('button', { name: 'Share timeline' }).click();
     const link = await page.getByRole('textbox', { name: 'Timeline link' }).inputValue();
@@ -358,9 +414,40 @@ async function checkLaneShare(browser, base, viewport) {
     await page.goto(`${base}/church-history/?lane=not-a-lane`);
     await baptist.waitFor();
     assert.equal(new URL(page.url()).searchParams.has('lane'), false);
+    // Horizontal labels context eras, so check lane scoping there as well.
+    await page.goto(`${base}/church-history/?lane=Baptist`);
+    await chip.waitFor();
+    await page.evaluate(() => document.getElementById('orientation-horizontal').click());
+    await page.locator('#orientation-horizontal[aria-pressed="true"]').waitFor({ state: 'attached' });
+    await chip.waitFor();
+    assert.deepEqual(await lanes.allTextContents(), ['Baptist']);
+    await assertLaneScoped(page, 'Baptist');
+    // Events draw at the months level. A Pentecostal and Baptist founding is cross-tradition
+    // context, so Baptist focus hides it until the chip restores every lane.
+    const cogic = page.locator('#graph .gt-event-label[data-gt-action=\'["event","event-cogic-1897"]\']');
+    await showYears(page, 1896, 1898);
+    await page.locator('#graph .graphiti-timeline[data-level="months"]').waitFor();
+    await chip.waitFor();
+    await assertLaneScoped(page, 'Baptist');
+    assert.equal(await cogic.count(), 0, 'Baptist focus hides the cross-tradition 1897 event');
+    if (mobile) await chip.tap();
+    else await chip.click();
+    await chip.waitFor({ state: 'hidden' });
+    await cogic.waitFor();
   } finally {
     await page.close();
   }
+}
+
+async function showYears(page, from, to) {
+  const filters = page.getByRole('button', { name: 'Filters', exact: true });
+  if ((await filters.getAttribute('aria-expanded')) === 'false') await filters.click();
+  const start = page.getByRole('spinbutton', { name: 'Timeline start year' });
+  if (!(await start.isVisible())) await page.getByRole('button', { name: 'Date range', exact: true }).click();
+  await start.fill(String(from));
+  await page.getByRole('spinbutton', { name: 'Timeline end year' }).fill(String(to));
+  await page.getByRole('button', { name: 'Apply', exact: true }).click();
+  if ((await filters.getAttribute('aria-expanded')) === 'true') await filters.click();
 }
 
 function waitForChartPaint(page) {

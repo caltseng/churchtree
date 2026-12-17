@@ -56,7 +56,12 @@ Detail cards use compact symbols for ongoing and
 unknown end dates, with full date wording in accessible names and tooltips.
 `npm run test:graphiti-history` checks the real-data calendar with classic
 scrollbars at four desktop sizes and one phone size.
-Clicking a lane title isolates that tradition. The header's Share timeline
+Clicking a lane title isolates that tradition: its cards, eras and events, and
+Key and lists rows for its entries and their relationships. Eras carry their
+source record's lane. An event carries its tradition's lane when all its linked
+records share one; cross-tradition and unlinked events use a lane ID matching no
+tradition, so any focus hides them and relationship chips remain the only
+cross-tradition context. The header's Share timeline
 control includes that focus in the `lane` query parameter; removing the focus
 chip or pressing Escape restores all lanes and clears the parameter.
 Below 360 CSS pixels, Earlier and Later move into Filters so the range,
@@ -159,13 +164,13 @@ its recorded ancestors: same axis, zoom, cards, routes and controls, with only
 their lanes in scope. The chart toolbar's ancestry chip returns to the view the
 reader came from, and `?ancestry=<id>` restores the drill-down from a shared URL.
 Choose **Explore relationships** for named, dated relationship cards. The icon
-switch and its accessible label come from [Graphiti's presentation contract](https://github.com/caltseng/graphiti/blob/d92115ac3322941c11041ddba8d53eabb7c6edf4/docs/architecture/README.md#browser-timeline).
+switch and its accessible label come from [Graphiti's presentation contract](https://github.com/caltseng/graphiti/blob/9f976824d1ba30ee7f4b5e970c0da3d35326eb9a/docs/architecture/README.md#browser-timeline).
 Church History saves `?presentation=relationships` in the URL; switching back
 or using **Reveal on timeline** clears that parameter without changing the
 remaining query or fragment.
 Choose **Graphiti 3D** under **Filters → Timeline renderer**,
 or open `?timeline=graphiti-3d`. The 3D assets load on opt-in from the
-[pinned Graphiti revision](https://github.com/caltseng/graphiti/tree/d92115ac3322941c11041ddba8d53eabb7c6edf4).
+[pinned Graphiti revision](https://github.com/caltseng/graphiti/tree/9f976824d1ba30ee7f4b5e970c0da3d35326eb9a).
 These views use the same timeline model and details. Camera movement changes
 the view, not dates or relationships. A blocked 3D asset, unavailable WebGL2
 or a lost context displays an error. Readers can retry 3D or explicitly choose
