@@ -9,7 +9,7 @@ const path = require('node:path');
 const traceLimit = 256;
 const collectTimeout = 5000;
 
-function recordInput(limit) {
+function recordInput({ limit, nativeMarks }) {
   if (window.__tapTrace) return;
   const events = [];
   const describe = (node) => {
@@ -45,6 +45,13 @@ function recordInput(limit) {
         const point = event.changedTouches?.[0] ?? event;
         const x = point.clientX;
         const y = point.clientY;
+        if (
+          nativeMarks &&
+          event.isTrusted &&
+          event.target instanceof Element &&
+          event.target.closest('button[data-mode-choice="prayer"]')
+        )
+          performance.mark(`prayer-globe-mode-tap:${innerWidth}x${innerHeight}:${type}`);
         push({
           type,
           time: event.timeStamp,
@@ -114,19 +121,48 @@ function pageState(name) {
   };
 }
 
-const withTimeout = (promise, label) =>
+const withTimeout = (promise, label, timeout = collectTimeout) =>
   Promise.race([
     promise,
     new Promise((resolve, reject) =>
-      setTimeout(() => reject(new Error(`${label} did not finish in ${collectTimeout} ms`)), collectTimeout).unref(),
+      setTimeout(() => reject(new Error(`${label} did not finish in ${timeout} ms`)), timeout).unref(),
     ),
   ]);
 
-async function armTapTrace(context) {
-  await context.addInitScript(recordInput, traceLimit);
+async function armTapTrace(context, nativeMarks = false) {
+  await context.addInitScript(recordInput, { limit: traceLimit, nativeMarks });
 }
 
-async function traceTapFailure({ page, id, viewport, button, directory, errors = [] }, check) {
+async function startNativeTapTrace(browser, directory) {
+  const session = await browser.newBrowserCDPSession();
+  const events = [];
+  session.on('Tracing.dataCollected', ({ value }) => {
+    for (const event of value)
+      if (/Touch|Gesture|Fling|Tap|InputRouterImpl|FilteredFor|^prayer-globe-mode-tap:/i.test(event.name))
+        events.push(event);
+  });
+  await session.send('Tracing.start', {
+    categories: 'input,latencyInfo,blink.user_timing',
+    transferMode: 'ReportEvents',
+  });
+
+  async function save() {
+    const completed = new Promise((resolve) => session.once('Tracing.tracingComplete', resolve));
+    const [{ dataLossOccurred }] = await withTimeout(
+      Promise.all([completed, session.send('Tracing.end')]),
+      'Native gesture trace',
+      10000,
+    );
+    const file = path.join(directory, 'prayer-globe-native-tap.json');
+    fs.writeFileSync(file, JSON.stringify({ browser: browser.version(), dataLossOccurred, events }) + '\n');
+    console.error(`Saved Prayer Globe native gesture trace: ${path.relative(process.cwd(), file)}`);
+  }
+
+  let saved;
+  return () => (saved ??= save());
+}
+
+async function traceTapFailure({ page, id, viewport, button, directory, errors = [], saveNativeTrace }, check) {
   const marks = [];
   const mark = (label) => marks.push({ label, at: new Date().toISOString() });
   mark('start');
@@ -159,8 +195,15 @@ async function traceTapFailure({ page, id, viewport, button, directory, errors =
       console.error(`Unable to save ${name} screenshot:`, captureError);
     }
     console.error(`Saved ${id} failure trace: ${path.relative(process.cwd(), file)}`);
+    if (saveNativeTrace) {
+      try {
+        await saveNativeTrace();
+      } catch (captureError) {
+        console.error('Unable to save Prayer Globe native gesture trace:', captureError);
+      }
+    }
     throw error;
   }
 }
 
-module.exports = { armTapTrace, traceTapFailure };
+module.exports = { armTapTrace, startNativeTapTrace, traceTapFailure };

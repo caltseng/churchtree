@@ -52,6 +52,8 @@ jobs:
           npm run build -- --deploy
           npm run build:server
       - name: Run quarantine checks and report each result
+        env:
+          CHURCHTREE_TRACE_NATIVE_TAP: '1'
         run: npm run test:quarantine
       - name: Save quarantine failure traces
         if: failure()

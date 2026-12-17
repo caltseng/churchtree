@@ -7,7 +7,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { test } = require('node:test');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
-const { armTapTrace, traceTapFailure } = require('./tap-trace.cjs');
+const { armTapTrace, startNativeTapTrace, traceTapFailure } = require('./tap-trace.cjs');
 
 const id = 'prayer-globe-mobile-mode';
 const viewport = { width: 390, height: 844 };
@@ -33,11 +33,12 @@ async function run(t, switches) {
     server.close();
     fs.rmSync(directory, { recursive: true, force: true });
   });
+  const saveNativeTrace = await startNativeTapTrace(browser, directory);
   const context = await browser.newContext({ viewport, hasTouch: true, isMobile: true });
-  await armTapTrace(context);
+  await armTapTrace(context, true);
   const tab = await context.newPage();
   await tab.goto(`http://127.0.0.1:${server.address().port}/`);
-  const check = traceTapFailure({ page: tab, id, viewport, button, directory, errors: [] }, async (mark) => {
+  const check = traceTapFailure({ page: tab, id, viewport, button, directory, saveNativeTrace }, async (mark) => {
     await tab.getByRole('button', { name: button }).tap();
     mark('tapped');
     await tab.locator('body[data-mode="prayer"]').waitFor({ timeout: 500 });
@@ -45,12 +46,13 @@ async function run(t, switches) {
   return { check, directory };
 }
 
-test('a failed mode tap saves a readable input trace and screenshot', async (t) => {
+test('a failed mode tap saves correlated DOM and Chromium traces and a screenshot', async (t) => {
   t.mock.method(console, 'error', () => {});
   const { check, directory } = await run(t, false);
   await assert.rejects(check, /Timeout 500ms exceeded/);
   const name = `${id}-${viewport.width}x${viewport.height}`;
-  assert.deepEqual(fs.readdirSync(directory).sort(), [name + '.json', name + '.png']);
+  const nativeName = 'prayer-globe-native-tap.json';
+  assert.deepEqual(fs.readdirSync(directory).sort(), [name + '.json', name + '.png', nativeName]);
   const trace = JSON.parse(fs.readFileSync(path.join(directory, name + '.json'), 'utf8'));
   assert.deepEqual(trace.viewport, viewport);
   assert.deepEqual(
@@ -71,6 +73,23 @@ test('a failed mode tap saves a readable input trace and screenshot', async (t) 
   assert.equal(down.trusted, true);
   assert.equal(down.hit, state.button.hitAtCenter);
   assert(Date.parse(down.at) <= Date.parse(state.capturedAt));
+
+  const native = JSON.parse(fs.readFileSync(path.join(directory, nativeName), 'utf8'));
+  const prefix = `prayer-globe-mode-tap:${viewport.width}x${viewport.height}:`;
+  const nativeMarks = native.events.filter(({ name }) => name.startsWith(prefix)).sort((a, b) => a.ts - b.ts);
+  assert.deepEqual(
+    nativeMarks.map(({ name }) => name.slice(prefix.length)),
+    types,
+  );
+  const nearTap = ({ ts }) => Math.abs(ts - nativeMarks[0].ts) < 500_000;
+  assert(
+    native.events.some((event) => nearTap(event) && /TouchStart/.test(event.name)),
+    'native touch start near DOM tap',
+  );
+  assert(
+    native.events.some((event) => nearTap(event) && /GestureTap(?!Down|Cancel)/.test(event.name)),
+    'native gesture tap near DOM tap',
+  );
 });
 
 test('a passing mode tap writes nothing', async (t) => {
