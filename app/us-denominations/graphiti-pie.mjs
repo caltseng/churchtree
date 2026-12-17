@@ -73,6 +73,16 @@ export function renderAffiliationPie({ container, data, state, view, onNavigate 
   const events = new AbortController();
   const capture = { capture: true, signal: events.signal };
 
+  function leaveDetail() {
+    const focused = container.ownerDocument.activeElement;
+    const retainFocus = container.contains(focused);
+    onNavigate(currentLevel(), !retainFocus);
+    // The summary can shrink above the still-mounted pie and move the focused control offscreen.
+    if (retainFocus && focused.matches(':focus-visible')) {
+      focused.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+    }
+  }
+
   // Graphiti owns panel drills; the host URL owns leaf details, including deep links and browser history.
   container.addEventListener(
     'click',
@@ -82,7 +92,8 @@ export function renderAffiliationPie({ container, data, state, view, onNavigate 
       const id = target.dataset.gpId;
       if (id ? panels.has(id) : !selected) return;
       event.stopPropagation();
-      onNavigate(id && id !== selected ? id : currentLevel());
+      if (id && id !== selected) onNavigate(id);
+      else leaveDetail();
     },
     capture,
   );
@@ -92,7 +103,7 @@ export function renderAffiliationPie({ container, data, state, view, onNavigate 
       if (event.key !== 'Escape' || !selected || event.repeat) return;
       event.preventDefault();
       event.stopPropagation();
-      onNavigate(currentLevel());
+      leaveDetail();
     },
     capture,
   );

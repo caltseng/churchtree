@@ -283,11 +283,43 @@ async function assertContinuousDrill(browser, base) {
       await move(pie.getByRole('button', { name: 'Up one level' }), id, id !== 'baptist');
     await page.goto(`${base}/us-denominations/?view=families&group=sbc`);
     await pie.locator('.gp-slice.is-selected[data-gp-id="sbc"]').waitFor();
-    await pie.getByRole('button', { name: 'Up one level' }).press('Escape');
+    const parent = pie.getByRole('button', { name: 'Up one level' });
+    await parent.press('Escape');
     assert.equal(new URL(page.url()).searchParams.get('group'), 'baptist');
     assert.equal(await pie.locator('.gp-slice.is-selected').count(), 0);
+    assert(
+      await parent.evaluate((button) => {
+        const { top, bottom } = button.getBoundingClientRect();
+        return button === document.activeElement && top >= 0 && bottom <= innerHeight;
+      }),
+      'Dismissing a leaf keeps visible keyboard focus in the pie',
+    );
+    await page.keyboard.press('Escape');
+    assert.equal(new URL(page.url()).searchParams.get('group'), 'protestant');
+    await page.goBack();
     await page.goBack();
     await pie.locator('.gp-slice.is-selected[data-gp-id="sbc"]').waitFor();
+    await page.locator('#methodology details').evaluateAll((disclosures) => {
+      for (const disclosure of disclosures) disclosure.open = true;
+    });
+    const scrolled = await parent.evaluate((button) => {
+      button.focus({ preventScroll: true });
+      window.scrollBy({ top: button.getBoundingClientRect().top - 8, behavior: 'instant' });
+      return { top: button.getBoundingClientRect().top, focused: button === document.activeElement };
+    });
+    assert(
+      scrolled.focused && scrolled.top >= 0 && scrolled.top < 12,
+      `The focused center control starts just inside the ${width}px viewport: ${JSON.stringify(scrolled)}`,
+    );
+    await page.keyboard.press('Escape');
+    assert.equal(new URL(page.url()).searchParams.get('group'), 'baptist');
+    assert(
+      await parent.evaluate((button) => {
+        const { top, bottom } = button.getBoundingClientRect();
+        return button === document.activeElement && top > -1 && bottom <= innerHeight;
+      }),
+      'Dismissing the leaf keeps the same control visible after the content above it shrinks',
+    );
     await page.close();
   }
 }
