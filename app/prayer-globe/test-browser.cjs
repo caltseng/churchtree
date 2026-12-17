@@ -7,6 +7,7 @@ const browserTest = require('../scripts/browser-test.cjs');
 const { quarantined } = require('../scripts/browser-quarantine.cjs');
 const { graphitiDirectory } = require('../scripts/build-graphiti.cjs');
 const { DEVOTIONAL } = require('./data.cjs');
+const { armTapTrace, traceTapFailure } = require('./tap-trace.cjs');
 const { features } = require('./world-110m.json');
 
 const repo = path.resolve(__dirname, '../..');
@@ -14,6 +15,7 @@ const root = process.env.CHURCHTREE_TEST_ROOT
   ? path.resolve(repo, process.env.CHURCHTREE_TEST_ROOT)
   : path.join(repo, 'dist');
 const shots = path.join(repo, '.tmp/browser-check');
+const traces = path.join(repo, '.tmp/quarantine-traces');
 fs.mkdirSync(shots, { recursive: true });
 const { places, batches } = JSON.parse(fs.readFileSync(path.join(repo, '.tmp/content/prayer-globe.json'), 'utf8'));
 const profiles = batches.flatMap((batch) => batch.profiles);
@@ -317,6 +319,7 @@ async function keyboardAndList(browser, base) {
 async function mobile(browser, base, size) {
   const errors = [];
   const context = await browser.newContext({ viewport: size, hasTouch: true, isMobile: true });
+  if (process.env.CHURCHTREE_TEST_QUARANTINE !== 'skip') await armTapTrace(context);
   const deepLink = base + '/prayer-globe/?mode=overview#tokyo';
   const portrait = size.height > size.width;
   const page = await open(context, portrait ? base + '/prayer-globe/' : deepLink, errors);
@@ -374,13 +377,22 @@ async function mobile(browser, base, size) {
     assert.match(page.url(), /#tokyo$/, 'Pinch zooms without opening another place');
     await session.detach();
   }
-  await quarantined('prayer-globe-mobile-mode', async () => {
-    await page.getByRole('button', { name: 'Christian prayer' }).tap();
-    await page.locator('body[data-mode="prayer"]').waitFor();
-    assert.match(await visibleText(page), /Prayer focuses/);
-    assert.match(await visibleText(page), /Country context/);
-    await page.screenshot({ path: path.join(shots, `prayer-globe-${size.width}x${size.height}.png`), fullPage: false });
-  });
+  const id = 'prayer-globe-mobile-mode';
+  const button = 'Christian prayer';
+  await quarantined(id, () =>
+    traceTapFailure({ page, id, viewport: size, button, directory: traces, errors }, async (mark) => {
+      await page.getByRole('button', { name: button }).tap();
+      mark('tapped');
+      await page.locator('body[data-mode="prayer"]').waitFor();
+      mark('prayer mode');
+      assert.match(await visibleText(page), /Prayer focuses/);
+      assert.match(await visibleText(page), /Country context/);
+      await page.screenshot({
+        path: path.join(shots, `prayer-globe-${size.width}x${size.height}.png`),
+        fullPage: false,
+      });
+    }),
+  );
   assert.deepEqual(errors, []);
   await context.close();
 }
