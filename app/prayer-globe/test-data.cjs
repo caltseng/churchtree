@@ -154,11 +154,12 @@ test('Christian-only research dates and source access metadata require explicit 
   assert(validate(copy).some((error) => error.includes('reuse terms URL and basis')));
 });
 
-test('profiles show one Last updated date and source access without advancing stored dates', () => {
+test('Christian refresh scope and source access render without advancing whole-profile dates', () => {
   const copy = clone(data);
   const profile = firstProfile(copy, 'india');
   const reviewedOn = profile.reviewedOn;
-  profile.christianResearch = { researchedOn: '2099-01-02', note: 'Internal scope note.' };
+  const researchedOn = copy.batches.find((batch) => batch.profiles.includes(profile)).researchedOn;
+  profile.christianResearch = { researchedOn: '2026-12-15', note: 'Church items only; not a new census <estimate>.' };
   const ref = profile.items.find((item) => item.category === 'church').sources[0];
   const source = copy.batches.flatMap((batch) => batch.sources).find((row) => row.id === ref.sourceId);
   source.published = null;
@@ -168,9 +169,11 @@ test('profiles show one Last updated date and source access without advancing st
     copy.places.countries.find(({ id }) => id === 'india'),
     'country',
   );
-  assert.equal(article.match(/Last updated /g).length, 1);
-  assert(article.includes('Last updated 2 Jan 2099'));
-  assert(!article.includes('Internal scope note'));
+  const church = article.match(/<section class="profile-section prayer-only"[\s\S]*?<\/section>/)[0];
+  assert.match(church, /Church context checked 15 Dec 2026/);
+  assert.match(church, /not a new census &lt;estimate&gt;/);
+  assert(article.includes(`data-reviewed="${reviewedOn}"`));
+  assert(article.includes(`Researched ${model.formatDate(researchedOn)}`));
   assert.match(article, /class="profile-research"[\s\S]*Accessed 15 Dec 2026/);
   assert.match(article, /publication date not stated/);
   assert.match(article, /href="https:\/\/example.org\/terms">Reuse terms<\/a>: Original summary/);

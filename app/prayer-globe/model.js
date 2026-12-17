@@ -67,11 +67,11 @@
     };
   }
 
-  // Refresh scheduling only; review status is not public copy.
   function reviewState(reviewedOn, today, dueDays = REVIEW_DUE_DAYS) {
     const age = daysBetween(reviewedOn, today);
-    if (age === null) return { state: 'unknown' };
-    return { state: age > dueDays ? 'due' : 'current' };
+    if (age === null) return { state: 'unknown', label: 'Review date unknown' };
+    if (age > dueDays) return { state: 'due', label: `Last reviewed ${formatDate(reviewedOn)} · review due` };
+    return { state: 'current', label: 'Last reviewed ' + formatDate(reviewedOn) };
   }
 
   function round(value) {

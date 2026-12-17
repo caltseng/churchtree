@@ -162,6 +162,7 @@ async function desktop(browser, base) {
   const overviewText = await visibleText(page);
   assert.doesNotMatch(overviewText, DEVOTIONAL, 'World overview has no devotional text');
   assert.doesNotMatch(overviewText, /Christians and church life|Prayer focuses/);
+  assert.equal(await page.locator('#lagos .christian-research:visible').count(), 0);
   assert.match(overviewText, /Place context[\s\S]*Key concerns[\s\S]*Research notes and sources/);
   assert.deepEqual(
     await page
@@ -286,10 +287,11 @@ async function keyboardAndList(browser, base) {
         if (element.querySelectorAll('.cite a').length !== item.sources.length)
           throw new Error(item.id + ' omits a source citation');
       }
-      if ((text.match(/Last updated /g) || []).length !== 1)
-        throw new Error(id + ' needs exactly one Last updated date');
-      if (profile.christianResearch && text.includes(profile.christianResearch.note))
-        throw new Error(id + ' shows its internal research note');
+      if (
+        profile.christianResearch &&
+        (!text.includes('Church context checked') || !text.includes(profile.christianResearch.note))
+      )
+        throw new Error(id + ' omits its Christian-only research scope');
     }
   }, profiles);
   const details = page.locator('article.profile').first().locator('details').first();

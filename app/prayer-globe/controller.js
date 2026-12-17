@@ -138,6 +138,11 @@
           node.textContent = state.label;
           node.dataset.state = state.state;
         }
+        for (const node of profiles.querySelectorAll('.review-state[data-reviewed]')) {
+          const state = model.reviewState(node.dataset.reviewed, today);
+          node.textContent = state.label;
+          node.dataset.state = state.state;
+        }
       }
       selected = id;
       directory.hidden = true;

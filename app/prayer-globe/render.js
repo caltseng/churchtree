@@ -240,8 +240,11 @@
         return `<li${visibility}><strong>${esc(source.title)}</strong>${access}${reuse}<ul class="source-locators">${locators}</ul></li>`;
       })
       .join('');
-    const updatedOn = [profile.reviewedOn, profile.christianResearch?.researchedOn].filter(Boolean).sort().pop();
+    const christianResearch = profile.christianResearch
+      ? `<p class="profile-dates christian-research">Church context checked ${esc(model.formatDate(profile.christianResearch.researchedOn))}. ${esc(profile.christianResearch.note)}</p>`
+      : '';
     const church =
+      christianResearch +
       '<p class="caveat">Statistics use publisher-defined categories.</p>' +
       (profile.measures.length ? renderMeasures(profile.measures, sourceNumbers, place.id) : '') +
       (countryMeasures.length
@@ -261,7 +264,7 @@
     const label = type === 'country' ? `Country · population rank ${place.rank}` : `Largest city of ${country.name}`;
     return `<article class="profile" id="${id}" data-place="${id}" data-type="${type}" aria-labelledby="${id}-title">
 <header class="profile-header"><p class="eyebrow">${esc(label)}</p><h2 id="${id}-title" tabindex="-1">${esc(place.name)}</h2>${links}
-<p class="profile-dates">Last updated ${esc(model.formatDate(updatedOn))}</p></header>
+<p class="profile-dates">Researched ${esc(model.formatDate(profile.researchedOn))} · <span class="review-state" data-reviewed="${esc(profile.reviewedOn)}">Last reviewed ${esc(model.formatDate(profile.reviewedOn))}</span></p></header>
 ${section(
   'context',
   `<p class="population" id="${id}-population" tabindex="-1">${esc(populationText)}</p>${citations([{ sourceId: populationSource }], sourceNumbers, place.id)}<p id="${id}-context-summary" tabindex="-1">${esc(profile.context.summary)}</p>${citations(profile.context.sources, sourceNumbers, place.id)}${byCategory(
@@ -287,7 +290,7 @@ ${section(
 ${section('focus', `<ul class="focus-list">${focuses}</ul>`, 'prayer-only')}
 ${section(
   'sources',
-  `<p>Developments are labelled recent only within ${model.RECENT_WINDOW_DAYS} days of today; older items stay as dated background.</p><ol class="source-list">${sourceList}</ol><details class="profile-research"><summary>Supporting notes and claim locators for ${esc(place.name)} <span class="overview-only">(${researchNotes.filter((note) => !note.prayerOnly).length} notes, ${sharedSources.size} sources)</span><span class="prayer-only">(${researchNotes.length} notes, ${usedSources.length} sources)</span></summary><div class="research-details"><h4>Supporting notes</h4>${notesList}<h4>Source claim locators</h4><ol class="source-locators">${sourceLocators}</ol>${focusNote}</div></details>`,
+  `<p>Research date: ${esc(model.formatDate(profile.researchedOn))}. Developments are labelled recent only within ${model.RECENT_WINDOW_DAYS} days of today; older items stay as dated background.</p><ol class="source-list">${sourceList}</ol><details class="profile-research"><summary>Supporting notes and claim locators for ${esc(place.name)} <span class="overview-only">(${researchNotes.filter((note) => !note.prayerOnly).length} notes, ${sharedSources.size} sources)</span><span class="prayer-only">(${researchNotes.length} notes, ${usedSources.length} sources)</span></summary><div class="research-details"><h4>Supporting notes</h4>${notesList}<h4>Source claim locators</h4><ol class="source-locators">${sourceLocators}</ol>${focusNote}</div></details>`,
 )}
 </article>`;
   }
@@ -318,7 +321,7 @@ ${section(
         });
         rows.push(`<tr><th scope="row"><a href="#${esc(place.id)}">${esc(place.name)}</a></th>${cells.join('')}</tr>`);
       }
-    return `<div class="table-scroll"><table class="coverage"><caption>Spiritual-statistics coverage by profile. “—” means no measure of that category was recorded; “Unavailable” means it could not be established.</caption><thead><tr><th scope="col">Place</th>${categories
+    return `<div class="table-scroll"><table class="coverage"><caption>Spiritual-statistics coverage by profile. “—” means no measure of that category was recorded; “Unavailable” means it was researched and not established.</caption><thead><tr><th scope="col">Place</th>${categories
       .map((c) => `<th scope="col">${esc(model.measureLabel(c))}</th>`)
       .join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
   }
@@ -354,7 +357,7 @@ ${section(
 <details><summary>How places were chosen</summary><p>${esc(selection.countryRule)}</p><p>${esc(selection.cityRule)} The next country, ${esc(selection.next.unName)}, had ${esc(model.formatPeople(selection.next.population2025))} people. Exceptions: ${selection.exceptions.length ? selection.exceptions.map(esc).join('; ') : 'none'}.</p><ul>${selection.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>
 <div class="table-scroll"><table><caption>Roster (UN names, mid-2025)</caption><thead><tr><th scope="col">Rank</th><th scope="col">Country</th><th scope="col">Population</th><th scope="col">Largest city</th><th scope="col">Next-largest city</th></tr></thead><tbody>${roster}</tbody></table></div>
 <p>${selection.sources.map((s) => `<a href="${esc(s.url)}">${esc(s.title)}</a>`).join(' · ')}</p></details>
-<details class="prayer-only"><summary>Spiritual statistics: definitions and coverage</summary><p>Christian, Protestant, evangelical, Pentecostal or charismatic, and born-again figures are kept separate and use each publisher’s definition, denominator, geography and year. Survey shares of adults are never applied to whole populations, and national figures are never applied to cities; city pages show them only as country context. “Unavailable” means the figure could not be established; it does not mean zero.</p>${coverageTable(data, ctx)}<ul>${coverageNotes}</ul></details>`;
+<details class="prayer-only"><summary>Spiritual statistics: definitions and coverage</summary><p>Christian, Protestant, evangelical, Pentecostal or charismatic, and born-again figures are kept separate and use each publisher’s definition, denominator, geography and year. Survey shares of adults are never applied to whole populations, and national figures are never applied to cities; city pages show them only as country context. “Unavailable” means the figure was researched but not established; it does not mean zero.</p>${coverageTable(data, ctx)}<ul>${coverageNotes}</ul></details>`;
     return {
       directory,
       methods,
@@ -415,7 +418,7 @@ ${section(
 <section id="about" class="about" aria-labelledby="about-heading"><h2 id="about-heading">Sources and methods</h2>
 <p>Places: United Nations, <a href="https://population.un.org/wup/">World Urbanization Prospects 2025</a> (CC BY 3.0 IGO), consistent with World Population Prospects 2024. Boundaries: <a href="https://www.naturalearthdata.com/">Natural Earth</a> 1:110m Admin 0 v5.1.2, public domain. Boundaries are for navigation, not a statement on disputed borders.</p>
 <div id="globe-methods"></div>
-<details><summary>Freshness</summary><p>Each development shows its event or report date. It is labelled recent only within ${model.RECENT_WINDOW_DAYS} days of today and then becomes dated background.</p></details>
+<details><summary>Freshness and review</summary><p>Each development shows its event or report date. It is labelled recent only within ${model.RECENT_WINDOW_DAYS} days of today and then becomes dated background. Research dates never change when the site is rebuilt. A briefing older than ${model.REVIEW_DUE_DAYS} days since review is marked as due for review.</p></details>
 <details><summary>Reuse and limits</summary><p>No Operation World or Joshua Project content is used. Sources are cited for verification; citation does not imply their endorsement. World overview hides the Christian layer of church statistics and suggested focuses. The mode is part of the address so you can link directly to it.</p><p>Pew Research Center bears no responsibility for the analyses or interpretations of the data presented here. The opinions expressed herein, including any implications for policy, are those of the author and not of Pew Research Center.</p></details>
 <p><a href="#main">Return to globe</a> · <a href="../#explore">All Main Branch explorations</a></p>
 </section>
