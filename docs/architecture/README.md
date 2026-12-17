@@ -59,6 +59,8 @@ scrollbars at four desktop sizes and one phone size.
 Clicking a lane title isolates that tradition. The header's Share timeline
 control includes that focus in the `lane` query parameter; removing the focus
 chip or pressing Escape restores all lanes and clears the parameter.
+Below 360 CSS pixels, Earlier and Later move into Filters so the range,
+focus chip and calendar controls still fit in one header row.
 
 #### Graphiti motion
 

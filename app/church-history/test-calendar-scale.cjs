@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const browserTest = require('../scripts/browser-test.cjs');
+const { assertCalendarToolbar } = require('../scripts/browser-state.cjs');
 
 const domain = (page) => page.evaluate(() => window.CHURCHTREE_TIMELINE.snapshot().domain);
 const frame = (page) =>
@@ -333,8 +334,9 @@ async function checkLaneShare(browser, base, viewport) {
     else await baptist.click();
     await chip.waitFor();
     const lanes = page.locator('#graph .gt-lane-title:visible');
-    await frame(page);
+    await lanes.nth(1).waitFor({ state: 'hidden' });
     assert.deepEqual(await lanes.allTextContents(), ['Baptist']);
+    await assertCalendarToolbar(page);
     await page.getByRole('button', { name: 'Share timeline' }).click();
     const link = await page.getByRole('textbox', { name: 'Timeline link' }).inputValue();
     assert.equal(new URL(link).searchParams.get('lane'), 'Baptist');
@@ -343,7 +345,7 @@ async function checkLaneShare(browser, base, viewport) {
     else await chip.click();
     await chip.waitFor({ state: 'hidden' });
     assert.equal(new URL(page.url()).searchParams.has('lane'), false);
-    assert.ok((await lanes.count()) > 1, 'the chip restores all lanes');
+    await lanes.nth(1).waitFor();
     await page.goto(link);
     await chip.waitFor();
     await baptist.waitFor();
@@ -351,9 +353,8 @@ async function checkLaneShare(browser, base, viewport) {
     await chip.focus();
     await page.keyboard.press('Escape');
     await chip.waitFor({ state: 'hidden' });
-    await frame(page);
+    await lanes.nth(1).waitFor();
     assert.equal(new URL(page.url()).searchParams.has('lane'), false);
-    assert.ok((await lanes.count()) > 1, 'clearing focus brings back all lanes');
     await page.goto(`${base}/church-history/?lane=not-a-lane`);
     await baptist.waitFor();
     assert.equal(new URL(page.url()).searchParams.has('lane'), false);
@@ -438,14 +439,13 @@ async function checkContinuousPan(page, touch) {
       const surface = viewport.querySelector('.gt-surface');
       const box = viewport.getBoundingClientRect();
       const frames = [];
-      const channel = new MessageChannel();
       let request;
-      channel.port1.onmessage = () => {
+      const sample = (time) => {
         const cards = viewport.querySelectorAll(
           ':is(.gt-labels, .gt-tile-labels) :is(.gt-node-label, .gt-group-label):not(.gt-hit)',
         );
         frames.push({
-          time: performance.now(),
+          time,
           moving: surface.matches('.is-panning, .is-gliding'),
           start: Number(range.dataset.gtStart),
           label: range.textContent,
@@ -460,23 +460,18 @@ async function checkContinuousPan(page, touch) {
             );
           }),
         });
-      };
-      const sample = () => {
-        channel.port2.postMessage(null);
         request = requestAnimationFrame(sample);
       };
       request = requestAnimationFrame(sample);
       window.endPanCapture = () => {
         cancelAnimationFrame(request);
-        channel.port1.close();
-        channel.port2.close();
         return frames;
       };
     });
     await pan();
     const frames = await page.evaluate(() => window.endPanCapture());
     const moving = frames.filter((frame) => frame.moving);
-    assert.ok(moving.length >= 15, `${level}: sampled only ${moving.length} moving frames`);
+    assert.ok(moving.length >= 30, `${level}: sampled only ${moving.length} moving frames`);
     const blank = frames.filter(({ drawn }) => !drawn);
     assert.equal(blank.length, 0, `${level}: frames without cards: ${JSON.stringify(blank.slice(0, 5))}`);
     assert.ok(

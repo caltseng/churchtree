@@ -597,6 +597,9 @@ async function testMobile({ browser, server, base }) {
       'Page must fit the mobile width',
     );
     assert.equal(await page.locator('#splitter').isVisible(), false);
+    const filters = page.getByRole('button', { name: 'Filters', exact: true });
+    if (size.width === 320) await filters.tap();
+    await page.locator('#mobile-pan').waitFor();
     assert(
       await page
         .locator('#mobile-pan button')
@@ -607,6 +610,7 @@ async function testMobile({ browser, server, base }) {
         ),
       'Time navigation fits on one line',
     );
+    if (size.width === 320) await filters.tap();
     await assertTimelineControlsFit(page, size);
     if (size.width === 390) {
       const searchToggle = page.getByRole('button', { name: 'Search church history', exact: true });

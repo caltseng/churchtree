@@ -72,7 +72,7 @@ async function assertCalendarToolbar(page) {
         toggle: box(element.querySelector('.gt-presentation-switch')),
         buttons: [
           ...element.querySelectorAll(
-            '.calendar-toolbar :is(.graph-tools button, .gt-playback-toggle, .gt-lists-toggle)',
+            '.calendar-toolbar :is(.graph-tools button, .gt-playback-toggle, .gt-lists-toggle, .gt-lane-focus-chip)',
           ),
         ]
           .filter((el) => el.offsetHeight)
@@ -84,7 +84,7 @@ async function assertCalendarToolbar(page) {
   for (const button of buttons) {
     assert(button.width >= 32 && button.height >= 32, 'Calendar controls have usable targets');
     assert(
-      (button.left >= dateText.right || button.bottom <= dateText.top) && button.right <= graph.right + 1,
+      button.left >= dateText.right && button.right <= graph.right + 1,
       'Controls fit beside the dates and clear the scrollbar',
     );
     assert(button.bottom <= plot.top, 'Controls stay above the plot');
@@ -92,7 +92,7 @@ async function assertCalendarToolbar(page) {
   }
   assert(dateText.right <= range.right + 1 && dateText.bottom <= plot.top, 'The full date range fits above the plot');
   assert(Math.abs(buttons[0].top - toggle.top) <= 1, 'Controls share the presentation row');
-  assert(toggle.right <= dateText.left || toggle.bottom <= dateText.top, 'Dates clear the presentation switch');
+  assert(toggle.right <= dateText.left && dateText.top < toggle.bottom, 'Dates fit beside the presentation switch');
 }
 
 module.exports = {

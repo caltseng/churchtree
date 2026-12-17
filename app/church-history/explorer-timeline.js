@@ -135,6 +135,12 @@
       return relationshipType(edge);
     };
     const timeNavigation = $('mobile-pan');
+    const narrowPhone = matchMedia('(max-width: 359px)');
+    function placeTimeNavigation() {
+      const host = narrowPhone.matches && !share.hidden ? $('view-settings') : graphTools;
+      if (timeNavigation.parentElement !== host) host.append(timeNavigation);
+    }
+    narrowPhone.addEventListener('change', placeTimeNavigation);
     $('time-earlier').onclick = () => timelineControl?.pan?.(-0.65);
     $('time-later').onclick = () => timelineControl?.pan?.(0.65);
     function placeCalendarTools() {
@@ -177,6 +183,7 @@
       const hideZoom = !lineage && (!timelineControl || Boolean(mount3D) || relationships || failed);
       if (hideZoom && graphTools.contains(document.activeElement)) graph.focus({ preventScroll: true });
       share.hidden = lineage || hideZoom;
+      placeTimeNavigation();
       zoomControls.hidden = hideZoom;
       if (!lineage && !mount3D && !failed) placeCalendarTools();
       const spatialStatus = $('timeline-spatial-status');

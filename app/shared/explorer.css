@@ -475,18 +475,17 @@ body.timeline-layout main { flex: 1; height: auto; grid-template-rows: minmax(0,
   }
 }
 @container (max-width: 400px) {
-  #graph.graphiti-host .calendar-toolbar:has(.gt-lane-focus-chip:not([hidden])) {
-    grid-template-areas: ". actions tools" "range range range";
-    padding-inline-start: 0;
+  #graph.graphiti-host .calendar-toolbar > .gt-range {
+    white-space: normal;
+    text-wrap: balance;
+    line-height: 1.15;
   }
 }
-@container (max-width: 375px) {
-  #graph.graphiti-host .calendar-toolbar {
-    grid-template-areas: ". actions tools" "range range range";
-    padding-inline-start: 0;
-    row-gap: 0;
-    margin-block-end: 2px;
-  }
+@container (max-width: 345px) {
+  #graph.graphiti-host .calendar-toolbar { --calendar-gap: 0px; }
 }
+#view-settings #mobile-pan { grid-column: 1 / -1; }
+#view-settings #mobile-pan button { flex: 1; white-space: nowrap; }
+#view-settings #mobile-pan button::after { inset-inline: 0; }
 
 .lineage-lane { fill: var(--ct-text-secondary); font: 12px system-ui, sans-serif; }
