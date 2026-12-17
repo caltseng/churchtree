@@ -51,7 +51,7 @@ browserTest(root, async ({ browser, base }) => {
     await page.locator('#search').fill('PCA');
     await page.getByRole('button', { name: /^PCA ·/ }).click();
     await page.getByRole('button', { name: 'Trace ancestry' }).click();
-    const clear = page.getByRole('button', { name: 'Clear Presbyterian Church in America ancestry' });
+    const clear = page.getByRole('button', { name: 'Clear PCA ancestry' });
     await clear.waitFor();
     await timelineIdle(page);
     assert.equal(new URL(page.url()).searchParams.get('ancestry'), 'pca', 'The drill-down is shareable');

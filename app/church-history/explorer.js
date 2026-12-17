@@ -426,7 +426,7 @@
     if (ancestry) {
       const body = nodes.get(ancestry);
       clear.querySelector('span').textContent = `${label(body)} ancestry`;
-      clear.setAttribute('aria-label', `Clear ${fullName(body)} ancestry`);
+      clear.setAttribute('aria-label', `Clear ${label(body)} ancestry`);
       clear.title = `Clear ${fullName(body)} ancestry and return to the full timeline`;
     }
     timeline.reset();

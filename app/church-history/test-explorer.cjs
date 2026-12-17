@@ -362,7 +362,7 @@ async function assertDefaultExplorer(page) {
   assert.match(await page.locator('#details').innerText(), /Article context fixture/);
   assert.match(await page.locator('#details').innerText(), /Document context fixture/);
   await page.getByRole('button', { name: 'Trace ancestry' }).click();
-  const clear = page.getByRole('button', { name: 'Clear Presbyterian Church in America ancestry' });
+  const clear = page.getByRole('button', { name: 'Clear PCA ancestry' });
   await clear.waitFor();
   assert.equal(new URL(page.url()).searchParams.get('ancestry'), 'pca');
   assert.equal(await page.locator('#graph svg[data-renderer]').count(), 0, 'Ancestry stays in the Graphiti calendar');
