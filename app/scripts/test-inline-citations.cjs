@@ -66,6 +66,18 @@ browserTest(root, async ({ browser, base }) => {
   await verify(page, page.locator('#record-list article .record-meta').first());
   await page.goto(`${base}/us-denominations/?view=attendance&format=list`);
   await verify(page, page.locator('#interactive-view [data-attendance] td').first());
+  await page.goto(`${base}/wcf/10.html`);
+  const proofs = page.locator('details.scripture-proofs').first();
+  await proofs.locator('summary').click();
+  const proof = proofs.locator('div > ul:not(.note-citations) > li').first();
+  const lastReference = proof.locator('a:not(.citation-marker)').last();
+  const proofMarker = proof.locator('.citation-marker').last();
+  const [referenceBox, markerBox] = [await lastReference.boundingBox(), await proofMarker.boundingBox()];
+  assert(
+    markerBox.y < referenceBox.y + referenceBox.height && markerBox.x > referenceBox.x,
+    'Scripture-proof marker ends the reference line',
+  );
+  await verify(page, proof);
   await page.goto(`${base}/church-history/`);
   await openCatalogue(page);
   await timelineNode(page, 'episcopal-church').click();

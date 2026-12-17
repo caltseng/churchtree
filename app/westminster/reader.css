@@ -118,7 +118,7 @@ select:focus-visible,details:focus-visible{outline:3px solid var(--ct-focus);out
 .scripture-proofs ul{padding-left:18px;margin:12px 0}
 .scripture-proofs li{margin-bottom:12px;overflow-wrap:anywhere}
 .scripture-proofs li>a{display:inline-block;padding:5px 0}
-.proof-source{display:block!important;font-size:11px}
+.proof-source{font-size:11px}
 .edition-note{font-family:Arial,sans-serif;scroll-margin-top:32px}
 .edition-note>summary{cursor:pointer;min-height:48px;padding:12px 0;color:var(--ct-link);font-size:13px}
 .edition-note>div{padding-top:12px}
