@@ -291,6 +291,7 @@ browserTest(root, async ({ browser, base }) => {
       'Top-edge dragging changes the card position',
     );
     assert(await boundsFit(), 'Dragged cards stay inside the board');
+    await page.mouse.move(0, 0);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await first.locator('.toy-trigger').focus();
     assert.equal(await first.evaluate((el) => getComputedStyle(el).transitionDuration), '0s');
