@@ -376,8 +376,22 @@ browserTest(root, async ({ browser, server }) => {
       ['../wcf/', '../wsc/', '../wlc/'],
     );
     assert.match(await page.locator('.card-preview.wcf').innerText(), /Of the Holy Scripture/);
-    for (const id of ['wsc', 'wlc'])
-      assert.match(await page.locator('.card-preview.' + id).innerText(), /Questions and answers/);
+    assert.match(await page.locator('.card-preview.wsc').innerText(), /Q\. 1 What is the chief end of man\?/);
+    assert.match(
+      await page.locator('.card-preview.wlc').innerText(),
+      /Q\. 1 What is the chief and highest end of man\?/,
+    );
+    const cardTops = await page.locator('.tool-card').evaluateAll((cards) => cards.map((card) => card.offsetTop));
+    if (size.width >= 1100) assert.equal(new Set(cardTops).size, 1, 'Westminster documents share one row');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    assert.equal(
+      await page
+        .locator('.standards .tool-card')
+        .first()
+        .evaluate((card) => getComputedStyle(card).animationName),
+      'none',
+    );
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await checkSkipLink(page, size, '/westminster-standards/');
     assert.equal(new URL(page.url()).hash, '#explore');
