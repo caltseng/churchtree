@@ -500,7 +500,7 @@ function filterSongs() {
   document.querySelector('#no-songs').hidden = count !== 0;
 }
 filters.hidden = false;
-const dock = document.querySelector('.fire-dock');
+const listenTools = document.querySelector('.listen-tools');
 const filterToggle = document.querySelector('#fire-filters-toggle');
 const filterPanel = document.querySelector('#fire-filters-panel');
 function setFiltersOpen(open) {
@@ -508,12 +508,6 @@ function setFiltersOpen(open) {
   filterToggle.setAttribute('aria-expanded', String(open));
 }
 filterToggle.hidden = false;
-new ResizeObserver(() => {
-  document.documentElement.style.setProperty(
-    '--fire-dock-height',
-    Math.ceil(dock.getBoundingClientRect().height) + 'px',
-  );
-}).observe(dock);
 filterToggle.addEventListener('click', () => setFiltersOpen(filterPanel.hidden));
 filterPanel.addEventListener('keydown', (event) => {
   if (event.key !== 'Escape') return;
@@ -530,13 +524,15 @@ document.addEventListener('pointerdown', (event) => {
     if (restoreFocus) event.preventDefault();
     closePlayerPanel(entry, restoreFocus);
   });
-  if (!dock.contains(event.target)) setFiltersOpen(false);
+  if (!filterToggle.contains(event.target) && !filterPanel.contains(event.target)) setFiltersOpen(false);
   for (const [element, closeDetails] of detailClosers) {
     if (!element.contains(event.target)) closeDetails();
   }
 });
-dock.addEventListener('focusout', (event) => {
-  if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setFiltersOpen(false);
+listenTools.addEventListener('focusout', (event) => {
+  const next = event.relatedTarget;
+  // Tapping a book label can briefly focus <main> before the label activates its radio.
+  if (next instanceof Element && !listenTools.contains(next) && !next.contains(listenTools)) setFiltersOpen(false);
 });
 const visibleCards = new Set();
 function updateWaves() {

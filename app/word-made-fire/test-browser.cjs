@@ -35,9 +35,14 @@ const playing = (page) =>
 
 async function instagram(browser, base) {
   const url = 'https://www.instagram.com/wordmadefire/';
-  for (const phone of [false, true]) {
+  for (const viewport of [
+    { width: 1440, height: 900 },
+    { width: 390, height: 844 },
+    { width: 421, height: 844 },
+  ]) {
+    const phone = viewport.width < 600;
     const context = await browser.newContext({
-      viewport: phone ? { width: 390, height: 844 } : { width: 1440, height: 900 },
+      viewport,
       hasTouch: phone,
       javaScriptEnabled: false,
     });
@@ -47,10 +52,17 @@ async function instagram(browser, base) {
       await page.goto(base + '/word-made-fire/');
       const header = page.getByRole('banner');
       const link = header.getByRole('link', { name: 'Word Made Fire on Instagram', exact: true });
+      const info = header.getByRole('link', { name: 'Info', exact: true });
       assert(await link.locator('svg').isVisible(), 'Instagram glyph should be visible without JavaScript');
       const { x, y, width, height } = await link.boundingBox();
       assert(width >= 44 && height >= 44, `Instagram hit target is ${width}x${height}`);
-      const viewport = page.viewportSize();
+      const infoBox = await info.boundingBox();
+      assert.equal(infoBox.y, y, 'Info shares the Instagram row without JavaScript');
+      const titleBox = await header.getByRole('heading', { level: 1 }).boundingBox();
+      assert(infoBox.y < titleBox.y + titleBox.height, 'Header actions do not wrap below the page title');
+      assert(infoBox.width >= 44 && infoBox.height >= 44);
+      assert.equal(await info.getAttribute('href'), '#about');
+      assert.equal(await header.locator('.page-toolbar').count(), 0);
       assert(x >= 0 && y >= 0 && x + width <= viewport.width && y + height <= viewport.height);
       assert(
         await link.evaluate((element) => {
@@ -73,6 +85,9 @@ async function instagram(browser, base) {
           }),
           'The Instagram link should show a keyboard focus ring',
         );
+        await page.keyboard.press('Tab');
+        assert(await info.evaluate((element) => element.matches(':focus-visible')));
+        await page.keyboard.press('Shift+Tab');
       }
 
       const [popup] = await Promise.all([
@@ -311,14 +326,21 @@ async function journey(browser, base) {
     const selected = data.songs.findIndex((song) => song.references.length && song.styles.length);
     const song = data.songs[selected],
       reference = song.references[0];
-    const filters = page.locator('#fire-filters-panel'),
-      toggle = page.getByRole('button', { name: 'Filters', exact: true });
+    const listen = page.locator('#listen');
+    const filters = listen.locator('#fire-filters-panel'),
+      toggle = listen.getByRole('button', { name: 'Filters', exact: true });
     const query = page.getByRole('searchbox', { name: 'Bible reference' });
     assert(!(await filters.isVisible()));
     await toggle.click();
-    await page.getByRole('radio', { name: reference.book, exact: true }).locator('..').tap();
+    const book = page.getByRole('radio', { name: reference.book, exact: true });
+    await book.locator('..').tap();
+    assert(await book.isChecked(), 'Tapping a book tile selects it without dismissing Filters');
+    const style = page.getByLabel('Style', { exact: true });
+    for (const field of [query, style]) {
+      assert((await field.boundingBox()).height >= 44, 'Filter fields keep 44px touch targets');
+    }
     await query.fill(catalog.referenceLabel(reference));
-    await page.getByLabel('Style', { exact: true }).selectOption(song.styles[0]);
+    await style.selectOption(song.styles[0]);
     const expected = data.songs.filter(
       (entry) =>
         entry.styles.includes(song.styles[0]) &&

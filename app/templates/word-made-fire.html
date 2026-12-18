@@ -19,37 +19,37 @@
   <img src="../assets/word-made-fire/optimized/warm-pages.webp" width="1440" height="480" alt="">
   <canvas class="native-scene" aria-hidden="true"></canvas>
 </div><!--/fire-background-->
-<!--fire-instagram--><a class="fire-instagram" href="https://www.instagram.com/wordmadefire/" target="_blank" rel="noopener noreferrer" aria-label="Word Made Fire on Instagram" title="Word Made Fire on Instagram">
+<!--fire-actions--><div class="fire-header-actions">
+<a href="https://www.instagram.com/wordmadefire/" target="_blank" rel="noopener noreferrer" aria-label="Word Made Fire on Instagram" title="Word Made Fire on Instagram">
   <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/></svg>
-</a><!--/fire-instagram-->
+</a>
+<a href="#about" title="Info">{{info}}</a>
+</div><!--/fire-actions-->
 <!--fire-intro--><div class="fire-intro">
   <p class="fire-lead"><span class="fire-ancient">Ancient words.</span> <span class="fire-fresh">Fresh beats.</span></p>
   <p>Word Made Fire makes short Bible-verse music. Browse its songs here or <a href="{{fire-playlistUrl}}">listen on Suno</a>.</p>
 </div><!--/fire-intro-->
-<!--fire-toolbar--><div class="toolbar-group">
-  <button id="fire-filters-toggle" type="button" hidden aria-expanded="false" aria-controls="fire-filters-panel"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h16M8 3v6m8 0v6m-6 0v6"/></svg>Filters</button>
-</div>
-<div class="toolbar-end">{{info}}</div>
-  <div id="fire-filters-panel" hidden>
-    <form id="song-filters" class="song-filters" hidden aria-label="Song filters">
-      <fieldset id="book-filter" class="book-picker" role="radiogroup" aria-labelledby="book-label" aria-describedby="book-help"><legend id="book-label">Book of the Bible</legend>{{fire-bookTiles}}</fieldset>
-      <div class="filter-field"><label for="verse-search">Bible reference</label><input type="search" id="verse-search" placeholder="James 1:3" aria-describedby="verse-help"></div>
-      <div class="filter-field"><label for="style-filter">Style</label><select id="style-filter"><option value="">All styles</option>{{fire-options}}<option value="__unknown">Style unconfirmed</option></select></div>
-      <button type="reset" class="reset-filters icon-button" aria-label="Clear filters" title="Clear filters"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 7v5h-5M20 12a8 8 0 1 0-2 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <p id="book-help" class="fire-note">Book counts cover the whole song catalog, before other filters.</p>
-      <p id="verse-help" class="fire-note">Book, chapter or verse range; for example Jas 1:2-4.</p>
-    </form>
-  </div>
-<!--/fire-toolbar-->
 <main id="main" tabindex="-1">
-  <p id="fire-motion-status" class="fire-note sr-only" aria-live="polite"></p>
   <section class="fire-section" id="listen" aria-labelledby="listen-title">
     <p class="fire-eyebrow">Listen</p>
     <h2 id="listen-title" class="sr-only">Songs</h2>
-    <div id="library-actions" class="library-actions" hidden aria-label="Full library playback">
-      <button id="play-all" class="icon-button" type="button" aria-label="Play All" title="Play All" aria-describedby="queue-scope"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 5h12M3 10h12M3 15h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="m13 13 8 5-8 5z" fill="currentColor"/></svg></button>
-      <button id="shuffle" class="icon-button" type="button" aria-label="Shuffle" title="Shuffle" aria-describedby="queue-scope"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 5h3c5 0 7 14 12 14h3m-4-4 4 4-4 4M3 19h3c5 0 7-14 12-14h3m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <span id="queue-scope" class="fire-note">All {{fire-count}} songs, regardless of filters.</span>
+    <div class="listen-tools">
+      <div id="library-actions" class="library-actions" hidden role="group" aria-label="Song tools">
+        <button id="play-all" class="icon-button" type="button" aria-label="Play All" title="Play All" aria-describedby="queue-scope"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 5h12M3 10h12M3 15h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="m13 13 8 5-8 5z" fill="currentColor"/></svg></button>
+        <button id="shuffle" class="icon-button" type="button" aria-label="Shuffle" title="Shuffle" aria-describedby="queue-scope"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 5h3c5 0 7 14 12 14h3m-4-4 4 4-4 4M3 19h3c5 0 7-14 12-14h3m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button id="fire-filters-toggle" type="button" title="Filters" hidden aria-expanded="false" aria-controls="fire-filters-panel">{{filters}}</button>
+        <span id="queue-scope" class="fire-note">All {{fire-count}} songs, regardless of filters.</span>
+      </div>
+      <div id="fire-filters-panel" hidden>
+        <form id="song-filters" class="song-filters" hidden aria-label="Song filters">
+          <fieldset id="book-filter" class="book-picker" role="radiogroup" aria-labelledby="book-label" aria-describedby="book-help"><legend id="book-label">Book of the Bible</legend>{{fire-bookTiles}}</fieldset>
+          <div class="filter-field"><label for="verse-search">Bible reference</label><input type="search" id="verse-search" placeholder="James 1:3" aria-describedby="verse-help"></div>
+          <div class="filter-field"><label for="style-filter">Style</label><select id="style-filter"><option value="">All styles</option>{{fire-options}}<option value="__unknown">Style unconfirmed</option></select></div>
+          <button type="reset" class="reset-filters icon-button" aria-label="Clear filters" title="Clear filters"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 7v5h-5M20 12a8 8 0 1 0-2 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <p id="book-help" class="fire-note">Book counts cover the whole song catalog, before other filters.</p>
+          <p id="verse-help" class="fire-note">Book, chapter or verse range; for example Jas 1:2-4.</p>
+        </form>
+      </div>
     </div>
     <p id="song-count" role="status" aria-live="polite" aria-atomic="true">{{fire-count}} of {{fire-count}} songs</p>
     <p id="no-songs" hidden>No songs match. Clear filters to see every song.</p>
