@@ -588,6 +588,7 @@ async function checkContinuousPan(page, touch) {
           moving: surface.matches('.is-panning, .is-gliding'),
           start: Number(range.dataset.gtStart),
           label: range.textContent,
+          all: Array.from(cards, (card) => card.dataset.gtAction || card.textContent).sort(),
           drawn: Array.from(cards).some((card) => {
             const rect = card.getBoundingClientRect();
             return (
@@ -598,6 +599,18 @@ async function checkContinuousPan(page, touch) {
               card.checkVisibility({ opacityProperty: true, visibilityProperty: true, contentVisibilityAuto: true })
             );
           }),
+          cards: Array.from(cards).flatMap((card) => {
+            const rect = card.getBoundingClientRect();
+            if (!(rect.bottom > box.top && rect.top < box.bottom && rect.right > box.left && rect.left < box.right))
+              return [];
+            const visible = card.checkVisibility({
+              opacityProperty: true,
+              visibilityProperty: true,
+              contentVisibilityAuto: true,
+            });
+            return [{ key: `${card.textContent}@${Math.round(rect.left)}`, top: rect.top, visible }];
+          }),
+          height: box.height,
         });
         request = requestAnimationFrame(sample);
       };
@@ -612,7 +625,33 @@ async function checkContinuousPan(page, touch) {
     const moving = frames.filter((frame) => frame.moving);
     assert.ok(moving.length >= 30, `${level}: sampled only ${moving.length} moving frames`);
     const blank = frames.filter(({ drawn }) => !drawn);
-    assert.equal(blank.length, 0, `${level}: frames without cards: ${JSON.stringify(blank.slice(0, 5))}`);
+    assert.ok(
+      frames.some(({ drawn }) => drawn),
+      `${level}: no frame drew a card`,
+    );
+    // Cards sit at their true starts and never dock (owner: "I want the timeline to be true"),
+    // so a frame can lack a card only when no card's true position intersects the view. Labels
+    // stay mounted off screen, so the set of cards must not change while panning.
+    const keys = ({ all }) => all.join('|');
+    assert.ok(
+      frames.every((frame) => keys(frame) === keys(frames[0])),
+      `${level}: cards appeared or disappeared while panning: ${JSON.stringify(blank.slice(0, 2))}`,
+    );
+    const hidden = moving.flatMap(({ label, cards }) =>
+      cards.filter(({ visible }) => !visible).map(({ key }) => `${label}: ${key}`),
+    );
+    assert.deepEqual(hidden.slice(0, 5), [], `${level}: cards in view failed to draw`);
+    // A card at its true date moves with time; one that holds still while the range moves is docked.
+    const docked = moving.slice(1).flatMap((frame, index) => {
+      const previous = moving[index];
+      const [from, to] = (frame.label.match(/\d{3,4}/g) || []).map(Number);
+      const shift = (Math.abs(frame.start - previous.start) * frame.height) / ((to - from) * 365.25);
+      if (shift < 2) return [];
+      return frame.cards
+        .filter(({ key, top }) => previous.cards.some((card) => card.key === key && Math.abs(card.top - top) < 0.5))
+        .map(({ key }) => `${frame.label}: ${key}`);
+    });
+    assert.deepEqual(docked.slice(0, 5), [], `${level}: cards docked while panning`);
     assert.ok(
       moving.every(({ start, label }) => Number.isFinite(start) && label.trim()),
       `${level}: missing range`,
