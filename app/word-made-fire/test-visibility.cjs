@@ -174,7 +174,7 @@ module.exports = async function visibility(browser, url, audioBytes) {
       if (mode === 'no-webgl') {
         await page.waitForFunction(() => document.querySelector('[data-effect="pages"]').motionState.error);
         assert.doesNotMatch(await page.locator('body').textContent(), /Static artwork|WebGL unavailable/);
-        assert.equal(await header.locator('[data-fire-scene] canvas:visible').count(), 0);
+        assert.equal(await header.locator('[data-effect="pages"] canvas:visible').count(), 0);
       }
       if (mode !== 'no-js') {
         await page.locator('.song-card').last().scrollIntoViewIfNeeded();
