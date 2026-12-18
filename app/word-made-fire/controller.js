@@ -456,7 +456,8 @@ for (const event of ['timeupdate', 'durationchange', 'loadedmetadata', 'seeking'
 }
 audio.addEventListener('play', () => {
   pauseVideo();
-  playbackStatus('Loading audio...');
+  // Announce loading without a visible row so switching songs never resizes the player.
+  playbackStatus('Loading audio...', true);
   updateControls();
 });
 audio.addEventListener('playing', () => {
@@ -472,7 +473,7 @@ audio.addEventListener('pause', () => {
   updateControls();
 });
 audio.addEventListener('waiting', () => {
-  if (!failed) playbackStatus('Loading audio...');
+  if (!failed) playbackStatus('Loading audio...', true);
 });
 audio.addEventListener('error', () => {
   if (audio.error) playbackFailure('Audio unavailable.');
