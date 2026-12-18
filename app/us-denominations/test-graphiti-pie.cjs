@@ -8,7 +8,7 @@ const root = path.resolve(__dirname, '../../dist');
 const output = path.resolve(__dirname, '../../.tmp/browser-check');
 fs.mkdirSync(output, { recursive: true });
 
-async function assertSlicePreservesScroll(page, touch) {
+async function assertSlicePreservesPosition(page, { touch, width, height }) {
   const slice = page.locator('.gp-slice[data-gp-id="christian"]');
   await slice.waitFor();
   const heading = page.locator('#group-heading');
@@ -21,24 +21,31 @@ async function assertSlicePreservesScroll(page, touch) {
     return null;
   });
   assert(point, 'The Christian slice remains clickable with the heading above the viewport');
-  const before = await page.evaluate(() => scrollY);
+  const plot = page.locator('.gp-chart > svg');
+  const top = () => plot.evaluate((el) => el.getBoundingClientRect().top);
+  const before = await top();
+  await page.screenshot({ path: path.join(output, `pie-position-${width}x${height}-before.png`) });
   if (touch) await page.touchscreen.tap(point.x, point.y);
   else await page.mouse.click(point.x, point.y);
   await page.getByRole('button', { name: 'Up one level' }).waitFor();
-  const after = await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => resolve(scrollY))));
-  assert.equal(after, before, 'Drilling into a pie slice does not scroll to the heading');
+  const after = await top();
+  await page.screenshot({ path: path.join(output, `pie-position-${width}x${height}-after.png`) });
   assert.equal(new URL(page.url()).searchParams.get('group'), 'christian');
   assert(await heading.evaluate((el) => el === document.activeElement), 'The new heading still receives focus');
+  return Math.abs(after - before);
 }
 
 async function assertResponsivePies(browser, base) {
+  const movements = [];
   for (const size of [
     { width: 1440, height: 900 },
+    { width: 1227, height: 870, dpr: 1.5 },
     { width: 320, height: 640 },
     { width: 640, height: 360 },
   ]) {
     const page = await browser.newPage({
-      viewport: size,
+      viewport: { width: size.width, height: size.height },
+      deviceScaleFactor: size.dpr,
       reducedMotion: 'reduce',
       isMobile: size.width < 1100,
       hasTouch: true,
@@ -130,7 +137,10 @@ async function assertResponsivePies(browser, base) {
       await page.emulateMedia({ forcedColors: 'none' });
       await page.goto(`${base}/us-denominations/`);
     }
-    await assertSlicePreservesScroll(page, size.width < 1100);
+    movements.push({
+      width: size.width,
+      pixels: await assertSlicePreservesPosition(page, { ...size, touch: size.width < 1100 }),
+    });
     await page.goto(`${base}/us-denominations/`);
     await page
       .locator('.gp-left button[data-gp-id="christian"], .gp-right button[data-gp-id="christian"]')
@@ -168,6 +178,10 @@ async function assertResponsivePies(browser, base) {
     assert.deepEqual(errors, [], 'Default surfaces have no uncaught browser errors');
     await page.close();
   }
+  assert(
+    movements.every(({ pixels }) => pixels <= 1),
+    `Slice drill must keep the plot still: ${JSON.stringify(movements)}`,
+  );
 }
 
 async function assertPieRecoveryAndLazyMount(browser, base) {
@@ -312,7 +326,11 @@ async function assertContinuousDrill(browser, base) {
     const scrolled = await parent.evaluate((button) => {
       button.focus({ preventScroll: true });
       window.scrollBy({ top: button.getBoundingClientRect().top - 8, behavior: 'instant' });
-      return { top: button.getBoundingClientRect().top, focused: button === document.activeElement };
+      return {
+        top: button.getBoundingClientRect().top,
+        plotTop: document.querySelector('.gp-chart > svg').getBoundingClientRect().top,
+        focused: button === document.activeElement,
+      };
     });
     assert(
       scrolled.focused && scrolled.top >= 0 && scrolled.top < 12,
@@ -320,6 +338,8 @@ async function assertContinuousDrill(browser, base) {
     );
     await page.keyboard.press('Escape');
     assert.equal(new URL(page.url()).searchParams.get('group'), 'baptist');
+    const plotTop = await pie.locator('.gp-chart > svg').evaluate((el) => el.getBoundingClientRect().top);
+    assert(Math.abs(plotTop - scrolled.plotTop) <= 1, 'Closing a leaf keeps the plot in place');
     assert(
       await parent.evaluate((button) => {
         const { top, bottom } = button.getBoundingClientRect();
