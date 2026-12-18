@@ -298,6 +298,8 @@ assert.equal(
   assert(scan > 0);
   fs.writeFileSync(image, Buffer.concat([jpeg.subarray(0, scan), jpeg.subarray(-2)]));
   assert.throws(() => previews.verify(publishedRoot, [file]), /incomplete JPEG/);
+  fs.writeFileSync(image, Buffer.concat([jpeg.subarray(0, scan), Buffer.from('ffda000201ffd9', 'hex')]));
+  assert.throws(() => previews.verify(publishedRoot, [file]), /incomplete JPEG/);
   fs.writeFileSync(image, jpeg.subarray(0, -2));
   assert.throws(() => previews.verify(publishedRoot, [file]), /incomplete JPEG/);
   fs.writeFileSync(image, jpeg);
@@ -305,6 +307,10 @@ assert.equal(
   const png = fs.readFileSync(icon);
   fs.writeFileSync(icon, png.subarray(0, 33));
   assert.throws(() => previews.withPreview(publishedRoot, 'index.html', html('')), /incomplete PNG/);
+  const partialData = Buffer.from('00000001494441547800000000', 'hex');
+  partialData.writeUInt32BE(require('node:zlib').crc32(partialData.subarray(4, 9)), 9);
+  fs.writeFileSync(icon, Buffer.concat([png.subarray(0, 33), partialData, png.subarray(-12)]));
+  assert.throws(() => previews.withPreview(publishedRoot, 'index.html', html('')), /invalid PNG image data/);
   fs.writeFileSync(icon, png);
 }
 const publishStandalone = require(path.join(fixtureStandalone, 'publish-standalone.cjs'));

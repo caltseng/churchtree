@@ -1,6 +1,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const { inflateSync } = require('node:zlib');
 const config = require('../../site.config.json');
 const standalones = require('../../static/standalone/sites.json');
 const { esc } = require('../shared/html-escape.js');
@@ -58,7 +59,11 @@ function jpegSize(bytes, filename) {
     if ([0xc0, 0xc1, 0xc2].includes(marker) && size >= 8) {
       dimensions = { height: bytes.readUInt16BE(offset + 3), width: bytes.readUInt16BE(offset + 5) };
     }
-    if (marker === 0xda) inScan = true;
+    if (marker === 0xda) {
+      const components = bytes[offset + 2];
+      if (!dimensions || components < 1 || components > 4 || size !== 6 + 2 * components) break;
+      inScan = true;
+    }
     offset += size;
   }
   throw new Error(`${filename}: incomplete JPEG (expected dimensions, scan data and end marker)`);
@@ -66,16 +71,25 @@ function jpegSize(bytes, filename) {
 
 function validateTouchIcon(bytes, filename) {
   assert(bytes.subarray(0, 8).toString('hex') === '89504e470d0a1a0a', `${filename}: expected PNG bytes`);
-  let hasData = false;
+  const data = [];
   for (let offset = 8; offset + 12 <= bytes.length; ) {
     const size = bytes.readUInt32BE(offset);
     const type = bytes.toString('ascii', offset + 4, offset + 8);
     const end = offset + 12 + size;
     if (end > bytes.length) break;
     if (offset === 8 && (type !== 'IHDR' || size !== 13 || !bytes.readUInt32BE(16) || !bytes.readUInt32BE(20))) break;
-    if (type === 'IDAT' && size > 0) hasData = true;
+    if (type === 'IDAT' && size > 0) data.push(bytes.subarray(offset + 8, end - 4));
     if (type === 'IEND') {
-      if (size === 0 && end === bytes.length && hasData) return;
+      if (size === 0 && end === bytes.length && data.length) {
+        let pixels;
+        try {
+          pixels = inflateSync(Buffer.concat(data), { maxOutputLength: 16 * 1024 * 1024 });
+        } catch (error) {
+          throw new Error(`${filename}: invalid PNG image data: ${error.message}`, { cause: error });
+        }
+        assert(pixels.length, `${filename}: empty PNG image data`);
+        return;
+      }
       break;
     }
     offset = end;
