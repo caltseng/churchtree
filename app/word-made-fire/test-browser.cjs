@@ -429,6 +429,31 @@ async function journey(browser, base) {
     await page.waitForFunction((source) => document.querySelector('audio').getAttribute('src') === source, sources[1]);
     await page.locator('#player-previous').click();
     assert.equal(await audio.getAttribute('src'), sources[0]);
+    await playing(page);
+    await page.evaluate(() => {
+      const status = document.querySelector('#player-status');
+      const player = document.querySelector('#global-player');
+      window.statusLog = [{ text: status.textContent, height: player.offsetHeight }];
+      const observer = new MutationObserver(() => {
+        window.statusLog.push({
+          text: status.textContent,
+          quiet: status.classList.contains('sr-only'),
+          height: player.offsetHeight,
+        });
+      });
+      observer.observe(status, { childList: true, characterData: true, subtree: true, attributes: true });
+    });
+    await page.locator('#player-next').click();
+    await playing(page);
+    const statusLog = await page.evaluate(() => window.statusLog);
+    assert(
+      statusLog.some((entry) => entry.text === 'Loading audio...'),
+      'Loading is announced',
+    );
+    for (const entry of statusLog.slice(1)) {
+      assert(entry.quiet, `Status "${entry.text}" stays visually hidden`);
+      assert.equal(entry.height, statusLog[0].height, `Status "${entry.text}" keeps the player height`);
+    }
     await page.locator('#shuffle').click();
     const shuffled = [];
     for (let index = 0; index < sources.length; index++) {
