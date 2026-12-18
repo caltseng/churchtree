@@ -347,6 +347,25 @@ async function assertContinuousDrill(browser, base) {
       }),
       'Dismissing the leaf keeps the same control visible after the content above it shrinks',
     );
+    await page.goBack();
+    await pie.locator('.gp-slice.is-selected[data-gp-id="sbc"]').waitFor();
+    assert(
+      await parent.evaluate((button) => {
+        button.focus({ preventScroll: true });
+        window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
+        return button === document.activeElement && button.getBoundingClientRect().bottom < 0;
+      }),
+      'The retained keyboard control starts offscreen after manual scrolling',
+    );
+    await page.keyboard.press('Escape');
+    assert.equal(new URL(page.url()).searchParams.get('group'), 'baptist');
+    assert(
+      await parent.evaluate((button) => {
+        const { top, bottom } = button.getBoundingClientRect();
+        return button === document.activeElement && top >= 0 && bottom <= innerHeight;
+      }),
+      'Dismissing a leaf with Escape reveals the retained keyboard focus if it was offscreen',
+    );
     await page.close();
   }
 }

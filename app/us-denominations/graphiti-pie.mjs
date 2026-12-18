@@ -85,7 +85,15 @@ export function renderAffiliationPie({ container, data, state, view, onNavigate 
   }
 
   function leaveDetail() {
-    navigate(currentLevel(), !container.contains(container.ownerDocument.activeElement));
+    const focused = container.ownerDocument.activeElement;
+    const retainFocus = container.contains(focused);
+    navigate(currentLevel(), !retainFocus);
+    if (retainFocus && focused.matches(':focus-visible')) {
+      const { top, bottom } = focused.getBoundingClientRect();
+      if (top < 0 || bottom > container.ownerDocument.defaultView.innerHeight) {
+        focused.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+      }
+    }
   }
 
   // Graphiti owns panel drills; the host URL owns leaf details, including deep links and browser history.
