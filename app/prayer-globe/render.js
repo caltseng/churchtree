@@ -325,7 +325,9 @@ ${section(
               : 'Unavailable';
           return `<td>${status}</td>`;
         });
-        rows.push(`<tr><th scope="row"><a href="#${esc(place.id)}">${esc(place.name)}</a></th>${cells.join('')}</tr>`);
+        rows.push(
+          `<tr><th scope="row"><a href="#${esc(place.id)}" data-place-link="${esc(place.id)}">${esc(place.name)}</a></th>${cells.join('')}</tr>`,
+        );
       }
     return `<div class="table-scroll"><table class="coverage"><caption>Spiritual-statistics coverage by profile. “—” means no measure of that category was recorded; “Unavailable” means it was researched and not established.</caption><thead><tr><th scope="col">Place</th>${categories
       .map((c) => `<th scope="col">${esc(model.measureLabel(c))}</th>`)
@@ -382,6 +384,7 @@ ${section(
     })}
 <meta name="referrer" content="no-referrer">
 <link rel="stylesheet" href="globe.css">
+<script defer src="../shared/page-info.js"></script>
 <script defer src="../shared/backend-config.js"></script><script defer src="../shared/content-client.js"></script><script defer src="../shared/html-escape.js"></script><script defer src="../shared/search-normalize.js"></script><script defer src="model.js"></script><script defer src="render.js"></script><script defer src="controller.js" data-src="${esc(controlModule)}"></script>
 </head><body data-mode="prayer">${shell.header({
       pageName: 'Prayer globe',
@@ -393,7 +396,7 @@ ${section(
 <div class="segmented mode-toggle" role="group" aria-label="Briefing mode"><button type="button" data-mode-choice="overview" aria-pressed="false">World overview</button><button type="button" data-mode-choice="prayer" aria-pressed="true">Christian prayer</button></div>
 <div class="search-box"><label for="place-search" class="visually-hidden">Search countries and cities</label><input id="place-search" type="search" placeholder="Search countries and cities" autocomplete="off" aria-describedby="search-status"></div>
 </div>
-<div class="toolbar-end">${shell.infoLink('#about')}</div>`,
+<div class="toolbar-end">${shell.infoLink('#about', { modal: true })}</div>`,
     })}
 <main id="main" tabindex="-1">
 <p id="globe-load-status" role="status"></p>
@@ -412,7 +415,7 @@ ${section(
 <button type="button" id="reset-view" class="icon-button" aria-label="Reset view" title="Reset view">${ICONS.reset}</button>
 <button type="button" id="show-list" class="icon-button" aria-label="All places" title="All places">${ICONS.list}</button>
 </div>
-<p id="globe-help" class="globe-legend"><span class="swatch covered"></span>Briefing <span class="swatch city"></span>City briefing <span class="swatch none"></span>No briefing yet<span class="legend-hint">. Zoom in to see city names.</span></p>
+<a class="globe-credit" href="#about">UN WUP 2025 &middot; Natural Earth</a>
 </section>
 <div class="briefing-panel" id="briefing">
 <nav id="directory" class="directory" aria-labelledby="directory-title" hidden><h2 id="directory-title">All places</h2><p id="search-status" class="search-status" role="status"></p><ol class="place-list" id="place-list"></ol></nav>
@@ -420,15 +423,17 @@ ${section(
 <div id="profiles" class="profiles"></div>
 </div>
 </div>
+</main>
 <section id="about" class="about" aria-labelledby="about-heading"><h2 id="about-heading">Sources and methods</h2>
 <p>Sourced briefings on the 80 most populous countries and areas and their largest cities.<span class="prayer-only"> Christian prayer mode adds church context and prayer focuses.</span></p>
+<p id="globe-help"><span class="swatch covered"></span>Briefing <span class="swatch city"></span>City briefing <span class="swatch none"></span>No briefing yet. Zoom in to see city names.</p>
 <p>Places: United Nations, <a href="https://population.un.org/wup/">World Urbanization Prospects 2025</a> (CC BY 3.0 IGO), consistent with World Population Prospects 2024. Boundaries: <a href="https://www.naturalearthdata.com/">Natural Earth</a> 1:110m Admin 0 v5.1.2, public domain. Boundaries are for navigation, not a statement on disputed borders.</p>
 <div id="globe-methods"></div>
 <details><summary>Freshness and review</summary><p>Each development shows its event or report date. It is labelled recent only within ${model.RECENT_WINDOW_DAYS} days of today and then becomes dated background. Research dates never change when the site is rebuilt. A briefing older than ${model.REVIEW_DUE_DAYS} days since review is marked as due for review.</p></details>
 <details><summary>Reuse and limits</summary><p>No Operation World or Joshua Project content is used. Sources are cited for verification; citation does not imply their endorsement. World overview hides the Christian layer of church statistics and suggested focuses. The mode is part of the address so you can link directly to it.</p><p>Pew Research Center bears no responsibility for the analyses or interpretations of the data presented here. The opinions expressed herein, including any implications for policy, are those of the author and not of Pew Research Center.</p></details>
-<p><a href="#main">Return to globe</a> · <a href="../#explore">All Main Branch explorations</a></p>
+<p><a href="../#explore">All Main Branch explorations</a></p>
 </section>
-</main></body></html>
+</body></html>
 `;
   }
 

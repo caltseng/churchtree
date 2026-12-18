@@ -48,6 +48,19 @@
 .page-toolbar label { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .toolbar-group { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
 .toolbar-end { display: inline-flex; align-items: center; gap: 6px; margin-inline-start: auto; }
+.page-info-dialog {
+  box-sizing: border-box; width: min(44rem, calc(100% - 1.5rem)); max-height: calc(100dvh - 1.5rem);
+  padding: 0 1rem 1rem; overflow: auto; overscroll-behavior: contain;
+  color: var(--ct-text); background: var(--ct-surface); border: 1px solid var(--ct-border);
+  border-radius: 12px; box-shadow: 0 12px 30px var(--ct-shadow);
+}
+.page-info-dialog::backdrop { background: rgb(0 0 0 / .45); }
+.page-info-dialog > form {
+  position: sticky; top: 0; z-index: 1; display: flex; justify-content: flex-end;
+  padding-block: .5rem; background: var(--ct-surface);
+}
+.page-info-dialog > form > button { min-height: var(--ct-touch-target); }
+.page-info-dialog > section > h2 { margin-top: 0; }
 .page-header :is(.page-bar button, .page-toolbar :is(button, select, input, summary, .toolbar-link)) {
   box-sizing: border-box; height: 32px; min-height: 32px; margin: 0; padding: 0 10px;
   border: 1px solid var(--ct-border-control); border-radius: 6px;

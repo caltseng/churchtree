@@ -146,10 +146,7 @@
       if (view) syncGlobeSelection(found, move, instant);
       if (push) history.pushState({ place: id }, '', model.stateURL(location.pathname, location.search, mode, id));
       document.getElementById('briefing').scrollTop = 0;
-      if (focus)
-        profiles
-          .querySelector('h2')
-          .focus({ preventScroll: Boolean(view) && !matchMedia('(max-width: 820px)').matches });
+      if (focus) profiles.querySelector('h2').focus({ preventScroll: true });
     }
 
     function syncGlobeSelection(found, move, instant) {
@@ -197,10 +194,20 @@
 
     document.addEventListener('click', (event) => {
       const link = event.target.closest('a[data-place-link]');
-      if (!link || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey) return;
+      if (
+        !link ||
+        event.defaultPrevented ||
+        event.button ||
+        event.altKey ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey
+      )
+        return;
       const id = link.dataset.placeLink;
       if (id) {
         event.preventDefault();
+        link.closest('dialog[open]')?.close('navigate');
         select(id, { push: true, focus: true, move: true });
       }
     });
@@ -266,12 +273,7 @@
     }
 
     function reveal(fragment) {
-      const target =
-        fragment !== selected
-          ? document.getElementById(fragment)
-          : !view || matchMedia('(max-width: 820px)').matches
-            ? profiles.querySelector('h2')
-            : null;
+      const target = fragment !== selected ? document.getElementById(fragment) : null;
       if (!target) return;
       for (
         let disclosure = target.closest('details');
@@ -290,7 +292,6 @@
         if (found !== selected) select(found);
         reveal(state.place);
       } else if (!state.place && selected) deselect({ push: false });
-      // Other page fragments such as #about keep the open briefing.
     });
     applySearch();
     const initial = model.parseState(location.search, location.hash);
@@ -304,7 +305,6 @@
       // Reposition a deep link after layout changes, without jumping back after navigation.
       settleInitialLink = () => {
         if (location.href !== initialURL) return;
-        if (view && !matchMedia('(max-width: 820px)').matches) scrollTo(0, 0);
         reveal(initial.place);
       };
       settleInitialLink();

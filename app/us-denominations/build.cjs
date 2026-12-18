@@ -157,6 +157,7 @@ function build() {
     canonical: `https://${shell.domain}/us-denominations/`,
   })}
 <link rel="stylesheet" href="affiliation.css">
+<script defer src="../shared/page-info.js"></script>
 <script defer src="public-data.js"></script><script defer src="../shared/html-escape.js"></script><script defer src="../shared/graphiti-error.js"></script><script defer src="../${graphitiDirectory}/loader.js"></script><script defer src="view.js"></script><script defer src="controller.js"></script>
 </head><body>${shell.header({
     pageName: 'U.S. denominations',
@@ -170,7 +171,7 @@ function build() {
 <label for="demographic-population">Population <select id="demographic-population"></select></label></div>
 <button type="button" id="back">Back</button><button type="button" id="reset">Reset</button>
 <button type="button" id="list-toggle" aria-pressed="false">List</button></div>
-<div class="toolbar-end"><a class="toolbar-link" href="#methodology">${shell.iconLabel('info', 'Methods')}</a></div>`,
+<div class="toolbar-end">${shell.infoLink('#methodology', { modal: true })}</div>`,
   })}
 <main id="main" tabindex="-1">
 <p id="route-status" role="status"></p>
@@ -194,7 +195,7 @@ ${sourceLink('classification')}. Nondenominational and nonspecific Protestant re
 <p>${esc(data.reuse.disclaimer)}</p>
 <p>Original Main Branch visualization of selected attributed published aggregate excerpts, not a mirrored chart, full catalogue or principal-part republication.
 <a href="${esc(data.reuse.termsUrl)}">Pew Terms of Use</a> (effective May 25, 2018; checked November 22, 2026), sections 1 and 2; section 3 restrictions and section 13 dataset terms also reviewed. No written permission has been obtained or claimed. Expansion requires renewed excerpt/reuse review. Publisher artwork, prior waves, detailed demographic cross-tabs and microdata are excluded. ${esc(data.demographics.reuseLimits)}</p></div></details>
-<p><a href="#main">Return to explorer</a> &middot; <a href="../#explore">All Main Branch explorations</a></p></section></main></body></html>
+<p><a href="../#explore">All Main Branch explorations</a></p></section></main></body></html>
 `;
   fs.writeFileSync(
     path.join(__dirname, 'public-data.js'),

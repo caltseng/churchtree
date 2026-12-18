@@ -48,7 +48,8 @@ affiliation, never historical lineage, and leaves timeline files untouched.
   Graphiti animates between levels without remounting; its center arrow, Back,
   Reset, ancestor breadcrumbs and browser history navigate the hierarchy.
   The current level appears once as the heading. Activating a slice or callout
-  focuses the heading without scrolling to it. A leaf retains the parent pie
+  focuses the heading without scrolling to it and keeps the plot in place within
+  the pane's scroll range. A leaf retains the parent pie
   and highlights the selected slice; thresholds and unavailable values never
   acquire a slice, even in a direct leaf link. Activating the selected leaf
   again keeps it selected. Escape dismisses a leaf and keeps
@@ -70,7 +71,7 @@ affiliation, never historical lineage, and leaves timeline files untouched.
 Every chart, drill-down, list and fallback keeps a compact visible Pew credit,
 direct source link and notice, plus the measure and denominator. Thresholds and
 partial coverage stay beside affected estimates. The interactive view groups
-source rows by citation in one **Info** disclosure near the chart, along with
+source rows by citation in one **Estimate notes** disclosure near the chart, along with
 the published denominator, known total, fielding, methods and disclaimers. The no-JavaScript view links to shared
 source locators. Each figure resolves to its source row, and a derived value
 keeps its inputs, formula and rounding.

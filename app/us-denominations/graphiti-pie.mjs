@@ -74,6 +74,7 @@ export function renderAffiliationPie({ container, data, state, view, onNavigate 
   const events = new AbortController();
   const capture = { capture: true, signal: events.signal };
   const plot = container.querySelector('.gp-chart > svg');
+  const pane = container.closest('main');
 
   function navigate(group, focus) {
     const top = plotTop;
@@ -81,7 +82,7 @@ export function renderAffiliationPie({ container, data, state, view, onNavigate 
     onNavigate(group, focus);
     if (top === undefined) return;
     const delta = plot.getBoundingClientRect().top - top;
-    if (Math.abs(delta) >= 1) container.ownerDocument.defaultView.scrollBy({ top: delta, behavior: 'instant' });
+    if (Math.abs(delta) >= 1) pane.scrollBy({ top: delta, behavior: 'instant' });
   }
 
   function leaveDetail() {
@@ -90,7 +91,8 @@ export function renderAffiliationPie({ container, data, state, view, onNavigate 
     navigate(currentLevel(), !retainFocus);
     if (retainFocus && focused.matches(':focus-visible')) {
       const { top, bottom } = focused.getBoundingClientRect();
-      if (top < 0 || bottom > container.ownerDocument.defaultView.innerHeight) {
+      const bounds = pane.getBoundingClientRect();
+      if (top < bounds.top || bottom > bounds.bottom) {
         focused.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
       }
     }

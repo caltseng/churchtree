@@ -95,8 +95,8 @@ function iconLabel(icon, text) {
   return `${icons[icon]}<span class="toolbar-text">${esc(text)}</span>`;
 }
 
-function infoLink(href) {
-  return `<a class="toolbar-link" href="${esc(href)}">${iconLabel('info', 'Info')}</a>`;
+function infoLink(href, { modal = false } = {}) {
+  return `<a class="toolbar-link" href="${esc(href)}"${modal ? ' data-page-info' : ''}>${iconLabel('info', 'Info')}</a>`;
 }
 
 function footer({ className, content, prefix, showBrand = false, id, tag = 'footer' }) {
