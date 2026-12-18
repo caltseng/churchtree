@@ -1,6 +1,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; color: var(--ct-text); background: var(--ct-page); font: 1rem/1.5 system-ui, sans-serif; }
 body:has(.affiliation-graphiti) { height: 100dvh; display: flex; flex-direction: column; }
+/* Pie navigation anchors the plot explicitly; do not let browser scroll anchoring compete. */
 body:has(.affiliation-graphiti) main { position: relative; flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; overflow-anchor: none; }
 [hidden] { display: none !important; }
 a { color: var(--ct-link); text-underline-offset: .15em; }

@@ -8,7 +8,8 @@ const root = path.resolve(__dirname, '../../dist');
 const output = path.resolve(__dirname, '../../.tmp/browser-check');
 fs.mkdirSync(output, { recursive: true });
 
-async function assertSlicePreservesScroll(page, touch) {
+async function assertSlicePreservesPosition(page, touch) {
+  const { width, height } = page.viewportSize();
   const slice = page.locator('.gp-slice[data-gp-id="christian"]');
   await slice.waitFor();
   const heading = page.locator('#group-heading');
@@ -19,6 +20,9 @@ async function assertSlicePreservesScroll(page, touch) {
       behavior: 'instant',
     });
   });
+  if (width === 1440) {
+    assert(await page.locator('main').evaluate((panel) => panel.scrollTop > 0), 'The chart pane can scroll');
+  }
   const point = await slice.evaluate((el) => {
     const bounds = el.getBoundingClientRect();
     for (let y = Math.max(8, bounds.top + 8); y < Math.min(innerHeight, bounds.bottom) - 8; y += 8)
@@ -26,31 +30,33 @@ async function assertSlicePreservesScroll(page, touch) {
         if (document.elementFromPoint(x, y) === el) return { x, y };
     return null;
   });
-  assert(point, 'The Christian slice remains clickable with the heading above the viewport');
-  const before = await page.locator('main').evaluate((panel) => panel.scrollTop);
+  assert(point, 'The Christian slice remains clickable after scrolling the pane');
+  const plot = page.locator('.gp-chart > svg');
+  const top = () => plot.evaluate((el) => el.getBoundingClientRect().top);
+  const before = await top();
+  await page.screenshot({ path: path.join(output, `pie-position-${width}x${height}-before.png`) });
   if (touch) await page.touchscreen.tap(point.x, point.y);
   else await page.mouse.click(point.x, point.y);
   await page.getByRole('button', { name: 'Up one level' }).waitFor();
-  const after = await page.locator('main').evaluate(
-    (panel) =>
-      new Promise((resolve) => {
-        requestAnimationFrame(() => resolve(panel.scrollTop));
-      }),
-  );
-  assert(before > 0, 'Only the chart pane scrolls');
-  assert.equal(after, before, 'Drilling into a pie slice does not scroll to the heading');
+  const after = await top();
+  await page.screenshot({ path: path.join(output, `pie-position-${width}x${height}-after.png`) });
+  assert.equal(await page.evaluate(() => scrollY), 0, 'Drilling into a pie slice does not scroll the document');
   assert.equal(new URL(page.url()).searchParams.get('group'), 'christian');
   assert(await heading.evaluate((el) => el === document.activeElement), 'The new heading still receives focus');
+  return Math.abs(after - before);
 }
 
 async function assertResponsivePies(browser, base) {
+  const movements = [];
   for (const size of [
     { width: 1440, height: 900 },
+    { width: 1227, height: 870, dpr: 1.5 },
     { width: 320, height: 640 },
     { width: 640, height: 360 },
   ]) {
     const page = await browser.newPage({
-      viewport: size,
+      viewport: { width: size.width, height: size.height },
+      deviceScaleFactor: size.dpr,
       reducedMotion: 'reduce',
       isMobile: size.width < 1100,
       hasTouch: true,
@@ -159,7 +165,10 @@ async function assertResponsivePies(browser, base) {
       await page.goto(`${base}/us-denominations/`);
       await page.setViewportSize({ width: size.width, height: 650 });
     }
-    await assertSlicePreservesScroll(page, size.width < 1100);
+    movements.push({
+      width: size.width,
+      pixels: await assertSlicePreservesPosition(page, size.width < 1100),
+    });
     if (size.width === 1440) await page.setViewportSize(size);
     await page.goto(`${base}/us-denominations/`);
     await page
@@ -198,6 +207,10 @@ async function assertResponsivePies(browser, base) {
     assert.deepEqual(errors, [], 'Default surfaces have no uncaught browser errors');
     await page.close();
   }
+  assert(
+    movements.every(({ pixels }) => pixels <= 1),
+    `Slice drill must keep the plot still: ${JSON.stringify(movements)}`,
+  );
 }
 
 async function assertPieRecoveryAndLazyMount(browser, base) {
@@ -336,12 +349,17 @@ async function assertContinuousDrill(browser, base) {
     await page.goBack();
     await page.goBack();
     await pie.locator('.gp-slice.is-selected[data-gp-id="sbc"]').waitFor();
+    await page.setViewportSize({ width, height: Math.min(height, 650) });
     const scrolled = await parent.evaluate((button) => {
       button.focus({ preventScroll: true });
       const panel = button.closest('main');
       const top = panel.getBoundingClientRect().top;
       panel.scrollBy({ top: button.getBoundingClientRect().top - top - 8, behavior: 'instant' });
-      return { top: button.getBoundingClientRect().top - top, focused: button === document.activeElement };
+      return {
+        top: button.getBoundingClientRect().top - top,
+        plotTop: document.querySelector('.gp-chart > svg').getBoundingClientRect().top,
+        focused: button === document.activeElement,
+      };
     });
     assert(
       scrolled.focused && scrolled.top >= 0,
@@ -349,6 +367,11 @@ async function assertContinuousDrill(browser, base) {
     );
     await page.keyboard.press('Escape');
     assert.equal(new URL(page.url()).searchParams.get('group'), 'baptist');
+    const plotTop = await pie.locator('.gp-chart > svg').evaluate((el) => el.getBoundingClientRect().top);
+    assert(
+      Math.abs(plotTop - scrolled.plotTop) <= 1,
+      `Closing a leaf keeps the plot in place at ${width}px: ${scrolled.plotTop} -> ${plotTop}`,
+    );
     assert(
       await parent.evaluate((button) => {
         const { top, bottom } = button.getBoundingClientRect();
@@ -360,6 +383,33 @@ async function assertContinuousDrill(browser, base) {
       }),
       'Dismissing the leaf keeps the same control visible after the content above it shrinks',
     );
+    if (width < 1100) {
+      await page.goBack();
+      await pie.locator('.gp-slice.is-selected[data-gp-id="sbc"]').waitFor();
+      await page.setViewportSize({ width, height: 500 });
+      assert(
+        await parent.evaluate((button) => {
+          button.focus({ preventScroll: true });
+          const panel = button.closest('main');
+          panel.scrollTo({ top: panel.scrollHeight, behavior: 'instant' });
+          return (
+            button === document.activeElement &&
+            button.getBoundingClientRect().bottom < panel.getBoundingClientRect().top
+          );
+        }),
+        'The retained keyboard control starts offscreen after manual scrolling',
+      );
+      await page.keyboard.press('Escape');
+      assert.equal(new URL(page.url()).searchParams.get('group'), 'baptist');
+      assert(
+        await parent.evaluate((button) => {
+          const { top, bottom } = button.getBoundingClientRect();
+          const bounds = button.closest('main').getBoundingClientRect();
+          return button === document.activeElement && top >= bounds.top && bottom <= bounds.bottom;
+        }),
+        'Dismissing a leaf with Escape reveals the retained keyboard focus if it was offscreen',
+      );
+    }
     await page.close();
   }
 }

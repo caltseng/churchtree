@@ -48,7 +48,8 @@ affiliation, never historical lineage, and leaves timeline files untouched.
   Graphiti animates between levels without remounting; its center arrow, Back,
   Reset, ancestor breadcrumbs and browser history navigate the hierarchy.
   The current level appears once as the heading. Activating a slice or callout
-  focuses the heading without scrolling to it. A leaf retains the parent pie
+  focuses the heading without scrolling to it and keeps the plot in place within
+  the pane's scroll range. A leaf retains the parent pie
   and highlights the selected slice; thresholds and unavailable values never
   acquire a slice, even in a direct leaf link. Activating the selected leaf
   again keeps it selected. Escape dismisses a leaf and keeps

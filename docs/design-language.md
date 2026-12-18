@@ -95,6 +95,7 @@ renderer and host responsibilities.
   `short-label` spans when a phone needs a shorter visible name. Keep the full name as the
   accessible name. In the page bar, center icon-only artwork in its button without
   the horizontal padding used by text controls. Only Home uses `siteHeader()`.
+  Keep Home's card layout controls with the intro copy, not in the site header or a separate toolbar.
 - **Word Made Fire exception.** The owner approved keeping "Ancient words. Fresh beats." and
   the one-line intro with its Suno Bible playlist link inside the animated Word Made Fire
   header. This is the exception to the merged-header tagline and no-description rules, not a

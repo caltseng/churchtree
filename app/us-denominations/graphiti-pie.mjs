@@ -58,12 +58,13 @@ export function renderAffiliationPie({ container, data, state, view, onNavigate 
   });
   let selected;
   let syncing = false;
+  let plotTop;
   const mounted = mountPie(container, result.value, {
     name: 'U.S. adult religious affiliations',
     motion: pieMotion,
     initialState: stateFor(levelOf(state.group)),
     onStateChange: ({ path }) => {
-      if (!syncing) onNavigate(path.at(-1));
+      if (!syncing) navigate(path.at(-1));
     },
   });
   if (!mounted.ok)
@@ -72,14 +73,28 @@ export function renderAffiliationPie({ container, data, state, view, onNavigate 
   const currentLevel = () => pie.getState().path.at(-1);
   const events = new AbortController();
   const capture = { capture: true, signal: events.signal };
+  const plot = container.querySelector('.gp-chart > svg');
+  const pane = container.closest('main');
+
+  function navigate(group, focus) {
+    const top = plotTop;
+    plotTop = undefined;
+    onNavigate(group, focus);
+    if (top === undefined) return;
+    const delta = plot.getBoundingClientRect().top - top;
+    if (Math.abs(delta) >= 1) pane.scrollBy({ top: delta, behavior: 'instant' });
+  }
 
   function leaveDetail() {
     const focused = container.ownerDocument.activeElement;
     const retainFocus = container.contains(focused);
-    onNavigate(currentLevel(), !retainFocus);
-    // The summary can shrink above the still-mounted pie and move the focused control offscreen.
+    navigate(currentLevel(), !retainFocus);
     if (retainFocus && focused.matches(':focus-visible')) {
-      focused.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+      const { top, bottom } = focused.getBoundingClientRect();
+      const bounds = pane.getBoundingClientRect();
+      if (top < bounds.top || bottom > bounds.bottom) {
+        focused.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+      }
     }
   }
 
@@ -89,12 +104,14 @@ export function renderAffiliationPie({ container, data, state, view, onNavigate 
     (event) => {
       const target = event.target.closest('[data-gp-id], .gp-up, .gp-back');
       if (!target) return;
+      // Capture before Graphiti renders or the host replaces the breadcrumbs and summary.
+      plotTop = plot.getBoundingClientRect().top;
       const id = target.dataset.gpId;
       if (id ? panels.has(id) : !selected) return;
       event.stopPropagation();
       // Activating the selected leaf again keeps it selected; Escape and the center control leave details.
       if (id) {
-        if (id !== selected) onNavigate(id);
+        if (id !== selected) navigate(id);
       } else leaveDetail();
     },
     capture,
@@ -102,7 +119,9 @@ export function renderAffiliationPie({ container, data, state, view, onNavigate 
   container.addEventListener(
     'keydown',
     (event) => {
-      if (event.key !== 'Escape' || !selected || event.repeat) return;
+      if (event.key !== 'Escape' || event.repeat) return;
+      plotTop = plot.getBoundingClientRect().top;
+      if (!selected) return;
       event.preventDefault();
       event.stopPropagation();
       leaveDetail();
