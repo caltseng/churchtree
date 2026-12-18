@@ -15,7 +15,10 @@ The site owns the mode and search toolbar, place list, URL state, briefings,
 The [pinned Graphiti runtime](architecture/README.md#graphiti-rendering) supplies
 the orthographic canvas, camera, hit testing, drag, wheel, pinch and keyboard
 controls. The site adapter maps hits to places, adds padding to city taps and
-wires the buttons to the Graphiti camera.
+wires the buttons to the Graphiti camera. The globe stays in view while the
+place list or selected briefing scrolls in its pane. **Info** opens the globe
+key, source credits, and selection and coverage notes in a dialog without
+changing the mode, selected place, or camera.
 
 Wheel and pinch zoom around the current camera center, up to 4×. Opening a
 place from search or the list makes it the camera focus, zooming to at least

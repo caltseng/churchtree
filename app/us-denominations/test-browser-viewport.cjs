@@ -299,7 +299,7 @@ async function checkChartGestures({ page, context, content, base, size, chartSna
 
 async function checkWideLayoutSummary({ page, content, base, size, openInfo }) {
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-  await openInfo(/Info.*religious service attendance/);
+  await openInfo(/Estimate notes.*religious service attendance/);
   await page.goto(
     base +
       `/us-denominations/?view=demographics&dimension=${qualifiedPopulation.dimension}&population=${qualifiedPopulation.id}`,
@@ -485,7 +485,7 @@ async function checkAttendance({ page, content, base, size, heading, openInfo })
   assert.match(await content.textContent(), /excluding weddings and funerals/);
   assert.match(await content.textContent(), /ATTENDPERRLS/);
   assert(!/ of U.S. adults/.test(await content.textContent()));
-  await openInfo(/Info.*religious service attendance/);
+  await openInfo(/Estimate notes.*religious service attendance/);
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   const attendanceRows = () => comparisonRows(content, 'attendance');
   const attendanceChart = await attendanceRows();
@@ -588,6 +588,11 @@ async function checkDemographics({ page, content, base, size, heading, openInfo 
   await heading(`Affiliations within ${qualifiedPopulation.label}`);
   await page.locator('#demographic-dimension').selectOption(secondDimension.id);
   await heading(`Affiliations within ${secondPopulation.label}`);
+  const methods = page.getByRole('dialog', { name: 'Sources and methodology' });
+  const info = page.getByRole('button', { name: 'Info', exact: true });
+  const unchangedURL = page.url();
+  await info.press('Enter');
+  await methods.waitFor();
   for (const detail of await page.locator('#methodology > details').all()) {
     const summary = detail.locator('summary').first();
     assert.equal(await detail.getAttribute('open'), null, 'Methodology starts collapsed');
@@ -599,6 +604,10 @@ async function checkDemographics({ page, content, base, size, heading, openInfo 
     await page.keyboard.press('Space');
     assert.equal(await detail.getAttribute('open'), null, 'Methodology closes by keyboard');
   }
+  await page.keyboard.press('Escape');
+  await methods.waitFor({ state: 'hidden' });
+  assert(await info.evaluate((el) => el === document.activeElement));
+  assert.equal(page.url(), unchangedURL);
   await page.goBack();
   await heading(`Affiliations within ${qualifiedPopulation.label}`);
   await page.goForward();

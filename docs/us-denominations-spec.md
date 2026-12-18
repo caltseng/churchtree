@@ -70,7 +70,7 @@ affiliation, never historical lineage, and leaves timeline files untouched.
 Every chart, drill-down, list and fallback keeps a compact visible Pew credit,
 direct source link and notice, plus the measure and denominator. Thresholds and
 partial coverage stay beside affected estimates. The interactive view groups
-source rows by citation in one **Info** disclosure near the chart, along with
+source rows by citation in one **Estimate notes** disclosure near the chart, along with
 the published denominator, known total, fielding, methods and disclaimers. The no-JavaScript view links to shared
 source locators. Each figure resolves to its source row, and a derived value
 keeps its inputs, formula and rounding.

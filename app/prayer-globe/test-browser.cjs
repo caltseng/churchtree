@@ -29,6 +29,17 @@ const waitView = (page, predicate, expected) =>
   );
 const visibleText = (page) => page.locator('article.profile.is-selected').innerText();
 
+async function fixedViewport(page) {
+  assert(
+    await page.evaluate(() => {
+      const { scrollHeight, scrollWidth } = document.documentElement;
+      const stage = document.getElementById('globe').getBoundingClientRect();
+      return scrollHeight <= innerHeight && scrollWidth <= innerWidth && scrollY === 0 && stage.bottom <= innerHeight;
+    }),
+    'The entire globe fits and the document does not scroll',
+  );
+}
+
 async function open(context, url, errors) {
   const page = await context.newPage();
   page.on('pageerror', (error) => errors.push(error.message));
@@ -44,6 +55,7 @@ async function desktop(browser, base) {
   const errors = [];
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await open(context, base + '/prayer-globe/', errors);
+  await fixedViewport(page);
   assert.equal(await page.locator('#profiles > *').count(), 0, 'Directory load mounts no briefings');
   const spin = page.getByRole('button', { name: 'Automatic rotation' });
   assert.equal(await spin.getAttribute('aria-pressed'), 'true', 'Globe spins when motion is allowed');
@@ -91,6 +103,22 @@ async function desktop(browser, base) {
   await page.waitForURL(/#lagos$/);
   assert.match(await visibleText(page), /Largest city of Nigeria/i);
   const kept = await viewOf(page);
+  const info = page.getByRole('button', { name: 'Info', exact: true });
+  const about = page.getByRole('dialog', { name: 'Sources and methods' });
+  assert(await about.isHidden());
+  const selectedURL = page.url();
+  await info.press('Enter');
+  await about.waitFor();
+  assert(await about.getByRole('link', { name: 'World Urbanization Prospects 2025' }).isVisible());
+  assert(
+    await about.getByRole('button', { name: 'Close', exact: true }).evaluate((el) => el === document.activeElement),
+  );
+  await page.keyboard.press('Escape');
+  await about.waitFor({ state: 'hidden' });
+  assert(await info.evaluate((el) => el === document.activeElement));
+  assert.equal(page.url(), selectedURL);
+  assert.deepEqual(await viewOf(page), kept);
+  await fixedViewport(page);
   await page.getByRole('link', { name: 'Nigeria', exact: true }).first().click();
   await page.waitForURL(/#nigeria$/);
   assert.match(await visibleText(page), /Country · population rank 6/i);
@@ -323,28 +351,25 @@ async function mobile(browser, base, size, saveNativeTrace) {
   const deepLink = base + '/prayer-globe/?mode=overview#tokyo';
   const portrait = size.height > size.width;
   const page = await open(context, portrait ? base + '/prayer-globe/' : deepLink, errors);
+  await fixedViewport(page);
   if (portrait) {
-    const before = (await viewOf(page)).longitude;
-    await waitView(page, (v, before) => v.longitude !== before, before);
-    await page.evaluate(() => document.getElementById('directory').scrollIntoView());
-    await page.waitForFunction(() => document.getElementById('globe').getBoundingClientRect().bottom < 0);
-    const [paused, later] = await page.evaluate(async () => {
-      const { getView } = window.prayerGlobeView;
-      const nextFrame = () => new Promise(requestAnimationFrame);
-      await nextFrame();
-      await nextFrame();
-      const before = getView();
-      for (let i = 0; i < 8; i++) await nextFrame();
-      return [before, getView()];
-    });
-    assert.deepEqual(later, paused, 'Globe stops rotating while the stage is offscreen');
-    assert.equal(await page.getByRole('button', { name: 'Automatic rotation' }).getAttribute('aria-pressed'), 'true');
-    await page.evaluate(() => window.scrollTo(0, 0));
-    await waitView(page, (v, paused) => v.longitude !== paused.longitude, paused);
+    await page.locator('#place-list li').last().scrollIntoViewIfNeeded();
+    assert(await page.locator('#briefing').evaluate((panel) => panel.scrollTop > 0));
+    await fixedViewport(page);
+    const info = page.getByRole('button', { name: 'Info', exact: true });
+    await info.tap();
+    const about = page.getByRole('dialog', { name: 'Sources and methods' });
+    await about.locator('#globe-methods summary').first().tap();
+    await about.locator('#globe-methods tbody tr').last().scrollIntoViewIfNeeded();
+    assert(await about.evaluate((dialog) => dialog.scrollTop > 0));
+    await about.getByRole('button', { name: 'Close', exact: true }).tap();
+    await about.waitFor({ state: 'hidden' });
+    assert(await info.evaluate((el) => el === document.activeElement));
+    await fixedViewport(page);
     await page.goto(deepLink);
     await page.waitForFunction(() => window.prayerGlobeView);
   }
-  assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'No horizontal overflow');
+  await fixedViewport(page);
   assert(await page.locator('#tokyo').isVisible());
   for (const name of ['Zoom in', 'Zoom out', 'Automatic rotation', 'Reset view', 'All places']) {
     const target = await page.getByRole('button', { name, exact: true }).boundingBox();
@@ -449,6 +474,9 @@ async function noScript(browser, base) {
   assert.equal(page.url(), url);
   assert(await page.locator('#globe').isHidden());
   assert.equal(await page.locator('article.profile').count(), 0);
+  await page.getByRole('link', { name: 'Info', exact: true }).click();
+  assert.equal(new URL(page.url()).hash, '#about');
+  assert(await page.getByRole('link', { name: 'World Urbanization Prospects 2025' }).isVisible());
   await page.getByRole('link', { name: 'Main Branch home' }).first().click();
   assert.equal(page.url(), `${base}/`);
   await context.close();

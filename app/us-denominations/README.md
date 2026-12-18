@@ -7,6 +7,11 @@ lineage. [`sources.json`](../../history/us-denominations/sources.json) records p
 The [route specification](../../docs/us-denominations-spec.md) owns intent, data
 caveats and non-goals.
 
+The pie keeps the route controls in view and scrolls the comparison pane, not
+the document. Toolbar **Info** opens the shared study methodology and reuse
+notes; chart-level source markers and **Estimate notes** still describe the
+selected estimate or group.
+
 ## Offline route commands
 
 From the repository root, use the checked-in data to generate the route's
@@ -132,7 +137,7 @@ caveat once and references canonical metadata in `sources` by `sourceId`.
 `view.sourceFor(data, record)` resolves citations for both static and browser
 rendering; unknown references throw rather than silently omit provenance.
 Each estimate ends with a numbered marker. In the interactive view it opens
-the matching source in Info; the no-JavaScript view links to shared numbered
+the matching source in Estimate notes; the no-JavaScript view links to shared numbered
 entries with the published row locators.
 Build-time inputs, expanded presentations and demographic ledgers are unchanged.
 Inputs, hashes, review tooling and CommonJS loaders remain internal.

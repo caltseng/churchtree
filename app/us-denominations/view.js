@@ -156,7 +156,7 @@
     return `<p class="credit">${data.reuse.notices.map(esc).join(' ')}.</p>`;
   }
   function info(label, body) {
-    return `<details class="info-detail"><summary><span aria-hidden="true">&#9432;</span> Info<span class="visually-hidden">: sources, methods and notes for ${esc(label)}</span></summary>
+    return `<details class="info-detail"><summary><span aria-hidden="true">&#9432;</span> Estimate notes<span class="visually-hidden">: sources and methods for ${esc(label)}</span></summary>
       <div class="info-body">${body}</div></details>`;
   }
   const fmt = (n) => String(Math.round(n * 1000) / 1000);
