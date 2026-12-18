@@ -1,6 +1,7 @@
 Bootstrap Icons v1.11.3
 https://github.com/twbs/icons/tree/v1.11.3
 Facebook, Instagram and YouTube paths in site-content.js are from icons/*.svg.
+The Word Made Fire header (app/templates/word-made-fire.html) uses the same Instagram glyph from icons/instagram.svg.
 
 The MIT License (MIT)
 

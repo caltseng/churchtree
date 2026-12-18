@@ -33,6 +33,60 @@ const playing = (page) =>
     return !audio.paused && audio.currentTime > 0.1;
   });
 
+async function instagram(browser, base) {
+  const url = 'https://www.instagram.com/wordmadefire/';
+  for (const phone of [false, true]) {
+    const context = await browser.newContext({
+      viewport: phone ? { width: 390, height: 844 } : { width: 1440, height: 900 },
+      hasTouch: phone,
+      javaScriptEnabled: false,
+    });
+    try {
+      await context.route(url, (route) => route.fulfill({ body: 'Instagram destination' }));
+      const page = await context.newPage();
+      await page.goto(base + '/word-made-fire/');
+      const header = page.getByRole('banner');
+      const link = header.getByRole('link', { name: 'Word Made Fire on Instagram', exact: true });
+      assert(await link.locator('svg').isVisible(), 'Instagram glyph should be visible without JavaScript');
+      const { x, y, width, height } = await link.boundingBox();
+      assert(width >= 44 && height >= 44, `Instagram hit target is ${width}x${height}`);
+      const viewport = page.viewportSize();
+      assert(x >= 0 && y >= 0 && x + width <= viewport.width && y + height <= viewport.height);
+      assert(
+        await link.evaluate((element) => {
+          const { left, width, bottom } = element.getBoundingClientRect();
+          return element.contains(document.elementFromPoint(left + width / 2, bottom - 1));
+        }),
+        'The intro must not overlap the bottom of the Instagram hit target',
+      );
+      assert.equal(await link.getAttribute('href'), url);
+      assert.equal(await link.getAttribute('target'), '_blank');
+      assert.deepEqual((await link.getAttribute('rel')).split(/\s+/).sort(), ['noopener', 'noreferrer']);
+
+      if (!phone) {
+        await header.getByRole('link', { name: 'Main Branch home' }).focus();
+        await page.keyboard.press('Tab');
+        assert(
+          await link.evaluate((element) => {
+            const { outlineStyle, outlineWidth } = getComputedStyle(element);
+            return element.matches(':focus-visible') && outlineStyle !== 'none' && parseFloat(outlineWidth) > 0;
+          }),
+          'The Instagram link should show a keyboard focus ring',
+        );
+      }
+
+      const [popup] = await Promise.all([
+        page.waitForEvent('popup'),
+        phone ? link.tap() : page.keyboard.press('Enter'),
+      ]);
+      await popup.waitForURL(url);
+      assert.equal(new URL(page.url()).pathname, '/word-made-fire/');
+    } finally {
+      await context.close();
+    }
+  }
+}
+
 async function sharing(browser, base) {
   const landing = base + '/word-made-fire/';
   const song = data.songs[0];
@@ -448,6 +502,7 @@ module.exports = async function testFire() {
   await browserTest(
     root,
     async ({ browser, base }) => {
+      await instagram(browser, base);
       await freshStarts(browser, base);
       await journey(browser, base);
       await visibility(browser, base + '/word-made-fire/', fixture);
