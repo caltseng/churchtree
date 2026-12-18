@@ -160,19 +160,29 @@ fs.copyFileSync(
 const fixtureSnapshot = path.join(fixtures, 'static/standalone');
 const fixtureRuntime = path.join(fixtureSnapshot, 'unlisted');
 fs.mkdirSync(fixtureRuntime, { recursive: true });
-fs.writeFileSync(path.join(fixtureSnapshot, 'sites.json'), JSON.stringify([{ path: 'unlisted' }]));
-const runtimeHTML = '<link rel="stylesheet" href="site.css">';
+const preview = (id, route) => ({
+  id,
+  path: route,
+  title: `${id} fixture`,
+  description: 'Fixture description',
+  shareImageAlt: 'Fixture art',
+});
+const html = (route, head = '') =>
+  `<html><head><link rel="canonical" href="https://fixture.example/${route}">${head}</head><body>Fixture</body></html>`;
+fs.writeFileSync(
+  path.join(fixtureSnapshot, 'sites.json'),
+  JSON.stringify([{ path: 'unlisted', linkPreviews: [preview('pink', '')] }]),
+);
+const runtimeHTML = html('unlisted/', '<link rel="stylesheet" href="site.css">');
 fs.writeFileSync(path.join(fixtureRuntime, 'index.html'), runtimeHTML);
 fs.writeFileSync(path.join(fixtureRuntime, 'site.css'), '');
-for (const name of ['content-release.cjs', 'validate-data.cjs'])
+for (const name of ['content-release.cjs', 'validate-data.cjs', 'link-previews.cjs'])
   fs.copyFileSync(path.join(__dirname, name), path.join(fixtureScripts, name));
 // This fixture exercises the public-file guard, not Graphiti publication.
 fs.writeFileSync(path.join(fixtureScripts, 'build-graphiti.cjs'), 'module.exports = async () => {};');
 fs.mkdirSync(path.join(fixtures, 'app/shared'), { recursive: true });
-fs.copyFileSync(
-  path.join(root, 'app/shared/search-normalize.js'),
-  path.join(fixtures, 'app/shared/search-normalize.js'),
-);
+for (const name of ['search-normalize.js', 'html-escape.js'])
+  fs.copyFileSync(path.join(root, 'app/shared', name), path.join(fixtures, 'app/shared', name));
 fs.mkdirSync(path.join(fixtures, 'shared'), { recursive: true });
 for (const route of ['wcf', 'wsc', 'wlc'])
   fs.mkdirSync(path.join(fixtures, '.tmp', 'content', 'readers', route), { recursive: true });
@@ -224,27 +234,68 @@ for (const name of [...assets, 'shared/theme-controls.css', 'assets/brand/logos/
   fs.writeFileSync(file, '');
 }
 fs.writeFileSync(path.join(fixtures, 'shared/theme.css'), '@import url("theme-controls.css");');
-const globeFixture = '<script src="../shared/backend-config.js"></script><body data-mode="prayer">Globe fixture</body>';
+const globeFixture = html('prayer-globe/', '<script src="../shared/backend-config.js"></script>');
 fs.writeFileSync(path.join(fixtures, 'app/prayer-globe/index.html'), globeFixture);
+fs.writeFileSync(path.join(fixtures, 'index.html'), html(''));
+fs.mkdirSync(path.join(fixtures, 'wcf'));
+fs.writeFileSync(path.join(fixtures, 'wcf/index.html'), html('wcf/'));
+const fixtureImages = path.join(fixtures, 'static/assets/link-previews');
+fs.mkdirSync(fixtureImages, { recursive: true });
+for (const file of [
+  'apple-touch-icon.png',
+  ...['home', 'prayer-globe', 'wcf', 'pink', country.id].map((id) => id + '.jpg'),
+])
+  fs.copyFileSync(path.join(root, 'static/assets/link-previews', file), path.join(fixtureImages, file));
 fs.writeFileSync(
   path.join(fixtures, 'site.config.json'),
   JSON.stringify({
     domain: 'fixture.example',
+    home: preview('home', ''),
+    pages: [preview('prayer-globe', 'prayer-globe/')],
+    westminsterDocuments: [preview('wcf', 'wcf/')],
+    shareAliases: { 'westminster/': 'wcf/' },
     publicDirectories: ['shared', { source: 'static/assets', destination: 'assets' }],
-    publicExtensions: ['.html', '.js', '.css', '.svg'],
-    publicFiles: [...assets.filter((name) => name.startsWith('country-history/')), 'prayer-globe/index.html'].map(
-      (name) => ({ source: 'app/' + name, destination: name }),
-    ),
+    publicExtensions: ['.html', '.js', '.css', '.svg', '.jpg', '.png'],
+    publicFiles: [
+      'index.html',
+      'wcf/index.html',
+      ...[...assets.filter((name) => name.startsWith('country-history/')), 'prayer-globe/index.html'].map((name) => ({
+        source: 'app/' + name,
+        destination: name,
+      })),
+    ],
     countryHistories: [country],
   }),
 );
 const registered = spawnSync(process.execPath, [path.join(fixtureScripts, 'build-site.cjs')], { encoding: 'utf8' });
 assert.equal(registered.status, 0, registered.stderr);
+const previews = require(path.join(fixtureScripts, 'link-previews.cjs'));
+const publishedRoot = path.join(fixtures, 'dist');
+const withoutVersions = (markup) => markup.replace(/\?v=[a-f0-9]{64}/g, '');
 assert.equal(
-  fs.readFileSync(path.join(fixtures, 'dist/prayer-globe/index.html'), 'utf8').replace(/\?v=[a-f0-9]{64}/g, ''),
-  globeFixture,
+  withoutVersions(fs.readFileSync(path.join(publishedRoot, 'prayer-globe/index.html'), 'utf8')),
+  withoutVersions(previews.withPreview(publishedRoot, 'prayer-globe/index.html', globeFixture)),
 );
-assert.equal(fs.readFileSync(path.join(fixtures, 'dist/unlisted/index.html'), 'utf8'), runtimeHTML);
+assert.equal(
+  fs.readFileSync(path.join(publishedRoot, 'unlisted/index.html'), 'utf8'),
+  previews.withPreview(publishedRoot, 'unlisted/index.html', runtimeHTML),
+);
+{
+  const file = path.join(publishedRoot, 'index.html');
+  const original = fs.readFileSync(file, 'utf8');
+  fs.writeFileSync(file, original.replace(/<meta property="og:title"[^>]*>/, ''));
+  assert.throws(() => previews.verify(publishedRoot, [file]), /og:title/);
+  fs.writeFileSync(file, original.replace('https://fixture.example/assets/link-previews/home.jpg', '/relative.jpg'));
+  assert.throws(() => previews.verify(publishedRoot, [file]), /og:image/);
+  fs.writeFileSync(file, original);
+  const image = path.join(publishedRoot, 'assets/link-previews/home.jpg');
+  const jpeg = fs.readFileSync(image);
+  fs.unlinkSync(image);
+  assert.throws(() => previews.verify(publishedRoot, [file]), /ENOENT.*home\.jpg/);
+  fs.writeFileSync(image, '<svg/>');
+  assert.throws(() => previews.verify(publishedRoot, [file]), /expected JPEG bytes/);
+  fs.writeFileSync(image, jpeg);
+}
 const publishStandalone = require(path.join(fixtureStandalone, 'publish-standalone.cjs'));
 for (const name of ['.private.txt', 'unchecked.HTML']) {
   const file = path.join(fixtureRuntime, name);
@@ -253,7 +304,10 @@ for (const name of ['.private.txt', 'unchecked.HTML']) {
   fs.unlinkSync(file);
 }
 const publishedHTML = fs.readFileSync(path.join(fixtures, 'dist', country.path, 'index.html'), 'utf8');
-assert.equal(publishedHTML.replace(/\?v=[a-f0-9]{64}/g, ''), generated);
+assert.equal(
+  withoutVersions(publishedHTML),
+  withoutVersions(previews.withPreview(publishedRoot, country.path + 'index.html', generated)),
+);
 const fixtureRelease = JSON.parse(fs.readFileSync(path.join(fixtures, '.tmp', 'content', 'release.json'), 'utf8'));
 assertCompactBundle(path.join(fixtures, 'dist/data/data.js'), 'CHURCHTREE_DATA', {
   ...fixtureRelease.graph,

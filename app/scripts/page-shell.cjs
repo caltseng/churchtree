@@ -41,7 +41,7 @@ function head({
 }) {
   return `<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(description)}">
-<meta name="application-name" content="${esc(siteName)}"><meta property="og:site_name" content="${esc(siteName)}">
+<meta name="application-name" content="${esc(siteName)}">
 <link rel="canonical" href="${esc(canonical)}">
 <link rel="icon" href="${esc(prefix)}${esc(icon)}">
 <link rel="stylesheet" href="${esc(prefix)}shared/theme.css">${themeScript ? `<script src="${esc(prefix)}shared/theme.js"></script>` : ''}
