@@ -52,6 +52,13 @@ async function instagram(browser, base) {
       assert(width >= 44 && height >= 44, `Instagram hit target is ${width}x${height}`);
       const viewport = page.viewportSize();
       assert(x >= 0 && y >= 0 && x + width <= viewport.width && y + height <= viewport.height);
+      assert(
+        await link.evaluate((element) => {
+          const { left, width, bottom } = element.getBoundingClientRect();
+          return element.contains(document.elementFromPoint(left + width / 2, bottom - 1));
+        }),
+        'The intro must not overlap the bottom of the Instagram hit target',
+      );
       assert.equal(await link.getAttribute('href'), url);
       assert.equal(await link.getAttribute('target'), '_blank');
       assert.deepEqual((await link.getAttribute('rel')).split(/\s+/).sort(), ['noopener', 'noreferrer']);
