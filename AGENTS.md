@@ -1,5 +1,7 @@
 # Repository instructions
 
+- Before starting a task, check for a matching skill in `.agents/skills/<name>/SKILL.md` and follow it; if your runtime does not discover repo skills automatically, read the matching file directly.
+
 ## Deliver changes through pull requests
 
 - Implement changes on a descriptive topic branch, not directly on `main`. No runtime-specific prefix is required; keep any prefix your tool already created.
