@@ -7,6 +7,10 @@ const { assertCalendarToolbar } = require('../scripts/browser-state.cjs');
 const domain = (page) => page.evaluate(() => window.CHURCHTREE_TIMELINE.snapshot().domain);
 const frame = (page) =>
   page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+const laneSpacing = (page) =>
+  page.locator('.gt-viewport .gt-lane-title[data-gt-lane-focus]').evaluateAll(([first, second]) => {
+    return second.getBoundingClientRect().left - first.getBoundingClientRect().left;
+  });
 
 async function point(page, card, skip = 0) {
   const result = await page.locator('.gt-viewport').evaluate(
@@ -328,7 +332,9 @@ async function check(browser, base, viewport, mobile) {
       await waitForChartPaint(page);
       await page.screenshot({ path: path.join(process.env.CALENDAR_SCREENSHOTS, `${viewport.width}.png`) });
     }
+    const fitLaneSpacing = await laneSpacing(page);
     const click = await zoom(page, 'click');
+    assert.ok((await laneSpacing(page)) > fitLaneSpacing, `${viewport.width}: zoom must widen the tradition lanes`);
     const wheel = await zoom(page, 'wheel');
     const touch = mobile && (await page.context().newCDPSession(page));
     const background = await drag(page, touch, false);
