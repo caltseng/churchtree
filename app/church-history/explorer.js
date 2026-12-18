@@ -374,6 +374,7 @@
     panel: searchPanel,
     nodes,
     label,
+    lifespan,
     onSelect(id) {
       closeSearch(true);
       openNode(id);

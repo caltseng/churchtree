@@ -44,7 +44,7 @@
   function label(date) {
     if (date.kind === 'unknown') return 'Date unplaced';
     const trim = (value) => value.replace(/^0+/, '');
-    const range = date.start === date.end ? trim(date.start) : trim(date.start) + ' to ' + trim(date.end);
+    const range = date.start === date.end ? trim(date.start) : trim(date.start) + '–' + trim(date.end);
     return (date.kind === 'uncertain' ? 'Approx. ' : '') + range;
   }
   const api = { period, bounds, label };

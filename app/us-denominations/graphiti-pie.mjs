@@ -92,8 +92,10 @@ export function renderAffiliationPie({ container, data, state, view, onNavigate 
       const id = target.dataset.gpId;
       if (id ? panels.has(id) : !selected) return;
       event.stopPropagation();
-      if (id && id !== selected) onNavigate(id);
-      else leaveDetail();
+      // Activating the selected leaf again keeps it selected; Escape and the center control leave details.
+      if (id) {
+        if (id !== selected) onNavigate(id);
+      } else leaveDetail();
     },
     capture,
   );

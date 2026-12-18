@@ -42,8 +42,18 @@
 - Repin only after `npm run test:graphiti-history` passes on the rebuilt site. Prefer merged Graphiti revisions with a passing production-scale Chromium benchmark (Scenario N). Keep the all-branches calendar on one continuous axis at desktop and phone widths; the real-data check limits initial tasks to 300 ms, active background/card drag tasks to 50 ms and zoom input-to-frame latency to 100 ms.
 - Prefer icons for buttons when their purpose is obvious; otherwise show a label. Provide accessible names, visible keyboard focus and useful tooltips. Give paired controls matching treatments, such as mirrored Earlier and Later arrows. Put Settings in the site menu, with Appearance under Settings.
 - Default the explorer to all branches in the proportional calendar; keep the relationship view selectable. Every ChurchTree timeline graph, including Trace ancestry, uses the shared Graphiti timeline: drill-downs filter that timeline rather than switching renderers, keep a visible way back and survive in the URL. Preserve the user's filters, date range, and zoom when they inspect details and return to the graph.
+- Place cards at their true starts. Collapse collisions at the earliest member's start; reveal members on zoom when they fit at their own dates. Rule 8a: name each cluster for its sourced era when all members fit, otherwise name it meaningfully from members (names that fit, a shared stem, or representative members). Never use a bare count, lane title, or lane plus count; a count may follow a meaningful name.
+- Format visible date ranges at their recorded precision with an unspaced en dash: `1814–1846`, `1935–now`, `1517–?`. Apply to cards, details, lists and search, not unrelated prose.
 - Follow [Graphiti's chart UI guidance](https://github.com/caltseng/graphiti/blob/main/docs/design/ui-guidance.md) for chart behavior. Fix shared chart behavior in Graphiti first, propagate the verified revision to Main Branch and keep the affected requirements current.
 - For UI changes, compare before/after screenshots in real browsers with production-scale data and visible, native scrollbars: 1440x900, 1227x870 at 1.5 scale and phone width. Include the screenshots in the PR and confirm the new chart is at least as clear as the old one. Measure visible content in every frame, scroll position and vertical space, not just long tasks. Check both timeline orientations in narrow portrait and short landscape, touch access, keyboard focus visibility and order, and that opening details preserves the view.
+
+> This default view is too packed. Also, the boxes don't actually align with their timelines. I want the timeline to be true and boxes should just be collapsed together that only reveal on zoom in if that is relevant. For example, American Baptist is 1907 but lines up with 1600. Also, I've still asked you to remove the "to ongoing". Replace it with "1935-now" to make it more compact.
+>
+> The thing for clusters is that they should be named and not have a meaningless "4 items" or soemthing like that. Make sure this is also recorded.
+>
+> Even "Germany - 9 bodies" isn't meaningful because it's in the germany swimlane so it's obvoius. It should actulaly be a meaningful representation of the era if possible.
+>
+> clulster names might need to be generated. so there might still be a data thing.
 
 ## Word Made Fire
 

@@ -204,8 +204,17 @@ async function assertUprightTimelineText(plot, width, orientation, { singleLine 
 async function assertNamedCalendar(host, touch) {
   const labels = host.locator('.gt-labels');
   const schism = labels.locator('.gt-node-label').filter({ hasText: 'Roman Catholic Church (1054 schism)' });
+  // Phone widths open on the 1907 milestone lane, so bring the first lane into view before measuring its marker.
+  const scrollLeft = await host.locator('.gt-viewport').evaluate((viewport) => {
+    const before = viewport.scrollLeft;
+    const box = viewport.getBoundingClientRect();
+    const lane = viewport.closest('.graphiti-timeline').querySelector('.gt-lane-title')?.getBoundingClientRect();
+    if (lane && lane.left < box.left) viewport.scrollLeft -= box.left - lane.left;
+    return before;
+  });
   const mark = await schism.boundingBox();
   const viewport = await host.locator('.gt-viewport').boundingBox();
+  await host.locator('.gt-viewport').evaluate((viewport, left) => (viewport.scrollLeft = left), scrollLeft);
   assert(
     mark && viewport && mark.x >= viewport.x && mark.x + mark.width <= viewport.x + viewport.width,
     'The first schism marker fits inside the calendar viewport',
@@ -216,7 +225,7 @@ async function assertNamedCalendar(host, touch) {
   assert((await groups.count()) >= 2, 'The fitted calendar names its groups');
   for (const group of await groups.all()) {
     assert.match(await group.textContent(), /\d{4}/, 'Each group shows its date extent');
-    assert.match(await group.getAttribute('aria-label'), /\b\d+ entries\b.*\b\d{4}\b/);
+    assert.match(await group.getAttribute('aria-label'), /\b\d+ members\b.*\b\d{4}\b/);
   }
 
   const { clipped, overlaps } = await labels
@@ -245,7 +254,7 @@ async function assertNamedCalendar(host, touch) {
   const eraName = eraNames.find((name) => curated.some(({ title }) => name.startsWith(`Group: ${title}.`)));
   assert(eraName, 'At least one fitted group uses a curated title');
   const { title, members } = curated.find(({ title }) => eraName.startsWith(`Group: ${title}.`));
-  const count = Number(eraName.match(/\b(\d+) entries\b/)[1]);
+  const count = Number(eraName.match(/\b(\d+) members\b/)[1]);
   const era = labels.getByRole('button', { name: eraName, exact: true }).first();
   await era.scrollIntoViewIfNeeded();
   if (touch) {
@@ -278,7 +287,7 @@ async function assertNamedCalendar(host, touch) {
     previewed.every((id) => members.includes(id)),
     `The preview lists only members of ${title}`,
   );
-  assert.match(await preview.locator('header').textContent(), new RegExp(`${count} entries`));
+  assert.match(await preview.locator('header').textContent(), new RegExp(`${count} members`));
   await era.press('Tab');
   assert(
     await preview
@@ -522,14 +531,14 @@ async function assertCalendarDetails(desktop, url) {
     '.gt-labels .gt-dated-card[data-gt-action=\'["node","methodist-episcopal-church-south"]\']',
   );
   assert.match(await card.textContent(), /Southern Methodist Episcopal Church/);
-  assert.match(await card.locator('.gt-qualifier').textContent(), /1845 \u2013 1939/);
+  assert.match(await card.locator('.gt-qualifier').textContent(), /1845\u20131939/);
   assert.match(await card.getAttribute('aria-label'), /1845 to 1939/);
   await filters.click();
   await desktop.getByRole('button', { name: 'Horizontal', exact: true }).click();
   if ((await filters.getAttribute('aria-expanded')) === 'true') await filters.click();
   assert.match(
     await card.locator('.gt-qualifier').textContent(),
-    /1845 \u2013 1939.*Southern denomination after the slavery split/,
+    /1845\u20131939.*Southern denomination after the slavery split/,
   );
   assert.match(await card.getAttribute('aria-label'), /1845 to 1939/);
   await card.focus();

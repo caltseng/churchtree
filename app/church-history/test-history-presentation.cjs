@@ -8,7 +8,11 @@ const root = path.resolve(__dirname, '../..');
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8').replace(/^\uFEFF/, '');
 const { bodies, relationships, periods, eras } = JSON.parse(read('history/denominations/presentation.json'));
 const context = { window: {} };
-for (const file of ['.tmp/content/validation-data.js', 'app/church-history/graph-groups.js']) {
+for (const file of [
+  '.tmp/content/validation-data.js',
+  'app/church-history/graph-groups.js',
+  'app/church-history/explorer-details.js',
+]) {
   vm.runInNewContext(read(file), context, { filename: file });
 }
 const { CHURCHTREE_DATA: data, CHURCHTREE_GROUPS: groups } = context.window;
@@ -27,6 +31,14 @@ function assertSourced(row) {
   }
 }
 
+test('displayed lifespans distinguish known, active and unknown endings', () => {
+  const { lifespan } = context.window.ChurchDetailsHtml({ sources: [], citations: [] });
+  assert.equal(lifespan({ start_year: 1814, end_year: 1846 }), '1814–1846');
+  assert.equal(lifespan({ start_year: 1935, current_status: 'active' }), '1935–now');
+  assert.equal(lifespan({ start_year: 1517 }), '1517–?');
+  assert.equal(lifespan({ start_year: 1935, current_status: 'active', aggregate: true }), '1935–?');
+});
+
 test('every body has a readable full and compact label; roles reference cited bodies', () => {
   for (const { id, name, short_label: shortLabel } of nodes.values()) {
     assert.ok(text(name), `Missing full name: ${id}`);
@@ -39,7 +51,13 @@ test('every body has a readable full and compact label; roles reference cited bo
   );
   for (const [id, body] of Object.entries(bodies)) {
     assert.ok(nodes.has(id), `Unknown body override: ${id}`);
-    assert.ok(Object.keys(body).length && Object.keys(body).every((key) => ['shortLabel', 'role'].includes(key)));
+    assert.ok(
+      Object.keys(body).length && Object.keys(body).every((key) => ['shortLabel', 'role', 'milestone'].includes(key)),
+    );
+    if ('milestone' in body) {
+      assert.equal(body.milestone, true, `Milestone must be true: ${id}`);
+      assert.ok(Number.isInteger(nodes.get(id).start_year), `Milestone needs a recorded start: ${id}`);
+    }
     if ('shortLabel' in body) assert.ok(text(body.shortLabel), `Empty shortLabel: ${id}`);
     if ('role' in body) {
       assert.ok(text(body.role), `Empty role: ${id}`);

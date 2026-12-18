@@ -37,7 +37,7 @@ record is not proof of complete history.
 
 The [presentation layer](../../history/denominations/presentation.json) supplies
 editorial display copy to the Church History calendar without changing
-historical records. It follows the [Graphiti timeline design contract](https://github.com/caltseng/graphiti/blob/028d725a1c0a82f8c2a82560c7908e3a20c1f5d9/docs/architecture/timeline-levels.md).
+historical records. It follows the [Graphiti timeline design contract](https://github.com/caltseng/graphiti/blob/be20f24ac480d575a55eff4131a3b0fdc30ace98/docs/architecture/timeline-levels.md).
 The site build publishes it with the compact graph. Original records and
 citations still come from the matching content service when opened.
 
@@ -50,14 +50,14 @@ it [keeps every cited source](../../app/scripts/build-site.cjs) as
 claim-level reference as `citations` `{ id, source_id, locator, accessed, note }`,
 publishing `{ id, label, year, sources, citations, nodeIds }`.
 The [Church History timeline controller](../../app/church-history/explorer-timeline.js) maps each row to Graphiti's
-[`TimelineEvent`](https://github.com/caltseng/graphiti/blob/028d725a1c0a82f8c2a82560c7908e3a20c1f5d9/src/timeline-presentation.ts)
+[`TimelineEvent`](https://github.com/caltseng/graphiti/blob/be20f24ac480d575a55eff4131a3b0fdc30ace98/src/timeline-presentation.ts)
 `{ id, label, placement, citations, lane }` at the pinned revision. The table names
 that Graphiti contract; it is not a field list for the editorial records. Church History and
 Country History use the [shared Graphiti adapter](../../app/shared/graphiti-timeline.mjs) to map dates to placements.
 
 | Contract | Church History data and provenance |
 | --- | --- |
-| Body `label`, `shortLabel`, `role` | Use the node's `name` for the full label and `bodies[node.id].shortLabel` over the existing `short_label` (or `name` if neither is supplied). Optional `role` describes selected parallel bodies using their cited profiles. Roles are display annotations, not a judgment about legitimacy or ancestry. Keep `USA` as a familiar geographic designation; do not use insider initials such as `MEC` or `MECS`. |
+| Body `label`, `shortLabel`, `role`, `milestone` | Use the node's `name` for the full label and `bodies[node.id].shortLabel` over the existing `short_label` (or `name` if neither is supplied). Optional `role` describes selected parallel bodies using their cited profiles. Roles are display annotations, not a judgment about legitimacy or ancestry. Keep `USA` as a familiar geographic designation; do not use insider initials such as `MEC` or `MECS`. Optional `milestone: true` passes the record to Graphiti's `presentationData.milestones`: it keeps its own card at its recorded start instead of joining an earlier collision cluster, on a separate cross-axis track; earlier members stay clustered at their earliest date. Use it sparingly for records the owner needs visible at overview. |
 | Relationship `phrase` and date | Join `relationships[edge.id].phrase` with the original endpoints and `edge.year`. Read the full label as “source *phrase* target”; the copy paraphrases the edge's cited name and description. The overlay marks approximate years and the documented end of gradual separation. `null` means undated; a `target-start` year remains in Evidence, not as the date of the relationship. Low-confidence routes are references, not institutional lineage. |
 | Cluster `groupTitle` and curated group `{ title, members }` | `eras` partitions each visible tradition by the recorded **start years** of its entries. Inclusive bounds cover from the first to the last plotted start; they are display bins, not claims about when a movement began or ended. Each era lists its exact members and citations for its framing. Use the title only when every cluster member belongs to that era; otherwise let Graphiti name it from its members. The pinned renderer's existing [editorial stack member IDs](../../app/church-history/graph-groups.js) are unchanged; these are neither ancestry nor additional bodies. Opening an era-titled cluster shows numbered framing citations with full evidence. |
 | Headline relationship `{ name }` | Optional `relationships[edge.id].name` selects an overview landmark from the cited relationship. When several edges represent one union, only one is named at overview; the detailed view should still show every original participant. |

@@ -28,12 +28,28 @@ Use direct pan and zoom: the chart follows the pointer, dragging works anywhere 
 cards), and content stays drawn throughout drag and glide. A click without movement still
 selects. Dismiss hover previews when a pan starts or the pointer leaves.
 
+Every card starts at its true date at every zoom level. Collapse colliding cards into a cluster
+at the earliest member's date and reveal members on zoom only when they fit at their own dates.
+**Rule 8a:** Name the cluster for its sourced era when all members fit it. When a cluster spans
+eras, use a meaningful member-derived name: names that fit, a shared stem, or representative
+members. Never use a bare count, the lane title, or the lane title plus a count. A count may
+follow a meaningful name.
+
 Selection must not jump the scroll position or move focus away from the chart. Show details in
 the host sidebar or next to the selection, never in a duplicate panel. Provide one titled,
 single-column Text view in date order, with one sentence per entry and no meaning carried only
-by styling. Show dates at their actual precision (1054, not 1054-01-01). Give every mark or icon
+by styling. Show dates at their actual precision (1054, not 1054-01-01). Use compact ranges
+(`1814–1846`, `1935–now`, `1517–?`) on cards, in details, lists and search. Give every mark or icon
 an obvious meaning or a visible label and include it in Key. Keep the calendar timeline as the
 default and verify that the new chart is at least as clear as the previous version before shipping.
+
+> This default view is too packed. Also, the boxes don't actually align with their timelines. I want the timeline to be true and boxes should just be collapsed together that only reveal on zoom in if that is relevant. For example, American Baptist is 1907 but lines up with 1600. Also, I've still asked you to remove the "to ongoing". Replace it with "1935-now" to make it more compact.
+>
+> The thing for clusters is that they should be named and not have a meaningless "4 items" or soemthing like that. Make sure this is also recorded.
+>
+> Even "Germany - 9 bodies" isn't meaningful because it's in the germany swimlane so it's obvoius. It should actulaly be a meaningful representation of the era if possible.
+>
+> clulster names might need to be generated. so there might still be a data thing.
 
 > it got split into 2 different charts instead of 1 big one, which is what I want
 >

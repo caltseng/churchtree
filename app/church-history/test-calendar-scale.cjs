@@ -17,15 +17,21 @@ async function point(page, card, skip = 0) {
         for (let x = box.left + 20; x < box.right - 10; x += 8) {
           const hit = document.elementFromPoint(x, y);
           if (!plot.contains(hit) || !hit.closest('.gt-surface')) continue;
-          const control = hit.closest('button.gt-node-label:not(.gt-hit)');
-          const id = control && JSON.parse(control.dataset.gtAction)[1];
+          const control = hit.closest('button:is(.gt-node-label, .gt-group-label):not(.gt-hit)');
+          const action = control?.dataset.gtAction;
+          const [kind, id] = action ? JSON.parse(action) : [];
+          const members = kind === 'group' ? id : [id];
           if (
             card
-              ? id && !seen.has(id) && window.CHURCHTREE_DATA.edges.some((e) => e.from_id === id || e.to_id === id)
+              ? action &&
+                !seen.has(action) &&
+                window.CHURCHTREE_DATA.edges.some((e) => members.includes(e.from_id) || members.includes(e.to_id))
               : !hit.closest('button, a, .gt-lane-title')
           ) {
-            if (card && seen.add(id).size <= skip) continue;
-            return { x, y, dy: y < box.top + box.height / 2 ? 120 : -120 };
+            if (card && seen.add(action).size <= skip) continue;
+            // Keep the grab inside the card: an edge pixel can sit under the preview that hovering opens.
+            const py = card ? Math.min(Math.max(y, control.getBoundingClientRect().top + 6), box.bottom - 10) : y;
+            return { x, y: py, dy: py < box.top + box.height / 2 ? 120 : -120 };
           }
         }
       }
@@ -240,6 +246,51 @@ async function checkSelection(page, mobile, viewport) {
   }
 }
 
+async function assertTrueDateOverview(page) {
+  await waitForChartPaint(page);
+  const result = await page.locator('#graph').evaluate((graph) => {
+    const nodes = new Map(window.CHURCHTREE_DATA.nodes.map((node) => [node.id, node]));
+    const viewport = graph.querySelector('.gt-viewport').getBoundingClientRect();
+    const axis = graph.querySelector('.gt-axis');
+    const ticks = [...axis.querySelectorAll('.gt-date')].flatMap((tick) =>
+      /^\d{4}$/.test(tick.textContent.trim())
+        ? [{ year: Number(tick.textContent), y: axis.getBoundingClientRect().top + parseFloat(tick.style.top) }]
+        : [],
+    );
+    if (ticks.length < 2) throw new Error('Overview requires two dated ticks to measure true positions');
+    const day = (year) => Date.UTC(year, 0, 1);
+    const position = (year) =>
+      ticks[0].y +
+      ((day(year) - day(ticks[0].year)) * (ticks[1].y - ticks[0].y)) / (day(ticks[1].year) - day(ticks[0].year));
+    const cards = [...graph.querySelectorAll('button:is(.gt-node-label, .gt-group-label):not(.gt-hit)')].flatMap(
+      (card) => {
+        const [kind, payload] = JSON.parse(card.dataset.gtAction);
+        const members = kind === 'group' ? payload : [payload];
+        const box = card.getBoundingClientRect();
+        if (
+          box.right <= viewport.left ||
+          box.left >= viewport.right ||
+          box.bottom <= viewport.top ||
+          box.top >= viewport.bottom ||
+          !card.checkVisibility({ opacityProperty: true, visibilityProperty: true, contentVisibilityAuto: true })
+        )
+          return [];
+        const start = Math.min(...members.map((id) => nodes.get(id).start_year));
+        return [{ title: card.textContent, members, start, error: box.top - position(start) }];
+      },
+    );
+    return {
+      displaced: cards.filter(({ error }) => Math.abs(error) > 1),
+      americanBaptist: cards.filter(({ members }) => members.includes('american-baptist-churches-usa')),
+    };
+  });
+  assert.deepEqual(result.displaced, [], 'Every visible overview card starts at its recorded date');
+  assert.ok(
+    result.americanBaptist.some(({ start }) => start === 1907),
+    `Default overview must show American Baptist or a genuinely 1907-starting cluster: ${JSON.stringify(result.americanBaptist)}`,
+  );
+}
+
 async function check(browser, base, viewport, mobile) {
   const page = await browser.newPage({
     viewport,
@@ -260,6 +311,7 @@ async function check(browser, base, viewport, mobile) {
     await page.locator('.gt-axis .gt-date').first().waitFor();
     await frame(page);
     const rendered = await page.evaluate(() => performance.now());
+    if ([1440, 1227, 390].includes(viewport.width)) await assertTrueDateOverview(page);
     assert.equal(await page.locator('.gt-axis').count(), 1, `${viewport.width}: one calendar axis`);
     assert.equal(await page.locator('.gt-surface > svg').count(), 1);
     assert.equal(await page.locator('.gt-panel').count(), 0);
@@ -536,6 +588,7 @@ async function checkContinuousPan(page, touch) {
           moving: surface.matches('.is-panning, .is-gliding'),
           start: Number(range.dataset.gtStart),
           label: range.textContent,
+          all: Array.from(cards, (card) => card.dataset.gtAction || card.textContent).sort(),
           drawn: Array.from(cards).some((card) => {
             const rect = card.getBoundingClientRect();
             return (
@@ -546,6 +599,18 @@ async function checkContinuousPan(page, touch) {
               card.checkVisibility({ opacityProperty: true, visibilityProperty: true, contentVisibilityAuto: true })
             );
           }),
+          cards: Array.from(cards).flatMap((card) => {
+            const rect = card.getBoundingClientRect();
+            if (!(rect.bottom > box.top && rect.top < box.bottom && rect.right > box.left && rect.left < box.right))
+              return [];
+            const visible = card.checkVisibility({
+              opacityProperty: true,
+              visibilityProperty: true,
+              contentVisibilityAuto: true,
+            });
+            return [{ key: `${card.textContent}@${Math.round(rect.left)}`, top: rect.top, visible }];
+          }),
+          height: box.height,
         });
         request = requestAnimationFrame(sample);
       };
@@ -560,7 +625,33 @@ async function checkContinuousPan(page, touch) {
     const moving = frames.filter((frame) => frame.moving);
     assert.ok(moving.length >= 30, `${level}: sampled only ${moving.length} moving frames`);
     const blank = frames.filter(({ drawn }) => !drawn);
-    assert.equal(blank.length, 0, `${level}: frames without cards: ${JSON.stringify(blank.slice(0, 5))}`);
+    assert.ok(
+      frames.some(({ drawn }) => drawn),
+      `${level}: no frame drew a card`,
+    );
+    // Cards sit at their true starts and never dock (owner: "I want the timeline to be true"),
+    // so a frame can lack a card only when no card's true position intersects the view. Labels
+    // stay mounted off screen, so the set of cards must not change while panning.
+    const keys = ({ all }) => all.join('|');
+    assert.ok(
+      frames.every((frame) => keys(frame) === keys(frames[0])),
+      `${level}: cards appeared or disappeared while panning: ${JSON.stringify(blank.slice(0, 2))}`,
+    );
+    const hidden = moving.flatMap(({ label, cards }) =>
+      cards.filter(({ visible }) => !visible).map(({ key }) => `${label}: ${key}`),
+    );
+    assert.deepEqual(hidden.slice(0, 5), [], `${level}: cards in view failed to draw`);
+    // A card at its true date moves with time; one that holds still while the range moves is docked.
+    const docked = moving.slice(1).flatMap((frame, index) => {
+      const previous = moving[index];
+      const [from, to] = (frame.label.match(/\d{3,4}/g) || []).map(Number);
+      const shift = (Math.abs(frame.start - previous.start) * frame.height) / ((to - from) * 365.25);
+      if (shift < 2) return [];
+      return frame.cards
+        .filter(({ key, top }) => previous.cards.some((card) => card.key === key && Math.abs(card.top - top) < 0.5))
+        .map(({ key }) => `${frame.label}: ${key}`);
+    });
+    assert.deepEqual(docked.slice(0, 5), [], `${level}: cards docked while panning`);
     assert.ok(
       moving.every(({ start, label }) => Number.isFinite(start) && label.trim()),
       `${level}: missing range`,

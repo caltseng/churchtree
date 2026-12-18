@@ -41,7 +41,7 @@
     "episcopal-church": {"shortLabel": "Episcopal Church"},
     "anglican-church-in-north-america": {"shortLabel": "Anglican Church in North America"},
     "southern-baptist-convention": {"shortLabel": "Southern Baptists"},
-    "american-baptist-churches-usa": {"shortLabel": "American Baptist Churches"},
+    "american-baptist-churches-usa": {"shortLabel": "American Baptist Churches", "milestone": true},
     "national-baptist-convention-usa": {"shortLabel": "National Baptist Convention, USA"},
     "national-baptist-convention-of-america": {"shortLabel": "National Baptist Convention of America"},
     "progressive-national-baptist-convention": {"shortLabel": "Progressive National Baptists"},

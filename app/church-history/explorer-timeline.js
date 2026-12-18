@@ -345,6 +345,7 @@
             shortLabel: (node) => (schismMarkers.has(node.id) ? timelineLabel(node) : shortName(node)),
             role: (node) => bodies[node.id]?.role,
             relationshipPhrase,
+            milestones: Object.keys(bodies).filter((id) => bodies[id].milestone && scopedIDs.has(id)),
             // Preserve the pinned renderer's editorial stacks without overriding cross-era names.
             curatedGroups: window.CHURCHTREE_GROUPS.map(({ members }) => ({
               title: titleForMembers(members) ?? '',

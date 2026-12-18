@@ -121,10 +121,14 @@ window.ChurchDetailsHtml = function ({
       : '';
   }
   function lifespan(node) {
-    const start = node.start_year ?? 'Unknown origin';
-    if (Number.isFinite(node.end_year)) return start + '–' + node.end_year;
-    if (node.current_status === 'active') return start + '–present';
-    return start + '–end unknown';
+    const start = node.start_year;
+    if (!Number.isInteger(start)) return 'Unknown origin';
+    const end = Number.isInteger(node.end_year)
+      ? node.end_year
+      : !node.aggregate && node.current_status === 'active'
+        ? 'now'
+        : '?';
+    return start === end ? String(start) : `${start}–${end}`;
   }
   return { evidence, markers, list, milestones, people, reading, documents, lifespan };
 };
