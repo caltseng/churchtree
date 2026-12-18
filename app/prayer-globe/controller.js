@@ -194,10 +194,20 @@
 
     document.addEventListener('click', (event) => {
       const link = event.target.closest('a[data-place-link]');
-      if (!link || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey) return;
+      if (
+        !link ||
+        event.defaultPrevented ||
+        event.button ||
+        event.altKey ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey
+      )
+        return;
       const id = link.dataset.placeLink;
       if (id) {
         event.preventDefault();
+        link.closest('dialog[open]')?.close('navigate');
         select(id, { push: true, focus: true, move: true });
       }
     });

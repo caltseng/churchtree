@@ -119,8 +119,17 @@ async function desktop(browser, base) {
   assert.equal(page.url(), selectedURL);
   assert.deepEqual(await viewOf(page), kept);
   await fixedViewport(page);
-  await page.getByRole('link', { name: 'Nigeria', exact: true }).first().click();
+  await info.press('Enter');
+  await about.getByText('Spiritual statistics: definitions and coverage', { exact: true }).press('Enter');
+  await about.locator('.coverage').getByRole('link', { name: 'Nigeria', exact: true }).press('Enter');
   await page.waitForURL(/#nigeria$/);
+  await about.waitFor({ state: 'hidden' });
+  await page.locator('#nigeria-title:focus').waitFor();
+  await info.press('Enter');
+  await page.keyboard.press('Escape');
+  await about.waitFor({ state: 'hidden' });
+  assert(await info.evaluate((el) => el === document.activeElement));
+  await fixedViewport(page);
   assert.match(await visibleText(page), /Country · population rank 6/i);
   const nigeriaCentre = places.countries.find(({ id }) => id === 'nigeria').centre;
   await waitView(
@@ -418,6 +427,32 @@ async function mobile(browser, base, size, saveNativeTrace) {
       });
     }),
   );
+  if (!portrait) {
+    await page.setViewportSize({ width: 320, height: 256 });
+    await fixedViewport(page);
+    const obstructed = await page.locator('#globe').evaluate((stage) => {
+      const bounds = stage.getBoundingClientRect();
+      const credit = stage.querySelector('.globe-credit').getBoundingClientRect();
+      return [...stage.querySelectorAll('.globe-controls > button')]
+        .filter((button) => {
+          const { bottom, left, right, top, width, height } = button.getBoundingClientRect();
+          return (
+            top < bounds.top ||
+            bottom > bounds.bottom ||
+            left < bounds.left ||
+            right > bounds.right ||
+            (left < credit.right && right > credit.left && top < credit.bottom && bottom > credit.top) ||
+            !button.contains(document.elementFromPoint(left + width / 2, top + height / 2))
+          );
+        })
+        .map((button) => button.getAttribute('aria-label'));
+    });
+    assert.deepEqual(obstructed, [], 'All globe controls remain visible and reachable at 320x256');
+    await page.getByRole('button', { name: 'All places', exact: true }).tap();
+    assert(await page.locator('#directory').isVisible());
+    assert.equal(new URL(page.url()).hash, '');
+    await fixedViewport(page);
+  }
   assert.deepEqual(errors, []);
   await context.close();
 }

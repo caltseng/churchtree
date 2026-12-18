@@ -28,10 +28,13 @@
   function open(source) {
     if (dialog.open) return;
     opener = source;
+    dialog.returnValue = '';
     dialog.showModal();
   }
   button.addEventListener('click', () => open(button));
-  dialog.addEventListener('close', () => (opener.isConnected ? opener : button).focus({ preventScroll: true }));
+  dialog.addEventListener('close', () => {
+    if (dialog.returnValue !== 'navigate') (opener.isConnected ? opener : button).focus({ preventScroll: true });
+  });
   document.addEventListener('click', (event) => {
     if (event.defaultPrevented || event.button || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey)
       return;

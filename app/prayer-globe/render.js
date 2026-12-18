@@ -325,7 +325,9 @@ ${section(
               : 'Unavailable';
           return `<td>${status}</td>`;
         });
-        rows.push(`<tr><th scope="row"><a href="#${esc(place.id)}">${esc(place.name)}</a></th>${cells.join('')}</tr>`);
+        rows.push(
+          `<tr><th scope="row"><a href="#${esc(place.id)}" data-place-link="${esc(place.id)}">${esc(place.name)}</a></th>${cells.join('')}</tr>`,
+        );
       }
     return `<div class="table-scroll"><table class="coverage"><caption>Spiritual-statistics coverage by profile. “—” means no measure of that category was recorded; “Unavailable” means it was researched and not established.</caption><thead><tr><th scope="col">Place</th>${categories
       .map((c) => `<th scope="col">${esc(model.measureLabel(c))}</th>`)

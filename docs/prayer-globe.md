@@ -18,7 +18,8 @@ controls. The site adapter maps hits to places, adds padding to city taps and
 wires the buttons to the Graphiti camera. The globe stays in view while the
 place list or selected briefing scrolls in its pane. **Info** opens the globe
 key, source credits, and selection and coverage notes in a dialog without
-changing the mode, selected place, or camera.
+changing the mode, selected place, or camera. Choosing a place from the
+coverage table closes Info and focuses that place's briefing.
 
 Wheel and pinch zoom around the current camera center, up to 4×. Opening a
 place from search or the list makes it the camera focus, zooming to at least
