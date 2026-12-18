@@ -12,7 +12,7 @@
     transform 0.35s var(--ws-ease),
     border-color 0.2s,
     box-shadow 0.35s var(--ws-ease);
-  animation: ws-rise 0.7s var(--ws-ease) both;
+  animation: ws-rise 0.7s var(--ws-ease) backwards;
 }
 .standards .tool-card:nth-child(2) {
   animation-delay: 0.08s;
