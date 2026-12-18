@@ -99,7 +99,8 @@ renderer and host responsibilities.
   the one-line intro with its Suno Bible playlist link inside the animated Word Made Fire
   header. This is the exception to the merged-header tagline and no-description rules, not a
   separate title band, an L2 description or an About duplicate. Keep the copy compact and
-  readable over the animated scene and its reduced-motion fallback.
+  readable over the animated scene and its silent static fallback. Keep Info with Instagram
+  in the header row and put song filters inside Listen, without a separate header toolbar.
 - **Content over chrome.** Let the chart, globe or reader fill the viewport. Keep the combined
   site header, page toolbar and any chart header chrome above it within about 15% of the desktop
   viewport height. Give the graph priority in narrow portrait and short landscape too. Use room

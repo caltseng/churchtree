@@ -2,7 +2,6 @@
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const scenes = [...document.querySelectorAll('[data-fire-scene]')];
-  const status = document.querySelector('#fire-motion-status');
   const audio = document.querySelector('#library-audio');
   let playing = false;
   let frame = null;
@@ -28,10 +27,6 @@
       }
       if (scene.dataset.rendered !== String(rendered)) scene.dataset.rendered = String(rendered);
     }
-    const errors = scenes.filter((scene) => scene.motionState.error).map((scene) => scene.motionState.error);
-    status.classList.toggle('sr-only', errors.length === 0);
-    const message = errors.length ? `Static artwork: ${errors.join('; ')}` : '';
-    if (status.textContent !== message) status.textContent = message;
     if (!scenes.some((scene) => scene.dataset.running === 'true') && frame !== null) {
       cancelAnimationFrame(frame);
       frame = null;

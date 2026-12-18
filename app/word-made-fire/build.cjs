@@ -126,13 +126,13 @@ if (require.main === module) {
         className: 'fire-dock',
         pageName: 'Word Made Fire',
         pageNameHtml: parts.name,
-        content: parts.background + parts.instagram + parts.intro,
-        toolbar: parts.toolbar.replace('{{info}}', () => shell.infoLink('#about')),
-        toolbarLabel: 'Song tools',
+        content: parts.background + parts.actions + parts.intro,
         skipTarget: 'main',
         skipLabel: 'Skip to Word Made Fire',
       }),
     )
+    .replace('{{info}}', () => shell.iconLabel('info', 'Info'))
+    .replace('{{filters}}', () => shell.iconLabel('filters', 'Filters'))
     .replace(/\{\{fire-(\w+)\}\}/g, (_, key) => {
       if (!Object.hasOwn(values, key)) throw new Error('Unknown Fire template field: ' + key);
       return values[key];

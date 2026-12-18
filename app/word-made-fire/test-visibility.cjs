@@ -171,8 +171,11 @@ module.exports = async function visibility(browser, url, audioBytes) {
         assert(bytes.reduce((sum, size) => sum + size, 0) <= 200000, 'Fire images before scrolling stay within 200 KB');
         assert.equal(await page.locator('[data-fire-scene] canvas:visible').count(), 0);
       }
-      if (mode === 'no-webgl')
+      if (mode === 'no-webgl') {
         await page.waitForFunction(() => document.querySelector('[data-effect="pages"]').motionState.error);
+        assert.doesNotMatch(await page.locator('body').textContent(), /Static artwork|WebGL unavailable/);
+        assert.equal(await header.locator('[data-fire-scene] canvas:visible').count(), 0);
+      }
       if (mode !== 'no-js') {
         await page.locator('.song-card').last().scrollIntoViewIfNeeded();
         await page.waitForFunction(
