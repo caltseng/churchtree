@@ -79,8 +79,11 @@ place itineraries or network chart yet; the globe leaves the timeline-only keys
 off and keeps Graphiti's default automatic rotation, which the host **Automatic rotation**
 button controls. Graphiti reduces `full` motion when the operating system
 requests reduced motion. The U.S. affiliation pie enables drill transitions but
-not entrance animation, animated feedback, data changes or stories. Other
-Graphiti charts use Graphiti's defaults.
+not entrance animation, animated feedback, data changes or stories. The host
+keeps the mounted plot at the same viewport position during direct pie navigation,
+even when breadcrumbs and summary content change height. When closing leaf details,
+it only scrolls to retained keyboard focus if that control is offscreen. Other Graphiti
+charts use Graphiti's defaults.
 
 **Play history** starts playback and opens Graphiti's compact controls over the
 plot without resizing it, including in short windows. Keyboard activation moves
