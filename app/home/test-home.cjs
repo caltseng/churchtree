@@ -175,7 +175,10 @@ browserTest(root, async ({ browser, base }) => {
     assert.equal(await page.locator('.home-footer a').getAttribute('href'), 'https://calebtseng.com/');
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     const header = await page.locator('.home-header').boundingBox();
-    assert(header.height <= (size.width <= 640 ? 112 : 68), 'The site header fits without excess vertical space');
+    assert(header.height <= 68, 'The site header fits in one row');
+    assert.equal(await page.getByText('Have a look around', { exact: true }).count(), 0);
+    assert.equal(await page.getByText(/Pick something for me/).count(), 0);
+    assert(await page.locator('.play-intro').getByRole('button', { name: /Mix it up/ }).isVisible());
     if (size.width === 360) {
       assert.equal(await page.evaluate(() => innerWidth), 360);
       await checkMobileSizing(page);
@@ -265,7 +268,7 @@ browserTest(root, async ({ browser, base }) => {
       await card.locator('.toy-close').click();
       assert.equal(await trigger.getAttribute('aria-expanded'), 'false');
     }
-    await page.getByRole('button', { name: /Pick something for me/ }).click();
+    await cards.locator('button.toy-trigger').first().press('Enter');
     await settleLayout(page);
     assert.equal(await page.locator('.toy.is-expanded').count(), 1);
     assert(await boundsFit());
@@ -337,7 +340,7 @@ browserTest(root, async ({ browser, base }) => {
   const fallback = await noScript.newPage();
   await fallback.goto(base);
   assert.equal(await fallback.locator('.home-fallback a:visible').count(), pages.length);
-  assert.equal(await fallback.locator('#surprise:visible').count(), 0);
+  assert.equal(await fallback.getByRole('button', { name: /Mix it up|A little tidier/ }).count(), 0);
   await checkMobileSizing(fallback);
   await noScript.close();
   console.log('Rabbit trails: hover, keyboard, touch, drag, layouts, links, reduced motion and no-JS fallback pass.');

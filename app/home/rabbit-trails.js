@@ -38,8 +38,7 @@ let expanded = null,
 let closeTimer = null,
   dismissed = null,
   drag = null,
-  suppressFocus = false,
-  lastSurprise = -1;
+  suppressFocus = false;
 function announce(message) {
   document.querySelector('#announcer').textContent = message;
 }
@@ -341,25 +340,8 @@ document.querySelector('#tidy').addEventListener('click', () => {
   layoutCards(layout);
   announce('Cards arranged in a tidy grid.');
 });
-document.querySelector('#surprise').addEventListener('click', () => {
-  const options = cards.map((_, i) => i).filter((i) => i !== lastSurprise);
-  lastSurprise = options[Math.floor(Math.random() * options.length)];
-  const card = cards[lastSurprise];
-  dismissed = null;
-  openCard(card);
-  suppressFocus = true;
-  card.querySelector('.toy-trigger').focus({ preventScroll: true });
-  suppressFocus = false;
-  board.scrollIntoView({ behavior: motionPaused ? 'instant' : 'smooth', block: 'center' });
-  announce('Try ' + items[lastSurprise].title + '. The details are open on its card.');
-});
 document.addEventListener('pointerdown', (event) => {
-  if (expanded && !event.target.closest('.toy') && !event.target.closest('#surprise')) closeCard();
-});
-const motionMedia = matchMedia('(prefers-reduced-motion: reduce)');
-let motionPaused = motionMedia.matches;
-motionMedia.addEventListener('change', (event) => {
-  motionPaused = event.matches;
+  if (expanded && !event.target.closest('.toy')) closeCard();
 });
 let layoutFrame = null;
 function refreshLayout() {
