@@ -434,18 +434,22 @@ async function journey(browser, base) {
       const status = document.querySelector('#player-status');
       const player = document.querySelector('#global-player');
       window.statusLog = [{ text: status.textContent, height: player.offsetHeight }];
-      new MutationObserver(() =>
+      const observer = new MutationObserver(() => {
         window.statusLog.push({
           text: status.textContent,
           quiet: status.classList.contains('sr-only'),
           height: player.offsetHeight,
-        }),
-      ).observe(status, { childList: true, characterData: true, subtree: true, attributes: true });
+        });
+      });
+      observer.observe(status, { childList: true, characterData: true, subtree: true, attributes: true });
     });
     await page.locator('#player-next').click();
     await playing(page);
     const statusLog = await page.evaluate(() => window.statusLog);
-    assert(statusLog.some((entry) => entry.text === 'Loading audio...'), 'Loading is announced');
+    assert(
+      statusLog.some((entry) => entry.text === 'Loading audio...'),
+      'Loading is announced',
+    );
     for (const entry of statusLog.slice(1)) {
       assert(entry.quiet, `Status "${entry.text}" stays visually hidden`);
       assert.equal(entry.height, statusLog[0].height, `Status "${entry.text}" keeps the player height`);
