@@ -529,7 +529,9 @@ document.addEventListener('pointerdown', (event) => {
   }
 });
 listenTools.addEventListener('focusout', (event) => {
-  if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setFiltersOpen(false);
+  const next = event.relatedTarget;
+  // Tapping a book label can briefly focus <main> before the label activates its radio.
+  if (next instanceof Element && !listenTools.contains(next) && !next.contains(listenTools)) setFiltersOpen(false);
 });
 const visibleCards = new Set();
 function updateWaves() {

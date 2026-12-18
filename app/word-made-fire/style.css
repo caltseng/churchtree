@@ -62,6 +62,15 @@ p { max-width: 55ch; }
 .fire-note { color: #c7c2bb; font-size: .9rem; }
 .song-filters { display: flex; flex-wrap: wrap; align-items: end; gap: 16px; }
 .filter-field { display: grid; gap: 6px; flex: 1 1 220px; min-width: 0; }
+@media (pointer: coarse) {
+  .filter-field :is(input, select) {
+    --field-hit-inset: calc((var(--ct-touch-target) - var(--ct-control-size)) / 2);
+    min-height: var(--ct-touch-target); margin-block: calc(-1 * var(--field-hit-inset));
+    border: solid transparent; border-width: var(--field-hit-inset) 0;
+    background-clip: padding-box; box-shadow: inset 0 0 0 1px var(--ct-border-control);
+  }
+  .filter-field :is(input, select):focus-visible { outline-offset: -4px; }
+}
 input, select { width: 100%; min-width: 0; }
 summary { cursor: pointer; }
 .song-filters p { flex-basis: 100%; margin: 0; }
@@ -221,7 +230,7 @@ summary { cursor: pointer; }
 .current-song { border-color: var(--fire-accent); }
 .library-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ct-control-row-gap) 12px; }
 @media (pointer: coarse) {
-  .library-actions > button::after { inset-inline: -6px; }
+  .listen-tools button::after { inset-inline: calc((var(--ct-control-size) - var(--ct-touch-target)) / 2); }
 }
 .global-player { position: fixed; inset: auto 0 0; z-index: 25; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 1.4fr) auto; align-items: center; gap: 0 24px; padding: 10px max(24px, calc((100% - 1120px) / 2)) max(8px, env(safe-area-inset-bottom)); border-top: 1px solid #63503f; background: #15110f; box-shadow: 0 -8px 24px #0008; }
 .player-emberline { position: absolute; inset: -20px 0 0; z-index: -1; overflow: hidden; pointer-events: none; }

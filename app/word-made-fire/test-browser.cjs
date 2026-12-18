@@ -332,9 +332,15 @@ async function journey(browser, base) {
     const query = page.getByRole('searchbox', { name: 'Bible reference' });
     assert(!(await filters.isVisible()));
     await toggle.click();
-    await page.getByRole('radio', { name: reference.book, exact: true }).locator('..').tap();
+    const book = page.getByRole('radio', { name: reference.book, exact: true });
+    await book.locator('..').tap();
+    assert(await book.isChecked(), 'Tapping a book tile selects it without dismissing Filters');
+    const style = page.getByLabel('Style', { exact: true });
+    for (const field of [query, style]) {
+      assert((await field.boundingBox()).height >= 44, 'Filter fields keep 44px touch targets');
+    }
     await query.fill(catalog.referenceLabel(reference));
-    await page.getByLabel('Style', { exact: true }).selectOption(song.styles[0]);
+    await style.selectOption(song.styles[0]);
     const expected = data.songs.filter(
       (entry) =>
         entry.styles.includes(song.styles[0]) &&
