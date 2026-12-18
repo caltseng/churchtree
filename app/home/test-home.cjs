@@ -178,7 +178,12 @@ browserTest(root, async ({ browser, base }) => {
     assert(header.height <= 68, 'The site header fits in one row');
     assert.equal(await page.getByText('Have a look around', { exact: true }).count(), 0);
     assert.equal(await page.getByText(/Pick something for me/).count(), 0);
-    assert(await page.locator('.play-intro').getByRole('button', { name: /Mix it up/ }).isVisible());
+    assert(
+      await page
+        .locator('.play-intro')
+        .getByRole('button', { name: /Mix it up/ })
+        .isVisible(),
+    );
     if (size.width === 360) {
       assert.equal(await page.evaluate(() => innerWidth), 360);
       await checkMobileSizing(page);
