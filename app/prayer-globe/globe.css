@@ -115,5 +115,6 @@ caption { text-align: left; color: var(--ct-text-secondary); padding-bottom: .3r
   .globe-controls { flex-direction: column; top: .4rem; bottom: auto; gap: .3rem; }
 }
 @media (max-height: 340px) and (orientation: landscape) {
-  .globe-controls { inset-inline: .5rem; flex-flow: row wrap; justify-content: flex-end; row-gap: var(--ct-control-row-gap); }
+  .globe-controls { inset-inline: .5rem; flex-flow: row wrap; justify-content: flex-end; row-gap: var(--ct-control-row-gap); pointer-events: none; }
+  .globe-controls button { pointer-events: auto; }
 }

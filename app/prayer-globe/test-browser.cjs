@@ -448,6 +448,13 @@ async function mobile(browser, base, size, saveNativeTrace) {
         .map((button) => button.getAttribute('aria-label'));
     });
     assert.deepEqual(obstructed, [], 'All globe controls remain visible and reachable at 320x256');
+    assert(
+      await page.locator('.globe-controls').evaluate((controls) => {
+        const { left, bottom } = controls.getBoundingClientRect();
+        return document.elementFromPoint(left + 4, bottom - 12)?.id === 'globe-canvas';
+      }),
+      'The empty area beside the wrapped controls still reaches the globe',
+    );
     await page.getByRole('button', { name: 'All places', exact: true }).tap();
     assert(await page.locator('#directory').isVisible());
     assert.equal(new URL(page.url()).hash, '');
