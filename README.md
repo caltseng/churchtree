@@ -59,7 +59,8 @@ available as ordinary links.
 
 The site build adds Open Graph, large-card and Apple touch icon metadata to every
 published HTML page. Set a route's title, description and `shareImageAlt` in
-`site.config.json` (unlisted routes use `static/standalone/sites.json`). Put its
+`site.config.json` (unlisted routes use `static/standalone/sites.json`). Use
+`shareSiteName` for an app with its own brand, like Word Made Fire. Put its
 1200 × 630 or larger JPEG at `static/assets/link-previews/<id>.jpg`. The
 Westminster chapter and question pages inherit their reader's artwork and keep
 their own canonical URLs. `node app/scripts/prepare-link-previews.cjs` refreshes

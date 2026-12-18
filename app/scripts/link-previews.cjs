@@ -34,18 +34,53 @@ const relative = (root, file) => path.relative(root, file).split(path.sep).join(
 
 function jpegSize(bytes, filename) {
   assert(bytes[0] === 0xff && bytes[1] === 0xd8, `${filename}: expected JPEG bytes`);
-  for (let offset = 2; offset + 4 <= bytes.length; ) {
+  let dimensions, inScan, hasData;
+  for (let offset = 2; offset < bytes.length; ) {
+    if (inScan) {
+      const next = bytes.indexOf(0xff, offset);
+      if (next === -1) break;
+      if (next > offset || bytes[next + 1] === 0x00) hasData = true;
+      const marker = bytes[next + 1];
+      if (marker === 0x00 || (marker >= 0xd0 && marker <= 0xd7)) {
+        offset = next + 2;
+        continue;
+      }
+      offset = next;
+      inScan = false;
+    }
     if (bytes[offset++] !== 0xff) break;
     while (bytes[offset] === 0xff) offset++;
     const marker = bytes[offset++];
-    if (marker === 0xda || marker === 0xd9 || offset + 2 > bytes.length) break;
+    if (marker === 0xd9 && offset === bytes.length && dimensions && hasData) return dimensions;
+    if (marker === 0xd9 || offset + 2 > bytes.length) break;
     const size = bytes.readUInt16BE(offset);
     if (size < 2 || offset + size > bytes.length) break;
-    if ([0xc0, 0xc1, 0xc2].includes(marker) && size >= 8)
-      return { height: bytes.readUInt16BE(offset + 3), width: bytes.readUInt16BE(offset + 5) };
+    if ([0xc0, 0xc1, 0xc2].includes(marker) && size >= 8) {
+      dimensions = { height: bytes.readUInt16BE(offset + 3), width: bytes.readUInt16BE(offset + 5) };
+    }
+    if (marker === 0xda) inScan = true;
     offset += size;
   }
-  throw new Error(`${filename}: missing JPEG dimensions`);
+  throw new Error(`${filename}: incomplete JPEG (expected dimensions, scan data and end marker)`);
+}
+
+function validateTouchIcon(bytes, filename) {
+  assert(bytes.subarray(0, 8).toString('hex') === '89504e470d0a1a0a', `${filename}: expected PNG bytes`);
+  let hasData = false;
+  for (let offset = 8; offset + 12 <= bytes.length; ) {
+    const size = bytes.readUInt32BE(offset);
+    const type = bytes.toString('ascii', offset + 4, offset + 8);
+    const end = offset + 12 + size;
+    if (end > bytes.length) break;
+    if (offset === 8 && (type !== 'IHDR' || size !== 13 || !bytes.readUInt32BE(16) || !bytes.readUInt32BE(20))) break;
+    if (type === 'IDAT' && size > 0) hasData = true;
+    if (type === 'IEND') {
+      if (size === 0 && end === bytes.length && hasData) return;
+      break;
+    }
+    offset = end;
+  }
+  throw new Error(`${filename}: incomplete PNG (expected header, image data and end chunk)`);
 }
 
 function elements(root, filename, head) {
@@ -60,13 +95,11 @@ function elements(root, filename, head) {
   assert(width >= 1200 && height >= 630, `${image}: expected at least 1200x630, got ${width}x${height}`);
   const icon = page.touchIcon ?? 'assets/link-previews/apple-touch-icon.png';
   assert.match(icon, /^(?:[a-z0-9-]+\/)+[a-z0-9-]+\.png$/, `${filename}: expected a local PNG touch icon`);
-  const iconBytes = fs.readFileSync(path.join(root, icon));
-  assert(
-    iconBytes.subarray(0, 8).toString('hex') === '89504e470d0a1a0a' && iconBytes.subarray(12, 16).toString() === 'IHDR',
-    `${icon}: expected PNG bytes`,
-  );
+  validateTouchIcon(fs.readFileSync(path.join(root, icon)), icon);
   let canonical = `${origin}/${page.path}`;
   let title = page.shareTitle ?? page.title;
+  const siteName = page.shareSiteName ?? 'Main Branch';
+  assert(typeof siteName === 'string' && siteName.trim(), `${filename}: invalid shareSiteName`);
   // Reader builders already distinguish actual pages from legacy question redirects.
   if (reading) {
     const [, book, number] = reading;
@@ -81,7 +114,7 @@ function elements(root, filename, head) {
   }
   const properties = {
     'og:type': 'website',
-    'og:site_name': 'Main Branch',
+    'og:site_name': siteName,
     'og:title': title,
     'og:description': page.pageDescription ?? page.description,
     'og:url': canonical,

@@ -251,6 +251,7 @@
     },
     {
       "id": "word-made-fire",
+      "shareSiteName": "Word Made Fire",
       "shareImageAlt": "The original orange Word Made Fire flame and sound waves against black.",
       "previewImage": "assets/word-made-fire/optimized/poster.png",
       "touchIcon": "assets/word-made-fire/optimized/poster.png",

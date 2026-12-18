@@ -294,7 +294,18 @@ assert.equal(
   assert.throws(() => previews.verify(publishedRoot, [file]), /ENOENT.*home\.jpg/);
   fs.writeFileSync(image, '<svg/>');
   assert.throws(() => previews.verify(publishedRoot, [file]), /expected JPEG bytes/);
+  const scan = jpeg.indexOf(Buffer.from([0xff, 0xda]));
+  assert(scan > 0);
+  fs.writeFileSync(image, Buffer.concat([jpeg.subarray(0, scan), jpeg.subarray(-2)]));
+  assert.throws(() => previews.verify(publishedRoot, [file]), /incomplete JPEG/);
+  fs.writeFileSync(image, jpeg.subarray(0, -2));
+  assert.throws(() => previews.verify(publishedRoot, [file]), /incomplete JPEG/);
   fs.writeFileSync(image, jpeg);
+  const icon = path.join(publishedRoot, 'assets/link-previews/apple-touch-icon.png');
+  const png = fs.readFileSync(icon);
+  fs.writeFileSync(icon, png.subarray(0, 33));
+  assert.throws(() => previews.withPreview(publishedRoot, 'index.html', html('')), /incomplete PNG/);
+  fs.writeFileSync(icon, png);
 }
 const publishStandalone = require(path.join(fixtureStandalone, 'publish-standalone.cjs'));
 for (const name of ['.private.txt', 'unchecked.HTML']) {

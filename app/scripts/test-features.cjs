@@ -25,9 +25,9 @@ for (const file of publishedPages) {
   const html = fs.readFileSync(file, 'utf8'),
     route = path.relative(root, file).split(path.sep).join('/');
   const siteName = route === 'word-made-fire/index.html' ? 'Word Made Fire' : 'Main Branch';
-  assert.equal(
-    (html.match(new RegExp(`<meta property="og:site_name" content="${siteName}">`, 'g')) || []).length,
-    1,
+  assert.deepEqual(
+    html.match(/<meta property="og:site_name"[^>]*>/g),
+    [`<meta property="og:site_name" content="${siteName}">`],
     route + ' has one site name',
   );
   // Former one-question catechism pages redirect to their ten-question page.
