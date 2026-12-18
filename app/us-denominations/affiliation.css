@@ -1,6 +1,6 @@
 * { box-sizing: border-box; }
 body { margin: 0; color: var(--ct-text); background: var(--ct-page); font: 1rem/1.5 system-ui, sans-serif; }
-/* The mounted pie persists as the breadcrumbs above it change; keep the page at the user's scroll position. */
+/* Pie navigation anchors the plot explicitly; do not let browser scroll anchoring compete. */
 html:has(#interactive-view .affiliation-graphiti) { overflow-anchor: none; }
 [hidden] { display: none !important; }
 a { color: var(--ct-link); text-underline-offset: .15em; }
