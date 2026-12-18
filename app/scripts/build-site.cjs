@@ -264,6 +264,10 @@ async function finish() {
   for (const file of pages) versionHTML(file, path.dirname(file));
   // Standalone runtime files are already in their published form.
   require('../standalone/publish-standalone.cjs')(repo, output);
+  require('./link-previews.cjs').publish(
+    output,
+    files(output).filter((file) => file.endsWith('.html')),
+  );
 
   fs.writeFileSync(path.join(output, 'CNAME'), config.domain + '\n');
   fs.writeFileSync(path.join(output, '.nojekyll'), '');

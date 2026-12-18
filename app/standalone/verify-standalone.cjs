@@ -2,6 +2,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const sites = require('../../static/standalone/sites.json');
+const { withPreview } = require('../scripts/link-previews.cjs');
 
 function files(folder) {
   return fs.readdirSync(folder).flatMap((name) => {
@@ -24,11 +25,13 @@ module.exports = function verifyStandalone(root) {
       .sort();
     assert.deepEqual(published, expected, `${site.path}: published file list matches source`);
     assert(published.includes('index.html'), `${site.path}: missing index.html`);
-    for (const file of published)
-      assert(
-        fs.readFileSync(path.join(folder, file)).equals(fs.readFileSync(path.join(source, file))),
-        `${site.path}/${file}: published bytes differ from source`,
-      );
+    for (const file of published) {
+      const original = fs.readFileSync(path.join(source, file));
+      const expected = file.endsWith('.html')
+        ? Buffer.from(withPreview(root, `${site.path}/${file}`, original.toString('utf8')))
+        : original;
+      assert(fs.readFileSync(path.join(folder, file)).equals(expected), `${site.path}/${file}: published bytes differ`);
+    }
     for (const file of published.filter((file) => file.endsWith('.html'))) {
       const html = fs.readFileSync(path.join(folder, file), 'utf8');
       assert.match(html, /<meta name="robots" content="noindex, nofollow">/, `${site.path}/${file}: noindex`);

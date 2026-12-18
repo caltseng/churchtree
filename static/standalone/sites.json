@@ -3,6 +3,23 @@
     "path": "pink",
     "source": "caltseng/churchtree",
     "revision": "395a6d4b0b4d61abc7c37c760a6915833f2ea1c6",
-    "sourcePath": "prototypes/pink-foundation"
+    "sourcePath": "prototypes/pink-foundation",
+    "touchIcon": "pink/pink-logo.png",
+    "linkPreviews": [
+      {
+        "id": "pink",
+        "path": "",
+        "title": "Pink Foundation: Bright Futures",
+        "description": "Explore a concept site about Pink Foundation's work with children, young people and families in Bulgaria.",
+        "shareImageAlt": "The Pink Foundation mark on a rose-colored Bright Futures card."
+      },
+      {
+        "id": "pink-explore",
+        "path": "explore.html",
+        "title": "Explore Pink",
+        "description": "Browse the concept site's Pink Foundation programs, news and resources.",
+        "shareImageAlt": "Pink Foundation's rose-colored Explore Pink card with a stack of guide pages."
+      }
+    ]
   }
 ]

@@ -1,5 +1,13 @@
 {
   "domain": "main-branch.com",
+  "home": {
+    "id": "home",
+    "title": "Main Branch",
+    "path": "",
+    "description": "A collection of Christian explorations: church history, Scripture set to music, foundational readings, and places to pray for.",
+    "shareImageAlt": "The Main Branch grafted tree beside the words Follow a rabbit trail."
+  },
+  "shareAliases": { "westminster/": "wcf/" },
   "publicDirectories": [
     {
       "source": "app/shared",
@@ -185,6 +193,7 @@
   "pages": [
     {
       "id": "prayer-globe",
+      "shareImageAlt": "A globe with marked places to explore and pray for.",
       "title": "Prayer globe",
       "path": "prayer-globe/",
       "kind": "Interactive globe",
@@ -194,6 +203,7 @@
     },
     {
       "id": "global-church",
+      "shareImageAlt": "Illustrated outlines of China, Cambodia and Thailand side by side.",
       "title": "The global church",
       "path": "global-church/",
       "kind": "Sourced historical timeline",
@@ -203,6 +213,7 @@
     },
     {
       "id": "us-denominations",
+      "shareImageAlt": "Two ring charts illustrating the U.S. denominations explorer.",
       "title": "U.S. denominations",
       "path": "us-denominations/",
       "kind": "Affiliation explorer",
@@ -212,6 +223,7 @@
     },
     {
       "id": "church-history",
+      "shareImageAlt": "A branching timeline with diverging and reconnecting paths.",
       "title": "Church History",
       "path": "church-history/",
       "kind": "Interactive atlas",
@@ -225,6 +237,7 @@
     },
     {
       "id": "westminster",
+      "shareImageAlt": "Three books representing the Westminster Confession and catechisms.",
       "title": "Westminster Standards",
       "path": "westminster-standards/",
       "kind": "Primary-source collection",
@@ -238,7 +251,10 @@
     },
     {
       "id": "word-made-fire",
+      "shareSiteName": "Word Made Fire",
+      "shareImageAlt": "The original orange Word Made Fire flame and sound waves against black.",
       "previewImage": "assets/word-made-fire/optimized/poster.png",
+      "touchIcon": "assets/word-made-fire/optimized/poster.png",
       "title": "Word Made Fire",
       "path": "word-made-fire/",
       "kind": "Bible-verse music",
@@ -250,6 +266,8 @@
   "countryHistories": [
     {
       "id": "china-history",
+      "shareTitle": "Church history in China",
+      "shareImageAlt": "An outline of China beside the title Church history in China.",
       "source": "history/countries/china",
       "readingChapters": true,
       "roster": {"prefix": "H", "count": 54},
@@ -266,6 +284,8 @@
     },
     {
       "id": "cambodia-history",
+      "shareTitle": "Church history in Cambodia",
+      "shareImageAlt": "An outline of Cambodia beside the title Church history in Cambodia.",
       "source": "history/countries/cambodia",
       "roster": {"prefix": "KH", "count": 57},
       "outline": "KHM",
@@ -284,6 +304,8 @@
     },
     {
       "id": "thailand-history",
+      "shareTitle": "Church history in Thailand",
+      "shareImageAlt": "An outline of Thailand beside the title Church history in Thailand.",
       "source": "history/countries/thailand",
       "roster": {"prefix": "H", "count": 50},
       "outline": "THA",
@@ -301,6 +323,7 @@
   "westminsterDocuments": [
     {
       "id": "wcf",
+      "shareImageAlt": "An open book with chapter headings for the Westminster Confession of Faith.",
       "title": "Westminster Confession of Faith",
       "path": "wcf/",
       "kind": "Primary-source reader",
@@ -310,6 +333,7 @@
     },
     {
       "id": "wsc",
+      "shareImageAlt": "An open book with questions and answers for the Shorter Catechism.",
       "title": "Westminster Shorter Catechism",
       "path": "wsc/",
       "kind": "Primary-source reader",
@@ -322,6 +346,7 @@
     },
     {
       "id": "wlc",
+      "shareImageAlt": "An open book with questions and answers for the Larger Catechism.",
       "title": "Westminster Larger Catechism",
       "path": "wlc/",
       "kind": "Primary-source reader",

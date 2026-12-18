@@ -1,7 +1,7 @@
 # Unlisted standalone sites
 
-The normal build copies the runtime directories registered in `sites.json` verbatim
-to `/pink/`. This is a public direct URL, not a private or authenticated
+The normal build copies the runtime directories registered in `sites.json`
+to `/pink/` and inserts shared link preview metadata into their HTML. This is a public direct URL, not a private or authenticated
 site. Source HTML includes `noindex, nofollow` and the canonical URL for its public route.
 Keep only public runtime files in the registered directories; the publisher rejects
 hidden entries, symlinks and unsupported file extensions. Use lowercase extensions.
@@ -33,7 +33,8 @@ When refreshing a snapshot, copy runtime files byte-for-byte from the new pinned
 revision and reapply only the documented route and metadata adaptations. Update the
 provenance revision in `sites.json`.
 Prettier and Git line-ending conversion are disabled for the snapshots. The
-standalone verifier checks that published files match the vendored bytes.
+standalone verifier checks that published files match the vendored bytes apart
+from the generated HTML link preview metadata.
 
 Run `npm run build`, `npm run check` and `npm run test:standalone`. The browser
 check can also target the real deployment with

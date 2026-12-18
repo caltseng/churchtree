@@ -56,6 +56,16 @@ inline hover/focus/tap expansion and optional dragging live in
 rearrange the board; the random picker opens a card in place. Reduced motion
 follows the OS preference. Without JavaScript, the manifest's destinations remain
 available as ordinary links.
+
+The site build adds Open Graph, large-card and Apple touch icon metadata to every
+published HTML page. Set a route's title, description and `shareImageAlt` in
+`site.config.json` (unlisted routes use `static/standalone/sites.json`). Use
+`shareSiteName` for an app with its own brand, like Word Made Fire. Put its
+1200 × 630 or larger JPEG at `static/assets/link-previews/<id>.jpg`. The
+Westminster chapter and question pages inherit their reader's artwork and keep
+their own canonical URLs. `node app/scripts/prepare-link-previews.cjs` refreshes
+the checked-in artwork using Playwright; the site build itself needs no browser.
+The build rejects unregistered pages, incomplete tags and invalid raster assets.
 Card expansion takes about 220 ms with no delayed text reveal. Size measurements
 are cached between openings and refreshed after viewport/board resizing or font loading.
 Run `npm run test:home` after `npm run build` and `npm run build:server`. The
