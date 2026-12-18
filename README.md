@@ -246,13 +246,19 @@ shared helpers with its own identity, without the Main Branch lockup.
 ## Agent tooling
 
 `AGENTS.md` is the shared source for repository working rules. Reusable task
-workflows live in `.agents/skills/<name>/SKILL.md`, using the open Agent Skills
-format supported by both Codex and GitHub Copilot. Keep shared requirements and
-project commands in these common files; use provider-specific configuration
-only for behavior that actually depends on that provider. Neither Codex-specific
-setup nor commands are required for ordinary repository work. See the
-[Codex instructions guide](https://developers.openai.com/codex/guides/agents-md)
-and [GitHub Copilot agent skills guide](https://docs.github.com/copilot/concepts/customizations/agent-skills).
+workflows live in [`.agents/skills/`](.agents/skills/) as `<name>/SKILL.md` files
+in the open Agent Skills format. Codex and GitHub Copilot can discover them
+there; Claude Code follows the pointer in [`AGENTS.md`](AGENTS.md) to read the
+matching `SKILL.md` directly.
+If Claude Code does not load `AGENTS.md`, ask it to read that file before starting.
+
+Keep shared requirements and project commands in these common files; use
+provider-specific configuration only for behavior that actually depends on that
+provider. Neither Codex-specific setup nor commands are required for ordinary
+repository work. See the
+[Codex instructions guide](https://developers.openai.com/codex/guides/agents-md),
+[GitHub Copilot agent skills guide](https://docs.github.com/copilot/concepts/customizations/agent-skills),
+and [Claude Code project instructions guide](https://code.claude.com/docs/en/memory#agents-md).
 
 ## Delivery and hosting
 
