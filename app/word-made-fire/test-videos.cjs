@@ -171,6 +171,39 @@ async function mediaFixture(browser) {
   }
 }
 
+async function assertSongTileLayout(page, viewport) {
+  await page.locator('.song-card .open-player:visible').first().waitFor();
+  const tiles = await page.locator('.song-card:visible').evaluateAll((cards) =>
+    cards.map((card) => {
+      const { top, bottom, left, right, height } = card.getBoundingClientRect();
+      const genre = card.querySelector('.song-genre');
+      const controls = [...card.querySelectorAll('.song-controls button:not([hidden])')];
+      return {
+        title: card.querySelector('h3').textContent.trim(),
+        top,
+        height,
+        fits:
+          card.scrollWidth <= card.clientWidth &&
+          genre.scrollWidth <= genre.clientWidth &&
+          controls.every((button) => {
+            const rect = button.getBoundingClientRect();
+            return rect.left >= left && rect.right <= right && rect.bottom <= bottom && rect.width > 0;
+          }),
+        genreAboveControls: controls.every(
+          (button) => button.getBoundingClientRect().top >= genre.getBoundingClientRect().bottom,
+        ),
+      };
+    }),
+  );
+  assert(new Set(tiles.map(({ top }) => top)).size > 1, 'Expected multiple rows of songs');
+  for (const tile of tiles) {
+    const label = `${viewport.width}px: ${tile.title}`;
+    assert(Math.abs(tile.height - tiles[0].height) < 1, `${label} should match the first tile's height`);
+    assert(tile.fits, `${label} clips its text or controls`);
+    assert(tile.genreAboveControls, `${label} should give the genre its own row`);
+  }
+}
+
 async function layoutTests(browser, base) {
   // One minute of synthetic solid-color 90x160 VP9, encoded at one frame per six seconds.
   const media = Buffer.from(
@@ -248,6 +281,7 @@ async function layoutTests(browser, base) {
         return route.fulfill({ contentType: 'video/webm', body: media });
       });
       await page.goto(base + '/word-made-fire/');
+      await assertSongTileLayout(page, viewport);
       const watches = page.locator('.watch-video');
       assert.equal(await watches.count(), videos.length);
       const order = await watches.evaluateAll((buttons) =>
