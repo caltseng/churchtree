@@ -123,7 +123,7 @@ to load each Graphiti module and its required stylesheet within four seconds.
 A load or render failure displays an error with **Retry** instead of switching
 renderers.
 
-Church History and the China, Cambodia and Thailand timelines use the shared
+Church History and the country history timelines use the shared
 Graphiti adapter `app/shared/graphiti-timeline.mjs`, loaded by
 `app/shared/timeline-renderer.js`. They show calendar ticks on a pinned axis,
 titled lanes (tradition families or country lanes) and compact density; the host

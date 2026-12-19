@@ -26,7 +26,7 @@ a [link to each event's first cited source](../architecture/data-model.md#event-
 Narrow detail views default to vertical reading. **Filters → Vertical/Horizontal**
 changes the time direction without resetting the visible dates. An explicit
 **Horizontal** choice survives zooming into phone detail; scroll inside the plot
-to follow time. Church History and the China, Cambodia and Thailand calendars keep
+to follow time. Church History and the country history calendars keep
 lane headings and event labels upright in both orientations.
 Level transitions keep dates and focus anchored; reduced motion uses a short
 crossfade. See the [theme mapping](../design-language.md#graph-rendering).

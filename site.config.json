@@ -203,11 +203,11 @@
     },
     {
       "id": "global-church",
-      "shareImageAlt": "Illustrated outlines of China, Cambodia and Thailand side by side.",
+      "shareImageAlt": "Illustrated outlines of China, Cambodia, Thailand and Bulgaria side by side.",
       "title": "The global church",
       "path": "global-church/",
       "kind": "Sourced historical timeline",
-      "description": "Explore selected, sourced church histories in China, Cambodia and Thailand, with explicit evidence and gaps.",
+      "description": "Explore selected episodes of Christianity in China, Cambodia, Thailand and Bulgaria.",
       "tags": ["Country histories", "Parallel episodes", "Evidence and gaps"],
       "action": "Choose a country"
     },
@@ -318,6 +318,23 @@
       "description": "Selected episodes, 1567-2023: communities, local agency, language, institutions and cross-border links.",
       "tags": ["1567-2023", "Evidence and gaps"],
       "action": "Explore church in Thailand"
+    },
+    {
+      "id": "bulgaria-history",
+      "shareTitle": "Church history in Bulgaria",
+      "shareImageAlt": "An outline of Bulgaria beside the title Church history in Bulgaria.",
+      "source": "history/countries/bulgaria",
+      "roster": {"prefix": "BG", "count": 19},
+      "outline": "BGR",
+      "title": "Bulgaria",
+      "path": "bulgaria-history/",
+      "pageDescription": "Christianity in Bulgaria, from Roman Sardica to the modern Orthodox patriarchate.",
+      "searchPlaceholder": "Try Boris I or Exarchate",
+      "lastVerified": "2024-06-30",
+      "kind": "Sourced historical timeline",
+      "description": "Slavonic worship, medieval patriarchates, and Orthodox, Catholic and Protestant life under changing states.",
+      "tags": ["343-2024", "Evidence and gaps"],
+      "action": "Explore church in Bulgaria"
     }
   ],
   "westminsterDocuments": [
