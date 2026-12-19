@@ -1,6 +1,6 @@
 'use strict';
 
-// Failure-only evidence for the quarantined mobile mode tap. Arming adds passive page listeners
+// Failure-only evidence for the mobile mode tap. Arming adds passive page listeners
 // before navigation and no test round trips; evidence is read and written only after a failure.
 
 const fs = require('node:fs');

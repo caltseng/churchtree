@@ -5,9 +5,11 @@ const { test } = require('node:test');
 const { quarantined } = require('./browser-quarantine.cjs');
 const { cases } = require('./browser-quarantine.json');
 
-const [id] = Object.keys(cases);
+const id = 'fixture-quarantined-check';
 
 function setMode(t, mode) {
+  cases[id] = { investigation: 'Investigate fixture-quarantined-check' };
+  t.after(() => delete cases[id]);
   const previous = process.env.CHURCHTREE_TEST_QUARANTINE;
   process.env.CHURCHTREE_TEST_QUARANTINE = mode;
   t.after(() => {
