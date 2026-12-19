@@ -301,9 +301,9 @@ async function journey(browser, base) {
     assert.equal(await page.locator('#playback-gap').count(), 0);
     assert.equal(await page.locator('.niv-note').count(), 0);
     assert.equal(await page.locator('[aria-describedby~="playback-gap"]').count(), 0);
-    assert.match(
-      await page.locator('#listen > details').textContent(),
-      /Recording wording and translation remain unverified\./,
+    assert.doesNotMatch(
+      await page.locator('body').textContent(),
+      /Recording wording and translation (?:have not been independently verified|remain unverified)\./,
     );
     assert.equal(await page.locator('#player-status').getAttribute('role'), 'status');
     assert.equal(await page.locator('#player-status').getAttribute('aria-live'), 'polite');
