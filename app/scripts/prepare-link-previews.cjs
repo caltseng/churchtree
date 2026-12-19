@@ -4,6 +4,7 @@ const { chromium } = require('playwright');
 const { pages } = require('./link-previews.cjs');
 const countryOutline = require('../country-history/outlines.cjs');
 const { esc } = require('../shared/html-escape.js');
+const { countryHistories } = require('../../site.config.json');
 
 const source = path.resolve(__dirname, '../../static');
 const output = path.join(source, 'assets/link-previews');
@@ -36,7 +37,7 @@ const art = {
     <circle cx="165" cy="183" r="93" stroke="#f0c989" stroke-dasharray="0 311 140 585"/>
     </g><circle cx="319" cy="266" r="57" fill="none" stroke="#3b5146" stroke-width="19"/>
     <circle cx="319" cy="266" r="57" fill="none" stroke="var(--accent)" stroke-dasharray="178 360" stroke-width="19"/>`),
-  'global-church': `<div class="outlines">${['CHN', 'KHM', 'THA'].map(countryOutline).join('')}</div>`,
+  'global-church': `<div class="outlines">${countryHistories.map(({ outline }) => countryOutline(outline)).join('')}</div>`,
   westminster:
     svg(`<g ${stroke}><rect x="88" y="105" width="75" height="195" rx="6"/><rect x="174" y="82" width="75" height="218" rx="6"/>
     <rect x="260" y="122" width="75" height="178" rx="6"/><path d="M105 153h39m47-25h39m47 40h39M105 265h39m47 0h39m47 0h39"/></g>`),
@@ -73,7 +74,7 @@ function card(page) {
       letter-spacing: .14em; text-transform: uppercase; color: ${accent}; }
     .art { display: grid; place-items: center; } .art > img, .art > svg { width: 100%; max-height: 480px; object-fit: contain; }
     .art > img { max-width: ${fire ? 460 : 360}px; } .country-outline { fill: ${accent}; }
-    .outlines { display: flex; width: 100%; gap: 7px; } .outlines > svg { width: 32%; }
+    .outlines { display: flex; width: 100%; gap: 7px; } .outlines > svg { flex: 1; min-width: 0; }
     </style><main><div><p class="eyebrow">${pink ? 'Concept site' : 'Main Branch'}</p><h1>${esc(title)}</h1>
     <p>${esc(subtitles[page.id] ?? page.kind)}</p></div><div class="art">${illustration}</div></main>`;
 }

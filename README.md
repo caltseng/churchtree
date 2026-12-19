@@ -35,6 +35,7 @@ For page-by-page entry points, country registration, and adding records, see the
 | The global church | `/global-church/` | Country chooser for the available sourced histories |
 | Church in Cambodia | `/cambodia-history/` | Sourced chronology, 1555-2025; communities, language, displacement, timelines and text fallback |
 | Church in Thailand | `/thailand-history/` | Sourced chronology, 1567-2023; local and cross-border agency, qualified dates and text fallback |
+| Church in Bulgaria | `/bulgaria-history/` | Sourced chronology, 343-2024; Slavonic worship, patriarchates and Christian life under changing states |
 | Westminster Confession | `/wcf/` | Text-first reader of all 33 chapters / 172 sections, chapter navigation, section links and historical-edition source notes |
 | Westminster Standards | `/westminster-standards/` | Shared entry point for the Confession of Faith and both catechisms |
 | Westminster Shorter Catechism | `/wsc/` | Complete 107 questions and answers, question links and edition sources |

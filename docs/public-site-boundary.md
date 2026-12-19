@@ -61,6 +61,10 @@ outside `dist/`. `npm run test:countries` checks complete research-roster accoun
 claim locators, public projection and source-linked fallback, alongside
 desktop, mobile portrait and short-landscape interactions.
 
+Bulgaria follows the same boundary: `bulgaria-history/index.html` and
+`public-data.js` are public; the editorial input in `history/countries/bulgaria/`
+is not.
+
 Official references: [Pages availability](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages),
 [protected branch availability](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches),
 [visibility changes](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility).

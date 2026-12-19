@@ -206,8 +206,8 @@ test('China reading groups preserve exactly the canonical roster; observations s
   assert.match(html, /Source spread, NOT a confidence interval/);
   assert.match(html, /Size unknown here, not zero/);
   assert.match(html, /Cumulative baptisms, not living membership/);
-  for (const country of ['cambodia', 'thailand']) {
-    const other = fs.readFileSync(path.join(root, country + '-history/index.html'), 'utf8');
+  for (const country of countryHistories.filter(({ id }) => id !== 'china-history')) {
+    const other = fs.readFileSync(path.join(root, country.path, 'index.html'), 'utf8');
     assert(!other.includes('id="size-evidence"'));
   }
 });
