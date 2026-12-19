@@ -4,7 +4,6 @@ const path = require('node:path');
 const { setTimeout: delay } = require('node:timers/promises');
 const { pathToFileURL } = require('node:url');
 const browserTest = require('../scripts/browser-test.cjs');
-const { quarantined } = require('../scripts/browser-quarantine.cjs');
 const { graphitiDirectory } = require('../scripts/build-graphiti.cjs');
 const { DEVOTIONAL } = require('./data.cjs');
 const { armTapTrace, startNativeTapTrace, traceTapFailure } = require('./tap-trace.cjs');
@@ -356,7 +355,7 @@ async function keyboardAndList(browser, base) {
 async function mobile(browser, base, size, saveNativeTrace) {
   const errors = [];
   const context = await browser.newContext({ viewport: size, hasTouch: true, isMobile: true });
-  if (process.env.CHURCHTREE_TEST_QUARANTINE !== 'skip') await armTapTrace(context, saveNativeTrace ? size : undefined);
+  await armTapTrace(context, saveNativeTrace ? size : undefined);
   const deepLink = base + '/prayer-globe/?mode=overview#tokyo';
   const portrait = size.height > size.width;
   const page = await open(context, portrait ? base + '/prayer-globe/' : deepLink, errors);
@@ -392,8 +391,9 @@ async function mobile(browser, base, size, saveNativeTrace) {
   // A synthetic pinch can start a Chromium fling that consumes the next tap.
   const id = 'prayer-globe-mobile-mode';
   const button = 'Christian prayer';
-  await quarantined(id, () =>
-    traceTapFailure({ page, id, viewport: size, button, directory: traces, errors, saveNativeTrace }, async (mark) => {
+  await traceTapFailure(
+    { page, id, viewport: size, button, directory: traces, errors, saveNativeTrace },
+    async (mark) => {
       await page.getByRole('button', { name: button }).tap();
       mark('tapped');
       await page.locator('body[data-mode="prayer"]').waitFor();
@@ -404,7 +404,7 @@ async function mobile(browser, base, size, saveNativeTrace) {
         path: path.join(shots, `prayer-globe-${size.width}x${size.height}.png`),
         fullPage: false,
       });
-    }),
+    },
   );
   if (portrait) {
     await page.getByRole('button', { name: 'Zoom out' }).tap();

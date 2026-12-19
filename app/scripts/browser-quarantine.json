@@ -1,18 +1,4 @@
 {
   "reenable": "Fix the root cause, then record 20 consecutive passing fresh Browser quarantine runs of the fixed check before removing it from quarantine.",
-  "cases": {
-    "prayer-globe-mobile-mode": {
-      "script": "app/prayer-globe/test-browser.cjs",
-      "symptom": "Tapping Christian prayer on mobile times out waiting for prayer mode, or the briefing renders without the Prayer focuses heading.",
-      "evidence": [
-        "https://github.com/caltseng/churchtree/actions/runs/49557180735/attempts/2",
-        "https://github.com/caltseng/churchtree/actions/runs/49557180735/attempts/3",
-        "https://github.com/caltseng/churchtree/actions/runs/49550845677/attempts/1",
-        "https://github.com/caltseng/churchtree/actions/runs/49550845677/attempts/2",
-        "https://github.com/caltseng/churchtree/actions/runs/49562758408/attempts/1",
-        "https://github.com/caltseng/churchtree/actions/runs/49436164199/attempts/1"
-      ],
-      "investigation": "Investigate prayer-globe-mobile-mode (Phalanx 4874ebf2e9af4838b20b286ba7d8fab1)"
-    }
-  }
+  "cases": {}
 }
