@@ -59,5 +59,5 @@
 
 ## Word Made Fire
 
-- Owner-approved exception to the merged-header and no-description rules: keep "Ancient words. Fresh beats." and the one-line intro with its Suno Bible playlist link inside the animated header, not in About or the L2 toolbar. Keep the shared page title, controls and song list compact.
+- Owner-approved exception to the merged-header rule: keep "Ancient words. Fresh beats." inside the animated header. Keep the project description in Info, and link to the Suno Bible playlist with an icon beside Instagram in the header. Keep the shared page title, controls and song list compact.
 - Identify recordings by UUID, never by title alone. Follow the [playlist refresh skill](.agents/skills/word-made-fire-playlist-refresh/SKILL.md) and the [production](docs/word-made-fire-video-production.md), [catalog](docs/word-made-fire-catalog.md), and [Instagram publishing](docs/word-made-fire-instagram.md) guides.
