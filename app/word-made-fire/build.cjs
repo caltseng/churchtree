@@ -90,7 +90,6 @@ ${song.artwork ? '' : '<p class="fire-note">Suno artwork unavailable.</p>'}
 <p class="liner-label">Liner notes</p>
 <p>${reference} &middot; ${style}.</p>
 ${request ? '<p class="fire-note">' + esc(request.inspiration) + '. ' + esc(request.descriptors) + '.</p>' : ''}
-<p class="fire-note">Recording wording and translation have not been independently verified.</p>
 </div></details>
 </div>
 <div class="song-caption">
