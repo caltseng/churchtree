@@ -12,6 +12,8 @@ For adding or correcting published recordings, see the
 For videos using an approved recording, see the
 [video production guide](../../../docs/word-made-fire-video-production.md).
 
+Public copy (liner notes, captions, video details) shows at most one plain `Last updated <date>`; keep verification-status disclaimers, research, check, or review stamps, and method notes in internal records only.
+
 ## Inputs
 
 - Bible passage, preferably exact text, reference, and translation.

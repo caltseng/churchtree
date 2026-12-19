@@ -19,6 +19,8 @@ This is a manual request, not permission to create a recurring schedule.
 For new recordings, follow the
 [standing production workflow](../../../docs/word-made-fire-video-production.md#new-playlist-recordings-standing-default).
 
+Public copy (liner notes, captions, video details) shows at most one plain `Last updated <date>`; keep verification-status disclaimers, research, check, or review stamps, and method notes in internal records only.
+
 The playlist is authoritative: the site shows exactly its UUIDs. Never re-export,
 re-tag or re-upload existing songs, edit the pinned
 `source-export-20261201.receipt`, or change or delete existing GCS objects;
@@ -68,8 +70,8 @@ unsupported and ask through the runtime's normal question channel.
    - Report added UUIDs, removed UUIDs and the unchanged count in the PR.
 3. For each new UUID, read the signed-out `https://suno.com/song/<uuid>` page.
    Take styles from public `display_tags` or playlist labels, and the reference
-   only from lyrics that explicitly name it. Translation stays unverified.
-   Unknown values remain empty arrays.
+   only from lyrics that explicitly name it. Track unresolved translation
+   status internally. Unknown values remain empty arrays.
 4. Update `app/word-made-fire/tracking.json` with the complete playlist snapshot:
    check time, total, unique UUIDs, and each captured page's count and SHA-256.
    Preserve raw captures outside Git. Keep every previously tracked UUID;
