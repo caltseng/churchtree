@@ -389,6 +389,23 @@ async function mobile(browser, base, size, saveNativeTrace) {
   assert(stage.height >= 200, 'Globe keeps usable space');
   await page.getByRole('button', { name: 'Zoom in' }).tap();
   await waitView(page, (v) => v.zoom > 3);
+  // A synthetic pinch can start a Chromium fling that consumes the next tap.
+  const id = 'prayer-globe-mobile-mode';
+  const button = 'Christian prayer';
+  await quarantined(id, () =>
+    traceTapFailure({ page, id, viewport: size, button, directory: traces, errors, saveNativeTrace }, async (mark) => {
+      await page.getByRole('button', { name: button }).tap();
+      mark('tapped');
+      await page.locator('body[data-mode="prayer"]').waitFor();
+      mark('prayer mode');
+      assert.match(await visibleText(page), /Prayer focuses/);
+      assert.match(await visibleText(page), /Country context/);
+      await page.screenshot({
+        path: path.join(shots, `prayer-globe-${size.width}x${size.height}.png`),
+        fullPage: false,
+      });
+    }),
+  );
   if (portrait) {
     await page.getByRole('button', { name: 'Zoom out' }).tap();
     await waitView(page, (v) => v.zoom < 4);
@@ -411,22 +428,6 @@ async function mobile(browser, base, size, saveNativeTrace) {
     assert.match(page.url(), /#tokyo$/, 'Pinch zooms without opening another place');
     await session.detach();
   }
-  const id = 'prayer-globe-mobile-mode';
-  const button = 'Christian prayer';
-  await quarantined(id, () =>
-    traceTapFailure({ page, id, viewport: size, button, directory: traces, errors, saveNativeTrace }, async (mark) => {
-      await page.getByRole('button', { name: button }).tap();
-      mark('tapped');
-      await page.locator('body[data-mode="prayer"]').waitFor();
-      mark('prayer mode');
-      assert.match(await visibleText(page), /Prayer focuses/);
-      assert.match(await visibleText(page), /Country context/);
-      await page.screenshot({
-        path: path.join(shots, `prayer-globe-${size.width}x${size.height}.png`),
-        fullPage: false,
-      });
-    }),
-  );
   if (!portrait) {
     await page.setViewportSize({ width: 320, height: 256 });
     await fixedViewport(page);
