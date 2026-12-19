@@ -337,8 +337,10 @@ async function check(browser, base, viewport, mobile) {
     assert.ok((await laneSpacing(page)) > fitLaneSpacing, `${viewport.width}: zoom must widen the tradition lanes`);
     const wheel = await zoom(page, 'wheel');
     const touch = mobile && (await page.context().newCDPSession(page));
-    const background = await drag(page, touch, false);
-    const card = await drag(page, touch, true, -background.dy);
+    // On narrow touch viewports, a background glide can carry every eligible card out of view.
+    const first = await drag(page, touch, mobile);
+    const second = await drag(page, touch, !mobile, -first.dy);
+    const [card, background] = mobile ? [first, second] : [second, first];
     const initial = await page.evaluate((end) => window.longestTask(0, end), rendered);
     console.log({ viewport, initial, click, wheel, background, card });
     assert.ok(initial <= 300, 'initial task exceeds 300 ms');
