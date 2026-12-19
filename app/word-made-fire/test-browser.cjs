@@ -33,12 +33,14 @@ const playing = (page) =>
     return !audio.paused && audio.currentTime > 0.1;
   });
 
-async function instagram(browser, base) {
+async function headerLinks(browser, base) {
   const url = 'https://www.instagram.com/wordmadefire/';
   for (const viewport of [
     { width: 1440, height: 900 },
+    { width: 375, height: 844 },
     { width: 390, height: 844 },
     { width: 421, height: 844 },
+    { width: 461, height: 844 },
   ]) {
     const phone = viewport.width < 600;
     const context = await browser.newContext({
@@ -52,10 +54,13 @@ async function instagram(browser, base) {
       await page.goto(base + '/word-made-fire/');
       const header = page.getByRole('banner');
       const link = header.getByRole('link', { name: 'Word Made Fire on Instagram', exact: true });
+      const suno = header.getByRole('link', { name: 'Word Made Fire playlist on Suno', exact: true });
       const info = header.getByRole('link', { name: 'Info', exact: true });
       assert(await link.locator('svg').isVisible(), 'Instagram glyph should be visible without JavaScript');
+      assert(await suno.locator('svg').isVisible(), 'Suno glyph should be visible without JavaScript');
       const { x, y, width, height } = await link.boundingBox();
       assert(width >= 44 && height >= 44, `Instagram hit target is ${width}x${height}`);
+      assert.deepEqual(await suno.boundingBox(), { x: x + width, y, width, height }, 'Suno matches Instagram');
       const infoBox = await info.boundingBox();
       assert.equal(infoBox.y, y, 'Info shares the Instagram row without JavaScript');
       const titleBox = await header.getByRole('heading', { level: 1 }).boundingBox();
@@ -86,8 +91,16 @@ async function instagram(browser, base) {
           'The Instagram link should show a keyboard focus ring',
         );
         await page.keyboard.press('Tab');
+        assert(
+          await suno.evaluate((element) => {
+            const { outlineStyle, outlineWidth } = getComputedStyle(element);
+            return element.matches(':focus-visible') && outlineStyle !== 'none' && parseFloat(outlineWidth) > 0;
+          }),
+          'The Suno link should follow Instagram and show a keyboard focus ring',
+        );
+        await page.keyboard.press('Tab');
         assert(await info.evaluate((element) => element.matches(':focus-visible')));
-        await page.keyboard.press('Shift+Tab');
+        await link.focus();
       }
 
       const [popup] = await Promise.all([
@@ -549,7 +562,7 @@ module.exports = async function testFire() {
   await browserTest(
     root,
     async ({ browser, base }) => {
-      await instagram(browser, base);
+      await headerLinks(browser, base);
       await freshStarts(browser, base);
       await journey(browser, base);
       await visibility(browser, base + '/word-made-fire/', fixture);
@@ -561,7 +574,14 @@ module.exports = async function testFire() {
   checkBudget('fire', seconds);
 };
 module.exports.motion = () =>
-  browserTest(root, ({ browser, base }) => visibility(browser, base + '/word-made-fire/', fixture), options);
+  browserTest(
+    root,
+    async ({ browser, base }) => {
+      await headerLinks(browser, base);
+      await visibility(browser, base + '/word-made-fire/', fixture);
+    },
+    options,
+  );
 module.exports.sharing = () =>
   browserTest(root, ({ browser, base }) => sharing(browser, base), {
     ...options,

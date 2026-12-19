@@ -130,20 +130,12 @@ module.exports = async function visibility(browser, url, audioBytes) {
       });
       await page.goto(url);
       const header = page.getByRole('banner');
-      const intro = header.getByText(
-        'Word Made Fire makes short Bible-verse music. Browse its songs here or listen on Suno.',
-        { exact: true },
-      );
+      const description = 'Word Made Fire makes short Bible-verse music.';
+      const suno = header.getByRole('link', { name: 'Word Made Fire playlist on Suno' });
       assert(await header.getByText('Ancient words. Fresh beats.', { exact: true }).isVisible());
-      assert(await intro.isVisible());
-      assert.equal(
-        await intro.getByRole('link', { name: 'listen on Suno', exact: true }).getAttribute('href'),
-        playlistUrl,
-      );
-      assert.doesNotMatch(
-        await page.locator('#about').innerText(),
-        /Ancient words\.|Fresh beats\.|Word Made Fire makes short Bible-verse music\./,
-      );
+      assert.equal(await header.getByText(description, { exact: false }).count(), 0);
+      assert.equal(await suno.getAttribute('href'), playlistUrl);
+      assert(await page.locator('#about').getByText(description, { exact: true }).isVisible());
       await page.waitForFunction(() =>
         [...document.images].every((image) => !image.getAttribute('src') || (image.complete && image.naturalWidth > 0)),
       );

@@ -45,9 +45,7 @@ main, .fire-footer { width: min(1120px, calc(100% - 48px)); margin-inline: auto;
 .fire-eyebrow { color: var(--fire-accent); text-transform: uppercase; letter-spacing: .16em; font-size: .8rem; font-weight: 700; }
 h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.2; margin-block: 12px 20px; }
 p { max-width: 55ch; }
-.fire-intro { display: flex; flex: 0 0 100%; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; padding-block: 2px 6px; color: var(--ct-text); font-size: .875rem; line-height: 1.35; }
-.fire-intro p { margin: 0; max-width: none; }
-.fire-lead { font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.25; }
+.fire-intro { flex: 0 0 100%; margin: 0; max-width: none; padding-block: 2px 6px; font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.25; }
 .fire-ancient { display: inline-block; color: #f0e5d6; font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 400; }
 .fire-fresh { display: inline-block; color: var(--fire-accent); font-weight: 800; letter-spacing: -.035em; margin-left: .15em; }
 .fire-subline { color: #d9c9b8; font-size: clamp(1rem, 1.8vw, 1.15rem); letter-spacing: .035em; margin-block: 0; }
@@ -289,9 +287,17 @@ summary { min-height: var(--ct-control-size); padding-block: 4px; }
   .player-progress { grid-column: 1 / -1; grid-row: 3; }
   .player-actions { grid-column: 2; grid-row: 1; }
 }
+@media (max-width: 520px) {
+  .fire-dock .main-branch-copy { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
 @media (max-width: 460px) {
-  .fire-dock .main-branch-copy, #fire-filters-toggle .toolbar-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #fire-filters-toggle .toolbar-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   #fire-filters-toggle { justify-content: center; width: var(--ct-control-size); padding: 0; }
+}
+@media (max-width: 389px) {
+  .fire-dock { --page-gutter: 12px; }
+  .fire-dock .page-bar { column-gap: 4px; }
+  .fire-dock .page-name { gap: 4px; font-size: clamp(14px, 4vw, 15px); }
 }
 @media (max-width: 360px) {
   .now-playing img { display: none; }
