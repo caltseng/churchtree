@@ -40,7 +40,7 @@
     "test:tap-trace": "node --test app/prayer-globe/test-tap-trace.cjs"
   },
   "devDependencies": {
-    "playwright": "1.65.2",
+    "playwright": "1.66.0",
     "prettier": "3.6.2"
   }
 }
