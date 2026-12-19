@@ -544,7 +544,8 @@ async function assertCalendarDetails(desktop, url) {
   await card.focus();
   const related = desktop.getByRole('region', { name: /^Timeline preview:.*Methodist Episcopal Church/ });
   await related.waitFor();
-  assert.match(await related.locator('li small').first().textContent(), /split over slavery, leading to.*1845/);
+  await related.locator('li small', { hasText: /^1845\u20131939/ }).waitFor();
+  await related.locator('li small', { hasText: /split over slavery, leading to.*1845/ }).waitFor();
   await card.press('Escape');
   await card.press('Enter');
   await desktop
