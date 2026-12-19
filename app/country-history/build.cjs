@@ -28,7 +28,7 @@ module.exports = function buildCountryHistory(
     limits: canonical.limits,
     lanes: canonical.lanes.map(({ id, label }) => ({ id, label })),
     events: canonical.events.map(
-      ({ id, lane_id, title, summary, caveat, date, testimony, claim_citations, review, aliases }) => ({
+      ({ id, lane_id, title, summary, caveat, date, testimony, claim_citations, aliases }) => ({
         id,
         lane_id,
         title,
@@ -37,7 +37,6 @@ module.exports = function buildCountryHistory(
         date,
         testimony,
         claim_citations,
-        review,
         aliases,
       }),
     ),
@@ -57,11 +56,10 @@ module.exports = function buildCountryHistory(
       url,
       perspective,
     })),
-    citations: canonical.citations.map(({ id, source_id, locator, accessed }) => ({
+    citations: canonical.citations.map(({ id, source_id, locator }) => ({
       id,
       source_id,
       locator,
-      accessed,
     })),
   };
   const sorted = [...data.events].sort(
@@ -90,9 +88,8 @@ module.exports = function buildCountryHistory(
 <h3>${esc(o.magnitude)}&nbsp;${markers}</h3><p>${esc(o.population)}</p><p>${esc(o.age)}</p>
 <p class="critical-note">${esc(o.uncertainty.note)}</p>
 <p class="source-credit">${esc(o.attribution)}.</p>
-<details><summary>Geography, method and confidence</summary>
-<dl><dt>Geography</dt><dd>${esc(o.geography)}</dd><dt>Method</dt><dd>${esc(o.method)}</dd>
-<dt>Uncertainty</dt><dd>${esc(o.uncertainty.type.replace(/-/g, ' '))}</dd><dt>Confidence</dt><dd>${esc(o.confidence)}</dd></dl>
+<details><summary>Scope, measurement and sources</summary>
+<dl><dt>Geography</dt><dd>${esc(o.geography)}</dd><dt>How it was measured</dt><dd>${esc(o.method)}</dd></dl>
 <ul class="sources">${sourceIds
         .map((id, i) => {
           const s = evidence.sources[id];
@@ -101,9 +98,7 @@ module.exports = function buildCountryHistory(
             .map((c) => `<p>${esc(c.locator)}</p>`)
             .join('')}<p>${esc(s.context)}</p></li>`;
         })
-        .join(
-          '',
-        )}</ul><p>Passages reviewed and accessed ${esc(evidence.reviewed)}. Attribution review, not independent demographic enumeration.</p>
+        .join('')}</ul>
 </details></article>`;
     }
     sizeEvidence = `<section id="size-evidence" aria-labelledby="size-heading"><h2 id="size-heading">Church-size evidence</h2>
@@ -171,14 +166,14 @@ ${sizeEvidence || ''}</div></section>`;
     return [...sourceGroups(ids)]
       .map(([id, refs]) => {
         const s = sources.get(id);
-        return `<li id="${esc(targetId(prefix, id))}" tabindex="-1"><strong>[${s.number}]</strong> <a href="${esc(s.url)}">${esc(s.title)}</a> <span>${esc(s.publisher)}; ${esc(s.published)}</span>${refs.map((c) => `<p>${esc(c.locator)}</p><details><summary>Source context</summary><p>${esc(s.perspective)} Accessed ${esc(c.accessed)}.</p></details>`).join('')}</li>`;
+        return `<li id="${esc(targetId(prefix, id))}" tabindex="-1"><strong>[${s.number}]</strong> <a href="${esc(s.url)}">${esc(s.title)}</a> <span>${esc(s.publisher)}; ${esc(s.published)}</span>${refs.map((c) => `<p>${esc(c.locator)}</p>`).join('')}<details><summary>Source context</summary><p>${esc(s.perspective)}</p></details></li>`;
       })
       .join('');
   }
   function article(event) {
     const relations = data.relations.filter((r) => [r.from_id, r.to_id].includes(event.id));
     return `<article id="${event.id}" data-record="${event.id}" data-lane="${event.lane_id}" tabindex="-1">
-<p class="record-meta">${esc(lane.get(event.lane_id))} / ${esc(event.review)} / ${esc(dates.label(event.date))}${markers(event.claim_citations.date, event.id)}</p>
+<p class="record-meta">${esc(lane.get(event.lane_id))} / ${esc(dates.label(event.date))}${markers(event.claim_citations.date, event.id)}</p>
 <h3><a href="#${event.id}">${esc(event.title)}</a></h3>
 <p>${esc(event.summary)}${markers(event.claim_citations.summary, event.id)}</p><p class="critical-note">${esc(event.caveat)}</p>
 <details class="record-evidence"><summary>Date basis and sources</summary><p>${esc(event.date.basis)}${event.testimony ? '. Testimony: ' + esc(event.testimony) + '.' : ''}</p>
@@ -235,12 +230,12 @@ ${relations
     .replace(
       '<!--INFO-->',
       `<p>${esc(data.geography)}</p><p>${esc(data.limits)}</p>
-<p>Last verified event: ${esc(lastVerified)}. Gaps are not extinction dates. Display lanes are not lineages.</p>
-<p>Solid interval marks show periods; dashed intervals show approximate or competing date bases, not institutional continuity. Undated gaps remain in Text. Sorting within partial dates is an editorial convention.</p>
+<p>Latest episode shown: ${esc(lastVerified)}. Gaps are not extinction dates. Display lanes are not lineages.</p>
+<p>Solid interval marks show periods; dashed intervals show approximate or competing dates, not institutional continuity. Undated gaps remain in Text. The order within a partial date does not establish which event came first.</p>
 <p>Era groups do not mark institutional lifespans or a continuous genealogy.${country.readingChapters ? '' : ' Dated episodes are grouped by their earliest supported year.'}</p>
 ${sizeEvidence ? '<p>Church-size evidence is a set of separate snapshots, not a growth series. Search, date and display lane filters do not apply. Unknown is not zero. Affiliation, belief, official counts and cumulative baptisms are different measures. No interpolation, combined national total or implied growth rate.</p>' : ''}
 <p>Arrow keys pan; plus and minus zoom. Select a cluster to inspect its members, or open Key and lists. On desktop, press Shift+F2 to move between the chart and the selected record's evidence. Text has all records and sources without dragging or color.</p>
-<p>All summaries are original paraphrases with passage locators. No scans, portraits, Bible text or translated extracts are reproduced. Sources express different institutional perspectives; linked versions may depend on the same underlying evidence.</p>`,
+<p>Sources express different institutional perspectives. Different editions or copies can come from the same account.</p>`,
     )
     .replace('<!--LANES-->', data.lanes.map((l) => `<option value="${l.id}">${esc(l.label)}</option>`).join(''))
     .replace('<!--RECORDS-->', sorted.map(article).join('\n'));

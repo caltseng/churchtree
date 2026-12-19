@@ -4,8 +4,7 @@ const sources = {
     publisher: 'Pew Research Center',
     published: '2023-08-30',
     url: 'https://www.pewresearch.org/religion/2023/08/30/christianity/',
-    context:
-      'Secondary synthesis and survey analysis. Linked organizational rosters and historical enumerations were not independently inspected.',
+    context: 'Pew analyzes surveys and separately reports estimates from governments and other organizations.',
   },
   methods: {
     title: 'Methodology, Measuring Religion in China',
@@ -13,31 +12,28 @@ const sources = {
     published: '2023-08-30',
     url: 'https://www.pewresearch.org/religion/2023/08/30/religion-china-methodology/',
     context:
-      'CGSS is cross-sectional and reweighted by Pew. CFPS changes questions and has missing religion responses. No independent microdata analysis here.',
+      'The CGSS surveys different samples over time; Pew reweights the results. CFPS questions changed, and some respondents did not answer the religion questions.',
   },
   letter: {
     title: 'Report from China',
     publisher: 'John of Montecorvino; Fordham / Yule-Cordier edition',
     published: 'Letter 1305-01-08; edition 1914; web edition 1996',
     url: 'https://sourcebooks.fordham.edu/source/corvino1.asp',
-    context:
-      'Translated, abridged participant account, not independent enumeration. Manuscript and original language not inspected.',
+    context: 'A translated abridgment of the missionary’s own account, not a census.',
   },
   official1997: {
     title: 'Freedom of Religious Belief in China',
     publisher: 'State Council Information Office',
     published: '1997-10; official mirror 2004-05-30',
     url: 'https://lt.china-office.gov.cn/eng/zt/zfbps/200405/t20040530_2910814.htm',
-    context:
-      'Primary evidence of government claims, not an independent census. General policy claims and its flattening of early Christian traditions are not adopted.',
+    context: 'Official government estimates, not an independent census.',
   },
   official2018: {
     title: "China's Policies and Practices on Protecting Freedom of Religious Belief",
     publisher: 'State Council Information Office; State Council / China Daily republication',
     published: 'Issued 2018-04-03; webpage 2018-04-04',
     url: 'https://english.www.gov.cn/archive/white_paper/2018/04/04/content_281476100999028.htm',
-    context:
-      'Primary evidence of official claims and a state advocacy perspective; no independent counting protocol supplied.',
+    context: 'The government white paper does not explain how it counted religious followers.',
   },
 };
 const citation = (source_id, locator) => ({ source_id, locator });
@@ -56,7 +52,7 @@ const observations = [
     attribution: 'Montecorvino, in translated abridgment',
     uncertainty: {
       type: 'self-report',
-      note: 'Not people alive in 1305. The letter also describes purchase and training of boys; coercion must remain visible.',
+      note: 'Not a count of people alive in 1305. The letter also describes buying and training boys.',
     },
     confidence: 'High in the attributed claim; low in completeness or demographic accuracy.',
     citations: [
@@ -80,7 +76,7 @@ const observations = [
     attribution: 'Chinese government, via Pew',
     uncertainty: {
       type: 'coverage-unknown',
-      note: 'Not directly comparable to 2018: sourcing, definitions and coverage changed. Not an independently verified census.',
+      note: 'Not directly comparable to 2018: the sources, definitions and coverage changed.',
     },
     confidence: 'Medium in secondary attribution; low in comparable national enumeration.',
     citations: [
@@ -101,7 +97,7 @@ const observations = [
     attribution: 'Chinese government, via Pew',
     uncertainty: {
       type: 'coverage-unknown',
-      note: 'Not an independently verified register. Do not substitute 3 million or sum with Protestants as a national Christian census.',
+      note: 'This estimate and the Protestant estimate cannot be added to get a national Christian census.',
     },
     confidence: 'Medium in attribution; low in coverage and comparability.',
     citations: [citation('pew', 'History of Christianity in China: By 1949 paragraph')],
@@ -120,7 +116,7 @@ const observations = [
     attribution: 'Official statistics, via Pew',
     uncertainty: {
       type: 'bounded-count',
-      note: 'No total for unregistered networks or the preceding Cultural Revolution is inferred.',
+      note: 'The estimate does not cover unregistered communities or the preceding Cultural Revolution.',
     },
     confidence: 'Medium in attributed official-system magnitude; low for all Protestants.',
     citations: [
@@ -135,7 +131,7 @@ const observations = [
     tradition: 'Protestant',
     population: 'Protestants in official statistics',
     age: 'Ages unstated; Pew characterizes 1982-1997 as registered-church worshippers',
-    geography: 'PRC report; no detailed geographic tabulation in inspected passage',
+    geography: 'PRC report; no regional breakdown in the cited section',
     measure: 'population-estimate',
     method: 'Government white paper, interpreted alongside Pew',
     attribution: 'State Council Information Office',
@@ -182,7 +178,7 @@ const observations = [
     attribution: 'Pew Research Center',
     uncertainty: {
       type: 'survey-limitations',
-      note: 'About 2%. Difference from 2018 is not statistically significant. No interval endpoints extracted or invented.',
+      note: 'About 2%. The difference from 2018 is not statistically significant.',
     },
     confidence: 'High in published estimate; national inference limited by sampling and nondisclosure.',
     citations: [
@@ -248,7 +244,7 @@ const observations = [
     attribution: 'State Council Information Office',
     uncertainty: {
       type: 'coverage-unknown',
-      note: 'No counting protocol in passage. Not comparable to 1949 or adult-only CGSS affiliation.',
+      note: 'The white paper does not explain how it counted followers. Not comparable to 1949 or adult-only CGSS affiliation.',
     },
     confidence: 'High in official attribution; low in exhaustive independent coverage.',
     citations: [
@@ -289,11 +285,11 @@ const observations = [
     geography: 'Mainland China as characterized by Pew',
     measure: 'population-estimate',
     spread_group: 'catholic-2020',
-    method: 'Organizational estimate read through Pew',
+    method: 'Organizational estimate reported by Pew',
     attribution: 'Holy Spirit Study Centre (HSSC), via Pew',
     uncertainty: {
       type: 'source-spread',
-      note: 'Separate from Asia Harvest about 20 million. Source spread, NOT a confidence interval; no midpoint. Underlying HSSC PDF not independently inspected.',
+      note: 'Asia Harvest separately estimates about 20 million. Source spread, NOT a confidence interval; the midpoint is not an estimate.',
     },
     confidence: 'Medium in secondary attribution; low in a unified total.',
     citations: [citation('pew', 'Are Catholics declining as a share of China population? HSSC paragraph')],
@@ -309,11 +305,11 @@ const observations = [
     geography: 'Mainland China as characterized by Pew',
     measure: 'population-estimate',
     spread_group: 'catholic-2020',
-    method: 'Organizational estimate read through Pew',
+    method: 'Organizational estimate reported by Pew',
     attribution: 'Asia Harvest, via Pew',
     uncertainty: {
       type: 'source-spread',
-      note: 'Separate from HSSC about 10 million. Source spread, NOT a confidence interval; no midpoint. Underlying rosters not independently inspected.',
+      note: 'HSSC separately estimates about 10 million. Source spread, NOT a confidence interval; the midpoint is not an estimate.',
     },
     confidence: 'Medium in secondary attribution; low in a unified total.',
     citations: [citation('pew', 'Are Catholics declining as a share of China population? Asia Harvest paragraph')],
@@ -332,7 +328,7 @@ const observations = [
     attribution: 'Asia Harvest, via Pew',
     uncertainty: {
       type: 'contested-estimate',
-      note: 'Pew identifies possible official-system overcounting. Not an upper confidence bound for 2018 CGSS. Underlying rosters not independently inspected.',
+      note: 'Pew identifies possible overcounting of members of registered churches. This is not an upper confidence bound for the 2018 CGSS estimate.',
     },
     confidence: 'Medium in attributed estimate; low in independently verified total.',
     citations: [citation('pew', 'Claims by advocacy groups; footnote 75')],

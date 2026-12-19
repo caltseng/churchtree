@@ -39,7 +39,7 @@ const sources = records.sources([
     'Orthodox.cn, mirroring OrthodoxWiki',
     'Undated',
     'https://www.orthodox.cn/localchurch/timeline_en.htm',
-    'Ecclesial compilation, not independent archival corroboration; no modern population or parish details reused.',
+    'Church chronology reproduced from OrthodoxWiki; the two versions are not separate accounts.',
   ],
   [
     'orthodox-report',
@@ -47,7 +47,7 @@ const sources = records.sources([
     'OrthoChristian',
     '2013-02-06',
     'https://orthochristian.com/59291.html',
-    'Moscow-oriented ecclesial reporting; underlying synodal acts not inspected. Jurisdictional claims are not neutral findings.',
+    'Reports jurisdiction from the Moscow Patriarchate perspective.',
   ],
   [
     'morrison',
@@ -63,7 +63,7 @@ const sources = records.sources([
     'Shen Liang / Biographical Dictionary of Chinese Christianity (BDCC)',
     'Undated',
     'https://www.bdcconline.net/zh-hant/stories/liang-fa',
-    'Secondary mission biography; baptism age is internally inconsistent and excluded. Original registers not inspected.',
+    'Mission biography; its accounts of the age at baptism are inconsistent.',
   ],
   [
     'treaty',
@@ -71,7 +71,7 @@ const sources = records.sources([
     'United States / GovInfo, Statutes at Large 12',
     '1858; proclamation 1860',
     'https://www.govinfo.gov/content/pkg/STATUTE-12/pdf/STATUTE-12-Pg1023.pdf',
-    'English treaty text; Chinese original and local enforcement not inspected.',
+    'English treaty text; the terms do not show how officials enforced them locally.',
   ],
   [
     'boxers',
@@ -79,7 +79,7 @@ const sources = records.sources([
     'Martha Smalley / Yale Divinity School Library',
     '2000-08-28',
     'https://divinity-adhoc.library.yale.edu/Exhibits/boxers.htm',
-    'Missionary archive exhibit; underlying diaries and images not inspected or reproduced.',
+    'Archive exhibit drawn from missionary collections.',
   ],
   [
     'yu',
@@ -87,7 +87,7 @@ const sources = records.sources([
     'Yading Li / BDCC',
     'Undated',
     'https://www.bdcconline.net/en/stories/yu-dora',
-    'Devotional biography; spiritual experiences remain attributed, not independently established.',
+    'Devotional biography that recounts Yu’s spiritual experiences.',
   ],
   [
     'cheng',
@@ -103,7 +103,7 @@ const sources = records.sources([
     'Pan Zhao / Religions 11, article 89',
     '2020-02-14',
     'https://doi.org/10.3390/rel11020089',
-    'Scholarship on internal publications; the 1947 church history was not independently inspected.',
+    'Scholarly account drawing on the church’s own publications, including its 1947 history.',
   ],
   [
     'jing',
@@ -111,7 +111,7 @@ const sources = records.sources([
     'Yading Li / BDCC',
     'Undated',
     'https://www.bdcconline.net/en/stories/jing-dianying',
-    'Secondary biography drawing on Rees and Bays, not independent local records.',
+    'Secondary biography drawing on Rees and Bays.',
   ],
   [
     'nee',
@@ -119,7 +119,7 @@ const sources = records.sources([
     'G. Wright Doyle / BDCC',
     'Undated',
     'https://www.bdcconline.net/en/stories/nee-watchman',
-    'Interpretive biography; personal allegations, totals and incidental date errors are not adopted. Shares biographical networks with the Yu account.',
+    'Interpretive biography drawing on some of the same biographical sources as the account of Dora Yu.',
   ],
   [
     'costantini',
@@ -127,7 +127,7 @@ const sources = records.sources([
     'Jean-Paul Wiest / Biographical Dictionary of Christian Missions, via BDCC',
     '1998',
     'https://www.bdcconline.net/en/stories/costantini-celso-benigno-luigi',
-    'Specialist secondary biography; council acts not inspected.',
+    'Specialist biography, not the council proceedings.',
   ],
   [
     'pew-policy',
@@ -135,7 +135,7 @@ const sources = records.sources([
     'Pew Research Center, Measuring Religion in China',
     '2023-08-30',
     'https://www.pewresearch.org/religion/2023/08/30/government-policy-toward-religion-in-the-peoples-republic-of-china-a-brief-history/',
-    'Secondary synthesis; linked original policy documents are not thereby independently reviewed.',
+    'Secondary history of government policy, not evidence of uniform local enforcement.',
   ],
   [
     'pew-history',
@@ -159,7 +159,7 @@ const sources = records.sources([
     'Holy See Press Office',
     '2018-09-22',
     'https://press.vatican.va/content/salastampa/en/bollettino/pubblico/2018/09/22/180922d.html',
-    'Official announcement; operative agreement text undisclosed and not inspected.',
+    'Official announcement; the terms of the agreement were not made public.',
   ],
   [
     'renewal',
@@ -175,7 +175,7 @@ const sources = records.sources([
     'Cynthia Oh, edited Angela Teo / UBS China Partnership',
     '2019-01-15',
     'https://ubscp.org/giving-the-very-best-version-of-the-bible-to-china/',
-    'Institutional history; numerical growth claims are not adopted. No Bible text or photographs reproduced.',
+    'Institutional account of Bible translation and revision, not a population survey.',
   ],
   [
     'ccc',
@@ -183,7 +183,7 @@ const sources = records.sources([
     'World Council of Churches',
     'Undated',
     'https://www.oikoumene.org/member-churches/china-christian-council',
-    'Institutional self-presentation; its conflicting ancient arrival date and undated totals are excluded.',
+    'Institutional profile; its date for the earliest Christian arrival differs from the Xi’an stele, and its totals have no reference date.',
   ],
 ]);
 
@@ -345,7 +345,7 @@ const events = [
     "The stele erected in 781 recounts Olopun (Alopen) arriving in Tang Chang'an in 635.",
     'Later testimony, not a surviving contemporary 635 arrival record. No apostolic-arrival tradition is treated as established.',
     ['stele-arrival'],
-    { testimony: '781 monument; inspected through the 1917 edited translation', aliases: ['Olopun', 'Jingjiao'] },
+    { testimony: '781 monument, in the 1917 edited translation', aliases: ['Olopun', 'Jingjiao'] },
   ),
   event(
     'tang-authorization-report',
@@ -421,7 +421,7 @@ const events = [
     '1685',
     'Albazinians resettled in Beijing',
     'An Orthodox compilation dates the transfer of Albazinian captives to Qing Beijing to 1685.',
-    'Provisional ecclesial account; Qing and Russian records remain to be checked. No link to Tang Jingjiao is asserted.',
+    'An Orthodox church chronology reports the resettlement; it gives no evidence of a link to Tang Jingjiao.',
     ['orthodox-resettlement'],
     { review: 'provisional' },
   ),
@@ -442,7 +442,7 @@ const events = [
     '1713',
     'Mission establishment / arrival dates',
     "Ecclesial reporting gives 1713 for Russian mission establishment; the compilation gives 1715 for the first delegation's arrival.",
-    'Alternative date bases, not one certain founding year or a continuous two-year event. Underlying acts remain unverified.',
+    'The accounts may be dating different steps. They do not establish a single founding year or a continuous two-year event.',
     ['orthodox-autonomy', 'orthodox-resettlement'],
     {
       date: { end: '1715', kind: 'uncertain', basis: '1713 establishment versus 1715 arrival; distinct possible acts' },
@@ -476,7 +476,7 @@ const events = [
     '1724',
     'Yongzheng prohibition',
     "Pew's historical account dates Yongzheng's Catholic ban to 1724.",
-    'Secondary account; the original edict and local enforcement were not inspected. Catholic lay persistence is underresearched.',
+    'A ban does not show how it was enforced locally or how Catholic lay communities persisted.',
     ['qing-ban'],
   ),
   event(
@@ -497,7 +497,7 @@ const events = [
     '1823',
     'Liang Fa ordained in Macao',
     'Liang Fa is ordained in the Morrison mission network, alongside his printing and evangelistic work.',
-    "A person's ordination is not the origin of a new denomination; original ordination records were not inspected.",
+    'The date comes from a later biography. An ordination is not the founding of a denomination.',
     ['liang-ministry'],
   ),
   event(
@@ -628,9 +628,9 @@ const events = [
     '1924',
     'True Jesus Church seminary reported',
     'Zhao analyzes a 1947 internal church account reporting a Tianjin seminary in 1924.',
-    'The event year, later testimony and scholarly publication are different dates; no 1924 prospectus was inspected.',
+    'The 1924 date comes from a later church history, not a contemporary prospectus.',
     ['true-jesus-formation'],
-    { testimony: '1947 internal history, accessed through Zhao (2020)' },
+    { testimony: '1947 church history, cited by Zhao (2020)' },
   ),
   event(
     'shanghai-council',
@@ -639,7 +639,7 @@ const events = [
     '1924-05',
     'Shanghai Catholic council',
     'The council addresses mission reform and the position of Chinese clergy.',
-    "Secondary account, not a fresh inspection of council acts. Month-range display deliberately retains the research packet's conservative precision.",
+    'May to June is the duration of the council, not the date of a single decision.',
     ['council-bishops'],
     { date: { end: '1924-06', kind: 'duration', basis: 'May-June council; source specifies May 15-June 13' } },
   ),
@@ -650,7 +650,7 @@ const events = [
     '1926-10',
     'Six Chinese bishops ordained',
     'Pius XI ordains six Chinese bishops in Rome.',
-    'Not the first Chinese bishops ever. No exact day is inferred from this account.',
+    'Not the first Chinese bishops. The source does not give the exact day.',
     ['council-bishops'],
     { date: { basis: 'Ordination month reported by Wiest' } },
   ),
@@ -671,7 +671,7 @@ const events = [
     '1932',
     'Nee, Wang and Lee organize co-workers',
     'The biography names Watchman Nee, Peace Wang and Ruth Lee in a Shanghai co-worker arrangement.',
-    'Not the first local gathering or a universal founding date for all Local Churches. Later divisions remain underresearched.',
+    'Not the first local gathering or a founding date for all Local Churches. The account does not trace later divisions.',
     ['nee-coworkers'],
   ),
   event(
@@ -702,7 +702,7 @@ const events = [
     '1956',
     'Orthodox autonomy: decision / implementation',
     'Ecclesial accounts date an autonomy decision to November 23, 1956, with subsequent leadership arrangements in 1957.',
-    'The compilation also labels 1957 as autonomy, not just implementation. Direct synodal acts and competing jurisdiction evidence remain unreviewed; no normalized founding year or continuation edge.',
+    'The compilation also describes 1957 as autonomy, not just implementation. Its accounts do not settle a founding year or establish an institutional successor.',
     ['orthodox-autonomy', 'orthodox-implementation'],
     {
       date: { end: '1957', kind: 'uncertain', basis: '1956 decision versus 1957 implementation' },
@@ -716,7 +716,7 @@ const events = [
     '1957',
     'Catholic Patriotic Association established',
     'Pew dates establishment of the Catholic patriotic association to 1957.',
-    'Civil association and communion with Rome are different classifications; no permanent two-church split is inferred.',
+    'Civil association and communion with Rome are different classifications; this event does not establish a permanent split into two churches.',
     ['prc-associations', 'catholic-categories'],
   ),
   event(
@@ -737,7 +737,7 @@ const events = [
     '1977',
     'Reopening and revival',
     'Religious activities and institutions reopen under bounded state recognition in the late 1970s and 1980s.',
-    'Approximate editorial window for the named decades, not a single national restart date or full religious freedom.',
+    'Approximate period, not a single national restart date or a return to full religious freedom.',
     ['prc-associations'],
     {
       date: {
@@ -764,7 +764,7 @@ const events = [
     '1982',
     'Document 19 policy framework',
     'Pew describes Document 19 as framing permitted religious belief and bounded religious activity.',
-    'Secondary policy history, not an inspection of the Chinese original or evidence of uniform local application.',
+    'The policy does not show how it was applied in each locality.',
     ['prc-associations'],
   ),
   event(
@@ -796,7 +796,7 @@ const events = [
     '2018-09-22',
     'Provisional agreement signed',
     'The Holy See and PRC announce a provisional agreement concerning episcopal appointments.',
-    'Operative text undisclosed; no veto mechanism, universal acceptance or full diplomatic normalization inferred.',
+    'The agreement text was not made public. The announcement does not establish a veto mechanism, universal acceptance or full diplomatic normalization.',
     ['agreement-signing'],
     { date: { basis: 'Official signature announcement' } },
   ),
@@ -807,7 +807,7 @@ const events = [
     '2024-10-22',
     'Agreement renewed for four years',
     'The official communique announces a four-year extension from October 22, 2024.',
-    'Last verified event in this selection. Not evidence of unchanged conditions in 2025-2026 or an independent verdict on its effects.',
+    'The extension does not show how the agreement worked in practice or whether conditions remained the same after 2024.',
     ['agreement-extension'],
     { date: { basis: 'Renewal announcement; extension begins on this date' } },
   ),
@@ -817,10 +817,10 @@ const events = [
     'church-of-east',
     null,
     'Gap: Tang to Yuan',
-    'This research establishes no institutional bridge between the Tang community and Yuan Christian episodes.',
+    'Evidence of Tang and Yuan Christian communities does not establish an institutional link between them.',
     'A gap in evidence, not an extinction event. The 845 context and Yuan Church of the East inscriptions need further study.',
     ['stele-colophon', 'montecorvino-letter'],
-    { date: { end: null, kind: 'unknown', basis: 'Open research boundary; no terminal year assigned' }, review: 'gap' },
+    { date: { end: null, kind: 'unknown', basis: 'No end year is established' }, review: 'gap' },
   ),
   event(
     'yuan-later-mission-gap',
@@ -831,7 +831,7 @@ const events = [
     "No institutional continuity is established here between Montecorvino's mission and the later Jesuit enterprise.",
     'Shared Catholic identity does not prove local institutional survival; no dynastic transition is assigned as an extinction date.',
     ['montecorvino-letter', 'xu-collaboration'],
-    { date: { end: null, kind: 'unknown', basis: 'Open research boundary, not a dated event' }, review: 'gap' },
+    { date: { end: null, kind: 'unknown', basis: 'No date for an institutional link is known' }, review: 'gap' },
   ),
 ];
 
@@ -842,7 +842,7 @@ module.exports = {
   geography:
     'Mainland historical settings, with Macau as a mission hub and Rome/Edinburgh as specifically linked external contexts. Borders and jurisdictions changed. Taiwan, full Hong Kong/Macau denominational histories and overseas communities are not covered.',
   limits:
-    'Writer-reviewed research, not independent scholarly approval. Coverage is uneven: Yuan Church of the East, rural Catholics, minority-language histories, women and lay life, wartime institutions and Orthodox jurisdictions need further research. No 2025-2026 current-state certification, population curve or present-day community roster.',
+    'Coverage is uneven for the Yuan Church of the East, rural Catholics, minority-language communities, women and lay life, wartime institutions and Orthodox jurisdictions. This chronology does not describe conditions after 2024 or show a continuous population trend.',
   lanes: [
     { id: 'church-of-east', label: 'Church of the East' },
     { id: 'catholic', label: 'Catholic episodes' },

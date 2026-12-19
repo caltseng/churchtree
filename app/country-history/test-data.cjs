@@ -74,7 +74,10 @@ for (const country of countryHistories) {
       canonical.events.map((event) => event.id),
     );
     assert(!('held' in data));
-    assert(data.citations.every((citation) => !('research' in citation)));
+    assert.deepEqual(
+      Array.from(data.citations, (citation) => ({ ...citation })),
+      canonical.citations.map(({ id, source_id, locator }) => ({ id, source_id, locator })),
+    );
     assert.deepEqual(
       Array.from(data.reading.chapters)
         .flatMap((chapter) => [...chapter.events])
@@ -95,8 +98,14 @@ for (const country of countryHistories) {
       }
     }
     const html = fs.readFileSync(path.join(root, country.path, 'index.html'), 'utf8');
+    assert((html.match(/\bLast updated\b/gi) || []).length <= 1);
+    assert.doesNotMatch(
+      html,
+      /\b(?:writer[- ](?:reviewed|audit)|scholarly approval|last verified event|attribution review|independently (?:reviewed|verified|inspected)|(?:reviewed|accessed|retrieved)\s+(?:\d{4}|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d))\b/i,
+    );
     for (const event of data.events) {
       assert(!('research' in event));
+      assert(!('review' in event));
       const article = html.split(`<article id="${event.id}"`)[1]?.split('</article>')[0];
       assert(article, event.id);
       assert.match(article, /&nbsp;<a class="citation-marker"[^>]+aria-label="Source \d+: [^"]+">\[\d+\]<\/a>/);
@@ -178,17 +187,9 @@ test('China reading groups preserve exactly the canonical roster; observations s
   for (const o of evidence.observations) {
     const article = html.split(`id="size-${o.id}"`)[1]?.split('</article>')[0];
     assert(article);
-    for (const value of [
-      o.reference,
-      o.population,
-      o.age,
-      o.geography,
-      o.method,
-      o.attribution,
-      o.confidence,
-      o.uncertainty.note,
-    ])
+    for (const value of [o.reference, o.population, o.age, o.geography, o.method, o.attribution, o.uncertainty.note])
       assert(article.includes(escape(value)), o.id + ': ' + value);
+    assert(!article.includes(escape(o.confidence)), o.id);
     for (const citation of o.citations) {
       assert(article.includes(escape(evidence.sources[citation.source_id].url)));
       assert(article.includes(escape(evidence.sources[citation.source_id].published)));

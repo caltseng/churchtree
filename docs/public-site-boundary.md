@@ -33,8 +33,11 @@ The China timeline publishes only its generated `china-history/index.html` and
 `public-data.js`, plus the shared `country-history/` `controller.js`,
 `history.css` and `reading.css`. Its canonical editorial input, H/C research
 crosswalks, held-record ledger, template, validator and tests are not public files.
-The approved projection contains original summaries, critical caveats, source
-metadata and passage locators, not the staged research packet or copied media.
+The shared country projection contains original summaries, limitations that affect
+interpretation, source publication metadata and passage locators. Editorial review
+dispositions, confidence ratings and source access dates stay in the inputs.
+Public copy has no review or retrieval stamps and at most one plain "Last updated"
+date; an episode's date is not a page update date.
 The Era navigator groups already-public episode IDs by date in Cambodia and
 Thailand. China's navigator instead uses public editorial chapter metadata and
 sourced observation HTML. Its `reading.cjs`,
