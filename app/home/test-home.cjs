@@ -141,6 +141,39 @@ async function checkOpeningPerformance(browser, base) {
   await context.close();
 }
 
+async function checkBranchLoop(art) {
+  const { boundary, poses, undashed } = await art.evaluate(async (svg) => {
+    const animations = svg.getAnimations({ subtree: true });
+    for (const animation of animations) animation.pause();
+    await Promise.all(animations.map((animation) => animation.ready));
+    const duration = animations[0].effect.getComputedTiming().duration;
+    const sample = (time) => {
+      for (const animation of animations) animation.currentTime = time;
+      return [svg, ...svg.querySelectorAll('circle')].map((element) => {
+        const matrix = new DOMMatrix(getComputedStyle(element).transform);
+        return [matrix.a, matrix.b, matrix.c, matrix.d].map((value) => Number(value.toFixed(5)) || 0);
+      });
+    };
+    const boundary = [1, 2].map((cycle) => [sample(duration * cycle - 16), sample(duration * cycle + 16)]);
+    const poses = [0.25, 0.5, 1.25, 1.5, 2.25].map((cycle) => sample(duration * cycle));
+    const undashed = getComputedStyle(svg.querySelector('path')).strokeDasharray === 'none';
+    for (const animation of animations) animation.play();
+    return { boundary, poses, undashed };
+  });
+  assert(undashed, 'The complete branch remains visible');
+  assert.notDeepEqual(poses[0][0], poses[1][0], 'The branch sways');
+  assert.notDeepEqual(poses[0][1], poses[1][1], 'Branch nodes pulse');
+  assert.notDeepEqual(poses[0][1], poses[0][2], 'Branch nodes pulse at different phases');
+  assert.deepEqual(poses.slice(2), [poses[0], poses[1], poses[0]], 'Motion continues past two full loops');
+  for (const [before, after] of boundary) {
+    const end = after.flat();
+    assert(
+      before.flat().every((value, i) => Math.abs(value - end[i]) < 0.025),
+      'No snap at the loop seam',
+    );
+  }
+}
+
 browserTest(root, async ({ browser, base }) => {
   await checkOpeningPerformance(browser, base);
   for (const size of [
@@ -259,6 +292,9 @@ browserTest(root, async ({ browser, base }) => {
           .evaluateAll((elements) => elements.some((el) => getComputedStyle(el).animationName !== 'none')),
         'Each expanded illustration animates when reduced motion is not requested',
       );
+      const branch = card.locator('.branch-art');
+      const checkBranch = size.width === 1440 && (await card.getAttribute('data-id')) === 'church-history';
+      if (checkBranch) await checkBranchLoop(branch);
       await trigger.focus();
       await page.keyboard.press('Tab');
       await page.keyboard.press('Shift+Tab');
@@ -272,6 +308,24 @@ browserTest(root, async ({ browser, base }) => {
       assert.equal(await trigger.getAttribute('aria-expanded'), 'true', 'Keyboard reopens after Escape');
       await card.locator('.toy-close').click();
       assert.equal(await trigger.getAttribute('aria-expanded'), 'false');
+      if (checkBranch) {
+        const staticArt = () =>
+          branch.evaluate((svg) => ({
+            animations: svg.getAnimations({ subtree: true }).length,
+            dash: getComputedStyle(svg.querySelector('path')).strokeDasharray,
+            transforms: [svg, ...svg.querySelectorAll('circle')].map((el) => getComputedStyle(el).transform),
+          }));
+        const collapsed = await staticArt();
+        assert.equal(collapsed.animations, 0);
+        assert.equal(collapsed.dash, 'none');
+        assert(collapsed.transforms.every((transform) => transform === 'none'));
+        await page.emulateMedia({ reducedMotion: 'reduce' });
+        await trigger.press('Enter');
+        assert.equal(await trigger.getAttribute('aria-expanded'), 'true');
+        assert.deepEqual(await staticArt(), collapsed, 'Reduced motion uses the full static illustration');
+        await card.locator('.toy-close').click();
+        await page.emulateMedia({ reducedMotion: 'no-preference' });
+      }
     }
     await cards.locator('button.toy-trigger').first().press('Enter');
     await settleLayout(page);
