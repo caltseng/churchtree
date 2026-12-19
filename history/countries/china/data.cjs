@@ -530,7 +530,7 @@ const events = [
     "Yale's exhibit identifies Chinese Christians as well as foreign missionaries among those killed.",
     'Missionary-collection perspective; no national death total or single-cause explanation is claimed.',
     ['boxer-victims'],
-    { testimony: 'Yale archival exhibit, 2000; underlying diaries not read' },
+    { testimony: 'Yale archival exhibit on missionary records, 2000' },
   ),
   event(
     'yu-prayer-school',

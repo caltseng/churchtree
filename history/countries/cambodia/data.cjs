@@ -273,11 +273,7 @@ const citationRows = [
     's17',
     'Paragraph "The Methodist Church in Cambodia" and complete five-agency partner list: denomination in 2018; subsequent membership and attendance measures remain distinct.',
   ],
-  [
-    'c39',
-    's19',
-    'Community history, April 14, 1975 paragraph, contrasted with C14 April 15; March 2004 first-vows paragraph. Do not silently correct unrelated 1068 typo.',
-  ],
+  ['c39', 's19', 'Community history: April 14, 1975 consecration paragraph and March 2004 first-vows paragraph.'],
   [
     'c40',
     's20',
@@ -296,12 +292,12 @@ const citationRows = [
   [
     'c43',
     's23',
-    'Opening Bible paragraph (1953 publication) and fourth paragraph (90% killed or fled, all leaders). Compare C05 completion/distribution and C44 surviving pastor; neither percentage adopted.',
+    'Opening Bible paragraph (1953 publication) and fourth paragraph (reports 90% killed or fled and the loss of all leaders).',
   ],
   [
     'c44',
     's03',
-    'Paragraph "Even after the fall": Yourng South, later spelled Yourng Soth on the same page, visits scattered Christians; camps/returnee leadership in subsequent paragraphs. No independent resolution of spelling or national survivor census.',
+    'Paragraph "Even after the fall": Yourng South, also spelled Yourng Soth on the same page, visits scattered Christians; subsequent paragraphs describe camp and returnee leadership, not national survivor totals.',
   ],
   [
     'c45',
@@ -578,7 +574,7 @@ const events = [
     '1979',
     'Survival, border camps and return',
     'Domestic believers, refugee-camp networks and returning diaspora Christians sustain and reshape communities; Alliance history describes a surviving pastor visiting scattered believers.',
-    'Different trajectories, not a foreign refoundation or uniform ban on all religions. Mission accounts disagree on universal leader loss and use incompatible killed versus killed-or-fled percentages; none is adopted.',
+    'Different trajectories, not a foreign refoundation or a uniform ban on all religions. Mission accounts disagree on whether all leaders died; a figure for those killed or who fled cannot be compared with a death toll.',
     ['c15', 'c25', 'c43', 'c44'],
     {
       date: { end: '1990', kind: 'duration', basis: 'Broad post-regime restriction and survival period' },
@@ -845,7 +841,7 @@ const events = [
     'The Moscow account reports Cambodia and Laos parishes reassigned to Bishop Sergiy of Solnechnogorsk when a separate Thailand deanery is established.',
     'A jurisdictional change in one Orthodox institution, not Cambodian civil registration, a doctrinal split or a history of all Orthodox Christians.',
     ['c42'],
-    { basis: 'Reported synodal jurisdiction decision; original act not read' },
+    { basis: 'Date of the synodal decision as reported by the diocese' },
   ),
   event(
     54,

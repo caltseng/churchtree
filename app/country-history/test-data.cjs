@@ -67,7 +67,8 @@ for (const country of countryHistories) {
   const canonical = require(path.join(repo, country.source, 'data.cjs'));
   test(`${country.title}: public output retains claim-level credits without private research`, () => {
     const context = { window: {} };
-    vm.runInNewContext(fs.readFileSync(path.join(root, country.path, 'public-data.js'), 'utf8'), context);
+    const publicScript = fs.readFileSync(path.join(root, country.path, 'public-data.js'), 'utf8');
+    vm.runInNewContext(publicScript, context);
     const data = context.window.COUNTRY_HISTORY_DATA;
     assert.deepEqual(
       Array.from(data.events, (event) => event.id),
@@ -99,10 +100,16 @@ for (const country of countryHistories) {
     }
     const html = fs.readFileSync(path.join(root, country.path, 'index.html'), 'utf8');
     assert((html.match(/\bLast updated\b/gi) || []).length <= 1);
-    assert.doesNotMatch(
-      html,
-      /\b(?:writer[- ](?:reviewed|audit)|scholarly approval|last verified event|attribution review|independently (?:reviewed|verified|inspected)|(?:reviewed|accessed|retrieved)\s+(?:\d{4}|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d))\b/i,
-    );
+    for (const output of [html, publicScript]) {
+      assert.doesNotMatch(
+        output,
+        /\b(?:writer[- ](?:reviewed|audit)|scholarly approval|last verified event|attribution review|independently (?:reviewed|verified|inspected)|(?:reviewed|accessed|retrieved)\s+(?:\d{4}|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d))\b/i,
+      );
+      assert.doesNotMatch(
+        output,
+        /\b(?:not (?:independently )?read|unread|read alongside|(?:neither percentage|none is) adopted|do not silently correct|(?:compare|contrasted with) [CHT]\d{2})\b/i,
+      );
+    }
     for (const event of data.events) {
       assert(!('research' in event));
       assert(!('review' in event));

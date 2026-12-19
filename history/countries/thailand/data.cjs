@@ -214,7 +214,7 @@ const citationRows = [
     'coup-institution',
     'catholic-history',
     'C04',
-    'Narai and 1688 upheaval/imprisonment paragraphs. Read alongside Strathern, not as neutral explanation of opponents.',
+    'Paragraphs on Narai and the upheaval and imprisonment in 1688, from a Catholic institutional perspective.',
   ],
   [
     'dispersal-return',
@@ -355,7 +355,7 @@ const citationRows = [
     'hospital-closure',
     'adventist',
     'C26',
-    '"Geographic expansion (1930s-1950s)", Haadyai paragraph and footnote 38: hospital 1954, closure 1987, attributed personnel shortage. Underlying older encyclopedia entry unread; date/explanation provisional.',
+    '"Geographic expansion (1930s-1950s)", Haadyai paragraph and footnote 38: hospital opened in 1954 and closed in 1987, reportedly due to personnel shortages.',
   ],
   [
     'orthodox-dates',
@@ -697,7 +697,7 @@ const events = [
     ['adventist-formation', 'longway-service'],
     {
       date: { end: '1919', kind: 'uncertain', basis: 'Permanent personnel December 1918; organization 1919' },
-      testimony: 'Adventist biographies 2020/2026, linked original periodicals not independently read',
+      testimony: 'Retrospective Adventist biographies published in 2020 and 2026',
       aliases: ['Tan Thiam Tsua', 'Tan Thian Tsua', 'Phang Yin Hee', 'Forrest Pratt', 'Seventh-day Adventist'],
     },
   ),
@@ -871,7 +871,7 @@ const events = [
     ['karen-measures'],
     {
       date: { end: '1988', kind: 'uncertain', basis: 'Two different population observations, 1986 and 1988' },
-      testimony: 'Hayami 1996, visible footnote 3; underlying registers not read',
+      testimony: 'Baptism counts reported in Hayami (1996), footnote 3',
       aliases: ['Karen', 'demography', 'statistics'],
     },
   ),
@@ -882,7 +882,7 @@ const events = [
     '1987',
     'Haadyai hospital closes',
     'The Adventist encyclopedia records the closure in 1987 of a hospital opened in 1954, attributing it to personnel shortages.',
-    'Provisional date and explanation from one institutional history; its underlying encyclopedia entry remains unread. Closure of one facility is not extinction of Adventist churches.',
+    'The date and explanation come from one institutional history. The hospital closure does not mean Adventist churches disappeared.',
     ['hospital-closure'],
     {
       review: 'provisional',
