@@ -95,7 +95,7 @@ const sources = records.sources([
     'Jesuit Conference of Asia Pacific',
     'April 2016 institutional snapshot',
     'https://oldsite.jcapsj.org/about-us/about-the-jesuit-conference/our-provinces-regions-and-missions/jesuit-mission-in-cambodia/',
-    'Mission/service history, not independent evaluation of aid outcomes. Landmine campaign was broader than this institution.',
+    'This institutional history describes service projects rather than measuring their effects. The landmine campaign involved more than this institution.',
   ],
   [
     's13',
@@ -292,7 +292,7 @@ const citationRows = [
   [
     'c43',
     's23',
-    'Opening Bible paragraph (1953 publication) and fourth paragraph (reports 90% killed or fled and the loss of all leaders).',
+    'Opening Bible paragraph (1953 publication) and fourth paragraph (reports that 90% of Christians, including all leaders, were killed or fled).',
   ],
   [
     'c44',
@@ -574,7 +574,7 @@ const events = [
     '1979',
     'Survival, border camps and return',
     'Domestic believers, refugee-camp networks and returning diaspora Christians sustain and reshape communities; Alliance history describes a surviving pastor visiting scattered believers.',
-    'Different trajectories, not a foreign refoundation or a uniform ban on all religions. Mission accounts disagree on whether all leaders died; a figure for those killed or who fled cannot be compared with a death toll.',
+    'These histories describe different experiences, not a foreign refoundation or a uniform ban on all religions. OMF reports that leaders were killed or fled, while the Alliance describes a surviving pastor. A figure that includes people who fled is not a death toll.',
     ['c15', 'c25', 'c43', 'c44'],
     {
       date: { end: '1990', kind: 'duration', basis: 'Broad post-regime restriction and survival period' },
@@ -621,7 +621,7 @@ const events = [
     '1990',
     'Relief team enters by agreement',
     'A JRS agreement allows a team including women religious and a lay volunteer to begin operations in Cambodia.',
-    'The service organization is not the ancestor of every Catholic community. Aid outcomes are not independently evaluated here.',
+    'The service organization is not the ancestor of every Catholic community. The institutional account describes the start of operations, not their effects.',
     ['c22'],
     { basis: 'Government agreement in institutional history' },
   ),
@@ -754,7 +754,7 @@ const events = [
     '2019',
     "Women's leadership beyond formal office",
     "Wong's fieldwork documents evangelical women teaching and leading despite differences in ordination rules.",
-    'A bounded study, not a national gender census. Protected interlocutors and congregations are not identified here.',
+    'A study of particular communities, not a national account of women in church leadership.',
     ['c30'],
     { basis: "Fieldwork year, not beginning of women's ministry", testimony: 'Study published 2021' },
   ),

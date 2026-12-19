@@ -107,7 +107,7 @@ for (const country of countryHistories) {
       );
       assert.doesNotMatch(
         output,
-        /\b(?:not (?:independently )?read|unread|read alongside|(?:neither percentage|none is) adopted|do not silently correct|(?:compare|contrasted with) [CHT]\d{2})\b/i,
+        /\b(?:not (?:independently )?read|unread|read alongside|(?:neither percentage|none is) adopted|do not silently correct|(?:compare|contrasted with) [CHT]\d{2}|must not (?:disappear|be erased)|not independently evaluated here|not (?:adjudicated|identified|established) here|no invented)\b/i,
       );
     }
     for (const event of data.events) {

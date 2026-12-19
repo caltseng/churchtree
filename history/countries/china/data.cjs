@@ -376,7 +376,7 @@ const events = [
     '1305-01-08',
     'Montecorvino reports from Cambalec',
     'The Franciscan reports church-building, translation and training, including the purchase of boys for service.',
-    'Letter date, not a church founding date. His figures and achievements are self-report; coercion must not disappear from the account.',
+    'This is the date of the letter, not of a church founding. The letter gives his own figures and describes the coercive purchase of boys.',
     ['montecorvino-letter'],
     {
       date: { basis: 'Dated letter; activities precede the report' },
@@ -486,7 +486,7 @@ const events = [
     '1807-09',
     'Morrison arrives in Guangzhou',
     'Robert Morrison arrives in September in a Protestant mission, language and book-collecting setting.',
-    'Earlier Catholic, Church of the East and Orthodox histories must not be erased by a Protestant starting point.',
+    'This Protestant milestone came after earlier Catholic, Church of the East and Orthodox activity.',
     ['morrison-arrival'],
     { date: { basis: 'Arrival month reported by collection history' } },
   ),
