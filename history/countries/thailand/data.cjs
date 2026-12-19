@@ -7,7 +7,7 @@ const sources = records.sources([
     'Fr. Surachai Chumsriphan / Archdiocese of Bangkok',
     'Undated',
     'https://www.catholic.or.th/eng/history/history.html',
-    'Catholic institutional retrospective; original acts not inspected. Earlier hypothetical contacts and erroneous totals are not adopted.',
+    'Archdiocesan history; possible earlier contacts are distinct from evidence of a resident mission.',
   ],
   [
     'strathern',
@@ -15,7 +15,7 @@ const sources = records.sources([
     'Alan Strathern / Modern Asian Studies 56(4), 1295-1328',
     'Online 2021-07-22',
     'https://ora.ox.ac.uk/objects/uuid:5d1d3346-b1c2-42df-ad82-b8468997e762',
-    'Critical scholarship; accepted-manuscript pagination. European narratives need source criticism; no single motive explains every arrest.',
+    'Page numbers refer to the accepted manuscript. European accounts do not establish a single motive for every arrest.',
   ],
   [
     'swanson-history',
@@ -23,7 +23,7 @@ const sources = records.sources([
     'Herbert R. Swanson / White Lotus, introduction to McFarland, Historical Sketch',
     '1999',
     'https://www.herbswanson.com/_files/ugd/4cfa9b_d271568d10cc44cb9cc44c95d370df41.pdf',
-    'Historian in CCT Office of History; introduction vii-xxvi inspected through scan OCR, not every underlying archive.',
+    'Historical overview by a historian in the Church of Christ in Thailand’s Office of History.',
   ],
   [
     'swanson-women',
@@ -31,7 +31,7 @@ const sources = records.sources([
     'Herbert R. Swanson / Sojourn 3(2), 187-206',
     '1988-08',
     'https://www.herbswanson.com/_files/ugd/4cfa9b_1ad976d77fa24ddebecc15d6ee8b910c.pdf',
-    "Scholarship using mission records. Foundation read pp.188-202 by OCR; audit independently read all pp.187-206 visually from the author-hosted scan. Not the women's full personal archives or directly inspected cited letters.",
+    'Swanson draws on mission records, which give one perspective on the women’s lives.',
   ],
   [
     'swanson-translation',
@@ -39,7 +39,7 @@ const sources = records.sources([
     'Herbert R. Swanson / Bulletin: United Bible Societies 170/171, 30-36',
     '1994',
     'https://www.herbswanson.com/_files/ugd/4cfa9b_cf112f2e2cbc4dc79b6048a2b6282513.pdf',
-    'Insider scholarly critique, read through scan OCR. Author explicitly cannot prove a simple causal relation to later Bible use.',
+    'Swanson does not find a simple causal link between translation decisions and later Bible use.',
   ],
   [
     'mcgilvary',
@@ -47,7 +47,7 @@ const sources = records.sources([
     'Daniel McGilvary / Fleming H. Revell',
     '1912',
     'https://archive.org/details/ahalfcenturyamo00mcgigoog',
-    'Participant missionary memoir and its English proclamation translation, read in scan-derived OCR. Not the original Thai royal document.',
+    'The missionary’s memoir includes an English translation of the proclamation, not the original Thai text.',
   ],
   [
     'wcc',
@@ -55,7 +55,7 @@ const sources = records.sources([
     'World Council of Churches',
     'Undated',
     'https://www.oikoumene.org/member-churches/church-of-christ-in-thailand',
-    'Ecumenical institutional self-presentation, not independent demographic or legal verification; undated totals excluded.',
+    'The member profile gives the church’s own account. Its totals have no reference date.',
   ],
   [
     'tbs-history',
@@ -63,7 +63,7 @@ const sources = records.sources([
     'Thai Bible Society',
     'Undated',
     'https://thai.bible/การแปลพระคัมภีร์-n/การแปลพระคัมภีร์/',
-    'Institutional Thai chronology; English paraphrase needs Thai-speaking review. Early dates conflict with another Society page and are held. No Bible text copied.',
+    'The Thai-language chronology gives early publication dates that differ from the Society’s 1971 edition history.',
   ],
   [
     'tbs-1971',
@@ -71,7 +71,7 @@ const sources = records.sources([
     'Thai Bible Society',
     'Undated',
     'https://thai.bible/การแปลพระคัมภีร์-n/พระคริสตธรรมคัมภีร์-ฉบ-2/',
-    'Same institution as the translation history, not independent corroboration. Early first-edition dates conflict; only bounded revision stages selected.',
+    'The Society’s two accounts disagree on early first-edition dates.',
   ],
   [
     'tbs-standard',
@@ -79,7 +79,7 @@ const sources = records.sources([
     'Thai Bible Society',
     'Undated',
     'https://thai.bible/การแปลพระคัมภีร์-n/พระคริสตธรรมคัมภีร์-ฉบ-3/',
-    'Institutional account of language/textual revision; English paraphrase needs Thai review. No translated Bible passages reproduced.',
+    'Thai-language account of the Society’s revision of the Standard edition.',
   ],
   [
     'songkhon',
@@ -87,7 +87,7 @@ const sources = records.sources([
     'Dicastery for the Causes of Saints / biography credited to santiebeati.it',
     'Undated compilation; homily 1989-10-22',
     'https://www.causesanti.va/it/santi-e-beati/martiri-della-thailandia.html',
-    'Later devotional biography and embedded primary commemorative homily, not eyewitness judicial records. Erroneous general 1881 origin statement rejected.',
+    'Later devotional biography and commemorative homily, not eyewitness testimony or court records.',
   ],
   [
     'vatican-news',
@@ -103,7 +103,7 @@ const sources = records.sources([
     'Russian Orthodox Diocese of Thailand',
     'Undated',
     'https://dioceseofthailand.org/english-version/',
-    'Moscow institutional account, not all Orthodox perspectives or directly inspected synodal acts. No present clergy or meeting-site roster reused.',
+    'The Moscow Patriarchate’s account does not represent every Orthodox jurisdiction.',
   ],
   [
     'hayami',
@@ -111,7 +111,7 @@ const sources = records.sources([
     'Yoko Hayami / Journal of Southeast Asian Studies 27(2), 334-349',
     '1996-09',
     'https://doi.org/10.1017/S0022463400021093',
-    'Only abstract and visible footnotes inspected, not the full article. Baptized counts are quoted historical observations; underlying registers not read.',
+    'The abstract describes religious diversity. The footnotes report counts of baptized people, not the whole Karen population.',
   ],
   [
     'religious-freedom',
@@ -119,7 +119,7 @@ const sources = records.sources([
     'US Department of State / ecoi.net mirror',
     '2024; reporting year 2023',
     'https://www.ecoi.net/en/document/2111971.html',
-    'Diplomatic report, not original law or independently verified census. Direct State page inaccessible; relevant mirror sections inspected. No current 2026 guarantee.',
+    'The diplomatic report describes 2023 conditions, not current law. Its affiliation figures come from administrative reporting.',
   ],
   [
     'eft',
@@ -127,7 +127,7 @@ const sources = records.sources([
     'Evangelical Fellowship of Thailand',
     'Undated, evolving page',
     'https://eft.or.th/history/',
-    'Institutional self-report. Recognition, license and cooperation dates distinguished; 2018 count is affiliated age 15+, not national/all-age. No current roster reused.',
+    'The fellowship distinguishes recognition, licensing and cooperation. Its 2018 count covers affiliated people aged 15 and over, not the national population.',
   ],
   [
     'adventist',
@@ -135,7 +135,7 @@ const sources = records.sources([
     'Osée Kamgang Toho / Encyclopedia of Seventh-day Adventists',
     '2026-03-02',
     'https://encyclopedia.adventist.org/article?id=CATD',
-    'Adventist institutional history; linked original periodicals not independently inspected. General demographic/state-religion errors excluded; no copied images.',
+    'Adventist institutional history, not a national demographic source.',
   ],
   [
     'longway',
@@ -143,7 +143,7 @@ const sources = records.sources([
     'Milton Hook / Encyclopedia of Seventh-day Adventists',
     '2020-08-06',
     'https://encyclopedia.adventist.org/article?id=98IV',
-    'Earlier institutional biography; Mission Service opening inspected. Shares Adventist source networks, not independent confirmation of every later country-history claim.',
+    'The biography and the country history draw on overlapping Adventist sources.',
   ],
   [
     'bradley',
@@ -151,7 +151,7 @@ const sources = records.sources([
     'Nancy Royce / American Tract Society; Digital Bangkok Recorder transcription',
     'c.1856 per edition header; footer says c.1865',
     'https://digitalbangkokrecorder.com/publications/emelie_royce_bradley/chapter-5/',
-    'Family biography with diary extracts, via undated library typescript. Edition-date discrepancy and transcription limits; anti-Buddhist/class judgments not adopted.',
+    'The family biography quotes diary extracts; this version comes from an undated library typescript. Its header and footer give different edition dates.',
   ],
   [
     'morishima',
@@ -159,7 +159,7 @@ const sources = records.sources([
     'Morishima Yutaka / KAKEN project 19K00085, Aoyama Gakuin University',
     'FY2024 report, published 2026-01-16',
     'https://kaken.nii.ac.jp/report/KAKENHI-PROJECT-19K00085/19K00085seika/',
-    "English project-summary argument actually read, not full Japanese report/monograph. Interprets the edict as primarily protecting Americans and highlights later persecution. Distinguish contested intention/enforcement from the memoir translation's broad language.",
+    'The English project summary interprets the edict as chiefly protecting Americans and notes later persecution. The broad wording in the memoir translation does not settle its intent or enforcement.',
   ],
   [
     'cheng-letter',
@@ -167,7 +167,7 @@ const sources = records.sources([
     'Pius XII / Holy See; Actes et Documents, vol.11, pp.596-597',
     '1944-10-29',
     'https://www.vatican.va/content/pius-xii/fr/letters/documents/hf_p-xii_lett_19441029_reggente-tailandia.html',
-    'Full French diplomatic letter inspected: primary papal representation of jurisdiction/local leadership and request for protection, not neutral proof of government practice. Its 1555 origin statement differs from resident-mission evidence and is not adopted.',
+    'The French letter gives the pope’s account of church jurisdiction and requests protection. It does not show how officials acted. Its 1555 origin date differs from evidence for a resident mission.',
   ],
   [
     'lds-history',
@@ -175,7 +175,7 @@ const sources = records.sources([
     'Church of Jesus Christ of Latter-day Saints',
     'Undated evolving institutional chronology',
     'https://www.churchofjesuschrist.org/study/history/global-histories/thailand/th-chronology?lang=eng',
-    'Full English chronology inspected; selected historical entries only. Institutional first claims confined to this church, not all Thai Christians. No images, contemporary convert roster, meeting addresses or temple ritual content reused.',
+    'The chronology’s milestones concern this church, not all Christians in Thailand.',
   ],
 ]);
 
@@ -214,7 +214,7 @@ const citationRows = [
     'coup-institution',
     'catholic-history',
     'C04',
-    'Narai and 1688 upheaval/imprisonment paragraphs. Read alongside Strathern, not as neutral explanation of opponents.',
+    'Paragraphs on Narai and the upheaval and imprisonment in 1688, from a Catholic institutional perspective.',
   ],
   [
     'dispersal-return',
@@ -276,7 +276,7 @@ const citationRows = [
     'longway-service',
     'longway',
     'C14',
-    '"Mission Service", first three paragraphs: Bangkok arrival Christmas 1918, mission roles, language study and Chinese graduates from Singapore. Underlying travel records not separately inspected.',
+    '"Mission Service", first three paragraphs: Bangkok arrival Christmas 1918, mission roles, language study and Chinese graduates from Singapore.',
   ],
   [
     'union-transfer-revival',
@@ -349,13 +349,13 @@ const citationRows = [
     'karen-measures',
     'hayami',
     'C25',
-    'Visible footnote 3: Karen Baptist baptized 11,500 in 1988; Catholic baptized 9,630 in 1986; abstract on religious diversity. Full article/registers not inspected.',
+    'Footnote 3: 11,500 baptized Karen Baptists in 1988 and 9,630 baptized Karen Catholics in 1986; abstract on religious diversity.',
   ],
   [
     'hospital-closure',
     'adventist',
     'C26',
-    '"Geographic expansion (1930s-1950s)", Haadyai paragraph and footnote 38: hospital 1954, closure 1987, attributed personnel shortage. Underlying older encyclopedia entry unread; date/explanation provisional.',
+    '"Geographic expansion (1930s-1950s)", Haadyai paragraph and footnote 38: hospital opened in 1954 and closed in 1987, reportedly due to personnel shortages.',
   ],
   [
     'orthodox-dates',
@@ -385,7 +385,7 @@ const citationRows = [
     'early-bible-conflict',
     'tbs-history',
     'C31',
-    '1834/1843/1883/1940 entries; compare incompatible early-edition dates on Society 1971 edition page. Held, not a settled early-first claim.',
+    '1834/1843/1883/1940 entries; the Society’s 1971 edition page gives conflicting early-edition dates.',
   ],
   [
     'affiliates',
@@ -421,7 +421,7 @@ const citationRows = [
     'toleration-interpretation',
     'morishima',
     'C37',
-    'FY2024 final report, English summary, final clause on American safety and later persecutions. Published 2026-01-16, not an 1878 primary text or full argument inspected.',
+    'FY2024 final report, English summary, final clause on American safety and later persecutions.',
   ],
   [
     'thai-catholic-leadership',
@@ -445,7 +445,7 @@ const citationRows = [
     'lds-cultural-conflict',
     'lds-history',
     'C41',
-    "June 1972 entry: two missionaries' offensive Buddha-statue photograph, arrests and reported six-month sentences. Institutional admission, court/news files not read; image and identities not reproduced.",
+    "June 1972 entry: the church's account of two missionaries' offensive Buddha-statue photograph, arrests and reported six-month sentences.",
   ],
 ];
 const citations = records.citations(citationRows, ({ source_id, research }) =>
@@ -456,7 +456,7 @@ const citations = records.citations(citationRows, ({ source_id, research }) =>
 
 const event = records.eventFactory({
   basis: 'Source-reported event date at stated precision',
-  testimony: 'Later institutional or scholarly account; source date and inspected extent in evidence.',
+  testimony: 'Later institutional or scholarly account',
 });
 const events = [
   event(
@@ -523,7 +523,7 @@ const events = [
     '1767',
     'Ayutthaya destruction and dispersal',
     'The fall of Ayutthaya disrupts and disperses Catholic institutions and communities; later expulsion and return bring further discontinuity.',
-    'Disruption is not proof every Christian community vanished. Exact post 1782 return dates are not established here.',
+    'Disruption does not mean every Christian community vanished. The source does not give exact return dates after 1782.',
     ['dispersal-return'],
     { aliases: ['Taksin', 'Rama I'] },
   ),
@@ -555,7 +555,7 @@ const events = [
     '1835',
     "Women's work beyond the pulpit",
     "Emelie Royce Bradley's family biography places her language learning, dispensary and household labor alongside medical contact with court and poorer patients.",
-    'Edited family testimony, not a checked manuscript diary. Its disparaging class/anti-Buddhist judgments are not adopted as historical fact.',
+    'The family biography quotes diary extracts. Its judgments about class and Buddhism reflect the family’s perspective.',
     ['bradley-work'],
     {
       testimony: 'Nineteenth-century family memoir, c.1856/c.1865 edition ambiguity; modern typescript transcription',
@@ -604,7 +604,7 @@ const events = [
     '1869',
     'Local converts executed',
     "Noi Sunya and Nan Chai are executed in the northern mission's early history; local families bear the costs of conversion.",
-    'Retrospective participant testimony and later scholarship, not a directly read judicial file or independently verified exact day.',
+    'Later scholarship and a participant’s recollections describe the episode without establishing the exact day.',
     ['executions-memoir', 'teachers-family'],
     {
       testimony: 'McGilvary memoir 1912; source spelling Noi Sunya; Swanson 1988',
@@ -618,7 +618,7 @@ const events = [
     '1878-10-08',
     'Northern toleration proclamation',
     'McGilvary reproduces a proclamation addressing religious choice, marriage and labor/Sabbath conflict in the Chiang Mai, Lamphun and Lampang context.',
-    "Date from a later English translation, not a checked Thai original. Morishima's research summary interprets the measure as primarily American protection and notes later persecution; broad wording did not ensure uniform liberty.",
+    'The date comes from a later English translation. Morishima interprets the measure as chiefly protecting Americans and notes that persecution continued.',
     ['edict', 'toleration-interpretation'],
     {
       date: { basis: "October 8, 1878 in the translated proclamation's date clause" },
@@ -697,7 +697,7 @@ const events = [
     ['adventist-formation', 'longway-service'],
     {
       date: { end: '1919', kind: 'uncertain', basis: 'Permanent personnel December 1918; organization 1919' },
-      testimony: 'Adventist biographies 2020/2026, linked original periodicals not independently read',
+      testimony: 'Retrospective Adventist biographies published in 2020 and 2026',
       aliases: ['Tan Thiam Tsua', 'Tan Thian Tsua', 'Phang Yin Hee', 'Forrest Pratt', 'Seventh-day Adventist'],
     },
   ),
@@ -708,7 +708,7 @@ const events = [
     '1934-04',
     'Church in Siam union',
     'Presbyterian congregations and some Baptist and Churches of Christ congregations form the Church in Siam, later the Church of Christ in Thailand.',
-    'Not every Protestant joined. Complete partner/accession acts are not read, so no complete merger genealogy is drawn.',
+    'Not every Protestant church joined, and the available accounts do not identify every partner or the terms on which they joined.',
     ['union-transfer-revival'],
     { testimony: 'Swanson 1999, printed pp.xiii-xv', aliases: ['CCT', 'Church of Christ in Thailand'] },
   ),
@@ -756,7 +756,7 @@ const events = [
     '1944',
     'Nicholas dies in prison',
     'Nicholas Bunkerd Nitbamrung dies of tuberculosis in prison after espionage accusations; Catholic beatification follows in 2000.',
-    'Institutional retrospective; accusations are attributed, not adjudicated here. This is a separate wartime episode from Songkhon.',
+    'Vatican News reports the accusations in a retrospective account. This is a separate wartime episode from Songkhon.',
     ['nicholas'],
     { testimony: 'Vatican News 2019', aliases: ['Nicholas Bunkerd Nitbamrung'] },
   ),
@@ -778,7 +778,7 @@ const events = [
     '1955',
     'Karen and Lahu Baptist conventions',
     'Karen Baptist congregations form a convention in 1955; Lahu congregations do so in 1971. Both later affiliate with CCT while retaining identities.',
-    'Two formations, not a continuous event or complete merger. Exact accession dates/terms are unverified, and minorities are not one religious population.',
+    'Two formations, not a continuous event or a complete merger. The dates and terms of later affiliation are unclear. Minority communities do not form one religious population.',
     ['conventions'],
     {
       date: {
@@ -817,7 +817,7 @@ const events = [
     '1971',
     'Revised Thai Bible',
     "The Society's 1971 whole-Bible edition follows a 1954 revision project and 1967 New Testament, with Thai stylists and interconfessional terminology work.",
-    'Not the first Thai Bible or a northern/minority-language completion. Earlier first-edition dates conflict within Society histories and are held.',
+    'Not the first Thai Bible or a completion date for northern or minority-language translations. The Bible Society’s histories disagree on early first-edition dates.',
     ['thai-revision'],
     {
       date: { basis: 'Whole-edition designation 1971, distinct from project/NTdates' },
@@ -842,7 +842,7 @@ const events = [
     '1979-04',
     'Urban charismatic diversification',
     'Romklao forms in April 1979 and Hope of Bangkok in September 1981, among independent/charismatic initiatives engaging urban and younger Christians.',
-    'Paired examples, not the whole movement, a continuous event, or proven corporate CCT split. Later divisions and retention need research.',
+    'Two examples, not the whole movement or one continuous event. These episodes do not establish a formal split from the Church of Christ in Thailand or explain later divisions and retention.',
     ['urban-charismatic'],
     {
       date: { end: '1981-09', kind: 'uncertain', basis: 'Separate formation months,1979-04and 1981-09' },
@@ -856,7 +856,7 @@ const events = [
     '1979',
     'Kuy-language New Testament',
     'The Thai Bible Society chronology records a Kuy-language New Testament in 1979.',
-    'Kuy is not central Thai or Khmer; this is not all minority-language Bible history. Translators and reception remain underresearched.',
+    'Kuy is distinct from central Thai and Khmer. This episode does not represent wider minority-language Bible history, and the sources tell little about the translators or readers.',
     ['kuy'],
     { date: { basis: 'Edition year reported by Society' }, aliases: ['Kuy', 'minority language'] },
   ),
@@ -867,11 +867,11 @@ const events = [
     '1986',
     'Karen counts are not a growth curve',
     "Hayami's footnote reports 9,630 baptized Catholics in 1986 and 11,500 baptized Baptists in 1988 among Karen in Thailand.",
-    'Different years and baptism-based populations; children/participants may be excluded. Abstract/footnotes only read. Do not sum, infer a conversion rate or treat these as current totals.',
+    'The counts use different years and cover baptized people, potentially excluding children or other participants. They cannot be added together or used to measure conversion rates or current affiliation.',
     ['karen-measures'],
     {
       date: { end: '1988', kind: 'uncertain', basis: 'Two different population observations, 1986 and 1988' },
-      testimony: 'Hayami 1996, visible footnote 3; underlying registers not read',
+      testimony: 'Baptism counts reported in Hayami (1996), footnote 3',
       aliases: ['Karen', 'demography', 'statistics'],
     },
   ),
@@ -882,7 +882,7 @@ const events = [
     '1987',
     'Haadyai hospital closes',
     'The Adventist encyclopedia records the closure in 1987 of a hospital opened in 1954, attributing it to personnel shortages.',
-    'Provisional date and explanation from one institutional history; its underlying encyclopedia entry remains unread. Closure of one facility is not extinction of Adventist churches.',
+    'The date and explanation come from one institutional history. The hospital closure does not mean Adventist churches disappeared.',
     ['hospital-closure'],
     {
       review: 'provisional',
@@ -908,7 +908,7 @@ const events = [
     '2011',
     'Thai Standard edition',
     'The Thai Bible Society presents the 2011 Standard edition after revision work in 1997-2010, addressing language and textual scholarship.',
-    'Edition designation 2011 is distinct from project completion 2010. No biblical text is reproduced, and other languages require their own histories.',
+    'The 2011 edition name differs from the 2010 completion date. This account covers the Standard Thai edition, not other languages.',
     ['standard-edition'],
     {
       date: { basis: 'Edition designation 2011, not completion year 2010' },
@@ -922,7 +922,7 @@ const events = [
     '2019-02-26',
     'Transborder Orthodox diocese',
     'The Moscow-linked Diocese of Thailand is established according to its history, with jurisdiction also extending into Cambodia, Laos and Myanmar.',
-    'One ecclesial perspective; original act and other Orthodox accounts not inspected. Jurisdiction is not the modern Thai state or a Catholic/Protestant successor.',
+    'The Moscow Patriarchate describes its own church jurisdiction, not the borders of the Thai state or succession from Catholic or Protestant bodies.',
     ['orthodox-dates'],
     {
       date: { basis: 'Synodal establishment date reported by diocese' },
@@ -965,7 +965,7 @@ const events = [
     '1970',
     'Cross-border refugee service',
     'The WCC profile records CCT aid for Cambodian refugees in the 1970s, with later Myanmar refugee work and Asian Christian links.',
-    'Decade bounds locate the historical account, not continuous operation dates. Later work has no invented start/end; no present vulnerable-community sites are published.',
+    'The 1970s dates locate the Cambodian refugee work without showing how long it lasted. The profile gives no start or end dates for the later work.',
     ['refugee-service'],
     {
       date: { end: '1979', kind: 'uncertain', basis: 'Source says 1970s; decade bounds, not service duration' },
@@ -979,7 +979,7 @@ const events = [
     '1885',
     'Schoolgirls lead village worship',
     'Swanson describes two schoolgirls leading worship for women and men at Ban Chang Kam, showing lay religious work beyond the classroom.',
-    "A scholarly account mediated through mission records, not the girls' own full testimony or proof that all churches authorized women equally. No invented ordination follows.",
+    "The scholarly account draws on mission records rather than the girls' own full testimony. Leading worship did not establish that they were ordained or that all churches authorized women equally.",
     ['girls-worship'],
     { testimony: 'Swanson 1988, printed p.197', aliases: ['Ban Chang Kam', 'women', 'lay worship'] },
   ),
@@ -990,7 +990,7 @@ const events = [
     '1890',
     'Pa Wan enters theological training',
     'Swanson records pa Wan entering theological training for religious work with hospital patients, in a program otherwise attended by men.',
-    "Training and hospital ministry are not ordination or universal equal access. The source's name form is retained without an invented full identity.",
+    'Training and hospital ministry are not ordination or evidence of equal access. The source gives no fuller name.',
     ['pa-wan-training'],
     { testimony: 'Swanson 1988, printed p.196', aliases: ['pa Wan', 'Bible women', 'women', 'formation'] },
   ),
@@ -1016,7 +1016,7 @@ const events = [
     '1854-04-06',
     'A short Latter-day Saint mission',
     "Latter-day Saint institutional history dates Elam Luddington's arrival in Bangkok to April 6 and describes a four-month stay.",
-    "An episode within this self-identified Christian tradition, not Thailand's first Christianity or demonstrated uninterrupted continuity to expatriate worship in the 1960s. No unverified departure day is plotted.",
+    'This episode concerns one Christian tradition, not the start of Christianity in Thailand. It does not establish continuity with expatriate worship in the 1960s. The exact departure day is unknown.',
     ['lds-visit'],
     {
       date: { basis: 'Institutional arrival day, not the full mission duration' },
@@ -1030,7 +1030,7 @@ const events = [
     '1976-10',
     'A Thai Latter-day Saint scripture',
     'The church chronology dates publication of the Thai Book of Mormon to October 1976 and credits Srilaksana Suntarahut as principal translator after committee work from 1970.',
-    "This tradition's scripture, not another Thai Bible edition or a Protestant institutional offshoot. The account does not independently establish the full team, reception or every translation decision. No text reproduced.",
+    "This tradition's scripture is not another Thai Bible edition and does not imply Protestant ancestry. The source says little about the full translation team or how readers received it.",
     ['lds-translation'],
     {
       date: { basis: 'Publication month, distinct from translation-review committee in 1970' },
@@ -1046,7 +1046,7 @@ module.exports = {
   geography:
     'Present Thailand organizes the selection; Ayutthaya/Siam, northern Lanna/Laos Mission and transborder jurisdictions retain historical meanings.',
   limits:
-    'Sources retrieved 2026-11-24/25; latest selected context 2023, affiliation reference December 2021. The November 25 independent-sequence writer audit is not independent scholarly or Thai-language review. Southern/Isan histories, worship beyond the selected examples, other traditions and comparable growth/retention remain incomplete. Conflicting early Bible dates and held research are not UI-hidden events. Protestant includes independent and charismatic histories; Society groups people, service and state, including the separately identified LDS visit. Its later scripture appears under Language, not a Protestant lineage. No copied media or vulnerable contemporary rosters/locations.',
+    'Coverage is limited for southern Thailand and Isan, worship practices and traditions beyond the examples shown. The sources do not show comparable trends in affiliation or retention; the administrative affiliation figures refer to December 2021. Thai Bible Society accounts disagree on early Bible publication dates. The Protestant lane includes independent and charismatic histories. The Society lane covers people, service and the state. The Latter-day Saint visit and later scripture appear under Society and Language, respectively; neither implies Protestant lineage.',
   lanes: [
     { id: 'catholic', label: 'Catholic' },
     { id: 'protestant', label: 'Protestant' },

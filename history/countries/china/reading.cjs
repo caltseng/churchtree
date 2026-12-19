@@ -90,7 +90,7 @@ module.exports = [
     summary:
       'Bounded reopening, Protestant cooperation and Catholic status questions have different dates and meanings.',
     feature: 'reform-reopening',
-    gap: 'Registered-system counts do not measure every community. No uniform freedom or one national restart is inferred.',
+    gap: 'Counts from registered churches leave out other communities. Reopening did not necessarily happen at the same time or under the same conditions everywhere.',
     events: ['reform-reopening', 'china-christian-council', 'document-nineteen', 'benedict-letter'],
   },
   {
@@ -100,7 +100,7 @@ module.exports = [
     summary:
       'Policy pressures and episcopal agreements sit alongside evidence that affiliation, belief and official counts measure different things.',
     feature: 'state-sinicization-campaign',
-    gap: 'No verified 2024 national total. Narrower 2021 CGSS coverage cannot simply extend the earlier comparison.',
+    gap: 'National size in 2024 is unknown. The 2021 CGSS covered fewer areas, so it is not directly comparable to earlier surveys.',
     events: ['state-sinicization-campaign', 'holy-see-prc-agreement', 'agreement-renewal'],
   },
 ];

@@ -7,7 +7,7 @@ const sources = records.sources([
     'Barnabas Mam / Edinburgh University Press, Cambridge hosting',
     'Online 2026-08-05; edition date differs from 2020 scholarly citations',
     'https://www.cambridge.org/core/books/christianity-in-east-and-southeast-asia/cambodia/54DB743DF8AF47C359C1EF1DBB943FAE',
-    'Only open summary and metadata inspected, not the full chapter or original da Cruz narrative.',
+    'The open chapter summary is a secondary account of the da Cruz mission.',
   ],
   [
     's02',
@@ -15,7 +15,7 @@ const sources = records.sources([
     'J. Guennou / J. Y. Tan, New Catholic Encyclopedia / Gale',
     'Edition date not displayed; account through early 21st century',
     'https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/cambodia-catholic-church',
-    'Catholic historical synthesis, not independently inspected early registers. Salas death date conflicts with later reporting; broad claims about all religions are not adopted.',
+    'Catholic historical overview. Its date for Salas’s death conflicts with later reporting.',
   ],
   [
     's03',
@@ -23,7 +23,7 @@ const sources = records.sources([
     'Jura Yanagihara / Alliance World Fellowship',
     '2023-02-20',
     'https://awf.world/awf-news/a-century-of-gospel-proclamation-in-cambodia/',
-    'Institutional centennial narrative. Its origin is evangelical, not all-Christian. Mortality percentages and annual growth estimates are not adopted.',
+    'The Alliance centennial marks an evangelical milestone, not the origin of Christianity in Cambodia.',
   ],
   [
     's04',
@@ -31,7 +31,7 @@ const sources = records.sources([
     'Briana Wong / Indonesian Journal of Theology 9(1), pp. 23-40',
     '2021-08-12',
     'https://doi.org/10.46567/ijt.v9i1.170',
-    'Inspected publisher abstract and PDF pp. 24-34 plus opening p. 35. Archival reports mediated through scholarship, not independently read. Modern interlocutors are protected; no identifying details reused. Article displays CC BY-NC-ND 4.0; only original summaries and links published.',
+    'Wong draws on archival reports and interviews. Article license: CC BY-NC-ND 4.0.',
   ],
   [
     's05',
@@ -39,7 +39,7 @@ const sources = records.sources([
     'Catherine Scheer / International Journal of Asian Christianity 6(1), pp. 73-98 / HAL',
     '2023',
     'https://hal.science/hal-04042034v1',
-    'Abstract and metadata only; full article inaccessible. Narrow summary is provisional, not a history of all Bunong conversions.',
+    'The abstract describes a local case, not a history of all Bunong conversions.',
   ],
   [
     's06',
@@ -47,7 +47,7 @@ const sources = records.sources([
     'United Bible Societies / Bible Society of Singapore mirror',
     'Undated visible page',
     'https://www.biblesociety.sg/modern-khmer-bible-at-the-heart-of-the-revival-of-the-cambodian-church/',
-    'Institutional retrospective testimony, one account across mirrors. Growth totals and claims of sole causation are not adopted; no Bible text or images reproduced.',
+    'Bible Society retrospective; the mirrored versions are the same account. It does not establish that the translation alone caused growth.',
   ],
   [
     's07',
@@ -63,7 +63,7 @@ const sources = records.sources([
     'National Institute of Statistics, Cambodia',
     '2019 data reference; catalog page undated',
     'https://nada.nis.gov.kh/index.php/catalog/39/variable/V150',
-    'The page expressly warns its data-file case frequencies cannot be interpreted as population summary statistics. No national Christian estimate derived here.',
+    'The census catalog warns that data-file frequencies cannot be used as population statistics.',
   ],
   [
     's09',
@@ -71,15 +71,15 @@ const sources = records.sources([
     'U.S. Department of State / ecoi.net mirror',
     '2024; reference period 2023',
     'https://www.ecoi.net/en/document/2111837.html',
-    'State originals returned 403; substantive mirror sections I-III inspected. Multiple estimates have different definitions and methods. Not current legal advice; no vulnerable refugee details reused.',
+    'The report describes 2023 conditions, not current law. It cites estimates that count different populations or use different methods.',
   ],
   [
     's10',
-    'Cambodia: Church Chronology (Khmer; parallel English edition inspected)',
+    'Cambodia: Church Chronology (Khmer)',
     'Church of Jesus Christ of Latter-day Saints',
-    'Undated; inspected historical entries',
+    'Undated',
     'https://www.churchofjesuschrist.org/study/history/global-histories/cambodia/kh-chronology?lang=khm',
-    'Institutional self-history; the two language editions are one witness. Recognition applies to this church, not all Cambodian Christians. No living convert roster or meeting addresses reused.',
+    'The Khmer and English editions are the same institutional account. Recognition applies to this church, not all Cambodian Christians.',
   ],
   [
     's11',
@@ -87,7 +87,7 @@ const sources = records.sources([
     'Orthodox Christian Church of Cambodia (Moscow Patriarchate)',
     'Undated visible history',
     'https://orthodoxchurchcambodia.org/orthodoxy-in-cambodia/',
-    'Institutional self-report; government registration letter not independently inspected. No current parish map, clergy roster or contact details reused.',
+    'The church reports its own registration; this history is not the government letter.',
   ],
   [
     's12',
@@ -95,7 +95,7 @@ const sources = records.sources([
     'Jesuit Conference of Asia Pacific',
     'April 2016 institutional snapshot',
     'https://oldsite.jcapsj.org/about-us/about-the-jesuit-conference/our-provinces-regions-and-missions/jesuit-mission-in-cambodia/',
-    'Mission/service history, not independent evaluation of aid outcomes. Landmine campaign was broader than this institution.',
+    'This institutional history describes service projects rather than measuring their effects. The landmine campaign involved more than this institution.',
   ],
   [
     's13',
@@ -103,7 +103,7 @@ const sources = records.sources([
     'Don Bosco Foundation of Cambodia',
     'Undated changing page',
     'https://donboscocambodia.org/history/',
-    'Program foundation dates vary within the page; use individually dated entries, not one universal origin. No beneficiary records or photographs copied.',
+    'The foundation gives different start dates for different programs, not one founding date for them all.',
   ],
   [
     's14',
@@ -111,7 +111,7 @@ const sources = records.sources([
     'Paolo Affatato / Vatican News',
     '2025-07-09',
     'https://www.vaticannews.va/it/chiesa/news/2025-07/cambogia-fede-chiesa-cattolici-giovani.html',
-    'Italian institutional reporting gives Salas death in 1977, versus 1976 in the encyclopedia. Original death register not inspected.',
+    'Vatican News gives 1977 for Salas’s death; the encyclopedia gives 1976.',
   ],
   [
     's15',
@@ -127,7 +127,7 @@ const sources = records.sources([
     'United Methodist Cambodia Initiative',
     'Undated changing page; entries through 2024',
     'https://umccambodia.org/history/',
-    'Mission-agency account; its 2018 denomination/autonomy stage is distinct from later annual-conference development. Underlying constitutions not inspected.',
+    'The mission agency distinguishes the 2018 denomination and autonomy milestone from later annual-conference development.',
   ],
   [
     's17',
@@ -135,7 +135,7 @@ const sources = records.sources([
     'Elliott Wright / UMC Global Ministries',
     '2021-03-08',
     'https://umcmission.org/story/come-visit-the-young-vibrant-methodist-community-in-cambodia/',
-    'Based on the same mission website, not independent corroboration. Membership and attendance are different measures; no beneficiary identities or program addresses reused.',
+    'This account draws on the same mission website. Membership and attendance are different measures.',
   ],
   [
     's18',
@@ -143,7 +143,7 @@ const sources = records.sources([
     'Yale University, MacMillan Center',
     'Program overview 1994-2019',
     'https://macmillan.yale.edu/gsp/research-collection/cambodian-genocide-program',
-    'Scholarly archival-program context; linked judgments, demographic report and primary security files not separately read. No victim database or location data reused.',
+    'Overview of Yale’s archival program, not a judgment or a demographic report.',
   ],
   [
     's19',
@@ -151,7 +151,7 @@ const sources = records.sources([
     'Catholic Church in Cambodia',
     'Undated; narrative through 2010',
     'https://catholiccambodia.org/?page_id=22496&lang=en',
-    'Local Catholic institutional retrospective. Salas consecration April 14 conflicts with the encyclopedia April 15. Obvious 1068 typo and damaged first-priest sentence are not adopted.',
+    'The local church history dates Salas’s consecration to April 14; the encyclopedia gives April 15.',
   ],
   [
     's20',
@@ -159,7 +159,7 @@ const sources = records.sources([
     'Alessandra De Poli / Comboni Youth, credited De Poli/MM',
     '2023-11-07',
     'https://www.comboniyouth.org/witnesses/cambodia-two-sisters-and-a-church-reborn.html',
-    'Catholic participant testimony about marketplace catechesis, teaching and religious formation. Apparently syndicated, not independent witnesses across copies. Sweeping first-Christian claim rejected; no current residential/group details or images reused.',
+    'Catholic participant testimony about marketplace catechesis, teaching and religious formation. Republished copies are not separate accounts.',
   ],
   [
     's21',
@@ -167,7 +167,7 @@ const sources = records.sources([
     'Gilbert Lam and Nicolas Leron / Nonfiction.fr',
     '2015-03-23; interview 2015-01-06, revised March',
     'https://www.nonfiction.fr/article-7498-cambodge-entretien-avec-franois-ponchaud.htm',
-    'French participant interview, not independent evaluation. Village refusal and labor complicate a one-sided aid narrative. Claimed impact totals, health/environment claims and generalizations about Buddhism or Khmer character are not adopted.',
+    'Ponchaud’s account describes villagers declining one proposal and negotiating others. It does not establish health or environmental outcomes.',
   ],
   [
     's22',
@@ -175,7 +175,7 @@ const sources = records.sources([
     'Russian Orthodox Diocese of Thailand',
     'Undated',
     'https://dioceseofthailand.org/english-version/',
-    'Moscow institutional account of regional jurisdiction, not original synodal acts or all Orthodox perspectives. No contemporary parish, clergy or contact roster reused.',
+    'The Moscow Patriarchate’s account of regional jurisdiction does not represent every Orthodox jurisdiction.',
   ],
   [
     's23',
@@ -183,15 +183,15 @@ const sources = records.sources([
     'OMF International',
     '2021-08-27; updated January 2022',
     'https://omf.org/ca/the-growth-of-christianity-in-cambodia/',
-    'Mission narrative citing Cormack 1997, not a demographic survey. Its 1953 publication differs from the Alliance distribution date; killed-or-fled estimate is not comparable to killed alone. Universal leader-loss claim not adopted.',
+    'Mission narrative citing Cormack (1997), not a demographic survey. Its 1953 publication date is distinct from the Alliance distribution date. The estimate combines people killed and people who fled.',
   ],
   [
     's24',
     'Khmer Standard Version: title, edition and rights metadata',
     'eBible.org / Bible Society in Cambodia',
-    'Page last updated 2012-11-24; copyright 1997, 2005',
+    'Digital listing revision 2012-11-24; copyright 1997, 2005',
     'https://ebible.org/find/details.php?id=khm',
-    'Title/rights and format metadata inspected, not textual collation. Copyright years and digital update are not independently verified printing/completion dates. No Bible text or translated extracts reproduced.',
+    'The listing supplies edition and rights metadata. Its copyright years and digital revision do not date the completion or printing of the translation.',
   ],
 ]);
 const citationRows = [
@@ -245,7 +245,7 @@ const citationRows = [
   ['c24', 's16', '1992 entry: Paris Cambodian congregations and returnee connections from Switzerland.'],
   ['c25', 's03', 'Paragraph "Even after the fall": survival and April 1993 legal reestablishment of KEC.'],
   ['c26', 's07', 'Article 43(1)-(3), Religion; editor date note identifies historical 1993 edition.'],
-  ['c27', 's10', 'Entry February 26, 1994, checked in Khmer and parallel English edition.'],
+  ['c27', 's10', 'Entry for February 26, 1994, in the Khmer and English editions.'],
   [
     'c28',
     's11',
@@ -273,11 +273,7 @@ const citationRows = [
     's17',
     'Paragraph "The Methodist Church in Cambodia" and complete five-agency partner list: denomination in 2018; subsequent membership and attendance measures remain distinct.',
   ],
-  [
-    'c39',
-    's19',
-    'Community history, April 14, 1975 paragraph, contrasted with C14 April 15; March 2004 first-vows paragraph. Do not silently correct unrelated 1068 typo.',
-  ],
+  ['c39', 's19', 'Community history: April 14, 1975 consecration paragraph and March 2004 first-vows paragraph.'],
   [
     'c40',
     's20',
@@ -286,7 +282,7 @@ const citationRows = [
   [
     'c41',
     's21',
-    'Questions "Que faites-vous depuis ?", "Avec quelle entreprise ?" and "Y avait-il un ingenieur ?": refusal of canal proposal, road-work negotiation, May 2000 collective digging. Participant testimony in January 2015, not verified impact or a model of consensual labor.',
+    'Questions "Que faites-vous depuis ?", "Avec quelle entreprise ?" and "Y avait-il un ingenieur ?": refusal of canal proposal, road-work negotiation, May 2000 collective digging. January 2015 participant interview.',
   ],
   [
     'c42',
@@ -296,12 +292,12 @@ const citationRows = [
   [
     'c43',
     's23',
-    'Opening Bible paragraph (1953 publication) and fourth paragraph (90% killed or fled, all leaders). Compare C05 completion/distribution and C44 surviving pastor; neither percentage adopted.',
+    'Opening Bible paragraph (1953 publication) and fourth paragraph (reports that 90% of Christians, including all leaders, were killed or fled).',
   ],
   [
     'c44',
     's03',
-    'Paragraph "Even after the fall": Yourng South, later spelled Yourng Soth on the same page, visits scattered Christians; camps/returnee leadership in subsequent paragraphs. No independent resolution of spelling or national survivor census.',
+    'Paragraph "Even after the fall": Yourng South, also spelled Yourng Soth on the same page, visits scattered Christians; subsequent paragraphs describe camp and returnee leadership, not national survivor totals.',
   ],
   [
     'c45',
@@ -311,7 +307,7 @@ const citationRows = [
   [
     'c46',
     's04',
-    'pp.25-26 and notes 9-12: some evangelical interlocutors favor KHOV; indigenous-tune Khmer hymn collection associated with Barnabas Mam and Sarin Sam; devotional practices. Footnote 9 version reversal remains unresolved; no universal preference or hymn publication year inferred.',
+    'pp.25-26 and notes 9-12: some evangelical interlocutors favor KHOV; indigenous-tune Khmer hymn collection associated with Barnabas Mam and Sarin Sam; devotional practices. Footnote 9 appears to reverse the version names.',
   ],
 ];
 const citations = records.citations(
@@ -329,7 +325,7 @@ const events = [
     '1555',
     'Da Cruz attempts a mission',
     'The open scholarly summary places Portuguese Dominican Gaspar da Cruz in Cambodia in 1555-1556.',
-    'Earliest mission documented in this packet, not proof of the first Christian visitor. Original travel account not inspected.',
+    'The earliest mission described here is not necessarily the first Christian visit. The date comes from a later account.',
     ['c01'],
     {
       date: { end: '1556', kind: 'uncertain', basis: 'Reported visit spans 1555-1556; no exact arrival day' },
@@ -343,7 +339,7 @@ const events = [
     '1665',
     'Refugee communities precede Chevreul',
     'Chevreul encounters Portuguese and Vietnamese Christian refugee settings around Phnom Penh and Udong.',
-    'Migration and existing lay communities matter; an MEP arrival is not their foundation. Early counts are not independently verified.',
+    'Missionaries arrived among lay communities that already existed. Early counts are uncertain.',
     ['c02'],
     { aliases: ['Colompe', 'Oudong', 'Cochinchina', 'Makassar'] },
   ),
@@ -354,7 +350,7 @@ const events = [
     '1768',
     'Catechetical work in Khmer',
     'The Catholic encyclopedia describes Levasseur translating a catechism and other works into Khmer during his service.',
-    'A period of work, not the publication dates of individual books; collaborators and manuscripts remain underresearched.',
+    'A period of translation work, not publication dates for individual books. The sources give limited detail on collaborators and manuscripts.',
     ['c03'],
     { date: { end: '1777', kind: 'duration', basis: 'Service period 1768-1777 reported in the encyclopedia' } },
   ),
@@ -397,7 +393,7 @@ const events = [
     '1925-09-01',
     'Battambang Bible training begins',
     "Alliance history dates the Bible Institute's first term in Battambang to September 1, 1925.",
-    "The exact day comes from a retrospective institutional account; the school's original register was not inspected.",
+    'The exact day comes from a later institutional history rather than the school register.',
     ['c05'],
     { basis: 'First school term, not mission arrival' },
   ),
@@ -408,7 +404,7 @@ const events = [
     '1954',
     'Complete Khmer Bible distributed',
     'Alliance history dates distribution of the complete Hammond Bible to 1954, after translation completion in 1952.',
-    'Completion, publication and distribution are different acts. OMF reports publication in 1953; original imprints remain unchecked. Khmer collaborators are not erased by the Hammond label.',
+    'OMF dates publication to 1953, distinct from completion and distribution. Khmer collaborators worked on the translation as well as Hammond.',
     ['c05', 'c06', 'c43'],
     {
       basis: 'Distribution in Alliance history, not a resolved first-printing year',
@@ -422,7 +418,7 @@ const events = [
     '1954',
     'National Alliance organization',
     'The Cambodian Christian Alliance becomes organizationally independent of the Alliance Mission, according to its history.',
-    'The constituting text was not inspected. National political independence in 1953 is a different event.',
+    'Organizational independence from the mission is distinct from national political independence in 1953.',
     ['c07'],
     { basis: 'Organizational independence reported by the institution' },
   ),
@@ -455,7 +451,7 @@ const events = [
     '1960',
     'Women support a Cambodian worker',
     "A Kompong Thom women's group supports the worker identified in mission reports as Mrs. Nai.",
-    "Wong reads these reports; the underlying archives were not independently inspected. Nai's later work with Muriel Ellison is documented in 1963.",
+    'Wong cites the mission reports and also describes Nai’s work with Muriel Ellison in 1963.',
     ['c08'],
     {
       basis: '1960 report of existing support, not group foundation',
@@ -540,7 +536,7 @@ const events = [
     ['c13'],
     {
       basis: 'Date of the report cited by Wong, not activity onset',
-      testimony: 'June 2, 1975 report, read through Wong pp. 33-34',
+      testimony: 'June 2, 1975 report, cited by Wong, pp. 33-34',
     },
   ),
   event(
@@ -549,14 +545,14 @@ const events = [
     'catholic',
     '1975-04-14',
     'Salas consecrated bishop',
-    'Joseph Chhmar Salas is consecrated bishop shortly before the Khmer Rouge take Phnom Penh; inspected accounts give April 14 or April 15.',
+    'Joseph Chhmar Salas is consecrated bishop shortly before the Khmer Rouge take Phnom Penh; sources give April 14 or April 15.',
     'The two-day window records conflicting days, not a two-day ceremony. Consecration is distinct from appointment. Death years also conflict, 1976 and 1977.',
     ['c14', 'c19', 'c39'],
     {
       date: {
         end: '1975-04-15',
         kind: 'uncertain',
-        basis: 'Local Catholic history April 14 versus encyclopedia April 15; original register not inspected',
+        basis: 'Local Catholic history gives April 14; the encyclopedia gives April 15',
       },
     },
   ),
@@ -578,7 +574,7 @@ const events = [
     '1979',
     'Survival, border camps and return',
     'Domestic believers, refugee-camp networks and returning diaspora Christians sustain and reshape communities; Alliance history describes a surviving pastor visiting scattered believers.',
-    'Different trajectories, not a foreign refoundation or uniform ban on all religions. Mission accounts disagree on universal leader loss and use incompatible killed versus killed-or-fled percentages; none is adopted.',
+    'These histories describe different experiences, not a foreign refoundation or a uniform ban on all religions. OMF reports that leaders were killed or fled, while the Alliance describes a surviving pastor. A figure that includes people who fled is not a death toll.',
     ['c15', 'c25', 'c43', 'c44'],
     {
       date: { end: '1990', kind: 'duration', basis: 'Broad post-regime restriction and survival period' },
@@ -625,7 +621,7 @@ const events = [
     '1990',
     'Relief team enters by agreement',
     'A JRS agreement allows a team including women religious and a lay volunteer to begin operations in Cambodia.',
-    'The service organization is not the ancestor of every Catholic community. Aid outcomes are not independently evaluated here.',
+    'The service organization is not the ancestor of every Catholic community. The institutional account describes the start of operations, not their effects.',
     ['c22'],
     { basis: 'Government agreement in institutional history' },
   ),
@@ -647,7 +643,7 @@ const events = [
     '1992',
     "Sisters expand women's vocational education",
     'Salesian Sisters open vocational training for young women in the reconstruction period.',
-    'Institutional account, not an independent impact study. Education and class barriers need fuller local research.',
+    'The foundation’s account describes its programs, not their effects on barriers to education.',
     ['c23'],
   ),
   event(
@@ -700,7 +696,7 @@ const events = [
     '1997',
     'Modern Khmer Bible published',
     'The full interconfessional Modern Khmer Bible is published following exile translation and work after return.',
-    "Publication does not prove that one text caused all growth or displaced older versions. Wong reports some evangelicals' loyalty to KHOV; inconsistent version wording in her footnote is not silently resolved. No Bible text reproduced.",
+    'Publication does not show that one translation caused church growth or displaced older versions. Wong reports that some evangelicals preferred the older KHOV; her footnote gives conflicting version names.',
     ['c18', 'c46'],
     {
       basis: 'Full Bible publication year in UBS account',
@@ -725,7 +721,7 @@ const events = [
     '2003-01',
     'Five-agency Methodist cooperation',
     'UMC, Connexio, Korean Methodist Church, Singapore MMS and the World Federation of Chinese Methodist Churches constitute a joint mission.',
-    'Cooperation does not mean five worldwide denominations dissolved in a merger. Original declaration not inspected.',
+    'The mission history describes cooperation in Cambodia, not a merger that dissolved the five worldwide denominations.',
     ['c29'],
     { basis: 'Joint mission constitution month' },
   ),
@@ -736,7 +732,7 @@ const events = [
     '2013-07-03',
     'Orthodox registration reported',
     'Orthodox institutional history dates registration to government letter No. 234/13 SSR of July 3, 2013.',
-    'The letter itself was not inspected; this is attributed institutional testimony, not independent archival confirmation.',
+    'The church reports the registration date in its own history, rather than in a government record.',
     ['c28'],
     { basis: 'Reported date of registration letter' },
   ),
@@ -758,7 +754,7 @@ const events = [
     '2019',
     "Women's leadership beyond formal office",
     "Wong's fieldwork documents evangelical women teaching and leading despite differences in ordination rules.",
-    'A bounded study, not a national gender census. Protected interlocutors and congregations are not identified here.',
+    'A study of particular communities, not a national account of women in church leadership.',
     ['c30'],
     { basis: "Fieldwork year, not beginning of women's ministry", testimony: 'Study published 2021' },
   ),
@@ -780,7 +776,7 @@ const events = [
     '2025-06-28',
     'Khmer coadjutor appointed',
     'The Holy See appoints Pierre Suon Hangly coadjutor vicar apostolic of Phnom Penh.',
-    'An appointment, not episcopal ordination or completed succession. Later events have not been comprehensively researched.',
+    'An appointment, not episcopal ordination or completed succession. This chronology does not cover later developments.',
     ['c34'],
     { basis: 'Primary appointment announcement day' },
   ),
@@ -791,7 +787,7 @@ const events = [
     '2001',
     'A cooperative Khmer hymnal',
     'Five Methodist partners publish a Christian Hymn and Worship Book for Cambodian churches.',
-    'A publication and worship milestone, not another denomination. No songs or lyrics are reproduced.',
+    'A publication and worship milestone, not the founding of a denomination.',
     ['c35'],
     { basis: 'Hymn and worship book publication year' },
   ),
@@ -828,7 +824,7 @@ const events = [
     '2000-05',
     'Villagers negotiate irrigation work',
     'In a 2015 interview, Ponchaud recalls villagers initially rejecting a canal proposal associated with Khmer Rouge labor, negotiating road work and later undertaking irrigation work in May 2000.',
-    'His account makes local refusal and collective labor visible, but is not independent proof of consent, safety or impact. Numerical benefits and broad cultural judgments are not adopted.',
+    'The interview describes local refusal and collective labor. It does not establish that all participation was voluntary or safe, or measure the project’s impact.',
     ['c41'],
     {
       basis: 'May 2000 work as recalled in January 2015, not interview publication date',
@@ -845,7 +841,7 @@ const events = [
     'The Moscow account reports Cambodia and Laos parishes reassigned to Bishop Sergiy of Solnechnogorsk when a separate Thailand deanery is established.',
     'A jurisdictional change in one Orthodox institution, not Cambodian civil registration, a doctrinal split or a history of all Orthodox Christians.',
     ['c42'],
-    { basis: 'Reported synodal jurisdiction decision; original act not read' },
+    { basis: 'Date of the synodal decision as reported by the diocese' },
   ),
   event(
     54,
@@ -854,7 +850,7 @@ const events = [
     '2019-02-26',
     'A four-country Orthodox diocese',
     'The Moscow account establishes the Diocese of Thailand with Cambodia, Laos and Myanmar as well as Thailand; the episcopal title includes Bangkok and Phnom Penh.',
-    'Transborder ecclesiastical jurisdiction, not a Cambodian national church or descent from earlier Catholic and Protestant missions. Original act and other Orthodox perspectives remain uninspected.',
+    'The Moscow Patriarchate describes a jurisdiction that crosses borders, not a Cambodian national church or a successor to earlier Catholic or Protestant missions.',
     ['c42'],
     { basis: 'Reported synodal establishment day', aliases: ['Diocese of Thailand', 'Bangkok', 'Phnom Penh'] },
   ),
@@ -864,9 +860,9 @@ module.exports = {
   scope:
     'Selected episodes, 1555-2025: Catholic, Protestant, Orthodox and other Christian histories, with language, lay agency, displacement and reconstruction. Introductory, not comprehensive.',
   geography:
-    'Present-day Cambodia is the research boundary, not the whole Khmer Empire. Earlier vicariate territory crossed into Laos and southern Vietnam; Thailand, France and diaspora locations are cross-border context. State names and borders changed.',
+    'The chronology centers on present-day Cambodia, not the whole Khmer Empire. Earlier vicariate territory crossed into Laos and southern Vietnam; events in Thailand, France and diaspora communities give cross-border context. State names and borders changed.',
   limits:
-    '46 selected milestones from 57 researched rows; eleven rows are held outside this public roster, not hidden by filters. The November 25, 2026 independent-sequence writer audit adds women, local negotiation and jurisdiction evidence, not comprehensive coverage or independent scholarly approval. Wider Pentecostal/Baptist/Adventist/Anglican histories, Khmer scholarship, minority-language communities, women beyond these exemplars, primary constitutions and post-2023 law remain incomplete. Bunong evidence is abstract-only. Salas consecration days (April 14/15) and death years (1976/1977) conflict. No comparable national growth series is established: the NIS census-variable page warns its data-file frequencies are not population statistics, and church/WRD/NGO estimates differ. USDOS describes registration and proselytism/inducement restrictions in 2023, not current legal advice. Evidence retrieved November 24-25, 2026; latest selected event June 28, 2025.',
+    'This chronology gives limited coverage of Pentecostal, Baptist, Adventist and Anglican histories, minority-language communities and women’s roles. It draws on limited Khmer scholarship and does not give a full account of church constitutions. The study abstract on Bunong conversion describes a local case. Sources disagree on Salas’s consecration (April 14 or 15) and death (1976 or 1977). Church, database and NGO estimates do not form a comparable national growth series. The U.S. State Department report describes 2023 registration and proselytism restrictions, not current law.',
   lanes: [
     { id: 'catholic', label: 'Catholic' },
     { id: 'protestant', label: 'Protestant' },
