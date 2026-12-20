@@ -377,12 +377,25 @@
     const recordShown = !mobile.matches && detailsPanel.querySelector('.details-close');
     if (!timeline.control?.selection?.() && !recordShown) return false;
     const hadFocus = detailsPanel.contains(document.activeElement);
+    const focusedAction = graph.contains(document.activeElement) && document.activeElement.dataset?.gtAction;
     selected = null;
     timeline.control?.clearSelection?.();
     if (mobile.matches) {
       if (detailsDialog.open) detailsDialog.close();
     } else scopeIntroduction();
-    if ((restoreFocus || hadFocus) && !graph.contains(document.activeElement)) graph.focus({ preventScroll: true });
+    if (!restoreFocus && !hadFocus) return true;
+    if (!graph.contains(document.activeElement)) graph.focus({ preventScroll: true });
+    // A redraw can replace the focused plot control; return focus to its replacement.
+    else if (focusedAction)
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          if (graph.contains(document.activeElement)) return;
+          const control = [...graph.querySelectorAll('button[data-gt-action]')].find(
+            (button) => button.dataset.gtAction === focusedAction,
+          );
+          (control || graph).focus({ preventScroll: true });
+        }),
+      );
     return true;
   }
   let press = null;

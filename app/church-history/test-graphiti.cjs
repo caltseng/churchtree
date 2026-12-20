@@ -1103,10 +1103,10 @@ async function assertFocusDismissal(browser, url) {
   await assertDismissed('Escape');
 
   // From a plot card, Escape (after Graphiti closes any card preview) keeps the reader's place.
-  const card = await focusChurch();
+  const action = await (await focusChurch()).getAttribute('data-gt-action');
   for (let press = 0; press < 2 && (await selection()); press++) await page.keyboard.press('Escape');
   await assertDismissed('Escape from the plot');
-  assert(await card.evaluate((control) => control === document.activeElement), 'Escape keeps focus on the card');
+  await page.waitForFunction((action) => document.activeElement?.dataset.gtAction === action, action);
   await page.close();
 }
 
