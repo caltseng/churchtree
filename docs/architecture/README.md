@@ -169,19 +169,23 @@ See the [Graphiti palette mapping](../design-language.md#graph-rendering).
 Relationship sentences use the original records and
 qualifications, and selecting one opens its endpoints and Evidence without
 moving the timeline.
+Structural `split` and `merge` links use Graphiti's
+[split and merger junctions](https://github.com/caltseng/graphiti/blob/5f6341b44e63cf649006c9b9e7203dc78cf6b69c/docs/architecture/timeline-levels.md#split-and-merger-junctions):
+each wire names its predecessor at the source lane, a split's parent lane
+continues past the junction, and every merger predecessor joins the new body.
 **Reset** fits the date range without changing the calendar orientation.
 **Trace ancestry** in a profile drills the same calendar down to that body and
 its recorded ancestors: same axis, zoom, cards, routes and controls, with only
 their lanes in scope. The chart toolbar's ancestry chip returns to the view the
 reader came from, and `?ancestry=<id>` restores the drill-down from a shared URL.
 Choose **Explore relationships** for named, dated relationship cards. The icon
-switch and its accessible label come from [Graphiti's presentation contract](https://github.com/caltseng/graphiti/blob/6a5f54a1af3cafe60abcdde674b65ee88bc85122/docs/architecture/README.md#browser-timeline).
+switch and its accessible label come from [Graphiti's presentation contract](https://github.com/caltseng/graphiti/blob/5f6341b44e63cf649006c9b9e7203dc78cf6b69c/docs/architecture/README.md#browser-timeline).
 Church History saves `?presentation=relationships` in the URL; switching back
 or using **Reveal on timeline** clears that parameter without changing the
 remaining query or fragment.
 Choose **Graphiti 3D** under **Filters → Timeline renderer**,
 or open `?timeline=graphiti-3d`. The 3D assets load on opt-in from the
-[pinned Graphiti revision](https://github.com/caltseng/graphiti/tree/6a5f54a1af3cafe60abcdde674b65ee88bc85122).
+[pinned Graphiti revision](https://github.com/caltseng/graphiti/tree/5f6341b44e63cf649006c9b9e7203dc78cf6b69c).
 These views use the same timeline model and details. Camera movement changes
 the view, not dates or relationships. A blocked 3D asset, unavailable WebGL2
 or a lost context displays an error. Readers can retry 3D or explicitly choose
