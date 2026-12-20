@@ -382,7 +382,7 @@
     if (mobile.matches) {
       if (detailsDialog.open) detailsDialog.close();
     } else scopeIntroduction();
-    if (restoreFocus || hadFocus) graph.focus({ preventScroll: true });
+    if ((restoreFocus || hadFocus) && !graph.contains(document.activeElement)) graph.focus({ preventScroll: true });
     return true;
   }
   let press = null;
