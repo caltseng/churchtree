@@ -157,6 +157,7 @@
     button.textContent = 'Retry';
     button.onclick = retry;
     $('details').append(message, button);
+    addDetailsClose();
   }
   async function showNode(id) {
     const request = beginDetails();
@@ -164,6 +165,7 @@
     selected = id;
     $('details').innerHTML =
       `<span class="badge">Historical body</span><h2>${esc(initial.name)}</h2><p role="status">Loading details…</p>`;
+    addDetailsClose();
     let response;
     try {
       response = await getDetails('nodes', id, request);
@@ -181,6 +183,7 @@
     const relationships = d.edges.filter((e) => e.from_id === id || e.to_id === id);
     $('details').innerHTML =
       `<span class="badge">${esc(n.kind || 'Historical body')} · ${esc(lifespan(n))}</span><h2>${esc(n.name)}</h2><p>${esc(n.summary || n.notes || 'A detailed summary has not yet been recorded.')}${markers(refs.summary || n.citations)}</p><button id="ancestry">Trace ancestry</button><h3>Identity</h3><p>${[n.tradition_family, n.region, n.ecclesial_orientation, n.current_status].filter(Boolean).map(esc).join(' · ')}</p><h3>Why it formed</h3><p>${esc(n.formation_narrative || 'The causes and circumstances of formation have not yet been fully documented.')}${markers(refs.formation_narrative)}</p><h3>What happened to it</h3><p>${esc(n.ending_narrative || (n.current_status === 'active' ? 'Recorded as active. Its later development has not yet been fully documented.' : 'Its ending or continuation has not yet been fully documented.'))}${markers(refs.ending_narrative)}</p>${successors(n)}${list('Core beliefs', n.core_beliefs, refs.core_beliefs)}${list('Distinctives', n.distinctives, refs.distinctives)}${milestones(n.key_dates, refs.key_dates)}${people(n.key_figures)}${documents(n.key_documents)}${reading(n.further_reading)}<h3>Scale</h3><p>${esc(n.size_estimate || 'Not recorded')}${markers(refs.size_estimate)}</p><h3>Relationships</h3><div id="relationships"></div><h3>Evidence</h3>${evidence()}`;
+    addDetailsClose();
     $('details')
       .querySelectorAll('[data-successor]')
       .forEach((b) => (b.onclick = () => openNode(b.dataset.successor)));
@@ -201,6 +204,7 @@
     const request = beginDetails();
     $('details').innerHTML =
       `<span class="badge">Historical relationship</span><h2>${esc(entry.name || 'Historical relationship')}</h2><p role="status">Loading details…</p>`;
+    addDetailsClose();
     let response;
     try {
       response = await getDetails('edges', entry.id, request);
@@ -213,6 +217,7 @@
     const { evidence, markers, list, milestones, people } = window.ChurchDetailsHtml({ ...response, esc });
     $('details').innerHTML =
       `<span class="badge">${esc(relationships[e.id]?.unverified ? 'Unverified relationship' : relationshipType(e))} · ${esc(evidenceDate(e))}</span><h2>${esc(e.name || 'Historical relationship')}</h2><p>${esc(nodes.get(e.from_id)?.name)} → ${esc(nodes.get(e.to_id)?.name)}</p><p>${esc(e.narrative || e.description || 'Narrative not recorded.')}${markers(e.citations)}</p>${list('Reasons and drivers', [...new Set([...(e.reasons || []), ...(e.causes || [])])])}${milestones(e.key_dates)}${people(e.key_figures)}<h3>Evidence</h3>${evidence()}`;
+    addDetailsClose();
     if (timeline.control?.presentation() === 'relationships') {
       const reveal = document.createElement('button');
       reveal.textContent = 'Reveal on timeline';
@@ -236,6 +241,7 @@
     }
     $('details').innerHTML =
       `<span class="badge">Historical group</span><h2>${esc(title)}</h2>${framing}<p>A display group of ${members.length} recorded entries, not a separate denomination.</p><h3>Included entries</h3><div id="group-members"></div>`;
+    addDetailsClose();
     if (framing) {
       const evidence = $('details').querySelector('details');
       $('details')
@@ -354,6 +360,55 @@
     const graph = $('graph');
     if (!graph.classList.contains('graphiti-host') || !graph.contains(document.activeElement))
       detailsButton.focus({ preventScroll: true });
+  });
+  function addDetailsClose() {
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'icon-button details-close';
+    close.setAttribute('aria-label', 'Close details');
+    close.title = 'Close details (Esc)';
+    close.innerHTML =
+      '<svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 6 12 12M18 6 6 18"/></svg>';
+    close.onclick = () => dismissFocus(true);
+    detailsPanel.prepend(close);
+  }
+  // Phones read details in a modal sheet whose own "Back to graph" closes it and clears selection.
+  function dismissFocus(restoreFocus = false) {
+    const recordShown = !mobile.matches && detailsPanel.querySelector('.details-close');
+    if (!timeline.control?.selection?.() && !recordShown) return false;
+    const hadFocus = detailsPanel.contains(document.activeElement);
+    selected = null;
+    timeline.control?.clearSelection?.();
+    if (mobile.matches) {
+      if (detailsDialog.open) detailsDialog.close();
+    } else scopeIntroduction();
+    if (restoreFocus || hadFocus) graph.focus({ preventScroll: true });
+    return true;
+  }
+  let press = null;
+  document.addEventListener(
+    'pointerdown',
+    (event) => (press = event.isPrimary ? { x: event.clientX, y: event.clientY } : null),
+    true,
+  );
+  // A click or tap on empty plot space dismisses the focused record; drags that pan do not.
+  graph.addEventListener('click', (event) => {
+    if (event.defaultPrevented || !press || !(event.target instanceof Element)) return;
+    if (Math.hypot(event.clientX - press.x, event.clientY - press.y) > 6) return;
+    if (!event.target.closest('.gt-viewport')) return;
+    if (
+      event.target.closest(
+        'button, a, input, select, textarea, summary, label, [data-gt-action], [data-gt-mark], .gt-preview',
+      )
+    )
+      return;
+    dismissFocus();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || event.defaultPrevented || event.repeat) return;
+    if (document.querySelector('dialog[open]')) return;
+    if (event.target instanceof Element && event.target.closest('input, select, textarea, .explorer-header')) return;
+    if (dismissFocus(true)) event.preventDefault();
   });
   new MutationObserver(() => {
     if (
