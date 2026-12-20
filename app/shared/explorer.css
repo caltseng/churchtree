@@ -264,6 +264,22 @@ aside h2 {
   line-height: 1.2;
 }
 
+aside .details-close {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  float: right;
+  margin: -8px -12px 0 12px;
+  background: var(--ct-surface);
+}
+
+#mobile-details-body .details-close { display: none; }
+
+/* Keep unrelated branches readable while a church is focused (Graphiti dims them to .35). */
+body.timeline-layout #graph .graphiti-timeline svg [data-lineage-trace="quiet"] { fill-opacity: .6; stroke-opacity: .6; }
+body.timeline-layout #graph .graphiti-timeline :not(svg *)[data-lineage-trace="quiet"]:not(:focus-visible) { opacity: .6; }
+body.timeline-layout #graph .graphiti-timeline [data-graphiti-edge-feedback="muted"] { opacity: .6; }
+
 aside p,aside li {
   font-size: 16px;
 }

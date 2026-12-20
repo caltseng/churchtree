@@ -1030,11 +1030,92 @@ async function assertTouch3D(browser, url3D) {
   await touch3D.close();
 }
 
+async function assertFocusDismissal(browser, url) {
+  const page = await browser.newPage({ viewport: { width: 1200, height: 800 } });
+  await page.goto(url);
+  const plot = page.getByRole('group', { name: /timeline plot/i });
+  await plot.waitFor();
+  const selection = () => page.evaluate(() => window.CHURCHTREE_TIMELINE.selection());
+  const close = page.locator('#details').getByRole('button', { name: 'Close details' });
+  const intro = page.locator('#details .badge', { hasText: 'Explore this scope' });
+  // Empty plot space: inside the viewport but on no card, line, route or control.
+  const emptyPoint = () =>
+    page.locator('#graph .gt-viewport').evaluate((viewport) => {
+      const box = viewport.getBoundingClientRect();
+      const interactive = 'button, a, input, select, label, [data-gt-action], [data-gt-mark], .gt-preview';
+      for (let y = box.top + 8; y < box.bottom - 8; y += 6)
+        for (let x = box.left + 8; x < box.right - 8; x += 6) {
+          const hit = document.elementFromPoint(x, y);
+          if (hit && viewport.contains(hit) && !hit.closest(interactive)) return { x, y };
+        }
+    });
+  async function focusChurch() {
+    const card = plot.locator('.gt-labels .gt-dated-card[data-gt-action^=\'["node",\']:visible').first();
+    await card.click();
+    await close.waitFor();
+    assert.equal((await selection())?.kind, 'node', 'Clicking a church focuses it');
+    return card;
+  }
+  async function assertDismissed(how) {
+    await intro.waitFor();
+    assert.equal(await selection(), null, `${how} clears the focused church`);
+    assert.equal(await close.count(), 0, `${how} leaves no record open`);
+    await page.waitForFunction(() => !document.querySelector('#graph [data-lineage-trace]'));
+  }
+
+  await focusChurch();
+  const quiet = page.locator('#graph .gt-labels [data-lineage-trace="quiet"]').first();
+  await quiet.waitFor({ state: 'attached' });
+  assert.equal(
+    Number(await quiet.evaluate((element) => getComputedStyle(element).opacity)),
+    0.6,
+    'Unrelated branches stay readable while a church is focused',
+  );
+  const point = await emptyPoint();
+  assert(point, 'The plot has empty space to click');
+  const range = await view(page);
+  await page.mouse.click(point.x, point.y);
+  await assertDismissed('Clicking empty plot space');
+  assert(near(await view(page), range), 'Dismissing keeps the date range');
+
+  await focusChurch();
+  const drag = await emptyPoint();
+  await page.mouse.move(drag.x, drag.y);
+  await page.mouse.down();
+  await page.mouse.move(drag.x + 40, drag.y + 40, { steps: 4 });
+  await page.mouse.up();
+  assert.equal((await selection())?.kind, 'node', 'Panning the plot keeps the focused church');
+  await close.waitFor();
+
+  await close.focus();
+  assert(await close.isVisible(), 'The close button is visible');
+  await page.keyboard.press('Enter');
+  await assertDismissed('The close button');
+  assert(
+    await page.locator('#graph').evaluate((graph) => graph === document.activeElement),
+    'Focus returns to the graph',
+  );
+
+  await focusChurch();
+  // Graphiti's own Escape first closes a card preview; reading the details, one press dismisses.
+  await page.locator('#details h2').click();
+  await page.keyboard.press('Escape');
+  await assertDismissed('Escape');
+
+  // From a plot card, Escape (after Graphiti closes any card preview) keeps the reader's place.
+  const action = await (await focusChurch()).getAttribute('data-gt-action');
+  for (let press = 0; press < 2 && (await selection()); press++) await page.keyboard.press('Escape');
+  await assertDismissed('Escape from the plot');
+  await page.waitForFunction((action) => document.activeElement?.dataset.gtAction === action, action);
+  await page.close();
+}
+
 async function testGraphiti({ browser, base }) {
   const url = `${base}/church-history/?example=keep#graph`;
   const url3D = url.replace('#graph', '&timeline=graphiti-3d#graph');
   const relationshipsURL = url.replace('#graph', '&presentation=relationships#graph');
   await assertResponsiveLayout(browser, url);
+  await assertFocusDismissal(browser, url);
 
   const desktop = await browser.newPage({ viewport: { width: 1200, height: 800 }, reducedMotion: 'reduce' });
   const requests = [];

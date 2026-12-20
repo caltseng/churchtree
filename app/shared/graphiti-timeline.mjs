@@ -235,6 +235,7 @@ export function renderGraphiti({
       const delta = fraction * (view.domain.end - view.domain.start);
       browser.setView({ ...view, domain: panDomain(view.domain, delta, model.extent).domain });
     },
+    selection: () => currentView()?.selection ?? null,
     clearSelection(restoreFocus = false) {
       // The 3D inspector records which control opened details; its close action restores focus.
       const close = restoreFocus && spatial && container.querySelector('.gt-inspector button[data-gt-control="close"]');
