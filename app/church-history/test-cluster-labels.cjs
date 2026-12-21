@@ -74,7 +74,7 @@ browserTest(path.resolve(__dirname, '../../dist'), async ({ browser, base }) => 
       reducedMotion: 'reduce',
     });
     try {
-      await page.goto(`${base}/church-history/`);
+      await page.goto(`${base}/church-history/?calendar=classic`);
       await page.locator('#graph .gt-calendar .gt-node-label').first().waitFor({ state: 'attached' });
       assert.ok(await clusters(page, `${width}x${height} default`, true), 'Default view must exercise cluster labels');
       await page.getByRole('button', { name: 'Filters', exact: true }).click();

@@ -51,7 +51,12 @@ disabled. Graphiti renders inline event citation markers using the host's
 source order. Activating a marker opens the event's numbered evidence at the
 matching source. Graphiti's **Key and lists** panel starts closed and includes
 dated relationships and entries; choosing one from the list reveals its date on
-the chart. Opening details from the chart itself preserves the date window.
+the chart. The named calendar adds **Era sources** to that panel for the current
+tradition or, at overview, all plotted traditions. Numbered links open the cited
+evidence without changing the chart's focus or date window. Named headers draw
+notes from the same sourced relationship wording used in **Key and lists** and
+**Explore relationships**.
+Opening details from the chart itself preserves the date window.
 Detail cards use compact symbols for ongoing and
 unknown end dates, with full date wording in accessible names and tooltips.
 Lifespan lines align with their start cards and display names when the cards
@@ -139,17 +144,25 @@ unknown endings distinct, and carries actual node and relationship IDs into the
 existing detail panels. Search, evidence rows and explicitly selected reading
 modes remain available when a graph cannot load.
 
-Church History defaults to Graphiti's proportional calendar, including at the
-existing `?timeline=graphiti` URL. The Catholic lane comes first so the 1054
-schism marker is visible on narrow screens.
+Church History defaults to Graphiti's named-lineage proportional calendar,
+including at the existing `?timeline=graphiti` URL. At fit, it shows 16
+traditions with sourced era bands, not church tracks. Selecting a tradition
+fits its eras; selecting an era or zooming closer reveals rows (horizontal)
+or columns (vertical), with names, dates, and lineage notes in fixed headers.
+Hover highlights related tracks and connectors. Selecting a church opens its
+profile in the host's panel or reading sheet. The Catholic lane comes first.
 The explorer sets `timeline-layout` on the body and reserves space for controls
 in the stage's flex layout. Avoid `:has()` on chart ancestors: each temporary
 label Graphiti measures can otherwise trigger a style recalculation across the
-chart. `test:graphiti-history` checks load, zoom and both drag origins on the
-full calendar at 390×844 and 1440×900.
+chart. `test:graphiti-history` runs against the built data in both orientations,
+including 390×844, 1227×870 at 1.5×, and 1440×900. It checks progressive reveal,
+the Lutheran merger and later departure, name layout, scrolling and interaction
+budgets; it also retains the existing Classic drag and zoom checks.
 
 The early Catholic and Eastern Orthodox markers identify the schism, not
-founding dates. At overview, named groups summarize eras without promoting
+founding dates. In **Filters → Timeline renderer**, **Classic calendar**
+(`?calendar=classic`) retains the original timeline, including playback and
+cited events. At Classic overview, named groups summarize eras without promoting
 year-precision records or the schism points to exact-day lifespan bands. Group
 previews list the actual members and their dates. At decades, years and months
 the horizontal view draws dated cards and lifespan tracks; vertical detail
@@ -169,23 +182,27 @@ See the [Graphiti palette mapping](../design-language.md#graph-rendering).
 Relationship sentences use the original records and
 qualifications, and selecting one opens its endpoints and Evidence without
 moving the timeline.
-Structural `split` and `merge` links use Graphiti's
-[split and merger junctions](https://github.com/caltseng/graphiti/blob/306e37b2fb27dde629809dfa6024c878dc7e61cc/docs/architecture/timeline-levels.md#split-and-merger-junctions):
+Structural `split` and `merge` links in Classic use Graphiti's
+[split and merger junctions](https://github.com/caltseng/graphiti/blob/317b848ac6e361e4bfe72b45b9eeef3cfbe812ee/docs/architecture/timeline-levels.md#split-and-merger-junctions):
 each wire names its predecessor at the source lane, a split's parent lane
 continues past the junction, and every merger predecessor joins the new body.
+Named lineage draws solid structural and dashed influence connectors. The
+three 1988 ELCA merger links are structural; the 2001 LCMC connector is
+dashed because the sources describe organization after an ELCA dispute with
+some congregations retaining ELCA affiliation, not an institutional split.
 **Reset** fits the date range without changing the calendar orientation.
 **Trace ancestry** in a profile drills the same calendar down to that body and
 its recorded ancestors: same axis, zoom, cards, routes and controls, with only
 their lanes in scope. The chart toolbar's ancestry chip returns to the view the
 reader came from, and `?ancestry=<id>` restores the drill-down from a shared URL.
 Choose **Explore relationships** for named, dated relationship cards. The icon
-switch and its accessible label come from [Graphiti's presentation contract](https://github.com/caltseng/graphiti/blob/306e37b2fb27dde629809dfa6024c878dc7e61cc/docs/architecture/README.md#browser-timeline).
+switch and its accessible label come from [Graphiti's presentation contract](https://github.com/caltseng/graphiti/blob/317b848ac6e361e4bfe72b45b9eeef3cfbe812ee/docs/architecture/README.md#browser-timeline).
 Church History saves `?presentation=relationships` in the URL; switching back
 or using **Reveal on timeline** clears that parameter without changing the
 remaining query or fragment.
 Choose **Graphiti 3D** under **Filters → Timeline renderer**,
 or open `?timeline=graphiti-3d`. The 3D assets load on opt-in from the
-[pinned Graphiti revision](https://github.com/caltseng/graphiti/tree/306e37b2fb27dde629809dfa6024c878dc7e61cc).
+[pinned Graphiti revision](https://github.com/caltseng/graphiti/tree/317b848ac6e361e4bfe72b45b9eeef3cfbe812ee).
 These views use the same timeline model and details. Camera movement changes
 the view, not dates or relationships. A blocked 3D asset, unavailable WebGL2
 or a lost context displays an error. Readers can retry 3D or explicitly choose
@@ -195,7 +212,7 @@ parameters and fragment.
 | Surface | Renderer | Tracked gap |
 | --- | --- | --- |
 | U.S. families/traditions affiliation pies | Graphiti pie | List and evidence views remain HTML |
-| Church History all-branches overview, tradition filters and timelines | Graphiti proportional calendar via `app/shared/graphiti-timeline.mjs` (default), 2D relationship cards and 3D (opt-in) | 3D time axis runs left to right |
+| Church History all-branches overview, tradition filters and timelines | Graphiti named-lineage calendar via `app/shared/graphiti-timeline.mjs` (default), Classic calendar, 2D relationship cards and 3D (opt-in) | Playback and cited event marks are in Classic calendar; 3D time axis runs left to right |
 | Church History Trace ancestry | Same Graphiti calendar, filtered to the body and its ancestors (`?ancestry=<id>`) | None |
 | China, Cambodia, Thailand proportional timelines | Graphiti timeline via `app/shared/graphiti-timeline.mjs` | Era and text modes remain HTML |
 | U.S. attendance and demographic comparisons | Graphiti bars | Values and sources remain in HTML tables |

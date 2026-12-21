@@ -48,6 +48,7 @@ export function renderGraphiti({
   edgeTypeLabel,
   edgeGroupTitle,
   presentationData,
+  namedLineage,
   maxPlotHeight,
   inspector,
   rotateLabels = false,
@@ -107,6 +108,7 @@ export function renderGraphiti({
     },
   };
   let presentation = initialPresentation;
+  let calendarOptions = namedLineage;
   const theme = () => (document.documentElement.dataset.theme === 'ink' ? 'dark' : 'light');
   function mountFlat(view) {
     const mounted = mountTimeline(container, model, {
@@ -120,11 +122,13 @@ export function renderGraphiti({
         role: ({ record }) => presentationData.role(record),
         relationshipPhrase: ({ record }) => presentationData.relationshipPhrase(record),
       },
+      namedLineage: calendarOptions ?? undefined,
       get maxPlotHeight() {
         return maxPlotHeight?.();
       },
       rotateLabels,
       inspector,
+      ...(calendarOptions && motion && { motion: { ...motion, playback: false } }),
       theme: theme(),
       initialView: view,
       initialPresentation: presentation,
@@ -135,12 +139,14 @@ export function renderGraphiti({
     return mounted;
   }
   let browser = mountFlat(initialView);
+  if (calendarOptions && initialView.focusedLane && !period && initialPresentation !== 'relationships') browser.fit();
   onLaneFocusChange?.(browser.getView().focusedLane);
   let spatial = false;
   let unavailableView;
   const currentView = () => browser?.getView() ?? unavailableView;
-  function setSpatial(mount3D) {
-    if (browser && Boolean(mount3D) === spatial) return;
+  function setSpatial(mount3D, nextCalendarOptions = calendarOptions) {
+    if (browser && Boolean(mount3D) === spatial && nextCalendarOptions === calendarOptions) return;
+    calendarOptions = nextCalendarOptions;
     const view = currentView();
     const hadFocus = container.contains(document.activeElement);
     if (browser && !spatial && initialPresentation !== undefined) presentation = browser.presentation();
@@ -205,6 +211,13 @@ export function renderGraphiti({
     }
   }
   const snapshot = () => ({ domain: years(currentView().domain) });
+  function namedCamera(button) {
+    if (!calendarOptions || spatial || browser?.presentation() !== 'calendar') return false;
+    const control = container.querySelector(`.gt-controls button[aria-label="${button}"]`);
+    if (!control) return false;
+    control.click();
+    return true;
+  }
   onRange?.(snapshot().domain);
   return {
     snapshot,
@@ -226,11 +239,13 @@ export function renderGraphiti({
     },
     step(factor) {
       if (!browser || !model.extent) return;
+      if (namedCamera(factor > 1 ? 'Zoom in' : 'Zoom out')) return;
       const view = browser.getView();
       browser.setView({ ...view, domain: zoomDomain(view.domain, factor, 0.5, model.extent).domain });
     },
     pan(fraction) {
       if (!browser || !model.extent) return;
+      if (namedCamera(fraction < 0 ? 'Pan earlier' : 'Pan later')) return;
       const view = browser.getView();
       const delta = fraction * (view.domain.end - view.domain.start);
       browser.setView({ ...view, domain: panDomain(view.domain, delta, model.extent).domain });
