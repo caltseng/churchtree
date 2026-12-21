@@ -524,7 +524,10 @@ async function checkNamedCalendar(browser, base, viewport, orientation) {
       [],
       `Fit shows complete era names outside tooltips at ${viewport.width}x${viewport.height} (${orientation})`,
     );
-    assert.ok(overview.captions.every((caption) => !/\u2026|\.{3}/.test(caption)), 'Era captions have no ellipses');
+    assert.ok(
+      overview.captions.every((caption) => !/\u2026|\.{3}/.test(caption)),
+      'Era captions have no ellipses',
+    );
     assert.equal(overview.headers['lane:Anglican'].dates, '1534\u2013now');
     assert.deepEqual(overview.invalid, [], 'Fit lane names remain readable');
     for (const lane of ['Lutheran', 'Baptist', 'Methodist']) {
@@ -601,7 +604,9 @@ async function checkNamedCalendar(browser, base, viewport, orientation) {
         assert.match(story.headers[node].note, /^Merged from .+Lutheran Church/);
         assert.match(
           story.headers[`node:${lcmc}`].note,
-          new RegExp(`^Evangelical Lutheran Church in America ${dispute} Lutheran Congregations in Mission for Christ$`),
+          new RegExp(
+            `^Evangelical Lutheran Church in America ${dispute} Lutheran Congregations in Mission for Christ$`,
+          ),
         );
         const [start, end] = await domain(page);
         assert.ok(end - start <= 46, 'The opened 1960-2001 era fills the time axis');
