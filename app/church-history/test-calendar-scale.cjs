@@ -383,7 +383,17 @@ async function scanNamed(plot, untilTrack = '') {
     const captions = new Map();
     const invalid = new Set();
     const frame = () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-    for (let offset = 0; ; offset = Math.min(limit, offset + viewport[size] / 2)) {
+    const offsets = [0];
+    const sampled = new Set(offsets);
+    const addOffset = (position) => {
+      const offset = Math.max(0, Math.min(limit, Math.round(position)));
+      if (sampled.has(offset)) return;
+      sampled.add(offset);
+      offsets.push(offset);
+    };
+    for (let offset = viewport[size] / 2; offset < limit; offset += viewport[size] / 2) addOffset(offset);
+    addOffset(limit);
+    for (const offset of offsets) {
       viewport[scroll] = offset;
       await frame();
       const viewBox = viewport.getBoundingClientRect();
@@ -393,6 +403,8 @@ async function scanNamed(plot, untilTrack = '') {
         .map((button) => ({ button, box: button.getBoundingClientRect() }))
         .sort((a, b) => a.box[origin] - b.box[origin]);
       for (const [index, { button, box }] of measured.entries()) {
+        // A viewport-sized track may never be fully visible at fixed scroll increments.
+        if (viewport.dataset.gtReveal === 'overview') addOffset(Number.parseFloat(button.style[origin]));
         const name = button.querySelector('strong');
         const key = button.dataset.gtTrack;
         const nameBox = name.getBoundingClientRect();
@@ -449,7 +461,7 @@ async function scanNamed(plot, untilTrack = '') {
         ({ button, box }) =>
           button.dataset.gtTrack === untilTrack && box[origin] >= axisEnd - 2 && box[end] <= viewBox[end] + 1,
       );
-      if (found || offset >= limit) break;
+      if (found) break;
     }
     if (!untilTrack) {
       viewport[scroll] = 0;
