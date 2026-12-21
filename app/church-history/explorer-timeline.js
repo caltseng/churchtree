@@ -199,10 +199,6 @@
       schedule();
     }
     const relationshipPhrase = (edge) => relationships[edge.id]?.phrase;
-    const lineagePhrase = (edge) => {
-      if (edge.type === 'merge' && edge.to_id === 'evangelical-lutheran-church-in-america') return 'Joined the ELCA';
-      if (edge.id === 'uscr-elca-lcmc-2001') return 'Communion dispute';
-    };
     const shortName = (node) => bodies[node.id]?.shortLabel || label(node);
     const nameOf = (id) => shortName(nodes.get(id));
     const namesOf = (ids) => new Intl.ListFormat('en').format([...new Set(ids)].map(nameOf));
@@ -458,7 +454,6 @@
             shortLabel: (node) => (schismMarkers.has(node.id) ? timelineLabel(node) : shortName(node)),
             role: (node) => bodies[node.id]?.role,
             relationshipPhrase,
-            lineagePhrase,
             eras: plottedEras.map(({ lane, title, start, end }) => ({
               lane,
               title,

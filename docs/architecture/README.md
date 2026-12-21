@@ -53,8 +53,9 @@ matching source. Graphiti's **Key and lists** panel starts closed and includes
 dated relationships and entries; choosing one from the list reveals its date on
 the chart. The named calendar adds **Era sources** to that panel for the current
 tradition or, at overview, all plotted traditions. Numbered links open the cited
-evidence without changing the chart's focus or date window. Compact notes in
-named headers don't replace the sourced wording in **Explore relationships**.
+evidence without changing the chart's focus or date window. Named headers draw
+notes from the same sourced relationship wording used in **Key and lists** and
+**Explore relationships**.
 Opening details from the chart itself preserves the date window.
 Detail cards use compact symbols for ongoing and
 unknown end dates, with full date wording in accessible names and tooltips.

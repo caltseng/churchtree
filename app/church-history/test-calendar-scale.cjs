@@ -478,6 +478,7 @@ async function checkNamedCalendar(browser, base, viewport, orientation) {
   const touch = phone ? await page.context().newCDPSession(page) : null;
   const elca = 'evangelical-lutheran-church-in-america';
   const lcmc = 'lutheran-congregations-in-mission-for-christ';
+  const dispute = 'had a full communion dispute that helped prompt the formation of';
   try {
     await page.addInitScript(() => {
       const tasks = [];
@@ -520,6 +521,13 @@ async function checkNamedCalendar(browser, base, viewport, orientation) {
         const openSources = page.getByRole('button', { name: 'Era sources', exact: true });
         const activate = (control) => (phone ? control.tap() : control.press('Enter'));
         await activate(key);
+        if (!phone) {
+          const list = page.locator('.gt-lists-index');
+          const influence = list.locator('button[data-gt-list-key="uscr-elca-lcmc-2001"]');
+          assert((await influence.textContent()).includes(dispute), 'The list keeps the sourced influence statement');
+          const merger = list.locator('button[data-gt-list-key="alc-to-elca-1987"]');
+          assert.match(await merger.textContent(), /merged into Evangelical Lutheran Church in America/);
+        }
         await activate(openSources);
         const evidence = page.getByRole('dialog', { name: 'Lutheran era sources' });
         const era = evidence.locator('p').filter({ hasText: 'Synod mergers and realignment' });
@@ -575,7 +583,7 @@ async function checkNamedCalendar(browser, base, viewport, orientation) {
       await scanNamed(plot, node);
       if (lane === 'Lutheran') {
         assert.equal(story.headers[node].note, 'Merger of 3 churches');
-        assert.equal(story.headers[`node:${lcmc}`].note, 'Communion dispute');
+        assert.equal(story.headers[`node:${lcmc}`].note, dispute);
         assert.match(story.headers[node].dates, /^1988/);
         const merges = ['alc-to-elca-1987', 'lca-to-elca-1987', 'aelc-to-elca-1987'].map((id) => story.wires[id]);
         const day = (year) => Date.UTC(year, 0, 1) / 86400000;
@@ -624,9 +632,7 @@ async function checkNamedCalendar(browser, base, viewport, orientation) {
     if (viewport.width === 1440 && orientation === 'vertical') {
       await page.goto(`${base}/church-history/?presentation=relationships`);
       await page.getByLabel('Find an entry').selectOption(elca);
-      const phrase = page
-        .locator('.gt-relationship-graph')
-        .getByText('had a full communion dispute that helped prompt the formation of', { exact: true });
+      const phrase = page.locator('.gt-relationship-graph').getByText(dispute, { exact: true });
       await phrase.waitFor();
       await page.getByRole('button', { name: 'Show calendar timeline' }).click();
       await page.getByRole('button', { name: 'Explore relationships' }).click();
