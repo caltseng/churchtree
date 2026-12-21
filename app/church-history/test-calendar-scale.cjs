@@ -207,7 +207,10 @@ async function checkSelection(page, mobile, viewport) {
         const box = plot.getBoundingClientRect();
         for (let y = box.top + 4; y < box.top + plot.clientHeight; y += 4) {
           for (let x = box.left + 4; x < box.left + plot.clientWidth; x += 4) {
-            const mark = document.elementFromPoint(x, y)?.closest(`button[data-gt-action^='["${kind}",']`);
+            const target = document.elementFromPoint(x, y);
+            // A touch on a lifespan rail opens its preview instead of selecting the mark.
+            if (target?.closest('.gt-lifespan-name')) continue;
+            const mark = target?.closest(`button[data-gt-action^='["${kind}",']`);
             if (mark && plot.contains(mark)) return { x, y };
           }
         }
