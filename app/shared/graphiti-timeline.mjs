@@ -111,6 +111,7 @@ export function renderGraphiti({
   let calendarOptions = namedLineage;
   const theme = () => (document.documentElement.dataset.theme === 'ink' ? 'dark' : 'light');
   function mountFlat(view) {
+    let relationshipsPanel;
     const mounted = mountTimeline(container, model, {
       ...options,
       groupTitle: groupTitle && ((members) => groupTitle(members.map((member) => member.record.record))),
@@ -120,10 +121,12 @@ export function renderGraphiti({
         ...presentationData,
         shortLabel: ({ record }) => presentationData.shortLabel(record),
         role: ({ record }) => presentationData.role(record),
-        relationshipPhrase: ({ record }) =>
-          calendarOptions && presentationData.lineagePhrase
-            ? presentationData.lineagePhrase(record)
-            : presentationData.relationshipPhrase(record),
+        relationshipPhrase: ({ record }) => {
+          const note = calendarOptions && presentationData.lineagePhrase?.(record);
+          // Graphiti changes panel visibility before rendering the selection and notifying the host.
+          const inRelationships = relationshipsPanel ? !relationshipsPanel.hidden : presentation === 'relationships';
+          return note && !inRelationships ? note : presentationData.relationshipPhrase(record);
+        },
       },
       namedLineage: calendarOptions ?? undefined,
       get maxPlotHeight() {
@@ -137,6 +140,7 @@ export function renderGraphiti({
       initialPresentation: presentation,
       onPresentationChange,
     });
+    relationshipsPanel = container.querySelector('.gt-relationships');
     // The host's orientation control is the reader's choice; keep narrow detail levels from reverting it.
     if (view.orientation === 'horizontal') mounted.setOrientation('horizontal');
     return mounted;

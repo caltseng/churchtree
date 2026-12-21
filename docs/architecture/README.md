@@ -51,7 +51,11 @@ disabled. Graphiti renders inline event citation markers using the host's
 source order. Activating a marker opens the event's numbered evidence at the
 matching source. Graphiti's **Key and lists** panel starts closed and includes
 dated relationships and entries; choosing one from the list reveals its date on
-the chart. Opening details from the chart itself preserves the date window.
+the chart. The named calendar adds **Era sources** to that panel for the current
+tradition or, at overview, all plotted traditions. Numbered links open the cited
+evidence without changing the chart's focus or date window. Compact notes in
+named headers don't replace the sourced wording in **Explore relationships**.
+Opening details from the chart itself preserves the date window.
 Detail cards use compact symbols for ongoing and
 unknown end dates, with full date wording in accessible names and tooltips.
 Lifespan lines align with their start cards and display names when the cards

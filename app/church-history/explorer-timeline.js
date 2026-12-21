@@ -96,6 +96,47 @@
       events.flatMap((event) => event.sources.map((_, i) => [`#${eventSourcePrefix(event.id)}-${i + 1}`, event])),
     );
     const evidenceDialog = $('timeline-evidence');
+    const esc = window.HTMLEscape.escNullable;
+    function showTimelineEvidence(title, html, source) {
+      $('timeline-evidence-title').textContent = title;
+      $('timeline-evidence-body').innerHTML = html;
+      evidenceDialog.showModal();
+      if (source) $(source).focus();
+    }
+    evidenceDialog.addEventListener('click', (event) => {
+      const marker = event.target.closest('a.citation-marker');
+      if (!marker) return;
+      const source = $(marker.hash.slice(1));
+      const evidence = source?.closest('details');
+      if (!evidence) return;
+      event.preventDefault();
+      evidence.open = true;
+      source.focus();
+    });
+    const eraSources = document.createElement('button');
+    eraSources.type = 'button';
+    eraSources.textContent = 'Era sources';
+    eraSources.setAttribute('aria-haspopup', 'dialog');
+    eraSources.setAttribute('aria-controls', evidenceDialog.id);
+    eraSources.onclick = () => {
+      const lane = new URL(location.href).searchParams.get('lane');
+      const visibleEras = plottedEras.filter((era) => !lane || era.lane === lane);
+      const html = visibleEras
+        .map((era, index) => {
+          const { markers, evidence } = window.ChurchDetailsHtml({
+            ...era,
+            esc,
+            sourcePrefix: `timeline-era-source-${index}`,
+          });
+          const dates = era.start === era.end ? era.start : `${era.start}–${era.end}`;
+          const label = lane ? era.title : `${era.lane}: ${era.title}`;
+          return `<p>${esc(label)} · ${dates}${markers(era.citations.map(({ id }) => id))}</p>
+            <details><summary>Evidence for ${esc(era.title)}</summary>${evidence()}</details>`;
+        })
+        .join('');
+      graph.querySelector('.gt-lists-close').click();
+      showTimelineEvidence(lane ? `${lane} era sources` : 'Era sources', html);
+    };
     let eraReveal = 0;
     graph.addEventListener(
       'click',
@@ -121,13 +162,10 @@
       click.preventDefault();
       const { evidence } = window.ChurchDetailsHtml({
         ...event,
-        esc: window.HTMLEscape.escNullable,
+        esc,
         sourcePrefix: eventSourcePrefix(event.id),
       });
-      $('timeline-evidence-title').textContent = event.label;
-      $('timeline-evidence-body').innerHTML = evidence();
-      evidenceDialog.showModal();
-      $(href.slice(1)).focus();
+      showTimelineEvidence(event.label, evidence(), href.slice(1));
     });
     function revealEraMembers(plot, members, focus) {
       const request = ++eraReveal;
@@ -164,7 +202,6 @@
     const lineagePhrase = (edge) => {
       if (edge.type === 'merge' && edge.to_id === 'evangelical-lutheran-church-in-america') return 'Joined the ELCA';
       if (edge.id === 'uscr-elca-lcmc-2001') return 'Communion dispute';
-      return relationshipPhrase(edge);
     };
     const shortName = (node) => bodies[node.id]?.shortLabel || label(node);
     const nameOf = (id) => shortName(nodes.get(id));
@@ -254,6 +291,10 @@
       placeTimeNavigation();
       zoomControls.hidden = hideZoom;
       if (!mount3D && !failed) placeCalendarTools();
+      const key = graph.querySelector('.gt-lists-key');
+      if (key && !hideZoom && calendarOptions() && plottedEras.length) {
+        if (!key.contains(eraSources)) key.append(eraSources);
+      } else eraSources.remove();
       const spatialStatus = $('timeline-spatial-status');
       graph.hidden = failed;
       $('orientation').hidden = Boolean(mount3D) || relationships || failed;

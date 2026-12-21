@@ -515,6 +515,24 @@ async function checkNamedCalendar(browser, base, viewport, orientation) {
       await scanNamed(plot, label);
       await track(label).click();
       await level('eras');
+      if (lane === 'Lutheran' && orientation === 'vertical' && [1440, 390].includes(viewport.width)) {
+        const key = page.getByRole('button', { name: 'Key and lists' });
+        const openSources = page.getByRole('button', { name: 'Era sources', exact: true });
+        const activate = (control) => (phone ? control.tap() : control.press('Enter'));
+        await activate(key);
+        await activate(openSources);
+        const evidence = page.getByRole('dialog', { name: 'Lutheran era sources' });
+        const era = evidence.locator('p').filter({ hasText: 'Synod mergers and realignment' });
+        const link = era.getByRole('link', { name: /^Source 1:/ });
+        const href = await link.getAttribute('href');
+        await activate(link);
+        const source = evidence.locator(href);
+        assert(await source.isVisible(), 'The named era marker opens its cited evidence');
+        assert(await source.evaluate((node) => node === document.activeElement), 'Evidence receives keyboard focus');
+        await activate(evidence.getByRole('button', { name: 'Back to chart' }));
+        assert(await key.evaluate((node) => node === document.activeElement), 'Closing evidence restores chart focus');
+        await level('eras');
+      }
       const eras = await scanNamed(plot);
       assert.ok(
         Object.keys(eras.headers).every((key) => key.startsWith('era:')),
@@ -602,6 +620,17 @@ async function checkNamedCalendar(browser, base, viewport, orientation) {
       assert.equal(Math.max(click.task, panTask), 0, `${lane}: no 50 ms tasks during pan or zoom`);
       await page.locator('.gt-lane-focus-chip').click();
       await level('overview');
+    }
+    if (viewport.width === 1440 && orientation === 'vertical') {
+      await page.goto(`${base}/church-history/?presentation=relationships`);
+      await page.getByLabel('Find an entry').selectOption(elca);
+      const phrase = page
+        .locator('.gt-relationship-graph')
+        .getByText('had a full communion dispute that helped prompt the formation of', { exact: true });
+      await phrase.waitFor();
+      await page.getByRole('button', { name: 'Show calendar timeline' }).click();
+      await page.getByRole('button', { name: 'Explore relationships' }).click();
+      await phrase.waitFor();
     }
     console.log(
       `Named Church History: ${viewport.width}x${viewport.height}, ${orientation}, Lutheran/Baptist/Methodist passed`,
