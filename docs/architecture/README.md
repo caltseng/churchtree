@@ -53,9 +53,10 @@ matching source. Graphiti's **Key and lists** panel starts closed and includes
 dated relationships and entries; choosing one from the list reveals its date on
 the chart. The named calendar adds **Era sources** to that panel for the current
 tradition or, at overview, all plotted traditions. Numbered links open the cited
-evidence without changing the chart's focus or date window. Named headers draw
-notes from the same sourced relationship wording used in **Key and lists** and
-**Explore relationships**.
+evidence without changing the chart's focus or date window. The overview uses
+Graphiti's `eraNames: 'full'` to wrap full sourced names rather than abbreviate them.
+Named headers draw notes from the same sourced relationship wording used in
+**Key and lists** and **Explore relationships**.
 Opening details from the chart itself preserves the date window.
 Detail cards use compact symbols for ongoing and
 unknown end dates, with full date wording in accessible names and tooltips.
@@ -183,7 +184,7 @@ Relationship sentences use the original records and
 qualifications, and selecting one opens its endpoints and Evidence without
 moving the timeline.
 Structural `split` and `merge` links in Classic use Graphiti's
-[split and merger junctions](https://github.com/caltseng/graphiti/blob/317b848ac6e361e4bfe72b45b9eeef3cfbe812ee/docs/architecture/timeline-levels.md#split-and-merger-junctions):
+[split and merger junctions](https://github.com/caltseng/graphiti/blob/92116abcbd1349aeee9ac436b6f396e86e4983a7/docs/architecture/timeline-levels.md#split-and-merger-junctions):
 each wire names its predecessor at the source lane, a split's parent lane
 continues past the junction, and every merger predecessor joins the new body.
 Named lineage draws solid structural and dashed influence connectors. The
@@ -196,13 +197,13 @@ its recorded ancestors: same axis, zoom, cards, routes and controls, with only
 their lanes in scope. The chart toolbar's ancestry chip returns to the view the
 reader came from, and `?ancestry=<id>` restores the drill-down from a shared URL.
 Choose **Explore relationships** for named, dated relationship cards. The icon
-switch and its accessible label come from [Graphiti's presentation contract](https://github.com/caltseng/graphiti/blob/317b848ac6e361e4bfe72b45b9eeef3cfbe812ee/docs/architecture/README.md#browser-timeline).
+switch and its accessible label come from [Graphiti's presentation contract](https://github.com/caltseng/graphiti/blob/92116abcbd1349aeee9ac436b6f396e86e4983a7/docs/architecture/README.md#browser-timeline).
 Church History saves `?presentation=relationships` in the URL; switching back
 or using **Reveal on timeline** clears that parameter without changing the
 remaining query or fragment.
 Choose **Graphiti 3D** under **Filters → Timeline renderer**,
 or open `?timeline=graphiti-3d`. The 3D assets load on opt-in from the
-[pinned Graphiti revision](https://github.com/caltseng/graphiti/tree/317b848ac6e361e4bfe72b45b9eeef3cfbe812ee).
+[pinned Graphiti revision](https://github.com/caltseng/graphiti/tree/92116abcbd1349aeee9ac436b6f396e86e4983a7).
 These views use the same timeline model and details. Camera movement changes
 the view, not dates or relationships. A blocked 3D asset, unavailable WebGL2
 or a lost context displays an error. Readers can retry 3D or explicitly choose

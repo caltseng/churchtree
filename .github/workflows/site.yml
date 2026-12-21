@@ -92,7 +92,11 @@ jobs:
       - name: Build, validate, and test the published site
         run: node app/scripts/ci-budget.cjs core bash -e -c 'npm run build -- --deploy && npm run check && npm run test:core'
       - name: Graphiti charts and default timelines
-        run: npm run test:graphiti-history && npm run test:graphiti-us
+        env:
+          CALENDAR_SCREENSHOTS: .tmp/browser-check
+        run: |
+          mkdir -p "$CALENDAR_SCREENSHOTS"
+          npm run test:graphiti-history && npm run test:graphiti-us
       - name: Check content service build inputs and routing
         run: npm run test:backend-context
       - name: Emberline and compact mobile checks (separate 30-second budget)
