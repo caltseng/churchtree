@@ -379,8 +379,8 @@ async function scanNamed(plot, untilTrack = '') {
     const headers = {};
     const wires = {};
     const rails = {};
-    const eras = new Set();
-    const captions = new Set();
+    const eras = new Map();
+    const captions = new Map();
     const invalid = new Set();
     const frame = () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     for (let offset = 0; ; offset = Math.min(limit, offset + viewport[size] / 2)) {
@@ -409,8 +409,29 @@ async function scanNamed(plot, untilTrack = '') {
         )
           invalid.add(key);
       }
-      for (const { textContent } of viewport.querySelectorAll('.gt-named-band title')) eras.add(textContent);
-      captions.add([...viewport.querySelectorAll('.gt-named-era')].map((label) => label.textContent).join(' '));
+      for (const band of viewport.querySelectorAll('.gt-named-band[data-gt-era]'))
+        eras.set(band.dataset.gtEra, band.querySelector('title').textContent);
+      for (const caption of viewport.querySelectorAll('.gt-named-caption[data-gt-era]')) {
+        const lines = [...caption.querySelectorAll('.gt-named-era')];
+        if (
+          lines.length &&
+          lines.every((line) => {
+            const bounds = line.getBoundingClientRect();
+            return (
+              bounds.width > 0 &&
+              bounds.height > 0 &&
+              bounds[origin] >= Math.max(viewBox[origin], axisEnd) - 1 &&
+              bounds[end] <= viewBox[end] + 1 &&
+              bounds.left >= viewBox.left - 1 &&
+              bounds.right <= viewBox.right + 1 &&
+              bounds.top >= viewBox.top - 1 &&
+              bounds.bottom <= viewBox.bottom + 1 &&
+              getComputedStyle(line).visibility === 'visible'
+            );
+          })
+        )
+          captions.set(caption.dataset.gtEra, lines.map((line) => line.textContent).join(' '));
+      }
       for (const rail of viewport.querySelectorAll('[data-gt-lineage-bar]'))
         rails[rail.dataset.gtLineageBar] = Number(rail.getAttribute(vertical ? 'y1' : 'x1'));
       for (const wire of viewport.querySelectorAll('.gt-named-wire')) {
@@ -434,7 +455,7 @@ async function scanNamed(plot, untilTrack = '') {
       viewport[scroll] = 0;
       await frame();
     }
-    return { headers, wires, eras: [...eras], captions: [...captions], rails, invalid: [...invalid] };
+    return { headers, wires, eras: [...eras], captions: Object.fromEntries(captions), rails, invalid: [...invalid] };
   }, untilTrack);
 }
 
@@ -517,15 +538,18 @@ async function checkNamedCalendar(browser, base, viewport, orientation) {
       Object.keys(overview.headers).every((key) => key.startsWith('lane:')),
       'Fit never mounts a church track',
     );
-    const eraNames = overview.eras.map((title) => title.replace(/ \([^()]+?\)$/, ''));
-    assert.ok(eraNames.includes('Synod mergers and realignment'), 'Fit uses the sourced era names');
+    const eraNames = overview.eras.map(([id, title]) => [id, title.replace(/ \([^()]+?\)$/, '')]);
+    assert.ok(
+      eraNames.some(([, name]) => name === 'Synod mergers and realignment'),
+      'Fit uses the sourced era names',
+    );
     assert.deepEqual(
-      eraNames.filter((name) => !overview.captions.some((caption) => caption.includes(name))),
+      eraNames.filter(([id, name]) => overview.captions[id] !== name).map(([, name]) => name),
       [],
       `Fit shows complete era names outside tooltips at ${viewport.width}x${viewport.height} (${orientation})`,
     );
     assert.ok(
-      overview.captions.every((caption) => !/\u2026|\.{3}/.test(caption)),
+      Object.values(overview.captions).every((caption) => !/\u2026|\.{3}/.test(caption)),
       'Era captions have no ellipses',
     );
     assert.equal(overview.headers['lane:Anglican'].dates, '1534\u2013now');
@@ -601,7 +625,13 @@ async function checkNamedCalendar(browser, base, viewport, orientation) {
       const node = lane === 'Lutheran' ? `node:${elca}` : Object.keys(story.headers).at(-1);
       await scanNamed(plot, node);
       if (lane === 'Lutheran') {
-        assert.match(story.headers[node].note, /^Merged from .+Lutheran Church/);
+        assert.match(story.headers[node].note, /^Merged from /);
+        for (const predecessor of [
+          'American Lutheran Church',
+          'Lutheran Church in America',
+          'Association of Evangelical Lutheran Churches',
+        ])
+          assert.ok(story.headers[node].note.includes(predecessor), `ELCA merger note names ${predecessor}`);
         assert.match(
           story.headers[`node:${lcmc}`].note,
           new RegExp(
