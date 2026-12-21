@@ -232,9 +232,12 @@ async function assertNamedCalendar(host, touch) {
     .locator('.gt-label, .gt-edge-label, .gt-lane-title')
     .evaluateAll((controls) => {
       const bounds = controls.map((el) => el.getBoundingClientRect());
+      // Compact junction names truncate by design; their title (the full name, which may differ from a
+      // short label) and Key keep the full name.
       const clipped = controls
         .filter((el) => el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1)
-        .map((el) => el.textContent.trim());
+        .filter((el) => !el.classList.contains('gt-junction-compact') || !el.title.trim())
+        .map((el) => `${el.textContent.trim()} [${el.className}${el.title ? `; title=${el.title}` : ''}]`);
       const overlaps = controls.flatMap((el, i) => {
         const a = bounds[i];
         return bounds.slice(i + 1).flatMap((b, j) => {
