@@ -17,6 +17,17 @@
     journeys: false,
     networkTime: false,
   });
+  const namedLineage = Object.freeze({
+    defaultOrientation: 'vertical',
+    reveal: 'eras-first',
+    minRowHeight: 62,
+    minColumnWidth: 148,
+    rowHeaderWidth: 260,
+    columnHeaderWidth: 156,
+    showLineageNote: true,
+    landmarks: true,
+    eraNames: 'shorten',
+  });
   // Graphiti annotation lane matching no tradition lane: shown unfocused, hidden under any lane focus.
   const CROSS_TRADITION_LANE = 'church-history:cross-tradition';
   window.createChurchTimeline = ({
@@ -50,7 +61,10 @@
     const { searchParams } = new URL(location.href);
     let presentation = searchParams.get('presentation') === 'relationships' ? 'relationships' : 'calendar';
     const spatialMode = 'graphiti-3d';
+    const classicMode = 'graphiti-classic';
     const initialMode = searchParams.get('timeline');
+    let flatMode = searchParams.get('calendar') === 'classic' ? classicMode : '';
+    const calendarOptions = () => (flatMode === classicMode ? null : namedLineage);
     const timelineStatus = $('timeline-status');
     const rendererSelect = $('timeline-renderer');
     const rollback2D = $('timeline-rollback-2d');
@@ -75,12 +89,24 @@
     const schismMarkers = new Set([catholicId, 'eastern-orthodox-tradition']);
     const timelineLabel = (n) => (schismMarkers.has(n.id) ? `${n.name} (${n.start_year} schism)` : n.name);
     const { bodies, relationships, periods, events = [], eras } = d.presentation;
+    let plottedEras = [];
     const titleForMembers = (ids) => window.churchClusterEra(eras, ids)?.title;
     const eventSourcePrefix = (id) => `timeline-source-${id}`;
     const eventSources = new Map(
       events.flatMap((event) => event.sources.map((_, i) => [`#${eventSourcePrefix(event.id)}-${i + 1}`, event])),
     );
     const evidenceDialog = $('timeline-evidence');
+    let eraReveal = 0;
+    graph.addEventListener(
+      'click',
+      (click) => {
+        const eraTrack = click.target.closest('.gt-named-header[data-gt-track^="era:"]');
+        if (!eraTrack) return;
+        const era = plottedEras[Number(eraTrack.dataset.gtTrack.slice(4))];
+        if (era) revealEraMembers(eraTrack.closest('.gt-viewport'), era.members, click.detail === 0);
+      },
+      { capture: true },
+    );
     graph.addEventListener('click', (click) => {
       if (click.detail === 0 && click.target.closest('.gt-playback-toggle[aria-pressed="true"]')) {
         const pause = graph.querySelector('.gt-playback:not([hidden]) .gt-playback-pause');
@@ -103,7 +129,43 @@
       evidenceDialog.showModal();
       $(href.slice(1)).focus();
     });
+    function revealEraMembers(plot, members, focus) {
+      const request = ++eraReveal;
+      const inScope = new Set(scopeNodes().map(({ id }) => id));
+      const target = members.find((id) => inScope.has(id));
+      if (!target) return;
+      const vertical = plot.dataset.orientation === 'vertical';
+      const axis = vertical ? 'scrollLeft' : 'scrollTop';
+      const size = vertical ? 'clientWidth' : 'clientHeight';
+      const far = vertical ? 'scrollWidth' : 'scrollHeight';
+      const gutter = parseFloat(getComputedStyle(plot)[vertical ? 'scrollPaddingLeft' : 'scrollPaddingTop']);
+      const schedule = () => requestAnimationFrame(() => requestAnimationFrame(reveal));
+      let reset = false;
+      function reveal() {
+        if (request !== eraReveal || !plot.isConnected || plot.dataset.gtReveal !== 'churches') return;
+        const control = plot.querySelector(`[data-gt-lineage-node="${CSS.escape(target)}"]`);
+        if (control) {
+          const position = vertical ? control.offsetLeft : control.offsetTop;
+          plot[axis] = position - (gutter || 0);
+          if (focus && document.activeElement === plot) control.focus({ preventScroll: true });
+        } else if (plot[axis] < plot[far] - plot[size] - 1) {
+          // Graphiti mounts names near the viewport, so advance across the virtualized tracks.
+          plot[axis] += plot[size] * 0.75;
+          schedule();
+        } else if (!reset && plot[axis]) {
+          reset = true;
+          plot[axis] = 0;
+          schedule();
+        }
+      }
+      schedule();
+    }
     const relationshipPhrase = (edge) => relationships[edge.id]?.phrase;
+    const lineagePhrase = (edge) => {
+      if (edge.type === 'merge' && edge.to_id === 'evangelical-lutheran-church-in-america') return 'Joined the ELCA';
+      if (edge.id === 'uscr-elca-lcmc-2001') return 'Communion dispute';
+      return relationshipPhrase(edge);
+    };
     const shortName = (node) => bodies[node.id]?.shortLabel || label(node);
     const nameOf = (id) => shortName(nodes.get(id));
     const namesOf = (ids) => new Intl.ListFormat('en').format([...new Set(ids)].map(nameOf));
@@ -174,8 +236,12 @@
     let renderer;
     function rendererURL(mode) {
       const url = new URL(location.href);
-      if (mode) url.searchParams.set('timeline', mode);
-      else url.searchParams.delete('timeline');
+      if (mode === spatialMode) url.searchParams.set('timeline', spatialMode);
+      else {
+        url.searchParams.delete('timeline');
+        if (mode === classicMode) url.searchParams.set('calendar', 'classic');
+        else url.searchParams.delete('calendar');
+      }
       return url.href;
     }
     function syncTimelineMode() {
@@ -192,11 +258,11 @@
       graph.hidden = failed;
       $('orientation').hidden = Boolean(mount3D) || relationships || failed;
       rendererSelect.disabled = !renderer;
-      rendererSelect.value = loading3D || mount3D || spatialError ? spatialMode : '';
+      rendererSelect.value = loading3D || mount3D || spatialError ? spatialMode : flatMode;
       spatialStatus.hidden = !spatialNote;
       const note = $('timeline-spatial-note');
       if (note.textContent !== (spatialNote || '')) note.textContent = spatialNote || '';
-      rollback2D.href = rendererURL('');
+      rollback2D.href = rendererURL(flatMode);
       timeNavigation.hidden = !timelineControl || relationships || failed;
       $('period').hidden = !timelineControl || relationships || failed;
       $('mobile-range-toggle').hidden = !timelineControl || relationships || failed;
@@ -219,7 +285,9 @@
           ? 'Drag to orbit. Pinch or scroll to zoom.'
           : relationships
             ? 'Choose a church or movement to see its recorded relationships.'
-            : 'Drag to pan. Pinch or use +/− to zoom.';
+            : calendarOptions()
+              ? 'Choose a tradition, then an era. For cited events and playback, choose Classic calendar in Filters.'
+              : 'Drag to pan. Pinch or use +/− to zoom.';
     }
     function spatialUnavailable(error) {
       const hadFocus = graph.contains(document.activeElement);
@@ -237,10 +305,12 @@
       $('timeline-spatial-error').replaceChildren();
       if (updateURL) history.replaceState(history.state, '', rendererURL(mode));
       if (mode !== spatialMode) {
+        if (mode !== flatMode) restoreGraphTools();
+        flatMode = mode;
         mount3D = spatialNote = null;
         loading3D = false;
         graph.hidden = false;
-        timelineControl?.setSpatial?.(null);
+        timelineControl?.setSpatial?.(null, calendarOptions());
         syncTimelineMode();
         return;
       }
@@ -265,7 +335,7 @@
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !renderer) return;
       event.preventDefault();
       const hadFocus = rollback2D === document.activeElement;
-      chooseRenderer('');
+      chooseRenderer(flatMode);
       if (hadFocus) $('mobile-settings-toggle').focus({ preventScroll: true });
     };
     const nodePlacement = (record) => {
@@ -319,6 +389,7 @@
         // Graphiti measures synchronously on mount; size the host before that first paint.
         graph.classList.add('graphiti-host');
         const scopedIDs = new Set(scoped.map(({ id }) => id));
+        plottedEras = eras.filter(({ members }) => members.some((id) => scopedIDs.has(id)));
         const laneOfId = (id) => nodes.get(id)?.tradition_family || 'Other';
         // Cross-tradition and unlinked events belong to no single lane, so any lane focus hides them.
         const eventLane = (nodeIds) => {
@@ -329,7 +400,8 @@
           ...options,
           name: 'Church History timeline',
           inspector: false,
-          orientation: layout === 'horizontal' ? 'horizontal' : 'vertical',
+          orientation: layout === 'horizontal' ? 'horizontal' : namedLineage.defaultOrientation,
+          namedLineage: calendarOptions(),
           lanes: window.ChurchTimelineModel.orderTimelineFamilies(families).map((f) => ({ id: f, title: f })),
           laneOf: (n) => n.tradition_family || 'Other',
           placementOf: nodePlacement,
@@ -345,6 +417,13 @@
             shortLabel: (node) => (schismMarkers.has(node.id) ? timelineLabel(node) : shortName(node)),
             role: (node) => bodies[node.id]?.role,
             relationshipPhrase,
+            lineagePhrase,
+            eras: plottedEras.map(({ lane, title, start, end }) => ({
+              lane,
+              title,
+              start: renderer.yearDate(start),
+              end: renderer.yearDate(end),
+            })),
             milestones: Object.keys(bodies).filter((id) => bodies[id].milestone && scopedIDs.has(id)),
             // Preserve the pinned renderer's editorial stacks without overriding cross-era names.
             curatedGroups: window.CHURCHTREE_GROUPS.map(({ members }) => ({

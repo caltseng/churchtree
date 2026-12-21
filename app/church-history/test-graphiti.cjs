@@ -72,7 +72,7 @@ async function assertEventCitation(page, control, { id, sources, citations }) {
 async function testNarrowEventCitations({ browser, base }) {
   const page = await browser.newPage({ viewport: { width: 320, height: 640 }, isMobile: true, hasTouch: true });
   try {
-    await page.goto(`${base}/church-history/`);
+    await page.goto(`${base}/church-history/?calendar=classic`);
     await assertNarrowEventCitations(page);
     console.log('Church History at 320px: inline citations and complete evidence for all 37 events passed');
   } finally {
@@ -737,6 +737,7 @@ async function assertRendererSwitching(desktop, { url, relationshipsURL, request
   await desktop.getByRole('button', { name: 'Close key and lists' }).click();
   assert.deepEqual(await desktop.locator('#timeline-renderer option').allTextContents(), [
     'Graphiti 2D',
+    'Classic calendar',
     'Graphiti 3D',
   ]);
   await showRelationships(desktop);
@@ -822,7 +823,7 @@ async function assertDefaultCalendars(browser, base) {
         const legacy = /\/shared\/(horizontal-)?timeline\.js$/.test(request.url());
         if (legacy || /d3js\.org/.test(request.url())) fallbackRequests.push(request.url());
       });
-      await page.goto(`${base}/${route}/${route === 'church-history' ? '' : '?view=timeline'}`);
+      await page.goto(`${base}/${route}/${route === 'church-history' ? '?calendar=classic' : '?view=timeline'}`);
       const host = page.locator('#graph .graphiti-timeline, #timeline .graphiti-timeline').first();
       await host.waitFor();
       await host.locator('.gt-axis .gt-date').first().waitFor();
@@ -1114,7 +1115,7 @@ async function assertFocusDismissal(browser, url) {
 }
 
 async function testGraphiti({ browser, base }) {
-  const url = `${base}/church-history/?example=keep#graph`;
+  const url = `${base}/church-history/?example=keep&calendar=classic#graph`;
   const url3D = url.replace('#graph', '&timeline=graphiti-3d#graph');
   const relationshipsURL = url.replace('#graph', '&presentation=relationships#graph');
   await assertResponsiveLayout(browser, url);

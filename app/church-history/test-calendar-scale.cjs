@@ -62,7 +62,8 @@ async function zoom(page, type) {
               resolve(window.zoomPaint - event.timeStamp);
             });
           });
-          observer.observe(document.querySelector('.gt-axis'), { childList: true });
+          const axis = document.querySelector('.gt-named-ticks:not([hidden])') || document.querySelector('.gt-axis');
+          observer.observe(axis, { childList: true });
         },
         { once: true, capture: true },
       );
@@ -314,7 +315,7 @@ async function check(browser, base, viewport, mobile) {
           ...tasks.filter((t) => t.startTime < end && t.startTime + t.duration > start).map((t) => t.duration),
         );
     });
-    await page.goto(`${base}/church-history/`);
+    await page.goto(`${base}/church-history/?calendar=classic`);
     await page.locator('.gt-axis .gt-date').first().waitFor();
     await frame(page);
     const rendered = await page.evaluate(() => performance.now());
@@ -353,15 +354,258 @@ async function check(browser, base, viewport, mobile) {
       0,
       'pan and zoom must not produce long tasks',
     );
-    await page.goto(`${base}/church-history/`);
+    await page.goto(`${base}/church-history/?calendar=classic`);
     await page.locator('.gt-axis .gt-date').first().waitFor();
     await frame(page);
     await checkSelection(page, mobile, viewport);
     if ([1440, 1227, 390].includes(viewport.width)) {
-      await page.goto(`${base}/church-history/`);
+      await page.goto(`${base}/church-history/?calendar=classic`);
       await page.locator('.gt-axis .gt-date').first().waitFor();
       await checkContinuousPan(page, touch);
     }
+  } finally {
+    await page.close();
+  }
+}
+
+async function scanNamed(plot, untilTrack = '') {
+  return plot.evaluate(async (viewport, untilTrack) => {
+    const vertical = viewport.dataset.orientation === 'vertical';
+    const scroll = vertical ? 'scrollLeft' : 'scrollTop';
+    const size = vertical ? 'clientWidth' : 'clientHeight';
+    const limit = (vertical ? viewport.scrollWidth : viewport.scrollHeight) - viewport[size];
+    const origin = vertical ? 'left' : 'top';
+    const end = vertical ? 'right' : 'bottom';
+    const headers = {};
+    const wires = {};
+    const rails = {};
+    const eras = new Set();
+    const invalid = new Set();
+    const frame = () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    for (let offset = 0; ; offset = Math.min(limit, offset + viewport[size] / 2)) {
+      viewport[scroll] = offset;
+      await frame();
+      const viewBox = viewport.getBoundingClientRect();
+      const axisEnd = viewport.closest('.gt-frame').querySelector('.gt-axis').getBoundingClientRect()[end];
+      const buttons = [...viewport.querySelectorAll('button.gt-named-header')];
+      const measured = buttons
+        .map((button) => ({ button, box: button.getBoundingClientRect() }))
+        .sort((a, b) => a.box[origin] - b.box[origin]);
+      for (const [index, { button, box }] of measured.entries()) {
+        const name = button.querySelector('strong');
+        const key = button.dataset.gtTrack;
+        const nameBox = name.getBoundingClientRect();
+        headers[key] = {
+          name: name.textContent,
+          dates: button.dataset.gtDates,
+          note: button.querySelector('.gt-named-note')?.textContent,
+        };
+        if (
+          name.scrollWidth > name.clientWidth + 1 ||
+          nameBox.top < box.top - 1 ||
+          nameBox.bottom > box.bottom + 1 ||
+          (index && box[origin] < measured[index - 1].box[end] - 1)
+        )
+          invalid.add(key);
+      }
+      for (const { textContent } of viewport.querySelectorAll('.gt-named-band title')) eras.add(textContent);
+      for (const rail of viewport.querySelectorAll('[data-gt-lineage-bar]'))
+        rails[rail.dataset.gtLineageBar] = Number(rail.getAttribute(vertical ? 'y1' : 'x1'));
+      for (const wire of viewport.querySelectorAll('.gt-named-wire')) {
+        const from = wire.getPointAtLength(0);
+        const to = wire.getPointAtLength(wire.getTotalLength());
+        wires[wire.dataset.gtLineageEdge] = {
+          date: Number(wire.dataset.gtLineageDate),
+          tentative: wire.classList.contains('gt-named-influence'),
+          from: vertical ? from.x : from.y,
+          to: vertical ? to.x : to.y,
+          at: vertical ? to.y : to.x,
+        };
+      }
+      const found = measured.some(
+        ({ button, box }) =>
+          button.dataset.gtTrack === untilTrack && box[origin] >= axisEnd - 2 && box[end] <= viewBox[end] + 1,
+      );
+      if (found || offset >= limit) break;
+    }
+    if (!untilTrack) {
+      viewport[scroll] = 0;
+      await frame();
+    }
+    return { headers, wires, eras: [...eras], rails, invalid: [...invalid] };
+  }, untilTrack);
+}
+
+async function dragNamed(page, plot, orientation, touch) {
+  const before = await domain(page);
+  const { x, y, width, height } = await plot.boundingBox();
+  const vertical = orientation === 'vertical';
+  const startX = x + width * (vertical ? 0.5 : 0.8);
+  const startY = y + height * (vertical ? 0.76 : 0.5);
+  const [dx, dy] = vertical ? [0, -height * 0.14] : [-width * 0.14, 0];
+  const send = (type, fraction) =>
+    touch.send('Input.dispatchTouchEvent', {
+      type,
+      touchPoints: type === 'touchEnd' ? [] : [{ x: startX + dx * fraction, y: startY + dy * fraction }],
+    });
+  if (!touch) await page.mouse.move(startX, startY);
+  const start = await page.evaluate(() => performance.now());
+  if (touch) await send('touchStart', 0);
+  else await page.mouse.down();
+  for (let i = 1; i <= 10; i++) {
+    if (touch) await send('touchMove', i / 10);
+    else await page.mouse.move(startX + (dx * i) / 10, startY + (dy * i) / 10);
+    await frame(page);
+  }
+  if (touch) await send('touchEnd');
+  else await page.mouse.up();
+  await frame(page);
+  assert.notEqual((await domain(page))[0], before[0], 'Dragging the named plot pans time');
+  return page.evaluate((start) => window.longestTask(start, performance.now()), start);
+}
+
+async function checkNamedCalendar(browser, base, viewport, orientation) {
+  const phone = Math.min(viewport.width, viewport.height) < 500;
+  const page = await browser.newPage({
+    viewport,
+    hasTouch: phone,
+    isMobile: phone,
+    deviceScaleFactor: viewport.width === 1227 ? 1.5 : 1,
+  });
+  const plot = page.locator('.gt-viewport[data-gt-named-lineage]');
+  const track = (key) => plot.locator(`[data-gt-track="${key}"]`);
+  const level = (value) => page.locator(`.gt-viewport[data-gt-reveal="${value}"]`).waitFor();
+  const touch = phone ? await page.context().newCDPSession(page) : null;
+  const elca = 'evangelical-lutheran-church-in-america';
+  const lcmc = 'lutheran-congregations-in-mission-for-christ';
+  try {
+    await page.addInitScript(() => {
+      const tasks = [];
+      new PerformanceObserver((list) => tasks.push(...list.getEntries())).observe({ type: 'longtask' });
+      window.longestTask = (start, end) =>
+        Math.max(
+          0,
+          ...tasks.filter((t) => t.startTime < end && t.startTime + t.duration > start).map((t) => t.duration),
+        );
+    });
+    await page.goto(`${base}/church-history/`);
+    await level('overview');
+    await frame(page);
+    assert.ok(
+      await page.evaluate(() => window.longestTask(0, performance.now()) <= 300),
+      'named startup exceeds 300 ms',
+    );
+    if (orientation === 'horizontal') {
+      await page.locator('#orientation-horizontal').evaluate((button) => button.click());
+      await page.locator('.gt-viewport[data-orientation="horizontal"][data-gt-named-lineage]').waitFor();
+    }
+    assert.equal(await plot.getAttribute('data-orientation'), orientation);
+    assert.equal(await page.locator('.gt-axis[data-gt-named-axis]').count(), 1);
+    assert(await page.locator('.gt-playback-toggle').isHidden(), 'Playback belongs to Classic calendar');
+    const overview = await scanNamed(plot);
+    assert.equal(Object.keys(overview.headers).length, 16, 'Fit shows all 16 traditions');
+    assert.ok(
+      Object.keys(overview.headers).every((key) => key.startsWith('lane:')),
+      'Fit never mounts a church track',
+    );
+    assert.ok(overview.eras.includes('Synod mergers and realignment'), 'Fit exposes sourced era names');
+    assert.deepEqual(overview.invalid, [], 'Fit lane names remain readable');
+    for (const lane of ['Lutheran', 'Baptist', 'Methodist']) {
+      const label = `lane:${lane}`;
+      await scanNamed(plot, label);
+      await track(label).click();
+      await level('eras');
+      const eras = await scanNamed(plot);
+      assert.ok(
+        Object.keys(eras.headers).every((key) => key.startsWith('era:')),
+        `${lane} opens eras before churches`,
+      );
+      const [era] = Object.entries(eras.headers).at(-1);
+      await scanNamed(plot, era);
+      await track(era).click();
+      await level('churches');
+      if (lane === 'Lutheran') {
+        await page.waitForFunction(() => {
+          const name = document.querySelector('[data-gt-lineage-node="american-lutheran-church"]');
+          const plot = name?.closest('.gt-viewport');
+          if (!plot) return false;
+          const box = plot.getBoundingClientRect();
+          const rect = name.getBoundingClientRect();
+          const axis = plot.closest('.gt-frame').querySelector('.gt-axis').getBoundingClientRect();
+          return plot.dataset.orientation === 'vertical'
+            ? rect.left >= axis.right - 2 && rect.right <= box.right + 1
+            : rect.top >= axis.bottom - 2 && rect.bottom <= box.bottom + 1;
+        });
+      }
+      const story = await scanNamed(plot);
+      assert.ok(Object.keys(story.headers).length > 1);
+      assert.ok(Object.keys(story.headers).every((key) => key.startsWith('node:')));
+      assert.ok(
+        Object.values(story.headers).every(({ dates }) => dates),
+        `${lane}: churches have date labels`,
+      );
+      assert.deepEqual(story.invalid, [], `${lane}: no truncated or overlapping church names`);
+      const { axes, outer } = await chartGeometry(page);
+      assert(
+        axes.length <= 1 &&
+          axes.every(([name, axis]) => name === 'gt-viewport' && axis === (orientation === 'vertical' ? 'X' : 'Y')),
+        `${lane}: only the cross-axis plot scrolls`,
+      );
+      assert.deepEqual(outer, [0, 0, 0, 0], `${lane}: wrapper and document stay fixed`);
+
+      const node = lane === 'Lutheran' ? `node:${elca}` : Object.keys(story.headers).at(-1);
+      await scanNamed(plot, node);
+      if (lane === 'Lutheran') {
+        assert.equal(story.headers[node].note, 'Merger of 3 churches');
+        assert.equal(story.headers[`node:${lcmc}`].note, 'Communion dispute');
+        assert.match(story.headers[node].dates, /^1988/);
+        const merges = ['alc-to-elca-1987', 'lca-to-elca-1987', 'aelc-to-elca-1987'].map((id) => story.wires[id]);
+        const day = (year) => Date.UTC(year, 0, 1) / 86400000;
+        assert.equal(new Set(merges.map((wire) => wire.from)).size, 3, 'Three distinct predecessors');
+        assert.equal(new Set(merges.map((wire) => wire.to)).size, 1, 'All three precede the same ELCA track');
+        for (const wire of merges) {
+          assert.equal(wire.date, day(1988));
+          assert.equal(wire.tentative, false);
+          assert.ok(Math.abs(wire.at - story.rails[elca]) < 0.5, 'Merger meets the ELCA start at its true position');
+        }
+        const departure = story.wires['uscr-elca-lcmc-2001'];
+        assert.equal(departure.date, day(2001));
+        assert.equal(departure.from, merges[0].to, 'The 2001 relationship leaves the ELCA track');
+        assert(departure.tentative, 'The 2001 sources describe influence, not a structural split');
+        assert.ok(Math.abs(departure.at - story.rails[lcmc]) < 0.5, 'Departure meets LCMC at its recorded start');
+      }
+      await track(node).hover();
+      assert(await track(node).evaluate((button) => button.matches('.gt-named-active:not(.gt-named-dim)')));
+      if (lane === 'Lutheran') {
+        assert.ok(
+          await plot.locator('.gt-named-wire[data-gt-lineage-edge="uscr-elca-lcmc-2001"]:not(.gt-named-dim)').count(),
+          'ELCA hover highlights its outgoing lineage',
+        );
+        if (!phone)
+          assert.ok(await plot.locator('.gt-named-header.gt-named-dim').count(), 'Unrelated tracks are dimmed');
+      }
+      if (phone) await track(node).tap();
+      else await track(node).click();
+      await page.locator('#details').getByRole('heading', { name: story.headers[node].name, exact: true }).waitFor();
+      await page.locator('#details #ancestry').waitFor();
+      assert.equal(
+        await page.locator('.gt-preview:visible').count(),
+        0,
+        'Selection uses host details, not a plot popover',
+      );
+      if (phone) await page.getByRole('button', { name: 'Back to graph' }).click();
+      else await page.getByRole('button', { name: 'Close details', exact: true }).click();
+      await frame(page);
+      const click = await zoom(page, 'click');
+      const panTask = await dragNamed(page, plot, orientation, touch);
+      assert.ok(click.elapsed <= 100, `${lane}: zoom input to frame was ${click.elapsed} ms`);
+      assert.equal(Math.max(click.task, panTask), 0, `${lane}: no 50 ms tasks during pan or zoom`);
+      await page.locator('.gt-lane-focus-chip').click();
+      await level('overview');
+    }
+    console.log(
+      `Named Church History: ${viewport.width}x${viewport.height}, ${orientation}, Lutheran/Baptist/Methodist passed`,
+    );
   } finally {
     await page.close();
   }
@@ -431,7 +675,7 @@ async function checkLaneShare(browser, base, viewport) {
     reducedMotion: 'reduce',
   });
   try {
-    await page.goto(`${base}/church-history/`);
+    await page.goto(`${base}/church-history/?calendar=classic`);
     const baptist = page.getByRole('button', { name: 'Show only Baptist', exact: true });
     const chip = page.getByRole('button', { name: 'Showing Baptist only. Show all lanes', exact: true });
     await baptist.waitFor();
@@ -474,11 +718,11 @@ async function checkLaneShare(browser, base, viewport) {
     await chip.waitFor({ state: 'hidden' });
     await lanes.nth(1).waitFor();
     assert.equal(new URL(page.url()).searchParams.has('lane'), false);
-    await page.goto(`${base}/church-history/?lane=not-a-lane`);
+    await page.goto(`${base}/church-history/?calendar=classic&lane=not-a-lane`);
     await baptist.waitFor();
     assert.equal(new URL(page.url()).searchParams.has('lane'), false);
     // Horizontal labels context eras, so check lane scoping there as well.
-    await page.goto(`${base}/church-history/?lane=Baptist`);
+    await page.goto(`${base}/church-history/?calendar=classic&lane=Baptist`);
     await chip.waitFor();
     await page.evaluate(() => document.getElementById('orientation-horizontal').click());
     await page.locator('#orientation-horizontal[aria-pressed="true"]').waitFor({ state: 'attached' });
@@ -681,6 +925,14 @@ async function checkContinuousPan(page, touch) {
 
 const launch = { ignoreDefaultArgs: ['--hide-scrollbars'] };
 async function run({ browser, base }) {
+  for (const [width, height] of [
+    [1440, 900],
+    [1227, 870],
+    [390, 844],
+    [844, 390],
+  ])
+    for (const orientation of ['horizontal', 'vertical'])
+      await checkNamedCalendar(browser, base, { width, height }, orientation);
   for (const [width, height] of [
     [1440, 900],
     [1227, 870],

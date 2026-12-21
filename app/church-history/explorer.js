@@ -411,7 +411,7 @@
     if (!event.target.closest('.gt-viewport')) return;
     if (
       event.target.closest(
-        'button, a, input, select, textarea, summary, label, [data-gt-action], [data-gt-mark], .gt-preview',
+        'button, a, input, select, textarea, summary, label, [data-gt-action], [data-gt-mark], .gt-preview, .gt-named-track',
       )
     )
       return;

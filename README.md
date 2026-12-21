@@ -81,17 +81,18 @@ the transitions that finish. The suite also runs in `npm test` and the deploymen
 
 *Zoom in and select Nigeria from All places to read its briefing.*
 
-### [Church History](https://main-branch.com/church-history/): timeline playback
+### [Church History](https://main-branch.com/church-history/): named lineages
 
 ![Play history advances a date marker down the vertical timeline and reveals branches as it passes.](docs/readme-demos/church-history-playback.gif)
 
-*Play the calendar at 4× speed to see when branches appear.*
+*Choose **Classic calendar** in Filters to play history or browse its cited events.*
 
-The history explorer opens on the vertical timeline with all branches; toggle
-Vertical / Horizontal. **Trace ancestry** in a profile narrows the same timeline
+The history explorer opens on the vertical timeline with traditions and their
+named eras. Select a tradition, then an era, or zoom in to see individual
+churches with their names and dates fixed beside the chart. Switch between
+Vertical and Horizontal in Filters. **Trace ancestry** in a profile narrows the same timeline
 to that body and its recorded ancestors (`?ancestry=<id>`); its toolbar chip
-returns to the previous view. Nearby
-entries form named groups; splits and mergers use distinct lanes. Profiles open
+returns to the previous view. Dated lines connect predecessors and successors. Profiles open
 in a mobile reading sheet or a resizable desktop panel. The Catholic Church's
 1054 timeline marker is not a claim that its history began then.
 
