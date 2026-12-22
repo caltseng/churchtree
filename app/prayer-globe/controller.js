@@ -10,7 +10,7 @@
 
   async function loadData() {
     retry.disabled = true;
-    loadStatus.textContent = 'Loading globe and briefings…';
+    loadStatus.textContent = 'Loading places and briefings…';
     let data, rendered;
     try {
       const response = await window.ContentClient.fetchContent('prayer-globe', 'Unable to load globe data.', {
@@ -41,6 +41,8 @@
   function start(data, rendered) {
     const body = document.body;
     const stage = document.getElementById('globe');
+    const loading = document.getElementById('globe-loading');
+    const controls = stage.querySelector('.globe-controls');
     const toolbar = document.getElementById('globe-toolbar');
     const directory = document.getElementById('directory');
     const closeButton = document.getElementById('close-briefing');
@@ -235,6 +237,7 @@
       try {
         const { createGraphitiGlobe } = await import(controlModuleURL);
         view = createGraphitiGlobe(document.getElementById('globe-mount'), options);
+        loading.hidden = true;
       } catch (error) {
         console.error('Unable to load the interactive globe:', error);
         document.getElementById('globe-renderer-error').textContent =
@@ -244,6 +247,7 @@
         loadStatus.textContent = '';
       }
       stage.hidden = false;
+      controls.hidden = false;
       body.classList.add('has-globe');
       spinButton.addEventListener('click', () => view.setSpinning(!view.isSpinning()));
       document.getElementById('zoom-in').addEventListener('click', () => view.zoomBy(1.5));

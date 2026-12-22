@@ -27,6 +27,24 @@ body {
 :root[data-theme="slate"] body { --globe-ocean: #d6e3f0; --globe-land: #e8ebef; --globe-covered: #9fbfdc; --globe-selected: #284f7a; --globe-border: #fcfdff; }
 :root[data-theme="ink"] body { --globe-ocean: #132131; --globe-land: #3a4a5c; --globe-covered: #5f8db8; --globe-selected: #a4c8ed; --globe-border: #202d3d; --globe-graticule: #e8edf41f; --globe-city: #f4ba78; }
 .globe-stage { position: relative; min-height: 0; border: 1px solid var(--ct-border); border-radius: 12px; background: var(--ct-surface); overflow: hidden; }
+.globe-loading { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; background: var(--ct-surface); }
+.globe-loading-sphere {
+  position: relative; width: min(100%, 78dvh, 92vw); height: min(100%, 78dvh, 92vw);
+  overflow: hidden; border: 1px solid var(--globe-graticule); border-radius: 50%;
+  background: radial-gradient(circle at 30% 26%, color-mix(in srgb, var(--globe-ocean) 70%, white), var(--globe-ocean) 57%, color-mix(in srgb, var(--globe-ocean) 78%, var(--ct-text)));
+  box-shadow: inset -1.5rem -1rem 3rem color-mix(in srgb, var(--ct-text) 18%, transparent), 0 1rem 2rem var(--ct-shadow);
+}
+.globe-loading-sphere::before {
+  content: ""; position: absolute; inset: 19% 22% 20% 23%; opacity: .8; background: var(--globe-land);
+  clip-path: polygon(20% 5%, 53% 0, 68% 12%, 61% 25%, 78% 32%, 73% 44%, 90% 51%, 79% 63%, 70% 83%, 51% 77%, 43% 100%, 29% 88%, 25% 69%, 10% 62%, 0 46%, 10% 30%, 4% 18%);
+}
+.globe-loading-sphere::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background:
+    linear-gradient(90deg, transparent 49.7%, var(--globe-graticule) 50%, transparent 50.3%),
+    radial-gradient(ellipse 95% 35% at 50% 50%, transparent 96%, var(--globe-graticule) 98%, transparent 100%),
+    radial-gradient(ellipse 95% 72% at 50% 50%, transparent 96%, var(--globe-graticule) 98%, transparent 100%);
+}
 .globe-viewport { height: 100%; }
 .globe-viewport .graphiti-globe { height: 100%; }
 .globe-viewport .graphiti-globe > :not(canvas) { display: none; }

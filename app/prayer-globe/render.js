@@ -386,7 +386,7 @@ ${section(
 <link rel="stylesheet" href="globe.css">
 <script defer src="../shared/page-info.js"></script>
 <script defer src="../shared/backend-config.js"></script><script defer src="../shared/content-client.js"></script><script defer src="../shared/html-escape.js"></script><script defer src="../shared/search-normalize.js"></script><script defer src="model.js"></script><script defer src="render.js"></script><script defer src="controller.js" data-src="${esc(controlModule)}"></script>
-</head><body data-mode="prayer">${shell.header({
+</head><body class="globe-enhanced has-globe" data-mode="prayer">${shell.header({
       pageName: 'Prayer globe',
       pageNameHtml: '<span class="prayer-only">Prayer globe</span><span class="overview-only">World globe</span>',
       skipTarget: 'main',
@@ -399,16 +399,17 @@ ${section(
 <div class="toolbar-end">${shell.infoLink('#about', { modal: true })}</div>`,
     })}
 <main id="main" tabindex="-1">
-<p id="globe-load-status" role="status"></p>
+<p id="globe-load-status" class="visually-hidden" role="status"></p>
 <p id="globe-renderer-error" role="alert"></p>
 <button type="button" id="globe-retry" hidden>Retry</button>
 <noscript><p>JavaScript is required to load the globe, its place list, and briefings.</p></noscript>
 <p id="globe-status" class="visually-hidden" role="status"></p>
 <div class="globe-layout">
-<section class="globe-stage" id="globe" aria-label="Interactive globe" hidden>
+<section class="globe-stage" id="globe" aria-label="Interactive globe">
+<div class="globe-loading" id="globe-loading" aria-hidden="true"><div class="globe-loading-sphere"></div></div>
 <div class="globe-viewport" id="globe-mount" data-canvas-id="globe-canvas" data-canvas-label="Interactive globe. Drag or use arrow keys to rotate, plus and minus to zoom, Enter to open the place at the centre. Use search or the place list for every briefing."></div>
 <div class="globe-tooltip" id="globe-tooltip" hidden></div>
-<div class="globe-controls" role="group" aria-label="Globe controls">
+<div class="globe-controls" role="group" aria-label="Globe controls" hidden>
 <button type="button" id="spin-toggle" class="icon-button" aria-pressed="false" aria-label="Automatic rotation" title="Automatic rotation">${ICONS.play}</button>
 <button type="button" id="zoom-in" class="icon-button" aria-label="Zoom in" title="Zoom in">${ICONS.plus}</button>
 <button type="button" id="zoom-out" class="icon-button" aria-label="Zoom out" title="Zoom out">${ICONS.minus}</button>
