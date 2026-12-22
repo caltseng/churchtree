@@ -420,7 +420,8 @@ ${section(
 </section>
 <div class="briefing-panel" id="briefing">
 <nav id="directory" class="directory" aria-labelledby="directory-title" hidden><h2 id="directory-title">All places</h2><p id="search-status" class="search-status" role="status"></p><ol class="place-list" id="place-list"></ol></nav>
-<button type="button" class="close-briefing icon-button" id="close-briefing" aria-label="Close briefing and show all places" title="All places" hidden>${ICONS.close}</button>
+<div class="briefing-sheet-header" id="briefing-sheet-header" hidden><button type="button" class="briefing-sheet-toggle" id="briefing-sheet-toggle" aria-expanded="true" aria-controls="profiles">More globe</button>
+<button type="button" class="close-briefing icon-button" id="close-briefing" aria-label="Close briefing and show all places" title="All places" hidden>${ICONS.close}</button></div>
 <div id="profiles" class="profiles"></div>
 </div>
 </div>

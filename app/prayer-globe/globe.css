@@ -77,7 +77,12 @@ body {
 .globe-enhanced .briefing-panel { overflow-y: auto; overscroll-behavior: contain; border: 1px solid var(--ct-border); border-radius: 12px; background: var(--ct-surface); padding: 0 1rem 1rem; }
 .globe-enhanced .profile { display: none; }
 .globe-enhanced .profile.is-selected { display: block; }
-.close-briefing { position: sticky; top: .5rem; float: right; margin-top: .5rem; z-index: 1; }
+.briefing-sheet-header {
+  position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: flex-end;
+  min-height: 40px; margin: 0 -1rem; padding: .35rem .65rem; background: var(--ct-surface);
+}
+.briefing-sheet-toggle { display: none; }
+.close-briefing { margin: 0; }
 .directory h2 { font: normal 1.35rem Georgia, serif; margin: .9rem 0 .2rem; }
 .search-status { margin: 0 0 .5rem; color: var(--ct-text-secondary); font-size: .9rem; }
 .place-list { margin: 0; padding-left: 1.6rem; }
@@ -127,6 +132,22 @@ caption { text-align: left; color: var(--ct-text-secondary); padding-bottom: .3r
   .has-globe .globe-layout { grid-template: minmax(0, 3fr) minmax(0, 2fr) / minmax(0, 1fr); }
   .globe-controls { flex-direction: row; top: auto; bottom: 2rem; right: .5rem; }
   .search-box { flex-basis: 64px; max-width: none; }
+}
+@media (max-width: 820px) and (orientation: portrait) {
+  body.has-globe.has-selection .globe-layout { position: relative; display: block; }
+  body.has-selection .globe-stage { height: 100%; }
+  body.has-globe.has-selection .briefing-panel {
+    position: absolute; inset: auto .35rem .35rem; width: auto; height: 84%; max-height: calc(100% - .7rem);
+    box-shadow: 0 2px 12px var(--ct-shadow);
+  }
+  body.has-globe.has-selection[data-briefing-size="compact"] .briefing-panel { height: 42%; }
+  .briefing-sheet-header {
+    justify-content: space-between; margin-inline: -1rem; padding: .35rem .65rem;
+    border-bottom: 1px solid var(--ct-border);
+  }
+  .briefing-sheet-toggle { display: inline-flex; align-items: center; }
+  body.has-selection .globe-controls { top: .5rem; bottom: auto; }
+  body.has-selection .globe-credit { inset: .5rem auto auto .5rem; }
 }
 @media (max-height: 500px) and (orientation: landscape) {
   .has-globe .globe-layout { grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 45%); }

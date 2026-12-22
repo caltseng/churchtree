@@ -45,6 +45,8 @@
     const controls = stage.querySelector('.globe-controls');
     const toolbar = document.getElementById('globe-toolbar');
     const directory = document.getElementById('directory');
+    const sheetHeader = document.getElementById('briefing-sheet-header');
+    const sheetToggle = document.getElementById('briefing-sheet-toggle');
     const closeButton = document.getElementById('close-briefing');
     const searchInput = document.getElementById('place-search');
     const searchStatus = document.getElementById('search-status');
@@ -128,6 +130,13 @@
       return null;
     }
 
+    function setBriefingSize(size) {
+      const expanded = size === 'expanded';
+      body.dataset.briefingSize = expanded ? 'expanded' : 'compact';
+      sheetToggle.setAttribute('aria-expanded', String(expanded));
+      sheetToggle.textContent = expanded ? 'More globe' : 'More reading';
+    }
+
     function select(id, { push = false, focus = false, move = false, instant = false } = {}) {
       const found = placeOf(id);
       if (!found) return deselect({ push: false });
@@ -135,6 +144,7 @@
         const today = model.todayISO();
         profiles.innerHTML = rendered.profile(found.place, found.type, today);
         profiles.firstElementChild.classList.add('is-selected');
+        setBriefingSize('expanded');
         for (const node of profiles.querySelectorAll('.freshness[data-event-date]')) {
           const state = model.freshness(node.dataset.eventDate, today);
           node.textContent = state.label;
@@ -143,6 +153,7 @@
       }
       selected = id;
       directory.hidden = true;
+      sheetHeader.hidden = false;
       closeButton.hidden = false;
       body.classList.add('has-selection');
       if (view) syncGlobeSelection(found, move, instant);
@@ -174,8 +185,10 @@
       selected = null;
       profiles.replaceChildren();
       directory.hidden = false;
+      sheetHeader.hidden = true;
       closeButton.hidden = true;
       body.classList.remove('has-selection');
+      body.removeAttribute('data-briefing-size');
       view?.setSelection(null, null);
       if (push) history.pushState({ place: null }, '', model.stateURL(location.pathname, location.search, mode, null));
       if (focusTarget) focusTarget.focus();
@@ -215,6 +228,9 @@
     });
     for (const button of document.querySelectorAll('[data-mode-choice]'))
       button.addEventListener('click', () => setMode(button.dataset.modeChoice));
+    sheetToggle.addEventListener('click', () =>
+      setBriefingSize(body.dataset.briefingSize === 'expanded' ? 'compact' : 'expanded'),
+    );
     closeButton.addEventListener('click', () => {
       const previous = selected;
       deselect();
