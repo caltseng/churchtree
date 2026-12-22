@@ -288,7 +288,7 @@ async function playTenFrame(page, touch, screenshots, width) {
     const viewport = page.viewportSize();
     await page.getByText('Game settings', { exact: true }).click();
     await page.getByRole('button', { name: 'Start', exact: true }).tap();
-    await page.setViewportSize({ width, height: 240 });
+    await page.setViewportSize({ width, height: 200 });
     const correct = choice(5 - (await count()));
     await answers.evaluate((element) => {
       window.scrollTo(0, window.scrollY + element.getBoundingClientRect().bottom - innerHeight + 4);
@@ -296,7 +296,7 @@ async function playTenFrame(page, touch, screenshots, width) {
     const position = await playPosition(page, '.frame-choices');
     assert(position.scrollY > 0, 'short viewport needs a scrolled starting position');
     await correct.tap();
-    assert(await status.evaluate((element) => element.matches(':focus')));
+    assert(await answers.evaluate((element) => element.matches(':focus')));
     assert.deepEqual(await playPosition(page, '.frame-choices'), position, 'feedback focus scrolled the viewport');
     await page.clock.runFor(900);
     assert(await choices.first().evaluate((element) => element.matches(':focus')));
@@ -387,7 +387,7 @@ async function playNumberBonds(page, touch, screenshots, width) {
   assert.deepEqual(await playPosition(page, '.bond-board'), position, 'correct selection moved the board');
   assert.deepEqual(await playPosition(page, '.number-bonds .frame-next'), nextButton, 'feedback moved New game');
   assert.equal(await board.locator('button:disabled').count(), 5);
-  assert(await status.evaluate((element) => element.matches(':focus')), 'success must move focus off disabled tiles');
+  assert(await board.evaluate((element) => element.matches(':focus')), 'success must move focus off disabled tiles');
   assert.equal(await page.locator('.confetti').count(), 1);
   if (touch)
     assert.equal(
@@ -587,6 +587,19 @@ async function run() {
           const box = await tile.boundingBox();
           assert(box.width >= 44 && box.height >= 44, 'Hard tiles must retain 44px touch targets');
         }
+        await page.evaluate(() => window.scrollTo(0, 0));
+        const hardBoard = await playPosition(page, '.board');
+        const values = (await tiles.allTextContents()).map(Number);
+        const first = values.findIndex((value, i) => values.some((other, j) => i !== j && value + other > 10));
+        assert(first >= 0);
+        const second = values.findIndex((value, i) => i !== first && value + values[first] > 10);
+        for (const index of [first, second, ...values.keys()]) {
+          if ((await tiles.nth(index).getAttribute('aria-pressed')) === 'true') continue;
+          await tiles.nth(index).tap();
+          assert.deepEqual(await playPosition(page, '.board'), hardBoard, 'over-target selection moved the board');
+        }
+        await tiles.nth(second).tap();
+        assert.deepEqual(await playPosition(page, '.board'), hardBoard, 'removing a selection moved the board');
         await assertFits(page);
       }
       await playTenFrame(page, touch, screenshots, width);
