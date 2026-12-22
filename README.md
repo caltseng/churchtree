@@ -155,7 +155,7 @@ npm run build
 ```
 
 The default clean build does not require the TrainYoBrain toolchain. To include
-[TrainYoBrain (Make 10! and Ten Frame)](trainyobrain/make-10/README.md) at `/trainyobrain/`, install its locked
+[TrainYoBrain (GridSum, Ten Frame, and Number Bonds)](trainyobrain/make-10/README.md) at `/trainyobrain/`, install its locked
 dependencies with `npm ci --prefix trainyobrain/make-10` and build with
 `npm run build -- --with-trainyobrain`. Install the app's dependencies before
 running `npm run ci`; the Pages workflow includes and tests both games.
