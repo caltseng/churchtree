@@ -4,6 +4,7 @@ const path = require('node:path');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const createServer = require('../scripts/test-server.cjs');
 const { findCombination } = require('../../trainyobrain/make-10/src/board.ts');
+const { findBonds } = require('../../trainyobrain/make-10/src/number-bonds.ts');
 
 async function assertFits(page) {
   assert(
@@ -276,6 +277,163 @@ async function playTenFrame(page, touch, screenshots, width) {
   await page.getByRole('heading', { name: 'TrainYoBrain · Make 10!', exact: true }).waitFor();
 }
 
+async function playNumberBonds(page, touch, screenshots, width) {
+  const link = page.getByRole('link', { name: 'Number Bonds', exact: true });
+  await link.click();
+  await page.getByRole('heading', { name: 'TrainYoBrain · Number Bonds', exact: true }).waitFor();
+  assert.equal(await link.getAttribute('aria-current'), 'page');
+  const board = page.getByRole('group', { name: 'Number bond tiles' });
+  const tile = (index) => board.locator(`[data-tile="${index}"]`);
+  const status = page.locator('.frame-feedback');
+  const numbers = () =>
+    board
+      .getByRole('button')
+      .allTextContents()
+      .then((values) => values.map(Number));
+  const pick = async (index) => {
+    if (touch) await tile(index).tap();
+    else {
+      await tile(index).focus();
+      await page.keyboard.press('Space');
+    }
+  };
+  await page.getByRole('button', { name: 'Start', exact: true }).click();
+  let values = await numbers();
+  assert.equal(values.length, 5);
+  assert(values.every((value) => value >= 1 && value <= 20));
+  assert.equal(findBonds(values).length, 1);
+  assert.equal(await board.locator('[aria-pressed=true]').count(), 0);
+  assert.equal(
+    new Set(
+      await board
+        .getByRole('button')
+        .evaluateAll((buttons) => buttons.map((button) => getComputedStyle(button).backgroundColor)),
+    ).size,
+    1,
+    'no initial answer colors',
+  );
+  await tile(0).focus();
+  await page.keyboard.press('ArrowRight');
+  assert(await tile(1).evaluate((element) => element.matches(':focus-visible')), 'arrow focus must be visible');
+  await page.screenshot({ path: path.join(screenshots, `number-bonds-${width}.png`), fullPage: true });
+  await assertFits(page);
+  const boxes = await board.getByRole('button').evaluateAll((buttons) =>
+    buttons.map((button) => {
+      const { width, height, bottom } = button.getBoundingClientRect();
+      return { width, height, bottom };
+    }),
+  );
+  assert(
+    boxes.every((box) => box.width >= 44 && box.height >= 44 && box.bottom <= page.viewportSize().height),
+    'tiles must fit and retain touch-sized targets',
+  );
+  const layout = await page.evaluate(() => ({
+    width: innerWidth,
+    height: innerHeight,
+    scrollY,
+    headerHeight: document.querySelector('header').getBoundingClientRect().height,
+    boardHeight: document.querySelector('.bond-board').getBoundingClientRect().height,
+  }));
+  assert.equal(layout.scrollY, 0, 'starting a problem must keep the tiles in view');
+  if (!touch) assert(layout.headerHeight <= layout.height * 0.15, 'desktop chrome must remain compact');
+  console.log(`Number Bonds layout: ${JSON.stringify(layout)}`);
+
+  await pick(0);
+  await page.clock.runFor(200);
+  await pick(0);
+  assert.equal(await board.locator('[aria-pressed=true]').count(), 0);
+  await page.clock.runFor(300);
+  const bond = findBonds(values)[0];
+  const order = [...bond].reverse();
+  for (const index of order.slice(0, 2)) await pick(index);
+  if (touch) await pick(order[2]);
+  else {
+    await tile(order[2]).focus();
+    await page.keyboard.down('Enter');
+  }
+  assert.match(await status.textContent(), /You found it!.*0.5s/);
+  assert.equal(await board.locator('button:disabled').count(), 5);
+  assert(await status.evaluate((element) => element.matches(':focus')), 'success must move focus off disabled tiles');
+  assert.equal(await page.locator('.confetti').count(), 1);
+  if (touch)
+    assert.equal(
+      await page.locator('.celebrate').evaluate((element) => getComputedStyle(element).animationName),
+      'none',
+    );
+  await page.screenshot({ path: path.join(screenshots, `number-bonds-success-${width}.png`), fullPage: true });
+  await page.clock.runFor(900);
+  if (!touch) {
+    await page.keyboard.down('Enter');
+    await page.keyboard.up('Enter');
+  }
+  assert.equal(await status.textContent(), '0 of 3 selected');
+  assert(await tile(0).evaluate((element) => element.matches(':focus')));
+  const record = () => page.locator('.records dd');
+  await page.getByText('My records', { exact: true }).click();
+  assert.equal(await record().textContent(), '0.5s');
+  values = await numbers();
+  const nextBond = findBonds(values)[0];
+  await page.clock.runFor(200);
+  for (const index of nextBond) await pick(index);
+  assert.match(await status.textContent(), /0.2s/, 'timing must exclude celebration');
+  assert.equal(await record().textContent(), '0.2s');
+  await tile(0).dispatchEvent('pointerdown', { pointerId: 1, pointerType: 'mouse' });
+  await page.clock.runFor(900);
+  await tile(0).dispatchEvent('click', { detail: 1 });
+  assert.equal(await status.textContent(), '0 of 3 selected', 'stale pointer input must not select on the next board');
+  await tile(0).focus();
+  await page.keyboard.down('Enter');
+  await page.keyboard.down('Enter');
+  await page.keyboard.up('Enter');
+  assert.equal(await board.locator('[aria-pressed=true]').count(), 1, 'held Enter must not select twice');
+  await pick(0);
+  values = await numbers();
+  const solution = findBonds(values)[0];
+  const wrong = [0, 1, 2, 3, 4].filter((i) => i !== solution[0]).slice(0, 3);
+  for (const index of wrong) await pick(index);
+  assert.match(await status.textContent(), /Not quite/);
+  assert.equal(await board.locator('button:disabled').count(), 0);
+  for (const index of wrong) await pick(index);
+  for (const index of solution) await pick(index);
+  assert.match(await status.textContent(), /You found it/);
+  assert.equal(await record().textContent(), '0.2s', 'retried solves do not replace first-try records');
+
+  await page.getByText('Game settings', { exact: true }).click();
+  const settings = async (tiles, maximum) => {
+    await page.getByLabel('Tiles to show').selectOption(String(tiles));
+    await page.getByLabel('Maximum number', { exact: true }).fill(String(maximum));
+    await page.getByRole('button', { name: 'Apply settings', exact: true }).click();
+  };
+  await settings(8, 3);
+  await page
+    .getByRole('alert')
+    .filter({ hasText: /at least 13/ })
+    .waitFor();
+  assert.equal(await board.getByRole('button').count(), 0);
+  assert.equal(await page.getByLabel('Maximum number', { exact: true }).inputValue(), '3');
+  await page.clock.runFor(1000);
+  assert.equal(await board.getByRole('button').count(), 0, 'changing settings cancels the celebration timer');
+  await settings(8, 13);
+  assert.equal((await numbers()).length, 8);
+  assert.equal(findBonds(await numbers()).length, 1);
+  assert.equal(await record().textContent(), '—', 'new settings have separate records');
+  await assertFits(page);
+  await page.screenshot({ path: path.join(screenshots, `number-bonds-eight-${width}.png`), fullPage: true });
+  await settings(3, 3);
+  assert.deepEqual(
+    (await numbers()).sort((a, b) => a - b),
+    [1, 2, 3],
+  );
+  await page.reload();
+  await page.getByRole('button', { name: 'Start', exact: true }).waitFor();
+  await page.getByText('Game settings', { exact: true }).click();
+  assert.equal(await page.getByLabel('Tiles to show').inputValue(), '3');
+  assert.equal(await page.getByLabel('Maximum number', { exact: true }).inputValue(), '3');
+  await settings(5, 20);
+  await page.getByText('My records', { exact: true }).click();
+  assert.equal(await record().textContent(), '0.2s', 'original settings records survive reload and settings changes');
+}
+
 async function run() {
   const site = process.argv[2] ? null : createServer(path.resolve(__dirname, '../../dist'));
   let browser;
@@ -391,6 +549,7 @@ async function run() {
         await assertFits(page);
       }
       await playTenFrame(page, touch, screenshots, width);
+      await playNumberBonds(page, touch, screenshots, width);
       assert.deepEqual(errors, [], `browser errors at ${width}×${height}`);
       await context.close();
     }
