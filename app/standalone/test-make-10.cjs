@@ -13,6 +13,13 @@ async function assertFits(page) {
   );
 }
 
+function playPosition(page, selector) {
+  return page.evaluate((selector) => {
+    const { x, y, width, height } = document.querySelector(selector).getBoundingClientRect();
+    return { x, y, width, height, scrollX, scrollY };
+  }, selector);
+}
+
 async function play(page, screenshots) {
   const board = page.getByRole('group', { name: 'Number board' });
   const tile = (index) => board.locator(`[data-tile="${index}"]`);
@@ -215,6 +222,7 @@ async function playTenFrame(page, touch, screenshots, width) {
       });
       const correct = mode === 'missing' ? size - initial : initial;
       const wrong = (correct % size) + 1;
+      const position = await playPosition(page, '.frame-choices');
       await page.keyboard.press('0');
       assert.equal(await status.textContent(), '', 'zero is not an answer shortcut');
       if (size === 5) {
@@ -224,10 +232,12 @@ async function playTenFrame(page, touch, screenshots, width) {
       if (touch) await choice(wrong).tap();
       else await page.keyboard.press(key(wrong));
       assert.match(await status.textContent(), /Not quite/);
+      assert.deepEqual(await playPosition(page, '.frame-choices'), position, 'wrong answer moved the choices');
       assert.equal(await count(), initial, 'wrong answers keep the same frame');
       if (touch) await choice(correct).tap();
       else await page.keyboard.down(key(correct));
       assert.match(await status.textContent(), new RegExp(`${initial} \\+ ${size - initial} = ${size}`));
+      assert.deepEqual(await playPosition(page, '.frame-choices'), position, 'correct answer moved the choices');
       assert.equal(await frame.locator('.frame-dot.missing').count(), size - initial);
       assert.equal(await page.locator('.confetti').count(), 1);
       if (touch)
@@ -242,6 +252,7 @@ async function playTenFrame(page, touch, screenshots, width) {
       assert.equal(await page.getByRole('button', { name: 'Next frame', exact: true }).count(), 0);
       await page.clock.runFor(900);
       assert.equal(await status.textContent(), '');
+      assert.deepEqual(await playPosition(page, '.frame-choices'), position, 'next frame moved the choices');
       assert.notEqual(await count(), initial, 'correct answers automatically advance to a different count');
       assert(await choices.first().evaluate((element) => element.matches(':focus')));
       if (!touch) {
@@ -273,6 +284,32 @@ async function playTenFrame(page, touch, screenshots, width) {
   await page.getByText('Game settings', { exact: true }).click();
   assert.equal(await page.getByLabel('Frame size').inputValue(), '5');
   assert.equal(await page.getByLabel('Question').inputValue(), 'missing');
+  if (width === 320) {
+    const viewport = page.viewportSize();
+    await page.getByText('Game settings', { exact: true }).click();
+    await page.getByRole('button', { name: 'Start', exact: true }).tap();
+    await page.setViewportSize({ width, height: 200 });
+    const correct = choice(5 - (await count()));
+    await answers.evaluate((element) => {
+      window.scrollTo(0, window.scrollY + element.getBoundingClientRect().bottom - innerHeight + 4);
+    });
+    const position = await playPosition(page, '.frame-choices');
+    assert(position.scrollY > 0, 'short viewport needs a scrolled starting position');
+    await correct.tap();
+    assert(await answers.evaluate((element) => element.matches(':focus')));
+    assert.deepEqual(await playPosition(page, '.frame-choices'), position, 'feedback focus scrolled the viewport');
+    await answers.evaluate((element) => window.scrollBy(0, element.getBoundingClientRect().bottom + 4));
+    assert((await choices.first().boundingBox()).y < 0, 'the first choice is above the viewport');
+    const feedbackPosition = await playPosition(page, '.frame-choices');
+    await page.clock.runFor(900);
+    assert(await answers.evaluate((element) => element.matches(':focus')));
+    assert.deepEqual(
+      await playPosition(page, '.frame-choices'),
+      feedbackPosition,
+      'next-problem focus scrolled the viewport',
+    );
+    await page.setViewportSize(viewport);
+  }
   await games.getByRole('link', { name: 'Make 10!' }).click();
   await page.getByRole('heading', { name: 'TrainYoBrain · Make 10!', exact: true }).waitFor();
 }
@@ -357,6 +394,8 @@ async function playNumberBonds(page, touch, screenshots, width) {
   await page.clock.runFor(300);
   const bond = findBonds(values)[0];
   const order = [...bond].reverse();
+  const position = await playPosition(page, '.bond-board');
+  const nextButton = await playPosition(page, '.number-bonds .frame-next');
   for (const index of order.slice(0, 2)) await pick(index);
   if (touch) await pick(order[2]);
   else {
@@ -364,8 +403,10 @@ async function playNumberBonds(page, touch, screenshots, width) {
     await page.keyboard.down('Enter');
   }
   assert.match(await status.textContent(), /You found it!.*0.5s/);
+  assert.deepEqual(await playPosition(page, '.bond-board'), position, 'correct selection moved the board');
+  assert.deepEqual(await playPosition(page, '.number-bonds .frame-next'), nextButton, 'feedback moved New game');
   assert.equal(await board.locator('button:disabled').count(), 5);
-  assert(await status.evaluate((element) => element.matches(':focus')), 'success must move focus off disabled tiles');
+  assert(await board.evaluate((element) => element.matches(':focus')), 'success must move focus off disabled tiles');
   assert.equal(await page.locator('.confetti').count(), 1);
   if (touch)
     assert.equal(
@@ -379,6 +420,7 @@ async function playNumberBonds(page, touch, screenshots, width) {
     await page.keyboard.up('Enter');
   }
   assert.equal(await status.textContent(), '0 of 3 selected');
+  assert.deepEqual(await playPosition(page, '.bond-board'), position, 'next bond moved the board');
   assert(await tile(0).evaluate((element) => element.matches(':focus')));
   const record = () => page.locator('.records dd');
   await page.getByText('My records', { exact: true }).click();
@@ -431,6 +473,18 @@ async function playNumberBonds(page, touch, screenshots, width) {
   assert.equal(await record().textContent(), '—', 'new settings have separate records');
   await assertFits(page);
   await page.screenshot({ path: path.join(screenshots, `number-bonds-eight-${width}.png`), fullPage: true });
+  if (width === 320) {
+    const viewport = page.viewportSize();
+    for (const index of findBonds(await numbers())[0]) await pick(index);
+    await page.setViewportSize({ width, height: 160 });
+    await status.evaluate((element) => element.scrollIntoView({ block: 'center' }));
+    assert((await tile(0).boundingBox()).y < 0, 'the first bond tile is above the viewport');
+    const position = await playPosition(page, '.bond-board');
+    await page.clock.runFor(900);
+    assert.equal(await status.textContent(), '0 of 3 selected');
+    assert.deepEqual(await playPosition(page, '.bond-board'), position, 'automatic bond advance scrolled the viewport');
+    await page.setViewportSize(viewport);
+  }
   await settings(3, 3);
   assert.deepEqual(
     (await numbers()).sort((a, b) => a - b),
@@ -599,6 +653,7 @@ async function run() {
         await assertFits(page);
         assert.equal(await page.locator('.completed-group').count(), 2);
         await page.screenshot({ path: path.join(screenshots, `after-groups-${width}.png`), fullPage: true });
+        const actions = await playPosition(page, '.actions');
         while (await page.getByRole('button', { name: 'Hint', exact: true }).isEnabled()) {
           await page.getByRole('button', { name: 'Hint', exact: true }).click();
           const indexes = await page
@@ -610,13 +665,17 @@ async function run() {
             else await tile.click();
           }
         }
+        assert.deepEqual(await playPosition(page, '.actions'), actions, 'finishing the groups moved the actions');
         assert.equal(await total.inputValue(), '');
         await page.evaluate(() => Promise.all(document.getAnimations().map((animation) => animation.finished)));
         await assertFits(page);
         await page.screenshot({ path: path.join(screenshots, `after-total-${width}.png`), fullPage: true });
         await total.fill(String(originalTotal));
+        const board = await playPosition(page, '.board');
+        const beforeCheck = await playPosition(page, '.actions');
         if (touch) await page.getByRole('button', { name: 'Check', exact: true }).tap();
         else await total.press('Enter');
+        assert.deepEqual(await playPosition(page, '.actions'), beforeCheck, 'checking the total moved the actions');
         if (touch)
           assert.equal(
             await page.locator('.celebrate').evaluate((element) => getComputedStyle(element).animationName),
@@ -624,6 +683,7 @@ async function run() {
           );
         await page.clock.runFor(900);
         await page.getByText('Pick tiles to make 10', { exact: true }).waitFor();
+        assert.deepEqual(await playPosition(page, '.board'), board, 'next Make 10 board moved the play area');
         assert.equal(await page.getByRole('timer').textContent(), '0:00');
       }
       if (width === 390) {
@@ -634,8 +694,10 @@ async function run() {
         await page.clock.runFor(1500);
         assert.equal(await page.getByRole('timer').textContent(), '0:01', 'focusing the answer starts the board clock');
         await total.fill(String(answer + 1));
+        const beforeIncorrect = await playPosition(page, '.actions');
         await check.tap();
         await page.getByText('Not quite. Try adding again.', { exact: true }).waitFor();
+        assert.deepEqual(await playPosition(page, '.actions'), beforeIncorrect, 'incorrect answer moved the actions');
         assert.deepEqual((await page.locator('[data-tile]').allTextContents()).map(Number), original);
         await total.fill(String(answer));
         await check.tap();
@@ -660,6 +722,61 @@ async function run() {
         for (const tile of await tiles.all()) {
           const box = await tile.boundingBox();
           assert(box.width >= 44 && box.height >= 44, 'Hard tiles must retain 44px touch targets');
+        }
+        await page.evaluate(() => window.scrollTo(0, 0));
+        const hardBoard = await playPosition(page, '.board');
+        const values = (await tiles.allTextContents()).map(Number);
+        const first = values.findIndex((value, i) => values.some((other, j) => i !== j && value + other > 10));
+        assert(first >= 0);
+        const second = values.findIndex((value, i) => i !== first && value + values[first] > 10);
+        for (const index of [first, second, ...values.keys()]) {
+          if ((await tiles.nth(index).getAttribute('aria-pressed')) === 'true') continue;
+          await tiles.nth(index).tap();
+          assert.deepEqual(await playPosition(page, '.board'), hardBoard, 'over-target selection moved the board');
+        }
+        await tiles.nth(second).tap();
+        assert.deepEqual(await playPosition(page, '.board'), hardBoard, 'removing a selection moved the board');
+        if (width === 320) {
+          const viewport = page.viewportSize();
+          await page.setViewportSize({ width, height: 240 });
+          const restart = page.getByRole('button', { name: 'New game', exact: true });
+          await restart.focus();
+          assert((await tiles.first().boundingBox()).y < 0, 'restart begins below the board');
+          await page.keyboard.press('Enter');
+          const focusedTile = page.locator('.board button:focus');
+          const { y, height } = await focusedTile.boundingBox();
+          assert(y >= 0 && y + height <= 240, 'keyboard restart reveals the focused tile');
+          const nextValues = (await tiles.allTextContents()).map(Number);
+          const sum = nextValues.reduce((value, tile) => value + tile, 0);
+          const bottomGroup = findCombination(nextValues.slice(24), 10);
+          assert(bottomGroup, 'the bottom two rows contain a group');
+          await page.locator('[data-tile="30"]').evaluate((tile) => tile.scrollIntoView({ block: 'center' }));
+          assert((await tiles.first().boundingBox()).y < 0, 'grouping starts below the first tile');
+          const beforeGroup = await playPosition(page, '.board');
+          for (const index of bottomGroup) await page.locator(`[data-tile="${index + 24}"]`).tap();
+          assert.equal(await page.locator('.completed-group').count(), 1);
+          assert.deepEqual(await playPosition(page, '.board'), beforeGroup, 'completing a group scrolled the board');
+          const undo = page.getByRole('button', { name: 'Undo', exact: true });
+          await undo.evaluate((button) => button.scrollIntoView({ block: 'center' }));
+          const beforeUndo = await playPosition(page, '.actions');
+          await undo.tap();
+          assert.equal(await page.locator('.completed-group').count(), 0);
+          assert.deepEqual(await playPosition(page, '.actions'), beforeUndo, 'undoing a group scrolled the board');
+          await total.evaluate((input) => input.scrollIntoView({ block: 'center' }));
+          await total.fill(String(sum));
+          assert((await tiles.first().boundingBox()).y < 0, 'answer begins below the board');
+          const answerPosition = await playPosition(page, '.answer');
+          await total.press('Enter');
+          await page.getByText('You did it!', { exact: true }).waitFor();
+          assert.deepEqual(await playPosition(page, '.answer'), answerPosition, 'correct answer scrolled');
+          await page.clock.runFor(900);
+          await page.getByText('Pick tiles to make 10', { exact: true }).waitFor();
+          assert.deepEqual(await playPosition(page, '.answer'), answerPosition, 'automatic advance scrolled');
+          await page.keyboard.press('Tab');
+          assert(await total.evaluate((input) => input.matches(':focus')), 'Tab returns to the visible answer');
+          await page.setViewportSize({ width: 700, height: viewport.height });
+          assert((await tiles.first().boundingBox()).width >= 44, 'Hard tiles must retain 44px targets at 700px');
+          await page.setViewportSize(viewport);
         }
         await assertFits(page);
       }
