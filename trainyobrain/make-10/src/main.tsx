@@ -3,7 +3,15 @@ import { createRoot } from 'react-dom/client';
 import { Board } from './Board.tsx';
 import { findCombination, generateBoard, levels, modes, type Level, type Mode } from './board.ts';
 import { clearSelection, createGame, groupedTotal, selectTile, submitAnswer, sum, undoGroup } from './game.ts';
-import { readProfile, recordAnswer, recordBoard, saveProfile, timeCategory, type Preferences } from './profile.ts';
+import {
+  readProfile,
+  recordAnswer,
+  recordBoard,
+  saveProfile,
+  timeCategory,
+  type Preferences,
+  type Records,
+} from './profile.ts';
 import { clock, secondsLabel, timeSince } from './timing.ts';
 import './game.css';
 
@@ -57,8 +65,14 @@ function App() {
     pendingFocus.current = null;
   }, [game]);
 
-  function persist(settings: Preferences, nextRecords = records) {
-    if (!saveProfile(settings, nextRecords)) setStorageWarning('This browser cannot save your progress.');
+  function persist(changes: Partial<Preferences>, updateRecords = (latest: Records) => latest) {
+    const saved = readProfile();
+    const previous = storageWarning || saved.warning ? { preferences: prefs, records } : saved;
+    const updated = updateRecords(previous.records);
+    setRecords(updated);
+    const savedChanges = saveProfile({ ...previous.preferences, ...changes }, updated);
+    setStorageWarning(savedChanges ? '' : 'This browser cannot save your progress.');
+    return previous.records;
   }
 
   function start(settings: Preferences, focusBoard = false) {
@@ -71,7 +85,11 @@ function App() {
     setAnswer('');
     setStarted(null);
     setElapsed(0);
-    persist(settings);
+  }
+
+  function changeBoardSettings(changes: Partial<Preferences>) {
+    start({ ...prefs, ...changes });
+    persist(changes);
   }
 
   async function chime(notes: number[]) {
@@ -125,23 +143,22 @@ function App() {
     setAnswer('');
     const now = performance.now();
     const answerTime = timeSince(answerStart.current, now);
-    const answered = recordAnswer(records, prefs, game.phase, answerTime);
+    const split = game.phase;
+    const recordTime = (latest: Records) => recordAnswer(latest, prefs, split, answerTime);
     const quick = answerTime < 10000 ? ' ★ Quick answer!' : '';
     if (next.phase === 'finished') {
       const duration = timeSince(started ?? now, now);
-      const nextRecords = recordBoard(answered, prefs, next.groups.length, duration);
+      const previous = persist({}, (latest) => recordBoard(recordTime(latest), prefs, next.groups.length, duration));
+      const previousBest = previous.best[timeCategory(prefs, 'board')];
       setElapsed(duration);
-      setRecords(nextRecords);
-      persist(prefs, nextRecords);
-      const personalBest = best === undefined || duration < best ? ' ★ Personal best!' : '';
+      const personalBest = previousBest === undefined || duration < previousBest ? ' ★ Personal best!' : '';
       setFeedback(
         `Board solved in ${clock(duration)}!${personalBest} Final answer took ${secondsLabel(answerTime)}.${quick}`,
       );
       pendingFocus.current = 'new';
       void chime([523, 659, 784]);
     } else {
-      setRecords(answered);
-      persist(prefs, answered);
+      persist({}, recordTime);
       setFeedback(`Leftovers solved in ${secondsLabel(answerTime)}.${quick}`);
       pendingFocus.current = 'answer';
     }
@@ -322,7 +339,10 @@ function App() {
           <div className="settings">
             <label>
               Difficulty{' '}
-              <select value={prefs.level} onChange={(event) => start({ ...prefs, level: event.target.value as Level })}>
+              <select
+                value={prefs.level}
+                onChange={(event) => changeBoardSettings({ level: event.target.value as Level })}
+              >
                 {Object.entries(levels).map(([id, level]) => (
                   <option key={id} value={id}>
                     {level.label} ({level.size}×{level.size})
@@ -332,7 +352,10 @@ function App() {
             </label>
             <label>
               Board mode{' '}
-              <select value={prefs.mode} onChange={(event) => start({ ...prefs, mode: event.target.value as Mode })}>
+              <select
+                value={prefs.mode}
+                onChange={(event) => changeBoardSettings({ mode: event.target.value as Mode })}
+              >
                 {Object.entries(modes).map(([id, label]) => (
                   <option key={id} value={id}>
                     {label}
@@ -344,7 +367,7 @@ function App() {
               Play style{' '}
               <select
                 value={prefs.timed ? 'timed' : 'practice'}
-                onChange={(event) => start({ ...prefs, timed: event.target.value === 'timed' })}
+                onChange={(event) => changeBoardSettings({ timed: event.target.value === 'timed' })}
               >
                 <option value="practice">Practice</option>
                 <option value="timed">Timed challenge</option>
@@ -355,9 +378,9 @@ function App() {
                 type="checkbox"
                 checked={prefs.sound}
                 onChange={(event) => {
-                  const settings = { ...prefs, sound: event.target.checked };
-                  setPrefs(settings);
-                  persist(settings);
+                  const sound = event.target.checked;
+                  setPrefs({ ...prefs, sound });
+                  persist({ sound });
                 }}
               />{' '}
               Sound effects
@@ -396,8 +419,8 @@ function App() {
           <p>Pick tiles anywhere on the board to make {game.target}. A full group goes into your bank.</p>
           <p>When no more groups fit, add the leftovers. Then add that sum to your banked total.</p>
           <p>
-            Use the arrow keys to move between tiles and Space or Enter to pick. Hint clears your picks and outlines a
-            group.
+            Use Left and Right to move through all remaining tiles, or Up and Down to stay in a column. Press Space or
+            Enter to pick. Hint clears your picks and outlines a group.
           </p>
         </details>
         {storageWarning && <p role="status">{storageWarning}</p>}

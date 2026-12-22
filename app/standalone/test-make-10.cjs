@@ -17,6 +17,10 @@ async function play(page) {
   const tile = (index) => board.locator(`[data-tile="${index}"]`);
   const initial = await board.getByRole('button').allTextContents();
   assert.equal(initial.length, 16);
+  const stale = await page.context().newPage();
+  await stale.goto(page.url());
+  await stale.getByText('Pick tiles to make 10', { exact: true }).waitFor();
+  await page.bringToFront();
   const timer = page.getByRole('timer');
   assert.equal(await timer.textContent(), '0:00', 'practice shows the clock before the first move');
   await tile(0).focus();
@@ -49,7 +53,12 @@ async function play(page) {
   let groups = 0;
   for (let group; (group = findCombination(remaining, 10)); groups++) {
     for (const index of group) {
-      await tile(index).click();
+      const focused = () => tile(index).evaluate((element) => element === document.activeElement);
+      for (let step = 0; step < remaining.length && !(await focused()); step++) {
+        await page.keyboard.press('ArrowRight');
+      }
+      assert(await focused(), `tile ${index} is unreachable by keyboard`);
+      await page.keyboard.press('Space');
       remaining[index] = null;
     }
   }
@@ -70,9 +79,11 @@ async function play(page) {
   assert.equal(await page.locator('.token').count(), groups);
   assert.equal(await page.locator('.bank strong').textContent(), String(groups * 10));
 
-  await page.getByText('Game settings', { exact: true }).click();
-  await page.getByLabel('Play style').selectOption('timed');
-  await page.getByLabel('Sound effects').check();
+  await stale.getByRole('button', { name: 'New game' }).click();
+  await stale.getByText('Game settings', { exact: true }).click();
+  await stale.getByLabel('Play style').selectOption('timed');
+  await stale.getByLabel('Sound effects').check();
+  await stale.close();
   await page.reload();
   await page.getByText('Game settings', { exact: true }).click();
   assert.equal(await page.getByLabel('Play style').inputValue(), 'timed');
@@ -111,6 +122,14 @@ async function run() {
         reducedMotion: touch ? 'reduce' : 'no-preference',
       });
       const page = await context.newPage();
+      if (width === 1440)
+        await page.addInitScript(() => {
+          let seed = 15;
+          Math.random = () => {
+            seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+            return seed / 2 ** 32;
+          };
+        });
       const errors = [];
       page.on('pageerror', (error) => errors.push(error.message));
       page.on('response', (response) => {

@@ -35,7 +35,7 @@ body { margin: 0; }
 
 .game :is(button, input, select) { color: inherit; font: inherit; }
 .game :is(button, select, summary) { cursor: pointer; }
-.game :is(button, select, input:not([type=checkbox])) {
+.game :where(button, select, input:not([type=checkbox])) {
   box-sizing: border-box;
   border: 1px solid var(--game-border);
   background: var(--game-paper);
@@ -107,9 +107,10 @@ body { margin: 0; }
   gap: clamp(6px, 1.4vw, 11px);
 }
 .game .tile, .slot {
+  box-sizing: border-box;
   display: grid;
   place-items: center;
-  min-width: 0;
+  width: 100%;
   min-height: 44px;
   aspect-ratio: 1.24;
   border-radius: clamp(9px, 2vw, 17px);
@@ -137,7 +138,6 @@ body { margin: 0; }
   border: 3px dashed var(--game-green);
 }
 .slot {
-  box-sizing: border-box;
   border: 1px dashed var(--game-border);
   background: color-mix(in srgb, var(--game-paper) 50%, transparent);
 }

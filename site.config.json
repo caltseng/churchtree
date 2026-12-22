@@ -8,6 +8,15 @@
     "shareImageAlt": "The Main Branch grafted tree beside the words Follow a rabbit trail."
   },
   "shareAliases": { "westminster/": "wcf/" },
+  "optionalPages": [
+    {
+      "id": "trainyobrain",
+      "path": "trainyobrain/",
+      "title": "Make 10! · TrainYoBrain",
+      "description": "Make groups of ten, add the leftovers, and solve a whole board of numbers.",
+      "shareImageAlt": "Number tiles showing 7 and 3 beside the Make 10! TrainYoBrain title."
+    }
+  ],
   "publicDirectories": [
     {
       "source": "app/shared",

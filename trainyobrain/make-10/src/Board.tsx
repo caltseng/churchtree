@@ -19,8 +19,8 @@ export function Board({ game, size, hint, latest, boardRef, onSelect }: Props) {
     const step = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: size, ArrowUp: -size }[event.key];
     if (!step) return;
     event.preventDefault();
-    for (let next = index + step; next >= 0 && next < game.tiles.length; next += step) {
-      if (Math.abs(step) === 1 && Math.floor(next / size) !== Math.floor(index / size)) break;
+    for (let offset = step; Math.abs(offset) < game.tiles.length; offset += step) {
+      const next = (index + offset + game.tiles.length) % game.tiles.length;
       if (game.tiles[next] !== null) {
         boardRef.current?.querySelector<HTMLButtonElement>(`[data-tile="${next}"]`)?.focus();
         return;
