@@ -1,0 +1,336 @@
+{
+  "researchedOn": "2026-12-22",
+  "coverage": "Bulgaria and Sofia. Bulgaria's census measures describe affiliation, not practice; Sofia's urban area has no matching census estimate in this briefing.",
+  "sources": [
+    {
+      "id": "bgr-eu-profile",
+      "title": "Bulgaria: EU country profile",
+      "publisher": "European Union",
+      "url": "https://european-union.europa.eu/principles-countries-history/eu-countries/bulgaria_en",
+      "kind": "reference",
+      "published": null,
+      "accessedOn": "2026-12-22",
+      "reuse": {
+        "termsUrl": "https://european-union.europa.eu/legal-notice_en",
+        "basis": "Original summary of country facts with publisher credit; no EU graphics, text or emblems reused."
+      }
+    },
+    {
+      "id": "bgr-rila-unesco",
+      "title": "Rila Monastery",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/216/",
+      "kind": "reference",
+      "published": null,
+      "accessedOn": "2026-12-22",
+      "reuse": {
+        "termsUrl": "https://whc.unesco.org/en/licenses/6/",
+        "basis": "Original summary of historical facts; no reuse of the site's text, photographs or maps."
+      }
+    },
+    {
+      "id": "bgr-nsi-labour",
+      "title": "Main Labour Force Survey Results: Third Quarter of 2026",
+      "publisher": "National Statistical Institute of Bulgaria",
+      "url": "https://www.nsi.bg/en/press-release/main-labour-force-survey-results-9214",
+      "kind": "official-statistics",
+      "published": "2026-11-13",
+      "accessedOn": "2026-12-22",
+      "reuse": {
+        "termsUrl": "https://www.nsi.bg/en/pages/license-to-use-statistical-information-produced-and-disseminated-by-the-national-statistical-institute-485",
+        "basis": "Selected published aggregate statistics cited to NSI; no tables, graphics or report text reproduced."
+      }
+    },
+    {
+      "id": "bgr-nsi-poverty",
+      "title": "Poverty and Social Inclusion Indicators: 2025",
+      "publisher": "National Statistical Institute of Bulgaria",
+      "url": "https://www.nsi.bg/index.php/en/press-release/poverty-and-social-inclusion-indicators-8998",
+      "kind": "official-statistics",
+      "published": "2026-04-23",
+      "accessedOn": "2026-12-22",
+      "reuse": {
+        "termsUrl": "https://www.nsi.bg/en/pages/license-to-use-statistical-information-produced-and-disseminated-by-the-national-statistical-institute-485",
+        "basis": "Selected published aggregate statistics cited to NSI; no tables, graphics or report text reproduced."
+      }
+    },
+    {
+      "id": "bgr-nsi-census",
+      "title": "Ethno-cultural characteristics of the population as of September 7, 2021",
+      "publisher": "National Statistical Institute of Bulgaria",
+      "url": "https://www.nsi.bg/en/press-release/ethno-cultural-characteristics-of-the-population-as-of-september-7-2021-6833",
+      "kind": "official-statistics",
+      "published": "2022-12-21",
+      "accessedOn": "2026-12-22",
+      "reuse": {
+        "termsUrl": "https://www.nsi.bg/en/pages/license-to-use-statistical-information-produced-and-disseminated-by-the-national-statistical-institute-485",
+        "basis": "Selected published national aggregates cited to NSI; no microdata, district counts or report text reproduced."
+      }
+    },
+    {
+      "id": "bgr-bible-society",
+      "title": "About the Bulgarian Bible Society",
+      "publisher": "Bulgarian Bible Society",
+      "url": "https://biblesociety.bg/page/3/za-nas.html",
+      "kind": "church-or-ministry",
+      "published": null,
+      "accessedOn": "2026-12-22"
+    },
+    {
+      "id": "bgr-caritas-2025",
+      "title": "Caritas Bulgaria: 2025 annual report announcement",
+      "publisher": "Caritas Bulgaria",
+      "url": "https://caritas.bg/documents-2/2025-godishen-doklad-na-karitas-balgaria/",
+      "kind": "church-or-ministry",
+      "published": "2026-06-05",
+      "accessedOn": "2026-12-22"
+    },
+    {
+      "id": "sofia-boyana-unesco",
+      "title": "Boyana Church",
+      "publisher": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/42/",
+      "kind": "reference",
+      "published": null,
+      "accessedOn": "2026-12-22",
+      "reuse": {
+        "termsUrl": "https://whc.unesco.org/en/licenses/6/",
+        "basis": "Original summary of historical facts; no reuse of the site's text, photographs or maps."
+      }
+    },
+    {
+      "id": "sofia-low-emission-zone",
+      "title": "The fourth season of Sofia's low-emission zone for vehicles",
+      "publisher": "Sofia Municipality",
+      "url": "https://www.sofia.bg/bg/low-emission-zones",
+      "kind": "reference",
+      "published": null,
+      "accessedOn": "2026-12-22"
+    },
+    {
+      "id": "sofia-biblical-library",
+      "title": "Bibliotheca Biblica: Sofia University's biblical studies library",
+      "publisher": "Sofia University, Faculty of Theology",
+      "url": "https://www.uni-sofia.bg/index.php/bul/universitet_t/fakulteti/bogoslovski_fakultet2/bibliotheca_biblica",
+      "kind": "academic",
+      "published": null,
+      "accessedOn": "2026-12-22"
+    },
+    {
+      "id": "sofia-caritas-homeless",
+      "title": "Services for people experiencing homelessness",
+      "publisher": "Caritas Bulgaria",
+      "url": "https://caritas.bg/kauzi/bezdomni-hora/deynosti-bezdomni-hora/",
+      "kind": "church-or-ministry",
+      "published": null,
+      "accessedOn": "2026-12-22"
+    }
+  ],
+  "profiles": [
+    {
+      "placeId": "bulgaria",
+      "reviewedOn": "2026-12-22",
+      "context": {
+        "summary": "Bulgaria is a parliamentary republic that joined the European Union in 2007 and began using the euro in 2026.",
+        "sources": [
+          { "sourceId": "bgr-eu-profile", "locator": "Overview; Political system" }
+        ]
+      },
+      "recent": { "status": "found" },
+      "items": [
+        {
+          "id": "bulgaria-rila-monastery",
+          "title": "Rila Monastery's medieval roots",
+          "category": "fact",
+          "scope": "place",
+          "summary": "Rila Monastery grew around the tenth-century hermitage of John of Rila. Much of the complex visitors see today dates to its nineteenth-century reconstruction after a fire.",
+          "prayerFocus": "Give thanks for the generations that preserved Rila Monastery; ask that the site help visitors understand Bulgaria's Orthodox heritage.",
+          "sources": [
+            { "sourceId": "bgr-rila-unesco", "locator": "English description; Outstanding Universal Value, Brief synthesis" }
+          ]
+        },
+        {
+          "id": "bulgaria-youth-employment",
+          "title": "Youth unemployment was 8.1% in the third quarter",
+          "category": "current",
+          "scope": "place",
+          "eventDate": "2026-11-13",
+          "referenceYear": 2026,
+          "summary": "In July–September 2026, 8.1% of Bulgaria's labour force aged 15–29 was unemployed, down 0.6 percentage points from the same quarter a year earlier.",
+          "prayerFocus": "Ask for employers and mentors to help young jobseekers find a first foothold in working life.",
+          "sources": [
+            { "sourceId": "bgr-nsi-labour", "locator": "13 November release; Unemployment, youth rate for ages 15–29; Methodological notes, definition of unemployment rate" }
+          ]
+        },
+        {
+          "id": "bulgaria-household-poverty",
+          "title": "One in five below the national poverty line",
+          "category": "society",
+          "scope": "place",
+          "referenceYear": 2025,
+          "summary": "In Bulgaria's 2025 survey of people living in private households, the National Statistical Institute estimated that 21.2% lived below the national income poverty line.",
+          "prayerFocus": "Ask that families with the least room in their budgets receive timely help with essentials and can access support without stigma.",
+          "sources": [
+            { "sourceId": "bgr-nsi-poverty", "locator": "Poverty estimation, Table 1, 2025; Methodological notes, target population and weights" }
+          ]
+        },
+        {
+          "id": "bulgaria-braille-bible",
+          "title": "A Bulgarian Bible in Braille and digital formats",
+          "category": "church",
+          "scope": "place",
+          "summary": "A modern Bulgarian Bible translation became available online and on mobile devices in 2014, the year the Bulgarian Bible Society says it finished printing that translation in Braille.",
+          "prayerFocus": "Give thanks for the translation team and ask that churches and libraries help readers find and use Scripture in the formats that serve them best.",
+          "sources": [
+            { "sourceId": "bgr-bible-society", "locator": "Нашата история (Our history), final paragraph, on the new translation and the Braille and digital editions" }
+          ]
+        },
+        {
+          "id": "bulgaria-caritas-service",
+          "title": "Practical care through Caritas Bulgaria",
+          "category": "church",
+          "scope": "place",
+          "referenceYear": 2025,
+          "summary": "Older adults, people without housing, refugees, and children and young people facing hardship or disability received support through Caritas Bulgaria, the charity reported for 2025.",
+          "prayerFocus": "Ask that Caritas staff and volunteers have the resources and steadiness to follow through with the people who depend on their care.",
+          "sources": [
+            { "sourceId": "bgr-caritas-2025", "locator": "Annual report release, opening paragraph identifying the groups served in 2025" }
+          ]
+        }
+      ],
+      "measures": [
+        {
+          "id": "bulgaria-christian-affiliation",
+          "category": "christian",
+          "status": "reported",
+          "unit": "percent",
+          "value": 71.5,
+          "year": 2021,
+          "definition": "Self-identified Christian denomination in the census; not a measure of belief or worship attendance.",
+          "denominator": "People who responded to the religion question, including those who chose not to name a denomination.",
+          "geography": "Bulgaria",
+          "scope": "place",
+          "sources": [
+            { "sourceId": "bgr-nsi-census", "locator": "Religion results; linked report, p. 8, Religious denomination" }
+          ]
+        },
+        {
+          "id": "bulgaria-protestant-affiliation",
+          "category": "protestant",
+          "status": "reported",
+          "unit": "people",
+          "value": 69852,
+          "year": 2021,
+          "definition": "People who self-identified as Protestant in the census; not an evangelical or born-again classification.",
+          "denominator": "People who responded to the census religion question.",
+          "geography": "Bulgaria",
+          "scope": "place",
+          "sources": [
+            { "sourceId": "bgr-nsi-census", "locator": "Religion results; linked report, p. 8, Religious denomination, Protestant count" }
+          ]
+        },
+        {
+          "id": "bulgaria-evangelical-estimate",
+          "category": "evangelical",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "Separately measured evangelical identity, not Protestant affiliation as a proxy.",
+          "denominator": "National population with a defined eligible base.",
+          "geography": "Bulgaria",
+          "scope": "place",
+          "note": "The 2021 census reports Protestant affiliation but does not publish a separate evangelical or born-again count.",
+          "sources": [
+            { "sourceId": "bgr-nsi-census", "locator": "Religion results; linked report, p. 8, denominational categories" }
+          ]
+        }
+      ]
+    },
+    {
+      "placeId": "sofia",
+      "reviewedOn": "2026-12-22",
+      "context": {
+        "summary": "Sofia is Bulgaria's capital and its largest city under the UN's urban-area definition.",
+        "sources": [
+          { "sourceId": "bgr-eu-profile", "locator": "Overview, Capital" },
+          { "sourceId": "un-wup-2025-f21", "locator": "Data sheet, Bulgaria rows 1517–1534, column BJ (2025); Sofia row 1529" }
+        ]
+      },
+      "recent": { "status": "found" },
+      "items": [
+        {
+          "id": "sofia-boyana-frescoes",
+          "title": "Boyana Church preserves frescoes from 1259",
+          "category": "fact",
+          "scope": "place",
+          "summary": "Boyana Church on Sofia's outskirts contains frescoes painted in 1259, in an addition to the earlier medieval church.",
+          "prayerFocus": "Give thanks for the care that has kept Boyana's paintings visible and ask for wisdom for the people who preserve them.",
+          "sources": [
+            { "sourceId": "sofia-boyana-unesco", "locator": "English description, the church addition and frescoes dated 1259" }
+          ]
+        },
+        {
+          "id": "sofia-winter-air",
+          "title": "Winter low-emission zone returns",
+          "category": "current",
+          "scope": "place",
+          "eventDate": "2026-12-01",
+          "summary": "Sofia brought back its seasonal vehicle restrictions on December 1, 2026. The city's two central zones restrict certain vehicle emissions classes through February 28, 2027, to reduce winter air pollution.",
+          "prayerFocus": "Ask for cleaner winter air and transport options that let people reach work and services without undue cost.",
+          "sources": [
+            { "sourceId": "sofia-low-emission-zone", "locator": "English fourth-season notice, opening paragraphs and Why Is It Important?" }
+          ]
+        },
+        {
+          "id": "sofia-capital-district-poverty",
+          "title": "A higher local poverty threshold in the capital district",
+          "category": "society",
+          "scope": "place",
+          "referenceYear": 2025,
+          "summary": "Sofia (capital) district had Bulgaria's highest local monthly poverty line in the 2025 household survey: 1,304 leva per equivalent household member. This threshold reflects local incomes; it is not a poverty rate or a measure for Sofia's UN-defined urban area.",
+          "prayerFocus": "Ask that households under financial pressure in the capital can afford essentials and find practical local support.",
+          "sources": [
+            { "sourceId": "bgr-nsi-poverty", "locator": "Assessment of poverty at regional level, Figure 11 and following paragraph; Methodological notes, equivalent scales" }
+          ]
+        },
+        {
+          "id": "sofia-biblical-studies",
+          "title": "A library for biblical studies at Sofia University",
+          "category": "church",
+          "scope": "place",
+          "summary": "Sofia University's Faculty of Theology opened a specialist library in 1998. Its collection serves readers working on biblical studies, Jewish literature and early Christianity.",
+          "prayerFocus": "Ask that theology students and teachers in Sofia make good use of the library and carry careful study into the way they teach and serve.",
+          "sources": [
+            { "sourceId": "sofia-biblical-library", "locator": "Библейска библиотека в София (Biblical Library in Sofia), opening description and reading-room paragraph" }
+          ]
+        },
+        {
+          "id": "sofia-caritas-outreach",
+          "title": "Street outreach and a drop-in service in Sofia",
+          "category": "church",
+          "scope": "place",
+          "summary": "Caritas reports that its mobile team and drop-in centre in Sofia help people without housing obtain documents and offer access to showers, laundry and counselling.",
+          "prayerFocus": "Ask for dignity and patient, practical help for people seeking documents or a place to wash, and strength for the staff who meet them.",
+          "sources": [
+            { "sourceId": "sofia-caritas-homeless", "locator": "The two Sofia paragraphs on mobile support and the drop-in centre; Caritas self-report" }
+          ]
+        }
+      ],
+      "measures": [
+        {
+          "id": "sofia-christian-estimate",
+          "category": "christian",
+          "status": "unavailable",
+          "unit": "percent",
+          "definition": "Self-identified Christian affiliation on the same geographic boundary as the globe's Sofia record.",
+          "denominator": "Census respondents within the UN-defined urban area.",
+          "geography": "Sofia urban area (UN Degree of Urbanization)",
+          "scope": "place",
+          "note": "The 2021 census publishes a figure for Sofia (capital) district, not for the UN-defined urban area. The district or national share is not substituted.",
+          "sources": [
+            { "sourceId": "bgr-nsi-census", "locator": "Linked census report, Annex Table 3, Population by religious denomination and by districts, Sofia (stolitsa)" }
+          ]
+        }
+      ]
+    }
+  ]
+}
