@@ -163,6 +163,12 @@ subdomain's A records and HTTPS certificate; no repository, `CNAME` or Pages set
 is involved. Only the root forwards.
 Edit or remove it there; do not add a conflicting DNS record for `wordmadefire`.
 
+`math.main-branch.com` is also managed under GoDaddy DNS > Forwarding > Subdomains.
+It permanently redirects (301) to `https://main-branch.com/trainyobrain/`.
+GoDaddy manages the subdomain records and HTTPS certificate. TrainYoBrain remains
+an optional Pages page at `/trainyobrain/`, unlinked from the home page.
+Edit or remove the `math` forward in GoDaddy, not in Pages or the root DNS records.
+
 ## Known issue: FortiGuard blocks
 
 Some FortiGate networks block the site as a **Newly Registered Domain**. This is a
