@@ -8,22 +8,25 @@ const { passLine } = require('./browser-quarantine.cjs');
 
 const repo = path.resolve(__dirname, '../..');
 const suites = new Map();
-for (const [id, { script }] of Object.entries(cases)) {
-  if (!suites.has(script)) suites.set(script, []);
-  suites.get(script).push(id);
+for (const [id, { script, args = [] }] of Object.entries(cases)) {
+  const command = JSON.stringify([script, ...args]);
+  if (!suites.has(command)) suites.set(command, []);
+  suites.get(command).push(id);
 }
 
 const summary = ['## Advisory browser quarantine', '', '| Check | Result |', '| --- | --- |'];
-for (const [script, ids] of suites) {
-  const { status, signal, error, stdout, stderr } = spawnSync(process.execPath, [script], {
+for (const [command, ids] of suites) {
+  const args = JSON.parse(command);
+  const label = args.join(' ');
+  const { status, signal, error, stdout, stderr } = spawnSync(process.execPath, args, {
     cwd: repo,
     env: { ...process.env, CHURCHTREE_TEST_QUARANTINE: 'report' },
     encoding: 'utf8',
   });
-  console.log(`\n=== Advisory suite: ${script} ===`);
+  console.log(`\n=== Advisory suite: ${label} ===`);
   if (stdout) process.stdout.write(stdout);
   if (stderr) process.stderr.write(stderr);
-  if (error || status !== 0) console.error(`${script}:`, error || `exited with ${signal || status}`);
+  if (error || status !== 0) console.error(`${label}:`, error || `exited with ${signal || status}`);
   const output = new Set(stdout?.split(/\r?\n/));
   for (const id of ids) {
     const passed = status === 0 && !error && output.has(passLine(id));

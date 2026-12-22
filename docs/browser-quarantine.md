@@ -14,6 +14,10 @@ The advisory run also keeps a single browser-wide Chromium input trace in memory
 2. Quarantine only the smallest confirmed flaky scenario. Keep deterministic regressions required and preserve the assertion in advisory CI. File a root-cause investigation and add its stable item reference and run evidence to the registry.
 3. Fix the root cause, then collect 20 consecutive **fresh** passing runs of the fixed check before making it required again. Count distinct **Browser quarantine (advisory)** workflow run IDs, first attempts only, with `Passed` for that case in the advisory report. The run title identifies the tested revision, which must contain the fix. A failed case, interrupted job, or missing result breaks the streak; reruns do not count. For failures sensitive to runner load, also confirm the fix in the original required suite's workload. Link the fix and the qualifying runs in the re-enable PR and remove the matching registry entry and skip. Do not count passes obtained before the fix.
 
+## Active quarantine
+
+- **Explorer expanded catalogue** (`explorer-fixtures/assertExpandedCatalog`): [PR #424's first Site run](https://github.com/caltseng/churchtree/actions/runs/51170890285/job/158040121131) read `Historical body` from the loading placeholder instead of the selected record's `1855–now` date. The fixture now waits for the selected record's **Trace ancestry** control before checking the same date and title. The advisory workflow selects this scenario explicitly; the other Explorer fixtures stay required.
+
 ## Re-enabled
 
 - **Catechism range return** (`catechism-range-return`): [#325](https://github.com/caltseng/churchtree/pull/325) found the cause. Chromium moved focus to the linked question once the new page's stylesheets loaded, between the test focusing **Browse question ranges** and pressing Enter. The fix waits for that focus first. It became required again after 20 consecutive fresh advisory passes on the fixed head.
