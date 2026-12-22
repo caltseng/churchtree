@@ -258,8 +258,41 @@ const backendTag = deploy ? require('./backend-context.cjs').stageBackend(repo, 
 const productionOrigin = backendTag ? `https://${backendTag}---main-branch-production-am5wudfpdq-ue.a.run.app` : null;
 if (backendTag) fs.writeFileSync(path.join(repo, '.tmp', 'backend-tag'), backendTag + '\n');
 writeBackendConfig(productionOrigin);
+
+function buildTrainYoBrain() {
+  const game = path.join(repo, 'trainyobrain', 'make-10');
+  const destination = path.join(output, 'trainyobrain');
+  const vite = path.join(game, 'node_modules', 'vite', 'bin', 'vite.js');
+  if (!fs.existsSync(vite)) {
+    throw new Error('Make 10! needs its locked dependencies: npm ci --prefix trainyobrain/make-10');
+  }
+  if (fs.existsSync(destination)) throw new Error('TrainYoBrain route already exists');
+  const result = spawnSync(process.execPath, [vite, 'build', '--outDir', destination], {
+    cwd: game,
+    stdio: 'inherit',
+  });
+  if (result.error) throw result.error;
+  if (result.status !== 0) throw new Error('Make 10! build failed');
+  const index = path.join(destination, 'index.html');
+  const html = fs.readFileSync(index, 'utf8');
+  const standaloneHead = /<head>\s*<meta charset="utf-8">[\s\S]*?<title>Make 10! · TrainYoBrain<\/title>/;
+  const standaloneHeader = /<header id="standalone-header">[\s\S]*?<\/header>/;
+  if (!standaloneHead.test(html) || !standaloneHeader.test(html)) throw new Error('Make 10! page shell did not match');
+  const head = shell.head({
+    title: 'Make 10! · TrainYoBrain · Main Branch',
+    description: 'Make groups of ten, add the leftovers, and solve a whole board of numbers.',
+    canonical: `https://${config.domain}/trainyobrain/`,
+  });
+  const header = shell.header({ pageName: 'TrainYoBrain · Make 10!', skipTarget: 'play', skipLabel: 'Skip to game' });
+  fs.writeFileSync(
+    index,
+    html.replace(standaloneHead, () => '<head>\n' + head).replace(standaloneHeader, () => header),
+  );
+}
+
 async function finish() {
   await require('./build-graphiti.cjs')(output);
+  if (process.argv.includes('--with-trainyobrain')) buildTrainYoBrain();
   const pages = files(output).filter((file) => file.endsWith('.html'));
   for (const file of pages) versionHTML(file, path.dirname(file));
   // Standalone runtime files are already in their published form.

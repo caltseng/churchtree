@@ -252,6 +252,7 @@ fs.writeFileSync(
     domain: 'fixture.example',
     home: preview('home', ''),
     pages: [preview('prayer-globe', 'prayer-globe/')],
+    optionalPages: [preview('trainyobrain', 'trainyobrain/')],
     westminsterDocuments: [preview('wcf', 'wcf/')],
     shareAliases: { 'westminster/': 'wcf/' },
     publicDirectories: ['shared', { source: 'static/assets', destination: 'assets' }],
@@ -271,6 +272,7 @@ const registered = spawnSync(process.execPath, [path.join(fixtureScripts, 'build
 assert.equal(registered.status, 0, registered.stderr);
 const previews = require(path.join(fixtureScripts, 'link-previews.cjs'));
 const publishedRoot = path.join(fixtures, 'dist');
+assert(!fs.existsSync(path.join(publishedRoot, 'trainyobrain/index.html')));
 const withoutVersions = (markup) => markup.replace(/\?v=[a-f0-9]{64}/g, '');
 assert.equal(
   withoutVersions(fs.readFileSync(path.join(publishedRoot, 'prayer-globe/index.html'), 'utf8')),

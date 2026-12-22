@@ -68,7 +68,7 @@ jobs:
           go-version-file: go.mod
           cache: false
       - name: Install locked dependencies
-        run: npm ci
+        run: npm ci && npm ci --prefix trainyobrain/make-10
       - name: Identify locked Playwright version
         id: playwright
         run: echo "version=$(node -p "require('playwright/package.json').version")" >> "$GITHUB_OUTPUT"
@@ -90,7 +90,7 @@ jobs:
       - name: Test and build Go server
         run: npm run test:backend && npm run build:server
       - name: Build, validate, and test the published site
-        run: node app/scripts/ci-budget.cjs core bash -e -c 'npm run build -- --deploy && npm run check && npm run test:core'
+        run: node app/scripts/ci-budget.cjs core bash -e -c 'npm run build -- --deploy --with-trainyobrain && npm run check && npm run test:core'
       - name: Graphiti charts and default timelines
         env:
           CALENDAR_SCREENSHOTS: .tmp/browser-check
@@ -107,6 +107,8 @@ jobs:
         run: npm run test:fire-sharing
       - name: Unlisted standalone site checks
         run: npm run test:standalone
+      - name: Make 10! logic, types, and browser play
+        run: npm run test:make-10
       - name: Homepage hover, keyboard, touch and responsive checks
         run: npm run test:home
       - name: U.S. data and browser tests
@@ -309,7 +311,7 @@ jobs:
             if [ "$attempt" = 12 ]; then echo 'Pages did not serve this release and backend tag'; exit 1; fi
             sleep 5
           done
-          for route in '' prayer-globe/ church-history/ china-history/ us-denominations/ wcf/2.html wsc/3.html wlc/4.html; do
+          for route in '' prayer-globe/ church-history/ china-history/ us-denominations/ wcf/2.html wsc/3.html wlc/4.html trainyobrain/; do
             test "$(curl -sS -o /dev/null -w '%{http_code}' "$pages/$route")" = 200
           done
 

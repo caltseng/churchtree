@@ -44,6 +44,12 @@ const art = {
   wcf: book('CH. I'),
   wsc: book('Q. 1'),
   wlc: book('Q. 5'),
+  trainyobrain: svg(`<g ${stroke}>
+    <rect x="34" y="130" width="136" height="140" rx="22" fill="#243a2f"/>
+    <rect x="250" y="130" width="136" height="140" rx="22" fill="#243a2f"/>
+    <path d="M192 200h36m-18-18v36"/></g>
+    <g fill="var(--accent)" text-anchor="middle" font-family="Arial" font-size="76" font-weight="700">
+    <text x="102" y="228">7</text><text x="318" y="228">3</text></g>`),
   pink: image('standalone/pink/pink-logo.png'),
   'pink-explore': svg(
     `<g ${stroke}><rect x="82" y="93" width="204" height="227" rx="13" transform="rotate(-12 184 206)"/><rect x="132" y="82" width="204" height="227" rx="13" fill="#fff2f6"/><path d="M173 151h120m-120 49h120m-120 49h86"/></g>`,
@@ -52,6 +58,7 @@ const art = {
 const subtitles = {
   home: 'Follow a rabbit trail',
   'word-made-fire': 'Ancient words. Fresh beats.',
+  trainyobrain: 'Make groups of ten',
   pink: 'Bright Futures',
   'pink-explore': 'Programs, news and resources',
 };

@@ -13,6 +13,7 @@ const pages = [
   ...config.pages,
   ...config.countryHistories,
   ...config.westminsterDocuments,
+  ...(config.optionalPages ?? []).map((page) => ({ ...page, optional: true })),
   ...standalones.flatMap((site) =>
     site.linkPreviews.map((page) => ({ touchIcon: site.touchIcon, ...page, path: `${site.path}/${page.path}` })),
   ),
@@ -174,8 +175,8 @@ function verify(root, files) {
 
 function publish(root, files) {
   const published = new Set(files.map((file) => relative(root, file)));
-  for (const filename of byFile.keys())
-    assert(published.has(filename), `${filename}: registered link preview page missing`);
+  for (const [filename, page] of byFile)
+    if (!page.optional) assert(published.has(filename), `${filename}: registered link preview page missing`);
   for (const file of files)
     fs.writeFileSync(file, withPreview(root, relative(root, file), fs.readFileSync(file, 'utf8')));
   verify(root, files);
