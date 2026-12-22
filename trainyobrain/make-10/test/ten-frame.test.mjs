@@ -1,12 +1,21 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { checkFrameAnswer, generateFrame, readFrameProfile, recordFrameAnswer, saveFrameProfile } from '../src/ten-frame.ts';
+import {
+  checkFrameAnswer,
+  generateFrame,
+  readFrameProfile,
+  recordFrameAnswer,
+  saveFrameProfile,
+} from '../src/ten-frame.ts';
 
 test('all eleven counts fit a ten frame, including empty and full frames', () => {
   for (let count = 0; count <= 10; count++) {
     const ordered = generateFrame('rows', undefined, () => (count + 0.5) / 11);
     assert.equal(ordered.count, count);
-    assert.deepEqual(ordered.cells, Array.from({ length: 10 }, (_, index) => index < count));
+    assert.deepEqual(
+      ordered.cells,
+      Array.from({ length: 10 }, (_, index) => index < count),
+    );
 
     // An identity shuffle must still produce a visibly different scattered pattern.
     let first = true;
@@ -36,11 +45,19 @@ test('checking answers gives the missing dots and rewards fast first tries witho
   const frame = generateFrame('rows', undefined, () => 0.65);
   assert.deepEqual(checkFrameAnswer(frame, 6, 100, true, 600), { correct: false });
   assert.deepEqual(checkFrameAnswer(frame, 7, 100, true, 3099), {
-    correct: true, elapsed: 2999, missing: 3, firstTry: true, quick: true,
+    correct: true,
+    elapsed: 2999,
+    missing: 3,
+    firstTry: true,
+    quick: true,
   });
   assert.equal(checkFrameAnswer(frame, 7, 100, true, 3100).quick, false);
   assert.deepEqual(checkFrameAnswer(frame, 7, 100, false, 1100), {
-    correct: true, elapsed: 1000, missing: 3, firstTry: false, quick: false,
+    correct: true,
+    elapsed: 1000,
+    missing: 3,
+    firstTry: false,
+    quick: false,
   });
 });
 

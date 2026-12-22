@@ -115,7 +115,10 @@ async function playTenFrame(page, touch, screenshots, width) {
   const choices = answers.getByRole('button');
   assert.equal(await frame.locator('.frame-cell').count(), 10);
   assert.equal(await frame.evaluate((element) => getComputedStyle(element).gridTemplateColumns.split(' ').length), 5);
-  assert.deepEqual(await choices.allTextContents(), Array.from({ length: 11 }, (_, i) => String(i)));
+  assert.deepEqual(
+    await choices.allTextContents(),
+    Array.from({ length: 11 }, (_, i) => String(i)),
+  );
   assert(await choices.first().evaluate((element) => element.matches(':focus')));
   const next = page.getByRole('button', { name: 'Next frame' });
   assert(await next.isDisabled());
@@ -131,7 +134,7 @@ async function playTenFrame(page, touch, screenshots, width) {
   await page.screenshot({ path: path.join(screenshots, `ten-frame-${width}.png`) });
 
   const wrong = (initial + 1) % 11;
-  const key = (number) => number === 10 ? 't' : String(number);
+  const key = (number) => (number === 10 ? 't' : String(number));
   if (touch) await choice(wrong).tap();
   else await page.keyboard.press(key(wrong));
   assert.match(await status.textContent(), /Not quite/);
@@ -142,7 +145,10 @@ async function playTenFrame(page, touch, screenshots, width) {
   assert.match(await status.textContent(), new RegExp(`${initial} \\+ ${10 - initial} = 10`));
   assert.equal(await frame.locator('.frame-dot.missing').count(), 10 - initial);
   assert(await next.evaluate((element) => element.matches(':focus')));
-  assert.deepEqual(await page.getByRole('region', { name: 'My best times' }).locator('dd').allTextContents(), ['—', '—']);
+  assert.deepEqual(await page.getByRole('region', { name: 'My best times' }).locator('dd').allTextContents(), [
+    '—',
+    '—',
+  ]);
   await page.screenshot({ path: path.join(screenshots, `ten-frame-answer-${width}.png`) });
 
   if (touch) await next.tap();
