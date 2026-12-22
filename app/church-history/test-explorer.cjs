@@ -2,14 +2,12 @@ const fs = require('fs');
 const path = require('path');
 const assert = require('node:assert/strict');
 const browserTest = require('../scripts/browser-test.cjs');
-const { quarantined } = require('../scripts/browser-quarantine.cjs');
 const { timelineIdle, resizeGraph, timelineNode, openCatalogue, domainSpan } = require('../scripts/browser-state.cjs');
 const repoRoot = path.resolve(__dirname, '../..');
 const root = path.resolve(repoRoot, process.env.CHURCHTREE_TEST_ROOT || 'dist');
 const output = path.join(repoRoot, '.tmp', 'browser-check');
 const scenario = process.argv[2] || 'all';
-if (!['all', 'interactive', 'fixtures', 'expanded-catalogue'].includes(scenario))
-  throw new Error(`Unknown Explorer scenario: ${scenario}`);
+if (!['all', 'interactive', 'fixtures'].includes(scenario)) throw new Error(`Unknown Explorer scenario: ${scenario}`);
 fs.mkdirSync(output, { recursive: true });
 async function openFilters(page) {
   const button = page.getByRole('button', { name: 'Filters', exact: true });
@@ -295,13 +293,10 @@ async function assertCoverageDiscovery(browser, url, mobile) {
   }
 }
 
-const checkExpandedCatalog = (browser, url) =>
-  quarantined('explorer-fixtures/assertExpandedCatalog', () => assertExpandedCatalog(browser, url));
-
 async function assertFixtures(browser, url) {
   await assertCoverageDiscovery(browser, url, false);
   await assertCoverageDiscovery(browser, url, true);
-  await checkExpandedCatalog(browser, url);
+  await assertExpandedCatalog(browser, url);
   await assertActiveStatus(browser, url);
 }
 
@@ -512,13 +507,9 @@ browserTest(
   root,
   async ({ browser, base }) => {
     const url = `${base}/church-history/`;
-    if (scenario === 'expanded-catalogue') {
-      await checkExpandedCatalog(browser, url);
-      return;
-    }
     if (scenario === 'fixtures') {
       await assertFixtures(browser, url);
-      console.log('Explorer fixtures: passed (see quarantine status above if applicable)');
+      console.log('Explorer coverage discovery, expanded catalogue and active status: passed');
       return;
     }
     const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
