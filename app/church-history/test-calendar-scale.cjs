@@ -379,10 +379,21 @@ async function scanNamed(plot, untilTrack = '') {
     const headers = {};
     const wires = {};
     const rails = {};
-    const eras = new Set();
+    const eras = new Map();
+    const captions = new Map();
     const invalid = new Set();
     const frame = () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-    for (let offset = 0; ; offset = Math.min(limit, offset + viewport[size] / 2)) {
+    const offsets = [0];
+    const sampled = new Set(offsets);
+    const addOffset = (position) => {
+      const offset = Math.max(0, Math.min(limit, Math.round(position)));
+      if (sampled.has(offset)) return;
+      sampled.add(offset);
+      offsets.push(offset);
+    };
+    for (let offset = viewport[size] / 2; offset < limit; offset += viewport[size] / 2) addOffset(offset);
+    addOffset(limit);
+    for (const offset of offsets) {
       viewport[scroll] = offset;
       await frame();
       const viewBox = viewport.getBoundingClientRect();
@@ -392,6 +403,8 @@ async function scanNamed(plot, untilTrack = '') {
         .map((button) => ({ button, box: button.getBoundingClientRect() }))
         .sort((a, b) => a.box[origin] - b.box[origin]);
       for (const [index, { button, box }] of measured.entries()) {
+        // A viewport-sized track may never be fully visible at fixed scroll increments.
+        if (viewport.dataset.gtReveal === 'overview') addOffset(Number.parseFloat(button.style[origin]));
         const name = button.querySelector('strong');
         const key = button.dataset.gtTrack;
         const nameBox = name.getBoundingClientRect();
@@ -408,7 +421,29 @@ async function scanNamed(plot, untilTrack = '') {
         )
           invalid.add(key);
       }
-      for (const { textContent } of viewport.querySelectorAll('.gt-named-band title')) eras.add(textContent);
+      for (const band of viewport.querySelectorAll('.gt-named-band[data-gt-era]'))
+        eras.set(band.dataset.gtEra, band.querySelector('title').textContent);
+      for (const caption of viewport.querySelectorAll('.gt-named-caption[data-gt-era]')) {
+        const lines = [...caption.querySelectorAll('.gt-named-era')];
+        if (
+          lines.length &&
+          lines.every((line) => {
+            const bounds = line.getBoundingClientRect();
+            return (
+              bounds.width > 0 &&
+              bounds.height > 0 &&
+              bounds[origin] >= Math.max(viewBox[origin], axisEnd) - 1 &&
+              bounds[end] <= viewBox[end] + 1 &&
+              bounds.left >= viewBox.left - 1 &&
+              bounds.right <= viewBox.right + 1 &&
+              bounds.top >= viewBox.top - 1 &&
+              bounds.bottom <= viewBox.bottom + 1 &&
+              getComputedStyle(line).visibility === 'visible'
+            );
+          })
+        )
+          captions.set(caption.dataset.gtEra, lines.map((line) => line.textContent).join(' '));
+      }
       for (const rail of viewport.querySelectorAll('[data-gt-lineage-bar]'))
         rails[rail.dataset.gtLineageBar] = Number(rail.getAttribute(vertical ? 'y1' : 'x1'));
       for (const wire of viewport.querySelectorAll('.gt-named-wire')) {
@@ -426,13 +461,13 @@ async function scanNamed(plot, untilTrack = '') {
         ({ button, box }) =>
           button.dataset.gtTrack === untilTrack && box[origin] >= axisEnd - 2 && box[end] <= viewBox[end] + 1,
       );
-      if (found || offset >= limit) break;
+      if (found) break;
     }
     if (!untilTrack) {
       viewport[scroll] = 0;
       await frame();
     }
-    return { headers, wires, eras: [...eras], rails, invalid: [...invalid] };
+    return { headers, wires, eras: [...eras], captions: Object.fromEntries(captions), rails, invalid: [...invalid] };
   }, untilTrack);
 }
 
@@ -478,7 +513,7 @@ async function checkNamedCalendar(browser, base, viewport, orientation) {
   const touch = phone ? await page.context().newCDPSession(page) : null;
   const elca = 'evangelical-lutheran-church-in-america';
   const lcmc = 'lutheran-congregations-in-mission-for-christ';
-  const dispute = 'had a full communion dispute that helped prompt the formation of';
+  const dispute = 'had a full communion dispute that helped spur the formation of';
   try {
     await page.addInitScript(() => {
       const tasks = [];
@@ -503,13 +538,33 @@ async function checkNamedCalendar(browser, base, viewport, orientation) {
     assert.equal(await plot.getAttribute('data-orientation'), orientation);
     assert.equal(await page.locator('.gt-axis[data-gt-named-axis]').count(), 1);
     assert(await page.locator('.gt-playback-toggle').isHidden(), 'Playback belongs to Classic calendar');
+    const screenshot = (view) =>
+      process.env.CALENDAR_SCREENSHOTS &&
+      page.screenshot({
+        path: path.join(process.env.CALENDAR_SCREENSHOTS, `${view}-${orientation}-${viewport.width}.png`),
+      });
     const overview = await scanNamed(plot);
+    await screenshot('overview');
     assert.equal(Object.keys(overview.headers).length, 16, 'Fit shows all 16 traditions');
     assert.ok(
       Object.keys(overview.headers).every((key) => key.startsWith('lane:')),
       'Fit never mounts a church track',
     );
-    assert.ok(overview.eras.includes('Synod mergers and realignment'), 'Fit exposes sourced era names');
+    const eraNames = overview.eras.map(([id, title]) => [id, title.replace(/ \([^()]+?\)$/, '')]);
+    assert.ok(
+      eraNames.some(([, name]) => name === 'Synod mergers and realignment'),
+      'Fit uses the sourced era names',
+    );
+    assert.deepEqual(
+      eraNames.filter(([id, name]) => overview.captions[id] !== name).map(([, name]) => name),
+      [],
+      `Fit shows complete era names outside tooltips at ${viewport.width}x${viewport.height} (${orientation})`,
+    );
+    assert.ok(
+      Object.values(overview.captions).every((caption) => !/\u2026|\.{3}/.test(caption)),
+      'Era captions have no ellipses',
+    );
+    assert.equal(overview.headers['lane:Anglican'].dates, '1534\u2013now');
     assert.deepEqual(overview.invalid, [], 'Fit lane names remain readable');
     for (const lane of ['Lutheran', 'Baptist', 'Methodist']) {
       const label = `lane:${lane}`;
@@ -582,8 +637,21 @@ async function checkNamedCalendar(browser, base, viewport, orientation) {
       const node = lane === 'Lutheran' ? `node:${elca}` : Object.keys(story.headers).at(-1);
       await scanNamed(plot, node);
       if (lane === 'Lutheran') {
-        assert.equal(story.headers[node].note, 'Merger of 3 churches');
-        assert.equal(story.headers[`node:${lcmc}`].note, dispute);
+        assert.match(story.headers[node].note, /^Merged from /);
+        for (const predecessor of [
+          'American Lutheran Church',
+          'Lutheran Church in America',
+          'Association of Evangelical Lutheran Churches',
+        ])
+          assert.ok(story.headers[node].note.includes(predecessor), `ELCA merger note names ${predecessor}`);
+        assert.match(
+          story.headers[`node:${lcmc}`].note,
+          new RegExp(
+            `^Evangelical Lutheran Church in America ${dispute} Lutheran Congregations in Mission for Christ$`,
+          ),
+        );
+        const [start, end] = await domain(page);
+        assert.ok(end - start <= 46, 'The opened 1960-2001 era fills the time axis');
         assert.match(story.headers[node].dates, /^1988/);
         const merges = ['alc-to-elca-1987', 'lca-to-elca-1987', 'aelc-to-elca-1987'].map((id) => story.wires[id]);
         const day = (year) => Date.UTC(year, 0, 1) / 86400000;
@@ -599,6 +667,7 @@ async function checkNamedCalendar(browser, base, viewport, orientation) {
         assert.equal(departure.from, merges[0].to, 'The 2001 relationship leaves the ELCA track');
         assert(departure.tentative, 'The 2001 sources describe influence, not a structural split');
         assert.ok(Math.abs(departure.at - story.rails[lcmc]) < 0.5, 'Departure meets LCMC at its recorded start');
+        await screenshot('lutheran-era');
       }
       await track(node).hover();
       assert(await track(node).evaluate((button) => button.matches('.gt-named-active:not(.gt-named-dim)')));

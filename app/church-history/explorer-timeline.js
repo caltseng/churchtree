@@ -26,7 +26,7 @@
     columnHeaderWidth: 156,
     showLineageNote: true,
     landmarks: true,
-    eraNames: 'shorten',
+    eraNames: 'full',
   });
   // Graphiti annotation lane matching no tradition lane: shown unfocused, hidden under any lane focus.
   const CROSS_TRADITION_LANE = 'church-history:cross-tradition';
