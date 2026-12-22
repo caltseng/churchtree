@@ -14,7 +14,14 @@ async function assertFits(page) {
 }
 
 async function assertSumSpace(board, size) {
-  assert.equal(await board.getByRole('textbox').count(), size * 2);
+  const notes = board.getByRole('textbox');
+  assert.equal(await notes.count(), size * 2);
+  assert(
+    await notes.evaluateAll((elements) =>
+      elements.every((element) => parseFloat(getComputedStyle(element).fontSize) >= 16),
+    ),
+    'scratch inputs need at least 16px text to avoid iOS focus zoom',
+  );
   for (let index = 0; index < size; index++) {
     const rightTile = await board.locator(`[data-tile="${index * size + size - 1}"]`).boundingBox();
     const bottomTile = await board.locator(`[data-tile="${size * (size - 1) + index}"]`).boundingBox();
