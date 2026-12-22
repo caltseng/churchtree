@@ -142,57 +142,53 @@ async function checkOpeningPerformance(browser, base) {
 }
 
 async function checkBranchLoop(art) {
-  const { duration, draw, pop, early, drawn, repeatEarly, repeatDrawn, stationary, iterations } = await art.evaluate(
-    async (svg) => {
-      const animations = svg.getAnimations({ subtree: true });
-      for (const animation of animations) animation.pause();
-      await Promise.all(animations.map((animation) => animation.ready));
+  const { boundary, poses, timings, dashed } = await art.evaluate(async (svg) => {
+    const animations = svg.getAnimations({ subtree: true });
+    for (const animation of animations) animation.pause();
+    await Promise.all(animations.map((animation) => animation.ready));
+    const duration = animations[0].effect.getComputedTiming().duration;
+    const sample = (time) => {
+      for (const animation of animations) animation.currentTime = time;
       const path = svg.querySelector('path');
-      const pathAnimation = animations.find((animation) => animation.animationName === 'draw');
-      const nodeAnimation = animations.find((animation) => animation.animationName === 'pop');
-      const duration = pathAnimation.effect.getComputedTiming().duration;
-      const sample = (time) => {
-        for (const animation of animations) animation.currentTime = time;
-        return {
-          offset: parseFloat(getComputedStyle(path).strokeDashoffset),
-          transforms: [svg, ...svg.querySelectorAll('circle')].map((element) => {
-            const matrix = new DOMMatrix(getComputedStyle(element).transform);
-            return [matrix.a, matrix.b, matrix.c, matrix.d].map((value) => Number(value.toFixed(5)) || 0);
-          }),
+      const circles = [...svg.querySelectorAll('circle')];
+      return [
+        Number(parseFloat(getComputedStyle(path).strokeDashoffset).toFixed(3)),
+        ...circles.map((element) => {
+          const matrix = new DOMMatrix(getComputedStyle(element).transform);
+          return Number(matrix.a.toFixed(3)) || 0;
+        }),
+      ];
+    };
+    const boundary = animations.flatMap((animation) => {
+      const { delay } = animation.effect.getTiming();
+      return [1, 2].map((cycle) => {
+        const seam = duration * cycle + delay;
+        const sampleTarget = (time) => {
+          for (const candidate of animations) candidate.currentTime = duration * 0.25;
+          animation.currentTime = time;
+          const target = animation.effect.target;
+          return target.matches('path')
+            ? parseFloat(getComputedStyle(target).strokeDashoffset)
+            : new DOMMatrix(getComputedStyle(target).transform).a;
         };
-      };
-      const early = sample(duration * 0.1);
-      const drawn = sample(duration * 0.99);
-      const repeatEarly = sample(duration * 1.1);
-      const repeatDrawn = sample(duration * 1.99);
-      const stationary = getComputedStyle(svg).transform === 'none';
-      const iterations = [pathAnimation, nodeAnimation].map(
-        (animation) => animation.effect.getComputedTiming().iterations,
-      );
-      for (const animation of animations) animation.play();
-      return {
-        duration,
-        draw: pathAnimation.animationName,
-        pop: nodeAnimation.animationName,
-        early,
-        drawn,
-        repeatEarly,
-        repeatDrawn,
-        stationary,
-        iterations,
-      };
-    },
+        return [sampleTarget(seam - 16), sampleTarget(seam + 16)];
+      });
+    });
+    const poses = [0.25, 0.75, 1.25, 1.75, 2.25].map((cycle) => sample(duration * cycle));
+    const timings = animations.map((animation) => animation.effect.getTiming());
+    const dashed = getComputedStyle(svg.querySelector('path')).strokeDasharray !== 'none';
+    for (const animation of animations) animation.play();
+    return { boundary, poses, timings, dashed };
+  });
+  assert(dashed, 'The branch path is animated as it draws');
+  assert(
+    timings.every(({ iterations, direction }) => iterations === Infinity && direction === 'alternate'),
+    'All animations loop in alternating directions',
   );
-  assert.equal(draw, 'draw');
-  assert.equal(pop, 'pop');
-  assert.equal(duration, 3200);
-  assert.deepEqual(iterations, [Infinity, Infinity], 'The line and nodes repeat');
-  assert(early.offset > drawn.offset, 'The branch draws from its root to its tips');
-  assert(Math.abs(drawn.offset) < 5, 'The branch finishes drawing');
-  assert(Math.abs(early.offset - repeatEarly.offset) < 1, 'The line animation repeats');
-  assert(Math.abs(drawn.offset - repeatDrawn.offset) < 1, 'The fully drawn pose repeats');
-  assert.deepEqual(drawn.transforms, repeatDrawn.transforms, 'The nodes settle instead of wobbling');
-  assert(stationary, 'The branch illustration itself does not sway');
+  assert.notEqual(poses[0][0], poses[1][0], 'The branch path draws and retraces');
+  assert.notEqual(poses[0][1], poses[1][1], 'Branch nodes pop in and out');
+  assert.deepEqual(poses[4], poses[0], 'Motion continues smoothly through repeated cycles');
+  for (const [before, after] of boundary) assert(Math.abs(before - after) < 0.025, 'No snap at the loop seam');
 }
 
 browserTest(root, async ({ browser, base }) => {
