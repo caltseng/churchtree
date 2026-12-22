@@ -107,7 +107,7 @@ jobs:
         run: npm run test:fire-sharing
       - name: Unlisted standalone site checks
         run: npm run test:standalone
-      - name: Make 10! logic, types, and browser play
+      - name: TrainYoBrain logic, types, and browser play
         run: npm run test:make-10
       - name: Homepage hover, keyboard, touch and responsive checks
         run: npm run test:home

@@ -276,14 +276,21 @@ function buildTrainYoBrain() {
   const index = path.join(destination, 'index.html');
   const html = fs.readFileSync(index, 'utf8');
   const standaloneHead = /<head>\s*<meta charset="utf-8">[\s\S]*?<title>Make 10! · TrainYoBrain<\/title>/;
-  const standaloneHeader = /<header id="standalone-header">[\s\S]*?<\/header>/;
-  if (!standaloneHead.test(html) || !standaloneHeader.test(html)) throw new Error('Make 10! page shell did not match');
+  const standaloneHeader = /<header id="standalone-header">[\s\S]*?(<nav class="game-nav"[\s\S]*?<\/nav>)\s*<\/header>/;
+  const gameNav = html.match(standaloneHeader)?.[1];
+  if (!standaloneHead.test(html) || !gameNav) throw new Error('TrainYoBrain page shell did not match');
   const head = shell.head({
     title: 'Make 10! · TrainYoBrain · Main Branch',
     description: 'Make groups of ten, add the leftovers, and solve a whole board of numbers.',
     canonical: `https://${config.domain}/trainyobrain/`,
   });
-  const header = shell.header({ pageName: 'TrainYoBrain · Make 10!', skipTarget: 'play', skipLabel: 'Skip to game' });
+  const header = shell.header({
+    pageName: 'TrainYoBrain · Make 10!',
+    skipTarget: 'play',
+    skipLabel: 'Skip to game',
+    toolbar: gameNav,
+    toolbarLabel: 'Games',
+  });
   fs.writeFileSync(
     index,
     html.replace(standaloneHead, () => '<head>\n' + head).replace(standaloneHeader, () => header),
