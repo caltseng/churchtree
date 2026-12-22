@@ -12,11 +12,20 @@ async function assertFits(page) {
   );
 }
 
-async function play(page) {
+async function play(page, screenshots) {
   const board = page.getByRole('group', { name: 'Number board' });
   const tile = (index) => board.locator(`[data-tile="${index}"]`);
   const initial = await board.getByRole('button').allTextContents();
   assert.equal(initial.length, 16);
+  assert.equal(await board.locator('[data-color]').count(), 0, 'uncompleted tiles must be neutral');
+  assert.equal(
+    new Set(
+      await board
+        .getByRole('button')
+        .evaluateAll((tiles) => tiles.map((tile) => getComputedStyle(tile).backgroundColor)),
+    ).size,
+    1,
+  );
   const stale = await page.context().newPage();
   await stale.goto(page.url());
   await stale.getByText('Pick tiles to make 10', { exact: true }).waitFor();
@@ -28,6 +37,7 @@ async function play(page) {
   assert(await tile(1).evaluate((element) => element === document.activeElement));
   await page.keyboard.press('Space');
   assert.equal(await tile(1).getAttribute('aria-pressed'), 'true');
+  await page.clock.runFor(1100);
   await timer.filter({ hasNotText: /^0:00$/ }).waitFor();
   await page.getByRole('button', { name: 'Clear' }).click();
   assert.equal(await tile(1).getAttribute('aria-pressed'), 'false');
@@ -42,12 +52,34 @@ async function play(page) {
   const survivor = initial.findIndex((_, index) => !hint.includes(index));
   const before = await tile(survivor).boundingBox();
   for (const index of hint) await tile(index).click();
-  assert.equal(await board.locator('.slot').count(), hint.length);
+  await page.clock.runFor(500);
+  await page.evaluate(() => Promise.all(document.getAnimations().map((animation) => animation.finished)));
+  assert.equal(await board.locator('.tile.used:disabled').count(), hint.length);
+  for (const index of hint) {
+    const used = board.getByRole('button', { name: `${initial[index]}, used in group 1`, exact: true });
+    assert(await used.isDisabled());
+    assert.equal(await used.locator('small').textContent(), 'G1');
+    assert.equal(await used.getAttribute('data-color'), '0');
+    assert.equal(
+      await used.evaluate((element) => getComputedStyle(element).backgroundColor),
+      await page.locator('.completed-group').evaluate((element) => getComputedStyle(element).backgroundColor),
+    );
+    assert.notEqual(
+      await used.evaluate((element) => getComputedStyle(element).color),
+      await tile(survivor).evaluate((element) => getComputedStyle(element).color),
+      'used numbers should be subdued',
+    );
+  }
   assert.deepEqual(await tile(survivor).boundingBox(), before, 'a remaining tile moved');
-  assert.equal(await page.locator('.token').count(), 1);
-  assert.equal(await page.locator('.bank strong').textContent(), '10');
+  assert.equal(
+    await page.locator('.completed-group strong').textContent(),
+    `${hint.map((index) => initial[index]).join(' + ')} = 10`,
+  );
+  assert.equal(await page.getByLabel('Grouped total').count(), 0);
+  assert.equal(await page.getByText('banked', { exact: true }).count(), 0);
   await page.getByRole('button', { name: 'Undo' }).click();
   assert.deepEqual(await board.getByRole('button').allTextContents(), initial);
+  assert.equal(await board.locator('[data-color]').count(), 0, 'undo must remove group colors');
 
   const remaining = initial.map(Number);
   let groups = 0;
@@ -61,23 +93,34 @@ async function play(page) {
       await page.keyboard.press('Space');
       remaining[index] = null;
     }
+    if (groups === 1) {
+      await page.evaluate(() => Promise.all(document.getAnimations().map((animation) => animation.finished)));
+      await page.screenshot({ path: path.join(screenshots, 'after-groups-1440.png'), fullPage: true });
+    }
   }
   const leftover = remaining.reduce((total, value) => total + (value ?? 0), 0);
-  const input = page.getByRole('textbox', { name: 'Add the leftover tiles' });
-  assert(await input.evaluate((element) => element === document.activeElement), 'leftover entry is not focused');
-  await input.fill(String(leftover + 1));
-  await input.press('Enter');
-  await page.getByText('Not quite. Try adding again.').waitFor();
-  await input.fill(String(leftover));
-  await input.press('Enter');
-  const final = page.getByRole('textbox', { name: 'What is the grand total?' });
+  const final = page.getByRole('textbox', { name: 'Your total', exact: true });
+  assert(await final.evaluate((element) => element === document.activeElement), 'total entry is not focused');
   assert.equal(await final.inputValue(), '');
+  assert.equal(await page.getByText('Add the leftover tiles', { exact: true }).count(), 0);
+  assert.equal(await page.getByText('Tiles left', { exact: true }).count(), 0);
+  assert.equal(await page.locator('.equation strong').textContent(), 'What is the grand total?');
+  assert.equal(await board.locator('.tile').count(), initial.length, 'all original numbers remain visible');
+  await final.fill(String(groups * 10 + leftover + 1));
+  await final.press('Enter');
+  await page.getByText('Not quite. Try adding again.').waitFor();
+  await page.evaluate(() => Promise.all(document.getAnimations().map((animation) => animation.finished)));
+  await page.screenshot({ path: path.join(screenshots, 'after-total-1440.png'), fullPage: true });
   await final.fill(String(groups * 10 + leftover));
   await final.press('Enter');
   await page.getByText(/Board solved in \d+:\d{2}.*Personal best.*Final answer took/).waitFor();
   assert.equal(await page.locator('.confetti').count(), 1);
-  assert.equal(await page.locator('.token').count(), groups);
-  assert.equal(await page.locator('.bank strong').textContent(), String(groups * 10));
+  assert.equal(await page.locator('.completed-group').count(), groups);
+  await page.clock.runFor(900);
+  await page.getByText('Pick tiles to make 10', { exact: true }).waitFor();
+  assert.equal(await page.locator('.completed-group').count(), 0, 'correct total automatically starts a new board');
+  assert.equal(await timer.textContent(), '0:00', 'celebration does not start the new board clock');
+  assert(await board.locator('button[tabindex="0"]').evaluate((element) => element === document.activeElement));
 
   await stale.getByRole('button', { name: 'New game' }).click();
   await stale.getByText('Game settings', { exact: true }).click();
@@ -106,73 +149,129 @@ async function playTenFrame(page, touch, screenshots, width) {
   await page.getByRole('heading', { name: 'TrainYoBrain · Ten Frame', exact: true }).waitFor();
   assert.equal(await tenFrame.getAttribute('aria-current'), 'page');
   assert.equal(await page.locator('h1').count(), 1);
-  const start = page.getByRole('button', { name: 'Start', exact: true });
-  if (touch) await start.tap();
-  else {
-    await start.focus();
-    await page.keyboard.down('Enter');
-    await page.keyboard.down('Enter');
-    await page.keyboard.up('Enter');
-  }
   const frame = page.locator('.dot-frame');
   const count = () => frame.locator('.frame-dot:not(.missing)').count();
   const answers = page.getByRole('group', { name: 'Number choices' });
   const choices = answers.getByRole('button');
-  assert.equal(await frame.locator('.frame-cell').count(), 10);
-  assert.equal(await frame.evaluate((element) => getComputedStyle(element).gridTemplateColumns.split(' ').length), 5);
-  assert.deepEqual(
-    await choices.allTextContents(),
-    Array.from({ length: 11 }, (_, i) => String(i)),
-  );
-  assert(await choices.first().evaluate((element) => element.matches(':focus')));
-  const next = page.getByRole('button', { name: 'Next frame' });
-  assert(await next.isDisabled());
   const status = page.locator('.frame-feedback');
-  assert.equal(await status.textContent(), '', 'holding Enter must not submit an answer');
-  const initial = await count();
   const choice = (number) => answers.getByRole('button', { name: String(number), exact: true });
-  await assertFits(page);
-  for (const button of await choices.all()) {
-    const box = await button.boundingBox();
-    assert(box.width >= 44 && box.height >= 44, 'Ten Frame choices must retain 44px touch targets');
-    assert(box.y + box.height <= page.viewportSize().height, 'choices should fit without scrolling');
-  }
-  await page.screenshot({ path: path.join(screenshots, `ten-frame-${width}.png`) });
-
-  const wrong = (initial + 1) % 11;
   const key = (number) => (number === 10 ? 't' : String(number));
-  if (touch) await choice(wrong).tap();
-  else await page.keyboard.press(key(wrong));
-  assert.match(await status.textContent(), /Not quite/);
-  assert.equal(await count(), initial, 'a wrong answer keeps the same frame');
-  if (touch) await choice(initial).tap();
-  else await page.keyboard.press(key(initial));
-  assert.match(await status.textContent(), /\d+\.\ds/);
-  assert.match(await status.textContent(), new RegExp(`${initial} \\+ ${10 - initial} = 10`));
-  assert.equal(await frame.locator('.frame-dot.missing').count(), 10 - initial);
-  assert(await next.evaluate((element) => element.matches(':focus')));
-  assert.deepEqual(await page.getByRole('region', { name: 'My best times' }).locator('dd').allTextContents(), [
-    '—',
-    '—',
-  ]);
-  await page.screenshot({ path: path.join(screenshots, `ten-frame-answer-${width}.png`) });
-
-  if (touch) await next.tap();
-  else await page.keyboard.press('Enter');
-  const following = await count();
-  assert.notEqual(following, initial);
-  if (touch) await choice(following).tap();
-  else await page.keyboard.press(key(following));
+  for (const size of [10, 5]) {
+    for (const mode of ['count', 'missing']) {
+      await page.getByText('Game settings', { exact: true }).click();
+      await page.getByLabel('Frame size').selectOption(String(size));
+      await page.getByLabel('Question').selectOption(mode);
+      await page.getByText('Game settings', { exact: true }).click();
+      const start = page.getByRole('button', { name: 'Start', exact: true });
+      if (touch) await start.tap();
+      else {
+        await start.focus();
+        await page.keyboard.down('Enter');
+        await page.keyboard.down('Enter');
+        await page.keyboard.up('Enter');
+      }
+      assert.equal(await status.textContent(), '', 'holding Enter must not submit an answer');
+      assert.equal(await frame.locator('.frame-cell').count(), size);
+      assert.equal(
+        await frame.evaluate((element) => getComputedStyle(element).gridTemplateColumns.split(' ').length),
+        5,
+      );
+      assert.equal(
+        await answers.evaluate((element) => getComputedStyle(element).gridTemplateColumns.split(' ').length),
+        5,
+      );
+      assert.deepEqual(
+        await choices.allTextContents(),
+        Array.from({ length: size }, (_, i) => String(i + 1)),
+      );
+      const boxes = await choices.evaluateAll((elements) =>
+        elements.map((element) => {
+          const { x, y, width, height } = element.getBoundingClientRect();
+          return { x, y, width, height };
+        }),
+      );
+      assert(boxes.every((box) => box.width >= 44 && box.height >= 44));
+      assert(boxes.slice(0, 5).every((box) => box.y === boxes[0].y));
+      if (size === 10) assert(boxes.slice(5).every((box, index) => box.y > boxes[0].y && box.x === boxes[index].x));
+      assert(
+        boxes.every((box) => box.y + box.height <= page.viewportSize().height),
+        'choices fit without scrolling',
+      );
+      assert(await choices.first().evaluate((element) => element.matches(':focus')));
+      const initial = await count();
+      assert(initial >= (mode === 'count' ? 1 : 0) && initial <= (mode === 'count' ? size : size - 1));
+      assert.deepEqual(
+        await frame
+          .locator('.frame-cell')
+          .evaluateAll((cells) => cells.map((cell) => Boolean(cell.querySelector('.frame-dot')))),
+        Array.from({ length: size }, (_, index) => index < initial),
+        'dots must fill top row first, from left to right',
+      );
+      await assertFits(page);
+      await page.screenshot({
+        path: path.join(screenshots, `after-frame-${size}-${mode}-${width}.png`),
+        fullPage: true,
+      });
+      const correct = mode === 'missing' ? size - initial : initial;
+      const wrong = (correct % size) + 1;
+      await page.keyboard.press('0');
+      assert.equal(await status.textContent(), '', 'zero is not an answer shortcut');
+      if (size === 5) {
+        await page.keyboard.press('9');
+        assert.equal(await status.textContent(), '', 'out-of-range shortcuts are ignored');
+      }
+      if (touch) await choice(wrong).tap();
+      else await page.keyboard.press(key(wrong));
+      assert.match(await status.textContent(), /Not quite/);
+      assert.equal(await count(), initial, 'wrong answers keep the same frame');
+      if (touch) await choice(correct).tap();
+      else await page.keyboard.down(key(correct));
+      assert.match(await status.textContent(), new RegExp(`${initial} \\+ ${size - initial} = ${size}`));
+      assert.equal(await frame.locator('.frame-dot.missing').count(), size - initial);
+      assert.equal(await page.locator('.confetti').count(), 1);
+      if (touch)
+        assert.equal(
+          await page.locator('.celebrate').evaluate((element) => getComputedStyle(element).animationName),
+          'none',
+        );
+      await page.screenshot({
+        path: path.join(screenshots, `after-frame-answer-${size}-${mode}-${width}.png`),
+        fullPage: true,
+      });
+      assert.equal(await page.getByRole('button', { name: 'Next frame', exact: true }).count(), 0);
+      await page.clock.runFor(900);
+      assert.equal(await status.textContent(), '');
+      assert.notEqual(await count(), initial, 'correct answers automatically advance to a different count');
+      assert(await choices.first().evaluate((element) => element.matches(':focus')));
+      if (!touch) {
+        await page.keyboard.down(key(correct));
+        assert.equal(await status.textContent(), '', 'a held shortcut must not answer the next frame');
+        await page.keyboard.up(key(correct));
+      }
+      const following = await count();
+      const nextAnswer = mode === 'missing' ? size - following : following;
+      await page.clock.runFor(200);
+      if (touch) await choice(nextAnswer).tap();
+      else await page.keyboard.press(key(nextAnswer));
+      const record = page
+        .getByText(`${size}-frame · ${mode === 'count' ? 'Count dots' : `Missing from ${size}`}`, { exact: true })
+        .locator('xpath=following-sibling::dd');
+      assert.equal(await record.textContent(), '0.2s', 'next answer timing excludes the celebration');
+      await choices.first().dispatchEvent('pointerdown', { pointerId: 1, pointerType: 'mouse' });
+      await page.clock.runFor(900);
+      await choices.first().dispatchEvent('click', { detail: 1 });
+      assert.equal(await status.textContent(), '', 'a pointer press from the previous frame must not answer the next');
+    }
+  }
   const best = page.getByRole('region', { name: 'My best times' }).locator('dd');
-  assert.equal((await best.allTextContents()).filter((value) => /^\d+\.\ds$/.test(value)).length, 1);
-  await page.getByText('Game settings', { exact: true }).click();
-  await page.getByLabel('Frame layout').selectOption('scattered');
   const recorded = await best.allTextContents();
+  assert(recorded.every((value) => value === '0.2s'));
   await page.reload();
   await best.nth(1).waitFor();
   assert.deepEqual(await best.allTextContents(), recorded);
   await page.getByText('Game settings', { exact: true }).click();
-  assert.equal(await page.getByLabel('Frame layout').inputValue(), 'scattered');
+  assert.equal(await page.getByLabel('Frame size').inputValue(), '5');
+  assert.equal(await page.getByLabel('Question').inputValue(), 'missing');
   await games.getByRole('link', { name: 'Make 10!' }).click();
   await page.getByRole('heading', { name: 'TrainYoBrain · Make 10!', exact: true }).waitFor();
 }
@@ -201,14 +300,15 @@ async function run() {
         reducedMotion: touch ? 'reduce' : 'no-preference',
       });
       const page = await context.newPage();
-      if (width === 1440)
-        await page.addInitScript(() => {
-          let seed = 15;
-          Math.random = () => {
-            seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-            return seed / 2 ** 32;
-          };
-        });
+      await page.clock.install({ time: new Date('2026-12-22T12:00:00Z') });
+      await page.clock.pauseAt(new Date('2026-12-22T12:00:01Z'));
+      await page.addInitScript(() => {
+        let seed = 15;
+        Math.random = () => {
+          seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+          return seed / 2 ** 32;
+        };
+      });
       const errors = [];
       page.on('pageerror', (error) => errors.push(error.message));
       page.on('response', (response) => {
@@ -227,7 +327,54 @@ async function run() {
         assert(await page.getByRole('link', { name: 'Skip to game' }).evaluate((link) => link.matches(':focus')));
         await page.keyboard.press('Enter');
         assert(await page.getByRole('main').evaluate((main) => main.matches(':focus')));
-        await play(page);
+        await play(page, screenshots);
+      } else {
+        const originalTotal = (await page.locator('[data-tile]').allTextContents()).reduce(
+          (total, text) => total + Number(text),
+          0,
+        );
+        for (let group = 0; group < 2; group++) {
+          await page.getByRole('button', { name: 'Hint', exact: true }).click();
+          const indexes = await page
+            .locator('[data-hinted=true]')
+            .evaluateAll((tiles) => tiles.map((tile) => tile.dataset.tile));
+          for (const index of indexes) {
+            const tile = page.locator(`[data-tile="${index}"]`);
+            if (touch) await tile.tap();
+            else await tile.click();
+          }
+        }
+        await page.evaluate(() => Promise.all(document.getAnimations().map((animation) => animation.finished)));
+        await assertFits(page);
+        assert.equal(await page.locator('.completed-group').count(), 2);
+        await page.screenshot({ path: path.join(screenshots, `after-groups-${width}.png`), fullPage: true });
+        while (await page.getByRole('button', { name: 'Hint', exact: true }).isEnabled()) {
+          await page.getByRole('button', { name: 'Hint', exact: true }).click();
+          const indexes = await page
+            .locator('[data-hinted=true]')
+            .evaluateAll((tiles) => tiles.map((tile) => tile.dataset.tile));
+          for (const index of indexes) {
+            const tile = page.locator(`[data-tile="${index}"]`);
+            if (touch) await tile.tap();
+            else await tile.click();
+          }
+        }
+        const total = page.getByRole('textbox', { name: 'Your total', exact: true });
+        assert.equal(await total.inputValue(), '');
+        await page.evaluate(() => Promise.all(document.getAnimations().map((animation) => animation.finished)));
+        await assertFits(page);
+        await page.screenshot({ path: path.join(screenshots, `after-total-${width}.png`), fullPage: true });
+        await total.fill(String(originalTotal));
+        if (touch) await page.getByRole('button', { name: 'Check', exact: true }).tap();
+        else await total.press('Enter');
+        if (touch)
+          assert.equal(
+            await page.locator('.celebrate').evaluate((element) => getComputedStyle(element).animationName),
+            'none',
+          );
+        await page.clock.runFor(900);
+        await page.getByText('Pick tiles to make 10', { exact: true }).waitFor();
+        assert.equal(await page.getByRole('timer').textContent(), '0:00');
       }
       if (touch) {
         const tiles = page.locator('[data-tile]');
