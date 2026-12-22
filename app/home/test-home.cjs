@@ -142,36 +142,53 @@ async function checkOpeningPerformance(browser, base) {
 }
 
 async function checkBranchLoop(art) {
-  const { boundary, poses, undashed } = await art.evaluate(async (svg) => {
+  const { boundary, poses, timings, dashed } = await art.evaluate(async (svg) => {
     const animations = svg.getAnimations({ subtree: true });
     for (const animation of animations) animation.pause();
     await Promise.all(animations.map((animation) => animation.ready));
     const duration = animations[0].effect.getComputedTiming().duration;
     const sample = (time) => {
       for (const animation of animations) animation.currentTime = time;
-      return [svg, ...svg.querySelectorAll('circle')].map((element) => {
-        const matrix = new DOMMatrix(getComputedStyle(element).transform);
-        return [matrix.a, matrix.b, matrix.c, matrix.d].map((value) => Number(value.toFixed(5)) || 0);
-      });
+      const path = svg.querySelector('path');
+      const circles = [...svg.querySelectorAll('circle')];
+      return [
+        Number(parseFloat(getComputedStyle(path).strokeDashoffset).toFixed(3)),
+        ...circles.map((element) => {
+          const matrix = new DOMMatrix(getComputedStyle(element).transform);
+          return Number(matrix.a.toFixed(3)) || 0;
+        }),
+      ];
     };
-    const boundary = [1, 2].map((cycle) => [sample(duration * cycle - 16), sample(duration * cycle + 16)]);
-    const poses = [0.25, 0.5, 1.25, 1.5, 2.25].map((cycle) => sample(duration * cycle));
-    const undashed = getComputedStyle(svg.querySelector('path')).strokeDasharray === 'none';
+    const boundary = animations.flatMap((animation) => {
+      const { delay } = animation.effect.getTiming();
+      return [1, 2].map((cycle) => {
+        const seam = duration * cycle + delay;
+        const sampleTarget = (time) => {
+          for (const candidate of animations) candidate.currentTime = duration * 0.25;
+          animation.currentTime = time;
+          const target = animation.effect.target;
+          return target.matches('path')
+            ? parseFloat(getComputedStyle(target).strokeDashoffset)
+            : new DOMMatrix(getComputedStyle(target).transform).a;
+        };
+        return [sampleTarget(seam - 16), sampleTarget(seam + 16)];
+      });
+    });
+    const poses = [0.25, 0.75, 1.25, 1.75, 2.25].map((cycle) => sample(duration * cycle));
+    const timings = animations.map((animation) => animation.effect.getTiming());
+    const dashed = getComputedStyle(svg.querySelector('path')).strokeDasharray !== 'none';
     for (const animation of animations) animation.play();
-    return { boundary, poses, undashed };
+    return { boundary, poses, timings, dashed };
   });
-  assert(undashed, 'The complete branch remains visible');
-  assert.notDeepEqual(poses[0][0], poses[1][0], 'The branch sways');
-  assert.notDeepEqual(poses[0][1], poses[1][1], 'Branch nodes pulse');
-  assert.notDeepEqual(poses[0][1], poses[0][2], 'Branch nodes pulse at different phases');
-  assert.deepEqual(poses.slice(2), [poses[0], poses[1], poses[0]], 'Motion continues past two full loops');
-  for (const [before, after] of boundary) {
-    const end = after.flat();
-    assert(
-      before.flat().every((value, i) => Math.abs(value - end[i]) < 0.025),
-      'No snap at the loop seam',
-    );
-  }
+  assert(dashed, 'The branch path is animated as it draws');
+  assert(
+    timings.every(({ iterations, direction }) => iterations === Infinity && direction === 'alternate'),
+    'All animations loop in alternating directions',
+  );
+  assert.notEqual(poses[0][0], poses[1][0], 'The branch path draws and retraces');
+  assert.notEqual(poses[0][1], poses[1][1], 'Branch nodes pop in and out');
+  assert.deepEqual(poses[4], poses[0], 'Motion continues smoothly through repeated cycles');
+  for (const [before, after] of boundary) assert(Math.abs(before - after) < 0.025, 'No snap at the loop seam');
 }
 
 browserTest(root, async ({ browser, base }) => {
