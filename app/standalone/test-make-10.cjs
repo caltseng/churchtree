@@ -68,7 +68,10 @@ async function play(page, screenshots) {
   assert(first >= 0 && second >= 0, 'test board must have an over-target pair');
   await tile(first).click();
   await tile(second).click();
-  assert.equal(await page.locator('.equation').innerText(), `${values[first]} + ${values[second]} = ${values[first] + values[second]}`);
+  assert.equal(
+    await page.locator('.equation').innerText(),
+    `${values[first]} + ${values[second]} = ${values[first] + values[second]}`,
+  );
   await tile(second).click();
   assert.equal(await tile(second).getAttribute('aria-pressed'), 'false');
 
