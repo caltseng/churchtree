@@ -298,9 +298,16 @@ async function playTenFrame(page, touch, screenshots, width) {
     await correct.tap();
     assert(await answers.evaluate((element) => element.matches(':focus')));
     assert.deepEqual(await playPosition(page, '.frame-choices'), position, 'feedback focus scrolled the viewport');
+    await answers.evaluate((element) => window.scrollBy(0, element.getBoundingClientRect().bottom + 4));
+    assert((await choices.first().boundingBox()).y < 0, 'the first choice is above the viewport');
+    const feedbackPosition = await playPosition(page, '.frame-choices');
     await page.clock.runFor(900);
-    assert(await choices.first().evaluate((element) => element.matches(':focus')));
-    assert.deepEqual(await playPosition(page, '.frame-choices'), position, 'next-problem focus scrolled the viewport');
+    assert(await answers.evaluate((element) => element.matches(':focus')));
+    assert.deepEqual(
+      await playPosition(page, '.frame-choices'),
+      feedbackPosition,
+      'next-problem focus scrolled the viewport',
+    );
     await page.setViewportSize(viewport);
   }
   await games.getByRole('link', { name: 'Make 10!' }).click();
@@ -466,6 +473,18 @@ async function playNumberBonds(page, touch, screenshots, width) {
   assert.equal(await record().textContent(), '—', 'new settings have separate records');
   await assertFits(page);
   await page.screenshot({ path: path.join(screenshots, `number-bonds-eight-${width}.png`), fullPage: true });
+  if (width === 320) {
+    const viewport = page.viewportSize();
+    for (const index of findBonds(await numbers())[0]) await pick(index);
+    await page.setViewportSize({ width, height: 160 });
+    await status.evaluate((element) => element.scrollIntoView({ block: 'center' }));
+    assert((await tile(0).boundingBox()).y < 0, 'the first bond tile is above the viewport');
+    const position = await playPosition(page, '.bond-board');
+    await page.clock.runFor(900);
+    assert.equal(await status.textContent(), '0 of 3 selected');
+    assert.deepEqual(await playPosition(page, '.bond-board'), position, 'automatic bond advance scrolled the viewport');
+    await page.setViewportSize(viewport);
+  }
   await settings(3, 3);
   assert.deepEqual(
     (await numbers()).sort((a, b) => a - b),
