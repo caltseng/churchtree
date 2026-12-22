@@ -527,6 +527,9 @@ async function run() {
       assert.equal(await page.locator('meta[property="og:title"]').getAttribute('content'), 'GridSum · TrainYoBrain');
       await page.getByText('Target: 10', { exact: true }).waitFor();
       await assertSumSpace(page.getByRole('group', { name: 'Number board' }), 4);
+      const total = page.getByRole('textbox', { name: 'Your total', exact: true });
+      assert(await total.isVisible());
+      assert(await total.isEnabled());
       await assertFits(page);
       await page.screenshot({ path: path.join(screenshots, `grid-sum-${width}.png`) });
 
@@ -567,7 +570,6 @@ async function run() {
             else await tile.click();
           }
         }
-        const total = page.getByRole('textbox', { name: 'Your total', exact: true });
         assert.equal(await total.inputValue(), '');
         await page.evaluate(() => Promise.all(document.getAnimations().map((animation) => animation.finished)));
         await assertFits(page);
@@ -583,6 +585,33 @@ async function run() {
         await page.clock.runFor(900);
         await page.getByText('Target: 10', { exact: true }).waitFor();
         assert.equal(await page.getByRole('timer').textContent(), '0:00');
+      }
+      if (width === 390) {
+        const check = page.getByRole('button', { name: 'Check', exact: true });
+        const rowNote = page.getByRole('textbox', { name: 'Row 1 sum', exact: true });
+        const original = (await page.locator('[data-tile]').allTextContents()).map(Number);
+        const answer = original.reduce((sum, tile) => sum + tile, 0);
+        await rowNote.fill('1');
+        await total.tap();
+        await page.clock.runFor(1500);
+        assert.equal(await page.getByRole('timer').textContent(), '0:01', 'focusing the answer starts the board clock');
+        await total.fill(String(answer + 1));
+        await check.tap();
+        await page.getByText('Not quite. Try adding again.', { exact: true }).waitFor();
+        assert.deepEqual((await page.locator('[data-tile]').allTextContents()).map(Number), original);
+        assert.equal(await rowNote.inputValue(), '1', 'a wrong grand total leaves scratch notes intact');
+        await total.fill(String(answer));
+        await check.tap();
+        await page.getByText('You did it!', { exact: true }).waitFor();
+        await page.getByText(/Board solved in 0:01!.*Final answer took 1\.5s/).waitFor();
+        assert(await total.isVisible());
+        assert(await total.isDisabled());
+        assert(await check.isDisabled());
+        await page.clock.runFor(900);
+        await page.getByText('Target: 10', { exact: true }).waitFor();
+        assert(await total.isEnabled());
+        assert.equal(await total.inputValue(), '');
+        assert.equal(await rowNote.inputValue(), '', 'an early solve still clears scratch notes on the next board');
       }
       if (touch) {
         const tiles = page.locator('[data-tile]');

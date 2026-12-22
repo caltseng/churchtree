@@ -4,10 +4,32 @@
   const input = form.elements[0];
   const valid = (number) => /^[1-9]\d*$/.test(number) && Number(number) <= Number(form.dataset.count);
   const size = Number(form.dataset.pageSize) || 1;
+  const pageName = document.querySelector('.page-name');
+  const bookTitle = pageName.textContent;
   const url = (number, hash = '') => {
     const start = Math.floor((number - 1) / size) * size + 1;
     return `${start === 1 ? './' : `${start}.html`}${hash || `#${form.dataset.anchor}${number}`}`;
   };
+  function updateSectionHeading() {
+    const target = location.hash ? document.getElementById(location.hash.slice(1)) : null;
+    if (location.hash && (!target || !document.getElementById('reading').contains(target))) return;
+    let heading = target?.closest('.catechism-part');
+    const article = target?.closest('article');
+    if (!heading && article) {
+      for (let sibling = article.previousElementSibling; sibling; sibling = sibling.previousElementSibling) {
+        if (sibling.matches('.catechism-part')) {
+          heading = sibling;
+          break;
+        }
+      }
+    }
+    heading ||= document.querySelector('#reading .catechism-part');
+    if (!heading) return;
+    pageName.textContent = heading.textContent;
+    document.title = `${heading.textContent} · ${bookTitle} · Main Branch`;
+  }
+  addEventListener('hashchange', updateSectionHeading);
+  updateSectionHeading();
   const values = new URLSearchParams(location.search).getAll(input.name);
   if (values.length) {
     if (values.length === 1 && valid(values[0])) {

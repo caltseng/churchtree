@@ -10,7 +10,7 @@
 
   async function loadData() {
     retry.disabled = true;
-    loadStatus.textContent = 'Loading globe and briefings…';
+    loadStatus.textContent = 'Loading places and briefings…';
     let data, rendered;
     try {
       const response = await window.ContentClient.fetchContent('prayer-globe', 'Unable to load globe data.', {
@@ -41,8 +41,12 @@
   function start(data, rendered) {
     const body = document.body;
     const stage = document.getElementById('globe');
+    const loading = document.getElementById('globe-loading');
+    const controls = stage.querySelector('.globe-controls');
     const toolbar = document.getElementById('globe-toolbar');
     const directory = document.getElementById('directory');
+    const sheetHeader = document.getElementById('briefing-sheet-header');
+    const sheetToggle = document.getElementById('briefing-sheet-toggle');
     const closeButton = document.getElementById('close-briefing');
     const searchInput = document.getElementById('place-search');
     const searchStatus = document.getElementById('search-status');
@@ -126,6 +130,13 @@
       return null;
     }
 
+    function setBriefingSize(size) {
+      const expanded = size === 'expanded';
+      body.dataset.briefingSize = expanded ? 'expanded' : 'compact';
+      sheetToggle.setAttribute('aria-expanded', String(expanded));
+      sheetToggle.textContent = expanded ? 'More globe' : 'More reading';
+    }
+
     function select(id, { push = false, focus = false, move = false, instant = false } = {}) {
       const found = placeOf(id);
       if (!found) return deselect({ push: false });
@@ -133,6 +144,7 @@
         const today = model.todayISO();
         profiles.innerHTML = rendered.profile(found.place, found.type, today);
         profiles.firstElementChild.classList.add('is-selected');
+        setBriefingSize('expanded');
         for (const node of profiles.querySelectorAll('.freshness[data-event-date]')) {
           const state = model.freshness(node.dataset.eventDate, today);
           node.textContent = state.label;
@@ -141,6 +153,7 @@
       }
       selected = id;
       directory.hidden = true;
+      sheetHeader.hidden = false;
       closeButton.hidden = false;
       body.classList.add('has-selection');
       if (view) syncGlobeSelection(found, move, instant);
@@ -172,8 +185,10 @@
       selected = null;
       profiles.replaceChildren();
       directory.hidden = false;
+      sheetHeader.hidden = true;
       closeButton.hidden = true;
       body.classList.remove('has-selection');
+      body.removeAttribute('data-briefing-size');
       view?.setSelection(null, null);
       if (push) history.pushState({ place: null }, '', model.stateURL(location.pathname, location.search, mode, null));
       if (focusTarget) focusTarget.focus();
@@ -213,6 +228,9 @@
     });
     for (const button of document.querySelectorAll('[data-mode-choice]'))
       button.addEventListener('click', () => setMode(button.dataset.modeChoice));
+    sheetToggle.addEventListener('click', () =>
+      setBriefingSize(body.dataset.briefingSize === 'expanded' ? 'compact' : 'expanded'),
+    );
     closeButton.addEventListener('click', () => {
       const previous = selected;
       deselect();
@@ -235,6 +253,7 @@
       try {
         const { createGraphitiGlobe } = await import(controlModuleURL);
         view = createGraphitiGlobe(document.getElementById('globe-mount'), options);
+        loading.hidden = true;
       } catch (error) {
         console.error('Unable to load the interactive globe:', error);
         document.getElementById('globe-renderer-error').textContent =
@@ -244,6 +263,7 @@
         loadStatus.textContent = '';
       }
       stage.hidden = false;
+      controls.hidden = false;
       body.classList.add('has-globe');
       spinButton.addEventListener('click', () => view.setSpinning(!view.isSpinning()));
       document.getElementById('zoom-in').addEventListener('click', () => view.zoomBy(1.5));
