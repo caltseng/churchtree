@@ -8,7 +8,8 @@ const repoRoot = path.resolve(__dirname, '../..');
 const root = path.resolve(repoRoot, process.env.CHURCHTREE_TEST_ROOT || 'dist');
 const output = path.join(repoRoot, '.tmp', 'browser-check');
 const scenario = process.argv[2] || 'all';
-if (!['all', 'interactive', 'fixtures'].includes(scenario)) throw new Error(`Unknown Explorer scenario: ${scenario}`);
+if (!['all', 'interactive', 'fixtures', 'expanded-catalogue'].includes(scenario))
+  throw new Error(`Unknown Explorer scenario: ${scenario}`);
 fs.mkdirSync(output, { recursive: true });
 async function openFilters(page) {
   const button = page.getByRole('button', { name: 'Filters', exact: true });
@@ -294,10 +295,13 @@ async function assertCoverageDiscovery(browser, url, mobile) {
   }
 }
 
+const checkExpandedCatalog = (browser, url) =>
+  quarantined('explorer-fixtures/assertExpandedCatalog', () => assertExpandedCatalog(browser, url));
+
 async function assertFixtures(browser, url) {
   await assertCoverageDiscovery(browser, url, false);
   await assertCoverageDiscovery(browser, url, true);
-  await quarantined('explorer-fixtures/assertExpandedCatalog', () => assertExpandedCatalog(browser, url));
+  await checkExpandedCatalog(browser, url);
   await assertActiveStatus(browser, url);
 }
 
@@ -508,6 +512,10 @@ browserTest(
   root,
   async ({ browser, base }) => {
     const url = `${base}/church-history/`;
+    if (scenario === 'expanded-catalogue') {
+      await checkExpandedCatalog(browser, url);
+      return;
+    }
     if (scenario === 'fixtures') {
       await assertFixtures(browser, url);
       console.log('Explorer fixtures: passed (see quarantine status above if applicable)');

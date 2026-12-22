@@ -16,7 +16,7 @@ The advisory run also keeps a single browser-wide Chromium input trace in memory
 
 ## Active quarantine
 
-- **Explorer expanded catalogue** (`explorer-fixtures/assertExpandedCatalog`): [PR #424's first Site run](https://github.com/caltseng/churchtree/actions/runs/51170890285/job/158040121131) read `Historical body` from the loading placeholder instead of the selected record's `1855–now` date. The fixture now waits for the selected record's **Trace ancestry** control before checking the same date and title. The other Explorer fixtures stay required.
+- **Explorer expanded catalogue** (`explorer-fixtures/assertExpandedCatalog`): [PR #424's first Site run](https://github.com/caltseng/churchtree/actions/runs/51170890285/job/158040121131) read `Historical body` from the loading placeholder instead of the selected record's `1855–now` date. The fixture now waits for the selected record's **Trace ancestry** control before checking the same date and title. The advisory workflow selects this scenario explicitly; the other Explorer fixtures stay required.
 
 ## Re-enabled
 
