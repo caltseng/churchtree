@@ -142,36 +142,57 @@ async function checkOpeningPerformance(browser, base) {
 }
 
 async function checkBranchLoop(art) {
-  const { boundary, poses, undashed } = await art.evaluate(async (svg) => {
-    const animations = svg.getAnimations({ subtree: true });
-    for (const animation of animations) animation.pause();
-    await Promise.all(animations.map((animation) => animation.ready));
-    const duration = animations[0].effect.getComputedTiming().duration;
-    const sample = (time) => {
-      for (const animation of animations) animation.currentTime = time;
-      return [svg, ...svg.querySelectorAll('circle')].map((element) => {
-        const matrix = new DOMMatrix(getComputedStyle(element).transform);
-        return [matrix.a, matrix.b, matrix.c, matrix.d].map((value) => Number(value.toFixed(5)) || 0);
-      });
-    };
-    const boundary = [1, 2].map((cycle) => [sample(duration * cycle - 16), sample(duration * cycle + 16)]);
-    const poses = [0.25, 0.5, 1.25, 1.5, 2.25].map((cycle) => sample(duration * cycle));
-    const undashed = getComputedStyle(svg.querySelector('path')).strokeDasharray === 'none';
-    for (const animation of animations) animation.play();
-    return { boundary, poses, undashed };
-  });
-  assert(undashed, 'The complete branch remains visible');
-  assert.notDeepEqual(poses[0][0], poses[1][0], 'The branch sways');
-  assert.notDeepEqual(poses[0][1], poses[1][1], 'Branch nodes pulse');
-  assert.notDeepEqual(poses[0][1], poses[0][2], 'Branch nodes pulse at different phases');
-  assert.deepEqual(poses.slice(2), [poses[0], poses[1], poses[0]], 'Motion continues past two full loops');
-  for (const [before, after] of boundary) {
-    const end = after.flat();
-    assert(
-      before.flat().every((value, i) => Math.abs(value - end[i]) < 0.025),
-      'No snap at the loop seam',
-    );
-  }
+  const { duration, draw, pop, early, drawn, repeatEarly, repeatDrawn, stationary, iterations } = await art.evaluate(
+    async (svg) => {
+      const animations = svg.getAnimations({ subtree: true });
+      for (const animation of animations) animation.pause();
+      await Promise.all(animations.map((animation) => animation.ready));
+      const path = svg.querySelector('path');
+      const pathAnimation = animations.find((animation) => animation.animationName === 'draw');
+      const nodeAnimation = animations.find((animation) => animation.animationName === 'pop');
+      const duration = pathAnimation.effect.getComputedTiming().duration;
+      const sample = (time) => {
+        for (const animation of animations) animation.currentTime = time;
+        return {
+          offset: parseFloat(getComputedStyle(path).strokeDashoffset),
+          transforms: [svg, ...svg.querySelectorAll('circle')].map((element) => {
+            const matrix = new DOMMatrix(getComputedStyle(element).transform);
+            return [matrix.a, matrix.b, matrix.c, matrix.d].map((value) => Number(value.toFixed(5)) || 0);
+          }),
+        };
+      };
+      const early = sample(duration * 0.1);
+      const drawn = sample(duration * 0.99);
+      const repeatEarly = sample(duration * 1.1);
+      const repeatDrawn = sample(duration * 1.99);
+      const stationary = getComputedStyle(svg).transform === 'none';
+      const iterations = [pathAnimation, nodeAnimation].map(
+        (animation) => animation.effect.getComputedTiming().iterations,
+      );
+      for (const animation of animations) animation.play();
+      return {
+        duration,
+        draw: pathAnimation.animationName,
+        pop: nodeAnimation.animationName,
+        early,
+        drawn,
+        repeatEarly,
+        repeatDrawn,
+        stationary,
+        iterations,
+      };
+    },
+  );
+  assert.equal(draw, 'draw');
+  assert.equal(pop, 'pop');
+  assert.equal(duration, 3200);
+  assert.deepEqual(iterations, [Infinity, Infinity], 'The line and nodes repeat');
+  assert(early.offset > drawn.offset, 'The branch draws from its root to its tips');
+  assert(Math.abs(drawn.offset) < 5, 'The branch finishes drawing');
+  assert(Math.abs(early.offset - repeatEarly.offset) < 1, 'The line animation repeats');
+  assert(Math.abs(drawn.offset - repeatDrawn.offset) < 1, 'The fully drawn pose repeats');
+  assert.deepEqual(drawn.transforms, repeatDrawn.transforms, 'The nodes settle instead of wobbling');
+  assert(stationary, 'The branch illustration itself does not sway');
 }
 
 browserTest(root, async ({ browser, base }) => {
