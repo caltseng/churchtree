@@ -124,6 +124,31 @@ test('validator rejects duplicate country codes and a missing cutoff population'
   assert(validate(cutoff).some((error) => error.includes('The next country must have a positive population')));
 });
 
+test('Bulgaria and Sofia are covered without moving the population cutoff', () => {
+  const { directory, methods } = renderContent(data);
+  assert.match(directory, /href="#bulgaria"[^>]*>Bulgaria<\/a>.*href="#sofia"[^>]*>Sofia<\/a>/);
+  assert.match(methods, /South Sudan was first below the population cutoff/);
+  assert.match(methods, /Additional countries: Bulgaria/);
+  assert.match(methods, /<td>110<\/td><th scope="row">Bulgaria<\/th>.*Sofia.*Plovdiv/);
+
+  const unlisted = clone(data);
+  unlisted.places.selection.exceptions = [];
+  assert(validate(unlisted).some((error) => error.includes('bulgaria rank 110 is out of order')));
+
+  const aboveCutoff = clone(data);
+  aboveCutoff.places.selection.exceptions.push('tunisia');
+  assert(validate(aboveCutoff).some((error) => error.startsWith('tunisia exception must rank below')));
+});
+
+test('the renderer still accepts earlier schema-2 payloads without exceptions', () => {
+  const earlier = clone(data);
+  earlier.places.countries = earlier.places.countries.filter(({ id }) => id !== 'bulgaria');
+  earlier.places.cities = earlier.places.cities.filter(({ id }) => id !== 'sofia');
+  earlier.batches = earlier.batches.filter(({ file }) => file !== 'briefings/bgr.json');
+  delete earlier.places.selection.exceptions;
+  assert.match(renderContent(earlier).methods, /South Sudan was first below the population cutoff/);
+});
+
 test('validator keeps devotional framing and verses out of shared World overview content', () => {
   const copy = clone(data);
   const shared = firstProfile(copy, 'india').items.find((item) => item.category !== 'church');

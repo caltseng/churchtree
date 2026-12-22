@@ -361,8 +361,9 @@ ${section(
       })
       .join('');
     const coverageNotes = data.batches.map((batch) => `<li>${esc(batch.coverage)}</li>`).join('');
-    const methods = `<p>Each briefing shows its own research and review dates and cites the sources beside each claim. Summaries are original; they are not copied reporting.</p>
-<details><summary>How places were chosen</summary><p>${esc(selection.countryRule)}</p><p>${esc(selection.cityRule)} The next country, ${esc(selection.next.unName)}, had ${esc(model.formatPeople(selection.next.population2025))} people. Exceptions: ${selection.exceptions.length ? selection.exceptions.map(esc).join('; ') : 'none'}.</p><ul>${selection.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>
+    const exceptions = (selection.exceptions ?? []).map((id) => esc(ctx.countries.get(id).name));
+    const extra = exceptions.length ? ` Additional countries: ${exceptions.join(', ')}.` : '';
+    const methods = `<details><summary>How places were chosen</summary><p>${esc(selection.countryRule)}</p><p>${esc(selection.cityRule)} ${esc(selection.next.unName)} was first below the population cutoff, with ${esc(model.formatPeople(selection.next.population2025))} people.${extra}</p><ul>${selection.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>
 <div class="table-scroll"><table><caption>Roster (UN names, mid-2025)</caption><thead><tr><th scope="col">Rank</th><th scope="col">Country</th><th scope="col">Population</th><th scope="col">Largest city</th><th scope="col">Next-largest city</th></tr></thead><tbody>${roster}</tbody></table></div>
 <p>${selection.sources.map((s) => `<a href="${esc(s.url)}">${esc(s.title)}</a>`).join(' · ')}</p></details>
 <details class="prayer-only"><summary>Spiritual statistics: definitions and coverage</summary><p>Christian, Protestant, evangelical, Pentecostal or charismatic, and born-again figures are kept separate and use each publisher’s definition, denominator, geography and year. Survey shares of adults are never applied to whole populations, and national figures are never applied to cities; city pages show them only as country context. “Unavailable” means the figure was researched but not established; it does not mean zero.</p>${coverageTable(data, ctx)}<ul>${coverageNotes}</ul></details>`;
@@ -379,7 +380,7 @@ ${section(
 <html lang="en"><head>${shell.head({
       title: 'Prayer globe · Main Branch',
       description:
-        'Explore the 80 most populous countries and areas and their largest cities in World overview or Christian prayer mode.',
+        'Explore 81 countries and areas and their largest cities in World overview or Christian prayer mode.',
       canonical: `https://${shell.domain}/prayer-globe/`,
     })}
 <meta name="referrer" content="no-referrer">
@@ -425,7 +426,7 @@ ${section(
 </div>
 </main>
 <section id="about" class="about" aria-labelledby="about-heading"><h2 id="about-heading">Sources and methods</h2>
-<p>Sourced briefings on the 80 most populous countries and areas and their largest cities.<span class="prayer-only"> Christian prayer mode adds church context and prayer focuses.</span></p>
+<p>Sourced briefings on 81 countries and areas and their largest cities.<span class="prayer-only"> Christian prayer mode adds church context and prayer focuses.</span></p>
 <p id="globe-help"><span class="swatch covered"></span>Briefing <span class="swatch city"></span>City briefing <span class="swatch none"></span>No briefing yet. Zoom in to see city names.</p>
 <p>Places: United Nations, <a href="https://population.un.org/wup/">World Urbanization Prospects 2025</a> (CC BY 3.0 IGO), consistent with World Population Prospects 2024. Boundaries: <a href="https://www.naturalearthdata.com/">Natural Earth</a> 1:110m Admin 0 v5.1.2, public domain. Boundaries are for navigation, not a statement on disputed borders.</p>
 <div id="globe-methods"></div>

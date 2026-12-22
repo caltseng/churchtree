@@ -1,0 +1,121 @@
+{
+  "candidateBaseSha": "6784e86eb155c5b9959e7f66066734afce9c07e4",
+  "accessedOn": "2026-12-22",
+  "scope": "New Bulgaria and Sofia profiles and their roster entries only. Covers all context, titles, summaries, prayer premises, measures and roster values. No existing profile was refreshed.",
+  "manifest": [
+    { "country": "bulgaria", "city": "sofia", "file": "bgr.json" }
+  ],
+  "discovery": {
+    "urls": [
+      "https://operationworld.org/locations/bulgaria/",
+      "https://operationworld.org/prayer-calendar/03-20/",
+      "https://operationworld.org/terms/"
+    ],
+    "coverage": "Opened the full country profile and all seven March 20 More themes as leads only. Replaced these leads with independent local, official and institutional evidence; no Operation World prose, figures, outlines, imagery or public references reused.",
+    "limits": [
+      "The 2021 NSI census groups respondents by denomination, not evangelical or born-again identity. A bounded search for a comparable national measure surfaced historical estimates and denominational counts, neither appropriate as a current measure of evangelical identity.",
+      "Census Annex Table 3 distinguishes Sofia district and Sofia (capital) district; the district aggregates do not measure the UN urban area.",
+      "Inaccessible local ministry and visitor pages and search snippets were not used as evidence. Institutional claims are limited to the particular institutions and periods cited.",
+      "No identifying details of service users, converts or vulnerable believers, and no small census cells, addresses or contact information about those groups."
+    ]
+  },
+  "claims": [
+    {
+      "records": ["places.json: bulgaria", "places.json: selection.next"],
+      "sourceId": "un-wup-2025-f01",
+      "locator": "2025 revision, Total sheet, Country/Area rows sorted descending by column CH; Bulgaria Total!CH188",
+      "verified": "Bulgaria BGR/M49 100 is rank 110 (6,714.560 thousand); South Sudan is rank 81 (12,188.788 thousand) and remains the first country below the regular cutoff."
+    },
+    {
+      "records": ["places.json: sofia", "sofia context"],
+      "sourceId": "un-wup-2025-f21",
+      "locator": "2025 revision, Data rows 1517–1534 (column E = BGR); compare BJ; Sofia row 1529 and Plovdiv row 1525",
+      "verified": "Sofia code 100 is capital-flagged and largest at 1,067.136 thousand; Plovdiv code 424 is next at 329.838 thousand. Columns J–K are population-weighted longitude and latitude. Convert population from thousands and round coordinates to three decimals."
+    },
+    {
+      "records": ["bulgaria context", "sofia context"],
+      "sourceId": "bgr-eu-profile",
+      "locator": "Overview; Political system",
+      "verified": "EU membership began in 2007; euro adoption in 2026; parliamentary republic; capital Sofia. The capital's population rank is from the separate UN comparison."
+    },
+    {
+      "records": ["bulgaria-rila-monastery", "sofia-boyana-frescoes"],
+      "sourceIds": ["bgr-rila-unesco", "sofia-boyana-unesco"],
+      "locator": "Rila: English description and Brief synthesis; Boyana: English description, addition and frescoes",
+      "verified": "Rila's tenth-century origins and nineteenth-century reconstruction; Boyana's medieval addition and frescoes dated 1259. The focuses express thanksgiving and ask for preservation, not claims about visitors' beliefs."
+    },
+    {
+      "records": ["bulgaria-youth-employment"],
+      "sourceId": "bgr-nsi-labour",
+      "locator": "13 November 2026 release, Unemployment and Methodological notes",
+      "verified": "8.1% of the labour force aged 15–29, 0.6 points below the same quarter of 2025. The focus asks for support finding work without inferring an unemployment cause."
+    },
+    {
+      "records": ["bulgaria-household-poverty", "sofia-capital-district-poverty"],
+      "sourceId": "bgr-nsi-poverty",
+      "locator": "23 April 2026 release, Table 1, Figure 11 and text, Methodological notes and Basic concepts",
+      "verified": "EU-SILC 2025: 21.2% below the national income threshold among people in private households; 1,304 BGN monthly poverty threshold for Sofia (capital) district on the equivalised basis. The latter is not a poverty rate or the UN city footprint."
+    },
+    {
+      "records": [
+        "bulgaria-christian-affiliation",
+        "bulgaria-protestant-affiliation",
+        "bulgaria-evangelical-estimate",
+        "sofia-christian-estimate"
+      ],
+      "sourceId": "bgr-nsi-census",
+      "locator": "21 December 2022 release; link to census report, Religious denomination pp. 8–9 and annex Table 3",
+      "verified": "71.5% of respondents identified as Christian; the Protestant count is 69,852. The respondent base includes the 'do not want to answer' response. No distinct evangelical count or Christian share matching Sofia's UN boundary in this release; neither gap is reported as zero."
+    },
+    {
+      "records": ["bulgaria-braille-bible"],
+      "sourceId": "bgr-bible-society",
+      "locator": "Our history, final paragraph",
+      "verified": "The Bible Society reports completion of Braille printing in April 2014 and online and mobile access from early 2014. The focus asks for accessible use, not a claim about uptake."
+    },
+    {
+      "records": ["bulgaria-caritas-service", "sofia-caritas-outreach"],
+      "sourceIds": ["bgr-caritas-2025", "sofia-caritas-homeless"],
+      "locator": "5 June 2026 annual report announcement, first paragraph; Bulgarian homelessness services page, mobile and drop-in Sofia paragraphs",
+      "verified": "National network's named categories of support in 2025; separately, Sofia teams' document support, washing, laundry and counselling. Both are attributed, not population-level evidence or a claim that services cover everyone."
+    },
+    {
+      "records": ["sofia-winter-air"],
+      "sourceId": "sofia-low-emission-zone",
+      "locator": "English fourth-season notice, dates, vehicle groups and purpose",
+      "verified": "Season began on 1 December 2026 and ends on 28 February 2027; city-centre rings restrict specified vehicle emissions classes. Cleaner air is a policy goal and prayer focus, not a measured result."
+    },
+    {
+      "records": ["sofia-biblical-studies"],
+      "sourceId": "sofia-biblical-library",
+      "locator": "Biblical Library in Sofia, opening description and reading-room paragraph",
+      "verified": "Sofia University reports that the theology faculty opened the library in 1998 and describes its research and collections. No current holdings total, rankings or private contacts reused."
+    }
+  ],
+  "reuse": [
+    {
+      "sourceIds": ["un-wup-2025-f01", "un-wup-2025-f21"],
+      "termsUrl": "https://creativecommons.org/licenses/by/3.0/igo/",
+      "basis": "Keep UN DESA Population Division credit and CC BY 3.0 IGO notice with selected values and disclose scaling/rounding; no UN text, mapping assets or workbooks redistributed."
+    },
+    {
+      "sourceIds": ["bgr-eu-profile"],
+      "termsUrl": "https://european-union.europa.eu/legal-notice_en",
+      "basis": "Credit the European Union; use country facts in original wording only."
+    },
+    {
+      "sourceIds": ["bgr-rila-unesco", "sofia-boyana-unesco"],
+      "termsUrl": "https://whc.unesco.org/en/disclaimer/",
+      "basis": "World Heritage Centre terms distinguish UNESCO-owned text and third-party material. Credit original descriptions as sources of historical facts only. No prose, photos, maps or other assets reused."
+    },
+    {
+      "sourceIds": ["bgr-nsi-labour", "bgr-nsi-poverty", "bgr-nsi-census"],
+      "termsUrl": "https://www.nsi.bg/en/pages/license-to-use-statistical-information-produced-and-disseminated-by-the-national-statistical-institute-485",
+      "basis": "Version 2.0 permits attributed use of published statistical information subject to preserving meaning. Use only a few unmodified published aggregates with direct NSI attribution; no tables, figures, narratives or underlying records."
+    },
+    {
+      "sourceIds": ["bgr-bible-society", "bgr-caritas-2025", "sofia-low-emission-zone", "sofia-biblical-library", "sofia-caritas-homeless"],
+      "basis": "No reuse permission assumed for institutional material. Cite and attribute facts in original English phrasing; no prose, graphics, translated passages, logos or private details republished."
+    }
+  ]
+}

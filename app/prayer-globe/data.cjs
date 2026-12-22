@@ -83,24 +83,42 @@ function validate(data) {
     if (!Array.isArray(place.aliases)) fail(place.id + ' needs an aliases array');
     if (!Number.isFinite(place.population2025) || place.population2025 <= 0) fail(place.id + ' needs a population');
   }
+  const exceptionIds = places.selection?.exceptions;
+  const exceptions = new Set(Array.isArray(exceptionIds) ? exceptionIds : []);
+  if (
+    !Array.isArray(exceptionIds) ||
+    exceptions.size !== exceptionIds.length ||
+    exceptionIds.some((id) => !countries.some((country) => country.id === id))
+  )
+    fail('Roster exceptions must be distinct country IDs in the roster');
+  const next = places.selection?.next;
+  const cutoffPopulation = next?.population2025;
+  const rankedCountries = countries.filter((country) => !exceptions.has(country.id));
+  rankedCountries.forEach((country, index) => {
+    if (country.rank !== index + 1) fail(`${country.id} rank ${country.rank} is out of order`);
+  });
   countries.forEach((country, index) => {
     checkCountryCode(country);
-    if (country.rank !== index + 1) fail(`${country.id} rank ${country.rank} is out of order`);
+    if (index && country.rank <= countries[index - 1].rank) fail(`${country.id} rank ${country.rank} is out of order`);
+    if (
+      exceptions.has(country.id) &&
+      (!Number.isInteger(country.rank) || country.rank <= next?.rank || country.population2025 >= cutoffPopulation)
+    )
+      fail(country.id + ' exception must rank below the first country outside the population cutoff');
     if (index && countries[index - 1].population2025 < country.population2025)
       fail(country.id + ' is more populous than the country ranked above it');
     if (!features.has(country.naturalEarthId)) fail(country.id + ' has no Natural Earth geometry');
     const city = cities.find((row) => row.id === country.cityId);
     if (!city || city.countryId !== country.id) fail(country.id + ' must link to a city that links back');
   });
-  const next = places.selection?.next;
   if (!nonEmpty(next?.unName)) fail('The next country must have a name');
   if (next) checkCountryCode(next);
-  if (next?.rank !== countries.length + 1) fail('The next country rank must follow the covered roster');
-  const cutoffPopulation = next?.population2025;
+  if (!rankedCountries.length || next?.rank !== rankedCountries.length + 1)
+    fail('The next country rank must follow the population-ranked roster');
   if (
     !Number.isFinite(cutoffPopulation) ||
     cutoffPopulation <= 0 ||
-    cutoffPopulation >= countries.at(-1)?.population2025
+    cutoffPopulation >= rankedCountries.at(-1)?.population2025
   )
     fail('The next country must have a positive population below the final covered country');
   for (const city of cities) {
@@ -120,6 +138,7 @@ function validate(data) {
     }
   }
 
+  const rosterSourceIds = new Set((places.selection?.sources || []).map((source) => source.id));
   const sources = new Map();
   const used = new Set();
   const profiles = new Map();
@@ -128,7 +147,7 @@ function validate(data) {
     if (!nonEmpty(batch.coverage)) fail(batch.file + ' needs a coverage statement');
     for (const source of batch.sources || []) {
       if (!ID.test(source.id)) fail('Invalid source id: ' + source.id);
-      if (sources.has(source.id)) fail('Duplicate source id: ' + source.id);
+      if (sources.has(source.id) || rosterSourceIds.has(source.id)) fail('Duplicate source id: ' + source.id);
       sources.set(source.id, source);
       const url = httpURL(source.url);
       if (!url) {
@@ -153,7 +172,8 @@ function validate(data) {
   const cite = (owner, refs, required = true) => {
     if (!Array.isArray(refs) || (required && !refs.length)) return fail(owner + ' needs source references');
     for (const ref of refs) {
-      if (!sources.has(ref.sourceId)) fail(owner + ' cites unknown source ' + ref.sourceId);
+      if (!sources.has(ref.sourceId) && !rosterSourceIds.has(ref.sourceId))
+        fail(owner + ' cites unknown source ' + ref.sourceId);
       else used.add(ref.sourceId);
       if (!nonEmpty(ref.locator)) fail(owner + ' needs a source locator');
     }

@@ -1,7 +1,8 @@
 # Prayer globe
 
-Route: `/prayer-globe/`. An interactive globe with 160 sourced briefings: the
-80 most populous countries and areas and the largest city in each, in two modes:
+Route: `/prayer-globe/`. An interactive globe with 162 sourced briefings: the
+80 most populous countries and areas, plus Bulgaria, and the largest city in
+each. Briefings have two modes:
 
 - **World overview**: place context, interesting facts, dated developments and key
   concerns. No devotional framing.
@@ -104,6 +105,8 @@ tools usable. **Retry** is for the data load, not a renderer fallback.
 Rank `LocTypeName = Country/Area` rows by mid-2025 population in UN World
 Urbanization Prospects 2025 File 1 (`Total`, column `CH`) and take the first 80.
 This is the UN statistical classification, not a determination of sovereignty.
+List any additional country IDs in `selection.exceptions` and keep their true
+UN population ranks. Bulgaria is the first such addition (rank 110).
 For each selected ISO3 code, take the most populous mid-2025 city in File 21
 (`Data`, column `BJ`). Use the UN Degree of Urbanization boundary (contiguous
 dense urban area), not the municipal or metropolitan boundary, and never substitute
@@ -112,7 +115,7 @@ store persons. Display File 21's capital flag as a source classification, not a
 statement of legal capital status. For example, the workbook flags Abidjan,
 while [Côte d’Ivoire lists Yamoussoukro as its capital](https://diplomatie.gouv.ci/informations-utiles/presentation-de-la-c%C3%B4te-d-ivoire).
 File 21 coordinates are population-weighted centroids (columns
-`J` and `K`). Record the first country or area outside the roster and each
+`J` and `K`). Record the first country or area below the population cutoff and each
 city's runner-up to make the cutoff and city selection checkable. To refresh,
 download both files from <https://population.un.org/wup/downloads>, re-rank,
 and update `app/prayer-globe/places.json`. If the roster grows, add the new
@@ -192,6 +195,9 @@ URLs, safety exclusions and exact refresh coverage in
 `app/prayer-globe/research/`. These registers are not included in the Go briefing
 payload. Do not advance whole-profile review dates during a church-only refresh
 or claim that access failures establish an absence of evidence.
+
+See the [Bulgaria and Sofia evidence register](../app/prayer-globe/research/2026-12-22-bulgaria-sofia.json)
+for the source rows and reporting boundaries for this addition.
 
 ### Research brief
 
