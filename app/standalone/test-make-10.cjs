@@ -500,6 +500,84 @@ async function playNumberBonds(page, touch, screenshots, width) {
   assert.equal(await record().textContent(), '0.2s', 'original settings records survive reload and settings changes');
 }
 
+async function playQuicksum(page, touch, screenshots, width) {
+  const link = page.getByRole('link', { name: 'Quicksum', exact: true });
+  await link.click();
+  await page.getByRole('heading', { name: 'TrainYoBrain · Quicksum', exact: true }).waitFor();
+  assert.equal(await link.getAttribute('aria-current'), 'page');
+  const expression = page.locator('#quicksum-numbers');
+  const status = page.locator('.quicksum [role=status]');
+  const group = page.getByRole('group', { name: 'Answer choices' });
+  const choices = group.getByRole('button');
+  await choices.first().waitFor();
+  const addends = () => expression.innerText().then((text) => text.split(' + ').map(Number));
+  const numbers = await addends();
+  assert.equal(numbers.length, 4);
+  assert(numbers.every((number) => number >= 1 && number <= 9));
+  const total = numbers.reduce((sum, number) => sum + number);
+  const options = (await choices.allTextContents()).map(Number);
+  assert.equal(options.length, 4);
+  assert.equal(new Set(options).size, 4);
+  assert(options.includes(total));
+  await assertFits(page);
+  const navRows = await page
+    .getByRole('navigation', { name: 'TrainYoBrain games' })
+    .getByRole('link')
+    .evaluateAll((links) => [...new Set(links.map((link) => link.getBoundingClientRect().top))]);
+  assert.equal(navRows.length, 1, 'the game switcher should fit on one row');
+  await page.screenshot({ path: path.join(screenshots, `quicksum-${width}.png`) });
+
+  const wrong = group.getByRole('button', { name: String(options.find((option) => option !== total)), exact: true });
+  if (touch) await wrong.tap();
+  else await wrong.press('Space');
+  assert.match(await status.textContent(), /Not quite/);
+  assert.deepEqual(await addends(), numbers, 'a wrong answer must not advance the problem');
+  const correct = group.getByRole('button', { name: String(total), exact: true });
+  await page.clock.runFor(300);
+  if (touch) {
+    const box = await correct.boundingBox();
+    assert(box.width >= 44 && box.height >= 44, 'choices must retain touch-sized targets');
+    await correct.tap();
+    assert.equal(
+      await page.locator('.quicksum .celebrate').evaluate((element) => getComputedStyle(element).animationName),
+      'none',
+    );
+  } else {
+    await correct.focus();
+    await page.keyboard.down('Enter');
+  }
+  assert.match(await status.textContent(), /Correct!.*0.3s/);
+  assert.equal(await group.locator('button:disabled').count(), 4);
+  assert(await status.evaluate((element) => element.matches(':focus')));
+  await page.clock.runFor(900);
+  await group.locator('button:enabled').first().waitFor();
+  if (!touch) {
+    await page.keyboard.down('Enter');
+    await page.keyboard.up('Enter');
+  }
+  assert(await choices.first().evaluate((element) => element.matches(':focus')));
+  assert.equal(await status.textContent(), '', 'held input must not answer the next problem');
+  await choices.first().dispatchEvent('click', { detail: 1 });
+  assert.equal(await status.textContent(), '', 'a stale pointer click must not answer the next problem');
+
+  await page.getByText('Game settings', { exact: true }).click();
+  assert.equal(await page.getByLabel('Numbers to add').inputValue(), '4');
+  assert.equal(await page.getByLabel('Maximum number', { exact: true }).inputValue(), '9');
+  await page.getByLabel('Numbers to add').selectOption('8');
+  await page.getByLabel('Maximum number', { exact: true }).fill('1');
+  await page.getByRole('button', { name: 'Apply settings', exact: true }).click();
+  assert.deepEqual(await addends(), Array(8).fill(1));
+  assert.equal(await choices.count(), 4);
+  const eight = group.getByRole('button', { name: '8', exact: true });
+  await page.clock.runFor(200);
+  if (touch) await eight.tap();
+  else await eight.press('Enter');
+  assert.match(await status.textContent(), /Correct!.*0.2s/, 'timing must exclude the previous problem');
+  await page.clock.runFor(900);
+  assert.deepEqual(await addends(), Array(8).fill(1), 'the next problem must keep the applied settings');
+  await assertFits(page);
+}
+
 async function run() {
   const site = process.argv[2] ? null : createServer(path.resolve(__dirname, '../../dist'));
   let browser;
@@ -704,6 +782,7 @@ async function run() {
       }
       await playTenFrame(page, touch, screenshots, width);
       await playNumberBonds(page, touch, screenshots, width);
+      await playQuicksum(page, touch, screenshots, width);
       assert.deepEqual(errors, [], `browser errors at ${width}×${height}`);
       await context.close();
     }

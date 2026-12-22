@@ -155,10 +155,10 @@ npm run build
 ```
 
 The default clean build does not require the TrainYoBrain toolchain. To include
-[TrainYoBrain (Make 10! and Ten Frame)](trainyobrain/make-10/README.md) at `/trainyobrain/`, install its locked
+[TrainYoBrain games](trainyobrain/make-10/README.md) at `/trainyobrain/`, install its locked
 dependencies with `npm ci --prefix trainyobrain/make-10` and build with
 `npm run build -- --with-trainyobrain`. Install the app's dependencies before
-running `npm run ci`; the Pages workflow includes and tests both games.
+running `npm run ci`; the Pages workflow includes and tests all TrainYoBrain games.
 
 Use the default ports (leave `PORT` unset). In one terminal, start the Go API
 on `127.0.0.1:8080`. In PowerShell:
