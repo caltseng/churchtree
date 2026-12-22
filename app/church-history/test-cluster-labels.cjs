@@ -57,8 +57,13 @@ async function clusters(page, name, requireCrossEra = false) {
       rows.some(({ era }) => !era),
       `${name} must exercise cross-era fallback`,
     );
-  return rows.length;
+  return rows;
 }
+
+const separatistMembers = ['baptist-movement', 'early-baptist-amsterdam', 'english-separatists'];
+const separatistTitle = (rows) =>
+  rows.find(({ ids }) => ids.length === separatistMembers.length && separatistMembers.every((id) => ids.includes(id)))
+    ?.label;
 
 browserTest(path.resolve(__dirname, '../../dist'), async ({ browser, base }) => {
   for (const [width, height, deviceScaleFactor] of [
@@ -76,15 +81,26 @@ browserTest(path.resolve(__dirname, '../../dist'), async ({ browser, base }) => 
     try {
       await page.goto(`${base}/church-history/?calendar=classic`);
       await page.locator('#graph .gt-calendar .gt-node-label').first().waitFor({ state: 'attached' });
-      assert.ok(await clusters(page, `${width}x${height} default`, true), 'Default view must exercise cluster labels');
+      const overview = await clusters(page, `${width}x${height} overview`, true);
+      assert.equal(separatistTitle(overview), 'English Separatist beginnings');
       await page.getByRole('button', { name: 'Filters', exact: true }).click();
       const start = page.getByRole('spinbutton', { name: 'Timeline start year' });
       if (!(await start.isVisible())) await page.getByRole('button', { name: 'Date range', exact: true }).click();
-      await start.fill('1951');
-      await page.getByRole('spinbutton', { name: 'Timeline end year' }).fill('1989');
+      await start.fill('1590');
+      await page.getByRole('spinbutton', { name: 'Timeline end year' }).fill('1628');
       await page.getByRole('button', { name: 'Apply', exact: true }).click();
-      await page.locator('#graph .gt-calendar-mount[data-level="decades"] .gt-date').first().waitFor();
-      assert.ok(await clusters(page, `${width}x${height} decades (1951–1989)`), 'Decades must exercise cluster labels');
+      const decades = page.locator('#graph .gt-calendar-mount[data-level="decades"]');
+      await decades.locator('.gt-date').first().waitFor();
+      const zoomed = await clusters(page, `${width}x${height} decades (1590–1628)`);
+      // The same early Baptist records fit as individual cards only on desktop at this zoom.
+      if (width === 390) {
+        assert.equal(separatistTitle(zoomed), 'English Separatist beginnings');
+      } else {
+        for (const id of separatistMembers) {
+          const card = decades.locator(`button.gt-node-label[data-gt-action='["node","${id}"]']:not(.gt-overscan *)`);
+          assert.equal(await card.count(), 1, `${id} must have its own card at decades zoom`);
+        }
+      }
     } finally {
       await page.close();
     }
