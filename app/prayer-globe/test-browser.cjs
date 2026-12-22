@@ -643,6 +643,16 @@ async function dataSource(browser, base) {
     viewport: { width: 1227, height: 870 },
     deviceScaleFactor: 1.5,
   });
+  let releaseData;
+  const dataReady = new Promise((resolve) => (releaseData = resolve));
+  await context.route(
+    '**/api/v1/*/prayer-globe',
+    async (route) => {
+      await dataReady;
+      await route.continue();
+    },
+    { times: 1 },
+  );
   let releaseModule;
   const ready = new Promise((resolve) => (releaseModule = resolve));
   await context.route(`**/${graphitiDirectory}/globe-browser.js`, async (route) => {
@@ -657,11 +667,13 @@ async function dataSource(browser, base) {
     const initialStage = await page.locator('#globe').boundingBox();
     assert(initialStage && initialStage.width > 0 && initialStage.height > 0, 'The placeholder reserves globe space');
     assert(await page.locator('#globe-loading').isVisible(), 'The globe placeholder appears before data loads');
+    assert(await page.locator('#globe-toolbar').isHidden(), 'The unloaded controls are not visible');
     const placeholderSphere = await page.locator('.globe-loading-sphere').boundingBox();
     assert(
       placeholderSphere && placeholderSphere.width >= Math.min(initialStage.width, initialStage.height) * 0.75,
       'The placeholder sphere is large enough to match the globe scale',
     );
+    releaseData();
     await page.locator('html[data-globe-data="service"]').waitFor();
     await page.locator('#lagos.is-selected h2').waitFor();
     assert(await page.locator('#globe-loading').isVisible(), 'The placeholder remains during renderer loading');
@@ -684,6 +696,7 @@ async function dataSource(browser, base) {
     await page.locator('#ho-chi-minh-city-title:focus').waitFor();
     assert(await page.locator('#globe-loading').isVisible());
   } finally {
+    releaseData();
     releaseModule();
   }
   await page.locator('html[data-globe-renderer="graphiti"]').waitFor();

@@ -106,7 +106,7 @@
       },
     };
     let view;
-    toolbar.hidden = false;
+    toolbar.inert = false;
     directory.hidden = false;
 
     function announce(text) {
