@@ -633,7 +633,11 @@ async function run() {
     if (site) await new Promise((resolve) => site.listen(0, '127.0.0.1', resolve));
     const base = process.argv[2] || `http://127.0.0.1:${site.address().port}`;
     const channel = process.env.PLAYWRIGHT_CHANNEL || 'msedge';
-    browser = await chromium.launch({ ...(channel === 'chromium' ? {} : { channel }) });
+    browser = await chromium.launch({
+      ...(channel === 'chromium' ? {} : { channel }),
+      ignoreDefaultArgs: ['--hide-scrollbars'],
+      args: ['--disable-features=OverlayScrollbar,FluentOverlayScrollbar'],
+    });
     const screenshots = path.resolve(__dirname, '../../.tmp/browser-check');
     fs.mkdirSync(screenshots, { recursive: true });
 
@@ -835,8 +839,18 @@ async function run() {
           assert.deepEqual(await playPosition(page, '.answer'), answerPosition, 'automatic advance scrolled');
           await page.keyboard.press('Tab');
           assert(await total.evaluate((input) => input.matches(':focus')), 'Tab returns to the visible answer');
-          await page.setViewportSize({ width: 700, height: viewport.height });
-          assert((await tiles.first().boundingBox()).width >= 44, 'Hard tiles must retain 44px targets at 700px');
+          await page.addStyleTag({ content: 'html::-webkit-scrollbar { width: 17px; }' });
+          for (const testWidth of [320, 730, 781]) {
+            await page.setViewportSize({ width: testWidth, height: viewport.height });
+            assert(
+              await page.evaluate(() => innerWidth - document.documentElement.clientWidth === 17),
+              'the native scrollbar must reserve a 17px gutter',
+            );
+            assert(
+              (await tiles.first().boundingBox()).width >= 44,
+              `Hard tiles must retain 44px touch targets at ${testWidth}px with a scrollbar`,
+            );
+          }
           await page.setViewportSize(viewport);
         }
         await assertFits(page);
