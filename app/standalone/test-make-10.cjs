@@ -540,6 +540,9 @@ async function run() {
         const check = page.getByRole('button', { name: 'Check', exact: true });
         const original = (await page.locator('[data-tile]').allTextContents()).map(Number);
         const answer = original.reduce((sum, tile) => sum + tile, 0);
+        await total.tap();
+        await page.clock.runFor(1500);
+        assert.equal(await page.getByRole('timer').textContent(), '0:01', 'focusing the answer starts the board clock');
         await total.fill(String(answer + 1));
         await check.tap();
         await page.getByText('Not quite. Try adding again.', { exact: true }).waitFor();
@@ -547,6 +550,7 @@ async function run() {
         await total.fill(String(answer));
         await check.tap();
         await page.getByText('You did it!', { exact: true }).waitFor();
+        await page.getByText(/Board solved in 0:01!.*Final answer took 1\.5s/).waitFor();
         assert(await total.isVisible());
         assert(await total.isDisabled());
         assert(await check.isDisabled());

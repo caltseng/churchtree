@@ -239,10 +239,11 @@ function App() {
               disabled={complete}
               aria-invalid={incorrectAnswer}
               onFocus={() => {
-                answerStart.current ??= performance.now();
+                const now = performance.now();
+                answerStart.current ??= now;
+                if (started === null) setStarted(now);
               }}
               onChange={(event) => {
-                if (started === null) setStarted(performance.now());
                 setAnswer(event.target.value);
                 setIncorrectAnswer(false);
               }}
