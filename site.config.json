@@ -12,9 +12,9 @@
     {
       "id": "trainyobrain",
       "path": "trainyobrain/",
-      "title": "Make 10! · TrainYoBrain",
-      "description": "Make groups of ten, add the leftovers, and solve a whole board of numbers.",
-      "shareImageAlt": "Number tiles showing 7 and 3 beside the Make 10! TrainYoBrain title."
+      "title": "GridSum · TrainYoBrain",
+      "description": "Group number tiles to reach a target, then find the total of the whole board.",
+      "shareImageAlt": "Number tiles showing 7 and 3 beside the GridSum TrainYoBrain title."
     }
   ],
   "publicDirectories": [

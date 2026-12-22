@@ -13,6 +13,32 @@ async function assertFits(page) {
   );
 }
 
+async function assertSumSpace(board, size) {
+  const notes = board.getByRole('textbox');
+  assert.equal(await notes.count(), size * 2);
+  assert(
+    await notes.evaluateAll((elements) =>
+      elements.every((element) => parseFloat(getComputedStyle(element).fontSize) >= 16),
+    ),
+    'scratch inputs need at least 16px text to avoid iOS focus zoom',
+  );
+  for (let index = 0; index < size; index++) {
+    const rightTile = await board.locator(`[data-tile="${index * size + size - 1}"]`).boundingBox();
+    const bottomTile = await board.locator(`[data-tile="${size * (size - 1) + index}"]`).boundingBox();
+    const row = board.getByRole('textbox', { name: `Row ${index + 1} sum`, exact: true });
+    const column = board.getByRole('textbox', { name: `Column ${index + 1} sum`, exact: true });
+    assert.equal(await row.inputValue(), '');
+    assert.equal(await column.inputValue(), '');
+    const rowBox = await row.boundingBox();
+    const columnBox = await column.boundingBox();
+    assert(rowBox.x >= rightTile.x + rightTile.width && rowBox.y >= rightTile.y);
+    assert(rowBox.y + rowBox.height <= rightTile.y + rightTile.height + 1);
+    assert(columnBox.y >= bottomTile.y + bottomTile.height);
+    assert.equal(columnBox.x, bottomTile.x);
+    assert.equal(columnBox.width, bottomTile.width);
+  }
+}
+
 function playPosition(page, selector) {
   return page.evaluate((selector) => {
     const { x, y, width, height } = document.querySelector(selector).getBoundingClientRect();
@@ -36,7 +62,7 @@ async function play(page, screenshots) {
   );
   const stale = await page.context().newPage();
   await stale.goto(page.url());
-  await stale.getByText('Pick tiles to make 10', { exact: true }).waitFor();
+  await stale.getByText('Target: 10', { exact: true }).waitFor();
   await page.bringToFront();
   const timer = page.getByRole('timer');
   assert.equal(await timer.textContent(), '0:00', 'practice shows the clock before the first move');
@@ -50,6 +76,23 @@ async function play(page, screenshots) {
   await page.getByRole('button', { name: 'Clear' }).click();
   assert.equal(await tile(1).getAttribute('aria-pressed'), 'false');
 
+  const values = initial.map(Number);
+  const first = values.findIndex((value, i) => values.some((other, j) => j > i && value + other > 10));
+  const second = values.findIndex((value, i) => i > first && value + values[first] > 10);
+  assert(first >= 0 && second >= 0, 'test board must have an over-target pair');
+  await tile(first).click();
+  await tile(second).click();
+  assert.equal(
+    await page.locator('.equation').innerText(),
+    `${values[first]} + ${values[second]} = ${values[first] + values[second]}`,
+  );
+  await tile(second).click();
+  assert.equal(await tile(second).getAttribute('aria-pressed'), 'false');
+
+  const rowSum = board.getByRole('textbox', { name: 'Row 1 sum', exact: true });
+  const columnSum = board.getByRole('textbox', { name: 'Column 1 sum', exact: true });
+  await rowSum.fill('24');
+  await columnSum.fill('28');
   await page.getByRole('button', { name: 'Hint' }).click();
   const hinted = board.locator('[data-hinted=true]');
   const hint = await hinted.evaluateAll((elements) => elements.map((element) => Number(element.dataset.tile)));
@@ -114,6 +157,8 @@ async function play(page, screenshots) {
   assert.equal(await page.getByText('Tiles left', { exact: true }).count(), 0);
   assert.equal(await page.locator('.equation strong').textContent(), 'What is the grand total?');
   assert.equal(await board.locator('.tile').count(), initial.length, 'all original numbers remain visible');
+  assert.equal(await rowSum.inputValue(), '24', 'row notes survive grouping and undo');
+  assert.equal(await columnSum.inputValue(), '28', 'column notes are available while adding the grand total');
   await final.fill(String(groups * 10 + leftover + 1));
   await final.press('Enter');
   await page.getByText('Not quite. Try adding again.').waitFor();
@@ -125,7 +170,9 @@ async function play(page, screenshots) {
   assert.equal(await page.locator('.confetti').count(), 1);
   assert.equal(await page.locator('.completed-group').count(), groups);
   await page.clock.runFor(900);
-  await page.getByText('Pick tiles to make 10', { exact: true }).waitFor();
+  await page.getByText('Target: 10', { exact: true }).waitFor();
+  assert.equal(await rowSum.inputValue(), '');
+  assert.equal(await columnSum.inputValue(), '');
   assert.equal(await page.locator('.completed-group').count(), 0, 'correct total automatically starts a new board');
   assert.equal(await timer.textContent(), '0:00', 'celebration does not start the new board clock');
   assert(await board.locator('button[tabindex="0"]').evaluate((element) => element === document.activeElement));
@@ -310,8 +357,8 @@ async function playTenFrame(page, touch, screenshots, width) {
     );
     await page.setViewportSize(viewport);
   }
-  await games.getByRole('link', { name: 'Make 10!' }).click();
-  await page.getByRole('heading', { name: 'TrainYoBrain · Make 10!', exact: true }).waitFor();
+  await games.getByRole('link', { name: 'GridSum' }).click();
+  await page.getByRole('heading', { name: 'TrainYoBrain · GridSum', exact: true }).waitFor();
 }
 
 async function playNumberBonds(page, touch, screenshots, width) {
@@ -504,6 +551,7 @@ async function playQuicksum(page, touch, screenshots, width) {
   const link = page.getByRole('link', { name: 'Quicksum', exact: true });
   await link.click();
   await page.getByRole('heading', { name: 'TrainYoBrain · Quicksum', exact: true }).waitFor();
+  assert.match(await page.title(), /^Quicksum · TrainYoBrain/);
   assert.equal(await link.getAttribute('aria-current'), 'page');
   const expression = page.locator('#quicksum-numbers');
   const status = page.locator('.quicksum [role=status]');
@@ -585,7 +633,11 @@ async function run() {
     if (site) await new Promise((resolve) => site.listen(0, '127.0.0.1', resolve));
     const base = process.argv[2] || `http://127.0.0.1:${site.address().port}`;
     const channel = process.env.PLAYWRIGHT_CHANNEL || 'msedge';
-    browser = await chromium.launch({ ...(channel === 'chromium' ? {} : { channel }) });
+    browser = await chromium.launch({
+      ...(channel === 'chromium' ? {} : { channel }),
+      ignoreDefaultArgs: ['--hide-scrollbars'],
+      args: ['--disable-features=OverlayScrollbar,FluentOverlayScrollbar'],
+    });
     const screenshots = path.resolve(__dirname, '../../.tmp/browser-check');
     fs.mkdirSync(screenshots, { recursive: true });
 
@@ -617,15 +669,18 @@ async function run() {
         if (response.status() >= 400) errors.push(`${response.status()} ${response.url()}`);
       });
       assert.equal((await page.goto(new URL('/trainyobrain/', base).href)).status(), 200);
-      await page.getByRole('heading', { name: 'TrainYoBrain · Make 10!', exact: true }).waitFor();
+      await page.getByRole('heading', { name: 'TrainYoBrain · GridSum', exact: true }).waitFor();
       assert.equal(await page.locator('h1').count(), 1);
       assert.equal(await page.getByRole('link', { name: 'Main Branch home' }).count(), 1);
-      await page.getByText('Pick tiles to make 10', { exact: true }).waitFor();
+      assert.match(await page.title(), /^GridSum · TrainYoBrain/);
+      assert.equal(await page.locator('meta[property="og:title"]').getAttribute('content'), 'GridSum · TrainYoBrain');
+      await page.getByText('Target: 10', { exact: true }).waitFor();
+      await assertSumSpace(page.getByRole('group', { name: 'Number board' }), 4);
       const total = page.getByRole('textbox', { name: 'Your total', exact: true });
       assert(await total.isVisible());
       assert(await total.isEnabled());
       await assertFits(page);
-      await page.screenshot({ path: path.join(screenshots, `make-10-${width}.png`) });
+      await page.screenshot({ path: path.join(screenshots, `grid-sum-${width}.png`) });
 
       if (width === 1440) {
         await page.keyboard.press('Tab');
@@ -682,14 +737,16 @@ async function run() {
             'none',
           );
         await page.clock.runFor(900);
-        await page.getByText('Pick tiles to make 10', { exact: true }).waitFor();
-        assert.deepEqual(await playPosition(page, '.board'), board, 'next Make 10 board moved the play area');
+        await page.getByText('Target: 10', { exact: true }).waitFor();
+        assert.deepEqual(await playPosition(page, '.board'), board, 'next GridSum board moved the play area');
         assert.equal(await page.getByRole('timer').textContent(), '0:00');
       }
       if (width === 390) {
         const check = page.getByRole('button', { name: 'Check', exact: true });
+        const rowNote = page.getByRole('textbox', { name: 'Row 1 sum', exact: true });
         const original = (await page.locator('[data-tile]').allTextContents()).map(Number);
         const answer = original.reduce((sum, tile) => sum + tile, 0);
+        await rowNote.fill('1');
         await total.tap();
         await page.clock.runFor(1500);
         assert.equal(await page.getByRole('timer').textContent(), '0:01', 'focusing the answer starts the board clock');
@@ -699,6 +756,7 @@ async function run() {
         await page.getByText('Not quite. Try adding again.', { exact: true }).waitFor();
         assert.deepEqual(await playPosition(page, '.actions'), beforeIncorrect, 'incorrect answer moved the actions');
         assert.deepEqual((await page.locator('[data-tile]').allTextContents()).map(Number), original);
+        assert.equal(await rowNote.inputValue(), '1', 'a wrong grand total leaves scratch notes intact');
         await total.fill(String(answer));
         await check.tap();
         await page.getByText('You did it!', { exact: true }).waitFor();
@@ -707,9 +765,10 @@ async function run() {
         assert(await total.isDisabled());
         assert(await check.isDisabled());
         await page.clock.runFor(900);
-        await page.getByText('Pick tiles to make 10', { exact: true }).waitFor();
+        await page.getByText('Target: 10', { exact: true }).waitFor();
         assert(await total.isEnabled());
         assert.equal(await total.inputValue(), '');
+        assert.equal(await rowNote.inputValue(), '', 'an early solve still clears scratch notes on the next board');
       }
       if (touch) {
         const tiles = page.locator('[data-tile]');
@@ -723,6 +782,7 @@ async function run() {
           const box = await tile.boundingBox();
           assert(box.width >= 44 && box.height >= 44, 'Hard tiles must retain 44px touch targets');
         }
+        await assertSumSpace(page.getByRole('group', { name: 'Number board' }), 6);
         await page.evaluate(() => window.scrollTo(0, 0));
         const hardBoard = await playPosition(page, '.board');
         const values = (await tiles.allTextContents()).map(Number);
@@ -734,6 +794,11 @@ async function run() {
           await tiles.nth(index).tap();
           assert.deepEqual(await playPosition(page, '.board'), hardBoard, 'over-target selection moved the board');
         }
+        assert.equal(
+          await page.locator('.equation strong').textContent(),
+          `Selected total: ${values.reduce((sum, value) => sum + value, 0)}`,
+          'a long selection keeps a neutral, compact total',
+        );
         await tiles.nth(second).tap();
         assert.deepEqual(await playPosition(page, '.board'), hardBoard, 'removing a selection moved the board');
         if (width === 320) {
@@ -745,7 +810,7 @@ async function run() {
           await page.keyboard.press('Enter');
           const focusedTile = page.locator('.board button:focus');
           const { y, height } = await focusedTile.boundingBox();
-          assert(y >= 0 && y + height <= 240, 'keyboard restart reveals the focused tile');
+          assert(y >= 4 && y + height <= 236, 'keyboard restart reveals the focused tile with room for its outline');
           const nextValues = (await tiles.allTextContents()).map(Number);
           const sum = nextValues.reduce((value, tile) => value + tile, 0);
           const bottomGroup = findCombination(nextValues.slice(24), 10);
@@ -770,12 +835,22 @@ async function run() {
           await page.getByText('You did it!', { exact: true }).waitFor();
           assert.deepEqual(await playPosition(page, '.answer'), answerPosition, 'correct answer scrolled');
           await page.clock.runFor(900);
-          await page.getByText('Pick tiles to make 10', { exact: true }).waitFor();
+          await page.getByText('Target: 10', { exact: true }).waitFor();
           assert.deepEqual(await playPosition(page, '.answer'), answerPosition, 'automatic advance scrolled');
           await page.keyboard.press('Tab');
           assert(await total.evaluate((input) => input.matches(':focus')), 'Tab returns to the visible answer');
-          await page.setViewportSize({ width: 700, height: viewport.height });
-          assert((await tiles.first().boundingBox()).width >= 44, 'Hard tiles must retain 44px targets at 700px');
+          await page.addStyleTag({ content: 'html::-webkit-scrollbar { width: 17px; }' });
+          for (const testWidth of [320, 730, 781]) {
+            await page.setViewportSize({ width: testWidth, height: viewport.height });
+            assert(
+              await page.evaluate(() => innerWidth - document.documentElement.clientWidth === 17),
+              'the native scrollbar must reserve a 17px gutter',
+            );
+            assert(
+              (await tiles.first().boundingBox()).width >= 44,
+              `Hard tiles must retain 44px touch targets at ${testWidth}px with a scrollbar`,
+            );
+          }
           await page.setViewportSize(viewport);
         }
         await assertFits(page);

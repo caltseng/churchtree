@@ -264,7 +264,7 @@ function buildTrainYoBrain() {
   const destination = path.join(output, 'trainyobrain');
   const vite = path.join(game, 'node_modules', 'vite', 'bin', 'vite.js');
   if (!fs.existsSync(vite)) {
-    throw new Error('Make 10! needs its locked dependencies: npm ci --prefix trainyobrain/make-10');
+    throw new Error('TrainYoBrain needs its locked dependencies: npm ci --prefix trainyobrain/make-10');
   }
   if (fs.existsSync(destination)) throw new Error('TrainYoBrain route already exists');
   const result = spawnSync(process.execPath, [vite, 'build', '--outDir', destination], {
@@ -272,20 +272,20 @@ function buildTrainYoBrain() {
     stdio: 'inherit',
   });
   if (result.error) throw result.error;
-  if (result.status !== 0) throw new Error('Make 10! build failed');
+  if (result.status !== 0) throw new Error('TrainYoBrain build failed');
   const index = path.join(destination, 'index.html');
   const html = fs.readFileSync(index, 'utf8');
-  const standaloneHead = /<head>\s*<meta charset="utf-8">[\s\S]*?<title>Make 10! · TrainYoBrain<\/title>/;
+  const standaloneHead = /<head>\s*<meta charset="utf-8">[\s\S]*?<title>GridSum · TrainYoBrain<\/title>/;
   const standaloneHeader = /<header id="standalone-header">[\s\S]*?(<nav class="game-nav"[\s\S]*?<\/nav>)\s*<\/header>/;
   const gameNav = html.match(standaloneHeader)?.[1];
   if (!standaloneHead.test(html) || !gameNav) throw new Error('TrainYoBrain page shell did not match');
   const head = shell.head({
-    title: 'Make 10! · TrainYoBrain · Main Branch',
-    description: 'Make groups of ten, add the leftovers, and solve a whole board of numbers.',
+    title: 'GridSum · TrainYoBrain · Main Branch',
+    description: 'Group number tiles to reach a target, then find the total of the whole board.',
     canonical: `https://${config.domain}/trainyobrain/`,
   });
   const header = shell.header({
-    pageName: 'TrainYoBrain · Make 10!',
+    pageName: 'TrainYoBrain · GridSum',
     skipTarget: 'play',
     skipLabel: 'Skip to game',
     toolbar: gameNav,

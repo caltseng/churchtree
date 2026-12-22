@@ -58,7 +58,7 @@ const art = {
 const subtitles = {
   home: 'Follow a rabbit trail',
   'word-made-fire': 'Ancient words. Fresh beats.',
-  trainyobrain: 'Make groups of ten',
+  trainyobrain: 'Group tiles and find the total',
   pink: 'Bright Futures',
   'pink-explore': 'Programs, news and resources',
 };

@@ -30,7 +30,7 @@ export function Board({ game, size, hint, latest, boardRef, onSelect }: Props) {
 
   return (
     <div
-      className="board"
+      className="board grid-sum-board"
       role="group"
       aria-label="Number board"
       tabIndex={-1}
@@ -81,6 +81,22 @@ export function Board({ game, size, hint, latest, boardRef, onSelect }: Props) {
           </button>
         );
       })}
+      {['Row', 'Column'].flatMap((axis) =>
+        Array.from({ length: size }, (_, index) => (
+          <input
+            key={`${axis}-${index}`}
+            className="sum-note"
+            style={
+              axis === 'Row' ? { gridRow: index + 1, gridColumn: -2 } : { gridRow: size + 1, gridColumn: index + 1 }
+            }
+            aria-label={`${axis} ${index + 1} sum`}
+            inputMode="numeric"
+            autoComplete="off"
+            maxLength={3}
+            disabled={game.phase === 'finished'}
+          />
+        )),
+      )}
     </div>
   );
 }
