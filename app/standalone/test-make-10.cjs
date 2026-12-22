@@ -4,6 +4,7 @@ const path = require('node:path');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const createServer = require('../scripts/test-server.cjs');
 const { findCombination } = require('../../trainyobrain/make-10/src/board.ts');
+const { findGroup } = require('../../trainyobrain/make-10/src/game.ts');
 const { findBonds } = require('../../trainyobrain/make-10/src/number-bonds.ts');
 
 async function assertFits(page) {
@@ -134,7 +135,7 @@ async function play(page, screenshots) {
 
   const remaining = initial.map(Number);
   let groups = 0;
-  for (let group; (group = findCombination(remaining, 10)); groups++) {
+  for (let group; (group = findGroup(remaining, 10)); groups++) {
     for (const index of group) {
       const focused = () => tile(index).evaluate((element) => element === document.activeElement);
       for (let step = 0; step < remaining.length && !(await focused()); step++) {
@@ -682,6 +683,37 @@ async function run() {
       await assertFits(page);
       await page.screenshot({ path: path.join(screenshots, `grid-sum-${width}.png`) });
 
+      const values = (await page.locator('[data-tile]').allTextContents()).map(Number);
+      let multiple;
+      for (const [first, a] of values.entries()) {
+        for (const [second, b] of values.entries()) {
+          if (first === second || a + b <= 10) continue;
+          const third = values.findIndex((c, i) => i !== first && i !== second && a + b + c === 20);
+          if (third >= 0) {
+            multiple = [first, second, third];
+            break;
+          }
+        }
+        if (multiple) break;
+      }
+      assert(multiple, `test board must have a playable group of 20: ${values}`);
+      for (const index of multiple) {
+        const tile = page.locator(`[data-tile="${index}"]`);
+        if (touch) await tile.tap();
+        else await tile.click();
+      }
+      assert.equal(
+        await page.locator('.completed-group strong').textContent({ timeout: 5000 }),
+        `${multiple.map((index) => values[index]).join(' + ')} = 20`,
+      );
+      await page.getByText('Nice! You made 20.', { exact: true }).waitFor();
+      assert.equal(await page.locator('.tile.used:disabled').count(), 3);
+      await assertFits(page);
+      await page.screenshot({ path: path.join(screenshots, `grid-sum-multiple-${width}.png`), fullPage: true });
+      await page.reload();
+      await page.getByText('Target: 10', { exact: true }).waitFor();
+      await page.evaluate(() => window.scrollTo(0, 0));
+
       if (width === 1440) {
         await page.keyboard.press('Tab');
         assert(await page.getByRole('link', { name: 'Skip to game' }).evaluate((link) => link.matches(':focus')));
@@ -789,17 +821,27 @@ async function run() {
         const first = values.findIndex((value, i) => values.some((other, j) => i !== j && value + other > 10));
         assert(first >= 0);
         const second = values.findIndex((value, i) => i !== first && value + values[first] > 10);
-        for (const index of [first, second, ...values.keys()]) {
-          if ((await tiles.nth(index).getAttribute('aria-pressed')) === 'true') continue;
+        const selected = new Set([first, second]);
+        let selectionTotal = values[first] + values[second];
+        for (const index of values.keys()) {
+          if (selected.has(index) || (selectionTotal + values[index]) % 10 === 0) continue;
+          selected.add(index);
+          selectionTotal += values[index];
+          if (selected.size > 6) break;
+        }
+        assert(selected.size > 6, 'test board must allow a long, unfinished selection');
+        for (const index of selected) {
           await tiles.nth(index).tap();
           assert.deepEqual(await playPosition(page, '.board'), hardBoard, 'over-target selection moved the board');
         }
         assert.equal(
           await page.locator('.equation strong').textContent(),
-          `Selected total: ${values.reduce((sum, value) => sum + value, 0)}`,
+          `Selected total: ${selectionTotal}`,
           'a long selection keeps a neutral, compact total',
         );
-        await tiles.nth(second).tap();
+        const removable = [...selected].find((index) => (selectionTotal - values[index]) % 10 !== 0);
+        assert.notEqual(removable, undefined);
+        await tiles.nth(removable).tap();
         assert.deepEqual(await playPosition(page, '.board'), hardBoard, 'removing a selection moved the board');
         if (width === 320) {
           const viewport = page.viewportSize();
