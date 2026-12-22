@@ -198,10 +198,17 @@
       }
       schedule();
     }
-    const relationshipPhrase = (edge) => relationships[edge.id]?.phrase;
+    const relationshipPhrase = (edge) => relationships[edge.id]?.phrase?.trim();
     const shortName = (node) => bodies[node.id]?.shortLabel || label(node);
     const nameOf = (id) => shortName(nodes.get(id));
     const namesOf = (ids) => new Intl.ListFormat('en').format([...new Set(ids)].map(nameOf));
+    const edgeDescription = (edge) => {
+      const phrase = relationshipPhrase(edge);
+      const relation = phrase || edge.name || relationshipType(edge);
+      return phrase
+        ? `${nameOf(edge.from_id)} ${phrase} ${nameOf(edge.to_id)}`
+        : `${nameOf(edge.from_id)} — ${relation} — ${nameOf(edge.to_id)}`;
+    };
     function edgeGroupTitle(edges) {
       const [first] = edges;
       const phrase = relationshipPhrase(first);
@@ -231,6 +238,12 @@
       if (edge.type === 'continuation') return 'Continuation';
       if (edge.type === 'influence') return 'Influence';
       return relationshipType(edge);
+    };
+    const edgeCardLabel = (edge) => {
+      const phrase = relationshipPhrase(edge);
+      if (!phrase) return calendarEdgeType(edge);
+      const label = `${phrase.charAt(0).toUpperCase()}${phrase.slice(1)}`;
+      return relationships[edge.id]?.unverified ? `Unverified: ${label}` : label;
     };
     const timeNavigation = $('mobile-pan');
     const narrowPhone = matchMedia('(max-width: 359px)');
@@ -446,8 +459,8 @@
           isStructural: (edge) => edge.type !== 'influence' && !relationships[edge.id]?.unverified,
           label: timelineLabel,
           groupTitle: (members) => titleForMembers(members.map(({ id }) => id)),
-          edgeLabel: (edge) => edge.name || relationshipType(edge),
-          edgeTypeLabel: calendarEdgeType,
+          edgeLabel: edgeDescription,
+          edgeTypeLabel: edgeCardLabel,
           edgeGroupTitle,
           maxPlotHeight: () => Math.max(144, graph.clientHeight - 60),
           presentationData: {
@@ -466,8 +479,8 @@
               title: titleForMembers(members) ?? '',
               members,
             })),
-            headlineRelationships: edges.flatMap(({ id }) =>
-              relationships[id]?.name ? [{ edgeId: id, name: relationships[id].name }] : [],
+            headlineRelationships: edges.flatMap((edge) =>
+              relationships[edge.id]?.name ? [{ edgeId: edge.id, name: edgeDescription(edge) }] : [],
             ),
             contextPeriods: periods
               .filter(({ sourceNodeId }) => scopedIDs.has(sourceNodeId))

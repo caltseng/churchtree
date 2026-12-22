@@ -588,7 +588,7 @@ async function assertCalendarDetails(desktop, url) {
   await filters.click();
 }
 
-async function assertRelationshipNavigation(desktop, url, relationshipsURL) {
+async function assertRelationshipNavigation(browser, desktop, url, relationshipsURL) {
   const picker = desktop.getByLabel('Find an entry');
   const neighborhood = desktop.locator('.gt-relationship-graph');
   const plot = desktop.getByRole('group', { name: /timeline plot/i });
@@ -609,7 +609,7 @@ async function assertRelationshipNavigation(desktop, url, relationshipsURL) {
   const fullRelationships = await view(desktop);
   await neighborhood.getByRole('heading', { name: 'Methodist Episcopal Church', exact: true }).waitFor();
   await neighborhood.getByRole('button', { name: /Explore Methodist Episcopal Church, South.*1845/ }).waitFor();
-  assert.equal(await split.textContent(), 'Split');
+  assert.match(await split.textContent(), /split over slavery, leading to/i);
   assert(await neighborhood.getByText('split over slavery, leading to', { exact: true }).isVisible());
   assert.match(await split.getAttribute('aria-label'), /Methodist Episcopal Church.*Methodist Episcopal Church, South/);
   await desktop.screenshot({ path: path.join(output, 'graphiti-church-history-relationships.png') });
@@ -623,6 +623,34 @@ async function assertRelationshipNavigation(desktop, url, relationshipsURL) {
   assert(near(await view(desktop), fullRelationships), 'Following endpoints does not change the date window');
   await showCalendar(desktop);
   assert.equal(desktop.url(), url, 'Returning to calendar clears only the presentation parameter');
+  const lineagePage = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  try {
+    const lineageURL = new URL(url);
+    lineageURL.searchParams.delete('calendar');
+    await lineagePage.goto(lineageURL.href);
+    const lineageFilters = lineagePage.getByRole('button', { name: 'Filters', exact: true });
+    await lineageFilters.click();
+    await lineagePage.locator('#branch').selectOption('Anglican');
+    const startYear = lineagePage.getByRole('spinbutton', { name: 'Timeline start year' });
+    if (!(await startYear.isVisible()))
+      await lineagePage.getByRole('button', { name: 'Date range', exact: true }).click();
+    await startYear.fill('1780');
+    await lineagePage.getByRole('spinbutton', { name: 'Timeline end year' }).fill('1790');
+    await lineagePage.getByRole('button', { name: 'Apply', exact: true }).click();
+    if ((await lineageFilters.getAttribute('aria-expanded')) === 'true') await lineageFilters.click();
+    const lineagePlot = lineagePage.getByRole('group', { name: /timeline plot/i });
+    await lineagePlot.press('+');
+    const episcopalWire = lineagePage.locator(
+      '.gt-named-wire[data-gt-lineage-edge="church-of-england-to-episcopal-church-1785"] + .gt-named-wire-hit > title',
+    );
+    await episcopalWire.waitFor({ state: 'attached' });
+    assert.match(
+      await episcopalWire.textContent(),
+      /Church of England provided the Anglican roots of Episcopal Church.*1785/,
+    );
+  } finally {
+    await lineagePage.close();
+  }
   const full = await view(desktop);
   await plot.press('+');
   const zoomed = await view(desktop);
@@ -1126,7 +1154,7 @@ async function testGraphiti({ browser, base }) {
   desktop.on('request', (request) => requests.push(new URL(request.url()).pathname));
   await desktop.goto(url);
   await assertCalendarDetails(desktop, url);
-  const { calendarDomain, action } = await assertRelationshipNavigation(desktop, url, relationshipsURL);
+  const { calendarDomain, action } = await assertRelationshipNavigation(browser, desktop, url, relationshipsURL);
   const actions2D = await assertRendererSwitching(desktop, { url, relationshipsURL, requests, calendarDomain, action });
   await assertRendererRecovery(browser, url, url3D, actions2D);
   await assertDefaultCalendars(browser, base);
