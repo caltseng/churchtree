@@ -313,16 +313,28 @@ async function playNumberBonds(page, touch, screenshots, width) {
     'no initial answer colors',
   );
   await tile(0).focus();
+  await page.keyboard.press('ArrowDown');
+  assert(await tile(3).evaluate((element) => element.matches(':focus')), 'Down must reach the next row');
+  await page.keyboard.press('ArrowUp');
+  assert(await tile(0).evaluate((element) => element.matches(':focus')), 'Up must return to the first row');
   await page.keyboard.press('ArrowRight');
   assert(await tile(1).evaluate((element) => element.matches(':focus-visible')), 'arrow focus must be visible');
   await page.screenshot({ path: path.join(screenshots, `number-bonds-${width}.png`), fullPage: true });
   await assertFits(page);
   const boxes = await board.getByRole('button').evaluateAll((buttons) =>
     buttons.map((button) => {
-      const { width, height, bottom } = button.getBoundingClientRect();
-      return { width, height, bottom };
+      const { x, y, width, height, bottom } = button.getBoundingClientRect();
+      return { x, y, width, height, bottom };
     }),
   );
+  assert.deepEqual(
+    boxes.map(({ y }) => y),
+    [boxes[0].y, boxes[0].y, boxes[0].y, boxes[3].y, boxes[3].y],
+    'five tiles must be arranged in rows of three and two',
+  );
+  assert(boxes[3].y > boxes[0].y);
+  assert.equal(boxes[3].x, boxes[0].x);
+  assert.equal(boxes[4].x, boxes[1].x);
   assert(
     boxes.every((box) => box.width >= 44 && box.height >= 44 && box.bottom <= page.viewportSize().height),
     'tiles must fit and retain touch-sized targets',
