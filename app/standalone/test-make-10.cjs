@@ -98,6 +98,72 @@ async function play(page) {
   assert.match(await best.textContent(), /^\d+\.\ds$/);
 }
 
+async function playTenFrame(page, touch, screenshots, width) {
+  const games = page.getByRole('navigation', { name: 'TrainYoBrain games' });
+  const tenFrame = games.getByRole('link', { name: 'Ten Frame' });
+  if (touch) await tenFrame.tap();
+  else await tenFrame.click();
+  await page.getByRole('heading', { name: 'TrainYoBrain · Ten Frame', exact: true }).waitFor();
+  assert.equal(await tenFrame.getAttribute('aria-current'), 'page');
+  assert.equal(await page.locator('h1').count(), 1);
+  const start = page.getByRole('button', { name: 'Start', exact: true });
+  if (touch) await start.tap();
+  else await start.press('Enter');
+  const frame = page.locator('.dot-frame');
+  const count = () => frame.locator('.frame-dot:not(.missing)').count();
+  const answers = page.getByRole('group', { name: 'Number choices' });
+  const choices = answers.getByRole('button');
+  assert.equal(await frame.locator('.frame-cell').count(), 10);
+  assert.equal(await frame.evaluate((element) => getComputedStyle(element).gridTemplateColumns.split(' ').length), 5);
+  assert.deepEqual(await choices.allTextContents(), Array.from({ length: 11 }, (_, i) => String(i)));
+  assert(await choices.first().evaluate((element) => element.matches(':focus')));
+  const next = page.getByRole('button', { name: 'Next frame' });
+  assert(await next.isDisabled());
+  const status = page.locator('.frame-feedback');
+  const initial = await count();
+  const choice = (number) => answers.getByRole('button', { name: String(number), exact: true });
+  await assertFits(page);
+  for (const button of await choices.all()) {
+    const box = await button.boundingBox();
+    assert(box.width >= 44 && box.height >= 44, 'Ten Frame choices must retain 44px touch targets');
+    assert(box.y + box.height <= page.viewportSize().height, 'choices should fit without scrolling');
+  }
+  await page.screenshot({ path: path.join(screenshots, `ten-frame-${width}.png`) });
+
+  const wrong = (initial + 1) % 11;
+  const key = (number) => number === 10 ? 't' : String(number);
+  if (touch) await choice(wrong).tap();
+  else await page.keyboard.press(key(wrong));
+  assert.match(await status.textContent(), /Not quite/);
+  assert.equal(await count(), initial, 'a wrong answer keeps the same frame');
+  if (touch) await choice(initial).tap();
+  else await page.keyboard.press(key(initial));
+  assert.match(await status.textContent(), /\d+\.\ds/);
+  assert.match(await status.textContent(), new RegExp(`${initial} \\+ ${10 - initial} = 10`));
+  assert.equal(await frame.locator('.frame-dot.missing').count(), 10 - initial);
+  assert(await next.evaluate((element) => element.matches(':focus')));
+  assert.deepEqual(await page.getByRole('region', { name: 'My best times' }).locator('dd').allTextContents(), ['—', '—']);
+  await page.screenshot({ path: path.join(screenshots, `ten-frame-answer-${width}.png`) });
+
+  if (touch) await next.tap();
+  else await page.keyboard.press('Enter');
+  const following = await count();
+  assert.notEqual(following, initial);
+  if (touch) await choice(following).tap();
+  else await page.keyboard.press(key(following));
+  const best = page.getByRole('region', { name: 'My best times' }).locator('dd');
+  assert.equal((await best.allTextContents()).filter((value) => /^\d+\.\ds$/.test(value)).length, 1);
+  await page.getByText('Game settings', { exact: true }).click();
+  await page.getByLabel('Frame layout').selectOption('scattered');
+  const recorded = await best.allTextContents();
+  await page.reload();
+  assert.deepEqual(await best.allTextContents(), recorded);
+  await page.getByText('Game settings', { exact: true }).click();
+  assert.equal(await page.getByLabel('Frame layout').inputValue(), 'scattered');
+  await games.getByRole('link', { name: 'Make 10!' }).click();
+  await page.getByRole('heading', { name: 'TrainYoBrain · Make 10!', exact: true }).waitFor();
+}
+
 async function run() {
   const site = process.argv[2] ? null : createServer(path.resolve(__dirname, '../../dist'));
   let browser;
@@ -164,10 +230,11 @@ async function run() {
         }
         await assertFits(page);
       }
+      await playTenFrame(page, touch, screenshots, width);
       assert.deepEqual(errors, [], `browser errors at ${width}×${height}`);
       await context.close();
     }
-    console.log(`Make 10! browser play passed on desktop and phone (${base}).`);
+    console.log(`TrainYoBrain browser play passed on desktop and phone (${base}).`);
   } finally {
     if (browser) await browser.close();
     if (site) site.close();
