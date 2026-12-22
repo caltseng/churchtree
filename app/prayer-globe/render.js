@@ -393,7 +393,7 @@ ${section(
       skipTarget: 'main',
       skipLabel: 'Skip to globe briefings',
       toolbarLabel: 'Globe controls',
-      toolbar: `<div class="toolbar-group globe-toolbar" id="globe-toolbar" hidden>
+      toolbar: `<div class="toolbar-group globe-toolbar" id="globe-toolbar" inert>
 <div class="segmented mode-toggle" role="group" aria-label="Briefing mode"><button type="button" data-mode-choice="overview" aria-pressed="false">World overview</button><button type="button" data-mode-choice="prayer" aria-pressed="true">Christian prayer</button></div>
 <div class="search-box"><label for="place-search" class="visually-hidden">Search countries and cities</label><input id="place-search" type="search" placeholder="Search countries and cities" autocomplete="off" aria-describedby="search-status"></div>
 </div>

@@ -14,6 +14,7 @@ main { width: 100%; max-width: 1240px; margin: auto; padding: .5rem 1rem; }
 [data-mode="overview"] .prayer-only, [data-mode="prayer"] .overview-only { display: none !important; }
 
 .globe-toolbar { flex: 1 1 0; min-width: 0; flex-wrap: nowrap; }
+.globe-toolbar[inert] { visibility: hidden; }
 .search-box { flex: 1 1 220px; min-width: 0; max-width: 360px; }
 .search-box input { width: 100%; }
 
