@@ -9,7 +9,7 @@
       "iso3": "SSD",
       "population2025": 12188788
     },
-    "exceptions": [],
+    "exceptions": ["bulgaria"],
     "sources": [
       {
         "id": "un-wup-2025-f01",
@@ -1068,6 +1068,18 @@
       "population2025": 12348573,
       "cityId": "tunis",
       "aliases": []
+    },
+    {
+      "id": "bulgaria",
+      "name": "Bulgaria",
+      "unName": "Bulgaria",
+      "iso3": "BGR",
+      "m49": 100,
+      "naturalEarthId": "BGR",
+      "rank": 110,
+      "population2025": 6714560,
+      "cityId": "sofia",
+      "aliases": ["България"]
     }
   ],
   "cities": [
@@ -2526,6 +2538,23 @@
         "population2025": 608293
       },
       "aliases": []
+    },
+    {
+      "id": "sofia",
+      "name": "Sofia",
+      "unName": "Sofia",
+      "countryId": "bulgaria",
+      "unCityCode": 100,
+      "capital": true,
+      "longitude": 23.325,
+      "latitude": 42.685,
+      "population2025": 1067136,
+      "runnerUp": {
+        "unName": "Plovdiv",
+        "unCityCode": 424,
+        "population2025": 329838
+      },
+      "aliases": ["Sofiya", "София"]
     }
   ]
 }

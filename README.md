@@ -27,7 +27,7 @@ For page-by-page entry points, country registration, and adding records, see the
 | Page | Route | Current experience |
 | --- | --- | --- |
 | Home | `/` | Draggable rabbit-trail cards with inline details and direct exploration links |
-| Prayer globe | `/prayer-globe/` | Spinning, zoomable globe of the 80 most populous countries and areas and their largest cities; sourced briefings in World overview or Christian prayer mode ([maintainer notes](docs/prayer-globe.md)) |
+| Prayer globe | `/prayer-globe/` | Spinning, zoomable globe with sourced briefings on 81 countries and areas and their largest cities, in World overview or Christian prayer mode ([maintainer notes](docs/prayer-globe.md)) |
 | Word Made Fire | `/word-made-fire/` | Black-and-orange song catalog, combined Bible-reference/style filters, one shared audio player and Suno source links |
 | Church History | `/church-history/` | Vertical and horizontal timelines, search, sourced profiles, ancestry drill-down and successor navigation |
 | Church in China | `/china-history/` | Sourced chronology, 635-2024; Era navigator, reading chapters, timelines, search and evidence details |

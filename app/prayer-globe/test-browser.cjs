@@ -234,6 +234,21 @@ async function desktop(browser, base) {
   await page.getByRole('button', { name: 'All places', exact: true }).click();
   const search = page.getByRole('searchbox', { name: 'Search countries and cities' });
   assert(await search.evaluate((el) => el === document.activeElement));
+  await search.fill('България');
+  await search.press('Enter');
+  await page.waitForURL(/#bulgaria$/);
+  assert.match(await visibleText(page), /Country · population rank 110/i);
+  await page.locator('#bulgaria a[data-place-link="sofia"]').click();
+  await page.waitForURL(/#sofia$/);
+  assert.match(await visibleText(page), /Boyana Church preserves frescoes from 1259/);
+  assert(await page.locator('#sofia-caritas-outreach').isVisible());
+  await overview.click();
+  await page.waitForURL(/\?mode=overview#sofia$/);
+  assert(await page.locator('#sofia-boyana-frescoes').isVisible());
+  assert(await page.locator('#sofia-caritas-outreach').isHidden());
+  await page.getByRole('button', { name: 'Christian prayer' }).click();
+  await page.getByRole('button', { name: 'All places', exact: true }).click();
+
   await search.fill('saigon');
   assert.match(await page.locator('#search-status').innerText(), /1 place matches/);
   await search.press('Enter');
