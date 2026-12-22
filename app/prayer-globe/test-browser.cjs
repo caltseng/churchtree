@@ -47,6 +47,7 @@ async function open(context, url, errors) {
   await page.waitForFunction(() => window.prayerGlobeView);
   assert.equal(await page.locator('html').getAttribute('data-globe-renderer'), 'graphiti');
   assert.equal(await page.locator('.graphiti-globe > #globe-canvas').count(), 1);
+  assert(await page.locator('#globe-loading').isHidden(), 'The placeholder is replaced after the globe mounts');
   return page;
 }
 
@@ -379,6 +380,20 @@ async function mobile(browser, base, size, saveNativeTrace) {
   }
   await fixedViewport(page);
   assert(await page.locator('#tokyo').isVisible());
+  if (portrait && size.width <= 820) {
+    const sheetToggle = page.locator('#briefing-sheet-toggle');
+    assert(await sheetToggle.isVisible(), 'The mobile briefing sheet has a visible size control');
+    assert.equal(await sheetToggle.getAttribute('aria-expanded'), 'true');
+    const stage = await page.locator('#globe').boundingBox();
+    const expandedHeight = (await page.locator('#briefing').boundingBox()).height;
+    assert(expandedHeight > stage.height * 0.75, 'The selected briefing opens with expanded reading space');
+    await sheetToggle.tap();
+    assert.equal(await sheetToggle.getAttribute('aria-expanded'), 'false');
+    const compactHeight = (await page.locator('#briefing').boundingBox()).height;
+    assert(compactHeight < expandedHeight * 0.6, 'The sheet can collapse to show more of the globe');
+    await sheetToggle.tap();
+    assert.equal(await sheetToggle.getAttribute('aria-expanded'), 'true');
+  }
   for (const name of ['Zoom in', 'Zoom out', 'Automatic rotation', 'Reset view', 'All places']) {
     const target = await page.getByRole('button', { name, exact: true }).boundingBox();
     assert(target.width >= 32 && target.height >= 32, name + ' is an easy touch target');
@@ -406,6 +421,11 @@ async function mobile(browser, base, size, saveNativeTrace) {
       });
     },
   );
+  if (portrait && size.width <= 820) {
+    const sheetToggle = page.locator('#briefing-sheet-toggle');
+    await sheetToggle.tap();
+    assert.equal(await sheetToggle.getAttribute('aria-expanded'), 'false');
+  }
   if (portrait) {
     await page.getByRole('button', { name: 'Zoom out' }).tap();
     await waitView(page, (v) => v.zoom < 4);
@@ -474,6 +494,9 @@ async function mobilePointerPicking(browser, base) {
     reducedMotion: 'reduce',
   });
   const page = await open(context, `${base}/prayer-globe/?mode=overview#tokyo`, errors);
+  const sheetToggle = page.locator('#briefing-sheet-toggle');
+  await sheetToggle.tap();
+  assert.equal(await sheetToggle.getAttribute('aria-expanded'), 'false');
   const canvas = page.locator('#globe-canvas');
   const target = async () => {
     await canvas.scrollIntoViewIfNeeded();
@@ -515,7 +538,8 @@ async function noScript(browser, base) {
   assert(await notice.isVisible());
   assert.match(await notice.innerText(), /JavaScript is required to load the globe, its place list, and briefings/);
   assert.equal(page.url(), url);
-  assert(await page.locator('#globe').isHidden());
+  assert(await page.locator('#globe').isVisible());
+  assert(await page.locator('#globe-loading').isVisible());
   assert.equal(await page.locator('article.profile').count(), 0);
   await page.getByRole('link', { name: 'Info', exact: true }).click();
   assert.equal(new URL(page.url()).hash, '#about');
@@ -600,7 +624,10 @@ async function delayedMobileLinks(browser, base) {
 
 async function dataSource(browser, base) {
   const errors = [];
-  const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const context = await browser.newContext({
+    viewport: { width: 1227, height: 870 },
+    deviceScaleFactor: 1.5,
+  });
   let releaseModule;
   const ready = new Promise((resolve) => (releaseModule = resolve));
   await context.route(`**/${graphitiDirectory}/globe-browser.js`, async (route) => {
@@ -612,13 +639,35 @@ async function dataSource(browser, base) {
   page.on('console', (message) => message.type() === 'error' && errors.push(message.text()));
   try {
     await page.goto(base + '/prayer-globe/#lagos', { waitUntil: 'domcontentloaded' });
+    const initialStage = await page.locator('#globe').boundingBox();
+    assert(initialStage && initialStage.width > 0 && initialStage.height > 0, 'The placeholder reserves globe space');
+    assert(await page.locator('#globe-loading').isVisible(), 'The globe placeholder appears before data loads');
+    const placeholderSphere = await page.locator('.globe-loading-sphere').boundingBox();
+    assert(
+      placeholderSphere && placeholderSphere.width >= Math.min(initialStage.width, initialStage.height) * 0.75,
+      'The placeholder sphere is large enough to match the globe scale',
+    );
     await page.locator('html[data-globe-data="service"]').waitFor();
     await page.locator('#lagos.is-selected h2').waitFor();
+    assert(await page.locator('#globe-loading').isVisible(), 'The placeholder remains during renderer loading');
+    assert.deepEqual(
+      await page.locator('#globe').boundingBox(),
+      initialStage,
+      'Loading the data and directory does not move or resize the globe',
+    );
+    for (const viewport of [
+      { width: 1440, height: 900, label: '1440x900' },
+      { width: 1227, height: 870, label: '1227x870-1.5x' },
+      { width: 390, height: 844, label: '390x844-1.5x' },
+    ]) {
+      await page.setViewportSize({ width: viewport.width, height: viewport.height });
+      await page.screenshot({ path: path.join(shots, `prayer-globe-loading-${viewport.label}.png`) });
+    }
     const search = page.getByRole('searchbox', { name: 'Search countries and cities' });
     await search.fill('saigon');
     await page.locator('#place-list [data-place-link="ho-chi-minh-city"]').click();
     await page.locator('#ho-chi-minh-city-title:focus').waitFor();
-    assert(await page.locator('#globe').isHidden());
+    assert(await page.locator('#globe-loading').isVisible());
   } finally {
     releaseModule();
   }
@@ -631,6 +680,9 @@ async function dataSource(browser, base) {
     (v, city) => Math.abs(v.longitude - city.longitude) < 0.001 && v.latitude === city.latitude,
     city,
   );
+  await page.setViewportSize({ width: 1227, height: 870 });
+  await delay(100);
+  await page.screenshot({ path: path.join(shots, 'prayer-globe-1227x870.png') });
   assert.deepEqual(errors, []);
   await context.close();
 
@@ -639,6 +691,7 @@ async function dataSource(browser, base) {
   const retry = await offline.newPage();
   await retry.goto(base + '/prayer-globe/?mode=overview#lagos');
   await retry.getByText('Unable to load the globe and briefings.').waitFor();
+  assert(await retry.locator('#globe-loading').isVisible(), 'The placeholder remains available with a retry message');
   assert.equal(await retry.locator('article.profile').count(), 0);
   await retry.getByRole('button', { name: 'Retry' }).click();
   await retry.locator('#lagos .source-note-link').first().waitFor();
@@ -675,7 +728,8 @@ async function rendererFailure(browser, base, mobile) {
     .getByRole('alert')
     .filter({ hasText: /interactive globe is unavailable.+search or the place list/ })
     .waitFor();
-  assert(await page.locator('#globe').isHidden());
+  assert(await page.locator('#globe').isVisible());
+  assert(await page.locator('#globe-loading').isVisible(), 'A renderer error leaves the placeholder in place');
   assert.equal(await page.locator('canvas').count(), 0);
   assert.equal(await page.locator('html').getAttribute('data-globe-renderer'), null);
   await page.locator('#lagos.is-selected h2').waitFor();

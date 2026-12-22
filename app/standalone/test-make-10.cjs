@@ -512,6 +512,9 @@ async function run() {
       assert.equal(await page.locator('h1').count(), 1);
       assert.equal(await page.getByRole('link', { name: 'Main Branch home' }).count(), 1);
       await page.getByText('Pick tiles to make 10', { exact: true }).waitFor();
+      const total = page.getByRole('textbox', { name: 'Your total', exact: true });
+      assert(await total.isVisible());
+      assert(await total.isEnabled());
       await assertFits(page);
       await page.screenshot({ path: path.join(screenshots, `make-10-${width}.png`) });
 
@@ -553,8 +556,7 @@ async function run() {
             else await tile.click();
           }
         }
-        const total = page.getByRole('textbox', { name: 'Your total', exact: true });
-        assert.deepEqual(await playPosition(page, '.actions'), actions, 'showing total entry moved the actions');
+        assert.deepEqual(await playPosition(page, '.actions'), actions, 'finishing the groups moved the actions');
         assert.equal(await total.inputValue(), '');
         await page.evaluate(() => Promise.all(document.getAnimations().map((animation) => animation.finished)));
         await assertFits(page);
@@ -574,6 +576,31 @@ async function run() {
         await page.getByText('Pick tiles to make 10', { exact: true }).waitFor();
         assert.deepEqual(await playPosition(page, '.board'), board, 'next Make 10 board moved the play area');
         assert.equal(await page.getByRole('timer').textContent(), '0:00');
+      }
+      if (width === 390) {
+        const check = page.getByRole('button', { name: 'Check', exact: true });
+        const original = (await page.locator('[data-tile]').allTextContents()).map(Number);
+        const answer = original.reduce((sum, tile) => sum + tile, 0);
+        await total.tap();
+        await page.clock.runFor(1500);
+        assert.equal(await page.getByRole('timer').textContent(), '0:01', 'focusing the answer starts the board clock');
+        await total.fill(String(answer + 1));
+        const beforeIncorrect = await playPosition(page, '.actions');
+        await check.tap();
+        await page.getByText('Not quite. Try adding again.', { exact: true }).waitFor();
+        assert.deepEqual(await playPosition(page, '.actions'), beforeIncorrect, 'incorrect answer moved the actions');
+        assert.deepEqual((await page.locator('[data-tile]').allTextContents()).map(Number), original);
+        await total.fill(String(answer));
+        await check.tap();
+        await page.getByText('You did it!', { exact: true }).waitFor();
+        await page.getByText(/Board solved in 0:01!.*Final answer took 1\.5s/).waitFor();
+        assert(await total.isVisible());
+        assert(await total.isDisabled());
+        assert(await check.isDisabled());
+        await page.clock.runFor(900);
+        await page.getByText('Pick tiles to make 10', { exact: true }).waitFor();
+        assert(await total.isEnabled());
+        assert.equal(await total.inputValue(), '');
       }
       if (touch) {
         const tiles = page.locator('[data-tile]');
@@ -610,6 +637,21 @@ async function run() {
           const focusedTile = page.locator('.board button:focus');
           const { y, height } = await focusedTile.boundingBox();
           assert(y >= 0 && y + height <= 240, 'keyboard restart reveals the focused tile');
+          const sum = (await tiles.allTextContents()).reduce((value, tile) => value + Number(tile), 0);
+          await total.evaluate((input) => input.scrollIntoView({ block: 'center' }));
+          await total.fill(String(sum));
+          assert((await tiles.first().boundingBox()).y < 0, 'answer begins below the board');
+          const answerPosition = await playPosition(page, '.answer');
+          await total.press('Enter');
+          await page.getByText('You did it!', { exact: true }).waitFor();
+          assert.deepEqual(await playPosition(page, '.answer'), answerPosition, 'correct answer scrolled');
+          await page.clock.runFor(900);
+          await page.getByText('Pick tiles to make 10', { exact: true }).waitFor();
+          assert.deepEqual(await playPosition(page, '.answer'), answerPosition, 'automatic advance scrolled');
+          await page.keyboard.press('Tab');
+          assert(await total.evaluate((input) => input.matches(':focus')), 'Tab returns to the visible answer');
+          await page.setViewportSize({ width: 700, height: viewport.height });
+          assert((await tiles.first().boundingBox()).width >= 44, 'Hard tiles must retain 44px targets at 700px');
           await page.setViewportSize(viewport);
         }
         await assertFits(page);

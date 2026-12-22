@@ -199,6 +199,32 @@ async function run() {
         [true, '', 0],
       );
     }
+
+    const sectionPage = await browser.newPage();
+    await sectionPage.goto(base + '/wlc/');
+    const pageName = sectionPage.locator('.page-name');
+    await pageName.waitFor({ state: 'visible' });
+    await sectionPage.waitForFunction(() => document.querySelector('.page-name').textContent === 'Introduction');
+    await sectionPage.locator('.question-index summary').click();
+    await sectionPage.getByRole('link', { name: 'What man is to believe concerning God', exact: true }).click();
+    await sectionPage.waitForFunction(
+      () => document.querySelector('.page-name').textContent === 'What man is to believe concerning God',
+    );
+    assert.match(await sectionPage.title(), /^What man is to believe concerning God · Westminster Larger Catechism/);
+    const questionIndex = sectionPage.locator('.question-index');
+    if (!(await questionIndex.evaluate((details) => details.open))) await questionIndex.locator('summary').click();
+    await sectionPage.getByRole('link', { name: 'What duty God requires of man', exact: true }).click();
+    await sectionPage.waitForURL(base + '/wlc/91.html');
+    await sectionPage.waitForFunction(
+      () => document.querySelector('.page-name').textContent === 'What duty God requires of man',
+    );
+    await questionIndex.locator('summary').click();
+    await sectionPage.getByRole('link', { name: '101–110', exact: true }).click();
+    await sectionPage.waitForURL(base + '/wlc/101.html');
+    await sectionPage.waitForFunction(
+      () => document.querySelector('.page-name').textContent === 'What duty God requires of man',
+    );
+    await sectionPage.close();
   });
 }
 
