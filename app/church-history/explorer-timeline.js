@@ -242,7 +242,8 @@
     const edgeCardLabel = (edge) => {
       const phrase = relationshipPhrase(edge);
       if (!phrase) return calendarEdgeType(edge);
-      const label = `${phrase.charAt(0).toUpperCase()}${phrase.slice(1)}`;
+      const cardPhrase = phrase.replace(/,\s*leading to$/i, '');
+      const label = `${cardPhrase.charAt(0).toUpperCase()}${cardPhrase.slice(1)}`;
       return relationships[edge.id]?.unverified ? `Unverified: ${label}` : label;
     };
     const timeNavigation = $('mobile-pan');

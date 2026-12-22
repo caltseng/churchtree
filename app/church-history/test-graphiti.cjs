@@ -518,7 +518,7 @@ async function assertCalendarDetails(desktop, url) {
   assert(near(scopedRange, [1835, 1855]), 'The selected window excludes the earlier Methodist origin');
   const splitRoute = desktop.locator('.gt-labels button[data-gt-action=\'["edge","mec-to-mecs-1845"]\']');
   await splitRoute.waitFor();
-  assert.match(await splitRoute.textContent(), /split/i, 'The plotted relationship has a meaningful visible label');
+  assert.equal(await splitRoute.textContent(), 'Split over slavery · 1845');
   const routeName = await splitRoute.getAttribute('aria-label');
   assert.match(
     routeName,
@@ -609,9 +609,11 @@ async function assertRelationshipNavigation(browser, desktop, url, relationships
   const fullRelationships = await view(desktop);
   await neighborhood.getByRole('heading', { name: 'Methodist Episcopal Church', exact: true }).waitFor();
   await neighborhood.getByRole('button', { name: /Explore Methodist Episcopal Church, South.*1845/ }).waitFor();
-  assert.match(await split.textContent(), /split over slavery, leading to/i);
-  assert(await neighborhood.getByText('split over slavery, leading to', { exact: true }).isVisible());
-  assert.match(await split.getAttribute('aria-label'), /Methodist Episcopal Church.*Methodist Episcopal Church, South/);
+  assert.equal(await split.textContent(), 'Split over slavery');
+  assert.match(
+    await split.getAttribute('aria-label'),
+    /Methodist Episcopal Church split over slavery, leading to Methodist Episcopal Church, South/i,
+  );
   await desktop.screenshot({ path: path.join(output, 'graphiti-church-history-relationships.png') });
   await split.click();
   await desktop.locator('#details').getByRole('heading', { name: 'Split over slavery' }).waitFor();
