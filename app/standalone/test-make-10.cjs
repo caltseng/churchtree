@@ -810,7 +810,7 @@ async function run() {
           await page.keyboard.press('Enter');
           const focusedTile = page.locator('.board button:focus');
           const { y, height } = await focusedTile.boundingBox();
-          assert(y >= 0 && y + height <= 240, 'keyboard restart reveals the focused tile');
+          assert(y >= 4 && y + height <= 236, 'keyboard restart reveals the focused tile with room for its outline');
           const nextValues = (await tiles.allTextContents()).map(Number);
           const sum = nextValues.reduce((value, tile) => value + tile, 0);
           const bottomGroup = findCombination(nextValues.slice(24), 10);
