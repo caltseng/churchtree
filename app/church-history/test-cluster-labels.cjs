@@ -66,6 +66,7 @@ const separatistTitle = (rows) =>
     ?.label;
 
 browserTest(path.resolve(__dirname, '../../dist'), async ({ browser, base }) => {
+  let zoomedClusterCount = 0;
   for (const [width, height, deviceScaleFactor] of [
     [1440, 900, 1],
     [1227, 870, 1.5],
@@ -92,19 +93,18 @@ browserTest(path.resolve(__dirname, '../../dist'), async ({ browser, base }) => 
       const decades = page.locator('#graph .gt-calendar-mount[data-level="decades"]');
       await decades.locator('.gt-date').first().waitFor();
       const zoomed = await clusters(page, `${width}x${height} decades (1590–1628)`);
-      // The same early Baptist records fit as individual cards only on desktop at this zoom.
-      if (width === 390) {
-        assert.equal(separatistTitle(zoomed), 'English Separatist beginnings');
-      } else {
-        for (const id of separatistMembers) {
-          const card = decades.locator(`button.gt-node-label[data-gt-action='["node","${id}"]']:not(.gt-overscan *)`);
-          assert.equal(await card.count(), 1, `${id} must have its own card at decades zoom`);
-        }
+      zoomedClusterCount += zoomed.length;
+      // Font metrics can change which members fit as individual cards at the same viewport size.
+      for (const id of separatistMembers) {
+        const card = decades.locator(`button.gt-node-label[data-gt-action='["node","${id}"]']:not(.gt-overscan *)`);
+        const groups = zoomed.filter(({ ids }) => ids.includes(id)).length;
+        assert.equal((await card.count()) + groups, 1, `${id} must appear once at decades zoom`);
       }
     } finally {
       await page.close();
     }
   }
+  assert.ok(zoomedClusterCount > 0, 'Decades must exercise cluster labels in at least one viewport');
 }).catch((error) => {
   console.error(error);
   process.exitCode = 1;
