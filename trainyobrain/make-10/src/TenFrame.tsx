@@ -78,7 +78,13 @@ export function TenFrame() {
 
   return (
     <>
-      <section className="play-area ten-frame" aria-labelledby="frame-prompt">
+      <section
+        className="play-area ten-frame"
+        aria-labelledby="frame-prompt"
+        onKeyDown={(event) => {
+          if (event.key === 'Enter' && event.repeat) event.preventDefault();
+        }}
+      >
         <h2 id="frame-prompt">How many dots?</h2>
         <div
           id="dot-frame"

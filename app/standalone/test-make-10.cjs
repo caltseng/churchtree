@@ -108,7 +108,12 @@ async function playTenFrame(page, touch, screenshots, width) {
   assert.equal(await page.locator('h1').count(), 1);
   const start = page.getByRole('button', { name: 'Start', exact: true });
   if (touch) await start.tap();
-  else await start.press('Enter');
+  else {
+    await start.focus();
+    await page.keyboard.down('Enter');
+    await page.keyboard.down('Enter');
+    await page.keyboard.up('Enter');
+  }
   const frame = page.locator('.dot-frame');
   const count = () => frame.locator('.frame-dot:not(.missing)').count();
   const answers = page.getByRole('group', { name: 'Number choices' });
@@ -123,6 +128,7 @@ async function playTenFrame(page, touch, screenshots, width) {
   const next = page.getByRole('button', { name: 'Next frame' });
   assert(await next.isDisabled());
   const status = page.locator('.frame-feedback');
+  assert.equal(await status.textContent(), '', 'holding Enter must not submit an answer');
   const initial = await count();
   const choice = (number) => answers.getByRole('button', { name: String(number), exact: true });
   await assertFits(page);
@@ -163,6 +169,7 @@ async function playTenFrame(page, touch, screenshots, width) {
   await page.getByLabel('Frame layout').selectOption('scattered');
   const recorded = await best.allTextContents();
   await page.reload();
+  await best.nth(1).waitFor();
   assert.deepEqual(await best.allTextContents(), recorded);
   await page.getByText('Game settings', { exact: true }).click();
   assert.equal(await page.getByLabel('Frame layout').inputValue(), 'scattered');
