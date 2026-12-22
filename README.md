@@ -154,6 +154,12 @@ npx playwright install chromium
 npm run build
 ```
 
+The default clean build does not require the TrainYoBrain toolchain. To include
+[Make 10!](trainyobrain/make-10/README.md) at `/trainyobrain/`, install its locked
+dependencies with `npm ci --prefix trainyobrain/make-10` and build with
+`npm run build -- --with-trainyobrain`. Install the game's dependencies before
+running `npm run ci`; the Pages workflow includes and tests the game.
+
 Use the default ports (leave `PORT` unset). In one terminal, start the Go API
 on `127.0.0.1:8080`. In PowerShell:
 
