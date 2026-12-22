@@ -683,18 +683,36 @@ async function run() {
       await assertFits(page);
       await page.screenshot({ path: path.join(screenshots, `grid-sum-${width}.png`) });
 
-      for (const index of [3, 7, 10]) {
+      const values = (await page.locator('[data-tile]').allTextContents()).map(Number);
+      let multiple;
+      for (const [first, a] of values.entries()) {
+        for (const [second, b] of values.entries()) {
+          if (first === second || a + b <= 10) continue;
+          const third = values.findIndex((c, i) => i !== first && i !== second && a + b + c === 20);
+          if (third >= 0) {
+            multiple = [first, second, third];
+            break;
+          }
+        }
+        if (multiple) break;
+      }
+      assert(multiple, `test board must have a playable group of 20: ${values}`);
+      for (const index of multiple) {
         const tile = page.locator(`[data-tile="${index}"]`);
         if (touch) await tile.tap();
         else await tile.click();
       }
+      assert.equal(
+        await page.locator('.completed-group strong').textContent({ timeout: 5000 }),
+        `${multiple.map((index) => values[index]).join(' + ')} = 20`,
+      );
       await page.getByText('Nice! You made 20.', { exact: true }).waitFor();
-      assert.equal(await page.locator('.completed-group strong').textContent(), '7 + 7 + 6 = 20');
       assert.equal(await page.locator('.tile.used:disabled').count(), 3);
       await assertFits(page);
       await page.screenshot({ path: path.join(screenshots, `grid-sum-multiple-${width}.png`), fullPage: true });
       await page.reload();
       await page.getByText('Target: 10', { exact: true }).waitFor();
+      await page.evaluate(() => window.scrollTo(0, 0));
 
       if (width === 1440) {
         await page.keyboard.press('Tab');
