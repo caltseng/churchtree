@@ -1,4 +1,11 @@
 {
   "reenable": "Fix the root cause, then record 20 consecutive passing fresh Browser quarantine runs of the fixed check before removing it from quarantine.",
-  "cases": {}
+  "cases": {
+    "explorer-fixtures/assertExpandedCatalog": {
+      "script": "app/church-history/test-explorer.cjs",
+      "symptom": "The details badge was read while the selected record was still loading: Historical body instead of a badge containing 1855–now.",
+      "evidence": "https://github.com/caltseng/churchtree/actions/runs/51170890285/job/158040121131",
+      "investigation": "Phalanx item 0f6597d65f1e4e2a802387a48b4270ef: wait for the full selected record, then verify the fixed revision in hosted advisory CI."
+    }
+  }
 }
