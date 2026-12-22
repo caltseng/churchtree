@@ -143,7 +143,13 @@ async function run() {
       await assertFits(page);
       await page.screenshot({ path: path.join(screenshots, `make-10-${width}.png`) });
 
-      if (width === 1440) await play(page);
+      if (width === 1440) {
+        await page.keyboard.press('Tab');
+        assert(await page.getByRole('link', { name: 'Skip to game' }).evaluate((link) => link.matches(':focus')));
+        await page.keyboard.press('Enter');
+        assert(await page.getByRole('main').evaluate((main) => main.matches(':focus')));
+        await play(page);
+      }
       if (touch) {
         const tiles = page.locator('[data-tile]');
         await tiles.first().tap();

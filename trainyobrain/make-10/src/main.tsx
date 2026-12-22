@@ -165,7 +165,7 @@ function App() {
   }
 
   return (
-    <main className="game" id="play" tabIndex={-1}>
+    <>
       <section className="play-area" aria-label="Play">
         <div className="board-heading">
           <span>
@@ -425,8 +425,8 @@ function App() {
         </details>
         {storageWarning && <p role="status">{storageWarning}</p>}
       </aside>
-    </main>
+    </>
   );
 }
 
-createRoot(document.getElementById('game')!).render(<App />);
+createRoot(document.getElementById('play')!).render(<App />);
