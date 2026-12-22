@@ -155,19 +155,27 @@ async function checkPieLayouts({ page, content, base, size, heading }) {
       await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
       const box = plot.getBoundingClientRect();
       const labels = [...plot.querySelectorAll('.gp-left button, .gp-right button')];
-      const rects = labels.map((label) => label.getBoundingClientRect());
+      const names = [...plot.querySelectorAll('.gp-names text')].filter((label) => !/^\d+$/.test(label.textContent));
+      const rects = [...labels, ...names].map((label) => label.getBoundingClientRect());
       const data = window.US_AFFILIATION_DATA;
+      const slices = [...plot.querySelectorAll('.gp-slice')];
+      const normalize = (label) => label.replace(/\s+/g, '');
+      const uncalled = new Set(slices.map((slice) => slice.dataset.gpId));
+      for (const label of labels) uncalled.delete(label.dataset.gpId);
+      const inlineNames = new Set([...uncalled].map((id) => normalize(data.records[id].label)));
       return {
-        count: labels.length,
-        slices: plot.querySelectorAll('.gp-slice').length,
-        text: labels.every((label) => {
-          const record = data.records[label.dataset.gpId];
-          return (
-            label.textContent.includes(record.label) &&
-            label.textContent.includes(record.valueText) &&
-            label.scrollWidth <= label.clientWidth + 1
-          );
-        }),
+        count: labels.length + names.length,
+        slices: slices.length,
+        text:
+          names.every((label) => inlineNames.has(normalize(label.textContent))) &&
+          labels.every((label) => {
+            const record = data.records[label.dataset.gpId];
+            return (
+              label.textContent.includes(record.label) &&
+              label.textContent.includes(record.valueText) &&
+              label.scrollWidth <= label.clientWidth + 1
+            );
+          }),
         fits: rects.every(
           (rect) =>
             rect.left >= box.left &&
@@ -182,7 +190,7 @@ async function checkPieLayouts({ page, content, base, size, heading }) {
         ),
       };
     });
-    assert(layout.count > 0 && layout.count <= layout.slices, 'Graphiti labels a subset of numeric slices');
+    assert(layout.count > 0 && layout.count <= layout.slices, 'Graphiti labels numeric slices without duplication');
     assert(
       layout.text && layout.fits && layout.separated,
       `Full readable labels fit without overlap: ${lens}/${group}`,

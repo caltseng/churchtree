@@ -75,6 +75,29 @@ async function assertResponsivePies(browser, base) {
     );
     assert(await page.locator('#methodology').isHidden());
     assert.equal(await page.locator('.pie-figure').count(), 0);
+    const rootLabels = await page.locator('.gp-plot').evaluate((plot) => {
+      const { records } = window.US_AFFILIATION_DATA;
+      const normalize = (label) => label.replace(/\s+/g, '');
+      const labels = [...plot.querySelectorAll('.gp-names text')];
+      const names = labels.map((label) => normalize(label.textContent));
+      const numbers = names.filter((name) => /^\d+$/.test(name));
+      const callouts = [...plot.querySelectorAll('.gp-callouts button')];
+      const called = new Set(callouts.map((button) => button.dataset.gpId));
+      return {
+        christianInline: names.includes(normalize(records.christian.label)),
+        missing: [...plot.querySelectorAll('.gp-slice')]
+          .map((slice) => slice.dataset.gpId)
+          .filter((id) => !called.has(id) && !names.includes(normalize(records[id].label))),
+        numbers: numbers.length,
+        numbersMatch: numbers.every((number) =>
+          callouts.some((button) => button.textContent.startsWith(`${number}. `)),
+        ),
+      };
+    });
+    assert.deepEqual(rootLabels.missing, [], `Every root wedge is named or has a callout at ${size.width}px`);
+    if (size.height > 500) assert(rootLabels.christianInline, `Christian is labeled in its wedge at ${size.width}px`);
+    if (size.width === 320) assert(rootLabels.numbers > 0, 'Phone pies show numbers for wedges with room for them');
+    assert(rootLabels.numbersMatch, 'Numbers inside wedges match a visible callout');
     await page.screenshot({ path: path.join(output, `graphiti-affiliations-${size.width}.png`), fullPage: true });
     await page.locator('.info-detail > summary').click();
     const methodsLink = page.locator('#interactive-view a[href="#methodology"]');
@@ -131,14 +154,20 @@ async function assertResponsivePies(browser, base) {
       await page.locator('.graphiti-pie .gp-slice').first().waitFor();
       const target = await page.evaluate(() => {
         const slices = [...document.querySelectorAll('.gp-slice')];
-        const called = new Set(
+        const labeled = new Set(
           [...document.querySelectorAll('.gp-left button, .gp-right button')].map((b) => b.dataset.gpId),
         );
+        const inline = new Set(
+          [...document.querySelectorAll('.gp-names text')].map((label) => label.textContent.replace(/\s+/g, '')),
+        );
+        const hasLabel = (slice) =>
+          labeled.has(slice.dataset.gpId) ||
+          inline.has(US_AFFILIATION_DATA.records[slice.dataset.gpId].label.replace(/\s+/g, ''));
         const shared = (slice) =>
           slices.some((other) => other !== slice && other.getAttribute('fill') === slice.getAttribute('fill'));
-        return slices.find((slice) => !called.has(slice.dataset.gpId) && shared(slice))?.dataset.gpId;
+        return slices.find((slice) => !hasLabel(slice) && shared(slice))?.dataset.gpId;
       });
-      assert(target, 'The widest families panel has a repeated-color category outside the callouts');
+      assert(target, 'The widest families panel has a repeated-color category without a direct label');
       await page.locator(`.estimate-row[data-record="${target}"] a`).first().focus();
       assert.deepEqual(
         await page.locator('.gp-slice.is-active').evaluateAll((slices) => slices.map((slice) => slice.dataset.gpId)),
@@ -162,6 +191,26 @@ async function assertResponsivePies(browser, base) {
         'Forced colors retain the focused wedge outline',
       );
       await page.emulateMedia({ forcedColors: 'none' });
+
+      const callouts = page.locator('#interactive-view .gp-callouts button');
+      const desktopCallouts = await callouts.evaluateAll((buttons) => buttons.map((button) => button.dataset.gpId));
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.locator('.gp-plot[data-compact="true"]').waitFor();
+      const compactOnly = await callouts.evaluateAll(
+        (buttons, desktop) => buttons.find((button) => !desktop.includes(button.dataset.gpId))?.dataset.gpId,
+        desktopCallouts,
+      );
+      assert(compactOnly, 'The dense chart has a compact callout that would normally disappear on desktop');
+      await callouts.and(page.locator(`[data-gp-id="${compactOnly}"]`)).focus();
+      await page.setViewportSize(size);
+      await page.locator('.gp-plot[data-compact="false"]').waitFor();
+      const focusedCategory = await page.evaluate(() => {
+        const focus = document.activeElement;
+        if (!focus.getClientRects().length) return null;
+        return focus.dataset.gpId ?? focus.closest('.estimate-row')?.dataset.record;
+      });
+      assert.equal(focusedCategory, compactOnly, 'Resizing preserves focus on the same category without the catalogue');
+
       await page.goto(`${base}/us-denominations/`);
       await page.setViewportSize({ width: size.width, height: 650 });
     }
@@ -171,11 +220,9 @@ async function assertResponsivePies(browser, base) {
     });
     if (size.width === 1440) await page.setViewportSize(size);
     await page.goto(`${base}/us-denominations/`);
-    await page
-      .locator('.gp-left button[data-gp-id="christian"], .gp-right button[data-gp-id="christian"]')
-      .press('Enter');
+    await page.locator('#interactive-view .estimate-row a[data-group="christian"]').press('Enter');
     const group = new URL(page.url()).searchParams.get('group');
-    assert.notEqual(group, 'us-adults', 'Keyboard pie activation uses the host URL');
+    assert.equal(group, 'christian', 'The keyboard equivalent for the named wedge uses the host URL');
     const up = page.getByRole('button', { name: 'Up one level' });
     await up.waitFor();
     const svg = page.locator('.gp-chart > svg');

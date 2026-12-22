@@ -109,7 +109,9 @@ checks wait for the domain to commit after the release momentum settles.
 U.S. affiliation pies use Graphiti in both classification lenses
 (`app/us-denominations/graphiti-pie.mjs`). National denominators, rounded
 overflow, hatched unitemized gaps and unsliced threshold or unavailable values
-are preserved, and slice colors match the host's source rows. The full donut hole
+are preserved, and slice colors match the host's source rows. Graphiti prints names inside
+wedges that fit them and numbered callouts for others; the host dims slices,
+not their printed labels. The full donut hole
 is an Up target in drilled views; the host Back control remains available.
 Drill-down and detail actions use the host URL and history. Source locators stay in those rows
 and disclosures. Focusing a source row outlines its wedge and dims the others,
@@ -203,7 +205,7 @@ or using **Reveal on timeline** clears that parameter without changing the
 remaining query or fragment.
 Choose **Graphiti 3D** under **Filters → Timeline renderer**,
 or open `?timeline=graphiti-3d`. The 3D assets load on opt-in from the
-[pinned Graphiti revision](https://github.com/caltseng/graphiti/tree/4013462710cdcd1c87b763566dd7ed5719a13031).
+[pinned Graphiti revision](https://github.com/caltseng/graphiti/tree/bb72f32851bb2aba06ab11fb57edca83d80a9b73).
 These views use the same timeline model and details. Camera movement changes
 the view, not dates or relationships. A blocked 3D asset, unavailable WebGL2
 or a lost context displays an error. Readers can retry 3D or explicitly choose

@@ -48,7 +48,7 @@ async function checkKeyboardAndZoom(browser, base) {
   assert(
     await content.locator(`.row-target[data-group="${familyId}"]`).evaluate((el) => el === document.activeElement),
   );
-  await page.goto(base + '/us-denominations/');
+  await page.goto(base + `/us-denominations/?view=families&group=${affiliationId}`);
   const callouts = content.locator('.gp-left button, .gp-right button');
   const first = content.locator('.gp-left button[tabindex="0"], .gp-right button[tabindex="0"]');
   const firstId = await first.getAttribute('data-gp-id');
@@ -72,28 +72,26 @@ async function checkKeyboardAndZoom(browser, base) {
   );
   await page.keyboard.press('Home');
   assert.equal(await page.evaluate(() => document.activeElement.dataset.gpId), firstId);
-  await page.goto(base + `/us-denominations/?view=families&group=${religionId}`);
-  const target = content.locator(callout(affiliationId));
+  const target = callouts.first();
+  const targetId = await target.getAttribute('data-gp-id');
   await target.focus();
   assert(
     await page.evaluate(() => getComputedStyle(document.activeElement).outlineStyle !== 'none'),
     'Callout focus is visible',
   );
   assert(
-    await content
-      .locator(`.gp-slice[data-gp-id="${affiliationId}"]`)
-      .evaluate((el) => el.classList.contains('is-active')),
+    await content.locator(`.gp-slice[data-gp-id="${targetId}"]`).evaluate((el) => el.classList.contains('is-active')),
     'Callout focus highlights its slice',
   );
   await page.keyboard.press('Enter');
   assert.equal(
     await content.locator('#group-heading').textContent(),
-    data.records[affiliationId].label,
+    data.records[targetId].label,
     'Enter selects callout',
   );
   assert(await content.locator('#group-heading').evaluate((el) => el === document.activeElement));
   await content.getByRole('button', { name: 'Up one level' }).press('Space');
-  assert.equal(await content.locator('#group-heading').textContent(), data.records[religionId].label);
+  assert.equal(await content.locator('#group-heading').textContent(), data.records[affiliationId].label);
   await page.goto(base + `/us-denominations/?view=families&group=${familyId}`);
   await tabTo('#affiliation-view');
   await page.keyboard.press('End');
@@ -217,11 +215,11 @@ async function checkMotion(browser, base, size) {
   const motionErrors = [];
   motion.on('pageerror', (error) => motionErrors.push(error.message));
   await motion.goto(base + '/us-denominations/');
-  await motion.locator(callout(religionId)).press('Enter');
-  await motion.locator(callout(affiliationId)).press('Enter');
+  for (const id of [religionId, affiliationId])
+    await motion.locator(`#interactive-view .estimate-row a[data-group="${id}"]`).press('Enter');
   await motion.getByRole('button', { name: 'Up one level' }).click();
   await motion.locator('#reset').click();
-  await motion.locator(callout(religionId)).waitFor();
+  await motion.locator(`.gp-slice[data-gp-id="${religionId}"]`).waitFor();
   assert.equal(new URL(motion.url()).searchParams.get('group'), rootId);
   assert.equal(await motion.locator('#group-heading').textContent(), data.records[rootId].label);
   assert(await motion.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
