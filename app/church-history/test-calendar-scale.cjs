@@ -3,6 +3,7 @@ const path = require('node:path');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const browserTest = require('../scripts/browser-test.cjs');
 const { assertCalendarToolbar } = require('../scripts/browser-state.cjs');
+const { eras: authoredEras } = require('../../history/denominations/presentation.json');
 
 const domain = (page) => page.evaluate(() => window.CHURCHTREE_TIMELINE.snapshot().domain);
 const frame = (page) =>
@@ -551,6 +552,12 @@ async function checkNamedCalendar(browser, base, viewport, orientation) {
       'Fit never mounts a church track',
     );
     const eraNames = overview.eras.map(([id, title]) => [id, title.replace(/ \([^()]+?\)$/, '')]);
+    // Fit passes all authored eras in source order; Graphiti keys them by that index.
+    assert.deepEqual(
+      Object.fromEntries(eraNames),
+      Object.fromEntries(authoredEras.map(({ title }, index) => [`era:${index}`, title])),
+      `Fit renders every authored era with its full title at ${viewport.width}x${viewport.height} (${orientation})`,
+    );
     assert.ok(
       eraNames.some(([, name]) => name === 'Synod mergers and realignment'),
       'Fit uses the sourced era names',
