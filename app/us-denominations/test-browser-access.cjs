@@ -80,9 +80,7 @@ async function checkKeyboardAndZoom(browser, base) {
     'Callout focus is visible',
   );
   assert(
-    await content
-      .locator(`.gp-slice[data-gp-id="${targetId}"]`)
-      .evaluate((el) => el.classList.contains('is-active')),
+    await content.locator(`.gp-slice[data-gp-id="${targetId}"]`).evaluate((el) => el.classList.contains('is-active')),
     'Callout focus highlights its slice',
   );
   await page.keyboard.press('Enter');
