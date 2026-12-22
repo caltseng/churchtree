@@ -45,6 +45,10 @@ affiliation, never historical lineage, and leaves timeline files untouched.
 ## Interaction and layout
 
 - Pie drill-down for affiliations: the circle is the parent's national share.
+  Graphiti puts category names inside wedges when they fit and uses callouts
+  for smaller wedges where space allows. On compact charts, numbers that fit
+  inside those wedges match the callouts below the pie. Every published category
+  remains available in the source rows, where focus highlights its wedge if drawn.
   Graphiti animates between levels without remounting; its center arrow, Back,
   Reset, ancestor breadcrumbs and browser history navigate the hierarchy.
   The current level appears once as the heading. Activating a slice or callout
