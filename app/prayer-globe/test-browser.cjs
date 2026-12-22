@@ -379,6 +379,20 @@ async function mobile(browser, base, size, saveNativeTrace) {
   }
   await fixedViewport(page);
   assert(await page.locator('#tokyo').isVisible());
+  if (portrait && size.width <= 820) {
+    const sheetToggle = page.locator('#briefing-sheet-toggle');
+    assert(await sheetToggle.isVisible(), 'The mobile briefing sheet has a visible size control');
+    assert.equal(await sheetToggle.getAttribute('aria-expanded'), 'true');
+    const stage = await page.locator('#globe').boundingBox();
+    const expandedHeight = (await page.locator('#briefing').boundingBox()).height;
+    assert(expandedHeight > stage.height * 0.75, 'The selected briefing opens with expanded reading space');
+    await sheetToggle.tap();
+    assert.equal(await sheetToggle.getAttribute('aria-expanded'), 'false');
+    const compactHeight = (await page.locator('#briefing').boundingBox()).height;
+    assert(compactHeight < expandedHeight * 0.6, 'The sheet can collapse to show more of the globe');
+    await sheetToggle.tap();
+    assert.equal(await sheetToggle.getAttribute('aria-expanded'), 'true');
+  }
   for (const name of ['Zoom in', 'Zoom out', 'Automatic rotation', 'Reset view', 'All places']) {
     const target = await page.getByRole('button', { name, exact: true }).boundingBox();
     assert(target.width >= 32 && target.height >= 32, name + ' is an easy touch target');
@@ -406,6 +420,11 @@ async function mobile(browser, base, size, saveNativeTrace) {
       });
     },
   );
+  if (portrait && size.width <= 820) {
+    const sheetToggle = page.locator('#briefing-sheet-toggle');
+    await sheetToggle.tap();
+    assert.equal(await sheetToggle.getAttribute('aria-expanded'), 'false');
+  }
   if (portrait) {
     await page.getByRole('button', { name: 'Zoom out' }).tap();
     await waitView(page, (v) => v.zoom < 4);
@@ -474,6 +493,9 @@ async function mobilePointerPicking(browser, base) {
     reducedMotion: 'reduce',
   });
   const page = await open(context, `${base}/prayer-globe/?mode=overview#tokyo`, errors);
+  const sheetToggle = page.locator('#briefing-sheet-toggle');
+  await sheetToggle.tap();
+  assert.equal(await sheetToggle.getAttribute('aria-expanded'), 'false');
   const canvas = page.locator('#globe-canvas');
   const target = async () => {
     await canvas.scrollIntoViewIfNeeded();
