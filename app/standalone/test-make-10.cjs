@@ -600,6 +600,18 @@ async function run() {
         }
         await tiles.nth(second).tap();
         assert.deepEqual(await playPosition(page, '.board'), hardBoard, 'removing a selection moved the board');
+        if (width === 320) {
+          const viewport = page.viewportSize();
+          await page.setViewportSize({ width, height: 240 });
+          const restart = page.getByRole('button', { name: 'New game', exact: true });
+          await restart.focus();
+          assert((await tiles.first().boundingBox()).y < 0, 'restart begins below the board');
+          await page.keyboard.press('Enter');
+          const focusedTile = page.locator('.board button:focus');
+          const { y, height } = await focusedTile.boundingBox();
+          assert(y >= 0 && y + height <= 240, 'keyboard restart reveals the focused tile');
+          await page.setViewportSize(viewport);
+        }
         await assertFits(page);
       }
       await playTenFrame(page, touch, screenshots, width);
