@@ -665,7 +665,10 @@ async function playLobby(page, touch, screenshots, width) {
     assert(box && box.width >= 44 && box.height >= 44 && box.x >= 0 && box.x + box.width <= width);
     boxes.push(box);
   }
-  assert(boxes.every((box) => box.y === boxes[0].y), 'all four games must fit side by side');
+  assert(
+    boxes.every((box) => box.y === boxes[0].y),
+    'all four games must fit side by side',
+  );
   assert.equal(await shelf.locator('.shelf-selected:visible').count(), 1);
   assert(await pick('GridSum').locator('..').locator('.shelf-selected').isVisible());
   await page.screenshot({ path: path.join(screenshots, `training-lobby-${width}.png`), fullPage: true });
@@ -709,7 +712,10 @@ async function playLobby(page, touch, screenshots, width) {
       });
       await drag(surface.x + surface.width / 2, y, 0, -Math.min(160, y - 10));
       await page.locator('html[data-lobby-scroll-ended=true]').waitFor();
-      assert((await page.evaluate(() => window.scrollY)) > scrollY, 'swiping vertically over the hero must scroll the page');
+      assert(
+        (await page.evaluate(() => window.scrollY)) > scrollY,
+        'swiping vertically over the hero must scroll the page',
+      );
       assert(await pick('Ten Frame').isChecked(), 'vertical gestures must not select a different game');
     } finally {
       await protocol.detach();
