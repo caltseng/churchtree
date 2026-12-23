@@ -8,7 +8,7 @@ Keep the play area steady when selections, answer entry, feedback, and the next 
 
 ## Design system
 
-All styles live in `src/game.css` and apply only inside this app. The page's `<html class="tyb">` holds the tokens; the Main Branch header uses the app's dark palette and display type in every site theme. Its Games menu stays in one header row on the lobby and games.
+All styles live in `src/game.css` and apply only inside this app. The page's `<html class="tyb">` holds the tokens; the Main Branch header uses the app's dark palette and display type in every site theme. In both the standalone and Main Branch headers, the Games button stays beside the title and the menu opens below the header.
 
 - **Tokens:** `--tyb-page`, `--tyb-surface`, `--tyb-ink`, `--tyb-muted`, `--tyb-border`, `--tyb-lime` (with `--tyb-on-lime` text), `--tyb-alert`, the `--tyb-display` and `--tyb-body` fonts, `--tyb-radius-s/m/l/pill`, `--tyb-gap`, `--tyb-bevel` and `--tyb-motion`.
 - **One accent per game:** `data-game="grid|frame|bonds|quicksum"` on a game's play section, or on lobby art, sets `--tyb-accent`, `--tyb-accent-mid` and `--tyb-accent-deep`. Register a new game's accent there.
