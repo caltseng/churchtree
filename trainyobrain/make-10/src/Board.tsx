@@ -103,6 +103,7 @@ export function Board({ game, size, hint, latest, boardRef, onSelect }: Props) {
           <div
             key={`${axis}-${index}`}
             className="sum-note-picker"
+            data-axis={axis.toLowerCase()}
             style={
               axis === 'Row' ? { gridRow: index + 1, gridColumn: -2 } : { gridRow: size + 1, gridColumn: index + 1 }
             }

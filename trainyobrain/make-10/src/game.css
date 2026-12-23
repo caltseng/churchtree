@@ -626,13 +626,20 @@
 
 @media (max-width: 375px) {
   .game:has(.grid-sum-board) {
-    /* Six 44px tiles, six 1px gaps, and one 44px scratch control. */
-    width: max(314px, calc(100% - 16px));
+    width: calc(100% - 16px);
     max-width: calc(100% - 4px);
   }
   .grid-sum-board {
-    grid-template-columns: repeat(var(--columns), minmax(0, 1fr)) 28px;
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
     column-gap: 1px;
+  }
+  .grid-sum-board .sum-note-picker[data-axis='row'] {
+    grid-row: calc(var(--columns) + 1) !important;
+    grid-column: auto !important;
+  }
+  .grid-sum-board .sum-note-picker[data-axis='column'] {
+    grid-row: calc(var(--columns) + 2) !important;
+    grid-column: auto !important;
   }
 }
 
