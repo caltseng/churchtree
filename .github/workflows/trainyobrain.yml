@@ -43,5 +43,14 @@ jobs:
               })).data.total_count));
             if (runs.some(Boolean)) return core.info('A site deployment is already running; it uses the newest build.');
 
+            // Every site run on main since the release tried it. Stop after three, so a failing site
+            // run is not repeated every five minutes; the next churchtree deployment tries it again.
+            const {data: tried} = await github.rest.actions.listWorkflowRuns({
+              ...context.repo, workflow_id: 'site.yml', branch: 'main', status: 'completed',
+              created: `>=${latest.published_at}`, per_page: 1
+            });
+            if (tried.total_count >= 3)
+              return core.warning(`${tried.total_count} site runs since TrainYoBrain ${commit} was released did not deploy it; not dispatching again.`);
+
             await github.rest.actions.createWorkflowDispatch({...context.repo, workflow_id: 'site.yml', ref: 'main'});
             core.notice(`Dispatched the site workflow to deploy TrainYoBrain ${commit} (deployed: ${deployed.commit ?? 'none'}).`);

@@ -204,8 +204,9 @@ with the live `release.json` and, if it differs and no site run is pending, disp
 site workflow on `main` with the built-in `GITHUB_TOKEN`. No secret, cross-repository
 token or churchtree PR is involved. A merge in caltseng/trainyobrain normally goes live
 within about 30 minutes, depending on GitHub's schedule delays. Any churchtree deployment
-also picks up the newest build. A `rejected` build is not dispatched again; the next
-churchtree deployment retries it.
+also picks up the newest build. A `rejected` build is not dispatched again, nor is one that
+three site runs since its release have not deployed; the next churchtree deployment
+retries it.
 
 **Roll back:** set the repository variable `TRAINYOBRAIN_COMMIT` to the full commit of an
 earlier `build-<commit>` release (`gh variable set TRAINYOBRAIN_COMMIT --body <commit>`)
