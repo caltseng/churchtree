@@ -821,13 +821,43 @@ async function playArcade(page, touch, screenshots, width) {
   const rounds = page.getByLabel('Rounds', { exact: true });
   const start = page.getByRole('button', { name: "Let's play" });
   const complete = page.getByRole('heading', { name: 'Arcade complete!' });
+  const celebration = page.locator('svg.arcade-celebration');
   const progress = (count, goal) => page.getByText(`${count} of ${goal} rounds completed`, { exact: true });
-  const restart = () => page.getByRole('button', { name: 'Play again' }).click();
+  const playAgain = page.getByRole('button', { name: 'Play again' });
+  const restart = () => (touch ? playAgain.tap() : playAgain.click());
   const advance = async () => {
     await page.clock.runFor(950);
   };
   const activate = (button) => (touch ? button.tap() : button.press('Enter'));
   const average = (time) => page.getByText(`Average time per question: ${time}`, { exact: true }).waitFor();
+  const reducedMotion = await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const activeAnimations = () => celebration.evaluate((svg) => svg.getAnimations({ subtree: true }).length);
+  const assertRestingPose = async () => {
+    assert.equal(await activeAnimations(), 0);
+    assert.equal(await celebration.locator('.eyes-happy').evaluate((eyes) => getComputedStyle(eyes).opacity), '1');
+    assert.equal(await celebration.locator('.eyes-open').evaluate((eyes) => getComputedStyle(eyes).opacity), '0');
+  };
+  const checkCelebration = async (variant) => {
+    assert.equal(await celebration.getAttribute('data-variant'), variant);
+    assert.equal(await celebration.getAttribute('aria-hidden'), 'true');
+    assert(await playAgain.isVisible() && await playAgain.isEnabled(), 'Play again is ready as soon as the artwork appears');
+    await assertFits(page);
+    if (reducedMotion) {
+      await assertRestingPose();
+    } else {
+      assert(await activeAnimations() > 0, 'artwork is playing when the result is ready');
+      if (width === 390) {
+        await celebration.evaluate((svg) => {
+          for (const animation of svg.getAnimations({ subtree: true })) {
+            animation.pause();
+            animation.currentTime = 1900;
+          }
+        });
+        await page.screenshot({ path: path.join(screenshots, `arcade-${variant}-${width}.png`) });
+        await celebration.evaluate((svg) => svg.getAnimations({ subtree: true }).forEach((animation) => animation.play()));
+      }
+    }
+  };
 
   assert.equal(await rounds.inputValue(), '10');
   await assertFits(page);
@@ -862,15 +892,35 @@ async function playArcade(page, touch, screenshots, width) {
     await page.clock.runFor(200);
     await activate(correct);
     await progress(count, 10).waitFor();
+    assert.equal(await celebration.count(), 0, 'run celebration does not mount during play');
     await advance();
     if (count < 10) assert.equal(await complete.count(), 0);
   }
   await average('0.2s');
   assert(await complete.evaluate((heading) => heading.matches(':focus')));
+  await checkCelebration('lift');
   await restart();
 
   assert(await game('Quicksum').evaluate((picker) => picker.matches(':focus')));
+  assert.equal(await celebration.count(), 0, 'leaving the result removes the artwork');
   await rounds.fill('2');
+  if (width === 390) {
+    await activate(start);
+    await progress(0, 2).waitFor();
+    await activate(correct);
+    await progress(1, 2).waitFor();
+    await link.click();
+    await start.waitFor();
+    await advance();
+    assert.equal(await celebration.count(), 0, 'quitting a partial run never mounts the artwork');
+    await arcade.locator('..').tap();
+    await selectGame('Quicksum');
+    await activate(settings);
+    await page.getByLabel('Numbers to add').selectOption('2');
+    await page.getByLabel('Maximum number').fill('1');
+    await activate(settings);
+    await rounds.fill('2');
+  }
   await page.clock.runFor(6000);
   await activate(start);
   await page.clock.runFor(300);
@@ -887,6 +937,9 @@ async function playArcade(page, touch, screenshots, width) {
   await progress(2, 2).waitFor();
   await advance();
   await average('1.0s');
+  await checkCelebration('flip');
+  await celebration.evaluate((svg) => Promise.all(svg.getAnimations({ subtree: true }).map((animation) => animation.finished)));
+  await assertRestingPose();
   await page.clock.runFor(5000);
   await average('1.0s');
   assert.equal(await choices.count(), 0);
@@ -911,6 +964,7 @@ async function playArcade(page, touch, screenshots, width) {
   await progress(1, 1).waitFor();
   await advance();
   await average('0.5s');
+  assert.equal(await celebration.getAttribute('data-variant'), 'lift');
 
   await restart();
   await selectGame('Number Bonds');
@@ -928,6 +982,7 @@ async function playArcade(page, touch, screenshots, width) {
   await progress(1, 1).waitFor();
   await advance();
   await average('0.7s');
+  assert.equal(await celebration.getAttribute('data-variant'), 'flip');
 
   await restart();
   await selectGame('GridSum');
@@ -952,6 +1007,7 @@ async function playArcade(page, touch, screenshots, width) {
   await progress(1, 1).waitFor();
   await advance();
   await average('1.2s');
+  assert.equal(await celebration.getAttribute('data-variant'), 'lift');
   await page.locator('html[data-grid-audio-closed="closed"]').waitFor();
   assert.equal(await page.evaluate(() => JSON.stringify(localStorage)), saved);
 }
@@ -1012,6 +1068,7 @@ async function run() {
       const lobbyPage = await openHome(lobbyContext);
       await playLobby(lobbyPage, touch, screenshots, width);
       if (touch) {
+        if (width === 390) await lobbyPage.emulateMedia({ reducedMotion: 'no-preference' });
         await pauseClock(lobbyPage);
         await playArcade(lobbyPage, true, screenshots, width);
       }
