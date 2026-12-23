@@ -840,12 +840,15 @@ async function playArcade(page, touch, screenshots, width) {
   const checkCelebration = async (variant) => {
     assert.equal(await celebration.getAttribute('data-variant'), variant);
     assert.equal(await celebration.getAttribute('aria-hidden'), 'true');
-    assert(await playAgain.isVisible() && await playAgain.isEnabled(), 'Play again is ready as soon as the artwork appears');
+    assert(
+      (await playAgain.isVisible()) && (await playAgain.isEnabled()),
+      'Play again is ready as soon as the artwork appears',
+    );
     await assertFits(page);
     if (reducedMotion) {
       await assertRestingPose();
     } else {
-      assert(await activeAnimations() > 0, 'artwork is playing when the result is ready');
+      assert((await activeAnimations()) > 0, 'artwork is playing when the result is ready');
       if (width === 390) {
         await celebration.evaluate((svg) => {
           for (const animation of svg.getAnimations({ subtree: true })) {
@@ -854,7 +857,9 @@ async function playArcade(page, touch, screenshots, width) {
           }
         });
         await page.screenshot({ path: path.join(screenshots, `arcade-${variant}-${width}.png`) });
-        await celebration.evaluate((svg) => svg.getAnimations({ subtree: true }).forEach((animation) => animation.play()));
+        await celebration.evaluate((svg) =>
+          svg.getAnimations({ subtree: true }).forEach((animation) => animation.play()),
+        );
       }
     }
   };
@@ -938,7 +943,9 @@ async function playArcade(page, touch, screenshots, width) {
   await advance();
   await average('1.0s');
   await checkCelebration('flip');
-  await celebration.evaluate((svg) => Promise.all(svg.getAnimations({ subtree: true }).map((animation) => animation.finished)));
+  await celebration.evaluate((svg) =>
+    Promise.all(svg.getAnimations({ subtree: true }).map((animation) => animation.finished)),
+  );
   await assertRestingPose();
   await page.clock.runFor(5000);
   await average('1.0s');
