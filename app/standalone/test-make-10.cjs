@@ -7,6 +7,8 @@ const { findCombination } = require('../../trainyobrain/make-10/src/board.ts');
 const { findGroup } = require('../../trainyobrain/make-10/src/game.ts');
 const { findBonds } = require('../../trainyobrain/make-10/src/number-bonds.ts');
 
+const lockInCopy = '10s will be locked in';
+
 async function assertFits(page) {
   assert(
     await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
@@ -63,7 +65,7 @@ async function play(page, screenshots) {
   );
   const stale = await page.context().newPage();
   await stale.goto(page.url());
-  await stale.getByText('Target: 10', { exact: true }).waitFor();
+  await stale.getByText(lockInCopy, { exact: true }).waitFor();
   await page.bringToFront();
   const timer = page.getByRole('timer');
   assert.equal(await timer.textContent(), '0:00', 'practice shows the clock before the first move');
@@ -176,7 +178,7 @@ async function play(page, screenshots) {
   assert.equal(await page.locator('.confetti').count(), 1);
   assert.equal(await page.locator('.completed-group').count(), groups);
   await page.clock.runFor(900);
-  await page.getByText('Target: 10', { exact: true }).waitFor();
+  await page.getByText(lockInCopy, { exact: true }).waitFor();
   assert.equal(await rowSum.inputValue(), '');
   assert.equal(await columnSum.inputValue(), '');
   assert.equal(await page.locator('.completed-group').count(), 0, 'correct total automatically starts a new board');
@@ -680,11 +682,22 @@ async function run() {
       assert.equal(await page.getByRole('link', { name: 'Main Branch home' }).count(), 1);
       assert.match(await page.title(), /^GridSum · TrainYoBrain/);
       assert.equal(await page.locator('meta[property="og:title"]').getAttribute('content'), 'GridSum · TrainYoBrain');
-      await page.getByText('Target: 10', { exact: true }).waitFor();
-      await assertSumSpace(page.getByRole('group', { name: 'Number board' }), 4);
+      await page.getByText(lockInCopy, { exact: true }).waitFor();
+      const numberBoard = page.getByRole('group', { name: 'Number board' });
+      await assertSumSpace(numberBoard, 4);
       const total = page.getByRole('textbox', { name: 'Your total', exact: true });
       assert(await total.isVisible());
       assert(await total.isEnabled());
+      const equationBox = await page.locator('.equation').boundingBox();
+      const totalBox = await page.getByRole('form', { name: 'Board total', exact: true }).boundingBox();
+      const numberBoardBox = await numberBoard.boundingBox();
+      assert(totalBox.y + totalBox.height <= numberBoardBox.y, 'the total panel belongs above the board');
+      if (touch) {
+        assert(totalBox.y >= equationBox.y + equationBox.height, 'the total stacks under the prompt on phones');
+      } else {
+        assert.equal(totalBox.y, equationBox.y, 'the total and grouping prompt align at the top');
+        assert(totalBox.x >= equationBox.x + equationBox.width, 'the total sits beside the prompt on desktop');
+      }
       await assertFits(page);
       await page.screenshot({ path: path.join(screenshots, `grid-sum-${width}.png`) });
 
@@ -716,7 +729,7 @@ async function run() {
       await assertFits(page);
       await page.screenshot({ path: path.join(screenshots, `grid-sum-multiple-${width}.png`), fullPage: true });
       await page.reload();
-      await page.getByText('Target: 10', { exact: true }).waitFor();
+      await page.getByText(lockInCopy, { exact: true }).waitFor();
       await page.evaluate(() => window.scrollTo(0, 0));
 
       if (width === 1440) {
@@ -730,6 +743,7 @@ async function run() {
           (total, text) => total + Number(text),
           0,
         );
+        await total.fill(String(originalTotal));
         for (let group = 0; group < 2; group++) {
           await page.getByRole('button', { name: 'Hint', exact: true }).click();
           const indexes = await page
@@ -762,7 +776,7 @@ async function run() {
           await page.evaluate(() => !document.activeElement.matches('input')),
           'finishing the groups must not focus a text entry',
         );
-        assert.equal(await total.inputValue(), '');
+        assert.equal(await total.inputValue(), String(originalTotal), 'grouping must preserve an entered total');
         await page.evaluate(() => Promise.all(document.getAnimations().map((animation) => animation.finished)));
         await assertFits(page);
         await page.screenshot({ path: path.join(screenshots, `after-total-${width}.png`), fullPage: true });
@@ -779,7 +793,6 @@ async function run() {
           await page.evaluate(() => !document.activeElement.matches('input')),
           'clearing a selection must not focus a text entry',
         );
-        await total.fill(String(originalTotal));
         const board = await playPosition(page, '.board');
         const beforeCheck = await playPosition(page, '.actions');
         if (touch) await page.getByRole('button', { name: 'Check', exact: true }).tap();
@@ -791,7 +804,7 @@ async function run() {
             'none',
           );
         await page.clock.runFor(900);
-        await page.getByText('Target: 10', { exact: true }).waitFor();
+        await page.getByText(lockInCopy, { exact: true }).waitFor();
         assert.deepEqual(await playPosition(page, '.board'), board, 'next GridSum board moved the play area');
         assert.equal(await page.getByRole('timer').textContent(), '0:00');
       }
@@ -824,7 +837,7 @@ async function run() {
         assert(await total.isDisabled());
         assert(await check.isDisabled());
         await page.clock.runFor(900);
-        await page.getByText('Target: 10', { exact: true }).waitFor();
+        await page.getByText(lockInCopy, { exact: true }).waitFor();
         assert(await total.isEnabled());
         assert.equal(await total.inputValue(), '');
         assert.equal(await rowNote.inputValue(), '', 'an early solve still clears scratch notes on the next board');
@@ -896,15 +909,15 @@ async function run() {
           await undo.tap();
           assert.equal(await page.locator('.completed-group').count(), 0);
           assert.deepEqual(await playPosition(page, '.actions'), beforeUndo, 'undoing a group scrolled the board');
-          await total.evaluate((input) => input.scrollIntoView({ block: 'center' }));
+          await total.evaluate((input) => input.scrollIntoView({ block: 'end' }));
           await total.fill(String(sum));
-          assert((await tiles.first().boundingBox()).y < 0, 'answer begins below the board');
+          assert((await tiles.first().boundingBox()).y >= 240, 'the board begins below the visible answer');
           const answerPosition = await playPosition(page, '.answer');
           await total.press('Enter');
           await page.getByText('You did it!', { exact: true }).waitFor();
           assert.deepEqual(await playPosition(page, '.answer'), answerPosition, 'correct answer scrolled');
           await page.clock.runFor(900);
-          await page.getByText('Target: 10', { exact: true }).waitFor();
+          await page.getByText(lockInCopy, { exact: true }).waitFor();
           assert.deepEqual(await playPosition(page, '.answer'), answerPosition, 'automatic advance scrolled');
           await page.keyboard.press('Tab');
           assert(await total.evaluate((input) => input.matches(':focus')), 'Tab returns to the visible answer');
@@ -921,6 +934,8 @@ async function run() {
             );
           }
           await page.setViewportSize(viewport);
+          await page.getByLabel('Difficulty').selectOption('advanced');
+          await page.getByText('20s will be locked in', { exact: true }).waitFor();
         }
         await assertFits(page);
       }

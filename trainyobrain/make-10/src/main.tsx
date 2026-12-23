@@ -208,29 +208,61 @@ function App() {
               ? 'Set your first best time!'
               : 'Find your fastest time. No time limit.'}
         </p>
-        <div className="equation" aria-live="polite">
-          {game.phase === 'grouping' || selected.length > 0 ? (
-            <>
-              <strong>
-                {selected.length > levels[prefs.level].size
-                  ? `${selected.length} tiles selected`
-                  : selected.length
-                    ? selected.join(' + ')
-                    : `Target: ${game.target}`}
-              </strong>
-              {feedback && <p>{feedback}</p>}
-            </>
-          ) : complete ? (
-            <>
-              <strong className="celebrate">You did it!</strong>
-              <p>{feedback}</p>
-            </>
-          ) : (
-            <>
-              <strong>What is the grand total?</strong>
-              <p>{feedback || '\u00a0'}</p>
-            </>
-          )}
+        <div className="grid-sum-controls">
+          <div className="equation" aria-live="polite">
+            {game.phase === 'grouping' || selected.length > 0 ? (
+              <>
+                <strong>
+                  {selected.length > levels[prefs.level].size
+                    ? `${selected.length} tiles selected`
+                    : selected.length
+                      ? selected.join(' + ')
+                      : `${game.target}s will be locked in`}
+                </strong>
+                {feedback && <p>{feedback}</p>}
+              </>
+            ) : complete ? (
+              <>
+                <strong className="celebrate">You did it!</strong>
+                <p>{feedback}</p>
+              </>
+            ) : (
+              <>
+                <strong>What is the grand total?</strong>
+                <p>{feedback || '\u00a0'}</p>
+              </>
+            )}
+          </div>
+          <form className="answer" aria-label="Board total" ref={answerFormRef} tabIndex={-1} onSubmit={handleAnswer}>
+            <label htmlFor="answer">Your total</label>
+            <div className="answer-row">
+              <input
+                id="answer"
+                ref={answerRef}
+                inputMode="numeric"
+                autoComplete="off"
+                maxLength={3}
+                value={answer}
+                disabled={complete}
+                aria-invalid={incorrectAnswer}
+                onFocus={() => {
+                  const now = performance.now();
+                  answerStart.current ??= now;
+                  if (started === null) setStarted(now);
+                }}
+                onChange={(event) => {
+                  setAnswer(event.target.value);
+                  setIncorrectAnswer(false);
+                }}
+              />
+              <button type="submit" className="primary" disabled={complete}>
+                Check
+              </button>
+            </div>
+            <div className="answer-status" role="status">
+              {incorrectAnswer && 'Not quite. Try adding again.'}
+            </div>
+          </form>
         </div>
         <div className="board-wrap">
           <Board
@@ -244,36 +276,6 @@ function App() {
           />
           {complete && <Celebration />}
         </div>
-        <form className="answer" aria-label="Board total" ref={answerFormRef} tabIndex={-1} onSubmit={handleAnswer}>
-          <label htmlFor="answer">Your total</label>
-          <div className="answer-row">
-            <input
-              id="answer"
-              ref={answerRef}
-              inputMode="numeric"
-              autoComplete="off"
-              maxLength={3}
-              value={answer}
-              disabled={complete}
-              aria-invalid={incorrectAnswer}
-              onFocus={() => {
-                const now = performance.now();
-                answerStart.current ??= now;
-                if (started === null) setStarted(now);
-              }}
-              onChange={(event) => {
-                setAnswer(event.target.value);
-                setIncorrectAnswer(false);
-              }}
-            />
-            <button type="submit" className="primary" disabled={complete}>
-              Check
-            </button>
-          </div>
-          <div className="answer-status" role="status">
-            {incorrectAnswer && 'Not quite. Try adding again.'}
-          </div>
-        </form>
         <div className="actions" role="group" aria-label="Game actions">
           <button
             type="button"
