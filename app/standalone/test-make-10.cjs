@@ -1511,7 +1511,9 @@ async function run() {
           assert.deepEqual(await playPosition(page, '.answer'), answerPosition, 'automatic advance scrolled');
           await page.keyboard.press('Tab');
           assert(await total.evaluate((input) => input.matches(':focus')), 'Tab returns to the visible answer');
-          await page.addStyleTag({ content: 'html::-webkit-scrollbar { width: 17px; }' });
+          const scrollbarStyle = await page.addStyleTag({
+            content: 'html::-webkit-scrollbar { width: 17px; } body { min-height: calc(100vh + 1px); }',
+          });
           for (const testWidth of [320, 730, 781]) {
             await page.setViewportSize({ width: testWidth, height: viewport.height });
             assert(
@@ -1523,6 +1525,7 @@ async function run() {
               `Hard tiles must retain 44px touch targets at ${testWidth}px with a scrollbar`,
             );
           }
+          await scrollbarStyle.evaluate((style) => style.remove());
           await page.setViewportSize(viewport);
           await page.getByLabel('Difficulty').selectOption('advanced');
           await page.getByText('Find 20s to lock in', { exact: true }).waitFor();
