@@ -1587,6 +1587,16 @@ async function run() {
           'an early solve still clears scratch notes on the next board',
         );
       }
+      if (width === 320) {
+        for (const axis of ['Row', 'Column']) {
+          const label = `${axis} 4 sum`;
+          await page.getByRole('button', { name: label, exact: true }).tap();
+          const picker = page.getByRole('dialog', { name: `${label} picker`, exact: true });
+          const box = await picker.boundingBox();
+          assert(box.x >= 0 && box.x + box.width <= width, `${label} picker stays within the viewport`);
+          await picker.getByRole('button', { name: 'Done', exact: true }).tap();
+        }
+      }
       if (touch) {
         const tiles = page.locator('[data-tile]');
         await tiles.first().tap();
