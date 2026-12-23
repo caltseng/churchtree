@@ -739,6 +739,14 @@ async function playArcade(page, touch, screenshots, width) {
   await game.selectOption({ label: 'GridSum' });
   await page.getByLabel('Difficulty').selectOption('hard');
   await page.getByLabel('Play style').selectOption('timed');
+  await page.getByLabel('Sound effects').check();
+  await page.evaluate(() => {
+    const close = AudioContext.prototype.close;
+    AudioContext.prototype.close = async function () {
+      await close.call(this);
+      document.documentElement.dataset.gridAudioClosed = this.state;
+    };
+  });
   await activate(start);
   const grid = await page.getByRole('group', { name: 'Number board' }).getByRole('button').allTextContents();
   assert.equal(grid.length, 36);
@@ -749,6 +757,7 @@ async function playArcade(page, touch, screenshots, width) {
   await progress(1, 1).waitFor();
   await advance();
   await average('1.2s');
+  await page.locator('html[data-grid-audio-closed="closed"]').waitFor();
   assert.equal(await page.evaluate(() => JSON.stringify(localStorage)), saved);
 }
 

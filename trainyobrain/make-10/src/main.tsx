@@ -56,6 +56,16 @@ function GridSum({ arcade }: { arcade?: ArcadePlay<Preferences> }) {
   const bestTotal = records.best[timeCategory(prefs, 'total')];
 
   useEffect(() => {
+    return () => {
+      const context = audio.current;
+      audio.current = null;
+      if (context && context.state !== 'closed') {
+        void context.close().catch((error: unknown) => console.warn('Could not close GridSum audio.', error));
+      }
+    };
+  }, []);
+
+  useEffect(() => {
     if (started === null || complete) return;
     const timer = window.setInterval(() => setElapsed(timeSince(started)), 250);
     return () => window.clearInterval(timer);
@@ -125,23 +135,26 @@ function GridSum({ arcade }: { arcade?: ArcadePlay<Preferences> }) {
 
   async function chime(notes: number[]) {
     if (!prefs.sound) return;
+    let context: AudioContext | undefined;
     try {
-      const context = (audio.current ??= new AudioContext());
+      const activeContext = (audio.current ??= new AudioContext());
+      context = activeContext;
       await context.resume();
+      if (audio.current !== activeContext) return;
       notes.forEach((note, index) => {
-        const when = context.currentTime + 0.1 * index;
-        const oscillator = context.createOscillator();
-        const gain = context.createGain();
+        const when = activeContext.currentTime + 0.1 * index;
+        const oscillator = activeContext.createOscillator();
+        const gain = activeContext.createGain();
         oscillator.frequency.value = note;
         gain.gain.setValueAtTime(0.001, when);
         gain.gain.exponentialRampToValueAtTime(0.16, when + 0.02);
         gain.gain.exponentialRampToValueAtTime(0.001, when + 0.17);
-        oscillator.connect(gain).connect(context.destination);
+        oscillator.connect(gain).connect(activeContext.destination);
         oscillator.start(when);
         oscillator.stop(when + 0.18);
       });
     } catch {
-      setAudioWarning('Sound is unavailable in this browser.');
+      if (!context || audio.current === context) setAudioWarning('Sound is unavailable in this browser.');
     }
   }
 
