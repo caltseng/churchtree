@@ -676,8 +676,7 @@ async function assertBrandIcons(page) {
 
 async function checkLobbyHeights(page, touch, screenshots) {
   const viewport = page.viewportSize();
-  const widths = viewport.width === 390 ? [390, 430, 560]
-    : viewport.width === 1440 ? [1440, 768] : [viewport.width];
+  const widths = viewport.width === 390 ? [390, 430, 560] : viewport.width === 1440 ? [1440, 768] : [viewport.width];
   const hero = page.locator('.game-hero');
   const shelf = page.getByRole('group', { name: 'Choose a game' });
   const choose = async (name) => {
@@ -693,9 +692,9 @@ async function checkLobbyHeights(page, touch, screenshots) {
       const height = await hero.evaluate((element) => element.getBoundingClientRect().height);
       firstHeight ??= height;
       assert.equal(height, firstHeight, `hero height changed on ${name} at ${width}px`);
-      const tiles = await shelf.locator('.shelf-art').evaluateAll((elements) =>
-        elements.map((element) => element.getBoundingClientRect().height),
-      );
+      const tiles = await shelf
+        .locator('.shelf-art')
+        .evaluateAll((elements) => elements.map((element) => element.getBoundingClientRect().height));
       assert(
         Math.max(...tiles) - Math.min(...tiles) < 0.1,
         `shelf tile heights differ on ${name} at ${width}px: ${tiles.join(', ')}`,
