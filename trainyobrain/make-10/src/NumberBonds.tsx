@@ -19,13 +19,14 @@ function newRound(values: number[] | undefined): BondRound | null {
   return values ? { values, selected: [], solved: false, retried: false } : null;
 }
 
-export function NumberBonds({ arcade }: { arcade?: ArcadePlay<BondSettings> }) {
+export function NumberBonds({ arcade, initialSettings }: { arcade?: ArcadePlay<BondSettings>; initialSettings?: BondSettings }) {
+  const settings = arcade?.settings ?? initialSettings;
   const [profile, setProfile] = useState(() => {
     const saved = readBondProfile();
-    return arcade ? { ...saved, settings: arcade.settings } : saved;
+    return settings ? { ...saved, settings } : saved;
   });
   const [draft, setDraft] = useState(profile.settings);
-  const [round, setRound] = useState(() => arcade ? newRound(generateBonds(profile.settings).values) : null);
+  const [round, setRound] = useState(() => settings ? newRound(generateBonds(profile.settings).values) : null);
   const [error, setError] = useState('');
   const [elapsed, setElapsed] = useState(0);
   const started = useRef(0);

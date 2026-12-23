@@ -6,9 +6,11 @@
 
 Keep the play area steady when selections, answer entry, feedback, and the next problem change. Reserve room for changing controls and feedback. Keep feedback focus in the play area and move it to a visible control if one is available on automatic advance. Reveal an off-screen control only during explicit navigation, such as starting a new game.
 
-## Arcade
+## Training Lobby
 
-Choose **Arcade** in the game switcher, select a game, enter a positive whole number of rounds (default: 10), and adjust the game's settings before starting. On the last correct answer, the celebration leads to a summary with the average time per question. Timing starts when each question appears and includes retries, but excludes setup and celebrations. A new run resets the timing; arcade settings and results do not overwrite practice settings or records.
+On the [TrainYoBrain home page](https://main-branch.com/trainyobrain/), swipe the cabinet, use its Previous and Next buttons, or pick a game by name. Choose **Regular** for continuing practice or **Arcade** for a set number of rounds, and adjust the selected game's settings before starting.
+
+Arcade takes a positive whole number of rounds (default: 10). On the last correct answer, the celebration leads to a summary with the average time per question. Timing starts when each question appears and includes retries, but excludes setup and celebrations. A new run resets the timing; arcade settings and results do not overwrite practice settings or records. Use **Home** to return to the lobby or a game link to open its regular play directly.
 
 ## GridSum
 

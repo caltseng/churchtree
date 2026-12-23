@@ -5,8 +5,10 @@ import type { ArcadePlay } from './arcade.ts';
 import { defaultQuicksumSettings, generateQuicksum } from './quicksum.ts';
 import { secondsLabel, timeSince } from './timing.ts';
 
-export function Quicksum({ arcade }: { arcade?: ArcadePlay<typeof defaultQuicksumSettings> }) {
-  const [settings, setSettings] = useState(arcade?.settings ?? defaultQuicksumSettings);
+type QuicksumSettingsValue = typeof defaultQuicksumSettings;
+
+export function Quicksum({ arcade, initialSettings }: { arcade?: ArcadePlay<QuicksumSettingsValue>; initialSettings?: QuicksumSettingsValue }) {
+  const [settings, setSettings] = useState(arcade?.settings ?? initialSettings ?? defaultQuicksumSettings);
   const [draft, setDraft] = useState(settings);
   const [problem, setProblem] = useState(() => generateQuicksum(settings));
   const [incorrect, setIncorrect] = useState(false);
@@ -14,7 +16,7 @@ export function Quicksum({ arcade }: { arcade?: ArcadePlay<typeof defaultQuicksu
   const started = useRef(0);
   const firstChoice = useRef<HTMLButtonElement>(null);
   const feedback = useRef<HTMLDivElement>(null);
-  const focusNext = useRef(Boolean(arcade));
+  const focusNext = useRef(Boolean(arcade || initialSettings));
   const pressedProblem = useRef<typeof problem | null>(null);
   const solved = elapsed !== null;
 

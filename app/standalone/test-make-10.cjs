@@ -629,12 +629,59 @@ async function playQuicksum(page, touch, screenshots, width) {
   await assertFits(page);
 }
 
-async function playArcade(page, touch, screenshots, width) {
-  const link = page.getByRole('link', { name: 'Arcade', exact: true });
-  await link.click();
-  await page.getByRole('heading', { name: 'Arcade setup' }).waitFor();
+async function playLobby(page, touch, screenshots, width) {
+  const link = page.getByRole('link', { name: 'Home', exact: true });
+  const activate = (control) => (touch ? control.tap() : control.press('Enter'));
+  const pick = (name) => page.getByRole('radio', { name, exact: true });
+  const select = (name) => (touch ? pick(name).tap() : pick(name).check());
+  const lobby = page.getByRole('heading', { name: 'Training Lobby' });
+  await lobby.waitFor();
   assert.equal(await link.getAttribute('aria-current'), 'page');
-  const game = page.getByLabel('Game', { exact: true });
+  assert.equal(await page.getByRole('group', { name: 'Number board' }).count(), 0);
+  assert(await pick('Regular').isChecked());
+  assert.equal(await page.getByLabel('Rounds', { exact: true }).count(), 0);
+  await page.getByText('Find 10s to lock in', { exact: true }).waitFor();
+  await assertFits(page);
+  await page.screenshot({ path: path.join(screenshots, `training-lobby-${width}.png`), fullPage: true });
+
+  if (touch) {
+    const surface = await page.locator('.cabinet-screen').boundingBox();
+    assert(surface);
+    const protocol = await page.context().newCDPSession(page);
+    const from = Math.round(surface.x + surface.width * 0.8);
+    const to = Math.round(surface.x + surface.width * 0.2);
+    const y = Math.round(surface.y + surface.height / 2);
+    await protocol.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: from, y }] });
+    for (let step = 1; step <= 5; step++) {
+      const x = Math.round(from + (to - from) * step / 5);
+      await protocol.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y }] });
+    }
+    await protocol.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await protocol.detach();
+  } else {
+    await activate(page.getByRole('button', { name: 'Next game' }));
+  }
+  assert(await pick('Ten Frame').isChecked());
+  await page.getByLabel('Frame size').selectOption('5');
+  await page.getByLabel('Question').selectOption('missing');
+  const start = page.getByRole('button', { name: 'Start game' });
+  if (touch) await start.scrollIntoViewIfNeeded();
+  await activate(start);
+  await page.getByRole('heading', { name: 'How many more make 5?' }).waitFor();
+  assert.equal(await page.getByRole('status').filter({ hasText: 'rounds completed' }).count(), 0);
+  await activate(link);
+  await lobby.waitFor();
+}
+
+async function playArcade(page, touch, screenshots, width) {
+  const link = page.getByRole('link', { name: 'Home', exact: true });
+  await link.click();
+  await page.getByRole('heading', { name: 'Training Lobby' }).waitFor();
+  const game = (name) => page.getByRole('radio', { name, exact: true });
+  const selectGame = (name) => (touch ? game(name).tap() : game(name).check());
+  const arcade = page.getByRole('radio', { name: 'Arcade', exact: true });
+  if (touch) await arcade.tap();
+  else await arcade.check();
   const rounds = page.getByLabel('Rounds', { exact: true });
   const start = page.getByRole('button', { name: 'Start arcade' });
   const complete = page.getByRole('heading', { name: 'Arcade complete!' });
@@ -648,10 +695,10 @@ async function playArcade(page, touch, screenshots, width) {
 
   assert.equal(await rounds.inputValue(), '10');
   await assertFits(page);
-  await page.screenshot({ path: path.join(screenshots, `arcade-setup-${width}.png`) });
-  await game.selectOption({ label: 'Quicksum' });
+  await selectGame('Quicksum');
   await page.getByLabel('Numbers to add').selectOption('2');
   await page.getByLabel('Maximum number').fill('1');
+  await page.screenshot({ path: path.join(screenshots, `arcade-setup-${width}.png`), fullPage: true });
   await rounds.fill('1.5');
   await start.click();
   assert.equal(await rounds.evaluate((input) => input.validity.stepMismatch), true);
@@ -677,7 +724,7 @@ async function playArcade(page, touch, screenshots, width) {
   assert(await complete.evaluate((heading) => heading.matches(':focus')));
   await restart();
 
-  assert(await game.evaluate((picker) => picker.matches(':focus')));
+  assert(await game('Quicksum').evaluate((picker) => picker.matches(':focus')));
   await rounds.fill('2');
   await page.clock.runFor(6000);
   await activate(start);
@@ -705,7 +752,7 @@ async function playArcade(page, touch, screenshots, width) {
   const saved = await page.evaluate(() => JSON.stringify(localStorage));
   await restart();
   await rounds.fill('1');
-  await game.selectOption({ label: 'Ten Frame' });
+  await selectGame('Ten Frame');
   await page.getByLabel('Frame size').selectOption('5');
   await page.getByLabel('Question').selectOption('missing');
   await activate(start);
@@ -720,7 +767,7 @@ async function playArcade(page, touch, screenshots, width) {
   await average('0.5s');
 
   await restart();
-  await game.selectOption({ label: 'Number Bonds' });
+  await selectGame('Number Bonds');
   await page.getByLabel('Tiles to show').selectOption('5');
   await page.getByLabel('Maximum number').fill('3');
   await activate(start);
@@ -736,7 +783,7 @@ async function playArcade(page, touch, screenshots, width) {
   await average('0.7s');
 
   await restart();
-  await game.selectOption({ label: 'GridSum' });
+  await selectGame('GridSum');
   await page.getByLabel('Difficulty').selectOption('hard');
   await page.getByLabel('Play style').selectOption('timed');
   await page.getByLabel('Sound effects').check();
@@ -804,6 +851,10 @@ async function run() {
         if (response.status() >= 400) errors.push(`${response.status()} ${response.url()}`);
       });
       assert.equal((await page.goto(new URL('/trainyobrain/', base).href)).status(), 200);
+      await page.getByRole('heading', { name: 'TrainYoBrain', exact: true }).waitFor();
+      assert.equal(await page.locator('meta[property="og:title"]').getAttribute('content'), 'TrainYoBrain');
+      await playLobby(page, touch, screenshots, width);
+      await page.getByRole('link', { name: 'GridSum', exact: true }).click();
       await page.getByRole('heading', { name: 'TrainYoBrain · GridSum', exact: true }).waitFor();
       assert.equal(await page.locator('h1').count(), 1);
       assert.equal(await page.getByRole('link', { name: 'Main Branch home' }).count(), 1);

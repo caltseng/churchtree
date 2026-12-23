@@ -18,9 +18,12 @@ import {
 } from './ten-frame.ts';
 import { secondsLabel, type BestTimes } from './timing.ts';
 
-export function TenFrame({ arcade }: { arcade?: ArcadePlay<{ mode: FrameMode; size: FrameSize }> }) {
-  const [profile, setProfile] = useState(() => ({ ...readFrameProfile(), ...arcade?.settings }));
-  const [frame, setFrame] = useState<Frame | null>(() => arcade ? generateFrame(profile.mode, profile.size) : null);
+type FrameSettingsValue = { mode: FrameMode; size: FrameSize };
+
+export function TenFrame({ arcade, initialSettings }: { arcade?: ArcadePlay<FrameSettingsValue>; initialSettings?: FrameSettingsValue }) {
+  const settings = arcade?.settings ?? initialSettings;
+  const [profile, setProfile] = useState(() => ({ ...readFrameProfile(), ...settings }));
+  const [frame, setFrame] = useState<Frame | null>(() => settings ? generateFrame(profile.mode, profile.size) : null);
   const [answer, setAnswer] = useState<CorrectAnswer | null>(null);
   const [feedback, setFeedback] = useState('');
   const [retried, setRetried] = useState(false);

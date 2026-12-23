@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Board } from './Board.tsx';
-import { Arcade } from './Arcade.tsx';
+import { TrainingHome } from './TrainingHome.tsx';
 import { Celebration } from './Celebration.tsx';
 import { GridSettings } from './GameSettings.tsx';
 import { TenFrame } from './TenFrame.tsx';
@@ -27,9 +27,9 @@ function newBoard(prefs: Preferences) {
   return createGame(generateBoard(prefs.level, prefs.mode), levels[prefs.level].target);
 }
 
-function GridSum({ arcade }: { arcade?: ArcadePlay<Preferences> }) {
+function GridSum({ arcade, initialSettings }: { arcade?: ArcadePlay<Preferences>; initialSettings?: Preferences }) {
   const [profile] = useState(readProfile);
-  const [prefs, setPrefs] = useState(arcade?.settings ?? profile.preferences);
+  const [prefs, setPrefs] = useState(arcade?.settings ?? initialSettings ?? profile.preferences);
   const [records, setRecords] = useState(profile.records);
   const [game, setGame] = useState(() => newBoard(prefs));
   const [boardVersion, setBoardVersion] = useState(0);
@@ -48,7 +48,7 @@ function GridSum({ arcade }: { arcade?: ArcadePlay<Preferences> }) {
   const answerFormRef = useRef<HTMLFormElement>(null);
   const newRef = useRef<HTMLButtonElement>(null);
   const audio = useRef<AudioContext | null>(null);
-  const pendingFocus = useRef<'tile' | 'group' | 'actions' | 'feedback' | 'advance' | null>(arcade ? 'tile' : null);
+  const pendingFocus = useRef<'tile' | 'group' | 'actions' | 'feedback' | 'advance' | null>(arcade || initialSettings ? 'tile' : null);
 
   const selected = game.selected.map((index) => game.tiles[index]);
   const complete = game.phase === 'finished';
@@ -419,16 +419,17 @@ function GridSum({ arcade }: { arcade?: ArcadePlay<Preferences> }) {
 
 const exercise = new URLSearchParams(location.search).get('game');
 const selected = [
+  { id: 'grid-sum', name: 'GridSum', Game: GridSum },
   { id: 'ten-frame', name: 'Ten Frame', Game: TenFrame },
   { id: 'number-bonds', name: 'Number Bonds', Game: NumberBonds },
   { id: 'quicksum', name: 'Quicksum', Game: Quicksum },
-  { id: 'arcade', name: 'Arcade', Game: () => <Arcade GridSum={GridSum} /> },
 ].find(({ id }) => id === exercise);
 if (selected) {
   document.querySelector('h1')!.textContent = `TrainYoBrain · ${selected.name}`;
-  document.title = document.title.replace('GridSum', selected.name);
+  document.title = `${selected.name} · ${document.title}`;
+  document.querySelector('meta[property="og:title"]')?.setAttribute('content', `${selected.name} · TrainYoBrain`);
   document.querySelector('.game-nav [aria-current]')!.removeAttribute('aria-current');
   document.querySelector(`.game-nav [href="?game=${selected.id}"]`)!.setAttribute('aria-current', 'page');
 }
-const Game = selected?.Game ?? GridSum;
-createRoot(document.getElementById('play')!).render(<Game />);
+const Game = selected?.Game;
+createRoot(document.getElementById('play')!).render(Game ? <Game /> : <TrainingHome GridSum={GridSum} startInArcade={exercise === 'arcade'} />);
