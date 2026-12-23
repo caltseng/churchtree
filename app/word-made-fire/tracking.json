@@ -44,10 +44,20 @@
       "songId": "3a7caf2e-9cd0-49b9-8265-3197a2b23391",
       "title": "Christ is the Head of the",
       "state": "active",
-      "blockers": [
-        "Instagram publication awaiting a verified operator receipt."
+      "blockers": [],
+      "reels": [
+        {
+          "permalink": "https://www.instagram.com/wordmadefire/reel/DhTHAxoyFG0/",
+          "status": "published-verified",
+          "videoSha256": "a51d02e0b36f65eeb7212e23b9398239f22d7c16a70143b8fe7f9504eb6b5129",
+          "videoUrl": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/3a7caf2e-9cd0-49b9-8265-3197a2b23391/scenic-preview-30-a51d02e0b36f65ee.mp4?v=a51d02e0b36f65eeb7212e23b9398239f22d7c16a70143b8fe7f9504eb6b5129",
+          "posterSha256": "abff3b5f2ace0cf9b4999f89866eda6603d35a0fea6c9551db49bc197a1aa4bf",
+          "evidence": {
+            "receiptSha256": "0e528981044f04179c103f158dd9d6acd48e540c0b521f7177faf67ba4cecc46",
+            "locator": "entries[0]"
+          }
+        }
       ],
-      "reels": [],
       "history": [
         "2026-12-23 official owner export preserved; independently reviewed tag-only audio delivery and finished 33s-offset scenic preview added. Unique Pexels source 35488409; exact public MP4/poster bytes, generation, ranges, phone frames and Edge playback verified. Machine phrase timing is not human listening approval."
       ]
@@ -56,10 +66,20 @@
       "songId": "dc200149-f5db-46ae-8060-83c4b1451e92",
       "title": "Love Each Other Deeply",
       "state": "active",
-      "blockers": [
-        "Instagram publication awaiting a verified operator receipt."
+      "blockers": [],
+      "reels": [
+        {
+          "permalink": "https://www.instagram.com/wordmadefire/reel/DhTHsCqy5tg/",
+          "status": "published-verified",
+          "videoSha256": "7dde94037ec8c405cba62e764d476f13fa80a953aa949c97e97fedbf9d7584e3",
+          "videoUrl": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/dc200149-f5db-46ae-8060-83c4b1451e92/scenic-preview-30-7dde94037ec8c405.mp4?v=7dde94037ec8c405cba62e764d476f13fa80a953aa949c97e97fedbf9d7584e3",
+          "posterSha256": "ae95d19bf95c1032471cab466ff17f3365df73fd2a11ba6313def18b03dc1b3b",
+          "evidence": {
+            "receiptSha256": "0e528981044f04179c103f158dd9d6acd48e540c0b521f7177faf67ba4cecc46",
+            "locator": "entries[1]"
+          }
+        }
       ],
-      "reels": [],
       "history": [
         "2026-12-23 official owner export preserved; independently reviewed tag-only audio delivery and finished 9.1s-offset scenic preview added. Unique Pexels source 29897962; exact public MP4/poster bytes, generation, ranges, phone frames and Edge playback verified. Machine phrase timing is not human listening approval."
       ]
@@ -68,10 +88,20 @@
       "songId": "bff044ab-aeab-4da6-af09-b8bca0cfe660",
       "title": "Feet That Bring Good News",
       "state": "active",
-      "blockers": [
-        "Instagram publication awaiting a verified operator receipt."
+      "blockers": [],
+      "reels": [
+        {
+          "permalink": "https://www.instagram.com/wordmadefire/reel/DhTIOtUSNEE/",
+          "status": "published-verified",
+          "videoSha256": "f6f3a673381196fb74826fb5d83b3e6a25997027c2b18190a77ea818e625d37e",
+          "videoUrl": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/bff044ab-aeab-4da6-af09-b8bca0cfe660/scenic-preview-30-f6f3a673381196fb.mp4?v=f6f3a673381196fb74826fb5d83b3e6a25997027c2b18190a77ea818e625d37e",
+          "posterSha256": "6bbcf506f17d9bf74e536ea7f66293a4a88aabedfa6ac889fb8c02459d4050f8",
+          "evidence": {
+            "receiptSha256": "0e528981044f04179c103f158dd9d6acd48e540c0b521f7177faf67ba4cecc46",
+            "locator": "entries[2]"
+          }
+        }
       ],
-      "reels": [],
       "history": [
         "2026-12-23 official owner export preserved; independently reviewed tag-only audio delivery and finished 33.4s-offset scenic preview added. Unique Pexels source 37569079; exact public MP4/poster bytes, generation, ranges, phone frames and Edge playback verified. Machine phrase timing is not human listening approval."
       ]
@@ -96,10 +126,20 @@
       "songId": "d18410a9-0440-4a63-8cc7-058376ea4c6e",
       "title": "His Divine Power",
       "state": "active",
-      "blockers": [
-        "Instagram publication awaiting a verified operator receipt."
+      "blockers": [],
+      "reels": [
+        {
+          "permalink": "https://www.instagram.com/wordmadefire/reel/DhTIkKDyqld/",
+          "status": "published-verified",
+          "videoSha256": "bef7c84cf256550092c85d1b953e6d2992ae2a9795672103780396f6a46e864f",
+          "videoUrl": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/d18410a9-0440-4a63-8cc7-058376ea4c6e/scenic-preview-30-bef7c84cf2565500.mp4?v=bef7c84cf256550092c85d1b953e6d2992ae2a9795672103780396f6a46e864f",
+          "posterSha256": "05064dd5b9b5e5b17696770639a01709788c5575222dcc46a3ff7cbd0e0c95b4",
+          "evidence": {
+            "receiptSha256": "0e528981044f04179c103f158dd9d6acd48e540c0b521f7177faf67ba4cecc46",
+            "locator": "entries[3]"
+          }
+        }
       ],
-      "reels": [],
       "history": [
         "2026-12-23 official owner export preserved; independently reviewed tag-only audio delivery and finished 30s-offset scenic preview added. Unique Pexels source 39506007; exact public MP4/poster bytes, generation, ranges, phone frames and Edge playback verified. Machine phrase timing is not human listening approval."
       ]
