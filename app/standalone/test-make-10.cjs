@@ -46,7 +46,7 @@ async function checkStandaloneGamesToggle(browser, base) {
       const toggle = page.getByRole('button', { name: 'Games', exact: true });
       const nav = page.getByRole('navigation', { name: 'Direct game links' });
       await page.getByRole('heading', { name: /TrainYoBrain.*Number Bonds/, level: 1 }).waitFor();
-      const activate = () => hasTouch ? toggle.tap({ timeout: 5000 }) : toggle.click({ timeout: 5000 });
+      const activate = () => (hasTouch ? toggle.tap({ timeout: 5000 }) : toggle.click({ timeout: 5000 }));
       await activate();
       await nav.waitFor();
       const [buttonBox, navBox] = await Promise.all([toggle.boundingBox(), nav.boundingBox()]);
