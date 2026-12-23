@@ -154,7 +154,10 @@ async function play(page, screenshots) {
   }
   const leftover = remaining.reduce((total, value) => total + (value ?? 0), 0);
   const final = page.getByRole('textbox', { name: 'Your total', exact: true });
-  assert(await final.evaluate((element) => element === document.activeElement), 'total entry is not focused');
+  assert(
+    await board.locator('button[tabindex="0"]').evaluate((element) => element === document.activeElement),
+    'keyboard grouping should leave focus on an unused tile, not the total entry',
+  );
   assert.equal(await final.inputValue(), '');
   assert.equal(await page.getByText('Add the leftover tiles', { exact: true }).count(), 0);
   assert.equal(await page.getByText('Tiles left', { exact: true }).count(), 0);
@@ -755,10 +758,27 @@ async function run() {
           }
         }
         assert.deepEqual(await playPosition(page, '.actions'), actions, 'finishing the groups moved the actions');
+        assert(
+          await page.evaluate(() => !document.activeElement.matches('input')),
+          'finishing the groups must not focus a text entry',
+        );
         assert.equal(await total.inputValue(), '');
         await page.evaluate(() => Promise.all(document.getAnimations().map((animation) => animation.finished)));
         await assertFits(page);
         await page.screenshot({ path: path.join(screenshots, `after-total-${width}.png`), fullPage: true });
+        const remaining = page.locator('[data-tile]').first();
+        const groupCount = await page.locator('.completed-group').count();
+        if (touch) await remaining.tap();
+        else await remaining.click();
+        assert.equal(await remaining.getAttribute('aria-pressed'), 'true');
+        assert.equal(await page.locator('.equation strong').textContent(), await remaining.textContent());
+        assert.equal(await page.locator('.completed-group').count(), groupCount);
+        await page.getByRole('button', { name: 'Clear', exact: true }).click();
+        assert.equal(await remaining.getAttribute('aria-pressed'), 'false');
+        assert(
+          await page.evaluate(() => !document.activeElement.matches('input')),
+          'clearing a selection must not focus a text entry',
+        );
         await total.fill(String(originalTotal));
         const board = await playPosition(page, '.board');
         const beforeCheck = await playPosition(page, '.actions');
@@ -782,12 +802,17 @@ async function run() {
         const answer = original.reduce((sum, tile) => sum + tile, 0);
         await rowNote.fill('1');
         await total.tap();
+        assert(await total.evaluate((input) => input.matches(':focus')), 'a deliberate tap still focuses the answer');
         await page.clock.runFor(1500);
         assert.equal(await page.getByRole('timer').textContent(), '0:01', 'focusing the answer starts the board clock');
         await total.fill(String(answer + 1));
         const beforeIncorrect = await playPosition(page, '.actions');
         await check.tap();
         await page.getByText('Not quite. Try adding again.', { exact: true }).waitFor();
+        assert(
+          await total.evaluate((input) => !input.matches(':focus')),
+          'checking a wrong answer by touch must not refocus the answer',
+        );
         assert.deepEqual(await playPosition(page, '.actions'), beforeIncorrect, 'incorrect answer moved the actions');
         assert.deepEqual((await page.locator('[data-tile]').allTextContents()).map(Number), original);
         assert.equal(await rowNote.inputValue(), '1', 'a wrong grand total leaves scratch notes intact');

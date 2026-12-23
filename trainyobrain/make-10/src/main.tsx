@@ -73,9 +73,8 @@ function App() {
     if (pendingFocus.current === 'tile') focusGameControl(tile);
     if (pendingFocus.current === 'advance' && isInGameViewport(tile)) tile.focus({ preventScroll: true });
     if (pendingFocus.current === 'group' || pendingFocus.current === 'actions') {
-      const preferred = game.phase === 'grouping' ? tile : answerRef.current;
-      const visible = isInGameViewport(preferred)
-        ? preferred
+      const visible = isInGameViewport(tile)
+        ? tile
         : Array.from(board?.querySelectorAll<HTMLButtonElement>('button[data-tile]') ?? []).find(isInGameViewport);
       const fallback = pendingFocus.current === 'group' ? board : newRef.current;
       (visible ?? fallback)?.focus({ preventScroll: true });
@@ -159,7 +158,8 @@ function App() {
     const next = submitAnswer(game, answer);
     if (next === game) {
       setIncorrectAnswer(true);
-      answerRef.current?.select();
+      const input = answerRef.current;
+      if (input && input === document.activeElement) input.select();
       return;
     }
     setGame(next);
@@ -209,7 +209,7 @@ function App() {
               : 'Find your fastest time. No time limit.'}
         </p>
         <div className="equation" aria-live="polite">
-          {game.phase === 'grouping' ? (
+          {game.phase === 'grouping' || selected.length > 0 ? (
             <>
               <strong>
                 {selected.length > levels[prefs.level].size
