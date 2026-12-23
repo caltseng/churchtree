@@ -2,16 +2,16 @@
   "schemaVersion": 1,
   "playlist": {
     "url": "https://suno.com/playlist/b184ad9d-0841-4a49-822f-9f94f06e2706",
-    "checkedAt": "2026-12-14T15:22:34.126Z",
-    "reportedTotal": 19,
+    "checkedAt": "2026-12-23T14:25:11.6489416Z",
+    "reportedTotal": 24,
     "pages": [
       {
         "page": 0,
-        "count": 19,
-        "sha256": "b561b1ca87bc6ab3b7f826d492df32350850754a2a6a067eefa06041a8a61216"
+        "count": 24,
+        "sha256": "cfe32513be2cca99b8a494d772127ade3ef55a111774c479d1a116ed5c520a12"
       }
     ],
-    "corroboration": "Signed-out playlist page independently displayed these same 19 recordings and both new links at the initial 2026-12-14 check; the complete API listing was rechecked at checkedAt.",
+    "corroboration": "Complete public API capture contains 24 unique owner wordmadefire recordings: all 19 prior active UUIDs and five additions, with no removals. Parent independently read the signed-out playlist and all five new song pages on 2026-12-23.",
     "songIds": [
       "a6d81126-f152-4f1b-b696-98999dac5cb4",
       "6e4fce44-cb9c-4bff-a420-250524b25be3",
@@ -31,10 +31,79 @@
       "19c05d47-42b7-481a-b38a-a26e930aa5aa",
       "3bf84a69-c6e1-4c6b-8324-10f742bbbfab",
       "0d2c3356-fc12-4119-93b7-841453923321",
-      "926d7fcf-8590-44f5-a639-89bf44c48953"
+      "926d7fcf-8590-44f5-a639-89bf44c48953",
+      "3a7caf2e-9cd0-49b9-8265-3197a2b23391",
+      "dc200149-f5db-46ae-8060-83c4b1451e92",
+      "bff044ab-aeab-4da6-af09-b8bca0cfe660",
+      "e33744f2-fd3c-4ff2-98d2-df03ca4c55c2",
+      "d18410a9-0440-4a63-8cc7-058376ea4c6e"
     ]
   },
   "recordings": [
+    {
+      "songId": "3a7caf2e-9cd0-49b9-8265-3197a2b23391",
+      "title": "Christ is the Head of the",
+      "state": "active",
+      "blockers": [
+        "Instagram publication awaiting a verified operator receipt."
+      ],
+      "reels": [],
+      "history": [
+        "2026-12-23 official owner export preserved; independently reviewed tag-only audio delivery and finished 33s-offset scenic preview added. Unique Pexels source 35488409; exact public MP4/poster bytes, generation, ranges, phone frames and Edge playback verified. Machine phrase timing is not human listening approval."
+      ]
+    },
+    {
+      "songId": "dc200149-f5db-46ae-8060-83c4b1451e92",
+      "title": "Love Each Other Deeply",
+      "state": "active",
+      "blockers": [
+        "Instagram publication awaiting a verified operator receipt."
+      ],
+      "reels": [],
+      "history": [
+        "2026-12-23 official owner export preserved; independently reviewed tag-only audio delivery and finished 9.1s-offset scenic preview added. Unique Pexels source 29897962; exact public MP4/poster bytes, generation, ranges, phone frames and Edge playback verified. Machine phrase timing is not human listening approval."
+      ]
+    },
+    {
+      "songId": "bff044ab-aeab-4da6-af09-b8bca0cfe660",
+      "title": "Feet That Bring Good News",
+      "state": "active",
+      "blockers": [
+        "Instagram publication awaiting a verified operator receipt."
+      ],
+      "reels": [],
+      "history": [
+        "2026-12-23 official owner export preserved; independently reviewed tag-only audio delivery and finished 33.4s-offset scenic preview added. Unique Pexels source 37569079; exact public MP4/poster bytes, generation, ranges, phone frames and Edge playback verified. Machine phrase timing is not human listening approval."
+      ]
+    },
+    {
+      "songId": "e33744f2-fd3c-4ff2-98d2-df03ca4c55c2",
+      "title": "Withstand Him",
+      "state": "blocked",
+      "blockers": [
+        "Owner approved the revised wide wilderness-cage concept with an actually walking lion and a disclosed composite if needed. Matching licensed footage and the finished revised preview are pending; rejected resting-zoo-lion and waves variants remain inactive."
+      ],
+      "reels": [],
+      "history": [
+        "2026-12-23 both resting-lion and waves review variants rejected. Owner requested a walking lion in a wider enclosure view and a text concept before another render. No variant activated or published."
+      ],
+      "retained": {
+        "audioUrl": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/e33744f2-fd3c-4ff2-98d2-df03ca4c55c2/audio.mp3?v=b081a13954a1819fbcf2aa6f062861c105aece737c72df233cdf0a9e89e1f563",
+        "audioGeneration": "1798037170358855"
+      }
+    },
+    {
+      "songId": "d18410a9-0440-4a63-8cc7-058376ea4c6e",
+      "title": "His Divine Power",
+      "state": "active",
+      "blockers": [
+        "Instagram publication awaiting a verified operator receipt."
+      ],
+      "reels": [],
+      "history": [
+        "2026-12-23 official owner export preserved; independently reviewed tag-only audio delivery and finished 30s-offset scenic preview added. Unique Pexels source 39506007; exact public MP4/poster bytes, generation, ranges, phone frames and Edge playback verified. Machine phrase timing is not human listening approval."
+      ]
+    },
     {
       "songId": "a6d81126-f152-4f1b-b696-98999dac5cb4",
       "title": "Death Swallowed Up",

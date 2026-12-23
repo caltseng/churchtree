@@ -8,10 +8,10 @@
   "candidateManifestSha256": "da6e3a413b9fb4a0658750f2683bfa3de8efe08d9889662b1e38e7f96e4667a7",
   "publishedManifest": {
     "url": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/manifest.json",
-    "generation": "1797259118879184",
-    "sha256": "44a60710f9744a3966ee1f8e490287a49b5d2e5087d5bd53d913266b45fe3540",
-    "bytes": 76179,
-    "verifiedAt": "2026-12-14T14:38:39.165Z"
+    "generation": "1798037174263216",
+    "sha256": "0e225079546854039d528f1c7d32eff441b628178616805d730e272584dcfc1e",
+    "bytes": 96548,
+    "verifiedAt": "2026-12-23T14:46:14.629267+00:00"
   },
   "preparation": {
     "tool": "Mutagen 1.47.0",
@@ -1141,6 +1141,274 @@
           "verifiedAt": "2026-12-14T14:42:06.127Z"
         }
       }
+    },
+    {
+      "sunoId": "3a7caf2e-9cd0-49b9-8265-3197a2b23391",
+      "title": "Christ is the Head of the",
+      "sha256": "fbd05994bc87026a2b29c3c8cb6a0dc5a834f066e1d81ccb68891c97f286e546",
+      "bytes": 3598885,
+      "storageGeneration": "1798037164990630",
+      "sourceExport": {
+        "sha256": "01f60d7d9ab73b0cc0176b05089db5343912bed7a6c552d1b7499fab714f6d87",
+        "bytes": 3594695,
+        "storageGeneration": "1798037163926670"
+      },
+      "metadata": {
+        "title": "Christ is the Head of the",
+        "artist": "Word Made Fire",
+        "album": "Word Made Fire",
+        "albumArtist": "Word Made Fire",
+        "albumArtistCompatibility": "TPE2 and TXXX:ALBUMARTIST",
+        "id3Version": "2.4"
+      },
+      "audio": {
+        "sha256": "1e6d067f2ce429cf0d13247c1e5793a4842947fa7e3e0e819afa732a4f30ca0c",
+        "bytes": 3567648,
+        "durationSeconds": 152.112,
+        "sampleRateHz": 48000,
+        "channels": 2,
+        "byteExactAfterId3": true
+      },
+      "artwork": {
+        "action": "preserved",
+        "originalEmbeddedSha256": "78bfbdd791c2220ccc907645b7611b9281f5d1b3e6f757faf248f9f3f51a6ac3",
+        "deliveryEmbeddedSha256": "78bfbdd791c2220ccc907645b7611b9281f5d1b3e6f757faf248f9f3f51a6ac3",
+        "approvedSiteSha256": "009a0e4aefe64c9c3d3de92de5fcaa859d1fb66098de31135621da740ed63e7d",
+        "approvedSourceUrl": "https://cdn2.suno.ai/image_large_3a7caf2e-9cd0-49b9-8265-3197a2b23391.jpeg"
+      },
+      "verification": {
+        "anonymousGetStatus": 200,
+        "contentType": "audio/mpeg",
+        "cacheControl": "public,max-age=3600",
+        "ranges": [
+          {
+            "status": 206,
+            "contentRange": "bytes 0-1023/3598885"
+          },
+          {
+            "status": 206,
+            "contentRange": "bytes 1799442-1800465/3598885"
+          }
+        ],
+        "url": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/3a7caf2e-9cd0-49b9-8265-3197a2b23391/audio.mp3?v=fbd05994bc87026a2b29c3c8cb6a0dc5a834f066e1d81ccb68891c97f286e546",
+        "observedGeneration": "1798037164990630",
+        "verifiedAt": "2026-12-23T14:46:05.737328+00:00",
+        "externalTagReader": "Windows media property handler",
+        "nativeDuration100ns": 1521120000,
+        "browser": {
+          "checkedAt": "2026-12-23T14:49:35.241Z",
+          "engine": "Microsoft Edge",
+          "muted": true,
+          "durationSeconds": 152.08,
+          "seekTargetSeconds": 76.04,
+          "advancedAfterSeekSeconds": 76.318152,
+          "readyState": 4,
+          "playbackAdvances": true,
+          "url": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/3a7caf2e-9cd0-49b9-8265-3197a2b23391/audio.mp3?v=fbd05994bc87026a2b29c3c8cb6a0dc5a834f066e1d81ccb68891c97f286e546",
+          "qualification": "Muted functional playback and seek verification, not human listening."
+        }
+      }
+    },
+    {
+      "sunoId": "dc200149-f5db-46ae-8060-83c4b1451e92",
+      "title": "Love Each Other Deeply",
+      "sha256": "1d8efe9354e60a1a432a5145d819aa650b6a7c61325c18f7f82670764d976f23",
+      "bytes": 2551594,
+      "storageGeneration": "1798037166930899",
+      "sourceExport": {
+        "sha256": "5dc61e47648df8e0c12fbdae445598cfa10dca8cbe4f2a564a6d6717a5ff66ff",
+        "bytes": 2547404,
+        "storageGeneration": "1798037166032302"
+      },
+      "metadata": {
+        "title": "Love Each Other Deeply",
+        "artist": "Word Made Fire",
+        "album": "Word Made Fire",
+        "albumArtist": "Word Made Fire",
+        "albumArtistCompatibility": "TPE2 and TXXX:ALBUMARTIST",
+        "id3Version": "2.4"
+      },
+      "audio": {
+        "sha256": "35a0d77d69d5a3085b4487c59d91c68bb1b4463baf9fb260f192001981a35856",
+        "bytes": 2516784,
+        "durationSeconds": 107.76,
+        "sampleRateHz": 48000,
+        "channels": 2,
+        "byteExactAfterId3": true
+      },
+      "artwork": {
+        "action": "preserved",
+        "originalEmbeddedSha256": "892823d7bb7031ec66aa9759a61975d0640d2def1fecbf7849ef104b6816c879",
+        "deliveryEmbeddedSha256": "892823d7bb7031ec66aa9759a61975d0640d2def1fecbf7849ef104b6816c879",
+        "approvedSiteSha256": "a195b4fb24d405950f018ce24f2b0974a128959fbf415469f4d5d150f89d9618",
+        "approvedSourceUrl": "https://cdn2.suno.ai/image_large_dc200149-f5db-46ae-8060-83c4b1451e92.jpeg"
+      },
+      "verification": {
+        "anonymousGetStatus": 200,
+        "contentType": "audio/mpeg",
+        "cacheControl": "public,max-age=3600",
+        "ranges": [
+          {
+            "status": 206,
+            "contentRange": "bytes 0-1023/2551594"
+          },
+          {
+            "status": 206,
+            "contentRange": "bytes 1275797-1276820/2551594"
+          }
+        ],
+        "url": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/dc200149-f5db-46ae-8060-83c4b1451e92/audio.mp3?v=1d8efe9354e60a1a432a5145d819aa650b6a7c61325c18f7f82670764d976f23",
+        "observedGeneration": "1798037166930899",
+        "verifiedAt": "2026-12-23T14:46:07.527553+00:00",
+        "externalTagReader": "Windows media property handler",
+        "nativeDuration100ns": 1077600000,
+        "browser": {
+          "checkedAt": "2026-12-23T14:49:36.623Z",
+          "engine": "Microsoft Edge",
+          "muted": true,
+          "durationSeconds": 107.72,
+          "seekTargetSeconds": 53.86,
+          "advancedAfterSeekSeconds": 54.104999,
+          "readyState": 4,
+          "playbackAdvances": true,
+          "url": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/dc200149-f5db-46ae-8060-83c4b1451e92/audio.mp3?v=1d8efe9354e60a1a432a5145d819aa650b6a7c61325c18f7f82670764d976f23",
+          "qualification": "Muted functional playback and seek verification, not human listening."
+        }
+      }
+    },
+    {
+      "sunoId": "bff044ab-aeab-4da6-af09-b8bca0cfe660",
+      "title": "Feet That Bring Good News",
+      "sha256": "94d291bf5ec0dbe8250b8f0aa181deba9999b315f8494beb43c805a87706765a",
+      "bytes": 2488842,
+      "storageGeneration": "1798037168511666",
+      "sourceExport": {
+        "sha256": "1d51625be993634ff9677bb565830da06d9478c7d395ce09caf999ccf7704f0b",
+        "bytes": 2484652,
+        "storageGeneration": "1798037167728032"
+      },
+      "metadata": {
+        "title": "Feet That Bring Good News",
+        "artist": "Word Made Fire",
+        "album": "Word Made Fire",
+        "albumArtist": "Word Made Fire",
+        "albumArtistCompatibility": "TPE2 and TXXX:ALBUMARTIST",
+        "id3Version": "2.4"
+      },
+      "audio": {
+        "sha256": "a512d6f49fc01ed018a752f1275d7627c5eb7a5c7bb5cc93e812c1bcf5c88182",
+        "bytes": 2450880,
+        "durationSeconds": 104.832,
+        "sampleRateHz": 48000,
+        "channels": 2,
+        "byteExactAfterId3": true
+      },
+      "artwork": {
+        "action": "preserved",
+        "originalEmbeddedSha256": "76eefe79ff8e9f57be80179896080fe946ea5269a7f3bb1dfa75f86d76b83f74",
+        "deliveryEmbeddedSha256": "76eefe79ff8e9f57be80179896080fe946ea5269a7f3bb1dfa75f86d76b83f74",
+        "approvedSiteSha256": "c60238da8ca025c8c5056857b8ff735dee43df5be24f17bdc5e7ee8e58a397ec",
+        "approvedSourceUrl": "https://cdn2.suno.ai/image_large_bff044ab-aeab-4da6-af09-b8bca0cfe660.jpeg"
+      },
+      "verification": {
+        "anonymousGetStatus": 200,
+        "contentType": "audio/mpeg",
+        "cacheControl": "public,max-age=3600",
+        "ranges": [
+          {
+            "status": 206,
+            "contentRange": "bytes 0-1023/2488842"
+          },
+          {
+            "status": 206,
+            "contentRange": "bytes 1244421-1245444/2488842"
+          }
+        ],
+        "url": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/bff044ab-aeab-4da6-af09-b8bca0cfe660/audio.mp3?v=94d291bf5ec0dbe8250b8f0aa181deba9999b315f8494beb43c805a87706765a",
+        "observedGeneration": "1798037168511666",
+        "verifiedAt": "2026-12-23T14:46:09.243461+00:00",
+        "externalTagReader": "Windows media property handler",
+        "nativeDuration100ns": 1048320000,
+        "browser": {
+          "checkedAt": "2026-12-23T14:49:37.963Z",
+          "engine": "Microsoft Edge",
+          "muted": true,
+          "durationSeconds": 104.8,
+          "seekTargetSeconds": 52.4,
+          "advancedAfterSeekSeconds": 52.626267,
+          "readyState": 4,
+          "playbackAdvances": true,
+          "url": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/bff044ab-aeab-4da6-af09-b8bca0cfe660/audio.mp3?v=94d291bf5ec0dbe8250b8f0aa181deba9999b315f8494beb43c805a87706765a",
+          "qualification": "Muted functional playback and seek verification, not human listening."
+        }
+      }
+    },
+    {
+      "sunoId": "d18410a9-0440-4a63-8cc7-058376ea4c6e",
+      "title": "His Divine Power",
+      "sha256": "527877721c7d7994149f50a1790e64e0a0eec4caf5093beac864417eb9cc69ee",
+      "bytes": 3000480,
+      "storageGeneration": "1798037173309185",
+      "sourceExport": {
+        "sha256": "5acd6f9f361bb5c0f8da389596299b6d5981388f3a5d7bcc3a14b78aa3b99019",
+        "bytes": 2996290,
+        "storageGeneration": "1798037171657577"
+      },
+      "metadata": {
+        "title": "His Divine Power",
+        "artist": "Word Made Fire",
+        "album": "Word Made Fire",
+        "albumArtist": "Word Made Fire",
+        "albumArtistCompatibility": "TPE2 and TXXX:ALBUMARTIST",
+        "id3Version": "2.4"
+      },
+      "audio": {
+        "sha256": "f3766465c545785db8bb2531b4e46e70a08cff6f19f771f0a202dea552a5ee74",
+        "bytes": 2959584,
+        "durationSeconds": 125.784,
+        "sampleRateHz": 48000,
+        "channels": 2,
+        "byteExactAfterId3": true
+      },
+      "artwork": {
+        "action": "preserved",
+        "originalEmbeddedSha256": "ecbb7cf056432d41a8f487296f794c396788d2cbe3a9bf04aa7084f20825339f",
+        "deliveryEmbeddedSha256": "ecbb7cf056432d41a8f487296f794c396788d2cbe3a9bf04aa7084f20825339f",
+        "approvedSiteSha256": "2f269eeed4d3c42f6cbd9879c5b05754c15ab826147e564b3702f532aeb81398",
+        "approvedSourceUrl": "https://cdn2.suno.ai/image_large_d18410a9-0440-4a63-8cc7-058376ea4c6e.jpeg"
+      },
+      "verification": {
+        "anonymousGetStatus": 200,
+        "contentType": "audio/mpeg",
+        "cacheControl": "public,max-age=3600",
+        "ranges": [
+          {
+            "status": 206,
+            "contentRange": "bytes 0-1023/3000480"
+          },
+          {
+            "status": 206,
+            "contentRange": "bytes 1500240-1501263/3000480"
+          }
+        ],
+        "url": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/d18410a9-0440-4a63-8cc7-058376ea4c6e/audio.mp3?v=527877721c7d7994149f50a1790e64e0a0eec4caf5093beac864417eb9cc69ee",
+        "observedGeneration": "1798037173309185",
+        "verifiedAt": "2026-12-23T14:46:14.220425+00:00",
+        "externalTagReader": "Windows media property handler",
+        "nativeDuration100ns": 1257840000,
+        "browser": {
+          "checkedAt": "2026-12-23T14:49:42.199Z",
+          "engine": "Microsoft Edge",
+          "muted": true,
+          "durationSeconds": 125.76,
+          "seekTargetSeconds": 62.88,
+          "advancedAfterSeekSeconds": 63.412349,
+          "readyState": 4,
+          "playbackAdvances": true,
+          "url": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/d18410a9-0440-4a63-8cc7-058376ea4c6e/audio.mp3?v=527877721c7d7994149f50a1790e64e0a0eec4caf5093beac864417eb9cc69ee",
+          "qualification": "Muted functional playback and seek verification, not human listening."
+        }
+      }
     }
   ],
   "additions": [
@@ -1174,6 +1442,19 @@
       ],
       "preparation": "Same Mutagen 1.47.0 raw-frame tag-only method, re-proven byte-for-byte against published theatrical Lamb; original audio payloads and embedded covers preserved.",
       "independentReview": "Non-author code-review agent 5b8f0cba-3629-4b2a-a6ed-4e198accf91f APPROVED exact candidate manifest 04450b305fc671370a926973549afe61c486c914d8de785948b2e371d0adefe0 and publisher 2c7ac2dbc1188dded579b3bb75a815d3fe0eae6199bad6adfeaf34ee072fd093."
+    },
+    {
+      "revision": "playlist-sync-20261223-additions",
+      "candidateManifestSha256": "857cd6d771b1e6998b9e93bf70439885d23669ec2b0dd73224f5d72e090f2e2d",
+      "sunoIds": [
+        "3a7caf2e-9cd0-49b9-8265-3197a2b23391",
+        "dc200149-f5db-46ae-8060-83c4b1451e92",
+        "bff044ab-aeab-4da6-af09-b8bca0cfe660",
+        "e33744f2-fd3c-4ff2-98d2-df03ca4c55c2",
+        "d18410a9-0440-4a63-8cc7-058376ea4c6e"
+      ],
+      "preparation": "Pinned Mutagen 1.47.0 raw-frame ID3v2.4-only method, re-proven byte-for-byte against published theatrical Lamb. Audio payloads, native durations and embedded covers unchanged.",
+      "independentReview": "Non-author agent 59aa6f50-c53a-44ee-80e7-68fd76a00531 APPROVED exact candidate manifest 857cd6d771b1e6998b9e93bf70439885d23669ec2b0dd73224f5d72e090f2e2d, publisher 012e29acc7c5cd2b64f40543d82b11b9c6687ff42dcdfb74e052740296e03b5f, imported uploader 43d5b52de2307a8903d65fa133d56eaddd0592c673678ba1697befea1b38d0ab."
     }
   ],
   "removals": [

@@ -142,6 +142,11 @@ The retired cinematic Worthy Is The Lamb
 left the complete Suno playlist on 2026-12-14 and is no longer active on the
 website; theatrical remains active. The two 2026-12-14 additions use distinct
 [forest sunlight and mountain-walk footage](word-made-fire-video-production.md#new-playlist-scenic-previews-2026-12-14).
+The 2026-12-23 additions use distinct
+[church, campfire-gathering, coastal-walk and waterfall footage](word-made-fire-video-production.md#new-playlist-scenic-previews-2026-12-23).
+Withstand Him remains tracked but inactive pending its revised visual; the
+complete playlist snapshot is preserved rather than reporting this partial
+refresh as a completed synchronization.
 See the matrix for current availability and social history. Death Swallowed Up now uses fire in
 snow, explicitly replacing its website space-flight preview while retaining
 the exact 30-second audio excerpt starting at 23.8 seconds and its authored

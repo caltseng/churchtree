@@ -4,6 +4,9 @@
 // (a82c25d3) removed because it left the playlist.
 // 2026-12-14 complete playlist: Cinematic Lamb (801c5fd5) retired; two distinct
 // owner exports added (19 active recording UUIDs; see tracking.json).
+// 2026-12-23 complete playlist: five new owner exports, none removed.
+// Four website additions; Withstand Him remains blocked pending its revised video
+// (23 active recording UUIDs; exact membership and delivery in tracking.json).
 // Existing style labels: signed-out playlist DOM, 2026-11-28T22:02:43.065Z;
 // later songs: signed-out playlist API and song pages, 2026-12-04, 2026-12-05 and 2026-12-14.
 // Styles are public labels. References/translation mappings are owner requests,
@@ -382,6 +385,58 @@ module.exports = {
       artwork: {
         sourceUrl: 'https://cdn2.suno.ai/image_large_926d7fcf-8590-44f5-a639-89bf44c48953.jpeg',
         sha256: 'eca429b3236e156c88388740ddecc57165662cb707f03f065a2d8206f0951e7a',
+      },
+    },
+    {
+      id: '3a7caf2e-9cd0-49b9-8265-3197a2b23391',
+      title: 'Christ is the Head of the',
+      references: [{ book: 'Ephesians', chapter: 5, start: 22, end: 24 }],
+      styles: [],
+      embed: 'suno',
+      mappingEvidence:
+        'Exact public Suno title retained, including its apparent truncation. Song-page lyrics explicitly identify Ephesians 5:22-24, viewed signed-out 2026-12-23. No public display_tags were supplied. Translation unverified; not mapped to an owner request.',
+      artwork: {
+        sourceUrl: 'https://cdn2.suno.ai/image_large_3a7caf2e-9cd0-49b9-8265-3197a2b23391.jpeg',
+        sha256: '009a0e4aefe64c9c3d3de92de5fcaa859d1fb66098de31135621da740ed63e7d',
+      },
+    },
+    {
+      id: 'dc200149-f5db-46ae-8060-83c4b1451e92',
+      title: 'Love Each Other Deeply',
+      references: [{ book: '1 Peter', chapter: 4, start: 7, end: 10 }],
+      styles: ['funk-pop', 'electro-R&B', 'dance-pop'],
+      embed: 'suno',
+      mappingEvidence:
+        'Exact Suno song-page lyrics explicitly identify 1 Peter 4:7-10, viewed signed-out 2026-12-23. Styles are the public playlist display_tags. Translation unverified; not mapped to an owner request.',
+      artwork: {
+        sourceUrl: 'https://cdn2.suno.ai/image_large_dc200149-f5db-46ae-8060-83c4b1451e92.jpeg',
+        sha256: 'a195b4fb24d405950f018ce24f2b0974a128959fbf415469f4d5d150f89d9618',
+      },
+    },
+    {
+      id: 'bff044ab-aeab-4da6-af09-b8bca0cfe660',
+      title: 'Feet That Bring Good News',
+      references: [{ book: 'Romans', chapter: 10, start: 14, end: 15 }],
+      styles: ['Melbourne bounce', 'electro house', 'festival EDM'],
+      embed: 'suno',
+      mappingEvidence:
+        'Exact Suno song-page lyrics explicitly identify Romans 10:14-15, viewed signed-out 2026-12-23. Styles are the public playlist display_tags. Translation unverified; not mapped to an owner request.',
+      artwork: {
+        sourceUrl: 'https://cdn2.suno.ai/image_large_bff044ab-aeab-4da6-af09-b8bca0cfe660.jpeg',
+        sha256: 'c60238da8ca025c8c5056857b8ff735dee43df5be24f17bdc5e7ee8e58a397ec',
+      },
+    },
+    {
+      id: 'd18410a9-0440-4a63-8cc7-058376ea4c6e',
+      title: 'His Divine Power',
+      references: [{ book: '2 Peter', chapter: 1, start: 3, end: 4 }],
+      styles: ['alternative R&B', 'electro-funk', 'melodic hip-hop'],
+      embed: 'suno',
+      mappingEvidence:
+        'Exact Suno song-page lyrics explicitly identify 2 Peter 1:3-4, viewed signed-out 2026-12-23. Styles are the public playlist display_tags. Translation unverified; not mapped to an owner request.',
+      artwork: {
+        sourceUrl: 'https://cdn2.suno.ai/image_large_d18410a9-0440-4a63-8cc7-058376ea4c6e.jpeg',
+        sha256: '2f269eeed4d3c42f6cbd9879c5b05754c15ab826147e564b3702f532aeb81398',
       },
     },
   ],

@@ -264,5 +264,61 @@
     "description": "A song about knowing Christ through suffering and resurrection. The mountain walk illustrates the song, not a biblical scene. Lyric captions follow phrases; individual words may not line up exactly.",
     "sourceUrl": "https://www.pexels.com/video/scenic-hiking-adventure-in-mountain-forest-34292668/",
     "licenseUrl": "https://www.pexels.com/license/"
+  },
+  {
+    "songId": "3a7caf2e-9cd0-49b9-8265-3197a2b23391",
+    "kind": "preview",
+    "src": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/3a7caf2e-9cd0-49b9-8265-3197a2b23391/scenic-preview-30-a51d02e0b36f65ee.mp4?v=a51d02e0b36f65eeb7212e23b9398239f22d7c16a70143b8fe7f9504eb6b5129",
+    "poster": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/3a7caf2e-9cd0-49b9-8265-3197a2b23391/scenic-preview-30-abff3b5f2ace0cf9.jpg?v=abff3b5f2ace0cf9b4999f89866eda6603d35a0fea6c9551db49bc197a1aa4bf",
+    "durationSeconds": 30,
+    "width": 1080,
+    "height": 1920,
+    "sourceAudioStartSeconds": 33,
+    "credit": "Footage by mohcen cherifi / Pexels.",
+    "description": "Christ and the church, beneath vaulted arches and sunlit stained-glass windows.",
+    "sourceUrl": "https://www.pexels.com/video/interior-view-of-gothic-cathedral-ceiling-35488409/",
+    "licenseUrl": "https://www.pexels.com/license/"
+  },
+  {
+    "songId": "dc200149-f5db-46ae-8060-83c4b1451e92",
+    "kind": "preview",
+    "src": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/dc200149-f5db-46ae-8060-83c4b1451e92/scenic-preview-30-7dde94037ec8c405.mp4?v=7dde94037ec8c405cba62e764d476f13fa80a953aa949c97e97fedbf9d7584e3",
+    "poster": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/dc200149-f5db-46ae-8060-83c4b1451e92/scenic-preview-30-ae95d19bf95c1032.jpg?v=ae95d19bf95c1032471cab466ff17f3365df73fd2a11ba6313def18b03dc1b3b",
+    "durationSeconds": 30,
+    "width": 1080,
+    "height": 1920,
+    "sourceAudioStartSeconds": 9.1,
+    "credit": "Footage by Ovais Ibn farooq / Pexels.",
+    "description": "Prayer and deep love around a woodland campfire at dusk.",
+    "sourceUrl": "https://www.pexels.com/video/cozy-forest-campfire-gathering-at-dusk-29897962/",
+    "licenseUrl": "https://www.pexels.com/license/"
+  },
+  {
+    "songId": "bff044ab-aeab-4da6-af09-b8bca0cfe660",
+    "kind": "preview",
+    "src": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/bff044ab-aeab-4da6-af09-b8bca0cfe660/scenic-preview-30-f6f3a673381196fb.mp4?v=f6f3a673381196fb74826fb5d83b3e6a25997027c2b18190a77ea818e625d37e",
+    "poster": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/bff044ab-aeab-4da6-af09-b8bca0cfe660/scenic-preview-30-6bbcf506f17d9bf7.jpg?v=6bbcf506f17d9bf74e536ea7f66293a4a88aabedfa6ac889fb8c02459d4050f8",
+    "durationSeconds": 30,
+    "width": 1080,
+    "height": 1920,
+    "sourceAudioStartSeconds": 33.4,
+    "credit": "Footage by Yuliya Duzhaya / Pexels.",
+    "description": "Being sent to share good news, on a sunlit path toward the sea.",
+    "sourceUrl": "https://www.pexels.com/video/walking-to-the-sea-beach-pathway-adventure-37569079/",
+    "licenseUrl": "https://www.pexels.com/license/"
+  },
+  {
+    "songId": "d18410a9-0440-4a63-8cc7-058376ea4c6e",
+    "kind": "preview",
+    "src": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/d18410a9-0440-4a63-8cc7-058376ea4c6e/scenic-preview-30-bef7c84cf2565500.mp4?v=bef7c84cf256550092c85d1b953e6d2992ae2a9795672103780396f6a46e864f",
+    "poster": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/d18410a9-0440-4a63-8cc7-058376ea4c6e/scenic-preview-30-05064dd5b9b5e5b1.jpg?v=05064dd5b9b5e5b17696770639a01709788c5575222dcc46a3ff7cbd0e0c95b4",
+    "durationSeconds": 30,
+    "width": 1080,
+    "height": 1920,
+    "sourceAudioStartSeconds": 30,
+    "credit": "Footage by Ali ÖZDEMİR / Pexels.",
+    "description": "Divine provision and precious promises beside a waterfall in a green gorge.",
+    "sourceUrl": "https://www.pexels.com/video/serene-waterfall-in-lush-green-gorge-39506007/",
+    "licenseUrl": "https://www.pexels.com/license/"
   }
 ]
