@@ -674,6 +674,41 @@ async function assertBrandIcons(page) {
   );
 }
 
+async function checkLobbyHeights(page, touch, screenshots) {
+  const viewport = page.viewportSize();
+  const widths = viewport.width === 390 ? [390, 430, 560] : viewport.width === 1440 ? [1440, 768] : [viewport.width];
+  const hero = page.locator('.game-hero');
+  const shelf = page.getByRole('group', { name: 'Choose a game' });
+  const choose = async (name) => {
+    const label = shelf.getByRole('radio', { name, exact: true }).locator('..');
+    await (touch ? label.tap() : label.click());
+    await hero.getByRole('heading', { name, exact: true }).waitFor();
+  };
+  for (const width of widths) {
+    await page.setViewportSize({ ...viewport, width });
+    let firstHeight;
+    for (const name of ['GridSum', 'Ten Frame', 'Number Bonds', 'Quicksum']) {
+      await choose(name);
+      const height = await hero.evaluate((element) => element.getBoundingClientRect().height);
+      firstHeight ??= height;
+      assert.equal(height, firstHeight, `hero height changed on ${name} at ${width}px`);
+      const tiles = await shelf
+        .locator('.shelf-art')
+        .evaluateAll((elements) => elements.map((element) => element.getBoundingClientRect().height));
+      assert(
+        Math.max(...tiles) - Math.min(...tiles) < 0.1,
+        `shelf tile heights differ on ${name} at ${width}px: ${tiles.join(', ')}`,
+      );
+      if (width === 390) {
+        const slug = name.toLowerCase().replaceAll(' ', '-');
+        await page.screenshot({ path: path.join(screenshots, `training-lobby-${slug}-390.png`), fullPage: true });
+      }
+    }
+  }
+  await page.setViewportSize(viewport);
+  await choose('GridSum');
+}
+
 async function playLobby(page, touch, screenshots, width) {
   const link = page.getByRole('link', { name: 'Home', exact: true });
   const activate = (control) => (touch ? control.tap() : control.press('Enter'));
@@ -722,6 +757,7 @@ async function playLobby(page, touch, screenshots, width) {
     assert(play && play.y + play.height <= viewport.height, 'the Play button must fit in the initial phone viewport');
   }
   await page.screenshot({ path: path.join(screenshots, `training-lobby-${width}.png`), fullPage: true });
+  await checkLobbyHeights(page, touch, screenshots);
   if (touch) {
     await tapGame('Number Bonds');
     await hero.getByRole('heading', { name: 'Number Bonds' }).waitFor();
