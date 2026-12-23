@@ -52,6 +52,7 @@ jobs:
     outputs:
       release: ${{ steps.release.outputs.id }}
       backend-tag: ${{ steps.release.outputs.tag }}
+      trainyobrain: ${{ steps.trainyobrain.outputs.commit }}
     steps:
       - name: Check out code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -68,7 +69,7 @@ jobs:
           go-version-file: go.mod
           cache: false
       - name: Install locked dependencies
-        run: npm ci && npm ci --prefix trainyobrain/make-10
+        run: npm ci
       - name: Identify locked Playwright version
         id: playwright
         run: echo "version=$(node -p "require('playwright/package.json').version")" >> "$GITHUB_OUTPUT"
@@ -89,8 +90,36 @@ jobs:
           fi
       - name: Test and build Go server
         run: npm run test:backend && npm run build:server
+      # The newest TrainYoBrain release, else the build main-branch.com already serves.
+      # Set repository variable TRAINYOBRAIN_COMMIT to pin one build (rollback).
+      - name: Choose and verify the TrainYoBrain build
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          TRAINYOBRAIN_COMMIT: ${{ vars.TRAINYOBRAIN_COMMIT }}
+        run: npm run trainyobrain:fetch
       - name: Build, validate, and test the published site
         run: node app/scripts/ci-budget.cjs core bash -e -c 'npm run build -- --deploy --with-trainyobrain && npm run check && npm run test:core'
+      - name: TrainYoBrain page, games and Main Branch header
+        id: trainyobrain
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          TRAINYOBRAIN_COMMIT: ${{ vars.TRAINYOBRAIN_COMMIT }}
+        run: |
+          set -euo pipefail
+          field() { node -p "require('./.tmp/trainyobrain/selected.json').$1"; }
+          if ! npm run test:trainyobrain; then
+            # A newest build that fails here is skipped; the site keeps the build already deployed.
+            [ "$(field source)" = latest ] || exit 1
+            rejected="$(field commit)"
+            echo "::warning title=TrainYoBrain build::$rejected failed this site's checks; keeping the deployed build."
+            node app/trainyobrain/release.cjs fetch --reject "$rejected"
+            npm run build -- --deploy --with-trainyobrain
+            npm run check
+            npm run test:trainyobrain
+          fi
+          commit="$(field commit)"
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+          echo "TrainYoBrain build: [\`$commit\`](https://github.com/caltseng/trainyobrain/commit/$commit) ($(field source))" >> "$GITHUB_STEP_SUMMARY"
       - name: Graphiti charts and default timelines
         env:
           CALENDAR_SCREENSHOTS: .tmp/browser-check
@@ -107,8 +136,6 @@ jobs:
         run: npm run test:fire-sharing
       - name: Unlisted standalone site checks
         run: npm run test:standalone
-      - name: TrainYoBrain logic, types, and browser play
-        run: npm run test:make-10
       - name: Homepage hover, keyboard, touch and responsive checks
         run: npm run test:home
       - name: U.S. data and browser tests
@@ -296,6 +323,7 @@ jobs:
         env:
           TAG: ${{ needs.checks.outputs.backend-tag }}
           CONTENT_RELEASE: ${{ needs.checks.outputs.release }}
+          TRAINYOBRAIN: ${{ needs.checks.outputs.trainyobrain }}
         run: |
           set -euo pipefail
           pages=https://main-branch.com
@@ -304,7 +332,9 @@ jobs:
             config="$(grep -oE '\.\./shared/backend-config\.js\?v=[a-f0-9]{64}' "$RUNNER_TEMP/globe.html" | cut -c4-)" &&
             curl --fail --silent --show-error "$pages/$config" -o "$RUNNER_TEMP/backend-config.js" &&
             grep -Fq "release: \"$CONTENT_RELEASE\"" "$RUNNER_TEMP/backend-config.js" &&
-            grep -Fq "https://$TAG---main-branch-production-am5wudfpdq-ue.a.run.app" "$RUNNER_TEMP/backend-config.js"
+            grep -Fq "https://$TAG---main-branch-production-am5wudfpdq-ue.a.run.app" "$RUNNER_TEMP/backend-config.js" &&
+            curl --fail --silent --show-error "$pages/trainyobrain/release.json?run=$GITHUB_RUN_ID" -o "$RUNNER_TEMP/trainyobrain.json" &&
+            grep -Fq "\"commit\": \"$TRAINYOBRAIN\"" "$RUNNER_TEMP/trainyobrain.json"
           }
           for attempt in {1..12}; do
             if verify_release; then break; fi
@@ -314,4 +344,3 @@ jobs:
           for route in '' prayer-globe/ church-history/ china-history/ us-denominations/ wcf/2.html wsc/3.html wlc/4.html trainyobrain/; do
             test "$(curl -sS -o /dev/null -w '%{http_code}' "$pages/$route")" = 200
           done
-
