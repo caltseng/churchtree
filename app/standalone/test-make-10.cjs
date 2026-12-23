@@ -72,6 +72,7 @@ async function play(page, screenshots) {
   assert(await tile(1).evaluate((element) => element === document.activeElement));
   await page.keyboard.press('Space');
   assert.equal(await tile(1).getAttribute('aria-pressed'), 'true');
+  assert.equal(await page.locator('.equation strong').textContent(), initial[1]);
   await page.clock.runFor(1100);
   await timer.filter({ hasNotText: /^0:00$/ }).waitFor();
   await page.getByRole('button', { name: 'Clear' }).click();
@@ -85,7 +86,8 @@ async function play(page, screenshots) {
   await tile(second).click();
   assert.equal(
     await page.locator('.equation').innerText(),
-    `${values[first]} + ${values[second]} = ${values[first] + values[second]}`,
+    `${values[first]} + ${values[second]}`,
+    'unfinished selections show the addends without their sum',
   );
   await tile(second).click();
   assert.equal(await tile(second).getAttribute('aria-pressed'), 'false');
@@ -836,8 +838,8 @@ async function run() {
         }
         assert.equal(
           await page.locator('.equation strong').textContent(),
-          `Selected total: ${selectionTotal}`,
-          'a long selection keeps a neutral, compact total',
+          `${selected.size} tiles selected`,
+          'a long selection shows its tile count, not its sum',
         );
         const removable = [...selected].find((index) => (selectionTotal - values[index]) % 10 !== 0);
         assert.notEqual(removable, undefined);
