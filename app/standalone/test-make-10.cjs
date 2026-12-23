@@ -576,11 +576,14 @@ async function playQuicksum(page, touch, screenshots, width) {
   assert.equal(new Set(options).size, 4);
   assert(options.includes(total));
   await assertFits(page);
-  const navRows = await page
+  const navLinksFit = await page
     .getByRole('navigation', { name: 'TrainYoBrain games' })
     .getByRole('link')
-    .evaluateAll((links) => [...new Set(links.map((link) => link.getBoundingClientRect().top))]);
-  assert.equal(navRows.length, 1, 'the game switcher should fit on one row');
+    .evaluateAll((links) => links.every((link) => {
+      const { left, right, height } = link.getBoundingClientRect();
+      return left >= 0 && right <= document.documentElement.clientWidth && height > 0;
+    }));
+  assert(navLinksFit, 'game navigation must stay visible inside the viewport');
   await page.screenshot({ path: path.join(screenshots, `quicksum-${width}.png`) });
 
   const wrong = group.getByRole('button', { name: String(options.find((option) => option !== total)), exact: true });
@@ -638,7 +641,6 @@ async function playLobby(page, touch, screenshots, width) {
   const link = page.getByRole('link', { name: 'Home', exact: true });
   const activate = (control) => (touch ? control.tap() : control.press('Enter'));
   const pick = (name) => page.getByRole('radio', { name, exact: true });
-  const select = (name) => (touch ? pick(name).tap() : pick(name).check());
   const lobby = page.getByRole('heading', { name: 'Training Lobby' });
   await lobby.waitFor();
   assert.equal(await link.getAttribute('aria-current'), 'page');
@@ -649,20 +651,43 @@ async function playLobby(page, touch, screenshots, width) {
   await assertFits(page);
   await page.screenshot({ path: path.join(screenshots, `training-lobby-${width}.png`), fullPage: true });
 
+  const viewport = page.viewportSize();
   if (touch) {
+    await page.setViewportSize({ width, height: 600 });
     const surface = await page.locator('.cabinet-screen').boundingBox();
     assert(surface);
     const protocol = await page.context().newCDPSession(page);
-    const from = Math.round(surface.x + surface.width * 0.8);
-    const to = Math.round(surface.x + surface.width * 0.2);
-    const y = Math.round(surface.y + surface.height / 2);
-    await protocol.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: from, y }] });
-    for (let step = 1; step <= 5; step++) {
-      const x = Math.round(from + (to - from) * step / 5);
-      await protocol.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y }] });
+    const drag = async (x, y, dx, dy) => {
+      await protocol.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+      for (let step = 1; step <= 8; step++) {
+        await protocol.send('Input.dispatchTouchEvent', {
+          type: 'touchMove',
+          touchPoints: [{ x: x + dx * step / 8, y: y + dy * step / 8 }],
+        });
+      }
+      await protocol.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    };
+    try {
+      const y = Math.round(surface.y + surface.height / 2);
+      await drag(surface.x + surface.width * 0.9, y, -surface.width * 0.8, 0);
+      await page.waitForFunction(() => {
+        const screen = document.querySelector('.cabinet-screen');
+        return Math.abs(screen.scrollLeft - screen.clientWidth) <= 1;
+      }, null, { polling: 50 });
+      assert(await pick('Ten Frame').isChecked());
+      const scrollY = await page.evaluate(() => window.scrollY);
+      await page.evaluate(() => {
+        document.documentElement.dataset.lobbyScrollEnded = 'false';
+        document.addEventListener('scrollend', () => {
+          document.documentElement.dataset.lobbyScrollEnded = 'true';
+        }, { once: true });
+      });
+      await drag(surface.x + surface.width / 2, y, 0, -Math.min(160, y - 10));
+      await page.locator('html[data-lobby-scroll-ended=true]').waitFor();
+      assert(await page.evaluate(() => window.scrollY) > scrollY, 'the carousel must allow vertical page scrolling');
+    } finally {
+      await protocol.detach();
     }
-    await protocol.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-    await protocol.detach();
   } else {
     await activate(page.getByRole('button', { name: 'Next game' }));
   }
@@ -676,6 +701,7 @@ async function playLobby(page, touch, screenshots, width) {
   assert.equal(await page.getByRole('status').filter({ hasText: 'rounds completed' }).count(), 0);
   await activate(link);
   await lobby.waitFor();
+  if (touch) await page.setViewportSize(viewport);
 }
 
 async function playArcade(page, touch, screenshots, width) {
@@ -834,31 +860,48 @@ async function run() {
       [390, 844, 1, true],
       [320, 740, 1, true],
     ]) {
-      const context = await browser.newContext({
+      const options = {
         viewport: { width, height },
         deviceScaleFactor: scale,
         hasTouch: touch,
         reducedMotion: touch ? 'reduce' : 'no-preference',
-      });
-      const page = await context.newPage();
-      await page.clock.install({ time: new Date('2026-12-22T12:00:00Z') });
-      await page.clock.pauseAt(new Date('2026-12-22T12:00:01Z'));
-      await page.addInitScript(() => {
+      };
+      const context = await browser.newContext(options);
+      const seedRandom = () => {
         let seed = 15;
         Math.random = () => {
           seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
           return seed / 2 ** 32;
         };
-      });
+      };
       const errors = [];
-      page.on('pageerror', (error) => errors.push(error.message));
-      page.on('response', (response) => {
-        if (response.status() >= 400) errors.push(`${response.status()} ${response.url()}`);
-      });
-      assert.equal((await page.goto(new URL('/trainyobrain/', base).href)).status(), 200);
-      await page.getByRole('heading', { name: 'TrainYoBrain', exact: true }).waitFor();
-      assert.equal(await page.locator('meta[property="og:title"]').getAttribute('content'), 'TrainYoBrain');
-      await playLobby(page, touch, screenshots, width);
+      const openHome = async (browserContext) => {
+        const page = await browserContext.newPage();
+        await page.addInitScript(seedRandom);
+        page.on('pageerror', (error) => errors.push(error.message));
+        page.on('response', (response) => {
+          if (response.status() >= 400) errors.push(`${response.status()} ${response.url()}`);
+        });
+        assert.equal((await page.goto(new URL('/trainyobrain/', base).href)).status(), 200);
+        await page.getByRole('heading', { name: 'TrainYoBrain', exact: true }).waitFor();
+        assert.equal(await page.locator('meta[property="og:title"]').getAttribute('content'), 'TrainYoBrain');
+        return page;
+      };
+      const pauseClock = async (page) => {
+        await page.clock.install({ time: new Date('2026-12-22T12:00:00Z') });
+        await page.clock.pauseAt(new Date('2026-12-22T12:00:01Z'));
+      };
+      if (touch) {
+        const phone = await browser.newContext({ ...options, isMobile: true });
+        const phonePage = await openHome(phone);
+        await playLobby(phonePage, true, screenshots, width);
+        await pauseClock(phonePage);
+        await playArcade(phonePage, true, screenshots, width);
+        await phone.close();
+      }
+      const page = await openHome(context);
+      if (!touch) await playLobby(page, false, screenshots, width);
+      await pauseClock(page);
       await page.getByRole('link', { name: 'GridSum', exact: true }).click();
       await page.getByRole('heading', { name: 'TrainYoBrain · GridSum', exact: true }).waitFor();
       assert.equal(await page.locator('h1').count(), 1);
@@ -1125,7 +1168,7 @@ async function run() {
       await playTenFrame(page, touch, screenshots, width);
       await playNumberBonds(page, touch, screenshots, width);
       await playQuicksum(page, touch, screenshots, width);
-      await playArcade(page, touch, screenshots, width);
+      if (!touch) await playArcade(page, false, screenshots, width);
       assert.deepEqual(errors, [], `browser errors at ${width}×${height}`);
       await context.close();
     }

@@ -37,7 +37,7 @@ export function TrainingHome({ GridSum, startInArcade }: {
   const summary = useRef<HTMLHeadingElement>(null);
   const gamePicker = useRef<HTMLFieldSetElement>(null);
   const replaying = useRef(false);
-  const swipeStart = useRef<{ id: number; x: number; y: number } | null>(null);
+  const carousel = useRef<HTMLDivElement>(null);
   const finished = progress !== null && progress.completed === rounds;
 
   useEffect(() => {
@@ -49,10 +49,12 @@ export function TrainingHome({ GridSum, startInArcade }: {
   useLayoutEffect(() => {
     if (showSummary) summary.current?.focus();
     else if (!playing && replaying.current) {
+      const screen = carousel.current;
+      if (screen) screen.scrollLeft = gameIds.indexOf(game) * screen.clientWidth;
       gamePicker.current?.querySelector<HTMLInputElement>('input:checked')?.focus();
       replaying.current = false;
     }
-  }, [showSummary, playing]);
+  }, [showSummary, playing, game]);
 
   function onComplete(milliseconds: number) {
     setProgress((current) => current && current.completed < rounds
@@ -61,6 +63,8 @@ export function TrainingHome({ GridSum, startInArcade }: {
   }
 
   function chooseGame(id: GameId) {
+    const screen = carousel.current;
+    if (screen) screen.scrollLeft = gameIds.indexOf(id) * screen.clientWidth;
     setGame(id);
     setError('');
   }
@@ -120,19 +124,19 @@ export function TrainingHome({ GridSum, startInArcade }: {
         <fieldset className="game-picker" ref={gamePicker}>
           <legend>Choose a game</legend>
           <div className="game-cabinet" data-cabinet={game}>
-            <div className="cabinet-screen" aria-hidden="true" onPointerDown={(event) => {
-              swipeStart.current = event.pointerType === 'touch' && event.isPrimary
-                ? { id: event.pointerId, x: event.clientX, y: event.clientY }
-                : null;
-            }} onPointerCancel={() => { swipeStart.current = null; }} onPointerUp={(event) => {
-              const from = swipeStart.current;
-              swipeStart.current = null;
-              if (!from || from.id !== event.pointerId) return;
-              const x = event.clientX - from.x;
-              const y = event.clientY - from.y;
-              if (Math.abs(x) >= 48 && Math.abs(x) > Math.abs(y) * 1.5) stepGame(x < 0 ? 1 : -1);
+            <div className="cabinet-screen" ref={carousel} tabIndex={-1} aria-hidden="true" onScroll={(event) => {
+              const { scrollLeft, clientWidth } = event.currentTarget;
+              const next = gameIds[Math.round(scrollLeft / clientWidth)];
+              if (next && next !== game) {
+                setGame(next);
+                setError('');
+              }
             }}>
-              {games[game].tiles.map((tile, index) => <span key={index}>{tile}</span>)}
+              {gameIds.map((id) => (
+                <div className="cabinet-slide" data-game={id} key={id}>
+                  {games[id].tiles.map((tile, index) => <span key={index}>{tile}</span>)}
+                </div>
+              ))}
             </div>
             <div className="cabinet-controls">
               <button type="button" onClick={() => stepGame(-1)} aria-label="Previous game">‹</button>
