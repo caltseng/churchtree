@@ -205,7 +205,7 @@ async function play(page, screenshots) {
 }
 
 async function playTenFrame(page, touch, screenshots, width) {
-  const games = page.getByRole('navigation', { name: 'TrainYoBrain games' });
+  const games = page.getByRole('navigation', { name: 'Direct game links' });
   const tenFrame = games.getByRole('link', { name: 'Ten Frame' });
   if (touch) await tenFrame.tap();
   else await tenFrame.click();
@@ -577,7 +577,7 @@ async function playQuicksum(page, touch, screenshots, width) {
   assert(options.includes(total));
   await assertFits(page);
   const navLinksFit = await page
-    .getByRole('navigation', { name: 'TrainYoBrain games' })
+    .getByRole('navigation', { name: 'Direct game links' })
     .getByRole('link')
     .evaluateAll((links) =>
       links.every((link) => {
@@ -639,6 +639,41 @@ async function playQuicksum(page, touch, screenshots, width) {
   await assertFits(page);
 }
 
+async function assertBrandIcons(page) {
+  const asset = async (rel, mimeType) => {
+    const url = new URL(await page.locator(`link[rel="${rel}"]`).getAttribute('href'), page.url());
+    assert.equal(url.origin, new URL(page.url()).origin);
+    assert(url.pathname.startsWith('/trainyobrain/brand/'), `${rel} must be scoped to TrainYoBrain`);
+    const response = await page.request.get(url.href);
+    assert(response.ok(), `${rel}: ${response.status()}`);
+    assert(response.headers()['content-type']?.startsWith(mimeType), `${rel} must serve ${mimeType}`);
+    return { url, response };
+  };
+  await asset('icon', 'image/svg+xml');
+  const { url: touchIcon } = await asset('apple-touch-icon', 'image/png');
+  const { url: manifestUrl, response } = await asset('manifest', 'application/json');
+  const manifest = await response.json();
+  assert.equal(new URL(manifest.start_url, manifestUrl).href, page.url());
+  assert(manifest.icons.some((icon) => new URL(icon.src, manifestUrl).pathname === touchIcon.pathname));
+  assert(
+    await page.evaluate(async (url) => {
+      const icon = new Image();
+      icon.src = url;
+      await icon.decode();
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = 192;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(icon, 0, 0);
+      return (
+        icon.naturalWidth === 192 &&
+        icon.naturalHeight === 192 &&
+        ctx.getImageData(0, 0, 192, 192).data.every((value, index) => index % 4 !== 3 || value === 255)
+      );
+    }, touchIcon.href),
+    'home-screen artwork must be opaque at 192 x 192',
+  );
+}
+
 async function playLobby(page, touch, screenshots, width) {
   const link = page.getByRole('link', { name: 'Home', exact: true });
   const activate = (control) => (touch ? control.tap() : control.press('Enter'));
@@ -649,6 +684,16 @@ async function playLobby(page, touch, screenshots, width) {
   const hero = page.locator('.game-hero');
   const tapGame = (name) => pick(name).locator('..').tap();
   await lobby.waitFor();
+  const brand = page.locator('.training-brand');
+  assert.equal(await page.getByRole('heading', { level: 1, name: 'TrainYoBrain', exact: true }).count(), 1);
+  assert.equal(await brand.getByRole('img').count(), 0, 'artwork must not repeat the title for screen readers');
+  for (const selector of ['.training-brand-mark', '.training-brand-wordmark']) {
+    const image = brand.locator(selector);
+    await image.evaluate((img) => img.decode());
+    const box = await image.boundingBox();
+    assert(box && box.width > 0 && box.x >= 0 && box.x + box.width <= width);
+  }
+  if (width === 1440) await assertBrandIcons(page);
   await activate(menu);
   assert.equal(await link.getAttribute('aria-current'), 'page');
   await activate(menu);
@@ -671,9 +716,12 @@ async function playLobby(page, touch, screenshots, width) {
   );
   assert.equal(await shelf.locator('.shelf-selected:visible').count(), 1);
   assert(await pick('GridSum').locator('..').locator('.shelf-selected').isVisible());
-  await page.screenshot({ path: path.join(screenshots, `training-lobby-${width}.png`), fullPage: true });
-
   const viewport = page.viewportSize();
+  if (touch) {
+    const play = await page.getByRole('button', { name: "Let's play", exact: true }).boundingBox();
+    assert(play && play.y + play.height <= viewport.height, 'the Play button must fit in the initial phone viewport');
+  }
+  await page.screenshot({ path: path.join(screenshots, `training-lobby-${width}.png`), fullPage: true });
   if (touch) {
     await tapGame('Number Bonds');
     await hero.getByRole('heading', { name: 'Number Bonds' }).waitFor();
