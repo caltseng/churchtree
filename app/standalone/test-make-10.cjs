@@ -89,7 +89,7 @@ async function checkHeaderAndQuicksum(browser, base) {
     );
     await page.getByText('Game settings', { exact: true }).click();
     await page.getByLabel('Numbers to add').selectOption('8');
-    await page.getByLabel('Maximum number', { exact: true }).fill('100');
+    await setPickerValue(page, 'Maximum number', 100);
     await page.getByRole('button', { name: 'Apply settings', exact: true }).click();
     assert.equal(await prompt.textContent(), Array(8).fill('100').join(' + '));
     metrics = await prompt.evaluate((el) => {
