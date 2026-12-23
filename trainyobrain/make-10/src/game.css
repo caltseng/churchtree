@@ -302,8 +302,11 @@
 .quicksum-problem { width: min(100%, 410px); min-height: 84px; margin: 0 auto 12px; }
 .quicksum-problem:not([data-size=default]) { min-height: 120px; }
 .quicksum-problem strong { font-size: 28px; line-height: 1.15; }
-.quicksum-problem[data-size=default] strong { font-size: clamp(40px, 10.77vw, 46px); }
+.quicksum-problem[data-size=default] strong { font-size: clamp(32px, calc(11.5vw - 3.125px), 40px); }
 .quicksum-problem[data-size=medium] strong { font-size: 32px; }
+@media (min-width: 721px) {
+  .quicksum-problem[data-size=default] strong { font-size: 44px; }
+}
 .dot-frame {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));

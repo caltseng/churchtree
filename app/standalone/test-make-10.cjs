@@ -79,8 +79,14 @@ async function checkHeaderAndQuicksum(browser, base) {
         line: parseFloat(style.lineHeight),
       };
     });
-    assert(metrics.font >= (width >= 1280 ? 44 : width === 390 ? 40 : 0));
-    assert(metrics.height <= metrics.line + 1, 'default problem must fit on one line');
+    assert(
+      metrics.font >= (width >= 1280 ? 44 : width === 390 ? 40 : 0),
+      `default problem font at ${width}px: ${JSON.stringify(metrics)}`,
+    );
+    assert(
+      metrics.height <= metrics.line + 1,
+      `default problem must fit on one line at ${width}px: ${JSON.stringify(metrics)}`,
+    );
     await page.getByText('Game settings', { exact: true }).click();
     await page.getByLabel('Numbers to add').selectOption('8');
     await page.getByLabel('Maximum number', { exact: true }).fill('100');
