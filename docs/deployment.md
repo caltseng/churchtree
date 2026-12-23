@@ -166,8 +166,56 @@ Edit or remove it there; do not add a conflicting DNS record for `wordmadefire`.
 `math.main-branch.com` is also managed under GoDaddy DNS > Forwarding > Subdomains.
 It permanently redirects (301) to `https://main-branch.com/trainyobrain/`.
 GoDaddy manages the subdomain records and HTTPS certificate. TrainYoBrain remains
-an optional Pages page at `/trainyobrain/`, unlinked from the home page.
+an optional Pages page at `/trainyobrain/`, unlinked from the home page; see
+[TrainYoBrain](#trainyobrain).
 Edit or remove the `math` forward in GoDaddy, not in Pages or the root DNS records.
+
+## TrainYoBrain
+
+[caltseng/trainyobrain](https://github.com/caltseng/trainyobrain) owns the games'
+source, game logic and play tests. Each passing push to its `main` publishes an
+immutable GitHub release, `build-<commit>`, with `trainyobrain-<commit>.tar.gz` and
+its SHA-256. This repository stays the only publisher of main-branch.com and serves
+that build at `/trainyobrain/`, so the address, saved records and settings
+(per-origin browser storage), `?game=` links and the `math` forward are unchanged.
+
+The site workflow's **Choose and verify the TrainYoBrain build** step runs
+[`app/trainyobrain/release.cjs`](../app/trainyobrain/release.cjs). It takes the newest
+release and requires it to be immutable, its checksum file to match GitHub's asset
+digest and the downloaded archive, and its page to have the expected shell. The site
+build wraps it in the Main Branch header and writes
+[`/trainyobrain/release.json`](https://main-branch.com/trainyobrain/release.json),
+which records the deployed commit, release and checksum.
+`npm run test:trainyobrain` then checks the page loads, each game starts from a link and
+from the lobby, and the header, icons and share metadata are correct under each site
+theme. Pass an origin to check the live site:
+`node app/trainyobrain/test-browser.cjs https://main-branch.com`.
+
+A missing, corrupt or unusable newest build never replaces the working page: the step
+falls back to the build recorded in the live `release.json`, and the site deploys with
+it. A newest build that fails verification, or fails the site checks (the workflow then
+rebuilds with the deployed build), is recorded there as `rejected`; a download that fails
+for network reasons is not, so the next run retries it. Only when neither build can be
+verified does the site workflow fail, leaving the previous Pages deployment live.
+
+New builds arrive automatically. Every five minutes the
+[TrainYoBrain workflow](../.github/workflows/trainyobrain.yml) compares the newest release
+with the live `release.json` and, if it differs and no site run is pending, dispatches the
+site workflow on `main` with the built-in `GITHUB_TOKEN`. No secret, cross-repository
+token or churchtree PR is involved. A merge in caltseng/trainyobrain normally goes live
+within about 30 minutes, depending on GitHub's schedule delays. Any churchtree deployment
+also picks up the newest build. A `rejected` build is not dispatched again, nor is one that
+three site runs since its release have not deployed; the next churchtree deployment
+retries it.
+
+**Roll back:** set the repository variable `TRAINYOBRAIN_COMMIT` to the full commit of an
+earlier `build-<commit>` release (`gh variable set TRAINYOBRAIN_COMMIT --body <commit>`)
+and run the site workflow on `main` (`gh workflow run site.yml --ref main`). While the
+variable is set, only that build is deployed, with no fallback, and automatic updates
+pause. Delete the variable (`gh variable delete TRAINYOBRAIN_COMMIT`) to resume. To fix
+forward instead, revert the change in caltseng/trainyobrain; its passing revert publishes
+a new release that arrives automatically. Never change storage keys or saved record
+formats in a rollback.
 
 ## Known issue: FortiGuard blocks
 
