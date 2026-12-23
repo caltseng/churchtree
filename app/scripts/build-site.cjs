@@ -283,6 +283,7 @@ function buildTrainYoBrain() {
     title: 'TrainYoBrain · Main Branch',
     description: 'Pick a number game and play at your own pace or take on an arcade run.',
     canonical: `https://${config.domain}/trainyobrain/`,
+    icon: 'trainyobrain/brand/trainyobrain-icon.svg',
   });
   const header = shell.header({
     pageName: 'TrainYoBrain',

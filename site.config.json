@@ -14,7 +14,8 @@
       "path": "trainyobrain/",
       "title": "TrainYoBrain",
       "description": "Pick a number game and play at your own pace or take on an arcade run.",
-      "shareImageAlt": "Number tiles showing 7 and 3 beside the GridSum TrainYoBrain title."
+      "shareImageAlt": "Number tiles showing 7 and 3 beside the GridSum TrainYoBrain title.",
+      "touchIcon": "trainyobrain/brand/apple-touch-icon.png"
     }
   ],
   "publicDirectories": [
