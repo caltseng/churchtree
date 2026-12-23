@@ -15,13 +15,14 @@ const celebrationKey = 'trainyobrain.arcade-celebration';
 let lastCelebration: ArcadeCelebrationVariant | null = null;
 
 export function nextArcadeCelebration(): ArcadeCelebrationVariant {
-  let previousWasLift = lastCelebration === 'lift';
   try {
-    if (lastCelebration === null) previousWasLift = sessionStorage.getItem(celebrationKey) === 'lift';
-    sessionStorage.setItem(celebrationKey, previousWasLift ? 'flip' : 'lift');
+    const previous = sessionStorage.getItem(celebrationKey) ?? lastCelebration;
+    const next = previous === 'lift' ? 'flip' : 'lift';
+    sessionStorage.setItem(celebrationKey, next);
+    lastCelebration = next;
   } catch (error) {
     console.warn('Could not retain the arcade celebration across navigation.', error);
+    lastCelebration = lastCelebration === 'lift' ? 'flip' : 'lift';
   }
-  lastCelebration = previousWasLift ? 'flip' : 'lift';
   return lastCelebration;
 }
