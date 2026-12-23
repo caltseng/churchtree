@@ -1,6 +1,4 @@
-/* TrainYoBrain design system. Every rule is scoped to the app: tokens live on <html class="tyb">,
-   which only this route renders, and nothing reads the site's --ct-* theme. The Main Branch
-   page header keeps the site theme. See README "Design system". */
+/* TrainYoBrain design system. Tokens and header overrides apply only to this app. */
 
 /* 1. Tokens */
 .tyb {
@@ -21,7 +19,7 @@
   --tyb-radius-pill: 999px;
   --tyb-gap: 8px;
   --tyb-width: min(950px, calc(100% - 32px));
-  --tyb-bevel: inset 0 -4px 0 #23093640, inset 0 2px 0 #ffffff55;
+  --tyb-bevel: inset 0 -2px 0 #23093640, inset 0 1px 0 #ffffff33;
   --tyb-motion: .12s ease-out;
   scrollbar-gutter: stable;
   min-height: 100%;
@@ -62,10 +60,32 @@
 #standalone-header .short-label { display: none; }
 #standalone-header .lobby-nav-toggle { float: right; min-height: 44px; padding-inline: 12px; border: 1px solid var(--tyb-border); border-radius: var(--tyb-radius-s); background: var(--tyb-surface); color: var(--tyb-ink); font: inherit; }
 
-/* The lobby folds game links into a Games button; it takes the Main Branch header's own button style. */
-.lobby-nav-toggle { display: none; }
-body:has(.training-home) .lobby-nav-toggle { display: inline-block; }
-body:has(.training-home):has(.lobby-nav-toggle[aria-expanded=false]) :is(.game-nav, .page-toolbar:has(.game-nav)) { display: none; }
+/* The game menu floats below the single header row on every screen. */
+.tyb .page-header {
+  --ct-text: var(--tyb-ink);
+  --ct-text-muted: var(--tyb-muted);
+  --ct-surface: var(--tyb-page);
+  --ct-border: var(--tyb-border);
+  --ct-border-control: var(--tyb-border);
+  --ct-hover: #49315f;
+  --ct-focus: var(--tyb-lime);
+  --ct-accent: var(--tyb-lime);
+  --ct-node-selected: #49315f;
+  --ct-shadow: #0009;
+}
+.tyb .page-header :is(.page-name, .main-branch-brand) { font-family: var(--tyb-display); font-weight: 850; }
+.tyb .page-header .page-bar button { border-radius: var(--tyb-radius-s); background: var(--tyb-surface); font-family: var(--tyb-display); font-weight: 700; }
+.tyb .page-header .page-toolbar:has(.game-nav) {
+  position: absolute; top: 100%; right: var(--page-gutter); z-index: 20;
+  display: block; min-height: 0; padding: 8px; border: 1px solid var(--tyb-border);
+  border-radius: var(--tyb-radius-m); background: var(--tyb-page); box-shadow: 0 12px 30px #0009;
+}
+.tyb .page-header .game-nav { display: grid; gap: 4px; }
+.tyb .page-header .game-nav .toolbar-link { min-height: 44px; padding-inline: 12px; font-family: var(--tyb-display); }
+.tyb .page-header .game-nav .toolbar-link[aria-current=page] { border-color: var(--tyb-lime); box-shadow: inset 3px 0 var(--tyb-lime); }
+.tyb:has(.lobby-nav-toggle[aria-expanded=false]) :is(.page-toolbar:has(.game-nav), #standalone-header .game-nav) { display: none; }
+#standalone-header { position: relative; }
+#standalone-header .game-nav { position: absolute; z-index: 20; right: 0; display: grid; padding: 8px; border: 1px solid var(--tyb-border); border-radius: var(--tyb-radius-m); background: var(--tyb-page); }
 
 /* 3. Shared primitives */
 .game :is(button, input, select) { color: inherit; font: inherit; }
@@ -83,6 +103,7 @@ body:has(.training-home):has(.lobby-nav-toggle[aria-expanded=false]) :is(.game-n
   font-weight: 700;
 }
 .game button:hover:not(:disabled) { border-color: var(--tyb-lime); }
+.game button:active:not(:disabled) { transform: translateY(1px); }
 .game button:disabled { cursor: default; opacity: .53; }
 .game button.primary {
   border-color: transparent;
@@ -90,6 +111,7 @@ body:has(.training-home):has(.lobby-nav-toggle[aria-expanded=false]) :is(.game-n
   color: var(--tyb-on-lime);
   font-family: var(--tyb-display);
   font-weight: 900;
+  box-shadow: var(--tyb-bevel);
 }
 .game button.primary:hover:not(:disabled) { background: var(--tyb-lime-hover); }
 
@@ -278,6 +300,13 @@ body:has(.training-home):has(.lobby-nav-toggle[aria-expanded=false]) :is(.game-n
 .number-bonds .pace { margin-bottom: 12px; }
 .bond-board { max-width: calc(var(--columns) * 130px); margin-inline: auto; }
 .quicksum-problem { width: min(100%, 410px); min-height: 84px; margin: 0 auto 12px; }
+.quicksum-problem:not([data-size=default]) { min-height: 120px; }
+.quicksum-problem strong { font-size: 28px; line-height: 1.15; }
+.quicksum-problem[data-size=default] strong { font-size: clamp(32px, calc(11.5vw - 3.125px), 40px); }
+.quicksum-problem[data-size=medium] strong { font-size: 32px; }
+@media (min-width: 721px) {
+  .quicksum-problem[data-size=default] strong { font-size: 44px; }
+}
 .dot-frame {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
