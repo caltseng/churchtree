@@ -34,7 +34,9 @@ async function checkHeaderAndQuicksum(browser, base) {
   ];
   for (const width of [320, 390, 1280]) {
     const page = await browser.newPage({ viewport: { width, height: 900 }, hasTouch: width < 500 });
-    await page.addInitScript(() => { Math.random = () => 0.99999; });
+    await page.addInitScript(() => {
+      Math.random = () => 0.99999;
+    });
     const home = new URL('/trainyobrain/', base).href;
     await page.goto(home);
     await page.locator('.training-home').waitFor();
@@ -71,7 +73,11 @@ async function checkHeaderAndQuicksum(browser, base) {
     await prompt.waitFor();
     let metrics = await prompt.evaluate((el) => {
       const style = getComputedStyle(el);
-      return { font: parseFloat(style.fontSize), height: el.getBoundingClientRect().height, line: parseFloat(style.lineHeight) };
+      return {
+        font: parseFloat(style.fontSize),
+        height: el.getBoundingClientRect().height,
+        line: parseFloat(style.lineHeight),
+      };
     });
     assert(metrics.font >= (width >= 1280 ? 44 : width === 390 ? 40 : 0));
     assert(metrics.height <= metrics.line + 1, 'default problem must fit on one line');
@@ -82,13 +88,19 @@ async function checkHeaderAndQuicksum(browser, base) {
     assert.equal(await prompt.textContent(), Array(8).fill('100').join(' + '));
     metrics = await prompt.evaluate((el) => {
       const style = getComputedStyle(el);
-      return { font: parseFloat(style.fontSize), height: el.getBoundingClientRect().height, line: parseFloat(style.lineHeight) };
+      return {
+        font: parseFloat(style.fontSize),
+        height: el.getBoundingClientRect().height,
+        line: parseFloat(style.lineHeight),
+      };
     });
     assert(metrics.font >= 28 && metrics.height > metrics.line, 'long problems wrap at readable size');
     await assertFits(page);
     const choices = page.locator('.quicksum-choices');
     const before = await choices.boundingBox();
-    await page.evaluate(() => { Math.random = () => 0; });
+    await page.evaluate(() => {
+      Math.random = () => 0;
+    });
     await choices.getByRole('button', { name: '800', exact: true }).click();
     await page.waitForTimeout(1000);
     assert.equal(await prompt.textContent(), Array(8).fill('1').join(' + '));
