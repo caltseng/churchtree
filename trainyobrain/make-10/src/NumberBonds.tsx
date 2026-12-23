@@ -173,7 +173,7 @@ export function NumberBonds({ arcade, initialSettings }: { arcade?: ArcadePlay<B
               </span>
             </>
           ) : round?.selected.length === 3 ? (
-            'Not quite. Tap a selected tile to change it, or pick three again.'
+            <span className="try-again">Not quite. Tap a selected tile to change it, or pick three again.</span>
           ) : round ? (
             `${round.selected.length} of 3 selected`
           ) : (

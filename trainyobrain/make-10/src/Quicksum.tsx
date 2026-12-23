@@ -90,7 +90,7 @@ export function Quicksum({ arcade, initialSettings }: { arcade?: ArcadePlay<Quic
               <span>{secondsLabel(elapsed)}</span>
             </>
           ) : incorrect ? (
-            'Not quite. Try another answer.'
+            <span className="try-again">Not quite. Try another answer.</span>
           ) : (
             ''
           )}

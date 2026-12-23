@@ -12,7 +12,7 @@ All styles live in `src/game.css` and apply only inside this app. The page's `<h
 
 - **Tokens:** `--tyb-page`, `--tyb-surface`, `--tyb-ink`, `--tyb-muted`, `--tyb-border`, `--tyb-lime` (with `--tyb-on-lime` text), `--tyb-alert`, the `--tyb-display` and `--tyb-body` fonts, `--tyb-radius-s/m/l/pill`, `--tyb-gap`, `--tyb-bevel` and `--tyb-motion`.
 - **One accent per game:** `data-game="grid|frame|bonds|quicksum"` on a game's play section, or on lobby art, sets `--tyb-accent`, `--tyb-accent-mid` and `--tyb-accent-deep`. Register a new game's accent there.
-- **Shared patterns:** `button` (secondary), `button.primary` (lime main action), fields, `.card` panels and `details` disclosures, `.equation` prompt panels with the accent glow, pill chips (`.speed`, `.arcade-progress`), and `.tile` number buttons. A selected tile uses lime with a dark ring instead of its bevel, so state never depends on color alone. Focus is a 3px lime outline.
+- **Shared patterns:** `button` (secondary), `button.primary` (lime main action), fields, `.card` panels and `details` disclosures, `.equation` prompt panels with the accent glow, pill chips (`.speed`, `.arcade-progress`), and `.tile` number buttons. A selected tile uses lime with a dark ring instead of its bevel, so state never depends on color alone. Tiles share one corner radius, and unchosen tiles dim once a problem is solved. Wrong-answer feedback (`.try-again`) and invalid fields use `--tyb-alert`. Focus is a 3px lime outline.
 - **Performance:** use no web fonts, raster art or runtime dependencies. Draw art with CSS or small inline SVG, animate only `transform` and `opacity`, and keep touch targets at least 44px. Reduced motion turns off all animation.
 
 ## Training Lobby
