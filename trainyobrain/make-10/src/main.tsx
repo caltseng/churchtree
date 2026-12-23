@@ -217,7 +217,7 @@ function App() {
                     ? `${selected.length} tiles selected`
                     : selected.length
                       ? selected.join(' + ')
-                      : `${game.target}s will be locked in`}
+                      : `Find ${game.target}s to lock in`}
                 </strong>
                 {feedback && <p>{feedback}</p>}
               </>

@@ -7,7 +7,7 @@ const { findCombination } = require('../../trainyobrain/make-10/src/board.ts');
 const { findGroup } = require('../../trainyobrain/make-10/src/game.ts');
 const { findBonds } = require('../../trainyobrain/make-10/src/number-bonds.ts');
 
-const lockInCopy = '10s will be locked in';
+const lockInCopy = 'Find 10s to lock in';
 
 async function assertFits(page) {
   assert(
@@ -935,7 +935,7 @@ async function run() {
           }
           await page.setViewportSize(viewport);
           await page.getByLabel('Difficulty').selectOption('advanced');
-          await page.getByText('20s will be locked in', { exact: true }).waitFor();
+          await page.getByText('Find 20s to lock in', { exact: true }).waitFor();
         }
         await assertFits(page);
       }
