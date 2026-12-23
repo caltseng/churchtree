@@ -1,10 +1,12 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Celebration } from './Celebration.tsx';
-import { addendCounts, defaultQuicksumSettings, generateQuicksum, largestMaximum } from './quicksum.ts';
+import { QuicksumSettings } from './GameSettings.tsx';
+import type { ArcadePlay } from './arcade.ts';
+import { defaultQuicksumSettings, generateQuicksum } from './quicksum.ts';
 import { secondsLabel, timeSince } from './timing.ts';
 
-export function Quicksum() {
-  const [settings, setSettings] = useState(defaultQuicksumSettings);
+export function Quicksum({ arcade }: { arcade?: ArcadePlay<typeof defaultQuicksumSettings> }) {
+  const [settings, setSettings] = useState(arcade?.settings ?? defaultQuicksumSettings);
   const [draft, setDraft] = useState(settings);
   const [problem, setProblem] = useState(() => generateQuicksum(settings));
   const [incorrect, setIncorrect] = useState(false);
@@ -12,7 +14,7 @@ export function Quicksum() {
   const started = useRef(0);
   const firstChoice = useRef<HTMLButtonElement>(null);
   const feedback = useRef<HTMLDivElement>(null);
-  const focusNext = useRef(false);
+  const focusNext = useRef(Boolean(arcade));
   const pressedProblem = useRef<typeof problem | null>(null);
   const solved = elapsed !== null;
 
@@ -35,10 +37,10 @@ export function Quicksum() {
   }
 
   useEffect(() => {
-    if (!solved) return;
+    if (!solved || arcade?.finished) return;
     const timer = window.setTimeout(() => start(settings), 900);
     return () => window.clearTimeout(timer);
-  }, [solved, settings]);
+  }, [solved, settings, arcade?.finished]);
 
   return (
     <>
@@ -68,8 +70,11 @@ export function Quicksum() {
               }}
               onClick={(event) => {
                 if (solved || (event.detail !== 0 && pressedProblem.current !== problem)) return;
-                if (choice === problem.total) setElapsed(timeSince(started.current));
-                else setIncorrect(true);
+                if (choice === problem.total) {
+                  const duration = timeSince(started.current);
+                  setElapsed(duration);
+                  arcade?.onComplete(duration);
+                } else setIncorrect(true);
               }}
             >
               {choice}
@@ -89,7 +94,7 @@ export function Quicksum() {
           )}
         </div>
       </section>
-      <aside className="side">
+      {!arcade && <aside className="side">
         <details className="card">
           <summary>Game settings</summary>
           <form
@@ -100,33 +105,11 @@ export function Quicksum() {
               setSettings(draft);
             }}
           >
-            <label>
-              Numbers to add
-              <select
-                value={draft.addends}
-                onChange={(event) => setDraft({ ...draft, addends: Number(event.target.value) })}
-              >
-                {addendCounts.map((count) => (
-                  <option key={count}>{count}</option>
-                ))}
-              </select>
-            </label>
-            <label>
-              Maximum number
-              <input
-                type="number"
-                min={1}
-                max={largestMaximum}
-                step={1}
-                required
-                value={Number.isNaN(draft.maximum) ? '' : draft.maximum}
-                onChange={(event) => setDraft({ ...draft, maximum: event.target.valueAsNumber })}
-              />
-            </label>
+            <QuicksumSettings value={draft} onChange={setDraft} />
             <button type="submit">Apply settings</button>
           </form>
         </details>
-      </aside>
+      </aside>}
     </>
   );
 }

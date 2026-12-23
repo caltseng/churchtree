@@ -629,6 +629,129 @@ async function playQuicksum(page, touch, screenshots, width) {
   await assertFits(page);
 }
 
+async function playArcade(page, touch, screenshots, width) {
+  const link = page.getByRole('link', { name: 'Arcade', exact: true });
+  await link.click();
+  await page.getByRole('heading', { name: 'Arcade setup' }).waitFor();
+  assert.equal(await link.getAttribute('aria-current'), 'page');
+  const game = page.getByLabel('Game', { exact: true });
+  const rounds = page.getByLabel('Rounds', { exact: true });
+  const start = page.getByRole('button', { name: 'Start arcade' });
+  const complete = page.getByRole('heading', { name: 'Arcade complete!' });
+  const progress = (count, goal) => page.getByText(`${count} of ${goal} rounds completed`, { exact: true });
+  const restart = () => page.getByRole('button', { name: 'Play again' }).click();
+  const advance = async () => {
+    await page.clock.runFor(950);
+  };
+  const activate = (button) => (touch ? button.tap() : button.press('Enter'));
+  const average = (time) => page.getByText(`Average time per question: ${time}`, { exact: true }).waitFor();
+
+  assert.equal(await rounds.inputValue(), '10');
+  await assertFits(page);
+  await page.screenshot({ path: path.join(screenshots, `arcade-setup-${width}.png`) });
+  await game.selectOption({ label: 'Quicksum' });
+  await page.getByLabel('Numbers to add').selectOption('2');
+  await page.getByLabel('Maximum number').fill('1');
+  await rounds.fill('1.5');
+  await start.click();
+  assert.equal(await rounds.evaluate((input) => input.validity.stepMismatch), true);
+  await rounds.fill('0');
+  await start.click();
+  assert.equal(await rounds.evaluate((input) => input.validity.rangeUnderflow), true);
+  await rounds.fill('10');
+  await page.clock.runFor(8000);
+  await activate(start);
+  const choices = page.getByRole('group', { name: 'Answer choices', exact: true });
+  const correct = choices.getByRole('button', { name: '2', exact: true });
+  for (let count = 1; count <= 10; count++) {
+    await progress(count - 1, 10).waitFor();
+    await choices.locator('button:enabled').first().waitFor();
+    assert.equal(await page.locator('#quicksum-numbers').innerText(), '1 + 1');
+    await page.clock.runFor(200);
+    await activate(correct);
+    await progress(count, 10).waitFor();
+    await advance();
+    if (count < 10) assert.equal(await complete.count(), 0);
+  }
+  await average('0.2s');
+  assert(await complete.evaluate((heading) => heading.matches(':focus')));
+  await restart();
+
+  assert(await game.evaluate((picker) => picker.matches(':focus')));
+  await rounds.fill('2');
+  await page.clock.runFor(6000);
+  await activate(start);
+  await page.clock.runFor(300);
+  const wrong = choices.getByRole('button').filter({ hasNotText: /^2$/ }).first();
+  await activate(wrong);
+  await progress(0, 2).waitFor();
+  await page.clock.runFor(300);
+  await activate(correct);
+  await progress(1, 2).waitFor();
+  await advance();
+  await choices.locator('button:enabled').first().waitFor();
+  await page.clock.runFor(1400);
+  await activate(correct);
+  await progress(2, 2).waitFor();
+  await advance();
+  await average('1.0s');
+  await page.clock.runFor(5000);
+  await average('1.0s');
+  assert.equal(await choices.count(), 0);
+  await assertFits(page);
+  await page.screenshot({ path: path.join(screenshots, `arcade-summary-${width}.png`) });
+
+  if (width !== 1440) return;
+  const saved = await page.evaluate(() => JSON.stringify(localStorage));
+  await restart();
+  await rounds.fill('1');
+  await game.selectOption({ label: 'Ten Frame' });
+  await page.getByLabel('Frame size').selectOption('5');
+  await page.getByLabel('Question').selectOption('missing');
+  await activate(start);
+  await page.getByRole('heading', { name: 'How many more make 5?' }).waitFor();
+  const dots = await page.locator('.frame-dot').count();
+  await page.clock.runFor(500);
+  await activate(
+    page.getByRole('group', { name: 'Number choices' }).getByRole('button', { name: String(5 - dots), exact: true }),
+  );
+  await progress(1, 1).waitFor();
+  await advance();
+  await average('0.5s');
+
+  await restart();
+  await game.selectOption({ label: 'Number Bonds' });
+  await page.getByLabel('Tiles to show').selectOption('5');
+  await page.getByLabel('Maximum number').fill('3');
+  await activate(start);
+  await page.getByRole('alert').filter({ hasText: 'maximum of at least 7' }).waitFor();
+  await page.getByLabel('Tiles to show').selectOption('3');
+  await activate(start);
+  const tiles = page.getByRole('group', { name: 'Number bond tiles' }).getByRole('button');
+  assert.deepEqual((await tiles.allTextContents()).map(Number).sort(), [1, 2, 3]);
+  await page.clock.runFor(700);
+  for (const tile of await tiles.all()) await activate(tile);
+  await progress(1, 1).waitFor();
+  await advance();
+  await average('0.7s');
+
+  await restart();
+  await game.selectOption({ label: 'GridSum' });
+  await page.getByLabel('Difficulty').selectOption('hard');
+  await page.getByLabel('Play style').selectOption('timed');
+  await activate(start);
+  const grid = await page.getByRole('group', { name: 'Number board' }).getByRole('button').allTextContents();
+  assert.equal(grid.length, 36);
+  const total = page.getByLabel('Your total');
+  await page.clock.runFor(1200);
+  await total.fill(String(grid.map(Number).reduce((sum, tile) => sum + tile, 0)));
+  await total.press('Enter');
+  await progress(1, 1).waitFor();
+  await advance();
+  await average('1.2s');
+  assert.equal(await page.evaluate(() => JSON.stringify(localStorage)), saved);
+}
+
 async function run() {
   const site = process.argv[2] ? null : createServer(path.resolve(__dirname, '../../dist'));
   let browser;
@@ -902,6 +1025,7 @@ async function run() {
       await playTenFrame(page, touch, screenshots, width);
       await playNumberBonds(page, touch, screenshots, width);
       await playQuicksum(page, touch, screenshots, width);
+      await playArcade(page, touch, screenshots, width);
       assert.deepEqual(errors, [], `browser errors at ${width}×${height}`);
       await context.close();
     }
