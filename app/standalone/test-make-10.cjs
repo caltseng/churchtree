@@ -9,6 +9,15 @@ const { findBonds } = require('../../trainyobrain/make-10/src/number-bonds.ts');
 
 const lockInCopy = 'Find 10s to lock in';
 
+// Every game shows wrong answers in the shared alert color.
+async function assertTryAgain(status) {
+  assert.equal(
+    await status.locator('.try-again').evaluate((element) => getComputedStyle(element).color),
+    'rgb(255, 207, 222)',
+    'wrong-answer feedback uses the shared alert color',
+  );
+}
+
 async function assertFits(page) {
   assert(
     await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
@@ -287,6 +296,7 @@ async function playTenFrame(page, touch, screenshots, width) {
       if (touch) await choice(wrong).tap();
       else await page.keyboard.press(key(wrong));
       assert.match(await status.textContent(), /Not quite/);
+      await assertTryAgain(status);
       assert.deepEqual(await playPosition(page, '.frame-choices'), position, 'wrong answer moved the choices');
       assert.equal(await count(), initial, 'wrong answers keep the same frame');
       if (touch) await choice(correct).tap();
@@ -501,10 +511,16 @@ async function playNumberBonds(page, touch, screenshots, width) {
   const wrong = [0, 1, 2, 3, 4].filter((i) => i !== solution[0]).slice(0, 3);
   for (const index of wrong) await pick(index);
   assert.match(await status.textContent(), /Not quite/);
+  await assertTryAgain(status);
   assert.equal(await board.locator('button:disabled').count(), 0);
   for (const index of wrong) await pick(index);
   for (const index of solution) await pick(index);
   assert.match(await status.textContent(), /You found it/);
+  assert.equal(
+    await board.locator('button:not([aria-pressed=true])').first().evaluate((element) => getComputedStyle(element).opacity),
+    '0.53',
+    'unchosen tiles dim after a solve, like the other games',
+  );
   assert.equal(await record().textContent(), '0.2s', 'retried solves do not replace first-try records');
 
   await page.getByText('Game settings', { exact: true }).click();
@@ -592,6 +608,7 @@ async function playQuicksum(page, touch, screenshots, width) {
   if (touch) await wrong.tap();
   else await wrong.press('Space');
   assert.match(await status.textContent(), /Not quite/);
+  await assertTryAgain(status);
   assert.deepEqual(await addends(), numbers, 'a wrong answer must not advance the problem');
   const correct = group.getByRole('button', { name: String(total), exact: true });
   await page.clock.runFor(300);
@@ -918,6 +935,7 @@ async function playArcade(page, touch, screenshots, width) {
   await start.click();
   assert.equal(await rounds.evaluate((input) => input.validity.stepMismatch), true);
   await page.getByRole('alert').filter({ hasText: 'Enter a positive whole number of rounds.' }).waitFor();
+  assert.equal(await rounds.getAttribute('aria-invalid'), 'true', 'the rounds field is marked invalid with its error');
   await rounds.fill('0');
   await start.click();
   assert.equal(await rounds.evaluate((input) => input.validity.rangeUnderflow), true);

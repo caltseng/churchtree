@@ -19,6 +19,7 @@ const games = {
 };
 type GameId = keyof typeof games;
 const gameIds: GameId[] = ['grid', 'frame', 'bonds', 'quicksum'];
+const roundsError = 'Enter a positive whole number of rounds.';
 
 function GameArt({ game }: { game: GameId }) {
   return (
@@ -149,7 +150,7 @@ export function TrainingHome({ GridSum, startInArcade }: {
       <form className="lobby-form" noValidate onChange={() => setError('')} onSubmit={(event) => {
         event.preventDefault();
         const problem = mode === 'arcade' && !validArcadeRounds(rounds)
-          ? 'Enter a positive whole number of rounds.'
+          ? roundsError
           : settingsError();
         if (problem) {
           setError(problem);
@@ -200,12 +201,13 @@ export function TrainingHome({ GridSum, startInArcade }: {
             <label><input type="radio" name="mode" checked={mode === 'regular'} onChange={() => setMode('regular')} /><span>Regular</span></label>
             <label><input type="radio" name="mode" checked={mode === 'arcade'} onChange={() => setMode('arcade')} /><span>Arcade</span></label>
           </fieldset>
-          {mode === 'arcade' && <label className="lobby-rounds">
+          {mode === 'arcade' && <label className="lobby-rounds card">
             Rounds
             <input type="number" min={1} step={1} required value={Number.isNaN(rounds) ? '' : rounds}
+              aria-invalid={error === roundsError || undefined}
               onChange={(event) => setRounds(event.target.valueAsNumber)} />
           </label>}
-          <details className="lobby-settings">
+          <details className="lobby-settings card">
             <summary><span aria-hidden="true">&#9881;</span> Settings</summary>
             <fieldset className="settings">
               <legend>{games[game].name} settings</legend>
@@ -216,7 +218,7 @@ export function TrainingHome({ GridSum, startInArcade }: {
             </fieldset>
           </details>
           {error && <p className="lobby-error" role="alert" ref={alert} tabIndex={-1}>{error}</p>}
-          <button type="submit" className="lobby-play">Let's play</button>
+          <button type="submit" className="primary lobby-play">Let's play</button>
         </div>
       </form>
     </section>
