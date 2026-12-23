@@ -19,6 +19,7 @@ export function Quicksum({ arcade, initialSettings }: { arcade?: ArcadePlay<Quic
   const focusNext = useRef(Boolean(arcade || initialSettings));
   const pressedProblem = useRef<typeof problem | null>(null);
   const solved = elapsed !== null;
+  const validMaximum = Number.isInteger(draft.maximum) && draft.maximum >= 1 && draft.maximum <= 100;
 
   useLayoutEffect(() => {
     pressedProblem.current = null;
@@ -104,12 +105,13 @@ export function Quicksum({ arcade, initialSettings }: { arcade?: ArcadePlay<Quic
             className="settings"
             onSubmit={(event) => {
               event.preventDefault();
+              if (!validMaximum) return;
               start(draft);
               setSettings(draft);
             }}
           >
             <QuicksumSettings value={draft} onChange={setDraft} />
-            <button type="submit">Apply settings</button>
+            <button type="submit" disabled={!validMaximum}>Apply settings</button>
           </form>
         </details>
       </aside>}

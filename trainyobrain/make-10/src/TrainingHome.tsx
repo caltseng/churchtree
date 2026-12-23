@@ -3,6 +3,7 @@ import { ArcadeCelebration } from './ArcadeCelebration.tsx';
 import { BondSettings, FrameSettings, GridSettings, QuicksumSettings } from './GameSettings.tsx';
 import { NumberBonds } from './NumberBonds.tsx';
 import { Quicksum } from './Quicksum.tsx';
+import { NumberPicker } from './NumberPicker.tsx';
 import { TenFrame } from './TenFrame.tsx';
 import { defaultArcadeRounds, nextArcadeCelebration, validArcadeRounds, type ArcadeCelebrationVariant, type ArcadePlay } from './arcade.ts';
 import { bondSettingsError, readBondProfile, saveBondProfile } from './number-bonds.ts';
@@ -19,7 +20,7 @@ const games = {
 };
 type GameId = keyof typeof games;
 const gameIds: GameId[] = ['grid', 'frame', 'bonds', 'quicksum'];
-const roundsError = 'Enter a positive whole number of rounds.';
+const roundsError = 'Enter a whole number of rounds from 1 to 99.';
 
 function GameArt({ game }: { game: GameId }) {
   return (
@@ -207,12 +208,10 @@ export function TrainingHome({ GridSum, startInArcade, onActiveGame }: {
             <label><input type="radio" name="mode" checked={mode === 'regular'} onChange={() => setMode('regular')} /><span>Regular</span></label>
             <label><input type="radio" name="mode" checked={mode === 'arcade'} onChange={() => setMode('arcade')} /><span>Arcade</span></label>
           </fieldset>
-          {mode === 'arcade' && <label className="lobby-rounds card">
-            Rounds
-            <input type="number" min={1} step={1} required value={Number.isNaN(rounds) ? '' : rounds}
-              aria-invalid={error === roundsError || undefined}
-              onChange={(event) => setRounds(event.target.valueAsNumber)} />
-          </label>}
+          {mode === 'arcade' && <div className="lobby-rounds card">
+            <span>Rounds</span>
+            <NumberPicker label="Rounds" min={1} max={99} value={rounds} onChange={setRounds} />
+          </div>}
           <details className="lobby-settings card">
             <summary><span aria-hidden="true">&#9881;</span> Settings</summary>
             <fieldset className="settings">

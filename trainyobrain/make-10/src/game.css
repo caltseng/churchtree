@@ -216,16 +216,49 @@
 .speed { color: var(--tyb-ink); }
 .speed[data-challenge=true] { border-color: transparent; background: var(--tyb-lime); color: var(--tyb-on-lime); }
 .speed time { font-weight: 850; font-variant-numeric: tabular-nums; }
-.grid-sum-controls { display: grid; grid-template-columns: minmax(0, 1fr) 12rem; gap: 8px; }
+.grid-sum-controls { display: grid; grid-template-columns: minmax(0, 1fr) 16rem; gap: 8px; }
 .equation { min-height: 110px; padding: 9px 12px; display: grid; align-content: center; }
 .equation strong { font: 900 clamp(1.13rem, 3vw, 1.65rem)/1.15 var(--tyb-display); }
 .equation p { margin: 4px 0 0; color: var(--tyb-muted); font-weight: 620; font-size: .88rem; }
 .answer { display: grid; align-content: center; gap: 4px; padding: 6px 8px; text-align: center; }
 .answer-status { min-height: 2lh; font-size: .8rem; color: var(--tyb-alert); }
-.answer label { font-weight: 740; }
+.answer > span { font-weight: 740; }
 .answer-row { display: flex; justify-content: center; gap: 8px; }
-.game .answer input { width: 7ch; text-align: center; font-size: 1.25rem; }
-.answer button { padding-inline: 16px; }
+.answer button { padding-inline: 10px; }
+
+.number-picker { display: inline-flex; align-items: center; min-width: 0; }
+.number-picker-wheels { display: flex; gap: 4px; }
+.number-wheel {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: 1fr 1fr 1fr;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+  border: 1px solid var(--tyb-border);
+  border-radius: var(--tyb-radius-s);
+  background: var(--tyb-page);
+  color: var(--tyb-ink);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+.number-wheel-current { color: var(--tyb-lime); font-weight: 850; }
+.number-wheel-neighbor { color: var(--tyb-muted); font-size: .72em; }
+.number-wheel[aria-invalid=true] { border: 2px solid var(--tyb-alert); }
+.number-wheel[aria-disabled=true] { cursor: default; opacity: .53; }
+.number-picker-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
 
 .board-wrap { position: relative; margin: 12px auto; }
 .board {
@@ -233,17 +266,36 @@
   grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
   gap: clamp(6px, 1.4vw, 11px);
 }
-.grid-sum-board { grid-template-columns: repeat(var(--columns), minmax(0, 1fr)) clamp(28px, 10%, 60px); }
+.grid-sum-board { position: relative; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)) clamp(44px, 10%, 60px); }
 .grid-sum-board .tile { scroll-margin-block: 5px; }
-.game input.sum-note {
+.sum-note-picker { position: relative; display: grid; align-items: center; min-width: 44px; }
+.game button.sum-note {
   width: 100%;
-  min-width: 0;
   padding: 0;
-  align-self: center;
   border-style: dashed;
+  background: transparent;
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
+.sum-note-popover {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 6px);
+  left: 0;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: min(240px, calc(100vw - 32px));
+  padding: 10px;
+  border: 1px solid var(--tyb-border);
+  border-radius: var(--tyb-radius-m);
+  background: var(--tyb-surface);
+  box-shadow: 0 8px 24px #0008;
+}
+.sum-note-actions { display: flex; justify-content: center; gap: 6px; width: 100%; }
+.sum-note-actions button { min-width: 44px; padding-inline: 8px; }
+.maximum-setting { display: grid; gap: 3px; font-size: .88rem; font-weight: 620; }
 .game .tile {
   width: 100%;
   min-height: 44px;
@@ -288,7 +340,7 @@
 .game dd { margin: 0; font-weight: 800; }
 .settings { display: grid; gap: 8px; padding-bottom: 12px; }
 .settings label { display: grid; gap: 3px; font-weight: 620; font-size: .88rem; }
-.settings :is(select, input[type=number]) { width: 100%; padding: 0 8px; }
+.settings select { width: 100%; padding: 0 8px; }
 .settings .check { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; }
 .records { display: grid; gap: 6px; margin: 0 0 12px; font-size: .86rem; }
 .records div { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
@@ -522,7 +574,7 @@
 .mode-picker span { display: grid; place-items: center; min-height: 44px; border-radius: var(--tyb-radius-pill); font-weight: 750; }
 .mode-picker input:checked + span { background: var(--tyb-lime); color: var(--tyb-on-lime); }
 .lobby-rounds { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; font-weight: 750; }
-.lobby-rounds input { width: 6ch; padding-inline: 6px; }
+.lobby-rounds .number-picker { flex: none; }
 .lobby-settings summary span { color: var(--tyb-muted); font-size: 1.3rem; }
 .lobby-settings legend { color: var(--tyb-muted); margin-bottom: 5px; }
 .lobby-form button.lobby-play {
@@ -574,13 +626,21 @@
 
 @media (max-width: 375px) {
   .game:has(.grid-sum-board) {
-    /* Six 44px tiles, six 1px gaps, and one 28px scratch box. */
-    width: max(298px, calc(100% - 16px));
+    width: calc(100% - 16px);
     max-width: calc(100% - 4px);
   }
+  .sum-note-popover { left: 50%; transform: translateX(-50%); }
   .grid-sum-board {
-    grid-template-columns: repeat(var(--columns), minmax(0, 1fr)) 28px;
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
     column-gap: 1px;
+  }
+  .grid-sum-board .sum-note-picker[data-axis='row'] {
+    grid-row: calc(var(--columns) + 1) !important;
+    grid-column: auto !important;
+  }
+  .grid-sum-board .sum-note-picker[data-axis='column'] {
+    grid-row: calc(var(--columns) + 2) !important;
+    grid-column: auto !important;
   }
 }
 
