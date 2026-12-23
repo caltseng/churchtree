@@ -1123,6 +1123,29 @@ async function run() {
       await page.getByRole('heading', { name: 'TrainYoBrain · GridSum', exact: true }).waitFor();
       assert.equal(await page.locator('h1').count(), 1);
       assert.equal(await page.getByRole('link', { name: 'Main Branch home' }).count(), 1);
+      const themeColors = await page.evaluate(() => {
+        const root = document.documentElement;
+        const original = root.dataset.theme;
+        const probe = document.body.appendChild(document.createElement('i'));
+        probe.style.background = 'var(--ct-surface)';
+        const colors = ['parchment', 'slate', 'ink'].map((theme) => {
+          root.dataset.theme = theme;
+          return {
+            theme,
+            site: getComputedStyle(probe).backgroundColor,
+            header: getComputedStyle(document.querySelector('.page-header')).backgroundColor,
+            game: getComputedStyle(document.querySelector('.game')).color,
+          };
+        });
+        probe.remove();
+        if (original === undefined) delete root.dataset.theme;
+        else root.dataset.theme = original;
+        return colors;
+      });
+      for (const { theme, site, header, game } of themeColors) {
+        assert.equal(header, site, `the Main Branch header keeps the ${theme} site theme`);
+        assert.equal(game, 'rgb(255, 248, 255)', `TrainYoBrain keeps its own palette under the ${theme} theme`);
+      }
       assert.match(await page.title(), /^GridSum · TrainYoBrain/);
       assert.equal(await page.locator('meta[property="og:title"]').getAttribute('content'), 'GridSum · TrainYoBrain');
       await page.getByText(lockInCopy, { exact: true }).waitFor();
