@@ -25,6 +25,42 @@ async function assertFits(page) {
   );
 }
 
+async function checkStandaloneGamesToggle(browser, base) {
+  const source = fs.readFileSync(path.resolve(__dirname, '../../trainyobrain/make-10/index.html'), 'utf8');
+  const header = source.match(/<header id="standalone-header">[\s\S]*?<\/header>/)?.[0];
+  assert(header, 'standalone header missing from TrainYoBrain source');
+  const url = new URL('/trainyobrain/?game=number-bonds', base).href;
+  for (const width of [320, 390, 1440]) {
+    const hasTouch = width < 500;
+    const page = await browser.newPage({ viewport: { width, height: 900 }, hasTouch });
+    try {
+      // Restore the Vite shell's header while using the site's built game code and styles.
+      await page.route(url, async (route) => {
+        const response = await route.fetch();
+        const html = await response.text();
+        const body = html.replace(/<header class="page-header">[\s\S]*?<\/header>/, () => header);
+        assert.notEqual(body, html, 'site header missing from built TrainYoBrain page');
+        await route.fulfill({ response, body });
+      });
+      await page.goto(url);
+      const toggle = page.getByRole('button', { name: 'Games', exact: true });
+      const nav = page.getByRole('navigation', { name: 'Direct game links' });
+      await page.getByRole('heading', { name: /TrainYoBrain.*Number Bonds/, level: 1 }).waitFor();
+      const activate = () => hasTouch ? toggle.tap({ timeout: 5000 }) : toggle.click({ timeout: 5000 });
+      await activate();
+      await nav.waitFor();
+      const [buttonBox, navBox] = await Promise.all([toggle.boundingBox(), nav.boundingBox()]);
+      assert(navBox.y >= buttonBox.y + buttonBox.height, `menu overlaps Games at ${width}px`);
+      await activate();
+      await nav.waitFor({ state: 'hidden' });
+      assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+      await assertFits(page);
+    } finally {
+      await page.close();
+    }
+  }
+}
+
 async function checkHeaderAndQuicksum(browser, base) {
   const games = [
     ['GridSum', 'grid-sum'],
@@ -1304,6 +1340,7 @@ async function run() {
     });
     const screenshots = path.resolve(__dirname, '../../.tmp/browser-check');
     fs.mkdirSync(screenshots, { recursive: true });
+    await checkStandaloneGamesToggle(browser, base);
     await checkHeaderAndQuicksum(browser, base);
     if (headerOnly) return;
 
