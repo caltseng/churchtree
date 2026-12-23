@@ -4,10 +4,10 @@ import { NumberBonds } from './NumberBonds.tsx';
 import { Quicksum } from './Quicksum.tsx';
 import { TenFrame } from './TenFrame.tsx';
 import { defaultArcadeRounds, validArcadeRounds, type ArcadePlay } from './arcade.ts';
-import { bondSettingsError, readBondProfile } from './number-bonds.ts';
-import { readProfile, type Preferences } from './profile.ts';
+import { bondSettingsError, readBondProfile, saveBondProfile } from './number-bonds.ts';
+import { readProfile, saveProfile, type Preferences } from './profile.ts';
 import { defaultQuicksumSettings } from './quicksum.ts';
-import { readFrameProfile } from './ten-frame.ts';
+import { readFrameProfile, saveFrameProfile } from './ten-frame.ts';
 import { secondsLabel } from './timing.ts';
 
 const games = {
@@ -32,6 +32,7 @@ export function TrainingHome({ GridSum, startInArcade }: {
   const [bonds, setBonds] = useState(() => readBondProfile().settings);
   const [quicksum, setQuicksum] = useState(defaultQuicksumSettings);
   const [error, setError] = useState('');
+  const [saveWarning, setSaveWarning] = useState('');
   const [progress, setProgress] = useState<{ completed: number; total: number } | null>(null);
   const [showSummary, setShowSummary] = useState(false);
   const summary = useRef<HTMLHeadingElement>(null);
@@ -73,6 +74,15 @@ export function TrainingHome({ GridSum, startInArcade }: {
     chooseGame(gameIds[(gameIds.indexOf(game) + step + gameIds.length) % gameIds.length]);
   }
 
+  function saveRegularSettings() {
+    switch (game) {
+      case 'grid': return saveProfile(grid, readProfile().records);
+      case 'frame': return saveFrameProfile({ size: frame.size, mode: frame.mode, best: readFrameProfile().best });
+      case 'bonds': return saveBondProfile({ settings: bonds, best: readBondProfile().best });
+      case 'quicksum': return true;
+    }
+  }
+
   if (showSummary && progress) {
     return (
       <section className="card arcade-panel" aria-labelledby="arcade-summary">
@@ -93,6 +103,7 @@ export function TrainingHome({ GridSum, startInArcade }: {
     const play = progress ? { finished, onComplete } : undefined;
     return (
       <>
+        {saveWarning && <p role="status">{saveWarning}</p>}
         {progress && <p className="arcade-progress" role="status">{progress.completed} of {rounds} rounds completed</p>}
         {game === 'grid' && <GridSum initialSettings={grid} arcade={play && { ...play, settings: grid }} />}
         {game === 'frame' && <TenFrame initialSettings={frame} arcade={play && { ...play, settings: frame }} />}
@@ -119,6 +130,7 @@ export function TrainingHome({ GridSum, startInArcade }: {
           return;
         }
         if (mode === 'arcade') setProgress({ completed: 0, total: 0 });
+        else if (!saveRegularSettings()) setSaveWarning('This browser cannot save your progress.');
         setPlaying(true);
       }}>
         <fieldset className="game-picker" ref={gamePicker}>

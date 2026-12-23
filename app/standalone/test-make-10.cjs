@@ -579,10 +579,12 @@ async function playQuicksum(page, touch, screenshots, width) {
   const navLinksFit = await page
     .getByRole('navigation', { name: 'TrainYoBrain games' })
     .getByRole('link')
-    .evaluateAll((links) => links.every((link) => {
-      const { left, right, height } = link.getBoundingClientRect();
-      return left >= 0 && right <= document.documentElement.clientWidth && height > 0;
-    }));
+    .evaluateAll((links) =>
+      links.every((link) => {
+        const { left, right, height } = link.getBoundingClientRect();
+        return left >= 0 && right <= document.documentElement.clientWidth && height > 0;
+      }),
+    );
   assert(navLinksFit, 'game navigation must stay visible inside the viewport');
   await page.screenshot({ path: path.join(screenshots, `quicksum-${width}.png`) });
 
@@ -662,7 +664,7 @@ async function playLobby(page, touch, screenshots, width) {
       for (let step = 1; step <= 8; step++) {
         await protocol.send('Input.dispatchTouchEvent', {
           type: 'touchMove',
-          touchPoints: [{ x: x + dx * step / 8, y: y + dy * step / 8 }],
+          touchPoints: [{ x: x + (dx * step) / 8, y: y + (dy * step) / 8 }],
         });
       }
       await protocol.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
@@ -670,21 +672,29 @@ async function playLobby(page, touch, screenshots, width) {
     try {
       const y = Math.round(surface.y + surface.height / 2);
       await drag(surface.x + surface.width * 0.9, y, -surface.width * 0.8, 0);
-      await page.waitForFunction(() => {
-        const screen = document.querySelector('.cabinet-screen');
-        return Math.abs(screen.scrollLeft - screen.clientWidth) <= 1;
-      }, null, { polling: 50 });
+      await page.waitForFunction(
+        () => {
+          const screen = document.querySelector('.cabinet-screen');
+          return Math.abs(screen.scrollLeft - screen.clientWidth) <= 1;
+        },
+        null,
+        { polling: 50 },
+      );
       assert(await pick('Ten Frame').isChecked());
       const scrollY = await page.evaluate(() => window.scrollY);
       await page.evaluate(() => {
         document.documentElement.dataset.lobbyScrollEnded = 'false';
-        document.addEventListener('scrollend', () => {
-          document.documentElement.dataset.lobbyScrollEnded = 'true';
-        }, { once: true });
+        document.addEventListener(
+          'scrollend',
+          () => {
+            document.documentElement.dataset.lobbyScrollEnded = 'true';
+          },
+          { once: true },
+        );
       });
       await drag(surface.x + surface.width / 2, y, 0, -Math.min(160, y - 10));
       await page.locator('html[data-lobby-scroll-ended=true]').waitFor();
-      assert(await page.evaluate(() => window.scrollY) > scrollY, 'the carousel must allow vertical page scrolling');
+      assert((await page.evaluate(() => window.scrollY)) > scrollY, 'the carousel must allow vertical page scrolling');
     } finally {
       await protocol.detach();
     }
@@ -702,6 +712,10 @@ async function playLobby(page, touch, screenshots, width) {
   await activate(link);
   await lobby.waitFor();
   if (touch) await page.setViewportSize(viewport);
+  if (touch) await pick('Ten Frame').tap();
+  else await pick('Ten Frame').check();
+  assert.equal(await page.getByLabel('Frame size').inputValue(), '5', 'Regular frame size persists on returning home');
+  assert.equal(await page.getByLabel('Question').inputValue(), 'missing', 'Regular question style persists');
 }
 
 async function playArcade(page, touch, screenshots, width) {
@@ -891,16 +905,15 @@ async function run() {
         await page.clock.install({ time: new Date('2026-12-22T12:00:00Z') });
         await page.clock.pauseAt(new Date('2026-12-22T12:00:01Z'));
       };
+      const lobbyContext = await browser.newContext({ ...options, isMobile: touch });
+      const lobbyPage = await openHome(lobbyContext);
+      await playLobby(lobbyPage, touch, screenshots, width);
       if (touch) {
-        const phone = await browser.newContext({ ...options, isMobile: true });
-        const phonePage = await openHome(phone);
-        await playLobby(phonePage, true, screenshots, width);
-        await pauseClock(phonePage);
-        await playArcade(phonePage, true, screenshots, width);
-        await phone.close();
+        await pauseClock(lobbyPage);
+        await playArcade(lobbyPage, true, screenshots, width);
       }
+      await lobbyContext.close();
       const page = await openHome(context);
-      if (!touch) await playLobby(page, false, screenshots, width);
       await pauseClock(page);
       await page.getByRole('link', { name: 'GridSum', exact: true }).click();
       await page.getByRole('heading', { name: 'TrainYoBrain · GridSum', exact: true }).waitFor();
