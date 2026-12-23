@@ -576,11 +576,16 @@ async function playQuicksum(page, touch, screenshots, width) {
   assert.equal(new Set(options).size, 4);
   assert(options.includes(total));
   await assertFits(page);
-  const navRows = await page
+  const navLinksFit = await page
     .getByRole('navigation', { name: 'TrainYoBrain games' })
     .getByRole('link')
-    .evaluateAll((links) => [...new Set(links.map((link) => link.getBoundingClientRect().top))]);
-  assert.equal(navRows.length, 1, 'the game switcher should fit on one row');
+    .evaluateAll((links) =>
+      links.every((link) => {
+        const { left, right, height } = link.getBoundingClientRect();
+        return left >= 0 && right <= document.documentElement.clientWidth && height > 0;
+      }),
+    );
+  assert(navLinksFit, 'game navigation must stay visible inside the viewport');
   await page.screenshot({ path: path.join(screenshots, `quicksum-${width}.png`) });
 
   const wrong = group.getByRole('button', { name: String(options.find((option) => option !== total)), exact: true });
@@ -634,6 +639,232 @@ async function playQuicksum(page, touch, screenshots, width) {
   await assertFits(page);
 }
 
+async function playLobby(page, touch, screenshots, width) {
+  const link = page.getByRole('link', { name: 'Home', exact: true });
+  const activate = (control) => (touch ? control.tap() : control.press('Enter'));
+  const pick = (name) => page.getByRole('radio', { name, exact: true });
+  const lobby = page.getByRole('heading', { name: 'Training Lobby' });
+  await lobby.waitFor();
+  assert.equal(await link.getAttribute('aria-current'), 'page');
+  assert.equal(await page.getByRole('group', { name: 'Number board' }).count(), 0);
+  assert(await pick('Regular').isChecked());
+  assert.equal(await page.getByLabel('Rounds', { exact: true }).count(), 0);
+  await page.getByText('Find 10s to lock in', { exact: true }).waitFor();
+  await assertFits(page);
+  await page.screenshot({ path: path.join(screenshots, `training-lobby-${width}.png`), fullPage: true });
+
+  const viewport = page.viewportSize();
+  if (touch) {
+    await page.setViewportSize({ width, height: 600 });
+    const surface = await page.locator('.cabinet-screen').boundingBox();
+    assert(surface);
+    const protocol = await page.context().newCDPSession(page);
+    const drag = async (x, y, dx, dy) => {
+      await protocol.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+      for (let step = 1; step <= 8; step++) {
+        await protocol.send('Input.dispatchTouchEvent', {
+          type: 'touchMove',
+          touchPoints: [{ x: x + (dx * step) / 8, y: y + (dy * step) / 8 }],
+        });
+      }
+      await protocol.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    };
+    try {
+      const y = Math.round(surface.y + surface.height / 2);
+      await drag(surface.x + surface.width * 0.9, y, -surface.width * 0.8, 0);
+      await page.waitForFunction(
+        () => {
+          const screen = document.querySelector('.cabinet-screen');
+          return Math.abs(screen.scrollLeft - screen.clientWidth) <= 1;
+        },
+        null,
+        { polling: 50 },
+      );
+      assert(await pick('Ten Frame').isChecked());
+      const scrollY = await page.evaluate(() => window.scrollY);
+      await page.evaluate(() => {
+        document.documentElement.dataset.lobbyScrollEnded = 'false';
+        document.addEventListener(
+          'scrollend',
+          () => {
+            document.documentElement.dataset.lobbyScrollEnded = 'true';
+          },
+          { once: true },
+        );
+      });
+      await drag(surface.x + surface.width / 2, y, 0, -Math.min(160, y - 10));
+      await page.locator('html[data-lobby-scroll-ended=true]').waitFor();
+      assert((await page.evaluate(() => window.scrollY)) > scrollY, 'the carousel must allow vertical page scrolling');
+    } finally {
+      await protocol.detach();
+    }
+  } else {
+    await activate(page.getByRole('button', { name: 'Next game' }));
+  }
+  assert(await pick('Ten Frame').isChecked());
+  await page.getByLabel('Frame size').selectOption('5');
+  await page.getByLabel('Question').selectOption('missing');
+  const start = page.getByRole('button', { name: 'Start game' });
+  if (touch) await start.scrollIntoViewIfNeeded();
+  await activate(start);
+  await page.getByRole('heading', { name: 'How many more make 5?' }).waitFor();
+  assert.equal(await page.getByRole('status').filter({ hasText: 'rounds completed' }).count(), 0);
+  await activate(link);
+  await lobby.waitFor();
+  if (touch) await page.setViewportSize(viewport);
+  if (touch) await pick('Ten Frame').tap();
+  else await pick('Ten Frame').check();
+  assert.equal(await page.getByLabel('Frame size').inputValue(), '5', 'Regular frame size persists on returning home');
+  assert.equal(await page.getByLabel('Question').inputValue(), 'missing', 'Regular question style persists');
+  if (width === 1440) {
+    await page.evaluate(() => {
+      Storage.prototype.setItem = () => {
+        throw new DOMException('Storage is full', 'QuotaExceededError');
+      };
+    });
+    await activate(start);
+    await page.getByRole('status').filter({ hasText: 'This browser cannot save your progress.' }).waitFor();
+    const question = await page.getByRole('heading', { name: 'How many more make 5?' }).boundingBox();
+    const settings = await page.getByText('Game settings', { exact: true }).boundingBox();
+    assert(question && settings && question.x + question.width <= settings.x, 'the warning must not displace play');
+  }
+}
+
+async function playArcade(page, touch, screenshots, width) {
+  const link = page.getByRole('link', { name: 'Home', exact: true });
+  await link.click();
+  await page.getByRole('heading', { name: 'Training Lobby' }).waitFor();
+  const game = (name) => page.getByRole('radio', { name, exact: true });
+  const selectGame = (name) => (touch ? game(name).tap() : game(name).check());
+  const arcade = page.getByRole('radio', { name: 'Arcade', exact: true });
+  if (touch) await arcade.tap();
+  else await arcade.check();
+  const rounds = page.getByLabel('Rounds', { exact: true });
+  const start = page.getByRole('button', { name: 'Start arcade' });
+  const complete = page.getByRole('heading', { name: 'Arcade complete!' });
+  const progress = (count, goal) => page.getByText(`${count} of ${goal} rounds completed`, { exact: true });
+  const restart = () => page.getByRole('button', { name: 'Play again' }).click();
+  const advance = async () => {
+    await page.clock.runFor(950);
+  };
+  const activate = (button) => (touch ? button.tap() : button.press('Enter'));
+  const average = (time) => page.getByText(`Average time per question: ${time}`, { exact: true }).waitFor();
+
+  assert.equal(await rounds.inputValue(), '10');
+  await assertFits(page);
+  await selectGame('Quicksum');
+  await page.getByLabel('Numbers to add').selectOption('2');
+  await page.getByLabel('Maximum number').fill('1');
+  await page.screenshot({ path: path.join(screenshots, `arcade-setup-${width}.png`), fullPage: true });
+  await rounds.fill('1.5');
+  await start.click();
+  assert.equal(await rounds.evaluate((input) => input.validity.stepMismatch), true);
+  await rounds.fill('0');
+  await start.click();
+  assert.equal(await rounds.evaluate((input) => input.validity.rangeUnderflow), true);
+  await rounds.fill('10');
+  await page.clock.runFor(8000);
+  await activate(start);
+  const choices = page.getByRole('group', { name: 'Answer choices', exact: true });
+  const correct = choices.getByRole('button', { name: '2', exact: true });
+  for (let count = 1; count <= 10; count++) {
+    await progress(count - 1, 10).waitFor();
+    await choices.locator('button:enabled').first().waitFor();
+    assert.equal(await page.locator('#quicksum-numbers').innerText(), '1 + 1');
+    await page.clock.runFor(200);
+    await activate(correct);
+    await progress(count, 10).waitFor();
+    await advance();
+    if (count < 10) assert.equal(await complete.count(), 0);
+  }
+  await average('0.2s');
+  assert(await complete.evaluate((heading) => heading.matches(':focus')));
+  await restart();
+
+  assert(await game('Quicksum').evaluate((picker) => picker.matches(':focus')));
+  await rounds.fill('2');
+  await page.clock.runFor(6000);
+  await activate(start);
+  await page.clock.runFor(300);
+  const wrong = choices.getByRole('button').filter({ hasNotText: /^2$/ }).first();
+  await activate(wrong);
+  await progress(0, 2).waitFor();
+  await page.clock.runFor(300);
+  await activate(correct);
+  await progress(1, 2).waitFor();
+  await advance();
+  await choices.locator('button:enabled').first().waitFor();
+  await page.clock.runFor(1400);
+  await activate(correct);
+  await progress(2, 2).waitFor();
+  await advance();
+  await average('1.0s');
+  await page.clock.runFor(5000);
+  await average('1.0s');
+  assert.equal(await choices.count(), 0);
+  await assertFits(page);
+  await page.screenshot({ path: path.join(screenshots, `arcade-summary-${width}.png`) });
+
+  if (width !== 1440) return;
+  const saved = await page.evaluate(() => JSON.stringify(localStorage));
+  await restart();
+  await rounds.fill('1');
+  await selectGame('Ten Frame');
+  await page.getByLabel('Frame size').selectOption('5');
+  await page.getByLabel('Question').selectOption('missing');
+  await activate(start);
+  await page.getByRole('heading', { name: 'How many more make 5?' }).waitFor();
+  const dots = await page.locator('.frame-dot').count();
+  await page.clock.runFor(500);
+  await activate(
+    page.getByRole('group', { name: 'Number choices' }).getByRole('button', { name: String(5 - dots), exact: true }),
+  );
+  await progress(1, 1).waitFor();
+  await advance();
+  await average('0.5s');
+
+  await restart();
+  await selectGame('Number Bonds');
+  await page.getByLabel('Tiles to show').selectOption('5');
+  await page.getByLabel('Maximum number').fill('3');
+  await activate(start);
+  await page.getByRole('alert').filter({ hasText: 'maximum of at least 7' }).waitFor();
+  await page.getByLabel('Tiles to show').selectOption('3');
+  await activate(start);
+  const tiles = page.getByRole('group', { name: 'Number bond tiles' }).getByRole('button');
+  assert.deepEqual((await tiles.allTextContents()).map(Number).sort(), [1, 2, 3]);
+  await page.clock.runFor(700);
+  for (const tile of await tiles.all()) await activate(tile);
+  await progress(1, 1).waitFor();
+  await advance();
+  await average('0.7s');
+
+  await restart();
+  await selectGame('GridSum');
+  await page.getByLabel('Difficulty').selectOption('hard');
+  await page.getByLabel('Play style').selectOption('timed');
+  await page.getByLabel('Sound effects').check();
+  await page.evaluate(() => {
+    const close = AudioContext.prototype.close;
+    AudioContext.prototype.close = async function () {
+      await close.call(this);
+      document.documentElement.dataset.gridAudioClosed = this.state;
+    };
+  });
+  await activate(start);
+  const grid = await page.getByRole('group', { name: 'Number board' }).getByRole('button').allTextContents();
+  assert.equal(grid.length, 36);
+  const total = page.getByLabel('Your total');
+  await page.clock.runFor(1200);
+  await total.fill(String(grid.map(Number).reduce((sum, tile) => sum + tile, 0)));
+  await total.press('Enter');
+  await progress(1, 1).waitFor();
+  await advance();
+  await average('1.2s');
+  await page.locator('html[data-grid-audio-closed="closed"]').waitFor();
+  assert.equal(await page.evaluate(() => JSON.stringify(localStorage)), saved);
+}
+
 async function run() {
   const site = process.argv[2] ? null : createServer(path.resolve(__dirname, '../../dist'));
   let browser;
@@ -655,28 +886,48 @@ async function run() {
       [390, 844, 1, true],
       [320, 740, 1, true],
     ]) {
-      const context = await browser.newContext({
+      const options = {
         viewport: { width, height },
         deviceScaleFactor: scale,
         hasTouch: touch,
         reducedMotion: touch ? 'reduce' : 'no-preference',
-      });
-      const page = await context.newPage();
-      await page.clock.install({ time: new Date('2026-12-22T12:00:00Z') });
-      await page.clock.pauseAt(new Date('2026-12-22T12:00:01Z'));
-      await page.addInitScript(() => {
+      };
+      const context = await browser.newContext(options);
+      const seedRandom = () => {
         let seed = 15;
         Math.random = () => {
           seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
           return seed / 2 ** 32;
         };
-      });
+      };
       const errors = [];
-      page.on('pageerror', (error) => errors.push(error.message));
-      page.on('response', (response) => {
-        if (response.status() >= 400) errors.push(`${response.status()} ${response.url()}`);
-      });
-      assert.equal((await page.goto(new URL('/trainyobrain/', base).href)).status(), 200);
+      const openHome = async (browserContext) => {
+        const page = await browserContext.newPage();
+        await page.addInitScript(seedRandom);
+        page.on('pageerror', (error) => errors.push(error.message));
+        page.on('response', (response) => {
+          if (response.status() >= 400) errors.push(`${response.status()} ${response.url()}`);
+        });
+        assert.equal((await page.goto(new URL('/trainyobrain/', base).href)).status(), 200);
+        await page.getByRole('heading', { name: 'TrainYoBrain', exact: true }).waitFor();
+        assert.equal(await page.locator('meta[property="og:title"]').getAttribute('content'), 'TrainYoBrain');
+        return page;
+      };
+      const pauseClock = async (page) => {
+        await page.clock.install({ time: new Date('2026-12-22T12:00:00Z') });
+        await page.clock.pauseAt(new Date('2026-12-22T12:00:01Z'));
+      };
+      const lobbyContext = await browser.newContext({ ...options, isMobile: touch });
+      const lobbyPage = await openHome(lobbyContext);
+      await playLobby(lobbyPage, touch, screenshots, width);
+      if (touch) {
+        await pauseClock(lobbyPage);
+        await playArcade(lobbyPage, true, screenshots, width);
+      }
+      await lobbyContext.close();
+      const page = await openHome(context);
+      await pauseClock(page);
+      await page.getByRole('link', { name: 'GridSum', exact: true }).click();
       await page.getByRole('heading', { name: 'TrainYoBrain · GridSum', exact: true }).waitFor();
       assert.equal(await page.locator('h1').count(), 1);
       assert.equal(await page.getByRole('link', { name: 'Main Branch home' }).count(), 1);
@@ -942,6 +1193,7 @@ async function run() {
       await playTenFrame(page, touch, screenshots, width);
       await playNumberBonds(page, touch, screenshots, width);
       await playQuicksum(page, touch, screenshots, width);
+      if (!touch) await playArcade(page, false, screenshots, width);
       assert.deepEqual(errors, [], `browser errors at ${width}×${height}`);
       await context.close();
     }

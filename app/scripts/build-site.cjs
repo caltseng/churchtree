@@ -275,17 +275,17 @@ function buildTrainYoBrain() {
   if (result.status !== 0) throw new Error('TrainYoBrain build failed');
   const index = path.join(destination, 'index.html');
   const html = fs.readFileSync(index, 'utf8');
-  const standaloneHead = /<head>\s*<meta charset="utf-8">[\s\S]*?<title>GridSum · TrainYoBrain<\/title>/;
+  const standaloneHead = /<head>\s*<meta charset="utf-8">[\s\S]*?<title>TrainYoBrain<\/title>/;
   const standaloneHeader = /<header id="standalone-header">[\s\S]*?(<nav class="game-nav"[\s\S]*?<\/nav>)\s*<\/header>/;
   const gameNav = html.match(standaloneHeader)?.[1];
   if (!standaloneHead.test(html) || !gameNav) throw new Error('TrainYoBrain page shell did not match');
   const head = shell.head({
-    title: 'GridSum · TrainYoBrain · Main Branch',
-    description: 'Group number tiles to reach a target, then find the total of the whole board.',
+    title: 'TrainYoBrain · Main Branch',
+    description: 'Pick a number game and play at your own pace or take on an arcade run.',
     canonical: `https://${config.domain}/trainyobrain/`,
   });
   const header = shell.header({
-    pageName: 'TrainYoBrain · GridSum',
+    pageName: 'TrainYoBrain',
     skipTarget: 'play',
     skipLabel: 'Skip to game',
     toolbar: gameNav,

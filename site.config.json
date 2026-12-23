@@ -12,8 +12,8 @@
     {
       "id": "trainyobrain",
       "path": "trainyobrain/",
-      "title": "GridSum · TrainYoBrain",
-      "description": "Group number tiles to reach a target, then find the total of the whole board.",
+      "title": "TrainYoBrain",
+      "description": "Pick a number game and play at your own pace or take on an arcade run.",
       "shareImageAlt": "Number tiles showing 7 and 3 beside the GridSum TrainYoBrain title."
     }
   ],
