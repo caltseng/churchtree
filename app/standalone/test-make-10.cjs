@@ -716,6 +716,18 @@ async function playLobby(page, touch, screenshots, width) {
   else await pick('Ten Frame').check();
   assert.equal(await page.getByLabel('Frame size').inputValue(), '5', 'Regular frame size persists on returning home');
   assert.equal(await page.getByLabel('Question').inputValue(), 'missing', 'Regular question style persists');
+  if (width === 1440) {
+    await page.evaluate(() => {
+      Storage.prototype.setItem = () => {
+        throw new DOMException('Storage is full', 'QuotaExceededError');
+      };
+    });
+    await activate(start);
+    await page.getByRole('status').filter({ hasText: 'This browser cannot save your progress.' }).waitFor();
+    const question = await page.getByRole('heading', { name: 'How many more make 5?' }).boundingBox();
+    const settings = await page.getByText('Game settings', { exact: true }).boundingBox();
+    assert(question && settings && question.x + question.width <= settings.x, 'the warning must not displace play');
+  }
 }
 
 async function playArcade(page, touch, screenshots, width) {

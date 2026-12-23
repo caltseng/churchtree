@@ -103,7 +103,7 @@ export function TrainingHome({ GridSum, startInArcade }: {
     const play = progress ? { finished, onComplete } : undefined;
     return (
       <>
-        {saveWarning && <p role="status">{saveWarning}</p>}
+        {saveWarning && <p className="lobby-save-warning" role="status">{saveWarning}</p>}
         {progress && <p className="arcade-progress" role="status">{progress.completed} of {rounds} rounds completed</p>}
         {game === 'grid' && <GridSum initialSettings={grid} arcade={play && { ...play, settings: grid }} />}
         {game === 'frame' && <TenFrame initialSettings={frame} arcade={play && { ...play, settings: frame }} />}
