@@ -135,6 +135,42 @@ async function check(browser, base, { width, height, touch }, screenshots) {
   await context.close();
 }
 
+// The release's own development header, restored on the built page: its Games menu opens below the toggle.
+async function checkStandaloneGamesToggle(browser, base) {
+  const source = fs.readFileSync(path.resolve(__dirname, '../../.tmp/trainyobrain/build/index.html'), 'utf8');
+  const header = source.match(/<header id="standalone-header">[\s\S]*?<\/header>/)?.[0];
+  assert(header, 'standalone header missing from the TrainYoBrain release');
+  const url = new URL('/trainyobrain/?game=number-bonds', base).href;
+  for (const width of [320, 390, 1440]) {
+    const hasTouch = width < 500;
+    const page = await browser.newPage({ viewport: { width, height: 900 }, hasTouch });
+    try {
+      await page.route(url, async (route) => {
+        const response = await route.fetch();
+        const html = await response.text();
+        const body = html.replace(/<header class="page-header">[\s\S]*?<\/header>/, () => header);
+        assert.notEqual(body, html, 'site header missing from built TrainYoBrain page');
+        await route.fulfill({ response, body });
+      });
+      await page.goto(url);
+      const toggle = page.getByRole('button', { name: 'Games', exact: true });
+      const nav = page.getByRole('navigation', { name: 'Direct game links' });
+      await page.getByRole('heading', { name: /TrainYoBrain.*Number Bonds/, level: 1 }).waitFor();
+      const activate = () => (hasTouch ? toggle.tap({ timeout: 5000 }) : toggle.click({ timeout: 5000 }));
+      await activate();
+      await nav.waitFor();
+      const [buttonBox, navBox] = await Promise.all([toggle.boundingBox(), nav.boundingBox()]);
+      assert(navBox.y >= buttonBox.y + buttonBox.height, `menu overlaps Games at ${width}px`);
+      await activate();
+      await nav.waitFor({ state: 'hidden' });
+      assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+      await assertFits(page);
+    } finally {
+      await page.close();
+    }
+  }
+}
+
 async function run() {
   const siteUrl = process.argv.slice(2).find((arg) => !arg.startsWith('--'));
   const site = siteUrl ? null : createServer(path.resolve(__dirname, '../../dist'));
@@ -157,6 +193,7 @@ async function run() {
       { width: 390, height: 844, touch: true },
     ])
       await check(browser, base, viewport, screenshots);
+    if (site) await checkStandaloneGamesToggle(browser, base);
     console.log(`TrainYoBrain ${record.commit} loads, starts every game and keeps its header (${base}).`);
   } finally {
     if (browser) await browser.close();
