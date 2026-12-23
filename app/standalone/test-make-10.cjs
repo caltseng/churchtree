@@ -1568,7 +1568,11 @@ async function run() {
         await page.mouse.down({ button: 'right' });
         await page.mouse.move(x, y - 25);
         await page.mouse.up({ button: 'right' });
-        assert.equal(await pickerValue(page, 'Your total'), afterSwipe, 'a secondary-button drag does not change the total');
+        assert.equal(
+          await pickerValue(page, 'Your total'),
+          afterSwipe,
+          'a secondary-button drag does not change the total',
+        );
         await firstWheel.locator('[data-step="-1"]').tap();
         assert.equal(
           await pickerValue(page, 'Your total'),
