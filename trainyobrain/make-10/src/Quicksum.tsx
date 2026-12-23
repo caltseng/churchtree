@@ -54,7 +54,8 @@ export function Quicksum({ arcade, initialSettings }: { arcade?: ArcadePlay<Quic
         }}
       >
         <h2 id="quicksum-prompt">Add the numbers</h2>
-        <div className="equation quicksum-problem" id="quicksum-numbers">
+        <div className="equation quicksum-problem" id="quicksum-numbers"
+          data-size={settings.addends <= 4 && settings.maximum <= 9 ? 'default' : settings.maximum <= 9 ? 'medium' : 'long'}>
           <strong>{problem.numbers.join(' + ')}</strong>
         </div>
         {solved && <Celebration />}

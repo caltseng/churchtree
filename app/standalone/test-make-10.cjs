@@ -25,6 +25,79 @@ async function assertFits(page) {
   );
 }
 
+async function checkHeaderAndQuicksum(browser, base) {
+  const games = [
+    ['GridSum', 'grid-sum'],
+    ['Ten Frame', 'ten-frame'],
+    ['Number Bonds', 'number-bonds'],
+    ['Quicksum', 'quicksum'],
+  ];
+  for (const width of [320, 390, 1280]) {
+    const page = await browser.newPage({ viewport: { width, height: 900 }, hasTouch: width < 500 });
+    await page.addInitScript(() => { Math.random = () => 0.99999; });
+    const home = new URL('/trainyobrain/', base).href;
+    await page.goto(home);
+    await page.locator('.training-home').waitFor();
+    const height = await page.locator('.page-header').evaluate((el) => el.getBoundingClientRect().height);
+    const verify = async (slug) => {
+      assert.equal(await page.locator('.page-header').evaluate((el) => el.getBoundingClientRect().height), height);
+      assert.equal(await page.locator('.page-toolbar:visible').count(), 0);
+      const toggle = page.getByRole('button', { name: 'Games', exact: true });
+      await toggle.focus();
+      await page.keyboard.press('Enter');
+      const current = page.locator('.game-nav [aria-current=page]');
+      assert.equal(await current.getAttribute('href'), slug ? `?game=${slug}` : './');
+      assert.equal(await page.locator('.game-nav a:visible').count(), 5);
+      await assertFits(page);
+      await page.keyboard.press('Escape');
+      assert(await toggle.evaluate((el) => el.matches(':focus')));
+    };
+    await verify();
+    for (const [name, slug] of games) {
+      await page.goto(`${home}?game=${slug}`);
+      await page.locator('.play-area').waitFor();
+      await verify(slug);
+      for (const mode of ['Regular', 'Arcade']) {
+        await page.goto(home);
+        await page.getByRole('radio', { name, exact: true }).check({ force: true });
+        await page.getByRole('radio', { name: mode, exact: true }).check({ force: true });
+        await page.getByRole('button', { name: "Let's play", exact: true }).click();
+        await page.locator('.play-area').waitFor();
+        await verify(slug);
+      }
+    }
+    await page.goto(`${home}?game=quicksum`);
+    const prompt = page.locator('.quicksum-problem strong');
+    await prompt.waitFor();
+    let metrics = await prompt.evaluate((el) => {
+      const style = getComputedStyle(el);
+      return { font: parseFloat(style.fontSize), height: el.getBoundingClientRect().height, line: parseFloat(style.lineHeight) };
+    });
+    assert(metrics.font >= (width >= 1280 ? 44 : width === 390 ? 40 : 0));
+    assert(metrics.height <= metrics.line + 1, 'default problem must fit on one line');
+    await page.getByText('Game settings', { exact: true }).click();
+    await page.getByLabel('Numbers to add').selectOption('8');
+    await page.getByLabel('Maximum number', { exact: true }).fill('100');
+    await page.getByRole('button', { name: 'Apply settings', exact: true }).click();
+    assert.equal(await prompt.textContent(), Array(8).fill('100').join(' + '));
+    metrics = await prompt.evaluate((el) => {
+      const style = getComputedStyle(el);
+      return { font: parseFloat(style.fontSize), height: el.getBoundingClientRect().height, line: parseFloat(style.lineHeight) };
+    });
+    assert(metrics.font >= 28 && metrics.height > metrics.line, 'long problems wrap at readable size');
+    await assertFits(page);
+    const choices = page.locator('.quicksum-choices');
+    const before = await choices.boundingBox();
+    await page.evaluate(() => { Math.random = () => 0; });
+    await choices.getByRole('button', { name: '800', exact: true }).click();
+    await page.waitForTimeout(1000);
+    assert.equal(await prompt.textContent(), Array(8).fill('1').join(' + '));
+    const after = await choices.boundingBox();
+    assert.equal(after.y, before.y, 'answer position stays fixed between problems');
+    await page.close();
+  }
+}
+
 async function assertSumSpace(board, size) {
   const notes = board.getByRole('textbox');
   assert.equal(await notes.count(), size * 2);
@@ -214,8 +287,9 @@ async function play(page, screenshots) {
 }
 
 async function playTenFrame(page, touch, screenshots, width) {
-  const games = page.getByRole('navigation', { name: 'Direct game links' });
-  const tenFrame = games.getByRole('link', { name: 'Ten Frame' });
+  const games = page.locator('.game-nav');
+  await page.getByRole('button', { name: 'Games', exact: true }).click();
+  const tenFrame = games.locator('a[href="?game=ten-frame"]');
   if (touch) await tenFrame.tap();
   else await tenFrame.click();
   await page.getByRole('heading', { name: 'TrainYoBrain · Ten Frame', exact: true }).waitFor();
@@ -375,12 +449,14 @@ async function playTenFrame(page, touch, screenshots, width) {
     );
     await page.setViewportSize(viewport);
   }
+  await page.getByRole('button', { name: 'Games', exact: true }).click();
   await games.getByRole('link', { name: 'GridSum' }).click();
   await page.getByRole('heading', { name: 'TrainYoBrain · GridSum', exact: true }).waitFor();
 }
 
 async function playNumberBonds(page, touch, screenshots, width) {
-  const link = page.getByRole('link', { name: 'Number Bonds', exact: true });
+  await page.getByRole('button', { name: 'Games', exact: true }).click();
+  const link = page.locator('.game-nav a[href="?game=number-bonds"]');
   await link.click();
   await page.getByRole('heading', { name: 'TrainYoBrain · Number Bonds', exact: true }).waitFor();
   assert.equal(await link.getAttribute('aria-current'), 'page');
@@ -575,7 +651,8 @@ async function playNumberBonds(page, touch, screenshots, width) {
 }
 
 async function playQuicksum(page, touch, screenshots, width) {
-  const link = page.getByRole('link', { name: 'Quicksum', exact: true });
+  await page.getByRole('button', { name: 'Games', exact: true }).click();
+  const link = page.locator('.game-nav a[href="?game=quicksum"]');
   await link.click();
   await page.getByRole('heading', { name: 'TrainYoBrain · Quicksum', exact: true }).waitFor();
   assert.match(await page.title(), /^Quicksum · TrainYoBrain/);
@@ -595,6 +672,7 @@ async function playQuicksum(page, touch, screenshots, width) {
   assert.equal(new Set(options).size, 4);
   assert(options.includes(total));
   await assertFits(page);
+  await page.getByRole('button', { name: 'Games', exact: true }).click();
   const navLinksFit = await page
     .getByRole('navigation', { name: 'Direct game links' })
     .getByRole('link')
@@ -605,6 +683,7 @@ async function playQuicksum(page, touch, screenshots, width) {
       }),
     );
   assert(navLinksFit, 'game navigation must stay visible inside the viewport');
+  await page.getByRole('button', { name: 'Games', exact: true }).click();
   await page.screenshot({ path: path.join(screenshots, `quicksum-${width}.png`) });
 
   const wrong = group.getByRole('button', { name: String(options.find((option) => option !== total)), exact: true });
@@ -837,6 +916,7 @@ async function playLobby(page, touch, screenshots, width) {
   await activate(start);
   await page.getByRole('heading', { name: 'How many more make 5?' }).waitFor();
   assert.equal(await page.getByRole('status').filter({ hasText: 'rounds completed' }).count(), 0);
+  await activate(menu);
   await activate(link);
   await lobby.waitFor();
   if (touch) await page.setViewportSize(viewport);
@@ -971,6 +1051,7 @@ async function playArcade(page, touch, screenshots, width) {
     await progress(0, 2).waitFor();
     await activate(correct);
     await progress(1, 2).waitFor();
+    await activate(menu);
     await link.click();
     await start.waitFor();
     await advance();
@@ -1077,11 +1158,13 @@ async function playArcade(page, touch, screenshots, width) {
 }
 
 async function run() {
-  const site = process.argv[2] ? null : createServer(path.resolve(__dirname, '../../dist'));
+  const headerOnly = process.argv.includes('--header-only');
+  const siteUrl = process.argv.slice(2).find((arg) => !arg.startsWith('--'));
+  const site = siteUrl ? null : createServer(path.resolve(__dirname, '../../dist'));
   let browser;
   try {
     if (site) await new Promise((resolve) => site.listen(0, '127.0.0.1', resolve));
-    const base = process.argv[2] || `http://127.0.0.1:${site.address().port}`;
+    const base = siteUrl || `http://127.0.0.1:${site.address().port}`;
     const channel = process.env.PLAYWRIGHT_CHANNEL || 'msedge';
     browser = await chromium.launch({
       ...(channel === 'chromium' ? {} : { channel }),
@@ -1090,6 +1173,8 @@ async function run() {
     });
     const screenshots = path.resolve(__dirname, '../../.tmp/browser-check');
     fs.mkdirSync(screenshots, { recursive: true });
+    await checkHeaderAndQuicksum(browser, base);
+    if (headerOnly) return;
 
     for (const [width, height, scale, touch] of [
       [1440, 900, 1, false],
@@ -1164,7 +1249,7 @@ async function run() {
         return colors;
       });
       for (const { theme, site, header, game } of themeColors) {
-        assert.equal(header, site, `the Main Branch header keeps the ${theme} site theme`);
+        assert.equal(header, 'rgb(25, 14, 37)', `TrainYoBrain header keeps its palette under the ${theme} theme`);
         assert.equal(game, 'rgb(255, 248, 255)', `TrainYoBrain keeps its own palette under the ${theme} theme`);
       }
       assert.match(await page.title(), /^GridSum · TrainYoBrain/);

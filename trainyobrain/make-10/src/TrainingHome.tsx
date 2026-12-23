@@ -33,9 +33,10 @@ function GameArt({ game }: { game: GameId }) {
   );
 }
 
-export function TrainingHome({ GridSum, startInArcade }: {
+export function TrainingHome({ GridSum, startInArcade, onActiveGame }: {
   GridSum: ComponentType<{ arcade?: ArcadePlay<Preferences>; initialSettings?: Preferences }>;
   startInArcade: boolean;
+  onActiveGame: (id?: string) => void;
 }) {
   const [game, setGame] = useState<GameId>('grid');
   const [mode, setMode] = useState(startInArcade ? 'arcade' : 'regular');
@@ -55,6 +56,11 @@ export function TrainingHome({ GridSum, startInArcade }: {
   const swipe = useRef<{ id: number; x: number; y: number } | null>(null);
   const alert = useRef<HTMLParagraphElement>(null);
   const finished = progress !== null && progress.completed === rounds;
+
+  useLayoutEffect(() => {
+    const ids: Record<GameId, string> = { grid: 'grid-sum', frame: 'ten-frame', bonds: 'number-bonds', quicksum: 'quicksum' };
+    onActiveGame(playing ? ids[game] : undefined);
+  }, [game, playing, onActiveGame]);
 
   useEffect(() => {
     if (!finished) return;
