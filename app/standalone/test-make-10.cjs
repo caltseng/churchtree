@@ -517,7 +517,10 @@ async function playNumberBonds(page, touch, screenshots, width) {
   for (const index of solution) await pick(index);
   assert.match(await status.textContent(), /You found it/);
   assert.equal(
-    await board.locator('button:not([aria-pressed=true])').first().evaluate((element) => getComputedStyle(element).opacity),
+    await board
+      .locator('button:not([aria-pressed=true])')
+      .first()
+      .evaluate((element) => getComputedStyle(element).opacity),
     '0.53',
     'unchosen tiles dim after a solve, like the other games',
   );
