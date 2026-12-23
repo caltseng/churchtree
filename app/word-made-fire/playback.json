@@ -20,7 +20,8 @@
     "2026-12-05 playlist sync removed a82c25d3-d734-40e0-8ad9-292a1f9b0668 (Shepherd with Justice), which left the playlist; its original export remains in the pinned receipt and the bucket object is retained for rollback.",
     "2026-12-05 sync added 3 owner exports; their originals are recorded here and in the cloud manifest, not in the pinned 2026-12-01 receipt.",
     "2026-12-14 complete playlist check removed Cinematic Lamb 801c5fd5-df0a-42be-a9ff-6746918205e1 from the active inventory; immutable media and tracking history remain retained.",
-    "2026-12-14 sync added two official owner exports; their originals are recorded here and in the cloud manifest, not in the pinned 2026-12-01 receipt."
+    "2026-12-14 sync added two official owner exports; their originals are recorded here and in the cloud manifest, not in the pinned 2026-12-01 receipt.",
+    "2026-12-23 four website additions use independently reviewed official owner exports; Withstand Him audio is preserved but its website addition awaits the owner-approved revised video. Prior recordings, immutable objects and the pinned sourceReceipt are unchanged."
   ],
   "songs": [
     {
@@ -250,6 +251,54 @@
         "channels": 2
       },
       "storageGeneration": "1797259116154090"
+    },
+    {
+      "sunoId": "3a7caf2e-9cd0-49b9-8265-3197a2b23391",
+      "originalTitle": "Christ is the Head of the",
+      "bytes": 3594695,
+      "sha256": "01f60d7d9ab73b0cc0176b05089db5343912bed7a6c552d1b7499fab714f6d87",
+      "audio": {
+        "durationSeconds": 152.112,
+        "sampleRateHz": 48000,
+        "channels": 2
+      },
+      "storageGeneration": "1798037163926670"
+    },
+    {
+      "sunoId": "dc200149-f5db-46ae-8060-83c4b1451e92",
+      "originalTitle": "Love Each Other Deeply",
+      "bytes": 2547404,
+      "sha256": "5dc61e47648df8e0c12fbdae445598cfa10dca8cbe4f2a564a6d6717a5ff66ff",
+      "audio": {
+        "durationSeconds": 107.76,
+        "sampleRateHz": 48000,
+        "channels": 2
+      },
+      "storageGeneration": "1798037166032302"
+    },
+    {
+      "sunoId": "bff044ab-aeab-4da6-af09-b8bca0cfe660",
+      "originalTitle": "Feet That Bring Good News",
+      "bytes": 2484652,
+      "sha256": "1d51625be993634ff9677bb565830da06d9478c7d395ce09caf999ccf7704f0b",
+      "audio": {
+        "durationSeconds": 104.832,
+        "sampleRateHz": 48000,
+        "channels": 2
+      },
+      "storageGeneration": "1798037167728032"
+    },
+    {
+      "sunoId": "d18410a9-0440-4a63-8cc7-058376ea4c6e",
+      "originalTitle": "His Divine Power",
+      "bytes": 2996290,
+      "sha256": "5acd6f9f361bb5c0f8da389596299b6d5981388f3a5d7bcc3a14b78aa3b99019",
+      "audio": {
+        "durationSeconds": 125.784,
+        "sampleRateHz": 48000,
+        "channels": 2
+      },
+      "storageGeneration": "1798037171657577"
     }
   ]
 }

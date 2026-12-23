@@ -293,6 +293,37 @@ The [video catalog](../app/word-made-fire/videos.json) pins delivered MP4/poster
 hashes and the [tracking matrix](word-made-fire-tracking.md) records actual
 website and Instagram states separately.
 
+## New playlist scenic previews, 2026-12-23
+
+The four additions retain the established portrait lyric treatment and use
+different filmed sources. The complete playlist snapshot also includes
+Withstand Him; its website and social activation remain blocked in the
+[tracking matrix](word-made-fire-tracking.md) while its revised visual is pending.
+Neither rejected comparison is an approved production asset.
+
+| Recording UUID | Footage and credit | Visual transformation |
+| --- | --- | --- |
+| `3a7caf2e-9cd0-49b9-8265-3197a2b23391` | [Gothic church interior, mohcen cherifi / Pexels, 35488409](https://www.pexels.com/video/interior-view-of-gothic-cathedral-ceiling-35488409/) | Native portrait, reversed camera direction for the approved upward movement, 0.38x visual speed |
+| `dc200149-f5db-46ae-8060-83c4b1451e92` | [Campfire gathering, Ovais Ibn farooq / Pexels, 29897962](https://www.pexels.com/video/cozy-forest-campfire-gathering-at-dusk-29897962/) | Portrait, 0.65x visual speed and repeated footage |
+| `bff044ab-aeab-4da6-af09-b8bca0cfe660` | [Coastal walk, Yuliya Duzhaya / Pexels, 37569079](https://www.pexels.com/video/walking-to-the-sea-beach-pathway-adventure-37569079/) | Portrait, 0.54x visual speed; illustrative scenery, no endorsement implied |
+| `d18410a9-0440-4a63-8cc7-058376ea4c6e` | [Green gorge waterfall, Ali ÖZDEMİR / Pexels, 39506007](https://www.pexels.com/video/serene-waterfall-in-lush-green-gorge-39506007/) | Native portrait, 0.6x visual speed |
+
+These sources use the [Pexels license](https://www.pexels.com/license/);
+modification is permitted, without implying endorsement. Each source was
+checked against the historical footage ledger, including the December 14
+additions. Playback-rate changes apply only to imagery, never the recordings.
+Public MP4/poster digests and recording-relative excerpt offsets belong in the
+[video catalog](../app/word-made-fire/videos.json); source-file hashes, editable
+cues, alignment evidence, full-decode reports and immutable publication
+receipts stay with the production artifacts.
+
+Phrase reveals use recording-specific speech-model anchors and authored
+source wording, not a generic timer presented as beat synchronization.
+Sustained releases remain approximate. Model comparisons and unresolved
+translation/timing qualifications belong in the UUID-keyed
+[production notes](../app/word-made-fire/video-production-notes.json), not public
+descriptions. No human listening or exact karaoke approval is claimed.
+
 ## Acceptance and handoff
 
 - Inspect actual rendered frames at phone size: opening, sustained text and
