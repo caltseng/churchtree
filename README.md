@@ -205,6 +205,8 @@ $env:CHURCHTREE_TEST_ROOT = 'dist'
 npm run ci
 ```
 
+On macOS/Linux, export those environment variables in your shell.
+
 The README GIFs are [recorded from the public site](docs/readme-demos/README.md)
 and live outside the Pages build.
 
@@ -213,7 +215,6 @@ Run `npm run format` after editing JavaScript (`.js`, `.cjs`, or `.mjs`).
 The formatter targets 120 columns; JavaScript lines must stay within 160 columns
 except data literals. Generated bundles and build output are excluded.
 
-On macOS/Linux, export those environment variables in your shell.
 `PLAYWRIGHT_MODULE` selects an existing Playwright installation; the local browser
 defaults to Microsoft Edge when no channel is selected. Automated browser tests
 start their own servers on ephemeral loopback ports.
