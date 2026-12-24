@@ -110,13 +110,24 @@
       "songId": "e33744f2-fd3c-4ff2-98d2-df03ca4c55c2",
       "title": "Withstand Him",
       "state": "active",
-      "blockers": [
-        "Matching Instagram publication receipt is pending; website availability does not establish social publication."
+      "blockers": [],
+      "reels": [
+        {
+          "permalink": "https://www.instagram.com/wordmadefire/reel/DhUKbtayKas/",
+          "status": "published-verified",
+          "videoSha256": "fe45ccde7d4c7f895038a808e3e7f4779b8926290d008c3c3a3d75251e383c29",
+          "videoUrl": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/e33744f2-fd3c-4ff2-98d2-df03ca4c55c2/ai-imagery-preview-30-fe45ccde7d4c7f89.mp4?v=fe45ccde7d4c7f895038a808e3e7f4779b8926290d008c3c3a3d75251e383c29",
+          "posterSha256": "0793e7d1ba494890aa96c1c4e94e0713f648b339cc6182d1d7960627406fcbc7",
+          "evidence": {
+            "receiptSha256": "0d84c990f7a646275feffc6e370c9314e9a86f3035b5f7fa72495421a40f8555",
+            "locator": "entries[3]"
+          }
+        }
       ],
-      "reels": [],
       "history": [
         "2026-12-23 both resting-lion and waves review variants rejected. Owner requested a walking lion in a wider enclosure view and a text concept before another render. No variant activated or published.",
-        "2026-12-24 owner approved the final AI-generated image-layer animation for website and Instagram, replacing the earlier filmed-walking-lion direction. Website preview SHA-256 fe45ccde7d4c7f895038a808e3e7f4779b8926290d008c3c3a3d75251e383c29; visible credit is AI-generated imagery. Original-speed 68-98s audio and authored cue text/times are unchanged. Rejected comparisons and unselected procedural studies remain inactive; no Instagram publication is inferred."
+        "2026-12-24 owner approved the final AI-generated image-layer animation for website and Instagram, replacing the earlier filmed-walking-lion direction. Website preview SHA-256 fe45ccde7d4c7f895038a808e3e7f4779b8926290d008c3c3a3d75251e383c29; visible credit is AI-generated imagery. Original-speed 68-98s audio and authored cue text/times are unchanged. Rejected comparisons and unselected procedural studies remain inactive; no Instagram publication is inferred.",
+        "2026-12-24 operator receipt verifies the matching Reel publication and restored public caption. The caption was edited on the same Reel, without a repost or deletion. This clears the pending Instagram dependency; the receipt verifies this Reel only, not a new full-profile audit."
       ],
       "retained": {
         "audioUrl": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/e33744f2-fd3c-4ff2-98d2-df03ca4c55c2/audio.mp3?v=b081a13954a1819fbcf2aa6f062861c105aece737c72df233cdf0a9e89e1f563",
