@@ -70,7 +70,7 @@
       (ref.start === null ? ' (verses unconfirmed)' : ':' + ref.start + (ref.end === ref.start ? '' : '-' + ref.end))
     );
   }
-  const api = { providerUrl, songUrl, audioUrl, artworkPath, matches, referenceMatches, referenceLabel, bookCounts };
+  const api = { providerUrl, songUrl, audioUrl, artworkPath, matches, referenceLabel, bookCounts };
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = api;
     api.validate = require('./validate.cjs');

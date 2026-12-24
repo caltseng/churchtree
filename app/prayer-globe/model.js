@@ -30,7 +30,7 @@
   function isPartialDate(value) {
     return (
       typeof value === 'string' &&
-      (/^\d{4}$/.test(value) || (/^\d{4}-(0[1-9]|1[0-2])$/.test(value) && true) || parseDate(value) !== null)
+      (/^\d{4}$/.test(value) || /^\d{4}-(0[1-9]|1[0-2])$/.test(value) || parseDate(value) !== null)
     );
   }
 
