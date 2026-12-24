@@ -294,4 +294,4 @@ function validate(data) {
   return errors;
 }
 
-module.exports = { loadData, validate, readJSON, ITEM_CATEGORIES, SHARED_CATEGORIES, DEVOTIONAL };
+module.exports = { loadData, validate, readJSON, DEVOTIONAL };

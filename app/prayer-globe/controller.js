@@ -66,7 +66,6 @@
     const DEFAULT_VIEW = { longitude: 40, latitude: 20, zoom: 1 };
     let selected = null;
     let mode = 'prayer';
-    body.classList.add('globe-enhanced');
 
     const options = {
       features: data.features,
@@ -262,9 +261,7 @@
       } finally {
         loadStatus.textContent = '';
       }
-      stage.hidden = false;
       controls.hidden = false;
-      body.classList.add('has-globe');
       spinButton.addEventListener('click', () => view.setSpinning(!view.isSpinning()));
       document.getElementById('zoom-in').addEventListener('click', () => view.zoomBy(1.5));
       document.getElementById('zoom-out').addEventListener('click', () => view.zoomBy(1 / 1.5));

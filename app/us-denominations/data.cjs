@@ -457,9 +457,7 @@ module.exports = {
   getAncestors,
   sourceFor,
   presentation,
-  numericValue,
   deriveShare,
-  compareRows,
   ledger,
 };
 
