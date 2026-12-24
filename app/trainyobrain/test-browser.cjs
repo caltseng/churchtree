@@ -22,48 +22,45 @@ async function assertFits(page) {
   );
 }
 
-// During rollout, releases can either disclose the links or show them directly.
-async function checkHeaderNav(page, header, href, { open, close }) {
-  const nav = header.getByRole('navigation', { name: 'Direct game links', includeHidden: true });
-  const toggle = header.getByRole('button', { name: 'Games', exact: true });
-  const hasToggle = (await toggle.count()) > 0;
-  const checkClosed = async () => {
-    await nav.waitFor({ state: 'hidden' });
-    assert.equal(await header.locator('.page-toolbar:visible').count(), 0, 'closed Games toolbar is hidden');
-    assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
-  };
-  if (hasToggle) {
-    await checkClosed();
-    await open(toggle);
-  }
-  await nav.waitFor();
-  assert.deepEqual(
-    await nav
-      .locator('a[aria-current=page]:visible')
-      .evaluateAll((links) => links.map((link) => link.getAttribute('href'))),
-    [href],
-    'game navigation marks exactly the current link',
-  );
-  assert.equal(await nav.locator('a:visible').count(), games.length + 1);
-  const navBox = await nav.boundingBox();
-  const { width, height } = page.viewportSize();
-  assert(
-    navBox.x >= 0 && navBox.x + navBox.width <= width + 1 && navBox.y >= 0 && navBox.y + navBox.height <= height + 1,
-    `game navigation falls outside the ${width}x${height} viewport`,
-  );
-  await assertFits(page);
-  if (hasToggle) {
-    const buttonBox = await toggle.boundingBox();
-    assert(navBox.y >= buttonBox.y + buttonBox.height, `menu overlaps Games at ${width}px`);
-    await close(toggle);
-    await checkClosed();
-  } else {
-    const headerBox = await header.boundingBox();
+// The Main Branch header shows no direct game links; the lobby, Quit and Stats lead home instead.
+// Releases may keep their links hidden in the page; then they list Home and five or six games.
+async function checkNoGameStrip(page, header) {
+  assert.equal(await page.locator('.page-toolbar').count(), 0, 'the header has no Games toolbar');
+  assert.equal(await page.getByRole('navigation', { name: 'Direct game links' }).count(), 0, 'game links are hidden');
+  assert.equal(await page.locator('a[href^="?game="]:visible').count(), 0, 'no direct game link is visible');
+  const hidden = await page
+    .locator('.game-nav a')
+    .evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+  if (hidden.length) {
     assert(
-      navBox.y >= headerBox.y && navBox.y + navBox.height <= headerBox.y + headerBox.height + 1,
-      `direct game links fall outside the header at ${width}px`,
+      hidden.length === games.length + 1 || hidden.length === games.length + 2,
+      `${hidden.length} hidden game links`,
     );
+    assert.deepEqual(hidden.slice(0, games.length + 1), ['./', ...games.map(([, slug]) => `?game=${slug}`)]);
+    if (hidden.length > games.length + 1) assert.equal(hidden.at(-1), '?game=wordmix', 'a sixth game is WordMix');
   }
+  const box = await header.boundingBox();
+  const { width } = page.viewportSize();
+  assert(box.x >= 0 && box.x + box.width <= width + 1, `header falls outside the ${width}px viewport`);
+  await assertFits(page);
+  return hidden;
+}
+
+// An active game's confirmed Quit returns to the lobby.
+async function checkQuit(page) {
+  await page.getByRole('button', { name: 'Quit', exact: true }).click();
+  const dialog = page.getByRole('dialog', { name: 'Quit this game?' });
+  await dialog.getByRole('button', { name: 'Quit game', exact: true }).click();
+  await page.locator('.training-home').waitFor();
+  assert.equal(new URL(page.url()).search, '', 'Quit returns to the lobby');
+}
+
+// Stats links back to the lobby.
+async function checkStatsHome(page, home) {
+  await page.goto(`${home}?view=stats`);
+  await page.getByRole('link', { name: 'Back to Home', exact: true }).click();
+  await page.locator('.training-home').waitFor();
+  assert.equal(new URL(page.url()).search, '', 'Stats returns to the lobby');
 }
 
 async function assertMeta(page, title) {
@@ -141,27 +138,22 @@ async function check(browser, base, { width, height, touch }, screenshots) {
   await page.screenshot({ path: path.join(screenshots, `trainyobrain-home-${width}.png`) });
   const headerHeight = await page.locator('.page-header').evaluate((el) => el.getBoundingClientRect().height);
 
-  // The header and its game navigation stay the same in the lobby and every game.
-  const verifyHeader = async (slug) => {
+  // The header stays the same in the lobby and every game.
+  const verifyHeader = async () => {
     const header = page.locator('.page-header');
     assert.equal(await header.evaluate((el) => el.getBoundingClientRect().height), headerHeight);
-    await checkHeaderNav(page, header, slug ? `?game=${slug}` : './', {
-      open: async (toggle) => {
-        await toggle.focus();
-        await page.keyboard.press('Enter');
-      },
-      close: () => page.keyboard.press('Escape'),
-    });
+    return checkNoGameStrip(page, header);
   };
-  await verifyHeader();
+  const hiddenLinks = await verifyHeader();
+  const extraGames = hiddenLinks.includes('?game=wordmix') ? [['WordMix', 'wordmix']] : [];
 
-  for (const [name, slug] of games) {
+  for (const [name, slug] of [...games, ...extraGames]) {
     await page.goto(`${home}?game=${slug}`);
     await page.getByRole('heading', { name: `TrainYoBrain · ${name}`, exact: true }).waitFor();
     await page.locator('.play-area').waitFor();
     assert.match(await page.title(), new RegExp(`^${name} · TrainYoBrain`));
     await assertMeta(page, `${name} · TrainYoBrain`);
-    await verifyHeader(slug);
+    await verifyHeader();
     await assertThemes(page);
     await page.screenshot({ path: path.join(screenshots, `trainyobrain-${slug}-${width}.png`) });
 
@@ -170,36 +162,52 @@ async function check(browser, base, { width, height, touch }, screenshots) {
     await choice.check({ force: true });
     await page.getByRole('button', { name: "Let's play", exact: true }).click();
     await page.locator('.play-area').waitFor();
-    await verifyHeader(slug);
+    await verifyHeader();
+    await checkQuit(page);
   }
+  await checkStatsHome(page, home);
+  await verifyHeader();
   assert.deepEqual(errors, [], `browser errors at ${width}×${height}`);
   await context.close();
 }
 
-// Restore the release's own header on the built page to check its standalone layout.
+// Restore the release's own header on the built page: whatever it shows must fit.
 async function checkStandaloneNav(browser, base) {
   const source = fs.readFileSync(path.resolve(__dirname, '../../.tmp/trainyobrain/build/index.html'), 'utf8');
-  const header = source.match(/<header id="standalone-header">[\s\S]*?<\/header>/)?.[0];
+  const header = source.match(/<header id="standalone-header"[^>]*>[\s\S]*?<\/header>/)?.[0];
   assert(header, 'standalone header missing from the TrainYoBrain release');
   const url = new URL('/trainyobrain/?game=number-bonds', base).href;
   for (const width of [320, 390, 1440]) {
-    const hasTouch = width < 500;
-    const page = await browser.newPage({ viewport: { width, height: 900 }, hasTouch });
+    const page = await browser.newPage({ viewport: { width, height: 900 }, hasTouch: width < 500 });
     try {
       await page.route(url, async (route) => {
         const response = await route.fetch();
         const html = await response.text();
-        const body = html.replace(/<header class="page-header">[\s\S]*?<\/header>/, () => header);
+        const body = html.replace(
+          /<header class="page-header">[\s\S]*?<\/header>(\s*<nav\b[^>]*\bclass="[^"]*\bgame-nav\b[^"]*"[^>]*>[\s\S]*?<\/nav>)?/,
+          () => header,
+        );
         assert.notEqual(body, html, 'site header missing from built TrainYoBrain page');
         await route.fulfill({ response, body });
       });
       await page.goto(url);
       await page.getByRole('heading', { name: /TrainYoBrain.*Number Bonds/, level: 1 }).waitFor();
-      const activate = (toggle) => (hasTouch ? toggle.tap({ timeout: 5000 }) : toggle.click({ timeout: 5000 }));
-      await checkHeaderNav(page, page.locator('#standalone-header'), '?game=number-bonds', {
-        open: activate,
-        close: activate,
-      });
+      await assertFits(page);
+      const standalone = page.locator('#standalone-header');
+      const links = standalone.locator('.game-nav a:visible');
+      const count = await links.count();
+      if (!count) continue;
+      assert(count === games.length + 1 || count === games.length + 2, `${count} visible game links at ${width}px`);
+      if (count > games.length + 1) assert.equal(await links.last().getAttribute('href'), '?game=wordmix');
+      const box = await standalone.locator('.game-nav').boundingBox();
+      const headerBox = await standalone.boundingBox();
+      assert(
+        box.x >= 0 &&
+          box.x + box.width <= width + 1 &&
+          box.y >= headerBox.y &&
+          box.y + box.height <= headerBox.y + headerBox.height + 1,
+        `visible game links fall outside the header at ${width}px`,
+      );
     } finally {
       await page.close();
     }

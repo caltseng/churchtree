@@ -14,12 +14,25 @@ const commitPattern = /^[0-9a-f]{40}$/;
 const maxArchiveBytes = 20 * 1024 * 1024;
 const maxUnpackedBytes = 50 * 1024 * 1024;
 const standaloneHead = /<head>\s*<meta charset="utf-8">[\s\S]*?<title>TrainYoBrain<\/title>/;
-const standaloneHeader = /<header id="standalone-header">[\s\S]*?(<nav class="game-nav"[\s\S]*?<\/nav>)\s*<\/header>/;
+const standaloneHeader = /<header id="standalone-header"[^>]*>[\s\S]*?<\/header>/;
+const gameNavPattern = /<nav\b[^>]*\bclass="[^"]*\bgame-nav\b[^"]*"[^>]*>[\s\S]*?<\/nav>/;
 
+// Returns the release's game links, if it still has them, so the page can keep them hidden.
 function shellParts(html) {
-  const gameNav = html.match(standaloneHeader)?.[1];
-  if (!standaloneHead.test(html) || !gameNav) throw new Error('TrainYoBrain page shell did not match');
-  return gameNav;
+  const header = html.match(standaloneHeader)?.[0];
+  if (!standaloneHead.test(html) || !header) throw new Error('TrainYoBrain page shell did not match');
+  return header.match(gameNavPattern)?.[0];
+}
+
+// Releases update the current link in .game-nav as games start, so keep it in the page but never show it.
+// The inline style outranks the release's own .game-nav display rule.
+function hiddenGameNav(gameNav) {
+  if (!gameNav) return '';
+  const open = gameNav.match(/^<nav\b[^>]*>/)[0];
+  let hidden = open.replace(/\sstyle="([^"]*)"/, (_, style) => ` style="display:none;${style}"`);
+  if (hidden === open) hidden = open.replace(/^<nav\b/, '<nav style="display:none"');
+  if (!/\shidden(?=[\s=>])/.test(hidden)) hidden = hidden.replace(/^<nav\b/, '<nav hidden');
+  return '\n' + hidden + gameNav.slice(open.length);
 }
 
 async function request(url, { api = false, accept, limit = maxArchiveBytes } = {}) {
@@ -230,12 +243,12 @@ function publish(output, shell, config) {
     pageName: 'TrainYoBrain',
     skipTarget: 'play',
     skipLabel: 'Skip to game',
-    toolbar: gameNav,
-    toolbarLabel: 'Games',
   });
   fs.writeFileSync(
     index,
-    html.replace(standaloneHead, () => '<head>\n' + head).replace(standaloneHeader, () => header),
+    html
+      .replace(standaloneHead, () => '<head>\n' + head)
+      .replace(standaloneHeader, () => header + hiddenGameNav(gameNav)),
   );
   fs.writeFileSync(path.join(destination, 'release.json'), JSON.stringify(selected, null, 2) + '\n');
   console.log(`Published TrainYoBrain ${selected.commit} (${selected.source}) at /trainyobrain/.`);
