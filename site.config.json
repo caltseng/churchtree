@@ -207,8 +207,8 @@
       "title": "Prayer globe",
       "path": "prayer-globe/",
       "kind": "Interactive globe",
-      "description": "Explore the 80 most populous countries and areas and their largest cities in World overview or Christian prayer mode.",
-      "tags": ["160 briefings", "World overview", "Christian prayer"],
+      "description": "Explore sourced briefings on countries, areas, and their largest cities in World overview or Christian prayer mode.",
+      "tags": ["Sourced briefings", "World overview", "Christian prayer"],
       "action": "Explore the globe"
     },
     {
