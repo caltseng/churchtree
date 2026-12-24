@@ -184,7 +184,7 @@ async function checkStandaloneNav(browser, base) {
         const response = await route.fetch();
         const html = await response.text();
         const body = html.replace(
-          /<header class="page-header">[\s\S]*?<\/header>(\s*<nav\b[^>]*class="game-nav"[^>]*>[\s\S]*?<\/nav>)?/,
+          /<header class="page-header">[\s\S]*?<\/header>(\s*<nav\b[^>]*\bclass="[^"]*\bgame-nav\b[^"]*"[^>]*>[\s\S]*?<\/nav>)?/,
           () => header,
         );
         assert.notEqual(body, html, 'site header missing from built TrainYoBrain page');

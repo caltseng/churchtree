@@ -15,7 +15,7 @@ const maxArchiveBytes = 20 * 1024 * 1024;
 const maxUnpackedBytes = 50 * 1024 * 1024;
 const standaloneHead = /<head>\s*<meta charset="utf-8">[\s\S]*?<title>TrainYoBrain<\/title>/;
 const standaloneHeader = /<header id="standalone-header"[^>]*>[\s\S]*?<\/header>/;
-const gameNavPattern = /<nav class="game-nav"[^>]*>[\s\S]*?<\/nav>/;
+const gameNavPattern = /<nav\b[^>]*\bclass="[^"]*\bgame-nav\b[^"]*"[^>]*>[\s\S]*?<\/nav>/;
 
 // Returns the release's game links, if it still has them, so the page can keep them hidden.
 function shellParts(html) {
