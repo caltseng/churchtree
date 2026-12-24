@@ -67,13 +67,7 @@ Westminster chapter and question pages inherit their reader's artwork and keep
 their own canonical URLs. `node app/scripts/prepare-link-previews.cjs` refreshes
 the checked-in artwork using Playwright; the site build itself needs no browser.
 The build rejects unregistered pages, incomplete tags and invalid raster assets.
-Card expansion takes about 220 ms with no delayed text reveal. Size measurements
-are cached between openings and refreshed after viewport/board resizing or font loading.
-Run `npm run test:home` after `npm run build` and `npm run build:server`. The
-responsive checks include 44 × 44 CSS pixel touch targets, an 11px text floor,
-and no Google Fonts requests at 360px. Geometry checks wait for the active CSS
-transitions to settle, including replacements; the opening check still measures
-the transitions that finish. The suite also runs in `npm test` and the deployment workflow.
+Run `npm run test:home` after `npm run build` and `npm run build:server`.
 
 ### [Prayer Globe](https://main-branch.com/prayer-globe/): country briefings
 
@@ -158,9 +152,7 @@ The default clean build does not include TrainYoBrain. Its source, game tests an
 builds live in [caltseng/trainyobrain](https://github.com/caltseng/trainyobrain).
 To include its games at `/trainyobrain/`, run `npm run trainyobrain:fetch` to download
 and verify its newest published build, then `npm run build -- --with-trainyobrain`.
-`npm run test:trainyobrain` checks that the page loads, starts each game and keeps
-the Main Branch header under each site theme. The header shows no direct game links;
-the test checks that Quit and Stats lead back to the lobby. If a newest release fails
+Run `npm run test:trainyobrain` to test the games locally. If the newest release fails
 the browser gate, deployment rebuilds and checks the previously deployed release instead
 (unless pinned to a specific release). `npm run ci` runs the fetch, build and browser check; see
 [TrainYoBrain deployment](docs/deployment.md#trainyobrain).
@@ -219,21 +211,12 @@ except data literals. Generated bundles and build output are excluded.
 defaults to Microsoft Edge when no channel is selected. Automated browser tests
 start their own servers on ephemeral loopback ports.
 
-Full interaction flows run once per shared implementation; other viewports are
-layout smokes. Timing comparisons between different test sets are **unmatched**,
-not speedups.
-
 [`package.json`](package.json) defines `npm run ci` as a deployment-mode build,
 check, `test:backend`, `npm test`, and `test:backend-context` against the staged
-deployment inputs. `npm test` builds the Go binary via `pretest` and runs core,
-Graphiti, Fire motion and layout, standalone, home, U.S. denominations,
-countries, and Prayer Globe. Core runs its non-Fire suites concurrently (up to four lanes by default; override with
-`CORE_TEST_LANES`), including separate Explorer interaction and fixture lanes.
-`npm run test:desktop` runs both Explorer groups. Core then runs only Word Made
-Fire tracking and the default fixture-based browser suite serially, enforcing
-its 30-second budget within CI's 110-second core budget. Use `test:graphiti-history`
-for timelines and lineage or `test:graphiti-us` for affiliation pies and bars.
-`test:fire-real-media` opts into live GCS playback.
+deployment inputs. Run `npm test` for the main test suite. To run individual
+suites, use `npm run test:desktop` for Explorer, `npm run test:graphiti-history`
+for timelines and lineage, or `npm run test:graphiti-us` for affiliation charts.
+Use `npm run test:fire-real-media` to opt into live media playback tests.
 
 The [Pages workflow](.github/workflows/site.yml) uses Node 24 on Ubuntu 24.04
 and builds with `npm run build -- --deploy`. It runs the same suites as
