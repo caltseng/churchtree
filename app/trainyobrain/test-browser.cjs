@@ -26,14 +26,21 @@ async function assertFits(page) {
 async function checkHeaderNav(page, header, href, { open, close }) {
   const nav = header.getByRole('navigation', { name: 'Direct game links', includeHidden: true });
   const toggle = header.getByRole('button', { name: 'Games', exact: true });
-  const hasToggle = await toggle.count() > 0;
-  if (hasToggle) {
+  const hasToggle = (await toggle.count()) > 0;
+  const checkClosed = async () => {
     await nav.waitFor({ state: 'hidden' });
+    assert.equal(await header.locator('.page-toolbar:visible').count(), 0, 'closed Games toolbar is hidden');
+    assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+  };
+  if (hasToggle) {
+    await checkClosed();
     await open(toggle);
   }
   await nav.waitFor();
   assert.deepEqual(
-    await nav.locator('a[aria-current=page]:visible').evaluateAll((links) => links.map((link) => link.getAttribute('href'))),
+    await nav
+      .locator('a[aria-current=page]:visible')
+      .evaluateAll((links) => links.map((link) => link.getAttribute('href'))),
     [href],
     'game navigation marks exactly the current link',
   );
@@ -41,8 +48,7 @@ async function checkHeaderNav(page, header, href, { open, close }) {
   const navBox = await nav.boundingBox();
   const { width, height } = page.viewportSize();
   assert(
-    navBox.x >= 0 && navBox.x + navBox.width <= width + 1 &&
-      navBox.y >= 0 && navBox.y + navBox.height <= height + 1,
+    navBox.x >= 0 && navBox.x + navBox.width <= width + 1 && navBox.y >= 0 && navBox.y + navBox.height <= height + 1,
     `game navigation falls outside the ${width}x${height} viewport`,
   );
   await assertFits(page);
@@ -50,8 +56,7 @@ async function checkHeaderNav(page, header, href, { open, close }) {
     const buttonBox = await toggle.boundingBox();
     assert(navBox.y >= buttonBox.y + buttonBox.height, `menu overlaps Games at ${width}px`);
     await close(toggle);
-    await nav.waitFor({ state: 'hidden' });
-    assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+    await checkClosed();
   } else {
     const headerBox = await header.boundingBox();
     assert(
