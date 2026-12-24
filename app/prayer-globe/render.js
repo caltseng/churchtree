@@ -380,7 +380,7 @@ ${section(
 <html lang="en"><head>${shell.head({
       title: 'Prayer globe · Main Branch',
       description:
-        'Explore 81 countries and areas and their largest cities in World overview or Christian prayer mode.',
+        'Explore sourced briefings on countries, areas, and their largest cities in World overview or Christian prayer mode.',
       canonical: `https://${shell.domain}/prayer-globe/`,
     })}
 <meta name="referrer" content="no-referrer">
@@ -428,7 +428,7 @@ ${section(
 </div>
 </main>
 <section id="about" class="about" aria-labelledby="about-heading"><h2 id="about-heading">Sources and methods</h2>
-<p>Sourced briefings on 81 countries and areas and their largest cities.<span class="prayer-only"> Christian prayer mode adds church context and prayer focuses.</span></p>
+<p>Sourced briefings cover countries, areas, and their largest cities.<span class="prayer-only"> Christian prayer mode adds church context and prayer focuses.</span></p>
 <p id="globe-help"><span class="swatch covered"></span>Briefing <span class="swatch city"></span>City briefing <span class="swatch none"></span>No briefing yet. Zoom in to see city names.</p>
 <p>Places: United Nations, <a href="https://population.un.org/wup/">World Urbanization Prospects 2025</a> (CC BY 3.0 IGO), consistent with World Population Prospects 2024. Boundaries: <a href="https://www.naturalearthdata.com/">Natural Earth</a> 1:110m Admin 0 v5.1.2, public domain. Boundaries are for navigation, not a statement on disputed borders.</p>
 <div id="globe-methods"></div>
