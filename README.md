@@ -159,8 +159,8 @@ builds live in [caltseng/trainyobrain](https://github.com/caltseng/trainyobrain)
 To include its games at `/trainyobrain/`, run `npm run trainyobrain:fetch` to download
 and verify its newest published build, then `npm run build -- --with-trainyobrain`.
 `npm run test:trainyobrain` checks that the page loads, starts each game and keeps
-the Main Branch header under each site theme. During the navigation rollout it accepts
-both the Games dropdown and directly visible game links. If a newest release fails
+the Main Branch header under each site theme. The header shows no direct game links;
+the test checks that Quit and Stats lead back to the lobby. If a newest release fails
 the browser gate, deployment rebuilds and checks the previously deployed release instead
 (unless pinned to a specific release). `npm run ci` runs the fetch, build and browser check; see
 [TrainYoBrain deployment](docs/deployment.md#trainyobrain).
