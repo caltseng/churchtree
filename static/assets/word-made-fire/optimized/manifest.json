@@ -258,6 +258,13 @@
       "bytes": 19558,
       "source": "assets/word-made-fire/d18410a9-0440-4a63-8cc7-058376ea4c6e.jpeg",
       "sourceSha256": "2f269eeed4d3c42f6cbd9879c5b05754c15ab826147e564b3702f532aeb81398"
+    },
+    "e33744f2-fd3c-4ff2-98d2-df03ca4c55c2": {
+      "file": "assets/word-made-fire/optimized/e33744f2-fd3c-4ff2-98d2-df03ca4c55c2.webp",
+      "sha256": "9ba8a7462404313741d05c88a713bd726fc45f7e56f6a3a0928f28be1606f5c9",
+      "bytes": 11898,
+      "source": "assets/word-made-fire/e33744f2-fd3c-4ff2-98d2-df03ca4c55c2.jpeg",
+      "sourceSha256": "20bef145ad682cf313829341c8a1d4cb56ce1aee8c2fa30092ef0d292f699f13"
     }
   }
 }

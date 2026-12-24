@@ -1409,6 +1409,73 @@
           "qualification": "Muted functional playback and seek verification, not human listening."
         }
       }
+    },
+    {
+      "sunoId": "e33744f2-fd3c-4ff2-98d2-df03ca4c55c2",
+      "title": "Withstand Him",
+      "sha256": "b081a13954a1819fbcf2aa6f062861c105aece737c72df233cdf0a9e89e1f563",
+      "bytes": 2489010,
+      "storageGeneration": "1798037170358855",
+      "sourceExport": {
+        "sha256": "ebafbfaa1cd9f339ec6a5011247dd888306a2fcd115f1e09bc72bee09315de9b",
+        "bytes": 2484820,
+        "storageGeneration": "1798037169395321"
+      },
+      "metadata": {
+        "title": "Withstand Him",
+        "artist": "Word Made Fire",
+        "album": "Word Made Fire",
+        "albumArtist": "Word Made Fire",
+        "albumArtistCompatibility": "TPE2 and TXXX:ALBUMARTIST",
+        "id3Version": "2.4"
+      },
+      "audio": {
+        "sha256": "d050db4e96f8aa8ddb2f9c476059be63df6e28dda28e408dfdbdf4b529ea67cb",
+        "bytes": 2454048,
+        "durationSeconds": 106.032,
+        "sampleRateHz": 48000,
+        "channels": 2,
+        "byteExactAfterId3": true
+      },
+      "artwork": {
+        "action": "preserved",
+        "originalEmbeddedSha256": "3173a4487dc4ca90bb348804b31e88f786ad0252d0d3002566905f7132ba6728",
+        "deliveryEmbeddedSha256": "3173a4487dc4ca90bb348804b31e88f786ad0252d0d3002566905f7132ba6728",
+        "approvedSiteSha256": "20bef145ad682cf313829341c8a1d4cb56ce1aee8c2fa30092ef0d292f699f13",
+        "approvedSourceUrl": "https://cdn2.suno.ai/image_large_e33744f2-fd3c-4ff2-98d2-df03ca4c55c2.jpeg"
+      },
+      "verification": {
+        "anonymousGetStatus": 200,
+        "contentType": "audio/mpeg",
+        "cacheControl": "public,max-age=3600",
+        "ranges": [
+          {
+            "status": 206,
+            "contentRange": "bytes 0-1023/2489010"
+          },
+          {
+            "status": 206,
+            "contentRange": "bytes 1244505-1245528/2489010"
+          }
+        ],
+        "url": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/e33744f2-fd3c-4ff2-98d2-df03ca4c55c2/audio.mp3?v=b081a13954a1819fbcf2aa6f062861c105aece737c72df233cdf0a9e89e1f563",
+        "observedGeneration": "1798037170358855",
+        "verifiedAt": "2026-12-23T14:46:11.374917+00:00",
+        "externalTagReader": "Windows media property handler",
+        "nativeDuration100ns": 1060320000,
+        "browser": {
+          "checkedAt": "2026-12-23T14:49:39.459Z",
+          "engine": "Microsoft Edge",
+          "muted": true,
+          "durationSeconds": 106,
+          "seekTargetSeconds": 53,
+          "advancedAfterSeekSeconds": 53.239424,
+          "readyState": 4,
+          "playbackAdvances": true,
+          "url": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/e33744f2-fd3c-4ff2-98d2-df03ca4c55c2/audio.mp3?v=b081a13954a1819fbcf2aa6f062861c105aece737c72df233cdf0a9e89e1f563",
+          "qualification": "Muted functional playback and seek verification, not human listening."
+        }
+      }
     }
   ],
   "additions": [

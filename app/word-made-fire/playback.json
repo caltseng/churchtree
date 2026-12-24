@@ -21,7 +21,8 @@
     "2026-12-05 sync added 3 owner exports; their originals are recorded here and in the cloud manifest, not in the pinned 2026-12-01 receipt.",
     "2026-12-14 complete playlist check removed Cinematic Lamb 801c5fd5-df0a-42be-a9ff-6746918205e1 from the active inventory; immutable media and tracking history remain retained.",
     "2026-12-14 sync added two official owner exports; their originals are recorded here and in the cloud manifest, not in the pinned 2026-12-01 receipt.",
-    "2026-12-23 four website additions use independently reviewed official owner exports; Withstand Him audio is preserved but its website addition awaits the owner-approved revised video. Prior recordings, immutable objects and the pinned sourceReceipt are unchanged."
+    "2026-12-23 four website additions use independently reviewed official owner exports; Withstand Him audio is preserved but its website addition awaits the owner-approved revised video. Prior recordings, immutable objects and the pinned sourceReceipt are unchanged.",
+    "2026-12-24 Withstand Him completes the website additions with its owner-approved AI imagery preview and the already reviewed, unchanged original export and tagged audio delivery. No audio or cloud manifest was rewritten."
   ],
   "songs": [
     {
@@ -299,6 +300,18 @@
         "channels": 2
       },
       "storageGeneration": "1798037171657577"
+    },
+    {
+      "sunoId": "e33744f2-fd3c-4ff2-98d2-df03ca4c55c2",
+      "originalTitle": "Withstand Him",
+      "bytes": 2484820,
+      "sha256": "ebafbfaa1cd9f339ec6a5011247dd888306a2fcd115f1e09bc72bee09315de9b",
+      "audio": {
+        "durationSeconds": 106.032,
+        "sampleRateHz": 48000,
+        "channels": 2
+      },
+      "storageGeneration": "1798037169395321"
     }
   ]
 }

@@ -5,8 +5,8 @@
 // 2026-12-14 complete playlist: Cinematic Lamb (801c5fd5) retired; two distinct
 // owner exports added (19 active recording UUIDs; see tracking.json).
 // 2026-12-23 complete playlist: five new owner exports, none removed.
-// Four website additions; Withstand Him remains blocked pending its revised video
-// (23 active recording UUIDs; exact membership and delivery in tracking.json).
+// 2026-12-24 all additions are active; Withstand Him uses its owner-approved AI imagery.
+// Exact playlist membership and cross-platform delivery remain in tracking.json.
 // Existing style labels: signed-out playlist DOM, 2026-11-28T22:02:43.065Z;
 // later songs: signed-out playlist API and song pages, 2026-12-04, 2026-12-05 and 2026-12-14.
 // Styles are public labels. References/translation mappings are owner requests,
@@ -437,6 +437,19 @@ module.exports = {
       artwork: {
         sourceUrl: 'https://cdn2.suno.ai/image_large_d18410a9-0440-4a63-8cc7-058376ea4c6e.jpeg',
         sha256: '2f269eeed4d3c42f6cbd9879c5b05754c15ab826147e564b3702f532aeb81398',
+      },
+    },
+    {
+      id: 'e33744f2-fd3c-4ff2-98d2-df03ca4c55c2',
+      title: 'Withstand Him',
+      references: [{ book: '1 Peter', chapter: 5, start: 8, end: 9 }],
+      styles: [],
+      embed: 'suno',
+      mappingEvidence:
+        'Exact Suno song-page lyrics explicitly identify 1 Peter 5:8-9, viewed signed-out 2026-12-23. No public display_tags were supplied. Translation unverified; not mapped to an owner request.',
+      artwork: {
+        sourceUrl: 'https://cdn2.suno.ai/image_large_e33744f2-fd3c-4ff2-98d2-df03ca4c55c2.jpeg',
+        sha256: '20bef145ad682cf313829341c8a1d4cb56ce1aee8c2fa30092ef0d292f699f13',
       },
     },
   ],

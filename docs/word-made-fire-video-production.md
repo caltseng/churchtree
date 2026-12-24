@@ -295,11 +295,11 @@ website and Instagram states separately.
 
 ## New playlist scenic previews, 2026-12-23
 
-The four additions retain the established portrait lyric treatment and use
-different filmed sources. The complete playlist snapshot also includes
-Withstand Him; its website and social activation remain blocked in the
-[tracking matrix](word-made-fire-tracking.md) while its revised visual is pending.
-Neither rejected comparison is an approved production asset.
+The filmed additions retain the established portrait lyric treatment and use
+different sources. Withstand Him completes the batch with the separately
+approved AI imagery treatment described below. The
+[tracking matrix](word-made-fire-tracking.md) distinguishes website availability
+from verified Instagram publication.
 
 | Recording UUID | Footage and credit | Visual transformation |
 | --- | --- | --- |
@@ -323,6 +323,20 @@ Sustained releases remain approximate. Model comparisons and unresolved
 translation/timing qualifications belong in the UUID-keyed
 [production notes](../app/word-made-fire/video-production-notes.json), not public
 descriptions. No human listening or exact karaoke approval is claimed.
+
+Withstand Him (`e33744f2-fd3c-4ff2-98d2-df03ca4c55c2`) is an
+owner-approved exception to the filmed-source direction: AI-generated scene,
+cage and lion images, animated locally as layers with procedural embers.
+The owner approved the exact final MP4 for website and Instagram, replacing
+the earlier filmed-walking-lion requirement. It is not filmed footage and
+does not use a Pexels source or videographer credit. Its visible credit is
+`AI-generated imagery.` The resting-zoo-lion and waves comparisons, and both
+procedural animation studies, remain unselected and inactive.
+The preview preserves the original-speed 68–98s excerpt and byte-identical
+prepared AAC packets. Authored cue text and times are unchanged; lyric
+placement moved upward. Automated timing evidence is not human listening
+approval or exact karaoke synchronization. The existing full-song audio,
+cloud manifest and all previously active recordings remain unchanged.
 
 ## Acceptance and handoff
 

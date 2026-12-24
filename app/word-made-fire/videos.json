@@ -320,5 +320,17 @@
     "description": "Divine provision and precious promises beside a waterfall in a green gorge.",
     "sourceUrl": "https://www.pexels.com/video/serene-waterfall-in-lush-green-gorge-39506007/",
     "licenseUrl": "https://www.pexels.com/license/"
+  },
+  {
+    "songId": "e33744f2-fd3c-4ff2-98d2-df03ca4c55c2",
+    "kind": "preview",
+    "src": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/e33744f2-fd3c-4ff2-98d2-df03ca4c55c2/ai-imagery-preview-30-fe45ccde7d4c7f89.mp4?v=fe45ccde7d4c7f895038a808e3e7f4779b8926290d008c3c3a3d75251e383c29",
+    "poster": "https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/e33744f2-fd3c-4ff2-98d2-df03ca4c55c2/ai-imagery-preview-30-0793e7d1ba494890.jpg?v=0793e7d1ba494890aa96c1c4e94e0713f648b339cc6182d1d7960627406fcbc7",
+    "durationSeconds": 30,
+    "width": 1080,
+    "height": 1920,
+    "sourceAudioStartSeconds": 68,
+    "credit": "AI-generated imagery.",
+    "description": "A call to watchfulness and steadfast faith, with an imagined caged lion in the wilderness. Lyric captions follow phrases; individual words may not line up exactly."
   }
 ]
