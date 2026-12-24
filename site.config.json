@@ -207,9 +207,7 @@
       "title": "Prayer globe",
       "path": "prayer-globe/",
       "kind": "Interactive globe",
-      "description": "Explore the 80 most populous countries and areas and their largest cities in World overview or Christian prayer mode.",
-      "tags": ["160 briefings", "World overview", "Christian prayer"],
-      "action": "Explore the globe"
+      "description": "Explore the 80 most populous countries and areas and their largest cities in World overview or Christian prayer mode."
     },
     {
       "id": "global-church",
@@ -217,9 +215,7 @@
       "title": "The global church",
       "path": "global-church/",
       "kind": "Sourced historical timeline",
-      "description": "Explore selected episodes of Christianity in China, Cambodia, Thailand and Bulgaria.",
-      "tags": ["Country histories", "Parallel episodes", "Evidence and gaps"],
-      "action": "Choose a country"
+      "description": "Explore selected episodes of Christianity in China, Cambodia, Thailand and Bulgaria."
     },
     {
       "id": "us-denominations",
@@ -227,9 +223,7 @@
       "title": "U.S. denominations",
       "path": "us-denominations/",
       "kind": "Affiliation explorer",
-      "description": "See how common U.S. adult religious affiliations are, from Pew Research Center's 2023-24 study.",
-      "tags": ["National estimates", "Two affiliation lenses", "Sourced detail"],
-      "action": "Explore U.S. affiliations"
+      "description": "See how common U.S. adult religious affiliations are, from Pew Research Center's 2023-24 study."
     },
     {
       "id": "church-history",
@@ -237,13 +231,7 @@
       "title": "Church History",
       "path": "church-history/",
       "kind": "Interactive atlas",
-      "description": "Trace the people, churches, splits and reunions that shaped Christian traditions, then open the histories behind them.",
-      "tags": [
-        "Branching maps",
-        "Timelines",
-        "Sourced histories"
-      ],
-      "action": "Explore church history"
+      "description": "Trace the people, churches, splits and reunions that shaped Christian traditions, then open the histories behind them."
     },
     {
       "id": "westminster",
@@ -251,26 +239,16 @@
       "title": "Westminster Standards",
       "path": "westminster-standards/",
       "kind": "Primary-source collection",
-      "description": "Read the Confession of Faith, Shorter Catechism and Larger Catechism.",
-      "tags": [
-        "Confession of Faith",
-        "Shorter Catechism",
-        "Larger Catechism"
-      ],
-      "action": "Choose a Westminster reading"
+      "description": "Read the Confession of Faith, Shorter Catechism and Larger Catechism."
     },
     {
       "id": "word-made-fire",
       "shareSiteName": "Word Made Fire",
       "shareImageAlt": "The original orange Word Made Fire flame and sound waves against black.",
-      "previewImage": "assets/word-made-fire/optimized/poster.png",
       "touchIcon": "assets/word-made-fire/optimized/poster.png",
       "title": "Word Made Fire",
       "path": "word-made-fire/",
-      "kind": "Bible-verse music",
-      "description": "Short Bible verses set to music. Discover Word Made Fire and its playlist.",
-      "tags": ["Scripture", "Music"],
-      "action": "Visit Word Made Fire"
+      "description": "Short Bible verses set to music. Discover Word Made Fire and its playlist."
     }
   ],
   "countryHistories": [
@@ -289,7 +267,6 @@
       "lastVerified": "2024-10-22",
       "kind": "Sourced historical timeline",
       "description": "Selected episodes, 635-2024: encounters, traditions, indigenous developments and ruptures.",
-      "tags": ["635-2024", "Evidence and gaps"],
       "action": "Explore church in China"
     },
     {
@@ -309,7 +286,6 @@
       "noScript": "The complete sourced text is available above. Follow record links to bookmark an episode; expand its evidence to read source locators.",
       "kind": "Sourced historical timeline",
       "description": "Selected episodes, 1555-2025: communities, language, lay agency, displacement and reconstruction.",
-      "tags": ["1555-2025", "Evidence and gaps"],
       "action": "Explore church in Cambodia"
     },
     {
@@ -326,7 +302,6 @@
       "lastVerified": "2023",
       "kind": "Sourced historical timeline",
       "description": "Selected episodes, 1567-2023: communities, local agency, language, institutions and cross-border links.",
-      "tags": ["1567-2023", "Evidence and gaps"],
       "action": "Explore church in Thailand"
     },
     {
@@ -343,7 +318,6 @@
       "lastVerified": "2024-06-30",
       "kind": "Sourced historical timeline",
       "description": "Slavonic worship, medieval patriarchates, and Orthodox, Catholic and Protestant life under changing states.",
-      "tags": ["343-2024", "Evidence and gaps"],
       "action": "Explore church in Bulgaria"
     }
   ],
