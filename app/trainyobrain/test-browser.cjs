@@ -22,6 +22,50 @@ async function assertFits(page) {
   );
 }
 
+// During rollout, releases can either disclose the links or show them directly.
+async function checkHeaderNav(page, header, href, { open, close }) {
+  const nav = header.getByRole('navigation', { name: 'Direct game links', includeHidden: true });
+  const toggle = header.getByRole('button', { name: 'Games', exact: true });
+  const hasToggle = (await toggle.count()) > 0;
+  const checkClosed = async () => {
+    await nav.waitFor({ state: 'hidden' });
+    assert.equal(await header.locator('.page-toolbar:visible').count(), 0, 'closed Games toolbar is hidden');
+    assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+  };
+  if (hasToggle) {
+    await checkClosed();
+    await open(toggle);
+  }
+  await nav.waitFor();
+  assert.deepEqual(
+    await nav
+      .locator('a[aria-current=page]:visible')
+      .evaluateAll((links) => links.map((link) => link.getAttribute('href'))),
+    [href],
+    'game navigation marks exactly the current link',
+  );
+  assert.equal(await nav.locator('a:visible').count(), games.length + 1);
+  const navBox = await nav.boundingBox();
+  const { width, height } = page.viewportSize();
+  assert(
+    navBox.x >= 0 && navBox.x + navBox.width <= width + 1 && navBox.y >= 0 && navBox.y + navBox.height <= height + 1,
+    `game navigation falls outside the ${width}x${height} viewport`,
+  );
+  await assertFits(page);
+  if (hasToggle) {
+    const buttonBox = await toggle.boundingBox();
+    assert(navBox.y >= buttonBox.y + buttonBox.height, `menu overlaps Games at ${width}px`);
+    await close(toggle);
+    await checkClosed();
+  } else {
+    const headerBox = await header.boundingBox();
+    assert(
+      navBox.y >= headerBox.y && navBox.y + navBox.height <= headerBox.y + headerBox.height + 1,
+      `direct game links fall outside the header at ${width}px`,
+    );
+  }
+}
+
 async function assertMeta(page, title) {
   assert.equal(await page.locator('h1').count(), 1);
   assert.equal(await page.getByRole('link', { name: 'Main Branch home' }).count(), 1);
@@ -97,20 +141,17 @@ async function check(browser, base, { width, height, touch }, screenshots) {
   await page.screenshot({ path: path.join(screenshots, `trainyobrain-home-${width}.png`) });
   const headerHeight = await page.locator('.page-header').evaluate((el) => el.getBoundingClientRect().height);
 
-  // The header and its Games menu stay the same in the lobby and every game.
+  // The header and its game navigation stay the same in the lobby and every game.
   const verifyHeader = async (slug) => {
-    assert.equal(await page.locator('.page-header').evaluate((el) => el.getBoundingClientRect().height), headerHeight);
-    assert.equal(await page.locator('.page-toolbar:visible').count(), 0);
-    const toggle = page.getByRole('button', { name: 'Games', exact: true });
-    await toggle.focus();
-    await page.keyboard.press('Enter');
-    assert.equal(
-      await page.locator('.game-nav [aria-current=page]').getAttribute('href'),
-      slug ? `?game=${slug}` : './',
-    );
-    assert.equal(await page.locator('.game-nav a:visible').count(), 5);
-    await assertFits(page);
-    await page.keyboard.press('Escape');
+    const header = page.locator('.page-header');
+    assert.equal(await header.evaluate((el) => el.getBoundingClientRect().height), headerHeight);
+    await checkHeaderNav(page, header, slug ? `?game=${slug}` : './', {
+      open: async (toggle) => {
+        await toggle.focus();
+        await page.keyboard.press('Enter');
+      },
+      close: () => page.keyboard.press('Escape'),
+    });
   };
   await verifyHeader();
 
@@ -135,8 +176,8 @@ async function check(browser, base, { width, height, touch }, screenshots) {
   await context.close();
 }
 
-// The release's own development header, restored on the built page: its Games menu opens below the toggle.
-async function checkStandaloneGamesToggle(browser, base) {
+// Restore the release's own header on the built page to check its standalone layout.
+async function checkStandaloneNav(browser, base) {
   const source = fs.readFileSync(path.resolve(__dirname, '../../.tmp/trainyobrain/build/index.html'), 'utf8');
   const header = source.match(/<header id="standalone-header">[\s\S]*?<\/header>/)?.[0];
   assert(header, 'standalone header missing from the TrainYoBrain release');
@@ -153,18 +194,12 @@ async function checkStandaloneGamesToggle(browser, base) {
         await route.fulfill({ response, body });
       });
       await page.goto(url);
-      const toggle = page.getByRole('button', { name: 'Games', exact: true });
-      const nav = page.getByRole('navigation', { name: 'Direct game links' });
       await page.getByRole('heading', { name: /TrainYoBrain.*Number Bonds/, level: 1 }).waitFor();
-      const activate = () => (hasTouch ? toggle.tap({ timeout: 5000 }) : toggle.click({ timeout: 5000 }));
-      await activate();
-      await nav.waitFor();
-      const [buttonBox, navBox] = await Promise.all([toggle.boundingBox(), nav.boundingBox()]);
-      assert(navBox.y >= buttonBox.y + buttonBox.height, `menu overlaps Games at ${width}px`);
-      await activate();
-      await nav.waitFor({ state: 'hidden' });
-      assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
-      await assertFits(page);
+      const activate = (toggle) => (hasTouch ? toggle.tap({ timeout: 5000 }) : toggle.click({ timeout: 5000 }));
+      await checkHeaderNav(page, page.locator('#standalone-header'), '?game=number-bonds', {
+        open: activate,
+        close: activate,
+      });
     } finally {
       await page.close();
     }
@@ -193,7 +228,7 @@ async function run() {
       { width: 390, height: 844, touch: true },
     ])
       await check(browser, base, viewport, screenshots);
-    if (site) await checkStandaloneGamesToggle(browser, base);
+    if (site) await checkStandaloneNav(browser, base);
     console.log(`TrainYoBrain ${record.commit} loads, starts every game and keeps its header (${base}).`);
   } finally {
     if (browser) await browser.close();
