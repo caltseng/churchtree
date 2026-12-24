@@ -153,7 +153,7 @@
           "sources": [
             {
               "sourceId": "chad-wfp-nov-2026-brief",
-              "locator": "First page, Situation Overview and October reference month; exact publication day not verified"
+              "locator": "First page, Situation Overview and October reference month; exact publication day unknown"
             }
           ]
         },
@@ -240,7 +240,7 @@
       },
       "recent": {
         "status": "none-found",
-        "note": "Reviewed World Bank urban-resilience materials, INSEED releases and UN humanitarian reporting through 14 December 2026. A dated city-specific result was not verified inside the preceding 90 days; national humanitarian figures are not used as city figures."
+        "note": "Reviewed World Bank urban-resilience materials, INSEED releases and UN humanitarian reporting through 14 December 2026. The sources did not provide a dated city-specific result for the preceding 90 days. National humanitarian figures describe Chad as a whole."
       },
       "measures": [
         {
@@ -329,7 +329,7 @@
           "id": "ndjamena-chad-evangelical-alliance-context",
           "category": "church",
           "title": "Church cooperation supports Chadian-language Scripture",
-          "summary": "Scripture editions in Chadian languages, including Chadian Arabic in two scripts, feature in the Alliance Biblique du Tchad's own August 2026 account of its church-created partnership. This is national context, not verified N'Djamena activity or a translation census.",
+          "summary": "Scripture editions in Chadian languages, including Chadian Arabic in two scripts, feature in the Alliance Biblique du Tchad's own August 2026 account of its church-created partnership. The account lists selected editions rather than all available translations.",
           "prayerFocus": "Churches and Scripture workers to support understandable editions in local languages and scripts, with teaching that respects the people and cultures using them.",
           "scope": "country-context",
           "referenceYear": 2026,
@@ -344,7 +344,7 @@
           "id": "ndjamena-church-priority-2026",
           "category": "church",
           "title": "Bible teaching extends beyond supplying books",
-          "summary": "Reading plans, quizzes and teaching on family life, humility, addictions and relationships accompany Bible Week participation by churches in the Alliance's own account. This is national context, not verified N'Djamena activity or a nationwide discipleship assessment.",
+          "summary": "Reading plans, quizzes and teaching on family life, humility, addictions and relationships accompany Bible Week participation by churches in the Alliance's own account.",
           "prayerFocus": "Church teachers using these resources to develop patient discipleship, responsible family care and respectful conversations, with local congregations sharing the work rather than depending on occasional events.",
           "scope": "country-context",
           "sources": [

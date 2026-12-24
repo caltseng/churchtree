@@ -55,7 +55,10 @@ the validator as a workaround.
 
 - Research city-specific church life where safe rather than relabelling a
   national profile. National material on city pages uses `country-context` and
-  keeps its geography. Do not imply a ministry operates in the city without
+  keeps its geography. Rely on the visible **Country context** tag instead of
+  adding city-activity verification disclaimers. Keep limitations that change
+  how readers interpret a claim, such as figures that apply nationally rather
+  than to the city. Do not imply a ministry operates in the city without
   evidence. A city data gap is not zero or nationwide absence.
 - Never combine incompatible definitions into a range or multiply an adult or
   national share by a city's all-ages population. Derivations need matched
