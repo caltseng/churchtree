@@ -140,7 +140,7 @@ const previewed = (preview) =>
 async function settle(page, before) {
   let last = before;
   let stillSince = null;
-  for (const deadline = Date.now() + 3000; Date.now() < deadline; ) {
+  for (const deadline = Date.now() + 3000; Date.now() < deadline;) {
     await frame(page);
     const current = await domain(page);
     const moved = current[0] !== before[0];

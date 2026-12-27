@@ -207,7 +207,7 @@ async function externalReport(entries, { timeout = 15000, concurrency = 6, log =
     groups = {};
   await Promise.all(
     Array.from({ length: concurrency }, async () => {
-      for (let url; (url = queue.shift()); ) {
+      for (let url; (url = queue.shift());) {
         const outcome = await probe(url, timeout);
         const detail = outcome.error || `${outcome.status}${outcome.location ? ` -> ${outcome.location}` : ''}`;
         (groups[classify(outcome)] ||= []).push(`${url} [${detail}] in ${[...new Set(urls.get(url))].join(', ')}`);

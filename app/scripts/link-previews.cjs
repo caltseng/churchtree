@@ -37,7 +37,7 @@ const relative = (root, file) => path.relative(root, file).split(path.sep).join(
 function jpegSize(bytes, filename) {
   assert(bytes[0] === 0xff && bytes[1] === 0xd8, `${filename}: expected JPEG bytes`);
   let dimensions, inScan, hasData;
-  for (let offset = 2; offset < bytes.length; ) {
+  for (let offset = 2; offset < bytes.length;) {
     if (inScan) {
       const next = bytes.indexOf(0xff, offset);
       if (next === -1) break;
@@ -73,7 +73,7 @@ function jpegSize(bytes, filename) {
 function validateTouchIcon(bytes, filename) {
   assert(bytes.subarray(0, 8).toString('hex') === '89504e470d0a1a0a', `${filename}: expected PNG bytes`);
   const data = [];
-  for (let offset = 8; offset + 12 <= bytes.length; ) {
+  for (let offset = 8; offset + 12 <= bytes.length;) {
     const size = bytes.readUInt32BE(offset);
     const type = bytes.toString('ascii', offset + 4, offset + 8);
     const end = offset + 12 + size;
