@@ -59,8 +59,11 @@ async function run() {
     }
 
     const noScript = await browser.newPage({ javaScriptEnabled: false });
-    await noScript.route(`${standalone}**`, (route) => route.abort());
+    // A 204 leaves the fallback document visible after Chromium follows the refresh.
+    await noScript.route(standalone, (route) => route.fulfill({ status: 204 }));
+    const refreshed = noScript.waitForRequest(standalone);
     await noScript.goto(new URL('/trainyobrain/', base).href);
+    assert((await refreshed).isNavigationRequest());
     assert.equal(
       await noScript.getByRole('link', { name: 'Play at trainyobrain.com' }).getAttribute('href'),
       standalone,
