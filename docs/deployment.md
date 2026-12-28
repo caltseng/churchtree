@@ -186,9 +186,11 @@ digest and the downloaded archive, and its page to have the expected shell. The 
 build wraps it in the Main Branch header and writes
 [`/trainyobrain/release.json`](https://main-branch.com/trainyobrain/release.json),
 which records the deployed commit, release and checksum.
-`npm run test:trainyobrain` then checks the page loads, each game starts from a link and
-from the lobby, and the header, icons and share metadata are correct under each site
-theme. Pass an origin to check the live site:
+`npm run test:trainyobrain` then checks that every game in the release's lobby starts
+and can quit. If the release has direct game links, the check verifies they stay hidden
+in the embed, cover the lobby catalog exactly once and open the matching games.
+The check also covers Stats navigation, header layout, icons and share metadata.
+Pass an origin to check the live site:
 `node app/trainyobrain/test-browser.cjs https://main-branch.com`.
 
 A missing, corrupt or unusable newest build never replaces the working page: the step
