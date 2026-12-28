@@ -105,7 +105,7 @@ let html = page(fs.readFileSync(path.join(root, 'app/templates/home.html'), 'utf
   headerClass: 'home-header site-nav',
   skipLabel: 'Skip to explorations',
   footerContent:
-    '<strong>Follow your curiosity. Keep the sources.</strong><span>History, Scripture, music, and the world outside your window.</span><a href="https://calebtseng.com/" target="_blank" rel="noopener">About me &#8599;</a>',
+    '<strong>Follow your curiosity. Keep the sources.</strong><span>History, Scripture, music, and the world outside your window.</span><a href="https://trainyobrain.com/">TrainYoBrain &#8599;</a><a href="https://calebtseng.com/" target="_blank" rel="noopener">About me &#8599;</a>',
 })
   .replace('{{items}}', () => JSON.stringify(homeItems).replaceAll('<', '\\u003c'))
   .replace(

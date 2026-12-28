@@ -52,7 +52,6 @@ jobs:
     outputs:
       release: ${{ steps.release.outputs.id }}
       backend-tag: ${{ steps.release.outputs.tag }}
-      trainyobrain: ${{ steps.trainyobrain.outputs.commit }}
     steps:
       - name: Check out code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -90,36 +89,10 @@ jobs:
           fi
       - name: Test and build Go server
         run: npm run test:backend && npm run build:server
-      # The newest TrainYoBrain release, else the build main-branch.com already serves.
-      # Set repository variable TRAINYOBRAIN_COMMIT to pin one build (rollback).
-      - name: Choose and verify the TrainYoBrain build
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-          TRAINYOBRAIN_COMMIT: ${{ vars.TRAINYOBRAIN_COMMIT }}
-        run: npm run trainyobrain:fetch
       - name: Build, validate, and test the published site
-        run: node app/scripts/ci-budget.cjs core bash -e -c 'npm run build -- --deploy --with-trainyobrain && npm run check && npm run test:core'
-      - name: TrainYoBrain page, games and Main Branch header
-        id: trainyobrain
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-          TRAINYOBRAIN_COMMIT: ${{ vars.TRAINYOBRAIN_COMMIT }}
-        run: |
-          set -euo pipefail
-          field() { node -p "require('./.tmp/trainyobrain/selected.json').$1"; }
-          if ! npm run test:trainyobrain; then
-            # A newest build that fails here is skipped; the site keeps the build already deployed.
-            [ "$(field source)" = latest ] || exit 1
-            rejected="$(field commit)"
-            echo "::warning title=TrainYoBrain build::$rejected failed this site's checks; keeping the deployed build."
-            node app/trainyobrain/release.cjs fetch --reject "$rejected"
-            npm run build -- --deploy --with-trainyobrain
-            npm run check
-            npm run test:trainyobrain
-          fi
-          commit="$(field commit)"
-          echo "commit=$commit" >> "$GITHUB_OUTPUT"
-          echo "TrainYoBrain build: [\`$commit\`](https://github.com/caltseng/trainyobrain/commit/$commit) ($(field source))" >> "$GITHUB_STEP_SUMMARY"
+        run: node app/scripts/ci-budget.cjs core bash -e -c 'npm run build -- --deploy && npm run check && npm run test:core'
+      - name: Verify the TrainYoBrain redirect
+        run: npm run test:trainyobrain-redirect
       - name: Graphiti charts and default timelines
         env:
           CALENDAR_SCREENSHOTS: .tmp/browser-check
@@ -323,7 +296,6 @@ jobs:
         env:
           TAG: ${{ needs.checks.outputs.backend-tag }}
           CONTENT_RELEASE: ${{ needs.checks.outputs.release }}
-          TRAINYOBRAIN: ${{ needs.checks.outputs.trainyobrain }}
         run: |
           set -euo pipefail
           pages=https://main-branch.com
@@ -333,12 +305,14 @@ jobs:
             curl --fail --silent --show-error "$pages/$config" -o "$RUNNER_TEMP/backend-config.js" &&
             grep -Fq "release: \"$CONTENT_RELEASE\"" "$RUNNER_TEMP/backend-config.js" &&
             grep -Fq "https://$TAG---main-branch-production-am5wudfpdq-ue.a.run.app" "$RUNNER_TEMP/backend-config.js" &&
-            curl --fail --silent --show-error "$pages/trainyobrain/release.json?run=$GITHUB_RUN_ID" -o "$RUNNER_TEMP/trainyobrain.json" &&
-            grep -Fq "\"commit\": \"$TRAINYOBRAIN\"" "$RUNNER_TEMP/trainyobrain.json"
+            curl --fail --silent --show-error "$pages/trainyobrain/?game=grid-sum&run=$GITHUB_RUN_ID" -o "$RUNNER_TEMP/trainyobrain.html" &&
+            grep -Fq "location.replace('https://trainyobrain.com/' + location.search + location.hash)" "$RUNNER_TEMP/trainyobrain.html" &&
+            grep -Fq '<a href="https://trainyobrain.com/">' "$RUNNER_TEMP/trainyobrain.html" &&
+            test "$(curl -sS -o /dev/null -w '%{http_code}' "$pages/trainyobrain/release.json?run=$GITHUB_RUN_ID")" = 404
           }
           for attempt in {1..12}; do
             if verify_release; then break; fi
-            if [ "$attempt" = 12 ]; then echo 'Pages did not serve this release and backend tag'; exit 1; fi
+            if [ "$attempt" = 12 ]; then echo 'Pages did not serve the expected backend tag and TrainYoBrain redirect'; exit 1; fi
             sleep 5
           done
           for route in '' prayer-globe/ church-history/ china-history/ us-denominations/ wcf/2.html wsc/3.html wlc/4.html trainyobrain/; do

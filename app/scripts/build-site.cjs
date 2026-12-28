@@ -261,8 +261,6 @@ writeBackendConfig(productionOrigin);
 
 async function finish() {
   await require('./build-graphiti.cjs')(output);
-  if (process.argv.includes('--with-trainyobrain'))
-    require('../trainyobrain/release.cjs').publish(output, shell, config);
   const pages = files(output).filter((file) => file.endsWith('.html'));
   for (const file of pages) versionHTML(file, path.dirname(file));
   // Standalone runtime files are already in their published form.
@@ -270,6 +268,11 @@ async function finish() {
   require('./link-previews.cjs').publish(
     output,
     files(output).filter((file) => file.endsWith('.html')),
+  );
+  fs.mkdirSync(path.join(output, 'trainyobrain'));
+  fs.copyFileSync(
+    path.join(repo, 'app/templates/trainyobrain-redirect.html'),
+    path.join(output, 'trainyobrain/index.html'),
   );
 
   fs.writeFileSync(path.join(output, 'CNAME'), config.domain + '\n');

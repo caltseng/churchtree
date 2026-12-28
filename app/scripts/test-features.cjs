@@ -24,6 +24,8 @@ const publishedPages = files(root).filter((file) => file.endsWith('.html') && ma
 for (const file of publishedPages) {
   const html = fs.readFileSync(file, 'utf8'),
     route = path.relative(root, file).split(path.sep).join('/');
+  // The external redirect has no Main Branch page shell and has its own smoke test.
+  if (route === 'trainyobrain/index.html') continue;
   const siteName = route === 'word-made-fire/index.html' ? 'Word Made Fire' : 'Main Branch';
   assert.deepEqual(
     html.match(/<meta property="og:site_name"[^>]*>/g),
