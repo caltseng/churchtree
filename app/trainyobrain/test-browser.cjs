@@ -153,13 +153,21 @@ async function check(browser, base, { width, height, touch }, screenshots) {
   const count = await (await lobbyChoices()).count();
   assert(count > 0, 'the lobby offers games');
   const games = new Map();
+  const assertPlaying = async (id, name) => {
+    const play = page.locator('.play-area:visible');
+    await play.waitFor();
+    assert.equal(await play.getAttribute('data-game'), id, `${name} opens the expected game`);
+  };
   for (let index = 0; index < count; index++) {
-    await (await lobbyChoices()).nth(index).check({ force: true });
+    const choice = (await lobbyChoices()).nth(index);
+    const id = await choice.locator('..').getAttribute('data-game');
+    assert(id, 'each lobby choice identifies its game');
+    await choice.check({ force: true });
     const name = await page.locator('.training-home .game-hero h3').innerText();
     assert(name.trim(), 'the chosen lobby game has a name');
     assert(await page.getByRole('radio', { name, exact: true }).isChecked(), `the lobby selects ${name}`);
     await page.getByRole('button', { name: "Let's play", exact: true }).click();
-    await page.locator('.play-area').waitFor();
+    await assertPlaying(id, name);
     await verifyHeader();
     if (navCount) {
       const current = nav.locator('a[aria-current="page"]');
@@ -167,7 +175,7 @@ async function check(browser, base, { width, height, touch }, screenshots) {
       const href = await current.getAttribute('href');
       assert.match(href, /^\?game=[a-z0-9-]+$/, `${name} marks a direct game link`);
       assert(!games.has(href), `${name} has a distinct direct game link`);
-      games.set(href, name);
+      games.set(href, { id, name });
     }
     await checkQuit(page);
     if (index + 1 < count) await page.goto(home);
@@ -181,10 +189,10 @@ async function check(browser, base, { width, height, touch }, screenshots) {
     );
   }
 
-  for (const [href, name] of games) {
+  for (const [href, { id, name }] of games) {
     await page.goto(new URL(href, home).href);
     await page.getByRole('heading', { name: `TrainYoBrain · ${name}`, exact: true }).waitFor();
-    await page.locator('.play-area').waitFor();
+    await assertPlaying(id, name);
     assert((await page.title()).startsWith(`${name} · TrainYoBrain`), `${name} is named in the page title`);
     await assertMeta(page, `${name} · TrainYoBrain`);
     await verifyHeader();
@@ -204,7 +212,7 @@ async function checkStandaloneNav(browser, base, { hiddenLinks, games }) {
   const source = fs.readFileSync(path.resolve(__dirname, '../../.tmp/trainyobrain/build/index.html'), 'utf8');
   const header = source.match(/<header id="standalone-header"[^>]*>[\s\S]*?<\/header>/)?.[0];
   assert(header, 'standalone header missing from the TrainYoBrain release');
-  const [href, name] = games.entries().next().value ?? ['', ''];
+  const [href, { name } = {}] = games.entries().next().value ?? [''];
   const url = new URL(`/trainyobrain/${href}`, base).href;
   for (const width of [320, 390, 1440]) {
     const page = await browser.newPage({ viewport: { width, height: 900 }, hasTouch: width < 500 });
