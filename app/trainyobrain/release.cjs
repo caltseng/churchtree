@@ -13,7 +13,9 @@ const buildDir = path.join(work, 'build');
 const commitPattern = /^[0-9a-f]{40}$/;
 const maxArchiveBytes = 20 * 1024 * 1024;
 const maxUnpackedBytes = 50 * 1024 * 1024;
-const standaloneHead = /<head>\s*<meta charset="utf-8">[\s\S]*?<title>TrainYoBrain<\/title>/;
+// The standalone metadata block runs through the first title, which must be nonempty plain text.
+const standaloneHead = /<head>\s*<meta charset="utf-8">(?:(?!<title\b)[\s\S])*?<title>[^<]*[^<\s][^<]*<\/title>/;
+const canonicalLink = /[ \t]*<link\b[^>]*\brel="canonical"[^>]*>[ \t]*\r?\n?/g;
 const standaloneHeader = /<header id="standalone-header"[^>]*>[\s\S]*?<\/header>/;
 const gameNavPattern = /<nav\b[^>]*\bclass="[^"]*\bgame-nav\b[^"]*"[^>]*>[\s\S]*?<\/nav>/;
 
@@ -33,6 +35,15 @@ function hiddenGameNav(gameNav) {
   if (hidden === open) hidden = open.replace(/^<nav\b/, '<nav style="display:none"');
   if (!/\shidden(?=[\s=>])/.test(hidden)) hidden = hidden.replace(/^<nav\b/, '<nav hidden');
   return '\n' + hidden + gameNav.slice(open.length);
+}
+
+// Swaps the standalone metadata and header for Main Branch's; the standalone canonical never survives.
+function importPage(html, head, header) {
+  const gameNav = shellParts(html);
+  return html
+    .replace(/<head>[\s\S]*?<\/head>/, (block) => block.replace(canonicalLink, ''))
+    .replace(standaloneHead, () => '<head>\n' + head)
+    .replace(standaloneHeader, () => header + hiddenGameNav(gameNav));
 }
 
 async function request(url, { api = false, accept, limit = maxArchiveBytes } = {}) {
@@ -232,7 +243,6 @@ function publish(output, shell, config) {
   fs.cpSync(buildDir, destination, { recursive: true });
   const index = path.join(destination, 'index.html');
   const html = fs.readFileSync(index, 'utf8');
-  const gameNav = shellParts(html);
   const head = shell.head({
     title: 'TrainYoBrain · Main Branch',
     description: 'Pick a number game and play at your own pace or take on an arcade run.',
@@ -244,17 +254,12 @@ function publish(output, shell, config) {
     skipTarget: 'play',
     skipLabel: 'Skip to game',
   });
-  fs.writeFileSync(
-    index,
-    html
-      .replace(standaloneHead, () => '<head>\n' + head)
-      .replace(standaloneHeader, () => header + hiddenGameNav(gameNav)),
-  );
+  fs.writeFileSync(index, importPage(html, head, header));
   fs.writeFileSync(path.join(destination, 'release.json'), JSON.stringify(selected, null, 2) + '\n');
   console.log(`Published TrainYoBrain ${selected.commit} (${selected.source}) at /trainyobrain/.`);
 }
 
-module.exports = { publish, select, untar };
+module.exports = { importPage, publish, select, untar };
 
 if (require.main === module) {
   const args = process.argv.slice(2);
