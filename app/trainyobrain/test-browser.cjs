@@ -48,7 +48,8 @@ async function checkQuit(page) {
 // Stats links back to the lobby.
 async function checkStatsHome(page, home) {
   await page.goto(`${home}?view=stats`);
-  await page.getByRole('link', { name: 'Back to Home', exact: true }).click();
+  await page.getByRole('heading', { name: 'Arcade Stats', exact: true }).waitFor();
+  await page.getByRole('link', { name: /^Back to (Home|lobby)$/i }).click();
   await page.locator('.training-home').waitFor();
   assert.equal(new URL(page.url()).search, '', 'Stats returns to the lobby');
 }
