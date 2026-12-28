@@ -225,7 +225,11 @@ async function checkStandaloneNav(browser, base, { hiddenLinks, games }) {
         .waitFor();
       await assertFits(page);
       const standalone = page.locator('#standalone-header');
-      assert.deepEqual(await gameLinks(standalone.locator('.game-nav')), hiddenLinks, 'the embed preserves the release links');
+      assert.deepEqual(
+        await gameLinks(standalone.locator('.game-nav')),
+        hiddenLinks,
+        'the embed preserves the release links',
+      );
       const links = standalone.locator('.game-nav a:visible');
       const count = await links.count();
       if (!count) continue;
