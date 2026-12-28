@@ -222,7 +222,7 @@ browserTest(root, async ({ browser, base }) => {
     const heading = page.getByRole('heading', { level: 1 });
     assert(await heading.isVisible(), 'The page has a visible main heading');
     assert((await heading.innerText()).trim(), 'The main heading is non-empty');
-    assert.equal(await page.locator('.home-footer a').getAttribute('href'), 'https://calebtseng.com/');
+    assert.equal(await page.getByRole('link', { name: /About me/ }).getAttribute('href'), 'https://calebtseng.com/');
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     const header = await page.locator('.home-header').boundingBox();
     assert(header.height <= 68, 'The site header fits in one row');

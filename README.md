@@ -149,14 +149,9 @@ npx playwright install chromium
 npm run build
 ```
 
-The default clean build does not include TrainYoBrain. Its source, game tests and
-builds live in [caltseng/trainyobrain](https://github.com/caltseng/trainyobrain).
-To include its games at `/trainyobrain/`, run `npm run trainyobrain:fetch` to download
-and verify its newest published build, then `npm run build -- --with-trainyobrain`.
-Run `npm run test:trainyobrain` to test the games locally. If the newest release fails
-the browser gate, deployment rebuilds and checks the previously deployed release instead
-(unless pinned to a specific release). `npm run ci` runs the fetch, build and browser check; see
-[TrainYoBrain deployment](docs/deployment.md#trainyobrain).
+Play TrainYoBrain at [trainyobrain.com](https://trainyobrain.com/). The Main Branch
+build includes only a redirect for old `/trainyobrain/` bookmarks. After building,
+run `npm run test:trainyobrain-redirect` to check it.
 
 Use the default ports (leave `PORT` unset). In one terminal, start the Go API
 on `127.0.0.1:8080`. In PowerShell:

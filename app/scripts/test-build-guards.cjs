@@ -151,6 +151,11 @@ assert.throws(
 const fixtureScripts = path.join(fixtures, 'app/scripts');
 fs.mkdirSync(fixtureScripts);
 fs.copyFileSync(path.join(__dirname, 'build-site.cjs'), path.join(fixtureScripts, 'build-site.cjs'));
+fs.mkdirSync(path.join(fixtures, 'app/templates'));
+fs.copyFileSync(
+  path.join(root, 'app/templates/trainyobrain-redirect.html'),
+  path.join(fixtures, 'app/templates/trainyobrain-redirect.html'),
+);
 const fixtureStandalone = path.join(fixtures, 'app/standalone');
 fs.mkdirSync(fixtureStandalone);
 fs.copyFileSync(
@@ -252,7 +257,7 @@ fs.writeFileSync(
     domain: 'fixture.example',
     home: preview('home', ''),
     pages: [preview('prayer-globe', 'prayer-globe/')],
-    optionalPages: [preview('trainyobrain', 'trainyobrain/')],
+    optionalPages: [preview('optional', 'optional/')],
     westminsterDocuments: [preview('wcf', 'wcf/')],
     shareAliases: { 'westminster/': 'wcf/' },
     publicDirectories: ['shared', { source: 'static/assets', destination: 'assets' }],
@@ -272,7 +277,8 @@ const registered = spawnSync(process.execPath, [path.join(fixtureScripts, 'build
 assert.equal(registered.status, 0, registered.stderr);
 const previews = require(path.join(fixtureScripts, 'link-previews.cjs'));
 const publishedRoot = path.join(fixtures, 'dist');
-assert(!fs.existsSync(path.join(publishedRoot, 'trainyobrain/index.html')));
+assert(!fs.existsSync(path.join(publishedRoot, 'optional/index.html')));
+assert.deepEqual(fs.readdirSync(path.join(publishedRoot, 'trainyobrain')), ['index.html']);
 const withoutVersions = (markup) => markup.replace(/\?v=[a-f0-9]{64}/g, '');
 assert.equal(
   withoutVersions(fs.readFileSync(path.join(publishedRoot, 'prayer-globe/index.html'), 'utf8')),
