@@ -58,6 +58,21 @@ test('drops a standalone canonical that follows the title', () => {
   assertImported(importPage(html, mainHead, mainHeader));
 });
 
+test('links to standalone game guides while preserving embedded game links', () => {
+  const html = page('TrainYoBrain').replace(
+    '</main>',
+    `</main>
+    <footer id="game-guides">
+      <a href="./games/array-multiply/">Array Multiply</a>
+      <a href="./?game=arcade">Play Arcade</a>
+    </footer>`,
+  );
+  const imported = importPage(html, mainHead, mainHeader);
+  assert.match(imported, /href="https:\/\/trainyobrain\.com\/games\/array-multiply\/"/);
+  assert.doesNotMatch(imported, /href="\.\/games\//);
+  assert.match(imported, /href="\.\/\?game=arcade"/);
+});
+
 test('rejects empty or markup-containing titles', () => {
   for (const title of ['', '   ', '<b>TrainYoBrain</b>', 'Train<span>Yo</span>Brain']) {
     assert.throws(() => importPage(page(title), mainHead, mainHeader), /TrainYoBrain page shell did not match/, title);
