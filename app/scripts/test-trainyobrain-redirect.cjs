@@ -41,10 +41,15 @@ async function run() {
     }
     if (live) {
       await page.goto(standalone);
-      const games = await page.locator('#standalone-header a[href^="?game="]').evaluateAll((links) =>
-        links.map((link) => [link.href, link.getAttribute('aria-label') ?? link.textContent.trim()]),
+      const games = await page
+        .locator('#standalone-header a[href^="?game="]')
+        .evaluateAll((links) =>
+          links.map((link) => [link.href, link.getAttribute('aria-label') ?? link.textContent.trim()]),
+        );
+      assert(
+        games.some(([href]) => href === `${standalone}?game=grid-sum`),
+        'the GridSum deep link is present',
       );
-      assert(games.some(([href]) => href === `${standalone}?game=grid-sum`), 'the GridSum deep link is present');
       for (const [href, name] of games) {
         assert.equal((await page.goto(href)).status(), 200);
         await page.getByRole('heading', { level: 1, name: `TrainYoBrain · ${name}`, exact: true }).waitFor();
@@ -56,7 +61,10 @@ async function run() {
     const noScript = await browser.newPage({ javaScriptEnabled: false });
     await noScript.route(`${standalone}**`, (route) => route.abort());
     await noScript.goto(new URL('/trainyobrain/', base).href);
-    assert.equal(await noScript.getByRole('link', { name: 'Play at trainyobrain.com' }).getAttribute('href'), standalone);
+    assert.equal(
+      await noScript.getByRole('link', { name: 'Play at trainyobrain.com' }).getAttribute('href'),
+      standalone,
+    );
     assert.equal(await noScript.locator('meta[http-equiv=refresh]').getAttribute('content'), `0;url=${standalone}`);
     console.log(`TrainYoBrain redirects and fallback pass (${base}).`);
   } finally {
