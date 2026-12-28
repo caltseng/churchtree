@@ -50,8 +50,8 @@ async function checkStatsHome(page, home) {
   await page.goto(`${home}?view=stats`);
   await page.getByRole('heading', { name: 'Arcade Stats', exact: true }).waitFor();
   await page.getByRole('link', { name: /^Back to (Home|lobby)$/i }).click();
+  await page.waitForURL((url) => url.href === home);
   await page.locator('.training-home').waitFor();
-  assert.equal(new URL(page.url()).search, '', 'Stats returns to the lobby');
 }
 
 async function assertMeta(page, title) {
@@ -113,7 +113,16 @@ async function check(browser, base, { width, height, touch }, screenshots) {
   });
   const home = new URL('/trainyobrain/', base).href;
   assert.equal((await page.goto(home)).status(), 200);
-  await page.locator('.training-home').waitFor();
+  const lobby = page.locator('.training-home');
+  const skipSetup = page.getByRole('button', { name: 'Skip for now', exact: true });
+  await lobby.or(skipSetup).waitFor();
+  if (await skipSetup.isVisible()) {
+    await skipSetup.click();
+    await lobby.waitFor();
+    // Start the header keyboard checks with the focus of a fresh page load.
+    await page.reload();
+  }
+  await lobby.waitFor();
   await page.getByRole('heading', { level: 1, name: 'TrainYoBrain', exact: true }).waitFor();
   assert.equal(await page.title(), 'TrainYoBrain · Main Branch');
   await assertMeta(page, 'TrainYoBrain');
