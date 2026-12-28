@@ -185,7 +185,9 @@ release and requires it to be immutable, its checksum file to match GitHub's ass
 digest and the downloaded archive, and its page to have the expected shell. The site
 build wraps it in the Main Branch header and writes
 [`/trainyobrain/release.json`](https://main-branch.com/trainyobrain/release.json),
-which records the deployed commit, release and checksum.
+which records the deployed commit, release and checksum. Game guides and their
+search indexing files stay on trainyobrain.com; guide links in the embedded lobby
+point there.
 `npm run test:trainyobrain` then checks that every game in the release's lobby starts
 and can quit. If the release has direct game links, the check verifies they stay hidden
 in the embed, cover the lobby catalog exactly once and open the matching games.

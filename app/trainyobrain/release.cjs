@@ -18,6 +18,8 @@ const standaloneHead = /<head>\s*<meta charset="utf-8">(?:(?!<title\b)[\s\S])*?<
 const canonicalLink = /[ \t]*<link\b[^>]*\brel="canonical"[^>]*>[ \t]*\r?\n?/g;
 const standaloneHeader = /<header id="standalone-header"[^>]*>[\s\S]*?<\/header>/;
 const gameNavPattern = /<nav\b[^>]*\bclass="[^"]*\bgame-nav\b[^"]*"[^>]*>[\s\S]*?<\/nav>/;
+const gameGuides = /<footer id="game-guides"[^>]*>[\s\S]*?<\/footer>/;
+const standaloneFiles = new Set(['games', 'robots.txt', 'sitemap.xml']);
 
 // Returns the release's game links, if it still has them, so the page can keep them hidden.
 function shellParts(html) {
@@ -43,7 +45,8 @@ function importPage(html, head, header) {
   return html
     .replace(/<head>[\s\S]*?<\/head>/, (block) => block.replace(canonicalLink, ''))
     .replace(standaloneHead, () => '<head>\n' + head)
-    .replace(standaloneHeader, () => header + hiddenGameNav(gameNav));
+    .replace(standaloneHeader, () => header + hiddenGameNav(gameNav))
+    .replace(gameGuides, (footer) => footer.replaceAll('href="./games/', 'href="https://trainyobrain.com/games/'));
 }
 
 async function request(url, { api = false, accept, limit = maxArchiveBytes } = {}) {
@@ -240,7 +243,10 @@ function publish(output, shell, config) {
   const selected = JSON.parse(fs.readFileSync(selectedFile, 'utf8'));
   const destination = path.join(output, 'trainyobrain');
   if (fs.existsSync(destination)) throw new Error('TrainYoBrain route already exists');
-  fs.cpSync(buildDir, destination, { recursive: true });
+  fs.cpSync(buildDir, destination, {
+    recursive: true,
+    filter: (file) => path.dirname(file) !== buildDir || !standaloneFiles.has(path.basename(file)),
+  });
   const index = path.join(destination, 'index.html');
   const html = fs.readFileSync(index, 'utf8');
   const head = shell.head({
