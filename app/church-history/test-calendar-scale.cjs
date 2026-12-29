@@ -644,19 +644,9 @@ async function checkNamedCalendar(browser, base, viewport, orientation) {
       const node = lane === 'Lutheran' ? `node:${elca}` : Object.keys(story.headers).at(-1);
       await scanNamed(plot, node);
       if (lane === 'Lutheran') {
-        assert.match(story.headers[node].note, /^Merged from /);
-        for (const predecessor of [
-          'American Lutheran Church',
-          'Lutheran Church in America',
-          'Association of Evangelical Lutheran Churches',
-        ])
-          assert.ok(story.headers[node].note.includes(predecessor), `ELCA merger note names ${predecessor}`);
-        assert.match(
-          story.headers[`node:${lcmc}`].note,
-          new RegExp(
-            `^Evangelical Lutheran Church in America ${dispute} Lutheran Congregations in Mission for Christ$`,
-          ),
-        );
+        // Relationship context lives on the connectors, list and details, not in heading subtitles.
+        assert.equal(story.headers[node].note, undefined, 'ELCA heading has no relationship subtitle');
+        assert.equal(story.headers[`node:${lcmc}`].note, undefined, 'LCMC heading has no relationship subtitle');
         const [start, end] = await domain(page);
         assert.ok(end - start <= 46, 'The opened 1960-2001 era fills the time axis');
         assert.match(story.headers[node].dates, /^1988/);
