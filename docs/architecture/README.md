@@ -57,6 +57,12 @@ evidence without changing the chart's focus or date window. The overview uses
 Graphiti's `eraNames: 'full'` to wrap full sourced names rather than abbreviate them.
 Named headers draw notes from the same sourced relationship wording used in
 **Key and lists** and **Explore relationships**.
+Named connectors also print the supplied relationship phrase and destination
+on the chart, retaining source context when its header is offscreen. Captions
+follow the visible portion of a connector when an endpoint or its midpoint is
+offscreen; selection keeps incident captions readable without overlapping.
+Clicking or tapping a tradition's trunk body drills into its eras, just like
+activating its keyboard-focusable header. A drag from the trunk still pans.
 Opening details from the chart itself preserves the date window.
 Detail cards use compact symbols for ongoing and
 unknown end dates, with full date wording in accessible names and tooltips.
@@ -205,7 +211,7 @@ or using **Reveal on timeline** clears that parameter without changing the
 remaining query or fragment.
 Choose **Graphiti 3D** under **Filters → Timeline renderer**,
 or open `?timeline=graphiti-3d`. The 3D assets load on opt-in from the
-[pinned Graphiti revision](https://github.com/caltseng/graphiti/tree/bb72f32851bb2aba06ab11fb57edca83d80a9b73).
+[pinned Graphiti revision](https://github.com/caltseng/graphiti/tree/b0fee69565e69cd96fc99afa1dbecd30558085bf).
 These views use the same timeline model and details. Camera movement changes
 the view, not dates or relationships. A blocked 3D asset, unavailable WebGL2
 or a lost context displays an error. Readers can retry 3D or explicitly choose
