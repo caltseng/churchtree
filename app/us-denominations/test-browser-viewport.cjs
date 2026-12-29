@@ -151,73 +151,50 @@ async function checkPieLayouts({ page, content, base, size, heading }) {
     ['traditions', smallTraditionId],
   ]) {
     await page.goto(`${base}/us-denominations/?view=${lens}&group=${group}`);
-    const layout = await content.locator('.gp-plot').evaluate(async (plot) => {
-      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    const panel = data.lenses[lens].panels.find((entry) => entry.parentId === group);
+    assert.equal(await content.locator('.estimate-list .estimate-row').count(), panel.children.length);
+    const slices = await content.locator('.gp-slice').evaluateAll((marks) => marks.map((mark) => mark.dataset.gpId));
+    assert(slices.length > 0, 'Numeric wedges remain visible');
+    for (const id of slices) {
+      const row = content.locator(`.estimate-row[data-record="${id}"]`);
+      assert.equal(await row.count(), 1, `One legend row for ${id}`);
+      assert(await row.getByRole('link', { name: data.records[id].label, exact: true }).isVisible());
+      assert((await row.locator('.national-value').textContent()).includes(data.records[id].valueText));
+      assert(await row.locator('.citation-marker').isVisible());
+      assert(await row.locator('.swatch:not(.swatch-empty)').isVisible());
+    }
+    const layout = await content.locator('.gp-plot').evaluate((plot) => {
       const box = plot.getBoundingClientRect();
-      const labels = [...plot.querySelectorAll('.gp-left button, .gp-right button')];
-      const names = [...plot.querySelectorAll('.gp-names text')].filter((label) => !/^\d+$/.test(label.textContent));
-      const rects = [...labels, ...names].map((label) => label.getBoundingClientRect());
-      const data = window.US_AFFILIATION_DATA;
-      const slices = [...plot.querySelectorAll('.gp-slice')];
-      const normalize = (label) => label.replace(/\s+/g, '');
-      const uncalled = new Set(slices.map((slice) => slice.dataset.gpId));
-      for (const label of labels) uncalled.delete(label.dataset.gpId);
-      const inlineNames = new Set([...uncalled].map((id) => normalize(data.records[id].label)));
+      const chart = plot.querySelector('.gp-chart').getBoundingClientRect();
       return {
-        count: labels.length + names.length,
-        slices: slices.length,
-        text:
-          names.every((label) => inlineNames.has(normalize(label.textContent))) &&
-          labels.every((label) => {
-            const record = data.records[label.dataset.gpId];
-            return (
-              label.textContent.includes(record.label) &&
-              label.textContent.includes(record.valueText) &&
-              label.scrollWidth <= label.clientWidth + 1
-            );
-          }),
-        fits: rects.every(
-          (rect) =>
-            rect.left >= box.left &&
-            rect.right <= box.right + 1 &&
-            rect.top >= box.top &&
-            rect.bottom <= box.bottom + 1,
-        ),
-        separated: rects.every((a, i) =>
-          rects.every(
-            (b, j) => i === j || a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom,
-          ),
-        ),
+        centered: Math.abs(box.left + box.right - chart.left - chart.right) <= 2,
+        noExtraLabelSpace: Math.abs(box.height - chart.height) <= 1,
       };
     });
-    assert(layout.count > 0 && layout.count <= layout.slices, 'Graphiti labels numeric slices without duplication');
-    assert(
-      layout.text && layout.fits && layout.separated,
-      `Full readable labels fit without overlap: ${lens}/${group}`,
-    );
+    assert(layout.centered && layout.noExtraLabelSpace, `The pie is centered without a callout rail: ${lens}/${group}`);
+    assert.equal(await content.locator(':is(.gp-callouts, .gp-names, .gp-connectors):visible').count(), 0);
     assert(
       await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
-      'Callouts never widen the page',
+      'The pie and its legend never widen the page',
     );
-    if (group === smallTraditionId)
+    if (group === rootId)
       await content
-        .locator('.graphiti-pie')
-        .screenshot({ path: path.join(output, `us-pie-labels-${lens}-${group}-${size.width}.png`) });
+        .locator('.affiliation-panel')
+        .screenshot({ path: path.join(output, `us-pie-legend-${size.width}.png`) });
   }
 }
 
-async function checkCallouts({ page, content, base, size, heading }) {
+async function checkLegendNavigation({ page, content, base, size, heading }) {
   for (const group of [religionId, familyId]) {
     await page.goto(`${base}/us-denominations/?view=families&group=${group}`);
-    const callout = content.locator('.gp-left button, .gp-right button').first();
-    const id = await callout.getAttribute('data-gp-id');
-    assert.equal(await content.locator(`.gp-slice[data-gp-id="${id}"]`).count(), 1);
-    if (size.width < 700) await callout.tap();
-    else await callout.click();
+    const id = await content.locator('.gp-slice').first().getAttribute('data-gp-id');
+    const row = content.locator(`.estimate-row[data-record="${id}"] [data-group]`);
+    if (size.width < 700) await row.tap();
+    else await row.click();
     await heading(data.records[id].label);
     assert(
       await content.locator('#group-heading').evaluate((el) => el === document.activeElement),
-      'Callout drill-in focuses heading',
+      'Legend drill-in focuses heading',
     );
     await page.locator('#back').click();
     await heading(data.records[group].label);
@@ -657,7 +634,7 @@ async function checkViewport(browser, base, size) {
   const content = page.locator('#interactive-view');
   const t = { page, context, content, base, size, ...viewportHelpers(page, content, size) };
   await checkPieLayouts(t);
-  await checkCallouts(t);
+  await checkLegendNavigation(t);
   await checkChartGestures(t);
   if (size.width !== 320) {
     await checkWideLayoutSummary(t);

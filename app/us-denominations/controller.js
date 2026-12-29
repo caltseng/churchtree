@@ -323,7 +323,7 @@
     event.preventDefault();
     navigate({ ...state, group: anchor.dataset.group });
   });
-  const linked = '.estimate-row, .gp-slice, .gp-left button, .gp-right button';
+  const linked = '.estimate-row, .gp-slice';
   const linkId = (el) => el.dataset.record || el.dataset.gpId;
   function highlight(event, on) {
     const source = event.target.closest && event.target.closest(linked);

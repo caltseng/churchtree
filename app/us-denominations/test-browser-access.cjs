@@ -18,8 +18,6 @@ const {
   qualifiedPopulation,
 } = require('./test-browser-fixtures.cjs');
 
-const callout = (id) => `.gp-left button[data-gp-id="${id}"], .gp-right button[data-gp-id="${id}"]`;
-
 async function checkKeyboardAndZoom(browser, base) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 960 }, reducedMotion: 'reduce' });
   await page.goto(base + '/us-denominations/');
@@ -39,6 +37,7 @@ async function checkKeyboardAndZoom(browser, base) {
   for (const id of [religionId, affiliationId, familyId]) {
     await tabTo(`#interactive-view .row-target[data-group="${id}"]`);
     assert(await page.evaluate(() => getComputedStyle(document.activeElement).outlineStyle !== 'none'));
+    assert(await content.locator(`.gp-slice.is-active[data-gp-id="${id}"]`).isVisible());
     await page.keyboard.press('Enter');
     assert(await content.locator('#group-heading').evaluate((el) => el === document.activeElement));
   }
@@ -49,49 +48,8 @@ async function checkKeyboardAndZoom(browser, base) {
     await content.locator(`.row-target[data-group="${familyId}"]`).evaluate((el) => el === document.activeElement),
   );
   await page.goto(base + `/us-denominations/?view=families&group=${affiliationId}`);
-  const callouts = content.locator('.gp-left button, .gp-right button');
-  const first = content.locator('.gp-left button[tabindex="0"], .gp-right button[tabindex="0"]');
-  const firstId = await first.getAttribute('data-gp-id');
-  await tabTo(callout(firstId));
-  assert.equal(await first.count(), 1, 'Callouts use a single tab stop');
-  assert(
-    await page.evaluate(() => getComputedStyle(document.activeElement).outlineStyle !== 'none'),
-    'Focused callout is outlined',
-  );
-  await page.keyboard.press('ArrowRight');
-  const secondId = await page.evaluate(() => document.activeElement.dataset.gpId);
-  assert(secondId && secondId !== firstId);
-  assert(
-    await content.locator(`[data-record="${secondId}"]`).evaluate((el) => el.classList.contains('is-active')),
-    'Focused callout highlights its row',
-  );
-  await page.keyboard.press('End');
-  assert.equal(
-    await page.evaluate(() => document.activeElement.dataset.gpId),
-    await callouts.last().getAttribute('data-gp-id'),
-  );
-  await page.keyboard.press('Home');
-  assert.equal(await page.evaluate(() => document.activeElement.dataset.gpId), firstId);
-  const target = callouts.first();
-  const targetId = await target.getAttribute('data-gp-id');
-  await target.focus();
-  assert(
-    await page.evaluate(() => getComputedStyle(document.activeElement).outlineStyle !== 'none'),
-    'Callout focus is visible',
-  );
-  assert(
-    await content.locator(`.gp-slice[data-gp-id="${targetId}"]`).evaluate((el) => el.classList.contains('is-active')),
-    'Callout focus highlights its slice',
-  );
-  await page.keyboard.press('Enter');
-  assert.equal(
-    await content.locator('#group-heading').textContent(),
-    data.records[targetId].label,
-    'Enter selects callout',
-  );
-  assert(await content.locator('#group-heading').evaluate((el) => el === document.activeElement));
   await content.getByRole('button', { name: 'Up one level' }).press('Space');
-  assert.equal(await content.locator('#group-heading').textContent(), data.records[affiliationId].label);
+  assert.equal(await content.locator('#group-heading').textContent(), data.records[religionId].label);
   await page.goto(base + `/us-denominations/?view=families&group=${familyId}`);
   await tabTo('#affiliation-view');
   await page.keyboard.press('End');

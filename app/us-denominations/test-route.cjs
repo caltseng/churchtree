@@ -288,7 +288,7 @@ test('built HTML shares repeated notes, stays below 120 KB and preserves every s
   for (const text of repeated) assert.equal(html.split(view.esc(text)).length - 1, 1, text);
   for (const text of [
     'has not reviewed or endorsed',
-    'Select a slice, or use arrow keys',
+    'Select a slice or use Tab and Enter',
     'Fielded ',
     'need not add to the parent',
   ])

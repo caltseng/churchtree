@@ -214,7 +214,7 @@
   const precisionDetail =
     '<p>Report decimals and interactive displays are independently published strings, not re-rounded report cells; ordinary rounding does not explain 11.5% versus 11%.</p>';
   const helpText =
-    '<p>Select a slice or its label, or use arrow keys and Enter. At the final level, the pie keeps that slice highlighted. The centre, Back, Reset and breadcrumbs go back out. List shows the same values without the pie.</p>';
+    '<p>Select a slice or its linked row. Use Tab and Enter to navigate by keyboard. At the final level, the pie keeps that slice highlighted. The centre, Back, Reset and breadcrumbs go back out. List shows the same values without the pie.</p>';
   function coverageLine(panel) {
     return panel.coverage === 'selected' ? '<p class="coverage">Selected published detail, not every group.</p>' : '';
   }
