@@ -393,6 +393,10 @@ async function assertContinuousDrill(browser, base) {
         await parent.evaluate((button) => {
           button.focus({ preventScroll: true });
           const panel = button.closest('main');
+          // Let the test scroll past the chart even when the leaf has little content below it.
+          const spacer = document.createElement('div');
+          spacer.style.height = `${panel.clientHeight}px`;
+          panel.append(spacer);
           panel.scrollTo({ top: panel.scrollHeight, behavior: 'instant' });
           return (
             button === document.activeElement &&
