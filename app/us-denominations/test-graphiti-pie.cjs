@@ -106,7 +106,7 @@ async function assertResponsivePies(browser, base) {
           await page.locator('.gp-slice').evaluateAll((slices) =>
             slices.every((slice) => {
               const swatch = document.querySelector(
-                `.estimate-row[data-record="${CSS.escape(slice.dataset.gpId)}"] .swatch`,
+                `#interactive-view .estimate-row[data-record="${CSS.escape(slice.dataset.gpId)}"] .swatch`,
               );
               return swatch && getComputedStyle(swatch).backgroundColor === getComputedStyle(slice).fill;
             }),
@@ -136,7 +136,7 @@ async function assertResponsivePies(browser, base) {
         return slices.find(shared)?.dataset.gpId;
       });
       assert(target, 'The widest families panel has a repeated-color category');
-      const legendLink = page.locator(`.estimate-row[data-record="${target}"] [data-group]`);
+      const legendLink = page.locator(`#interactive-view .estimate-row[data-record="${target}"] [data-group]`);
       await legendLink.focus();
       assert.deepEqual(
         await page.locator('.gp-slice.is-active').evaluateAll((slices) => slices.map((slice) => slice.dataset.gpId)),
