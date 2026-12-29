@@ -190,6 +190,11 @@ async function checkConnections(browser, base, size) {
       }
       await revealChurches(plot);
       await scrollTrack(plot, `node:${source}`, orientation === 'vertical' && !phone ? 160 : 0);
+      assert.equal(
+        await plot.locator('.gt-named-header .gt-named-note').count(),
+        0,
+        'Lane headings omit lineage notes',
+      );
       await assertCaptions(plot);
       if (!phone && orientation === 'vertical') {
         const before = await domain(page);

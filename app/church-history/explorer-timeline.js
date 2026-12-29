@@ -24,7 +24,7 @@
     minColumnWidth: 148,
     rowHeaderWidth: 260,
     columnHeaderWidth: 156,
-    showLineageNote: true,
+    showLineageNote: false,
     landmarks: true,
     eraNames: 'full',
   });
