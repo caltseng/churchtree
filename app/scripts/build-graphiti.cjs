@@ -2,7 +2,7 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 
-const revision = 'bb72f32851bb2aba06ab11fb57edca83d80a9b73';
+const revision = 'b0fee69565e69cd96fc99afa1dbecd30558085bf';
 const graphitiDirectory = `shared/graphiti/${revision}`;
 
 module.exports = async function buildGraphiti(output) {
