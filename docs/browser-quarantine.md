@@ -31,11 +31,18 @@ The advisory run also keeps a single browser-wide Chromium input trace in memory
 
   The PR-triggered advisory run [50488932226](https://github.com/caltseng/churchtree/actions/runs/50488932226/attempts/1) also passed; it is not included in the dispatch streak.
 
-## Expanded catalogue follow-up (December 23, 2026 UTC)
+## Expanded catalogue follow-up (December 23 and 28, 2026 UTC)
 
 The confirmed `explorer-fixtures/assertExpandedCatalog` failure remains the earlier PR #424 loading-placeholder race above. A review of the later red Site runs cited by the recurring-failure flag found unrelated failures: [#420 run 51162536424](https://github.com/caltseng/churchtree/actions/runs/51162536424) and [#432 run 51223260846](https://github.com/caltseng/churchtree/actions/runs/51223260846) both report the fixture passed before failing in Graphiti and Quicksum layout checks, respectively; [#432 run 51225982509](https://github.com/caltseng/churchtree/actions/runs/51225982509), [#437 run 51238425235](https://github.com/caltseng/churchtree/actions/runs/51238425235), and [#439 run 51247221036](https://github.com/caltseng/churchtree/actions/runs/51247221036) fail Prettier before the fixture runs. Later complete Site runs also exercised and passed the fixture: [#420](https://github.com/caltseng/churchtree/actions/runs/51168359151), [#432](https://github.com/caltseng/churchtree/actions/runs/51227247030), [#437](https://github.com/caltseng/churchtree/actions/runs/51239884015), and [#439](https://github.com/caltseng/churchtree/actions/runs/51247638127). Do not attribute those unrelated failures to this fixture; keep it required.
 
 The focused local reproduction passed after building the site and its Go test server: `node app/church-history/test-explorer.cjs fixtures`.
+
+A December 28 review of all 37 failed Site runs from December 21–28 found one failure of this fixture: [main run 51156350196](https://github.com/caltseng/churchtree/actions/runs/51156350196) read `Historical body` instead of `1855–now`. Its head, `60139a720cf3111a577ec2614e48ddc33549cf35`, predates the #425 fix. No run on a head containing the fix failed this fixture. The red runs cited by the second recurring-failure flag failed elsewhere:
+
+- The fixture passed before later failures in [#465 run 52341682634](https://github.com/caltseng/churchtree/actions/runs/52341682634) (TrainYoBrain site name), [main run 52339339238](https://github.com/caltseng/churchtree/actions/runs/52339339238) (TrainYoBrain `.training-home` timeout), [#442 run 51353027600](https://github.com/caltseng/churchtree/actions/runs/51353027600) (Make 10 action layout) and [#441 run 51349012948](https://github.com/caltseng/churchtree/actions/runs/51349012948) (Make 10 scrollbar gutter).
+- These runs stopped before the fixture ran: [#464 run 52340820339](https://github.com/caltseng/churchtree/actions/runs/52340820339) (TrainYoBrain link preview), plus Prettier failures in [#449 run 51486403017](https://github.com/caltseng/churchtree/actions/runs/51486403017), [#444 run 51369201499](https://github.com/caltseng/churchtree/actions/runs/51369201499) and [#442 run 51348920986](https://github.com/caltseng/churchtree/actions/runs/51348920986).
+
+Keep the check required.
 
 ## Recent candidates kept required
 
