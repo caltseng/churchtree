@@ -153,8 +153,9 @@ async function checkPieLayouts({ page, content, base, size, heading }) {
     await page.goto(`${base}/us-denominations/?view=${lens}&group=${group}`);
     const panel = data.lenses[lens].panels.find((entry) => entry.parentId === group);
     assert.equal(await content.locator('.estimate-list .estimate-row').count(), panel.children.length);
-    const slices = await content.locator('.gp-slice').evaluateAll((marks) => marks.map((mark) => mark.dataset.gpId));
-    assert(slices.length > 0, 'Numeric wedges remain visible');
+    const wedges = content.locator('.gp-slice:visible');
+    await wedges.first().waitFor();
+    const slices = await wedges.evaluateAll((marks) => marks.map((mark) => mark.dataset.gpId));
     for (const id of slices) {
       const row = content.locator(`.estimate-row[data-record="${id}"]`);
       assert.equal(await row.count(), 1, `One legend row for ${id}`);
