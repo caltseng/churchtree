@@ -75,29 +75,7 @@ async function assertResponsivePies(browser, base) {
     );
     assert(await page.locator('#methodology').isHidden());
     assert.equal(await page.locator('.pie-figure').count(), 0);
-    const rootLabels = await page.locator('.gp-plot').evaluate((plot) => {
-      const { records } = window.US_AFFILIATION_DATA;
-      const normalize = (label) => label.replace(/\s+/g, '');
-      const labels = [...plot.querySelectorAll('.gp-names text')];
-      const names = labels.map((label) => normalize(label.textContent));
-      const numbers = names.filter((name) => /^\d+$/.test(name));
-      const callouts = [...plot.querySelectorAll('.gp-callouts button')];
-      const called = new Set(callouts.map((button) => button.dataset.gpId));
-      return {
-        christianInline: names.includes(normalize(records.christian.label)),
-        missing: [...plot.querySelectorAll('.gp-slice')]
-          .map((slice) => slice.dataset.gpId)
-          .filter((id) => !called.has(id) && !names.includes(normalize(records[id].label))),
-        numbers: numbers.length,
-        numbersMatch: numbers.every((number) =>
-          callouts.some((button) => button.textContent.startsWith(`${number}. `)),
-        ),
-      };
-    });
-    assert.deepEqual(rootLabels.missing, [], `Every root wedge is named or has a callout at ${size.width}px`);
-    if (size.height > 500) assert(rootLabels.christianInline, `Christian is labeled in its wedge at ${size.width}px`);
-    if (size.width === 320) assert(rootLabels.numbers > 0, 'Phone pies show numbers for wedges with room for them');
-    assert(rootLabels.numbersMatch, 'Numbers inside wedges match a visible callout');
+    assert.equal(await page.locator('.gp-plot :is(.gp-callouts, .gp-names, .gp-connectors):visible').count(), 0);
     await page.screenshot({ path: path.join(output, `graphiti-affiliations-${size.width}.png`), fullPage: true });
     await page.locator('.info-detail > summary').click();
     const methodsLink = page.locator('#interactive-view a[href="#methodology"]');
@@ -112,8 +90,8 @@ async function assertResponsivePies(browser, base) {
         await page.goto(`${base}/us-denominations/?view=${lens}&group=${panel.parentId}`);
         await page.locator('.graphiti-pie').waitFor();
         const rows = await page
-          .locator('.gp-catalogue .gp-row-action')
-          .evaluateAll((buttons) => buttons.map((button) => button.dataset.gpId));
+          .locator('.estimate-list .estimate-row:visible')
+          .evaluateAll((rows) => rows.map((row) => row.dataset.record));
         assert.deepEqual(rows, panel.children, 'Both affiliation lenses preserve every published child');
         const numerical = await page.evaluate(
           (children) => children.filter((id) => US_AFFILIATION_DATA.records[id].barValue > 0),
@@ -128,7 +106,7 @@ async function assertResponsivePies(browser, base) {
           await page.locator('.gp-slice').evaluateAll((slices) =>
             slices.every((slice) => {
               const swatch = document.querySelector(
-                `.estimate-row[data-record="${CSS.escape(slice.dataset.gpId)}"] .swatch`,
+                `#interactive-view .estimate-row[data-record="${CSS.escape(slice.dataset.gpId)}"] .swatch`,
               );
               return swatch && getComputedStyle(swatch).backgroundColor === getComputedStyle(slice).fill;
             }),
@@ -145,8 +123,7 @@ async function assertResponsivePies(browser, base) {
     await page.goto(`${base}/us-denominations/`);
     assert(await page.locator('.gp-catalogue').isHidden(), 'Host source rows replace the duplicate Graphiti catalogue');
     if (size.width === 1440) {
-      // Every category stays keyboard-identifiable: a host row outside the callouts highlights only its own wedge,
-      // even when the palette repeats its color.
+      // A legend row highlights only its own wedge, even when the palette repeats its color.
       const widest = await page.evaluate(() =>
         US_AFFILIATION_DATA.lenses.families.panels.reduce((a, b) => (b.children.length > a.children.length ? b : a)),
       );
@@ -154,21 +131,13 @@ async function assertResponsivePies(browser, base) {
       await page.locator('.graphiti-pie .gp-slice').first().waitFor();
       const target = await page.evaluate(() => {
         const slices = [...document.querySelectorAll('.gp-slice')];
-        const labeled = new Set(
-          [...document.querySelectorAll('.gp-left button, .gp-right button')].map((b) => b.dataset.gpId),
-        );
-        const inline = new Set(
-          [...document.querySelectorAll('.gp-names text')].map((label) => label.textContent.replace(/\s+/g, '')),
-        );
-        const hasLabel = (slice) =>
-          labeled.has(slice.dataset.gpId) ||
-          inline.has(US_AFFILIATION_DATA.records[slice.dataset.gpId].label.replace(/\s+/g, ''));
         const shared = (slice) =>
           slices.some((other) => other !== slice && other.getAttribute('fill') === slice.getAttribute('fill'));
-        return slices.find((slice) => !hasLabel(slice) && shared(slice))?.dataset.gpId;
+        return slices.find(shared)?.dataset.gpId;
       });
-      assert(target, 'The widest families panel has a repeated-color category without a direct label');
-      await page.locator(`.estimate-row[data-record="${target}"] a`).first().focus();
+      assert(target, 'The widest families panel has a repeated-color category');
+      const legendLink = page.locator(`#interactive-view .estimate-row[data-record="${target}"] [data-group]`);
+      await legendLink.focus();
       assert.deepEqual(
         await page.locator('.gp-slice.is-active').evaluateAll((slices) => slices.map((slice) => slice.dataset.gpId)),
         [target],
@@ -192,24 +161,10 @@ async function assertResponsivePies(browser, base) {
       );
       await page.emulateMedia({ forcedColors: 'none' });
 
-      const callouts = page.locator('#interactive-view .gp-callouts button');
-      const desktopCallouts = await callouts.evaluateAll((buttons) => buttons.map((button) => button.dataset.gpId));
       await page.setViewportSize({ width: 390, height: 844 });
-      await page.locator('.gp-plot[data-compact="true"]').waitFor();
-      const compactOnly = await callouts.evaluateAll(
-        (buttons, desktop) => buttons.find((button) => !desktop.includes(button.dataset.gpId))?.dataset.gpId,
-        desktopCallouts,
-      );
-      assert(compactOnly, 'The dense chart has a compact callout that would normally disappear on desktop');
-      await callouts.and(page.locator(`[data-gp-id="${compactOnly}"]`)).focus();
+      assert(await legendLink.evaluate((link) => link === document.activeElement), 'Legend keeps focus at phone width');
       await page.setViewportSize(size);
-      await page.locator('.gp-plot[data-compact="false"]').waitFor();
-      const focusedCategory = await page.evaluate(() => {
-        const focus = document.activeElement;
-        if (!focus.getClientRects().length) return null;
-        return focus.dataset.gpId ?? focus.closest('.estimate-row')?.dataset.record;
-      });
-      assert.equal(focusedCategory, compactOnly, 'Resizing preserves focus on the same category without the catalogue');
+      assert(await legendLink.evaluate((link) => link === document.activeElement), 'Legend keeps desktop focus');
 
       await page.goto(`${base}/us-denominations/`);
       await page.setViewportSize({ width: size.width, height: 650 });
@@ -438,6 +393,10 @@ async function assertContinuousDrill(browser, base) {
         await parent.evaluate((button) => {
           button.focus({ preventScroll: true });
           const panel = button.closest('main');
+          // Let the test scroll past the chart even when the leaf has little content below it.
+          const spacer = document.createElement('div');
+          spacer.style.height = `${panel.clientHeight}px`;
+          panel.append(spacer);
           panel.scrollTo({ top: panel.scrollHeight, behavior: 'instant' });
           return (
             button === document.activeElement &&

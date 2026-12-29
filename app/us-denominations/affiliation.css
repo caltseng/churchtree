@@ -54,13 +54,16 @@ select, summary { cursor: pointer; }
 #interactive-view .gp-controls:not(:has(.gp-back:not([hidden]))),
 #interactive-view .gp-controls button:not(.gp-back),
 #interactive-view .gp-summary { display: none; }
-/* Host rows identify every wedge on focus, including repeated colors outside the callouts. */
-#interactive-view .gp-catalogue { display: none; }
+/* The sourced estimate rows are the only visible key for this pie. */
+#interactive-view :is(.gp-catalogue, .gp-callouts, .gp-rail, .gp-names, .gp-connectors) { display: none; }
+#interactive-view .gp-plot {
+  grid-template-columns: minmax(0, 19rem);
+  justify-content: center;
+}
 #interactive-view .gp-slice { -webkit-tap-highlight-color: transparent; }
 #interactive-view .gp-slice:is(.is-active, .is-selected) { stroke: var(--ct-text); stroke-width: 3px; }
 #interactive-view .graphiti-pie:has(.gp-slice.is-selected) .gp-slice:not(.is-selected),
 #interactive-view .graphiti-pie:not(:has(.gp-slice.is-selected)):has(.gp-slice.is-active) .gp-slice:not(.is-active) { opacity: .3; }
-#interactive-view .graphiti-pie button:is(.is-active, .is-selected) { background: var(--ct-hover); border-color: var(--ct-focus); }
 @media (forced-colors: active) {
   #interactive-view .gp-slice:is(.is-active, .is-selected) { stroke: Highlight; }
 }
