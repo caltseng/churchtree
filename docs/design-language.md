@@ -106,6 +106,8 @@ renderer and host responsibilities.
   viewport height. Give the graph priority in narrow portrait and short landscape too. Use room
   for more data: expand clusters into their members when they fit, size lanes to their content
   and open zoomed to the data extent instead of wasting space.
+  In Church History's individual lineage lanes, keep the name and dates in the heading;
+  show relationship context on the connectors and in details rather than repeating it as a subtitle.
 
 > Instead of havin ganother "Prayer Globe" header, add "Prayer Globe" next to Main Branch in th
 > eheader. Let's merge headers.

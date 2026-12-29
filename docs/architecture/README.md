@@ -211,7 +211,7 @@ or using **Reveal on timeline** clears that parameter without changing the
 remaining query or fragment.
 Choose **Graphiti 3D** under **Filters → Timeline renderer**,
 or open `?timeline=graphiti-3d`. The 3D assets load on opt-in from the
-[pinned Graphiti revision](https://github.com/caltseng/graphiti/tree/b0fee69565e69cd96fc99afa1dbecd30558085bf).
+[pinned Graphiti revision](https://github.com/caltseng/graphiti/tree/5b2d45e85adb134799aed1f600a40f6bc72cc589).
 These views use the same timeline model and details. Camera movement changes
 the view, not dates or relationships. A blocked 3D asset, unavailable WebGL2
 or a lost context displays an error. Readers can retry 3D or explicitly choose
