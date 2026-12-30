@@ -7,6 +7,7 @@ const cards = Array.from(document.querySelectorAll('.song-card')).map((element) 
   element,
   references: JSON.parse(element.dataset.references),
   styles: JSON.parse(element.dataset.styles),
+  styleKeys: JSON.parse(element.dataset.styleKeys),
 }));
 const detailClosers = new Map();
 const player = document.querySelector('#global-player');

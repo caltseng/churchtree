@@ -345,18 +345,33 @@ async function journey(browser, base) {
     const query = page.getByRole('searchbox', { name: 'Bible reference' });
     assert(!(await filters.isVisible()));
     await toggle.click();
+    const style = page.getByLabel('Style', { exact: true });
+    const electroPopIds = ['86a5364c-c589-4a0e-8605-7eb83da0f205', '63e55571-4e77-42ac-ac9c-00b1ab22ca14'];
+    assert.equal(await style.getByRole('option', { name: /^electro-pop$/i }).count(), 1);
+    await style.selectOption({ label: 'Electro-pop' });
+    assert.deepEqual(
+      await page
+        .locator('.song-card:visible .open-player')
+        .evaluateAll((nodes) => nodes.map((node) => node.dataset.songId)),
+      electroPopIds,
+    );
+    assert.deepEqual(await page.locator('.song-card:visible .song-genre').allTextContents(), [
+      'Electro-pop',
+      'K-pop / electro-pop / theatrical',
+    ]);
+    await style.selectOption('');
     const book = page.getByRole('radio', { name: reference.book, exact: true });
     await book.locator('..').tap();
     assert(await book.isChecked(), 'Tapping a book tile selects it without dismissing Filters');
-    const style = page.getByLabel('Style', { exact: true });
     for (const field of [query, style]) {
       assert((await field.boundingBox()).height >= 44, 'Filter fields keep 44px touch targets');
     }
     await query.fill(catalog.referenceLabel(reference));
-    await style.selectOption(song.styles[0]);
+    const selectedStyleKey = catalog.styleKey(song.styles[0]);
+    await style.selectOption(selectedStyleKey);
     const expected = data.songs.filter(
       (entry) =>
-        entry.styles.includes(song.styles[0]) &&
+        entry.styles.some((label) => catalog.styleKey(label) === selectedStyleKey) &&
         entry.references.some(
           (ref) =>
             ref.book === reference.book &&
@@ -382,6 +397,26 @@ async function journey(browser, base) {
     await page.getByRole('button', { name: 'Clear filters', exact: true }).click();
     assert.equal(await page.locator('.song-card:visible').count(), data.songs.length);
     await toggle.click();
+    const requestSong = data.songs.find((entry) => entry.requestId !== undefined);
+    const request = data.requests.find((entry) => entry.id === requestSong.requestId);
+    const requestCard = cards.filter({ has: page.locator(`[data-song-id="${requestSong.id}"]`) });
+    const requestDetails = requestCard.locator('.song-details');
+    await requestDetails.locator('summary').press('Enter');
+    const requestNote = requestDetails.getByText(
+      `Requested inspiration: ${request.inspiration}. ${request.descriptors}.`,
+      {
+        exact: true,
+      },
+    );
+    assert(await requestNote.isVisible());
+    await page.keyboard.press('Escape');
+    assert.equal(
+      await cards
+        .filter({ has: page.locator(`[data-song-id="${electroPopIds[0]}"]`) })
+        .getByText('Requested inspiration:', { exact: false })
+        .count(),
+      0,
+    );
     const details = cards.nth(selected).locator('.song-details');
     await details.locator('summary').focus();
     await page.keyboard.press('Enter');

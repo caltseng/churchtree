@@ -132,7 +132,8 @@ renderer and host responsibilities.
   show. Keep required attribution, compact source links and caveats essential to reading
   the data visible near what they support; disclose secondary detail without discarding it.
 - **One short freshness note.** Use a single `Last updated 10 Dec 2026`-style note per
-  briefing or record, reflecting the latest review date. Record detailed review history in
+  briefing or record, using the single latest applicable update date documented for that
+  content (for prayer globe briefings, see [Freshness](prayer-globe.md#freshness)). Record detailed review history in
   the source data, not in per-section check stamps or researched/reviewed pairs.
 - **Inline citations.** End the supported sentence or line with a linked marker such as `[8]`,
   including in briefings, chart details, previews and lists. No `Source:` label or separate
