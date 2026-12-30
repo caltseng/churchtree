@@ -33,7 +33,7 @@
 .country-history #graph .gt-header-actions {flex-wrap:nowrap;gap:4px}
 .country-history .gt-header .gt-lane-focus-chip span:first-child {max-width:14ch;overflow:hidden;text-overflow:ellipsis}
 .country-history #selection {border:1px solid var(--ct-border);border-radius:8px;padding:16px}
-.country-history #record-list {max-width:95ch;margin:0 auto}
+.country-history :is(#record-list,#text-selection) {max-width:95ch;margin:0 auto}
 .country-history article {padding:14px 0;border-bottom:1px solid var(--ct-border);scroll-margin-top:16px}
 .country-history article h3 {font-size:20px;margin:4px 0 10px}
 .country-history .record-meta {font:12px/1.5 system-ui;color:var(--ct-text-muted)}
