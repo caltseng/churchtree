@@ -30,7 +30,7 @@
 ## Concise copy and disclosures
 
 - No filler on the surface: move instructions, captions that restate the controls and methodology notes to Help, Info or Key. Keep a page description only if it states facts the view does not show.
-- Show one short "Last updated" note per briefing or record, using the latest review date. Keep review history in source data, not in per-section check stamps or researched/reviewed pairs.
+- Show one short update note per briefing or record, using the single latest applicable update date documented for that content (for prayer globe briefings, see [Freshness](docs/prayer-globe.md#freshness)). Keep review history in source data, not in per-section check stamps or researched/reviewed pairs.
 - Collapse secondary attribution, methodology, notices and disclaimer detail behind a clearly labelled Info or disclosure control, especially in drill-down and terminal views. Use a native or equally accessible control that works by keyboard, announces its purpose to screen readers and keeps focus in a sensible place.
 - Keep these visible: legally required attribution, a compact source credit or direct source link near substantive claims and data, and caveats critical to reading a chart correctly, such as thresholds, missing values and incomplete coverage.
 - Collapse supporting detail instead of silently deleting provenance or hiding essential qualifications. Delete a disclaimer only if it is unnecessary; do not keep every disclaimer by default.

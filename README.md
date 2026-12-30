@@ -97,8 +97,8 @@ in a mobile reading sheet or a resizable desktop panel. The Catholic Church's
 
 *Open Era navigator, then use Later chapter and Earlier chapter to explore the sourced chronology.*
 
-All three country histories open in **Timeline**. **Era navigator** offers
-editorial chapters in China and date groups in Cambodia and Thailand; **Text**
+Every country history opens in **Timeline**. **Era navigator** offers
+editorial chapters in China and date groups in the other countries; **Text**
 lists the full sourced chronology. Open **Info** for scope and evidence limits,
 or **Key and lists** for the chart legend and entries.
 
@@ -107,7 +107,9 @@ or **Key and lists** for the chart legend and entries.
 The **Word Made Fire** home card opens a standalone-feeling black-and-orange
 subsite with its own fixed theme. Song links and the Listen and About fragments
 work without JavaScript. Filters match confirmed references only. One shared
-player streams songs on request without autoplay, with MP3 and Suno fallback links.
+player streams songs, with MP3 and Suno fallback links. A regular visit starts
+paused; a shared song link selects that song and asks to play it, keeping it
+selected for one-tap playback if the browser blocks autoplay.
 Its source is `app/templates/word-made-fire.html`, styles are
 `app/word-made-fire/style.css`, and `app/word-made-fire/build.cjs` generates its page.
 See [catalog editing and source notes](docs/word-made-fire-catalog.md) to add songs,
@@ -234,7 +236,8 @@ schemes are listed as not tested, and URL fragments are never checked.
 Page builders share `app/scripts/page-shell.cjs` for head metadata, branded headers,
 footers, skip links and SHA-256-versioned local asset URLs. Keep the Main Branch
 lockup there and page-specific controls in each template. Word Made Fire uses the
-shared helpers with its own identity, without the Main Branch lockup.
+same shared header, including the Main Branch lockup, with its own page name,
+header actions and theme.
 
 ## Agent tooling
 
