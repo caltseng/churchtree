@@ -12,6 +12,21 @@ const output = path.join(repo, '.tmp/browser-check');
 fs.mkdirSync(output, { recursive: true });
 const flowCountry = countryHistories.find((country) => !country.readingChapters) || countryHistories[0];
 
+function diagnoseReopen() {
+  const active = document.activeElement;
+  const action = active?.dataset.gtAction;
+  const all = [...document.querySelectorAll('#graph [data-gt-action]')];
+  return {
+    active: active?.outerHTML.slice(0, 300),
+    inList: !!active?.closest('.gt-lists-index'),
+    matches: all.filter((el) => el.dataset.gtAction === action).map((el) => el.outerHTML.slice(0, 160)),
+    pressed: all.filter((el) => el.getAttribute('aria-pressed') === 'true').map((el) => el.dataset.gtAction),
+    previews: [...document.querySelectorAll('#graph .gt-preview')].map((el) => el.className + ' ' + el.hidden),
+    dialog: document.getElementById('record-dialog').open,
+    hash: location.hash,
+  };
+}
+
 async function resizeTimeline(page, viewport) {
   const plot = page.locator('#graph .gt-viewport');
   await resizeGraph(page, viewport);
@@ -513,7 +528,12 @@ browserTest(root, async ({ browser, base }) => {
             await entryFocused();
             // The dismissed entry reopens by keyboard and by pointer, returning focus to it each time.
             await page.keyboard.press('Enter');
-            await details.locator('article').waitFor({ state: 'visible' });
+            try {
+              await details.locator('article').waitFor({ state: 'visible', timeout: 10000 });
+            } catch (error) {
+              console.log('DIAG', JSON.stringify(await page.evaluate(diagnoseReopen)));
+              throw error;
+            }
             await page.keyboard.press('Escape');
             await entryFocused();
             await timelineNode(page, JSON.parse(entryAction)[1]).click();
