@@ -44,7 +44,7 @@ module.exports = [
     kind: 'Meet the music',
     route: 'word-made-fire/',
     desc: 'Short Bible verses set to music. Discover Word Made Fire and its playlist, and find a different way to spend time with Scripture.',
-    meta: 'Scripture / music / no autoplay audio',
+    meta: 'Play on demand / shared song links may autoplay',
     action: 'Find the music',
     color: '#ecab82',
     art: 'music',

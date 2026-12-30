@@ -107,7 +107,9 @@ or **Key and lists** for the chart legend and entries.
 The **Word Made Fire** home card opens a standalone-feeling black-and-orange
 subsite with its own fixed theme. Song links and the Listen and About fragments
 work without JavaScript. Filters match confirmed references only. One shared
-player streams songs on request without autoplay, with MP3 and Suno fallback links.
+player streams songs on request; shared song links try to play on arrival and
+keep the song selected if the browser blocks autoplay. MP3 and Suno fallback
+links are available.
 Its source is `app/templates/word-made-fire.html`, styles are
 `app/word-made-fire/style.css`, and `app/word-made-fire/build.cjs` generates its page.
 See [catalog editing and source notes](docs/word-made-fire-catalog.md) to add songs,
