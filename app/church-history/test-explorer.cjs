@@ -242,7 +242,14 @@ async function assertCoverageDiscovery(browser, url, mobile) {
           const status = document.querySelector('#search-status').textContent;
           return status && status !== 'Searching…';
         });
+        const status = await page.locator('#search-status').textContent();
         const displayed = await results.locator('button').allTextContents();
+        assert(
+          displayed.length
+            ? /^(?:[1-9]\d* match(?:es)?|Showing [1-9]\d* of [1-9]\d* matches)$/.test(status)
+            : status === 'No matching entries.',
+          `Searching for "${query}" did not complete successfully: ${JSON.stringify(status)}`,
+        );
         for (const record of retained) {
           assert(
             !displayed.some((result) => result.split(' · ').includes(record.name)),
