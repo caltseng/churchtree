@@ -70,6 +70,32 @@ function readingFixtures(country, data) {
   return { chapters, chapter, next: chapters[chapters.indexOf(chapter) + 1], spread };
 }
 
+async function checkVisibleCitation(page, details) {
+  const marker = details.locator('article .citation-marker').first();
+  const id = (await marker.getAttribute('href')).slice(1);
+  await marker.click();
+  const result = await page.evaluate(
+    ({ id, host }) => {
+      const matches = document.querySelectorAll(`[id="${CSS.escape(id)}"]`),
+        target = matches[0],
+        disclosure = target?.closest('details');
+      return {
+        count: matches.length,
+        inVisibleDetail: !!target && document.querySelector(host).contains(target),
+        open: !!disclosure?.open,
+        focused: document.activeElement === target,
+        visible: !!target && target.getBoundingClientRect().height > 0,
+      };
+    },
+    { id, host: await details.evaluate((element) => '#' + element.id) },
+  );
+  assert.deepEqual(
+    result,
+    { count: 1, inVisibleDetail: true, open: true, focused: true, visible: true },
+    `Citation ${id} opens in the visible detail`,
+  );
+}
+
 async function checkReading(page, url, data, viewport, fixtures) {
   const { chapters, chapter, next, spread } = fixtures;
   const first = chapters[0],
@@ -85,6 +111,7 @@ async function checkReading(page, url, data, viewport, fixtures) {
   await page.locator('#reading-selection article').waitFor();
   await page.locator('#timeline-view').click();
   if (viewport.width < 1100) await page.locator('#record-dialog').waitFor({ state: 'visible' });
+  await checkVisibleCitation(page, page.locator(viewport.width < 1100 ? '#record-dialog' : '#selection'));
   await page.goBack();
   await page.locator('#reading-panel').waitFor({ state: 'visible' });
   await page.waitForFunction(
@@ -283,8 +310,12 @@ browserTest(root, async ({ browser, base }) => {
             await page.locator('#timeline-view').click();
             if (viewport.width < 1100) {
               await page.locator('#record-dialog').waitFor({ state: 'visible' });
+              await checkVisibleCitation(page, page.locator('#record-dialog'));
               await page.keyboard.press('Escape');
-            } else assert(await page.locator('#selection article').isVisible());
+            } else {
+              assert(await page.locator('#selection article').isVisible());
+              await checkVisibleCitation(page, page.locator('#selection'));
+            }
             await page.goto(url);
           }
         }
@@ -479,6 +510,13 @@ browserTest(root, async ({ browser, base }) => {
         await details.getByRole('heading', { name: record.title, exact: true }).waitFor();
         await details.locator('.record-evidence > summary').click();
         assert(await details.locator('.sources li').first().isVisible());
+        assert.equal(await page.locator(`[id="${record.id}"]`).count(), 1);
+        const anchors = await page.$$eval(`#record-list > #${record.id} .sources [id]`, (entries) =>
+          entries.map((entry) => [entry.id, document.querySelectorAll(`[id="${entry.id}"]`).length]),
+        );
+        assert(anchors.length);
+        for (const [id, count] of anchors)
+          assert(!id.startsWith('selected-') && count === 1, `${country.id}: unique Text anchor ${id}`);
         assert(await details.locator('.critical-note').isVisible());
         assert(await details.evaluate((element) => element.scrollWidth <= element.clientWidth + 1));
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));

@@ -31,7 +31,8 @@
   const views = [...$('history-views').querySelectorAll('[data-history-view]')];
   const dialog = $('record-dialog'),
     graph = $('graph'),
-    sidebar = $('selection');
+    sidebar = $('selection'),
+    detailHosts = [$('reading-selection'), $('dialog-content'), sidebar];
   let filters;
   let control = null,
     orientation = 'vertical',
@@ -123,6 +124,8 @@
         : matchMedia('(max-width:1099px)').matches
           ? $('dialog-content')
           : sidebar;
+    // Selected clones share prefixed source IDs, so inactive copies must not linger in hidden panels.
+    for (const other of detailHosts) if (other !== target) other.replaceChildren();
     target.replaceChildren(content);
     target.hidden = false;
     if (mode === 'era') $('reading-detail').hidden = false;
@@ -201,7 +204,12 @@
     $('timeline-panel').hidden = mode !== 'timeline';
     $('reading-panel').hidden = mode !== 'era';
     if (mode === 'era' && dialog.open) dialog.close();
-    if (mode !== 'timeline') sidebar.hidden = true;
+    if (mode !== 'timeline') {
+      sidebar.hidden = true;
+      sidebar.replaceChildren();
+      $('dialog-content').replaceChildren();
+    }
+    if (mode !== 'era') $('reading-selection').replaceChildren();
     for (const button of views) button.setAttribute('aria-pressed', button.dataset.historyView === mode);
     if (mode === 'era') drawReading(visible);
     $('record-list').hidden = mode !== 'text';
@@ -417,7 +425,9 @@
   document.addEventListener('click', (event) => {
     const link = event.target.closest('a[href^="#"]');
     if (link?.matches('.citation-marker')) {
-      const target = document.getElementById(link.hash.slice(1));
+      const id = link.hash.slice(1),
+        scope = link.closest('#selection, #reading-selection, #dialog-content, #record-list > article'),
+        target = scope?.querySelector('#' + CSS.escape(id)) || document.getElementById(id);
       if (!target) return;
       event.preventDefault();
       for (let parent = target.parentElement; parent; parent = parent.parentElement) {
