@@ -257,8 +257,8 @@ The build also fails until the entry has two assets:
 - **Picker outline:** set `outline` to the Natural Earth `ADM0_A3` code and import
   its geometry, as in [Reproduce or add an outline](../country-outlines.md#reproduce-or-add-an-outline).
   Without it the build stops with `Missing country outline`.
-- **Link preview:** set `shareImageAlt` (and `shareTitle` if the card title should
-  differ), then add a 1200 × 630 or larger JPEG at
+- **Link preview:** set `shareImageAlt` (and optionally `shareTitle`, which
+  replaces `title` in shared links), then add a 1200 × 630 or larger JPEG at
   `static/assets/link-previews/<id>.jpg`, as in the
   [link preview notes](../../README.md#home-rabbit-trails). Running
   `node app/scripts/prepare-link-previews.cjs` creates it and also redraws
@@ -266,6 +266,7 @@ The build also fails until the entry has two assets:
 
 Then run `npm run build` and `npm run build:server` before
 `npm run test:countries`; see [Focused browser checks](../../README.md#focused-browser-checks).
+
 Country events are chronology, not denomination lineage, and never enter
 the Church History catalog. Research packets stay under `research/countries/`.
 

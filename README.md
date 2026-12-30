@@ -203,7 +203,8 @@ On macOS/Linux, export those environment variables in your shell.
 check, such as `npm run test:countries` or `node app/home/test-home.cjs`, does
 not: run `npm run build` (for `dist/` and `.tmp/content/release.json`) and
 `npm run build:server` (for `.tmp/main-branch.exe`) beforehand, with the same
-environment variables. Rebuild both after source changes.
+environment variables. Rerun `npm run build` after source edits and
+`npm run build:server` after Go changes.
 
 The README GIFs are [recorded from the public site](docs/readme-demos/README.md)
 and live outside the Pages build.
