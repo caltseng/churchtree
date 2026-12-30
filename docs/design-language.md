@@ -43,6 +43,10 @@ by styling. Show dates at their actual precision (1054, not 1054-01-01). Use com
 an obvious meaning or a visible label and include it in Key. Keep the calendar timeline as the
 default and verify that the new chart is at least as clear as the previous version before shipping.
 
+Trace ancestry opens the calendar without the original lane filter so cross-lane ancestors remain
+visible. Clear ancestry returns to the previous lane, presentation and date range. Shared trace
+links show the same exit, and preserve the return range when the link includes one.
+
 > This default view is too packed. Also, the boxes don't actually align with their timelines. I want the timeline to be true and boxes should just be collapsed together that only reveal on zoom in if that is relevant. For example, American Baptist is 1907 but lines up with 1600. Also, I've still asked you to remove the "to ongoing". Replace it with "1935-now" to make it more compact.
 >
 > The thing for clusters is that they should be named and not have a meaningless "4 items" or soemthing like that. Make sure this is also recorded.
