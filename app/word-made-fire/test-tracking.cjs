@@ -57,9 +57,29 @@ test('receipt import preserves deleted history and explicitly protected original
   assert.throws(() => {
     mergeReel(state, { songId: ordinary.songId, reel: { ...reel, status: 'published-verified' } });
   });
-  assert.throws(() => {
-    mergeReel(state, { songId: ordinary.songId, reel: { ...reel, videoSha256: '0'.repeat(64) } });
+});
+
+test('receipt import rejects a changed digest for an existing permalink', () => {
+  const state = copy();
+  const songId = '00000000-0000-4000-8000-000000000001';
+  const videoUrl = `https://storage.googleapis.com/stoked-516418-word-made-fire-media/songs/${songId}/video.mp4`;
+  const receipt = (videoSha256) => ({
+    songId,
+    reel: {
+      permalink: 'https://www.instagram.com/wordmadefire/reel/SyntheticDigestFixture/',
+      status: 'published-verified',
+      videoSha256,
+      videoUrl: `${videoUrl}?v=${videoSha256}`,
+      evidence: { receiptSha256: 'c'.repeat(64), locator: 'fixture/receipt' },
+    },
   });
+  const original = receipt('a'.repeat(64));
+  const replacement = receipt('b'.repeat(64));
+  state.recordings.push({ songId, title: 'Synthetic recording', state: 'retired', blockers: [], reels: [] });
+  mergeReel(structuredClone(state), structuredClone(replacement));
+  mergeReel(state, structuredClone(original));
+  mergeReel(state, original);
+  assert.throws(() => mergeReel(state, replacement), /A permalink cannot change recording media/);
 });
 
 test('human view preserves inactive media, multiple Reels and honest unfinished states', () => {
