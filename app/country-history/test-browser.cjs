@@ -517,7 +517,7 @@ browserTest(root, async ({ browser, base }) => {
             await details.locator('article').waitFor({ state: 'visible' });
             await page.keyboard.press('Escape');
             await entryFocused();
-            await timelineNode(page).first().click();
+            await timelineNode(page, JSON.parse(entryAction)[1]).click();
             await details.locator('article').waitFor({ state: 'visible' });
             await page.locator('#back-to-timeline').click();
             await entryFocused();
