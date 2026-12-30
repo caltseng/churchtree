@@ -17,6 +17,22 @@ const catalogueIds = async (page) => {
   return ids.sort();
 };
 const domain = (page) => page.evaluate(() => CHURCHTREE_TIMELINE.snapshot().domain);
+const pcaAncestors = [
+  'catholic-church',
+  'church-of-scotland',
+  'pca',
+  'pcus',
+  'pcusa-1789',
+  'presbyterian-migrations-america',
+  'presbyterian-polity-founding-context',
+  'scottish-reformation',
+];
+async function openProfile(page, query, result) {
+  await page.getByRole('button', { name: 'Search church history' }).click();
+  await page.locator('#search').fill(query);
+  await page.locator('#results').getByRole('button', { name: result }).click();
+  await page.getByRole('button', { name: 'Trace ancestry' }).waitFor();
+}
 
 browserTest(root, async ({ browser, base }) => {
   for (const viewport of [
@@ -35,21 +51,7 @@ browserTest(root, async ({ browser, base }) => {
     await page.goto(`${base}/church-history/`);
     await timelineIdle(page);
     const all = await catalogueIds(page);
-    const expected = await page.evaluate(() => {
-      const edges = CHURCHTREE_DATA.edges;
-      const seen = new Set(['pca']);
-      const todo = ['pca'];
-      while (todo.length) {
-        const id = todo.pop();
-        for (const e of edges) if (e.to_id === id && !seen.has(e.from_id)) seen.add(e.from_id) && todo.push(e.from_id);
-      }
-      return [...seen].sort();
-    });
-    assert(expected.length > 2 && expected.length < all.length, 'PCA has a proper ancestry subset');
-
-    await page.getByRole('button', { name: 'Search church history' }).click();
-    await page.locator('#search').fill('PCA');
-    await page.getByRole('button', { name: /^PCA ·/ }).click();
+    await openProfile(page, 'PCA', /^PCA ·/);
     await page.getByRole('button', { name: 'Trace ancestry' }).click();
     const clear = page.getByRole('button', { name: 'Clear PCA ancestry' });
     await clear.waitFor();
@@ -57,7 +59,7 @@ browserTest(root, async ({ browser, base }) => {
     assert.equal(new URL(page.url()).searchParams.get('ancestry'), 'pca', 'The drill-down is shareable');
     assert.equal(await page.locator('#graph svg[data-renderer]').count(), 0, 'No separate lineage renderer');
     await page.locator('#graph .graphiti-timeline .gt-calendar').waitFor();
-    assert.deepEqual(await catalogueIds(page), expected, 'The calendar shows only the selected ancestry');
+    assert.deepEqual(await catalogueIds(page), pcaAncestors, 'The calendar excludes Genevan influence');
     assert.match(await page.locator('#scope-title').getAttribute('aria-label'), /ancestry · proportional timeline/);
     assert(
       await clear.evaluate((button) => button.closest('.calendar-toolbar') !== null),
@@ -78,13 +80,43 @@ browserTest(root, async ({ browser, base }) => {
     await page.reload();
     await clear.waitFor();
     await timelineIdle(page);
-    assert.deepEqual(await catalogueIds(page), expected, 'The shared URL restores the drill-down');
+    assert.deepEqual(await catalogueIds(page), pcaAncestors, 'The shared URL restores the drill-down');
 
     await clear.click();
     await clear.waitFor({ state: 'hidden' });
     await timelineIdle(page);
     assert.equal(new URL(page.url()).searchParams.get('ancestry'), null);
     assert.deepEqual(await catalogueIds(page), all, 'Clearing returns to the full timeline');
+    if (!touch) {
+      await openProfile(page, 'Foursquare', /^Foursquare · Foursquare Church ·/);
+      const qualifier = 'Unverified relationship · Claim undated; 1923 dates the target’s beginning';
+      await page.locator('#relationships').getByRole('button', { name: new RegExp(qualifier) }).click();
+      await page.locator('#details .badge', { hasText: qualifier }).waitFor();
+      await openProfile(page, 'Foursquare', /^Foursquare · Foursquare Church ·/);
+      await page.getByRole('button', { name: 'Trace ancestry' }).click();
+      await timelineIdle(page);
+      assert.equal(new URL(page.url()).searchParams.get('ancestry'), 'foursquare-church');
+      assert.deepEqual(await catalogueIds(page), ['foursquare-church'], 'The undated hypothesis adds no ancestor');
+
+      await page.goto(`${base}/church-history/?ancestry=foursquare-church`);
+      await timelineIdle(page);
+      assert.deepEqual(await catalogueIds(page), ['foursquare-church'], 'A direct link also excludes the hypothesis');
+
+      await openProfile(page, 'Church of Scotland', /^CoS · Church of Scotland ·/);
+      await page
+        .locator('#relationships')
+        .getByRole('button', { name: /Influence \(not institutional succession\)/ })
+        .waitFor();
+      await openProfile(page, 'Disciples of Christ', /^Disciples · Christian Church \(Disciples of Christ\) ·/);
+      await page.locator('#relationships').getByRole('button', { name: /Split · 1926–1971/ }).click();
+      await page.locator('#details .badge', { hasText: 'Split · 1926–1971' }).waitFor();
+
+      await page.goto(`${base}/church-history/?ancestry=pcusa`);
+      await timelineIdle(page);
+      const mergerAncestry = await catalogueIds(page);
+      assert(mergerAncestry.includes('pcus'), 'The 1983 merger retains the southern predecessor');
+      assert(mergerAncestry.includes('upcusa'), 'The 1983 merger retains the northern predecessor');
+    }
     assert.deepEqual(legacy, [], 'No D3 or compact-lineage asset is requested');
     assert.deepEqual(errors, []);
     await page.close();

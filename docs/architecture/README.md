@@ -201,8 +201,11 @@ dashed because the sources describe organization after an ELCA dispute with
 some congregations retaining ELCA affiliation, not an institutional split.
 **Reset** fits the date range without changing the calendar orientation.
 **Trace ancestry** in a profile drills the same calendar down to that body and
-its recorded ancestors: same axis, zoom, cards, routes and controls, with only
-their lanes in scope. The chart toolbar's ancestry chip returns to the view the
+its recorded institutional ancestors: same axis, zoom, cards, routes and controls,
+with only their lanes in scope. Influences and unverified claims remain available
+in profiles as qualified context and do not add ancestors. Profile relationship
+buttons show the same date precision and qualifications as relationship details.
+The chart toolbar's ancestry chip returns to the view the
 reader came from, and `?ancestry=<id>` restores the drill-down from a shared URL.
 Choose **Explore relationships** for named, dated relationship cards. The icon
 switch and its accessible label come from [Graphiti's presentation contract](https://github.com/caltseng/graphiti/blob/4013462710cdcd1c87b763566dd7ed5719a13031/docs/architecture/README.md#browser-timeline).

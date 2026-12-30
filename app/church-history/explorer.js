@@ -42,12 +42,17 @@
   ]);
   const relationshipType = (edge) => relationshipTypes.get(edge.type) || 'Historical relationship';
   const { relationships } = data.presentation;
+  const isStructural = (edge) => edge.type !== 'influence' && !relationships[edge.id]?.unverified;
   function evidenceDate(edge) {
     const info = relationships[edge.id];
     if (info?.dateBasis === 'target-start') return `Claim undated; ${edge.year} dates the target’s beginning`;
     if (info?.approximate) return `About ${edge.year}`;
     if (info?.endYear) return `${edge.year}–${info.endYear}`;
     return edge.year ?? 'Date unknown';
+  }
+  function relationshipEvidence(edge) {
+    const qualifier = relationships[edge.id]?.unverified ? 'Unverified relationship' : relationshipType(edge);
+    return `${qualifier} · ${evidenceDate(edge)}`;
   }
   const isActive = (n) => !n.aggregate && n.current_status === 'active';
   const graph = $('graph');
@@ -66,6 +71,7 @@
     label,
     isActive,
     relationshipType,
+    isStructural,
     scopeNodes,
     showNode,
     showEdge,
@@ -91,7 +97,7 @@
     while (todo.length) {
       const next = todo.pop();
       d.edges
-        .filter((e) => e.to_id === next)
+        .filter((e) => e.to_id === next && isStructural(e))
         .forEach((e) => {
           if (!seen.has(e.from_id)) {
             seen.add(e.from_id);
@@ -109,7 +115,9 @@
       ...new Set([
         ...(n.successor_ids || []),
         ...(n.end_year || ['merged', 'dissolved', 'inactive', 'defunct', 'historical'].includes(n.current_status)
-          ? d.edges.filter((e) => e.from_id === n.id && ['merge', 'continuation'].includes(e.type)).map((e) => e.to_id)
+          ? d.edges
+              .filter((e) => e.from_id === n.id && isStructural(e) && ['merge', 'continuation'].includes(e.type))
+              .map((e) => e.to_id)
           : []),
       ]),
     ].filter((id) => nodes.has(id));
@@ -194,7 +202,7 @@
     relationships.forEach((e) => {
       const b = document.createElement('button');
       b.className = 'relationship';
-      b.textContent = `${fullName(nodes.get(e.from_id))} → ${fullName(nodes.get(e.to_id))} · ${relationshipType(e)} · ${e.year ?? 'Date unknown'}`;
+      b.textContent = `${fullName(nodes.get(e.from_id))} → ${fullName(nodes.get(e.to_id))} · ${relationshipEvidence(e)}`;
       b.onclick = () => showEdge(e);
       $('relationships').append(b);
     });
@@ -216,7 +224,7 @@
     const e = response.record;
     const { evidence, markers, list, milestones, people } = window.ChurchDetailsHtml({ ...response, esc });
     $('details').innerHTML =
-      `<span class="badge">${esc(relationships[e.id]?.unverified ? 'Unverified relationship' : relationshipType(e))} · ${esc(evidenceDate(e))}</span><h2>${esc(e.name || 'Historical relationship')}</h2><p>${esc(nodes.get(e.from_id)?.name)} → ${esc(nodes.get(e.to_id)?.name)}</p><p>${esc(e.narrative || e.description || 'Narrative not recorded.')}${markers(e.citations)}</p>${list('Reasons and drivers', [...new Set([...(e.reasons || []), ...(e.causes || [])])])}${milestones(e.key_dates)}${people(e.key_figures)}<h3>Evidence</h3>${evidence()}`;
+      `<span class="badge">${esc(relationshipEvidence(e))}</span><h2>${esc(e.name || 'Historical relationship')}</h2><p>${esc(nodes.get(e.from_id)?.name)} → ${esc(nodes.get(e.to_id)?.name)}</p><p>${esc(e.narrative || e.description || 'Narrative not recorded.')}${markers(e.citations)}</p>${list('Reasons and drivers', [...new Set([...(e.reasons || []), ...(e.causes || [])])])}${milestones(e.key_dates)}${people(e.key_figures)}<h3>Evidence</h3>${evidence()}`;
     addDetailsClose();
     if (timeline.control?.presentation() === 'relationships') {
       const reveal = document.createElement('button');
