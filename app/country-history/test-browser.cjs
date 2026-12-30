@@ -506,8 +506,7 @@ browserTest(root, async ({ browser, base }) => {
             const entryFocused = () =>
               page.waitForFunction(
                 (action) =>
-                  !document.getElementById('record-dialog').open &&
-                  document.activeElement?.dataset.gtAction === action,
+                  !document.getElementById('record-dialog').open && document.activeElement?.dataset.gtAction === action,
                 entryAction,
               );
             await page.locator('#back-to-timeline').click();
