@@ -187,6 +187,30 @@ async function run() {
       assert.deepEqual(await filtered.page.evaluate(() => window.revealedEpisodes), expected);
       assert.equal(await filtered.page.locator('#year-from').inputValue(), String(from));
     }
+    const notice = filtered.page.locator('#selection [data-filter-notice]');
+    assert.equal(await notice.count(), 0);
+    await filtered.page.goto(`${url}?view=timeline&from=1800#episode`);
+    await filtered.page.locator('#graph .gt-viewport').waitFor();
+    await notice.waitFor();
+    await filtered.page.locator('#filters-toggle').click();
+    await filtered.page.locator('#reset').click();
+    await notice.waitFor({ state: 'detached' });
+    assert.equal(await filtered.page.locator('#selection h3').innerText(), 'Synthetic episode');
+    await filtered.page.locator('#year-from').fill('1800');
+    await filtered.page.locator('#filters-panel').getByRole('button', { name: 'Apply' }).click();
+    await notice.waitFor();
+    assert.equal(await notice.count(), 1);
+    console.log('Timeline filter notice: cleared by Reset and restored by Apply');
+
+    await filtered.page.goto(`${url}?view=timeline`);
+    await filtered.page.locator('#graph .gt-viewport').waitFor();
+    await view(filtered.page, 'text').click();
+    await filtered.page.locator('#later h3 a').click();
+    await view(filtered.page, 'timeline').click();
+    await filtered.page.locator('#selection article').waitFor();
+    assert.equal(await filtered.page.locator('#selection h3').innerText(), 'Synthetic later episode');
+    assert.deepEqual(await filtered.page.evaluate(() => window.revealedEpisodes), ['later']);
+    console.log('Warm Timeline: switching back from Text revealed the linked episode');
     await filtered.page.close();
 
     let releaseModule;

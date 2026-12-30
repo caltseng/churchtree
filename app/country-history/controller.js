@@ -114,6 +114,27 @@
     if (!draw()) return false;
     const id = location.hash.slice(1);
     if (mode === 'text' && byId.has(id)) showSelection(id, false);
+    // Timeline keeps its open detail (and any dismissed dialog) in place; only its filter notice changes.
+    if (mode === 'timeline' && byId.has(id))
+      for (const host of [sidebar, $('dialog-content')]) {
+        const article = host.querySelector(':scope > article');
+        if (article) filterNotice(article, id);
+      }
+    return true;
+  }
+  function filterNotice(article, id) {
+    article.querySelector(':scope > [data-filter-notice]')?.remove();
+    if (!originals.get(id).hidden) return;
+    const note = document.createElement('p');
+    note.className = 'critical-note';
+    note.dataset.filterNotice = '';
+    note.textContent = 'Linked episode outside the current filters. Your filters have been preserved.';
+    article.prepend(note);
+  }
+  function revealLinked() {
+    const id = location.hash.slice(1);
+    if (!control || !mountedTimelineIds.has(id)) return false;
+    control.reveal(id);
     return true;
   }
   function showContent(content, focus) {
@@ -184,12 +205,7 @@
       marker.setAttribute('href', '#selected-' + marker.hash.slice(1));
     article.hidden = false;
     article.querySelector('h3 a').replaceWith(document.createTextNode(node.title));
-    if (original.hidden) {
-      const note = document.createElement('p');
-      note.className = 'critical-note';
-      note.textContent = 'Linked episode outside the current filters. Your filters have been preserved.';
-      article.prepend(note);
-    }
+    filterNotice(article, id);
     showContent(article, focus);
     if (mode === 'era')
       $('episodes')
@@ -221,11 +237,7 @@
     if (mode !== 'timeline') return;
     const graphHadFocus = document.activeElement === graph;
     if (!draw() || !control) return;
-    const id = location.hash.slice(1);
-    if (mountedTimelineIds.has(id)) {
-      control.reveal(id);
-      window.scrollTo(0, 0);
-    }
+    if (revealLinked()) window.scrollTo(0, 0);
     if (graphHadFocus) graph.querySelector('.gt-viewport')?.focus({ preventScroll: true });
   }
   function draw() {
@@ -375,8 +387,10 @@
         if (heading) heading.tabIndex = -1;
         (heading || $('chapter-title')).focus();
         revealChapter();
-      } else if (byId.has(id)) select(id, false);
-      else if (mode === 'text') $('record-list').focus();
+      } else if (byId.has(id)) {
+        select(id, false);
+        if (mode === 'timeline') revealLinked();
+      } else if (mode === 'text') $('record-list').focus();
       else (graph.querySelector('.gt-viewport') || graph).focus({ preventScroll: true });
     };
   for (const link of $('chapters').querySelectorAll('a'))
