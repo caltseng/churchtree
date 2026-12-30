@@ -22,7 +22,7 @@
     "test:backend-context": "node --test app/scripts/test-backend-context.cjs",
     "test:core": "node app/scripts/test-core.cjs && node app/scripts/test-inline-citations.cjs",
     "pretest": "npm run build:server",
-    "test": "npm run test:core && npm run test:graphiti-history && npm run test:graphiti-us && npm run test:fire-motion && npm run test:fire-layout && npm run test:standalone && npm run test:home && npm run test:us-denominations && npm run test:countries && npm run test:prayer-globe",
+    "test": "npm run test:core && npm run test:graphiti-history && npm run test:graphiti-us && npm run test:fire-motion && npm run test:fire-layout && npm run test:fire-sharing && npm run test:standalone && npm run test:home && npm run test:us-denominations && npm run test:countries && npm run test:prayer-globe",
     "ci": "npm run build -- --deploy && npm run check && npm run test:backend && npm test && npm run test:trainyobrain-redirect && npm run test:backend-context",
     "test:reader": "node app/westminster/test-reader.cjs",
     "test:features": "node app/scripts/test-features.cjs",
