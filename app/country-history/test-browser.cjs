@@ -490,7 +490,8 @@ browserTest(root, async ({ browser, base }) => {
             await resizeTimeline(page, viewport);
           }
           await openCatalogue(page);
-          await timelineNode(page).first().press('Enter');
+          const entry = timelineNode(page).first();
+          await entry.press('Enter');
           const details = viewport.width < 1100 ? page.locator('#record-dialog') : page.locator('#selection');
           await details.waitFor({ state: 'visible' });
           await details.locator('article').waitFor({ state: 'visible' });
@@ -501,8 +502,25 @@ browserTest(root, async ({ browser, base }) => {
           await details.locator('.record-evidence > summary').click();
           assert(await details.locator('.sources li').first().isVisible());
           if (viewport.width < 1100) {
+            const entryAction = await entry.getAttribute('data-gt-action');
+            const entryFocused = () =>
+              page.waitForFunction(
+                (action) =>
+                  !document.getElementById('record-dialog').open &&
+                  document.activeElement?.dataset.gtAction === action,
+                entryAction,
+              );
             await page.locator('#back-to-timeline').click();
-            await page.waitForFunction(() => document.getElementById('graph').contains(document.activeElement));
+            await entryFocused();
+            // The dismissed entry reopens by keyboard and by pointer, returning focus to it each time.
+            await page.keyboard.press('Enter');
+            await details.locator('article').waitFor({ state: 'visible' });
+            await page.keyboard.press('Escape');
+            await entryFocused();
+            await timelineNode(page).first().click();
+            await details.locator('article').waitFor({ state: 'visible' });
+            await page.locator('#back-to-timeline').click();
+            await entryFocused();
           }
           assert.equal(await range.innerText(), selectedRange);
           if (fullFlow) {

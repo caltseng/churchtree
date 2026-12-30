@@ -430,7 +430,11 @@
   };
   function focusChart() {
     const fallback = graph.querySelector('.gt-viewport');
-    (trigger?.isConnected ? trigger : fallback || graph).focus({ preventScroll: true });
+    // Clearing a selection can redraw Graphiti's list rows; return focus to the replacement row.
+    const action = !trigger?.isConnected && trigger?.dataset?.gtAction;
+    const replacement =
+      action && [...graph.querySelectorAll('[data-gt-action]')].find((el) => el.dataset.gtAction === action);
+    (trigger?.isConnected ? trigger : replacement || fallback || graph).focus({ preventScroll: true });
   }
   // Graphiti uses unmodified F2 to focus the selected cluster's members.
   const isEvidenceShortcut = (event) =>
@@ -485,6 +489,8 @@
         trigger.focus();
       return;
     }
+    // Graphiti only reports changed selections; clear the dismissed one so the same entry reopens.
+    control?.clearSelection();
     focusChart();
   });
   function restore() {
