@@ -4,15 +4,15 @@ const { test } = require('node:test');
 const { missingMovingCards } = require('./pan-coverage.cjs');
 
 const anchors = [
-  { key: 'a', year: 1910 },
-  { key: 'b', year: 1925 },
-  { key: 'c', year: 1980 },
+  { key: 'a', at: 1910 },
+  { key: 'b', at: 1925 },
+  { key: 'c', at: 1980 },
 ];
 const frame = (start, shown) => ({ domain: [start, start + 20], shown, label: `${start}-${start + 20}` });
 
 test('blank moving frames fail while their domain holds a card start', () => {
   const blank = [frame(1905, []), frame(1906, [])];
-  assert.deepEqual(missingMovingCards(blank, anchors), ['1905-1925: a (1910)', '1906-1926: a (1910)']);
+  assert.deepEqual(missingMovingCards(blank, anchors), ['1905-1925: a', '1906-1926: a']);
 });
 
 test('populated motion passes', () => {

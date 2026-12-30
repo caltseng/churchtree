@@ -954,7 +954,10 @@ async function checkContinuousPan(page, touch) {
         const [kind, payload] = JSON.parse(card.dataset.gtAction);
         const years = (kind === 'group' ? payload : [payload]).map((id) => nodes.get(id)?.start_year);
         if (!years.every(Number.isInteger)) return [];
-        return [{ key: card.dataset.gtAction, year: Math.min(...years) }];
+        // The painted range counts UTC days; setUTCFullYear keeps years before 100 literal.
+        const start = new Date(0);
+        start.setUTCFullYear(Math.min(...years), 0, 1);
+        return [{ key: card.dataset.gtAction, at: start.getTime() / 86400000 }];
       });
       const frames = [];
       let request;
@@ -964,7 +967,7 @@ async function checkContinuousPan(page, touch) {
           time,
           moving: surface.matches('.is-panning, .is-gliding'),
           start: Number(range.dataset.gtStart),
-          domain: window.CHURCHTREE_TIMELINE.snapshot().domain,
+          domain: [Number(range.dataset.gtStart), Number(range.dataset.gtEnd)],
           shown: Array.from(cards).flatMap((card) => (isDrawn(card) ? [card.dataset.gtAction] : [])),
           label: range.textContent,
           all: Array.from(cards, (card) => card.dataset.gtAction || card.textContent).sort(),

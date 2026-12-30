@@ -9,8 +9,8 @@ function missingMovingCards(frames, anchors, inset = 0.1) {
     const margin = (end - start) * inset;
     const drawn = new Set(shown);
     return anchors
-      .filter(({ key, year }) => year > start + margin && year < end - margin && !drawn.has(key))
-      .map(({ key, year }) => `${label}: ${key} (${year})`);
+      .filter(({ key, at }) => at > start + margin && at < end - margin && !drawn.has(key))
+      .map(({ key }) => `${label}: ${key}`);
   });
 }
 
