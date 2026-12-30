@@ -81,6 +81,10 @@ briefings and source data from `/api/v1/<release>/prayer-globe` on the matching
 tagged Go revision. The Go release does not ship the Globe document or its assets,
 and Pages does not ship a fallback dataset.
 
+If the page points to a retired release, **Reload page** loads the current page
+without losing the mode, place, or citation in the address. For a temporary
+content failure, **Retry** requests the same release without reloading the page.
+
 The service prepares the gzip payload and both representation ETags at startup.
 The browser mounts only the selected briefing, using an in-memory fragment index
 to resolve deep links without rendering the other briefings.

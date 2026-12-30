@@ -20,7 +20,9 @@ main { width: 100%; max-width: 1240px; margin: auto; padding: .5rem 1rem; }
 
 .globe-layout { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); flex: 1; min-height: 0; gap: .75rem; }
 .has-globe .globe-layout { grid-template-columns: minmax(0, 1fr) minmax(320px, 36%); }
-#globe-load-status:empty, #globe-renderer-error:empty { display: none; }
+#globe-load-status:not(.visually-hidden) { margin: 0 0 .4rem; }
+#globe-load-action { align-self: flex-start; margin: 0 0 .8rem; }
+#globe-renderer-error:empty { display: none; }
 #globe-renderer-error { margin: 0; color: var(--ct-error); }
 #globe-renderer-error:not(:empty) { margin-bottom: .8rem; }
 body {

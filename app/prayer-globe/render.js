@@ -402,7 +402,7 @@ ${section(
 <main id="main" tabindex="-1">
 <p id="globe-load-status" class="visually-hidden" role="status"></p>
 <p id="globe-renderer-error" role="alert"></p>
-<button type="button" id="globe-retry" hidden>Retry</button>
+<button type="button" id="globe-load-action" hidden>Retry</button>
 <noscript><p>JavaScript is required to load the globe, its place list, and briefings.</p></noscript>
 <p id="globe-status" class="visually-hidden" role="status"></p>
 <div class="globe-layout">

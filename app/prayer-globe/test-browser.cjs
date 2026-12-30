@@ -713,19 +713,66 @@ async function dataSource(browser, base) {
   await page.screenshot({ path: path.join(shots, 'prayer-globe-1227x870.png') });
   assert.deepEqual(errors, []);
   await context.close();
+}
 
-  const offline = await browser.newContext({ viewport: { width: 1280, height: 900 } });
-  await offline.route(/\/api\/v1\/[^/]+\/prayer-globe$/, (route) => route.fulfill({ status: 503 }), { times: 1 });
-  const retry = await offline.newPage();
-  await retry.goto(base + '/prayer-globe/?mode=overview#lagos');
-  await retry.getByText('Unable to load the globe and briefings.').waitFor();
-  assert(await retry.locator('#globe-loading').isVisible(), 'The placeholder remains available with a retry message');
-  assert.equal(await retry.locator('article.profile').count(), 0);
-  await retry.getByRole('button', { name: 'Retry' }).click();
-  await retry.locator('#lagos .source-note-link').first().waitFor();
-  assert.equal(await retry.locator('body').getAttribute('data-mode'), 'overview');
-  assert(await retry.locator('#lagos-focus').isHidden());
-  await offline.close();
+async function contentRecovery(browser, base, status) {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const expired = status === 409;
+  const url = base + '/prayer-globe/?mode=overview#lagos';
+  const expiredPath = '/api/v1/test-expired/prayer-globe';
+  const contentRequests = [];
+  let documentRequests = 0;
+  try {
+    if (expired) {
+      await context.route(
+        ({ pathname }) => pathname.endsWith('/shared/backend-config.js'),
+        (route) =>
+          route.fulfill({
+            contentType: 'text/javascript',
+            body: `window.MAIN_BRANCH_CONTENT = { origin: ${JSON.stringify(base)}, release: 'test-expired' };`,
+          }),
+        { times: 1 },
+      );
+    }
+    await context.route('**/api/v1/*/prayer-globe', (route) => {
+      const { pathname } = new URL(route.request().url());
+      contentRequests.push(pathname);
+      if (pathname === expiredPath || (!expired && contentRequests.length === 1)) return route.fulfill({ status });
+      return route.continue();
+    });
+    const page = await context.newPage();
+    page.on('request', (request) => {
+      if (request.isNavigationRequest() && request.resourceType() === 'document') documentRequests++;
+    });
+    await page.goto(url);
+    const message = expired
+      ? 'This version is no longer available. Reload the page.'
+      : 'Unable to load the globe and briefings.';
+    const notice = page.locator('#globe-load-status').filter({ hasText: message });
+    await notice.waitFor();
+    assert((await notice.boundingBox()).height > 1, 'The failure message is visible, not clipped to a live region');
+    assert(await page.locator('#globe-loading').isVisible(), 'Recovery keeps the globe placeholder visible');
+    assert.equal(await page.locator('article.profile').count(), 0);
+    assert.equal(documentRequests, 1, 'The error does not reload the document automatically');
+    assert.equal(contentRequests.length, 1, 'The error does not fetch again automatically');
+    const action = page.getByRole('button', { name: expired ? 'Reload page' : 'Retry' });
+    assert.equal(await page.getByRole('button', { name: expired ? 'Retry' : 'Reload page' }).count(), 0);
+    await action.press('Enter');
+    await page.locator('#lagos.is-selected h2').waitFor();
+    assert.equal(documentRequests, expired ? 2 : 1);
+    assert.equal(contentRequests.length, 2);
+    if (expired) {
+      assert.equal(contentRequests[0], expiredPath);
+      assert.notEqual(contentRequests[1], expiredPath);
+    } else {
+      assert.equal(contentRequests[0], contentRequests[1]);
+    }
+    assert.equal(page.url(), url);
+    assert.equal(await page.locator('body').getAttribute('data-mode'), 'overview');
+    assert(await action.isHidden());
+  } finally {
+    await context.close();
+  }
 }
 
 async function rendererFailure(browser, base, mobile) {
@@ -851,6 +898,8 @@ browserTest(root, async ({ browser, base }) => {
     itemLinks(browser, base),
     delayedMobileLinks(browser, base),
     dataSource(browser, base),
+    contentRecovery(browser, base, 409),
+    contentRecovery(browser, base, 503),
     rendererFailure(browser, base, false),
     rendererFailure(browser, base, true),
     home(browser, base),

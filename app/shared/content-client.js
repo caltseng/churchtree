@@ -9,8 +9,9 @@
     const { origin, release } = getConfig();
     const response = await fetch(`${origin}/api/v1/${encodeURIComponent(release)}/${path}`, options);
     if (!response.ok)
-      throw new Error(
-        response.status === 409 ? 'This version is no longer available. Reload the page.' : fallbackMessage,
+      throw Object.assign(
+        new Error(response.status === 409 ? 'This version is no longer available. Reload the page.' : fallbackMessage),
+        { status: response.status },
       );
     return response;
   }
