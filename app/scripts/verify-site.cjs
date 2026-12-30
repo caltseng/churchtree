@@ -20,6 +20,20 @@ const publicFiles = files(root)
 if (!process.argv[2]) {
   const content = path.resolve(__dirname, '../../.tmp/content');
   require('./verify-public-privacy.cjs')(content);
+  for (const country of countryHistories) {
+    const file = path.join(root, country.path, 'index.html');
+    const scripts = fs.readFileSync(file, 'utf8').match(/<script\b[^>]*>/g) ?? [];
+    const controller = scripts.find((tag) => /\ssrc=["']\.\.\/country-history\/controller\.js\?/.test(tag));
+    const loader = controller?.match(/\sdata-src=["']([^"']+)["']/)?.[1];
+    assert(
+      loader?.startsWith(`../${graphitiDirectory}/loader.js?`) && /\?v=[a-f0-9]{64}$/.test(loader),
+      `${country.path}: missing versioned lazy Graphiti loader`,
+    );
+    assert(
+      !scripts.some((tag) => /\ssrc=["'][^"']*\/graphiti\/[^"']*\/loader\.js(?:[?"'])/.test(tag)),
+      `${country.path}: Graphiti loader must not be an eager script`,
+    );
+  }
 }
 for (const { file, directory } of publicFiles) {
   const text = fs.readFileSync(file, 'utf8');
@@ -33,22 +47,6 @@ for (const { file, directory } of publicFiles) {
     if (!target.startsWith(root + path.sep) && target !== root) {
       errors.push('Path escapes site: ' + ref);
       continue;
-    }
-    if (!process.argv[2]) {
-      for (const country of countryHistories) {
-        const file = path.join(root, country.path, 'index.html');
-        const scripts = fs.readFileSync(file, 'utf8').match(/<script\b[^>]*>/g) ?? [];
-        const controller = scripts.find((tag) => /\ssrc=["']\.\.\/country-history\/controller\.js\?/.test(tag));
-        const loader = controller?.match(/\sdata-src=["']([^"']+)["']/)?.[1];
-        assert(
-          loader?.startsWith(`../${graphitiDirectory}/loader.js?`) && /\?v=[a-f0-9]{64}$/.test(loader),
-          `${country.path}: missing versioned lazy Graphiti loader`,
-        );
-        assert(
-          !scripts.some((tag) => /\ssrc=["'][^"']*\/graphiti\/[^"']*\/loader\.js(?:[?"'])/.test(tag)),
-          `${country.path}: Graphiti loader must not be an eager script`,
-        );
-      }
     }
     if (!fs.existsSync(target)) errors.push(path.relative(root, file) + ': missing ' + ref);
   }
