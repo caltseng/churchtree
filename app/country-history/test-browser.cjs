@@ -25,12 +25,50 @@ function diagnoseReopen() {
     dialog: document.getElementById('record-dialog').open,
     hash: location.hash,
     status: document.querySelector('#graph [data-gt-selection-status]')?.textContent,
+    selection: JSON.stringify(window.countryControl?.selection()),
     log: window.reopenLog?.slice(0, 120),
   };
 }
 
+function wrapRenderer() {
+  let load;
+  const push = (...entry) => (window.reopenLog ||= []).push(entry);
+  Object.defineProperty(window, 'loadTimelineRenderer', {
+    configurable: true,
+    get() {
+      if (!load) return undefined;
+      return async () => {
+        const renderer = await load();
+        const renderGraphiti = (options) => {
+          const control = renderer.renderGraphiti({
+            ...options,
+            onNode: (id) => {
+              push('onNode', id);
+              return options.onNode(id);
+            },
+          });
+          const clearSelection = control.clearSelection;
+          control.clearSelection = (...args) => {
+            push('clear-before', JSON.stringify(control.selection()));
+            clearSelection.apply(control, args);
+            push('clear-after', JSON.stringify(control.selection()));
+          };
+          window.countryControl = control;
+          return control;
+        };
+        return { ...renderer, renderGraphiti };
+      };
+    },
+    set(value) {
+      load = value;
+    },
+  });
+}
+
 function traceReopen() {
-  const log = (window.reopenLog = []);
+  const control = window.countryControl;
+  const log = (window.reopenLog ||= []);
+  log.push(['selection', JSON.stringify(control?.selection())]);
   const key = (event) => event.target?.closest?.('button')?.dataset.gtAction;
   document.addEventListener('keydown', (event) => log.push(['keydown', event.key, key(event)]), true);
   document.addEventListener('click', (event) => log.push(['click', key(event), event.detail]), true);
@@ -336,6 +374,7 @@ browserTest(root, async ({ browser, base }) => {
         const page = await context.newPage(),
           errors = [];
         await page.setViewportSize(viewport);
+        if (fullFlow) await page.addInitScript(wrapRenderer);
         page.on('pageerror', (error) => errors.push(error.message));
         if (viewport.width === 390) {
           await page.goto(base + '/');
