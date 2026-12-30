@@ -27,18 +27,18 @@
     let timer;
     try {
       return await Promise.race([
-        import(url).then(async (module) => {
-          if (stylesheet) await loadStyles(new URL(stylesheet, url), controller.signal);
-          return module;
-        }),
+        Promise.all([import(url), stylesheet ? loadStyles(new URL(stylesheet, url), controller.signal) : undefined]).then(
+          ([module]) => module,
+        ),
         new Promise((_, reject) => {
           timer = setTimeout(() => {
-            const error = new Error(`Graphiti assets timed out: ${url}`);
-            controller.abort(error);
-            reject(error);
+            reject(new Error(`Graphiti assets timed out: ${url}`));
           }, GRAPHITI_TIMEOUT_MS);
         }),
       ]);
+    } catch (error) {
+      controller.abort(error);
+      throw error;
     } finally {
       clearTimeout(timer);
     }

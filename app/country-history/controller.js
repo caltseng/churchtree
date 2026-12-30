@@ -1,4 +1,4 @@
-(async () => {
+(() => {
   'use strict';
   const $ = (id) => document.getElementById(id),
     data = window.COUNTRY_HISTORY_DATA,
@@ -9,11 +9,8 @@
       'Interactive data could not load. The complete sourced text remains available below.';
     return;
   }
-  const graphitiReady = window.loadTimelineRenderer().then(
-    ({ renderGraphiti, placementOf }) => ({ renderGraphiti, placementOf }),
-    (error) => ({ error }),
-  );
-  let renderer;
+  const graphitiLoader = document.currentScript.dataset.graphitiLoader;
+  let renderer, rendererLoad;
   const nodes = data.events.map((e) => {
     const bounds = dates.bounds(e.date);
     return {
@@ -182,6 +179,38 @@
         .querySelectorAll('button')
         .forEach((button) => button.setAttribute('aria-pressed', button.dataset.event === id));
   }
+  async function loadRenderer() {
+    try {
+      await new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = graphitiLoader;
+        const timer = setTimeout(() => fail(new Error('Graphiti loader timed out')), 4000);
+        function fail(error) {
+          clearTimeout(timer);
+          script.remove();
+          reject(error);
+        }
+        script.onload = () => {
+          clearTimeout(timer);
+          resolve();
+        };
+        script.onerror = () => fail(new Error(`Graphiti loader did not load: ${script.src}`));
+        document.head.append(script);
+      });
+      renderer = await window.loadTimelineRenderer();
+    } catch (error) {
+      renderer = { error };
+    }
+    if (mode !== 'timeline') return;
+    const graphHadFocus = document.activeElement === graph;
+    if (!draw() || !control) return;
+    const id = location.hash.slice(1);
+    if (byId.has(id)) {
+      control.reveal(id);
+      window.scrollTo(0, 0);
+    }
+    if (graphHadFocus) graph.querySelector('.gt-viewport')?.focus({ preventScroll: true });
+  }
   function draw() {
     let visible;
     try {
@@ -210,7 +239,10 @@
     $('orientation').setAttribute('aria-pressed', orientation === 'horizontal');
     $('load-status').textContent = '';
     if (mode === 'timeline') {
-      if (!renderer) graph.textContent = 'Loading timeline…';
+      if (!renderer) {
+        graph.textContent = 'Loading timeline…';
+        rendererLoad ??= loadRenderer();
+      }
       else {
         try {
           if (renderer.error) throw renderer.error;
@@ -487,9 +519,4 @@
     restore();
   }
   if (mode === 'era') revealChapter();
-  renderer = await graphitiReady;
-  if (mode === 'timeline' && draw() && location.hash) {
-    control?.reveal(location.hash.slice(1));
-    window.scrollTo(0, 0);
-  }
 })();
