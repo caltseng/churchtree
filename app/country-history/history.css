@@ -71,7 +71,7 @@
 @media(max-width:360px) {
  .country-history .page-toolbar,
  .country-history .page-toolbar #enhanced-actions {flex-wrap:nowrap}
- .country-history .page-toolbar #history-views button {min-inline-size:0;padding-inline:4px}
+ .country-history .page-toolbar #history-views button {padding-inline:4px}
  .country-history .page-toolbar #enhanced-actions {flex:none;gap:4px}
 }
 @media(prefers-reduced-motion:reduce) {
