@@ -160,7 +160,8 @@
     const article = originals.get(id).cloneNode(true);
     article.removeAttribute('id');
     for (const entry of article.querySelectorAll('.sources [id]')) entry.id = 'selected-' + entry.id;
-    for (const marker of article.querySelectorAll('.citation-marker')) marker.hash = 'selected-' + marker.hash.slice(1);
+    for (const marker of article.querySelectorAll('.citation-marker'))
+      marker.setAttribute('href', '#selected-' + marker.hash.slice(1));
     article.hidden = false;
     article.querySelector('h3 a').replaceWith(document.createTextNode(node.title));
     if (mode === 'text') {

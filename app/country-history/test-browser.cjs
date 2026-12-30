@@ -73,7 +73,10 @@ function readingFixtures(country, data) {
 async function checkVisibleCitation(page, details) {
   const marker = details.locator('article .citation-marker').first();
   const id = await marker.evaluate((link) => link.hash.slice(1));
+  const before = await page.evaluate(() => [location.href, history.length]);
   await marker.click();
+  assert.deepEqual(await page.evaluate(() => [location.href, history.length]), before, 'Citation keeps the URL');
+  assert.equal(await page.locator('#load-status').innerText(), '');
   const result = await page.evaluate(
     ({ id, host }) => {
       const matches = document.querySelectorAll(`[id="${CSS.escape(id)}"]`),
