@@ -181,7 +181,7 @@ fs.writeFileSync(
 const runtimeHTML = html('unlisted/', '<link rel="stylesheet" href="site.css">');
 fs.writeFileSync(path.join(fixtureRuntime, 'index.html'), runtimeHTML);
 fs.writeFileSync(path.join(fixtureRuntime, 'site.css'), '');
-for (const name of ['content-release.cjs', 'validate-data.cjs', 'link-previews.cjs'])
+for (const name of ['content-release.cjs', 'validate-data.cjs', 'citation-references.cjs', 'link-previews.cjs'])
   fs.copyFileSync(path.join(__dirname, name), path.join(fixtureScripts, name));
 // This fixture exercises the public-file guard, not Graphiti publication.
 fs.writeFileSync(path.join(fixtureScripts, 'build-graphiti.cjs'), 'module.exports = async () => {};');

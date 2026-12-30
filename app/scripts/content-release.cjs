@@ -3,29 +3,13 @@ const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 const normalize = require('../shared/search-normalize.js');
+const { collectCitationIds } = require('./citation-references.cjs');
 
 function makeRelease(data) {
   const citations = new Map(data.citations.map((item) => [item.id, item]));
   const sources = new Map(data.sources.map((item) => [item.id, item]));
   function detail(record) {
-    const ids = new Set();
-    function collect(value, key = '') {
-      if (Array.isArray(value)) {
-        if (key === 'citations' || key === 'context_citations') {
-          for (const id of value) ids.add(id);
-        } else {
-          for (const item of value) collect(item);
-        }
-      } else if (value && typeof value === 'object') {
-        for (const [name, item] of Object.entries(value)) {
-          if (key === 'profile_citations' && Array.isArray(item)) {
-            for (const id of item) ids.add(id);
-          } else collect(item, name);
-        }
-      }
-    }
-    collect(record);
-    const evidence = [...ids].map((id) => {
+    const evidence = [...collectCitationIds(record)].map((id) => {
       const citation = citations.get(id);
       if (!citation) throw new Error(`Unknown citation ${id} in ${record.id}`);
       if (!sources.has(citation.source_id)) throw new Error(`Unknown source ${citation.source_id} in ${record.id}`);

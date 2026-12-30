@@ -28,9 +28,10 @@ real record.
 ## Authority
 
 [app/scripts/validate-data.cjs](../../app/scripts/validate-data.cjs) enforces unique IDs,
-names, start years, edge endpoints, successors and citation references. The
-explorer source defines which fields are displayed. Editorial standards are in
-[Historical coverage](../spec/historical-coverage-standard.md); a populated
+names, start years, edge endpoints, successors and citation references. It uses
+the same traversal as release packaging for ordinary citations, context citations
+and profile citation maps. The explorer source defines which fields are displayed.
+Editorial standards are in [Historical coverage](../spec/historical-coverage-standard.md); a populated
 record is not proof of complete history.
 
 ## Timeline presentation data
