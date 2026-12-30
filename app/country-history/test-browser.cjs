@@ -24,7 +24,37 @@ function diagnoseReopen() {
     previews: [...document.querySelectorAll('#graph .gt-preview')].map((el) => el.className + ' ' + el.hidden),
     dialog: document.getElementById('record-dialog').open,
     hash: location.hash,
+    status: document.querySelector('#graph [data-gt-selection-status]')?.textContent,
+    log: window.reopenLog?.slice(0, 120),
   };
+}
+
+function traceReopen() {
+  const log = (window.reopenLog = []);
+  const key = (event) => event.target?.closest?.('button')?.dataset.gtAction;
+  document.addEventListener('keydown', (event) => log.push(['keydown', event.key, key(event)]), true);
+  document.addEventListener('click', (event) => log.push(['click', key(event), event.detail]), true);
+  document.addEventListener('click', (event) => log.push(['clicked', event.defaultPrevented]));
+  const showModal = HTMLDialogElement.prototype.showModal;
+  HTMLDialogElement.prototype.showModal = function () {
+    log.push(['showModal', this.id]);
+    return showModal.call(this);
+  };
+  const observer = new MutationObserver((records) => {
+    for (const record of records) {
+      const target = record.target.nodeType === 1 ? record.target : record.target.parentElement;
+      const value = record.attributeName ? target.getAttribute(record.attributeName) : target.textContent;
+      log.push(['mutation', record.attributeName || 'text', target.dataset?.gtAction || target.className, value]);
+    }
+  });
+  observer.observe(document.getElementById('graph'), {
+    subtree: true,
+    characterData: true,
+    childList: false,
+    attributes: true,
+    attributeFilter: ['aria-pressed', 'hidden'],
+  });
+  setTimeout(() => observer.disconnect(), 3000);
 }
 
 async function resizeTimeline(page, viewport) {
@@ -526,6 +556,8 @@ browserTest(root, async ({ browser, base }) => {
               );
             await page.locator('#back-to-timeline').click();
             await entryFocused();
+            page.on('pageerror', (error) => console.log('PAGEERROR', error.message));
+            await page.evaluate(traceReopen);
             // The dismissed entry reopens by keyboard and by pointer, returning focus to it each time.
             await page.keyboard.press('Enter');
             try {
