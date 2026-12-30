@@ -280,6 +280,7 @@
       // Preserve the return range in a shared link, not the range explored during the trace.
       const domain = timeline.control?.snapshot().domain || period;
       if (domain) url.searchParams.set('ancestry-return-range', domain.join(','));
+      if (family) url.searchParams.set('ancestry-return-branch', family);
     }
     ancestry = id && nodes.has(id) ? id : null;
     focus = ancestry ? ancestors(ancestry) : null;
@@ -287,6 +288,7 @@
     else {
       url.searchParams.delete('ancestry');
       url.searchParams.delete('ancestry-return-range');
+      url.searchParams.delete('ancestry-return-branch');
     }
     if (url.href !== location.href) history.replaceState(history.state, '', url);
   }
@@ -612,6 +614,8 @@
   splitter.setAttribute('aria-valuemax', Math.round(innerWidth * 0.55));
   const sharedAncestry = new URL(location.href).searchParams.get('ancestry');
   if (sharedAncestry && nodes.has(sharedAncestry)) {
+    const returnBranch = new URL(location.href).searchParams.get('ancestry-return-branch');
+    if (families.includes(returnBranch)) family = returnBranch;
     selected = sharedAncestry;
     setAncestry(sharedAncestry);
   } else if (sharedAncestry) setAncestry(null);

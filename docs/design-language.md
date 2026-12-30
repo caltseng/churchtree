@@ -44,8 +44,8 @@ an obvious meaning or a visible label and include it in Key. Keep the calendar t
 default and verify that the new chart is at least as clear as the previous version before shipping.
 
 Trace ancestry opens the calendar without the original lane filter so cross-lane ancestors remain
-visible. Clear ancestry returns to the previous lane, presentation and date range. Shared trace
-links show the same exit, and preserve the return range when the link includes one.
+visible. Clear ancestry returns to the previous branch, lane, presentation and date range. Shared
+trace links show the same exit, and preserve the return branch and range when the link includes them.
 
 > This default view is too packed. Also, the boxes don't actually align with their timelines. I want the timeline to be true and boxes should just be collapsed together that only reveal on zoom in if that is relevant. For example, American Baptist is 1907 but lines up with 1600. Also, I've still asked you to remove the "to ongoing". Replace it with "1935-now" to make it more compact.
 >
