@@ -252,8 +252,6 @@ export function renderGraphiti({
     },
     selection: () => currentView()?.selection ?? null,
     clearSelection(restoreFocus = false) {
-      // Programmatic clears may not report a view change; forget the selection so reselecting it notifies.
-      selected = null;
       // The 3D inspector records which control opened details; its close action restores focus.
       const close = restoreFocus && spatial && container.querySelector('.gt-inspector button[data-gt-control="close"]');
       if (close) {

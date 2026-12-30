@@ -12,89 +12,6 @@ const output = path.join(repo, '.tmp/browser-check');
 fs.mkdirSync(output, { recursive: true });
 const flowCountry = countryHistories.find((country) => !country.readingChapters) || countryHistories[0];
 
-function diagnoseReopen() {
-  const active = document.activeElement;
-  const action = active?.dataset.gtAction;
-  const all = [...document.querySelectorAll('#graph [data-gt-action]')];
-  return {
-    active: active?.outerHTML.slice(0, 300),
-    inList: !!active?.closest('.gt-lists-index'),
-    matches: all.filter((el) => el.dataset.gtAction === action).map((el) => el.outerHTML.slice(0, 160)),
-    pressed: all.filter((el) => el.getAttribute('aria-pressed') === 'true').map((el) => el.dataset.gtAction),
-    previews: [...document.querySelectorAll('#graph .gt-preview')].map((el) => el.className + ' ' + el.hidden),
-    dialog: document.getElementById('record-dialog').open,
-    hash: location.hash,
-    status: document.querySelector('#graph [data-gt-selection-status]')?.textContent,
-    selection: JSON.stringify(window.countryControl?.selection()),
-    log: window.reopenLog?.slice(0, 120),
-  };
-}
-
-function wrapRenderer() {
-  let load;
-  const push = (...entry) => (window.reopenLog ||= []).push(entry);
-  Object.defineProperty(window, 'loadTimelineRenderer', {
-    configurable: true,
-    get() {
-      if (!load) return undefined;
-      return async () => {
-        const renderer = await load();
-        const renderGraphiti = (options) => {
-          const control = renderer.renderGraphiti({
-            ...options,
-            onNode: (id) => {
-              push('onNode', id);
-              return options.onNode(id);
-            },
-          });
-          const clearSelection = control.clearSelection;
-          control.clearSelection = (...args) => {
-            push('clear-before', JSON.stringify(control.selection()));
-            clearSelection.apply(control, args);
-            push('clear-after', JSON.stringify(control.selection()));
-          };
-          window.countryControl = control;
-          return control;
-        };
-        return { ...renderer, renderGraphiti };
-      };
-    },
-    set(value) {
-      load = value;
-    },
-  });
-}
-
-function traceReopen() {
-  const control = window.countryControl;
-  const log = (window.reopenLog ||= []);
-  log.push(['selection', JSON.stringify(control?.selection())]);
-  const key = (event) => event.target?.closest?.('button')?.dataset.gtAction;
-  document.addEventListener('keydown', (event) => log.push(['keydown', event.key, key(event)]), true);
-  document.addEventListener('click', (event) => log.push(['click', key(event), event.detail]), true);
-  document.addEventListener('click', (event) => log.push(['clicked', event.defaultPrevented]));
-  const showModal = HTMLDialogElement.prototype.showModal;
-  HTMLDialogElement.prototype.showModal = function () {
-    log.push(['showModal', this.id]);
-    return showModal.call(this);
-  };
-  const observer = new MutationObserver((records) => {
-    for (const record of records) {
-      const target = record.target.nodeType === 1 ? record.target : record.target.parentElement;
-      const value = record.attributeName ? target.getAttribute(record.attributeName) : target.textContent;
-      log.push(['mutation', record.attributeName || 'text', target.dataset?.gtAction || target.className, value]);
-    }
-  });
-  observer.observe(document.getElementById('graph'), {
-    subtree: true,
-    characterData: true,
-    childList: false,
-    attributes: true,
-    attributeFilter: ['aria-pressed', 'hidden'],
-  });
-  setTimeout(() => observer.disconnect(), 3000);
-}
-
 async function resizeTimeline(page, viewport) {
   const plot = page.locator('#graph .gt-viewport');
   await resizeGraph(page, viewport);
@@ -374,7 +291,6 @@ browserTest(root, async ({ browser, base }) => {
         const page = await context.newPage(),
           errors = [];
         await page.setViewportSize(viewport);
-        if (fullFlow) await page.addInitScript(wrapRenderer);
         page.on('pageerror', (error) => errors.push(error.message));
         if (viewport.width === 390) {
           await page.goto(base + '/');
@@ -587,24 +503,20 @@ browserTest(root, async ({ browser, base }) => {
           assert(await details.locator('.sources li').first().isVisible());
           if (viewport.width < 1100) {
             const entryAction = await entry.getAttribute('data-gt-action');
-            const entryFocused = () =>
-              page.waitForFunction(
+            const entryFocused = async () => {
+              // Chromium dispatches a dialog's close event, which clears the chart selection, with the next frame.
+              await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => resolve())));
+              await page.waitForFunction(
                 (action) =>
                   !document.getElementById('record-dialog').open && document.activeElement?.dataset.gtAction === action,
                 entryAction,
               );
+            };
             await page.locator('#back-to-timeline').click();
             await entryFocused();
-            page.on('pageerror', (error) => console.log('PAGEERROR', error.message));
-            await page.evaluate(traceReopen);
             // The dismissed entry reopens by keyboard and by pointer, returning focus to it each time.
             await page.keyboard.press('Enter');
-            try {
-              await details.locator('article').waitFor({ state: 'visible', timeout: 10000 });
-            } catch (error) {
-              console.log('DIAG', JSON.stringify(await page.evaluate(diagnoseReopen)));
-              throw error;
-            }
+            await details.locator('article').waitFor({ state: 'visible' });
             await page.keyboard.press('Escape');
             await entryFocused();
             await timelineNode(page, JSON.parse(entryAction)[1]).click();
