@@ -90,10 +90,11 @@ renderer and host responsibilities.
 - **Shared component.** Build both rows with `header()` in `app/scripts/page-shell.cjs`
   (`.page-bar` for Main Branch › page name, `.page-toolbar` for the L2 row) and style them only
   from `app/shared/brand.css`: a 48 px header row, a 42 px L2 row and 32 px controls that keep
-  44 px touch targets on coarse pointers. Use `infoLink()` and `iconLabel()` for Info, Search,
-  Filters and similar controls, which show only their icon on phones, and `long-label` /
-  `short-label` spans when a phone needs a shorter visible name. Keep the full name as the
-  accessible name. In the page bar, center icon-only artwork in its button without
+  44 px touch targets on coarse pointers. Extend segmented controls vertically only so each
+  segment owns its full width without intercepting a neighbor's taps. Use `infoLink()` and
+  `iconLabel()` for Info, Search, Filters and similar controls, which show only their icon on
+  phones, and `long-label` / `short-label` spans when a phone needs a shorter visible name.
+  Keep the full name as the accessible name. In the page bar, center icon-only artwork in its button without
   the horizontal padding used by text controls. Only Home uses `siteHeader()`.
   Keep Home's card layout controls with the intro copy, not in the site header or a separate toolbar.
 - **Word Made Fire exception.** Keep "Ancient words. Fresh beats." inside the animated

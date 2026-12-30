@@ -101,6 +101,18 @@
     /* Insets start inside the 1 px border: 32 px + 2 × 6 px = 44 px. */
     content: ''; position: absolute; inset: -7px;
   }
+  .page-header .page-toolbar .segmented > :is(button, summary, .toolbar-link) {
+    min-inline-size: var(--ct-touch-target, 44px);
+    margin-inline-start: 0;
+  }
+  .page-header .page-toolbar .segmented > :is(button, summary, .toolbar-link)::after {
+    /* Keep the vertical extension, but stop at each segment's border box. */
+    inset-inline: -1px;
+  }
+}
+@media (max-width: 600px) and (any-pointer: coarse) {
+  /* The compact toolbar's 4 px gap leaves 2 px of a neighboring control's hit extension. */
+  .page-toolbar .segmented { margin-inline: 2px; }
 }
 @media (pointer: coarse) {
   /* Fields can't take a pseudo-element, so transparent block borders extend them to 44 px.
