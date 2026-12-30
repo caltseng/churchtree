@@ -24,11 +24,14 @@ dependencies; an available video is not proof of a published Reel.
    for unknown values. A reference has the full canonical `book` name, a positive
    `chapter` and inclusive positive verse `start`/`end` (both `null` for a whole
    chapter). Book names, abbreviations and search aliases live in
-   `app/word-made-fire/books.js`.
+   `app/word-made-fire/books.js`. The Style filter groups labels that differ only
+   in capitalization or surrounding whitespace, using the first provider label
+   for the choice. Each recording still displays its original labels and title.
 3. Keep `requests` separate from public `songs`. Preserve `requestId` and
    `mappingEvidence` for a supported association. A request's translation or
    inspiration does not verify the recording's wording or genre; do not invent
-   tracks for unmatched requests.
+   tracks for unmatched requests. Liner notes label this field as requested
+   inspiration, separate from the recording's metadata and credits.
 4. Keep source links and correction evidence in the editorial input. Do not copy
    lyrics, Scripture text, audio or account data into the catalog.
 5. Add the reviewed export entry (UUID, original title, bytes, SHA-256, storage

@@ -26,7 +26,17 @@ module.exports = function buildFire(input) {
     throw Error('Original Suno export receipt changed');
   const data = catalog.validate(input);
   const videos = videoCatalog.validate(require('./videos.json'), data.songs);
-  const styles = [...new Set(data.songs.flatMap((song) => song.styles))].sort();
+  const styleLabels = new Map();
+  const styleKeysBySong = new Map(
+    data.songs.map((song) => {
+      const keys = song.styles.map((label) => {
+        const key = catalog.styleKey(label);
+        if (!styleLabels.has(key)) styleLabels.set(key, label);
+        return key;
+      });
+      return [song.id, [...new Set(keys)]];
+    }),
+  );
   const waves =
     '<div class="song-waves" aria-hidden="true">' +
     Array.from(
@@ -47,7 +57,10 @@ module.exports = function buildFire(input) {
               .join('')}</div></div>`,
         )
         .join(''),
-    options: styles.map((style) => `<option value="${esc(style)}">${esc(style)}</option>`).join(''),
+    options: [...styleLabels.keys()]
+      .sort()
+      .map((key) => `<option value="${esc(key)}">${esc(styleLabels.get(key))}</option>`)
+      .join(''),
     count: data.songs.length,
     playlistUrl: data.playlistUrl,
     cards: data.songs
@@ -80,7 +93,7 @@ module.exports = function buildFire(input) {
           }
           artwork = `<img class="song-artwork" data-src="../${derivative.file}" width="256" height="256" alt="${esc(song.title)} artwork from Suno" decoding="async">`;
         }
-        return `<li class="song-card" data-references="${esc(JSON.stringify(song.references))}" data-styles="${esc(JSON.stringify(song.styles))}">
+        return `<li class="song-card" data-references="${esc(JSON.stringify(song.references))}" data-styles="${esc(JSON.stringify(song.styles))}" data-style-keys="${esc(JSON.stringify(styleKeysBySong.get(song.id)))}">
 <div class="song-cover">${waves}<div class="song-front">
 ${artwork}
 ${song.artwork ? '' : '<p class="fire-note">Suno artwork unavailable.</p>'}
@@ -89,7 +102,7 @@ ${song.artwork ? '' : '<p class="fire-note">Suno artwork unavailable.</p>'}
 <div class="song-back" tabindex="0" aria-label="Metadata: ${esc(song.title)}">
 <p class="liner-label">Liner notes</p>
 <p>${reference} &middot; ${style}.</p>
-${request ? '<p class="fire-note">' + esc(request.inspiration) + '. ' + esc(request.descriptors) + '.</p>' : ''}
+${request ? '<p class="fire-note">Requested inspiration: ' + esc(request.inspiration) + '. ' + esc(request.descriptors) + '.</p>' : ''}
 </div></details>
 </div>
 <div class="song-caption">
