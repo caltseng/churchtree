@@ -36,7 +36,7 @@
     "serve": "go run ./app/cmd/main-branch",
     "test:guards": "node app/scripts/test-build-guards.cjs",
     "test:us-denominations": "node --test app/us-denominations/test-data.cjs app/us-denominations/test-route.cjs && node app/us-denominations/test-browser.cjs",
-    "test:countries": "node --test app/country-history/test-data.cjs && node app/country-history/test-browser.cjs",
+    "test:countries": "node --test app/country-history/test-data.cjs && node app/country-history/test-chart-loading.cjs && node app/country-history/test-browser.cjs",
     "test:prayer-globe": "node --test app/prayer-globe/test-data.cjs && node app/prayer-globe/test-browser.cjs",
     "test:tap-trace": "node --test app/prayer-globe/test-tap-trace.cjs"
   },

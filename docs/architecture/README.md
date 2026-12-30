@@ -143,7 +143,7 @@ renderers.
 
 Church History and the country history timelines use the shared
 Graphiti adapter `app/shared/graphiti-timeline.mjs`, loaded by
-`app/shared/timeline-renderer.js`. They show calendar ticks on a pinned axis,
+`app/shared/timeline-renderer.js`. These timelines show calendar ticks on a pinned axis,
 titled lanes (tradition families or country lanes) and compact density; the host
 toolbars own zoom, pan, fit and orientation. Lane headings and event labels stay
 upright in both orientations. Church History's vertical lane headings wrap only
@@ -151,7 +151,9 @@ between words.
 The adapter maps year precision to Graphiti's calendar, keeps known, ongoing and
 unknown endings distinct, and carries actual node and relationship IDs into the
 existing detail panels. Search, evidence rows and explicitly selected reading
-modes remain available when a graph cannot load.
+modes remain available when a graph cannot load. Country pages in Text or Era
+view don't fetch Graphiti until Timeline is first opened. Switching away while
+it loads leaves the current view in place and reuses the load on return.
 
 Church History defaults to Graphiti's named-lineage proportional calendar,
 including at the existing `?timeline=graphiti` URL. At fit, it shows 16

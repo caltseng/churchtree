@@ -1,0 +1,164 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs/promises');
+const os = require('node:os');
+const path = require('node:path');
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const buildGraphiti = require('../scripts/build-graphiti.cjs');
+const { graphitiDirectory } = buildGraphiti;
+
+const app = path.resolve(__dirname, '..');
+const origin = 'http://synthetic.test';
+const url = `${origin}/fixture/`;
+const asset = `/${graphitiDirectory}/`;
+const view = (page, name) => page.locator(`#${name}-view`);
+const reading = `<section id="reading-panel" hidden>
+  <nav id="chapters"></nav><h2 id="chapter-title" tabindex="-1"></h2><p id="chapter-summary"></p>
+  <button id="previous-chapter"></button><button id="next-chapter"></button>
+  <p id="episode-empty"></p><div id="episodes"></div><aside id="reading-detail">
+  <div id="reading-selection"></div><button id="back-to-episodes"></button></aside></section>`;
+const data = {
+  lanes: [{ id: 'fixture', label: 'Fixture lane' }],
+  events: [
+    {
+      id: 'episode',
+      title: 'Synthetic episode',
+      date: { kind: 'point', start: '1600', end: '1600', basis: 'Synthetic date' },
+      lane_id: 'fixture',
+    },
+  ],
+  reading: { chapters: [{ id: 'example', title: 'Synthetic era', feature: 'episode', events: ['episode'] }] },
+};
+
+async function run() {
+  const bundles = await fs.mkdtemp(path.join(os.tmpdir(), 'country-chart-'));
+  let browser;
+  try {
+    await buildGraphiti(bundles);
+    const template = await fs.readFile(path.join(app, 'templates', 'country-history.html'), 'utf8');
+    const html = template
+      .replaceAll('{{graphitiDirectory}}', graphitiDirectory)
+      .replace('{{head}}', '<meta charset="utf-8">')
+      .replace('{{header}}', '<a class="skip-link" href="#record-list">Skip to text</a>')
+      .replace('{{readingPanel}}', reading)
+      .replace(
+        '<!--RECORDS-->',
+        '<article id="episode" tabindex="-1"><h3><a href="#episode">Synthetic episode</a></h3></article>',
+      )
+      .replaceAll(/\{\{\w+\}\}/g, 'Fixture');
+    const channel = process.env.PLAYWRIGHT_CHANNEL || 'msedge';
+    browser = await chromium.launch(channel === 'chromium' ? {} : { channel });
+
+    async function fixture(intercept) {
+      const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+      const requests = [];
+      await page.route('**/*', async (route) => {
+        const request = new URL(route.request().url());
+        const name = request.pathname;
+        if (request.origin !== origin) return route.abort();
+        if (name.startsWith(asset)) requests.push(name.slice(asset.length));
+        if (await intercept?.(route, name)) return;
+        if (name === '/fixture/') return route.fulfill({ contentType: 'text/html', body: html });
+        if (name === '/fixture/public-data.js')
+          return route.fulfill({
+            contentType: 'text/javascript',
+            body: `window.COUNTRY_HISTORY_DATA = ${JSON.stringify(data)}`,
+          });
+        if (/^\/(?:shared|country-history)\/[\w./-]+\.(?:js|css)$/.test(name))
+          return route.fulfill({ path: path.join(name.startsWith(asset) ? bundles : app, name.slice(1)) });
+        return route.abort();
+      });
+      return { page, requests };
+    }
+
+    for (const mode of ['text', 'era']) {
+      const { page, requests } = await fixture();
+      await page.goto(`${url}?view=${mode}#episode`, { waitUntil: 'networkidle' });
+      assert.equal(await page.locator('body').getAttribute('data-view'), mode);
+      assert(await page.getByRole('heading', { name: 'Synthetic episode' }).isVisible());
+      assert.deepEqual(requests, [], `Cold ${mode} requested chart assets: ${requests.length}`);
+      console.log(`Cold ${mode}: ${requests.length} Graphiti requests`);
+      await page.close();
+    }
+
+    let releaseModule;
+    const delay = new Promise((resolve) => (releaseModule = resolve));
+    const { page, requests } = await fixture(async (_route, name) => {
+      if (name === `${asset}timeline-adapter.js`) await delay;
+    });
+    await page.goto(`${url}?view=text`);
+    const stylesheet = page.waitForRequest(
+      (request) => new URL(request.url()).pathname === `${asset}timeline-browser.css`,
+      { timeout: 3000 },
+    );
+    await view(page, 'timeline').click();
+    await stylesheet;
+    await view(page, 'era').click();
+    await view(page, 'timeline').click();
+    await view(page, 'text').click();
+    releaseModule();
+    await page.waitForLoadState('networkidle');
+    assert.equal(await page.locator('body').getAttribute('data-view'), 'text');
+    assert.equal(await page.locator('#graph .gt-viewport').count(), 0);
+    await view(page, 'timeline').click();
+    await page.locator('#graph .gt-viewport .gt-surface > svg').waitFor();
+    assert.equal(requests.filter((name) => name === 'timeline-adapter.js').length, 1);
+    assert.equal(requests.filter((name) => name === 'timeline-browser.css').length, 1);
+    console.log('Delayed module: CSS started in parallel, fast switching shared one load, and Timeline painted');
+    await page.close();
+
+    let fail = true;
+    const retry = await fixture(async (route, name) => {
+      if (!fail || name !== `${asset}timeline-adapter.js`) return false;
+      await route.abort();
+      return true;
+    });
+    await retry.page.goto(`${url}?orientation=horizontal#episode`);
+    const button = retry.page.getByRole('button', { name: 'Retry', exact: true });
+    await button.waitFor();
+    assert.equal(await retry.page.locator('link[href*="timeline-browser.css"]').count(), 0);
+    fail = false;
+    await button.click();
+    await retry.page.locator('#graph .gt-viewport[data-orientation="horizontal"] .gt-surface > svg').waitFor();
+    await retry.page.locator('#selection').getByRole('heading', { name: 'Synthetic episode' }).waitFor();
+    assert.equal(await retry.page.locator('#orientation').getAttribute('aria-pressed'), 'true');
+    assert.equal(new URL(retry.page.url()).hash, '#episode');
+    console.log(
+      'Failed import: CSS cleaned up; Retry painted the horizontal timeline and preserved the episode deep link',
+    );
+    await retry.page.close();
+
+    let releaseStyles;
+    const holdStyles = new Promise((resolve) => (releaseStyles = resolve));
+    const timeout = await fixture(async (route, name) => {
+      if (name !== `${asset}timeline-browser.css`) return false;
+      await holdStyles;
+      await route.abort();
+      return true;
+    });
+    try {
+      await timeout.page.clock.install();
+      const stalled = timeout.page.waitForRequest(
+        (request) => new URL(request.url()).pathname === `${asset}timeline-browser.css`,
+      );
+      await timeout.page.goto(url, { waitUntil: 'domcontentloaded' });
+      await stalled;
+      await timeout.page.clock.runFor(4000);
+      await timeout.page.getByRole('button', { name: 'Retry', exact: true }).waitFor({ timeout: 6500 });
+      assert.equal(await timeout.page.locator('link[href*="timeline-browser.css"]').count(), 0);
+      assert.equal(await timeout.page.locator('#graph .gt-viewport').count(), 0);
+      await view(timeout.page, 'text').click();
+      assert(await timeout.page.locator('#episode').isVisible());
+      console.log('Stalled stylesheet: asset timeout removed the link and left Text usable');
+    } finally {
+      releaseStyles();
+    }
+  } finally {
+    await browser?.close();
+    await fs.rm(bundles, { recursive: true, force: true });
+  }
+}
+
+run().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});
