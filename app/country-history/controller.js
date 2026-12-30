@@ -242,8 +242,7 @@
       if (!renderer) {
         graph.textContent = 'Loading timeline…';
         rendererLoad ??= loadRenderer();
-      }
-      else {
+      } else {
         try {
           if (renderer.error) throw renderer.error;
           graph.classList.add('graphiti-host');

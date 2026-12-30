@@ -27,9 +27,10 @@
     let timer;
     try {
       return await Promise.race([
-        Promise.all([import(url), stylesheet ? loadStyles(new URL(stylesheet, url), controller.signal) : undefined]).then(
-          ([module]) => module,
-        ),
+        Promise.all([
+          import(url),
+          stylesheet ? loadStyles(new URL(stylesheet, url), controller.signal) : undefined,
+        ]).then(([module]) => module),
         new Promise((_, reject) => {
           timer = setTimeout(() => {
             reject(new Error(`Graphiti assets timed out: ${url}`));
