@@ -72,7 +72,7 @@ function readingFixtures(country, data) {
 
 async function checkVisibleCitation(page, details) {
   const marker = details.locator('article .citation-marker').first();
-  const id = (await marker.getAttribute('href')).slice(1);
+  const id = await marker.evaluate((link) => link.hash.slice(1));
   await marker.click();
   const result = await page.evaluate(
     ({ id, host }) => {
@@ -120,6 +120,13 @@ async function checkReading(page, url, data, viewport, fixtures) {
       document.getElementById('reading-panel').contains(document.activeElement),
   );
   assert(await page.locator('#reading-selection article').isVisible());
+  await page.goto(`${url}?view=text#${feature.id}`);
+  await page.locator(`#record-list > #${feature.id}`).waitFor();
+  await page.locator('#timeline-view').click();
+  await page.locator('#record-dialog').waitFor({ state: 'visible' });
+  await page.goBack();
+  await page.waitForFunction(() => !document.getElementById('record-dialog').open);
+  assert(await page.locator(`#record-list > #${feature.id}`).isVisible());
   const alternateFor = (chapter) => {
     const featured = data.events.find((event) => event.id === chapter.feature);
     return data.events.find((event) => chapter.events.includes(event.id) && event.lane_id !== featured.lane_id);

@@ -203,7 +203,7 @@
     document.body.dataset.view = mode;
     $('timeline-panel').hidden = mode !== 'timeline';
     $('reading-panel').hidden = mode !== 'era';
-    if (mode === 'era' && dialog.open) dialog.close();
+    if (mode !== 'timeline' && dialog.open) dialog.close();
     if (mode !== 'timeline') {
       sidebar.hidden = true;
       sidebar.replaceChildren();
@@ -445,6 +445,12 @@
     if (mode === 'era') {
       const button = [...$('episodes').querySelectorAll('button')].find((b) => b.dataset.event === selected);
       (button || $('chapter-title')).focus();
+      return;
+    }
+    if (mode === 'text') {
+      // Text view may already have focused the linked record; only restore focus if it was lost.
+      if (document.activeElement === document.body && trigger?.isConnected && trigger.checkVisibility())
+        trigger.focus();
       return;
     }
     focusChart();
