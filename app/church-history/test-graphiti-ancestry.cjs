@@ -90,7 +90,10 @@ browserTest(root, async ({ browser, base }) => {
     if (!touch) {
       await openProfile(page, 'Foursquare', /^Foursquare · Foursquare Church ·/);
       const qualifier = 'Unverified relationship · Claim undated; 1923 dates the target’s beginning';
-      await page.locator('#relationships').getByRole('button', { name: new RegExp(qualifier) }).click();
+      await page
+        .locator('#relationships')
+        .getByRole('button', { name: new RegExp(qualifier) })
+        .click();
       await page.locator('#details .badge', { hasText: qualifier }).waitFor();
       await openProfile(page, 'Foursquare', /^Foursquare · Foursquare Church ·/);
       await page.getByRole('button', { name: 'Trace ancestry' }).click();
@@ -108,7 +111,10 @@ browserTest(root, async ({ browser, base }) => {
         .getByRole('button', { name: /Influence \(not institutional succession\)/ })
         .waitFor();
       await openProfile(page, 'Disciples of Christ', /^Disciples · Christian Church \(Disciples of Christ\) ·/);
-      await page.locator('#relationships').getByRole('button', { name: /Split · 1926–1971/ }).click();
+      await page
+        .locator('#relationships')
+        .getByRole('button', { name: /Split · 1926–1971/ })
+        .click();
       await page.locator('#details .badge', { hasText: 'Split · 1926–1971' }).waitFor();
 
       await page.goto(`${base}/church-history/?ancestry=pcusa`);
