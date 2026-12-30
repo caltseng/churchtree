@@ -1,5 +1,6 @@
 const fs = require('fs'),
   vm = require('vm');
+const { collectCitationIds } = require('./citation-references.cjs');
 const root = require('path').resolve(__dirname, '../..');
 const context = { window: {} };
 vm.runInNewContext(
@@ -24,15 +25,13 @@ for (const n of d.nodes) {
 }
 for (const e of d.edges) if (!ns.has(e.from_id) || !ns.has(e.to_id)) errors.push(`Dangling edge ${e.id}`);
 for (const c of d.citations) if (!ss.has(c.source_id)) errors.push(`Missing source ${c.source_id} in ${c.id}`);
-function check(value, where, claimMap = false) {
-  if (!value || typeof value !== 'object') return;
-  for (const [key, v] of Object.entries(value)) {
-    if ((key === 'citations' || claimMap) && Array.isArray(v)) {
-      for (const id of v) if (!cs.has(id)) errors.push(`Unresolved citation ${id} in ${where}`);
-    } else if (v && typeof v === 'object') check(v, where, key === 'profile_citations');
+for (const key of ['nodes', 'edges', 'events']) {
+  for (const row of d[key]) {
+    for (const id of collectCitationIds(row)) {
+      if (!cs.has(id)) errors.push(`Unresolved citation ${id} in ${row.id}`);
+    }
   }
 }
-for (const key of ['nodes', 'edges', 'events']) for (const row of d[key]) check(row, row.id);
 console.log(
   `${d.nodes.length} nodes, ${d.edges.length} edges, ${d.events.length} events, ${d.sources.length} sources, ${d.citations.length} citations`,
 );
