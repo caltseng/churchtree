@@ -2,14 +2,18 @@
   'use strict';
   const model = window.PrayerGlobeModel;
   const loadStatus = document.getElementById('globe-load-status');
-  const retry = document.getElementById('globe-retry');
+  const loadAction = document.getElementById('globe-load-action');
   const script = document.currentScript;
   const controlModuleURL = new URL(script.dataset.src, script.src);
-  retry.addEventListener('click', loadData);
+  let releaseExpired = false;
+  loadAction.addEventListener('click', () => {
+    if (releaseExpired) location.reload();
+    else loadData();
+  });
   loadData();
 
   async function loadData() {
-    retry.disabled = true;
+    loadAction.disabled = true;
     loadStatus.textContent = 'Loading places and briefings…';
     let data, rendered;
     try {
@@ -23,15 +27,19 @@
       rendered = window.PrayerGlobeRender.renderContent(data);
     } catch (error) {
       console.error('Unable to load Globe data:', error);
-      loadStatus.textContent = 'Unable to load the globe and briefings.';
-      retry.disabled = false;
-      retry.hidden = false;
+      releaseExpired = error?.status === 409;
+      loadStatus.textContent = releaseExpired ? error.message : 'Unable to load the globe and briefings.';
+      loadStatus.classList.remove('visually-hidden');
+      loadAction.textContent = releaseExpired ? 'Reload page' : 'Retry';
+      loadAction.disabled = false;
+      loadAction.hidden = false;
       return;
     }
     document.getElementById('place-list').innerHTML = rendered.directory;
     document.getElementById('globe-methods').innerHTML = rendered.methods;
-    const wasRetry = !retry.hidden;
-    retry.hidden = true;
+    const wasRetry = !loadAction.hidden;
+    loadAction.hidden = true;
+    loadStatus.classList.add('visually-hidden');
     loadStatus.textContent = 'Loading globe…';
     start(data, rendered);
     document.documentElement.dataset.globeData = 'service';
