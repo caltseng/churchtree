@@ -15,7 +15,7 @@ function sameReference(a, b) {
   return bookKey(a.book) === bookKey(b.book) && a.chapter === b.chapter && a.start === b.start && a.end === b.end;
 }
 module.exports = function validate(data) {
-  const { providerUrl, songUrl } = require('./catalog.js');
+  const { providerUrl, songUrl, styleKey } = require('./catalog.js');
   if (!providerUrl(data.playlistUrl, 'playlist') || !Array.isArray(data.songs)) throw Error('Invalid catalog source');
   const ids = new Set();
   const playback = data.playback;
@@ -52,7 +52,7 @@ module.exports = function validate(data) {
       !Array.isArray(song.references) ||
       !Array.isArray(song.styles) ||
       !text(song.mappingEvidence) ||
-      !song.styles.every((style) => text(style) && style !== '__unknown') ||
+      !song.styles.every((style) => text(style) && styleKey(style) !== '__unknown') ||
       ![null, 'suno'].includes(song.embed)
     )
       throw Error('Invalid catalog song: ' + song.id);

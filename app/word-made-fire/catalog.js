@@ -55,10 +55,13 @@
     // A chapter-only source does not establish any particular verse.
     return start > 0 && end >= start && ref.start !== null && ref.start <= end && ref.end >= start;
   }
+  function styleKey(label) {
+    return label.trim().toLowerCase();
+  }
   function matches(song, query, style, book = '') {
     return (
       (!query.trim() || song.references.some((ref) => referenceMatches(ref, query))) &&
-      (!style || (style === '__unknown' ? !song.styles.length : song.styles.includes(style))) &&
+      (!style || (style === '__unknown' ? !song.styleKeys.length : song.styleKeys.includes(style))) &&
       (!book || hasBook(song, book))
     );
   }
@@ -70,7 +73,7 @@
       (ref.start === null ? ' (verses unconfirmed)' : ':' + ref.start + (ref.end === ref.start ? '' : '-' + ref.end))
     );
   }
-  const api = { providerUrl, songUrl, audioUrl, artworkPath, matches, referenceLabel, bookCounts };
+  const api = { providerUrl, songUrl, audioUrl, artworkPath, matches, referenceLabel, bookCounts, styleKey };
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = api;
     api.validate = require('./validate.cjs');
