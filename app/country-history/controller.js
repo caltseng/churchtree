@@ -9,7 +9,7 @@
       'Interactive data could not load. The complete sourced text remains available below.';
     return;
   }
-  const graphitiLoader = document.currentScript.dataset.graphitiLoader;
+  const graphitiLoader = document.currentScript.dataset.src;
   let renderer, rendererLoad;
   const nodes = data.events.map((e) => {
     const bounds = dates.bounds(e.date);
