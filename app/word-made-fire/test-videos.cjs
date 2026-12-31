@@ -192,6 +192,7 @@ async function assertSongTileLayout(page, viewport) {
         genreAboveControls: controls.every(
           (button) => button.getBoundingClientRect().top >= genre.getBoundingClientRect().bottom,
         ),
+        controlRows: new Set(controls.map((button) => Math.round(button.getBoundingClientRect().top))).size,
       };
     }),
   );
@@ -201,6 +202,9 @@ async function assertSongTileLayout(page, viewport) {
     assert(Math.abs(tile.height - tiles[0].height) < 1, `${label} should match the first tile's height`);
     assert(tile.fits, `${label} clips its text or controls`);
     assert(tile.genreAboveControls, `${label} should give the genre its own row`);
+    if (viewport.width >= 360 && viewport.width <= 600) {
+      assert.equal(tile.controlRows, 1, `${label} should keep its phone controls on one row`);
+    }
   }
 }
 

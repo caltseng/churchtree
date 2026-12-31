@@ -220,7 +220,7 @@ summary { cursor: pointer; }
 .song-controls .open-player { border: 0; border-radius: 50%; background: var(--fire-accent); color: #000; }
 .song-controls .share-song:hover { color: #000; }
 @media (pointer: coarse) {
-  .song-controls .share-song { min-width: var(--ct-touch-target); }
+  .song-controls .share-song, .song-controls .watch-video { min-width: var(--ct-touch-target); }
 }
 .song-controls button:hover { background: #ffad76; }
 .current-song { border-color: var(--fire-accent); }
@@ -276,7 +276,17 @@ summary { min-height: var(--ct-control-size); padding-block: 4px; }
   .fire-background img, .fire-background canvas { object-position: 58% center; }
   #fire-filters-panel { padding: 16px; }
   .fire-section { padding-block: 32px; }
-  .song-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .song-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  /* Phone tiles: shorter artwork and caption, with the video, share and play controls on one row. */
+  .song-cover { aspect-ratio: 3 / 2; }
+  .song-caption { padding: 6px 8px 8px; }
+  .song-card p { margin-block: 0; }
+  .song-caption-footer { gap: 2px; }
+  /* The full style stays in the liner notes; two lines keep long style lists from setting every tile's height. */
+  .song-genre { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+  .song-controls { gap: 4px; }
+  .song-controls .watch-video { justify-content: center; }
+  .song-controls .watch-video span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .global-player { grid-template-columns: minmax(0, 1fr) auto; gap: 0 8px; padding: 8px 16px max(4px, env(safe-area-inset-bottom)); }
   .now-playing { gap: 8px; }
   .now-playing img { width: 36px; height: 36px; }
