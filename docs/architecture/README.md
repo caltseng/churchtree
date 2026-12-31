@@ -16,6 +16,9 @@ for the loopback preview and the checks that GitHub Actions adds to `npm run ci`
 Release and hosting policy is in [deployment](../deployment.md); the
 publication allowlist is in [public-site boundary](../public-site-boundary.md).
 
+See the [navigation, citations and charts plan](navigation-content-charts.md)
+for the remaining work and the conditions for starting it.
+
 ## Source map
 
 | Area | Source inputs and implementation |
