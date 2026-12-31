@@ -391,28 +391,28 @@
     const current = $('chapters').querySelector('[aria-current]');
     if (current) $('chapters').scrollLeft = current.offsetLeft - $('chapters').offsetLeft;
   }
+  function changeView(next) {
+    if (mode === next || !document.body.dataset.view) return;
+    mode = next;
+    const url = new URL(location.href);
+    url.searchParams.set('view', mode);
+    pushQuery(url);
+    if (!draw()) return;
+    const id = location.hash.slice(1);
+    if (mode === 'era') {
+      const heading = byId.has(id) && $('reading-selection').querySelector('h3');
+      if (heading) heading.tabIndex = -1;
+      (heading || $('chapter-title')).focus();
+      revealChapter();
+    } else if (byId.has(id)) {
+      select(id, false);
+      if (mode === 'timeline') revealLinked();
+    } else if (mode === 'text') $('record-list').focus();
+    else (graph.querySelector('.gt-viewport') || graph).focus({ preventScroll: true });
+  }
   $('history-views').hidden = false;
-  for (const button of views)
-    button.onclick = () => {
-      const next = button.dataset.historyView;
-      if (mode === next || !document.body.dataset.view) return;
-      mode = next;
-      const url = new URL(location.href);
-      url.searchParams.set('view', mode);
-      pushQuery(url);
-      if (!draw()) return;
-      const id = location.hash.slice(1);
-      if (mode === 'era') {
-        const heading = byId.has(id) && $('reading-selection').querySelector('h3');
-        if (heading) heading.tabIndex = -1;
-        (heading || $('chapter-title')).focus();
-        revealChapter();
-      } else if (byId.has(id)) {
-        select(id, false);
-        if (mode === 'timeline') revealLinked();
-      } else if (mode === 'text') $('record-list').focus();
-      else (graph.querySelector('.gt-viewport') || graph).focus({ preventScroll: true });
-    };
+  for (const button of views) button.onclick = () => changeView(button.dataset.historyView);
+  $('read-record-in-text').onclick = () => changeView('text');
   for (const link of $('chapters').querySelectorAll('a'))
     link.onclick = (event) => {
       event.preventDefault();
