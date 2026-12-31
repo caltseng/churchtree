@@ -122,6 +122,90 @@ async function run() {
       };
     }
 
+    async function observeHistory(page) {
+      return page.evaluate(async () => {
+        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        const details = [
+          ...document.querySelectorAll('#selection article, #dialog-content article, #text-selection article'),
+        ];
+        const chart = document.querySelector('#graph .gt-viewport');
+        return {
+          view: document.body.dataset.view,
+          from: document.querySelector('#year-from').value,
+          notice: document.querySelector('#load-status').textContent,
+          records: [...document.querySelectorAll('#record-list > article')]
+            .filter((article) => article.checkVisibility())
+            .map((article) => article.id),
+          detail: details.map((article) => ({
+            title: article.querySelector('h3').textContent,
+            filterNotice: article.querySelector('[data-filter-notice]')?.textContent ?? null,
+            evidence: article.querySelector('.sources li').textContent,
+          })),
+          dialog: document.querySelector('#record-dialog').open,
+          chart: chart && { orientation: chart.dataset.orientation, domain: window.timelineDomain() },
+          focus:
+            document.activeElement === chart ? 'chart' : document.activeElement.id || document.activeElement.tagName,
+        };
+      });
+    }
+
+    const traversals = [];
+    for (const viewport of [
+      { width: 1440, height: 900 },
+      { width: 1227, height: 870 },
+      { width: 390, height: 844 },
+    ]) {
+      for (const mode of ['timeline', 'text']) {
+        const { page: live } = await fixture(observeTimeline, viewport, viewport.width < 1100);
+        const { page: fresh } = await fixture(observeTimeline, viewport, viewport.width < 1100);
+        const base = `${url}?view=${mode}&from=${mode === 'text' ? 1800 : 1500}`;
+        const ready = (page) =>
+          mode === 'timeline' ? page.locator('#graph .gt-viewport').waitFor() : Promise.resolve();
+        await live.goto(base);
+        await ready(live);
+        await live.evaluate(() => (location.hash = 'nope'));
+        await live.evaluate(() => (location.hash = 'episode'));
+
+        for (const [step, hash] of [
+          ['back-unknown', '#nope'],
+          ['back-empty', ''],
+          ['forward-unknown', '#nope'],
+          ['forward-known', '#episode'],
+        ]) {
+          await (step.startsWith('back') ? live.goBack() : live.goForward());
+          assert.equal(new URL(live.url()).hash, hash);
+          const context = `${mode}-${viewport.width}-${step}`;
+          const actual = await observeHistory(live);
+          if (process.env.COUNTRY_HISTORY_SCREENSHOTS && step.startsWith('back'))
+            await live.screenshot({ path: path.join(process.env.COUNTRY_HISTORY_SCREENSHOTS, `${context}.png`) });
+          await fresh.goto('about:blank');
+          await fresh.goto(live.url());
+          await ready(fresh);
+          const expected = await observeHistory(fresh);
+          traversals.push({ context, actual, expected, hash });
+        }
+        await live.close();
+        await fresh.close();
+      }
+    }
+    for (const { context, actual, expected, hash } of traversals) {
+      const { focus, ...state } = actual;
+      delete expected.focus;
+      assert.deepEqual(state, expected, context);
+      if (hash === '#episode') {
+        assert.equal(focus, context === 'timeline-390-forward-known' ? 'back-to-timeline' : 'H3', context);
+        assert.equal(state.detail[0].evidence, 'Synthetic evidence for episode.');
+        assert.equal(Boolean(state.detail[0].filterNotice), state.view === 'text');
+      } else if (context.endsWith('back-unknown')) {
+        assert.equal(
+          focus,
+          state.view === 'timeline' ? 'chart' : 'record-list',
+          `${context}: focus after detail closes`,
+        );
+      }
+    }
+    console.log('Timeline and filtered Text: Back twice and Forward twice matched fresh URLs');
+
     for (const viewport of [
       { width: 1440, height: 900 },
       { width: 1227, height: 870 },
@@ -191,7 +275,7 @@ async function run() {
       await fresh.close();
     }
 
-    const filtered = await fixture(async (route, name) => {
+    async function observeTimeline(route, name) {
       if (name !== `${asset}timeline-adapter.js` || new URL(route.request().url()).search) return false;
       await route.fulfill({
         contentType: 'text/javascript',
@@ -201,14 +285,16 @@ async function run() {
           export function renderGraphiti(options) {
             const control = actual.renderGraphiti(options);
             window.timelineSelection = () => control.selection()?.id ?? null;
+            window.timelineDomain = () => control.snapshot().domain;
             return { ...control, reveal(id) {
-              window.revealedEpisodes.push(id);
+              window.revealedEpisodes?.push(id);
               control.reveal(id);
             } };
           }`,
       });
       return true;
-    });
+    }
+    const filtered = await fixture(observeTimeline);
     await filtered.page.addInitScript(() => (window.revealedEpisodes = []));
     for (const [id, from, expected] of [
       ['episode', 1800, []],
