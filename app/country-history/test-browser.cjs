@@ -99,6 +99,46 @@ async function checkVisibleCitation(page, details) {
   );
 }
 
+// A linked Text record keeps the toolbar in view when both fit; later records start at the record.
+async function checkTextLanding(page, url) {
+  const landing = (id) =>
+    page.evaluate((id) => {
+      const toolbar = document.querySelector('.page-toolbar').getBoundingClientRect(),
+        article = document.getElementById(id).getBoundingClientRect(),
+        toolbarVisible = toolbar.top >= 0;
+      return {
+        toolbarVisible,
+        // Later records can be taller than the space left below the toolbar.
+        fits: !toolbarVisible || article.bottom <= innerHeight,
+        articleTop: article.top >= 0 && article.top < innerHeight / 2,
+        focused: document.activeElement.id === id,
+      };
+    }, id);
+  const expected = (toolbarVisible) => ({ toolbarVisible, fits: true, articleTop: true, focused: true });
+  await page.goto(`${url}?view=text`);
+  const ids = await page.$$eval('#record-list > article', (articles) => articles.map((article) => article.id));
+  const [first, later] = [ids[0], ids[Math.floor(ids.length / 2)]];
+  for (const [id, toolbarVisible] of [
+    [first, true],
+    [later, false],
+  ]) {
+    await page.goto(`${url}?view=text#${id}`, { waitUntil: 'load' });
+    assert.deepEqual(await landing(id), expected(toolbarVisible), `Direct Text link to ${id}`);
+    await page.reload({ waitUntil: 'load' });
+    assert.deepEqual(await landing(id), expected(toolbarVisible), `Reloaded Text link to ${id}`);
+  }
+  await page.goto(`${url}?view=timeline#${first}`, { waitUntil: 'load' });
+  await page.locator('#graph .graphiti-timeline').waitFor();
+  if (await page.locator('#record-dialog').isVisible()) await page.keyboard.press('Escape');
+  await page.locator('#text-view').click();
+  assert.deepEqual(await landing(first), expected(true), 'Timeline to Text switch');
+  await page.goBack();
+  await page.locator('#graph .graphiti-timeline').waitFor();
+  await page.goForward();
+  await page.locator(`#record-list > #${first}`).waitFor({ state: 'visible' });
+  assert.deepEqual(await landing(first), expected(true), 'Forward to Text');
+}
+
 async function checkReading(page, url, data, viewport, fixtures) {
   const { chapters, chapter, next, spread } = fixtures;
   const first = chapters[0],
@@ -566,6 +606,7 @@ browserTest(root, async ({ browser, base }) => {
             assert(await page.locator('#record-list article').first().isVisible());
           }
         }
+        if (country.id === flowCountry.id && [1440, 390].includes(viewport.width)) await checkTextLanding(page, url);
         assert.deepEqual(errors, []);
         await page.close();
         console.log(
