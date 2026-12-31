@@ -5,7 +5,6 @@ const browserTest = require('../scripts/browser-test.cjs');
 const repoRoot = path.resolve(__dirname, '../..');
 const root = path.resolve(repoRoot, process.env.CHURCHTREE_TEST_ROOT || 'dist');
 fs.mkdirSync(path.join(repoRoot, '.tmp/browser-check'), { recursive: true });
-const readerPath = fs.existsSync(path.join(root, 'wcf/index.html')) ? 'wcf' : 'westminster';
 const data = require('../../history/westminster/content.json');
 const proofs = require('../../history/westminster/scripture-proofs.json');
 const expectedProofs = proofs.chapters
@@ -27,10 +26,10 @@ const typography = (page) =>
     });
 async function run() {
   return browserTest(root, async ({ browser, base: baseURL }) => {
-    const url = `${baseURL}/${readerPath}/`;
+    const url = `${baseURL}/wcf/`;
     const chapterURL = (number, fragment = '') =>
       url + (number === 1 ? '' : `${number}.html`) + (fragment ? `#${fragment}` : '');
-    await require('./test-study.cjs')({ browser, baseURL, root, repoRoot });
+    await require('./test-study.cjs')({ browser, baseURL, repoRoot });
     for (const size of [
       { width: 1440, height: 1000 },
       { width: 390, height: 844 },
