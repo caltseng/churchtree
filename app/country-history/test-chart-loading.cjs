@@ -314,15 +314,20 @@ async function run() {
       true,
     );
     try {
-      await phone.page.goto(`${url}#episode`, { waitUntil: 'domcontentloaded' });
+      await phone.page.goto(`${url}?view=timeline&campaign=fixture#episode`, { waitUntil: 'domcontentloaded' });
       const sheet = phone.page.locator('#record-dialog');
       const heading = sheet.getByRole('heading', { name: 'Synthetic episode' });
       await heading.waitFor();
+      const linkedUrl = phone.page.url();
+      const unselectedUrl = linkedUrl.replace(/#episode$/, '');
+      const historyLength = await phone.page.evaluate(() => history.length);
       await sheet.evaluate((dialog) => {
         dialog.addEventListener('close', () => (dialog.dataset.dismissed = 'true'), { once: true });
       });
       await phone.page.locator('#back-to-timeline').tap();
       await phone.page.locator('#record-dialog[data-dismissed="true"]').waitFor({ state: 'attached' });
+      assert.equal(phone.page.url(), unselectedUrl);
+      assert.equal(await phone.page.evaluate(() => history.length), historyLength);
       releasePhoneModule();
       await openCatalogue(phone.page);
       const entry = timelineNode(phone.page, 'episode');
@@ -350,6 +355,25 @@ async function run() {
       await heading.waitFor({ timeout: 5000 });
       assert.equal(await range.innerText(), filteredRange);
       assert.equal(new URL(phone.page.url()).hash, '#episode');
+
+      const filteredLink = phone.page.url();
+      const filteredTimeline = filteredLink.replace(/#episode$/, '');
+      await phone.page.goBack();
+      await sheet.waitFor({ state: 'hidden' });
+      assert.equal(phone.page.url(), filteredTimeline);
+      assert.equal(await range.innerText(), filteredRange);
+      await phone.page.goForward();
+      await heading.waitFor();
+      assert.equal(phone.page.url(), filteredLink, 'Programmatic close preserves the Forward entry');
+      const reopenedLength = await phone.page.evaluate(() => history.length);
+      await phone.page.keyboard.press('Escape');
+      await sheet.waitFor({ state: 'hidden' });
+      assert.equal(phone.page.url(), filteredTimeline);
+      assert.equal(await phone.page.evaluate(() => history.length), reopenedLength);
+      await phone.page.reload();
+      await range.waitFor();
+      assert.equal(await sheet.isVisible(), false, 'Reload keeps dismissed details closed');
+      assert.equal(phone.page.url(), filteredTimeline);
       await phone.page.close();
     } finally {
       releasePhoneModule();

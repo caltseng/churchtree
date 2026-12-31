@@ -306,8 +306,20 @@ browserTest(root, async ({ browser, base }) => {
           ]);
         } else await page.goto(url);
         if (country.readingChapters) {
-          if (viewport.width === 390) await checkReading(page, url, data, viewport, reading);
-          else {
+          if (viewport.width === 390) {
+            await checkReading(page, url, data, viewport, reading);
+            await page.goto(`${url}?view=timeline`);
+            await openCatalogue(page);
+            await timelineNode(page, 'montecorvino-report').press('Enter');
+            await page.locator('#record-dialog').waitFor({ state: 'visible' });
+            assert.equal(new URL(page.url()).searchParams.get('era'), 'medieval');
+            await page.goBack();
+            await page.locator('#record-dialog').waitFor({ state: 'hidden' });
+            assert.equal(new URL(page.url()).searchParams.has('era'), false);
+            await page.waitForFunction(() => document.activeElement.matches('#graph .gt-viewport'), null, {
+              timeout: 5000,
+            });
+          } else {
             await page.goto(`${url}?view=era&era=${reading.spread[0].chapter}`);
             await page.locator('#reading-panel').waitFor({ state: 'visible' });
             await page.locator('#episodes button').first().click();

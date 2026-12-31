@@ -99,6 +99,11 @@ from #480 in the [country chart-loading check](../../app/country-history/test-ch
 is the smallest local review check; require matching chapter, record, cited
 evidence and hash, not just a matching URL.
 
+On the mobile Timeline, Back to timeline and Escape clear the current record
+fragment in place. A dialog closed by history traversal or a view change
+does not rewrite the destination URL. If history traversal rebuilds the
+Timeline and removes the dialog's opener, return lost focus to the chart.
+
 ## CT2 — Drop duplicate work: keep one context-citation contract
 
 [#484](https://github.com/caltseng/churchtree/pull/484) (audit `255caf12`)
