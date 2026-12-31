@@ -116,8 +116,13 @@ See [catalog editing and source notes](docs/word-made-fire-catalog.md) to add so
 correct metadata or update artwork, and the
 [video production guide](docs/word-made-fire-video-production.md) for sample-first
 music and lyric videos. Published images are precomputed 256px/WebP
-derivatives tracked in `static/assets/word-made-fire/optimized/`; home and Word Made Fire
-each stay within 150 KB of images before scrolling.
+derivatives tracked in `static/assets/word-made-fire/optimized/`. The
+[Main Branch homepage browser check](app/word-made-fire/test-browser.cjs) caps
+initial images at 150 KB. A separate
+[Word Made Fire visibility check](app/word-made-fire/test-visibility.cjs) measures
+image bytes before scrolling with reduced motion, including the header scene,
+on-screen song covers, and the player's now-playing art. It also checks that
+off-screen song covers haven't loaded.
 
 The published Pink homepage uses the same 150 KB initial image budget: it loads
 the first slideshow photo and logo, then loads other photos when their slide is
