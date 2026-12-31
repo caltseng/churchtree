@@ -173,10 +173,7 @@
         : '';
   }
   function select(id, push = true, origin = document.activeElement, focus = true) {
-    if (!byId.has(id)) {
-      linkNotice();
-      return;
-    }
+    if (!byId.has(id)) return;
     trigger = origin;
     if (push && location.hash !== '#' + id) {
       const url = new URL(location.href);
@@ -568,6 +565,8 @@
     }
   });
   function restore() {
+    const detailHadFocus =
+      detailHosts.some((host) => host.contains(document.activeElement)) || dialog.contains(document.activeElement);
     if (location.search !== renderedQuery) {
       readQuery();
       range = history.state?.countryRange || null;
@@ -581,24 +580,28 @@
     }
     const id = location.hash.slice(1);
     if (mode === 'timeline' && control?.selection() && !mountedTimelineIds.has(id)) control.clearSelection();
-    if (id) {
+    if (byId.has(id)) {
       select(id, false);
       if (mode === 'timeline') revealLinked();
     } else {
+      linkNotice();
       selected = null;
-      if (dialog.open) {
-        dialog.close();
-        // A query-changing traversal can redraw the chart and detach the dialog's opener.
+      const dialogWasOpen = dialog.open;
+      if (dialogWasOpen) dialog.close();
+      for (const host of detailHosts) host.replaceChildren();
+      sidebar.hidden = true;
+      textSelection.hidden = true;
+      if (mode === 'era') drawReading(filtered());
+      else if (detailHadFocus || dialogWasOpen) {
+        // History traversal can restore focus after popstate, including to a removed detail.
         requestAnimationFrame(() => {
           const active = document.activeElement;
-          if (mode === 'timeline' && !dialog.open && (active === document.body || dialog.contains(active)))
+          if (byId.has(location.hash.slice(1)) || (active !== document.body && !dialog.contains(active))) return;
+          if (mode === 'text') $('record-list').focus({ preventScroll: true });
+          if (mode === 'timeline' && !dialog.open)
             (graph.querySelector('.gt-viewport') || graph).focus({ preventScroll: true });
         });
       }
-      sidebar.hidden = true;
-      textSelection.hidden = true;
-      textSelection.replaceChildren();
-      if (mode === 'era') drawReading(filtered());
     }
     // History traversal can restore focus after popstate; focus the rendered Era context afterward.
     if (mode === 'era')
