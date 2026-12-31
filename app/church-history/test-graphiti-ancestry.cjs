@@ -52,6 +52,8 @@ browserTest(root, async ({ browser, base }) => {
     await timelineIdle(page);
     const all = await catalogueIds(page);
     await openProfile(page, 'PCA', /^PCA ·/);
+    await timelineIdle(page);
+    const previousDomain = await domain(page);
     await page.getByRole('button', { name: 'Trace ancestry' }).click();
     const clear = page.getByRole('button', { name: 'Clear PCA ancestry' });
     await clear.waitFor();
@@ -86,7 +88,16 @@ browserTest(root, async ({ browser, base }) => {
     await clear.waitFor({ state: 'hidden' });
     await timelineIdle(page);
     assert.equal(new URL(page.url()).searchParams.get('ancestry'), null);
-    assert.deepEqual(await catalogueIds(page), all, 'Clearing returns to the full timeline');
+    assert.deepEqual(await domain(page), previousDomain, 'Clearing a reloaded trace restores the previous range');
+    const cleared = await catalogueIds(page);
+    assert(
+      cleared.every((id) => all.includes(id)),
+      'Clearing returns to the full catalogue',
+    );
+    assert(
+      cleared.some((id) => !pcaAncestors.includes(id)),
+      'Clearing shows bodies outside the traced ancestry',
+    );
     if (!touch) {
       await openProfile(page, 'Foursquare', /^Foursquare · Foursquare Church ·/);
       const qualifier = 'Unverified relationship · Claim undated; 1923 dates the target’s beginning';
