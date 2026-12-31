@@ -129,15 +129,24 @@ async function checkTextLanding(page, url) {
   }
   await page.goto(`${url}?view=timeline#${first}`, { waitUntil: 'load' });
   await page.locator('#graph .graphiti-timeline').waitFor();
-  // On phones the linked episode opens as a modal detail over the view switch; dismissing it unlinks the record.
-  if (await page.locator('#record-dialog').isVisible()) return;
-  await page.locator('#text-view').click();
+  const phone = page.viewportSize().width < 1100;
+  const dialog = page.locator('#record-dialog');
+  await page.locator(phone ? '#read-record-in-text' : '#text-view').click();
   assert.deepEqual(await landing(first), expected(true), 'Timeline to Text switch');
   await page.goBack();
   await page.locator('#graph .graphiti-timeline').waitFor();
+  if (phone) await dialog.waitFor({ state: 'visible' });
   await page.goForward();
   await page.locator(`#record-list > #${first}`).waitFor({ state: 'visible' });
   assert.deepEqual(await landing(first), expected(true), 'Forward to Text');
+  if (phone) {
+    await page.goBack();
+    await dialog.waitFor({ state: 'visible' });
+    await page.keyboard.press('Escape');
+    assert.equal(new URL(page.url()).hash, '', 'Dismissing the Timeline sheet clears the selected record');
+    await page.locator('#text-view').click();
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'record-list', 'Text opens without a selection');
+  }
 }
 
 async function checkReading(page, url, data, viewport, fixtures) {

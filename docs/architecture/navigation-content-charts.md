@@ -33,6 +33,8 @@ filtered results or being sent to Graphiti as an unmounted card. Keep
 chart viewport can still use entry-local `history.state`; do not turn it into
 a new shareable route field. Phone sheet dismissal, controls, disclosures and
 focus targets stay local. Dismissal must not prevent reopening the same record.
+The phone sheet's **Read in Text** action keeps the record hash when switching
+views; **Back to timeline** and Escape dismiss the selection instead.
 
 Church History owns a different URL: presentation, branch and ancestry target
 belong to [`explorer.js`](../../app/church-history/explorer.js) and
