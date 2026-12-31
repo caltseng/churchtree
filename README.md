@@ -116,8 +116,13 @@ See [catalog editing and source notes](docs/word-made-fire-catalog.md) to add so
 correct metadata or update artwork, and the
 [video production guide](docs/word-made-fire-video-production.md) for sample-first
 music and lyric videos. Published images are precomputed 256px/WebP
-derivatives tracked in `static/assets/word-made-fire/optimized/`; home and Word Made Fire
-each stay within 150 KB of images before scrolling.
+derivatives tracked in `static/assets/word-made-fire/optimized/`. The
+[Main Branch homepage browser check](app/word-made-fire/test-browser.cjs) caps
+initial images at 150 KB. A separate
+[Word Made Fire visibility check](app/word-made-fire/test-visibility.cjs) measures
+image bytes before scrolling with reduced motion, including the header scene,
+on-screen song covers, and the player's now-playing art. It also checks that
+off-screen song covers haven't loaded.
 
 The published Pink homepage uses the same 150 KB initial image budget: it loads
 the first slideshow photo and logo, then loads other photos when their slide is
@@ -196,6 +201,15 @@ npm run ci
 ```
 
 On macOS/Linux, export those environment variables in your shell.
+
+### Focused browser checks
+
+`npm test` and `npm run ci` build the Go test server first. A single browser
+check, such as `npm run test:countries` or `node app/home/test-home.cjs`, does
+not: run `npm run build` (for `dist/` and `.tmp/content/release.json`) and
+`npm run build:server` (for `.tmp/main-branch.exe`) beforehand, with the same
+environment variables. Rerun `npm run build` after source edits and
+`npm run build:server` after Go changes.
 
 The README GIFs are [recorded from the public site](docs/readme-demos/README.md)
 and live outside the Pages build.

@@ -26,7 +26,6 @@
     selected = null,
     ancestry = null,
     focus = null,
-    beforeAncestry = null,
     layout = 'timeline',
     period = null;
   const { escNullable: esc } = window.HTMLEscape;
@@ -79,6 +78,7 @@
     getView: () => ({
       layout,
       period,
+      tracing: Boolean(ancestry),
       scope: ancestry ? fullName(nodes.get(ancestry)) + ' · ancestry' : family || 'All branches',
       compact: mobile.matches,
       unfiltered: !family && !focus,
@@ -275,35 +275,39 @@
     timeline.control?.reveal?.(id);
   }
   function setAncestry(id) {
+    const url = new URL(location.href);
+    if (!ancestry && id && !url.searchParams.has('ancestry')) {
+      // Preserve the return range in a shared link, not the range explored during the trace.
+      const domain = timeline.control?.snapshot().domain || period;
+      if (domain) url.searchParams.set('ancestry-return-range', domain.join(','));
+      if (family) url.searchParams.set('ancestry-return-branch', family);
+    }
     ancestry = id && nodes.has(id) ? id : null;
     focus = ancestry ? ancestors(ancestry) : null;
-    const url = new URL(location.href);
-    if (url.searchParams.get('ancestry') === ancestry) return;
     if (ancestry) url.searchParams.set('ancestry', ancestry);
-    else url.searchParams.delete('ancestry');
-    history.replaceState(history.state, '', url);
+    else {
+      url.searchParams.delete('ancestry');
+      url.searchParams.delete('ancestry-return-range');
+      url.searchParams.delete('ancestry-return-branch');
+    }
+    if (url.href !== location.href) history.replaceState(history.state, '', url);
   }
   function traceAncestry(id) {
-    // Remember the view the reader drilled down from so clearing returns to it.
-    if (!ancestry) beforeAncestry = { family, period: timeline.control?.snapshot().domain || period };
     selected = id;
-    family = '';
-    period = null;
     setAncestry(id);
-    // A lane isolated in the full view may not exist among the ancestors.
-    const url = new URL(location.href);
-    url.searchParams.delete('lane');
-    history.replaceState(history.state, '', url);
+    period = null;
     render();
     timeline.control?.reveal?.(id);
   }
   function clearAncestry() {
-    const id = ancestry;
-    ({ family, period } = beforeAncestry || { family: '', period: null });
-    beforeAncestry = null;
+    const range = new URL(location.href).searchParams.get('ancestry-return-range')?.split(',');
+    const [start, end] = range?.map(Number) || [];
+    period =
+      range?.length === 2 && range.every((value) => value.trim()) && start > -10000 && end < 10000 && start < end
+        ? [start, end]
+        : null;
     setAncestry(null);
     render();
-    if (id && scopeNodes().some((n) => n.id === id)) timeline.control?.reveal?.(id);
   }
   function groupMemberButtons(members, select) {
     members.forEach((id) => {
@@ -513,7 +517,7 @@
   });
   function render() {
     document.body.classList.add('timeline-layout');
-    $('branch').value = family;
+    $('branch').value = ancestry ? '' : family;
     $('orientation-vertical').setAttribute('aria-pressed', String(layout === 'timeline'));
     $('orientation-horizontal').setAttribute('aria-pressed', String(layout === 'horizontal'));
     const clear = $('clear-focus');
@@ -522,7 +526,7 @@
       const body = nodes.get(ancestry);
       clear.querySelector('span').textContent = `${label(body)} ancestry`;
       clear.setAttribute('aria-label', `Clear ${label(body)} ancestry`);
-      clear.title = `Clear ${fullName(body)} ancestry and return to the full timeline`;
+      clear.title = `Clear ${fullName(body)} ancestry and return to the previous view`;
     }
     timeline.reset();
     timeline.render();
@@ -535,7 +539,6 @@
     period = null;
     family = $('branch').value;
     selected = null;
-    beforeAncestry = null;
     setAncestry(null);
     scopeIntroduction();
     render();
@@ -611,6 +614,8 @@
   splitter.setAttribute('aria-valuemax', Math.round(innerWidth * 0.55));
   const sharedAncestry = new URL(location.href).searchParams.get('ancestry');
   if (sharedAncestry && nodes.has(sharedAncestry)) {
+    const returnBranch = new URL(location.href).searchParams.get('ancestry-return-branch');
+    if (families.includes(returnBranch)) family = returnBranch;
     selected = sharedAncestry;
     setAncestry(sharedAncestry);
   } else if (sharedAncestry) setAncestry(null);

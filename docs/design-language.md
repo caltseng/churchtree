@@ -43,6 +43,10 @@ by styling. Show dates at their actual precision (1054, not 1054-01-01). Use com
 an obvious meaning or a visible label and include it in Key. Keep the calendar timeline as the
 default and verify that the new chart is at least as clear as the previous version before shipping.
 
+Trace ancestry opens the calendar without the original lane filter so cross-lane ancestors remain
+visible. Clear ancestry returns to the previous branch, lane, presentation and date range. Shared
+trace links show the same exit, and preserve the return branch and range when the link includes them.
+
 > This default view is too packed. Also, the boxes don't actually align with their timelines. I want the timeline to be true and boxes should just be collapsed together that only reveal on zoom in if that is relevant. For example, American Baptist is 1907 but lines up with 1600. Also, I've still asked you to remove the "to ongoing". Replace it with "1935-now" to make it more compact.
 >
 > The thing for clusters is that they should be named and not have a meaningless "4 items" or soemthing like that. Make sure this is also recorded.
@@ -90,10 +94,11 @@ renderer and host responsibilities.
 - **Shared component.** Build both rows with `header()` in `app/scripts/page-shell.cjs`
   (`.page-bar` for Main Branch › page name, `.page-toolbar` for the L2 row) and style them only
   from `app/shared/brand.css`: a 48 px header row, a 42 px L2 row and 32 px controls that keep
-  44 px touch targets on coarse pointers. Use `infoLink()` and `iconLabel()` for Info, Search,
-  Filters and similar controls, which show only their icon on phones, and `long-label` /
-  `short-label` spans when a phone needs a shorter visible name. Keep the full name as the
-  accessible name. In the page bar, center icon-only artwork in its button without
+  44 px touch targets on coarse pointers. Extend segmented controls vertically only so each
+  segment owns its full width without intercepting a neighbor's taps. Use `infoLink()` and
+  `iconLabel()` for Info, Search, Filters and similar controls, which show only their icon on
+  phones, and `long-label` / `short-label` spans when a phone needs a shorter visible name.
+  Keep the full name as the accessible name. In the page bar, center icon-only artwork in its button without
   the horizontal padding used by text controls. Only Home uses `siteHeader()`.
   Keep Home's card layout controls with the intro copy, not in the site header or a separate toolbar.
 - **Word Made Fire exception.** Keep "Ancient words. Fresh beats." inside the animated
@@ -176,6 +181,9 @@ the presentation switch. The Trace ancestry clear chip sits in the same toolbar;
 Country histories default to the calendar timeline and use **Era navigator /
 Timeline / Text** and the orientation toggle in the shared L2 row. Scope, evidence limits and usage notes
 are in **Info**; keep each record's own caveats and citations with that record.
+An episode link keeps the same record selected across views and opens its
+chapter in Era navigator. If filters exclude the linked episode, keep the
+filters and show its evidence separately rather than adding it to the results.
 The country plot uses Graphiti's native range, pan, zoom and **Key and lists**
 in its header. Give Graphiti a viewport-sized flex frame rather than setting a
 plot height: a fixed `--gt-height` opts out of its spare-track layout.

@@ -25,9 +25,29 @@ const data = {
       title: 'Synthetic episode',
       date: { kind: 'point', start: '1600', end: '1600', basis: 'Synthetic date' },
       lane_id: 'fixture',
+      aliases: [],
+    },
+    {
+      id: 'later',
+      title: 'Synthetic later episode',
+      date: { kind: 'point', start: '1900', end: '1900', basis: 'Synthetic date' },
+      lane_id: 'fixture',
+      aliases: [],
+    },
+    {
+      id: 'newer',
+      title: 'Synthetic newer episode',
+      date: { kind: 'point', start: '2000', end: '2000', basis: 'Synthetic date' },
+      lane_id: 'fixture',
+      aliases: [],
     },
   ],
-  reading: { chapters: [{ id: 'example', title: 'Synthetic era', feature: 'episode', events: ['episode'] }] },
+  reading: {
+    chapters: [
+      { id: 'example', title: 'Synthetic era', feature: 'episode', events: ['episode'] },
+      { id: 'modern', title: 'Synthetic later era', feature: 'later', events: ['later', 'newer'] },
+    ],
+  },
 };
 
 async function run() {
@@ -43,14 +63,21 @@ async function run() {
       .replace('{{readingPanel}}', reading)
       .replace(
         '<!--RECORDS-->',
-        '<article id="episode" tabindex="-1"><h3><a href="#episode">Synthetic episode</a></h3></article>',
+        data.events
+          .map(
+            ({ id, title }) =>
+              `<article id="${id}" tabindex="-1"><h3><a href="#${id}">${title}</a></h3>
+              <p>Synthetic detail for ${id}.</p><details class="record-evidence"><summary>Evidence</summary>
+              <ol class="sources"><li id="${id}-source">Synthetic evidence for ${id}.</li></ol></details></article>`,
+          )
+          .join(''),
       )
       .replaceAll(/\{\{\w+\}\}/g, 'Fixture');
     const channel = process.env.PLAYWRIGHT_CHANNEL || 'msedge';
     browser = await chromium.launch(channel === 'chromium' ? {} : { channel });
 
-    async function fixture(intercept, options) {
-      const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, ...options });
+    async function fixture(intercept, viewport = { width: 1440, height: 900 }, hasTouch = false) {
+      const page = await browser.newPage({ viewport, deviceScaleFactor: viewport.width === 1227 ? 1.5 : 1, hasTouch });
       const requests = [];
       await page.route('**/*', async (route) => {
         const request = new URL(route.request().url());
@@ -80,6 +107,152 @@ async function run() {
       console.log(`Cold ${mode}: ${requests.length} Graphiti requests`);
       await page.close();
     }
+
+    async function selection(page, selector) {
+      const article = page.locator(selector);
+      await article.waitFor({ state: 'visible' });
+      await article.getByText('Evidence', { exact: true }).click();
+      const evidence = article.locator('.sources li');
+      assert(await evidence.isVisible());
+      return {
+        title: await article.locator('h3').innerText(),
+        detail: await article.locator('p').allTextContents(),
+        evidence: await evidence.innerText(),
+        hash: new URL(page.url()).hash,
+      };
+    }
+
+    for (const viewport of [
+      { width: 1440, height: 900 },
+      { width: 1227, height: 870 },
+      { width: 390, height: 844 },
+    ]) {
+      const { page: live } = await fixture(undefined, viewport);
+      const { page: fresh } = await fixture(undefined, viewport);
+      await live.goto(`${url}?view=text`);
+      await live.locator('#later h3 a').click();
+      await view(live, 'era').click();
+      await fresh.goto(live.url());
+      const later = await selection(live, '#reading-selection article');
+      if (process.env.COUNTRY_SELECTION_SCREENSHOTS)
+        await live.screenshot({
+          path: path.join(process.env.COUNTRY_SELECTION_SCREENSHOTS, `later-${viewport.width}.png`),
+        });
+      assert.deepEqual(later, await selection(fresh, '#reading-selection article'));
+      assert.equal(later.title, 'Synthetic later episode');
+      assert.equal(later.hash, '#later');
+      assert.equal(await live.locator('#chapter-title').innerText(), 'Synthetic later era');
+
+      await live.goto(`${url}?view=text&era=modern&from=1800#episode`);
+      const text = await selection(live, '#text-selection article');
+      assert.equal(text.title, 'Synthetic episode');
+      assert.equal(text.hash, '#episode');
+      assert(!(await live.locator('#record-list > #episode').isVisible()));
+      if (process.env.COUNTRY_SELECTION_SCREENSHOTS)
+        await live.screenshot({
+          path: path.join(process.env.COUNTRY_SELECTION_SCREENSHOTS, `filtered-text-${viewport.width}.png`),
+        });
+      await view(live, 'era').click();
+      await fresh.goto(live.url());
+      assert.deepEqual(await selection(live, '#reading-selection article'), text);
+      assert.deepEqual(await selection(fresh, '#reading-selection article'), text);
+      assert.equal(await live.locator('#chapter-title').innerText(), 'Synthetic era');
+      assert.equal(await live.locator('#year-from').inputValue(), '1800');
+      assert.equal(await live.locator('#episodes button').count(), 0);
+      if (process.env.COUNTRY_SELECTION_SCREENSHOTS)
+        await live.screenshot({
+          path: path.join(process.env.COUNTRY_SELECTION_SCREENSHOTS, `filtered-${viewport.width}.png`),
+        });
+      await live.close();
+      await fresh.close();
+    }
+
+    const filtered = await fixture(async (route, name) => {
+      if (name !== `${asset}timeline-adapter.js` || new URL(route.request().url()).search) return false;
+      await route.fulfill({
+        contentType: 'text/javascript',
+        body: `
+          import * as actual from './timeline-adapter.js?original';
+          export const placementOf = actual.placementOf;
+          export function renderGraphiti(options) {
+            const control = actual.renderGraphiti(options);
+            window.timelineSelection = () => control.selection()?.id ?? null;
+            return { ...control, reveal(id) {
+              window.revealedEpisodes.push(id);
+              control.reveal(id);
+            } };
+          }`,
+      });
+      return true;
+    });
+    await filtered.page.addInitScript(() => (window.revealedEpisodes = []));
+    for (const [id, from, expected] of [
+      ['episode', 1800, []],
+      ['later', 1850, ['later']],
+    ]) {
+      await filtered.page.goto(`${url}?view=timeline&from=${from}#${id}`);
+      await filtered.page.locator('#graph .gt-viewport').waitFor();
+      await filtered.page.locator('#selection article').waitFor();
+      assert.deepEqual(await filtered.page.evaluate(() => window.revealedEpisodes), expected);
+      assert.equal(await filtered.page.locator('#year-from').inputValue(), String(from));
+    }
+    const notice = filtered.page.locator('#selection [data-filter-notice]');
+    assert.equal(await notice.count(), 0);
+    await filtered.page.goto(`${url}?view=timeline&from=1800#episode`);
+    await filtered.page.locator('#graph .gt-viewport').waitFor();
+    await notice.waitFor();
+    await filtered.page.locator('#filters-toggle').click();
+    await filtered.page.locator('#reset').click();
+    await notice.waitFor({ state: 'detached' });
+    assert.equal(await filtered.page.locator('#selection h3').innerText(), 'Synthetic episode');
+    assert.equal(await filtered.page.evaluate(() => window.timelineSelection()), 'episode');
+    assert.deepEqual(await filtered.page.evaluate(() => window.revealedEpisodes), ['episode']);
+    await filtered.page.locator('#year-from').fill('1800');
+    await filtered.page.locator('#filters-panel').getByRole('button', { name: 'Apply' }).click();
+    await notice.waitFor();
+    assert.equal(await notice.count(), 1);
+    assert.deepEqual(await filtered.page.evaluate(() => window.revealedEpisodes), ['episode']);
+    console.log('Timeline filter notice: cleared by Reset (episode selected) and restored by Apply');
+
+    await filtered.page.goto(`${url}?view=timeline`);
+    await filtered.page.locator('#graph .gt-viewport').waitFor();
+    await view(filtered.page, 'text').click();
+    await filtered.page.locator('#later h3 a').click();
+    await view(filtered.page, 'timeline').click();
+    await filtered.page.locator('#selection article').waitFor();
+    assert.equal(await filtered.page.locator('#selection h3').innerText(), 'Synthetic later episode');
+    assert.deepEqual(await filtered.page.evaluate(() => window.revealedEpisodes), ['later']);
+    const timelineLink = filtered.page.url();
+    await filtered.page.goBack();
+    await filtered.page.locator('body[data-view="text"]').waitFor();
+    await filtered.page.goForward();
+    await filtered.page.locator('#selection article').waitFor();
+    assert.equal(filtered.page.url(), timelineLink);
+    assert.equal(await filtered.page.locator('#selection h3').innerText(), 'Synthetic later episode');
+    assert.deepEqual(await filtered.page.evaluate(() => window.revealedEpisodes), ['later', 'later']);
+    console.log('Warm Timeline: both the view switch and forward navigation revealed the linked episode');
+
+    await filtered.page.goto(`${url}?view=timeline&from=1950#later`);
+    await filtered.page.locator('#graph .gt-viewport').waitFor();
+    await notice.waitFor();
+    const filteredLink = filtered.page.url();
+    await openCatalogue(filtered.page);
+    await timelineNode(filtered.page, 'newer').press('Enter');
+    const visibleLink = filtered.page.url();
+    assert.equal(visibleLink, filteredLink.replace(/#later$/, '#newer'));
+    assert.equal(await filtered.page.evaluate(() => window.timelineSelection()), 'newer');
+    await filtered.page.goBack();
+    await notice.waitFor();
+    assert.equal(filtered.page.url(), filteredLink);
+    assert.equal(await filtered.page.locator('#selection h3').innerText(), 'Synthetic later episode');
+    assert.equal(await filtered.page.evaluate(() => window.timelineSelection()), null);
+    assert.deepEqual(await filtered.page.evaluate(() => window.revealedEpisodes), []);
+    await filtered.page.goForward();
+    await filtered.page.locator('#selection').getByRole('heading', { name: 'Synthetic newer episode' }).waitFor();
+    assert.equal(filtered.page.url(), visibleLink);
+    assert.equal(await filtered.page.evaluate(() => window.timelineSelection()), 'newer');
+    assert.deepEqual(await filtered.page.evaluate(() => window.revealedEpisodes), ['newer']);
+    await filtered.page.close();
 
     let releaseModule;
     const delay = new Promise((resolve) => (releaseModule = resolve));
@@ -113,7 +286,8 @@ async function run() {
       async (_route, name) => {
         if (name === `${asset}timeline-adapter.js`) await phoneModule;
       },
-      { viewport: { width: 390, height: 844 }, hasTouch: true },
+      { width: 390, height: 844 },
+      true,
     );
     try {
       await phone.page.goto(`${url}#episode`, { waitUntil: 'domcontentloaded' });

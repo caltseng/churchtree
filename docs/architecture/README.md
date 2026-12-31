@@ -16,6 +16,9 @@ for the loopback preview and the checks that GitHub Actions adds to `npm run ci`
 Release and hosting policy is in [deployment](../deployment.md); the
 publication allowlist is in [public-site boundary](../public-site-boundary.md).
 
+See the [navigation, citations and charts plan](navigation-content-charts.md)
+for the remaining work and the conditions for starting it.
+
 ## Source map
 
 | Area | Source inputs and implementation |
@@ -250,7 +253,24 @@ country's actual research prefix and count. The shared validator expands this in
 IDs numbered from `01` and verifies complete selected/held coverage during builds
 and `npm run check`. The registry also publishes the two generated route files;
 no per-country validator, builder, template, test or public-file list edits are
-needed. Country events are chronology, not denomination lineage, and never enter
+needed.
+
+The build also fails until the entry has two assets:
+
+- **Picker outline:** set `outline` to the Natural Earth `ADM0_A3` code and import
+  its geometry, as in [Reproduce or add an outline](../country-outlines.md#reproduce-or-add-an-outline).
+  Without it the build stops with `Missing country outline`.
+- **Link preview:** set `shareImageAlt` (and optionally `shareTitle`, which
+  replaces `title` in shared links), then add a 1200 × 630 or larger JPEG at
+  `static/assets/link-previews/<id>.jpg`, as in the
+  [link preview notes](../../README.md#home-rabbit-trails). Running
+  `node app/scripts/prepare-link-previews.cjs` creates it and also redraws
+  `global-church.jpg`, which shows every outline.
+
+Then run `npm run build` and `npm run build:server` before
+`npm run test:countries`; see [Focused browser checks](../../README.md#focused-browser-checks).
+
+Country events are chronology, not denomination lineage, and never enter
 the Church History catalog. Research packets stay under `research/countries/`.
 
 ## Adding denomination records

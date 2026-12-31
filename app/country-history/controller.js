@@ -24,12 +24,14 @@
   const byId = new Map(nodes.map((n) => [n.id, n]));
   const originals = new Map([...$('record-list').children].map((el) => [el.id, el]));
   const { chapters } = data.reading;
+  const chapterFor = (id) => chapters.find((c) => c.events.includes(id));
   let chapter = chapters[0];
   const views = [...$('history-views').querySelectorAll('[data-history-view]')];
   const dialog = $('record-dialog'),
     graph = $('graph'),
     sidebar = $('selection'),
-    detailHosts = [$('reading-selection'), $('dialog-content'), sidebar];
+    textSelection = $('text-selection'),
+    detailHosts = [$('reading-selection'), $('dialog-content'), sidebar, textSelection];
   let filters;
   let control = null,
     orientation = 'vertical',
@@ -38,6 +40,7 @@
     range = null,
     trigger = null;
   let renderedQuery = '';
+  let mountedTimelineIds = new Set();
   function readQuery() {
     const query = new URLSearchParams(location.search);
     const lane = query.get('lane');
@@ -55,11 +58,7 @@
     const view = query.get('view');
     mode =
       view === 'text' || (!view && location.hash === '#record-list') ? 'text' : view === 'era' ? 'era' : 'timeline';
-    chapter =
-      chapters.find((c) => c.events.includes(location.hash.slice(1))) ||
-      chapters.find((c) => c.id === query.get('era')) ||
-      chapters[0];
-    selected = byId.has(location.hash.slice(1)) ? location.hash.slice(1) : null;
+    chapter = chapters.find((c) => c.id === query.get('era')) || chapters[0];
   }
   function updateQuery() {
     const url = new URL(location.href);
@@ -112,15 +111,43 @@
     mode = nextMode;
     range = null;
     history.replaceState(null, '');
-    return draw();
+    if (!draw()) return false;
+    const id = location.hash.slice(1);
+    if (mode === 'text' && byId.has(id)) showSelection(id, false);
+    // Timeline keeps its open detail (and any dismissed dialog) in place; only its filter notice changes.
+    if (mode === 'timeline' && byId.has(id)) {
+      for (const host of [sidebar, $('dialog-content')]) {
+        const article = host.querySelector(':scope > article');
+        if (article) filterNotice(article, id);
+      }
+      revealLinked();
+    }
+    return true;
   }
-  function showContent(content, heading, focus = true) {
+  function filterNotice(article, id) {
+    article.querySelector(':scope > [data-filter-notice]')?.remove();
+    if (!originals.get(id).hidden) return;
+    const note = document.createElement('p');
+    note.className = 'critical-note';
+    note.dataset.filterNotice = '';
+    note.textContent = 'Linked episode outside the current filters. Your filters have been preserved.';
+    article.prepend(note);
+  }
+  function revealLinked() {
+    const id = location.hash.slice(1);
+    if (!control || !mountedTimelineIds.has(id) || control.selection()?.id === id) return false;
+    control.reveal(id);
+    return true;
+  }
+  function showContent(content, focus) {
     const target =
       mode === 'era'
         ? $('reading-selection')
-        : matchMedia('(max-width:1099px)').matches
-          ? $('dialog-content')
-          : sidebar;
+        : mode === 'text'
+          ? textSelection
+          : matchMedia('(max-width:1099px)').matches
+            ? $('dialog-content')
+            : sidebar;
     // Selected clones share prefixed source IDs, so inactive copies must not linger in hidden panels.
     for (const other of detailHosts) if (other !== target) other.replaceChildren();
     target.replaceChildren(content);
@@ -130,54 +157,58 @@
       if (!dialog.open) dialog.showModal();
       $('back-to-timeline').focus();
     } else {
-      const title = target.querySelector('h3') || heading;
+      const title = target.querySelector('h3');
       if (title && focus) {
         title.tabIndex = -1;
-        title.focus({ preventScroll: mode !== 'era' });
+        title.focus({ preventScroll: mode === 'timeline' });
       }
     }
   }
   function select(id, push = true, origin = document.activeElement, focus = true) {
-    const node = byId.get(id);
-    if (!node) {
+    if (!byId.has(id)) {
       $('load-status').textContent = 'Unknown record link. Use Search or Text view to choose a historical episode.';
       return;
     }
     trigger = origin;
-    selected = id;
-    if (mode === 'era' && !chapter.events.includes(id)) {
-      chapter = chapters.find((c) => c.events.includes(id));
-      draw();
-    }
     if (push && location.hash !== '#' + id) {
       const url = new URL(location.href);
       url.hash = id;
       pushQuery(url);
     }
-    const article = originals.get(id).cloneNode(true);
+    const nextChapter = chapterFor(id);
+    if (nextChapter && nextChapter !== chapter) {
+      if (mode === 'era') {
+        if (!draw()) return;
+        revealChapter();
+      } else {
+        chapter = nextChapter;
+        updateQuery();
+      }
+    }
+    showSelection(id, focus);
+  }
+  function showSelection(id, focus) {
+    const node = byId.get(id);
+    selected = id;
+    const original = originals.get(id);
+    if (mode === 'text' && !original.hidden) {
+      textSelection.hidden = true;
+      textSelection.replaceChildren();
+      if (focus) {
+        original.scrollIntoView({ block: 'start' });
+        original.focus({ preventScroll: true });
+      }
+      return;
+    }
+    const article = original.cloneNode(true);
     article.removeAttribute('id');
     for (const entry of article.querySelectorAll('.sources [id]')) entry.id = 'selected-' + entry.id;
     for (const marker of article.querySelectorAll('.citation-marker'))
       marker.setAttribute('href', '#selected-' + marker.hash.slice(1));
     article.hidden = false;
     article.querySelector('h3 a').replaceWith(document.createTextNode(node.title));
-    if (mode === 'text') {
-      const original = originals.get(id);
-      // A linked record outside current filters remains reachable without silently resetting them.
-      if (original.hidden) showContent(article);
-      else {
-        original.scrollIntoView({ block: 'start' });
-        original.focus({ preventScroll: true });
-      }
-    } else {
-      if (mode === 'era' && !$('period-error').textContent && !filtered().some((n) => n.id === id)) {
-        const note = document.createElement('p');
-        note.className = 'critical-note';
-        note.textContent = 'Linked episode outside the current filters. Your filters have been preserved.';
-        article.prepend(note);
-      }
-      showContent(article, null, focus);
-    }
+    filterNotice(article, id);
+    showContent(article, focus);
     if (mode === 'era')
       $('episodes')
         .querySelectorAll('button')
@@ -208,11 +239,10 @@
     if (mode !== 'timeline') return;
     const graphHadFocus = document.activeElement === graph;
     if (!draw() || !control) return;
-    const id = location.hash.slice(1);
-    if (byId.has(id)) {
-      control.reveal(id);
+    if (revealLinked()) {
       // Reveal the linked range even if its phone sheet was dismissed while the renderer loaded.
-      if (selected === id && !dialog.open && $('dialog-content').hasChildNodes()) control.clearSelection();
+      if (location.hash === `#${selected}` && !dialog.open && $('dialog-content').hasChildNodes())
+        control.clearSelection();
       window.scrollTo(0, 0);
     }
     if (graphHadFocus) graph.querySelector('.gt-viewport')?.focus({ preventScroll: true });
@@ -228,9 +258,12 @@
     }
     control?.destroy();
     control = null;
+    mountedTimelineIds.clear();
     graph.classList.remove('graphiti-host');
     graph.replaceChildren();
     const ids = new Set(visible.map((n) => n.id));
+    const linkedChapter = chapterFor(location.hash.slice(1));
+    if (linkedChapter) chapter = linkedChapter;
     for (const [id, article] of originals) article.hidden = !ids.has(id);
     document.body.dataset.view = mode;
     $('timeline-panel').hidden = mode !== 'timeline';
@@ -242,6 +275,8 @@
       $('dialog-content').replaceChildren();
     }
     if (mode !== 'era') $('reading-selection').replaceChildren();
+    textSelection.hidden = true;
+    textSelection.replaceChildren();
     for (const button of views) button.setAttribute('aria-pressed', button.dataset.historyView === mode);
     if (mode === 'era') drawReading(visible);
     $('record-list').hidden = mode !== 'text';
@@ -269,6 +304,7 @@
             placementOf: ({ date }) => renderer.placementOf(date),
             label: (n) => n.title,
           });
+          mountedTimelineIds = ids;
           graph.querySelector('.gt-viewport')?.setAttribute('aria-keyshortcuts', 'Shift+F2');
         } catch (error) {
           graph.classList.remove('graphiti-host');
@@ -316,11 +352,11 @@
     $('size-evidence')
       ?.querySelectorAll('[data-size-chapter]')
       .forEach((section) => (section.hidden = section.dataset.sizeChapter !== chapter.id));
-    const id =
-      selected && chapter.events.includes(selected) && (ids.has(selected) || location.hash === `#${selected}`)
-        ? selected
-        : events.find((n) => n.id === chapter.feature)?.id || events[0]?.id;
-    if (id) select(id, false, null, false);
+    const linkedId = location.hash.slice(1);
+    const id = chapter.events.includes(linkedId)
+      ? linkedId
+      : events.find((n) => n.id === chapter.feature)?.id || events[0]?.id;
+    if (id) showSelection(id, false);
     else {
       selected = null;
       $('reading-selection').replaceChildren();
@@ -351,11 +387,16 @@
       const url = new URL(location.href);
       url.searchParams.set('view', mode);
       pushQuery(url);
-      draw();
-      if (selected && location.hash) select(selected, false);
-      else if (mode === 'era') {
-        $('chapter-title').focus();
+      if (!draw()) return;
+      const id = location.hash.slice(1);
+      if (mode === 'era') {
+        const heading = byId.has(id) && $('reading-selection').querySelector('h3');
+        if (heading) heading.tabIndex = -1;
+        (heading || $('chapter-title')).focus();
         revealChapter();
+      } else if (byId.has(id)) {
+        select(id, false);
+        if (mode === 'timeline') revealLinked();
       } else if (mode === 'text') $('record-list').focus();
       else (graph.querySelector('.gt-viewport') || graph).focus({ preventScroll: true });
     };
@@ -464,7 +505,9 @@
     const link = event.target.closest('a[href^="#"]');
     if (link?.matches('.citation-marker')) {
       const id = link.hash.slice(1),
-        scope = link.closest('#selection, #reading-selection, #dialog-content, #record-list > article'),
+        scope = link.closest(
+          '#selection, #reading-selection, #dialog-content, #text-selection, #record-list > article',
+        ),
         target = scope?.querySelector('#' + CSS.escape(id)) || document.getElementById(id);
       if (!target) return;
       event.preventDefault();
@@ -508,11 +551,16 @@
       return;
     }
     const id = location.hash.slice(1);
-    if (id) select(id, false);
-    else {
+    if (mode === 'timeline' && control?.selection() && !mountedTimelineIds.has(id)) control.clearSelection();
+    if (id) {
+      select(id, false);
+      if (mode === 'timeline') revealLinked();
+    } else {
       selected = null;
       if (dialog.open) dialog.close();
       sidebar.hidden = true;
+      textSelection.hidden = true;
+      textSelection.replaceChildren();
       if (mode === 'era') drawReading(filtered());
     }
     // History traversal can restore focus after popstate; focus the rendered Era context afterward.
