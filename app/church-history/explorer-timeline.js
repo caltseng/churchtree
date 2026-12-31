@@ -74,7 +74,9 @@
     const share = $('timeline-share');
     const shareDialog = $('timeline-share-dialog');
     const shareURL = $('timeline-share-url');
+    const focusedLane = () => (getView().tracing ? null : new URL(location.href).searchParams.get('lane'));
     function syncLaneURL(lane) {
+      if (getView().tracing) return;
       const url = new URL(location.href);
       if (url.searchParams.get('lane') === (lane ?? null)) return;
       if (lane === undefined) url.searchParams.delete('lane');
@@ -120,7 +122,7 @@
     eraSources.setAttribute('aria-haspopup', 'dialog');
     eraSources.setAttribute('aria-controls', evidenceDialog.id);
     eraSources.onclick = () => {
-      const lane = new URL(location.href).searchParams.get('lane');
+      const lane = focusedLane();
       const visibleEras = plottedEras.filter((era) => !lane || era.lane === lane);
       const html = visibleEras
         .map((era, index) => {
@@ -293,25 +295,26 @@
       return url.href;
     }
     function syncTimelineMode() {
-      const { layout, scope, compact } = getView();
-      const relationships = !mount3D && timelineControl?.presentation?.() === 'relationships';
-      const failed = Boolean(spatialError);
-      const hideZoom = !timelineControl || Boolean(mount3D) || relationships || failed;
+      const { layout, scope, compact, tracing } = getView();
+      const spatial = !tracing && Boolean(mount3D);
+      const relationships = !spatial && timelineControl?.presentation?.() === 'relationships';
+      const failed = !tracing && Boolean(spatialError);
+      const hideZoom = !timelineControl || spatial || relationships || failed;
       if (hideZoom && graphTools.contains(document.activeElement)) graph.focus({ preventScroll: true });
       share.hidden = hideZoom;
       placeTimeNavigation();
       zoomControls.hidden = hideZoom;
-      if (!mount3D && !failed) placeCalendarTools();
+      if (!spatial && !failed) placeCalendarTools();
       const key = graph.querySelector('.gt-lists-key');
       if (key && !hideZoom && calendarOptions() && plottedEras.length) {
         if (!key.contains(eraSources)) key.append(eraSources);
       } else eraSources.remove();
       const spatialStatus = $('timeline-spatial-status');
       graph.hidden = failed;
-      $('orientation').hidden = Boolean(mount3D) || relationships || failed;
-      rendererSelect.disabled = !renderer;
-      rendererSelect.value = loading3D || mount3D || spatialError ? spatialMode : flatMode;
-      spatialStatus.hidden = !spatialNote;
+      $('orientation').hidden = spatial || relationships || failed;
+      rendererSelect.disabled = !renderer || tracing;
+      rendererSelect.value = !tracing && (loading3D || mount3D || spatialError) ? spatialMode : flatMode;
+      spatialStatus.hidden = tracing || !spatialNote;
       const note = $('timeline-spatial-note');
       if (note.textContent !== (spatialNote || '')) note.textContent = spatialNote || '';
       rollback2D.href = rendererURL(flatMode);
@@ -322,7 +325,7 @@
       $('level').hidden = relationships;
       const title =
         scope +
-        (mount3D
+        (spatial
           ? ' · 3D timeline'
           : relationships
             ? ' · relationships'
@@ -333,7 +336,7 @@
       $('scope-title').setAttribute('aria-label', title);
       $('scope-title').title = title;
       if ($('graph').classList.contains('graphiti-host'))
-        $('scope-note').textContent = mount3D
+        $('scope-note').textContent = spatial
           ? 'Drag to orbit. Pinch or scroll to zoom.'
           : relationships
             ? 'Choose a church or movement to see its recorded relationships.'
@@ -376,7 +379,7 @@
         loading3D = false;
         spatialNote = 'Graphiti 3D.';
         restoreGraphTools();
-        timelineControl?.setSpatial?.(mount);
+        if (!getView().tracing) timelineControl?.setSpatial?.(mount);
         syncTimelineMode();
       } catch (error) {
         if (request === rendererRequest) spatialUnavailable(error);
@@ -401,7 +404,7 @@
       });
     };
     function renderTimeline() {
-      const { layout, period, unfiltered } = getView();
+      const { layout, period, unfiltered, tracing } = getView();
       if (!renderer) {
         syncTimelineMode();
         return;
@@ -509,10 +512,11 @@
               })),
           },
           motion: timelineMotion,
-          initialPresentation: presentation,
-          initialFocusedLane: new URL(location.href).searchParams.get('lane'),
+          initialPresentation: tracing ? undefined : presentation,
+          initialFocusedLane: focusedLane(),
           onLaneFocusChange: syncLaneURL,
           onPresentationChange(next) {
+            if (tracing) return;
             presentation = next;
             const url = new URL(location.href);
             if (next === 'relationships') url.searchParams.set('presentation', next);
@@ -523,7 +527,7 @@
           onSpatialFallback: spatialUnavailable,
         });
         timelineStatus.hidden = true;
-        timelineControl.setSpatial(mount3D);
+        if (!tracing) timelineControl.setSpatial(mount3D);
       } catch (error) {
         timelineControl?.destroy();
         graph.classList.remove('graphiti-host');
