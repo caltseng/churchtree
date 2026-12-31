@@ -63,6 +63,16 @@ only if an actual duplication remains; do not share route fields or panel state.
    shapes; remove only the stale re-selection path proven redundant. Revert
    any residual controller change and its regression check together if the
    existing links or dismissal regress.
+
+   **Outcome after #480 and #481.** Chapter, episode, evidence, filters and
+   malformed-bound feedback matched a fresh context for direct, conflicting-era,
+   filtered, unknown and invalid-bound links and Era Back/Forward, at 1440×900
+   and 390×844 offline. One residual remained: the unknown-record notice was
+   cleared by every redraw and set only by a failed selection, so Back to a
+   known episode kept it and Text → Era dropped it while the URL still named the
+   unknown record. [#490](https://github.com/caltseng/churchtree/pull/490)
+   derives it from the current hash and extends the chart-loading check. No
+   CT1a work remains; Timeline orientation and chart viewport were not changed.
 2. **CT1b — Church History explorer and timeline owners.** Reassess
    [#482](https://github.com/caltseng/churchtree/pull/482) (audit `995a028f`)
    independently of CT1a. Its return-state fix is already in review; exact
