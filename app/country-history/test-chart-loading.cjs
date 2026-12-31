@@ -210,7 +210,15 @@ async function run() {
     await filtered.page.locator('#selection article').waitFor();
     assert.equal(await filtered.page.locator('#selection h3').innerText(), 'Synthetic later episode');
     assert.deepEqual(await filtered.page.evaluate(() => window.revealedEpisodes), ['later']);
-    console.log('Warm Timeline: switching back from Text revealed the linked episode');
+    const timelineLink = filtered.page.url();
+    await filtered.page.goBack();
+    await filtered.page.locator('body[data-view="text"]').waitFor();
+    await filtered.page.goForward();
+    await filtered.page.locator('#selection article').waitFor();
+    assert.equal(filtered.page.url(), timelineLink);
+    assert.equal(await filtered.page.locator('#selection h3').innerText(), 'Synthetic later episode');
+    assert.deepEqual(await filtered.page.evaluate(() => window.revealedEpisodes), ['later', 'later']);
+    console.log('Warm Timeline: both the view switch and forward navigation revealed the linked episode');
     await filtered.page.close();
 
     let releaseModule;

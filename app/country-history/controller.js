@@ -133,7 +133,7 @@
   }
   function revealLinked() {
     const id = location.hash.slice(1);
-    if (!control || !mountedTimelineIds.has(id)) return false;
+    if (!control || !mountedTimelineIds.has(id) || control.selection()?.id === id) return false;
     control.reveal(id);
     return true;
   }
@@ -538,8 +538,10 @@
       return;
     }
     const id = location.hash.slice(1);
-    if (id) select(id, false);
-    else {
+    if (id) {
+      select(id, false);
+      if (mode === 'timeline') revealLinked();
+    } else {
       selected = null;
       if (dialog.open) dialog.close();
       sidebar.hidden = true;
