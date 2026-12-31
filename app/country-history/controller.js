@@ -137,6 +137,8 @@
     const id = location.hash.slice(1);
     if (!control || !mountedTimelineIds.has(id) || control.selection()?.id === id) return false;
     control.reveal(id);
+    // Reveal the linked range without reselecting a record whose phone sheet was dismissed.
+    if (selected === id && !dialog.open && $('dialog-content').hasChildNodes()) control.clearSelection();
     return true;
   }
   function showContent(content, focus) {
@@ -239,12 +241,7 @@
     if (mode !== 'timeline') return;
     const graphHadFocus = document.activeElement === graph;
     if (!draw() || !control) return;
-    if (revealLinked()) {
-      // Reveal the linked range even if its phone sheet was dismissed while the renderer loaded.
-      if (location.hash === `#${selected}` && !dialog.open && $('dialog-content').hasChildNodes())
-        control.clearSelection();
-      window.scrollTo(0, 0);
-    }
+    if (revealLinked()) window.scrollTo(0, 0);
     if (graphHadFocus) graph.querySelector('.gt-viewport')?.focus({ preventScroll: true });
   }
   function draw() {

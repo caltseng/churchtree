@@ -308,6 +308,24 @@ async function run() {
       await heading.waitFor({ timeout: 5000 });
       assert.equal(await range.innerText(), before);
       assert.equal(new URL(phone.page.url()).hash, '#episode');
+
+      await sheet.evaluate((dialog) => {
+        delete dialog.dataset.dismissed;
+        dialog.addEventListener('close', () => (dialog.dataset.dismissed = 'true'), { once: true });
+      });
+      await phone.page.locator('#back-to-timeline').tap();
+      await phone.page.locator('#record-dialog[data-dismissed="true"]').waitFor({ state: 'attached' });
+      await phone.page.getByRole('button', { name: 'Key and lists', exact: true }).tap();
+      await phone.page.locator('#filters-toggle').tap();
+      await phone.page.locator('#year-to').fill('1900');
+      await phone.page.locator('#filters-panel').getByRole('button', { name: 'Apply' }).tap();
+      assert.equal(new URL(phone.page.url()).searchParams.get('to'), '1900');
+      await openCatalogue(phone.page);
+      const filteredRange = await range.innerText();
+      await entry.tap();
+      await heading.waitFor({ timeout: 5000 });
+      assert.equal(await range.innerText(), filteredRange);
+      assert.equal(new URL(phone.page.url()).hash, '#episode');
       await phone.page.close();
     } finally {
       releasePhoneModule();
