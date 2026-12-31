@@ -114,7 +114,7 @@
     if (!draw()) return false;
     const id = location.hash.slice(1);
     if (mode === 'text' && byId.has(id)) showSelection(id, false);
-    // Timeline keeps its open detail (and any dismissed dialog) in place; only its filter notice changes.
+    // Timeline keeps its open detail in place; only its filter notice changes.
     if (mode === 'timeline' && byId.has(id)) {
       for (const host of [sidebar, $('dialog-content')]) {
         const article = host.querySelector(':scope > article');
@@ -137,8 +137,6 @@
     const id = location.hash.slice(1);
     if (!control || !mountedTimelineIds.has(id) || control.selection()?.id === id) return false;
     control.reveal(id);
-    // Reveal the linked range without reselecting a record whose phone sheet was dismissed.
-    if (selected === id && !dialog.open && $('dialog-content').hasChildNodes()) control.clearSelection();
     return true;
   }
   function showContent(content, focus) {
@@ -483,7 +481,9 @@
     const action = !trigger?.isConnected && trigger?.dataset?.gtAction;
     const replacement =
       action && [...graph.querySelectorAll('[data-gt-action]')].find((el) => el.dataset.gtAction === action);
-    (trigger?.isConnected ? trigger : replacement || fallback || graph).focus({ preventScroll: true });
+    const origin =
+      trigger?.isConnected && trigger !== document.body && !dialog.contains(trigger) && trigger.checkVisibility();
+    (origin ? trigger : replacement || fallback || graph).focus({ preventScroll: true });
   }
   // Graphiti uses unmodified F2 to focus the selected cluster's members.
   const isEvidenceShortcut = (event) =>
@@ -527,7 +527,24 @@
     event.preventDefault();
     select(link.hash.slice(1), true, link);
   });
-  $('back-to-timeline').onclick = () => dialog.close();
+  function dismissTimelineDetail() {
+    const url = new URL(location.href);
+    if (selected && url.hash === '#' + selected) {
+      url.hash = '';
+      history.replaceState(history.state, '', url);
+    }
+    selected = null;
+    dialog.close();
+    $('dialog-content').replaceChildren();
+    // Graphiti only reports changed selections; clear this one so the same entry reopens.
+    control?.clearSelection();
+    focusChart();
+  }
+  $('back-to-timeline').onclick = dismissTimelineDetail;
+  dialog.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    dismissTimelineDetail();
+  });
   dialog.addEventListener('close', () => {
     if (mode === 'era') {
       const button = [...$('episodes').querySelectorAll('button')].find((b) => b.dataset.event === selected);
@@ -540,9 +557,6 @@
         trigger.focus();
       return;
     }
-    // Graphiti only reports changed selections; clear the dismissed one so the same entry reopens.
-    control?.clearSelection();
-    focusChart();
   });
   function restore() {
     if (location.search !== renderedQuery) {
