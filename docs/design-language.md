@@ -181,6 +181,9 @@ the presentation switch. The Trace ancestry clear chip sits in the same toolbar;
 Country histories default to the calendar timeline and use **Era navigator /
 Timeline / Text** and the orientation toggle in the shared L2 row. Scope, evidence limits and usage notes
 are in **Info**; keep each record's own caveats and citations with that record.
+An episode link keeps the same record selected across views and opens its
+chapter in Era navigator. If filters exclude the linked episode, keep the
+filters and show its evidence separately rather than adding it to the results.
 The country plot uses Graphiti's native range, pan, zoom and **Key and lists**
 in its header. Give Graphiti a viewport-sized flex frame rather than setting a
 plot height: a fixed `--gt-height` opts out of its spare-track layout.
