@@ -538,6 +538,7 @@
       return;
     }
     const id = location.hash.slice(1);
+    if (mode === 'timeline' && control?.selection() && !mountedTimelineIds.has(id)) control.clearSelection();
     if (id) {
       select(id, false);
       if (mode === 'timeline') revealLinked();

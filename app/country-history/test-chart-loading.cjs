@@ -4,6 +4,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const buildGraphiti = require('../scripts/build-graphiti.cjs');
+const { openCatalogue, timelineNode } = require('../scripts/browser-state.cjs');
 const { graphitiDirectory } = buildGraphiti;
 
 const app = path.resolve(__dirname, '..');
@@ -33,11 +34,18 @@ const data = {
       lane_id: 'fixture',
       aliases: [],
     },
+    {
+      id: 'newer',
+      title: 'Synthetic newer episode',
+      date: { kind: 'point', start: '2000', end: '2000', basis: 'Synthetic date' },
+      lane_id: 'fixture',
+      aliases: [],
+    },
   ],
   reading: {
     chapters: [
       { id: 'example', title: 'Synthetic era', feature: 'episode', events: ['episode'] },
-      { id: 'modern', title: 'Synthetic later era', feature: 'later', events: ['later'] },
+      { id: 'modern', title: 'Synthetic later era', feature: 'later', events: ['later', 'newer'] },
     ],
   },
 };
@@ -168,6 +176,7 @@ async function run() {
           export const placementOf = actual.placementOf;
           export function renderGraphiti(options) {
             const control = actual.renderGraphiti(options);
+            window.timelineSelection = () => control.selection()?.id ?? null;
             return { ...control, reveal(id) {
               window.revealedEpisodes.push(id);
               control.reveal(id);
@@ -219,6 +228,27 @@ async function run() {
     assert.equal(await filtered.page.locator('#selection h3').innerText(), 'Synthetic later episode');
     assert.deepEqual(await filtered.page.evaluate(() => window.revealedEpisodes), ['later', 'later']);
     console.log('Warm Timeline: both the view switch and forward navigation revealed the linked episode');
+
+    await filtered.page.goto(`${url}?view=timeline&from=1950#later`);
+    await filtered.page.locator('#graph .gt-viewport').waitFor();
+    await notice.waitFor();
+    const filteredLink = filtered.page.url();
+    await openCatalogue(filtered.page);
+    await timelineNode(filtered.page, 'newer').press('Enter');
+    const visibleLink = filtered.page.url();
+    assert.equal(visibleLink, filteredLink.replace(/#later$/, '#newer'));
+    assert.equal(await filtered.page.evaluate(() => window.timelineSelection()), 'newer');
+    await filtered.page.goBack();
+    await notice.waitFor();
+    assert.equal(filtered.page.url(), filteredLink);
+    assert.equal(await filtered.page.locator('#selection h3').innerText(), 'Synthetic later episode');
+    assert.equal(await filtered.page.evaluate(() => window.timelineSelection()), null);
+    assert.deepEqual(await filtered.page.evaluate(() => window.revealedEpisodes), []);
+    await filtered.page.goForward();
+    await filtered.page.locator('#selection').getByRole('heading', { name: 'Synthetic newer episode' }).waitFor();
+    assert.equal(filtered.page.url(), visibleLink);
+    assert.equal(await filtered.page.evaluate(() => window.timelineSelection()), 'newer');
+    assert.deepEqual(await filtered.page.evaluate(() => window.revealedEpisodes), ['newer']);
     await filtered.page.close();
 
     let releaseModule;
