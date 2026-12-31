@@ -166,9 +166,17 @@
       }
     }
   }
+  // The unknown-link notice follows the current hash, so live navigation matches a fresh load of the same URL.
+  function linkNotice() {
+    const id = location.hash.slice(1);
+    $('load-status').textContent =
+      id && id !== 'record-list' && !byId.has(id)
+        ? 'Unknown record link. Use Search or Text view to choose a historical episode.'
+        : '';
+  }
   function select(id, push = true, origin = document.activeElement, focus = true) {
     if (!byId.has(id)) {
-      $('load-status').textContent = 'Unknown record link. Use Search or Text view to choose a historical episode.';
+      linkNotice();
       return;
     }
     trigger = origin;
@@ -177,6 +185,7 @@
       url.hash = id;
       pushQuery(url);
     }
+    linkNotice();
     const nextChapter = chapterFor(id);
     if (nextChapter && nextChapter !== chapter) {
       if (mode === 'era') {
@@ -280,7 +289,7 @@
     $('text-empty').hidden = mode !== 'text' || visible.length > 0;
     $('orientation').hidden = mode !== 'timeline';
     $('orientation').setAttribute('aria-pressed', orientation === 'horizontal');
-    $('load-status').textContent = '';
+    linkNotice();
     if (mode === 'timeline') {
       if (!renderer) {
         graph.textContent = 'Loading timeline…';

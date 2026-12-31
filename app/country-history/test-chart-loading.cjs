@@ -143,6 +143,30 @@ async function run() {
       assert.equal(later.hash, '#later');
       assert.equal(await live.locator('#chapter-title').innerText(), 'Synthetic later era');
 
+      // The unknown-link notice must follow the URL, as a fresh load of the same URL does.
+      const unknown = 'Unknown record link. Use Search or Text view to choose a historical episode.';
+      const status = (page) => page.locator('#load-status').innerText();
+      await live.evaluate(() => (location.hash = 'nope'));
+      await live.locator('#load-status').filter({ hasText: unknown }).waitFor();
+      await live.goBack();
+      await live.waitForURL(/#later$/);
+      if (process.env.COUNTRY_SELECTION_SCREENSHOTS)
+        await live.screenshot({
+          path: path.join(process.env.COUNTRY_SELECTION_SCREENSHOTS, `unknown-back-${viewport.width}.png`),
+        });
+      assert.equal(await status(live), '');
+      assert.deepEqual(await selection(live, '#reading-selection article'), later);
+      await view(live, 'text').click();
+      await live.evaluate(() => (location.hash = 'nope'));
+      await view(live, 'era').click();
+      await fresh.goto(live.url());
+      await fresh.locator('#load-status').filter({ hasText: unknown }).waitFor();
+      if (process.env.COUNTRY_SELECTION_SCREENSHOTS)
+        await live.screenshot({
+          path: path.join(process.env.COUNTRY_SELECTION_SCREENSHOTS, `unknown-era-${viewport.width}.png`),
+        });
+      assert.equal(await status(live), unknown);
+
       await live.goto(`${url}?view=text&era=modern&from=1800#episode`);
       const text = await selection(live, '#text-selection article');
       assert.equal(text.title, 'Synthetic episode');
