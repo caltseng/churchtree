@@ -211,6 +211,8 @@
     const id = location.hash.slice(1);
     if (byId.has(id)) {
       control.reveal(id);
+      // Reveal the linked range even if its phone sheet was dismissed while the renderer loaded.
+      if (selected === id && !dialog.open && $('dialog-content').hasChildNodes()) control.clearSelection();
       window.scrollTo(0, 0);
     }
     if (graphHadFocus) graph.querySelector('.gt-viewport')?.focus({ preventScroll: true });

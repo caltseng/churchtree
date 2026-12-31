@@ -4,6 +4,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const buildGraphiti = require('../scripts/build-graphiti.cjs');
+const { openCatalogue, timelineNode } = require('../scripts/browser-state.cjs');
 const { graphitiDirectory } = buildGraphiti;
 
 const app = path.resolve(__dirname, '..');
@@ -48,8 +49,8 @@ async function run() {
     const channel = process.env.PLAYWRIGHT_CHANNEL || 'msedge';
     browser = await chromium.launch(channel === 'chromium' ? {} : { channel });
 
-    async function fixture(intercept) {
-      const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    async function fixture(intercept, options) {
+      const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, ...options });
       const requests = [];
       await page.route('**/*', async (route) => {
         const request = new URL(route.request().url());
@@ -105,6 +106,38 @@ async function run() {
     assert.equal(requests.filter((name) => name === 'timeline-browser.css').length, 1);
     console.log('Delayed module: CSS started in parallel, fast switching shared one load, and Timeline painted');
     await page.close();
+
+    let releasePhoneModule;
+    const phoneModule = new Promise((resolve) => (releasePhoneModule = resolve));
+    const phone = await fixture(
+      async (_route, name) => {
+        if (name === `${asset}timeline-adapter.js`) await phoneModule;
+      },
+      { viewport: { width: 390, height: 844 }, hasTouch: true },
+    );
+    try {
+      await phone.page.goto(`${url}#episode`, { waitUntil: 'domcontentloaded' });
+      const sheet = phone.page.locator('#record-dialog');
+      const heading = sheet.getByRole('heading', { name: 'Synthetic episode' });
+      await heading.waitFor();
+      await sheet.evaluate((dialog) => {
+        dialog.addEventListener('close', () => (dialog.dataset.dismissed = 'true'), { once: true });
+      });
+      await phone.page.locator('#back-to-timeline').tap();
+      await phone.page.locator('#record-dialog[data-dismissed="true"]').waitFor({ state: 'attached' });
+      releasePhoneModule();
+      await openCatalogue(phone.page);
+      const entry = timelineNode(phone.page, 'episode');
+      const range = phone.page.locator('#graph .gt-range');
+      const before = await range.innerText();
+      await entry.tap();
+      await heading.waitFor({ timeout: 5000 });
+      assert.equal(await range.innerText(), before);
+      assert.equal(new URL(phone.page.url()).hash, '#episode');
+      await phone.page.close();
+    } finally {
+      releasePhoneModule();
+    }
 
     let fail = true;
     const retry = await fixture(async (route, name) => {
