@@ -577,7 +577,15 @@
       if (mode === 'timeline') revealLinked();
     } else {
       selected = null;
-      if (dialog.open) dialog.close();
+      if (dialog.open) {
+        dialog.close();
+        // A query-changing traversal can redraw the chart and detach the dialog's opener.
+        requestAnimationFrame(() => {
+          const active = document.activeElement;
+          if (mode === 'timeline' && !dialog.open && (active === document.body || dialog.contains(active)))
+            (graph.querySelector('.gt-viewport') || graph).focus({ preventScroll: true });
+        });
+      }
       sidebar.hidden = true;
       textSelection.hidden = true;
       textSelection.replaceChildren();
