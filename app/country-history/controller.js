@@ -196,6 +196,15 @@
     }
     showSelection(id, focus);
   }
+  // Keep the toolbar in view with a linked Text record when both fit; otherwise start at the record.
+  function revealRecord(article) {
+    const box = article.getBoundingClientRect(),
+      margin = parseFloat(getComputedStyle(article).scrollMarginTop) || 0,
+      keep = Math.min(document.querySelector('.page-toolbar').getBoundingClientRect().top, box.top - margin) + scrollY,
+      bottom = box.bottom + scrollY + margin;
+    if (bottom - keep <= innerHeight) window.scrollTo(0, Math.max(0, bottom - innerHeight));
+    else article.scrollIntoView({ block: 'start' });
+  }
   function showSelection(id, focus) {
     const node = byId.get(id);
     selected = id;
@@ -204,7 +213,7 @@
       textSelection.hidden = true;
       textSelection.replaceChildren();
       if (focus) {
-        original.scrollIntoView({ block: 'start' });
+        revealRecord(original);
         original.focus({ preventScroll: true });
       }
       return;
@@ -617,6 +626,17 @@
   }
   if (location.hash) {
     restore();
+    // The browser re-applies its own fragment scroll while the page loads; keep the toolbar in view afterward.
+    if (mode === 'text' && document.readyState !== 'complete')
+      addEventListener(
+        'load',
+        () => {
+          const article = originals.get(location.hash.slice(1));
+          if (mode === 'text' && article && !article.hidden && document.activeElement === article)
+            revealRecord(article);
+        },
+        { once: true },
+      );
   }
   if (mode === 'era') revealChapter();
 })();
