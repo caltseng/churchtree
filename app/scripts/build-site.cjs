@@ -178,7 +178,7 @@ const countryFiles = config.countryHistories.flatMap((country) =>
 );
 for (const entry of [...(config.publicFiles || []), ...countryFiles]) {
   const sourceName = typeof entry === 'string' ? entry : entry.source;
-  const destinationName = typeof entry === 'string' ? entry.replace(/^westminster\//, 'wcf/') : entry.destination;
+  const destinationName = typeof entry === 'string' ? entry : entry.destination;
   const source = path.resolve(repo, sourceName),
     destination = path.resolve(output, destinationName);
   if (

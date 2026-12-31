@@ -2,9 +2,8 @@
 const assert = require('node:assert/strict'),
   fs = require('fs'),
   path = require('path');
-module.exports = async function testStudy({ browser, baseURL, root, repoRoot }) {
-  const readerPath = fs.existsSync(path.join(root, 'wcf/index.html')) ? 'wcf' : 'westminster';
-  const readerURL = baseURL + '/' + readerPath + '/';
+module.exports = async function testStudy({ browser, baseURL, repoRoot }) {
+  const readerURL = baseURL + '/wcf/';
   const chapterURL = (number, fragment = '') =>
     readerURL + (number === 1 ? '' : `${number}.html`) + (fragment ? `#${fragment}` : '');
   const history = path.resolve(__dirname, '../../history/westminster');
