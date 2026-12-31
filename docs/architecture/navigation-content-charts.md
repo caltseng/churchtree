@@ -75,20 +75,25 @@ only if an actual duplication remains; do not share route fields or panel state.
    It checks the filters, chart domain and orientation, and focus on the linked
    detail or its view when the detail closes. Era keeps its chapter fallback.
 
-2. **CT1b — Church History explorer and timeline owners.** Reassess
-   [#482](https://github.com/caltseng/churchtree/pull/482) (audit `995a028f`)
-   independently of CT1a. Its return-state fix is already in review; exact
-   restoration of a range padded before the earliest record remains blocked
-   on a supported Graphiti capability. No change retains the known Clear
-   mismatch; prefer the PR's local restore, and defer the padded-range slice
-   unless the pinned runtime can prove exact restoration. Use
+2. **CT1b — Church History explorer and timeline owners.** The local
+   return-state fix landed in [#482](https://github.com/caltseng/churchtree/pull/482)
+   independently of CT1a. Clear restores the prior presentation, branch
+   filter, isolated lane and ordinary date range, but a range padded before
+   the earliest record can still be clamped on return.
+
+   [Graphiti #250](https://github.com/caltseng/graphiti/pull/250) merged the
+   exact-range mount option (`initialViewDomain: "exact"` with the saved
+   `initialView`). Church History still uses the vendored Graphiti revision
+   `5b2d45e8`, which predates that API. Downstream adoption and verification
+   of padded-range restoration are still pending. After adopting a supported
+   revision, use
    [the ancestry browser check](../../app/church-history/test-graphiti-ancestry.cjs)
    for direct links, repeated Trace/Clear, Back/Forward, cross-lane lineage
    and fresh contexts; compare original and restored presentation, filter,
-   lane and both range endpoints on desktop and phone. Keep existing links
-   readable; retire only superseded return-state writes in the same change.
-   Revert the local restore change if prior URLs regress; do not repin as a
-   workaround.
+   lane and both range endpoints on desktop and phone, including a range
+   padded before the earliest record. Keep existing links readable; retire
+   only superseded return-state writes in the same change. Roll back the
+   downstream change if prior URLs regress; do not repin as a workaround.
 
 ### Prevention check
 
