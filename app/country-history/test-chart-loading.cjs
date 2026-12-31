@@ -205,11 +205,14 @@ async function run() {
     await filtered.page.locator('#reset').click();
     await notice.waitFor({ state: 'detached' });
     assert.equal(await filtered.page.locator('#selection h3').innerText(), 'Synthetic episode');
+    assert.equal(await filtered.page.evaluate(() => window.timelineSelection()), 'episode');
+    assert.deepEqual(await filtered.page.evaluate(() => window.revealedEpisodes), ['episode']);
     await filtered.page.locator('#year-from').fill('1800');
     await filtered.page.locator('#filters-panel').getByRole('button', { name: 'Apply' }).click();
     await notice.waitFor();
     assert.equal(await notice.count(), 1);
-    console.log('Timeline filter notice: cleared by Reset and restored by Apply');
+    assert.deepEqual(await filtered.page.evaluate(() => window.revealedEpisodes), ['episode']);
+    console.log('Timeline filter notice: cleared by Reset (episode selected) and restored by Apply');
 
     await filtered.page.goto(`${url}?view=timeline`);
     await filtered.page.locator('#graph .gt-viewport').waitFor();

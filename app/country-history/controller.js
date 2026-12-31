@@ -115,11 +115,13 @@
     const id = location.hash.slice(1);
     if (mode === 'text' && byId.has(id)) showSelection(id, false);
     // Timeline keeps its open detail (and any dismissed dialog) in place; only its filter notice changes.
-    if (mode === 'timeline' && byId.has(id))
+    if (mode === 'timeline' && byId.has(id)) {
       for (const host of [sidebar, $('dialog-content')]) {
         const article = host.querySelector(':scope > article');
         if (article) filterNotice(article, id);
       }
+      revealLinked();
+    }
     return true;
   }
   function filterNotice(article, id) {
